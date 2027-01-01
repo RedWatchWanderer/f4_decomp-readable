@@ -2675,7 +2675,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct TESForm {
 	__int64 pad0;
@@ -2707,15 +2707,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall PlayerControls_lambda_77ee99e2_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_d7ee3447(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -5064,14 +5064,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace SpellAttack {
+class Event;
+}
 class BSTEventSource_SpellAttack_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_SpellAttack_Event* source) = 0;
+    virtual int ProcessEvent(const SpellAttack::Event* event, BSTEventSource_SpellAttack_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5084,12 +5086,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_SpellAttack_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_SpellAttack_Event_Notify(const SpellAttack::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_SpellAttack_Event::BSTEventSource_SpellAttack_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_SpellAttack_Event::BSTEventSource_SpellAttack_Event_Notify(const SpellAttack::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -5206,14 +5208,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class MeleeAttackJustReleasedEvent;
 class BSTEventSource_MeleeAttackJustReleasedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MeleeAttackJustReleasedEvent* source) = 0;
+    virtual int ProcessEvent(const MeleeAttackJustReleasedEvent* event, BSTEventSource_MeleeAttackJustReleasedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5226,12 +5228,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MeleeAttackJustReleasedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_MeleeAttackJustReleasedEvent_Notify(const MeleeAttackJustReleasedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MeleeAttackJustReleasedEvent::BSTEventSource_MeleeAttackJustReleasedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MeleeAttackJustReleasedEvent::BSTEventSource_MeleeAttackJustReleasedEvent_Notify(const MeleeAttackJustReleasedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

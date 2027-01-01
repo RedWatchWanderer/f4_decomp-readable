@@ -9017,20 +9017,22 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj_26e2180 {
+namespace BSScript {
+struct ObjectBindPolicy {
     void* vtbl;
     uint8_t unk08[0x10];
     BSSpinLock kAttachedScriptsLock;
     uint8_t unk20[8];
     uint8_t sub[8];
 };
+}
 
 extern uint8_t BSScript_ObjectBindPolicy_vftable;
 extern uint8_t BSTScatterTableKernel_NoOpFunctor_BSTSmallSharedArray_BoundScript;
 extern "C" void __fastcall BSTScatterTableBase_KillTable_ClearAttachedScriptsFunctor(void* sub, uint64_t* tmp, uint8_t flag);
 extern "C" void __fastcall BSTScatterTableBase_KillTable_BSTSmallSharedArray_BoundScript(void* sub, void* fn, uint8_t flag);
 
-void __fastcall LocalTarget(Obj_26e2180* self) {
+void __fastcall LocalTarget(BSScript::ObjectBindPolicy* self) {
     self->vtbl = &BSScript_ObjectBindPolicy_vftable;
     {
         LockGuard guard(&self->kAttachedScriptsLock);

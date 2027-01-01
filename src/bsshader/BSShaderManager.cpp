@@ -1876,12 +1876,12 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableKer
 
 // @f4 0x1427d7ca0  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap {
-struct TraversalVisitor;
+struct DoAddToInstanceMap;
 
-int DoAddToInstanceMap_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int DoAddToInstanceMap_operator_call(DoAddToInstanceMap* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(TraversalNode* apAVObject, DoAddToInstanceMap* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -2700,7 +2700,7 @@ public:
 };
 
 // The argument that references the target.  src: reasoned name
-struct Arg
+struct BSGeometry
 {
     uint8_t m_auUnk000[0x138];
     Target* m_pTarget;           // 0x138
@@ -2715,7 +2715,7 @@ struct SetEmittanceFunctor
 extern "C" char BSLightingShaderProperty_ms_RTTI;
 
 // Copies the triple into a matching target of the right type.  src: reasoned name
-int32_t SetEmittanceFunctor_operator_call(SetEmittanceFunctor* pSource, Arg* apGeometry)
+int32_t SetEmittanceFunctor_operator_call(SetEmittanceFunctor* pSource, BSGeometry* apGeometry)
 {
     Target* pshaderProperty = apGeometry->m_pTarget;
     if (pshaderProperty != NULL)

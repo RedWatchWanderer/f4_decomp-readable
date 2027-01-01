@@ -2568,7 +2568,7 @@ unsigned int BSTScatterTableKernel_HashToIndex_AITimeStamp(layout::BSTScatterTab
 
 // @f4 0x14117ff00  game/ai/combat/CombatBehaviorMisc.cpp:738
 namespace ns_CombatBehaviorTreeFindValidLocation_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeFindValidLocation;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -2600,7 +2600,7 @@ TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranc
 TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
 TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeFindValidLocation*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -2626,7 +2626,7 @@ extern const char CombatBehaviorTreeValueNodeT_vftable_Actor_bool;
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorFindValidLocation_vftable;
 extern const char CombatBehaviorTreeNodeObject_vftable_ConditionalChildSelector;
 
-void CombatBehaviorTreeFindValidLocation_Initialize(BehaviorTree* tree)
+void CombatBehaviorTreeFindValidLocation_Initialize(CombatBehaviorTreeFindValidLocation* tree)
 {
     ActorExpression largeActor = { &Actor::IsOnInvalidTriangle };
     ActorExpression generalActor = { &Actor::IsOnWaterTriangle };
@@ -3220,25 +3220,25 @@ void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindValidLocation(
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyReturnToCombatArea {
 
 
-struct LoadSource;
+struct BGSLoadGameBuffer;
 
 
 class CombatNavmeshSearch;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
-void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
-void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyStandard* a_record, LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* a_source);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
+void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyStandard* a_record, BGSLoadGameBuffer* a_source);
 
 class CombatPathRequestGeneric;
 
-void CombatPathRequest_LoadGame_CombatPathingGoalPolicyReturnToCombatArea(CombatPathRequestGeneric* a_object, LoadSource* a_source);
+void CombatPathRequest_LoadGame_CombatPathingGoalPolicyReturnToCombatArea(CombatPathRequestGeneric* a_object, BGSLoadGameBuffer* a_source);
 
 // Loads the first part through CombatPathRequest_LoadGame_CombatPathingGoalPolicyReturnToCombatArea, then the object pointer at +0x30, the point at +0x38 and the record at
 // +0x48 from the source.
 class CombatPathRequestGeneric
 {
 public:
-	void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyReturnToCombatArea(LoadSource* a_source);
+	void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyReturnToCombatArea(BGSLoadGameBuffer* a_source);
 
 	void*                  spRequest;     // 00
 	void*                  GoalData_pSearch;     // 08
@@ -3251,7 +3251,7 @@ public:
 	CombatPathingSearchPolicyStandard            m_record;  // 48
 };
 
-void CombatPathRequestGeneric::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyReturnToCombatArea(LoadSource* apLoadGameBuffer)
+void CombatPathRequestGeneric::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyReturnToCombatArea(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 	CombatPathRequest_LoadGame_CombatPathingGoalPolicyReturnToCombatArea(this, apLoadGameBuffer);
 	GoalData_spCombatArea = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -5928,7 +5928,7 @@ void ValueHandler::CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindV
 // @f4 0x141182040  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorReturnToCombatArea {
 struct SavedObject;
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 struct RecordSerializer;
 
 struct SavedObjectPair {
@@ -5944,9 +5944,9 @@ struct CombatBehaviorThread {
     uint32_t uiStackPosition;
 };
 
-void CombatObjectT_Save_CombatObject(SaveBuffer* buffer, const SavedObject* object);
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* buffer, const SavedObject* object);
 
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorReturnToCombatArea(RecordSerializer*, const CombatBehaviorThread* apThread, SaveBuffer* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorReturnToCombatArea(RecordSerializer*, const CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     const auto* pair = reinterpret_cast<const SavedObjectPair*>(apThread->Stack_pBuffer + apThread->uiStackPosition);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, pair->first);

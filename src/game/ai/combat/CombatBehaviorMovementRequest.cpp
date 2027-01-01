@@ -248,18 +248,18 @@ void CombatBehaviorContextMovementRequest::SetRequest(CombatMovementRequest* apR
 
 // @f4 0x140882570  game/ai/combat/CombatBehaviorMovementRequest.cpp:85
 namespace ns_CombatBehaviorContextMovementRequest_SaveGame {
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 struct CombatState
 {
     Actor* owner;
 
-    void CombatBehaviorContextMovementRequest_SaveGame(SaveBuffer* buffer);
+    void CombatBehaviorContextMovementRequest_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
-void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(CombatState* state, SaveBuffer* buffer);
-void CombatObjectT_Save_CombatSharedObject(SaveBuffer* buffer, Actor* actor);
+void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(CombatState* state, BGSSaveFormBuffer* buffer);
+void CombatObjectT_Save_CombatSharedObject(BGSSaveFormBuffer* buffer, Actor* actor);
 
-void CombatState::CombatBehaviorContextMovementRequest_SaveGame(SaveBuffer* apSaveGameBuffer)
+void CombatState::CombatBehaviorContextMovementRequest_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(this, apSaveGameBuffer);
     return CombatObjectT_Save_CombatSharedObject(apSaveGameBuffer, owner);
@@ -753,23 +753,23 @@ void CombatBehaviorMovementRequest::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 
 // @f4 0x1408829a0  game/ai/combat/CombatBehaviorMovementRequest.cpp:190
 namespace ns_CombatMovementRequest_SaveGame {
-class SharedArgument;
+class BGSSaveGameBuffer;
 class InnerPart;
 
 // src: reasoned name. An object whose base part and inner part at +0x10 both receive the same argument.
 class CombatMovementRequest {
 public:
-    void CombatObjectT_SaveGame_CombatSharedObject(SharedArgument* argument);  // hands the argument to the base part
-    void CombatMovementRequest_SaveGame(SharedArgument* argument);
+    void CombatObjectT_SaveGame_CombatSharedObject(BGSSaveGameBuffer* argument);  // hands the argument to the base part
+    void CombatMovementRequest_SaveGame(BGSSaveGameBuffer* argument);
 
     char unk00[0x10];
     char inner[1];  // 10
 };
 
-void CombatFlagsT_int_SaveGame(void* inner, SharedArgument* argument);  // hands the argument to the inner part
+void CombatFlagsT_int_SaveGame(void* inner, BGSSaveGameBuffer* argument);  // hands the argument to the inner part
 
 // Gives the argument to the base part, then to the inner part at +0x10.
-void CombatMovementRequest::CombatMovementRequest_SaveGame(SharedArgument* apSaveGameBuffer)
+void CombatMovementRequest::CombatMovementRequest_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatSharedObject(apSaveGameBuffer);
     CombatFlagsT_int_SaveGame(inner, apSaveGameBuffer);
@@ -781,12 +781,12 @@ namespace ns_CombatMovementRequest_LoadGame {
 // CombatMovementRequest_LoadGame: hands the argument to the object itself, then to its member at +0x10.
 // src: reasoned (name unknown)
 
-struct Arg;
+struct BGSLoadGameBuffer;
 
 struct Member {
     uint64_t unk00;  // 00
 
-    void CombatFlagsT_int_LoadGame(Arg* a_arg);
+    void CombatFlagsT_int_LoadGame(BGSLoadGameBuffer* a_arg);
 };
 
 struct CombatMovementRequest {
@@ -794,11 +794,11 @@ struct CombatMovementRequest {
     uint64_t         unk08;   // 08
     Member member;  // 10
 
-    void CombatObjectT_LoadGame_CombatSharedObject(Arg* a_arg);
-    void CombatMovementRequest_LoadGame(Arg* a_arg);
+    void CombatObjectT_LoadGame_CombatSharedObject(BGSLoadGameBuffer* a_arg);
+    void CombatMovementRequest_LoadGame(BGSLoadGameBuffer* a_arg);
 };
 
-void CombatMovementRequest::CombatMovementRequest_LoadGame(Arg* apLoadGameBuffer)
+void CombatMovementRequest::CombatMovementRequest_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatSharedObject(apLoadGameBuffer);
     member.CombatFlagsT_int_LoadGame(apLoadGameBuffer);
@@ -1225,7 +1225,7 @@ uint32_t CombatBehaviorMovementRequest_lambda_845e2f59_operator_call(CollisionPa
 
 // @f4 0x140883110  game/ai/combat/CombatBehaviorMovementRequest.cpp:38
 namespace ns_CombatBehaviorTreeMovementRequest_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeMovementRequest;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -1257,7 +1257,7 @@ TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranc
 TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
 TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeMovementRequest*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -1291,7 +1291,7 @@ struct EvaluateNode : TreeNode { bool (*evaluate)(MovementContext*); };
 struct Expression { bool (*test)(const Blackboard*,const Flag*); const Flag* flag; };
 struct ConditionNode : TreeNode { Expression predicate; bool inverted; };
 
-void CombatBehaviorTreeMovementRequest_Initialize(BehaviorTree* tree) {
+void CombatBehaviorTreeMovementRequest_Initialize(CombatBehaviorTreeMovementRequest* tree) {
     TreeNode* movement;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
         CombatBehaviorTreeNode_ctor(storage);

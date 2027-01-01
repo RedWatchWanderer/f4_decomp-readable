@@ -2474,7 +2474,9 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct PipboyStatsData {
+struct PopulateActiveEffectsFunctor;
+};
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -2485,13 +2487,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(PipboyStatsData::PopulateActiveEffectsFunctor* arg);
 };
 
-void BSTArray_ForEach_PipboyStatsData(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_PipboyStatsData(ActiveEffectList* node, PipboyStatsData::PopulateActiveEffectsFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(PipboyStatsData::PopulateActiveEffectsFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;

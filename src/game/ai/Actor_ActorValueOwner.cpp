@@ -4125,7 +4125,7 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct HoldWardSpellsActiveEffectVisitor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -4136,13 +4136,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(HoldWardSpellsActiveEffectVisitor* arg);
 };
 
-void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(ActiveEffectList* node, HoldWardSpellsActiveEffectVisitor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(HoldWardSpellsActiveEffectVisitor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -4913,7 +4913,7 @@ struct BodyPart
 
 // The body part data holds the array of parts scanned by the visitor.
 // src: PDB 1.10.155
-struct BodyPartData
+struct BGSBodyPartData
 {
     uint8_t pad00[0x58];       // 0x00
     BodyPart* pPartArray[26];       // 0x58 pPartArray
@@ -4941,7 +4941,7 @@ struct CrippledVisitor
 
 // Visits each body part until the visitor asks to stop.
 // BGSBodyPartData::ForEachPart<Actor::IsCrippled::lambda>  src: PDB 1.10.155
-void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BodyPartData* self, CrippledVisitor* visitor)
+void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BGSBodyPartData* self, CrippledVisitor* visitor)
 {
     bool bcontinue = true;
     unsigned int i = 0;
@@ -5165,7 +5165,7 @@ extern "C" int HoldWardSpellsActiveEffectVisitor_operator_call(void* a1, layout:
 // @f4 0x140dfbd00  game/ai/Actor_ActorValueOwner.cpp:1783
 namespace ns_InterruptWardSpellsMagicCasterVisitor_operator_call {
 // Dispatch table of the renderable object; the state query occupies slot 0x348.
-struct GameObj;
+struct MagicItem;
 
 struct GameObjVTable {
     uint64_t unk000;
@@ -5273,11 +5273,11 @@ struct GameObjVTable {
     uint64_t unk330;
     uint64_t unk338;
     uint64_t unk340;
-    int (*slot348)(GameObj* self);
+    int (*slot348)(MagicItem* self);
 };
 
 // The object carries its dispatch table at offset 0.
-struct GameObj {
+struct MagicItem {
     GameObjVTable* vtable;
 };
 
@@ -5371,11 +5371,11 @@ struct ActorMagicCaster {
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    GameObj* pCurrentSpell;
+    MagicItem* pCurrentSpell;
 };
 
 extern "C" ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
-extern "C" bool MagicItem_HasActorValueEffect(GameObj* object, void* key);
+extern "C" bool MagicItem_HasActorValueEffect(MagicItem* object, void* key);
 extern "C" void MagicCaster_InterruptCast(ActorMagicCaster* arg, int mode);
 
 // Returns true on every path; the checks gate the side effects only.
@@ -5383,7 +5383,7 @@ bool InterruptWardSpellsMagicCasterVisitor_operator_call(void* owner, ActorMagic
     if (!apCaster)
         return true;
 
-    GameObj* obj = apCaster->pCurrentSpell;
+    MagicItem* obj = apCaster->pCurrentSpell;
     if (!obj)
         return true;
 
@@ -5631,14 +5631,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace DragonSoulGained {
+class Event;
+}
 class BSTEventSource_DragonSoulGained_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DragonSoulGained_Event* source) = 0;
+    virtual int ProcessEvent(const DragonSoulGained::Event* event, BSTEventSource_DragonSoulGained_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5651,12 +5653,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_DragonSoulGained_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_DragonSoulGained_Event_Notify(const DragonSoulGained::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_DragonSoulGained_Event::BSTEventSource_DragonSoulGained_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DragonSoulGained_Event::BSTEventSource_DragonSoulGained_Event_Notify(const DragonSoulGained::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

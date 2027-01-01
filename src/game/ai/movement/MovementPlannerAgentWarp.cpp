@@ -486,7 +486,7 @@ void MovementPlannerAgentWarp_OnCommandModeTravel(void* self)
 
 // @f4 0x140f3db90  game/ai/movement/MovementPlannerAgentWarp.cpp:621
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, 4 and 11 a 32-bit value)
-class WarpSaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void v00();
     virtual void WriteFloat(float value);
@@ -521,11 +521,11 @@ struct MovementPlannerAgentWarpView {
     uint32_t uiPathFailureCount;         // B4
 };
 
-void BSPathingLocation_Write(void* location, WarpSaveStream* stream);  // saves a location
+void BSPathingLocation_Write(void* location, BSPathingStreamWrite* stream);  // saves a location
 
 // src: RTTI (slot 11 of MovementPlannerAgentWarp's vtable). Saves the locations at
 // +0x28 and +0x58, the float at +0x88, the target's ID (0 without one) and the values at +0xB0 and +0xB4.
-void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, WarpSaveStream* arStream)
+void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, BSPathingStreamWrite* arStream)
 {
     BSPathingLocation_Write(agent->unk28, arStream);
     BSPathingLocation_Write(agent->unk58, arStream);

@@ -291,17 +291,19 @@ extern "C" {
     void __fastcall BSTScatterTableEntry_scalar_deleting_dtor_MemoryFileBuffer(void* entry, uint32_t flags);
 }
 
-struct ResID {
+namespace BSResource {
+struct ID {
     uint32_t uiFile;
     uint32_t uiExt;
     uint32_t uiDir;
 
-    __forceinline bool operator==(const ResID& o) const {
+    __forceinline bool operator==(const ID& o) const {
         uint64_t a = (static_cast<uint64_t>(uiExt) << 32) | uiFile;
         uint64_t b = (static_cast<uint64_t>(o.uiExt) << 32) | o.uiFile;
         return (a == b) & (uiDir == o.uiDir);
     }
 };
+}
 
 struct RefObj {
     volatile long uiRefCount;
@@ -334,7 +336,7 @@ struct SmartPtr {
 };
 
 struct RmEntry {
-    ResID Key;
+    BSResource::ID Key;
     uint32_t pad0c;
     SmartPtr Value;
     RmEntry* pNext;
@@ -353,15 +355,15 @@ struct RmTable {
 
     // Removes a matching resource ID entry from the scatter table and extracts its smart-pointer value.
     // src: PC_PDB_2019 0x141b8d570
-    bool ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const ResID& key, OutFunctor& out);
+    bool ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const BSResource::ID& key, OutFunctor& out);
 };
 
-bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const ResID& key, OutFunctor& out) {
+bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const BSResource::ID& key, OutFunctor& out) {
     bool removed = false;
     if (entries) {
         RmEntry* cur = &entries[hash & (uiSize - 1)];
         if (cur->pNext) {
-            ResID k = key;
+            BSResource::ID k = key;
             RmEntry* pprev = 0;
             do {
                 if (cur->Key == k) {

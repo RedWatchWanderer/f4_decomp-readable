@@ -1253,8 +1253,8 @@ void BShkbUtils_CreateBehaviorPrependedName(const GraphNode* apUpdateGraph, cons
 // @f4 0x141706020  bsanimation/BShkbUtils.cpp:1256
 namespace ns_BShkbUtils_SetStateOfStateMachine {
 struct ScriptRuntime;
-struct ScriptFrame;
-struct ScriptStack;
+struct hkbStateMachine;
+struct hkbBehaviorGraph;
 
 struct hkbCharacter
 {
@@ -1266,25 +1266,25 @@ struct hkbContext
 {
     hkbCharacter* m_character;
     ScriptRuntime* m_rootBehavior;
-    ScriptStack* m_behavior;
+    hkbBehaviorGraph* m_behavior;
     uint8_t executionState[0x28];
     bool m_eventTriggeredTransition;
 };
 
-ScriptFrame* hkbBehaviorGraph_getNodeTemplate(ScriptRuntime* runtime, ScriptFrame* frame);
-void hkbBehaviorGraph_setStateOfStateMachine(ScriptRuntime* runtime, ScriptStack* stack, ScriptFrame* frame,
+hkbStateMachine* hkbBehaviorGraph_getNodeTemplate(ScriptRuntime* runtime, hkbStateMachine* frame);
+void hkbBehaviorGraph_setStateOfStateMachine(ScriptRuntime* runtime, hkbBehaviorGraph* stack, hkbStateMachine* frame,
                    uint32_t instruction, hkbContext* invocation,
                    bool allowCallbacks, bool allowTasks, bool resume);
 
-void BShkbUtils_SetStateOfStateMachine(hkbContext* arContext, ScriptFrame* arStateMachine, int aiStateIDActivate)
+void BShkbUtils_SetStateOfStateMachine(hkbContext* arContext, hkbStateMachine* arStateMachine, int aiStateIDActivate)
 {
     ScriptRuntime* prootGraph = arContext->m_rootBehavior;
-    ScriptStack* stack = arContext->m_behavior;
+    hkbBehaviorGraph* stack = arContext->m_behavior;
     if (!prootGraph)
         prootGraph = arContext->m_character->m_behaviorGraph;
 
     arContext->m_behavior = 0;
-    ScriptFrame* ptemplate = hkbBehaviorGraph_getNodeTemplate(prootGraph, arStateMachine);
+    hkbStateMachine* ptemplate = hkbBehaviorGraph_getNodeTemplate(prootGraph, arStateMachine);
     hkbBehaviorGraph_setStateOfStateMachine(prootGraph, stack, ptemplate, aiStateIDActivate, arContext, true, true, true);
     arContext->m_behavior = stack;
     arContext->m_eventTriggeredTransition = false;
@@ -2391,7 +2391,7 @@ void LoadAnimationClips(
 namespace ns_GetInformationFromTransitionInfoHelper {
 struct hkbStateMachine_StateInfo;
 
-struct StateMachine
+struct hkbStateMachine
 {
     uint8_t unk00[0x42];
     uint8_t m_cloneState;
@@ -2429,7 +2429,7 @@ struct Context
 
 struct BShkbUtils_StateMachineActivated
 {
-    StateMachine* pStateMachine;
+    hkbStateMachine* pStateMachine;
     void* pLocalRoot;
     void* pGeneratorActivated;
     int32_t iStateIDActivated;
@@ -2458,19 +2458,19 @@ struct GlobalTransitionData
     Map map;
 };
 
-struct BehaviorGraph;
+struct hkbBehaviorGraph;
 
-int hkbStateMachine_getStateIndex(StateMachine* machine, int stateId);
-const GlobalTransitionData* hkbBehaviorGraph_getGlobalTransitionData(const BehaviorGraph* graph);
-const void* hkbBehaviorGraph_getNodeTemplate(const BehaviorGraph* graph, const StateMachine* node);
+int hkbStateMachine_getStateIndex(hkbStateMachine* machine, int stateId);
+const GlobalTransitionData* hkbBehaviorGraph_getGlobalTransitionData(const hkbBehaviorGraph* graph);
+const void* hkbBehaviorGraph_getNodeTemplate(const hkbBehaviorGraph* graph, const hkbStateMachine* node);
 uint64_t hkMapBase_getWithDefault_uint64(const Map* map, const void* key, uint64_t fallback);
 
-bool GetInformationFromTransitionInfoHelper(StateMachine* arStateMachine, BehaviorGraph* arRootGraph,
+bool GetInformationFromTransitionInfoHelper(hkbStateMachine* arStateMachine, hkbBehaviorGraph* arRootGraph,
                    void* apLocalBehavior, const Info* arTransitionInfo, BShkbUtils_StateMachineActivated* arGeneratorData)
 {
     int itoStateID = arTransitionInfo->m_toStateId;
     int stateId2 = -1;
-    StateMachine* node = arStateMachine;
+    hkbStateMachine* node = arStateMachine;
     void* extraValue = apLocalBehavior;
 
     if (arTransitionInfo->useTransition)
@@ -2499,7 +2499,7 @@ bool GetInformationFromTransitionInfoHelper(StateMachine* arStateMachine, Behavi
                         extraValue = nextTransition->m_behaviorTemplate;
                         if (found)
                         {
-                            node = (StateMachine*)found;
+                            node = (hkbStateMachine*)found;
                             stateId2 = arTransitionInfo->m_toNestedStateId;
                         }
                     }
@@ -5718,15 +5718,15 @@ public:
 };
 // A reference-counted pointer and a 32-bit value; BSFlattenedBoneRef_operator_assign is its copy assignment: the pointer as a counted
 // assignment written out (new reference taken before the old one is dropped), then the value.
-struct PointerWithValuec6e0
+struct BSFlattenedBoneRef
 {
 	NiPointer<NiRefObject> m_object;  // 00
 	unsigned int           m_value;   // 08
 
-	PointerWithValuec6e0& BSFlattenedBoneRef_operator_assign(const PointerWithValuec6e0& a_source);
+	BSFlattenedBoneRef& BSFlattenedBoneRef_operator_assign(const BSFlattenedBoneRef& a_source);
 };
 
-PointerWithValuec6e0& PointerWithValuec6e0::BSFlattenedBoneRef_operator_assign(const PointerWithValuec6e0& a_source)
+BSFlattenedBoneRef& BSFlattenedBoneRef::BSFlattenedBoneRef_operator_assign(const BSFlattenedBoneRef& a_source)
 {
 	NiRefObject* object = a_source.m_object.m_object;
 	NiRefObject* old = m_object.m_object;
@@ -5820,7 +5820,7 @@ unsigned int hkStringPtr::operator!=(const char* cptr) const
 
 // @f4 0x14170cc00  bsanimation/BShkbUtils.cpp:2480
 // src: reasoned; a form whose type byte (+0x43) is checked against 0x49 before calling vtable slot 14
-class Form {
+class hkbModifier {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -5842,7 +5842,7 @@ public:
 };
 
 // src: reasoned; calls slot 14 on forms of type 0x49, always returns true (a visitor). Name unknown.
-bool CompileExpressionFunctor_operator_call_hkbModifier(void* unused0, void* arContext, Form* arModifier)
+bool CompileExpressionFunctor_operator_call_hkbModifier(void* unused0, void* arContext, hkbModifier* arModifier)
 {
     if (arModifier->m_type == 0x49) {
         arModifier->Slot14();
@@ -9265,34 +9265,36 @@ namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_Trigger_pushBack {
 struct hkMemoryAllocator;
 
 // A 0x18-byte element whose copy constructor lives out of line.
-struct hkArrayElement170 {
-    hkArrayElement170(const hkArrayElement170& other) throw();
+struct hkbAnimationBindingWithTriggers {
+struct Trigger {
+    Trigger(const Trigger& other) throw();
     char data[0x18];
+};
 };
 
 struct hkArrayBase_hkbAnimationBindingWithTriggers_Trigger {
-    hkArrayElement170* m_data;
+    hkbAnimationBindingWithTriggers::Trigger* m_data;
     int m_size;
     int m_capacityAndFlags;
 
-    void pushBack(hkMemoryAllocator& alloc, const hkArrayElement170& item);
+    void pushBack(hkMemoryAllocator& alloc, const hkbAnimationBindingWithTriggers::Trigger& item);
 };
 
 void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* array, int elementSize);
-void hkbAnimationBindingWithTriggers_Trigger_ctor(hkArrayElement170* dest, const hkArrayElement170& source) throw();
+void hkbAnimationBindingWithTriggers_Trigger_ctor(hkbAnimationBindingWithTriggers::Trigger* dest, const hkbAnimationBindingWithTriggers::Trigger& source) throw();
 
-inline hkArrayElement170::hkArrayElement170(const hkArrayElement170& other) throw()
+inline hkbAnimationBindingWithTriggers::Trigger::Trigger(const hkbAnimationBindingWithTriggers::Trigger& other) throw()
 {
     hkbAnimationBindingWithTriggers_Trigger_ctor(this, other);
 }
 
 // src: reasoned name (hkArray::pushBack: grow when full, copy-construct the new last element)
-void hkArrayBase_hkbAnimationBindingWithTriggers_Trigger::pushBack(hkMemoryAllocator& alloc, const hkArrayElement170& t)
+void hkArrayBase_hkbAnimationBindingWithTriggers_Trigger::pushBack(hkMemoryAllocator& alloc, const hkbAnimationBindingWithTriggers::Trigger& t)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, this, sizeof(hkArrayElement170));
+        hkArrayUtil_reserveMore(alloc, this, sizeof(hkbAnimationBindingWithTriggers::Trigger));
     }
-    new (m_data + m_size) hkArrayElement170(t);
+    new (m_data + m_size) hkbAnimationBindingWithTriggers::Trigger(t);
     m_size++;
 }
 }   // namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_Trigger_pushBack

@@ -181,7 +181,7 @@ BSVirtualPathingNode::BSVirtualPathingNode(const BSPathingLocation& arLocation, 
 
 // @f4 0x1424fb6c0  bspathfinding/BSVirtualPathingNode.cpp:104
 namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSTSmartPointer {
-struct Door;
+struct BSNavmeshInfo;
 struct DoorHandle;
 
 struct DoorMessage
@@ -210,7 +210,7 @@ class BSPathingCell;
 struct BSVirtualPathingNode
 {
     NiPoint3 Location;
-    Door* Location_pNavMesh;
+    BSNavmeshInfo* Location_pNavMesh;
     void* Location_pNavMeshes;
     BSPathingCell* Location_spCell;
     uint16_t Location_usTriangle;
@@ -225,7 +225,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 DoorMessage* MovementMessageActivateDoor_ctor(void* storage, const DoorHandle* handle);
 BSVirtualPathingNode* BSPathingLocation_ctor(BSVirtualPathingNode* request);
-void BSPathingLocation_SetNavMeshInfo(BSVirtualPathingNode* request, Door* target);
+void BSPathingLocation_SetNavMeshInfo(BSVirtualPathingNode* request, BSNavmeshInfo* target);
 
 inline void* AllocateDoorMessage()
 {
@@ -234,7 +234,7 @@ inline void* AllocateDoorMessage()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(DoorMessage), 0, false);
 }
 
-BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode* request, Door* apNavMeshInfo,
+BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode* request, BSNavmeshInfo* apNavMeshInfo,
                            const NiPoint3& arLocation, const DoorHandle* aspDoor)
 {
     BSPathingLocation_ctor(request);

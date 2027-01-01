@@ -9160,15 +9160,15 @@ struct HeapArrayParts {
 };
 
 // src: reasoned name. One 0x28-byte item of the array.
-struct ArrayItem28 {
+struct CombatNavmeshSearchNode {
     char unk[0x28];
 };
 
-void BSTArray_ConstructItems_CombatNavmeshSearchNode(HeapArrayParts* array, uint32_t index, uint32_t count, const ArrayItem28& value);  // constructs items
+void BSTArray_ConstructItems_CombatNavmeshSearchNode(HeapArrayParts* array, uint32_t index, uint32_t count, const CombatNavmeshSearchNode& value);  // constructs items
 
 // src: reasoned name (BSTArray<T, A>::push_back, one instance of the template). Makes room for one 0x28-byte item
 // through the allocator functor and copies the value in; returns its index, or -1.
-uint32_t BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(HeapArrayParts* array, const ArrayItem28& value)
+uint32_t BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(HeapArrayParts* array, const CombatNavmeshSearchNode& value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(allocator, array->allocator.capacity, 0x28);

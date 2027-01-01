@@ -5375,12 +5375,12 @@ struct Element16
     uint64_t second;
 };
 
-struct ArrayStorage;
+struct BSPathSmootherPOVNode;
 
-void BSTArrayInternal_SwapElements(ArrayStorage* array, uint32_t index, Element16* scratch, uint32_t itemSize);
+void BSTArrayInternal_SwapElements(BSPathSmootherPOVNode* array, uint32_t index, Element16* scratch, uint32_t itemSize);
 
 // Calls the shared array code for 16-byte elements, giving it a scratch element on the stack.
-void BSTArrayInternal_SwapItems_BSPathSmootherPOVNode_16_Swap(ArrayStorage* apItem1, uint32_t apItem2)
+void BSTArrayInternal_SwapItems_BSPathSmootherPOVNode_16_Swap(BSPathSmootherPOVNode* apItem1, uint32_t apItem2)
 {
     Element16 tempBuffer;
     BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, sizeof(tempBuffer));

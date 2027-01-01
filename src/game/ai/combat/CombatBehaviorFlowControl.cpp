@@ -522,13 +522,13 @@ unsigned int ConditionalChildSelector::SelectChild(CombatBehaviorTreeNode const*
 }   // namespace ns_ConditionalChildSelector_SelectChild
 
 // @f4 0x1410c3fb0  game/ai/combat/CombatBehaviorFlowControl.cpp:336
-struct BehaviorNodeGroup;
+struct CombatBehaviorTreeNode;
 struct FixedString;
 
 const FixedString* CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
-bool ChildSelectorBase_ValidateChildren(const BehaviorNodeGroup* group, const FixedString* nodeType);
+bool ChildSelectorBase_ValidateChildren(const CombatBehaviorTreeNode* group, const FixedString* nodeType);
 
-bool ConditionalChildSelector_Validate(const BehaviorNodeGroup* apNode)
+bool ConditionalChildSelector_Validate(const CombatBehaviorTreeNode* apNode)
 {
     return ChildSelectorBase_ValidateChildren(apNode, CombatBehaviorTreeValueNode_unsigned_int_GetClassType());
 }
@@ -1537,7 +1537,7 @@ bool check_v48(CombatBehaviorTreeNode* apNode) {
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_Validate
 
 // @f4 0x1410c4f10  game/ai/combat/CombatBehaviorFlowControl.cpp:745
-struct SaveBuffer
+struct BGSSaveFormBuffer
 {
     void* unk00;
     uint8_t* Buffer;
@@ -1559,14 +1559,14 @@ struct SaveBuffer
 
 struct SavedState
 {
-    void AITimer_SaveGame(SaveBuffer* buffer);
+    void AITimer_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
 struct SavedBase
 {
     uint32_t unk00;
 
-    void CombatFlagsT_int_SaveGame(SaveBuffer* buffer);
+    void CombatFlagsT_int_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
 struct SavedValue : SavedBase
@@ -1574,10 +1574,10 @@ struct SavedValue : SavedBase
     float fRepeatTime;
     SavedState unk08;
 
-    void CombatBehaviorRepeat_SaveGame(SaveBuffer* apSaveGameBuffer);
+    void CombatBehaviorRepeat_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-void SavedValue::CombatBehaviorRepeat_SaveGame(SaveBuffer* apSaveGameBuffer)
+void SavedValue::CombatBehaviorRepeat_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatFlagsT_int_SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->WriteValue(fRepeatTime);

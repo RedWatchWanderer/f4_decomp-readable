@@ -1495,7 +1495,7 @@ extern "C" void PlayerCharacter_StopIronSightsImageSpace(PlayerCharacter* self)
 }   // namespace ns_PlayerCharacter_StopIronSightsImageSpace
 
 // @f4 0x140eff910  game/ai/PlayerCharacter_Combat.cpp:1903
-class LocalPC {
+class PlayerCharacter {
 public:
     virtual void Unk000();
     virtual void Unk001();
@@ -1663,9 +1663,9 @@ public:
 
 struct Opt { int uiIndex; };
 
-void Actor_AttachArrow(LocalPC* self, void* p, Opt o);
+void Actor_AttachArrow(PlayerCharacter* self, void* p, Opt o);
 
-void PlayerCharacter_AttachArrow(LocalPC* self, void* unused, Opt value)
+void PlayerCharacter_AttachArrow(PlayerCharacter* self, void* unused, Opt value)
 {
     Actor_AttachArrow(self, self->GetBiped(0), value);
     Actor_AttachArrow(self, self->GetBiped(1), value);
@@ -3083,21 +3083,21 @@ void PlayerMagnetismUtil_ActorTargetFinder_dtor(ActorTargetFinder* p) {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct ImageSpaceModifierInstanceDOF {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    ImageSpaceModifierInstanceDOF* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ImageSpaceModifierInstanceDOF_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_ImageSpaceModifierInstanceDOF_operator_assign(RefCell42a* self, ImageSpaceModifierInstanceDOF* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    ImageSpaceModifierInstanceDOF* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

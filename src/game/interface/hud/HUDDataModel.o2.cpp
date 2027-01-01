@@ -1912,14 +1912,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ConditionBoyEvent;
 class BSTEventSource_ConditionBoyEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ConditionBoyEvent* source) = 0;
+    virtual int ProcessEvent(const ConditionBoyEvent* event, BSTEventSource_ConditionBoyEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1932,12 +1932,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ConditionBoyEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ConditionBoyEvent_Notify(const ConditionBoyEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ConditionBoyEvent::BSTEventSource_ConditionBoyEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ConditionBoyEvent::BSTEventSource_ConditionBoyEvent_Notify(const ConditionBoyEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2054,14 +2054,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDEnemyHealthDisplayEvent;
 class BSTEventSource_HUDEnemyHealthDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDEnemyHealthDisplayEvent* source) = 0;
+    virtual int ProcessEvent(const HUDEnemyHealthDisplayEvent* event, BSTEventSource_HUDEnemyHealthDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2074,12 +2074,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDEnemyHealthDisplayEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDEnemyHealthDisplayEvent_Notify(const HUDEnemyHealthDisplayEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDEnemyHealthDisplayEvent::BSTEventSource_HUDEnemyHealthDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDEnemyHealthDisplayEvent::BSTEventSource_HUDEnemyHealthDisplayEvent_Notify(const HUDEnemyHealthDisplayEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2196,14 +2196,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class SaveLoadMessageStringEvent;
 class BSTEventSource_SaveLoadMessageStringEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_SaveLoadMessageStringEvent* source) = 0;
+    virtual int ProcessEvent(const SaveLoadMessageStringEvent* event, BSTEventSource_SaveLoadMessageStringEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2216,12 +2216,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_SaveLoadMessageStringEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_SaveLoadMessageStringEvent_Notify(const SaveLoadMessageStringEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_SaveLoadMessageStringEvent::BSTEventSource_SaveLoadMessageStringEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_SaveLoadMessageStringEvent::BSTEventSource_SaveLoadMessageStringEvent_Notify(const SaveLoadMessageStringEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

@@ -2593,14 +2593,14 @@ bool CombatThreatMap_CheckLocationForThreats(CombatThreatMap &map, const ActorHa
 
 // @f4 0x1410a93f0  game/ai/combat/CombatThreatMap.cpp:1019
 namespace ns_CombatThreatMap_SaveGame {
-struct SaveStream;
+struct BGSSaveGameBuffer;
 
-void BGSSaveGameBuffer_SaveVariableSizedValue(SaveStream* stream, uint32_t count);
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* stream, uint32_t count);
 
 // Writes each table entry to the stream it captures.
 struct WriteEntryFunctor
 {
-    SaveStream** apSaveGameBuffer;
+    BGSSaveGameBuffer** apSaveGameBuffer;
 };
 
 struct BSTDefaultScatterTable_unsigned_int_NiPointer_CombatThreat
@@ -2616,7 +2616,7 @@ struct BSTDefaultScatterTable_unsigned_int_NiPointer_CombatThreat
 
 struct AITimeStamp
 {
-    void AITimeStamp_SaveGame(SaveStream* stream);
+    void AITimeStamp_SaveGame(BGSSaveGameBuffer* stream);
 };
 
 struct CombatThreatMap
@@ -2626,10 +2626,10 @@ struct CombatThreatMap
     uint8_t unk20[0x20];
     AITimeStamp trailing;
 
-    void CombatThreatMap_SaveGame(SaveStream* stream);
+    void CombatThreatMap_SaveGame(BGSSaveGameBuffer* stream);
 };
 
-void CombatThreatMap::CombatThreatMap_SaveGame(SaveStream* apSaveGameBuffer)
+void CombatThreatMap::CombatThreatMap_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, entries.size());
     WriteEntryFunctor functor = { &apSaveGameBuffer };

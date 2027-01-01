@@ -75,15 +75,15 @@ struct TESCustomPackageData
     BGSPackageDataList Data; // 0x08
 };
 
-struct CustomActorPackageData_Package;
-TESCustomPackageData* TESPackage_GetCustomPackageData(CustomActorPackageData_Package* package); // the package's data
+struct TESPackage;
+TESCustomPackageData* TESPackage_GetCustomPackageData(TESPackage* package); // the package's data
 
 // src: RTTI
 class IProcedureTreeExecState;
 class CustomActorPackageData
 {
 public:
-    CustomActorPackageData* CustomActorPackageData_ctor(CustomActorPackageData_Package* package);
+    CustomActorPackageData* CustomActorPackageData_ctor(TESPackage* package);
 
     void**                      vtable; // 0x00
     BGSPackageDataList PackageData;   // 0x08
@@ -91,7 +91,7 @@ public:
 };
 
 // Constructor: copies the package's data when there is some.
-CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(CustomActorPackageData_Package* apPackage)
+CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(TESPackage* apPackage)
 {
     vtable = CustomActorPackageData_vftable;
     PackageData.BGSPackageDataList_ctor();

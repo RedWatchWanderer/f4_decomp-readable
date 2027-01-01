@@ -1383,7 +1383,7 @@ struct NiPoint3 {
     float z;
 };
 
-struct MovementController;
+struct BGSProjectile;
 
 struct Projectile {
     void CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint3& target, bool immediate);
@@ -1392,13 +1392,13 @@ struct Projectile {
     NiPoint3 data_Location;
 };
 
-MovementController* Projectile_GetProjectileBase(Projectile* actor);
+BGSProjectile* Projectile_GetProjectileBase(Projectile* actor);
 float Projectile_GetSpeed(Projectile* actor);
-void CombatUtilities_ComputeProjectileTime_BGSProjectile(MovementController* controller, const NiPoint3& from, const NiPoint3& to, bool immediate, float speed);
+void CombatUtilities_ComputeProjectileTime_BGSProjectile(BGSProjectile* controller, const NiPoint3& from, const NiPoint3& to, bool immediate, float speed);
 
 // Moves the actor from its position toward target at its current speed.
 void Projectile::CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint3& aTargetedPoint, bool abHighArc) {
-    MovementController* pprojectileBase = Projectile_GetProjectileBase(this);
+    BGSProjectile* pprojectileBase = Projectile_GetProjectileBase(this);
     NiPoint3 to = aTargetedPoint;
     NiPoint3 from = data_Location;
     CombatUtilities_ComputeProjectileTime_BGSProjectile(pprojectileBase, from, to, abHighArc, Projectile_GetSpeed(this));
@@ -7296,7 +7296,9 @@ namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLin
 struct NavmeshInfo;
 struct Navmesh;
 struct NavmeshReference;
-struct NavmeshQueryFilter;
+namespace CombatNavmeshUtilities {
+struct CheckStraightPathLineOfSightFilter;
+}
 
 struct BSFastNavmeshEdgeLocation
 {
@@ -7309,13 +7311,13 @@ struct BSFastNavmeshEdgeLocation
 
 bool BSPathingLocation_ResolveNavMeshInfo(const BSPathingLocation* start);
 bool BSPathingLocation_HasNavMeshData(const BSPathingLocation* start);
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation(const BSPathingLocation* start, const Point3* target, BSFastNavmeshEdgeLocation* result, const NavmeshQueryFilter* filter);
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation(const BSPathingLocation* start, const Point3* target, BSFastNavmeshEdgeLocation* result, const CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter* filter);
 Navmesh* BSNavmesh_QNavmeshInfo(NavmeshInfo* meshInfo);
 BSPathingLocation* BSPathingLocation_ctor_ushort(BSPathingLocation* position, const Point3* point, Navmesh* mesh, uint16_t triangle);
 void BSPathingLocation_operator_assign(BSPathingLocation* output, const BSPathingLocation* position);
 void BSPathingLocation_dtor(BSPathingLocation* position);
 
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities(const BSPathingLocation* arStartLocation, const Point3* arEndLocation, BSPathingLocation* arIntersection, const NavmeshQueryFilter* arFilter)
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities(const BSPathingLocation* arStartLocation, const Point3* arEndLocation, BSPathingLocation* arIntersection, const CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter* arFilter)
 {
     if (BSPathingLocation_ResolveNavMeshInfo(arStartLocation) && BSPathingLocation_HasNavMeshData(arStartLocation))
     {

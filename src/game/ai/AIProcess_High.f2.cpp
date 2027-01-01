@@ -646,7 +646,7 @@ struct MotionStep {
   float planarSquared() const { return x * x + y * y; }
   float length() const { return sqrtf(x * x + y * y + z * z); }
 };
-struct MotionSample {
+struct ActorMotionFeedbackData {
   MotionStep DesiredWorldDelta, ActualWorldDelta;
   float fPreviousSpeed, fPreviousDirection, fCurrentHeading;
 };
@@ -657,7 +657,7 @@ struct MotionHistory {
   char state[0x170];
   float fMotionFeedbackTimer;
 };
-struct MotionTracker {
+struct AIProcess {
   char state[0x10];
   MotionHistory *pHigh;
 };
@@ -668,7 +668,7 @@ extern float fMotionFeedbackMinTime_uValue_str, fMotionFeedbackMinSpeed_uValue_s
 extern float NiPoint3_GetZAngleFromVector(const MotionStep &);
 extern float NiPoint3_GetUnclampedZAngleFromVector(const MotionStep &);
 
-bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, const MotionSample &sample, float dt,
+bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(AIProcess *tracker, const ActorMotionFeedbackData &sample, float dt,
                    MotionOutput &out) {
   bool success;
   if (tracker->pHigh && dt > 0.0f) {

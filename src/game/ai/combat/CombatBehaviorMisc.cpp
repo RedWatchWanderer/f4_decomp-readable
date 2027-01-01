@@ -433,14 +433,14 @@ extern "C" {
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
 }
 
-struct TargetObject {
+struct CombatBehaviorWatchTarget {
     void* vtable;
     void* spAimController;
 };
 
-void CombatBehaviorWatchTarget_SaveGame(TargetObject* self, void* apSaveGameBuffer) {
+void CombatBehaviorWatchTarget_SaveGame(CombatBehaviorWatchTarget* self, void* apSaveGameBuffer) {
     void* param_rdi = apSaveGameBuffer;
-    TargetObject* param_rbx = self;
+    CombatBehaviorWatchTarget* param_rbx = self;
 
     CombatBehaviorIdle_SaveGame(self);
 
@@ -452,25 +452,25 @@ void CombatBehaviorWatchTarget_SaveGame(TargetObject* self, void* apSaveGameBuff
 namespace ns_CombatBehaviorWatchTarget_LoadGame {
 
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* a_source);
 
 class CombatBehaviorWatchTarget;
 
-void CombatBehaviorIdle_LoadGame(CombatBehaviorWatchTarget* a_object, LoadSource* a_source);
+void CombatBehaviorIdle_LoadGame(CombatBehaviorWatchTarget* a_object, BGSLoadFormBuffer* a_source);
 
 // Loads the first part through CombatBehaviorIdle_LoadGame, then the object pointer at +0x8 from the source.
 class CombatBehaviorWatchTarget
 {
 public:
-	void CombatBehaviorWatchTarget_LoadGame(LoadSource* a_source);
+	void CombatBehaviorWatchTarget_LoadGame(BGSLoadFormBuffer* a_source);
 
 	void*                  Timer;     // 00
 	NiPointer<NiRefObject> spAimController;  // 08
 };
 
-void CombatBehaviorWatchTarget::CombatBehaviorWatchTarget_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatBehaviorWatchTarget::CombatBehaviorWatchTarget_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	CombatBehaviorIdle_LoadGame(this, apLoadGameBuffer);
 	spAimController = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -563,22 +563,22 @@ public:
 	T* m_pObject;
 };
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
-void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* a_source);
 
 // Loads a four-byte value at +0x8, then the object pointer at +0x0 from the source.
 class CombatBehaviorFaceAngle
 {
 public:
-	void CombatBehaviorFaceAngle_LoadGame(LoadSource* a_source);
+	void CombatBehaviorFaceAngle_LoadGame(BGSLoadFormBuffer* a_source);
 
 	NiPointer<NiRefObject> spAimController;  // 00
 	int                    fAngle;   // 08
 };
 
-void CombatBehaviorFaceAngle::CombatBehaviorFaceAngle_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatBehaviorFaceAngle::CombatBehaviorFaceAngle_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fAngle, 4, 4);
 	spAimController = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -2105,7 +2105,7 @@ struct Reference
     NiRefObject count;
 };
 
-struct SaveWriter;
+struct BGSSaveGameBuffer;
 struct CombatDisableActionController
 {
     void* dispatch;
@@ -2113,9 +2113,9 @@ struct CombatDisableActionController
     uint32_t hActor;
 };
 
-void CombatObjectT_SaveGame_CombatObject(CombatDisableActionController* controller, SaveWriter* writer);
+void CombatObjectT_SaveGame_CombatObject(CombatDisableActionController* controller, BGSSaveGameBuffer* writer);
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, Reference** reference);
-void BGSSaveGameBuffer_SaveFormID_TESForm(SaveWriter* writer, Reference* parent, bool force);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* writer, Reference* parent, bool force);
 
 struct ParentReference
 {
@@ -2129,7 +2129,7 @@ struct ParentReference
     }
 };
 
-inline void WriteParent(SaveWriter* writer, uint32_t handle)
+inline void WriteParent(BGSSaveGameBuffer* writer, uint32_t handle)
 {
     ParentReference resolved;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, &resolved.pointer);
@@ -2138,7 +2138,7 @@ inline void WriteParent(SaveWriter* writer, uint32_t handle)
     parent.Release();
 }
 
-void CombatDisableActionController_SaveGame(CombatDisableActionController* controller, SaveWriter* apSaveGameBuffer)
+void CombatDisableActionController_SaveGame(CombatDisableActionController* controller, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatObject(controller, apSaveGameBuffer);
     WriteParent(apSaveGameBuffer, controller->hActor);
@@ -2281,7 +2281,7 @@ struct Reference
 };
 
 struct SaveWriter;
-struct SavedTransform;
+struct AITimeStamp;
 
 struct SaveContext
 {
@@ -2295,7 +2295,7 @@ struct ParentWriter
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, Reference** reference);
 void BGSSaveGameBuffer_SaveFormID_TESForm(SaveWriter* writer, Reference* parent, bool force);
-void AITimeStamp_SaveGame(SavedTransform* transform, SaveWriter* writer);
+void AITimeStamp_SaveGame(AITimeStamp* transform, SaveWriter* writer);
 
 struct ParentReference
 {
@@ -2318,7 +2318,7 @@ inline void WriteParent(SaveWriter* writer, uint32_t handle)
     parent.Release();
 }
 
-uint32_t CombatBehaviorMisc_lambda_22b44603_operator_call(ParentWriter* visitor, const uint32_t& htarget, SavedTransform* fupdateTimeStamp)
+uint32_t CombatBehaviorMisc_lambda_22b44603_operator_call(ParentWriter* visitor, const uint32_t& htarget, AITimeStamp* fupdateTimeStamp)
 {
     WriteParent(visitor->apSaveGameBuffer->writer, htarget);
     AITimeStamp_SaveGame(fupdateTimeStamp, visitor->apSaveGameBuffer->writer);
@@ -2472,11 +2472,11 @@ public:
 	T* m_pObject;
 };
 
-struct LoadSource;
+struct BGSLoadGameBuffer;
 
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
-void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* a_source);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
 
 // Assigns the object pointer at +0x28 from the source, then reads the point at +0x30.
 class CombatNavmeshSearch;
@@ -2484,7 +2484,7 @@ class BSNavmesh;
 class CombatPathingGoalPolicyReturnToCombatArea
 {
 public:
-	void CombatPathingGoalPolicyReturnToCombatArea_LoadGame(LoadSource* a_source);
+	void CombatPathingGoalPolicyReturnToCombatArea_LoadGame(BGSLoadGameBuffer* a_source);
 
 	CombatNavmeshSearch*                  pSearch;     // 00
 	BSNavmesh*                  Goal_pNavMesh;     // 08
@@ -2495,7 +2495,7 @@ public:
 	NiPoint3               GoalLocation;   // 30
 };
 
-void CombatPathingGoalPolicyReturnToCombatArea::CombatPathingGoalPolicyReturnToCombatArea_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatPathingGoalPolicyReturnToCombatArea::CombatPathingGoalPolicyReturnToCombatArea_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 	spCombatArea = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &GoalLocation, 12, 4);

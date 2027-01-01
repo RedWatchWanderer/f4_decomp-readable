@@ -5429,7 +5429,7 @@ struct ReferenceArray
     }
 };
 
-struct ReferenceSearch;
+struct ProcessLists;
 struct Point3;
 struct ReferenceFilter;
 struct CollectReferences
@@ -5438,10 +5438,10 @@ struct CollectReferences
     ReferenceFilter* rFilter;
 };
 
-void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter(ReferenceSearch* search, const Point3& center, float radius,
+void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter(ProcessLists* search, const Point3& center, float radius,
                   const CollectReferences& visitor);
 
-void ProcessLists_GetActorsWithinRangeOfPointFilter_TESObjectREFR(ReferenceSearch* search, const Point3& arCenter, float afRadius,
+void ProcessLists_GetActorsWithinRangeOfPointFilter_TESObjectREFR(ProcessLists* search, const Point3& arCenter, float afRadius,
                   ReferenceArray* aRetArray, ReferenceFilter* arFilter)
 {
     aRetArray->Clear();
@@ -10791,7 +10791,7 @@ void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_8375d86d(EntryVisi
 
 // @f4 0x140f16cb0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_918b3694 {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10799,7 +10799,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_d8eb4181(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);

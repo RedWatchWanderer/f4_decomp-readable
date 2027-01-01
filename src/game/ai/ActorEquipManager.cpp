@@ -3390,13 +3390,13 @@ struct TESObjectREFR {
     BGSInventoryList* pInventoryList;
 };
 
-struct EntryVisitor;
+struct UnequipFormTypeFunctor;
 
 bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
-uint32_t UnequipFormTypeFunctor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
+uint32_t UnequipFormTypeFunctor_operator_call(UnequipFormTypeFunctor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
+void EntryOwner_VisitEntries(TESObjectREFR* owner, UnequipFormTypeFunctor* arFunctor)
 {
     BGSInventoryList* list = owner->pInventoryList;
     if (!list)
@@ -3621,14 +3621,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ActorEquipManagerEvent {
+class Event;
+}
 class BSTEventSource_ActorEquipManagerEvent_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ActorEquipManagerEvent_Event* source) = 0;
+    virtual int ProcessEvent(const ActorEquipManagerEvent::Event* event, BSTEventSource_ActorEquipManagerEvent_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3641,12 +3643,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ActorEquipManagerEvent_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_ActorEquipManagerEvent_Event_Notify(const ActorEquipManagerEvent::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ActorEquipManagerEvent_Event::BSTEventSource_ActorEquipManagerEvent_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ActorEquipManagerEvent_Event::BSTEventSource_ActorEquipManagerEvent_Event_Notify(const ActorEquipManagerEvent::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

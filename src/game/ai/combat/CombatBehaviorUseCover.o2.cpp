@@ -6219,12 +6219,12 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorBlindFir
 // @f4 0x1411d55b0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverDirection {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void AITimer_SaveGame(char* data, Arg* arg);
+void AITimer_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverDirection(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverDirection(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     AITimer_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -6233,12 +6233,12 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverDirectio
 // @f4 0x1411d55d0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverPosition {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorChangeCoverPosition_SaveGame(char* data, Arg* arg);
+void CombatBehaviorChangeCoverPosition_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverPosition(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverPosition(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorChangeCoverPosition_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -6252,12 +6252,12 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeCoverStance()
 
 // @f4 0x1411d5600  game/ai/combat/CombatBehaviorTreeNode.inl:59
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorFindCover_SaveGame(char* data, Arg* arg);
+void CombatBehaviorFindCover_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_SaveGame(Context* context, Blob* blob, Arg* arg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_SaveGame(Context* context, Blob* blob, BGSSaveFormBuffer* arg)
 {
     CombatBehaviorFindCover_SaveGame(blob->base + blob->offset, arg);
 }
@@ -6265,12 +6265,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_SaveGame(Contex
 // @f4 0x1411d5620  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorFindCover_SaveGame(char* data, Arg* arg);
+void CombatBehaviorFindCover_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorFindCover_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -6443,12 +6443,12 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>::SaveGame(CombatB
 // @f4 0x1411d56d0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorFindCover_SaveGame(char* data, Arg* arg);
+void CombatBehaviorFindCover_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorFindCover_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -6463,12 +6463,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_SaveGame()
 // @f4 0x1411d5700  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorSequence_SaveGame(char* data, Arg* arg);
+void CombatBehaviorSequence_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorSequence_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -7747,7 +7747,7 @@ void BSTArray<CombatConnectedCoverLocation, BSTSmallArrayHeapAllocator<256> >::S
 
 // @f4 0x1411d6950  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_CombatConnectedCoverLocation_16_Swap {
-struct Arg;
+struct CombatConnectedCoverLocation;
 
 // The helper's scratch space.  src: reasoned name
 struct Scratch {
@@ -7755,10 +7755,10 @@ struct Scratch {
     void* extra;
 };
 
-void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
+void BSTArrayInternal_SwapElements(CombatConnectedCoverLocation* a, CombatConnectedCoverLocation* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_CombatConnectedCoverLocation_16_Swap(Arg* apItem1, Arg* apItem2)
+void BSTArrayInternal_SwapItems_CombatConnectedCoverLocation_16_Swap(CombatConnectedCoverLocation* apItem1, CombatConnectedCoverLocation* apItem2)
 {
     Scratch tempBuffer;
     BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 16);
@@ -8483,17 +8483,17 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSel
 // CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_RandomChanceChildSelector: a filter's test of an object: true when both CombatBehaviorNode_Validate and RandomChanceChildSelector_Validate accept it (both are
 // always asked). The filter's own fields are not used. The filter and the object are private stand-ins in own words.
 
-struct TestedObject;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorNode_Validate(TestedObject* object);
-bool RandomChanceChildSelector_Validate(TestedObject* object);
+bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* object);
+bool RandomChanceChildSelector_Validate(CombatBehaviorTreeNode* object);
 
 struct ObjectFilter
 {
-    bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_RandomChanceChildSelector(TestedObject* object);
+    bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_RandomChanceChildSelector(CombatBehaviorTreeNode* object);
 };
 
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_RandomChanceChildSelector(TestedObject* apNode)
+bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFallbackSelector_RandomChanceChildSelector(CombatBehaviorTreeNode* apNode)
 {
     bool accepted = CombatBehaviorNode_Validate(apNode);
     if (!RandomChanceChildSelector_Validate(apNode))

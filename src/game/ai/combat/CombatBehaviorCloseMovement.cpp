@@ -2181,21 +2181,21 @@ struct Node
 };
 
 struct Context;
-struct Owner;
+struct CombatBehaviorTreeNode;
 
 Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextCloseMovement(Context* context, bool flag) throw();
-void CombatBehaviorTreeNode_AddChild(Node* node, Owner* owner) throw();
+void CombatBehaviorTreeNode_AddChild(Node* node, CombatBehaviorTreeNode* owner) throw();
 
 // The registration entry for a named node; its constructor is CombatBehaviorTree_AddNode.
 class NodeEntry_CombatBehaviorTree_AddNode
 {
 public:
-    NodeEntry_CombatBehaviorTree_AddNode(const char* name, Owner* owner);
+    NodeEntry_CombatBehaviorTree_AddNode(const char* name, CombatBehaviorTreeNode* owner);
 
     void* data[2];
 };
 
-NodeEntry_CombatBehaviorTree_AddNode CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextCloseMovement(const char* apName, Context* arCondition, Owner* apNode)
+NodeEntry_CombatBehaviorTree_AddNode CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextCloseMovement(const char* apName, Context* arCondition, CombatBehaviorTreeNode* apNode)
 {
     Node* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextCloseMovement(arCondition, true);
     char pname[0x104];
@@ -2243,7 +2243,9 @@ struct BehaviorValueNode
     MovementPredicate predicate;
 };
 
-struct BehaviorBuilder;
+struct CombatBehaviorTree {
+struct TreeBuilder;
+};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -2256,7 +2258,7 @@ InternedString* BSFixedString_ctor_char(InternedString* name, const char* text);
 void BSFixedString_operator_assign_2(InternedString* destination, const InternedString* source);
 void BSFixedString_dtor(InternedString* name);
 int BSsprintf_char_uint64(char* buffer, size_t capacity, const char* format, ...);
-void CombatBehaviorTree_AddNode(BehaviorBuilder* builder, const char* name, BehaviorValueNode* node);
+void CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder* builder, const char* name, BehaviorValueNode* node);
 
 inline BehaviorValueNode* AllocateValueNode()
 {
@@ -2277,7 +2279,7 @@ inline BehaviorValueNode* ConstructValueNode(BehaviorValueNode* node,
     return node;
 }
 
-BehaviorBuilder* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextCloseMovement_bool(BehaviorBuilder* builder, const char* apName,
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextCloseMovement_bool(CombatBehaviorTree::TreeBuilder* builder, const char* apName,
                               const MovementPredicate* arValue, CombatBehaviorTreeNode* apNode)
 {
     BehaviorValueNode* storage = AllocateValueNode();
@@ -12024,17 +12026,17 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelect
 // CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_ConditionalChildSelector: a filter's test of an object: true when both CombatBehaviorNode_Validate and ConditionalChildSelector_Validate accept it (both are
 // always asked). The filter's own fields are not used. The filter and the object are private stand-ins in own words.
 
-struct TestedObject;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorNode_Validate(TestedObject* object);
-bool ConditionalChildSelector_Validate(TestedObject* object);
+bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* object);
+bool ConditionalChildSelector_Validate(CombatBehaviorTreeNode* object);
 
 struct ObjectFilter
 {
-    bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_ConditionalChildSelector(TestedObject* object);
+    bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_ConditionalChildSelector(CombatBehaviorTreeNode* object);
 };
 
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_ConditionalChildSelector(TestedObject* apNode)
+bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_ConditionalChildSelector(CombatBehaviorTreeNode* apNode)
 {
     bool accepted = CombatBehaviorNode_Validate(apNode);
     if (!ConditionalChildSelector_Validate(apNode))

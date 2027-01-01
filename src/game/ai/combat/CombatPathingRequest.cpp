@@ -575,7 +575,7 @@ void* CombatPathingRequest::AddAvoidNode(void* arAvoidNode)
 }   // namespace ns_CombatPathingRequest_AddAvoidNode
 
 // @f4 0x1411edc50  game/ai/combat/CombatPathingRequest.cpp:174
-class PathValueContext;
+class CombatPathingRequest;
 
 class PathValueSource {
 public:
@@ -585,7 +585,7 @@ public:
 
 
 // src: reasoned name from forwarding the value query or returning the default.
-float QueryPathValueOrDefault(const PathValueContext* context)
+float QueryPathValueOrDefault(const CombatPathingRequest* context)
 {
     PathValueSource* source = *reinterpret_cast<PathValueSource* const*>(
         reinterpret_cast<const unsigned char*>(context) + 0x100);
@@ -743,7 +743,7 @@ bool CombatPathingRequest::CheckLocationBlocked(const NiPoint3& arLocation, floa
 
 // @f4 0x1411ede10  game/ai/combat/CombatPathingRequest.cpp:253
 namespace ns_CombatPathingRequest_AddAlternatePathStart {
-struct EntryCollection;
+struct CombatPathingRequest;
 
 struct BSPathingStart
 {
@@ -755,10 +755,10 @@ struct BSPathingStart
     float Tangent;
 };
 
-void BSPathingRequest_AddOptionalStart(EntryCollection* collection, const BSPathingStart& entry,
+void BSPathingRequest_AddOptionalStart(CombatPathingRequest* collection, const BSPathingStart& entry,
                    bool useParameter, float parameter, bool optionEnabled);
 
-void CombatPathingRequest_AddAlternatePathStart(EntryCollection* collection, const BSPathingStart& arPathStart)
+void CombatPathingRequest_AddAlternatePathStart(CombatPathingRequest* collection, const BSPathingStart& arPathStart)
 {
     BSPathingRequest_AddOptionalStart(collection, arPathStart, arPathStart.mode == 1, arPathStart.Tangent, arPathStart.optionEnabled != 0);
 }

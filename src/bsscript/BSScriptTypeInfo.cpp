@@ -256,12 +256,14 @@ struct Castable
     virtual uint32_t GetRawType();
 };
 
-struct TaggedValue
+namespace BSScript {
+struct TypeInfo
 {
     uint64_t uData;
 };
+}
 
-Castable* BSScript_TypeInfo_GetArrayObjectTypeInfo(TaggedValue* obj)
+Castable* BSScript_TypeInfo_GetArrayObjectTypeInfo(BSScript::TypeInfo* obj)
 {
     uint32_t type = (uint32_t)obj->uData;
 

@@ -254,16 +254,16 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t 
                                                       size_t count);
 
 // src: reasoned name. A 0x20-byte value copied whole.
-struct AssignedBlock20 {
+struct PlayerActiveEffectIcons {
     char pEffectIconA[0x20];  // 00
 };
 
 // src: reasoned name (operator= on the 0x20-byte value). Copies the other value with memcpy_s unless it is this one;
 // returns this one.
-AssignedBlock20* PlayerActiveEffectIcons_operator_assign(AssignedBlock20* value, const AssignedBlock20* arRHS)
+PlayerActiveEffectIcons* PlayerActiveEffectIcons_operator_assign(PlayerActiveEffectIcons* value, const PlayerActiveEffectIcons* arRHS)
 {
     if (value != arRHS) {
-        memcpy_s(value, sizeof(AssignedBlock20), arRHS, sizeof(AssignedBlock20));
+        memcpy_s(value, sizeof(PlayerActiveEffectIcons), arRHS, sizeof(PlayerActiveEffectIcons));
     }
     return value;
 }
@@ -1260,16 +1260,18 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 namespace ns_BSTSingletonSDM_InitSDM_EndLoadGameEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_EndLoadGameEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_EndLoadGameEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent) {
         BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent, aArg1);
@@ -1281,16 +1283,18 @@ void BSTSingletonSDM_InitSDM_EndLoadGameEvent(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDMBase_InitSDM_EndLoadGameEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EndLoadGameEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EndLoadGameEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent) {
         BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent, aArg1);

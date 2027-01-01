@@ -215,7 +215,7 @@ public:
     virtual int unk08(void* value);
 };
 
-struct Settings {
+struct PathFollowerStateFollowPathToParameter {
     uint8_t unk00[0x10];
     float GoalPosition_x;
     float GoalPosition_y;
@@ -230,7 +230,7 @@ struct Settings {
     uint8_t bNextNodeSpeedNormalized;
 };
 
-void PathFollowerStateFollowPathToParameter_SaveGame(Settings* self, Writer* arStream, Reader* arFunctorMapper)
+void PathFollowerStateFollowPathToParameter_SaveGame(PathFollowerStateFollowPathToParameter* self, Writer* arStream, Reader* arFunctorMapper)
 {
     arStream->unk08(self->fNextNodeSpeed);
     arStream->unk50(self->bNextNodeSpeedNormalized);

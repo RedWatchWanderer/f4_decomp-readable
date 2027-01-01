@@ -1777,9 +1777,9 @@ float CombatInventory_CalculateCurrentMaximumRange(void* self, int32_t aeCategor
 
 // @f4 0x14103f190  game/ai/combat/CombatInventory.cpp:1545
 namespace ns_CombatInventory_CalculateCurrentMaximumRanges {
-struct TimingSource
+struct CombatInventoryItem
 {
-    typedef float (*ReadTime)(TimingSource*);
+    typedef float (*ReadTime)(CombatInventoryItem*);
     static const size_t CurrentTimeSlot = 0x30 / sizeof(ReadTime);
     const ReadTime* vtable;
 
@@ -1794,12 +1794,12 @@ struct CombatInventory
     void CombatInventory_CalculateCurrentMaximumRanges(int32_t trackIndex, float* currentTime, float* limit);
 };
 
-TimingSource* CombatInventory_FindCurrentMaximumRangeItem(CombatInventory* manager, int32_t trackIndex);
-float CombatInventory_CalculateModifiedOptimalRange(CombatInventory* manager, TimingSource* source);
+CombatInventoryItem* CombatInventory_FindCurrentMaximumRangeItem(CombatInventory* manager, int32_t trackIndex);
+float CombatInventory_CalculateModifiedOptimalRange(CombatInventory* manager, CombatInventoryItem* source);
 
 void CombatInventory::CombatInventory_CalculateCurrentMaximumRanges(int32_t aeCategory, float* arfMaximumRange, float* arfMaximumOptimalRange)
 {
-    TimingSource* pitem = CombatInventory_FindCurrentMaximumRangeItem(this, aeCategory);
+    CombatInventoryItem* pitem = CombatInventory_FindCurrentMaximumRangeItem(this, aeCategory);
     const float fallbackTime = 0.0f;
     *arfMaximumRange = pitem ? pitem->GetCurrentTime() : fallbackTime;
     *arfMaximumOptimalRange = pitem ? CombatInventory_CalculateModifiedOptimalRange(this, pitem) : fallbackTime;
@@ -1813,11 +1813,11 @@ struct FoundFloatObject {
     float fScore;   // 20
 };
 
-class FoundFloatKey;
-FoundFloatObject* CombatInventory_FindCurrentMaximumScoreItem(FoundFloatKey* key);   // finds the object
+class CombatInventory;
+FoundFloatObject* CombatInventory_FindCurrentMaximumScoreItem(CombatInventory* key);   // finds the object
 
 // src: PDB 1.10.155 (name). Returns the found object's +0x20 float, or 0 when there is none.
-float CombatInventory_GetMaximumScore(FoundFloatKey* key)
+float CombatInventory_GetMaximumScore(CombatInventory* key)
 {
     FoundFloatObject* pbestItem = CombatInventory_FindCurrentMaximumScoreItem(key);
     return pbestItem ? pbestItem->fScore : 0.0f;
@@ -2554,17 +2554,17 @@ struct BGSInventoryItem
     bool BGSInventoryItem_IsQuestObject(int depth);
 };
 
-struct ItemTarget;
+struct BGSObjectInstance;
 
 struct CombatInventory
 {
-    bool CombatInventory_AddItem_BGSObjectInstance(ItemTarget* target);
-    void CombatInventory_StoreItemData(ItemTarget* target, BGSInventoryItem* item);
-    bool CombatInventory_AddInventoryItem(ItemTarget* target, BGSInventoryItem* item);
+    bool CombatInventory_AddItem_BGSObjectInstance(BGSObjectInstance* target);
+    void CombatInventory_StoreItemData(BGSObjectInstance* target, BGSInventoryItem* item);
+    bool CombatInventory_AddInventoryItem(BGSObjectInstance* target, BGSInventoryItem* item);
 };
 
 // Rejects potions that fail the instance test, then hands the item on when the target accepts it.
-bool CombatInventory::CombatInventory_AddInventoryItem(ItemTarget* arItem, BGSInventoryItem* arInventoryItem)
+bool CombatInventory::CombatInventory_AddInventoryItem(BGSObjectInstance* arItem, BGSInventoryItem* arInventoryItem)
 {
     bool result = false;
     if (arInventoryItem->pObject->cFormType != 0x30 || !arInventoryItem->BGSInventoryItem_IsQuestObject(0))
@@ -3341,23 +3341,23 @@ unsigned char CombatInventory_AddPotion(unsigned __int64 auiArg0, unsigned __int
 
 // @f4 0x141042750  game/ai/combat/CombatInventory.cpp:973
 namespace ns_CombatInventory_AddScroll {
-struct EvaluationContext;
-struct SourceRecord;
-struct ConditionList;
-struct EvaluationEntry;
+struct CombatInventory;
+struct ScrollItem;
+struct BGSEquipSlot;
+struct CombatInventoryItemMagic;
 
-ConditionList* BGSEquipType_GetEquipSlotForForm(SourceRecord* source, const char* name);
-bool CombatInventory_CheckSlot(EvaluationContext* context, ConditionList* conditions);
-EvaluationEntry* CombatInventory_CreateMagicInventoryItem(EvaluationContext* context, uint32_t kind,
-                                SourceRecord* subject, SourceRecord* source);
-bool CombatInventory_AddItem_CombatInventoryItem(EvaluationContext* context, EvaluationEntry* entry, ConditionList* conditions);
+BGSEquipSlot* BGSEquipType_GetEquipSlotForForm(ScrollItem* source, const char* name);
+bool CombatInventory_CheckSlot(CombatInventory* context, BGSEquipSlot* conditions);
+CombatInventoryItemMagic* CombatInventory_CreateMagicInventoryItem(CombatInventory* context, uint32_t kind,
+                                ScrollItem* subject, ScrollItem* source);
+bool CombatInventory_AddItem_CombatInventoryItem(CombatInventory* context, CombatInventoryItemMagic* entry, BGSEquipSlot* conditions);
 
-bool CombatInventory_AddScroll(EvaluationContext* context, SourceRecord* apScroll)
+bool CombatInventory_AddScroll(CombatInventory* context, ScrollItem* apScroll)
 {
-    ConditionList* pslot = BGSEquipType_GetEquipSlotForForm(apScroll, 0);
+    BGSEquipSlot* pslot = BGSEquipType_GetEquipSlotForForm(apScroll, 0);
     if (CombatInventory_CheckSlot(context, pslot))
     {
-        EvaluationEntry* pitem = CombatInventory_CreateMagicInventoryItem(context, CombatInventoryItem::SCROLL, apScroll, apScroll);
+        CombatInventoryItemMagic* pitem = CombatInventory_CreateMagicInventoryItem(context, CombatInventoryItem::SCROLL, apScroll, apScroll);
         return CombatInventory_AddItem_CombatInventoryItem(context, pitem, pslot);
     }
     return false;

@@ -542,7 +542,9 @@ bool Exists(const char* apNameText, Location* apOptionalStart)
 namespace ns_BSResource_RegisterStreamAt {
 
 struct RegistryContext;
-struct ResourceProvider;
+namespace BSResource {
+struct Location;
+}
 
 struct BSTSmartPointer
 {
@@ -551,10 +553,10 @@ struct BSTSmartPointer
 
 ResourceId* BSResource_ID_ctor_char_BSResourceID(ResourceId* id, const char* path);
 BSTSmartPointer* BSResource_SDirectory2_GetWriter(BSTSmartPointer* lock);
-void BSResource_SDirectory2_Register(BSTSmartPointer* lock, const ResourceId* id, const char* path, ResourceProvider* provider);
+void BSResource_SDirectory2_Register(BSTSmartPointer* lock, const ResourceId* id, const char* path, BSResource::Location* provider);
 void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(RegistryContext* context);
 
-void BSResource_RegisterStreamAt(const char* apNameText, ResourceProvider* apLocation)
+void BSResource_RegisterStreamAt(const char* apNameText, BSResource::Location* apLocation)
 {
     ResourceId id;
     ResourceId* key = BSResource_ID_ctor_char_BSResourceID(&id, apNameText);
@@ -5535,14 +5537,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace BSResource {
+class NameFoundEvent;
+}
 class BSTEventSource_BSResource_NameFoundEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSResource_NameFoundEvent* source) = 0;
+    virtual int ProcessEvent(const BSResource::NameFoundEvent* event, BSTEventSource_BSResource_NameFoundEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5555,12 +5559,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSResource_NameFoundEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSResource_NameFoundEvent_Notify(const BSResource::NameFoundEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSResource_NameFoundEvent::BSTEventSource_BSResource_NameFoundEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSResource_NameFoundEvent::BSTEventSource_BSResource_NameFoundEvent_Notify(const BSResource::NameFoundEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

@@ -3853,7 +3853,7 @@ public:
     BSPathingSolution* pPtr;
 };
 
-class Unknown_Arg;
+class CombatPath;
 
 class Unknown_Source {
 public:
@@ -3912,16 +3912,16 @@ extern UnknownCopy* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 void BSPathingRequest_CopyTo(Unknown_Source* source, PathingRequestFlyAction* object);
 bool BSPathing_BuildPath(LocalUnknown* manager, const BSTSmartPointer_BSPathingRequest& ref, BSTSmartPointer_BSPathingSolution* data);
-bool CombatPathManager_SetPath(UnknownCopy* owner, Unknown_Arg* arg, const BSTSmartPointer_BSPathingRequest& ref, BSTSmartPointer_BSPathingSolution* data);
+bool CombatPathManager_SetPath(UnknownCopy* owner, CombatPath* arg, const BSTSmartPointer_BSPathingRequest& ref, BSTSmartPointer_BSPathingSolution* data);
 
 class CombatPathRequestAdapter_PathingRequestFlyAction {
 public:
     Unknown_Source* spRequest;
 
-    bool CombatPathRequestAdapter_PathingRequestFlyAction_Build(Unknown_Arg* arg);
+    bool CombatPathRequestAdapter_PathingRequestFlyAction_Build(CombatPath* arg);
 };
 
-bool CombatPathRequestAdapter_PathingRequestFlyAction::CombatPathRequestAdapter_PathingRequestFlyAction_Build(Unknown_Arg* apPath)
+bool CombatPathRequestAdapter_PathingRequestFlyAction::CombatPathRequestAdapter_PathingRequestFlyAction_Build(CombatPath* apPath)
 {
     BSTSmartPointer_BSPathingRequest object(spRequest->unk168);
     BSPathingRequest_CopyTo(spRequest, object.pPtr);

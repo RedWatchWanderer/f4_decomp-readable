@@ -69,7 +69,8 @@ void BSScript_Array_dtor(Array* self)
 }   // namespace ns_BSScript_Array_dtor
 
 // @f4 0x142718290  bsscript/BSScriptArray.cpp:111
-class SaveVisitor {
+namespace BSScript {
+class IVMSaveLoadInterface {
 public:
     virtual void v00();
     virtual void v01();
@@ -93,11 +94,12 @@ public:
     virtual void v13();
     virtual void* GetWritableStringTable();
 };
+}
 
 void BSScript_Internal_WritableStringTable_AddToStringTable(void* writer, void* data);
 
 struct Child {
-    void BSScript_Variable_PreSave(SaveVisitor* visitor);
+    void BSScript_Variable_PreSave(BSScript::IVMSaveLoadInterface* visitor);
 
     uint8_t unk00[0x10];
 };
@@ -145,7 +147,7 @@ struct Node {
         return it;
     }
 
-    void BSScript_Array_PreSave(SaveVisitor* visitor);
+    void BSScript_Array_PreSave(BSScript::IVMSaveLoadInterface* visitor);
 
     uint64_t unk00;
     Header header;
@@ -156,7 +158,7 @@ struct Node {
 };
 
 // Saves the node and its children.
-void Node::BSScript_Array_PreSave(SaveVisitor* visitor) {
+void Node::BSScript_Array_PreSave(BSScript::IVMSaveLoadInterface* visitor) {
     int32_t eelementRawType = header.BSScript_TypeInfo_GetRawType();
     Item* item = 0;
     if (eelementRawType == 1) {

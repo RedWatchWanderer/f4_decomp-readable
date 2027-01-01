@@ -1978,7 +1978,7 @@ namespace
 
 // @f4 0x140f94b80  game/ai/animation/BGSAnimationSystemUtils.cpp:1199
 namespace ns_BGSAnimationSystemUtils_lambda_b74c0df3_operator_call {
-struct Arg1;
+struct BShkbAnimationGraph;
 struct Object;
 struct Type2_0;
 
@@ -1987,7 +1987,7 @@ struct Member1c8_Arg1
 	char data[0x8];
 };
 
-struct Arg1
+struct BShkbAnimationGraph
 {
 	char pad00[0x1c8];
 	Member1c8_Arg1 k1c8;
@@ -2005,7 +2005,7 @@ struct Type2_0
 
 unsigned char BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState(void*);
 
-unsigned int BGSAnimationSystemUtils_lambda_b74c0df3_operator_call(Object* apThis, Arg1* arAnimationGraph)
+unsigned int BGSAnimationSystemUtils_lambda_b74c0df3_operator_call(Object* apThis, BShkbAnimationGraph* arAnimationGraph)
 {
 	unsigned char k1c82 = BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState(&arAnimationGraph->k1c8);
 	apThis->bshouldInitialize->u0 = (unsigned char)k1c82;

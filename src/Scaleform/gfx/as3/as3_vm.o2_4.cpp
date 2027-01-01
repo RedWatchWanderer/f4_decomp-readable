@@ -3252,7 +3252,10 @@ unsigned int Scaleform::GFx::AS3::Traits::GetMemSize() const
 
 // @f4 0x1420a8560  Scaleform/gfx/as3/as3_movieroot.h:847
 // Stand-in for the object whose word at offset 0x40 this accessor reads.
-struct AccessorTarget {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct MovieRoot {
     uint64_t unk00; // +0x00
     uint64_t unk08; // +0x08
     uint64_t pMovieImpl; // +0x10
@@ -3263,8 +3266,11 @@ struct AccessorTarget {
     uint64_t unk38; // +0x38
     uint64_t MemContext; // +0x40
 };
+}
+}
+}
 
-uint64_t Scaleform_GFx_AS3_MovieRoot_GetMemoryContext(AccessorTarget* self) {
+uint64_t Scaleform_GFx_AS3_MovieRoot_GetMemoryContext(Scaleform::GFx::AS3::MovieRoot* self) {
     return self->MemContext;
 }
 
@@ -6097,7 +6103,7 @@ struct SPtr {
     }
 };
 
-struct LazyObj {
+struct Class {
     virtual void v00() = 0; virtual void v08() = 0; virtual void v10() = 0; virtual void v18() = 0;
     virtual void v20() = 0; virtual void v28() = 0; virtual void v30() = 0; virtual void v38() = 0;
     virtual void v40() = 0; virtual void v48() = 0; virtual void v50() = 0; virtual void v58() = 0;
@@ -6111,7 +6117,7 @@ struct LazyObj {
     SPtr<RefCountBaseGC<328> > pPrototype;
 };
 
-RefCountBaseGC<328>* Scaleform_GFx_AS3_Class_GetPrototype(LazyObj* apThis) {
+RefCountBaseGC<328>* Scaleform_GFx_AS3_Class_GetPrototype(Class* apThis) {
     if (!apThis->pPrototype.pObject) {
         apThis->pPrototype.Pick(apThis->MakeObj());
         apThis->InitPrototype(apThis->pPrototype.pObject);
@@ -12101,13 +12107,19 @@ struct GotoFrameTarget
     virtual void unknown370();
 };
 
-struct StageObject
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Stage
 {
     uint8_t unknown000[0x110];
     GotoFrameTarget* pRoot;
 };
+}
+}
+}
 
-void Scaleform_GFx_AS3_Stage_GotoFrame(StageObject* object, unsigned int frame)
+void Scaleform_GFx_AS3_Stage_GotoFrame(Scaleform::GFx::AS3::Stage* object, unsigned int frame)
 {
     GotoFrameTarget* target = object->pRoot;
     if (target != NULL)

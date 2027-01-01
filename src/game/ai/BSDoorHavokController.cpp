@@ -455,12 +455,12 @@ struct T {
     virtual void t3();
     virtual void* IsNode();
 };
-struct A {
+struct BSDoorHavokController {
     void* unk00; void* unk08; void* unk10; void* unk18;
     void* unk20; void* unk28; void* unk30;
     T* m_pkTarget;
 };
-bool BSDoorHavokController_TargetIsRequiredType(A* self) {
+bool BSDoorHavokController_TargetIsRequiredType(BSDoorHavokController* self) {
     T* t = self->m_pkTarget;
     return t ? t->IsNode() != nullptr : false;
 }

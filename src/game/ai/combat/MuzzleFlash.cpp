@@ -452,7 +452,7 @@ void MuzzleFlash_Enable(MuzzleFlash* self)
 
 // @f4 0x140fc7950  game/ai/combat/MuzzleFlash.cpp:308
 namespace ns_MuzzleFlash_AttachLight {
-struct SpawnContext;
+struct TESObjectLIGH;
 struct SpawnParent;
 struct SpawnTemplate;
 
@@ -491,7 +491,7 @@ struct SpawnedObjectPtr {
 
 struct BGSProjectile {
     unsigned char sourceState[0xd8];
-    SpawnContext* Data_pMuzzleFlashLight;
+    TESObjectLIGH* Data_pMuzzleFlashLight;
 };
 
 struct MuzzleFlash {
@@ -507,7 +507,7 @@ struct MuzzleFlash {
 extern float appTimer_fDelta;
 extern float fHitEffectThresholdMod_uValue_str;
 
-BSLight* TESObjectLIGH_GenDynamic(SpawnContext* context, SpawnParent* owner, SpawnTemplate* objectTemplate,
+BSLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* context, SpawnParent* owner, SpawnTemplate* objectTemplate,
     bool createEnabled, bool persistent, bool deferred, SpawnedObjectPtr* secondary,
     float placementOffset, bool canDuplicate);
 
@@ -520,7 +520,7 @@ void MuzzleFlash::MuzzleFlash_AttachLight(SpawnParent*)
     if (!form)
         return;
 
-    SpawnContext* context = pProjectile->Data_pMuzzleFlashLight;
+    TESObjectLIGH* context = pProjectile->Data_pMuzzleFlashLight;
     if (!context)
         return;
 

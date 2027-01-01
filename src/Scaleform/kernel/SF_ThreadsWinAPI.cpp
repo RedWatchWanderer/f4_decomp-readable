@@ -2418,14 +2418,16 @@ bool Thread::Resume() {
 }   // namespace ns_Scaleform_Thread_Resume
 
 // @f4 0x14203feb0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:671
-struct CallbackHolder
+namespace Scaleform {
+struct Thread
 {
     uint8_t unk00[0x20];
     void (*ThreadFunction)(void* self, void* context);
     void* UserHandle;
 };
+}
 
-void Scaleform_Thread_Run(CallbackHolder* holder)
+void Scaleform_Thread_Run(Scaleform::Thread* holder)
 {
     void (*callback)(void*, void*) = holder->ThreadFunction;
     if (callback == 0)
@@ -2845,19 +2847,19 @@ struct VTable {
     void* m_slots[2];
 };
 
-struct Base {
+struct Thread {
     VTable* m_vptr;
     unsigned char m_pad[0x10];
 };
 
 }  // namespace Scaleform
 
-using Scaleform::Base;
+using Scaleform::Thread;
 
-bool Scaleform_Thread_TryAcquire(Base* self)
+bool Scaleform_Thread_TryAcquire(Thread* self)
 {
-    Base* base = (Base*)((char*)self - 0x18);
-    return ((bool (*)(Base*))base->m_vptr->m_slots[1])(base);
+    Thread* base = (Thread*)((char*)self - 0x18);
+    return ((bool (*)(Thread*))base->m_vptr->m_slots[1])(base);
 }
 }   // namespace ns_Scaleform_Thread_TryAcquire
 

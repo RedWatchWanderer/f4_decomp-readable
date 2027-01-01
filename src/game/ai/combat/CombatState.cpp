@@ -1884,11 +1884,11 @@ struct CombatUnreachableTarget {
     float fDistance;   // 20
 };
 
-class FoundFloatKey;
-CombatUnreachableTarget* CombatState_GetUnreachableTarget(FoundFloatKey* key);   // finds the object
+class CombatState;
+CombatUnreachableTarget* CombatState_GetUnreachableTarget(CombatState* key);   // finds the object
 
 // src: PDB 1.10.155 (name). Returns the found object's +0x20 float, or 0 when there is none.
-float CombatState_GetUnreachableTargetDistance(FoundFloatKey* key)
+float CombatState_GetUnreachableTargetDistance(CombatState* key)
 {
     CombatUnreachableTarget* punreachableTarget = CombatState_GetUnreachableTarget(key);
     return punreachableTarget ? punreachableTarget->fDistance : 0.0f;
@@ -3283,21 +3283,21 @@ OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destina
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct CombatThreat {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    CombatThreat* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* self, CombatThreat* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    CombatThreat* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

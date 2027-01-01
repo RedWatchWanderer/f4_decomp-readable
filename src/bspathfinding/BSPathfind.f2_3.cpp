@@ -25,12 +25,12 @@ struct NavLocation : TriangleEdge {
     }
 };
 struct NavSegment { const NavLocation& rStartLocation; const NiPoint3& rGoalLocation; };
-struct TraversalContext;
+struct FindMatchingEdgeFunctorKeepSmartPointers;
 typedef bool (*TraversalFilter)(const NavLocation&, const NavLocation&, int);
 extern bool TangentScalerEdgeTraversalFunctor(const NavLocation&, const NavLocation&, int);
-extern bool BSNavmeshRaycast_Cast_bool(const NavSegment&, TraversalContext&, TraversalFilter, NavLocation&);
+extern bool BSNavmeshRaycast_Cast_bool(const NavSegment&, FindMatchingEdgeFunctorKeepSmartPointers&, TraversalFilter, NavLocation&);
 
-void BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers(void*, float afMaxScale, TraversalContext& arMatchingEdgeFunctor, const PathPoint& arFirstLocation,
+void BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers(void*, float afMaxScale, FindMatchingEdgeFunctorKeepSmartPointers& arMatchingEdgeFunctor, const PathPoint& arFirstLocation,
                    const Direction& arFirstUnitTangent, float afFirstMagnitude, const PathPoint& arSecondLocation,
                    const Direction& arSecondUnitTangent, float afSecondMagnitude, float& arfOutFirstMagnitude, float& arfOutSecondMagnitude) {
     NavLocation startEdgeLoc(arFirstLocation), endEdgeLoc(arSecondLocation);

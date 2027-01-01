@@ -254,24 +254,24 @@ void CombatBehaviorContextRangedMovement::SaveGame(unsigned __int64 apSaveGameBu
 namespace ns_CombatBehaviorContextRangedMovement_LoadGame {
 
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* a_source);
 
 class CombatBehaviorContextRangedMovement;
 
-void CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovement(CombatBehaviorContextRangedMovement* a_object, LoadSource* a_source);
+void CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovement(CombatBehaviorContextRangedMovement* a_object, BGSLoadFormBuffer* a_source);
 
 // Loads the first part through CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovement, then the object pointer at +0 from the source.
 class CombatBehaviorContextRangedMovement
 {
 public:
-	void CombatBehaviorContextRangedMovement_LoadGame(LoadSource* a_source);
+	void CombatBehaviorContextRangedMovement_LoadGame(BGSLoadFormBuffer* a_source);
 
 	NiPointer<NiRefObject> m_object;  // 00
 };
 
-void CombatBehaviorContextRangedMovement::CombatBehaviorContextRangedMovement_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatBehaviorContextRangedMovement::CombatBehaviorContextRangedMovement_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovement(this, apLoadGameBuffer);
 	m_object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -7945,7 +7945,7 @@ void CombatBehaviorComposite_SaveGame_CombatBehaviorMovementIdle_CombatBehaviorC
 // @f4 0x141195960  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextRangedMovement {
 struct CombatObject;
-struct ArchiveWriter;
+struct BGSSaveFormBuffer;
 struct ObjectSerializer;
 
 struct SerializedEntry
@@ -7960,10 +7960,10 @@ struct CombatBehaviorThread
     uint32_t uiStackPosition;
 };
 
-void CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement(SerializedEntry* entry, ArchiveWriter* archive);
-void CombatObjectT_Save_CombatObject(ArchiveWriter* archive, CombatObject* object);
+void CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement(SerializedEntry* entry, BGSSaveFormBuffer* archive);
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* archive, CombatObject* object);
 
-void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextRangedMovement(ObjectSerializer*, const CombatBehaviorThread* apThread, ArchiveWriter* apSaveGameBuffer)
+void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextRangedMovement(ObjectSerializer*, const CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     SerializedEntry* entry = reinterpret_cast<SerializedEntry*>(apThread->Stack_pBuffer + apThread->uiStackPosition);
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement(entry, apSaveGameBuffer);
@@ -8136,12 +8136,12 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeResourcePrior
 // @f4 0x141195aa0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMaintainOptimalRange {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorMaintainOptimalRange_SaveGame(char* data, Arg* arg);
+void CombatBehaviorMaintainOptimalRange_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMaintainOptimalRange(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMaintainOptimalRange(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorMaintainOptimalRange_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }

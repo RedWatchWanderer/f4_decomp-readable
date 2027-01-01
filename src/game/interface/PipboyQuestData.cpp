@@ -1085,7 +1085,7 @@ BSTTuple PipboyQuestData::PipboyQuestData_GetQuestKey(const BGSInstancedQuestObj
 }   // namespace ns_PipboyQuestData_GetQuestKey
 
 // @f4 0x140c381f0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -1096,7 +1096,7 @@ struct Owner6 {
 };
 
 // PipboyQuestData_lambda_66d059c1_operator_call: notify the optional object, then report success.
-int PipboyQuestData_lambda_66d059c1_operator_call(void* self, Owner6* apAlias)
+int PipboyQuestData_lambda_66d059c1_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -2649,12 +2649,14 @@ unsigned char PipboyPrimitiveValue_BSFixedString_GetType()
 }
 
 // @f4 0x140c3a3c0  game/interface/PipboyQuestData.cpp:100
-struct UnkObject {
+namespace nsQuestMenuUtils {
+struct GetQuestTargetInfoFunctor {
     uint64_t rActiveTargets;
     uint8_t bFound;
 };
+}
 
-unsigned int nsQuestMenuUtils_GetQuestTargetInfoFunctor_HasFoundFormId(UnkObject* self) {
+unsigned int nsQuestMenuUtils_GetQuestTargetInfoFunctor_HasFoundFormId(nsQuestMenuUtils::GetQuestTargetInfoFunctor* self) {
     return self->bFound;
 }
 

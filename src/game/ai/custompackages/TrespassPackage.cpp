@@ -323,13 +323,13 @@ extern "C" void TrespassPackage_SaveGame(Src* src, Dst* dst)
 }
 
 // @f4 0x140f5bf70  game/ai/custompackages/TrespassPackage.cpp:111
-class TrespassPackageLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(TrespassPackageLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
-void BGSLoadGameBuffer_LoadFormID(TrespassPackageLoadBuffer* buffer, uint32_t* formID);                                  // reads a form ID
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* buffer, uint32_t* formID);                                  // reads a form ID
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                                     // TESForm::GetFormByID (modding-community name)
 
 // src: RTTI (.?AVTrespassPackage@@, a TESPackage); fields from this function
-struct TrespassPackageLoadView {
+struct TrespassPackage {
     uint8_t unk00[0xc8];
     float fwarningtimer;   // C8
     uint32_t iwarning;   // CC
@@ -339,11 +339,11 @@ struct TrespassPackageLoadView {
     uint32_t iNumberActors;   // E0
 };
 
-void TESPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageLoadBuffer* buffer);  // TESPackage's load
+void TESPackage_LoadGame(TrespassPackage* package, BGSLoadFormBuffer* buffer);  // TESPackage's load
 
 // src: RTTI (slot 18 of TrespassPackage's vtable). Loads the base package, the
 // 4-byte fields at +0xC8, +0xCC, +0xD8, +0xDC and +0xE0, then the form at +0xD0 (read as a form ID).
-void TrespassPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageLoadBuffer* buffer)
+void TrespassPackage_LoadGame(TrespassPackage* package, BGSLoadFormBuffer* buffer)
 {
     TESPackage_LoadGame(package, buffer);
     BGSLoadGameBuffer_LoadDataEndian(buffer, &package->fwarningtimer, 4, 4);
@@ -1010,14 +1010,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace Trespass {
+class Event;
+}
 class BSTEventSource_Trespass_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_Trespass_Event* source) = 0;
+    virtual int ProcessEvent(const Trespass::Event* event, BSTEventSource_Trespass_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1030,12 +1032,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_Trespass_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_Trespass_Event_Notify(const Trespass::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_Trespass_Event::BSTEventSource_Trespass_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_Trespass_Event::BSTEventSource_Trespass_Event_Notify(const Trespass::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

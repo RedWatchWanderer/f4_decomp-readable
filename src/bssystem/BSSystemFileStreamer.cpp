@@ -3967,18 +3967,20 @@ void BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons(Object* apArg1)
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons
 
 // @f4 0x141b4c140  bssystem/BSSystemFileStreamer.h:98
-struct UnkObject {
+namespace BSSystemFileStreamer {
+struct AsyncParams {
     uint64_t pEventFlag;
     void* uiRead;
 };
+}
 
-void* BSSystemFileStreamer_AsyncParams_QBytesRead(UnkObject* self) {
+void* BSSystemFileStreamer_AsyncParams_QBytesRead(BSSystemFileStreamer::AsyncParams* self) {
     return self->uiRead;
 }
 
 // @f4 0x141b4c150  bssystem/BSSystemFileStreamer.h:96
 // src: reasoned layout: two 32-bit positions
-struct Queue {
+struct BSSystemFileStreamer_AsyncParams {
     char unk00[0x10];
     volatile unsigned int uiSignal;   // 10
     unsigned int uiPriority;  // 14
@@ -3986,7 +3988,7 @@ struct Queue {
 };
 
 // src: reasoned; true when the two positions are equal (empty). Name unknown.
-bool BSSystemFileStreamer_AsyncParams_QCompleted(const Queue* queue)
+bool BSSystemFileStreamer_AsyncParams_QCompleted(const BSSystemFileStreamer_AsyncParams* queue)
 {
     return queue->uiSignal == queue->uiSignalsToWait;
 }

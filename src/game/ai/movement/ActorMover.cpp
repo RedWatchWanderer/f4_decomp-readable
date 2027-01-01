@@ -287,12 +287,12 @@ public:
     float pos[3];                   // 0xd0
 };
 
-struct Owner;
+struct ActorMover;
 
-void ActorMover_SetGoalAndAngle_NiPoint3(Owner* self, const float* pos, TESObjectCELL* cell, TESWorldSpace* world,
+void ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* self, const float* pos, TESObjectCELL* cell, TESWorldSpace* world,
                    float rot, float a, float b, void* extra);
 
-void ActorMover_SetGoalAndAngle_TESObjectREFR(Owner* self, TESObjectREFR* apReference, float afTargetRadius, float afTargetAngleTolerance, BSPathingAvoidNodeArray* apAvoidNodes)
+void ActorMover_SetGoalAndAngle_TESObjectREFR(ActorMover* self, TESObjectREFR* apReference, float afTargetRadius, float afTargetAngleTolerance, BSPathingAvoidNodeArray* apAvoidNodes)
 {
     TESObjectCELL* cell = apReference->pParentCell;
     ActorMover_SetGoalAndAngle_NiPoint3(self, apReference->pos, cell, apReference->GetWorldspace(), apReference->data_Angle_z, afTargetRadius, afTargetAngleTolerance, apAvoidNodes);

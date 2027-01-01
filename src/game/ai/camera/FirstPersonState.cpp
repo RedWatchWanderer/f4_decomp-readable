@@ -213,7 +213,7 @@ void FirstPersonState_End(FirstPersonState* apThis)
 
 // @f4 0x141243ad0  game/ai/camera/FirstPersonState.cpp:305
 // src: modding community (NiQuaternion: four floats)
-struct CameraQuaternion {
+struct NiQuaternion {
     float m_fW;
     float m_fX;
     float m_fY;
@@ -229,10 +229,10 @@ struct CameraMatrix3 {
 #endif
 };
 
-extern CameraQuaternion NiQuaternion_IDENTITY;  // the identity rotation
+extern NiQuaternion NiQuaternion_IDENTITY;  // the identity rotation
 void NiMatrix3_ToEulerAnglesZXY(void* matrix, float* x, float* y, float* z) throw();                 // NiMatrix3::ToEulerAnglesXYZ (Gamebryo name)
 void NiMatrix3_FromEulerAnglesZXY(CameraMatrix3* matrix, float x, float y, float z) throw();           // NiMatrix3::FromEulerAnglesXYZ (Gamebryo name)
-void NiQuaternion_FromRotation(CameraQuaternion* rotation, const CameraMatrix3* matrix) throw();    // NiQuaternion::FromRotation (Gamebryo name)
+void NiQuaternion_FromRotation(NiQuaternion* rotation, const CameraMatrix3* matrix) throw();    // NiQuaternion::FromRotation (Gamebryo name)
 
 // src: reasoned layout from this function: the first-person node (its rotation at +0x70)
 struct FirstPersonNode {
@@ -241,7 +241,7 @@ struct FirstPersonNode {
 };
 
 // src: RTTI (.?AVFirstPersonState@@, a TESCameraState); fields from this function
-struct FirstPersonStateRotationView {
+struct FirstPersonState {
     uint8_t unk00[0x50];
     FirstPersonNode* p1stPersonCameraObj;   // 50
     uint8_t unk58[8];
@@ -251,7 +251,7 @@ struct FirstPersonStateRotationView {
 
 // src: RTTI (slot 12 of FirstPersonState's vtable). Gives the node's rotation with
 // the state's two angle offsets added, or the identity rotation without a node.
-void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQuaternion* arRotation)
+void FirstPersonState_GetRotation(FirstPersonState* state, NiQuaternion* arRotation)
 {
     if (state->p1stPersonCameraObj) {
         float x;
@@ -664,8 +664,8 @@ extern "C" void FirstPersonState_SaveGame(Src* src, Dst* apSaveGameBuffer)
 }
 
 // @f4 0x141244330  game/ai/camera/FirstPersonState.cpp:585
-class FirstPersonStateLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(FirstPersonStateLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
 
 // src: RTTI (.?AVFirstPersonState@@, a camera state); fields from this function
 struct FirstPersonStateLoadView {
@@ -682,7 +682,7 @@ struct FirstPersonStateLoadView {
 
 // src: RTTI (slot 15 of FirstPersonState's vtable). Reads the 4-byte fields at
 // +0x60 to +0x6C and the bytes at +0x80, +0x81 and +0x82.
-void FirstPersonState_LoadGame(FirstPersonStateLoadView* state, FirstPersonStateLoadBuffer* apLoadGameBuffer)
+void FirstPersonState_LoadGame(FirstPersonStateLoadView* state, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->fSittingRotation, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->fSittingPitch, 4, 4);

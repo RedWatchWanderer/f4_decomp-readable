@@ -2221,13 +2221,13 @@ bool BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::SetSize(unsigned int aiNew
 
 // @f4 0x142546da0  bspathfinding/MovementAgentActorAvoider.cpp:157
 namespace ns_BSPathingStream_Trait_AvoidActorInfo_Write {
-struct EventTarget;
-struct EventData;
+struct BSPathingStreamWrite;
+struct AvoidActorInfo;
 
-void AvoidActorInfo_Write(EventData* data, EventTarget* target);
+void AvoidActorInfo_Write(AvoidActorInfo* data, BSPathingStreamWrite* target);
 
 // Forwards the event to the handler with the arguments swapped; always succeeds.
-bool BSPathingStream_Trait_AvoidActorInfo_Write(EventTarget* arStream, EventData* arVal)
+bool BSPathingStream_Trait_AvoidActorInfo_Write(BSPathingStreamWrite* arStream, AvoidActorInfo* arVal)
 {
     AvoidActorInfo_Write(arVal, arStream);
     return true;
@@ -2237,7 +2237,7 @@ bool BSPathingStream_Trait_AvoidActorInfo_Write(EventTarget* arStream, EventData
 // @f4 0x142546dc0  bspathfinding/bspathingstreamhelper.h:226
 // Saves an array of 0x40-byte records: writes the count through the stream, then each record.  Always succeeds.
 
-class SaveStream
+class BSPathingStreamWrite
 {
 public:
 	virtual void Unk00();
@@ -2249,7 +2249,7 @@ public:
 
 struct SavedRecord
 {
-	void AvoidActorInfo_Write(SaveStream* a_stream);  // save
+	void AvoidActorInfo_Write(BSPathingStreamWrite* a_stream);  // save
 
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
@@ -2269,7 +2269,7 @@ struct SavedRecordArray
 	uint32_t iSize;      // 10
 };
 
-bool BSPathingStream_Trait_Write_AvoidActorInfo(SaveStream* a_stream, SavedRecordArray* a_records)
+bool BSPathingStream_Trait_Write_AvoidActorInfo(BSPathingStreamWrite* a_stream, SavedRecordArray* a_records)
 {
 	uint32_t isize = a_records->iSize;
 	a_stream->DoWrite(isize);

@@ -3819,12 +3819,14 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_VertexShader(BSTScatterT
 
 // @f4 0x142894a90  bsgraphics/win32/BSGraphicsRenderer.inl:1491
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+namespace BSGraphics {
+struct ComputeShader {
     int uiID;
 };
+}
 
 // Reads the value through the second argument.
-int BSGraphics_Renderer_GetShaderID_ComputeShader(void*, Owner* apShader)
+int BSGraphics_Renderer_GetShaderID_ComputeShader(void*, BSGraphics::ComputeShader* apShader)
 {
     return apShader->uiID;
 }

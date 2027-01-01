@@ -646,11 +646,11 @@ struct CirclePoint {
     return *this;
   }
 };
-struct FlatCircle {
+struct Sphere {
   CirclePoint Center;
   float fRadius;
 };
-struct CircleSegment {
+struct Segment {
   CirclePoint Start, End;
 };
 
@@ -675,10 +675,10 @@ struct CircleIntersections {
   CircleContact Results[2];
 };
 
-bool BSNavmeshMath_CircleLineIntersection(const FlatCircle &, const CircleSegment &,
+bool BSNavmeshMath_CircleLineIntersection(const Sphere &, const Segment &,
                    CircleIntersections &);
 
-bool BSNavmeshMath_CircleSegmentIntersection(const FlatCircle &circle, const CircleSegment &segment,
+bool BSNavmeshMath_CircleSegmentIntersection(const Sphere &circle, const Segment &segment,
                    CircleIntersections &hits) {
   bool bret = BSNavmeshMath_CircleLineIntersection(circle, segment, hits);
   if (bret) {

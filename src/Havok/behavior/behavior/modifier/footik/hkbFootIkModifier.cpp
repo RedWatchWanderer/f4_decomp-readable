@@ -1193,7 +1193,6 @@ void hkbFootIkModifier_operator_delete(GameObject* object, uint64_t index)
 // @f4 0x141edcf50
 namespace ns_hkbFootIkModifier_Leg_operator_assign {
 struct hkbFootIkModifier_Leg;
-struct Object2;
 
 struct hkbFootIkModifier_Leg
 {
@@ -1220,30 +1219,6 @@ struct hkbFootIkModifier_Leg
     unsigned char m_isOriginalAnkleTransformMSSet; // +0x84
 };
 
-struct Object2
-{
-    __m128 m_originalAnkleTransformMS_m_translation; // +0x0
-    __m128 m_originalAnkleTransformMS_m_rotation; // +0x10
-    __m128 m_originalAnkleTransformMS_m_scale; // +0x20
-    __m128 m_kneeAxisLS; // +0x30
-    __m128 m_footEndLS; // +0x40
-    int m_ungroundedEvent_m_id; // +0x50
-    uint8_t pad54[0x4];
-    void* m_ungroundedEvent_m_payload; // +0x58
-    float m_footPlantedAnkleHeightMS; // +0x60
-    float m_footRaisedAnkleHeightMS; // +0x64
-    float m_maxAnkleHeightMS; // +0x68
-    float m_minAnkleHeightMS; // +0x6c
-    float m_maxKneeAngleDegrees; // +0x70
-    float m_minKneeAngleDegrees; // +0x74
-    float m_verticalError; // +0x78
-    unsigned short m_hipIndex; // +0x7c
-    unsigned short m_kneeIndex; // +0x7e
-    unsigned short m_ankleIndex; // +0x80
-    unsigned char m_hitSomething; // +0x82
-    unsigned char m_isPlantedMS; // +0x83
-    unsigned char m_isOriginalAnkleTransformMSSet; // +0x84
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -1279,7 +1254,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbFootIkModifier_Leg_operator_assign(Object2* apArg1, hkbFootIkModifier_Leg* apArg2)
+void* hkbFootIkModifier_Leg_operator_assign(hkbFootIkModifier_Leg* apArg1, hkbFootIkModifier_Leg* apArg2)
 {
     apArg1->m_originalAnkleTransformMS_m_translation = apArg2->m_originalAnkleTransformMS_m_translation;
     apArg1->m_originalAnkleTransformMS_m_rotation = apArg2->m_originalAnkleTransformMS_m_rotation;

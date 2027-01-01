@@ -64,11 +64,13 @@ struct NodeHolder
     Node* head;
 };
 
-struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
+};
 
-ItemArray* CombatBehaviorTree_TreeBuilder_operator_comma(ItemArray* array, NodeHolder* const& arBuilder)
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder* array, NodeHolder* const& arBuilder)
 {
     Node* node = arBuilder->head;
     while (node->next != 0)

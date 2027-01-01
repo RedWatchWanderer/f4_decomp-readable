@@ -513,12 +513,12 @@ struct Unknown_Record {
     uint32_t third;
 };
 
-class Unknown_Target;
+class BSBezierCurve;
 
-void BSBezierCurve_GenerateCurve_BSScrapArray(Unknown_Target* target, BSTArray<Unknown_Record, BSScrapArrayAllocator>& records, uint32_t value);
+void BSBezierCurve_GenerateCurve_BSScrapArray(BSBezierCurve* target, BSTArray<Unknown_Record, BSScrapArrayAllocator>& records, uint32_t value);
 
 // Reads a counted list of three-value records and a trailing value, then hands them to the target.
-void ReadBezierCurve(BSPathingStreamRead* reader, Unknown_Target* arCurve)
+void ReadBezierCurve(BSPathingStreamRead* reader, BSBezierCurve* arCurve)
 {
     uint32_t count = 0;
     reader->ReadCount(&count);

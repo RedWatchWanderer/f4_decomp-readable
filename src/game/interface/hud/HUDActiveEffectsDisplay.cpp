@@ -497,16 +497,18 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(cons
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerActiveEffectIconsEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActiveEffectIconsEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerActiveEffectIconsEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerActiveEffectIconsEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent = BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActiveEffectIconsEvent, aArg1);
@@ -518,16 +520,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerActiveEffectIconsEvent(LazyArg
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerActiveEffectIconsEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerActiveEffectIconsEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent = BSTGlobalEvent_EventSource_ctor_PlayerActiveEffectIconsEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActiveEffectIconsEvent, aArg1);
@@ -539,16 +543,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(L
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerActiveEffectIconsEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActiveEffectIconsEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_PlayerActiveEffectIconsEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerActiveEffectIconsEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent = BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerActiveEffectIconsEvent, aArg1);
@@ -560,16 +566,18 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PlayerActiveEffectIconsEvent(LazyAr
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerActiveEffectIconsEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerActiveEffectIconsEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerActiveEffectIconsEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent = BSTGlobalEvent_EventSource_ctor_PlayerActiveEffectIconsEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerActiveEffectIconsEvent, aArg1);

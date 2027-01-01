@@ -1266,7 +1266,7 @@ void Destroy(BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, Movement
 
 // @f4 0x140f3a700  bspathfinding/IMovementQueryPathFollowing.h:111
 // Target at 0x140f3a700: thin wrapper around a virtual call at vtable slot 0x80.
-struct TargetVtbl {
+struct IMovementQueryPathFollowing {
     virtual void slot00() {}
     virtual void slot01() {}
     virtual void slot02() {}
@@ -1286,7 +1286,7 @@ struct TargetVtbl {
     virtual bool FindClosestPointOnPath(void* a, float* b, void* c, void* d) {}
 };
 
-void IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger(TargetVtbl* self, void* arLocation, void* arRetPointOnPath, void* arRetTangent)
+void IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger(IMovementQueryPathFollowing* self, void* arLocation, void* arRetPointOnPath, void* arRetTangent)
 {
     float zero = 0.0f;
     self->FindClosestPointOnPath(arLocation, &zero, arRetPointOnPath, arRetTangent);

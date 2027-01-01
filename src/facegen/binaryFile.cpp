@@ -345,11 +345,11 @@ void FileHolder::file_ptr_dtor()
 }
 
 // @f4 0x14292eca0  facegen/file_ptr.hpp:45
-struct UnkObject {
+struct file_ptr {
     void* fPtr;
 };
 
-void* file_ptr_operator_cast_iobuf(UnkObject* self) {
+void* file_ptr_operator_cast_iobuf(file_ptr* self) {
     return self->fPtr;
 }
 

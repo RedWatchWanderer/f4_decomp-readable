@@ -330,7 +330,8 @@ struct Obj {
 void BSTAtomicValue_unsigned_int_default_ctor_closure(Obj* self) { self->Value = 0; }
 
 // @f4 0x14289ccb0  bsgraphics/win32/BSGraphicsRenderer.inl:617
-struct CompareRecord {
+namespace BSGraphics {
+struct Texture {
     uint8_t unk00[0x28];
     uint16_t Header_uiHeight;
     uint16_t field2a;
@@ -338,8 +339,9 @@ struct CompareRecord {
     uint8_t field2d;
     uint8_t field2e;
 };
+}
 
-bool BSGraphics_Renderer_CheckCompatibleWithArray(const CompareRecord* apSrcTexture, const CompareRecord* apArray)
+bool BSGraphics_Renderer_CheckCompatibleWithArray(const BSGraphics::Texture* apSrcTexture, const BSGraphics::Texture* apArray)
 {
     if (apSrcTexture->Header_uiHeight != apArray->Header_uiHeight || apSrcTexture->field2a != apArray->field2a) return false;
     if (apSrcTexture->field2d != apArray->field2d)

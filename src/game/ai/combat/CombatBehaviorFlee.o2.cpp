@@ -3019,12 +3019,12 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorEnableBlackboardFla
 // @f4 0x14114d4a0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFaceAngle_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorFaceAngle_SaveGame(char* data, Arg* arg);
+void CombatBehaviorFaceAngle_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFaceAngle_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFaceAngle_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorFaceAngle_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -3091,12 +3091,12 @@ struct FrameSaveEntry {
     void* second;   // 08
 };
 
-class FrameSaveStream;
-void CombatObjectT_Save_CombatObject(FrameSaveStream* stream, void* first);    // saves the frame's first value
-void CombatObjectT_Save_CombatObject(FrameSaveStream* stream, void* second);   // saves the frame's second value
+class BGSSaveFormBuffer;
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* stream, void* first);    // saves the frame's first value
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* stream, void* second);   // saves the frame's second value
 
 // src: the function's name is not known. Saves the current frame's two values to the stream in its third argument.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFleeThroughDoor_SaveGame(void* owner, CombatBehaviorThread* apThread, FrameSaveStream* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFleeThroughDoor_SaveGame(void* owner, CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     FrameSaveEntry* entry = reinterpret_cast<FrameSaveEntry*>(apThread->Stack_pBuffer + apThread->uiStackPosition);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, entry->first);
@@ -3119,12 +3119,12 @@ struct FrameSaveEntry {
     void* second;   // 08
 };
 
-class FrameSaveStream;
-void CombatObjectT_Save_CombatObject(FrameSaveStream* stream, void* first);    // saves the frame's first value
-void CombatObjectT_Save_CombatObject(FrameSaveStream* stream, void* second);   // saves the frame's second value
+class BGSSaveFormBuffer;
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* stream, void* first);    // saves the frame's first value
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* stream, void* second);   // saves the frame's second value
 
 // src: the function's name is not known. Saves the current frame's two values to the stream in its third argument.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFleeToAlly_SaveGame(void* owner, CombatBehaviorThread* apThread, FrameSaveStream* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFleeToAlly_SaveGame(void* owner, CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     FrameSaveEntry* entry = reinterpret_cast<FrameSaveEntry*>(apThread->Stack_pBuffer + apThread->uiStackPosition);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, entry->first);
@@ -3188,12 +3188,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHide_SaveGame(void* apThis, 
 // @f4 0x14114d660  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMoveToReference_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorFollowPath_SaveGame(char* data, Arg* arg);
+void CombatBehaviorFollowPath_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMoveToReference_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMoveToReference_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorFollowPath_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -3208,12 +3208,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPanic_SaveGame()
 // @f4 0x14114d690  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorTrackTarget_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorTrackTarget_SaveGame(char* data, Arg* arg);
+void CombatBehaviorTrackTarget_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorTrackTarget_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorTrackTarget_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorTrackTarget_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -3438,7 +3438,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyFlee_CombatPa
 
 // @f4 0x14114da10  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee {
-struct SaveBuffer;
+struct BGSSaveGameBuffer;
 struct PathingManager;
 struct MemoryManager;
 struct CombatPathT;
@@ -3457,7 +3457,7 @@ struct PathingStreamDispatch
 struct PathingStream
 {
     const PathingStreamDispatch* dispatch;
-    SaveBuffer* apSaveGameBuffer;
+    BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
 struct PathingHandle
@@ -3474,16 +3474,16 @@ struct CombatPathT
     uint8_t requestState[0x40 - 0x18];
     PathingHandle handle;
 
-    void CombatPathT_SaveGame_CombatPathingGoalPolicyFlee_CombatPathDestinationNone(SaveBuffer* buffer);
+    void CombatPathT_SaveGame_CombatPathingGoalPolicyFlee_CombatPathDestinationNone(BGSSaveGameBuffer* buffer);
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern PathingManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-void CombatPath_SaveGame(CombatPathT* request, SaveBuffer* buffer);
-void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(PathingHandle* handle, SaveBuffer* buffer);
-PathingStream* PathingStreamSaveGame_ctor(PathingStream* stream, SaveBuffer* buffer);
+void CombatPath_SaveGame(CombatPathT* request, BGSSaveGameBuffer* buffer);
+void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(PathingHandle* handle, BGSSaveGameBuffer* buffer);
+PathingStream* PathingStreamSaveGame_ctor(PathingStream* stream, BGSSaveGameBuffer* buffer);
 void PathingStreamSaveGame_dtor(PathingStream* stream);
 bool CombatPathManager_GetPath(PathingManager* manager, CombatPathT* request, BSPathingSolution** reference);
 void BSPathingSolution_dtor(BSPathingSolution* reference);
@@ -3501,7 +3501,7 @@ inline void ReleaseReference(BSPathingSolution* reference)
     }
 }
 
-void CombatPathT::CombatPathT_SaveGame_CombatPathingGoalPolicyFlee_CombatPathDestinationNone(SaveBuffer* apSaveGameBuffer)
+void CombatPathT::CombatPathT_SaveGame_CombatPathingGoalPolicyFlee_CombatPathDestinationNone(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPath_SaveGame(this, apSaveGameBuffer);
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(&handle, apSaveGameBuffer);

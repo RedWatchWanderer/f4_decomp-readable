@@ -581,12 +581,12 @@ void CombatPathingGoalPolicyFindAttackLocation::SaveGame(unsigned __int64 apSave
 namespace ns_CombatPathingGoalPolicyFindAttackLocation_LoadGame {
 
 
-struct LoadSource;
+struct BGSLoadGameBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* a_source);
 
 
-void CombatRange_LoadGame(CombatRange* a_value, LoadSource* a_source);
+void CombatRange_LoadGame(CombatRange* a_value, BGSLoadGameBuffer* a_source);
 
 // Loads the object pointer at +0x28 from the source, then the values at +0x30 and +0x38.
 class CombatNavmeshSearch;
@@ -601,10 +601,10 @@ struct CombatPathingGoalPolicyFindAttackLocation
 	CombatRange            OptimalRange;   // 30
 	CombatRange            MaximumRange;  // 38
 
-	void CombatPathingGoalPolicyFindAttackLocation_LoadGame(LoadSource* a_source);
+	void CombatPathingGoalPolicyFindAttackLocation_LoadGame(BGSLoadGameBuffer* a_source);
 };
 
-void CombatPathingGoalPolicyFindAttackLocation::CombatPathingGoalPolicyFindAttackLocation_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatPathingGoalPolicyFindAttackLocation::CombatPathingGoalPolicyFindAttackLocation_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 	spAimController = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 	CombatRange_LoadGame(&OptimalRange, apLoadGameBuffer);
@@ -848,13 +848,13 @@ void CombatBehaviorFindAllyAttackLocation_SaveGame(void* apArg1, void* apSaveGam
 namespace ns_CombatBehaviorFindAllyAttackLocation_LoadGame {
 
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* a_source);
 
 struct AITimer;
 
-void AITimer_LoadGame(AITimer* a_record, LoadSource* a_source);
+void AITimer_LoadGame(AITimer* a_record, BGSLoadFormBuffer* a_source);
 
 struct AITimer
 {
@@ -867,10 +867,10 @@ struct CombatBehaviorFindAllyAttackLocation
 	NiPointer<NiRefObject> spPath;  // 00
 	AITimer           CheckLOSTimer;  // 08
 
-	void CombatBehaviorFindAllyAttackLocation_LoadGame(LoadSource* a_source);
+	void CombatBehaviorFindAllyAttackLocation_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorFindAllyAttackLocation::CombatBehaviorFindAllyAttackLocation_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatBehaviorFindAllyAttackLocation::CombatBehaviorFindAllyAttackLocation_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	spPath = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 	AITimer_LoadGame(&CheckLOSTimer, apLoadGameBuffer);
@@ -962,12 +962,12 @@ void CombatBehaviorFindHoldPositionAttackLocation_SaveGame(void* apArg1, void* a
 namespace ns_CombatBehaviorFindHoldPositionAttackLocation_LoadGame {
 
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* a_source);
 
 
-void AITimer_LoadGame(AITimer* a_record, LoadSource* a_source);
+void AITimer_LoadGame(AITimer* a_record, BGSLoadFormBuffer* a_source);
 
 
 // Loads the object pointer at +0 from the source, then the record at +8.
@@ -976,10 +976,10 @@ struct CombatBehaviorFindHoldPositionAttackLocation
 	NiPointer<NiRefObject> spPath;  // 00
 	AITimer           CheckLOSTimer;  // 08
 
-	void CombatBehaviorFindHoldPositionAttackLocation_LoadGame(LoadSource* a_source);
+	void CombatBehaviorFindHoldPositionAttackLocation_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorFindHoldPositionAttackLocation::CombatBehaviorFindHoldPositionAttackLocation_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatBehaviorFindHoldPositionAttackLocation::CombatBehaviorFindHoldPositionAttackLocation_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	spPath = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 	AITimer_LoadGame(&CheckLOSTimer, apLoadGameBuffer);
@@ -988,7 +988,7 @@ void CombatBehaviorFindHoldPositionAttackLocation::CombatBehaviorFindHoldPositio
 
 // @f4 0x141109b60  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:60
 namespace ns_CombatBehaviorTreeFindAttackLocation_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeFindAttackLocation;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -996,12 +996,14 @@ struct TreeNode {
     TreeNode** children;
     uint32_t count, capacity;
 };
-struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase {
     void Release();
+};
 };
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-inline void TreeBranch::Release() {
+inline void CombatBehaviorTree::TreeBuilder::Release() {
     if (data) {
         Deallocate();
         size = 0;
@@ -1015,12 +1017,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
-TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
-TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(CombatBehaviorTree::TreeBuilder*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeFindAttackLocation*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -1046,7 +1048,7 @@ extern const char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFindLateral
 extern const char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFallbackSelector_NextChildSelector;
 extern const char CombatBehaviorTreeCreateContextNode_vftable_CombatBehaviorContextFindAttackLocation;
 
-void CombatBehaviorTreeFindAttackLocation_Initialize(BehaviorTree* tree)
+void CombatBehaviorTreeFindAttackLocation_Initialize(CombatBehaviorTreeFindAttackLocation* tree)
 {
     TimestampNode* timestamp;
     if (TimestampNode* storage = AllocateNode<TimestampNode>()) {
@@ -1106,26 +1108,26 @@ void CombatBehaviorTreeFindAttackLocation_Initialize(BehaviorTree* tree)
     } else {
         context = 0;
     }
-    TreeBranch timestampBranch;
-    TreeBranch* timestampResult = CombatBehaviorTree_AddNode(&timestampBranch, "Set Failed Timestamp", timestamp);
-    TreeBranch allyBranch;
-    TreeBranch* allyResult = CombatBehaviorTree_AddNode(&allyBranch, "Find Ally Attack Location", ally);
-    TreeBranch holdBranch;
-    TreeBranch* holdResult = CombatBehaviorTree_AddNode(&holdBranch, "Find Hold Position Location", hold);
-    TreeBranch moveBranch;
-    TreeBranch* moveResult = CombatBehaviorTree_AddNode(&moveBranch, "Find Attack Location", move);
-    TreeBranch lateralBranch;
-    TreeBranch* lateralResult = CombatBehaviorTree_AddNode(&lateralBranch, "Find Lateral Attack Location", lateral);
-    TreeBranch* children1 = CombatBehaviorTree_TreeBuilder_operator_comma(lateralResult, moveResult);
-    TreeBranch* children2 = CombatBehaviorTree_TreeBuilder_operator_comma(children1, holdResult);
-    TreeBranch* children3 = CombatBehaviorTree_TreeBuilder_operator_comma(children2, allyResult);
-    TreeBranch* children4 = CombatBehaviorTree_TreeBuilder_operator_comma(children3, timestampResult);
-    TreeBranch selectorBranch;
-    TreeBranch* selectorResult = CombatBehaviorTree_AddNode(&selectorBranch, "Find Attack Location Selector", selector);
-    TreeBranch* subtree5 = CombatBehaviorTree_TreeBuilder_operator_index(selectorResult, children4);
-    TreeBranch contextBranch;
-    TreeBranch* contextResult = CombatBehaviorTree_AddNode(&contextBranch, "Find Attack Location Context", context);
-    TreeBranch* subtree6 = CombatBehaviorTree_TreeBuilder_operator_index(contextResult, subtree5);
+    CombatBehaviorTree::TreeBuilder timestampBranch;
+    CombatBehaviorTree::TreeBuilder* timestampResult = CombatBehaviorTree_AddNode(&timestampBranch, "Set Failed Timestamp", timestamp);
+    CombatBehaviorTree::TreeBuilder allyBranch;
+    CombatBehaviorTree::TreeBuilder* allyResult = CombatBehaviorTree_AddNode(&allyBranch, "Find Ally Attack Location", ally);
+    CombatBehaviorTree::TreeBuilder holdBranch;
+    CombatBehaviorTree::TreeBuilder* holdResult = CombatBehaviorTree_AddNode(&holdBranch, "Find Hold Position Location", hold);
+    CombatBehaviorTree::TreeBuilder moveBranch;
+    CombatBehaviorTree::TreeBuilder* moveResult = CombatBehaviorTree_AddNode(&moveBranch, "Find Attack Location", move);
+    CombatBehaviorTree::TreeBuilder lateralBranch;
+    CombatBehaviorTree::TreeBuilder* lateralResult = CombatBehaviorTree_AddNode(&lateralBranch, "Find Lateral Attack Location", lateral);
+    CombatBehaviorTree::TreeBuilder* children1 = CombatBehaviorTree_TreeBuilder_operator_comma(lateralResult, moveResult);
+    CombatBehaviorTree::TreeBuilder* children2 = CombatBehaviorTree_TreeBuilder_operator_comma(children1, holdResult);
+    CombatBehaviorTree::TreeBuilder* children3 = CombatBehaviorTree_TreeBuilder_operator_comma(children2, allyResult);
+    CombatBehaviorTree::TreeBuilder* children4 = CombatBehaviorTree_TreeBuilder_operator_comma(children3, timestampResult);
+    CombatBehaviorTree::TreeBuilder selectorBranch;
+    CombatBehaviorTree::TreeBuilder* selectorResult = CombatBehaviorTree_AddNode(&selectorBranch, "Find Attack Location Selector", selector);
+    CombatBehaviorTree::TreeBuilder* subtree5 = CombatBehaviorTree_TreeBuilder_operator_index(selectorResult, children4);
+    CombatBehaviorTree::TreeBuilder contextBranch;
+    CombatBehaviorTree::TreeBuilder* contextResult = CombatBehaviorTree_AddNode(&contextBranch, "Find Attack Location Context", context);
+    CombatBehaviorTree::TreeBuilder* subtree6 = CombatBehaviorTree_TreeBuilder_operator_index(contextResult, subtree5);
     TreeNode* root = CombatBehaviorTree_TreeBuilder_GetNode(subtree6);
     CombatBehaviorTree_CreateTree(tree, root);
     contextBranch.Release();
@@ -12763,26 +12765,26 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSetBlackboardData(v
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAttackLocation {
 
 
-struct LoadSource;
+struct BGSLoadGameBuffer;
 
 
-void CombatRange_LoadGame(CombatRange* a_record, LoadSource* a_source);
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+void CombatRange_LoadGame(CombatRange* a_record, BGSLoadGameBuffer* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* a_source);
 
 class CombatNavmeshSearch;
 
-void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyStandard* a_record, LoadSource* a_source);
+void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyStandard* a_record, BGSLoadGameBuffer* a_source);
 
 class CombatPathRequestGeneric;
 
-void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation(CombatPathRequestGeneric* a_object, LoadSource* a_source);
+void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation(CombatPathRequestGeneric* a_object, BGSLoadGameBuffer* a_source);
 
 // Loads the first part through CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation, then the object pointer at +0x30, the records at +0x38 and +0x40 and
 // the record at +0xa0 from the source.
 class CombatPathRequestGeneric
 {
 public:
-	void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAttackLocation(LoadSource* a_source);
+	void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAttackLocation(BGSLoadGameBuffer* a_source);
 
 	void*                  spRequest;     // 00
 	void*                  GoalData_pSearch;     // 08
@@ -12807,7 +12809,7 @@ public:
 	CombatPathingSearchPolicyStandard            m_third;   // A0
 };
 
-void CombatPathRequestGeneric::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAttackLocation(LoadSource* apLoadGameBuffer)
+void CombatPathRequestGeneric::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAttackLocation(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 	CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation(this, apLoadGameBuffer);
 	GoalData_spAimController = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -13369,18 +13371,18 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAttackLocation {
 
 
-struct LoadSource;
+struct BGSLoadGameBuffer;
 
 
 class CombatNavmeshSearch;
 
-void CombatRange_LoadGame(CombatRange* a_record, LoadSource* a_source);
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+void CombatRange_LoadGame(CombatRange* a_record, BGSLoadGameBuffer* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* a_source);
 
 class LoadedObjectBase
 {
 public:
-	void CombatPathingRequest_LoadGame(LoadSource* a_source);
+	void CombatPathingRequest_LoadGame(BGSLoadGameBuffer* a_source);
 
 	void* unk000;  // 000
 	void* unk008;  // 008
@@ -13437,12 +13439,12 @@ public:
 	void* unk188;  // 188
 };
 
-void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyStandard* a_record, LoadSource* a_source);
+void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyStandard* a_record, BGSLoadGameBuffer* a_source);
 
 class CombatPathingRequestGeneric : public LoadedObjectBase
 {
 public:
-	void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAttackLocation(LoadSource* a_source);
+	void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAttackLocation(BGSLoadGameBuffer* a_source);
 
 	NiPointer<NiRefObject>  GoalData_spAimController;    // 190
 	CombatRange            GoalData_OptimalRange; // 198
@@ -13461,7 +13463,7 @@ public:
 	CombatPathingSearchPolicyStandard            m_record200; // 200
 };
 
-void CombatPathingRequestGeneric::CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAttackLocation(LoadSource* apLoadGameBuffer)
+void CombatPathingRequestGeneric::CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFindAttackLocation(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 	LoadedObjectBase::CombatPathingRequest_LoadGame(apLoadGameBuffer);
 	GoalData_spAimController = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);

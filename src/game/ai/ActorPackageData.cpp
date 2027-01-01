@@ -97,13 +97,13 @@ Link* ActorPackageLoadFormBuffer_ctor_ActorPackageData(Link* self, void* apBuffe
 
 // @f4 0x140e22b90  game/ai/ActorPackageData.cpp:98
 // Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
+struct ActorPackageLoadFormBuffer {
     void* pBuffer;
     void* pPackage;
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* ActorPackageLoadFormBuffer_ctor_TESPackage(PairB220* self, void* apBuffer, void* apPackage)
+ActorPackageLoadFormBuffer* ActorPackageLoadFormBuffer_ctor_TESPackage(ActorPackageLoadFormBuffer* self, void* apBuffer, void* apPackage)
 {
     self->pBuffer = apBuffer;
     self->pPackage = apPackage;

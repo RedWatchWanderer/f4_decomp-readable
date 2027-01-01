@@ -357,15 +357,15 @@ void Perks::AddTemporaryPerk(Actor& arOwner, BGSPerk* apPerk) {
 
 // @f4 0x1409c8cf0  game/ai/Perks.cpp:324
 class EventSource;
-class EventSink;
+class BGSPerk;
 class EventManager;
 
 extern EventManager* TaskQueueInterface_pInstance;  // the manager singleton
 
-void TaskQueueInterface_QueueRemovePerk(EventManager* manager, EventSource* source, EventSink* sink, bool flag);
+void TaskQueueInterface_QueueRemovePerk(EventManager* manager, EventSource* source, BGSPerk* sink, bool flag);
 
 // src: reasoned name. Registers a non-null sink for the source with the manager (flag = true).
-void Perks_RemoveTemporaryPerk(void* unused, EventSource* arOwner, EventSink* apPerk)
+void Perks_RemoveTemporaryPerk(void* unused, EventSource* arOwner, BGSPerk* apPerk)
 {
     if (apPerk) {
         TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, arOwner, apPerk, true);

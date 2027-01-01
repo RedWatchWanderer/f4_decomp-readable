@@ -509,7 +509,7 @@ void GetConnectedCoverHeight(const BSNavmesh* apNavmesh, unsigned short ausCover
 
 // @f4 0x1424fa540  bspathfinding/BSNavmeshCoverEdge.cpp:330
 namespace ns_BSNavmeshCoverUtilities_FindContinuousEdges {
-struct NavigationMesh;
+struct BSNavmesh;
 
 struct BSNavmeshCoverEdge
 {
@@ -519,9 +519,9 @@ struct BSNavmeshCoverEdge
 
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK;
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask;
-const BSNavmeshCoverEdge* BSNavmesh_QCoverEdge(const NavigationMesh* mesh, uint16_t index);
+const BSNavmeshCoverEdge* BSNavmesh_QCoverEdge(const BSNavmesh* mesh, uint16_t index);
 
-void BSNavmeshCoverUtilities_FindContinuousEdges(const NavigationMesh* apNavmesh, uint16_t ausCoverEdgeIndex, uint16_t* arusContinuousStartIndex, uint16_t* arusContinuousEndIndex)
+void BSNavmeshCoverUtilities_FindContinuousEdges(const BSNavmesh* apNavmesh, uint16_t ausCoverEdgeIndex, uint16_t* arusContinuousStartIndex, uint16_t* arusContinuousEndIndex)
 {
     *arusContinuousStartIndex = ausCoverEdgeIndex;
     *arusContinuousEndIndex = ausCoverEdgeIndex;

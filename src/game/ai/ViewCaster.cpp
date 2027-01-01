@@ -296,7 +296,7 @@ extern "C" void BSReadWriteLock_UnlockRead(void* lock);
 extern "C" uint32_t* ViewCasterBase_GetViewCasterDataRef(void* self);
 
 // src: reasoned name
-struct Self
+struct ViewCasterBase
 {
     uint8_t m_auGap00[0x60];
     uint8_t ViewCasterLock[8];  // 0x60
@@ -320,7 +320,7 @@ struct Guard
 };
 
 // src: reasoned name — reads the current value under the lock.
-uint32_t* ViewCasterBase_QActivatePickRef(Self* self, uint32_t* out)
+uint32_t* ViewCasterBase_QActivatePickRef(ViewCasterBase* self, uint32_t* out)
 {
     Guard guard(self->ViewCasterLock);
 
@@ -2267,16 +2267,18 @@ int32_t Find_BSTEventSink_ViewCasterUpdateEvent(const PointerArray* arArray, voi
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, aArg1);
@@ -2288,16 +2290,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgu
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, aArg1);
@@ -2309,16 +2313,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent(LazyArgument* 
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, aArg1);
@@ -2330,16 +2336,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(Lazy
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, aArg1);
@@ -3642,14 +3650,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ViewCasterUpdateEvent;
 class BSTEventSource_ViewCasterUpdateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ViewCasterUpdateEvent* source) = 0;
+    virtual int ProcessEvent(const ViewCasterUpdateEvent* event, BSTEventSource_ViewCasterUpdateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3662,12 +3670,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ViewCasterUpdateEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ViewCasterUpdateEvent_Notify(const ViewCasterUpdateEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ViewCasterUpdateEvent::BSTEventSource_ViewCasterUpdateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ViewCasterUpdateEvent::BSTEventSource_ViewCasterUpdateEvent_Notify(const ViewCasterUpdateEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

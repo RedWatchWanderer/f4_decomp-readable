@@ -8437,7 +8437,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_LoadGame(void* conte
 // @f4 0x140877430  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_LoadGame {
 struct ReferenceObject;
-struct SourceController;
+struct BGSLoadFormBuffer;
 
 struct CombatBehaviorCircle
 {
@@ -8465,14 +8465,14 @@ struct CombatBehaviorThread
 };
 
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* buffer, uint32_t requiredCapacity);
-void CombatBehaviorCircle_LoadGame(CombatBehaviorCircle* state, const SourceController* source);
+void CombatBehaviorCircle_LoadGame(CombatBehaviorCircle* state, const BGSLoadFormBuffer* source);
 
 struct ControllerFactory
 {
-    void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_LoadGame(CombatBehaviorThread* buffer, const SourceController* source);
+    void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_LoadGame(CombatBehaviorThread* buffer, const BGSLoadFormBuffer* source);
 };
 
-void ControllerFactory::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_LoadGame(CombatBehaviorThread* apThread, const SourceController* apLoadGameBuffer)
+void ControllerFactory::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_LoadGame(CombatBehaviorThread* apThread, const BGSLoadFormBuffer* apLoadGameBuffer)
 {
     const uint32_t newSize = apThread->Stack_uiSize + sizeof(CombatBehaviorCircle);
     CombatBehaviorStack_CheckBuffer(apThread, newSize);
@@ -10485,13 +10485,13 @@ bool CombatPath_QActive(StateHolder* self) {
 
 // @f4 0x140878f10  game/ai/combat/CombatSharedPath.inl:43
 // src: reasoned name. An object with a void* field at +0x18.
-struct FieldHolder_ptr_18 {
+struct AcquirePartnerLock {
     char unk00[0x18];
     void* spActor_pObject;  // 18
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* AcquirePartnerLock_QActor(const FieldHolder_ptr_18* holder)
+void* AcquirePartnerLock_QActor(const AcquirePartnerLock* holder)
 {
     return holder->spActor_pObject;
 }
@@ -10578,13 +10578,13 @@ void* CombatMeleeAttackEvent::QAttacker() const
 
 // @f4 0x140878f70  game/ai/combat/CombatPathBuilder.h:118
 // src: reasoned name. An owner with an embedded member at +0x60.
-struct MemberOwner60 {
+struct CombatPathBuilder {
     char unk00[0x60];
     char member[1];  // 60
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatPathBuilder_QBadLinkArray(MemberOwner60* owner)
+void* CombatPathBuilder_QBadLinkArray(CombatPathBuilder* owner)
 {
     return owner->member;
 }
@@ -10633,13 +10633,13 @@ void* Cls::BSTSmallArrayHeapAllocator_320_QBuffer()
 
 // @f4 0x140878fc0  game/ai/combat/CombatPathBuilder.h:317
 // src: reasoned name. An object with a void* field at +0x168.
-struct FieldHolder_ptr_168 {
+struct CombatNavmeshSearch {
     char unk00[0x168];
     void* pBuilder;  // 168
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatNavmeshSearch_QBuilder(const FieldHolder_ptr_168* holder)
+void* CombatNavmeshSearch_QBuilder(const CombatNavmeshSearch* holder)
 {
     return holder->pBuilder;
 }
@@ -10690,13 +10690,13 @@ bool CombatPath::QBuilt() const
 
 // @f4 0x140879010  game/ai/combat/CombatBehaviorChargingMovement.cpp:1005
 // src: reasoned name. An object with a float field at +0x50.
-struct FieldHolder_f32_50 {
+struct CombatChargingSearchData {
     char unk00[0x50];
     float fChargeDistance;  // 50
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-float CombatChargingSearchData_QChargeDistance(const FieldHolder_f32_50* holder)
+float CombatChargingSearchData_QChargeDistance(const CombatChargingSearchData* holder)
 {
     return holder->fChargeDistance;
 }

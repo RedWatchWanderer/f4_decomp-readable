@@ -368,7 +368,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Co
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatMagicEffectData
 
 // @f4 0x141083710  game/ai/combat/CombatThreatMap.h:62
-struct Self {
+struct CombatThreat {
     void* f00;
     void* f08;
     int iThreatID;
@@ -376,7 +376,7 @@ struct Self {
 };
 
 // src: reasoned - copies the field at 0x14 through an out pointer
-int* CombatThreat_QThreatRef(Self* self, int* out)
+int* CombatThreat_QThreatRef(CombatThreat* self, int* out)
 {
     *out = self->hThreatRef;
     return out;

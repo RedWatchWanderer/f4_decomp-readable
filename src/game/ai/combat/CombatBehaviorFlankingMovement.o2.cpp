@@ -7030,7 +7030,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_LoadGame(void* s
 // @f4 0x141134f40  game/ai/combat/CombatPath.inl:207
 
 
-struct LoadSource;
+struct BGSLoadGameBuffer;
 
 
 struct SubRecord38
@@ -7038,18 +7038,18 @@ struct SubRecord38
 	void* pSearch;  // 00
 };
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
-void CombatPathingSearchPolicyFlank_LoadGame(SubRecord38* a_record, LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* a_source);
+void CombatPathingSearchPolicyFlank_LoadGame(SubRecord38* a_record, BGSLoadGameBuffer* a_source);
 
 class LoadedObject;
 
-void CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract(LoadedObject* a_object, LoadSource* a_source);
+void CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract(LoadedObject* a_object, BGSLoadGameBuffer* a_source);
 
 // Loads the first part through CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract, then the object pointer at +0x30 and the record at +0x38 from the source.
 class LoadedObject
 {
 public:
-	void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyDistract(LoadSource* apLoadGameBuffer);
+	void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyDistract(BGSLoadGameBuffer* apLoadGameBuffer);
 
 	void*                  spRequest;     // 00
 	void*                  GoalData_pSearch;     // 08
@@ -7061,7 +7061,7 @@ public:
 	SubRecord38            m_record;  // 38
 };
 
-void LoadedObject::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyDistract(LoadSource* apLoadGameBuffer)
+void LoadedObject::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyDistract(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 	CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract(this, apLoadGameBuffer);
 	GoalData_spSearchData = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -9701,12 +9701,12 @@ struct FrameSaveEntry {
     void* second;   // 08
 };
 
-class FrameSaveStream;
-void CombatObjectT_Save_CombatObject(FrameSaveStream* stream, void* first);    // saves the frame's first value
-void CombatObjectT_Save_CombatObject(FrameSaveStream* stream, void* second);   // saves the frame's second value
+class BGSSaveFormBuffer;
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* stream, void* first);    // saves the frame's first value
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* stream, void* second);   // saves the frame's second value
 
 // src: the function's name is not known. Saves the current frame's two values to the stream in its third argument.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_SaveGame(void* owner, CombatBehaviorThread* apThread, FrameSaveStream* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_SaveGame(void* owner, CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     FrameSaveEntry* entry = reinterpret_cast<FrameSaveEntry*>(apThread->Stack_pBuffer + apThread->uiStackPosition);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, entry->first);

@@ -981,19 +981,21 @@ struct ObstacleKey {
     ObstacleKey(const ObstacleKey &key) : index(key.index), detail(key.detail) {}
 };
 
-struct AvoidanceRecord {
+struct IMovementAvoidanceManager {
+struct AvoidanceData {
     AvoidancePoint Location;
     AvoidancePoint MovementDirection;
     ObstacleKey Priority;
     unsigned ActorID;
     float ActorRadius, MovementSpeed;
 };
+};
 
 struct BSTTuple_IMovementAvoidanceManager_AvoidanceData_float {
-    AvoidanceRecord First;
+    IMovementAvoidanceManager::AvoidanceData First;
     float Second;
 
-    BSTTuple_IMovementAvoidanceManager_AvoidanceData_float(const AvoidanceRecord& value, float weight)
+    BSTTuple_IMovementAvoidanceManager_AvoidanceData_float(const IMovementAvoidanceManager::AvoidanceData& value, float weight)
         : First(value), Second(weight) {}
 };
 
@@ -1005,7 +1007,7 @@ struct BSTArray {
 
 // src: reasoned from the neighboring avoidance record constructor
 void ConstructWeightedAvoidanceRecords(BSTArray* storage, unsigned aiStartIndex, unsigned aiCount,
-                                      const AvoidanceRecord& aP0, float aP1)
+                                      const IMovementAvoidanceManager::AvoidanceData& aP0, float aP1)
 {
     BSTTuple_IMovementAvoidanceManager_AvoidanceData_float* ploc = storage->pBuffer + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++ploc)

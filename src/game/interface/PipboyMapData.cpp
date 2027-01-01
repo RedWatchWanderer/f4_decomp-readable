@@ -2121,7 +2121,7 @@ void PipboyMapData::UpdateLocalMapExtents()
 }   // namespace ns_PipboyMapData_UpdateLocalMapExtents
 
 // @f4 0x140c28140  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -2132,7 +2132,7 @@ struct Owner6 {
 };
 
 // PipboyMapData_lambda_4d7452ac_operator_call: notify the optional object, then report success.
-int PipboyMapData_lambda_4d7452ac_operator_call(void* self, Owner6* apAlias)
+int PipboyMapData_lambda_4d7452ac_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;

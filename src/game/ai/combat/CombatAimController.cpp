@@ -1205,14 +1205,14 @@ void CombatAimController::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 
 // @f4 0x140ff0d40  game/ai/combat/CombatAimController.cpp:498
 namespace ns_CombatAimController_LoadGame {
-struct SaveStream;
+struct BGSLoadGameBuffer;
 struct CombatAimController;
 
-void CombatObjectT_LoadGame_CombatObject(CombatAimController* component, SaveStream* stream);
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* destination, uint32_t size, uint32_t alignment);
-void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveStream* stream, void* destination);
-void CombatFlagsT_int_LoadGame(void* member, SaveStream* stream);
-void AITimer_LoadGame(void* member, SaveStream* stream);
+void CombatObjectT_LoadGame_CombatObject(CombatAimController* component, BGSLoadGameBuffer* stream);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* destination, uint32_t size, uint32_t alignment);
+void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* stream, void* destination);
+void CombatFlagsT_int_LoadGame(void* member, BGSLoadGameBuffer* stream);
+void AITimer_LoadGame(void* member, BGSLoadGameBuffer* stream);
 
 class CombatController;
 struct CombatAimController
@@ -1228,11 +1228,11 @@ struct CombatAimController
     uint32_t Flags;
     uint32_t UpdateTimer_fStartTime;
 
-    void CombatAimController_LoadGame(SaveStream* stream);
+    void CombatAimController_LoadGame(BGSLoadGameBuffer* stream);
 };
 
 // Reads the component's saved fields from the stream.
-void CombatAimController::CombatAimController_LoadGame(SaveStream* apLoadGameBuffer)
+void CombatAimController::CombatAimController_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(this, apLoadGameBuffer);
     pCombatController = 0;
@@ -2845,12 +2845,12 @@ CombatDisableAimController::CombatDisableAimController(void* apCombatController,
 
 // @f4 0x140ff4c10  game/ai/combat/CombatAimController.cpp:1516
 namespace ns_CombatDisableAimController_dtor {
-struct CombatAimState;
+struct CombatController;
 struct CombatAimController
 {
     const void* dispatch;
     uintptr_t referenceState;
-    CombatAimState* pCombatController;
+    CombatController* pCombatController;
     uint8_t controllerState[0x1c];
     uint32_t Flags;
 };
@@ -2860,7 +2860,7 @@ extern const void* CombatAimController_vftable[];
 extern const void* CombatAimControllerBase_vftable[];
 
 void CombatDisableAimController_SetAttackingDisabled(CombatAimController* controller, uint32_t state);
-void CombatController_RemoveAimController(CombatAimState* aimState, CombatAimController* controller);
+void CombatController_RemoveAimController(CombatController* aimState, CombatAimController* controller);
 void CombatObjectBase_dtor(CombatAimController* controller);
 
 void CombatDisableAimController_dtor(CombatAimController* controller)
@@ -2872,7 +2872,7 @@ void CombatDisableAimController_dtor(CombatAimController* controller)
     }
 
     controller->dispatch = CombatAimController_vftable;
-    CombatAimState* aimState = controller->pCombatController;
+    CombatController* aimState = controller->pCombatController;
     if (aimState)
     {
         CombatController_RemoveAimController(aimState, controller);

@@ -602,12 +602,12 @@ struct LocalHazard {
     LocalBSHandleRefObject handleRefObject; // 0x20
 };
 
-struct LocalBGSSaveGameBuffer;
+struct BGSSaveGameBuffer;
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(uint32_t* handle, LocalHazard** smartPointer) throw();
-void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* handle, uint32_t flags)
+void BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5(BGSSaveGameBuffer* buffer, uint32_t* handle, uint32_t flags)
 {
     LocalHazard* hazard = 0;
     BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(handle, &hazard);

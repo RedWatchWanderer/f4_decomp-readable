@@ -698,13 +698,15 @@ void* CombatBehaviorTree_AddValueNode_COMBAT_WEAPON_TYPE(void* apThis)
 
 // @f4 0x1410dc060  game/ai/combat/CombatBehaviorTree.h:72
 namespace ns_CombatBehaviorTree_AddValueNode_CombatInventoryItem_TYPE {
-struct BehaviorTreeValueBinding;
+struct CombatBehaviorTree {
+struct TreeBuilder;
+};
 struct CombatInventoryItem;
 
-void CombatBehaviorTree_AddValueNodeT_unsigned_int_CombatInventoryItem_TYPE(BehaviorTreeValueBinding* binding, const char* name,
+void CombatBehaviorTree_AddValueNodeT_unsigned_int_CombatInventoryItem_TYPE(CombatBehaviorTree::TreeBuilder* binding, const char* name,
                    const uint32_t* itemCategory, CombatInventoryItem* item);
 
-BehaviorTreeValueBinding* CombatBehaviorTree_AddValueNode_CombatInventoryItem_TYPE(BehaviorTreeValueBinding* binding, const char* apName,
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddValueNode_CombatInventoryItem_TYPE(CombatBehaviorTree::TreeBuilder* binding, const char* apName,
                                        const uint32_t* arValue, CombatInventoryItem* apNode)
 {
     CombatBehaviorTree_AddValueNodeT_unsigned_int_CombatInventoryItem_TYPE(binding, apName, arValue, apNode);
@@ -5273,12 +5275,12 @@ SingletonArray* GetSingletonArray()
 // @f4 0x1410dfbc0  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorEquipContext_SaveGame(char* data, Arg* arg);
+void CombatBehaviorEquipContext_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorEquipContext_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -5295,12 +5297,12 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_ValueChildSelector()
 // @f4 0x1410dfbf0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorDynamicConditionalNode {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorDynamicConditionalNode_SaveGame(char* data, Arg* arg);
+void CombatBehaviorDynamicConditionalNode_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorDynamicConditionalNode(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorDynamicConditionalNode(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorDynamicConditionalNode_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -5337,12 +5339,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPause_SaveGame()
 // @f4 0x1410dfc50  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorSpawnParallel_SaveGame(char* data, Arg* arg);
+void CombatBehaviorSpawnParallel_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorSpawnParallel_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -5621,17 +5623,17 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_ValueChildSelector {
 // CombatBehaviorTreeNodeObjectBase_Validate_ValueChildSelector: a filter's test of an object: true when both CombatBehaviorNode_Validate and ValueChildSelector_Validate accept it (both are
 // always asked). The filter's own fields are not used. The filter and the object are private stand-ins in own words.
 
-struct TestedObject;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorNode_Validate(TestedObject* object);
-bool ValueChildSelector_Validate(TestedObject* object);
+bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* object);
+bool ValueChildSelector_Validate(CombatBehaviorTreeNode* object);
 
 struct ObjectFilter
 {
-    bool CombatBehaviorTreeNodeObjectBase_Validate_ValueChildSelector(TestedObject* object);
+    bool CombatBehaviorTreeNodeObjectBase_Validate_ValueChildSelector(CombatBehaviorTreeNode* object);
 };
 
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_ValueChildSelector(TestedObject* apNode)
+bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_ValueChildSelector(CombatBehaviorTreeNode* apNode)
 {
     bool accepted = CombatBehaviorNode_Validate(apNode);
     if (!ValueChildSelector_Validate(apNode))

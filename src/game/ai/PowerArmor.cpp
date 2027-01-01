@@ -292,14 +292,14 @@ namespace ns_PowerArmor_GetInternalBodyPartForDamage {
 enum LIMB { };
 class BodyPart;
 
-class BodyPartData {
+class BGSBodyPartData {
 public:
     BodyPart* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(LIMB aeLimb) const;   // body part for a limb
 };
 
 class TESRace {
 public:
-    BodyPartData* TESRace_GetBodyPartData() const;   // race body part data
+    BGSBodyPartData* TESRace_GetBodyPartData() const;   // race body part data
 };
 
 struct ActorValueInfo {
@@ -339,7 +339,7 @@ BodyPart* PowerArmor_GetInternalBodyPartForDamage(Actor* apActor, BGSBodyPart* a
     TESRace* pRace = apActor->pRace;
     if (!pRace)
         return 0;
-    BodyPartData* pinternalBodyPartData = pRace->TESRace_GetBodyPartData();
+    BGSBodyPartData* pinternalBodyPartData = pRace->TESRace_GetBodyPartData();
     if (!pinternalBodyPartData)
         return 0;
     return pinternalBodyPartData->BGSBodyPartData_GetBodyPart_BGSBodyPartDefs((LIMB)apBodyPart->Data_cType);
@@ -2209,10 +2209,10 @@ int PowerArmor_lambda_24d552ec_operator_call(lambda_24d552ec* obj, layout::BGSIn
 
 // @f4 0x1409d13d0  game/ai/PowerArmor.cpp:438
 class LinkedObject;
-class ComputedValue;
+class TESRace;
 
-ComputedValue* PowerArmor_GetPowerArmorRace(void* object);                       // computes a value for the object
-void* ExtraDataList_SetPowerArmorRace(LinkedObject* linked, ComputedValue* value);  // applies it to the linked object
+TESRace* PowerArmor_GetPowerArmorRace(void* object);                       // computes a value for the object
+void* ExtraDataList_SetPowerArmorRace(LinkedObject* linked, TESRace* value);  // applies it to the linked object
 
 // src: reasoned name. An object with a linked object at +0x100.
 struct LinkOwner {
@@ -2223,7 +2223,7 @@ struct LinkOwner {
 // src: reasoned name. Computes the owner's value and applies it to its linked object.
 void PowerArmor_InitializePowerArmorRaceExtra(LinkOwner* owner)
 {
-    ComputedValue* praceToBecome = PowerArmor_GetPowerArmorRace(owner);
+    TESRace* praceToBecome = PowerArmor_GetPowerArmorRace(owner);
     ExtraDataList_SetPowerArmorRace(owner->spExtraList, praceToBecome);
 }
 
@@ -2468,7 +2468,7 @@ extern "C" bool PowerArmor_lambda_0b2b5b05_operator_call(Cls* self, uint8_t* apF
 // @f4 0x1409d1700  game/ai/PowerArmor.cpp:587
 namespace ns_PowerArmor_lambda_37cea51c_operator_call {
 struct Form;
-struct SceneObject;
+struct TESObjectARMO;
 struct FormList;
 struct SceneChildren;
 
@@ -2476,14 +2476,14 @@ struct SceneLookup
 {
     FormList* const* allowedForms;
     bool* found;
-    SceneObject** matchedObject;
+    TESObjectARMO** matchedObject;
 };
 
 struct SceneVisitor : SceneLookup
 {
-    SceneObject* const* candidate;
+    TESObjectARMO* const* candidate;
 
-    SceneVisitor(const SceneLookup& lookup, SceneObject* const& object)
+    SceneVisitor(const SceneLookup& lookup, TESObjectARMO* const& object)
         : SceneLookup(lookup), candidate(&object)
     {
     }
@@ -2491,7 +2491,7 @@ struct SceneVisitor : SceneLookup
 
 void BGSKeywordForm_ForEachKeyword_lambda_0eff4c80(SceneChildren* children, const SceneVisitor& visitor);
 
-struct SceneObject
+struct TESObjectARMO
 {
     SceneChildren& Children()
     {
@@ -2499,7 +2499,7 @@ struct SceneObject
     }
 };
 
-bool PowerArmor_lambda_37cea51c_operator_call(const SceneLookup& lookup, SceneObject* apFrameArmor)
+bool PowerArmor_lambda_37cea51c_operator_call(const SceneLookup& lookup, TESObjectARMO* apFrameArmor)
 {
     SceneVisitor visitor(lookup, apFrameArmor);
     BGSKeywordForm_ForEachKeyword_lambda_0eff4c80(&apFrameArmor->Children(), visitor);
@@ -4071,11 +4071,11 @@ void MoveItemToPlayerInventory(TESObjectREFR* arFromContainerRef, TESBoundObject
 
 // @f4 0x1409d3070  game/ai/PowerArmor.cpp:1367
 namespace ns_RemoveModGeometry_NiNode {
-struct Subject;
+struct NiNode;
 struct Entry;
 struct VisitContext
 {
-    Subject** apNode;
+    NiNode** apNode;
 };
 
 struct BSScrapArray_BGSMod_Attachment_Mod_ptr
@@ -4096,7 +4096,7 @@ struct BSScrapArray_BGSMod_Attachment_Mod_ptr
 
 uint32_t PowerArmor_lambda_c8558838_operator_call(VisitContext* context, Entry* entry);
 
-void RemoveModGeometry_NiNode(Subject* apNode, const BSScrapArray_BGSMod_Attachment_Mod_ptr* arMods)
+void RemoveModGeometry_NiNode(NiNode* apNode, const BSScrapArray_BGSMod_Attachment_Mod_ptr* arMods)
 {
     if (!apNode)
         return;
@@ -5167,17 +5167,25 @@ struct ExtraDataList {
     BSReadWriteLock lock;
 };
 
-struct ObjectPart;
+namespace BGSMod {
+namespace Attachment {
+struct Mod;
+}
+}
 
 // What the target is told about objects that are not of form type 0x1D.
-struct ObjectPart {
+namespace BGSMod {
+namespace Attachment {
+struct Mod {
     void BGSMod_Attachment_Mod_Queue_BGSMod_Object(void* unk1, void* unk2, uint32_t unk3) throw();
 };
+}
+}
 
 // A form that can be held in an inventory.
 struct TESBoundObject {
     bool PowerArmor_IsPowerArmorBattery() throw();
-    ObjectPart* GetModConstructedByObject() throw();
+    BGSMod::Attachment::Mod* GetModConstructedByObject() throw();
 
     uint64_t unk00;
     uint64_t SourceFiles_pArray;
@@ -5226,7 +5234,7 @@ uint32_t ItemVisitor::PowerArmor_lambda_053df561_operator_call(BGSInventoryItem&
                 data->BGSObjectInstanceExtra_Queue_QueueData(arQueueData);
             }
         } else if (pobj->PowerArmor_IsPowerArmorBattery()) {
-            ObjectPart* pcoreMod = pobj->GetModConstructedByObject();
+            BGSMod::Attachment::Mod* pcoreMod = pobj->GetModConstructedByObject();
             if (pcoreMod) {
                 pcoreMod->BGSMod_Attachment_Mod_Queue_BGSMod_Object(arQueueData->pQueue, arQueueData->pArgs, 0);
             }
@@ -12720,13 +12728,13 @@ extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(BGSTy
 
 // @f4 0x1409dafa0  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_098d265c {
-class ValueOwner;
+class BGSObjectInstanceExtra;
 class PassedValue;
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(ValueOwner* owner, PassedValue** value);  // works on the value through its address
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(BGSObjectInstanceExtra* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_098d265c(ValueOwner* owner, PassedValue* arFunctor)
+void BGSObjectInstanceExtra_ForEachMod_lambda_098d265c(BGSObjectInstanceExtra* owner, PassedValue* arFunctor)
 {
     PassedValue* copy = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(owner, &copy);
@@ -12735,13 +12743,13 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_098d265c(ValueOwner* owner, Passed
 
 // @f4 0x1409dafc0  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_1bb09c1e {
-class ValueOwner;
+class BGSObjectInstanceExtra;
 class PassedValue;
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(ValueOwner* owner, PassedValue** value);  // works on the value through its address
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(BGSObjectInstanceExtra* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_1bb09c1e(ValueOwner* owner, PassedValue* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_1bb09c1e(BGSObjectInstanceExtra* owner, PassedValue* value)
 {
     PassedValue* copy = value;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(owner, &copy);
@@ -12762,13 +12770,13 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_1f7c5a07(MaterialData* data, Mater
 
 // @f4 0x1409db000  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_efda3b11 {
-class ValueOwner;
+class BGSObjectInstanceExtra;
 class PassedValue;
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(ValueOwner* owner, PassedValue** value);  // works on the value through its address
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(BGSObjectInstanceExtra* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_efda3b11(ValueOwner* owner, PassedValue* arFunctor)
+void BGSObjectInstanceExtra_ForEachMod_lambda_efda3b11(BGSObjectInstanceExtra* owner, PassedValue* arFunctor)
 {
     PassedValue* copy = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_576f6a9b(owner, &copy);

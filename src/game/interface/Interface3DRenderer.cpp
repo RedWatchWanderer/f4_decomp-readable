@@ -530,13 +530,15 @@ void Renderer::Interface3D_Renderer_MainScreen_SetWorldAttached3D(NiAVObject* ap
 
 // @f4 0x140ae5f70  game/interface/Interface3DRenderer.cpp:442
 // src: reasoned name. An object with a void* field at +0xa8.
-struct FieldHolder_ptr_a8 {
+namespace Interface3D {
+struct Renderer {
     char unk00[0xa8];
     void* pElementRequiringFullVieport;  // a8
 };
+}
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport(FieldHolder_ptr_a8* holder, void* apGeometry)
+void Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport(Interface3D::Renderer* holder, void* apGeometry)
 {
     holder->pElementRequiringFullVieport = apGeometry;
 }
@@ -1154,13 +1156,13 @@ void Renderer::Offscreen_ClearLights()
 
 // @f4 0x140ae6a40  game/interface/Interface3DRenderer.cpp:144
 // src: reasoned name. An owner with an embedded member at +0xbc.
-struct MemberOwnerbc {
+struct Interface3D_Renderer {
     char unk00[0xbc];
     char member[1];  // bc
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(MemberOwnerbc* owner)
+void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(Interface3D_Renderer* owner)
 {
     return owner->member;
 }
@@ -4456,7 +4458,7 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_6c82a404 {
 extern "C" void Interface3D_Renderer_SetUpDisplayAndMask(void* a, void* g);
 
 struct NiNode;
-struct BSGeom {
+struct BSGeometry {
 
 };
 struct NiAVObject {
@@ -4468,7 +4470,7 @@ struct NiAVObject {
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSGeom* IsGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 struct NiNode : public NiAVObject {
     uint8_t pad08[0x120];
@@ -4478,7 +4480,7 @@ struct NiNode : public NiAVObject {
 };
 struct Functor {
     void* __this;
-    uint32_t operator()(BSGeom* g) const {
+    uint32_t operator()(BSGeometry* g) const {
         Interface3D_Renderer_SetUpDisplayAndMask(__this, g);
         return 0;
     }
@@ -4489,7 +4491,7 @@ struct Functor {
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t res = 0;
     if (apAVObject) {
-        BSGeom* geom = apAVObject->IsGeometry();
+        BSGeometry* geom = apAVObject->IsGeometry();
         if (geom) {
             res = visitor(geom);
         } else {
@@ -5527,13 +5529,13 @@ void RendererShadowState::BSGraphics_RendererShadowState_SetTextureStateDirty(in
 
 // @f4 0x140aec550  bsshader/ImageSpaceEffectHUDGlass.h:65
 // src: reasoned name. An object with a void* field at +0x108.
-struct FieldHolder_ptr_108 {
+struct ImageSpaceEffectHUDGlass {
     char unk00[0x108];
     void* pUIShaderFXInfoArray;  // 108
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void ImageSpaceEffectHUDGlass_SetUIFXInfoArrays(FieldHolder_ptr_108* holder, void* apShaderArray)
+void ImageSpaceEffectHUDGlass_SetUIFXInfoArrays(ImageSpaceEffectHUDGlass* holder, void* apShaderArray)
 {
     holder->pUIShaderFXInfoArray = apShaderArray;
 }

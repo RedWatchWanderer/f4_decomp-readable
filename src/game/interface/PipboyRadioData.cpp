@@ -175,7 +175,7 @@ struct ArrayHolder {
     uint8_t pad0[0x18];
     void** Elements_pBuffer;
 };
-struct Owner {
+struct PipboyRadioData {
     uint8_t pad0[0xa8];
     ArrayHolder* rRadioStations;
 };
@@ -183,7 +183,7 @@ struct Owner {
 uint32_t ReadValue28(const ObjectWithValue28* obj);
 uint32_t PipboyValue_GetId(void* item);
 
-void* PipboyRadioData_GetRadioStation(Owner* self, uint32_t key)
+void* PipboyRadioData_GetRadioStation(PipboyRadioData* self, uint32_t key)
 {
     void* result = 0;
     for (uint32_t i = 0; i < ReadValue28((const ObjectWithValue28*)self->rRadioStations); ++i)

@@ -2306,7 +2306,7 @@ void BSTScatterTableKernel_ConstructEntry_CrimeGoldStruct(uint64_t *apEntry,uint
 }
 
 // @f4 0x140ee20a0  bscore/BSTScatterTable.h:209
-struct SourceData
+struct FriendshipFactionsStruct
 {
     uint16_t iFriendCountArray[4];
 };
@@ -2318,7 +2318,7 @@ struct DestinationData
     uint64_t pNext;
 };
 
-void BSTScatterTableKernel_ConstructEntry_FriendshipFactionsStruct(DestinationData* apEntry, uint64_t apNext, const uint64_t* aKey, const SourceData* aValue)
+void BSTScatterTableKernel_ConstructEntry_FriendshipFactionsStruct(DestinationData* apEntry, uint64_t apNext, const uint64_t* aKey, const FriendshipFactionsStruct* aValue)
 {
     if (apEntry == nullptr)
         return;
@@ -5305,14 +5305,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BGSActorCellEvent;
 class BSTEventSource_BGSActorCellEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BGSActorCellEvent* source) = 0;
+    virtual int ProcessEvent(const BGSActorCellEvent* event, BSTEventSource_BGSActorCellEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5325,12 +5325,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BGSActorCellEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BGSActorCellEvent_Notify(const BGSActorCellEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BGSActorCellEvent::BSTEventSource_BGSActorCellEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BGSActorCellEvent::BSTEventSource_BGSActorCellEvent_Notify(const BGSActorCellEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -5447,14 +5447,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BGSActorDeathEvent;
 class BSTEventSource_BGSActorDeathEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BGSActorDeathEvent* source) = 0;
+    virtual int ProcessEvent(const BGSActorDeathEvent* event, BSTEventSource_BGSActorDeathEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5467,12 +5467,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BGSActorDeathEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BGSActorDeathEvent_Notify(const BGSActorDeathEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BGSActorDeathEvent::BSTEventSource_BGSActorDeathEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BGSActorDeathEvent::BSTEventSource_BGSActorDeathEvent_Notify(const BGSActorDeathEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -5589,14 +5589,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace BobbleheadCollected {
+class Event;
+}
 class BSTEventSource_BobbleheadCollected_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BobbleheadCollected_Event* source) = 0;
+    virtual int ProcessEvent(const BobbleheadCollected::Event* event, BSTEventSource_BobbleheadCollected_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5609,12 +5611,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BobbleheadCollected_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_BobbleheadCollected_Event_Notify(const BobbleheadCollected::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BobbleheadCollected_Event::BSTEventSource_BobbleheadCollected_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BobbleheadCollected_Event::BSTEventSource_BobbleheadCollected_Event_Notify(const BobbleheadCollected::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -5731,14 +5733,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace Bounty {
+class Event;
+}
 class BSTEventSource_Bounty_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_Bounty_Event* source) = 0;
+    virtual int ProcessEvent(const Bounty::Event* event, BSTEventSource_Bounty_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5751,12 +5755,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_Bounty_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_Bounty_Event_Notify(const Bounty::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_Bounty_Event::BSTEventSource_Bounty_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_Bounty_Event::BSTEventSource_Bounty_Event_Notify(const Bounty::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -5873,14 +5877,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ChestLooted {
+class Event;
+}
 class BSTEventSource_ChestLooted_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ChestLooted_Event* source) = 0;
+    virtual int ProcessEvent(const ChestLooted::Event* event, BSTEventSource_ChestLooted_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5893,12 +5899,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ChestLooted_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_ChestLooted_Event_Notify(const ChestLooted::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ChestLooted_Event::BSTEventSource_ChestLooted_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ChestLooted_Event::BSTEventSource_ChestLooted_Event_Notify(const ChestLooted::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6015,14 +6021,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace CorpseEaten {
+class Event;
+}
 class BSTEventSource_CorpseEaten_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CorpseEaten_Event* source) = 0;
+    virtual int ProcessEvent(const CorpseEaten::Event* event, BSTEventSource_CorpseEaten_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6035,12 +6043,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CorpseEaten_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_CorpseEaten_Event_Notify(const CorpseEaten::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CorpseEaten_Event::BSTEventSource_CorpseEaten_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CorpseEaten_Event::BSTEventSource_CorpseEaten_Event_Notify(const CorpseEaten::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6157,14 +6165,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace CriticalHitEvent {
+class Event;
+}
 class BSTEventSource_CriticalHitEvent_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CriticalHitEvent_Event* source) = 0;
+    virtual int ProcessEvent(const CriticalHitEvent::Event* event, BSTEventSource_CriticalHitEvent_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6177,12 +6187,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CriticalHitEvent_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_CriticalHitEvent_Event_Notify(const CriticalHitEvent::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CriticalHitEvent_Event::BSTEventSource_CriticalHitEvent_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CriticalHitEvent_Event::BSTEventSource_CriticalHitEvent_Event_Notify(const CriticalHitEvent::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6299,14 +6309,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace CustomMarkerUpdate {
+class Event;
+}
 class BSTEventSource_CustomMarkerUpdate_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CustomMarkerUpdate_Event* source) = 0;
+    virtual int ProcessEvent(const CustomMarkerUpdate::Event* event, BSTEventSource_CustomMarkerUpdate_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6319,12 +6331,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CustomMarkerUpdate_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_CustomMarkerUpdate_Event_Notify(const CustomMarkerUpdate::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CustomMarkerUpdate_Event::BSTEventSource_CustomMarkerUpdate_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CustomMarkerUpdate_Event::BSTEventSource_CustomMarkerUpdate_Event_Notify(const CustomMarkerUpdate::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6441,14 +6453,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace DaysJailed {
+class Event;
+}
 class BSTEventSource_DaysJailed_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DaysJailed_Event* source) = 0;
+    virtual int ProcessEvent(const DaysJailed::Event* event, BSTEventSource_DaysJailed_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6461,12 +6475,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_DaysJailed_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_DaysJailed_Event_Notify(const DaysJailed::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_DaysJailed_Event::BSTEventSource_DaysJailed_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DaysJailed_Event::BSTEventSource_DaysJailed_Event_Notify(const DaysJailed::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6583,14 +6597,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace FatmanDeaths {
+class Event;
+}
 class BSTEventSource_FatmanDeaths_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_FatmanDeaths_Event* source) = 0;
+    virtual int ProcessEvent(const FatmanDeaths::Event* event, BSTEventSource_FatmanDeaths_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6603,12 +6619,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_FatmanDeaths_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_FatmanDeaths_Event_Notify(const FatmanDeaths::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_FatmanDeaths_Event::BSTEventSource_FatmanDeaths_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_FatmanDeaths_Event::BSTEventSource_FatmanDeaths_Event_Notify(const FatmanDeaths::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6725,14 +6741,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace FinePaid {
+class Event;
+}
 class BSTEventSource_FinePaid_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_FinePaid_Event* source) = 0;
+    virtual int ProcessEvent(const FinePaid::Event* event, BSTEventSource_FinePaid_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6745,12 +6763,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_FinePaid_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_FinePaid_Event_Notify(const FinePaid::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_FinePaid_Event::BSTEventSource_FinePaid_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_FinePaid_Event::BSTEventSource_FinePaid_Event_Notify(const FinePaid::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6867,14 +6885,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace FirstThirdPersonSwitch {
+class Event;
+}
 class BSTEventSource_FirstThirdPersonSwitch_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_FirstThirdPersonSwitch_Event* source) = 0;
+    virtual int ProcessEvent(const FirstThirdPersonSwitch::Event* event, BSTEventSource_FirstThirdPersonSwitch_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6887,12 +6907,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_FirstThirdPersonSwitch_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_FirstThirdPersonSwitch_Event_Notify(const FirstThirdPersonSwitch::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_FirstThirdPersonSwitch_Event::BSTEventSource_FirstThirdPersonSwitch_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_FirstThirdPersonSwitch_Event::BSTEventSource_FirstThirdPersonSwitch_Event_Notify(const FirstThirdPersonSwitch::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7009,14 +7029,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace FusionCoreConsumed {
+class Event;
+}
 class BSTEventSource_FusionCoreConsumed_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_FusionCoreConsumed_Event* source) = 0;
+    virtual int ProcessEvent(const FusionCoreConsumed::Event* event, BSTEventSource_FusionCoreConsumed_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7029,12 +7051,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_FusionCoreConsumed_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_FusionCoreConsumed_Event_Notify(const FusionCoreConsumed::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_FusionCoreConsumed_Event::BSTEventSource_FusionCoreConsumed_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_FusionCoreConsumed_Event::BSTEventSource_FusionCoreConsumed_Event_Notify(const FusionCoreConsumed::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7151,14 +7173,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace FusionCoreEjected {
+class Event;
+}
 class BSTEventSource_FusionCoreEjected_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_FusionCoreEjected_Event* source) = 0;
+    virtual int ProcessEvent(const FusionCoreEjected::Event* event, BSTEventSource_FusionCoreEjected_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7171,12 +7195,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_FusionCoreEjected_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_FusionCoreEjected_Event_Notify(const FusionCoreEjected::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_FusionCoreEjected_Event::BSTEventSource_FusionCoreEjected_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_FusionCoreEjected_Event::BSTEventSource_FusionCoreEjected_Event_Notify(const FusionCoreEjected::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7293,14 +7317,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace HolotapeStateChanged {
+class Event;
+}
 class BSTEventSource_HolotapeStateChanged_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HolotapeStateChanged_Event* source) = 0;
+    virtual int ProcessEvent(const HolotapeStateChanged::Event* event, BSTEventSource_HolotapeStateChanged_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7313,12 +7339,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HolotapeStateChanged_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_HolotapeStateChanged_Event_Notify(const HolotapeStateChanged::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HolotapeStateChanged_Event::BSTEventSource_HolotapeStateChanged_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HolotapeStateChanged_Event::BSTEventSource_HolotapeStateChanged_Event_Notify(const HolotapeStateChanged::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7435,14 +7461,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace InvestmentMade {
+class Event;
+}
 class BSTEventSource_InvestmentMade_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_InvestmentMade_Event* source) = 0;
+    virtual int ProcessEvent(const InvestmentMade::Event* event, BSTEventSource_InvestmentMade_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7455,12 +7483,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_InvestmentMade_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_InvestmentMade_Event_Notify(const InvestmentMade::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_InvestmentMade_Event::BSTEventSource_InvestmentMade_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_InvestmentMade_Event::BSTEventSource_InvestmentMade_Event_Notify(const InvestmentMade::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7577,14 +7605,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ItemCrafted {
+class Event;
+}
 class BSTEventSource_ItemCrafted_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ItemCrafted_Event* source) = 0;
+    virtual int ProcessEvent(const ItemCrafted::Event* event, BSTEventSource_ItemCrafted_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7597,12 +7627,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ItemCrafted_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_ItemCrafted_Event_Notify(const ItemCrafted::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ItemCrafted_Event::BSTEventSource_ItemCrafted_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ItemCrafted_Event::BSTEventSource_ItemCrafted_Event_Notify(const ItemCrafted::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7719,14 +7749,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ItemPickpocketed {
+class Event;
+}
 class BSTEventSource_ItemPickpocketed_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ItemPickpocketed_Event* source) = 0;
+    virtual int ProcessEvent(const ItemPickpocketed::Event* event, BSTEventSource_ItemPickpocketed_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7739,12 +7771,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ItemPickpocketed_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_ItemPickpocketed_Event_Notify(const ItemPickpocketed::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ItemPickpocketed_Event::BSTEventSource_ItemPickpocketed_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ItemPickpocketed_Event::BSTEventSource_ItemPickpocketed_Event_Notify(const ItemPickpocketed::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7861,14 +7893,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ItemSteal {
+class Event;
+}
 class BSTEventSource_ItemSteal_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ItemSteal_Event* source) = 0;
+    virtual int ProcessEvent(const ItemSteal::Event* event, BSTEventSource_ItemSteal_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7881,12 +7915,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ItemSteal_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_ItemSteal_Event_Notify(const ItemSteal::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ItemSteal_Event::BSTEventSource_ItemSteal_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ItemSteal_Event::BSTEventSource_ItemSteal_Event_Notify(const ItemSteal::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8003,14 +8037,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace JailEscape {
+class Event;
+}
 class BSTEventSource_JailEscape_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_JailEscape_Event* source) = 0;
+    virtual int ProcessEvent(const JailEscape::Event* event, BSTEventSource_JailEscape_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8023,12 +8059,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_JailEscape_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_JailEscape_Event_Notify(const JailEscape::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_JailEscape_Event::BSTEventSource_JailEscape_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_JailEscape_Event::BSTEventSource_JailEscape_Event_Notify(const JailEscape::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8145,14 +8181,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace Jailing {
+class Event;
+}
 class BSTEventSource_Jailing_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_Jailing_Event* source) = 0;
+    virtual int ProcessEvent(const Jailing::Event* event, BSTEventSource_Jailing_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8165,12 +8203,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_Jailing_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_Jailing_Event_Notify(const Jailing::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_Jailing_Event::BSTEventSource_Jailing_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_Jailing_Event::BSTEventSource_Jailing_Event_Notify(const Jailing::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8287,14 +8325,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace JunkItemFound {
+class Event;
+}
 class BSTEventSource_JunkItemFound_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_JunkItemFound_Event* source) = 0;
+    virtual int ProcessEvent(const JunkItemFound::Event* event, BSTEventSource_JunkItemFound_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8307,12 +8347,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_JunkItemFound_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_JunkItemFound_Event_Notify(const JunkItemFound::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_JunkItemFound_Event::BSTEventSource_JunkItemFound_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_JunkItemFound_Event::BSTEventSource_JunkItemFound_Event_Notify(const JunkItemFound::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8429,14 +8469,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LevelIncrease {
+class Event;
+}
 class BSTEventSource_LevelIncrease_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LevelIncrease_Event* source) = 0;
+    virtual int ProcessEvent(const LevelIncrease::Event* event, BSTEventSource_LevelIncrease_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8449,12 +8491,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LevelIncrease_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LevelIncrease_Event_Notify(const LevelIncrease::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LevelIncrease_Event::BSTEventSource_LevelIncrease_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LevelIncrease_Event::BSTEventSource_LevelIncrease_Event_Notify(const LevelIncrease::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8571,14 +8613,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LocationMarkerArrayUpdate {
+class Event;
+}
 class BSTEventSource_LocationMarkerArrayUpdate_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocationMarkerArrayUpdate_Event* source) = 0;
+    virtual int ProcessEvent(const LocationMarkerArrayUpdate::Event* event, BSTEventSource_LocationMarkerArrayUpdate_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8591,12 +8635,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(const LocationMarkerArrayUpdate::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LocationMarkerArrayUpdate_Event::BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocationMarkerArrayUpdate_Event::BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(const LocationMarkerArrayUpdate::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8713,14 +8757,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace MineDisarmed {
+class Event;
+}
 class BSTEventSource_MineDisarmed_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MineDisarmed_Event* source) = 0;
+    virtual int ProcessEvent(const MineDisarmed::Event* event, BSTEventSource_MineDisarmed_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8733,12 +8779,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MineDisarmed_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_MineDisarmed_Event_Notify(const MineDisarmed::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MineDisarmed_Event::BSTEventSource_MineDisarmed_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MineDisarmed_Event::BSTEventSource_MineDisarmed_Event_Notify(const MineDisarmed::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8855,14 +8901,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace MysteriousStrangerVisits {
+class Event;
+}
 class BSTEventSource_MysteriousStrangerVisits_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MysteriousStrangerVisits_Event* source) = 0;
+    virtual int ProcessEvent(const MysteriousStrangerVisits::Event* event, BSTEventSource_MysteriousStrangerVisits_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8875,12 +8923,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MysteriousStrangerVisits_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_MysteriousStrangerVisits_Event_Notify(const MysteriousStrangerVisits::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MysteriousStrangerVisits_Event::BSTEventSource_MysteriousStrangerVisits_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MysteriousStrangerVisits_Event::BSTEventSource_MysteriousStrangerVisits_Event_Notify(const MysteriousStrangerVisits::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8997,14 +9045,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace PlayerActiveEffectChanged {
+class Event;
+}
 class BSTEventSource_PlayerActiveEffectChanged_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerActiveEffectChanged_Event* source) = 0;
+    virtual int ProcessEvent(const PlayerActiveEffectChanged::Event* event, BSTEventSource_PlayerActiveEffectChanged_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9017,12 +9067,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerActiveEffectChanged_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerActiveEffectChanged_Event_Notify(const PlayerActiveEffectChanged::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerActiveEffectChanged_Event::BSTEventSource_PlayerActiveEffectChanged_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerActiveEffectChanged_Event::BSTEventSource_PlayerActiveEffectChanged_Event_Notify(const PlayerActiveEffectChanged::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9139,14 +9189,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace PlayerAddicted {
+class Event;
+}
 class BSTEventSource_PlayerAddicted_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerAddicted_Event* source) = 0;
+    virtual int ProcessEvent(const PlayerAddicted::Event* event, BSTEventSource_PlayerAddicted_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9159,12 +9211,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerAddicted_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerAddicted_Event_Notify(const PlayerAddicted::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerAddicted_Event::BSTEventSource_PlayerAddicted_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerAddicted_Event::BSTEventSource_PlayerAddicted_Event_Notify(const PlayerAddicted::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9281,14 +9333,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace PlayerCharacterQuestEvent {
+class Event;
+}
 class BSTEventSource_PlayerCharacterQuestEvent_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerCharacterQuestEvent_Event* source) = 0;
+    virtual int ProcessEvent(const PlayerCharacterQuestEvent::Event* event, BSTEventSource_PlayerCharacterQuestEvent_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9301,12 +9355,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerCharacterQuestEvent_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerCharacterQuestEvent_Event_Notify(const PlayerCharacterQuestEvent::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerCharacterQuestEvent_Event::BSTEventSource_PlayerCharacterQuestEvent_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerCharacterQuestEvent_Event::BSTEventSource_PlayerCharacterQuestEvent_Event_Notify(const PlayerCharacterQuestEvent::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9423,14 +9477,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace PlayerDifficultySettingChanged {
+class Event;
+}
 class BSTEventSource_PlayerDifficultySettingChanged_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerDifficultySettingChanged_Event* source) = 0;
+    virtual int ProcessEvent(const PlayerDifficultySettingChanged::Event* event, BSTEventSource_PlayerDifficultySettingChanged_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9443,12 +9499,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerDifficultySettingChanged_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerDifficultySettingChanged_Event_Notify(const PlayerDifficultySettingChanged::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerDifficultySettingChanged_Event::BSTEventSource_PlayerDifficultySettingChanged_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerDifficultySettingChanged_Event::BSTEventSource_PlayerDifficultySettingChanged_Event_Notify(const PlayerDifficultySettingChanged::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9565,14 +9621,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace PlayerInDialogueChanged {
+class Event;
+}
 class BSTEventSource_PlayerInDialogueChanged_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerInDialogueChanged_Event* source) = 0;
+    virtual int ProcessEvent(const PlayerInDialogueChanged::Event* event, BSTEventSource_PlayerInDialogueChanged_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9585,12 +9643,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerInDialogueChanged_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerInDialogueChanged_Event_Notify(const PlayerInDialogueChanged::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerInDialogueChanged_Event::BSTEventSource_PlayerInDialogueChanged_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerInDialogueChanged_Event::BSTEventSource_PlayerInDialogueChanged_Event_Notify(const PlayerInDialogueChanged::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9707,14 +9765,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace PlayerLifeStateChanged {
+class Event;
+}
 class BSTEventSource_PlayerLifeStateChanged_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerLifeStateChanged_Event* source) = 0;
+    virtual int ProcessEvent(const PlayerLifeStateChanged::Event* event, BSTEventSource_PlayerLifeStateChanged_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9727,12 +9787,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerLifeStateChanged_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerLifeStateChanged_Event_Notify(const PlayerLifeStateChanged::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerLifeStateChanged_Event::BSTEventSource_PlayerLifeStateChanged_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerLifeStateChanged_Event::BSTEventSource_PlayerLifeStateChanged_Event_Notify(const PlayerLifeStateChanged::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9849,14 +9909,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace PoisonedWeapon {
+class Event;
+}
 class BSTEventSource_PoisonedWeapon_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PoisonedWeapon_Event* source) = 0;
+    virtual int ProcessEvent(const PoisonedWeapon::Event* event, BSTEventSource_PoisonedWeapon_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9869,12 +9931,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PoisonedWeapon_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_PoisonedWeapon_Event_Notify(const PoisonedWeapon::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PoisonedWeapon_Event::BSTEventSource_PoisonedWeapon_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PoisonedWeapon_Event::BSTEventSource_PoisonedWeapon_Event_Notify(const PoisonedWeapon::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9991,14 +10053,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace RelationshipChange {
+class Event;
+}
 class BSTEventSource_RelationshipChange_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_RelationshipChange_Event* source) = 0;
+    virtual int ProcessEvent(const RelationshipChange::Event* event, BSTEventSource_RelationshipChange_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -10011,12 +10075,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_RelationshipChange_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_RelationshipChange_Event_Notify(const RelationshipChange::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_RelationshipChange_Event::BSTEventSource_RelationshipChange_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_RelationshipChange_Event::BSTEventSource_RelationshipChange_Event_Notify(const RelationshipChange::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -10133,14 +10197,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace RicochetHit {
+class Event;
+}
 class BSTEventSource_RicochetHit_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_RicochetHit_Event* source) = 0;
+    virtual int ProcessEvent(const RicochetHit::Event* event, BSTEventSource_RicochetHit_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -10153,12 +10219,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_RicochetHit_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_RicochetHit_Event_Notify(const RicochetHit::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_RicochetHit_Event::BSTEventSource_RicochetHit_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_RicochetHit_Event::BSTEventSource_RicochetHit_Event_Notify(const RicochetHit::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -10275,14 +10341,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace SandmanKill {
+class Event;
+}
 class BSTEventSource_SandmanKill_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_SandmanKill_Event* source) = 0;
+    virtual int ProcessEvent(const SandmanKill::Event* event, BSTEventSource_SandmanKill_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -10295,12 +10363,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_SandmanKill_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_SandmanKill_Event_Notify(const SandmanKill::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_SandmanKill_Event::BSTEventSource_SandmanKill_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_SandmanKill_Event::BSTEventSource_SandmanKill_Event_Notify(const SandmanKill::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -10417,14 +10485,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace SpeechChallengeSucceeded {
+class Event;
+}
 class BSTEventSource_SpeechChallengeSucceeded_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_SpeechChallengeSucceeded_Event* source) = 0;
+    virtual int ProcessEvent(const SpeechChallengeSucceeded::Event* event, BSTEventSource_SpeechChallengeSucceeded_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -10437,12 +10507,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_SpeechChallengeSucceeded_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_SpeechChallengeSucceeded_Event_Notify(const SpeechChallengeSucceeded::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_SpeechChallengeSucceeded_Event::BSTEventSource_SpeechChallengeSucceeded_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_SpeechChallengeSucceeded_Event::BSTEventSource_SpeechChallengeSucceeded_Event_Notify(const SpeechChallengeSucceeded::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -10559,14 +10629,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace TerminalHacked {
+class Event;
+}
 class BSTEventSource_TerminalHacked_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_TerminalHacked_Event* source) = 0;
+    virtual int ProcessEvent(const TerminalHacked::Event* event, BSTEventSource_TerminalHacked_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -10579,12 +10651,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_TerminalHacked_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_TerminalHacked_Event_Notify(const TerminalHacked::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_TerminalHacked_Event::BSTEventSource_TerminalHacked_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_TerminalHacked_Event::BSTEventSource_TerminalHacked_Event_Notify(const TerminalHacked::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

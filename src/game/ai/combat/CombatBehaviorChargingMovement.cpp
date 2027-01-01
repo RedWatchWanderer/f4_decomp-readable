@@ -4945,13 +4945,13 @@ public:
 	T* m_pObject;
 };
 
-struct LoadSource;
+struct BGSLoadGameBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* a_source);
 
 class CombatPathingGoalPolicyCharge;
 
-void CombatPathingGoalPolicyFindTargetLocation_LoadGame(CombatPathingGoalPolicyCharge* a_object, LoadSource* a_source);
+void CombatPathingGoalPolicyFindTargetLocation_LoadGame(CombatPathingGoalPolicyCharge* a_object, BGSLoadGameBuffer* a_source);
 
 // Loads the first part through CombatPathingGoalPolicyFindTargetLocation_LoadGame, then the object pointer at +0x30 from the source.
 class CombatNavmeshSearch;
@@ -4960,7 +4960,7 @@ class CombatTargetLocationSearch;
 class CombatPathingGoalPolicyCharge
 {
 public:
-	void CombatPathingGoalPolicyCharge_LoadGame(LoadSource* a_source);
+	void CombatPathingGoalPolicyCharge_LoadGame(BGSLoadGameBuffer* a_source);
 
 	CombatNavmeshSearch*                  pSearch;     // 00
 	BSNavmesh*                  Goal_pNavMesh;     // 08
@@ -4971,7 +4971,7 @@ public:
 	NiPointer<NiRefObject> spSearchData;  // 30
 };
 
-void CombatPathingGoalPolicyCharge::CombatPathingGoalPolicyCharge_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatPathingGoalPolicyCharge::CombatPathingGoalPolicyCharge_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 	CombatPathingGoalPolicyFindTargetLocation_LoadGame(this, apLoadGameBuffer);
 	spSearchData = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -5435,20 +5435,20 @@ struct RefPtr
     }
 };
 
-struct Arg;
+struct BGSLoadGameBuffer;
 
 struct CombatPathingSearchPolicyCharge
 {
     uint8_t prefix[0x18];
     RefPtr  spTargetLocationSearch;
     RefPtr  spSearchData;
-    void LoadGame(Arg* arg);
+    void LoadGame(BGSLoadGameBuffer* arg);
 };
 
-void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyCharge* self, Arg* arg);
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Arg* arg);
+void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyCharge* self, BGSLoadGameBuffer* arg);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* arg);
 
-void CombatPathingSearchPolicyCharge::LoadGame(Arg* apLoadGameBuffer)
+void CombatPathingSearchPolicyCharge::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatPathingSearchPolicyStandard_LoadGame(this, apLoadGameBuffer);
     spTargetLocationSearch = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -13097,7 +13097,7 @@ void CombatObjectT_Load_CombatDisableAimController(void* apLoadGameBuffer, Count
 
 // @f4 0x14085aa60  game/ai/combat/CombatObject.h:47
 namespace ns_CombatObjectT_Load_CombatPath {
-struct LoadStream;
+struct BGSLoadGameBuffer;
 
 struct NiRefObject
 {
@@ -13107,9 +13107,9 @@ struct NiRefObject
     volatile long m_uiRefCount;
 };
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadStream* stream);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* stream);
 
-void CombatObjectT_Load_CombatPath(LoadStream* apLoadGameBuffer, NiRefObject*& arspCombatObject)
+void CombatObjectT_Load_CombatPath(BGSLoadGameBuffer* apLoadGameBuffer, NiRefObject*& arspCombatObject)
 {
     NiRefObject* replacement = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     NiRefObject* previous = arspCombatObject;

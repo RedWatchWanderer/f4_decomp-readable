@@ -1023,7 +1023,7 @@ int* CombatCoverSearchData_QActor(CombatCoverSearchData* src, int* out) { *out =
 }   // namespace ns_CombatCoverSearchData_QActor
 
 // @f4 0x1410205f0  game/ai/combat/CombatCoverUtilities.h:267
-struct CoverSearchWeights
+struct CombatCoverSearchData
 {
     float distanceWeight;
     float directionWeight;
@@ -1036,7 +1036,7 @@ struct CoverSearchWeights
     float partialCoverWeight;
 };
 
-float CombatCoverSearchData_QActorAttackOffset(const CoverSearchWeights* weights, uint32_t aeCoverType)
+float CombatCoverSearchData_QActorAttackOffset(const CombatCoverSearchData* weights, uint32_t aeCoverType)
 {
     if (aeCoverType == COVER_HIGH)
         return weights->fullCoverWeight;

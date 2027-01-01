@@ -31389,7 +31389,7 @@
 },
 {
 "address":"0x141edcf50",
-"symbol":"?hkbFootIkModifier_Leg_operator_assign@ns_hkbFootIkModifier_Leg_operator_assign@@YAPEAXPEAUObject2@1@PEAUhkbFootIkModifier_Leg@1@@Z",
+"symbol":"?hkbFootIkModifier_Leg_operator_assign@ns_hkbFootIkModifier_Leg_operator_assign@@YAPEAXPEAUhkbFootIkModifier_Leg@1@0@Z",
 "size":316
 },
 {
@@ -81649,7 +81649,7 @@
 },
 {
 "address":"0x141a3a1b0",
-"symbol":"?inspectPrintRK@hks@hkbInternal@ns_hkbInternal_hks_inspectPrintRK@@YAXPEAUlua_State@23@PEAUHkStack@123@IAEA_K@Z",
+"symbol":"?inspectPrintRK@hks@hkbInternal@ns_hkbInternal_hks_inspectPrintRK@@YAXPEAUlua_State@23@PEAUMethod@123@IAEA_K@Z",
 "size":160
 },
 {
@@ -82204,7 +82204,7 @@
 },
 {
 "address":"0x141a3fb40",
-"symbol":"?hkbInternal_hks_findPrevious@@YAPEAULinkedNode@@PEAU1@0@Z",
+"symbol":"?hkbInternal_hks_findPrevious@@YAPEAUrg_state@hks@hkbInternal@@PEAU123@0@Z",
 "size":32
 },
 {
@@ -82259,7 +82259,7 @@
 },
 {
 "address":"0x141a40b90",
-"symbol":"?addTableRepl@hks@hkbInternal@ns_hkbInternal_hks_addTableRepl@@YAXPEAUlua_State@23@PEBDPEAUluaL_Buffer@23@PEBUHksRange@23@_K4@Z",
+"symbol":"?addTableRepl@hks@hkbInternal@ns_hkbInternal_hks_addTableRepl@@YAXPEAUlua_State@23@PEBDPEAUluaL_Buffer@23@PEBURegexCapture@123@_K4@Z",
 "size":270
 },
 {
@@ -82329,7 +82329,7 @@
 },
 {
 "address":"0x141a415e0",
-"symbol":"?string_reverse@hks@hkbInternal@ns_hkbInternal_hks_string_reverse@@YAHPEAUHksLuaState@3@@Z",
+"symbol":"?string_reverse@hks@hkbInternal@ns_hkbInternal_hks_string_reverse@@YAHPEAUlua_State@23@@Z",
 "size":133
 },
 {
@@ -82429,7 +82429,7 @@
 },
 {
 "address":"0x141a429b0",
-"symbol":"?hksi_bufferToStack@hkbInternal@ns_hkbInternal_hksi_bufferToStack@@YAXPEAUHksBuffer@12@@Z",
+"symbol":"?hksi_bufferToStack@hkbInternal@ns_hkbInternal_hksi_bufferToStack@@YAXPEAUluaL_Buffer@12@@Z",
 "size":212
 },
 {
@@ -83554,7 +83554,7 @@
 },
 {
 "address":"0x141a4e720",
-"symbol":"?hkbInternal_hks_Visitor_Node_destroy@@YAXPEAUSelf@@PEAUArg@@@Z",
+"symbol":"?hkbInternal_hks_Visitor_Node_destroy@@YAXPEAUSelf@@PEAUlua_State@hkbInternal@@@Z",
 "size":94
 },
 {

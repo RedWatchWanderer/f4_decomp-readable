@@ -138,7 +138,7 @@ extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* a
 extern "C" float fWarningTimer_uValue_str;
 
 // src: reasoned name
-struct Out
+struct GuardActorPackageData
 {
     uint8_t m_auGap00[0x10];
     union
@@ -153,7 +153,7 @@ struct Out
 };
 
 // src: reasoned name
-void AIProcess_ProcessGuardInit(void* self, void* apActor, Out* apData)
+void AIProcess_ProcessGuardInit(void* self, void* apActor, GuardActorPackageData* apData)
 {
     AIProcess_ProcessGuardStartTravelToLocation(self, apActor);
     struct Zero { uint64_t m_v; };
@@ -2705,7 +2705,7 @@ bool RequestWeaponSubGraph_AIProcess_High(const Actor* arActorC, const IO_TASK_P
 // @f4 0x140e636c0  game/ai/AIProcess_High.cpp:2993
 namespace ns_RequestDefaultSubGraph_BSAnimationGraphManager {
 struct QueryContext;
-struct QueryKey;
+struct BSAnimationGraphManager;
 struct QueryFilter;
 struct QueryVisitor;
 struct QueryOptions;
@@ -2725,7 +2725,7 @@ struct ResultArray
 void BSTArrayBase_ctor(uint32_t* count);
 void BSTArrayBase_dtor(uint32_t* count);
 void BSScrapArrayAllocator_Deallocate(ResultArray* results);
-bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BSAnimationGraphManager_SubgraphIdentifier(QueryContext* context, const QueryKey* key,
+bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BSAnimationGraphManager_SubgraphIdentifier(QueryContext* context, const BSAnimationGraphManager* key,
                    uint32_t* resultCount, ResultArray* results,
                    const QueryFilter* filter, QueryVisitor* visitor,
                    const QueryOptions* options);
@@ -2745,7 +2745,7 @@ inline void ResultArray::Release()
     BSTArrayBase_dtor(&count);
 }
 
-bool RequestDefaultSubGraph_BSAnimationGraphManager(QueryContext* arActorC, const QueryKey* arAnimationGraphManagerC,
+bool RequestDefaultSubGraph_BSAnimationGraphManager(QueryContext* arActorC, const BSAnimationGraphManager* arAnimationGraphManagerC,
                    const QueryFilter* arePriorityC, QueryVisitor* arSubGraphHandle,
                    const QueryOptions* arSubGraphID)
 {
@@ -6874,13 +6874,13 @@ struct BSTArray_EquippedItem {
 };
 
 struct Functor;
-struct LocalAIProcess;
+struct AIProcess;
 
 uint32_t AIProcess_High_lambda_c5a9f73b_operator_call(const Functor& arFunctor, EquippedItem* apItem);
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(const LocalAIProcess* apProcess);
-BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const LocalAIProcess* apProcess);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
+BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const AIProcess* apProcess);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_c5a9f73b(const LocalAIProcess* apProcess, uint8_t aeFormType, const Functor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_c5a9f73b(const AIProcess* apProcess, uint8_t aeFormType, const Functor& arFunctor)
 {
     BSSpinLock* pLock = AIProcess_GetEquippedItemArrayLock(apProcess);
     if (pLock)
@@ -7152,7 +7152,7 @@ void Projectile::Manager::ForEachProjectile(
 
 // @f4 0x140e67dd0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_ce48759b {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -7160,7 +7160,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_6e130bc2(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);

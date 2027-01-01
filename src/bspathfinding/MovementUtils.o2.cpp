@@ -171,9 +171,11 @@ void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float afNormalizedSpee
 }   // namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed
 
 // @f4 0x1424eb320  bspathfinding/MovementUtils.cpp:672
-struct LocalS { int f00; int f04; int f08; int f0c; int f10; int f14;
+namespace Movement {
+struct MaxSpeeds { int f00; int f04; int f08; int f0c; int f10; int f14;
                   int f18; int f1c; int f20; int f24; float value28; };
-float MovementUtils_DenormalizeAcceleration(float afAcceleration, LocalS* arCurrentMaxSpeeds) { return afAcceleration * arCurrentMaxSpeeds->value28; }
+}
+float MovementUtils_DenormalizeAcceleration(float afAcceleration, Movement::MaxSpeeds* arCurrentMaxSpeeds) { return afAcceleration * arCurrentMaxSpeeds->value28; }
 
 // @f4 0x1424ebe50  bspathfinding/MovementUtils.cpp:914
 bool MovementUtils_ComputeTimeAndDistanceToStop(float a, float b, float* outRatio, float* outValue)

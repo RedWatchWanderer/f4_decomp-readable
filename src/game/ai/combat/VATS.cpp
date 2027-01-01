@@ -2666,13 +2666,13 @@ void VATS::VATS_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }   // namespace ns_VATS_SaveGame
 
 // @f4 0x140fe5ce0  game/ai/combat/VATS.cpp:3076
-struct LoadStream;
+struct BGSLoadGameBuffer;
 struct Component;
 
-void BGSLoadGameBuffer_LoadDataEndian(LoadStream* stream, void* destination, uint32_t size, uint32_t elementSize);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* destination, uint32_t size, uint32_t elementSize);
 void VATS_SetMagicTimeSlowdown(Component* component, float value, float scale);
 
-void VATS_LoadGame(Component* component, LoadStream* apLoadGameBuffer)
+void VATS_LoadGame(Component* component, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     float scale = 1.0f;
     float value;
@@ -6250,15 +6250,15 @@ void BSTEventSource_VATSCommand::BSTEventSource_VATSCommand_dtor()
 
 // @f4 0x140feb080  game/ai/combat/VATS.cpp:442
 namespace ns_VATSCameraContext_dtor {
-struct CameraNode;
-void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(CameraNode* node);
+struct VATSCommand;
+void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSCommand* node);
 void UIUtils_PlayMenuSound_char(const char* eventName);
 
 struct VATSCameraContext
 {
     char cameraState[0x38];
-    CameraNode* spCameraCommand;
-    CameraNode* spPreviousCommand;
+    VATSCommand* spCameraCommand;
+    VATSCommand* spPreviousCommand;
     char trackingState[0x24];
     bool bCalculateHitFrame;
     char transitionState[0x1c];
@@ -6269,9 +6269,9 @@ struct VATSCameraContext
 
 void VATSCameraContext_ClearContext(VATSCameraContext* camera);
 
-inline void ClearCameraNode(CameraNode*& node)
+inline void ClearCameraNode(VATSCommand*& node)
 {
-    if (CameraNode* previous = node)
+    if (VATSCommand* previous = node)
     {
         node = 0;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(previous);

@@ -3225,7 +3225,7 @@ void CombatPathRequestWeightedMultiGoal::SetupRequest(CombatPath*)
 
 // @f4 0x1411dc7e0  game/ai/combat/CombatPath.cpp:1107
 namespace ns_CombatPathRequestWeightedMultiGoal_LoadGame {
-struct RecordReader;
+struct BGSLoadGameBuffer;
 struct IDArray
 {
     uint32_t* entries;
@@ -3235,15 +3235,15 @@ struct CombatPathRequestWeightedMultiGoal
 {
     CombatPathingRequest* spRequest;
     IDArray CostArray;
-    void LoadGame(RecordReader* reader);
+    void LoadGame(BGSLoadGameBuffer* reader);
 };
 
 void CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(CombatPathRequestWeightedMultiGoal* saved);
-uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(RecordReader* reader);
+uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer* reader);
 void BSTArray_float_BSTArrayHeapAllocator_SetSize(IDArray* ids, uint32_t count);
-void BGSLoadGameBuffer_LoadDataEndian(RecordReader* reader, uint32_t* entry, uint32_t size, uint32_t chunkSize);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* reader, uint32_t* entry, uint32_t size, uint32_t chunkSize);
 
-void CombatPathRequestWeightedMultiGoal::LoadGame(RecordReader* apLoadGameBuffer)
+void CombatPathRequestWeightedMultiGoal::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(this);
     const uint32_t saveGameArrayCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
@@ -3692,7 +3692,7 @@ void CombatPathRequestHover_SetupRequest(CombatPathRequestHover* self, CombatPat
 
 // @f4 0x1411dd180  game/ai/combat/CombatPath.cpp:1291
 namespace ns_CombatPathRequestHover_SaveGame {
-struct PathBuffer;
+struct BGSSaveGameBuffer;
 struct PathingStream;
 struct CombatPathingRequest;
 struct BSTSmartPointer_CombatPathingRequest;
@@ -3736,7 +3736,7 @@ struct PathingStreamDispatch
 struct PathingStream
 {
     const PathingStreamDispatch* dispatchTable;
-    PathBuffer* apSaveGameBuffer;
+    BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
 struct PathEntry
@@ -3755,15 +3755,15 @@ struct CombatPathRequestHover
 {
     BSTSmartPointer_CombatPathingRequest spRequest;
     BSTArray_BSPathingGoal DestinationArray;
-    void SaveGame(PathBuffer* buffer) const;
+    void SaveGame(BGSSaveGameBuffer* buffer) const;
 };
 
-PathingStream* PathingStreamSaveGame_ctor(PathingStream* stream, PathBuffer* buffer);
+PathingStream* PathingStreamSaveGame_ctor(PathingStream* stream, BGSSaveGameBuffer* buffer);
 void PathingStreamSaveGame_dtor(PathingStream* stream);
-void BGSSaveGameBuffer_SaveVariableSizedValue(PathBuffer* buffer, uint32_t count);
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buffer, uint32_t count);
 void BSPathingGoal_Write(const PathEntry* entry, PathingStream* stream);
 
-void CombatPathRequestHover::SaveGame(PathBuffer* apSaveGameBuffer) const
+void CombatPathRequestHover::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 {
     {
         PathingStream stream;
@@ -3940,7 +3940,7 @@ void ActionHandler::CombatPathRequestFlyingAttack_SetupRequest(const ActionEvent
 // @f4 0x1411dd440  game/ai/combat/CombatPath.cpp:1345
 namespace ns_CombatPathRequestFlyingAttack_LoadGame {
 struct Reference;
-struct ReferenceSource;
+struct BGSLoadGameBuffer;
 struct ReferencePtr
 {
     Reference* pPtr;
@@ -3950,13 +3950,13 @@ struct CombatPathRequestFlyingAttack
 {
     ReferencePtr spRequest;
     uint32_t hTarget;
-    void LoadGame(ReferenceSource* source);
+    void LoadGame(BGSLoadGameBuffer* source);
 };
 
 void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(ReferencePtr* reference);
-bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(ReferenceSource* source, uint32_t* handle);
+bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* source, uint32_t* handle);
 
-void CombatPathRequestFlyingAttack::LoadGame(ReferenceSource* apLoadGameBuffer)
+void CombatPathRequestFlyingAttack::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&spRequest);
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);
@@ -4113,7 +4113,7 @@ extern "C" void CombatPathDestinationLocation_SaveGame(CombatPathDestinationLoca
 
 // @f4 0x1411dd5b0  game/ai/combat/CombatPath.cpp:1392
 namespace ns_CombatPathDestinationLocation_LoadGame {
-struct RecordReader;
+struct BGSLoadGameBuffer;
 
 struct FormReference
 {
@@ -4126,13 +4126,13 @@ struct FormReference
 struct CombatPathDestinationLocation : FormReference
 {
     uint32_t fRadius;
-    void LoadGame(RecordReader* reader);
+    void LoadGame(BGSLoadGameBuffer* reader);
 };
 
-void BGSWorldLocation_LoadGame(FormReference* reference, RecordReader* reader);
-void BGSLoadGameBuffer_LoadDataEndian(RecordReader* reader, void* destination, uint32_t size, uint32_t chunkSize);
+void BGSWorldLocation_LoadGame(FormReference* reference, BGSLoadGameBuffer* reader);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* reader, void* destination, uint32_t size, uint32_t chunkSize);
 
-void CombatPathDestinationLocation::LoadGame(RecordReader* apLoadGameBuffer)
+void CombatPathDestinationLocation::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BGSWorldLocation_LoadGame(this, apLoadGameBuffer);
     return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fRadius, sizeof(fRadius), sizeof(uint32_t));
@@ -5302,26 +5302,26 @@ void CombatPathController_SaveGame(void* self, void* apSaveGameBuffer) {
 namespace ns_CombatPathController_LoadGame {
 
 
-struct LoadSource;
+struct BGSLoadGameBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* a_source);
 
 class CombatPathController;
 
-void CombatObjectT_LoadGame_CombatObject(CombatPathController* a_object, LoadSource* a_source);
+void CombatObjectT_LoadGame_CombatObject(CombatPathController* a_object, BGSLoadGameBuffer* a_source);
 
 // Loads the first part through CombatObjectT_LoadGame_CombatObject, then the object pointer at +0x10 from the source.
 class CombatPathController
 {
 public:
-	void CombatPathController_LoadGame(LoadSource* a_source);
+	void CombatPathController_LoadGame(BGSLoadGameBuffer* a_source);
 
 	void*                  unk00;     // 00
 	void*                  unk08;     // 08
 	NiPointer<NiRefObject> spNextController;  // 10
 };
 
-void CombatPathController::CombatPathController_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatPathController::CombatPathController_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 	CombatObjectT_LoadGame_CombatObject(this, apLoadGameBuffer);
 	spNextController = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -9226,7 +9226,7 @@ bool BSTScatterTableBase_RemoveImpl_CombatPath(HashMap* a_map, void** aKey)
 
 // @f4 0x1411e2110  game/ai/combat/CombatPath.inl:175
 namespace ns_CombatPathRequest_CombatPathingRequestAdapter_SaveGame {
-struct PathBuffer;
+struct BGSSaveGameBuffer;
 struct PathingStream;
 struct CombatPathingRequest;
 struct PathRootRef;
@@ -9270,14 +9270,14 @@ struct PathingStreamDispatch
 struct PathingStream
 {
     const PathingStreamDispatch* dispatchTable;
-    PathBuffer* apSaveGameBuffer;
+    BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
 
-PathingStream* PathingStreamSaveGame_ctor(PathingStream* stream, PathBuffer* buffer);
+PathingStream* PathingStreamSaveGame_ctor(PathingStream* stream, BGSSaveGameBuffer* buffer);
 void PathingStreamSaveGame_dtor(PathingStream* stream);
 
-void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(const PathRootRef& source, PathBuffer* apSaveGameBuffer)
+void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(const PathRootRef& source, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     PathingStream stream;
     PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);

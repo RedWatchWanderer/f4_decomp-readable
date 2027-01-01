@@ -3592,7 +3592,9 @@ namespace Scaleform
 // addr: 0x1421accc0
 // src: reasoned from game routine layout
 
-struct DataHolder
+namespace Scaleform {
+namespace GFx {
+struct ASStringNode
 {
     void* pData;
     void* pManager;
@@ -3600,15 +3602,17 @@ struct DataHolder
 
     void Scaleform_GFx_ASStringNode_ResolveLowercase_Impl();
 };
+}
+}
 
 struct Wrapper
 {
-    DataHolder* pNode;
+    Scaleform::GFx::ASStringNode* pNode;
 };
 
 void* Scaleform_GFx_ASConstString_ToLowerNode(Wrapper* wrapper)
 {
-    DataHolder* data = wrapper->pNode;
+    Scaleform::GFx::ASStringNode* data = wrapper->pNode;
     if (data->unk10 == 0)
         data->Scaleform_GFx_ASStringNode_ResolveLowercase_Impl();
 

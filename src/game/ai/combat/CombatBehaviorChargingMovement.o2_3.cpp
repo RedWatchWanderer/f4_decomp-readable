@@ -221,7 +221,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSideswipe_SaveGame(int, Comb
 
 // @f4 0x14087b530  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_SaveGame {
-class SaveWriter;
+class BGSSaveFormBuffer;
 
 // src: reasoned name. The marked entry of the stack: two references at +8 and +0x10.
 struct MarkedRefEntry {
@@ -237,11 +237,11 @@ struct CombatBehaviorThread {
     uint32_t uiStackPosition;  // 120
 };
 
-void CombatObjectT_Save_CombatObject(SaveWriter* writer, void* reference);  // writes a reference
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* writer, void* reference);  // writes a reference
 
 // src: reasoned name (one instance of a save template; the first parameter is unused). Writes both references of
 // the marked entry.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_SaveGame(void* owner, CombatBehaviorThread* apThread, SaveWriter* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSprintAway_SaveGame(void* owner, CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     MarkedRefEntry* entry = reinterpret_cast<MarkedRefEntry*>(apThread->Stack_pBuffer + apThread->uiStackPosition);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, entry->first);
@@ -3531,17 +3531,17 @@ void CombatSharedPathT_CombatPath_Update(CombatSharedPathT_CombatPath* path)
 // @f4 0x14087f540  game/ai/combat/CombatBehaviorTreeNode.inl:271
 namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextChargingMovement {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
-struct ThreadState;
+struct CombatBehaviorThread;
 
-extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
 void CombatBehaviorContextChargingMovement_Update(void* argument);  // the call made with the state installed
 
 // src: reasoned name (one instance of a template; the first parameter is unused). Installs the given state object
 // for this thread, calls 0x1408467a0 with the argument and puts the previous state back.
-void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextChargingMovement(void* owner, ThreadState* apThread, void* apContext)
+void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextChargingMovement(void* owner, CombatBehaviorThread* apThread, void* apContext)
 {
-    ThreadState* saved = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* saved = CombatBehaviorController_pCurrentThread;
     CombatBehaviorController_pCurrentThread = apThread;
     CombatBehaviorContextChargingMovement_Update(apContext);
     CombatBehaviorController_pCurrentThread = saved;
@@ -3928,17 +3928,17 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelect
 // CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_RandomChanceChildSelector: a filter's test of an object: true when both CombatBehaviorNode_Validate and RandomChanceChildSelector_Validate accept it (both are
 // always asked). The filter's own fields are not used. The filter and the object are private stand-ins in own words.
 
-struct TestedObject;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorNode_Validate(TestedObject* object);
-bool RandomChanceChildSelector_Validate(TestedObject* object);
+bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* object);
+bool RandomChanceChildSelector_Validate(CombatBehaviorTreeNode* object);
 
 struct ObjectFilter
 {
-    bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_RandomChanceChildSelector(TestedObject* object);
+    bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_RandomChanceChildSelector(CombatBehaviorTreeNode* object);
 };
 
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_RandomChanceChildSelector(TestedObject* apNode)
+bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChildSelector_RandomChanceChildSelector(CombatBehaviorTreeNode* apNode)
 {
     bool accepted = CombatBehaviorNode_Validate(apNode);
     if (!RandomChanceChildSelector_Validate(apNode))
@@ -3952,17 +3952,17 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorDynamicSele
 // CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorDynamicSelector: a filter's test of an object: true when both CombatBehaviorNode_Validate and ConditionalChildSelector_Validate accept it (both are
 // always asked). The filter's own fields are not used. The filter and the object are private stand-ins in own words.
 
-struct TestedObject;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorNode_Validate(TestedObject* object);
-bool ConditionalChildSelector_Validate(TestedObject* object);
+bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* object);
+bool ConditionalChildSelector_Validate(CombatBehaviorTreeNode* object);
 
 struct ObjectFilter
 {
-    bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorDynamicSelector(TestedObject* object);
+    bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorDynamicSelector(CombatBehaviorTreeNode* object);
 };
 
-bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorDynamicSelector(TestedObject* apNode)
+bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorDynamicSelector(CombatBehaviorTreeNode* apNode)
 {
     bool accepted = CombatBehaviorNode_Validate(apNode);
     if (!ConditionalChildSelector_Validate(apNode))

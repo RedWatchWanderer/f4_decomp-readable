@@ -29,13 +29,15 @@ struct Resource
     virtual Resource* _Decref();
 };
 
-struct Holder
+namespace std {
+struct _Fac_node
 {
     uint8_t pad0[0x8];
     Resource* inner;
 };
+}
 
-void std_Fac_node_dtor(Holder* apHolder, Tag)
+void std_Fac_node_dtor(std::_Fac_node* apHolder, Tag)
 {
     Resource* owned = apHolder->inner->_Decref();
     if (owned != nullptr)

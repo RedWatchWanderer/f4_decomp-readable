@@ -562,12 +562,12 @@ void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
 }   // namespace ns_MovementPostUpdateArbiter_LoadGame
 
 // @f4 0x142539950  bspathfinding/MovementPostUpdateArbiter.cpp:223
-struct Obj {
+struct MovementPostUpdateArbiter {
     char m_pad[0x38];
     float m_value;
 };
 
-float MovementPostUpdateArbiter_GetMovementSpeed(Obj* self) { return self->m_value; }
+float MovementPostUpdateArbiter_GetMovementSpeed(MovementPostUpdateArbiter* self) { return self->m_value; }
 
 // @f4 0x142539960  bspathfinding/MovementPostUpdateArbiter.cpp:231
 namespace ns_MovementPostUpdateArbiter_GetMovementDirection {

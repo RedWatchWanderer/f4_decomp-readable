@@ -715,7 +715,7 @@ void MissileProjectile_SaveGame(MissileProjectile* apArg1, BGSSaveFormBuffer* ap
 
 // @f4 0x140fc47c0  game/ai/combat/MissileProjectile.cpp:892
 namespace ns_MissileProjectile_LoadGame {
-struct SaveStream;
+struct BGSLoadFormBuffer;
 struct Projectile;
 
 struct ProjectileLoadState
@@ -726,9 +726,9 @@ struct ProjectileLoadState
     uint32_t stateFlags;
 };
 
-void Projectile_LoadGame(Projectile* projectile, SaveStream* stream);
-void BGSLoadGameBuffer_LoadData_NiMatrix3(SaveStream* stream, void* destination, uint32_t size);
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* destination, uint32_t size, uint32_t alignment);
+void Projectile_LoadGame(Projectile* projectile, BGSLoadFormBuffer* stream);
+void BGSLoadGameBuffer_LoadData_NiMatrix3(BGSLoadFormBuffer* stream, void* destination, uint32_t size);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* destination, uint32_t size, uint32_t alignment);
 
 struct Projectile
 {
@@ -738,10 +738,10 @@ struct Projectile
         return *reinterpret_cast<ProjectileLoadState*>(reinterpret_cast<char*>(this) + stateOffset);
     }
 
-    void MissileProjectile_LoadGame(SaveStream* stream);
+    void MissileProjectile_LoadGame(BGSLoadFormBuffer* stream);
 };
 
-void Projectile::MissileProjectile_LoadGame(SaveStream* apLoadGameBuffer)
+void Projectile::MissileProjectile_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Projectile_LoadGame(this, apLoadGameBuffer);
     ProjectileLoadState& state = LoadState();

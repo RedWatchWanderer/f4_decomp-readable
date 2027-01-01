@@ -330,15 +330,17 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_S
 // @f4 0x1427afd10  bsshader/visibility/BSPrecomputedVisibility.cpp:1410
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt_BSTArray {
 struct NiAVObject;
-struct VisibilityQuery;
-struct VisibilityContext;
+struct NiCamera;
+namespace Umbra {
+struct ShadowCullerExt;
+}
 struct VisibilityBounds;
 struct VisibilityResult;
 
-bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray(NiAVObject* object, VisibilityQuery* query, VisibilityContext* context,
+bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray(NiAVObject* object, NiCamera* query, Umbra::ShadowCullerExt* context,
                    bool updateFlags, bool updateChildren, const VisibilityBounds* bounds, VisibilityResult* result);
 
-bool BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt_BSTArray(void*, NiAVObject* ap3D, VisibilityQuery* apCamera, VisibilityContext* apUmbraObject,
+bool BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt_BSTArray(void*, NiAVObject* ap3D, NiCamera* apCamera, Umbra::ShadowCullerExt* apUmbraObject,
                    bool abUpdateFadeNodes, bool aUpdateTrackVisibility, const VisibilityBounds* apOUTVisibleObjects, VisibilityResult* apOUTDynamicObjectBoundsA)
 {
     return BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTArray(ap3D, apCamera, apUmbraObject, abUpdateFadeNodes, aUpdateTrackVisibility, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);

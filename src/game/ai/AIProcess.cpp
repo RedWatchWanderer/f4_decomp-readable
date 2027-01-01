@@ -5196,7 +5196,7 @@ int AIProcess_lambda_dfdc824d_operator_call(Target** slot)
 }   // namespace ns_AIProcess_lambda_dfdc824d_operator_call
 
 // @f4 0x140e31a20  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -5207,7 +5207,7 @@ struct Owner6 {
 };
 
 // AIProcess_lambda_2620f1c6_operator_call: notify the optional object, then report success.
-int AIProcess_lambda_2620f1c6_operator_call(void* self, Owner6* apAlias)
+int AIProcess_lambda_2620f1c6_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -6887,12 +6887,12 @@ void QuickSort_TESPackage(SortList* arArray, void* arFunctor)
 // @f4 0x140e33370  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_EquippedItem {
 class SortedArray;
-struct ArrayEntry;
+struct EquippedItem;
 
-extern int32_t FindFirstGreaterEqualSorted_EquippedItem(const SortedArray* entries, const ArrayEntry& entry);
-extern void BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_EquippedItem(const SortedArray* entries, const EquippedItem& entry);
+extern void BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const EquippedItem& entry);
 
-int32_t SortedInsert_EquippedItem(SortedArray* arArray, const ArrayEntry& arValue)
+int32_t SortedInsert_EquippedItem(SortedArray* arArray, const EquippedItem& arValue)
 {
     const int32_t index = FindFirstGreaterEqualSorted_EquippedItem(arArray, arValue);
     if (index != -1)
@@ -7317,16 +7317,18 @@ struct Results
     char resultsA_pScrapHeap[8]; // +0x28
 };
 
-struct Helper
+namespace AIProcessPriv {
+struct AddIfHelper
 {
     Results* rResults;
     uint32_t hRef;
 };
+}
 
 #define LocalMemoryManager MemoryManager
 class LocalMemoryManager
 {
-    friend uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper*, BGSInventoryItem*);
+    friend uint32_t AIProcessPriv_AddIfHelper_operator_call(AIProcessPriv::AddIfHelper*, BGSInventoryItem*);
 public:
     void Deallocate(void* p, bool b);
 protected:
@@ -7341,7 +7343,7 @@ extern "C" uint32_t BGSInventoryItem_SumStackCounts(BGSInventoryItem* item);
 extern "C" uint32_t BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Add(void* arr, ObjectstoAcquire* e);
 extern "C" void ExtraDataList_dtor(ExtraDataList* r);
 
-uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper* self, BGSInventoryItem* arItem)
+uint32_t AIProcessPriv_AddIfHelper_operator_call(AIProcessPriv::AddIfHelper* self, BGSInventoryItem* arItem)
 {
     Results* r = self->rResults;
     if (!(r->eFormType && TESPackage_FormMatchesPackageObjectType(arItem->pObject, r->eFormType)) &&

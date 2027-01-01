@@ -120,14 +120,14 @@ BSEventNotifyControl UIBlurManager::ProcessEvent(const BlurEvent& arEvent, BSTEv
 // @f4 0x1412b83f0  game/interface/UIBlurManager.cpp:82
 extern "C" void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(void*);
 
-struct Self {
+struct UIBlurManager {
     long long f0;
     long long f1;
     long long f2;
     void* pBlurEffect;
 };
 
-void UIBlurManager_StartSaveGame(Self* self)
+void UIBlurManager_StartSaveGame(UIBlurManager* self)
 {
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(self->pBlurEffect);
 }

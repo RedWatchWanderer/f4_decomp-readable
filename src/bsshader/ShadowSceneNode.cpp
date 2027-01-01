@@ -1048,7 +1048,7 @@ struct SceneItems {
   Iterator begin() const { return empty() ? 0 : data(); }
 };
 
-struct RenderView;
+struct BSCullingProcess;
 struct ShadowSceneNode {
   char renderState[0x148];
   unsigned counts[3];
@@ -1064,8 +1064,8 @@ extern ShadowSceneNode *BSShaderManager_St[5];
 extern unsigned BSDFTiledLighting_uiNumLights[], BSDFTiledLighting_uiBuffer;
 extern void ShadowSceneNode_AddQueuedLight(ShadowSceneNode *, BSLight *);
 extern void ShadowSceneNode_RemoveQueuedLight(ShadowSceneNode *, NiPointer_BSLight &);
-extern unsigned ShadowSceneNode_UpdateLightList(ShadowSceneNode *, SceneItems &, RenderView *);
-void ShadowSceneNode_ProcessAllQueuedLights(RenderView *apCullingProcess) {
+extern unsigned ShadowSceneNode_UpdateLightList(ShadowSceneNode *, SceneItems &, BSCullingProcess *);
+void ShadowSceneNode_ProcessAllQueuedLights(BSCullingProcess *apCullingProcess) {
   BSDFTiledLighting_uiNumLights[BSDFTiledLighting_uiBuffer] = 0;
   for (unsigned n = 0; n < 5; ++n) {
     ShadowSceneNode *pass = BSShaderManager_St[n];

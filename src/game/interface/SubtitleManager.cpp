@@ -193,7 +193,7 @@ int SubtitleManager_lambda_108e8e09_operator_call(Target** slot)
 
 // @f4 0x1412b3950  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -204,7 +204,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int SubtitleManager_lambda_bbd91feb_operator_call(void* self, Closable21e* apAlias)
+int SubtitleManager_lambda_bbd91feb_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

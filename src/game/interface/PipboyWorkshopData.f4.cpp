@@ -613,10 +613,10 @@ void PipboyWorkshopData::PopulateEntry(const TESObjectREFR& arWorkshop, const BG
 // @f4 0x140c49320  game/interface/PipboyWorkshopData.cpp:210
 namespace ns_PipboyWorkshopData_PopulateEntry_ActorValueInfo {
 class PipboyWorkshopData;
-struct NameSource;
+struct ActorValueInfo;
 struct NameTarget;
 
-const char* ActorValueInfo_GetActorValueName(NameSource* source);
+const char* ActorValueInfo_GetActorValueName(ActorValueInfo* source);
 
 // A counted name string.
 struct BSFixedStringCS {
@@ -634,7 +634,7 @@ void PipboyWorkshopData_PopulateEntry_BSFixedStringCS(NameTarget* target, const 
 typedef uint32_t (*ValueGetter)(NameTarget* target);
 
 // Applies the source's name with the getter's value to target.
-void PipboyWorkshopData_PopulateEntry_ActorValueInfo(PipboyWorkshopData* unused, NameTarget* arWorkshop, NameSource* arInfo, ValueGetter* arGetValue, void* arData) {
+void PipboyWorkshopData_PopulateEntry_ActorValueInfo(PipboyWorkshopData* unused, NameTarget* arWorkshop, ActorValueInfo* arInfo, ValueGetter* arGetValue, void* arData) {
     BSFixedStringCS name(ActorValueInfo_GetActorValueName(arInfo));
     PipboyWorkshopData_PopulateEntry_BSFixedStringCS(arWorkshop, name, (*arGetValue)(arWorkshop), 0, arData);
 }

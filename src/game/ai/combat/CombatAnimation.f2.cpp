@@ -357,18 +357,18 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
 }   // namespace ns_CombatAnimation_ExecuteTween_float
 
 // @f4 0x140ff9f50  game/ai/combat/CombatAnimation.cpp:315
-struct ScaledObject {
+struct CombatAnimation {
     uint8_t pad00[8];
     void* ActionData_spRef;
     uint8_t pad10[0x50];
     uint8_t transform[1];
 };
 
-bool CombatAnimation_LoadClipData(ScaledObject* self);
+bool CombatAnimation_LoadClipData(CombatAnimation* self);
 bool AnimationSystemUtils_GetAnimationTranslation(void* transform, Vector3* out);
 float TESObjectREFR_GetScale(void* sceneNode);
 
-float CombatAnimation_GetDistance(ScaledObject* self)
+float CombatAnimation_GetDistance(CombatAnimation* self)
 {
     Vector3 offset;
     if (CombatAnimation_LoadClipData(self) && AnimationSystemUtils_GetAnimationTranslation(self->transform, &offset)) {

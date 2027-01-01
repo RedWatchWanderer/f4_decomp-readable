@@ -364,7 +364,8 @@ struct Node
     Node* pPreviousFrame;               // 0x8
 };
 
-struct Owner
+namespace BSScript {
+struct Stack
 {
     uint8_t pad0[0x60];
     Node* pTop;               // 0x60
@@ -372,12 +373,13 @@ struct Owner
     uint8_t lock[0x28];       // 0x70
     Inner* kObjToUnbind;             // 0x98
 };
+}
 
 void BSScript_Variable_PreSave(void* a);
 void BSScript_Internal_WritableStringTable_AddToStringTable(void* a, void* b);
 void BSScript_StackFrame_PreSave(Node* n, Visitor* v, void* c);
 
-void BSScript_Stack_PreSave(Owner* self, Visitor* v, void* c)
+void BSScript_Stack_PreSave(BSScript::Stack* self, Visitor* v, void* c)
 {
     BSScript_Variable_PreSave(self->lock);
     if (self->kObjToUnbind)

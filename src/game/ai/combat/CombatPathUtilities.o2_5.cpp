@@ -7651,7 +7651,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestFlyingAttack(uint8_
 
 // @f4 0x141235660  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
-struct SaveBuffer;
+struct BGSSaveGameBuffer;
 struct PathRegistry;
 struct MemoryManager;
 struct CombatPathT;
@@ -7676,7 +7676,7 @@ struct BSTSmartPointer_BSPathingSolution {
 struct PathSaveStream {
     typedef void (*WritePath)(PathSaveStream*, BSTSmartPointer_BSPathingSolution*);
     const WritePath* dispatch;
-    SaveBuffer* buffer;
+    BGSSaveGameBuffer* buffer;
 
     void Write(BSTSmartPointer_BSPathingSolution& path)
     {
@@ -7696,10 +7696,10 @@ extern "C" {
     extern PathRegistry* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
     extern MemoryManager MemoryManager_Instance_cbuffer;
     extern int32_t MemoryManager_Instance_uiinitFence;
-    void CombatSharedPathT_CombatPath_SaveGame(CombatPathT*, SaveBuffer*);
-    void CombatPathRequestHover_SaveGame(const CombatPathRequestHover* snapshot, SaveBuffer* buffer);
+    void CombatSharedPathT_CombatPath_SaveGame(CombatPathT*, BGSSaveGameBuffer*);
+    void CombatPathRequestHover_SaveGame(const CombatPathRequestHover* snapshot, BGSSaveGameBuffer* buffer);
 
-    void PathingStreamSaveGame_ctor(PathSaveStream*, SaveBuffer*);
+    void PathingStreamSaveGame_ctor(PathSaveStream*, BGSSaveGameBuffer*);
     void PathingStreamSaveGame_dtor(PathSaveStream*);
     void CombatPathManager_GetPath(PathRegistry*, CombatPathT*, BSTSmartPointer_BSPathingSolution*);
     void BSPathingSolution_dtor(BSPathingSolution*);
@@ -7707,7 +7707,7 @@ extern "C" {
     void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 }
 
-void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestHover(CombatPathT* path, SaveBuffer* apSaveGameBuffer)
+void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestHover(CombatPathT* path, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatSharedPathT_CombatPath_SaveGame(path, apSaveGameBuffer);
     CombatPathRequestHover_SaveGame(&path->snapshot, apSaveGameBuffer);
@@ -7845,7 +7845,7 @@ void SharedOrbitPath::Save(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x141236140  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
-struct SaveBuffer;
+struct BGSSaveGameBuffer;
 struct PathRegistry;
 struct MemoryManager;
 struct CombatPathT;
@@ -7875,7 +7875,7 @@ struct BSTSmartPointer_BSPathingSolution {
 struct PathSaveStream {
     typedef void (*WritePath)(PathSaveStream*, BSTSmartPointer_BSPathingSolution*);
     const WritePath* dispatch;
-    SaveBuffer* buffer;
+    BGSSaveGameBuffer* buffer;
 
     void Write(BSTSmartPointer_BSPathingSolution& path)
     {
@@ -7896,10 +7896,10 @@ extern "C" {
     extern PathRegistry* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
     extern MemoryManager MemoryManager_Instance_cbuffer;
     extern int32_t MemoryManager_Instance_uiinitFence;
-    void CombatSharedPathT_CombatPath_SaveGame(CombatPathT*, SaveBuffer*);
-    void CombatPathRequestWeightedMultiGoal_SaveGame(PathGoal*, SaveBuffer*);
-    void CombatPathDestinationLocations_SaveGame(PathSettings*, SaveBuffer*);
-    void PathingStreamSaveGame_ctor(PathSaveStream*, SaveBuffer*);
+    void CombatSharedPathT_CombatPath_SaveGame(CombatPathT*, BGSSaveGameBuffer*);
+    void CombatPathRequestWeightedMultiGoal_SaveGame(PathGoal*, BGSSaveGameBuffer*);
+    void CombatPathDestinationLocations_SaveGame(PathSettings*, BGSSaveGameBuffer*);
+    void PathingStreamSaveGame_ctor(PathSaveStream*, BGSSaveGameBuffer*);
     void PathingStreamSaveGame_dtor(PathSaveStream*);
     void CombatPathManager_GetPath(PathRegistry*, CombatPathT*, BSTSmartPointer_BSPathingSolution*);
     void BSPathingSolution_dtor(BSPathingSolution*);
@@ -7907,7 +7907,7 @@ extern "C" {
     void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 }
 
-void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal(CombatPathT* path, SaveBuffer* apSaveGameBuffer)
+void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal(CombatPathT* path, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatSharedPathT_CombatPath_SaveGame(path, apSaveGameBuffer);
     CombatPathRequestWeightedMultiGoal_SaveGame(&path->goal, apSaveGameBuffer);

@@ -680,13 +680,15 @@ void ProcessLists::ForHighProcessArray(void* destination)
 // @f4 0x1408455e0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_AimModelPlayerComponent {
 class SortedArray;
-struct ArrayEntry;
-typedef int (*EntryCompare)(const ArrayEntry& left, const ArrayEntry& right);
+struct AimModelPlayerComponent {
+struct ActorTarget;
+};
+typedef int (*EntryCompare)(const AimModelPlayerComponent::ActorTarget& left, const AimModelPlayerComponent::ActorTarget& right);
 
-extern int32_t FindFirstGreaterEqualSorted_AimModelPlayerComponent(const SortedArray* entries, const ArrayEntry& entry, EntryCompare compare);
-extern void BSTArray_Insert_AimModelPlayerComponent(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_AimModelPlayerComponent(const SortedArray* entries, const AimModelPlayerComponent::ActorTarget& entry, EntryCompare compare);
+extern void BSTArray_Insert_AimModelPlayerComponent(SortedArray* entries, uint32_t index, const AimModelPlayerComponent::ActorTarget& entry);
 
-int32_t SortedInsert_AimModelPlayerComponent(SortedArray* arArray, const ArrayEntry& arValue, EntryCompare arFunctor)
+int32_t SortedInsert_AimModelPlayerComponent(SortedArray* arArray, const AimModelPlayerComponent::ActorTarget& arValue, EntryCompare arFunctor)
 {
     const int32_t index = FindFirstGreaterEqualSorted_AimModelPlayerComponent(arArray, arValue, arFunctor);
     if (index != -1)

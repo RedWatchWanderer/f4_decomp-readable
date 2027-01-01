@@ -4877,21 +4877,21 @@ void BSCullingGroup_operator_delete(void* ptr)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSShadowFrustumLight {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSShadowFrustumLight* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShadowFrustumLight_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSShadowFrustumLight_operator_assign(RefCell42a* self, BSShadowFrustumLight* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSShadowFrustumLight* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -5728,10 +5728,10 @@ void Renderer::BSGraphics_Renderer_SetCSTexture(uint32_t auiStage, Texture* apTe
 }   // namespace ns_BSGraphics_Renderer_SetCSTexture
 
 // @f4 0x142859b60  bsmain/BSCullingProcess.h:220
-struct CullingContext;
+struct BSCompoundFrustum;
 struct CullingWork {
     unsigned char frustumAndVisibility[0x3a60];
-    CullingContext* context;
+    BSCompoundFrustum* context;
     unsigned count;
     unsigned workFlags;
 };
@@ -5783,11 +5783,11 @@ struct CullingQueues {
     unsigned char pCullingPlanes[0x60];
     BlockQueue<WorkList, 16> kP1SubGroupA;
     WorkList lists[3];
-    CullingContext* pCompoundFrustum;
+    BSCompoundFrustum* pCompoundFrustum;
 
-    void BSCullingGroup_SetCompoundFrustum(CullingContext* newContext);
+    void BSCullingGroup_SetCompoundFrustum(BSCompoundFrustum* newContext);
 };
-void CullingQueues::BSCullingGroup_SetCompoundFrustum(CullingContext* newContext) {
+void CullingQueues::BSCullingGroup_SetCompoundFrustum(BSCompoundFrustum* newContext) {
     pCompoundFrustum = newContext;
     for (CullingWork& item : lists[0].work)
         item.context = pCompoundFrustum;

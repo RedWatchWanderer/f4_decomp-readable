@@ -673,14 +673,14 @@ struct HandleTargetReference {
 };
 
 // src: reasoned name. An object holding a reference at +0x180.
-struct ReferenceHolder180 {
+struct DialogueCameraState {
     char unk000[0x180];
     HandleTargetReference* spDialogueTarget;  // 180
 };
 
 // src: reasoned name (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
 // stores it and drops the old one's reference.
-void DialogueCameraState_SetCameraTarget(ReferenceHolder180* holder, HandleTargetReference* const* source)
+void DialogueCameraState_SetCameraTarget(DialogueCameraState* holder, HandleTargetReference* const* source)
 {
     HandleTargetReference* object = *source;
     HandleTargetReference* old = holder->spDialogueTarget;

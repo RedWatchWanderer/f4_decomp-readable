@@ -2176,7 +2176,8 @@ void AppendRecord(RecordList* self)
 // @f4 0x142929320  bssystemmonitor/BSSystemMonitorMessage.h:1502
 // A record stored in the table below: a 256-character name, an 8-character extension and the
 // per-record data that follows them.
-struct TableEntry {
+struct BSSystemMonitorMessageTextureInfoSendPacket {
+struct TextureInfo {
     char Name[0x100];
     char Format[8];
     uint32_t ResourceId_uiFile;
@@ -2194,22 +2195,23 @@ struct TableEntry {
     uint32_t unk13c;
     uint64_t RefCount;
 };
+};
 
 // Copies one record over another.  Defined elsewhere.
-void BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign(TableEntry* dest, const TableEntry* source);
+void BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign(BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo* dest, const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo* source);
 
 // A table whose records live directly behind a small header.
 struct EntryTable {
     void* vtable;
     uint32_t eType;
     uint32_t NumInfo;
-    TableEntry entries[1];
+    BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo entries[1];
 };
 
 // Appends a copy of the given record to the table and returns nothing.
-void BSSystemMonitorMessageTextureInfoSendPacket_AddInfo(EntryTable* table, const TableEntry* entry)
+void BSSystemMonitorMessageTextureInfoSendPacket_AddInfo(EntryTable* table, const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo* entry)
 {
-    TableEntry* slot = &table->entries[table->NumInfo];
+    BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo* slot = &table->entries[table->NumInfo];
     BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign(slot, entry);
     table->NumInfo++;
 }
@@ -2455,14 +2457,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSSysMonFrameCaptured;
 class BSTEventSource_BSSysMonFrameCaptured;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSSysMonFrameCaptured* source) = 0;
+    virtual int ProcessEvent(const BSSysMonFrameCaptured* event, BSTEventSource_BSSysMonFrameCaptured* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2475,12 +2477,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSSysMonFrameCaptured_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSSysMonFrameCaptured_Notify(const BSSysMonFrameCaptured* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSSysMonFrameCaptured::BSTEventSource_BSSysMonFrameCaptured_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSSysMonFrameCaptured::BSTEventSource_BSSysMonFrameCaptured_Notify(const BSSysMonFrameCaptured* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

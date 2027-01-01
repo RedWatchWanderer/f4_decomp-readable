@@ -224,7 +224,7 @@ void* MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface(MovementPlanne
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface
 
 // @f4 0x142549230  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:95
-struct Setter {
+struct MovementPlannerAgentNavmeshBounds {
     void* f00;
     void* f08;
     void* pMovementState;
@@ -234,7 +234,7 @@ struct Setter {
     void* pRegisterInterface;
 };
 
-void MovementPlannerAgentNavmeshBounds_RegisterWithController(Setter* self, void* value) {
+void MovementPlannerAgentNavmeshBounds_RegisterWithController(MovementPlannerAgentNavmeshBounds* self, void* value) {
     self->pRegisterInterface = value;
 }
 

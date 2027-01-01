@@ -601,7 +601,7 @@ void Data::HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*apLoadGameBuffer){
 
 // @f4 0x1412778c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -612,7 +612,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int HelpMessageManager_lambda_987a7f71_operator_call(void* self, Closable21e* apAlias)
+int HelpMessageManager_lambda_987a7f71_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

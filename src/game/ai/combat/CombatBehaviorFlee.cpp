@@ -620,7 +620,7 @@ int CombatBehaviorFlee_lambda_fd3956f0_operator_call(Node** a, Node* arShape) {
 
 // @f4 0x14113d1d0  game/ai/combat/CombatBehaviorFlee.cpp:79
 namespace ns_CombatBehaviorTreeFlee_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeFlee;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -628,12 +628,14 @@ struct TreeNode {
     TreeNode** children;
     uint32_t count, capacity;
 };
-struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase {
     void Release();
+};
 };
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-inline void TreeBranch::Release() {
+inline void CombatBehaviorTree::TreeBuilder::Release() {
     if (data) {
         Deallocate();
         size = 0;
@@ -647,12 +649,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
-TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
-TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(CombatBehaviorTree::TreeBuilder*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeFlee*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -704,7 +706,7 @@ bool RandomBoolChance(float);
 float GetGameSettingValue_float(GameSetting*);
 extern GameSetting fCombatFleePanicChance;
 
-void CombatBehaviorTreeFlee_Initialize(BehaviorTree* tree) {
+void CombatBehaviorTreeFlee_Initialize(CombatBehaviorTreeFlee* tree) {
     EvaluationNode* boost;
     if (EvaluationNode* storage=AllocateNode<EvaluationNode>()) {
         CombatBehaviorTreeNode_ctor(storage);
@@ -830,7 +832,7 @@ void CombatBehaviorTreeFlee_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&checkFlee->name,BSFixedString_ctor_char(&checkFleeName,checkFleeLabel));
     BSFixedString_dtor(&checkFleeName);
     CombatBehaviorTreeNode_AddChild(checkFlee,fleeSelector);
-    TreeBranch fleeSelectorBranch;
+    CombatBehaviorTree::TreeBuilder fleeSelectorBranch;
     CombatBehaviorTree_AddNode(&fleeSelectorBranch,"Flee Selector",fleeSelector);
     EvaluationNode* start;
     if (EvaluationNode* storage=AllocateNode<EvaluationNode>()) {
@@ -883,7 +885,7 @@ void CombatBehaviorTreeFlee_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomPanic->name,BSFixedString_ctor_char(&randomPanicName,randomPanicLabel));
     BSFixedString_dtor(&randomPanicName);
     CombatBehaviorTreeNode_AddChild(randomPanic,panic);
-    TreeBranch panicBranch;
+    CombatBehaviorTree::TreeBuilder panicBranch;
     CombatBehaviorTree_AddNode(&panicBranch,"Panic",panic);
     TreeNode* panicSequence;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -901,57 +903,57 @@ void CombatBehaviorTreeFlee_Initialize(BehaviorTree* tree) {
     } else {
         context=0;
     }
-    TreeBranch boostBranch;
-    TreeBranch* boostBranchLink=CombatBehaviorTree_AddNode(&boostBranch,"Boost Confidence",boost);
-    TreeBranch hideBranch;
-    TreeBranch* hideBranchLink=CombatBehaviorTree_AddNode(&hideBranch,"Hide",hide);
-    TreeBranch* hideChildren=CombatBehaviorTree_TreeBuilder_operator_comma(hideBranchLink,boostBranchLink);
-    TreeBranch hideSelectorBranch;
-    TreeBranch* hideSelectorBranchLink=CombatBehaviorTree_AddNode(&hideSelectorBranch,"Hide Selector",hideSelector);
-    TreeBranch* hideSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(hideSelectorBranchLink,hideChildren);
-    TreeBranch turnBranch;
-    TreeBranch* turnBranchLink=CombatBehaviorTree_AddNode(&turnBranch,"Turn Around",turn);
-    TreeBranch trackBranch;
-    TreeBranch* trackBranchLink=CombatBehaviorTree_AddNode(&trackBranch,"Track Target",track);
-    TreeBranch* trackChildren=CombatBehaviorTree_TreeBuilder_operator_comma(trackBranchLink,turnBranchLink);
+    CombatBehaviorTree::TreeBuilder boostBranch;
+    CombatBehaviorTree::TreeBuilder* boostBranchLink=CombatBehaviorTree_AddNode(&boostBranch,"Boost Confidence",boost);
+    CombatBehaviorTree::TreeBuilder hideBranch;
+    CombatBehaviorTree::TreeBuilder* hideBranchLink=CombatBehaviorTree_AddNode(&hideBranch,"Hide",hide);
+    CombatBehaviorTree::TreeBuilder* hideChildren=CombatBehaviorTree_TreeBuilder_operator_comma(hideBranchLink,boostBranchLink);
+    CombatBehaviorTree::TreeBuilder hideSelectorBranch;
+    CombatBehaviorTree::TreeBuilder* hideSelectorBranchLink=CombatBehaviorTree_AddNode(&hideSelectorBranch,"Hide Selector",hideSelector);
+    CombatBehaviorTree::TreeBuilder* hideSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(hideSelectorBranchLink,hideChildren);
+    CombatBehaviorTree::TreeBuilder turnBranch;
+    CombatBehaviorTree::TreeBuilder* turnBranchLink=CombatBehaviorTree_AddNode(&turnBranch,"Turn Around",turn);
+    CombatBehaviorTree::TreeBuilder trackBranch;
+    CombatBehaviorTree::TreeBuilder* trackBranchLink=CombatBehaviorTree_AddNode(&trackBranch,"Track Target",track);
+    CombatBehaviorTree::TreeBuilder* trackChildren=CombatBehaviorTree_TreeBuilder_operator_comma(trackBranchLink,turnBranchLink);
     trackChildren=CombatBehaviorTree_TreeBuilder_operator_comma(trackChildren,hideSelectorChildren);
-    TreeBranch parallelBranch;
-    TreeBranch* parallelBranchLink=CombatBehaviorTree_AddNode(&parallelBranch,"Hide Parallel",parallel);
-    TreeBranch* parallelChildren=CombatBehaviorTree_TreeBuilder_operator_index(parallelBranchLink,trackChildren);
-    TreeBranch boostAfterHideBranch;
-    TreeBranch* boostAfterHideBranchLink=CombatBehaviorTree_AddNode(&boostAfterHideBranch,"Boost Confidence",boostAfterHide);
-    TreeBranch unrestrictedBranch;
-    TreeBranch* unrestrictedBranchLink=CombatBehaviorTree_AddNode(&unrestrictedBranch,"Unrestricted Flee",unrestricted);
-    TreeBranch fleeBranch;
-    TreeBranch* fleeBranchLink=CombatBehaviorTree_AddNode(&fleeBranch,"Flee",flee);
-    TreeBranch coverBranch;
-    TreeBranch* coverBranchLink=CombatBehaviorTree_AddNode(&coverBranch,"Flee To Cover",cover);
-    TreeBranch doorBranch;
-    TreeBranch* doorBranchLink=CombatBehaviorTree_AddNode(&doorBranch,"Flee Through Door",door);
-    TreeBranch allyBranch;
-    TreeBranch* allyBranchLink=CombatBehaviorTree_AddNode(&allyBranch,"Flee To Ally",ally);
-    TreeBranch* allyChildren=CombatBehaviorTree_TreeBuilder_operator_comma(allyBranchLink,doorBranchLink);
+    CombatBehaviorTree::TreeBuilder parallelBranch;
+    CombatBehaviorTree::TreeBuilder* parallelBranchLink=CombatBehaviorTree_AddNode(&parallelBranch,"Hide Parallel",parallel);
+    CombatBehaviorTree::TreeBuilder* parallelChildren=CombatBehaviorTree_TreeBuilder_operator_index(parallelBranchLink,trackChildren);
+    CombatBehaviorTree::TreeBuilder boostAfterHideBranch;
+    CombatBehaviorTree::TreeBuilder* boostAfterHideBranchLink=CombatBehaviorTree_AddNode(&boostAfterHideBranch,"Boost Confidence",boostAfterHide);
+    CombatBehaviorTree::TreeBuilder unrestrictedBranch;
+    CombatBehaviorTree::TreeBuilder* unrestrictedBranchLink=CombatBehaviorTree_AddNode(&unrestrictedBranch,"Unrestricted Flee",unrestricted);
+    CombatBehaviorTree::TreeBuilder fleeBranch;
+    CombatBehaviorTree::TreeBuilder* fleeBranchLink=CombatBehaviorTree_AddNode(&fleeBranch,"Flee",flee);
+    CombatBehaviorTree::TreeBuilder coverBranch;
+    CombatBehaviorTree::TreeBuilder* coverBranchLink=CombatBehaviorTree_AddNode(&coverBranch,"Flee To Cover",cover);
+    CombatBehaviorTree::TreeBuilder doorBranch;
+    CombatBehaviorTree::TreeBuilder* doorBranchLink=CombatBehaviorTree_AddNode(&doorBranch,"Flee Through Door",door);
+    CombatBehaviorTree::TreeBuilder allyBranch;
+    CombatBehaviorTree::TreeBuilder* allyBranchLink=CombatBehaviorTree_AddNode(&allyBranch,"Flee To Ally",ally);
+    CombatBehaviorTree::TreeBuilder* allyChildren=CombatBehaviorTree_TreeBuilder_operator_comma(allyBranchLink,doorBranchLink);
     allyChildren=CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree_TreeBuilder_operator_comma(allyChildren,coverBranchLink),fleeBranchLink);
     allyChildren=CombatBehaviorTree_TreeBuilder_operator_comma(allyChildren,unrestrictedBranchLink);
     allyChildren=CombatBehaviorTree_TreeBuilder_operator_comma(allyChildren,boostAfterHideBranchLink);
-    TreeBranch* fleeSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&fleeSelectorBranch,allyChildren);
-    TreeBranch startBranch;
-    TreeBranch* startBranchLink=CombatBehaviorTree_AddNode(&startBranch,"Start Flee",start);
-    TreeBranch* startChildren=CombatBehaviorTree_TreeBuilder_operator_comma(startBranchLink,fleeSelectorChildren);
+    CombatBehaviorTree::TreeBuilder* fleeSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&fleeSelectorBranch,allyChildren);
+    CombatBehaviorTree::TreeBuilder startBranch;
+    CombatBehaviorTree::TreeBuilder* startBranchLink=CombatBehaviorTree_AddNode(&startBranch,"Start Flee",start);
+    CombatBehaviorTree::TreeBuilder* startChildren=CombatBehaviorTree_TreeBuilder_operator_comma(startBranchLink,fleeSelectorChildren);
     startChildren=CombatBehaviorTree_TreeBuilder_operator_comma(startChildren,parallelChildren);
-    TreeBranch sequenceBranch;
-    TreeBranch* sequenceBranchLink=CombatBehaviorTree_AddNode(&sequenceBranch,"Flee Sequence",sequence);
-    TreeBranch* sequenceChildren=CombatBehaviorTree_TreeBuilder_operator_index(sequenceBranchLink,startChildren);
-    TreeBranch repeatBranch;
-    TreeBranch* repeatBranchLink=CombatBehaviorTree_AddNode(&repeatBranch,"Flee Repeat",repeat);
-    TreeBranch* repeatChildren=CombatBehaviorTree_TreeBuilder_operator_index(repeatBranchLink,sequenceChildren);
-    TreeBranch* panicChildren=CombatBehaviorTree_TreeBuilder_operator_comma(&panicBranch,repeatChildren);
-    TreeBranch panicSequenceBranch;
-    TreeBranch* panicSequenceBranchLink=CombatBehaviorTree_AddNode(&panicSequenceBranch,"Panic Sequence",panicSequence);
-    TreeBranch* panicSequenceChildren=CombatBehaviorTree_TreeBuilder_operator_index(panicSequenceBranchLink,panicChildren);
-    TreeBranch contextBranch;
-    TreeBranch* contextBranchLink=CombatBehaviorTree_AddNode(&contextBranch,"Flee Context",context);
-    TreeBranch* contextChildren=CombatBehaviorTree_TreeBuilder_operator_index(contextBranchLink,panicSequenceChildren);
+    CombatBehaviorTree::TreeBuilder sequenceBranch;
+    CombatBehaviorTree::TreeBuilder* sequenceBranchLink=CombatBehaviorTree_AddNode(&sequenceBranch,"Flee Sequence",sequence);
+    CombatBehaviorTree::TreeBuilder* sequenceChildren=CombatBehaviorTree_TreeBuilder_operator_index(sequenceBranchLink,startChildren);
+    CombatBehaviorTree::TreeBuilder repeatBranch;
+    CombatBehaviorTree::TreeBuilder* repeatBranchLink=CombatBehaviorTree_AddNode(&repeatBranch,"Flee Repeat",repeat);
+    CombatBehaviorTree::TreeBuilder* repeatChildren=CombatBehaviorTree_TreeBuilder_operator_index(repeatBranchLink,sequenceChildren);
+    CombatBehaviorTree::TreeBuilder* panicChildren=CombatBehaviorTree_TreeBuilder_operator_comma(&panicBranch,repeatChildren);
+    CombatBehaviorTree::TreeBuilder panicSequenceBranch;
+    CombatBehaviorTree::TreeBuilder* panicSequenceBranchLink=CombatBehaviorTree_AddNode(&panicSequenceBranch,"Panic Sequence",panicSequence);
+    CombatBehaviorTree::TreeBuilder* panicSequenceChildren=CombatBehaviorTree_TreeBuilder_operator_index(panicSequenceBranchLink,panicChildren);
+    CombatBehaviorTree::TreeBuilder contextBranch;
+    CombatBehaviorTree::TreeBuilder* contextBranchLink=CombatBehaviorTree_AddNode(&contextBranch,"Flee Context",context);
+    CombatBehaviorTree::TreeBuilder* contextChildren=CombatBehaviorTree_TreeBuilder_operator_index(contextBranchLink,panicSequenceChildren);
     CombatBehaviorTree_CreateTree(tree,CombatBehaviorTree_TreeBuilder_GetNode(contextChildren));
     contextBranch.Release();
     panicSequenceBranch.Release();
@@ -4454,7 +4456,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8de94765_lambda_43bf79a3(BGSEquipSl
 
 // @f4 0x141141fa0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_074c1d2b {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -4462,7 +4464,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_6f261b38(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);

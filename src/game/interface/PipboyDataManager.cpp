@@ -1229,14 +1229,14 @@ extern "C" void PipboyDataGroup_UnlockDataGroup(void* object);
 
 // The owner keeps eleven object slots starting at +0xcc0.
 // src: reasoned name
-struct SlotOwner {
+struct PipboyDataManager {
     char pad0[0xcc0];
     void* slots[0xb];  // +0xcc0
 };
 
 // Destroys every object slot.
 // src: reasoned name
-void DestroySlots(SlotOwner* self)
+void DestroySlots(PipboyDataManager* self)
 {
     void** slot = self->slots;
     for (uint64_t remaining = 0xb; remaining != 0; --remaining) {

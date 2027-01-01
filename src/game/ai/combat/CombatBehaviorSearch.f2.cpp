@@ -6964,7 +6964,7 @@ struct CombatNavmeshSearch {
   char nodeData[0x48];
   void *pAlternateGoalNode;
 };
-struct NavigationQuery;
+struct BSPathingLOSMap;
 struct CombatPathingGoalPolicySearch {
   CombatNavmeshSearch *pSearch;
   char policyData[0x10];
@@ -6972,19 +6972,19 @@ struct CombatPathingGoalPolicySearch {
   unsigned IgnoreLocationArray_iAllocSize, allocation, IgnoreLocationArray_iSize;
   char resultData[0x10];
   NiPoint3 GoalLocation;
-  NavigationQuery *spLOSMap;
+  BSPathingLOSMap *spLOSMap;
 };
 struct ThreatManager;
 extern ThreatManager *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern float fCombatSearchIgnoreLocationRadius_uValue_str;
-extern unsigned char BSPathingLOSMap_GetAt(NavigationQuery *, unsigned, unsigned short);
+extern unsigned char BSPathingLOSMap_GetAt(BSPathingLOSMap *, unsigned, unsigned short);
 extern float CombatPathingRequest_GetSpeed(CombatPathingRequest *);
 extern bool CombatThreatMap_CheckLocationForThreats(ThreatManager *, const unsigned &,
                           const NiPoint3 &, float, float);
 enum VisitResult { Reject, Continue, Finish };
 VisitResult CombatPathingGoalPolicySearch_IsGoal(CombatPathingGoalPolicySearch *search, const CombatNavmeshSearchNode &arNode) {
   VisitResult result = Reject;
-  NavigationQuery *query = search->spLOSMap;
+  BSPathingLOSMap *query = search->spLOSMap;
   if (BSPathingLOSMap_GetAt(query, arNode.pNavMesh->QNavmeshID(), arNode.usTriangle) & 128) {
     ThreatManager *manager = BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
     float cost = arNode.cost;

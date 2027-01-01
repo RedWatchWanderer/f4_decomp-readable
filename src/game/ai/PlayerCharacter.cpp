@@ -17737,16 +17737,16 @@ void PlayerCharacter::SetStolenItemValueCrime(TESFaction* apFaction, uint32_t ai
 }   // namespace ns_PlayerCharacter_SetStolenItemValueCrime
 
 // @f4 0x140eb4b80  game/ai/PlayerCharacter.cpp:13073
-struct QueueItem;
+struct TESFaction;
 
 struct ItemQueue {
-    void PlayerCharacter_ModStolenItemValueCrime(QueueItem* apFaction, uint32_t aiValue);
-    uint32_t PlayerCharacter_GetStolenItemValueCrime(QueueItem* item);
-    void PlayerCharacter_SetStolenItemValueCrime(QueueItem* item, uint32_t total);
+    void PlayerCharacter_ModStolenItemValueCrime(TESFaction* apFaction, uint32_t aiValue);
+    uint32_t PlayerCharacter_GetStolenItemValueCrime(TESFaction* item);
+    void PlayerCharacter_SetStolenItemValueCrime(TESFaction* item, uint32_t total);
 };
 
 // Re-queues item with extra added to its current count.
-void ItemQueue::PlayerCharacter_ModStolenItemValueCrime(QueueItem* apFaction, uint32_t aiValue) {
+void ItemQueue::PlayerCharacter_ModStolenItemValueCrime(TESFaction* apFaction, uint32_t aiValue) {
     if (apFaction) {
         PlayerCharacter_SetStolenItemValueCrime(apFaction, aiValue + PlayerCharacter_GetStolenItemValueCrime(apFaction));
     }

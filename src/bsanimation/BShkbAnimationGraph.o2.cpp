@@ -3045,16 +3045,8 @@ BShkbUtils_SavedLookAtModifierData* BShkbUtils_SavedLookAtModifierData_operator_
 
 // @f4 0x141639ee0
 namespace ns_BShkbUtils_SavedManualSelectorGeneratorData_operator_assign {
-struct Arg1;
 struct BShkbUtils_SavedManualSelectorGeneratorData;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned short CurrentGeneratorIndex;
-	unsigned short ActiveTransitionInfoArrayIndex;
-	unsigned short NumActiveTransitions;
-};
 
 struct BShkbUtils_SavedManualSelectorGeneratorData
 {
@@ -3066,7 +3058,7 @@ struct BShkbUtils_SavedManualSelectorGeneratorData
 
 void BSFixedString_operator_assign();
 
-BShkbUtils_SavedManualSelectorGeneratorData* BShkbUtils_SavedManualSelectorGeneratorData_operator_assign(BShkbUtils_SavedManualSelectorGeneratorData* apThis, Arg1* apArg1)
+BShkbUtils_SavedManualSelectorGeneratorData* BShkbUtils_SavedManualSelectorGeneratorData_operator_assign(BShkbUtils_SavedManualSelectorGeneratorData* apThis, BShkbUtils_SavedManualSelectorGeneratorData* apArg1)
 {
 	BSFixedString_operator_assign();
 	apThis->CurrentGeneratorIndex = (unsigned short)apArg1->CurrentGeneratorIndex;
@@ -3078,19 +3070,8 @@ BShkbUtils_SavedManualSelectorGeneratorData* BShkbUtils_SavedManualSelectorGener
 
 // @f4 0x141639f20
 namespace ns_BShkbUtils_SavedStateMachineData_operator_assign {
-struct Arg1;
 struct BShkbUtils_SavedStateMachineData;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned __int64 ActiveSubgraphIdentifier;
-	unsigned int iActiveStateID;
-	unsigned short usActiveTransitionInfoArrayIndex;
-	unsigned short usNumActiveTransitions;
-	unsigned short usIntervalTransitionInfoArrayIndex;
-	unsigned short usNumIntervalTransitions;
-};
 
 struct BShkbUtils_SavedStateMachineData
 {
@@ -3105,7 +3086,7 @@ struct BShkbUtils_SavedStateMachineData
 
 void BSFixedString_operator_assign();
 
-BShkbUtils_SavedStateMachineData* BShkbUtils_SavedStateMachineData_operator_assign(BShkbUtils_SavedStateMachineData* apThis, Arg1* apArg1)
+BShkbUtils_SavedStateMachineData* BShkbUtils_SavedStateMachineData_operator_assign(BShkbUtils_SavedStateMachineData* apThis, BShkbUtils_SavedStateMachineData* apArg1)
 {
 	BSFixedString_operator_assign();
 	apThis->ActiveSubgraphIdentifier = apArg1->ActiveSubgraphIdentifier;
@@ -12154,14 +12135,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSMovementDataChangedEvent;
 class BSTEventSource_BSMovementDataChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSMovementDataChangedEvent* source) = 0;
+    virtual int ProcessEvent(const BSMovementDataChangedEvent* event, BSTEventSource_BSMovementDataChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12174,12 +12155,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSMovementDataChangedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSMovementDataChangedEvent_Notify(const BSMovementDataChangedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSMovementDataChangedEvent::BSTEventSource_BSMovementDataChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSMovementDataChangedEvent::BSTEventSource_BSMovementDataChangedEvent_Notify(const BSMovementDataChangedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12296,14 +12277,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSTransformDeltaEvent;
 class BSTEventSource_BSTransformDeltaEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTransformDeltaEvent* source) = 0;
+    virtual int ProcessEvent(const BSTransformDeltaEvent* event, BSTEventSource_BSTransformDeltaEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12316,12 +12297,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSTransformDeltaEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSTransformDeltaEvent_Notify(const BSTransformDeltaEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSTransformDeltaEvent::BSTEventSource_BSTransformDeltaEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTransformDeltaEvent::BSTEventSource_BSTransformDeltaEvent_Notify(const BSTransformDeltaEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

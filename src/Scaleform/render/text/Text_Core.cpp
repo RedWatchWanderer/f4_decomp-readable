@@ -1914,7 +1914,7 @@ public:
 };
 
 // Scaleform::Render::Text::Allocator (bound by address: the class name collides with a shared type under Q5)
-struct TextAllocator
+struct Allocator
 {
     char pad00[0x10];
     TextFormatSet TextFormatStorage;   // +0x10
@@ -1922,7 +1922,7 @@ struct TextAllocator
     unsigned int TextFormatStorageCap;              // +0x20
 };
 
-bool Scaleform_Render_Text_Allocator_FlushTextFormatCache(TextAllocator* pThis, bool noAllocationsAllowed) // Allocator::FlushTextFormatCache
+bool Scaleform_Render_Text_Allocator_FlushTextFormatCache(Allocator* pThis, bool noAllocationsAllowed) // Allocator::FlushTextFormatCache
 {
     TextFormatSet& TextFormatStorage = pThis->TextFormatStorage;
     unsigned int& MaxNumTextFormats = pThis->TextFormatStorageCap;

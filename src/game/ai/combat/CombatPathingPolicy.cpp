@@ -615,14 +615,14 @@ struct OwnerObj {
     char identifier[5];
 };
 
-struct SinkObj;
+struct BGSLoadGameBuffer;
 
 void PathingStreamLoadGame_ctor(ResolverObj* resolver);
 void PathingStreamLoadGame_dtor(ResolverObj* resolver);
-void BGSLoadGameBuffer_LoadDataEndian(SinkObj* sink, const char* data, int length, int flags);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* sink, const char* data, int length, int flags);
 
 // CombatPathingSearchPolicyStandard_LoadGame
-void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, SinkObj* sink)
+void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, BGSLoadGameBuffer* sink)
 {
     ResolverObj resolver;
     PathingStreamLoadGame_ctor(&resolver);

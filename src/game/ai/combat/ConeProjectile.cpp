@@ -505,8 +505,8 @@ void ConeProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_ConeProjectile_SaveGame
 
 // @f4 0x140fa7e10  game/ai/combat/ConeProjectile.cpp:599
-class ConeProjectileLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(ConeProjectileLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
 
 // src: RTTI (.?AVConeProjectile@@, a Projectile); fields from this function
 struct ConeProjectileLoadView {
@@ -518,11 +518,11 @@ struct ConeProjectileLoadView {
     float Origin[3];      // 280 (three floats read as one 12-byte block of 4-byte elements)
 };
 
-void Projectile_LoadGame(ConeProjectileLoadView* projectile, ConeProjectileLoadBuffer* buffer);  // the base projectile's load
+void Projectile_LoadGame(ConeProjectileLoadView* projectile, BGSLoadFormBuffer* buffer);  // the base projectile's load
 
 // src: RTTI (slot 18 of ConeProjectile's vtable). Loads the base projectile, then
 // four 4-byte fields (+0x270, +0x278, +0x27C, +0x274) and the 12-byte block at +0x280.
-void ConeProjectile_LoadGame(ConeProjectileLoadView* projectile, ConeProjectileLoadBuffer* buffer)
+void ConeProjectile_LoadGame(ConeProjectileLoadView* projectile, BGSLoadFormBuffer* buffer)
 {
     Projectile_LoadGame(projectile, buffer);
     BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->eImpactResult, 4, 4);

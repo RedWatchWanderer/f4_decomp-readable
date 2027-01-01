@@ -2250,14 +2250,14 @@ struct CombatPathingGoalPolicyCovered {
     NiRefObject* spCoverSearch;
 };
 
-struct PackageData;
-CombatPathingGoalPolicyCovered* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyCovered(PackageData* data);
+struct CombatNavmeshSearch;
+CombatPathingGoalPolicyCovered* CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyCovered(CombatNavmeshSearch* data);
 
 struct CombatPathingRequestCovered {
     bool IsLocked() const { return ((Flags >> 1) & 1) != 0; }
 
-    bool CombatPathingRequestCovered_SetupSearch(PackageData* data);
-    bool CombatPathingRequest_SetupSearch(PackageData* data);
+    bool CombatPathingRequestCovered_SetupSearch(CombatNavmeshSearch* data);
+    bool CombatPathingRequest_SetupSearch(CombatNavmeshSearch* data);
 
     uint8_t unk000[0x144];
     union {
@@ -2269,7 +2269,7 @@ struct CombatPathingRequestCovered {
 };
 
 // Starts the package and hands it this owner's target unless locked and pinned.
-bool CombatPathingRequestCovered::CombatPathingRequestCovered_SetupSearch(PackageData* apSearch) {
+bool CombatPathingRequestCovered::CombatPathingRequestCovered_SetupSearch(CombatNavmeshSearch* apSearch) {
     bool bresult = CombatPathingRequest_SetupSearch(apSearch);
     if (bresult) {
         if (!IsLocked() || !(flagByte & 1)) {
@@ -4813,15 +4813,14 @@ bool CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_int(B
 
 // @f4 0x1408b1ac0  game/ai/combat/CombatPathBuilder.h:187
 namespace ns_CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_CombatCoveredPath {
-class QuerySubject;
-class QueryKey;
+class BSFastNavmeshTriLocation;
 class QueryResult;
 
 // Looks the key up for the subject; writes the found index (or -1) through index.
-QueryResult* CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_int(QuerySubject* subject, QueryKey* key, int32_t* index, void* extra);
+QueryResult* CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_int(BSFastNavmeshTriLocation* subject, BSFastNavmeshTriLocation* key, int32_t* index, void* extra);
 
 // src: reasoned name. The same lookup when the caller does not need the index.
-QueryResult* CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_CombatCoveredPath(QuerySubject* arStart, QueryKey* arEnd, void* arFunctor)
+QueryResult* CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_CombatCoveredPath(BSFastNavmeshTriLocation* arStart, BSFastNavmeshTriLocation* arEnd, void* arFunctor)
 {
     int32_t ilastEdge = -1;
     return CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_b88b80e0_int(arStart, arEnd, &ilastEdge, arFunctor);
@@ -13152,13 +13151,13 @@ bool CombatState::QTargetUnknown() const
 
 // @f4 0x1408bce40  game/ai/combat/CombatCoverUtilities.h:498
 // src: reasoned name. An owner with an embedded member at +0x98.
-struct MemberOwner98 {
+struct CombatCoverLocation {
     char unk00[0x98];
     char member[1];  // 98
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatCoverLocation_QThreatLocation(MemberOwner98* owner)
+void* CombatCoverLocation_QThreatLocation(CombatCoverLocation* owner)
 {
     return owner->member;
 }
@@ -13181,13 +13180,13 @@ void* CombatCoverSearchData::QThreatLocation()
 
 // @f4 0x1408bce60  game/ai/combat/CombatTacticalUtilities.h:53
 // src: reasoned name. An owner with an embedded member at +0x10.
-struct MemberOwner10 {
+struct CombatSuppressiveFireBehavior {
     char unk00[0x10];
     char member[1];  // 10
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatSuppressiveFireBehavior_QThreatLocation(MemberOwner10* owner)
+void* CombatSuppressiveFireBehavior_QThreatLocation(CombatSuppressiveFireBehavior* owner)
 {
     return owner->member;
 }

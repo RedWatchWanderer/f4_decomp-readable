@@ -289,13 +289,13 @@ void* BSShadowParabolicLight_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x1428db930  bsshader/BSShadowParabolicLight.h:55
-struct Light
+struct BSShadowParabolicLight
 {
     char pad[0x190];
     int uiShadowMapCount;
 };
 
-bool BSShadowParabolicLight_GetIsDualParabolicLight(Light* self)
+bool BSShadowParabolicLight_GetIsDualParabolicLight(BSShadowParabolicLight* self)
 {
     return self->uiShadowMapCount == 2;
 }

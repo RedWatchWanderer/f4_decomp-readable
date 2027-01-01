@@ -1001,13 +1001,13 @@ extern "C" void Actor_ForEachMagicCaster_Show1stPersonMagicCasterVisitor(void* s
 extern "C" void AIProcess_ForEachEquippedItem_lambda_bb364c99(void* pReceiver, char cTag, void*** ppValue);
 
 // The object a value is forwarded for.  src: reasoned name
-struct ValueReceiver
+struct AIProcess
 {
     uint8_t m_uiUnk000[0x10];
 };
 
 // Forwards a value to the receiver tagged '+'.  src: reasoned name
-void ForwardValue(ValueReceiver* pReceiver, void* pValue)
+void ForwardValue(AIProcess* pReceiver, void* pValue)
 {
     void* pLocal = pValue;
     void** ppLocal = &pLocal;
@@ -1027,7 +1027,7 @@ void AIProcess_ForEachMuzzleFlash_lambda_53935fb6(void* owner, void* value)
 
 // @f4 0x140ed0e80  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_b9221fcd {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -1035,7 +1035,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_8e9c9783(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -1052,7 +1052,7 @@ void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
 
 // @f4 0x140ed0ec0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_e51f56fd {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -1060,7 +1060,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_e15454ee(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);

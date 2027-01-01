@@ -1580,16 +1580,16 @@ struct FlagSource {
 
 // The step object: a flag source at +0xb8 and the tail dispatch at vtable
 // slot 0x630.  src: reasoned name
-class StepBase;
+class Explosion;
 
 class StepVtable
 {
 public:
     void* m_apSlots[0xc6];                    // 0x000..0x62f
-    void (*m_pfnDispatch)(StepBase* pSelf);   // 0x630
+    void (*m_pfnDispatch)(Explosion* pSelf);   // 0x630
 };
 
-class StepBase
+class Explosion
 {
 public:
     StepVtable* m_pVtable;                    // +0x00
@@ -1598,11 +1598,11 @@ public:
 };
 
 // The step's per-frame update.  src: reasoned name
-extern "C" void TESObjectREFR_InitLoadGame(StepBase* pSelf);
+extern "C" void TESObjectREFR_InitLoadGame(Explosion* pSelf);
 
 // Runs the base update, then dispatches unless the object's bit 13 is clear.
 // src: reasoned name
-void Explosion_InitLoadGame(StepBase* pSelf)
+void Explosion_InitLoadGame(Explosion* pSelf)
 {
     TESObjectREFR_InitLoadGame(pSelf);
 
@@ -5119,13 +5119,15 @@ void BSTBTreePolicy_SetAtImpl_hknpBodyId_NoOpFunctor(Arg* a, Arg* arKey, Arg* ar
 // @f4 0x140fb4880  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_Explosion {
 class SortedArray;
-struct ArrayEntry;
-typedef int (*EntryCompare)(const ArrayEntry& left, const ArrayEntry& right);
+struct Explosion {
+struct ExplodedLimb;
+};
+typedef int (*EntryCompare)(const Explosion::ExplodedLimb& left, const Explosion::ExplodedLimb& right);
 
-extern int32_t FindFirstGreaterEqualSorted_Explosion(const SortedArray* entries, const ArrayEntry& entry, EntryCompare compare);
-extern void BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_Explosion(const SortedArray* entries, const Explosion::ExplodedLimb& entry, EntryCompare compare);
+extern void BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const Explosion::ExplodedLimb& entry);
 
-int32_t SortedInsert_Explosion(SortedArray* arArray, const ArrayEntry& arValue, EntryCompare arFunctor)
+int32_t SortedInsert_Explosion(SortedArray* arArray, const Explosion::ExplodedLimb& arValue, EntryCompare arFunctor)
 {
     const int32_t index = FindFirstGreaterEqualSorted_Explosion(arArray, arValue, arFunctor);
     if (index != -1)
@@ -7319,7 +7321,7 @@ void BSTBTreePolicy_ShiftRight_hknpBodyId(Object* apNode, uint32_t auiStart, uin
 
 // @f4 0x140fb6b50  game/ai/combat/Explosion.cpp:2100
 // src: reasoned layout from this function: a ray hit (its fraction at +0x20, the hit body's ID at +0x40)
-struct ExplosionRayHit {
+struct hknpCollisionResult {
     uint8_t unk00[0x20];
     float m_fraction;  // 20
     uint8_t unk24[0x1c];
@@ -7348,11 +7350,11 @@ struct ExplosionClosestHitCollectorView {
     void* rWorld;                // A0
 };
 
-void hknpClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const ExplosionRayHit& hit);  // the base collector's addition
+void hknpClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const hknpCollisionResult& hit);  // the base collector's addition
 
 // src: RTTI (slot 3 of ExplosionClosestHitCollector's vtable). Takes a closer hit
 // unless it belongs to one of the two references the explosion ignores.
-void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const ExplosionRayHit& arHit)
+void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const hknpCollisionResult& arHit)
 {
     if (collector->m_hit_m_fraction > arHit.m_fraction) {
         if (!collector->pExplosion) {

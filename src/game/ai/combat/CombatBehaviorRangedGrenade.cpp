@@ -852,7 +852,7 @@ void CombatBehaviorGrenadeThrow::Update()
 
 // @f4 0x140888760  game/ai/combat/CombatBehaviorRangedGrenade.cpp:76
 namespace ns_CombatBehaviorTreeGrenade_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeGrenade;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -884,7 +884,7 @@ TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranc
 TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
 TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeGrenade*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -926,7 +926,7 @@ bool RandomBoolChance(float);
 
 const InventoryItem* CombatBehaviorEquipContext_QEquippedItem(EquipContext*);
 
-void CombatBehaviorTreeGrenade_Initialize(BehaviorTree* tree) {
+void CombatBehaviorTreeGrenade_Initialize(CombatBehaviorTreeGrenade* tree) {
     ChanceExpression chance = { &GrenadeContext::CombatBehaviorContextGrenade_CalcThrowChance };
     Attacker attacker;
     IdleNode* idle;
@@ -5698,23 +5698,23 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGrenade>::EnterCon
 // @f4 0x14088ca50  game/ai/combat/CombatBehaviorFlowControl.inl:329
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade {
 struct SerializedBuffer;
-struct LoadParameters;
+struct CombatSuppressiveFireRequest;
 
 struct CombatPtr
 {
     SerializedBuffer* pPointer;
     uint32_t uiOffset;
 
-    void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade(LoadParameters* parameters);
+    void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade(CombatSuppressiveFireRequest* parameters);
 };
 
 
 void AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* context, SerializedBuffer* buffer);
 void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread* context);
 ObjectData* CombatPtr_GetObjectA(CombatPtr* reference);
-void CombatBehaviorContextGrenade_ProcessEvent(ObjectData* object, LoadParameters* parameters);
+void CombatBehaviorContextGrenade_ProcessEvent(ObjectData* object, CombatSuppressiveFireRequest* parameters);
 
-void CombatPtr::CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade(LoadParameters* arEvent)
+void CombatPtr::CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade(CombatSuppressiveFireRequest* arEvent)
 {
     AutoSetCurrentCombatBehaviorThread setCurrentThread;
     AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, pPointer);
@@ -7257,12 +7257,12 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatBlackboardMemberBase_uint
 // @f4 0x14088dde0  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextGrenade {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorContextGrenade_SaveGame(char* data, Arg* arg);
+void CombatBehaviorContextGrenade_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextGrenade(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextGrenade(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorContextGrenade_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }

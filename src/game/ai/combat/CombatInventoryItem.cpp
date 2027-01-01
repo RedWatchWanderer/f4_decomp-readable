@@ -134,19 +134,19 @@ uint32_t CombatInventoryItemSlot_GetSlotCount_Ref::CombatInventoryItemSlot_GetSl
 }
 
 // @f4 0x14104d8d0  game/ai/combat/CombatInventoryItem.cpp:146
-struct CombatInventoryItemSlot_GetSlotIndex_Object;
-uint32_t BGSEquipSlot_GetBaseSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* object, CombatInventoryItemSlot_GetSlotIndex_Object* other);
+struct BGSEquipSlot;
+uint32_t BGSEquipSlot_GetBaseSlotIndex(BGSEquipSlot* object, BGSEquipSlot* other);
 
 // Reasoned: BGSEquipSlot_GetBaseSlotIndex of the held object and another, unless they are the same (or there is none).
 struct CombatInventoryItemSlot_GetSlotIndex_Ref
 {
-    CombatInventoryItemSlot_GetSlotIndex_Object* pEquipSlot;
-    uint32_t CombatInventoryItemSlot_GetSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* apSlot) const;
+    BGSEquipSlot* pEquipSlot;
+    uint32_t CombatInventoryItemSlot_GetSlotIndex(BGSEquipSlot* apSlot) const;
 };
 
-uint32_t CombatInventoryItemSlot_GetSlotIndex_Ref::CombatInventoryItemSlot_GetSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* apSlot) const
+uint32_t CombatInventoryItemSlot_GetSlotIndex_Ref::CombatInventoryItemSlot_GetSlotIndex(BGSEquipSlot* apSlot) const
 {
-    CombatInventoryItemSlot_GetSlotIndex_Object* o = pEquipSlot;
+    BGSEquipSlot* o = pEquipSlot;
     if (o && o != apSlot)
         return BGSEquipSlot_GetBaseSlotIndex(o, apSlot);
     return 0;
@@ -708,12 +708,12 @@ void CombatInventoryItemComposite::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x14104de40  game/ai/combat/CombatInventoryItem.cpp:285
 namespace ns_CombatInventoryItemComposite_LoadGame {
-class CompositeLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(CompositeLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
-void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, CompositeLoadBuffer* buffer);                                   // loads the member at +0x10
-void CombatInventoryItemSlot_LoadGame(void* value, CompositeLoadBuffer* buffer);                                   // loads the member at +0x28
-void CombatFlagsT_int_LoadGame(void* value, CompositeLoadBuffer* buffer);                                   // loads the member at +0x24
-void BGSLoadGameBuffer_LoadFormID(CompositeLoadBuffer* buffer, uint32_t* formID);                              // reads a form ID
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
+void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x10
+void CombatInventoryItemSlot_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x28
+void CombatFlagsT_int_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x24
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* buffer, uint32_t* formID);                              // reads a form ID
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                            // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatInventoryItemComposite@@, a CombatInventoryItem); fields from this function
@@ -728,11 +728,11 @@ struct CombatInventoryItemComposite {
     void* pSecondaryItem;          // 38 (a form)
 };
 
-void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemComposite* item, CompositeLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemComposite* item, BGSLoadFormBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatInventoryItemComposite's vtable). Loads the base object,
 // the member at +0x10, the float at +0x20, the members at +0x28 and +0x24, then the form at +0x38 (read as an ID).
-void CombatInventoryItemComposite_LoadGame(CombatInventoryItemComposite* item, CompositeLoadBuffer* apLoadGameBuffer)
+void CombatInventoryItemComposite_LoadGame(CombatInventoryItemComposite* item, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject(item, apLoadGameBuffer);
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->unk10, apLoadGameBuffer);
@@ -1664,7 +1664,7 @@ float CombatInventoryItemRanged_GetEquipRange(FloatHolder* self)
 namespace ns_CombatInventoryItemRanged_CalculateScore {
 struct ItemForm;
 struct Ammunition;
-struct CombatContext;
+struct CombatController;
 
 struct TBO_InstanceData
 {
@@ -1698,9 +1698,9 @@ struct CombatInventoryItemRanged
 
 void BGSObjectInstance_ctor(ObjectInstance* destination, const ObjectInstance* source);
 void BGSObjectInstance_ctor_TESForm(ObjectInstance* destination, ItemForm* form, TBO_InstanceData* data);
-float CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT(CombatContext* context, ObjectInstance* instance, Ammunition* ammo, float range);
+float CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT(CombatController* context, ObjectInstance* instance, Ammunition* ammo, float range);
 
-float CombatInventoryItemRanged_CalculateScore(const CombatInventoryItemRanged* item, CombatContext* apCombatController)
+float CombatInventoryItemRanged_CalculateScore(const CombatInventoryItemRanged* item, CombatController* apCombatController)
 {
     Ammunition* ammo = item->pSecondaryItem;
     const float range = item->Range_fMaxRange;
@@ -2873,13 +2873,13 @@ void* CombatInventoryItemOneHandedBlock_ctor_TESForm(CombatInventoryItemOneHande
 }   // namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm
 
 // @f4 0x14104f760  game/ai/combat/CombatInventoryItem.cpp:109
-struct Self14104f760 {
+struct CombatInventoryItemOneHandedBlock {
     void* f000; void* f008; void* f010; void* f018;
     float value;
 };
 
 // src: reasoned - float accessor at offset 0x20
-float CombatInventoryItemOneHandedBlock_CalculateScore(Self14104f760* self)
+float CombatInventoryItemOneHandedBlock_CalculateScore(CombatInventoryItemOneHandedBlock* self)
 {
     return self->value;
 }
@@ -3344,11 +3344,11 @@ void CombatInventoryItemTorch_SaveGame(CombatInventoryItemTorch* object, BGSSave
 
 // @f4 0x14104fef0  game/ai/combat/CombatInventoryItem.cpp:691
 namespace ns_CombatInventoryItemTorch_LoadGame {
-class TorchLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(TorchLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
-void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, TorchLoadBuffer* buffer);                                   // loads the member at +0x10
-void CombatInventoryItemSlot_LoadGame(void* value, TorchLoadBuffer* buffer);                                   // loads the member at +0x28
-void CombatFlagsT_int_LoadGame(void* value, TorchLoadBuffer* buffer);                                   // loads the member at +0x24
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
+void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x10
+void CombatInventoryItemSlot_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x28
+void CombatFlagsT_int_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x24
 
 // src: RTTI (.?AVCombatInventoryItemTorch@@, a CombatInventoryItem); fields from this function
 struct CombatInventoryItemTorch {
@@ -3361,11 +3361,11 @@ struct CombatInventoryItemTorch {
     float fMaxRange;          // 38
 };
 
-void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemTorch* item, TorchLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemTorch* item, BGSLoadFormBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatInventoryItemTorch's vtable). Loads the base object,
 // the member at +0x10, the float at +0x20, the members at +0x28 and +0x24, then the float at +0x38.
-void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorch* item, TorchLoadBuffer* apLoadGameBuffer)
+void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorch* item, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject(item, apLoadGameBuffer);
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->unk10, apLoadGameBuffer);

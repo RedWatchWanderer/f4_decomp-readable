@@ -590,7 +590,7 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
 // @f4 0x142522140  bspathfinding/BSPathBuilder.cpp:349
 namespace ns_BSPathBuilder_BuildHighLevelPath {
 
-struct NavmeshInfo { uint32_t NavMeshID; };
+struct BSNavmeshInfo { uint32_t NavMeshID; };
 struct PathingLog;
 struct PathingRequest {
     uint8_t requestState[0x58];
@@ -630,12 +630,12 @@ struct BSPathBuilder {
     PathingLog* Log() const {
         return spRequest ? BSPathingRequest_GetPathBuilderTracker(spRequest) : BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
     }
-    bool FindPath(const NavmeshInfo* startMesh, const NavmeshInfo* goalMesh);
+    bool FindPath(const BSNavmeshInfo* startMesh, const BSNavmeshInfo* goalMesh);
 };
-bool BSPathBuilder_BuildNavMeshInfoPath(BSPathBuilder*, const NavmeshInfo*, const NavmeshInfo*);
+bool BSPathBuilder_BuildNavMeshInfoPath(BSPathBuilder*, const BSNavmeshInfo*, const BSNavmeshInfo*);
 
-// src: the NavmeshInfo Search diagnostics and the direct path for two locations on one mesh.
-bool BSPathBuilder::FindPath(const NavmeshInfo* apStartMesh, const NavmeshInfo* apGoalMesh)
+// src: the BSNavmeshInfo Search diagnostics and the direct path for two locations on one mesh.
+bool BSPathBuilder::FindPath(const BSNavmeshInfo* apStartMesh, const BSNavmeshInfo* apGoalMesh)
 {
     if (apStartMesh && apGoalMesh) {
         if (apStartMesh == apGoalMesh) {

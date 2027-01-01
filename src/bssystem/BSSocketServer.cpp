@@ -70,13 +70,13 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t auiPort)
 }   // namespace ns_BSSocketServer_Connect
 
 // @f4 0x1429719d0  bssystem/BSSocketServer.cpp:30
-struct Connection {
+struct BSSocketServer {
     char pad00[0x10];
     SOCKET ServerSocket;  // 10
 };
 
 // Shuts down both directions of the connection's socket.
-void BSSocketServer_DoDisconnect(Connection* connection)
+void BSSocketServer_DoDisconnect(BSSocketServer* connection)
 {
     shutdown(connection->ServerSocket, SD_BOTH);
 }

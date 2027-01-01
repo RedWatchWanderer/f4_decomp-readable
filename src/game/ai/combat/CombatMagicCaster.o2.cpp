@@ -55,10 +55,10 @@
 
 // @f4 0x141059010  game/ai/combat/CombatMagicCaster.cpp:2063
 namespace ns_CombatMagicCasterReanimate_NotifyStopCast {
-struct Arg1;
+struct CombatController;
 struct AITimer;
 
-struct Arg1
+struct CombatController
 {
 	char pad00[0x58];
 	unsigned __int64 pCombatBlackboard;
@@ -74,7 +74,7 @@ extern float AITimer_fTimer;
 extern char MagicReanimateRestrictionTimerKey[];
 void CombatBlackboard_Set_AITimer(unsigned __int64, void*, void*);
 
-void CombatMagicCasterReanimate_NotifyStopCast(void*, Arg1* apArg1)
+void CombatMagicCasterReanimate_NotifyStopCast(void*, CombatController* apArg1)
 {
 	AITimer kLocal10;
 	unsigned __int64 u582 = apArg1->pCombatBlackboard;
@@ -174,11 +174,11 @@ struct BSPointerHandle_Actor {
     BSPointerHandle_Actor(const BSPointerHandle_Actor& other) : iBits(other.iBits) {}
 };
 
-class ReanimateSaveBuffer;
+class BGSSaveFormBuffer;
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const BSPointerHandle_Actor& handle, NiPointer_Actor& reference) throw();  // looks the handle up
-void BGSSaveGameBuffer_SaveFormID_TESForm(ReanimateSaveBuffer* buffer, ReanimateedReference* reference, int unk) throw();      // writes a reference
-void CombatObjectT_Save_CombatFormObject(ReanimateSaveBuffer* buffer, void* object);  // writes a combat object reference
-void CombatObjectT_Save_CombatObject(ReanimateSaveBuffer* buffer, void* object);  // writes a second combat object reference
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* buffer, ReanimateedReference* reference, int unk) throw();      // writes a reference
+void CombatObjectT_Save_CombatFormObject(BGSSaveFormBuffer* buffer, void* object);  // writes a combat object reference
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* buffer, void* object);  // writes a second combat object reference
 // src: RTTI (.?AVCombatMagicCasterReanimate@@, a CombatMagicCaster); fields from this function
 class CombatInventoryItemMagic;
 class MagicItem;
@@ -192,11 +192,11 @@ struct CombatMagicCasterReanimate {
     BSPointerHandle_Actor hTarget;  // 28
 };
 
-void CombatObjectT_SaveGame_CombatFormObject(CombatMagicCasterReanimate* caster, ReanimateSaveBuffer* buffer);  // CombatObject's save
+void CombatObjectT_SaveGame_CombatFormObject(CombatMagicCasterReanimate* caster, BGSSaveFormBuffer* buffer);  // CombatObject's save
 
 // src: RTTI (slot 3 of CombatMagicCasterReanimate's vtable). Saves the base object,
 // the objects at +0x10 and +0x20, then the reference held by the handle at +0x28.
-void CombatMagicCasterReanimate_SaveGame(CombatMagicCasterReanimate* object, ReanimateSaveBuffer* apSaveGameBuffer)
+void CombatMagicCasterReanimate_SaveGame(CombatMagicCasterReanimate* object, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatFormObject(object, apSaveGameBuffer);
     CombatObjectT_Save_CombatFormObject(apSaveGameBuffer, object->spMagicItem);

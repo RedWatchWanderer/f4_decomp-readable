@@ -222,13 +222,13 @@ struct IndirectRef {
     Owner*   m_behaviorGraph;
 };
 
-struct SourceRef {
+struct hkbContext {
     IndirectRef* m_character;
     Owner*       m_rootBehavior;
 };
 
 // BSPassByTargetTriggerModifierInterface, virtual function slot 2.  src: RTTI
-void BSPassByTargetTriggerModifierInterface_GetInfoImpl(void* self, SourceRef* source, __m128* result, OutVec* out)
+void BSPassByTargetTriggerModifierInterface_GetInfoImpl(void* self, hkbContext* source, __m128* result, OutVec* out)
 {
     TriggerNode* found = 0;
     Vec3 tmp;

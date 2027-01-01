@@ -1963,7 +1963,7 @@ extern NiPoint2 BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint32_t InventoryInterface_Handle_INVALID_HANDLE;
 
-struct LocalBGSLoadGameBuffer;
+struct BGSLoadGameBuffer;
 
 // BSTValueEventSource<IsPipboyActiveEvent>::SetValueIfDifferent, InventoryInterface::Handle::operator=
 extern bool BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(void* self, const bool& value);
@@ -1998,7 +1998,7 @@ public:
 class PipboyManager
 {
 public:
-    void PipboyManager_Revert(LocalBGSLoadGameBuffer* buffer);
+    void PipboyManager_Revert(BGSLoadGameBuffer* buffer);
 
     uint8_t pad00[0x24];
     NiPoint2 InputVector;
@@ -2018,7 +2018,7 @@ public:
     uint16_t field1e0;
 };
 
-void PipboyManager::PipboyManager_Revert(LocalBGSLoadGameBuffer* __formal)
+void PipboyManager::PipboyManager_Revert(BGSLoadGameBuffer* __formal)
 {
     InputVector = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
     NewInput = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
@@ -2038,18 +2038,18 @@ void PipboyManager::PipboyManager_Revert(LocalBGSLoadGameBuffer* __formal)
 
 // @f4 0x140c20720  game/interface/PipboyManager.cpp:904
 namespace ns_PipboyManager_TriggerScreenEffect {
-struct PipBoyScreen;
+struct PipboyManager;
 
 int BSRandom_Int_2(int arg0, int arg1);
-void PipboyManager_TriggerLargeBurst(PipBoyScreen* screen);
-void PipboyManager_TriggerSmallBurst(PipBoyScreen* screen);
-void PipboyManager_TriggerShudder(PipBoyScreen* screen);
-void PipboyManager_TriggerVHold(PipBoyScreen* screen);
+void PipboyManager_TriggerLargeBurst(PipboyManager* screen);
+void PipboyManager_TriggerSmallBurst(PipboyManager* screen);
+void PipboyManager_TriggerShudder(PipboyManager* screen);
+void PipboyManager_TriggerVHold(PipboyManager* screen);
 void UIUtils_PlayPipboySound(const char* name);
 extern int iPipboyTabVariationChance_uValue_str;
 extern int iPipboyCategoryVariationChance_uValue_str;
 
-void PipboyManager_TriggerScreenEffect(PipBoyScreen* screen, int aeType)
+void PipboyManager_TriggerScreenEffect(PipboyManager* screen, int aeType)
 {
     int rand = BSRandom_Int_2(0, 100);
     switch (aeType) {
@@ -3977,14 +3977,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class IsPipboyActiveEvent;
 class BSTEventSource_IsPipboyActiveEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_IsPipboyActiveEvent* source) = 0;
+    virtual int ProcessEvent(const IsPipboyActiveEvent* event, BSTEventSource_IsPipboyActiveEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3997,12 +3997,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_IsPipboyActiveEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_IsPipboyActiveEvent_Notify(const IsPipboyActiveEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_IsPipboyActiveEvent::BSTEventSource_IsPipboyActiveEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_IsPipboyActiveEvent::BSTEventSource_IsPipboyActiveEvent_Notify(const IsPipboyActiveEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

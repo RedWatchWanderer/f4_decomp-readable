@@ -12195,7 +12195,11 @@ struct MemoryManager;
 struct Result;
 struct Arg1;
 struct Arg2;
-struct Arg3;
+namespace Scaleform {
+namespace GFx {
+struct FileOpener;
+}
+}
 struct Arg4;
 struct Allocator;
 
@@ -12203,11 +12207,11 @@ namespace Scaleform { class MemoryHeap; }
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern const char GFxMovieDataDefFileKeyInterface_Instance[];
 
-void* Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor(void* memory, Arg1* a1, Arg2* a2, Arg3* a3, Arg4* a4);
+void* Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor(void* memory, Arg1* a1, Arg2* a2, Scaleform::GFx::FileOpener* a3, Arg4* a4);
 void Scaleform_GFx_ResourceKey_ctor_KeyInterface(Result* result, const char* name, void* value);
 void Scaleform_RefCountImpl_Release(void* value);
 
-Result* Scaleform_GFx_MovieDataDef_CreateMovieFileKey(Result* result, Arg1* pfilename, Arg2* modifyTime, Arg3* pfileOpener, Arg4* pimageCreator)
+Result* Scaleform_GFx_MovieDataDef_CreateMovieFileKey(Result* result, Arg1* pfilename, Arg2* modifyTime, Scaleform::GFx::FileOpener* pfileOpener, Arg4* pimageCreator)
 {
     Allocator* allocator = (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap));
     void* memory = (*(void* (__fastcall**)(Allocator*, int, int))(*reinterpret_cast<void***>(allocator) + 10))(allocator, 0x30, 0);
@@ -17816,7 +17820,7 @@ namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyInterface_KeyEquals {
 namespace Scaleform {
 namespace GFx {
 
-class GFxResourceKey
+class ResourceKey
 {
 public:
     void* pKeyInterface;
@@ -17848,10 +17852,10 @@ struct FileKey
 class GFxMovieDataDefFileKeyInterface
 {
 public:
-    bool KeyEquals(const FileKey* pkey, const GFxResourceKey& key) const;
+    bool KeyEquals(const FileKey* pkey, const ResourceKey& key) const;
 };
 
-bool GFxMovieDataDefFileKeyInterface::KeyEquals(const FileKey* hdata, const GFxResourceKey& other) const
+bool GFxMovieDataDefFileKeyInterface::KeyEquals(const FileKey* hdata, const ResourceKey& other) const
 {
     if (this != other.pKeyInterface)
         return false;

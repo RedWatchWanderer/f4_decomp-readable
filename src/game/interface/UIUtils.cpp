@@ -2168,7 +2168,7 @@ struct BGSInventoryItem_Stack
     BSTSmartPointer<ExtraDataList> spExtra;
 };
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     TESForm* pObject;
     BGSInventoryItem_Stack* spStackData;
@@ -2176,7 +2176,7 @@ struct InventoryItem
 
 struct LooseModVisitor
 {
-    InventoryItem*& item;
+    BGSInventoryItem*& item;
     bool& found;
     BGSKeyword*& point;
     TESForm* looseMod;
@@ -2193,15 +2193,15 @@ struct LooseModVisitor
 class lambda_e897b7032234fdf5e4fb1febde4e09fb
 {
 public:
-    int operator()(const InventoryItem& arItem) const;
+    int operator()(const BGSInventoryItem& arItem) const;
 
-    InventoryItem** targetItem;
+    BGSInventoryItem** targetItem;
     bool* bretVal;
     BGSKeyword** apKeyword;
 };
 
 // src: PC_PDB_2019 0x1412c2850
-int lambda_e897b7032234fdf5e4fb1febde4e09fb::operator()(const InventoryItem& arItem) const
+int lambda_e897b7032234fdf5e4fb1febde4e09fb::operator()(const BGSInventoryItem& arItem) const
 {
     const unsigned char kMiscForm = 0x23;
     const unsigned int kLooseModFlag = 1u << 7;

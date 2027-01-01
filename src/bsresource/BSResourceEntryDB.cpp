@@ -1875,15 +1875,17 @@ void* ScalarDeletingDestructor(BSResource::IEntryDB::PostFlushNotify* object, un
 
 // @f4 0x141b6ead0  bsresource/bsresourcelocation.h:137
 // Resource entry database interface; only the queried virtual slot is modelled.
-class BSResourceEntryDB {
+namespace BSResource {
+class Location {
 public:
     virtual void Unused00();
     virtual void Unused08();
     virtual void Unused10();
     virtual int Query(void* key, unsigned int mode, long long* found, char flag, long long value);
 };
+}
 
-int BSResource_Location_CreateStream(BSResourceEntryDB* db, void* apPath, unsigned int arpResult, char abWritable, long long apTraverser)
+int BSResource_Location_CreateStream(BSResource::Location* db, void* apPath, unsigned int arpResult, char abWritable, long long apTraverser)
 {
     long long found = 0;
     if (apPath)

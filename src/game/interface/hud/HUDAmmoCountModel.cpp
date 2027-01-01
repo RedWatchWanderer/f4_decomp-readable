@@ -1188,14 +1188,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDExplosiveAmmoCounterData;
 class BSTEventSource_HUDExplosiveAmmoCounterData;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDExplosiveAmmoCounterData* source) = 0;
+    virtual int ProcessEvent(const HUDExplosiveAmmoCounterData* event, BSTEventSource_HUDExplosiveAmmoCounterData* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1208,12 +1208,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDExplosiveAmmoCounterData_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDExplosiveAmmoCounterData_Notify(const HUDExplosiveAmmoCounterData* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDExplosiveAmmoCounterData::BSTEventSource_HUDExplosiveAmmoCounterData_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDExplosiveAmmoCounterData::BSTEventSource_HUDExplosiveAmmoCounterData_Notify(const HUDExplosiveAmmoCounterData* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1330,14 +1330,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class PlayerAmmoCountEvent;
 class BSTEventSource_PlayerAmmoCountEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerAmmoCountEvent* source) = 0;
+    virtual int ProcessEvent(const PlayerAmmoCountEvent* event, BSTEventSource_PlayerAmmoCountEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1350,12 +1350,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerAmmoCountEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerAmmoCountEvent_Notify(const PlayerAmmoCountEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerAmmoCountEvent::BSTEventSource_PlayerAmmoCountEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerAmmoCountEvent::BSTEventSource_PlayerAmmoCountEvent_Notify(const PlayerAmmoCountEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

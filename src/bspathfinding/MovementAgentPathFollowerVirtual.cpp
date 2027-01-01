@@ -1356,12 +1356,12 @@ void BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy(vo
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142543b30  bspathfinding/BSPathingRequest.h:227
-struct Obj {
+struct BSPathingRequest {
     char m_pad_0x0[0xd8];
     unsigned ActorAttributes_uiData;
 };
 
-unsigned BSPathingRequest_GetWaitIfPlayerWaits(Obj* self) { return (self->ActorAttributes_uiData >> 7) & 1; }
+unsigned BSPathingRequest_GetWaitIfPlayerWaits(BSPathingRequest* self) { return (self->ActorAttributes_uiData >> 7) & 1; }
 
 // @f4 0x142543b40  bspathfinding/BSPathingActorAttributes.h:165
 struct Record

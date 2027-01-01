@@ -113,15 +113,15 @@ struct Position
     float x, y, z;
 };
 
-struct SpatialRecord
+struct BSMeshLODTriShape
 {
     uint8_t baseRecord[0x170];
     Position uiNumPrimitivesA;
 };
 
-void BSTriShape_SaveBinary(SpatialRecord* record, SaveContext* context);
+void BSTriShape_SaveBinary(BSMeshLODTriShape* record, SaveContext* context);
 
-void BSMeshLODTriShape_SaveBinary(SpatialRecord* record, SaveContext* kStream)
+void BSMeshLODTriShape_SaveBinary(BSMeshLODTriShape* record, SaveContext* kStream)
 {
     BSTriShape_SaveBinary(record, kStream);
     kStream->m_pkOstr->WriteField(&record->uiNumPrimitivesA, sizeof(record->uiNumPrimitivesA));

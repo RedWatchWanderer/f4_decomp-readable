@@ -62,11 +62,11 @@ Property* BSEffectShaderProperty_CreateClone(Property* self, void* arCloneData)
 
 // @f4 0x1427ca420  bsshader/shaders/BSEffectShaderProperty.cpp:335
 namespace ns_BSEffectShaderProperty_CopyMembers {
-struct SceneObject;
-struct CloneContext;
+struct BSEffectShaderProperty;
+struct NiCloningProcess;
 extern __declspec(thread) int32_t etMemContextS;
 
-void BSShaderProperty_CopyMembers(const SceneObject* source, SceneObject* destination, CloneContext* context);
+void BSShaderProperty_CopyMembers(const BSEffectShaderProperty* source, BSEffectShaderProperty* destination, NiCloningProcess* context);
 
 struct AllocationContextScope
 {
@@ -84,7 +84,7 @@ struct AllocationContextScope
     }
 };
 
-void BSEffectShaderProperty_CopyMembers(const SceneObject* source, SceneObject* pDest, CloneContext* arCloneData)
+void BSEffectShaderProperty_CopyMembers(const BSEffectShaderProperty* source, BSEffectShaderProperty* pDest, NiCloningProcess* arCloneData)
 {
     AllocationContextScope scope;
     scope.Enter(0x1c);
@@ -756,12 +756,12 @@ struct EffectShaderData {
 };
 
 // BSEffectShaderProperty, virtual function slot 53.  src: RTTI
-struct EffectShaderProperty {
+struct BSEffectShaderProperty {
     char padding[0x58];
     EffectShaderData* data;
 };
 
-int BSEffectShaderProperty_ForEachTexture(EffectShaderProperty* property, EffectValueSink* arVisitor) {
+int BSEffectShaderProperty_ForEachTexture(BSEffectShaderProperty* property, EffectValueSink* arVisitor) {
     uint64_t firstValue = property->data->values[0];
     int ires = arVisitor->consume(firstValue);
     if (ires == 1) {
@@ -1182,12 +1182,12 @@ void NiStreamSaveBinary_NiColorA(NiStream& kStream, const NiColorA& value)
 }   // namespace ns_NiStreamSaveBinary_NiColorA
 
 // @f4 0x1427cbc90  bsmain/bsnodevisitation.h:394
-struct TraversalVisitor;
+struct DoSetColor;
 
-int DoSetColor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int DoSetColor_operator_call(DoSetColor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, DoSetColor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -1210,12 +1210,12 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, Tr
 }
 
 // @f4 0x1427cbd60  bsmain/bsnodevisitation.h:394
-struct TraversalVisitor;
+struct DoSetColorAlpha;
 
-int DoSetColorAlpha_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int DoSetColorAlpha_operator_call(DoSetColorAlpha* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObject, DoSetColorAlpha* visitor)
 {
     unsigned int i = 0;
     int result = 0;

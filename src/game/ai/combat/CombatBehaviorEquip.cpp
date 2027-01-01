@@ -436,13 +436,13 @@ void CombatBehaviorEquipContext::CombatBehaviorEquipContext_SaveGame(OutputStrea
 namespace ns_CombatBehaviorEquipContext_LoadGame {
 
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
 struct CombatBehaviorEquipContext;
 
-void CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(CombatBehaviorEquipContext* a_record, LoadSource* a_source);
-NiRefObject* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(LoadSource* a_source);
-void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
+void CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(CombatBehaviorEquipContext* a_record, BGSLoadFormBuffer* a_source);
+NiRefObject* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(BGSLoadFormBuffer* a_source);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
 
 // A value, a reference-counted object and a flag, loaded in that order after the record's first part.
 struct CombatBehaviorEquipContext
@@ -451,10 +451,10 @@ struct CombatBehaviorEquipContext
 	NiPointer<NiRefObject> spItem;  // 08
 	bool                   bEquipped;    // 10
 
-	void CombatBehaviorEquipContext_LoadGame(LoadSource* a_source);
+	void CombatBehaviorEquipContext_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorEquipContext::CombatBehaviorEquipContext_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatBehaviorEquipContext::CombatBehaviorEquipContext_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(this, apLoadGameBuffer);
 	spItem = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);

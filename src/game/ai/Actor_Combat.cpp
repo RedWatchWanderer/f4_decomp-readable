@@ -2584,7 +2584,7 @@ extern "C" bool Actor_GetCurrentEquipmentArray(Actor* self, BSScrapArray_IKeywor
 
 // @f4 0x140e00340  game/ai/Actor_Combat.cpp:4335
 namespace ns_Actor_GetAttackArray {
-struct ActorProcess;
+struct AIProcess;
 struct ActorBase;
 struct InventoryFilter;
 
@@ -2601,16 +2601,16 @@ struct Actor
     static const size_t ProcessOffset = 0x300;
     const GetBase* vtable;
 
-    ActorProcess* GetProcess()
+    AIProcess* GetProcess()
     {
         char* storage = reinterpret_cast<char*>(this);
-        return *reinterpret_cast<ActorProcess**>(storage + ProcessOffset);
+        return *reinterpret_cast<AIProcess**>(storage + ProcessOffset);
     }
 
     bool GetAttackArray(InventoryFilter* filter);
 };
 
-struct ActorProcess
+struct AIProcess
 {
     SubgraphIdentifier AIProcess_GetWeaponSubgraphID();
 };
@@ -2621,7 +2621,7 @@ bool InteractionUtils_CollectCombatData_SubgraphIdentifier(ActorBase* base, uint
 
 bool Actor::GetAttackArray(InventoryFilter* arAttackAnimationArray)
 {
-    ActorProcess* process = GetProcess();
+    AIProcess* process = GetProcess();
     SubgraphIdentifier selection = process ? process->AIProcess_GetWeaponSubgraphID() : SubgraphIdentifier_ctor_BSSubGraphDataTypes();
     uint32_t mode = Actor_GetAnimationSex(this);
     ActorBase* base = vtable[GetBaseSlot](this);
@@ -5494,18 +5494,18 @@ struct EquippedWeapon {
 };
 
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct Actor {
     char pad00[0x300];
-    LocalAIProcess* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     float GetFireLocationVerticalOffset(BGSEquipIndex aEquipIndex, const ActorStance& arStance) const;
 };
 
 // BGSObjectInstance::BGSObjectInstance
 BGSObjectInstance* BGSObjectInstance_ctor_TESForm(BGSObjectInstance* self, TESForm* apObject, TBO_InstanceData* apInstanceData) throw();
 // AIProcess::GetEquippedWeapon
-bool AIProcess_GetEquippedWeapon(const LocalAIProcess* self, BGSEquipIndex aEquipIndex, EquippedWeapon& arWeapon) throw();
+bool AIProcess_GetEquippedWeapon(const AIProcess* self, BGSEquipIndex aEquipIndex, EquippedWeapon& arWeapon) throw();
 // GetStanceKey
 unsigned int GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(unsigned int aeStance, unsigned int aeModifier) throw();
 // EquippedWeaponData::GetFireLocationData
@@ -5518,7 +5518,7 @@ float Actor::GetFireLocationVerticalOffset(BGSEquipIndex aEquipIndex, const Acto
     equippedWeapon.pEquipSlot = 0;
     equippedWeapon.EquipIndex = 0xffffffff;
     equippedWeapon.spData = 0;
-    LocalAIProcess* process = pCurrentProcess;
+    AIProcess* process = pCurrentProcess;
     if (process && AIProcess_GetEquippedWeapon(process, aEquipIndex, equippedWeapon)) {
         unsigned int key = GetStanceKey_ACTOR_STANCE_ACTOR_STANCE_MODIFIER(arStance.ucStance, arStance.ucStanceModifier);
         const AnimationStanceFireLocationData_NiPoint3* pfireLocationData = EquippedWeaponData_GetFireLocationData(equippedWeapon.spData, key);
@@ -12160,14 +12160,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace Bleedout {
+class Event;
+}
 class BSTEventSource_Bleedout_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_Bleedout_Event* source) = 0;
+    virtual int ProcessEvent(const Bleedout::Event* event, BSTEventSource_Bleedout_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12180,12 +12182,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CellAttachDetachEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_CellAttachDetachEvent_Notify(const Bleedout::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_Bleedout_Event::BSTEventSource_CellAttachDetachEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_Bleedout_Event::BSTEventSource_CellAttachDetachEvent_Notify(const Bleedout::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12302,14 +12304,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ContractedDisease {
+class Event;
+}
 class BSTEventSource_ContractedDisease_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ContractedDisease_Event* source) = 0;
+    virtual int ProcessEvent(const ContractedDisease::Event* event, BSTEventSource_ContractedDisease_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12322,12 +12326,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ContractedDisease_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_ContractedDisease_Event_Notify(const ContractedDisease::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ContractedDisease_Event::BSTEventSource_ContractedDisease_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ContractedDisease_Event::BSTEventSource_ContractedDisease_Event_Notify(const ContractedDisease::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

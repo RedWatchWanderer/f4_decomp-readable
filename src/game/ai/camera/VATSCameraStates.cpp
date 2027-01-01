@@ -494,15 +494,19 @@ struct CountedReference28 {
 };
 
 // src: reasoned name. A held reference, an empty word and an extra value.
-struct HeldReferenceEntry {
+namespace VATSCamera {
+struct LookAtCameraState {
+struct Data {
     CountedReference28* spREFRTarget;  // 00
     void* spObjectTarget;                    // 08
     void* State;                    // 10
 };
+};
+}
 
 // src: reasoned name. Fills the entry: takes a reference to the source's object, clears the middle word and stores
 // the extra value.
-HeldReferenceEntry* VATSCamera_LookAtCameraState_Data_ctor_TESObjectREFR(HeldReferenceEntry* entry, CountedReference28* const* source, void* extra)
+VATSCamera::LookAtCameraState::Data* VATSCamera_LookAtCameraState_Data_ctor_TESObjectREFR(VATSCamera::LookAtCameraState::Data* entry, CountedReference28* const* source, void* extra)
 {
     entry->spREFRTarget = *source;
     CountedReference28* reference = *source;
@@ -523,7 +527,7 @@ struct CountedObject8 {
 };
 
 // src: reasoned name. An empty word, a held object and an extra value.
-struct HeldObjectEntry {
+struct VATSCamera_LookAtCameraState_Data {
     void* spREFRTarget;              // 00
     CountedObject8* spObjectTarget;   // 08
     void* State;              // 10
@@ -531,7 +535,7 @@ struct HeldObjectEntry {
 
 // src: reasoned name. Fills the entry: clears the first word, takes a reference to the source's object and stores
 // the extra value.
-HeldObjectEntry* VATSCamera_LookAtCameraState_Data_ctor_NiAVObject(HeldObjectEntry* entry, CountedObject8* const* aspObjectTarget, void* arState)
+VATSCamera_LookAtCameraState_Data* VATSCamera_LookAtCameraState_Data_ctor_NiAVObject(VATSCamera_LookAtCameraState_Data* entry, CountedObject8* const* aspObjectTarget, void* arState)
 {
     entry->spREFRTarget = 0;
     entry->spObjectTarget = *aspObjectTarget;
@@ -1287,11 +1291,13 @@ struct CallbackSource {
 };
 
 // Interface invoked through the vtable's first slot.
-struct Invokable {
+namespace VATSCamera {
+struct ModifierBase {
     virtual void Call(void* value) = 0;
 };
+}
 
-int VATSCameraStates_lambda_0a09fba7_operator_call(CallbackSource* source, Invokable* apMod)
+int VATSCameraStates_lambda_0a09fba7_operator_call(CallbackSource* source, VATSCamera::ModifierBase* apMod)
 {
     apMod->Call(source->arCurrentData);
     return true;

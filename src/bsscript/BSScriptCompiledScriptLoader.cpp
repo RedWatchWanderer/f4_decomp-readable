@@ -3344,7 +3344,11 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_
 // @f4 0x142728470  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader_2 {
 struct TableKey;
-struct TableValue;
+namespace BSScript {
+namespace ByteCode {
+struct Argument;
+}
+}
 
 
 struct PointerTable
@@ -3360,10 +3364,10 @@ struct PointerTable
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader_2(PointerTable* table, TableEntry* entries, uint32_t hash,
-    TableKey* const* key, const TableValue* value, bool* inserted);
+    TableKey* const* key, const BSScript::ByteCode::Argument* value, bool* inserted);
 void BSTScatterTableBase_Rehash_ByteCode(PointerTable* table);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader_2(PointerTable* table, TableKey* const* aKey, const TableValue* aValue, bool* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader_2(PointerTable* table, TableKey* const* aKey, const BSScript::ByteCode::Argument* aValue, bool* arPreviousValue)
 {
     uint32_t computedHash;
     BSCRC32_GenerateCRC_uint64(&computedHash, *aKey, 0);
@@ -11432,7 +11436,9 @@ void* BSFixedString_operator_assign_2(void* lhs, void* rhs);
 void BSFixedString_dtor(void* holder);
 }
 
-struct SwapRecord {
+namespace BSScript {
+namespace UnlinkedTypes {
+struct StructOrderInfo {
     uint64_t sObjName;
     uint64_t sStructName;
     uint64_t VarNamesA_pScrapHeap;
@@ -11441,6 +11447,8 @@ struct SwapRecord {
     uint32_t padding24;
     uint32_t VarNamesA_iSize;
 };
+}
+}
 
 template <class T>
 static void swapValue(T& lhs, T& rhs)
@@ -11450,7 +11458,7 @@ static void swapValue(T& lhs, T& rhs)
     rhs = saved;
 }
 
-void BSScript_UnlinkedTypes_StructOrderInfo_Swap(SwapRecord* first, SwapRecord* second)
+void BSScript_UnlinkedTypes_StructOrderInfo_Swap(BSScript::UnlinkedTypes::StructOrderInfo* first, BSScript::UnlinkedTypes::StructOrderInfo* second)
 {
     uint64_t temporary;
 

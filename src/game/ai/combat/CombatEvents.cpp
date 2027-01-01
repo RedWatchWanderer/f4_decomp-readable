@@ -121,14 +121,14 @@ struct CountedAtZero {
 };
 
 // src: reasoned name. A pair: an owner and a counted object it keeps a reference to.
-struct OwnerAndCounted {
+struct CombatPathStartedEvent {
     void* pActor;              // 00
     CountedAtZero* spPath;   // 08
 };
 
 // src: reasoned name (a constructor, written out). Stores the owner and the counted object, taking a reference;
 // returns the pair.
-OwnerAndCounted* CombatPathStartedEvent_ctor(OwnerAndCounted* pair, void* apActor, CountedAtZero* const* arspPath)
+CombatPathStartedEvent* CombatPathStartedEvent_ctor(CombatPathStartedEvent* pair, void* apActor, CountedAtZero* const* arspPath)
 {
     pair->pActor = apActor;
     pair->spPath = *arspPath;

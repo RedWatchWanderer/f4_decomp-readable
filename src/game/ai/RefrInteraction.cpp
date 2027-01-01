@@ -1796,7 +1796,7 @@ bool RefrInteraction_CanBeginInteractionImpl(RefrInteraction* object)
 
 // @f4 0x140f1db80  game/ai/RefrInteraction.cpp:548
 // src: reasoned name (marks an object as ready and reports success)
-struct UnkObject
+struct RefrInteraction
 {
 	uint64_t unk00;
 	uint64_t unk08;
@@ -1804,7 +1804,7 @@ struct UnkObject
 	uint8_t bSynced;
 };
 
-int RefrInteraction_SyncImpl(UnkObject* obj)
+int RefrInteraction_SyncImpl(RefrInteraction* obj)
 {
 	obj->bSynced = 1;
 	return SyncQueueObj::SYNC_OK;

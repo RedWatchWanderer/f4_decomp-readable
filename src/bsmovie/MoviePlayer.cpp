@@ -1398,14 +1398,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BinkMovieStoppedPlayingEvent;
 class BSTEventSource_BinkMovieStoppedPlayingEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BinkMovieStoppedPlayingEvent* source) = 0;
+    virtual int ProcessEvent(const BinkMovieStoppedPlayingEvent* event, BSTEventSource_BinkMovieStoppedPlayingEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1418,12 +1418,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const BinkMovieStoppedPlayingEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BinkMovieStoppedPlayingEvent::BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BinkMovieStoppedPlayingEvent::BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const BinkMovieStoppedPlayingEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

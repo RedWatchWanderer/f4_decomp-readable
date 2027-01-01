@@ -576,9 +576,9 @@ bool PlayerCharacter_GetAnimationCanBeInterpolated(const PlayerCharacter*)
 }   // namespace ns_PlayerCharacter_GetAnimationCanBeInterpolated
 
 // @f4 0x140ec0500  game/ai/PlayerCharacter.cpp:5825
-struct Arg1;
+struct BSAnimationUpdateData;
 
-struct Arg1
+struct BSAnimationUpdateData
 {
 	char pad00[0x8];
 	unsigned __int64 pOptionalEyePosition;
@@ -586,7 +586,7 @@ struct Arg1
 
 unsigned __int64 Actor_ModifyAnimationUpdateData();
 
-void PlayerCharacter_ModifyAnimationUpdateData(void*, Arg1* arUpdateData)
+void PlayerCharacter_ModifyAnimationUpdateData(void*, BSAnimationUpdateData* arUpdateData)
 {
 	unsigned __int64 modifyAnimationUpdateData = Actor_ModifyAnimationUpdateData();
 	unsigned __int64 v0 = modifyAnimationUpdateData;
@@ -2405,7 +2405,7 @@ bool PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed()
 }   // namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed
 
 // @f4 0x140ec2430  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -2416,7 +2416,7 @@ struct Owner6 {
 };
 
 // PlayerCharacter_lambda_831ba88d_operator_call: notify the optional object, then report success.
-int PlayerCharacter_lambda_831ba88d_operator_call(void* self, Owner6* apAlias)
+int PlayerCharacter_lambda_831ba88d_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -11239,17 +11239,17 @@ struct Actor;
 struct PlayerCharacter;
 extern PlayerCharacter* pPlayer;
 
-struct QuestTarget;
-bool CombatGroup_IsTarget(QuestTarget* target, void* data);
-int32_t CombatGroup_ForEachMemberT_lambda_620b808c(QuestTarget* target, void* out, uint32_t flags);
-void CombatGroup_RemoveTarget_Actor(QuestTarget* target, PlayerCharacter* player);
+struct CombatGroup;
+bool CombatGroup_IsTarget(CombatGroup* target, void* data);
+int32_t CombatGroup_ForEachMemberT_lambda_620b808c(CombatGroup* target, void* out, uint32_t flags);
+void CombatGroup_RemoveTarget_Actor(CombatGroup* target, PlayerCharacter* player);
 
 struct TargetArray {
-    QuestTarget* GetAt(uint32_t index) const { return data[index]; }
+    CombatGroup* GetAt(uint32_t index) const { return data[index]; }
     uint16_t GetSize() const { return size; }
 
     void* vtable;
-    QuestTarget** data;
+    CombatGroup** data;
     uint16_t capacity;
     uint16_t size;
 };
@@ -11264,7 +11264,7 @@ struct CombatManager {
 // Updates every target that accepts the data and has a valid location.
 uint32_t CombatManager::CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6eea3(void* arTarget) {
     for (uint32_t i = 0; i < targets.GetSize(); ++i) {
-        QuestTarget* target = targets.GetAt(i);
+        CombatGroup* target = targets.GetAt(i);
         if (target && CombatGroup_IsTarget(target, arTarget)) {
             uint8_t location[8];
             if (CombatGroup_ForEachMemberT_lambda_620b808c(target, location, 0)) {
@@ -11859,13 +11859,13 @@ struct BSTArray_EquippedItem {
 };
 
 struct Functor;
-struct LocalAIProcess;
+struct AIProcess;
 
 uint32_t PlayerCharacter_lambda_f601dcb3_operator_call(const Functor& arFunctor, EquippedItem* apItem);
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(const LocalAIProcess* apProcess);
-BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const LocalAIProcess* apProcess);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
+BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const AIProcess* apProcess);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_f601dcb3(const LocalAIProcess* apProcess, uint8_t aeFormType, const Functor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_f601dcb3(const AIProcess* apProcess, uint8_t aeFormType, const Functor& arFunctor)
 {
     BSSpinLock* pLock = AIProcess_GetEquippedItemArrayLock(apProcess);
     if (pLock)

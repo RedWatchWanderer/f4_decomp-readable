@@ -332,14 +332,14 @@ void MovementAgentPathFollowerFlight_GetPathManagerAgentType_Inner::MovementAgen
 
 // @f4 0x1425400b0  bspathfinding/MovementAgentPathFollowerFlight.cpp:747
 
-struct Self {
+struct MovementAgentPathFollowerFlight {
     virtual void Unused0();
     virtual void SetFaceTarget(void* context, float first, float second);
 };
 
 // src: RTTI (slot 2 of MovementAgentPathFollowerFlight's vtable). Calls the object's
 // second virtual function with the context it is given and the constant real_3f800000 for both float arguments.
-void MovementAgentPathFollowerFlight_SetFaceTarget(Self* object, void* arNewFaceTargetC)
+void MovementAgentPathFollowerFlight_SetFaceTarget(MovementAgentPathFollowerFlight* object, void* arNewFaceTargetC)
 {
     object->SetFaceTarget(arNewFaceTargetC, 1.0f, 1.0f);
 }
@@ -1583,26 +1583,26 @@ struct ArrayEntry
 };
 
 // The array header: the entry block lives behind the first pointer.
-struct EntryArray
+struct BSBezierCurve
 {
     ArrayEntry* PointsA_pBuffer;  // 0x00
 };
 
 // Returns the entry at the given index.
-ArrayEntry* BSBezierCurve_QPoint(EntryArray* self, unsigned int index)
+ArrayEntry* BSBezierCurve_QPoint(BSBezierCurve* self, unsigned int index)
 {
     return &self->PointsA_pBuffer[index];
 }
 
 // @f4 0x142542690  bssystem/BSTSmartPointer.h:428
-struct RefCounted
+struct MovementMessageWarpToLocation
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_MovementMessageWarpToLocation_Release(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_MovementMessageWarpToLocation_Release(MovementMessageWarpToLocation* apObject)
 {
 	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);

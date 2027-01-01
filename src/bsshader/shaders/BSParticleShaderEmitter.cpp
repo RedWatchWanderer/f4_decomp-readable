@@ -1531,7 +1531,7 @@ const NiMatrix3* BSFlattenedBoneSmartRef::GetWorldRotate() const
 
 // @f4 0x14284c1d0  bsshader/shaders/BSParticleShaderProperty.h:118
 // The object this accessor reads from; the byte it returns sits at 0x70.
-struct Rec {
+struct BSParticleShaderProperty {
     uint64_t unk00;   // 0x00
     uint64_t unk08;   // 0x08
     uint64_t m_kName;   // 0x10
@@ -1549,7 +1549,7 @@ struct Rec {
     uint8_t bWorldspace;    // 0x70
 };
 
-uint8_t BSParticleShaderProperty_GetWorldSpace(Rec* self)
+uint8_t BSParticleShaderProperty_GetWorldSpace(BSParticleShaderProperty* self)
 {
     return self->bWorldspace;
 }

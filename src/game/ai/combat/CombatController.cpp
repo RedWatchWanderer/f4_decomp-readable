@@ -1172,9 +1172,9 @@ struct Counter {
     uint64_t unk00;
 };
 
-struct CounterOwner;
+struct CombatController;
 
-inline Counter* GetCounter(CounterOwner* owner) {
+inline Counter* GetCounter(CombatController* owner) {
     return *reinterpret_cast<Counter**>(reinterpret_cast<char*>(owner) + 0x40);
 }
 
@@ -1183,7 +1183,7 @@ inline uint32_t GetCount(Counter* counter) {
 }
 
 // True when the owner has a counter that is above zero.
-bool CombatController_IsSearching(CounterOwner* owner) {
+bool CombatController_IsSearching(CombatController* owner) {
     Counter* counter = GetCounter(owner);
     bool result = false;
     if (counter) {
@@ -7077,13 +7077,13 @@ void BucketTable::BSTScatterTableBase_KillTable_BSTSmallArray_CombatDelegateBase
 
 // @f4 0x1408a59f0  game/ai/combat/CombatObject.h:46
 namespace ns_CombatObjectT_Load_CombatObject_CombatAimController {
-class ResultSource;
+class BGSLoadGameBuffer;
 class ResultValue;
 
-ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(ResultSource* source);  // computes the value
+ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
-void CombatObjectT_Load_CombatObject_CombatAimController(ResultSource* apLoadGameBuffer, ResultValue** arpCombatObject)
+void CombatObjectT_Load_CombatObject_CombatAimController(BGSLoadGameBuffer* apLoadGameBuffer, ResultValue** arpCombatObject)
 {
     *arpCombatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 }
@@ -7135,13 +7135,13 @@ void CombatObjectT_Load_CombatObject_NiPointer(void* apLoadGameBuffer, CountedRe
 
 // @f4 0x1408a5a90  game/ai/combat/CombatObject.h:46
 namespace ns_CombatObjectT_Load_CombatObject_CombatTargetSelector {
-class ResultSource;
+class BGSLoadGameBuffer;
 class ResultValue;
 
-ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(ResultSource* source);  // computes the value
+ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
-void CombatObjectT_Load_CombatObject_CombatTargetSelector(ResultSource* apLoadGameBuffer, ResultValue** arpCombatObject)
+void CombatObjectT_Load_CombatObject_CombatTargetSelector(BGSLoadGameBuffer* apLoadGameBuffer, ResultValue** arpCombatObject)
 {
     *arpCombatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 }
@@ -7171,13 +7171,13 @@ void CombatObjectT_Load_CombatTargetSelector_NiPointer(void* apLoadGameBuffer, C
 
 // @f4 0x1408a5af0  game/ai/combat/CombatObject.h:46
 namespace ns_CombatObjectT_Load_CombatViewController {
-class ResultSource;
+class BGSLoadGameBuffer;
 class ResultValue;
 
-ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(ResultSource* source);  // computes the value
+ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
-void CombatObjectT_Load_CombatViewController(ResultSource* apLoadGameBuffer, ResultValue** arpCombatObject)
+void CombatObjectT_Load_CombatViewController(BGSLoadGameBuffer* apLoadGameBuffer, ResultValue** arpCombatObject)
 {
     *arpCombatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 }
@@ -10055,13 +10055,13 @@ bool CombatAimController_QActive(const StateHolder* holder)
 
 // @f4 0x1408a93e0  game/ai/combat/CombatArea.h:70
 // src: reasoned name. An object with a uint8_t field at +0x2d.
-struct FieldHolder_u8_2d {
+struct CombatArea {
     char unk00[0x2d];
     uint8_t bActive;  // 2d
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t CombatArea_QActive(const FieldHolder_u8_2d* holder)
+uint8_t CombatArea_QActive(const CombatArea* holder)
 {
     return holder->bActive;
 }
@@ -10091,13 +10091,13 @@ void* CombatController_QActiveAimController(const FieldHolder_ptr_b0* holder)
 
 // @f4 0x1408a9420  shared/tesforms/character/TESRace.h:552
 // src: reasoned name. An object with a float field at +0x1c8.
-struct FieldHolder_f32_1c8 {
+struct TESRace {
     char unk00[0x1c8];
     float Data_fAimAngleTolerance;  // 1c8
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-float TESRace_QAimAngleTolerance(const FieldHolder_f32_1c8* holder)
+float TESRace_QAimAngleTolerance(const TESRace* holder)
 {
     return holder->Data_fAimAngleTolerance;
 }
@@ -10143,13 +10143,13 @@ bool CombatAimController::QAimEnabled()
 
 // @f4 0x1408a9460  game/ai/combat/CombatAimController.h:68
 // src: reasoned name. An owner with an embedded member at +0x18.
-struct MemberOwner18 {
+struct CombatAimController {
     char unk00[0x18];
     char member[1];  // 18
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatAimController_QAimLocation(MemberOwner18* owner)
+void* CombatAimController_QAimLocation(CombatAimController* owner)
 {
     return owner->member;
 }
@@ -10215,13 +10215,13 @@ Handle CombatController::CombatController_QAttackerHandle()
 
 // @f4 0x1408a94b0  game/ai/combat/CombatGroup.h:278
 // src: reasoned name. An owner with an embedded member at +0x30.
-struct MemberOwner30 {
+struct CombatCluster {
     char unk00[0x30];
     char member[1];  // 30
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatCluster_QBox(MemberOwner30* owner)
+void* CombatCluster_QBox(CombatCluster* owner)
 {
     return owner->member;
 }
@@ -10476,13 +10476,15 @@ uint8_t CombatState_QFleeing(const FieldHolder_u8_6d* holder)
 
 // @f4 0x1408a95a0  game/ai/combat/CombatMathUtilities.h:282
 // src: reasoned name. An owner with an embedded member at +0x4c.
-struct MemberOwner4c {
+namespace CombatMathUtilities {
+struct Box {
     char unk00[0x4c];
     char member[1];  // 4c
 };
+}
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatMathUtilities_Box_QHalfExtents(MemberOwner4c* owner)
+void* CombatMathUtilities_Box_QHalfExtents(CombatMathUtilities::Box* owner)
 {
     return owner->member;
 }

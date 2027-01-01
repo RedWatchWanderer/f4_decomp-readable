@@ -3814,17 +3814,19 @@ void* bnet_CallbackWrapper_scalar_deleting_dtor_BNetErrorResult(void** self, uin
 
 // @f4 0x142579f20
 namespace ns_BSPlatform_BSBNetAccountManager_scalar_deleting_dtor {
-struct CallbackOwner;
+namespace BSPlatform {
+struct BSBNetAccountManager;
+}
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSPlatform_BSBNetAccountManager_dtor(CallbackOwner* object);
+void BSPlatform_BSBNetAccountManager_dtor(BSPlatform::BSBNetAccountManager* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-CallbackOwner* BSPlatform_BSBNetAccountManager_scalar_deleting_dtor(CallbackOwner* object, unsigned flags)
+BSPlatform::BSBNetAccountManager* BSPlatform_BSBNetAccountManager_scalar_deleting_dtor(BSPlatform::BSBNetAccountManager* object, unsigned flags)
 {
     BSPlatform_BSBNetAccountManager_dtor(object);
     if (flags & 1)

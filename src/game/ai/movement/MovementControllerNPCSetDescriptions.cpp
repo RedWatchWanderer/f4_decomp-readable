@@ -2965,7 +2965,7 @@ struct ItemArray
 };
 
 // Serialization stream.
-class SaveStream
+class BSPathingStreamWrite
 {
 public:
     virtual void WriteItem(const uint64_t* item);     // 0x00
@@ -2976,7 +2976,7 @@ public:
 };
 
 // Writes the item count, then every item.
-bool BSPathingStream_Trait_Write_BSFixedString_16(SaveStream* stream, ItemArray* items)
+bool BSPathingStream_Trait_Write_BSFixedString_16(BSPathingStreamWrite* stream, ItemArray* items)
 {
     uint32_t isize = items->iSize;
     stream->WriteCount(isize);

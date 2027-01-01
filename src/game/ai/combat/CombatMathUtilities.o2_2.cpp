@@ -1255,10 +1255,10 @@ void CombatMathUtilities_SaveShape_Point_2(void* apSaveGameBuffer, char* arShape
 
 // @f4 0x1409882b0  game/ai/combat/CombatMathUtilities.cpp:2240
 namespace ns_CombatMathUtilities_SaveShape_Sphere_2 {
-class RecordStream;
+class BGSSaveGameBuffer;
 
 // Reads size bytes with the given alignment into the buffer; the last argument is a flag.
-void BGSSaveGameBuffer_SaveDataEndian(RecordStream* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
 
 // src: reasoned name. A record whose 0x20-byte body follows a 4-byte header.
 struct HeaderedRecord {
@@ -1267,7 +1267,7 @@ struct HeaderedRecord {
 };
 
 // src: reasoned name. Reads the record body (0x20 bytes, 4-byte aligned) from the stream.
-void CombatMathUtilities_SaveShape_Sphere_2(RecordStream* apSaveGameBuffer, HeaderedRecord* arShape)
+void CombatMathUtilities_SaveShape_Sphere_2(BGSSaveGameBuffer* apSaveGameBuffer, HeaderedRecord* arShape)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape->body, 0x20, 4, 0);
 }
@@ -1286,10 +1286,10 @@ void ForwardFixedPayload(void* apSaveGameBuffer, void* arShape) {
 
 // @f4 0x140988310  game/ai/combat/CombatMathUtilities.cpp:2240
 namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_Box {
-class RecordStream;
+class BGSSaveGameBuffer;
 
 // Reads size bytes with the given alignment into the buffer; the last argument is a flag.
-void BGSSaveGameBuffer_SaveDataEndian(RecordStream* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
 
 // src: reasoned name. A record whose 0x5c-byte body follows a 4-byte header.
 struct HeaderedRecord {
@@ -1298,7 +1298,7 @@ struct HeaderedRecord {
 };
 
 // src: reasoned name. Reads the record body (0x5c bytes, 4-byte aligned) from the stream.
-void CombatMathUtilities_SaveShape_CombatMathUtilities_Box(RecordStream* apSaveGameBuffer, HeaderedRecord* arShape)
+void CombatMathUtilities_SaveShape_CombatMathUtilities_Box(BGSSaveGameBuffer* apSaveGameBuffer, HeaderedRecord* arShape)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape->body, 0x5c, 4, 0);
 }
@@ -1328,10 +1328,10 @@ void CombatMathUtilities_SaveShape_CombatMathUtilities_Cone(void* apSaveGameBuff
 
 // @f4 0x1409883a0  game/ai/combat/CombatMathUtilities.cpp:2240
 namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace {
-class RecordStream;
+class BGSSaveGameBuffer;
 
 // Reads size bytes with the given alignment into the buffer; the last argument is a flag.
-void BGSSaveGameBuffer_SaveDataEndian(RecordStream* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
 
 // src: reasoned name. A record whose 0x1c-byte body follows a 4-byte header.
 struct HeaderedRecord {
@@ -1340,7 +1340,7 @@ struct HeaderedRecord {
 };
 
 // src: reasoned name. Reads the record body (0x1c bytes, 4-byte aligned) from the stream.
-void CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace(RecordStream* apSaveGameBuffer, HeaderedRecord* arShape)
+void CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace(BGSSaveGameBuffer* apSaveGameBuffer, HeaderedRecord* arShape)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape->body, 0x1c, 4, 0);
 }
@@ -1348,10 +1348,10 @@ void CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace(RecordStream* a
 
 // @f4 0x1409883d0  game/ai/combat/CombatMathUtilities.cpp:2240
 namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_Point {
-class RecordStream;
+class BGSSaveGameBuffer;
 
 // Reads size bytes with the given alignment into the buffer; the last argument is a flag.
-void BGSSaveGameBuffer_SaveDataEndian(RecordStream* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
 
 // src: reasoned name. A record whose 0xc-byte body follows a 4-byte header.
 struct HeaderedRecord {
@@ -1360,7 +1360,7 @@ struct HeaderedRecord {
 };
 
 // src: reasoned name. Reads the record body (0xc bytes, 4-byte aligned) from the stream.
-void CombatMathUtilities_SaveShape_CombatMathUtilities_Point(RecordStream* apSaveGameBuffer, HeaderedRecord* arShape)
+void CombatMathUtilities_SaveShape_CombatMathUtilities_Point(BGSSaveGameBuffer* apSaveGameBuffer, HeaderedRecord* arShape)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape->body, 0xc, 4, 0);
 }

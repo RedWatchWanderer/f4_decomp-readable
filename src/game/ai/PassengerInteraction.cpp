@@ -1522,15 +1522,15 @@ void PassengerInteraction_lambda_0511b069_operator_call(void* owner, void* apChi
 // @f4 0x1409c6960  game/ai/PassengerInteraction.cpp:114
 namespace ns_PassengerInteraction_lambda_0511b069_helper_func_cdecl {
 class EventSource;
-class EventSink;
+class NiNode;
 class EventManager;
 
 extern EventManager* TaskQueueInterface_pInstance;  // the manager singleton
 
-void TaskQueueInterface_QueueNodeAttach(EventManager* manager, EventSource* source, EventSink* sink, bool add, bool flag);
+void TaskQueueInterface_QueueNodeAttach(EventManager* manager, EventSource* source, NiNode* sink, bool add, bool flag);
 
 // src: reasoned name. Registers the sink for the source with the manager (add = true, flag = false).
-void PassengerInteraction_lambda_0511b069_helper_func_cdecl(EventSource* apChild, EventSink* apParent)
+void PassengerInteraction_lambda_0511b069_helper_func_cdecl(EventSource* apChild, NiNode* apParent)
 {
     TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, apChild, apParent, true, false);
 }

@@ -3682,12 +3682,12 @@ unsigned char MovementControllerNPC_GetGraphMovementDelta(const MovementControll
 // @f4 0x140f2b220  game/ai/movement/MovementControllerNPC.cpp:1818
 namespace ns_MovementControllerNPC_GetGraphRotationDelta {
 
-struct PositionSource;
+struct AIProcess;
 
 struct ActorState
 {
     std::aligned_storage<0x300, 8>::type processState;
-    PositionSource* positionSource;
+    AIProcess* positionSource;
 };
 
 struct MovementControllerNPC
@@ -3699,14 +3699,14 @@ struct MovementControllerNPC
 };
 
 extern NiPoint3 NiPoint3_ZERO;
-const NiPoint3& AIProcess_QAnimationGraphAngleMod(PositionSource* source);
+const NiPoint3& AIProcess_QAnimationGraphAngleMod(AIProcess* source);
 
 bool MovementControllerNPC::MovementControllerNPC_GetGraphRotationDelta(NiPoint3& arOutRotationDelta)
 {
     arOutRotationDelta.x = NiPoint3_ZERO.x;
     arOutRotationDelta.y = NiPoint3_ZERO.y;
     arOutRotationDelta.z = NiPoint3_ZERO.z;
-    PositionSource* pprocess = actor->positionSource;
+    AIProcess* pprocess = actor->positionSource;
     const bool bret = pprocess != 0;
     if (bret)
         arOutRotationDelta = AIProcess_QAnimationGraphAngleMod(pprocess);

@@ -9128,7 +9128,7 @@ void CombatBlackboard::Set<NiPointer<CombatCoverLocation> >(const CombatBlackboa
 
 // @f4 0x141016a50  game/ai/combat/CombatBlackboard.h:101
 namespace ns_CombatBlackboard_Set_NiPointer_CombatCoverLocation_CombatCoverLocation {
-struct RequestContext;
+struct CombatBlackboard;
 struct Request;
 
 struct NiRefObject
@@ -9143,9 +9143,9 @@ struct DataReference
     NiRefObject* data;
 };
 
-void CombatBlackboard_Set_NiPointer_CombatCoverLocation(RequestContext* context, Request* request, const DataReference& reference);
+void CombatBlackboard_Set_NiPointer_CombatCoverLocation(CombatBlackboard* context, Request* request, const DataReference& reference);
 
-void CombatBlackboard_Set_NiPointer_CombatCoverLocation_CombatCoverLocation(RequestContext* context, Request* arKey, const DataReference& reference)
+void CombatBlackboard_Set_NiPointer_CombatCoverLocation_CombatCoverLocation(CombatBlackboard* context, Request* arKey, const DataReference& reference)
 {
     NiRefObject* data = reference.data;
     {
@@ -17246,11 +17246,11 @@ void* ScalarDeletingDestructor(CombatMantlePathController* object, unsigned int 
 
 // @f4 0x14101b2d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add {
-struct ArrayRecord;
+struct CombatCoverEdge;
 
 struct HeapArrayAllocator
 {
-    ArrayRecord* pBuffer;
+    CombatCoverEdge* pBuffer;
     uint32_t iAllocSize;
 };
 
@@ -17265,15 +17265,15 @@ struct BSTArray_CombatCoverEdge
     HeapArrayAllocator allocator;
     uint32_t count;
 
-    uint32_t BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add(const ArrayRecord& record);
+    uint32_t BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add(const CombatCoverEdge& record);
 };
 
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, AllocatorFunctor* allocator,
                       uint32_t capacity, uint32_t elementSize);
-void BSTArray_ConstructItems_CombatCoverEdge(BSTArray_CombatCoverEdge* array, uint32_t index, uint32_t count, const ArrayRecord& record);
+void BSTArray_ConstructItems_CombatCoverEdge(BSTArray_CombatCoverEdge* array, uint32_t index, uint32_t count, const CombatCoverEdge& record);
 
-uint32_t BSTArray_CombatCoverEdge::BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add(const ArrayRecord& aValue)
+uint32_t BSTArray_CombatCoverEdge::BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add(const CombatCoverEdge& aValue)
 {
     const uint32_t recordSize = 0x58;
     AllocatorFunctor allocatorFunctor = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &allocator };

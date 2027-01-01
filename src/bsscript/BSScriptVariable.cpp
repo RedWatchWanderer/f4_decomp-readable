@@ -558,16 +558,18 @@ public:
 };
 }
 
-struct ObjectCollection;
+namespace BSScript {
+struct ErrorLogger;
+}
 struct CollectContext;
 
 typedef std::function<bool(const BSScript::Object&)> ObjectFilter;
 
-void BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(ObjectCollection* collection, CollectContext* context, uint32_t flags);
-void BSScript_Struct_DumpToLogIfObjIs(BSScript::Struct* structure, ObjectCollection* collection, const ObjectFilter& filter, CollectContext* context);
-void BSScript_Array_DumpToLogIfObjIs(BSScript::Array* array, ObjectCollection* collection, const ObjectFilter& filter, CollectContext* context);
+void BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(BSScript::ErrorLogger* collection, CollectContext* context, uint32_t flags);
+void BSScript_Struct_DumpToLogIfObjIs(BSScript::Struct* structure, BSScript::ErrorLogger* collection, const ObjectFilter& filter, CollectContext* context);
+void BSScript_Array_DumpToLogIfObjIs(BSScript::Array* array, BSScript::ErrorLogger* collection, const ObjectFilter& filter, CollectContext* context);
 
-void BSScript_Variable_DumpToLogIfObjIs(const BSScript::Variable* variable, ObjectCollection* arLogger, const ObjectFilter& aPredicate, CollectContext* aNameGenerator)
+void BSScript_Variable_DumpToLogIfObjIs(const BSScript::Variable* variable, BSScript::ErrorLogger* arLogger, const ObjectFilter& aPredicate, CollectContext* aNameGenerator)
 {
     uint32_t erawType = variable->BSScript_TypeInfo_GetRawType();
     if (erawType == 1) {
@@ -3271,21 +3273,23 @@ void atexit_BSScript_pInvalidArrayValueC()
 
 // @f4 0x142c07280
 namespace ns_atexit_BSScript_pInvalidObjValueC {
-struct ScriptObject;
+namespace BSScript {
+struct Object;
+}
 struct MemoryManager;
 
-extern ScriptObject* pInvalidObjValueC;
+extern BSScript::Object* pInvalidObjValueC;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-uint32_t BSScript_Object_DecRef(ScriptObject* object);
-void BSScript_Object_dtor(ScriptObject* object);
+uint32_t BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 
 void atexit_BSScript_pInvalidObjValueC()
 {
-    ScriptObject* object = pInvalidObjValueC;
+    BSScript::Object* object = pInvalidObjValueC;
     if (object && BSScript_Object_DecRef(object) == 0)
     {
         BSScript_Object_dtor(object);

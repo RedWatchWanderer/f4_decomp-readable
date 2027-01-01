@@ -1737,7 +1737,7 @@ int CombatGroup::CombatGroup_ForEachActiveMemberT_lambda_be87cff8(const void* ar
 
 // @f4 0x1409b77e0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_9172fddc {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -1745,7 +1745,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_cb2e72ea(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -2109,13 +2109,13 @@ bool CombatEventSource::IsRegistered(void* arDelegate)
 
 // @f4 0x1409b7b50  game/ai/combat/CombatObject.h:46
 namespace ns_CombatObjectT_Load_CombatTacticalUtilities {
-class ResultSource;
+class BGSLoadGameBuffer;
 class ResultValue;
 
-ResultValue* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(ResultSource* source);  // computes the value
+ResultValue* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(BGSLoadGameBuffer* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
-void CombatObjectT_Load_CombatTacticalUtilities(ResultSource* apLoadGameBuffer, ResultValue** arpCombatObject)
+void CombatObjectT_Load_CombatTacticalUtilities(BGSLoadGameBuffer* apLoadGameBuffer, ResultValue** arpCombatObject)
 {
     *arpCombatObject = CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(apLoadGameBuffer);
 }
@@ -2123,13 +2123,13 @@ void CombatObjectT_Load_CombatTacticalUtilities(ResultSource* apLoadGameBuffer, 
 
 // @f4 0x1409b7b70  game/ai/combat/CombatBlackboard.inl:414
 namespace ns_CombatBlackboardUtilities_LoadObject_CombatSuppressiveFireBehavior {
-class ResultSource;
+class BGSLoadGameBuffer;
 class ResultValue;
 
-ResultValue* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(ResultSource* source);  // computes the value
+ResultValue* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(BGSLoadGameBuffer* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
-void CombatBlackboardUtilities_LoadObject_CombatSuppressiveFireBehavior(ResultSource* apLoadGameBuffer, ResultValue** arObject)
+void CombatBlackboardUtilities_LoadObject_CombatSuppressiveFireBehavior(BGSLoadGameBuffer* apLoadGameBuffer, ResultValue** arObject)
 {
     *arObject = CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(apLoadGameBuffer);
 }
@@ -3829,13 +3829,13 @@ void* CombatController_QCombatBehaviorController(const FieldHolder_ptr_60* holde
 
 // @f4 0x1409b9200  shared/tesforms/character/BGSAttractionRule.h:62
 // src: reasoned name. An object with a uint8_t field at +0x2d.
-struct FieldHolder_u8_2d {
+struct BGSAttractionRule {
     char unk00[0x2d];
     uint8_t Data_bCombatTarget;  // 2d
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t BGSAttractionRule_QCombatTarget(const FieldHolder_u8_2d* holder)
+uint8_t BGSAttractionRule_QCombatTarget(const BGSAttractionRule* holder)
 {
     return holder->Data_bCombatTarget;
 }

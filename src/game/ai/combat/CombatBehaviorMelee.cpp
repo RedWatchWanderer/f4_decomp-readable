@@ -846,7 +846,7 @@ void CombatMeleeDebugData::CombatMeleeDebugData_LoadGame(BGSLoadGameBuffer* apLo
 
 // @f4 0x1411680f0  game/ai/combat/CombatBehaviorMelee.cpp:148
 namespace ns_CombatBehaviorTreeMelee_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeMelee;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -854,12 +854,14 @@ struct TreeNode {
     TreeNode** children;
     uint32_t count, capacity;
 };
-struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase {
     void Release();
+};
 };
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-inline void TreeBranch::Release() {
+inline void CombatBehaviorTree::TreeBuilder::Release() {
     if (data) {
         Deallocate();
         size = 0;
@@ -873,12 +875,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
-TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
-TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(CombatBehaviorTree::TreeBuilder*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeMelee*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -921,7 +923,7 @@ extern const char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFallbackSel
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable;
 extern const char CombatBehaviorTreeCreateContextNode2_vftable;
 
-void CombatBehaviorTreeMelee_Initialize(BehaviorTree* tree)
+void CombatBehaviorTreeMelee_Initialize(CombatBehaviorTreeMelee* tree)
 {
     float quickDuration = fCombatMeleeIdleQuickTime_uValue_str;
     float idleDuration = fCombatMeleeIdleTime_uValue_str;
@@ -960,7 +962,7 @@ void CombatBehaviorTreeMelee_Initialize(BehaviorTree* tree)
     BSFixedString_operator_assign_2(&idleCondition->name, BSFixedString_ctor_char(&idleConditionText, idleConditionLabel));
     BSFixedString_dtor(&idleConditionText);
     CombatBehaviorTreeNode_AddChild(idleCondition, idle);
-    TreeBranch idleBranch;
+    CombatBehaviorTree::TreeBuilder idleBranch;
     CombatBehaviorTree_AddNode(&idleBranch, "Attack Idle", idle);
     TreeNode* retarget;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -989,7 +991,7 @@ void CombatBehaviorTreeMelee_Initialize(BehaviorTree* tree)
     BSFixedString_operator_assign_2(&retargetChance->name, BSFixedString_ctor_char(&retargetChanceText, retargetChanceLabel));
     BSFixedString_dtor(&retargetChanceText);
     CombatBehaviorTreeNode_AddChild(retargetChance, retarget);
-    TreeBranch retargetBranch;
+    CombatBehaviorTree::TreeBuilder retargetBranch;
     CombatBehaviorTree_AddNode(&retargetBranch, "RetargetAttack", retarget);
     TreeNode* attack;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -1018,7 +1020,7 @@ void CombatBehaviorTreeMelee_Initialize(BehaviorTree* tree)
     BSFixedString_operator_assign_2(&attackChance->name, BSFixedString_ctor_char(&attackChanceText, attackChanceLabel));
     BSFixedString_dtor(&attackChanceText);
     CombatBehaviorTreeNode_AddChild(attackChance, attack);
-    TreeBranch attackBranch;
+    CombatBehaviorTree::TreeBuilder attackBranch;
     CombatBehaviorTree_AddNode(&attackBranch, "Attack", attack);
     TreeNode* special;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -1049,7 +1051,7 @@ void CombatBehaviorTreeMelee_Initialize(BehaviorTree* tree)
         BSFixedString_dtor(&specialChanceText);
     }
     CombatBehaviorTreeNode_AddChild(specialChance, special);
-    TreeBranch specialBranch;
+    CombatBehaviorTree::TreeBuilder specialBranch;
     CombatBehaviorTree_AddNode(&specialBranch, "Special Attack", special);
     TreeNode* selector;
     if (TreeNode* storage = AllocateNode<TreeNode>()) {
@@ -1077,21 +1079,21 @@ void CombatBehaviorTreeMelee_Initialize(BehaviorTree* tree)
     } else {
         context = 0;
     }
-    TreeBranch quickIdleBranch;
-    TreeBranch* quickIdleBranchResult = CombatBehaviorTree_AddNode(&quickIdleBranch, "Attack Idle Quick", quickIdle);
-    TreeBranch* specialBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(&specialBranch, &attackBranch);
+    CombatBehaviorTree::TreeBuilder quickIdleBranch;
+    CombatBehaviorTree::TreeBuilder* quickIdleBranchResult = CombatBehaviorTree_AddNode(&quickIdleBranch, "Attack Idle Quick", quickIdle);
+    CombatBehaviorTree::TreeBuilder* specialBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(&specialBranch, &attackBranch);
     specialBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(specialBranchChildren, &retargetBranch);
     specialBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(specialBranchChildren, &idleBranch);
     specialBranchChildren = CombatBehaviorTree_TreeBuilder_operator_comma(specialBranchChildren, quickIdleBranchResult);
-    TreeBranch selectorBranch;
-    TreeBranch* selectorBranchResult = CombatBehaviorTree_AddNode(&selectorBranch, "Attack Selector", selector);
-    TreeBranch* selectorBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(selectorBranchResult, specialBranchChildren);
-    TreeBranch repeatBranch;
-    TreeBranch* repeatBranchResult = CombatBehaviorTree_AddNode(&repeatBranch, "Attack Repeat", repeat);
-    TreeBranch* repeatBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(repeatBranchResult, selectorBranchChildren);
-    TreeBranch contextBranch;
-    TreeBranch* contextBranchResult = CombatBehaviorTree_AddNode(&contextBranch, "Melee Context", context);
-    TreeBranch* contextBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(contextBranchResult, repeatBranchChildren);
+    CombatBehaviorTree::TreeBuilder selectorBranch;
+    CombatBehaviorTree::TreeBuilder* selectorBranchResult = CombatBehaviorTree_AddNode(&selectorBranch, "Attack Selector", selector);
+    CombatBehaviorTree::TreeBuilder* selectorBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(selectorBranchResult, specialBranchChildren);
+    CombatBehaviorTree::TreeBuilder repeatBranch;
+    CombatBehaviorTree::TreeBuilder* repeatBranchResult = CombatBehaviorTree_AddNode(&repeatBranch, "Attack Repeat", repeat);
+    CombatBehaviorTree::TreeBuilder* repeatBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(repeatBranchResult, selectorBranchChildren);
+    CombatBehaviorTree::TreeBuilder contextBranch;
+    CombatBehaviorTree::TreeBuilder* contextBranchResult = CombatBehaviorTree_AddNode(&contextBranch, "Melee Context", context);
+    CombatBehaviorTree::TreeBuilder* contextBranchChildren = CombatBehaviorTree_TreeBuilder_operator_index(contextBranchResult, repeatBranchChildren);
     TreeNode* root = CombatBehaviorTree_TreeBuilder_GetNode(contextBranchChildren);
     CombatBehaviorTree_CreateTree(tree, root);
     contextBranch.Release();
@@ -3701,21 +3703,21 @@ void CombatMeleeDebugData_dtor(CombatMeleeDebugData* self)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct CombatMeleeAimController {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    CombatMeleeAimController* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatMeleeAimController_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_CombatMeleeAimController_operator_assign(RefCell42a* self, CombatMeleeAimController* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    CombatMeleeAimController* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -5818,12 +5820,12 @@ void BSTArray_RemoveFast_CombatAttackData(void* self, uint32_t index, uint32_t c
 // @f4 0x14116c940  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorContextMelee_SaveGame(char* data, Arg* arg);
+void CombatBehaviorContextMelee_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorContextMelee_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -5832,12 +5834,12 @@ void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_SaveGame(Con
 // @f4 0x14116c960  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorAttack_SaveGame(char* data, Arg* arg);
+void CombatBehaviorAttack_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorAttack_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -5846,12 +5848,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_SaveGame(Context* con
 // @f4 0x14116c980  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRetargetAttack_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorAttack_SaveGame(char* data, Arg* arg);
+void CombatBehaviorAttack_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorRetargetAttack_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorRetargetAttack_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorAttack_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }

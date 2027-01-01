@@ -1092,7 +1092,7 @@ extern "C" bool SpectatorPackage_IsComplete(SpectatorPackage_IsComplete_Struct* 
 // @f4 0x140f59d60  game/ai/custompackages/SpectatorPackage.cpp:528
 class TESObjectREFR;
 
-struct PositionedObject
+struct SpectatorPackage
 {
     uint8_t unknown000[0xe0];
     float x;
@@ -1105,7 +1105,7 @@ float TESObjectREFR_GetDistanceSqFromPoint(TESObjectREFR* refr, const NiPoint3& 
 extern float fAISpectatorShutdownDistance_uValue_str;
 extern float real_40800000;
 
-bool SpectatorPackage_IsActorWithinThreatArea(PositionedObject* object, TESObjectREFR* refr)
+bool SpectatorPackage_IsActorWithinThreatArea(SpectatorPackage* object, TESObjectREFR* refr)
 {
     NiPoint3 point;
     point.x = object->x;

@@ -1705,10 +1705,10 @@ struct BSMultiBoundRoom {
     char listState[0x40];
     SceneLinks<BSLight> kLights;
 };
-struct SceneFilter;
-void* BSPortalGraphEntry_GetVisibilityFromMap(SceneFilter*, BSPortalSharedNode*);
+struct BSPortalGraphEntry;
+void* BSPortalGraphEntry_GetVisibilityFromMap(BSPortalGraphEntry*, BSPortalSharedNode*);
 
-void BSLight_RemoveLightFromRoomAndPortals(BSLight* owner, SceneFilter* apPortalGraphEntry, BSMultiBoundRoom* apRoom)
+void BSLight_RemoveLightFromRoomAndPortals(BSLight* owner, BSPortalGraphEntry* apPortalGraphEntry, BSMultiBoundRoom* apRoom)
 {
     int ownerIndex = apRoom->kLights.find(owner);
     if (ownerIndex != -1)

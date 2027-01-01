@@ -3290,12 +3290,16 @@ bool Sprite::GotoLabeledFrame(void* label, int offset)
 }   // namespace ns_Scaleform_GFx_Sprite_GotoLabeledFrame
 
 // @f4 0x14226c9d0  Scaleform/gfx/GFx_Sprite.h:213
-struct UnkObject {
+namespace Scaleform {
+namespace GFx {
+struct Sprite {
     uint8_t unk00[0x138];
     uint8_t Flags;
 };
+}
+}
 
-uint32_t Scaleform_GFx_Sprite_HasLooped(const UnkObject* obj)
+uint32_t Scaleform_GFx_Sprite_HasLooped(const Scaleform::GFx::Sprite* obj)
 {
     return (obj->Flags >> 1) & 1;
 }
@@ -6042,13 +6046,17 @@ void Scaleform_GFx_Sprite_SetRootNodeLoadingStat(int64_t self,uint32_t bytesLoad
 }
 
 // @f4 0x14226db20  Scaleform/gfx/GFx_DisplayObject.h:229
-struct FlagsObject
+namespace Scaleform {
+namespace GFx {
+struct DisplayObjectBase
 {
     uint8_t unk00[0x6a];
     uint16_t Flags;
 };
+}
+}
 
-void Scaleform_GFx_DisplayObjectBase_SetSpriteFlag(FlagsObject* object)
+void Scaleform_GFx_DisplayObjectBase_SetSpriteFlag(Scaleform::GFx::DisplayObjectBase* object)
 {
     object->Flags |= 0x400;
 }
@@ -6060,7 +6068,7 @@ namespace ns_Scaleform_GFx_Sprite_SetUpdateFrame {
 namespace Scaleform {
 namespace GFx {
 
-struct SpriteMember
+struct Sprite
 {
     uint8_t unknown000[0x138];
     uint8_t Flags;
@@ -6068,7 +6076,7 @@ struct SpriteMember
 
 }
 
-void Scaleform_GFx_Sprite_SetUpdateFrame(GFx::SpriteMember* object, bool v)
+void Scaleform_GFx_Sprite_SetUpdateFrame(Scaleform::GFx::Sprite* object, bool v)
 {
     if (v)
         object->Flags |= 1;

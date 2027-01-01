@@ -459,7 +459,7 @@ public:
 };
 
 // src: reasoned layout from this function: the argument holds the buffer first
-struct GuardPackageContext {
+struct ActorPackageLoadFormBuffer {
     GuardPackageBuffer* pBuffer;
 };
 
@@ -475,7 +475,7 @@ struct GuardActorPackageDataView {
 
 // src: RTTI (slot 7 of GuardActorPackageData's vtable). Calls slot 26 with the
 // context's buffer on each member that is set: +0x20, +0x18, +0x28, then +0x38.
-void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, GuardPackageContext* apLoadGameBuffer)
+void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, ActorPackageLoadFormBuffer* apLoadGameBuffer)
 {
     GuardPackageBuffer* pbuffer = apLoadGameBuffer->pBuffer;
     if (data->pWarnAndAttackArea) {

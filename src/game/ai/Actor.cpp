@@ -18290,11 +18290,11 @@ Actor* Actor_GetBiped(const Actor* self) { return (Actor*)((char*)self + 0x428);
 
 // @f4 0x140d88820  game/ai/Actor.cpp:36362
 namespace ns_Actor_SetBiped {
-struct ControlState;
+struct BipedAnim;
 
 struct BSTSmartPointer_BipedAnim
 {
-    ControlState* pPtr;
+    BipedAnim* pPtr;
 };
 
 struct Actor
@@ -18303,14 +18303,14 @@ struct Actor
     BSTSmartPointer_BipedAnim spBiped;
 };
 
-void BipedAnim_Revert(ControlState* state);
+void BipedAnim_Revert(BipedAnim* state);
 void DeferredDeleter_Add_BipedAnim(BSTSmartPointer_BipedAnim* state);
 BSTSmartPointer_BipedAnim* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(BSTSmartPointer_BipedAnim* target, const BSTSmartPointer_BipedAnim* source);
 
 void Actor_SetBiped(Actor* controller, const BSTSmartPointer_BipedAnim* aspBiped)
 {
     BSTSmartPointer_BipedAnim& active = controller->spBiped;
-    ControlState* previous = active.pPtr;
+    BipedAnim* previous = active.pPtr;
     if (previous && previous != aspBiped->pPtr)
     {
         BipedAnim_Revert(previous);
@@ -30193,7 +30193,7 @@ void Actor::SetEquipStateLocked(TESBoundObject* apObject, bool abLock)
 namespace ns_Actor_AddFaction {
 struct ExtraDataList;
 struct ExtraInventory;
-struct InventoryItem;
+struct TESFaction;
 
 struct TESActorBaseData
 {
@@ -30237,17 +30237,17 @@ struct Actor
         return *reinterpret_cast<ExtraDataList**>(storage + ExtraListOffset);
     }
 
-    void Actor_AddFaction(InventoryItem* item, int flags);
+    void Actor_AddFaction(TESFaction* item, int flags);
 };
 
 bool TESActorBaseData_GetUsesLeveledTemplate(TESActorBaseData* inventory, int32_t index);
-void TESActorBaseData_SetFactionRank(TESActorBaseData* inventory, InventoryItem* item, uint8_t option);
+void TESActorBaseData_SetFactionRank(TESActorBaseData* inventory, TESFaction* item, uint8_t option);
 ExtraInventory* ExtraDataList_GetFactionChangesExtra(ExtraDataList* list);
 void ExtraDataList_AddFactionChangesExtra(ExtraDataList* list);
-void ExtraFactionChanges_AddToFaction(ExtraInventory* inventory, InventoryItem* item, uint32_t flags);
+void ExtraFactionChanges_AddToFaction(ExtraInventory* inventory, TESFaction* item, uint32_t flags);
 void Actor_UpdateCachedFactionData(Actor* reference);
 
-void Actor::Actor_AddFaction(InventoryItem* apFaction, int aiRank)
+void Actor::Actor_AddFaction(TESFaction* apFaction, int aiRank)
 {
     InventoryOwner* pnpc = GetOwner();
     if (pnpc->GetInventory()->UsesBaseStorage() &&

@@ -665,14 +665,14 @@ void CombatManager_RemoveCombatant()
 // @f4 0x141084dc0  game/ai/combat/CombatManager.cpp:462
 void CombatGroup_RemoveTarget_Actor(void* item, void* arg);
 
-struct ItemTable {
+struct CombatManager {
     uint8_t unk00[0x10];
     void** CombatGroups_m_pBase;
     uint8_t unk18[0x2];
     uint16_t CombatGroups_m_usSize;
 };
 
-void CombatManager_StopCombatWithActor(ItemTable* table, void* apActor)
+void CombatManager_StopCombatWithActor(CombatManager* table, void* apActor)
 {
     for (uint32_t i = 0; i < table->CombatGroups_m_usSize; ++i) {
         void* pcombatGroup = table->CombatGroups_m_pBase[i];

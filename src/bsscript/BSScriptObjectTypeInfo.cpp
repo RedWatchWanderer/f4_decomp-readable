@@ -797,9 +797,11 @@ bool ObjectTypeInfo::HasProperty(const BSFixedString& asName, bool abCheckValid)
 
 // @f4 0x1426f3970  bsscript/BSScriptObjectTypeInfo.cpp:1072
 namespace ns_BSScript_ObjectTypeInfo_GetProperty {
-struct Result_BSScript_ObjectTypeInfo_GetProperty {
+namespace BSScript {
+struct PropertyTypeInfo {
 	void* sParentObjName;
 };
+}
 
 struct BSScript_ObjectTypeInfo_PropertyInfo {
 	uint64_t name;
@@ -814,14 +816,14 @@ struct ObjectTypeInfo {
 	uint64_t* pData;
 
 	BSScript_ObjectTypeInfo_PropertyInfo* BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(uint64_t* cell, uint32_t level, void* extra);
-	Result_BSScript_ObjectTypeInfo_GetProperty* BSScript_ObjectTypeInfo_GetProperty(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* key, bool strict);
+	BSScript::PropertyTypeInfo* BSScript_ObjectTypeInfo_GetProperty(BSScript::PropertyTypeInfo* out, void* key, bool strict);
 };
 
-void BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(Result_BSScript_ObjectTypeInfo_GetProperty* out);
+void BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(BSScript::PropertyTypeInfo* out);
 void* BSFixedString_QString(void* key);
-void BSScript_PropertyTypeInfo_operator_assign(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* value);
+void BSScript_PropertyTypeInfo_operator_assign(BSScript::PropertyTypeInfo* out, void* value);
 
-Result_BSScript_ObjectTypeInfo_GetProperty* ObjectTypeInfo::BSScript_ObjectTypeInfo_GetProperty(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* asName, bool abCheckValid)
+BSScript::PropertyTypeInfo* ObjectTypeInfo::BSScript_ObjectTypeInfo_GetProperty(BSScript::PropertyTypeInfo* out, void* asName, bool abCheckValid)
 {
 	BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(out);
 	uint32_t kind = packedA & 3;
@@ -3586,8 +3588,10 @@ struct BSTSmartPointer_BSScript_IFunction {
     *this = std::move(saved);
   }
 };
-struct ScriptFunctionSorter;
-void BSScript_ObjectTypeInfo_QuickSortRecursive(ScriptFunctionSorter *sorter, BSTSmartPointer_BSScript_IFunction *apBase,
+namespace BSScript {
+struct ObjectTypeInfo;
+}
+void BSScript_ObjectTypeInfo_QuickSortRecursive(BSScript::ObjectTypeInfo *sorter, BSTSmartPointer_BSScript_IFunction *apBase,
                    unsigned int auiCount) {
   if (auiCount == 2) {
     const char *left = apBase[0].pPtr->name();
@@ -4100,15 +4104,19 @@ Object* BSScript_ObjectTypeInfo_NamedStateInfo_operator_assign(Object* object, c
 
 // @f4 0x1426fa430
 namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_operator_assign {
-struct LocalObject {
+namespace BSScript {
+struct ObjectTypeInfo {
+struct PropertyInfo {
     char name[8];
     char value[1];  // 08
 };
-void BSFixedString_operator_assign(LocalObject* object);
+};
+}
+void BSFixedString_operator_assign(BSScript::ObjectTypeInfo::PropertyInfo* object);
 void BSScript_PropertyTypeInfo_operator_assign(void* value, void* source);
 
 // Copy-constructs the object: its head through BSFixedString_operator_assign, its value at +8 through BSScript_PropertyTypeInfo_operator_assign.
-LocalObject* BSScript_ObjectTypeInfo_PropertyInfo_operator_assign(LocalObject* object, LocalObject* other)
+BSScript::ObjectTypeInfo::PropertyInfo* BSScript_ObjectTypeInfo_PropertyInfo_operator_assign(BSScript::ObjectTypeInfo::PropertyInfo* object, BSScript::ObjectTypeInfo::PropertyInfo* other)
 {
     BSFixedString_operator_assign(object);
     BSScript_PropertyTypeInfo_operator_assign(object->value, other->value);
@@ -4118,15 +4126,8 @@ LocalObject* BSScript_ObjectTypeInfo_PropertyInfo_operator_assign(LocalObject* o
 
 // @f4 0x1426fa460
 namespace ns_BSScript_ObjectTypeInfo_VariableInfo_operator_assign {
-struct Arg1;
 struct BSScript_ObjectTypeInfo_VariableInfo;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned __int64 type;
-	unsigned char isConst;
-};
 
 struct BSScript_ObjectTypeInfo_VariableInfo
 {
@@ -4137,7 +4138,7 @@ struct BSScript_ObjectTypeInfo_VariableInfo
 
 void BSFixedString_operator_assign();
 
-BSScript_ObjectTypeInfo_VariableInfo* BSScript_ObjectTypeInfo_VariableInfo_operator_assign(BSScript_ObjectTypeInfo_VariableInfo* apThis, Arg1* apArg1)
+BSScript_ObjectTypeInfo_VariableInfo* BSScript_ObjectTypeInfo_VariableInfo_operator_assign(BSScript_ObjectTypeInfo_VariableInfo* apThis, BSScript_ObjectTypeInfo_VariableInfo* apArg1)
 {
 	BSFixedString_operator_assign();
 	apThis->type = apArg1->type;

@@ -4106,7 +4106,7 @@ namespace GFx
 namespace AS3
 {
 struct Object;
-struct Object2;
+struct VM;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -4118,7 +4118,7 @@ struct Object
     char* NamespaceName; // +0x18
 };
 
-struct Object2
+struct VM
 {
     uint8_t pad0[0x20];
     Object3* UI; // +0x20
@@ -4161,11 +4161,11 @@ void* Scaleform_String_AppendString_char(void*, void*, __int64);
 class ThunkInfo
 {
 public:
-    static void EmptyFunc(Object* ti, Object2* vm);
+    static void EmptyFunc(Object* ti, VM* vm);
 };
 
 // src: PC_PDB_2019 0x142093000
-void ThunkInfo::EmptyFunc(Object* ti, Object2* vm)
+void ThunkInfo::EmptyFunc(Object* ti, VM* vm)
 {
     void* str;
     Scaleform_String_ctor_char_SF_String_2(&str, "The method ");
@@ -4519,20 +4519,32 @@ bool XML::Equals()
 // @f4 0x142093340  Scaleform/gfx/as3/as3_vm.cpp:1165
 namespace ns_Scaleform_GFx_AS3_XMLSupport_EqualsQName {
 struct Object;
-struct Object2;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct CheckResult;
+}
+}
+}
 
 struct Object
 {
     bool m0; // +0x0
 };
 
-struct Object2
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct CheckResult
 {
     bool Result; // +0x0
 };
+}
+}
+}
 
 
-Object2* Scaleform_GFx_AS3_XMLSupport_EqualsQName(void* __restrict apArg1, Object2* apArg2, Object* __restrict result)
+Scaleform::GFx::AS3::CheckResult* Scaleform_GFx_AS3_XMLSupport_EqualsQName(void* __restrict apArg1, Scaleform::GFx::AS3::CheckResult* apArg2, Object* __restrict result)
 {
     result->m0 = 0;
     apArg2->Result = 0;
@@ -4617,7 +4629,13 @@ CheckResult XMLSupportImpl::EqualsQName(bool& result, Instances::fl::QName& l,
 // @f4 0x1420933b0  Scaleform/gfx/as3/as3_vm.cpp:1152
 namespace ns_Scaleform_GFx_AS3_XMLSupport_EqualsXML_Value {
 struct Object;
-struct Object2;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct CheckResult;
+}
+}
+}
 struct Object3;
 
 struct Object
@@ -4625,10 +4643,16 @@ struct Object
     unsigned char m0; // +0x0
 };
 
-struct Object2
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct CheckResult
 {
     bool Result; // +0x0
 };
+}
+}
+}
 
 struct Object3
 {
@@ -4636,7 +4660,7 @@ struct Object3
 };
 
 
-Object2* Scaleform_GFx_AS3_XMLSupport_EqualsXML_Value(void* apArg1, Object2* apArg2, Object* stop, Object3* result)
+Scaleform::GFx::AS3::CheckResult* Scaleform_GFx_AS3_XMLSupport_EqualsXML_Value(void* apArg1, Scaleform::GFx::AS3::CheckResult* apArg2, Object* stop, Object3* result)
 {
     stop->m0 = 1;
     apArg2->Result = 0;
@@ -4772,20 +4796,32 @@ Scaleform_GFx_AS3_CheckResult* Scaleform_GFx_AS3_XMLSupportImpl_EqualsXML(void* 
 // @f4 0x142093670  Scaleform/gfx/as3/as3_vm.cpp:1159
 namespace ns_Scaleform_GFx_AS3_XMLSupport_EqualsXMLList {
 struct Object;
-struct Object2;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct CheckResult;
+}
+}
+}
 
 struct Object
 {
     bool m0; // +0x0
 };
 
-struct Object2
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct CheckResult
 {
     bool Result; // +0x0
 };
+}
+}
+}
 
 
-Object2* Scaleform_GFx_AS3_XMLSupport_EqualsXMLList(void* __restrict apArg1, Object2* apArg2, Object* __restrict result)
+Scaleform::GFx::AS3::CheckResult* Scaleform_GFx_AS3_XMLSupport_EqualsXMLList(void* __restrict apArg1, Scaleform::GFx::AS3::CheckResult* apArg2, Object* __restrict result)
 {
     result->m0 = 0;
     apArg2->Result = 0;
@@ -14977,7 +15013,9 @@ void* Tracer::GetArrayType()
 
 // @f4 0x1420a1eb0  Scaleform/render/Render_Image.h:1514
 // An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+namespace Scaleform {
+namespace Render {
+struct ImageDelegate
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
@@ -14986,8 +15024,10 @@ struct Word28Holder
     uint64_t pInverseMatrix; // 020
     uint64_t pImage; // 028
 };
+}
+}
 
-uint64_t Scaleform_Render_ImageDelegate_GetAsImage(Word28Holder* object)
+uint64_t Scaleform_Render_ImageDelegate_GetAsImage(Scaleform::Render::ImageDelegate* object)
 {
     return object->pImage;
 }
@@ -20887,15 +20927,19 @@ struct DisplayObject {
     uint32_t RefCount;
 };
 
-struct Temp;
+namespace Scaleform {
+namespace Render {
+struct TreeContainer;
+}
+}
 
 DisplayObject* Scaleform_GFx_DisplayObject_GetMask(ShapeObject* owner);
 void Scaleform_GFx_DisplayObject_SetMask(ShapeObject* owner, void* value);
 DrawingContext* Scaleform_GFx_MovieImpl_CreateDrawingContext(void* source);
 void Scaleform_RefCountNTSImpl_Release(void* object);
-Temp* Scaleform_GFx_DisplayObjectBase_ConvertToTreeContainer(ShapeObject* owner);
-void Scaleform_Render_TreeContainer_Remove(Temp* temp, int first, int second);
-void Scaleform_Render_TreeContainer_Add(Temp* temp, void* callback);
+Scaleform::Render::TreeContainer* Scaleform_GFx_DisplayObjectBase_ConvertToTreeContainer(ShapeObject* owner);
+void Scaleform_Render_TreeContainer_Remove(Scaleform::Render::TreeContainer* temp, int first, int second);
+void Scaleform_Render_TreeContainer_Add(Scaleform::Render::TreeContainer* temp, void* callback);
 
 DrawingContext* Scaleform_GFx_AS3_ShapeObject_GetDrawingContext(ShapeObject* owner)
 {
@@ -20913,7 +20957,7 @@ DrawingContext* Scaleform_GFx_AS3_ShapeObject_GetDrawingContext(ShapeObject* own
             Scaleform_RefCountNTSImpl_Release(previous);
         owner->pDrawing_pObject = created;
 
-        Temp* temp = Scaleform_GFx_DisplayObjectBase_ConvertToTreeContainer(owner);
+        Scaleform::Render::TreeContainer* temp = Scaleform_GFx_DisplayObjectBase_ConvertToTreeContainer(owner);
         Scaleform_Render_TreeContainer_Remove(temp, 0, 1);
         Scaleform_Render_TreeContainer_Add(temp, owner->pDrawing_pObject->pTreeContainer_pObject);
 
@@ -21325,7 +21369,13 @@ void* Tracer::GetFirstBlock()
 // @f4 0x1420a60b0  Scaleform/gfx/as3/as3_traits.h:585
 namespace ns_Scaleform_GFx_AS3_Traits_GetFirstOwnSlotIndex {
 struct Object;
-struct Object2;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct AbsoluteIndex;
+}
+}
+}
 
 struct Object
 {
@@ -21333,13 +21383,19 @@ struct Object
     void* FirstOwnSlotInd; // +0x58
 };
 
-struct Object2
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct AbsoluteIndex
 {
     void* Index; // +0x0
 };
+}
+}
+}
 
 
-Object2* Scaleform_GFx_AS3_Traits_GetFirstOwnSlotIndex(Object* apArg1, Object2* apArg2)
+Scaleform::GFx::AS3::AbsoluteIndex* Scaleform_GFx_AS3_Traits_GetFirstOwnSlotIndex(Object* apArg1, Scaleform::GFx::AS3::AbsoluteIndex* apArg2)
 {
     apArg2->Index = apArg1->FirstOwnSlotInd;
     return apArg2;
@@ -21396,7 +21452,7 @@ unsigned int Scaleform::GFx::AS3::Traits::GetFixedMemSize() const
 
 // @f4 0x1420a60f0  Scaleform/gfx/as3/as3_traits.h:449
 // Return the qword stored at offset 0x60 of the object.
-struct SettingHolder {
+struct Scaleform_GFx_AS3_Traits {
     uint64_t field00;
     uint64_t field08;
     uint64_t field10;
@@ -21412,7 +21468,7 @@ struct SettingHolder {
     uint64_t FixedValueSlotNumber;
 };
 
-uint64_t Scaleform_GFx_AS3_Traits_GetFixedValueSlotNumber(SettingHolder* self) {
+uint64_t Scaleform_GFx_AS3_Traits_GetFixedValueSlotNumber(Scaleform_GFx_AS3_Traits* self) {
     return self->FixedValueSlotNumber;
 }
 

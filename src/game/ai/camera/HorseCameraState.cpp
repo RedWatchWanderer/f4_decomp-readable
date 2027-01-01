@@ -501,9 +501,9 @@ void HorseCameraState_SetFreeRotationMode(HorseCameraState*)
 
 // @f4 0x141247990  game/ai/camera/HorseCameraState.cpp:214
 namespace ns_HorseCameraState_LoadGame {
-class HorseCameraStateLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(HorseCameraStateLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
-void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(HorseCameraStateLoadBuffer* buffer, uint32_t* handle);                                 // reads a reference handle
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
+void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* buffer, uint32_t* handle);                                 // reads a reference handle
 
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class NiRefObject {
@@ -550,12 +550,12 @@ struct HorseCameraState {
     uint8_t bAtMaxHorseAngle;         // 140
 };
 
-void ThirdPersonState_LoadGame(HorseCameraState* state, HorseCameraStateLoadBuffer* buffer);  // ThirdPersonState's load
+void ThirdPersonState_LoadGame(HorseCameraState* state, BGSLoadFormBuffer* buffer);  // ThirdPersonState's load
 
 // src: RTTI (slot 15 of HorseCameraState's vtable). Loads the base state, the byte
 // at +0x140, the horse's handle at +0x138 and the field at +0x13C, then hands the horse (when the handle resolves)
 // to the player camera.
-void HorseCameraState_LoadGame(HorseCameraState* state, HorseCameraStateLoadBuffer* apLoadGameBuffer)
+void HorseCameraState_LoadGame(HorseCameraState* state, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ThirdPersonState_LoadGame(state, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->bAtMaxHorseAngle, 1, 1);

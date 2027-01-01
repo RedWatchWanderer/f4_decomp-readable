@@ -3580,15 +3580,15 @@ bool PlayerFurnitureExitHandler::executeHandler(Actor& actor, const BSFixedStrin
 // @f4 0x140f6c3b0  game/ai/animation/AnimationEventHandlers.cpp:1874
 namespace ns_KillActorHandler_executeHandler {
 struct Actor;
-struct Process;
+struct AIProcess;
 void* ActorUtils_GetSynchronizedAnimationPartner(Actor* actor);
 bool Actor_IsDeferredKill(Actor* actor);
-void AIProcess_ResetDeferredKillStatus(Process* process);
+void AIProcess_ResetDeferredKillStatus(AIProcess* process);
 void Actor_Kill(Actor* actor, void* target, float delay, bool force, bool hasTarget);
 
 struct ActorAccess {
     uint8_t unk00[0x300];
-    Process* process;
+    AIProcess* process;
 };
 
 struct KillActorHandler {
@@ -3599,7 +3599,7 @@ struct KillActorHandler {
 bool KillActorHandler::KillActorHandler_executeHandler(Actor* arActor) {
     void* pkiller = ActorUtils_GetSynchronizedAnimationPartner(arActor);
     if (Actor_IsDeferredKill(arActor)) {
-        Process* process = reinterpret_cast<ActorAccess*>(arActor)->process;
+        AIProcess* process = reinterpret_cast<ActorAccess*>(arActor)->process;
         if (process) {
             AIProcess_ResetDeferredKillStatus(process);
         }
@@ -5968,10 +5968,10 @@ bool IdleDialogueEnterHandler_executeHandler(const IdleDialogueEnterHandler*)
 // @f4 0x140f6e190  game/ai/animation/AnimationEventHandlers.cpp:3076
 namespace ns_IdleDialogueExitHandler_executeHandler {
 struct Actor;
-struct ActorProcess;
+struct AIProcess;
 struct ObjectReference;
 
-struct ActorProcess { const ReferenceHandle* AIProcess_GetCurrentProcessIdleTarget(ReferenceHandle* result); };
+struct AIProcess { const ReferenceHandle* AIProcess_GetCurrentProcessIdleTarget(ReferenceHandle* result); };
 
 struct NiRefObject
 {
@@ -6011,11 +6011,11 @@ struct BSPointerHandleSmartPointer
 
 struct Actor
 {
-    ActorProcess* Process() const
+    AIProcess* Process() const
     {
         const size_t processOffset = 0x300;
         const char* storage = reinterpret_cast<const char*>(this);
-        return *reinterpret_cast<ActorProcess* const*>(storage + processOffset);
+        return *reinterpret_cast<AIProcess* const*>(storage + processOffset);
     }
 };
 
@@ -6024,15 +6024,15 @@ struct IdleDialogueExitHandler
     bool IdleDialogueExitHandler_executeHandler(Actor& actor, uint32_t taskFlags);
 };
 
-ActorPackage* AIProcess_GetCurrentProcessIdle(ActorProcess* process);
+ActorPackage* AIProcess_GetCurrentProcessIdle(AIProcess* process);
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, ObjectReference** reference);
-void AIProcess_SetupSpecialIdle(ActorProcess* process, Actor* actor, uint32_t reason,
+void AIProcess_SetupSpecialIdle(AIProcess* process, Actor* actor, uint32_t reason,
                    ActorPackage* package, bool immediate, ObjectReference* target);
 
 bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor& actor, uint32_t taskFlags)
 {
-    ActorProcess* pproc = actor.Process();
+    AIProcess* pproc = actor.Process();
     if (pproc)
     {
         ActorPackage* package = AIProcess_GetCurrentProcessIdle(pproc);
@@ -11402,7 +11402,7 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 
 // @f4 0x140f720b0  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_88f31714 {
-struct Registry;
+struct AIProcess;
 struct RegistryEntries;
 struct VisitorContext;
 
@@ -11418,8 +11418,8 @@ struct EntryFilter
     VisitorContext* const* arFunctor;
 };
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Registry* registry);
-RegistryEntries* AIProcess_GetEquippedItemArray(Registry* registry);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* registry);
+RegistryEntries* AIProcess_GetEquippedItemArray(AIProcess* registry);
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e(RegistryEntries* entries, const EntryFilter& filter);
 
@@ -11452,7 +11452,7 @@ struct RegistryLockScope
     }
 };
 
-int AIProcess_ForEachEquippedWeapon_lambda_88f31714(Registry* registry, VisitorContext* context)
+int AIProcess_ForEachEquippedWeapon_lambda_88f31714(AIProcess* registry, VisitorContext* context)
 {
     VisitorContext* visitorContext = context;
     uint8_t formType = 0x2b;

@@ -12177,7 +12177,7 @@ void Array::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized(u
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 struct Navmesh;
 struct SearchContext;
-struct TunnelGoalPolicy;
+struct CombatTargetLocationSearch;
 
 struct BSFastNavmeshTriLocation
 {
@@ -12199,10 +12199,10 @@ struct CombatNavmeshSearchT
     SearchContext* pSearch;
     BSFastNavmeshTriLocation goal;
     std::aligned_storage<0x10, 8>::type tunnelState;
-    TunnelGoalPolicy* spTargetLocationSearch;
+    CombatTargetLocationSearch* spTargetLocationSearch;
 };
 
-uint8_t CombatTargetLocationSearch_FindGoal(TunnelGoalPolicy*, const BSFastNavmeshTriLocation&, SearchContext*);
+uint8_t CombatTargetLocationSearch_FindGoal(CombatTargetLocationSearch*, const BSFastNavmeshTriLocation&, SearchContext*);
 void CombatNavmeshSearch_AddWaypoint(CombatNavmeshSearchT*, const SearchVisit&);
 void AStarSearch_BuildPathStart_CombatNavmeshSearchNode(CombatNavmeshSearchT*);
 
@@ -12210,7 +12210,7 @@ bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_C
 {
     enum CandidateResult { Rejected = 0, Accepted = 1, Deferred = 2, UpdateSearch = 5 };
 
-    TunnelGoalPolicy* tunnel = search->spTargetLocationSearch;
+    CombatTargetLocationSearch* tunnel = search->spTargetLocationSearch;
     const BSFastNavmeshTriLocation& candidate = apNode.candidate;
     uint8_t result;
     if (tunnel)
@@ -13778,7 +13778,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathi
 
 // @f4 0x1410a1670  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
-struct SaveBuffer;
+struct BGSSaveGameBuffer;
 struct PathRegistry;
 struct MemoryManager;
 struct CombatPath;
@@ -13819,15 +13819,15 @@ struct PathSaveStream
     typedef void (*WritePath)(PathSaveStream*, BSTSmartPointer_BSPathingSolution*);
     static const size_t writeSavedPathSlot = 13;
     const WritePath* dispatch;
-    SaveBuffer* apSaveGameBuffer;
+    BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
 extern PathRegistry* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-void CombatPath_SaveGame(CombatPath* path, SaveBuffer* buffer);
-void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation(TargetLocationRequest* request, SaveBuffer* buffer);
-void CombatPathDestinationActor_SaveGame(PathDestination* destination, SaveBuffer* buffer);
-void PathingStreamSaveGame_ctor(PathSaveStream* stream, SaveBuffer* buffer);
+void CombatPath_SaveGame(CombatPath* path, BGSSaveGameBuffer* buffer);
+void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation(TargetLocationRequest* request, BGSSaveGameBuffer* buffer);
+void CombatPathDestinationActor_SaveGame(PathDestination* destination, BGSSaveGameBuffer* buffer);
+void PathingStreamSaveGame_ctor(PathSaveStream* stream, BGSSaveGameBuffer* buffer);
 void PathingStreamSaveGame_dtor(PathSaveStream* stream);
 void CombatPathManager_GetPath(PathRegistry* registry, CombatPath* path, BSTSmartPointer_BSPathingSolution* result);
 
@@ -13842,10 +13842,10 @@ struct CombatPath
     std::aligned_storage<0x40, 8>::type destinationState;
     uint64_t requestState;
 
-    void CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFindTargetLocation_CombatPathDestinationActor(SaveBuffer* buffer);
+    void CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFindTargetLocation_CombatPathDestinationActor(BGSSaveGameBuffer* buffer);
 };
 
-void CombatPath::CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFindTargetLocation_CombatPathDestinationActor(SaveBuffer* apSaveGameBuffer)
+void CombatPath::CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFindTargetLocation_CombatPathDestinationActor(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPath_SaveGame(this, apSaveGameBuffer);
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation(reinterpret_cast<TargetLocationRequest*>(&requestState), apSaveGameBuffer);

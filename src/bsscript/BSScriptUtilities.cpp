@@ -2723,16 +2723,20 @@ struct Range {
     uint32_t begin;
 };
 
-struct Owner {
+namespace BSScript {
+namespace Internal {
+struct WritableTypeTable {
     Range* pObjTypeMap;
     Range* pStructTypeMap;
 };
+}
+}
 
 int BSStorage_PrepareStreamBuffer(Stream* s, uint64_t size);
-bool BSScript_Internal_WritableTypeTable_WriteObjMap(Owner* self, Stream* s, void* extra);
-bool BSScript_Internal_WritableTypeTable_WriteStructMap(Owner* self, Stream* s, void* extra);
+bool BSScript_Internal_WritableTypeTable_WriteObjMap(BSScript::Internal::WritableTypeTable* self, Stream* s, void* extra);
+bool BSScript_Internal_WritableTypeTable_WriteStructMap(BSScript::Internal::WritableTypeTable* self, Stream* s, void* extra);
 
-bool BSScript_Internal_WritableTypeTable_Write(Owner* self, Stream* arOutput, void* aSaveLoadInterface)
+bool BSScript_Internal_WritableTypeTable_Write(BSScript::Internal::WritableTypeTable* self, Stream* arOutput, void* aSaveLoadInterface)
 {
     uint32_t uiobjTypeCount;
     uint32_t uistructTypeCount = 0;
@@ -9020,12 +9024,16 @@ void* BSTScatterTableEntry_QKey_StructTypeInfo(void* object)
 
 // @f4 0x142717140  bsscript/BSScriptInternalVDescTable.h:53
 // The object this accessor reads from: a 64-bit field followed by the 16-bit value it returns.
-struct Rec {
+namespace BSScript {
+namespace Internal {
+struct VDescTable {
     uint64_t pEntries;   // 0x00
     uint16_t usParamCount;   // 0x08
 };
+}
+}
 
-uint16_t BSScript_Internal_VDescTable_QParamCount(Rec* self)
+uint16_t BSScript_Internal_VDescTable_QParamCount(BSScript::Internal::VDescTable* self)
 {
     return self->usParamCount;
 }

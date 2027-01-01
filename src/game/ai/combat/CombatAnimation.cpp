@@ -799,7 +799,7 @@ void CombatAnimation_FindAnimation(__int64 self)
 
 // @f4 0x140ffa080  game/ai/combat/CombatAnimation.cpp:366
 namespace ns_CombatAnimation_FindAnimation_float {
-struct SearchState;
+struct CombatAnimation;
 
 struct SearchBounds
 {
@@ -809,9 +809,9 @@ struct SearchBounds
     const float* afDirectionThreshold;
 };
 
-bool CombatAnimation_FindAnimation_lambda_a537aee3(SearchState* search, const SearchBounds& bounds);
+bool CombatAnimation_FindAnimation_lambda_a537aee3(CombatAnimation* search, const SearchBounds& bounds);
 
-bool CombatAnimation_FindAnimation_float(SearchState* search, float afMinDistance, float afMaxDistance, float afDirection, float afDirectionThreshold)
+bool CombatAnimation_FindAnimation_float(CombatAnimation* search, float afMinDistance, float afMaxDistance, float afDirection, float afDirectionThreshold)
 {
     const SearchBounds bounds = { &afMinDistance, &afMaxDistance, &afDirection, &afDirectionThreshold };
     return CombatAnimation_FindAnimation_lambda_a537aee3(search, bounds);

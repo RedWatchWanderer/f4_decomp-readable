@@ -244,12 +244,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -273,12 +273,12 @@ extern uint32_t BSResource_REntryCache_deadbeef_ScaleformFile;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_ScaleformFile(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_ScaleformFile(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_ScaleformFile(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_ScaleformFile(void* self, const BSResource::LocalID& arID, void* sentinel);
+extern BSResource::Entry** BSResource_REntryCache_Search_ScaleformFile(void* self, const BSResource::ID& arID, void* sentinel);
 extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
 extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -355,12 +355,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x142114cc0
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -6386,7 +6386,8 @@ void BSResource_StreamerTraits_StreamRequest::BSTIntrusiveRBTree_RightLeft_SetTh
 }   // namespace ns_BSTIntrusiveRBTree_RightLeft_SetThisSide_ScaleformFile
 
 // @f4 0x14211a3b0  Scaleform/src/kernel/SF_File.h:469
-struct BufferState {
+namespace Scaleform {
+struct MemoryFile {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t FilePath;
@@ -6394,8 +6395,9 @@ struct BufferState {
     uint32_t FileSize;
     uint32_t FileIndex;
 };
+}
 
-uint32_t Scaleform_MemoryFile_SkipBytes(BufferState* state, uint32_t numBytes)
+uint32_t Scaleform_MemoryFile_SkipBytes(Scaleform::MemoryFile* state, uint32_t numBytes)
 {
     uint32_t size = state->FileIndex;
     uint32_t capacity = state->FileSize;

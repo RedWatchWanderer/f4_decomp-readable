@@ -968,7 +968,7 @@ struct AudioManager
     BGSSaveLoadFileEntry* activeEvent;
 };
 
-struct AudioEventVisitor;
+struct UISaveLoadManager;
 
 extern AudioManager* pSaveLoadManager;
 extern uint32_t LoadingMenu_uiLoadGameLevel;
@@ -978,7 +978,7 @@ extern float LoadingMenu_fLoadGameLevelThreshold;
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* event);
 uint32_t BGSSaveLoadFileEntry_GetPlayerLevel(BGSSaveLoadFileEntry* event);
 
-void UISaveLoadManager_QueueLoadGame(AudioEventVisitor* visitor, BGSSaveLoadFileEntry* apSaveEntry)
+void UISaveLoadManager_QueueLoadGame(UISaveLoadManager* visitor, BGSSaveLoadFileEntry* apSaveEntry)
 {
     if (apSaveEntry)
     {

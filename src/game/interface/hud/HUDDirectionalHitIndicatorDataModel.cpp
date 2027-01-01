@@ -126,7 +126,7 @@ uint32_t Callback::HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_
 class ForwardedItem;
 
 // src: reasoned name. An object with a collection at +0x58.
-struct CollectionAt58 {
+struct HUDDirectionalHitIndicatorDataModel {
     char unk00[0x58];
     char collection[1];  // 58
 };
@@ -135,7 +135,7 @@ void HUDModes_OnHUDModesChanged(void* collection, ForwardedItem* item);  // adds
 
 // src: reasoned name (one instance of a handler template). Adds the held item to the collection at +0x58 and
 // returns 0.
-uint32_t HUDDirectionalHitIndicatorDataModel_ProcessEvent(CollectionAt58* object, ForwardedItem** item)
+uint32_t HUDDirectionalHitIndicatorDataModel_ProcessEvent(HUDDirectionalHitIndicatorDataModel* object, ForwardedItem** item)
 {
     HUDModes_OnHUDModesChanged(object->collection, *item);
     return Continue;
@@ -619,16 +619,18 @@ int32_t Find_BSTEventSink_DirectionalHitIndicatorResultEvent(const PointerArray*
 namespace ns_BSTSingletonSDM_InitSDM_HUDModeEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDModeEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDModeEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDModeEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_HUDModeEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_HUDModeEvent) {
         BSTSingletonSDMBase_pinstanceS_HUDModeEvent = BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent, aArg1);
@@ -640,16 +642,18 @@ void BSTSingletonSDM_InitSDM_HUDModeEvent(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent, aArg1);
@@ -661,16 +665,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultE
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent, aArg1);
@@ -682,16 +688,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent(L
 namespace ns_BSTSingletonSDMBase_InitSDM_HUDModeEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDModeEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDModeEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDModeEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_HUDModeEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_HUDModeEvent) {
         BSTSingletonSDMBase_pinstanceS_HUDModeEvent = BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent, aArg1);
@@ -703,16 +711,18 @@ void BSTSingletonSDMBase_InitSDM_HUDModeEvent(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent, aArg1);
@@ -724,16 +734,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorRes
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_DirectionalHitIndicatorResultEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_DirectionalHitIndicatorResultEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent, aArg1);

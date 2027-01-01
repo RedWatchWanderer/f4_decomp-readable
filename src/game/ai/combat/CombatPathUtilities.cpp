@@ -2378,11 +2378,11 @@ void CombatFollowTargetPathController_Shutdown(void*, void* apPath)
 namespace ns_CombatFollowTargetPathController_LoadGame {
 
 
-struct SaveGameBuffer;
+struct BGSLoadGameBuffer;
 
 // A record that is read back from a save buffer.  src: reasoned
 struct CombatFollowTargetPathController {
-    void CombatFollowTargetPathController_LoadGame(SaveGameBuffer* buffer);
+    void CombatFollowTargetPathController_LoadGame(BGSLoadGameBuffer* buffer);
 
     char base[0x18];
     uint32_t hTarget;
@@ -2392,15 +2392,15 @@ struct CombatFollowTargetPathController {
     char block30[8];
 };
 
-void CombatPathController_LoadGame(CombatFollowTargetPathController* record, SaveGameBuffer* buffer);
-void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(SaveGameBuffer* buffer, uint32_t* value);
-void BGSLoadGameBuffer_LoadDataEndian(SaveGameBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
-void AITimer_LoadGame(void* block, SaveGameBuffer* buffer);
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(SaveGameBuffer* buffer);
-void CombatFlagsT_int_LoadGame(void* block, SaveGameBuffer* buffer);
+void CombatPathController_LoadGame(CombatFollowTargetPathController* record, BGSLoadGameBuffer* buffer);
+void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* buffer, uint32_t* value);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
+void AITimer_LoadGame(void* block, BGSLoadGameBuffer* buffer);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* buffer);
+void CombatFlagsT_int_LoadGame(void* block, BGSLoadGameBuffer* buffer);
 
 // Reads the record's fields back from the save buffer.
-void CombatFollowTargetPathController::CombatFollowTargetPathController_LoadGame(SaveGameBuffer* apLoadGameBuffer)
+void CombatFollowTargetPathController::CombatFollowTargetPathController_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatPathController_LoadGame(this, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);

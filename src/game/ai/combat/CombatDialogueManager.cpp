@@ -537,7 +537,7 @@ bool CombatDialogueManager::CheckDialogueTimer(CombatController* apCombatControl
 
 // @f4 0x141023410  game/ai/combat/CombatDialogueManager.cpp:410
 namespace ns_CombatDialogueManager_SetDialogueTimer_CombatController_int {
-struct EffectTarget;
+struct CombatController;
 
 struct EffectData
 {
@@ -550,11 +550,11 @@ extern EffectData DetectionDialogueTopicDataArray[];  // type 5 entries (ids 0x3
 class CombatDialogueManager
 {
 public:
-	void CombatDialogueManager_SetDialogueTimer_CombatDialogueTopicData(EffectTarget* a_target, EffectData* a_data, bool a_useA, float a_value);
-	void CombatDialogueManager_SetDialogueTimer_int(EffectTarget* a_target, int32_t a_type, int32_t a_id, bool a_useA, float a_value);
+	void CombatDialogueManager_SetDialogueTimer_CombatDialogueTopicData(CombatController* a_target, EffectData* a_data, bool a_useA, float a_value);
+	void CombatDialogueManager_SetDialogueTimer_int(CombatController* a_target, int32_t a_type, int32_t a_id, bool a_useA, float a_value);
 };
 
-void CombatDialogueManager::CombatDialogueManager_SetDialogueTimer_int(EffectTarget* apCombatController, int32_t aiDialogueType, int32_t aiDialogueTopic, bool abResult, float afTime)
+void CombatDialogueManager::CombatDialogueManager_SetDialogueTimer_int(CombatController* apCombatController, int32_t aiDialogueType, int32_t aiDialogueTopic, bool abResult, float afTime)
 {
 	EffectData* data = 0;
 	switch (aiDialogueType) {

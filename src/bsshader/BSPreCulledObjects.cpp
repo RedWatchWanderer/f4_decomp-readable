@@ -1078,15 +1078,15 @@ struct NiAVObject {
   };
   bool visible() const { return ((flags >> 40) & 1) == 0; }
 };
-struct CullManager;
+struct BSCullingGroup;
 extern NiAVObject *BSPreCulledObjects_Get3DForID(unsigned);
-extern void BSCullingGroup_Add(CullManager *, NiAVObject *, const NiBound &,
+extern void BSCullingGroup_Add(BSCullingGroup *, NiAVObject *, const NiBound &,
                           unsigned);
 extern unsigned char BSPreCulledObjects_MaxIDMapFileIndex;
 extern BSSpinLock BSPreCulledObjects_IDMapLock;
 extern void BSSpinLock_Lock(BSSpinLock *, unsigned);
 
-static void queueObject(CullManager *manager, unsigned id) {
+static void queueObject(BSCullingGroup *manager, unsigned id) {
   NiAVObject *object = BSPreCulledObjects_Get3DForID(id);
   if (object && !(object->flagBytes[0] & 1) && object->visible())
     BSCullingGroup_Add(manager, object, object->m_kWorldBound, 0);
@@ -1153,7 +1153,7 @@ struct IDRange {
   }
 };
 extern IDRange BSPreCulledObjects_PreCulledShadowIDA;
-void BSPreCulledObjects_AddToShadowCullingGroup(CullManager *arCullingGroup) {
+void BSPreCulledObjects_AddToShadowCullingGroup(BSCullingGroup *arCullingGroup) {
   BSSpinLock_Lock(&BSPreCulledObjects_IDMapLock, 0);
   const IDRange &ids = BSPreCulledObjects_PreCulledShadowIDA;
   for (auto &&it = ids.begin(), &&end = ids.end(); it != end; ++it) {

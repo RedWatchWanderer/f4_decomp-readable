@@ -17617,7 +17617,9 @@ NiPoint3 CombatMathUtilities_CalculateSupport_Box_SweptShape(void* arShape1, con
 namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Capsule {
 
 // src: reasoned
-struct ScaledConvexShape;
+namespace CombatMathUtilities {
+struct Box;
+}
 // src: reasoned
 struct NormalizedBaseShape {
     uint32_t shapeWords[9];
@@ -17632,13 +17634,13 @@ struct CombatMathUtilities_SweptShape {
 };
 
 // src: reasoned
-extern "C" void CombatMathUtilities_CalculateSupport_Box(NiPoint3* outSupport, const ScaledConvexShape* shapeA, const NiPoint3& direction);
+extern "C" void CombatMathUtilities_CalculateSupport_Box(NiPoint3* outSupport, const CombatMathUtilities::Box* shapeA, const NiPoint3& direction);
 // src: reasoned
 extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSupport, const NormalizedBaseShape* shapeB, NiPoint3 direction);
 
 // ComputeScaledConvexNormalizedDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeScaledConvexNormalizedDualSweptMinkowskiSupport(
-    const ScaledConvexShape* arShape1,
+    const CombatMathUtilities::Box* arShape1,
     const CombatMathUtilities_SweptShape* arShape2,
     const NiPoint3& arDirection) {
     NiPoint3 support1;
@@ -17663,7 +17665,9 @@ NiPoint3 ComputeScaledConvexNormalizedDualSweptMinkowskiSupport(
 namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Cone {
 
 // src: reasoned
-struct ScaledConvexShape;
+namespace CombatMathUtilities {
+struct Box;
+}
 // src: reasoned
 struct ConvexBaseShape {
     uint64_t shapeWords[5];
@@ -17678,13 +17682,13 @@ struct CombatMathUtilities_SweptShape {
 };
 
 // src: reasoned
-extern "C" void CombatMathUtilities_CalculateSupport_Box(NiPoint3* outSupport, const ScaledConvexShape* shapeA, const NiPoint3& direction);
+extern "C" void CombatMathUtilities_CalculateSupport_Box(NiPoint3* outSupport, const CombatMathUtilities::Box* shapeA, const NiPoint3& direction);
 // src: reasoned
 extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, const ConvexBaseShape* shapeB, NiPoint3 direction);
 
 // ComputeScaledConvexVsConvexDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeScaledConvexVsConvexDualSweptMinkowskiSupport(
-    const ScaledConvexShape* arShape1,
+    const CombatMathUtilities::Box* arShape1,
     const CombatMathUtilities_SweptShape* arShape2,
     const NiPoint3& arDirection) {
     NiPoint3 support1;
@@ -17709,7 +17713,9 @@ NiPoint3 ComputeScaledConvexVsConvexDualSweptMinkowskiSupport(
 namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_HalfSpace {
 
 // src: reasoned
-struct ScaledConvexShape;
+namespace CombatMathUtilities {
+struct Box;
+}
 // src: reasoned
 struct SweptBaseShape {
     uint64_t shapeWords[4];
@@ -17724,13 +17730,13 @@ struct CombatMathUtilities_SweptShape {
 };
 
 // src: reasoned
-extern "C" void CombatMathUtilities_CalculateSupport_Box(NiPoint3* outSupport, const ScaledConvexShape* shapeA, const NiPoint3& direction);
+extern "C" void CombatMathUtilities_CalculateSupport_Box(NiPoint3* outSupport, const CombatMathUtilities::Box* shapeA, const NiPoint3& direction);
 // src: reasoned
 extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupport, const SweptBaseShape* shapeB, NiPoint3 direction);
 
 // ComputeScaledConvexDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeScaledConvexDualSweptMinkowskiSupport(
-    const ScaledConvexShape* arShape1,
+    const CombatMathUtilities::Box* arShape1,
     const CombatMathUtilities_SweptShape* arShape2,
     const NiPoint3& arDirection) {
     NiPoint3 support1;
@@ -18353,7 +18359,9 @@ NiPoint3 ComputeNormalizedVsNormalizedDualSweptMinkowskiSupport(
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Cone {
 
 // src: reasoned
-struct NormalizedShapeA;
+namespace CombatMathUtilities {
+struct Capsule;
+}
 // src: reasoned
 struct ConvexBaseShape {
     uint64_t shapeWords[5];
@@ -18368,13 +18376,13 @@ struct CombatMathUtilities_SweptShape {
 };
 
 // src: reasoned
-extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSupport, const NormalizedShapeA* shapeA, const NiPoint3& direction);
+extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSupport, const CombatMathUtilities::Capsule* shapeA, const NiPoint3& direction);
 // src: reasoned
 extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, const ConvexBaseShape* shapeB, NiPoint3 direction);
 
 // ComputeNormalizedConvexVsConvexDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeNormalizedConvexVsConvexDualSweptMinkowskiSupport(
-    const NormalizedShapeA* arShape1,
+    const CombatMathUtilities::Capsule* arShape1,
     const CombatMathUtilities_SweptShape* arShape2,
     const NiPoint3& arDirection) {
     NiPoint3 support1;
@@ -18399,7 +18407,9 @@ NiPoint3 ComputeNormalizedConvexVsConvexDualSweptMinkowskiSupport(
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_HalfSpace {
 
 // src: reasoned
-struct NormalizedShapeA;
+namespace CombatMathUtilities {
+struct Capsule;
+}
 // src: reasoned
 struct SweptBaseShape {
     uint64_t shapeWords[4];
@@ -18414,13 +18424,13 @@ struct CombatMathUtilities_SweptShape {
 };
 
 // src: reasoned
-extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSupport, const NormalizedShapeA* shapeA, const NiPoint3& direction);
+extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSupport, const CombatMathUtilities::Capsule* shapeA, const NiPoint3& direction);
 // src: reasoned
 extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupport, const SweptBaseShape* shapeB, NiPoint3 direction);
 
 // ComputeNormalizedShapeDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeNormalizedShapeDualSweptMinkowskiSupport(
-    const NormalizedShapeA* arShape1,
+    const CombatMathUtilities::Capsule* arShape1,
     const CombatMathUtilities_SweptShape* arShape2,
     const NiPoint3& arDirection) {
     NiPoint3 support1;
@@ -18952,7 +18962,9 @@ NiPoint3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box(void* arShape1
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Capsule {
 
 // src: reasoned
-struct ConvexShapeA;
+namespace CombatMathUtilities {
+struct Cone;
+}
 // src: reasoned
 struct NormalizedBaseShape {
     uint32_t shapeWords[9];
@@ -18967,13 +18979,13 @@ struct CombatMathUtilities_SweptShape {
 };
 
 // src: reasoned
-extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, const ConvexShapeA* shapeA, const NiPoint3& direction);
+extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, const CombatMathUtilities::Cone* shapeA, const NiPoint3& direction);
 // src: reasoned
 extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSupport, const NormalizedBaseShape* shapeB, NiPoint3 direction);
 
 // ComputeConvexVsNormalizedDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeConvexVsNormalizedDualSweptMinkowskiSupport(
-    const ConvexShapeA* arShape1,
+    const CombatMathUtilities::Cone* arShape1,
     const CombatMathUtilities_SweptShape* arShape2,
     const NiPoint3& arDirection) {
     NiPoint3 support1;
@@ -19039,7 +19051,9 @@ NiPoint3 ComputeConvexVsConvexDualSweptMinkowskiSupport(
 // @f4 0x14093cff0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_HalfSpace {
 
-struct ConvexShapeA;
+namespace CombatMathUtilities {
+struct Cone;
+}
 struct SweptBaseShape {
     uint64_t shapeWords[4];
 };
@@ -19051,12 +19065,12 @@ struct CombatMathUtilities_SweptShape {
     NiPoint3 Translation;
 };
 
-extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, const ConvexShapeA* shapeA, const NiPoint3& direction);
+extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, const CombatMathUtilities::Cone* shapeA, const NiPoint3& direction);
 extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupport, const SweptBaseShape* shapeB, NiPoint3 direction);
 
 // ComputeMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeMinkowskiSupport(
-    const ConvexShapeA* arShape1,
+    const CombatMathUtilities::Cone* arShape1,
     const CombatMathUtilities_SweptShape* arShape2,
     const NiPoint3& arDirection) {
     NiPoint3 support1;
@@ -19618,7 +19632,9 @@ NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box(void* arS
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule {
 
 // src: reasoned
-struct SweptBaseShapeA;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
 // src: reasoned
 struct NormalizedBaseShape {
     uint32_t shapeWords[9];
@@ -19633,13 +19649,13 @@ struct CombatMathUtilities_SweptShape {
 };
 
 // src: reasoned
-extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupport, const SweptBaseShapeA* shapeA, const NiPoint3& direction);
+extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupport, const CombatMathUtilities::HalfSpace* shapeA, const NiPoint3& direction);
 // src: reasoned
 extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* outSupport, const NormalizedBaseShape* shapeB, NiPoint3 direction);
 
 // ComputeSweptBaseVsNormalizedDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeSweptBaseVsNormalizedDualSweptMinkowskiSupport(
-    const SweptBaseShapeA* arShape1,
+    const CombatMathUtilities::HalfSpace* arShape1,
     const CombatMathUtilities_SweptShape* arShape2,
     const NiPoint3& arDirection) {
     NiPoint3 support1;
@@ -19664,7 +19680,9 @@ NiPoint3 ComputeSweptBaseVsNormalizedDualSweptMinkowskiSupport(
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone {
 
 // src: reasoned
-struct SweptBaseShapeA;
+namespace CombatMathUtilities {
+struct HalfSpace;
+}
 // src: reasoned
 struct ConvexBaseShape {
     uint64_t shapeWords[5];
@@ -19679,13 +19697,13 @@ struct CombatMathUtilities_SweptShape {
 };
 
 // src: reasoned
-extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupport, const SweptBaseShapeA* shapeA, const NiPoint3& direction);
+extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* outSupport, const CombatMathUtilities::HalfSpace* shapeA, const NiPoint3& direction);
 // src: reasoned
 extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* outSupport, const ConvexBaseShape* shapeB, NiPoint3 direction);
 
 // ComputeSweptBaseVsConvexDualSweptMinkowskiSupport  // src: reasoned
 NiPoint3 ComputeSweptBaseVsConvexDualSweptMinkowskiSupport(
-    const SweptBaseShapeA* arShape1,
+    const CombatMathUtilities::HalfSpace* arShape1,
     const CombatMathUtilities_SweptShape* arShape2,
     const NiPoint3& arDirection) {
     NiPoint3 support1;

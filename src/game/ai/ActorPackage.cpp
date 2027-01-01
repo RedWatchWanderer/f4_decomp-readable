@@ -303,13 +303,13 @@ void* ActorPackage::ActorPackage_GetProcedureExecState()
 
 // @f4 0x140e21be0  game/ai/ActorPackage.cpp:152
 namespace ns_ActorPackage_SetProcedureExecState {
-struct Arg;
+struct IProcedureTreeExecState;
 // Takes the forwarded argument.  src: reasoned name
 struct ActorPackageData {
     virtual void Unknown00();
     virtual void GetPackageType();
     virtual void GetProcedureExecState();
-    virtual void SetProcedureExecState(Arg* arg) = 0;  // vtable +0x18
+    virtual void SetProcedureExecState(IProcedureTreeExecState* arg) = 0;  // vtable +0x18
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -317,11 +317,11 @@ struct ActorPackage {
     char unknown000[0x10];
     ActorPackageData* pData;
 
-    void ActorPackage_SetProcedureExecState(Arg* arg);
+    void ActorPackage_SetProcedureExecState(IProcedureTreeExecState* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void ActorPackage::ActorPackage_SetProcedureExecState(Arg* apProcedureExecState)
+void ActorPackage::ActorPackage_SetProcedureExecState(IProcedureTreeExecState* apProcedureExecState)
 {
     if (pData)
         pData->SetProcedureExecState(apProcedureExecState);

@@ -16,7 +16,7 @@ public:
 void BSFixedString_ctor(BSFixedString* string);                       // BSFixedString default constructor
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);  // CRC32 of a pointer-sized key
 
-struct SaveBuffer;
+struct BGSLoadFormBuffer;
 struct TESPackage;
 
 class Factory;
@@ -75,7 +75,7 @@ class IProcedureTreeExecState
 public:
     virtual void Unk00(); virtual void CleanUp(); virtual void RecycleChildren(); virtual void GetDialogueTopicSelection(); virtual void GetHoldPositionLocation();
     virtual void QType(); virtual void SaveGame();
-    virtual void Load(SaveBuffer* buffer, CustomActorPackageData* target);   // 0x38
+    virtual void Load(BGSLoadFormBuffer* buffer, CustomActorPackageData* target);   // 0x38
 };
 
 struct TESPackage
@@ -100,15 +100,15 @@ struct TESPackage
 
 struct ActorPackageLoadFormBuffer
 {
-    SaveBuffer* pBuffer;            // 0x00
+    BGSLoadFormBuffer* pBuffer;            // 0x00
     TESPackage* pPackage;          // 0x08
 };
 
 
 Actor* TESPackage_GetCustomPackageData(TESPackage* reference);
-void BGSLoadGameBuffer_LoadDataEndian(SaveBuffer* buffer, void* data, uint32_t size, uint32_t alignment);
-void BGSLoadGameBuffer_LoadStringA_BSFixedString(SaveBuffer* buffer, BSFixedString* string);
-void BGSPackageDataList_LoadGame(void* data, SaveBuffer* buffer);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t alignment);
+void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadFormBuffer* buffer, BSFixedString* string);
+void BGSPackageDataList_LoadGame(void* data, BGSLoadFormBuffer* buffer);
 Registry* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 bool TESForm_IsCreated(TESPackage* reference);
 bool TESCustomPackageData_IsVersionCurrent(Actor* actor, uint32_t id);
@@ -132,7 +132,7 @@ struct CustomActorPackageData
 void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* args)
 {
     TESPackage* ppack = args->pPackage;
-    SaveBuffer* apLoadGameBuffer = args->pBuffer;
+    BGSLoadFormBuffer* apLoadGameBuffer = args->pBuffer;
     Actor* actor = 0;
     if (ppack)
         actor = TESPackage_GetCustomPackageData(ppack);
