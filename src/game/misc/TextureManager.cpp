@@ -2083,11 +2083,6 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
 
 // @f4 0x140d6ba00
 namespace ns_ProcessObjects_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 extern char BSShaderProperty_ForEachVisitor_vftable[];
 extern char ProcessObjects_vftable[];
 
@@ -2097,10 +2092,7 @@ char* ProcessObjects_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = ProcessObjects_vftable;
     *reinterpret_cast<char**>((arg0 + 0x8)) = BSShaderProperty_ForEachVisitor_vftable;
     if ((arg1 & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
+        MemoryManager::Instance().Deallocate(arg0, false);
     }
     return arg0;
 }

@@ -186,11 +186,6 @@ extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_dtor(BSTList_BSNavme
 
 // @f4 0x142514a70
 namespace ns_BSNavmeshInfoMap_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 extern char BSNavmeshInfoMap_vftable[];
 extern char* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
@@ -200,10 +195,7 @@ char* BSNavmeshInfoMap_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = BSNavmeshInfoMap_vftable;
     BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS = 0;
     if ((arg1 & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
+        MemoryManager::Instance().Deallocate(arg0, false);
     }
     return arg0;
 }
@@ -396,11 +388,7 @@ void BSTListScrapAllocator_BSNavmeshInfo_Deallocate(ScrapAllocator*, void* apNod
 }   // namespace ns_BSTListScrapAllocator_BSNavmeshInfo_Deallocate
 
 // @f4 0x142514e50  bscore/bstlist.inl:1077
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* name);
 extern "C" void ScrapHeap_Deallocate(void* scrapHeap, void* ptr);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_DestroyList(void** self)
 {
@@ -412,8 +400,6 @@ extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_DestroyList(void** s
 
 // @f4 0x142514f10  bscore/bstlist.inl:921
 namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst {
-extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
-
 struct BSTListNode_BSNavmeshInfo_ptr {
     BSTListNode_BSNavmeshInfo_ptr* pNext;
     BSTListNode_BSNavmeshInfo_ptr* pPrev;

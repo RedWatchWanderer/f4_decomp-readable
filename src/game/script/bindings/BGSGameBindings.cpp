@@ -2268,11 +2268,6 @@ bool GameScript_st_Game_IsFastTravelControlsEnabled()
 
 // @f4 0x1413c1980  game/script/bindings/BGSGameBindings.cpp:809
 namespace ns_GameScript_st_Game_IsFastTravelEnabled {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 bool PlayerCharacter_CanFastTravel(char*, uint32_t, void*);
 extern char* pPlayer;
 
@@ -2290,10 +2285,7 @@ bool GameScript_st_Game_IsFastTravelEnabled(char* apVM, uint32_t auiStackID)
     bool result3 = PlayerCharacter_CanFastTravel(player, auiStackID | 0xffffffff, &failureMessage);
     char* value4 = failureMessage.f0;
     if (value4 != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(value4, false);
+        MemoryManager::Instance().Deallocate(value4, false);
     }
     return result3;
 }
@@ -7171,9 +7163,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_float_BSFi
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_float_BSFixedString
 
 // @f4 0x1413c9f50
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_TESForm_int(void* apArg1, int apArg2)

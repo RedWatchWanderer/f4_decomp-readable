@@ -15798,10 +15798,6 @@ struct BSTScatterTableEntry { layout::BSTSmartPointer_Object Item; BSTScatterTab
 
 uint32_t BSScript_Object_DecRef(layout::BSScript_Object*);
 void BSScript_Object_dtor(layout::BSScript_Object*);
-void MemoryManager_UpdateInitState(char*, uint32_t*);
-void MemoryManager_Deallocate(char*, void*, uint32_t);
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTScatterTableEntry_dtor_Object_BSTSetKeyValuePolicy(BSTScatterTableEntry* self)
@@ -15812,10 +15808,7 @@ void BSTScatterTableEntry_dtor_Object_BSTSetKeyValuePolicy(BSTScatterTableEntry*
         uint32_t result2 = BSScript_Object_DecRef(value1);
         if (result2 == 0) {
             BSScript_Object_dtor(value1);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value1, 0);
+            MemoryManager::Instance().Deallocate(value1, false);
         }
         return;
     }
@@ -17780,11 +17773,7 @@ void* std_Func_impl_scalar_deleting_dtor_MagicEffectApplyRegistrationList(void**
 
 // @f4 0x141301210
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_HitRegistrationList[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {

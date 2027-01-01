@@ -81,11 +81,6 @@ bool ScopeMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 
 // @f4 0x140bb7160  game/interface/menus/ScopeMenu.cpp:257
 namespace ns_ScopeMenu_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 char* Interface3D_Renderer_GetByName(char*);
 void Interface3D_Renderer_Disable(char*);
 void Interface3D_Renderer_Release(char*);
@@ -124,10 +119,7 @@ void ScopeMenu_dtor(char* self)
     if (oldInputLayer != 0) {
         uint32_t result22 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result22 == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(oldInputLayer, false);
+            MemoryManager::Instance().Deallocate(oldInputLayer, false);
         }
     }
     char* oldFadeCallback = *reinterpret_cast<char**>((self + 0xE0));

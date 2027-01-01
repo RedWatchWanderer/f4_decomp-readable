@@ -93,11 +93,6 @@ void ScriptEffect_dtor(void** apThis)
 
 // @f4 0x140c7ec10  game/magic/ScriptEffect.cpp:57
 namespace ns_ScriptEffect_ClearTargetImpl {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void ScriptLocals_dtor(char*);
 void ActiveEffect_ClearTargetImpl(char*);
 
@@ -107,10 +102,7 @@ void ScriptEffect_ClearTargetImpl(char* self)
     char* oldEffectLocals = *reinterpret_cast<char**>((self + 0xA0));
     if (oldEffectLocals != 0) {
         ScriptLocals_dtor(oldEffectLocals);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(oldEffectLocals, false);
+        MemoryManager::Instance().Deallocate(oldEffectLocals, false);
     }
     ActiveEffect_ClearTargetImpl(self);
 }

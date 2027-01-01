@@ -41,12 +41,6 @@
 
 // @f4 0x14121eb20  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-
 void CombatCoveredPath_ctor(char*);
 void CombatPathRequestHover_ctor(char*);
 extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone[];
@@ -54,10 +48,7 @@ extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatP
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    char* memory = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x98, 0, false));
+    char* memory = static_cast<char*>(MemoryManager::Instance().Allocate(0x98, 0, false));
     if (memory != 0) {
         CombatCoveredPath_ctor(memory);
         CombatPathRequestHover_ctor((memory + 0x78));
@@ -100,20 +91,13 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, Combat
 namespace ns_BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern uint8_t CombatPathT_vftable_55[];
 extern uint8_t CombatPathT_vftable_56[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-uint64_t MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 void CombatCoveredPath_ctor(uint64_t);
 void CombatPathDestinationRefs_ctor_CombatPathUtilities_2(uint64_t);
 
 uint64_t * BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(void)
 
 {
-  if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
-  }
-  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)MemoryManager::Instance().Allocate((uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     CombatCoveredPath_ctor((uint64_t)(destination1));
     destination1[0x19] = 0;
@@ -373,10 +357,6 @@ WeightedCoveredPath* BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_Comb
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern uint8_t CombatPathT_vftable_64[];
 extern uint8_t CombatPathT_vftable_65[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-uint64_t MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 void CombatCoveredPath_ctor(uint64_t);
 void CombatPathRequestWeightedMultiGoal_ctor(uint64_t);
 void CombatPathDestinationRefs_ctor_CombatPathUtilities_2(uint64_t);
@@ -384,10 +364,7 @@ void CombatPathDestinationRefs_ctor_CombatPathUtilities_2(uint64_t);
 uint64_t * BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(void)
 
 {
-  if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
-  }
-  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xe8),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)MemoryManager::Instance().Allocate((uint64_t)(0xe8),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     CombatCoveredPath_ctor((uint64_t)(destination1));
     CombatPathRequestWeightedMultiGoal_ctor((uint64_t)(destination1 + 0x19));
