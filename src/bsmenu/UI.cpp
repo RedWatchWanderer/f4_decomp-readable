@@ -5003,7 +5003,7 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,UIMenuEntry>*>(self)->Value.spMenu);
     if (value1 == 0) {
         return BSFixedString_dtor(self);
     }

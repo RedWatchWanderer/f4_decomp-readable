@@ -221,7 +221,7 @@ void hkgpConvexHull_dtor(uint64_t *self)
 {
   int64_t value2;
 
-  int64_t value1 = self[2];
+  int64_t value1 = reinterpret_cast<uint64_t&>(reinterpret_cast<hkgpConvexHull*>(self)->m_data);
   *self = reinterpret_cast<uint64_t>(hkgpConvexHull_vftable);
   if (value1 != 0) {
     hkgpConvexHullImpl_dtor((uint64_t)(value1));

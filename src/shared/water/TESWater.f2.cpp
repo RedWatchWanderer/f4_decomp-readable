@@ -9,6 +9,7 @@
 #include "types/BSWaterShaderMaterial.h"
 #include "types/TESWaterDisplacement.h"
 #include "NiAVObject.h"
+#include "fields/TESWaterSystem.h"
 
 // @f4 0x1407ddf30  shared/water/TESWater.cpp:2317
 struct WaterPosition {
@@ -221,6 +222,7 @@ void BSVisit_TraverseScenegraphGeometries_DoFadeWaterRipples(__int64, __int64);
 
 void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, float afFadeAmount)
 {
+    fields::TESWaterSystem* pThis = reinterpret_cast<fields::TESWaterSystem*>(self);
     struct { __int64 q[2]; } lframe;
     __int64 v1009;
     unsigned char v1010;
@@ -259,14 +261,14 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     v1014 = (float)0;
     v_lh1 = (float)0;
     if (abEnable != (unsigned char)0 && !(v1012 <= v1014)) {
-        *(unsigned char*)((char*)(self) + 191) = (unsigned char)1;
+        pThis->bWaterRipplesEnabled = (unsigned char)1;
     } else {
-        if (*(unsigned char*)((char*)(self) + 191) == (unsigned char)(v1011)) return;
-        *(unsigned char*)((char*)(self) + 191) = (unsigned char)(v1011);
+        if (pThis->bWaterRipplesEnabled == (unsigned char)(v1011)) return;
+        pThis->bWaterRipplesEnabled = (unsigned char)(v1011);
         v1012 = v1014;
     }
     i = (unsigned int)(v1009);
-    if ((unsigned int)*(int*)((char*)(self) + 40) > v1011) {
+    if ((unsigned int)pThis->WaterObjects_iSize > v1011) {
         do {
             v1016 = *(__int64*)((char*)(v1013) + 24);
             v1017 = i;

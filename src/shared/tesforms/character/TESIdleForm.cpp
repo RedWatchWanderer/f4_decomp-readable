@@ -1545,7 +1545,7 @@ uint64_t TESIdleForm_RemoveChildAtIndex(uint64_t, uint32_t);
 void TESIdleForm_RemoveChild(uint64_t self, uint64_t apChild)
 {
     if (apChild != 0) {
-        const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        const uint64_t value131 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::TESIdleForm*>(self)->pChildIdles);
         if (value131 != 0) {
             const uint64_t callResult221 = NiFormArray_GetIndexForForm(value131);
             TESIdleForm_RemoveChildAtIndex(self, static_cast<uint32_t>(callResult221));
@@ -2147,9 +2147,9 @@ void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
 // src: PDB 1.10.155 name TESIdleForm::SetLooseIdle; description (ours): sets or clears one field bit according to the requested state.
 void TESIdleForm_SetLooseIdle(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[42] |= 0x1;
+        reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags |= 0x1;
     } else {
-        fields[42] &= ~0x1;
+        reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags &= ~0x1;
     }
 }
 

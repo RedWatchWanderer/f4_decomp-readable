@@ -180,7 +180,7 @@ uint64_t Actor_GetLocationOnActor(uint64_t self)
         const float callResult331 = TESObjectREFR_GetRelevantWaterHeight(self);
         const float value381 = -FLT_MAX;
         if (callResult331 != value381) {
-            const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self + 0x300);
+            const uint64_t value471 = reinterpret_cast<const uint64_t&>(reinterpret_cast<Actor*>(self)->pCurrentProcess);
             if (value471 != 0) {
                 return AIProcess_GetLocationOffsetByWaterLevel(value471, self);
             } else {
@@ -790,7 +790,7 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
                 }
             }
             else {
-                if (((!(*(int64_t *)(self + 0xf0) != 0 ? (bool)(*(uint8_t *)(*(int64_t *)(self + 0xf0) + 0x20) & 1) : false)) && (v4 = (int64_t)((::Actor *)self)->Get3D(), v4 != 0)) && (((this_00 == nullptr || (1 < (uint8_t)((char)this_00[0x44] - 7U))) && ((uint8_t)((char)a1[0x44] - 7U) <= 1)) && (v1 = Workshop::IsMovingItem(*(TESObjectREFR *)(self)), !v1))) {
+                if (((!(*(int64_t *)(self + 0xf0) != 0 ? (bool)(*(uint8_t *)(*(int64_t *)(self + 0xf0) + 0x20) & 1) : false)) && (v4 = (int64_t)((::Actor *)self)->Get3D(), v4 != 0)) && (((this_00 == nullptr || (1 < (uint8_t)((char)this_00[0x44] - 7U))) && ((uint8_t)((char)reinterpret_cast<::TESObjectCELL*>(a1)->cCellState - 7U) <= 1)) && (v1 = Workshop::IsMovingItem(*(TESObjectREFR *)(self)), !v1))) {
                     ((::Actor *)self)->InitHavok();
                 }
             }

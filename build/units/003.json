@@ -105964,7 +105964,7 @@
 },
 {
 "address":"0x140df3680",
-"symbol":"?SetByteBitAt10Mask2@ns_MagicTarget_SetInvisible@@YAXPEAE_N@Z",
+"symbol":"?SetByteBitAt10Mask2@ns_MagicTarget_SetInvisible@@YAXPEAVMagicTarget@@_N@Z",
 "size":14
 },
 {
@@ -128792,7 +128792,7 @@
 },
 {
 "address":"0x140e33860",
-"symbol":"?ObjectstoAcquire_dtor@ns_ObjectstoAcquire_dtor@@YAXPEAD@Z",
+"symbol":"?ObjectstoAcquire_dtor@ns_ObjectstoAcquire_dtor@@YAXPEAUObjectstoAcquire@@@Z",
 "size":85
 },
 {

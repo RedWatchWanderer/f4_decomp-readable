@@ -614,11 +614,34 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineOffset(void
 }
 
 // @f4 0x1423b4dd0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1036
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_text
+{
+struct TextField
+{
+    char pad0[0x28];
+    uint64_t pTraits; // +0x28
+    char pad30[0x30];
+    uint64_t pDispObj; // +0x60
+};
+}
+}
+}
+}
+}
+
 uint64_t Scaleform_Render_Text_DocView_GetParagraphLength(uint64_t, int64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_getParagraphLength(uint64_t self, uint64_t result, uint64_t charIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::TextField*>(self)->pDispObj;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xe0);
     const uint64_t callResult1 = Scaleform_Render_Text_DocView_GetParagraphLength(value2, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(charIndex))));
     *reinterpret_cast<uint32_t*>(result) = static_cast<uint32_t>(callResult1);
@@ -1533,7 +1556,7 @@ extern double real_3fa999999999999a;
 
 int32_t Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollHGet(uint64_t self, uint64_t result)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::TextField*>(self)->pDispObj;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xe0);
     const uint64_t callResult1 = Scaleform_Render_Text_DocView_GetMaxHScroll(value2);
     const double value4 = real_3fa999999999999a;
@@ -1543,6 +1566,27 @@ int32_t Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollHGet(uint64_t sel
 
 // @f4 0x1423b6a60  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:560
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollVGet {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_text
+{
+struct TextField
+{
+    char pad0[0x60];
+    void* pDispObj; // +0x60
+};
+}
+}
+}
+}
+}
+
 extern "C" {
     uint32_t Scaleform_Render_Text_DocView_GetMaxVScroll(void* param1);
 }
@@ -1567,7 +1611,7 @@ struct TargetObject {
 };
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollVGet(TargetObject* self, uint32_t* out_param) {
-    void* unk_ptr = *(void**)((uint8_t*)self + 0x60);
+    void* unk_ptr = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::TextField*>(self)->pDispObj;
     void* arg_rcx = *(void**)((uint8_t*)unk_ptr + 0xe0);
 
     uint32_t result = Scaleform_Render_Text_DocView_GetMaxVScroll(arg_rcx);
@@ -1724,25 +1768,74 @@ uint64_t Scaleform_Render_Text_DocView_GetLinesCount(uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_numLinesGet(uint64_t self, uint64_t result)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::TextField*>(self)->pDispObj;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xe0);
     const uint64_t callResult1 = Scaleform_Render_Text_DocView_GetLinesCount(value2);
     *reinterpret_cast<uint32_t*>(result) = static_cast<uint32_t>(callResult1);
 }
 
 // @f4 0x1423b6b80  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:455
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Traits
+{
+    char pad0[0x80];
+    uint64_t pVM; // +0x80
+};
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_text
+{
+struct StyleSheet
+{
+    char pad0[0x28];
+    uint64_t pTraits; // +0x28
+};
+}
+}
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+struct ASStringNode
+{
+    uint64_t pData; // +0x0
+    char pad8[0x18];
+    unsigned int Size; // +0x20
+};
+}
+}
+
 uint64_t Scaleform_GFx_Text_StyleManager_ParseCSS(uint64_t, uint64_t, uint32_t);
 
 void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_parseCSS(uint64_t self, uint64_t result, uint64_t CSSText)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(CSSText);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint32_t value2 = reinterpret_cast<Scaleform::GFx::ASStringNode*>(value1)->Size;
+    const uint64_t value3 = reinterpret_cast<Scaleform::GFx::ASStringNode*>(value1)->pData;
     const uint64_t callResult1 = Scaleform_GFx_Text_StyleManager_ParseCSS((self + 0x58), value3, value2);
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+        const uint64_t value5 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(self)->pTraits;
         *reinterpret_cast<uint32_t*>(self + 0x80) = 2;
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x80);
+        const uint64_t value7 = reinterpret_cast<Scaleform::GFx::AS3::Traits*>(value5)->pVM;
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value7 + 0x2d0);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + 0x10);
         *reinterpret_cast<uint32_t*>(value9 + 0x2f80) = (*reinterpret_cast<const uint32_t*>(value9 + 0x2f80) | 0x80000);
@@ -2065,7 +2158,7 @@ extern double real_3fa999999999999a;
 
 int32_t Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHGet(uint64_t self, uint64_t result)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::TextField*>(self)->pDispObj;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xe0);
     const uint64_t callResult1 = Scaleform_Render_Text_DocView_GetHScrollOffset(value2);
     const double value4 = real_3fa999999999999a;
@@ -2104,6 +2197,27 @@ void TextField::scrollHSet(void* result, long value)
 
 // @f4 0x1423b7c00  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:645
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVGet {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_text
+{
+struct TextField
+{
+    char pad0[0x60];
+    void* pDispObj; // +0x60
+};
+}
+}
+}
+}
+}
+
 extern "C" {
     uint32_t Scaleform_Render_Text_DocView_GetVScrollOffset(void* param1);
 }
@@ -2128,7 +2242,7 @@ struct TargetObject {
 };
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollVGet(TargetObject* self, uint32_t* out_param) {
-    void* unk_ptr = *(void**)((uint8_t*)self + 0x60);
+    void* unk_ptr = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::TextField*>(self)->pDispObj;
     void* arg_rcx = *(void**)((uint8_t*)unk_ptr + 0xe0);
 
     uint32_t result = Scaleform_Render_Text_DocView_GetVScrollOffset(arg_rcx);
@@ -2455,8 +2569,8 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_setTextFormat(uint8_t* self, 
     uint64_t r6;
     if ((uint64_t)format != (uint64_t)0) {
         if ((int32_t)(((uint32_t)beginIndex == 0xffffffffu) ? 0 : (uint32_t)beginIndex) <= (int32_t)(((uint32_t)endIndex == 0xffffffffu) ? 0x7fffffff : (uint32_t)endIndex)) {
-            t0 = *(uint64_t*)(self + 0x28);
-            t1 = *(uint64_t*)(self + 0x60);
+            t0 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::TextField*>(self)->pTraits;
+            t1 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::TextField*>(self)->pDispObj;
             t2 = *(uint64_t*)((uint8_t*)t0 + 0x80);
             t3 = *(uint64_t*)((uint8_t*)t2 + 0x2d0);
             t4 = *(uint64_t*)((uint8_t*)t3 + 0x10);
@@ -4458,7 +4572,7 @@ uint64_t Scaleform_Render_Text_DocView_SetWordWrap(uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapSet(uint64_t self, uint64_t result, uint64_t value)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::TextField*>(self)->pDispObj;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xe0);
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x148);
     if (((static_cast<uint8_t>(static_cast<uint32_t>(value3)) >> 3) & 1) != static_cast<uint8_t>(value)) {

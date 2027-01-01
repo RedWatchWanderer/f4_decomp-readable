@@ -1085,6 +1085,21 @@ Traverser* Traverser::BSResource_RegisterPrefix_Traverser_ctor(void* apPrefixSki
 }   // namespace ns_BSResource_RegisterPrefix_Traverser_ctor
 
 // @f4 0x141b7df20  bsresource/BSResource.cpp:1548
+namespace BSResource
+{
+namespace RegisterPrefix
+{
+namespace __l2
+{
+struct Traverser
+{
+    char pad0[0x8];
+    uint64_t SD2Writer; // +0x8
+};
+}
+}
+}
+
 uint64_t BSResource_SDirectory2_HandlePolicy_ReleaseWriter(uint64_t);
 
 extern unsigned char BSResource_RegisterPrefix_Traverser_vftable[];
@@ -1093,7 +1108,7 @@ extern unsigned char BSResource_LocationTraverser_vftable[];
 uint64_t BSResource_RegisterPrefix_Traverser_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSResource_RegisterPrefix_Traverser_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value2 = reinterpret_cast<BSResource::RegisterPrefix::__l2::Traverser*>(self)->SD2Writer;
     BSResource_SDirectory2_HandlePolicy_ReleaseWriter(value2);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSResource_LocationTraverser_vftable);
     return reinterpret_cast<uintptr_t>(BSResource_LocationTraverser_vftable);

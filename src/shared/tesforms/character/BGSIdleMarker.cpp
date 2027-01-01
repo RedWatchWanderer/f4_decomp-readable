@@ -12,6 +12,15 @@
 
 // @f4 0x140567a00  shared/tesforms/character/BGSIdleMarker.cpp:37
 namespace ns_BGSIdleMarker_ctor {
+struct BGSIdleMarker
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0xBD];
+    uint64_t pAnimArchType; // +0xD8
+    uint64_t pFlavorAnim; // +0xE0
+};
+
 uint64_t TESBoundObject_ctor();
 uint64_t BGSKeywordForm_ctor(uint64_t);
 uint64_t TESModel_ctor(uint64_t);
@@ -25,18 +34,19 @@ extern unsigned char BGSIdleMarker_vftable_BGSIdleCollection[];
 
 uint64_t BGSIdleMarker_ctor(uint64_t self)
 {
+    BGSIdleMarker* pThis = reinterpret_cast<BGSIdleMarker*>(self);
     TESBoundObject_ctor();
     BGSKeywordForm_ctor(self + 0x68);
     TESModel_ctor(self + 0x88);
     BGSIdleCollection_ctor(self + 0xb8);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x31;
+    pThis->cFormType = 0x31;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESBoundObject);
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BaseFormComponent);
     *reinterpret_cast<uint64_t*>(self + 0x70) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_IKeywordFormBase);
     *reinterpret_cast<uint64_t*>(self + 0x88) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESModel);
     *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BGSIdleCollection);
-    *reinterpret_cast<uint64_t*>(self + 0xd8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0xe0) = static_cast<uint64_t>(0);
+    pThis->pAnimArchType = static_cast<uint64_t>(0);
+    pThis->pFlavorAnim = static_cast<uint64_t>(0);
     return self;
 }
 }   // namespace ns_BGSIdleMarker_ctor

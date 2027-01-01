@@ -1151,11 +1151,17 @@ uint32_t TESWaterForm_GetDangerous(const uint8_t* fields) {
 
 // @f4 0x14048a6e0  shared/tesforms/world/TESWaterForm.cpp:452
 // src: PDB 1.10.155 name TESWaterForm::SetDangerous; description (ours): sets or clears one field bit according to the requested state.
+struct TESWaterForm
+{
+    char pad0[0x99];
+    unsigned char cFlags; // +0x99
+};
+
 void TESWaterForm_SetDangerous(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[153] |= 0x1;
+        reinterpret_cast<TESWaterForm*>(fields)->cFlags |= 0x1;
     } else {
-        fields[153] &= ~0x1;
+        reinterpret_cast<TESWaterForm*>(fields)->cFlags &= ~0x1;
     }
 }
 
@@ -1178,9 +1184,9 @@ uint32_t Flags::TESWaterForm_GetSoundDirectional() const
 // src: PDB 1.10.155 name TESWaterForm::SetSoundDirectional; description (ours): sets or clears one field bit according to the requested state.
 void TESWaterForm_SetSoundDirectional(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[153] |= 0x4;
+        reinterpret_cast<TESWaterForm*>(fields)->cFlags |= 0x4;
     } else {
-        fields[153] &= ~0x4;
+        reinterpret_cast<TESWaterForm*>(fields)->cFlags &= ~0x4;
     }
 }
 

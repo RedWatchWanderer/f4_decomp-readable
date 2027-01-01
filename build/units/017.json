@@ -168427,7 +168427,7 @@
 },
 {
 "address":"0x140588820",
-"symbol":"?BGSRelationship_GetParentAssociationLabel@ns_BGSRelationship_GetParentAssociationLabel@@YA_K_K@Z",
+"symbol":"?BGSRelationship_GetParentAssociationLabel@ns_BGSRelationship_GetParentAssociationLabel@@YA_KPEAVBGSRelationship@@@Z",
 "size":57
 },
 {
@@ -223999,7 +223999,7 @@
 },
 {
 "address":"0x1404a0350",
-"symbol":"?BGSCameraPath_SetAllowNoShots@@YAXPEAE_N@Z",
+"symbol":"?BGSCameraPath_SetAllowNoShots@@YAXPEAVBGSCameraPath@@_N@Z",
 "size":14
 },
 {
@@ -224009,7 +224009,7 @@
 },
 {
 "address":"0x1404a0380",
-"symbol":"?BGSCameraPath_SetRandomPaths@@YAXPEAE_N@Z",
+"symbol":"?BGSCameraPath_SetRandomPaths@@YAXPEAVBGSCameraPath@@_N@Z",
 "size":14
 },
 {
@@ -225746,7 +225746,7 @@
 },
 {
 "address":"0x1404a62a0",
-"symbol":"?NiTransformInterpolator_GetRotData@@YA_K_K000@Z",
+"symbol":"?NiTransformInterpolator_GetRotData@@YA_KPEAVNiTransformInterpolator@@_K11@Z",
 "size":42
 },
 {

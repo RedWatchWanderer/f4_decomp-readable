@@ -4409,7 +4409,7 @@ extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 // src: REASONED retains the source name and initializes the accompanying fields.
 uint8_t* InitializeRetainedNameAndMetadataAt8(uint8_t* fields, const uintptr_t* arFirst, const uint32_t* arSecond) {
     BSFixedString_ctor_2(fields, arFirst);
-    *reinterpret_cast<uint32_t*>(fields + 8) = *arSecond;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<BSTTuple<BSFixedString,float>*>(fields)->Second) = *arSecond;
     return fields;
 }
 }   // namespace ns_BSTTuple_BSFixedString_float_ctor_BShkbUtils
@@ -4744,28 +4744,46 @@ hkbAnimationBindingWithTriggers_Trigger::hkbAnimationBindingWithTriggers_Trigger
 
 // @f4 0x14170bb60  bsanimation/bsanimationgraphdata.h:67
 namespace ns_AnimationGraphData_WeightedClipData_ctor_BShkbUtils {
+namespace AnimationGraphData
+{
+struct WeightedClipData
+{
+    uint64_t ulIdentifier; // +0x0
+    char pad8[0x10];
+    uint32_t fPlaybackSpeed; // +0x18
+    uint32_t fWeight; // +0x1C
+    uint32_t fMotionWeight; // +0x20
+    uint32_t fTime; // +0x24
+    uint8_t bMirroredAnimation; // +0x28
+    uint8_t bClipInvalid; // +0x29
+    uint8_t bDynamicallyLoaded; // +0x2A
+};
+}
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t AnimationGraphData_WeightedClipData_ctor_BShkbUtils(uint64_t self, uint64_t arCopyClip)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arCopyClip);
-    *reinterpret_cast<uint64_t*>(self) = value1;
+    AnimationGraphData::WeightedClipData* pWeightedClipData = reinterpret_cast<AnimationGraphData::WeightedClipData*>(arCopyClip);
+    AnimationGraphData::WeightedClipData* pThis = reinterpret_cast<AnimationGraphData::WeightedClipData*>(self);
+    const uint64_t value1 = pWeightedClipData->ulIdentifier;
+    reinterpret_cast<uint64_t&>(pThis->ulIdentifier) = value1;
     BSFixedString_ctor_2((self + 8), (arCopyClip + 8));
     BSFixedString_ctor_2(self + 0x10, arCopyClip + 0x10);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value11;
-    const uint8_t value13 = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x28);
-    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(value13));
-    const uint8_t value15 = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x29);
-    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(value15));
-    const uint8_t value17 = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x2a);
-    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
+    const uint32_t value5 = pWeightedClipData->fPlaybackSpeed;
+    reinterpret_cast<uint32_t&>(pThis->fPlaybackSpeed) = value5;
+    const uint32_t value7 = pWeightedClipData->fWeight;
+    reinterpret_cast<uint32_t&>(pThis->fWeight) = value7;
+    const uint32_t value9 = pWeightedClipData->fMotionWeight;
+    reinterpret_cast<uint32_t&>(pThis->fMotionWeight) = value9;
+    const uint32_t value11 = pWeightedClipData->fTime;
+    reinterpret_cast<uint32_t&>(pThis->fTime) = value11;
+    const uint8_t value13 = pWeightedClipData->bMirroredAnimation;
+    pThis->bMirroredAnimation = static_cast<uint8_t>(static_cast<uint32_t>(value13));
+    const uint8_t value15 = pWeightedClipData->bClipInvalid;
+    pThis->bClipInvalid = static_cast<uint8_t>(static_cast<uint32_t>(value15));
+    const uint8_t value17 = pWeightedClipData->bDynamicallyLoaded;
+    pThis->bDynamicallyLoaded = static_cast<uint8_t>(static_cast<uint32_t>(value17));
     return self;
 }
 }   // namespace ns_AnimationGraphData_WeightedClipData_ctor_BShkbUtils

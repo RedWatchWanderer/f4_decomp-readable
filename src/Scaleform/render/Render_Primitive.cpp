@@ -1471,6 +1471,38 @@ Scaleform_Render_Primitive_MeshEntry::Scaleform_Render_Primitive_MeshEntry(const
 
 // @f4 0x14232a860  Scaleform/render/Render_Primitive.cpp:490
 namespace ns_Scaleform_Render_Primitive_ctor {
+namespace Scaleform
+{
+namespace Render
+{
+struct PrimitiveFill
+{
+    char pad0[0x8];
+    int RefCount; // +0x8
+};
+}
+}
+
+namespace Scaleform
+{
+namespace Render
+{
+struct Primitive
+{
+    char pad0[0x18];
+    __int64 pHAL; // +0x18
+    __int64 pFill; // +0x20
+    char pad28[0x10];
+    unsigned char MatricesPerMesh; // +0x38
+    char pad39[0x7];
+    __int64 Meshes_Data_Data; // +0x40
+    unsigned __int64 Meshes_Data_Size; // +0x48
+    __int64 Meshes_Data_Policy; // +0x50
+    unsigned int ModifyIndex; // +0x58
+};
+}
+}
+
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_Render_Primitive_vftable_RefCountBase[];
 extern unsigned char Scaleform_Render_Primitive_vftable_RenderQueueItem[];
@@ -1485,6 +1517,7 @@ struct PrimitiveHead
 
 __int64 Scaleform_Render_Primitive_ctor(__int64 self, __int64 phal, __int64 pfill)
 {
+    Scaleform::Render::Primitive* pThis = reinterpret_cast<Scaleform::Render::Primitive*>(self);
     __int64 v1001;
     __int64 v1002;
     __int64 v1003;
@@ -1499,17 +1532,17 @@ __int64 Scaleform_Render_Primitive_ctor(__int64 self, __int64 phal, __int64 pfil
     __int64 v1012;
     v1001 = (__int64)Scaleform_RefCountImplCore_vftable;
     ((PrimitiveHead*)self)->vptr = Scaleform_RefCountImplCore_vftable;
-    *(__int64*)((char*)(self) + 24) = phal;
+    pThis->pHAL = phal;
     v1002 = (__int64)Scaleform_Render_Primitive_vftable_RefCountBase;
     ((PrimitiveHead*)self)->refCount = 1;
     ((PrimitiveHead*)self)->vptr = Scaleform_Render_Primitive_vftable_RefCountBase;
     v1003 = (__int64)Scaleform_Render_Primitive_vftable_RenderQueueItem;
     *(__int64*)((char*)(self) + 16) = v1003;
     if (pfill != (__int64)0) {
-        *(int*)((char*)(pfill) + 8) += 1;
+        reinterpret_cast<Scaleform::Render::PrimitiveFill*>(pfill)->RefCount += 1;
     }
     v1004 = self + (__int64)40;
-    *(__int64*)((char*)(self) + 32) = pfill;
+    pThis->pFill = pfill;
     *(__int64*)((char*)(v1004)) = v1004;
     *(__int64*)((char*)(v1004) + 8) = v1004;
     v1005 = (unsigned int)(*(int*)((char*)(pfill) + 16));
@@ -1524,12 +1557,12 @@ __int64 Scaleform_Render_Primitive_ctor(__int64 self, __int64 phal, __int64 pfil
     *(int*)Primitive_CreateCount = *(int*)Primitive_CreateCount + 1;
     *(int*)Primitive_Total = *(int*)Primitive_Total + 1;
     v1010 = (unsigned char)(v1009 + (unsigned char)1);
-    *(unsigned char*)((char*)(self) + 56) = v1010;
+    pThis->MatricesPerMesh = v1010;
     v1011 = (unsigned int)0;
-    *(__int64*)((char*)(self) + 64) = v1011;
-    *(__int64*)((char*)(self) + 72) = v1011;
-    *(__int64*)((char*)(self) + 80) = v1011;
-    *(int*)((char*)(self) + 88) = (int)((unsigned int)(v1011));
+    pThis->Meshes_Data_Data = v1011;
+    pThis->Meshes_Data_Size = v1011;
+    pThis->Meshes_Data_Policy = v1011;
+    pThis->ModifyIndex = (int)((unsigned int)(v1011));
     v1012 = self;
     return v1012;
 }

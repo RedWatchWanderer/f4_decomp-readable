@@ -3139,9 +3139,21 @@ void Scaleform_Render_StrokeScaler_Clear()
 
 // @f4 0x142433b00  Scaleform/render/Render_GlyphCache.h:201
 // src: PDB 1.10.155 name Scaleform::Render::TextureUpdatePacker::Clear; description (ours): initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace Render
+{
+struct TextureUpdatePacker
+{
+    char pad0[0x10];
+    unsigned int LastMaxHeight; // +0x10
+};
+}
+}
+
 void Scaleform_Render_TextureUpdatePacker_Clear(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
+    reinterpret_cast<Scaleform::Render::TextureUpdatePacker*>(fields)->LastMaxHeight = 0;
 }
 
 // @f4 0x142433b10  Scaleform/kernel/sf_arraypaged.h:155
@@ -4757,6 +4769,19 @@ uint32_t Object_1424352c0::Scaleform_Render_Font_HasNativeHinting() const
 
 // @f4 0x1424352d0  Scaleform/render/Render_GlyphCache.cpp:424
 namespace ns_Scaleform_Render_GlyphCache_Initialize {
+namespace Scaleform
+{
+namespace Render
+{
+struct GlyphCache
+{
+    char pad0[0x60];
+    uint64_t pRenderer; // +0x60
+    uint64_t pFillMan; // +0x68
+};
+}
+}
+
 class HAL {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4769,8 +4794,8 @@ uint64_t Scaleform_Render_GlyphCache_initialize(uint64_t);
 
 uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t self, uint64_t ren, uint64_t fillMan)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x60) = ren;
-    *reinterpret_cast<uint64_t*>(self + 0x68) = fillMan;
+    reinterpret_cast<Scaleform::Render::GlyphCache*>(self)->pRenderer = ren;
+    reinterpret_cast<Scaleform::Render::GlyphCache*>(self)->pFillMan = fillMan;
     const uint64_t callResult1 = reinterpret_cast<HAL*>(ren)->IsInitialized();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
@@ -7456,6 +7481,50 @@ void Scaleform_ArrayDataBase_float_Scaleform_AllocatorLH_POD_float_2::Scaleform_
 
 // @f4 0x142437010  Scaleform/render/Render_GlyphCache.cpp:312
 namespace ns_Scaleform_Render_GlyphCache_SetParams {
+namespace Scaleform
+{
+namespace Render
+{
+struct GlyphCache
+{
+    char pad0[0x8];
+    int RefCount; // +0x8
+    char padC[0x14];
+    unsigned int Param_TextureWidth; // +0x20
+    unsigned int Param_TextureHeight; // +0x24
+    unsigned int Param_NumTextures; // +0x28
+    unsigned int Param_MaxSlotHeight; // +0x2C
+    unsigned int Param_SlotPadding; // +0x30
+    unsigned int Param_TexUpdWidth; // +0x34
+    unsigned int Param_TexUpdHeight; // +0x38
+    uint32_t Param_MaxRasterScale; // +0x3C
+};
+}
+}
+
+namespace Scaleform
+{
+namespace Render
+{
+struct GlyphCacheParams
+{
+    unsigned int TextureWidth; // +0x0
+    unsigned int TextureHeight; // +0x4
+    unsigned int NumTextures; // +0x8
+    unsigned int MaxSlotHeight; // +0xC
+    unsigned int SlotPadding; // +0x10
+    unsigned int TexUpdWidth; // +0x14
+    unsigned int TexUpdHeight; // +0x18
+    uint32_t MaxRasterScale; // +0x1C
+    unsigned int MaxVectorCacheSize; // +0x20
+    uint32_t FauxItalicAngle; // +0x24
+    uint32_t FauxBoldRatio; // +0x28
+    uint32_t OutlineRatio; // +0x2C
+    uint32_t ShadowQuality; // +0x30
+};
+}
+}
+
 class HAL {
 public:
     virtual void ReservedSlot0() = 0;
@@ -7468,34 +7537,36 @@ uint64_t Scaleform_Render_GlyphCache_initialize(uint64_t);
 
 uint8_t Scaleform_Render_GlyphCache_SetParams(uint64_t self, uint64_t params)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(params);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(params + 0x4);
+    Scaleform::Render::GlyphCacheParams* pGlyphCacheParams = reinterpret_cast<Scaleform::Render::GlyphCacheParams*>(params);
+    Scaleform::Render::GlyphCache* pThis = reinterpret_cast<Scaleform::Render::GlyphCache*>(self);
+    const uint32_t value1 = pGlyphCacheParams->TextureWidth;
+    pThis->RefCount = value1;
+    const uint32_t value3 = pGlyphCacheParams->TextureHeight;
     *reinterpret_cast<uint32_t*>(self + 0xc) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(params + 0x8);
+    const uint32_t value5 = pGlyphCacheParams->NumTextures;
     *reinterpret_cast<uint32_t*>(self + 0x10) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(params + 0xc);
+    const uint32_t value7 = pGlyphCacheParams->MaxSlotHeight;
     *reinterpret_cast<uint32_t*>(self + 0x14) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(params + 0x10);
+    const uint32_t value9 = pGlyphCacheParams->SlotPadding;
     *reinterpret_cast<uint32_t*>(self + 0x18) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(params + 0x14);
+    const uint32_t value11 = pGlyphCacheParams->TexUpdWidth;
     *reinterpret_cast<uint32_t*>(self + 0x1c) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(params + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value13;
-    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(params + 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value15;
-    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(params + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value17;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(params + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0x2c) = value19;
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(params + 0x28);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(params + 0x2c);
-    *reinterpret_cast<uint32_t*>(self + 0x34) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(params + 0x30);
-    *reinterpret_cast<uint32_t*>(self + 0x38) = value25;
+    const uint32_t value13 = pGlyphCacheParams->TexUpdHeight;
+    pThis->Param_TextureWidth = value13;
+    const uint32_t value15 = pGlyphCacheParams->MaxRasterScale;
+    pThis->Param_TextureHeight = value15;
+    const uint32_t value17 = pGlyphCacheParams->MaxVectorCacheSize;
+    pThis->Param_NumTextures = value17;
+    const uint32_t value19 = pGlyphCacheParams->FauxItalicAngle;
+    pThis->Param_MaxSlotHeight = value19;
+    const uint32_t value21 = pGlyphCacheParams->FauxBoldRatio;
+    pThis->Param_SlotPadding = value21;
+    const uint32_t value23 = pGlyphCacheParams->OutlineRatio;
+    pThis->Param_TexUpdWidth = value23;
+    const uint32_t value25 = pGlyphCacheParams->ShadowQuality;
+    pThis->Param_TexUpdHeight = value25;
     const uint32_t value27 = *reinterpret_cast<const uint32_t*>(params + 0x34);
-    *reinterpret_cast<uint32_t*>(self + 0x3c) = value27;
+    pThis->Param_MaxRasterScale = value27;
     const uint64_t value29 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     if (value29 == 0) {
         return 1;

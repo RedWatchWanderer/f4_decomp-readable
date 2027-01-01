@@ -2173,6 +2173,15 @@ void Scaleform_MemoryFile_dtor(MemoryFile* owner)
 
 // @f4 0x142116a20  bsmenu/BSScaleformFileOpener.cpp:130
 namespace ns_ScaleformFile_MemoryFile_dtor {
+namespace ScaleformFile
+{
+struct MemoryFile
+{
+    char pad0[0x30];
+    __int64 Handle; // +0x30
+};
+}
+
 struct MemoryHeap {
     virtual void s0();
     virtual void s1();
@@ -2220,7 +2229,7 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
     __int64 t5;
     __int64 t8;
     __int64 t10;
-    v1004 = *(__int64*)((char*)(self) + 48);
+    v1004 = reinterpret_cast<ScaleformFile::MemoryFile*>(self)->Handle;
     v1005 = (__int64)ScaleformFile_MemoryFile_vftable;
     v1006 = self;
     *(__int64*)((char*)(self)) = v1005;

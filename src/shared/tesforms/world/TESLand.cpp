@@ -1699,8 +1699,8 @@ void TESObjectLAND_SetCell(int64_t self,int64_t apCell)
   if (apCell == 0) {
     return;
   }
-  if ((((*(uint8_t *)(apCell + 0x40) & 1) == 0) && (*(int64_t *)(apCell + 200) != 0)) &&
-     (value1 = TESWorldSpace_GetParentWorld((uint64_t)(*(int64_t *)(apCell + 200)), (uint64_t)(0)), value1 != 0)) {
+  if ((((*(uint8_t *)(apCell + 0x40) & 1) == 0) && (reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectCELL*>(apCell)->pWorldSpace) != 0)) &&
+     (value1 = TESWorldSpace_GetParentWorld((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectCELL*>(apCell)->pWorldSpace)), (uint64_t)(0)), value1 != 0)) {
     ((fields::TESObjectLAND *)self)->Data_iFlags |= 0x400;
   }
   else {

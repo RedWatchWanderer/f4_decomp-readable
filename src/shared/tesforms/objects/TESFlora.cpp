@@ -107,6 +107,12 @@ bool TESFlora_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x140313600  shared/tesforms/objects/TESFlora.cpp:59
 namespace ns_TESFlora_ctor {
+struct TESFlora
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+};
+
 uint64_t TESObjectACTI_ctor();
 uint64_t TESProduceForm_ctor(uint64_t);
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
@@ -130,7 +136,7 @@ uint64_t TESFlora_ctor(uint64_t self)
     TESProduceForm_ctor(self + 0x148);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESFlora_vftable_TESBoundAnimObject);
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFlora_vftable_TESFullName);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x29;
+    reinterpret_cast<TESFlora*>(self)->cFormType = 0x29;
     *reinterpret_cast<uint64_t*>(self + 0x78) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSModelMaterialSwap);
     *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSDestructibleObjectForm);
     *reinterpret_cast<uint64_t*>(self + 0xc8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSOpenCloseForm);

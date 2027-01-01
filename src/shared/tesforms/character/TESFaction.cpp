@@ -54,6 +54,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "fields/TESFaction.h"
 
 // @f4 0x1405a42e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1390,19 +1391,20 @@ inline void FactionSaveWrite(BGSSaveFormBuffer* buffer, T value)
 void TESFaction_SaveGame(TESFaction* faction, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     char* self = reinterpret_cast<char*>(faction);
+    fields::TESFaction* pTESFaction = reinterpret_cast<fields::TESFaction*>(self);
     TESForm_SaveGame(faction, apSaveGameBuffer);
     TESReactionForm_SaveGame(self + 0x30, apSaveGameBuffer);
     if (FactionChanged(apSaveGameBuffer, 1)) {
         FactionSaveWrite(apSaveGameBuffer, *reinterpret_cast<uint32_t*>(self + 0x58));
     }
     if (FactionChangeFlags(apSaveGameBuffer) & 0x80000000) {
-        FactionSaveWrite(apSaveGameBuffer, *reinterpret_cast<uint32_t*>(self + 0xF0));
-        FactionSaveWrite(apSaveGameBuffer, *reinterpret_cast<uint32_t*>(self + 0xF4));
+        FactionSaveWrite(apSaveGameBuffer, pTESFaction->iMajorCrime);
+        FactionSaveWrite(apSaveGameBuffer, pTESFaction->iMinorCrime);
         AITimeStamp_SaveGame(self + 0xF8, apSaveGameBuffer);
-        FactionSaveWrite(apSaveGameBuffer, *reinterpret_cast<float*>(self + 0xFC));
+        FactionSaveWrite(apSaveGameBuffer, pTESFaction->fPCEnemyFlagTimeStamp);
     }
     if (FactionChanged(apSaveGameBuffer, 30)) {
-        FactionSaveWrite(apSaveGameBuffer, *reinterpret_cast<uint32_t*>(self + 0xD8));
+        FactionSaveWrite(apSaveGameBuffer, pTESFaction->VendorData_uiLastDayReset);
     }
 }
 }   // namespace ns_TESFaction_SaveGame

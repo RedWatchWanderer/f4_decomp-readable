@@ -2688,15 +2688,29 @@ ResourceFormatter* Scaleform_ResourceFormatter_ctor(ResourceFormatter* result, M
 }   // namespace ns_Scaleform_ResourceFormatter_ctor
 
 // @f4 0x1421b5cb0  Scaleform/kernel/SF_MsgFormat.cpp:259
+namespace Scaleform
+{
+struct StrFormatter
+{
+    char pad0[0x8];
+    uint64_t pParentFmt; // +0x8
+    uint8_t IsConverted; // +0x10
+    char pad11[0x7];
+    uint64_t Value_pStr; // +0x18
+    unsigned __int64 Value_Size; // +0x20
+};
+}
+
 extern uint8_t Scaleform_StrFormatter_vftable[];
 
 uint64_t * Scaleform_StrFormatter_ctor_MsgFormat_String(uint64_t *self,uint64_t f,uint64_t *v)
 {
-  self[1] = f;
-  *(uint8_t *)(self + 2) = 0;
+  Scaleform::StrFormatter* pThis = reinterpret_cast<Scaleform::StrFormatter*>(self);
+  pThis->pParentFmt = f;
+  pThis->IsConverted = 0;
   *self = reinterpret_cast<uint64_t>(Scaleform_StrFormatter_vftable);
-  self[3] = (*v & 0xfffffffffffffffc) + 0xc;
-  self[4] = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
+  pThis->Value_pStr = (*v & 0xfffffffffffffffc) + 0xc;
+  pThis->Value_Size = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
   return self;
 }
 
@@ -2773,11 +2787,12 @@ extern uint8_t Scaleform_StrFormatter_vftable[];
 
 uint64_t * Scaleform_StrFormatter_ctor_String(uint64_t *self,uint64_t *v)
 {
-  self[1] = 0;
-  *(uint8_t *)(self + 2) = 0;
+  Scaleform::StrFormatter* pThis = reinterpret_cast<Scaleform::StrFormatter*>(self);
+  pThis->pParentFmt = 0;
+  pThis->IsConverted = 0;
   *self = reinterpret_cast<uint64_t>(Scaleform_StrFormatter_vftable);
-  self[3] = (*v & 0xfffffffffffffffc) + 0xc;
-  self[4] = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
+  pThis->Value_pStr = (*v & 0xfffffffffffffffc) + 0xc;
+  pThis->Value_Size = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
   return self;
 }
 

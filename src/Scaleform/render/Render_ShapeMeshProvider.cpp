@@ -4290,12 +4290,26 @@ unsigned int ShapeMeshProvider::GetStrokeStyleCount()
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetStrokeStyleCount
 
 // @f4 0x1421d80d0  Scaleform/render/Render_ShapeMeshProvider.h:154
+namespace Scaleform
+{
+namespace Render
+{
+struct ShapeMeshProvider
+{
+    char pad0[0x28];
+    int64_t DrawLayers_Data_Data; // +0x28
+    char pad30[0x10];
+    int64_t FillToStyleTable_Data_Data; // +0x40
+};
+}
+}
+
 uint32_t Scaleform_Render_ShapeMeshProvider_GetStyleByFillIdx(int64_t self,uint64_t drawLayer,int fillIdx)
 {
   return *(uint32_t *)
-          (*(int64_t *)(self + 0x40) +
+          (reinterpret_cast<Scaleform::Render::ShapeMeshProvider*>(self)->FillToStyleTable_Data_Data +
           (uint64_t)
-          (uint32_t)(*(int *)(*(int64_t *)(self + 0x28) + 4 + (drawLayer & 0xffffffff) * 0x14) +
+          (uint32_t)(*(int *)(reinterpret_cast<Scaleform::Render::ShapeMeshProvider*>(self)->DrawLayers_Data_Data + 4 + (drawLayer & 0xffffffff) * 0x14) +
                 fillIdx) * 4);
 }
 
@@ -4358,9 +4372,21 @@ const StrokeSorter::VertexType& StrokeSorter::GetVertex(unsigned int pathIdx,
 }   // namespace ns_Scaleform_Render_StrokeSorter_GetVertex
 
 // @f4 0x1421d8140  Scaleform/render/render_tessdefs.h:143
+namespace Scaleform
+{
+namespace Render
+{
+struct VertexPath
+{
+    char pad0[0x28];
+    int64_t Vertices_Pages; // +0x28
+};
+}
+}
+
 int64_t Scaleform_Render_VertexPath_GetVertex(int64_t self,uint32_t idx)
 {
-  return *(int64_t *)(*(int64_t *)(self + 0x28) + (uint64_t)(idx >> 4) * 8) +
+  return *(int64_t *)(reinterpret_cast<Scaleform::Render::VertexPath*>(self)->Vertices_Pages + (uint64_t)(idx >> 4) * 8) +
          (uint64_t)(idx & 0xf) * 8;
 }
 
@@ -4393,9 +4419,21 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Scale9GridTess_GetVertexCount
 
 // @f4 0x1421d8170  Scaleform/render/Render_Stroker.h:395
+namespace Scaleform
+{
+namespace Render
+{
+struct StrokeSorter
+{
+    char pad0[0xC0];
+    int64_t OutPaths_Pages; // +0xC0
+};
+}
+}
+
 uint32_t Scaleform_Render_StrokeSorter_GetVertexCount_uint(int64_t self,uint32_t pathIdx)
 {
-  return *(uint32_t *)(*(int64_t *)(*(int64_t *)(self + 0xc0) + (uint64_t)(pathIdx >> 4) * 8) + 4
+  return *(uint32_t *)(*(int64_t *)(reinterpret_cast<Scaleform::Render::StrokeSorter*>(self)->OutPaths_Pages + (uint64_t)(pathIdx >> 4) * 8) + 4
                   + (uint64_t)(pathIdx & 0xf) * 8) & 0xfffffff;
 }
 

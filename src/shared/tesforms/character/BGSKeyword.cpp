@@ -31,6 +31,12 @@ template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140568740  shared/tesforms/character/BGSKeyword.cpp:33
 namespace ns_BGSKeyword_ctor {
+struct BGSKeyword
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+};
+
 uint64_t TESForm_ctor();
 uint64_t BSFixedString_ctor(uint64_t);
 uint64_t TESForm_InitializeData(uint64_t);
@@ -43,7 +49,7 @@ uint64_t BGSKeyword_ctor(uint64_t self)
     TESForm_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSKeyword_vftable);
     BSFixedString_ctor(self + 0x20);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 4;
+    reinterpret_cast<BGSKeyword*>(self)->cFormType = 4;
     TESForm_InitializeData(self);
     TESForm_SetInitialized(self, 1);
     return self;

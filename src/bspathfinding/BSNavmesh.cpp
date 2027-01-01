@@ -9596,7 +9596,7 @@ void BSNavmeshGrid_IsTriangleInGridCell_2(const unsigned int* grid, void* contex
 // Converts a column/row pair into a cell index with the grid's width (its first field) and hands it to BSNavmeshGrid_IsTriangleInGridCell_2.
 void BSNavmeshGrid_IsTriangleInGridCell(const BSNavmeshGrid* grid, void* aiTriangle, unsigned int aiColumn, unsigned int aiRow)
 {
-    BSNavmeshGrid_IsTriangleInGridCell_2(reinterpret_cast<const unsigned int*>(grid), aiTriangle, grid->iGridSize * aiRow + aiColumn);
+    BSNavmeshGrid_IsTriangleInGridCell_2(&grid->iGridSize, aiTriangle, grid->iGridSize * aiRow + aiColumn);
 }
 
 // @f4 0x1424c0070  bscore/BSTArray.inl:1478

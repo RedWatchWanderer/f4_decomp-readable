@@ -1931,25 +1931,38 @@ TwoPointers* BSScript_Internal_WritableTypeTable_ctor(TwoPointers* ptr)
 
 // @f4 0x14270fa30  bsscript/BSScriptUtilities.cpp:776
 namespace ns_BSScript_Internal_WritableTypeTable_dtor {
+namespace BSScript
+{
+namespace Internal
+{
+struct WritableTypeTable
+{
+    uint64_t pObjTypeMap; // +0x0
+    uint64_t pStructTypeMap; // +0x8
+};
+}
+}
+
 uint64_t BSTScatterTableBase_dtor_StructTypeInfo(uint64_t);
 uint64_t ScrapHeap_Deallocate(uint64_t, uint64_t);
 uint64_t BSTScatterTableBase_dtor_ObjectTypeInfo(uint64_t);
 
 void BSScript_Internal_WritableTypeTable_dtor(uint64_t self)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
+    BSScript::Internal::WritableTypeTable* pThis = reinterpret_cast<BSScript::Internal::WritableTypeTable*>(self);
+    const uint64_t value101 = pThis->pObjTypeMap;
     if (value101 != 0) {
         BSTScatterTableBase_dtor_ObjectTypeInfo(value101 + 0x8);
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value101 - 0x8);
         ScrapHeap_Deallocate(value301, value101 - 0x8);
-        *reinterpret_cast<uint64_t*>(self) = 0;
+        pThis->pObjTypeMap = 0;
     }
-    const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value501 = pThis->pStructTypeMap;
     if (value501 != 0) {
         BSTScatterTableBase_dtor_StructTypeInfo(value501 + 0x8);
         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501 - 0x8);
         ScrapHeap_Deallocate(value681, value501 - 0x8);
-        *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
+        pThis->pStructTypeMap = 0;
     }
 }
 }   // namespace ns_BSScript_Internal_WritableTypeTable_dtor
@@ -2697,25 +2710,38 @@ void BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(uint64_t 
 
 // @f4 0x14270fd90  bsscript/BSScriptUtilities.cpp:838
 namespace ns_BSScript_Internal_WritableTypeTable_Clear {
+namespace BSScript
+{
+namespace Internal
+{
+struct WritableTypeTable
+{
+    uint64_t pObjTypeMap; // +0x0
+    uint64_t pStructTypeMap; // +0x8
+};
+}
+}
+
 uint64_t BSTScatterTableBase_dtor_StructTypeInfo(uint64_t);
 uint64_t ScrapHeap_Deallocate(uint64_t, uint64_t);
 uint64_t BSTScatterTableBase_dtor_ObjectTypeInfo(uint64_t);
 
 void BSScript_Internal_WritableTypeTable_Clear(uint64_t self)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
+    BSScript::Internal::WritableTypeTable* pThis = reinterpret_cast<BSScript::Internal::WritableTypeTable*>(self);
+    const uint64_t value101 = pThis->pObjTypeMap;
     if (value101 != 0) {
         BSTScatterTableBase_dtor_ObjectTypeInfo(value101 + 0x8);
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value101 - 0x8);
         ScrapHeap_Deallocate(value301, value101 - 0x8);
-        *reinterpret_cast<uint64_t*>(self) = 0;
+        pThis->pObjTypeMap = 0;
     }
-    const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value501 = pThis->pStructTypeMap;
     if (value501 != 0) {
         BSTScatterTableBase_dtor_StructTypeInfo(value501 + 0x8);
         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501 - 0x8);
         ScrapHeap_Deallocate(value681, value501 - 0x8);
-        *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
+        pThis->pStructTypeMap = 0;
     }
 }
 }   // namespace ns_BSScript_Internal_WritableTypeTable_Clear

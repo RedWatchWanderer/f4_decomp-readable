@@ -11431,12 +11431,26 @@ void TextField::SetCursorInCompositionString(void* pos)
 }   // namespace ns_Scaleform_GFx_TextField_SetCursorInCompositionString
 
 // @f4 0x142298240  Scaleform/gfx/GFx_TextField.h:559
+namespace Scaleform
+{
+namespace GFx
+{
+struct TextField
+{
+    char pad0[0xE0];
+    int64_t pDocument; // +0xE0
+    char padE8[0x14];
+    unsigned long Flags; // +0xFC
+};
+}
+}
+
 extern void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(uint64_t, const Scaleform::Render::Text::ParagraphFormat&);
 
 void Scaleform_GFx_TextField_SetDefaultParagraphFormat(int64_t self, const Scaleform::Render::Text::ParagraphFormat& defaultParagraphFmt)
 {
-  Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat((uint64_t)(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10)), defaultParagraphFmt);
-  *(uint32_t *)(self + 0xfc) |= 0x10000;
+  Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat((uint64_t)(*(uint64_t *)(reinterpret_cast<Scaleform::GFx::TextField*>(self)->pDocument + 0x10)), defaultParagraphFmt);
+  reinterpret_cast<Scaleform::GFx::TextField*>(self)->Flags |= 0x10000;
 }
 
 // @f4 0x142298280  Scaleform/gfx/GFx_TextField.h:564
@@ -11444,8 +11458,8 @@ extern void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(uint64_t, cons
 
 void Scaleform_GFx_TextField_SetDefaultTextFormat(int64_t self, const Scaleform::Render::Text::TextFormat& defaultTextFmt)
 {
-  Scaleform_Render_Text_StyledText_SetDefaultTextFormat((uint64_t)(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10)), defaultTextFmt);
-  *(uint32_t *)(self + 0xfc) |= 0x10000;
+  Scaleform_Render_Text_StyledText_SetDefaultTextFormat((uint64_t)(*(uint64_t *)(reinterpret_cast<Scaleform::GFx::TextField*>(self)->pDocument + 0x10)), defaultTextFmt);
+  reinterpret_cast<Scaleform::GFx::TextField*>(self)->Flags |= 0x10000;
 }
 
 // @f4 0x1422982b0  Scaleform/gfx/GFx_TextField.cpp:206

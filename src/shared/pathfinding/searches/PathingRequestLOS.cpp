@@ -242,6 +242,16 @@ int PathingRequestLOS_GetClassType()
 
 // @f4 0x140796f30  shared/pathfinding/searches/PathingRequestLOS.cpp:83
 namespace ns_PathingRequestLOS_Write {
+struct PathingRequestLOS
+{
+    char pad0[0x160];
+    float fIgnoreLocationRadius; // +0x160
+    float SearchCenter_x; // +0x164
+    float SearchCenter_y; // +0x168
+    float SearchCenter_z; // +0x16C
+    float fSearchCenterRadius; // +0x170
+};
+
 uint64_t PathingRequest_Write();
 uint64_t BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(uint64_t, uint64_t);
 class BSPathingStreamWrite {
@@ -272,17 +282,18 @@ public:
 
 void PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
 {
+    PathingRequestLOS* pThis = reinterpret_cast<PathingRequestLOS*>(self);
     PathingRequest_Write();
     BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(arStream, self + 0x148);
-    const float value4 = *reinterpret_cast<const float*>(self + 0x160);
+    const float value4 = pThis->fIgnoreLocationRadius;
     reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value4);
-    const float value7 = *reinterpret_cast<const float*>(self + 0x164);
+    const float value7 = pThis->SearchCenter_x;
     reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(value7);
-    const float value10 = *reinterpret_cast<const float*>(self + 0x168);
+    const float value10 = pThis->SearchCenter_y;
     reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(value10);
-    const float value13 = *reinterpret_cast<const float*>(self + 0x16c);
+    const float value13 = pThis->SearchCenter_z;
     reinterpret_cast<DispatchInterface_65*>(arStream)->DoWrite(value13);
-    const float value16 = *reinterpret_cast<const float*>(self + 0x170);
+    const float value16 = pThis->fSearchCenterRadius;
     reinterpret_cast<DispatchInterface_80*>(arStream)->DoWrite(value16);
 }
 }   // namespace ns_PathingRequestLOS_Write

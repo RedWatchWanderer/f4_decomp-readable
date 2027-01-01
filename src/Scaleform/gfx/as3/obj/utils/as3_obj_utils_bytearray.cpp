@@ -3511,6 +3511,28 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_utils_Endian_ctor(Endian* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Endian_ctor
 
 // @f4 0x14229f430  Scaleform/gfx/as3/obj/utils/as3_obj_utils_endian.cpp:37
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Classes
+{
+namespace fl_utils
+{
+struct Endian
+{
+    char pad0[0x50];
+    uint64_t BIG_ENDIAN; // +0x50
+    uint64_t LITTLE_ENDIAN; // +0x58
+};
+}
+}
+}
+}
+}
+
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_utils_Endian_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
@@ -3518,8 +3540,8 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor(uint64_t *self, Scalef
 {
   Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_utils_Endian_vftable);
-  self[10] = (uint64_t)"bigEndian";
-  self[0xb] = (uint64_t)"littleEndian";
+  reinterpret_cast<Scaleform::GFx::AS3::Classes::fl_utils::Endian*>(self)->BIG_ENDIAN = (uint64_t)"bigEndian";
+  reinterpret_cast<Scaleform::GFx::AS3::Classes::fl_utils::Endian*>(self)->LITTLE_ENDIAN = (uint64_t)"littleEndian";
   return self;
 }
 
@@ -5370,6 +5392,27 @@ void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_scalar_deleting_dtor(Timer* apA
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Timer_scalar_deleting_dtor
 
 // @f4 0x1422a0610  Scaleform/gfx/as3/obj/utils/as3_obj_utils_dictionary.cpp:382
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_utils
+{
+struct Dictionary
+{
+    char pad0[0x40];
+    uint8_t WeakKeys; // +0x40
+};
+}
+}
+}
+}
+}
+
 extern uint64_t Scaleform_GFx_AS3_Value_Convert2Boolean(uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor(int64_t self,int argc,uint64_t argv)
@@ -5377,7 +5420,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor(int64_t self
   char value1;
 
   if ((argc != 0) && (value1 = (char)Scaleform_GFx_AS3_Value_Convert2Boolean(argv), value1 != '\0')) {
-    *(uint8_t *)(self + 0x40) = 1;
+    reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_utils::Dictionary*>(self)->WeakKeys = 1;
   }
 }
 

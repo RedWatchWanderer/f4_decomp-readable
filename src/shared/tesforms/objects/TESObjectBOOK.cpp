@@ -60,6 +60,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "types/BGSSaveFormBuffer.h"
 
 // @f4 0x140335c80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectBOOK_lambda_3917b636_operator_call {
@@ -1495,28 +1496,35 @@ bool TESObjectBOOK_GetActivateText(TESObjectBOOK* self, TESObjectREFR* apItemAct
 }   // namespace ns_TESObjectBOOK_GetActivateText
 
 // @f4 0x140337140  shared/tesforms/objects/TESObjectBOOK.cpp:530
+struct TESObjectBOOK
+{
+    char pad0[0x170];
+    unsigned char Data_cFlags; // +0x170
+};
+
 uint64_t TESForm_SaveGame();
 uint64_t TESValueForm_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 void TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
+    BGSSaveFormBuffer* pBGSSaveFormBuffer = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer);
     TESForm_SaveGame();
     TESValueForm_SaveGame(self + 0xc8, apSaveGameBuffer);
     const uint8_t value361 = *reinterpret_cast<const uint8_t*>(apSaveGameBuffer + 0x1b);
     if ((value361 & 0x60) == 0) {
         return;
     } else {
-        const uint8_t value471 = *reinterpret_cast<const uint8_t*>(self + 0x170);
-        const uint32_t value541 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-        const uint32_t value591 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+        const uint8_t value471 = reinterpret_cast<TESObjectBOOK*>(self)->Data_cFlags;
+        const uint32_t value541 = pBGSSaveFormBuffer->iBufferPosition;
+        const uint32_t value591 = pBGSSaveFormBuffer->iBufferSize;
         if (!((value541 + 1) <= value591)) {
             BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value541 + 1));
         }
-        const uint32_t value741 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-        const uint64_t value771 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+        const uint32_t value741 = pBGSSaveFormBuffer->iBufferPosition;
+        const uint64_t value771 = reinterpret_cast<const uint64_t&>(pBGSSaveFormBuffer->Buffer);
         *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value741) + value771) = static_cast<uint8_t>(static_cast<uint32_t>(value471));
-        *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value541 + 1);
+        pBGSSaveFormBuffer->iBufferPosition = (value541 + 1);
         return;
     }
 }

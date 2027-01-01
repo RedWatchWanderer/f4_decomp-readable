@@ -24,9 +24,15 @@ Record* ClearRecordFields(Record* record)
 // @f4 0x140296790  shared/regions/TESRegionPoint.cpp:30
 namespace ns_TESRegionPoint_ctor_2 {
 // src: REASONED copies the observed fields in order.
+struct TESRegionPoint
+{
+    uint32_t Point_x; // +0x0
+    uint32_t Point_y; // +0x4
+};
+
 uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aRP) {
-    dest[0] = aRP[0];
-    dest[1] = aRP[1];
+    reinterpret_cast<TESRegionPoint*>(dest)->Point_x = aRP[0];
+    reinterpret_cast<TESRegionPoint*>(dest)->Point_y = aRP[1];
     return dest;
 }
 }   // namespace ns_TESRegionPoint_ctor_2
@@ -51,9 +57,15 @@ Object& Object::TESRegionPoint_ctor_NiPoint2(const Object& aNP2)
 // @f4 0x1402967c0  shared/regions/TESRegionPoint.cpp:47
 namespace ns_TESRegionPoint_ctor_NiPoint3 {
 // src: REASONED copies the observed fields in order.
+struct TESRegionPoint
+{
+    uint32_t Point_x; // +0x0
+    uint32_t Point_y; // +0x4
+};
+
 uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aNP3) {
-    dest[0] = aNP3[0];
-    dest[1] = aNP3[1];
+    reinterpret_cast<TESRegionPoint*>(dest)->Point_x = aNP3[0];
+    reinterpret_cast<TESRegionPoint*>(dest)->Point_y = aNP3[1];
     return dest;
 }
 }   // namespace ns_TESRegionPoint_ctor_NiPoint3

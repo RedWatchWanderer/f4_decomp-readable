@@ -1198,6 +1198,12 @@ bool BGSEntryPointFunctionDataTwoValue_LoadImpl(BGSEntryPointFunctionDataTwoValu
 
 // @f4 0x1405624f0  shared/tesforms/character/BGSEntryPointFunction.cpp:706
 namespace ns_BGSEntryPointFunctionDataAVAndValue_InitItem {
+struct BGSEntryPointFunctionDataAVAndValue
+{
+    char pad0[0x18];
+    uint64_t pActorValue; // +0x18
+};
+
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -1217,7 +1223,7 @@ void BGSEntryPointFunctionDataAVAndValue_InitItem(uint64_t self, uint64_t apOwne
             const uint32_t value521 = outputValue1;
             const uint64_t callResult561 = TESForm_GetFormByNumericID(value521);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(ActorValueInfo_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x18) = callResult881;
+            reinterpret_cast<BGSEntryPointFunctionDataAVAndValue*>(self)->pActorValue = callResult881;
         }
     }
 }
@@ -1383,6 +1389,12 @@ uint8_t BGSEntryPointFunctionDataLeveledList_LoadImpl(Object* object, Object* so
 
 // @f4 0x1405626b0  shared/tesforms/character/BGSEntryPointFunction.cpp:819
 namespace ns_BGSEntryPointFunctionDataSpellItem_InitItem {
+struct BGSEntryPointFunctionDataSpellItem
+{
+    char pad0[0x18];
+    uint64_t pSpell; // +0x18
+};
+
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -1402,7 +1414,7 @@ void BGSEntryPointFunctionDataSpellItem_InitItem(uint64_t self, uint64_t apOwner
             const uint32_t value521 = outputValue1;
             const uint64_t callResult561 = TESForm_GetFormByNumericID(value521);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(SpellItem_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x18) = callResult881;
+            reinterpret_cast<BGSEntryPointFunctionDataSpellItem*>(self)->pSpell = callResult881;
         }
     }
 }

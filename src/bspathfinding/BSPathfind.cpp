@@ -1037,6 +1037,26 @@ void LocalFn(BSPathing* self, BSNavmesh* apNavmesh) {
 
 // @f4 0x142494320  bspathfinding/BSPathfind.cpp:3142
 namespace ns_TrianglePathWaterAndLedgeSplitter_ctor {
+struct BSPathingRequest
+{
+    char pad0[0xC0];
+    uint32_t ActorAttributes_fRadius; // +0xC0
+};
+
+struct TrianglePathWaterAndLedgeSplitter
+{
+    char pad0[0x8];
+    uint64_t rRequest; // +0x8
+    char pad10[0x18];
+    uint64_t ScrapAllocatedValidators_pScrapHeap; // +0x28
+    uint64_t ScrapAllocatedValidators_pBuffer; // +0x30
+    unsigned int ScrapAllocatedValidators_uiAllocSize; // +0x38
+    char pad3C[0xC];
+    uint64_t ScrapAllocatedGenerators_pScrapHeap; // +0x48
+    uint64_t ScrapAllocatedGenerators_pBuffer; // +0x50
+    unsigned int ScrapAllocatedGenerators_uiAllocSize; // +0x58
+};
+
 uint64_t GenerateNodeForArcParameters_ctor(uint64_t);
 uint64_t BSTArrayBase_ctor(uint64_t);
 
@@ -1044,18 +1064,19 @@ extern unsigned char TrianglePathWaterAndLedgeSplitter_vftable[];
 
 uint64_t TrianglePathWaterAndLedgeSplitter_ctor(uint64_t self, uint64_t arRequest)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x8) = arRequest;
+    TrianglePathWaterAndLedgeSplitter* pThis = reinterpret_cast<TrianglePathWaterAndLedgeSplitter*>(self);
+    pThis->rRequest = arRequest;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TrianglePathWaterAndLedgeSplitter_vftable);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arRequest + 0xc0);
+    const uint32_t value3 = reinterpret_cast<BSPathingRequest*>(arRequest)->ActorAttributes_fRadius;
     *reinterpret_cast<uint32_t*>((self + 0x14) - 0x4) = value3;
     GenerateNodeForArcParameters_ctor((self + 0x14));
-    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x38) = 0;
+    pThis->ScrapAllocatedValidators_pScrapHeap = static_cast<uint64_t>(0);
+    pThis->ScrapAllocatedValidators_pBuffer = static_cast<uint64_t>(0);
+    pThis->ScrapAllocatedValidators_uiAllocSize = 0;
     BSTArrayBase_ctor(self + 0x40);
-    *reinterpret_cast<uint64_t*>(self + 0x48) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x50) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x58) = 0;
+    pThis->ScrapAllocatedGenerators_pScrapHeap = static_cast<uint64_t>(0);
+    pThis->ScrapAllocatedGenerators_pBuffer = static_cast<uint64_t>(0);
+    pThis->ScrapAllocatedGenerators_uiAllocSize = 0;
     BSTArrayBase_ctor(self + 0x60);
     return self;
 }
@@ -4902,6 +4923,21 @@ template unsigned int BSTArray<ns_BSTArray_CrossedTriangle_BSScrapArrayAllocator
 
 // @f4 0x14249ab90  bscore/BSTArray.inl:584
 namespace ns_BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add {
+struct FastNavMeshEdgeLocationProxy
+{
+    char pad0[0x8];
+    unsigned short Edge_usTriangle; // +0x8
+    char padA[0x6];
+    int Edge_iEdgeIndex; // +0x10
+    char pad14[0x4];
+    uint32_t Edge_Location_x; // +0x18
+    uint32_t Edge_Location_y; // +0x1C
+    uint32_t Edge_Location_z; // +0x20
+    char pad24[0x4];
+    uint32_t fSqrDistToLocation; // +0x28
+    uint32_t fzDelta; // +0x2C
+};
+
 extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
 
@@ -4909,6 +4945,7 @@ inline uint32_t acc_0x10_0(uint8_t *r) { return *(uint32_t *)(r + 0x10); }
 
 uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t *self, uint8_t *aValue)
 {
+    FastNavMeshEdgeLocationProxy* pFastNavMeshEdgeLocationProxy = reinterpret_cast<FastNavMeshEdgeLocationProxy*>(aValue);
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
@@ -4917,13 +4954,13 @@ uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t
     uint32_t iindex = BSTArrayBase_AddUninitialized(self + 0x18,(uint8_t *)&m_s18.f0, acc_0x10_0(self),0x30);
     if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x30 + *(int64_t *)(self + 8)), v2 != nullptr)) {
         *v2 = *(uint64_t *)aValue;
-        *(uint16_t *)(v2 + 1) = *(uint16_t *)(aValue + 8);
-        *(uint32_t *)(v2 + 2) = *(uint32_t *)(aValue + 0x10);
-        *(uint32_t *)(v2 + 3) = *(uint32_t *)(aValue + 0x18);
-        *(uint32_t *)((int64_t)v2 + 0x1c) = *(uint32_t *)(aValue + 0x1c);
-        *(uint32_t *)(v2 + 4) = *(uint32_t *)(aValue + 0x20);
-        *(uint32_t *)(v2 + 5) = *(uint32_t *)(aValue + 0x28);
-        *(uint32_t *)((int64_t)v2 + 0x2c) = *(uint32_t *)(aValue + 0x2c);
+        *(uint16_t *)(v2 + 1) = pFastNavMeshEdgeLocationProxy->Edge_usTriangle;
+        *(uint32_t *)(v2 + 2) = pFastNavMeshEdgeLocationProxy->Edge_iEdgeIndex;
+        *(uint32_t *)(v2 + 3) = pFastNavMeshEdgeLocationProxy->Edge_Location_x;
+        *(uint32_t *)((int64_t)v2 + 0x1c) = pFastNavMeshEdgeLocationProxy->Edge_Location_y;
+        *(uint32_t *)(v2 + 4) = pFastNavMeshEdgeLocationProxy->Edge_Location_z;
+        *(uint32_t *)(v2 + 5) = pFastNavMeshEdgeLocationProxy->fSqrDistToLocation;
+        *(uint32_t *)((int64_t)v2 + 0x2c) = pFastNavMeshEdgeLocationProxy->fzDelta;
     }
     return iindex;
 }

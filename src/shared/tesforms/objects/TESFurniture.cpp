@@ -591,9 +591,9 @@ namespace ns_TESFurniture_SetDropStaticAvoidNode {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt17CMask10000000(uint32_t* fields, bool aFlagValue) {
     if (aFlagValue) {
-        fields[95] |= 0x10000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags |= 0x10000000;
     } else {
-        fields[95] &= ~0x10000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags &= ~0x10000000;
     }
 }
 }   // namespace ns_TESFurniture_SetDropStaticAvoidNode
@@ -1408,9 +1408,9 @@ void TESFurniture::ClearContainer()
 // src: PDB 1.10.155 name TESFurniture::SetCanSitOn; description (ours): sets or clears one field bit according to the requested state.
 void TESFurniture_SetCanSitOn(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[95] |= 0x40000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags |= 0x40000000;
     } else {
-        fields[95] &= ~0x40000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags &= ~0x40000000;
     }
 }
 
@@ -1418,9 +1418,9 @@ void TESFurniture_SetCanSitOn(uint32_t* fields, bool enabled) {
 // src: PDB 1.10.155 name TESFurniture::SetCanSleepOn; description (ours): sets or clears one field bit according to the requested state.
 void TESFurniture_SetCanSleepOn(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[95] |= 0x80000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags |= 0x80000000;
     } else {
-        fields[95] &= ~0x80000000;
+        reinterpret_cast<fields::TESFurniture*>(fields)->iFurnFlags &= ~0x80000000;
     }
 }
 

@@ -133,7 +133,7 @@ void BSTempEffectDebris_dtor(uint8_t *self)
         ((NiNode *)v3)->DetachChild((NiAVObject *)v2);
     }
     TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance,*(uint8_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject);
-    if (self[0x40] != (uint8_t)0x0) {
+    if (reinterpret_cast<BSTempEffectDebris*>(self)->bUseDebrisCounter != (uint8_t)0x0) {
         BSTempEffectDebris::RemoveFromDebrisCounter((BSTempEffectDebris *)(self));
     }
     ((BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->UnregisterDynamicObject((NiAVObject *)(*(uint8_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject));

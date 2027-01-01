@@ -487,8 +487,8 @@ public:
 
 void SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x1d0);
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
+    const uint64_t value101 = reinterpret_cast<const uint64_t&>(self->spTextureSet);
+    const uint64_t value171 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSLightingShaderProperty*>(apShaderProp)->pMaterial);
     const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value171 + 0x78);
     if (value241 != value101) {
         if (value101 != 0) {
@@ -503,7 +503,7 @@ void SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
             }
         }
     }
-    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
+    const uint64_t value661 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSLightingShaderProperty*>(apShaderProp)->pMaterial);
     const uint32_t value701 = self->eClampMode;
     *reinterpret_cast<uint32_t*>(value661 + 0x70) = value701;
 }
@@ -2216,7 +2216,7 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
     uint8_t *this_00;
     uint8_t *this_01;
 
-    if (((a1 != nullptr) && (v1 = *(uint8_t **)(a1 + 0x138), v1 != nullptr)) && (v3 = ((BSFixedString *)(v1 + 0x10))->QLength(), v3 != 0)) {
+    if (((a1 != nullptr) && (v1 = reinterpret_cast<uint8_t *&>(reinterpret_cast<BSGeometry*>(a1)->spProperties[1]), v1 != nullptr)) && (v3 = ((BSFixedString *)(v1 + 0x10))->QLength(), v3 != 0)) {
         v4 = ((BSShaderProperty *)v1)->QShader();
         this_00 = nullptr;
         if (v4 == 8) {
@@ -2251,7 +2251,7 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
                 ((BSEffectShaderProperty *)(this_01))->LoadTextures(true);
                 ((BSShaderProperty *)(this_01))->SetFlag(0x1d, (*(uint64_t *)(this_01 + 0x30) & 0x4000000000000000) > 0);
             }
-            v6 = *(uint8_t **)(a1 + 0x130);
+            v6 = reinterpret_cast<uint8_t *&>(reinterpret_cast<BSGeometry*>(a1)->spProperties[0]);
             if ((((self[0x78] != (uint8_t)0x0) && (abSwap)) && (this_00 != nullptr)) && (self[0x91] == (uint8_t)0x0)) {
                 self[0x78] = (uint8_t)0x0;
             }
@@ -4708,16 +4708,25 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetBackLightPower(float 
 
 // @f4 0x1427ca010  bsshader/shaders/BSEffectShaderProperty.h:201
 namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA {
+struct NiColorA
+{
+    uint32_t r; // +0x0
+    uint32_t g; // +0x4
+    uint32_t b; // +0x8
+    uint32_t a; // +0xC
+};
+
 void BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aBaseColor);
+    NiColorA* pNiColorA = reinterpret_cast<NiColorA*>(aBaseColor);
+    const uint32_t value1 = pNiColorA->r;
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->pMaterial);
     *reinterpret_cast<uint32_t*>(value2 + 0x48) = value1;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
+    const uint32_t value4 = pNiColorA->g;
     *reinterpret_cast<uint32_t*>(value2 + 0x4c) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
+    const uint32_t value6 = pNiColorA->b;
     *reinterpret_cast<uint32_t*>(value2 + 0x50) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0xc);
+    const uint32_t value8 = pNiColorA->a;
     *reinterpret_cast<uint32_t*>(value2 + 0x54) = value8;
 }
 }   // namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA
@@ -4910,10 +4919,10 @@ void BSEffectShaderProperty::SetEnvmapTextureFilename() { BSFixedString_operator
 }   // namespace ns_BSEffectShaderProperty_SetEnvmapTextureFilename
 
 // @f4 0x1427ca0c0  bsshader/shaders/BSEffectShaderProperty.h:159
-void BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffData)
+void BSEffectShaderProperty_SetFalloffData(BSEffectShaderProperty* self, uint64_t aFalloffData)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aFalloffData);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->pMaterial);
     *reinterpret_cast<uint32_t*>(value2 + 0x38) = value1;
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(aFalloffData + 0x4);
     *reinterpret_cast<uint32_t*>(value2 + 0x3c) = value4;

@@ -54,6 +54,14 @@ bool BGSArtObject_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }   // namespace ns_BGSArtObject_lambda_4b841932_operator_call
 
 // @f4 0x1402e52b0  shared/tesforms/objects/BGSArtObject.cpp:41
+struct BGSArtObject
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0xAD];
+    uint32_t data; // +0xC8
+};
+
 uint64_t TESBoundObject_ctor();
 uint64_t BGSKeywordForm_ctor(uint64_t);
 uint64_t BGSModelMaterialSwap_ctor(uint64_t);
@@ -69,9 +77,9 @@ uint64_t BGSArtObject_ctor(uint64_t self)
     BGSKeywordForm_ctor(self + 0x68);
     BGSModelMaterialSwap_ctor(self + 0x88);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_TESBoundObject);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x81;
+    reinterpret_cast<BGSArtObject*>(self)->cFormType = 0x81;
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_BaseFormComponent);
-    *reinterpret_cast<uint32_t*>(self + 0xc8) = 0;
+    reinterpret_cast<BGSArtObject*>(self)->data = 0;
     *reinterpret_cast<uint64_t*>(self + 0x70) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_IKeywordFormBase);
     *reinterpret_cast<uint64_t*>(self + 0x88) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_BGSModelMaterialSwap);
     return self;

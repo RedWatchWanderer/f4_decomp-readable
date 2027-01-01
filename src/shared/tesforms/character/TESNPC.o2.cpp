@@ -662,19 +662,36 @@ void BSTBTreePolicy_ClearImpl_BGSCharacterMorph(void* self, bool abFreeMemory)
 }   // namespace ns_BSTBTreePolicy_ClearImpl_BGSCharacterMorph
 
 // @f4 0x1405cef50  bscore/BSTScatterTable.h:209
+namespace BGSCharacterMorph
+{
+struct Transform
+{
+    char pad0[0x4];
+    uint32_t kPosition_y; // +0x4
+    uint32_t kPosition_z; // +0x8
+    uint32_t kRotation_x; // +0xC
+    uint32_t kRotation_y; // +0x10
+    uint32_t kRotation_z; // +0x14
+    uint32_t kScale_x; // +0x18
+    uint32_t kScale_y; // +0x1C
+    uint32_t kScale_z; // +0x20
+};
+}
+
 void BSTScatterTableKernel_ConstructEntry_Transform(uint32_t *apEntry,uint64_t apNext,uint32_t *aKey,uint32_t *aValue)
 {
+  BGSCharacterMorph::Transform* pTransform = reinterpret_cast<BGSCharacterMorph::Transform*>(aValue);
   if (apEntry != nullptr) {
     *apEntry = *aKey;
     apEntry[1] = *aValue;
-    apEntry[2] = aValue[1];
-    apEntry[3] = aValue[2];
-    apEntry[4] = aValue[3];
-    apEntry[5] = aValue[4];
-    apEntry[6] = aValue[5];
-    apEntry[7] = aValue[6];
-    apEntry[8] = aValue[7];
-    apEntry[9] = aValue[8];
+    apEntry[2] = pTransform->kPosition_y;
+    apEntry[3] = pTransform->kPosition_z;
+    apEntry[4] = pTransform->kRotation_x;
+    apEntry[5] = pTransform->kRotation_y;
+    apEntry[6] = pTransform->kRotation_z;
+    apEntry[7] = pTransform->kScale_x;
+    apEntry[8] = pTransform->kScale_y;
+    apEntry[9] = pTransform->kScale_z;
     *(uint64_t *)(apEntry + 10) = apNext;
   }
 }

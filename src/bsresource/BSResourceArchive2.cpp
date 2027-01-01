@@ -1052,6 +1052,18 @@ uint32_t BSResource_Archive2_ReaderStream_StandardSeek(void *stream, uint64_t aB
 
 // @f4 0x141b710a0  bsresource/BSResourceArchive2.cpp:1550
 namespace ns_BSResource_Archive2_ReaderStream_DestroyStandardContext {
+namespace BSResource
+{
+namespace Archive2
+{
+struct ReaderStream
+{
+    char pad0[0x3C];
+    unsigned int Flags; // +0x3C
+};
+}
+}
+
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void inflateEnd_2(uint64_t);
@@ -1067,12 +1079,12 @@ void BSResource_Archive2_ReaderStream_DestroyStandardContext(int64_t self)
   uint64_t value1;
 
   inflateEnd_2(*(uint64_t *)(self + 0x18));
-  if ((*(uint32_t *)(self + 0x3c) >> 10 & 1) != 0) {
+  if ((reinterpret_cast<BSResource::Archive2::ReaderStream*>(self)->Flags >> 10 & 1) != 0) {
     BSResource_ReadBuffer_Deallocate(*(uint64_t *)(self + 0x18));
     *(uint64_t *)(self + 0x18) = 0;
     return;
   }
-  if ((*(uint32_t *)(self + 0x3c) >> 0xb & 1) != 0) {
+  if ((reinterpret_cast<BSResource::Archive2::ReaderStream*>(self)->Flags >> 0xb & 1) != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }

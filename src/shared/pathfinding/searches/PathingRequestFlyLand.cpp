@@ -32,14 +32,15 @@ extern void PathingRequestFly_ctor(void);
 
 uint64_t * PathingRequestFlyLand_ctor(uint64_t *self)
 {
+  fields::PathingRequestFlyLand* pThis = reinterpret_cast<fields::PathingRequestFlyLand*>(self);
   PathingRequestFly_ctor();
   *self = reinterpret_cast<uint64_t>(PathingRequestFlyLand_vftable);
   *(uint32_t *)(self + 0x2c) = 0;
   ((fields::PathingRequestFlyLand *)self)->GroundLocation_x = NiPoint3_ZERO;
-  *(float *)(self + 0x2d) = NiPoint3_ZERO_y;
+  pThis->GroundLocation_y = NiPoint3_ZERO_y;
   ((fields::PathingRequestFlyLand *)self)->GroundLocation_z = NiPoint3_ZERO_z;
   self[0x2e] = 0;
-  *(uint32_t *)(self + 0x2f) = 0;
+  reinterpret_cast<uint32_t&>(pThis->SphereRadius) = 0;
   ((fields::PathingRequestFlyLand *)self)->MaxSearchAttempts = 1;
   *(uint8_t *)&((fields::PathingRequestFlyLand *)self)->bSearchOverrideGoalAngle = 0;
   return self;

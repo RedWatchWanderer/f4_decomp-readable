@@ -782,6 +782,7 @@ static __forceinline void Help_1(unsigned int& v1001, __int64& a0, __int64& v100
 
 void BoundAnimationData_GetTranslationAtTime(__int64 self, __int64 afDelta, __int64 arOut)
 {
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arOut);
     unsigned int v1001;
     __int64 v1002;
     unsigned int v1003;
@@ -799,14 +800,22 @@ void BoundAnimationData_GetTranslationAtTime(__int64 self, __int64 afDelta, __in
             return;
         }
     }
-    *(float*)((char*)(arOut)) = NiPoint3_ZERO;
-    *(float*)((char*)(arOut) + 4) = NiPoint3_ZERO_y;
-    *(float*)((char*)(arOut) + 8) = NiPoint3_ZERO_z;
+    pNiPoint3->x = NiPoint3_ZERO;
+    pNiPoint3->y = NiPoint3_ZERO_y;
+    pNiPoint3->z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_BoundAnimationData_GetTranslationAtTime
 
 // @f4 0x141610650  bsanimation/AnimationClipDataSingleton.cpp:1331
 namespace ns_BoundAnimationData_GetRotationAtTime {
+struct NiQuaternion
+{
+    int m_fW; // +0x0
+    int m_fX; // +0x4
+    int m_fY; // +0x8
+    int m_fZ; // +0xC
+};
+
 extern unsigned char NiQuaternion_IDENTITY[];
 extern unsigned char NiQuaternion_IDENTITY_m_fX[];
 extern unsigned char NiQuaternion_IDENTITY_m_fY[];
@@ -823,6 +832,7 @@ static __forceinline void Help_1(unsigned int& v1001, __int64& a0, __int64& v100
 
 int BoundAnimationData_GetRotationAtTime(__int64 self, __int64 afDelta, __int64 arOut)
 {
+    NiQuaternion* pNiQuaternion = reinterpret_cast<NiQuaternion*>(arOut);
     unsigned int v1001;
     __int64 v1002;
     unsigned int v1003;
@@ -846,13 +856,13 @@ int BoundAnimationData_GetRotationAtTime(__int64 self, __int64 afDelta, __int64 
       }
     }
     v1006 = (unsigned int)(*(int*)NiQuaternion_IDENTITY);
-    *(int*)((char*)(arOut)) = (int)(v1006);
+    pNiQuaternion->m_fW = (int)(v1006);
     v1007 = (unsigned int)(*(int*)NiQuaternion_IDENTITY_m_fX);
-    *(int*)((char*)(arOut) + 4) = (int)(v1007);
+    pNiQuaternion->m_fX = (int)(v1007);
     v1008 = (unsigned int)(*(int*)NiQuaternion_IDENTITY_m_fY);
-    *(int*)((char*)(arOut) + 8) = (int)(v1008);
+    pNiQuaternion->m_fY = (int)(v1008);
     v1009 = (unsigned int)(*(int*)NiQuaternion_IDENTITY_m_fZ);
-    *(int*)((char*)(arOut) + 12) = (int)(v1009);
+    pNiQuaternion->m_fZ = (int)(v1009);
     return (int)(v1009);
 }
 }   // namespace ns_BoundAnimationData_GetRotationAtTime
@@ -962,13 +972,14 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
 uint64_t BoundAnimationData_ctor(uint64_t self, uint64_t arAnimationFilepathC, float aDurationC, uint64_t arTranslationDataAC, uint64_t arRotationDataAC, uint8_t aEventCount, bool abShouldBoundAnimationsAddToSingletonC)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0;
+    BoundAnimationData* pThis = reinterpret_cast<BoundAnimationData*>(self);
+    pThis->uiRefCount = 0;
     BSTInterpolatorData_NiPoint3_ctor((self + 8), arTranslationDataAC, 1);
     BSTInterpolatorData_NiQuaternion_ctor(self + 0x18, arRotationDataAC, 1);
     BSFixedString_ctor_2(self + 0x28, arAnimationFilepathC);
-    *reinterpret_cast<float*>(self + 0x30) = aDurationC;
-    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(aEventCount));
-    *reinterpret_cast<uint8_t*>(self + 0x35) = static_cast<uint8_t>(static_cast<uint32_t>(abShouldBoundAnimationsAddToSingletonC));
+    pThis->Duration = aDurationC;
+    pThis->EventCount = static_cast<uint8_t>(static_cast<uint32_t>(aEventCount));
+    pThis->bBindingsAddedToSingleton = static_cast<uint8_t>(static_cast<uint32_t>(abShouldBoundAnimationsAddToSingletonC));
     const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
     if (value8 == 0) {
         return self;
@@ -4298,13 +4309,13 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_ClipGeneratorData_ctor(void*
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSTTuple_float_bool_ctor {
 uint64_t BSFixedString_ctor_2();
 
-uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_BSTTuple_float_bool_ctor(uint64_t self, uint64_t aKey, uint64_t aValue)
+uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_BSTTuple_float_bool_ctor(uint64_t self, uint64_t aKey, BSTTuple<float,bool>* aValue)
 {
     BSFixedString_ctor_2();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aValue);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value2;
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(aValue + 0x4);
-    *reinterpret_cast<uint8_t*>(self + 0xc) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
+    const uint32_t value2 = reinterpret_cast<const uint32_t&>(aValue->First);
+    reinterpret_cast<uint32_t&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSTTuple<float,bool> >*>(self)->Value.First) = value2;
+    const uint8_t value4 = aValue->Second;
+    reinterpret_cast<uint8_t&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSTTuple<float,bool> >*>(self)->Value.Second) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
     return self;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSTTuple_float_bool_ctor
@@ -4441,7 +4452,7 @@ uint64_t BSTScatterTableEntry_ctor_BSFixedString_BSTScatterTableDefaultKVStorage
 {
     BSFixedString_ctor_2(self, aKey);
     BSFixedString_ctor_2(self + 0x8, aValue);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = apNext;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<BSTScatterTableEntry<BSFixedString,BSFixedString,BSTScatterTableDefaultKVStorage>*>(self)->pNext) = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BSFixedString_BSTScatterTableDefaultKVStorage
@@ -6504,7 +6515,7 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableHeapAlloc
     if (apEntry != 0) {
         BSFixedString_ctor_2(apEntry, aKey);
         BSFixedString_ctor_2(apEntry + 0x8, aValue);
-        *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<BSTScatterTableEntry<BSFixedString,BSFixedString,BSTScatterTableDefaultKVStorage>*>(apEntry)->pNext) = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableHeapAllocator

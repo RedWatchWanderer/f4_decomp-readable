@@ -2561,26 +2561,33 @@ template bool BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::Insert(unsigne
 
 // @f4 0x14061e3b0  game/dialogue/DialogueItem.h:72
 namespace ns_DialogueItem_InsertResponse {
+struct DialogueItem
+{
+    uint64_t lResponses_pBuffer; // +0x0
+    unsigned int lResponses_iAllocSize; // +0x8
+};
+
 uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
 void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
 {
+    DialogueItem* pThis = reinterpret_cast<DialogueItem*>(self);
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t value1 = pThis->lResponses_iAllocSize;
+    const uint64_t value2 = pThis->lResponses_pBuffer;
     localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, 0, 8);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value6 = pThis->lResponses_pBuffer;
     if (value6 == 0) {
         return;
     }

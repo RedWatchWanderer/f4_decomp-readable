@@ -27,6 +27,7 @@
 #include "types/hknpShapeKeyMask.h"
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpCollisionQueryType.h"
+#include "types/hknpRayCastQuery.h"
 
 // @f4 0x1415df270  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:916
 namespace ns_hkcdSimdTree_clear {
@@ -3321,7 +3322,7 @@ void hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, 
     *(int*)((char*)(self) + 144) = (int)(v1012);
     *(__int64*)((char*)(self) + 168) = query;
     *(__int64*)((char*)(self) + 176) = targetShape;
-    v1013 = *(__int64*)((char*)(queryContext) + 8);
+    v1013 = reinterpret_cast<__int64&>(reinterpret_cast<hknpCollisionQueryContext*>(queryContext)->m_shapeTagCodec);
     *(__int64*)((char*)(self) + 192) = v1003;
     *(__int64*)((char*)(self) + 184) = v1013;
     v1015 = targetShapeFilterData;
@@ -3329,7 +3330,7 @@ void hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, 
     v1016 = collector;
     *(__int64*)((char*)(self) + 208) = v1016;
     unsigned int v1017;
-    v1017 = (unsigned int)(*(int*)((char*)(query) + 80));
+    v1017 = (unsigned int)(reinterpret_cast<int&>(reinterpret_cast<hknpRayCastQuery*>(query)->m_flags));
     *(int*)((char*)(self) + 216) = (int)(v1017);
 }
 

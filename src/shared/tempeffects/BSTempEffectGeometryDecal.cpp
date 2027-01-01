@@ -1547,6 +1547,18 @@ __m128 DirectX_XMLoadFloat3(const LocalNiPoint3& pSource)
 
 // @f4 0x140734220  WindowsKits/8.0/include/um/directxpackedvector.inl:1392
 namespace ns_DirectX_PackedVector_XMStoreHalf2 {
+namespace DirectX
+{
+namespace PackedVector
+{
+struct XMHALF2
+{
+    unsigned short x; // +0x0
+    unsigned short y; // +0x2
+};
+}
+}
+
 struct Vec { float x, y, z, w; };
 
 extern "C" uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float f);
@@ -1554,9 +1566,9 @@ extern "C" uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float f);
 void DirectX_PackedVector_XMStoreHalf2(uint16_t* pDestination, Vec* V)
 {
     __m128 v0 = _mm_load_ps(&V->x);
-    pDestination[0] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v0));
+    reinterpret_cast<DirectX::PackedVector::XMHALF2*>(pDestination)->x = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v0));
     __m128 v1 = _mm_load_ss(&V->y);
-    pDestination[1] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v1));
+    reinterpret_cast<DirectX::PackedVector::XMHALF2*>(pDestination)->y = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v1));
 }
 }   // namespace ns_DirectX_PackedVector_XMStoreHalf2
 

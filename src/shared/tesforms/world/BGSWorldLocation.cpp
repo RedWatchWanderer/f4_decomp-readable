@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "types/BGSWorldLocation.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x140390c00  shared/tesforms/world/BGSWorldLocation.cpp:30
 uint64_t BSPathingLocation_GetCell(uint64_t);
@@ -14,11 +15,12 @@ uint64_t PathingCell_GetParentSpace(uint64_t);
 
 BGSWorldLocation* BGSWorldLocation_ctor_BSPathingLocation(BGSWorldLocation* self, uint64_t arPathingLocation)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arPathingLocation);
+    BSPathingLocation* pBSPathingLocation = reinterpret_cast<BSPathingLocation*>(arPathingLocation);
+    const uint32_t value1 = reinterpret_cast<const uint32_t&>(pBSPathingLocation->Location.x);
     *reinterpret_cast<uint32_t*>(&self->Point.x) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arPathingLocation + 0x4);
+    const uint32_t value3 = reinterpret_cast<const uint32_t&>(pBSPathingLocation->Location.y);
     *reinterpret_cast<uint32_t*>(&self->Point.y) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arPathingLocation + 0x8);
+    const uint32_t value5 = reinterpret_cast<const uint32_t&>(pBSPathingLocation->Location.z);
     *reinterpret_cast<uint32_t*>(&self->Point.z) = value5;
     const uint64_t callResult1 = BSPathingLocation_GetCell(arPathingLocation);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1);

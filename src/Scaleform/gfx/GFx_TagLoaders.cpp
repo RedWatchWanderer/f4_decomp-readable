@@ -121,6 +121,18 @@ void GFx_SetBackgroundColorLoader(LoadProcess* p, const TagInfo& tagInfo)
 
 // @f4 0x14212fa10  Scaleform/gfx/GFx_TagLoaders.cpp:263
 namespace ns_Scaleform_GFx_GFx_JpegTablesLoader {
+namespace Scaleform
+{
+namespace GFx
+{
+struct LoadProcess
+{
+    char pad0[0x18];
+    __int64 pLoadStates; // +0x18
+};
+}
+}
+
 struct MemoryHeap {
     virtual void s0();
     virtual void s1();
@@ -175,7 +187,7 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
     __int64 v1034;
     __int64 v1036;
     __int64 v1035;
-    v1004 = *(__int64*)((char*)(p) + 24);
+    v1004 = reinterpret_cast<Scaleform::GFx::LoadProcess*>(p)->pLoadStates;
     v1014 = tagInfo;
     v1010 = p;
     v1005 = *(__int64*)((char*)(v1004) + 56);

@@ -56,6 +56,15 @@ bool BGSComponent_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1402cd3e0  shared/tesforms/gameplay/BGSComponent.cpp:47
 namespace ns_BGSComponent_ctor {
+struct BGSComponent
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0x7D];
+    uint64_t pScrapItem; // +0x98
+    uint64_t pModScrapScalar; // +0xA0
+};
+
 uint64_t TESBoundObject_ctor();
 uint64_t BGSLocalizedString_ctor(uint64_t);
 uint64_t TESValueForm_ctor(uint64_t);
@@ -69,18 +78,19 @@ extern unsigned char BGSComponent_vftable_BGSCraftingUseSound[];
 
 uint64_t BGSComponent_ctor(uint64_t self)
 {
+    BGSComponent* pThis = reinterpret_cast<BGSComponent*>(self);
     TESBoundObject_ctor();
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
     BGSLocalizedString_ctor(self + 0x70);
     TESValueForm_ctor(self + 0x78);
     BGSCraftingUseSound_ctor(self + 0x88);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESBoundObject);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 8;
+    pThis->cFormType = 8;
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESFullName);
     *reinterpret_cast<uint64_t*>(self + 0x78) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESValueForm);
     *reinterpret_cast<uint64_t*>(self + 0x88) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_BGSCraftingUseSound);
-    *reinterpret_cast<uint64_t*>(self + 0x98) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0xa0) = static_cast<uint64_t>(0);
+    pThis->pScrapItem = static_cast<uint64_t>(0);
+    pThis->pModScrapScalar = static_cast<uint64_t>(0);
     return self;
 }
 }   // namespace ns_BGSComponent_ctor

@@ -1501,12 +1501,26 @@ void Function::BSScript_UnlinkedTypes_Function_SetArgument(uint32_t auiIndex, vo
 
 // @f4 0x14278cd80  bsscript/BSScriptUnlinkedTypes.cpp:1353
 namespace ns_BSScript_UnlinkedTypes_Function_GetLocal {
+namespace BSScript
+{
+namespace UnlinkedTypes
+{
+struct Function
+{
+    char pad0[0x68];
+    int64_t LocalNamesA_pBuffer; // +0x68
+    char pad70[0x18];
+    int64_t LocalTypesA_pBuffer; // +0x88
+};
+}
+}
+
 extern uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 void BSScript_UnlinkedTypes_Function_GetLocal(int64_t self,uint64_t auiIndex,uint64_t arsName,uint64_t arsType)
 {
-  BSFixedString_operator_assign(arsName, *(int64_t *)(self + 0x68) + (auiIndex & 0xffffffff) * 8);
-  BSFixedString_operator_assign(arsType, *(int64_t *)(self + 0x88) + (auiIndex & 0xffffffff) * 8);
+  BSFixedString_operator_assign(arsName, reinterpret_cast<BSScript::UnlinkedTypes::Function*>(self)->LocalNamesA_pBuffer + (auiIndex & 0xffffffff) * 8);
+  BSFixedString_operator_assign(arsType, reinterpret_cast<BSScript::UnlinkedTypes::Function*>(self)->LocalTypesA_pBuffer + (auiIndex & 0xffffffff) * 8);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_GetLocal
 

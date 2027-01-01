@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "shared/IFormFactory.h"
 #include "shared/NiColor.h"
+#include "types/ImageSpaceLUTData.h"
 
 // @f4 0x1403995e0  shared/tesforms/world/TESImageSpace.cpp:31
 namespace ns_TESImageSpace_ctor {
@@ -371,7 +372,7 @@ Self* TESImageSpace_GetImageSpaceLUTData(Self* self, Self* out)
     BSFixedString_dtor(&local);
     out->f20 = 1.0f;
     *(long long*)((char*)out + 0x24) = 0;
-    *(int*)((char*)out + 0x2c) = 0;
+    reinterpret_cast<int&>(reinterpret_cast<ImageSpaceLUTData*>(out)->fWeightA[3]) = 0;
     return out;
 }
 }   // namespace ns_TESImageSpace_GetImageSpaceLUTData

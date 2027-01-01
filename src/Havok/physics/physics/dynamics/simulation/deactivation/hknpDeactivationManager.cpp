@@ -57,7 +57,7 @@ uint64_t hknpDeactivatedIsland_ctor(uint8_t* self)
     *(uint64_t *)&((fields::hknpDeactivatedIsland *)self)->m_bodyPairsWithoutCache_m_data = (uint64_t)0;
     *(uint32_t *)&((fields::hknpDeactivatedIsland *)self)->m_bodyPairsWithoutCache_m_size = 0;
     ((uint64_t*)(self + 0x4c))[0] = 0xffffffff80000000ull;
-    *(uint64_t*)(self) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<fields::hknpDeactivatedIsland*>(self)->m_inactiveCaches_m_startBlock) = (uint64_t)0;
     *(uint32_t *)&((fields::hknpDeactivatedIsland *)self)->m_inactiveCaches_m_numElements = 0;
     *(uint16_t*)(self + 0x58) = (uint16_t)0;
     ((fields::hknpDeactivatedIsland *)self)->m_garbageIndex = (uint16_t)0xffff;
@@ -10561,7 +10561,7 @@ typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uin
 void hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers(int64_t cache,int64_t tl,uint64_t childCdCacheStream,uint64_t childCdCacheStreamPpu, uint64_t childCdCacheWriter)
 {
   int64_t *value1 = *(int64_t **)
-            (*(int64_t *)(tl + 0x30) + 0x5a8 + (uint64_t)((fields::hknpCollisionCache *)cache)->m_type_m_storage * 8);
+            (reinterpret_cast<int64_t&>(reinterpret_cast<hknpSimulationThreadContext*>(tl)->m_modifierManager) + 0x5a8 + (uint64_t)((fields::hknpCollisionCache *)cache)->m_type_m_storage * 8);
   if ((((fields::hknpCollisionCache *)cache)->m_type_m_storage == 1) && (2 < ((fields::hknpCollisionCache *)cache)->m_sizeDiv16)) {
     *(uint64_t *)(cache + 0x28) = 0;
     *(uint16_t *)(cache + 0x30) = 0;

@@ -474,6 +474,16 @@ void Precipitation::UpdateWetnessEnvMap()
 
 // @f4 0x140649110  shared/sky/Precipitation.cpp:85
 namespace ns_Precipitation_ctor {
+struct Precipitation
+{
+    char pad0[0x78];
+    uint64_t hWaterEnvMapTexture; // +0x78
+    uint64_t spCurrentPrecip; // +0x80
+    uint64_t spLastPrecip; // +0x88
+    uint32_t fLastCubeSize; // +0x90
+    uint32_t fCurrentParticleDensity; // +0x94
+};
+
 uint64_t Precipitation_OcclusionMapData_ctor(uint64_t);
 uint64_t BSFixedString_ctor(uint64_t);
 
@@ -483,15 +493,16 @@ extern float Precipitation_fCurrentCubeSize;
 
 uint64_t Precipitation_ctor(uint64_t self)
 {
+    Precipitation* pThis = reinterpret_cast<Precipitation*>(self);
     *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = reinterpret_cast<uintptr_t>(Precipitation_vftable);
     Precipitation_OcclusionMapData_ctor((self + 16));
     BSFixedString_ctor(self + 0x70);
-    *reinterpret_cast<uint64_t*>(self + 0x78) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x88) = static_cast<uint64_t>(0);
+    pThis->hWaterEnvMapTexture = static_cast<uint64_t>(0);
+    pThis->spCurrentPrecip = static_cast<uint64_t>(0);
+    pThis->spLastPrecip = static_cast<uint64_t>(0);
     const float value7 = real_45800000;
-    *reinterpret_cast<uint32_t*>(self + 0x90) = 0x45800000;
-    *reinterpret_cast<uint32_t*>(self + 0x94) = 0x3f800000;
+    pThis->fLastCubeSize = 0x45800000;
+    pThis->fCurrentParticleDensity = 0x3f800000;
     *reinterpret_cast<uint64_t*>(self + 0x98) = 0x3f800000;
     Precipitation_fCurrentCubeSize = value7;
     return self;

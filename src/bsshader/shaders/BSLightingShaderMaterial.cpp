@@ -31,6 +31,7 @@
 #include "types/BSTextureSet.h"
 #include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "types/BSLightingShaderMaterialMultiLayerParallax.h"
 
 // @f4 0x142825a00  bsshader/shaders/BSLightingShaderMaterial.cpp:151
 namespace ns_BSLightingShaderMaterialBase_ctor {
@@ -8827,6 +8828,7 @@ void BSLightingShaderMaterialBase_ctor();
 uint64_t * BSLightingShaderMaterialMultiLayerParallax_ctor(uint64_t *self)
 
 {
+  fields::BSLightingShaderMaterialMultiLayerParallax* pThis = reinterpret_cast<fields::BSLightingShaderMaterialMultiLayerParallax*>(self);
   BSLightingShaderMaterialBase_ctor();
   *self = (uint64_t)BSLightingShaderMaterialMultiLayerParallax_vftable;
   self[0x18] = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
@@ -8847,11 +8849,11 @@ uint64_t * BSLightingShaderMaterialMultiLayerParallax_ctor(uint64_t *self)
         _InterlockedIncrement((long *)((int *)(BSGraphics_gState_pDefaultTextureNormalMap_m_pObject + 8)));
   }
   self[0x1a] = value1;
-  *(uint32_t *)(self + 0x1b) = 0;
+  reinterpret_cast<uint32_t&>(pThis->fParallaxLayerThickness) = 0;
   *(uint32_t *)&((fields::BSLightingShaderMaterialMultiLayerParallax *)self)->fParallaxRefractionScale = 0x3f800000;
-  *(uint32_t *)(self + 0x1c) = 0x3f800000;
+  reinterpret_cast<uint32_t&>(pThis->fParallaxInnerLayerUScale) = 0x3f800000;
   *(uint32_t *)&((fields::BSLightingShaderMaterialMultiLayerParallax *)self)->fParallaxInnerLayerVScale = 0x3f800000;
-  *(uint32_t *)(self + 0x1d) = 0x3f800000;
+  reinterpret_cast<uint32_t&>(pThis->fEnvmapScale) = 0x3f800000;
   return self;
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_ctor
@@ -9552,7 +9554,7 @@ void BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, NiStre
         *reinterpret_cast<uint64_t*>(value19 + 0x8) = (*reinterpret_cast<const uint64_t*>(value19 + 0x8) + callResult6);
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0xe8) = 0;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<BSLightingShaderMaterialMultiLayerParallax*>(self)->fEnvmapScale) = 0;
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_LoadBinary
 
@@ -10763,7 +10765,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), reinterpret_cast<void*>(self + 0x58), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), reinterpret_cast<void*>(self + 0x60), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(3, reinterpret_cast<void*>(self + 0x68), true);
-    const uint64_t value1351 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value1351 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSLightingShaderMaterialBase*>(self)->spSmoothnessSpecMaskTexture);
     const uint64_t value1391 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     if (value1351 == value1391) {
         const uint64_t value1481 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
@@ -10771,7 +10773,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
             if (value1481 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1481)->value);
             }
-            *reinterpret_cast<uint64_t*>(self + 0x60) = value1481;
+            reinterpret_cast<uint64_t&>(reinterpret_cast<BSLightingShaderMaterialBase*>(self)->spSmoothnessSpecMaskTexture) = value1481;
             if (value1351 != 0) {
                 const uint32_t atomicValue1781 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1351)->value));
                 if (atomicValue1781 == 0) {
@@ -10806,7 +10808,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uin
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x10), 2, reinterpret_cast<void*>(self + 0x58), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x38), 7, reinterpret_cast<void*>(self + 0x60), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x18), 3, reinterpret_cast<void*>(self + 0x68), true);
-    const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value1811 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSLightingShaderMaterialBase*>(self)->spSmoothnessSpecMaskTexture);
     const uint64_t value1851 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     if (value1811 == value1851) {
         const uint64_t value1941 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
@@ -10814,7 +10816,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uin
             if (value1941 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1941)->value);
             }
-            *reinterpret_cast<uint64_t*>(self + 0x60) = value1941;
+            reinterpret_cast<uint64_t&>(reinterpret_cast<BSLightingShaderMaterialBase*>(self)->spSmoothnessSpecMaskTexture) = value1941;
             if (value1811 != 0) {
                 const uint32_t atomicValue2241 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1811)->value));
                 if (atomicValue2241 == 0) {

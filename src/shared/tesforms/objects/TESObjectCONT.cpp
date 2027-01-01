@@ -77,6 +77,21 @@ bool TESObjectCONT_lambda_4b841932_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140338cb0  shared/tesforms/objects/TESObjectCONT.cpp:97
 namespace ns_TESObjectCONT_ctor {
+struct TESObjectCONT
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0x115];
+    uint64_t pProperties; // +0x130
+    char pad138[0x11];
+    uint8_t Data; // +0x149
+    char pad14A[0x6];
+    uint64_t pOpenSound; // +0x150
+    uint64_t pCloseSound; // +0x158
+    uint64_t pTakeAllSound; // +0x160
+    uint64_t pContainsOnlyList; // +0x168
+};
+
 uint64_t TESBoundAnimObject_ctor();
 uint64_t TESContainer_ctor(uint64_t);
 uint64_t BGSLocalizedString_ctor(uint64_t);
@@ -105,6 +120,7 @@ extern unsigned char TESObjectCONT_vftable_BGSNativeTerminalForm[];
 
 uint64_t TESObjectCONT_ctor(uint64_t self)
 {
+    TESObjectCONT* pThis = reinterpret_cast<TESObjectCONT*>(self);
     TESBoundAnimObject_ctor();
     TESContainer_ctor(self + 0x68);
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
@@ -116,10 +132,10 @@ uint64_t TESObjectCONT_ctor(uint64_t self)
     BGSKeywordForm_ctor(self + 0xf8);
     BGSForcedLocRefType_ctor(self + 0x118);
     *reinterpret_cast<uint64_t*>(self + 0x128) = reinterpret_cast<uintptr_t>(BGSPropertySheet_vftable);
-    *reinterpret_cast<uint64_t*>(self + 0x130) = 0;
+    pThis->pProperties = 0;
     BGSNativeTerminalForm_ctor(self + 0x138);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x1f;
-    *reinterpret_cast<uint8_t*>(self + 0x149) = 0;
+    pThis->cFormType = 0x1f;
+    pThis->Data = 0;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESBoundAnimObject);
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESContainer);
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESFullName);
@@ -132,10 +148,10 @@ uint64_t TESObjectCONT_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x118) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSForcedLocRefType);
     *reinterpret_cast<uint64_t*>(self + 0x128) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSPropertySheet);
     *reinterpret_cast<uint64_t*>(self + 0x138) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSNativeTerminalForm);
-    *reinterpret_cast<uint64_t*>(self + 0x150) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x158) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x160) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x168) = static_cast<uint64_t>(0);
+    pThis->pOpenSound = static_cast<uint64_t>(0);
+    pThis->pCloseSound = static_cast<uint64_t>(0);
+    pThis->pTakeAllSound = static_cast<uint64_t>(0);
+    pThis->pContainsOnlyList = static_cast<uint64_t>(0);
     return self;
 }
 }   // namespace ns_TESObjectCONT_ctor
@@ -804,12 +820,18 @@ bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
 
 // @f4 0x140339ff0  shared/tesforms/objects/TESObjectCONT.cpp:497
 namespace ns_TESObjectCONT_HandleOpenStart {
+struct TESObjectCONT
+{
+    char pad0[0x60];
+    uint64_t SoundTagComponent; // +0x60
+};
+
 uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void TESObjectCONT_HandleOpenStart(uint64_t self, uint64_t apItemActivated, uint64_t arg3, uint64_t abSnap)
 {
     if (static_cast<uint8_t>(abSnap) == 0) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+        const uint64_t value1 = reinterpret_cast<TESObjectCONT*>(self)->SoundTagComponent;
         if (value1 != 0) {
             if (apItemActivated != 0) {
                 TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, value1, arg3, abSnap);

@@ -222001,7 +222001,7 @@
 },
 {
 "address":"0x1427ca0c0",
-"symbol":"?BSEffectShaderProperty_SetFalloffData@@YAX_K0@Z",
+"symbol":"?BSEffectShaderProperty_SetFalloffData@@YAXPEAVBSEffectShaderProperty@@_K@Z",
 "size":32
 },
 {
