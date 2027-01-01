@@ -50925,7 +50925,7 @@
 },
 {
 "address":"0x14169a270",
-"symbol":"?hkQuaternionf_setAxisAngle_Approximate@ns_hkQuaternionf_setAxisAngle_Approximate@@YAXPEAVhkQuaternionf@@PEAEPEAVhkSimdFloat32@@@Z",
+"symbol":"?hkQuaternionf_setAxisAngle_Approximate@ns_hkQuaternionf_setAxisAngle_Approximate@@YAXPEAVhkQuaternionf@@PEAE1@Z",
 "size":131
 },
 {

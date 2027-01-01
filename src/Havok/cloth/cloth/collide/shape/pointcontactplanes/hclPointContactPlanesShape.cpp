@@ -130,11 +130,6 @@ hclPointContactPlanesShape* hclPointContactPlanesShape_createTransformedShapeVir
 
 // @f4 0x141ec3980  Havok/cloth/cloth/collide/shape/pointcontactplanes/hclPointContactPlanesShape.inl:19
 namespace ns_hclPointContactPlanesShape_getClosestPoint4 {
-struct hkVector4f
-{
-    __m128 m_quad; // +0x0
-};
-
 struct hclPointContactPlanesShape {
     uint8_t unk00[0x18];
     const __m128* m_contactPlanes;
@@ -150,14 +145,12 @@ void hclPointContactPlanesShape::getClosestPoint4(
     __m128* normal,
     __m128* signedDistance)
 {
-    hkVector4f* pHkVector4f = reinterpret_cast<hkVector4f*>(normal);
-    hkVector4f* pHkVector4f2 = reinterpret_cast<hkVector4f*>(signedDistance);
-    pHkVector4f->m_quad = m_contactPlanes[particleIndices[0]];
+    normal[0] = m_contactPlanes[particleIndices[0]];
     normal[1] = m_contactPlanes[particleIndices[1]];
     normal[2] = m_contactPlanes[particleIndices[2]];
     normal[3] = m_contactPlanes[particleIndices[3]];
 
-    __m128 m0 = _mm_mul_ps(localPos[0], pHkVector4f->m_quad);
+    __m128 m0 = _mm_mul_ps(localPos[0], normal[0]);
     __m128 m1 = _mm_mul_ps(localPos[1], normal[1]);
     __m128 m2 = _mm_mul_ps(localPos[2], normal[2]);
     __m128 m3 = _mm_mul_ps(localPos[3], normal[3]);
@@ -172,27 +165,22 @@ void hclPointContactPlanesShape::getClosestPoint4(
     *signedDistance = sum;
 
     __m128 w23 = _mm_unpacklo_ps(_mm_shuffle_ps(normal[2], normal[2], 0xFF), _mm_shuffle_ps(normal[3], normal[3], 0xFF));
-    __m128 w01 = _mm_unpacklo_ps(_mm_shuffle_ps(pHkVector4f->m_quad, pHkVector4f->m_quad, 0xFF), _mm_shuffle_ps(normal[1], normal[1], 0xFF));
+    __m128 w01 = _mm_unpacklo_ps(_mm_shuffle_ps(normal[0], normal[0], 0xFF), _mm_shuffle_ps(normal[1], normal[1], 0xFF));
     __m128 w = _mm_movelh_ps(w01, w23);
     __m128 r = _mm_add_ps(w, sum);
     *signedDistance = r;
     r = _mm_add_ps(*particleRadii, r);
     *signedDistance = r;
 
-    reinterpret_cast<hkVector4f*>(pointOnSurface)->m_quad = _mm_sub_ps(localPos[0], _mm_mul_ps(_mm_shuffle_ps(pHkVector4f2->m_quad, pHkVector4f2->m_quad, 0x00), pHkVector4f->m_quad));
-    pointOnSurface[1] = _mm_sub_ps(localPos[1], _mm_mul_ps(_mm_shuffle_ps(pHkVector4f2->m_quad, pHkVector4f2->m_quad, 0x55), normal[1]));
-    pointOnSurface[2] = _mm_sub_ps(localPos[2], _mm_mul_ps(_mm_shuffle_ps(pHkVector4f2->m_quad, pHkVector4f2->m_quad, 0xAA), normal[2]));
-    pointOnSurface[3] = _mm_sub_ps(localPos[3], _mm_mul_ps(_mm_shuffle_ps(pHkVector4f2->m_quad, pHkVector4f2->m_quad, 0xFF), normal[3]));
+    pointOnSurface[0] = _mm_sub_ps(localPos[0], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0x00), normal[0]));
+    pointOnSurface[1] = _mm_sub_ps(localPos[1], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0x55), normal[1]));
+    pointOnSurface[2] = _mm_sub_ps(localPos[2], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0xAA), normal[2]));
+    pointOnSurface[3] = _mm_sub_ps(localPos[3], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0xFF), normal[3]));
 }
 }   // namespace ns_hclPointContactPlanesShape_getClosestPoint4
 
 // @f4 0x141ec3ad0  Havok/cloth/cloth/collide/shape/pointcontactplanes/hclPointContactPlanesShape.h:37
 namespace ns_hclPointContactPlanesShape_getClosestPoint4Virtual {
-struct hkVector4f
-{
-    __m128 m_quad; // +0x0
-};
-
 struct hclPointContactPlanesShape {
     uint8_t unk00[0x18];
     const __m128* m_contactPlanes;
@@ -207,14 +195,12 @@ void hclPointContactPlanesShape_getClosestPoint4Virtual(
     __m128* normal,
     __m128* signedDistance)
 {
-    hkVector4f* pHkVector4f = reinterpret_cast<hkVector4f*>(normal);
-    hkVector4f* pHkVector4f2 = reinterpret_cast<hkVector4f*>(signedDistance);
-    pHkVector4f->m_quad = obj->m_contactPlanes[particleIndices[0]];
+    normal[0] = obj->m_contactPlanes[particleIndices[0]];
     normal[1] = obj->m_contactPlanes[particleIndices[1]];
     normal[2] = obj->m_contactPlanes[particleIndices[2]];
     normal[3] = obj->m_contactPlanes[particleIndices[3]];
 
-    __m128 m0 = _mm_mul_ps(localPos[0], pHkVector4f->m_quad);
+    __m128 m0 = _mm_mul_ps(localPos[0], normal[0]);
     __m128 m1 = _mm_mul_ps(localPos[1], normal[1]);
     __m128 m2 = _mm_mul_ps(localPos[2], normal[2]);
     __m128 m3 = _mm_mul_ps(localPos[3], normal[3]);
@@ -229,17 +215,17 @@ void hclPointContactPlanesShape_getClosestPoint4Virtual(
     *signedDistance = sum;
 
     __m128 w23 = _mm_unpacklo_ps(_mm_shuffle_ps(normal[2], normal[2], 0xFF), _mm_shuffle_ps(normal[3], normal[3], 0xFF));
-    __m128 w01 = _mm_unpacklo_ps(_mm_shuffle_ps(pHkVector4f->m_quad, pHkVector4f->m_quad, 0xFF), _mm_shuffle_ps(normal[1], normal[1], 0xFF));
+    __m128 w01 = _mm_unpacklo_ps(_mm_shuffle_ps(normal[0], normal[0], 0xFF), _mm_shuffle_ps(normal[1], normal[1], 0xFF));
     __m128 w = _mm_movelh_ps(w01, w23);
     __m128 r = _mm_add_ps(w, sum);
     *signedDistance = r;
     r = _mm_add_ps(*particleRadii, r);
     *signedDistance = r;
 
-    reinterpret_cast<hkVector4f*>(pointOnSurface)->m_quad = _mm_sub_ps(localPos[0], _mm_mul_ps(_mm_shuffle_ps(pHkVector4f2->m_quad, pHkVector4f2->m_quad, 0x00), pHkVector4f->m_quad));
-    pointOnSurface[1] = _mm_sub_ps(localPos[1], _mm_mul_ps(_mm_shuffle_ps(pHkVector4f2->m_quad, pHkVector4f2->m_quad, 0x55), normal[1]));
-    pointOnSurface[2] = _mm_sub_ps(localPos[2], _mm_mul_ps(_mm_shuffle_ps(pHkVector4f2->m_quad, pHkVector4f2->m_quad, 0xAA), normal[2]));
-    pointOnSurface[3] = _mm_sub_ps(localPos[3], _mm_mul_ps(_mm_shuffle_ps(pHkVector4f2->m_quad, pHkVector4f2->m_quad, 0xFF), normal[3]));
+    pointOnSurface[0] = _mm_sub_ps(localPos[0], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0x00), normal[0]));
+    pointOnSurface[1] = _mm_sub_ps(localPos[1], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0x55), normal[1]));
+    pointOnSurface[2] = _mm_sub_ps(localPos[2], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0xAA), normal[2]));
+    pointOnSurface[3] = _mm_sub_ps(localPos[3], _mm_mul_ps(_mm_shuffle_ps(signedDistance[0], signedDistance[0], 0xFF), normal[3]));
 }
 }   // namespace ns_hclPointContactPlanesShape_getClosestPoint4Virtual
 

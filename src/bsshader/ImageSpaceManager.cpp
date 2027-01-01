@@ -18730,20 +18730,11 @@ Descriptor* BSImagespaceShaderBlur9_GetImagespaceFXMacros(BSImagespaceShaderBlur
 
 // @f4 0x1428020b0  bsshader/shaders/bsimagespaceshaderblurcs.h:241
 namespace ns_BSImagespaceShaderBlurX11_480CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "11";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "11";
     apMacros[2] = "GRIDSIZE_X";
     apMacros[3] = "480";
     apMacros[4] = nullptr;
@@ -18754,20 +18745,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428020f0  bsshader/shaders/bsimagespaceshaderblurcs.h:200
 namespace ns_BSImagespaceShaderBlurX13_480CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "13";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "13";
     apMacros[2] = "GRIDSIZE_X";
     apMacros[3] = "480";
     apMacros[4] = nullptr;
@@ -18778,20 +18760,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x142802130  bsshader/shaders/bsimagespaceshaderblurcs.h:157
 namespace ns_BSImagespaceShaderBlurX15_480CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "15";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "15";
     apMacros[2] = "GRIDSIZE_X";
     apMacros[3] = "480";
     apMacros[4] = nullptr;
@@ -18802,20 +18775,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x142802170  bsshader/shaders/bsimagespaceshaderblurcs.h:385
 namespace ns_BSImagespaceShaderBlurX3_480CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "3";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "3";
     apMacros[2] = "GRIDSIZE_X";
     apMacros[3] = "480";
     apMacros[4] = nullptr;
@@ -18826,20 +18790,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428021b0  bsshader/shaders/bsimagespaceshaderblurcs.h:352
 namespace ns_BSImagespaceShaderBlurX5_480CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "5";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "5";
     apMacros[2] = "GRIDSIZE_X";
     apMacros[3] = "480";
     apMacros[4] = nullptr;
@@ -18850,20 +18805,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428021f0  bsshader/shaders/bsimagespaceshaderblurcs.h:317
 namespace ns_BSImagespaceShaderBlurX7_480CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "7";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "7";
     apMacros[2] = "GRIDSIZE_X";
     apMacros[3] = "480";
     apMacros[4] = nullptr;
@@ -18874,20 +18820,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x142802230  bsshader/shaders/bsimagespaceshaderblurcs.h:280
 namespace ns_BSImagespaceShaderBlurX9_480CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "9";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "9";
     apMacros[2] = "GRIDSIZE_X";
     apMacros[3] = "480";
     apMacros[4] = nullptr;
@@ -18898,20 +18835,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x142802270  bsshader/shaders/bsimagespaceshaderblurcs.h:514
 namespace ns_BSImagespaceShaderBlurY11_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "11";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "11";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = nullptr;
@@ -18922,20 +18850,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428022b0  bsshader/shaders/bsimagespaceshaderblurcs.h:473
 namespace ns_BSImagespaceShaderBlurY13_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "13";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "13";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = nullptr;
@@ -18946,20 +18865,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428022f0  bsshader/shaders/bsimagespaceshaderblurcs.h:430
 namespace ns_BSImagespaceShaderBlurY15_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "13";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "13";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = nullptr;
@@ -18970,20 +18880,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x142802330  bsshader/shaders/bsimagespaceshaderblurcs.h:658
 namespace ns_BSImagespaceShaderBlurY3_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "3";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "3";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = nullptr;
@@ -18994,20 +18895,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x142802370  bsshader/shaders/bsimagespaceshaderblurcs.h:625
 namespace ns_BSImagespaceShaderBlurY5_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "5";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "5";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = nullptr;
@@ -19018,20 +18910,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428023b0  bsshader/shaders/bsimagespaceshaderblurcs.h:590
 namespace ns_BSImagespaceShaderBlurY7_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "7";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "7";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = nullptr;
@@ -19042,20 +18925,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428023f0  bsshader/shaders/bsimagespaceshaderblurcs.h:553
 namespace ns_BSImagespaceShaderBlurY9_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "9";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "9";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = nullptr;
@@ -19187,20 +19061,11 @@ ShaderMacroTable BSImagespaceShaderBokehDepthOfFieldPass4Fogged::GetImagespaceFX
 
 // @f4 0x142802530  bsshader/shaders/bsimagespaceshaderblur.h:801
 namespace ns_BSImagespaceShaderBrightPassBlur11_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BSImagespaceShaderBrightPassBlur11_GetImagespaceFXMacros(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "11";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "11";
     apMacros[2] = "BRIGHTPASS";
     apMacros[3] = "";
     apMacros[4] = nullptr;
@@ -19211,20 +19076,11 @@ const char** BSImagespaceShaderBrightPassBlur11_GetImagespaceFXMacros(const void
 
 // @f4 0x142802570  bsshader/shaders/bsimagespaceshaderblur.h:848
 namespace ns_BSImagespaceShaderBrightPassBlur13_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "13";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "13";
     apMacros[2] = "BRIGHTPASS";
     apMacros[3] = "";
     apMacros[4] = nullptr;
@@ -19235,20 +19091,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428025b0  bsshader/shaders/bsimagespaceshaderblur.h:897
 namespace ns_BSImagespaceShaderBrightPassBlur15_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "15";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "15";
     apMacros[2] = "BRIGHTPASS";
     apMacros[3] = "";
     apMacros[4] = nullptr;
@@ -19312,20 +19159,11 @@ BSGraphics_ShaderMacro* ImageSpaceShaderTechnique::GetDefines(BSGraphics_ShaderM
 
 // @f4 0x142802670  bsshader/shaders/bsimagespaceshaderblur.h:713
 namespace ns_BSImagespaceShaderBrightPassBlur7_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "7";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "7";
     apMacros[2] = "BRIGHTPASS";
     apMacros[3] = "";
     apMacros[4] = nullptr;
@@ -19336,20 +19174,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428026b0  bsshader/shaders/bsimagespaceshaderblur.h:756
 namespace ns_BSImagespaceShaderBrightPassBlur9_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "9";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "9";
     apMacros[2] = "BRIGHTPASS";
     apMacros[3] = "";
     apMacros[4] = nullptr;
@@ -19393,20 +19222,11 @@ Descriptor* BSImagespaceShaderBrightPassBlurY11_270CS_GetImagespaceFXMacros(BSIm
 
 // @f4 0x142802740  bsshader/shaders/bsimagespaceshaderblurcs.h:858
 namespace ns_BSImagespaceShaderBrightPassBlurY13_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "13";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "13";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = "BRIGHTPASS";
@@ -19419,20 +19239,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x142802790  bsshader/shaders/bsimagespaceshaderblurcs.h:812
 namespace ns_BSImagespaceShaderBrightPassBlurY15_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "15";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "15";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = "BRIGHTPASS";
@@ -19445,20 +19256,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428027e0  bsshader/shaders/bsimagespaceshaderblurcs.h:1058
 namespace ns_BSImagespaceShaderBrightPassBlurY3_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "3";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "3";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = "BRIGHTPASS";
@@ -19471,20 +19273,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x142802830  bsshader/shaders/bsimagespaceshaderblurcs.h:1022
 namespace ns_BSImagespaceShaderBrightPassBlurY5_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "5";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "5";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = "BRIGHTPASS";
@@ -19497,20 +19290,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x142802880  bsshader/shaders/bsimagespaceshaderblurcs.h:984
 namespace ns_BSImagespaceShaderBrightPassBlurY7_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "7";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "7";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = "BRIGHTPASS";
@@ -19523,20 +19307,11 @@ const char** BuildStringDescriptor(const void*, const char** apMacros) {
 
 // @f4 0x1428028d0  bsshader/shaders/bsimagespaceshaderblurcs.h:944
 namespace ns_BSImagespaceShaderBrightPassBlurY9_270CS_GetImagespaceFXMacros {
-namespace BSGraphics
-{
-struct ShaderMacro
-{
-    char* Name; // +0x0
-    char* Definition; // +0x8
-};
-}
-
 
 // src: REASONED stores four referenced strings and clears the two unused descriptor slots.
 const char** BuildStringDescriptor(const void*, const char** apMacros) {
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Name = "TEXTAP";
-    reinterpret_cast<BSGraphics::ShaderMacro*>(apMacros)->Definition = "9";
+    apMacros[0] = "TEXTAP";
+    apMacros[1] = "9";
     apMacros[2] = "GRIDSIZE_Y";
     apMacros[3] = "270";
     apMacros[4] = nullptr;
