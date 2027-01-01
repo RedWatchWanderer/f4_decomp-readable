@@ -19,6 +19,13 @@
 #include "types/BSActorPathingMessage.h"
 #include "types/MovementAgent.h"
 #include "types/MovementPlannerAgentWarp.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "TESFileContainer.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/BSPathingStart.h"
 
 // @f4 0x140f3d7e0  game/ai/movement/MovementPlannerAgentWarp.cpp:507
 namespace ns_MovementPlannerAgentWarp_OnPathFailed {
@@ -54,8 +61,6 @@ public:
     T* pPtr;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
     BSPathingLocation();
@@ -72,41 +77,8 @@ public:
     unsigned char uiClientData;
 };
 
-class BSPathingStart : public BSPathingLocation {
-public:
-    unsigned int uiUnknown30; // meaning unknown
-};
-
-class BSPathingGoal {
-public:
-    NiPoint3 ptUnknown00;      // meaning unknown
-    float fUnknown0C;          // meaning unknown
-    BSPathingLocation Unknown10; // meaning unknown
-    unsigned int uiUnknown40, uiUnknown44, uiUnknown48; // meaning unknown
-};
-
-class BSPathingAvoidNodeArray;
-class BSPathingRestrictions {
-public:
-    BSPathingAvoidNodeArray* pUnknown00; // meaning unknown
-    unsigned int uiUnknown08, uiUnknown0C, uiUnknown10, uiUnknown14; // meaning unknown
-};
-
-class BSPathingSearchParameters {
-public:
-    unsigned int uiUnknown00, uiUnknown04;     // meaning unknown
-    unsigned short uiUnknown08, uiUnknown0A;   // meaning unknown
-};
 
 class BSPathingLockData;
-class BSPathingActorAttributes {
-public:
-    float fUnknown00; // meaning unknown
-    unsigned int uiUnknown04, uiUnknown08; // meaning unknown
-    BSPathingLockData* pUnknown10;          // meaning unknown
-    unsigned int uiUnknown18;  // meaning unknown; bit 10 allows warping (guess)
-    unsigned char uiUnknown1C; // meaning unknown
-};
 
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
@@ -134,8 +106,6 @@ public:
 };
 
 // Actor, only as far as its ActorState base.
-class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };
 
 class TESForm {
 public:
@@ -154,13 +124,6 @@ public:
     virtual ~BSTEventSink();
 };
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
-
-
 template <class Event>
 class BSTEventSource {
 public:
@@ -176,7 +139,6 @@ namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
 struct OBJ_REFR {
     unsigned long long uiUnknown00, uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28; // meaning unknown
@@ -246,7 +208,6 @@ public:
     virtual void ResetStateToIdle() = 0;
 };
 
-class IMovementControllerRegisterInterface;
 
 class MovementPlannerAgentWarp : public MovementPlannerAgent, public IMovementSetWarp {
 public:
@@ -283,7 +244,7 @@ void MovementPlannerAgentWarp::OnPathFailed(const BSTSmartPointer<BSPathingReque
 {
     BSAutoLock<BSSpinLock> lock(Lock);
     if (pActor && bWarpOnConsecutiveFailuresSC.uValue.b && !DisableWarping) {
-        bool bWarpAllowed = (aspRequest->ActorAttributes.uiUnknown18 >> 10) & 1; // name guessed
+        bool bWarpAllowed = (aspRequest->ActorAttributes.uiData >> 10) & 1; // name guessed
         if (!bWarpAllowed) {
             ResetStateToIdle();
             return;

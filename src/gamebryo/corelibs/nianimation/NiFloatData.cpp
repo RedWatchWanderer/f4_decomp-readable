@@ -11,11 +11,6 @@
 
 // @f4 0x141c1d250  gamebryo/corelibs/nianimation/NiFloatData.cpp:108
 namespace ns_NiFloatData_LoadBinary {
-class NiStream {
-public:
-    uint64_t unk000[115];
-    NiBinaryStream* m_pkIstr;
-};
 
 typedef void* (*MakeFunc_141c1d250)(NiStream*, uint32_t);
 typedef void (*FillFunc_141c1d250)(void*, uint32_t, uint8_t);
@@ -410,23 +405,6 @@ void CreateNS_NiFloatData_Create(void)
 
 // @f4 0x141c1d820  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType {
-struct NiBinaryStream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-    __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 void NiBinaryStreamLoadEnum_NiAnimationKey_KeyType(NiBinaryStream* is, void* pValue)
 {

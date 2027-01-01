@@ -460,14 +460,6 @@ namespace AnimationSystemUtils
     void GetTranslationFromClipData(const BSScrapArray<UtilsClipData>& arClipData, float afTime, NiPoint3& arTranslation);
 }
 
-// src: PC_PDB_2019 (TESActionData, reduced)
-struct TESActionData
-{
-    void* vtable;                   // 00
-    TESObjectREFR* spRef;         // 08
-    char unk10[0x60 - 0x10];
-};
-
 // src: PC_PDB_2019 (CombatAnimation, reduced)
 class CombatAnimation
 {

@@ -2273,17 +2273,12 @@ namespace fl_utils {
 namespace fl_text {
 }
 namespace fl_external {
-    class ExtensionContext { uint64_t qF; };
 }
 namespace fl_vec {
-    class Vector_object { uint64_t qF; };
 }
 namespace fl_geom {
-    class Matrix { uint64_t qF; };
-    class ColorTransform { uint64_t qF; };
 }
 namespace fl_net {
-    class URLRequest { uint64_t qF; };
 }
 }
 
@@ -11276,9 +11271,7 @@ protected:
 class ValueStack : public VSBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     Page*   pCurrentPage;
     Page*   pReserved;
@@ -11294,9 +11287,7 @@ protected:
 class ValueRegisterFile : public VRFBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     UInt16      MaxReservedPageSize;
     Page*       pCurrentPage;

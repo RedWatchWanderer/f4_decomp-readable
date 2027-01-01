@@ -15,15 +15,20 @@
 #include "shared/BGSLocalizedString.h"
 #include "shared/BGSLocalizedStringDL.h"
 #include "shared/BGSPreloadable.h"
+#include "types/BGSModelMaterialSwap.h"
+#include "types/BGSPreviewTransform.h"
+#include "types/BGSSoundTagComponent.h"
+#include "types/NiNPShortPoint3.h"
+#include "types/TESFullName.h"
+#include "types/TESIcon.h"
+#include "types/TESModel.h"
+#include "types/TESObject.h"
+#include "types/TESTexture.h"
 
 class TESAmmo;
-class BGSMaterialSwap;
-class BGSSoundDescriptorForm;
 class BGSImpactDataSet;
 class BGSMaterialType;
-class BGSKeyword;
 class BGSEquipSlot;
-class BGSTransform;
 class BGSInstanceNamingRules;
 class DestructibleObjectData;
 class EnchantmentItem;
@@ -64,26 +69,12 @@ template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
-// src: PC_PDB_2019 TESObject / TESBoundObject and nested types
-class TESObject : public TESForm {
-};
-struct NiNPShortPoint3 {
-    short x;   // 0x0
-    short y;   // 0x2
-    short z;   // 0x4
-};
 namespace BGSMod { namespace Template {
 class Items : public BaseFormComponent {
 public:
     BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator> ItemA;   // 0x8
 };
 }}
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-    BGSTransform* pTransform;   // 0x8
-};
-class BGSSoundTagComponent : public BaseFormComponent {
-};
 class TESBoundObject : public TESObject {
 public:
     struct BOUND_DATA {
@@ -96,33 +87,6 @@ public:
     BGSSoundTagComponent SoundTagComponent;   // 0x60
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    BGSLocalizedString strFullName;   // 0x8
-};
-class TESModel : public BaseFormComponent {
-public:
-    BSFixedString cModel;   // 0x8
-    BSResource::ID* pTexturesA;   // 0x10
-    BSResource::ID* pMaterialsA;   // 0x18
-    unsigned int* pAddonsA;   // 0x20
-    unsigned char uiNumTextures;   // 0x28
-    unsigned char uiNumTexturesSRGB;   // 0x29
-    unsigned char uiNumAddons;   // 0x2a
-    unsigned char NumMaterials;   // 0x2b
-    unsigned char cFlags;   // 0x2c
-};
-class BGSModelMaterialSwap : public TESModel {
-public:
-    BGSMaterialSwap* pSwapForm;   // 0x30
-    float fColorRemappingIndex;   // 0x38
-};
-class TESTexture : public BaseFormComponent {
-public:
-    BSFixedString TextureName;   // 0x8
-};
-class TESIcon : public TESTexture {
-};
 class TESEnchantableForm : public BaseFormComponent {
 public:
     EnchantmentItem* pFormEnchanting;   // 0x8

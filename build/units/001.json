@@ -102903,7 +102903,7 @@
 "functions":[
 {
 "address":"0x1429777b0",
-"symbol":"?TestBaseVisibility@BSParabolicCullingProcess@ns_BSParabolicCullingProcess_TestBaseVisibility_NiBound@@QEAA_NAEBUNiBound@2@@Z",
+"symbol":"?TestBaseVisibility@BSParabolicCullingProcess@ns_BSParabolicCullingProcess_TestBaseVisibility_NiBound@@QEAA_NAEBVNiBound@@@Z",
 "size":185
 },
 {

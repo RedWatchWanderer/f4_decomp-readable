@@ -4,6 +4,7 @@
 #include "shared/hkbProjectData.h"
 #include "hkbGeneratorOutput.h"
 #include "types/hkbAnimationBindingSet.h"
+#include "types/hkbCharacterSetup.h"
 
 // src: PC_PDB_2019 0x1418795d0
 class hkbSymbolIdMap : public hkReferencedObject
@@ -13,17 +14,10 @@ public:
     virtual int getInternal(int id) const;
 };
 
-class hkbCharacterSetup
-{
-public:
-    const hkbSymbolIdMap* getCharacterPropertyIdMap() const;
-};
-
 class hkbRagdollDriver;
 class hkbCharacterControllerDriver;
 class hkbFootIkDriver;
 class hkbHandIkDriver;
-class hkbCharacterData;
 class hkbCharacterStringData;
 class hkbCharacterController;
 class hkbGeneratorSyncInfo;

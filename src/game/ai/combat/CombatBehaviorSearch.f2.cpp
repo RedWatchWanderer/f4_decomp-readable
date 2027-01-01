@@ -46,6 +46,7 @@
 #include "types/CombatPathingGoalPolicyInvestigateLocation.h"
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
+#include "types/CombatUtilities.h"
 
 // @f4 0x141196970  game/ai/combat/CombatBehaviorSearch.cpp:417
 namespace ns_CombatBehaviorSearch_Update {
@@ -257,11 +258,6 @@ public:
   unsigned hActor, eState;
   bool Failed() const { return eState == ::CombatPath::FAILED; }
   bool Active() const { return eState >= 1 && eState <= 4; }
-};
-class CombatUtilities {
-public:
-  static float CalculateDistanceSquared(const TESObjectREFR *,
-                                        const NiPoint3 &) throw();
 };
 class CombatBehaviorSearch {
 public:
@@ -6685,33 +6681,6 @@ public:
     }
 };
 
-class BSNavmesh {
-public:
-    virtual ~BSNavmesh();
-    virtual uint32_t GetID() const;
-};
-
-struct BSFastNavmeshTriHandle {
-    const BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-
-    BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arRhs)
-        : pNavMesh(arRhs.pNavMesh), usTriangle(arRhs.usTriangle) {}
-
-    __forceinline uint32_t GetKey() const {
-        return (pNavMesh->GetID() << 16) | usTriangle;
-    }
-};
-
-struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-
-    BSFastNavmeshTriLocation() {}
-    BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& arRhs)
-        : BSFastNavmeshTriHandle(arRhs), Location(arRhs.Location) {}
-};
-
 struct BSFastNavmeshEdgeHandle {
     uint64_t uiEdgeData[3];
 };
@@ -6792,7 +6761,6 @@ public:
     BSPathingSolution* spUpdatingPath;
 };
 
-class CombatPathBuilder;
 
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
 public:
@@ -6810,15 +6778,6 @@ class CombatPathingSearchPolicy {
 public:
     CombatNavmeshSearch* pSearch;
     CombatPathingRequest* pRequest;
-};
-
-class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
-public:
-    bool bBackwardSearch;
-    bool bLargeActor;
-    bool bCanWalk;
-    bool bCanSwim;
-    bool bCanFloat;
 };
 
 template <class BasePolicy>
@@ -6850,7 +6809,6 @@ public:
     }
 };
 
-class CombatCoverSearch;
 
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {
 public:
@@ -6892,67 +6850,11 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
-public:
-    uint64_t aRetreatFields[9];
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode);
-};
-
 struct CombatDirectionalSearchData {
     uint64_t aPrefix[11];
     uint32_t uiGoalIndex;
 };
 
-class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicy {
-public:
-    uint64_t Goal[4];
-    NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
-
-    bool IsGoal(const CombatNavmeshSearchNode& arNode);
-};
-
-class CombatChargingSearchData : public CombatDirectionalSearchData {};
-class CombatFlankingSearchData : public CombatDirectionalSearchData {};
-
-class CombatPathingGoalPolicyCharge : public CombatPathingGoalPolicyFindTargetLocation {
-public:
-    NiPointer<CombatChargingSearchData> spSearchData;
-    __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
-        RESULT res = NONE;
-        if (spTargetLocationSearch) {
-            if (spTargetLocationSearch->eState != 3) {
-                return NONE;
-            }
-            res = GOAL;
-        } else {
-            res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? GOAL : NONE;
-        }
-        if (res == GOAL) {
-            spSearchData->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
-        }
-        return res;
-    }
-};
-
-class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLocation {
-public:
-    NiPointer<CombatFlankingSearchData> spSearchData;
-    __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
-        RESULT res = NONE;
-        if (spTargetLocationSearch) {
-            if (spTargetLocationSearch->eState != 3) {
-                return NONE;
-            }
-            res = GOAL;
-        } else {
-            res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? GOAL : NONE;
-        }
-        if (res == GOAL) {
-            spSearchData->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
-        }
-        return res;
-    }
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {

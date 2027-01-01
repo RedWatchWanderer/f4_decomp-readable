@@ -23,6 +23,7 @@
 #include "layout/std_unique_ptr_ButtonHintDataVector.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "types/ButtonHintData.h"
 
 // @f4 0x140b07020  bsmenu/components/BSGFxFunctionHandler.h:88
 namespace ns_BSTFunction_ButtonHintDataWithClone_ctor {
@@ -716,11 +717,6 @@ namespace ns_ButtonHintDataWithClone_scalar_deleting_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct ButtonHintData
-{
-	char data[0x8];
-};
 
 struct ButtonHintDataWithClone
 {

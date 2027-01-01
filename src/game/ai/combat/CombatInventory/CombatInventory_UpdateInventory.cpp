@@ -12,11 +12,11 @@
 #include <string.h>
 #include <new>
 #include "shared/BSTArrayIteratorBase.h"
+#include "types/ContainerObject.h"
+#include "types/TBO_InstanceData.h"
 
 class Actor;
 class SpellItem;
-class TESObjectWEAP;
-class TESBoundObject;
 class CombatInventoryItem;
 class HandleManager;
 
@@ -24,13 +24,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& auiCRC, const void* __restrict apData, unsigned int auiSize, unsigned int auiSeed);
 }
-
-// Stand-in: the instance data of an object (reference counted, virtual destructor).
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // Stand-in: the intrusive smart pointer over BSIntrusiveRefCounted.
 template <class T> class BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>
@@ -479,12 +472,6 @@ public:
     BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> data;        // 0x58
     uint64_t unk70;                         // 0x70
     BSReadWriteLock rwLock;                 // 0x78
-};
-
-struct ContainerObject
-{
-    int32_t i_count;              // 0x0
-    TESBoundObject* pObj;       // 0x8
 };
 
 // Stand-in: a container's object list.

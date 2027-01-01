@@ -431,26 +431,6 @@ struct BSTSmartPointer
     T* m_pointer;
 };
 
-// src: RTTI (BSPathingStreamWrite)
-class BSPathingStreamWrite
-{
-public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void DoWriteNumericID();
-    // src: reasoned name (slot 12, writes a pathing request smart pointer)
-    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
-};
-
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
 {

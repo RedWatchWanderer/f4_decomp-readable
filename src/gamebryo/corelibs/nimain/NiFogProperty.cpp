@@ -137,11 +137,6 @@ void NiFogProperty::CopyMembers(Arg1* pkDest)
 
 // @f4 0x141bd1de0  gamebryo/corelibs/nimain/NiFogProperty.cpp:68
 namespace ns_NiFogProperty_LoadBinary {
-// An object that owns the stream used while loading a fog property.
-struct NiStream {
-    unsigned char inherited[0x398];
-    NiBinaryStream* m_pkIstr;
-};
 
 // NiFogProperty layout: the fields the loader touches.
 struct NiFogProperty {
@@ -251,22 +246,6 @@ void CreateNS_NiFogProperty_Create(void)
 
 // @f4 0x141bd20f0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty {
-struct NiBinaryStream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-    __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
-    {
-        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {

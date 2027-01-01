@@ -138,6 +138,8 @@
 #include "Actor.h"
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
+#include "types/BGSInventoryList.h"
+#include "types/CountInventoryFunctor.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1545,62 +1547,9 @@ bool CheckTimeControllers(ChainNode* a_node, bool a_walk)
 
 // @f4 0x140415a30  shared/tesforms/world/TESObjectREFR.cpp:5715
 namespace ns_TESObjectREFR_lambda_d871e172_operator_call {
-struct NiRTTI;
 
 extern NiRTTI NiBillboardNode_ms_RTTI;
 extern NiRTTI NiMultiTargetTransformController_ms_RTTI;
-
-struct NiTimeController
-{
-    virtual void v0();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const; // +0x10
-    virtual void v3();
-    virtual void v4();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Start();
-    virtual void Stop();
-    virtual void Update();
-    virtual void SetTarget();
-    virtual bool IsTransformController() const; // +0x160
-
-    uint8_t unk08[0x38];
-    NiTimeController* m_spNext; // +0x40
-};
 
 struct NiAVObject
 {
@@ -11640,14 +11589,6 @@ private:
 };
 
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
-
 class NiNode;
 
 class NiAVObject : public NiObjectNET
@@ -11666,7 +11607,6 @@ class NiNode : public NiAVObject
 
 class WeaponAnimationGraphManagerHolder;
 class TESObjectARMA;
-class BGSTextureSet;
 
 
 namespace BSModelDB
@@ -12366,11 +12306,6 @@ struct Stack
 
 struct BGSInventoryItem;
 
-class TESBoundObject;
-struct CountInventoryFunctor
-{
-	TESBoundObject* pObject;
-};
 
 struct BGSInventoryItem
 {
@@ -15400,8 +15335,6 @@ enum ENUM_FORM_ID
     kCMPO = 8,
 };
 
-class BGSComponent;
-class TESBoundObject;
 
 template <class T>
 class BSScrapArray;
@@ -15429,12 +15362,6 @@ public:
 
 BaseFormComponent* TESForm_GetFormComponent_2(TESForm* apForm, unsigned int auiComponentType);   // TESForm::GetFormComponent
 
-
-class BGSInventoryList
-{
-public:
-    unsigned int GetCount(const TESBoundObject* apObject) const;
-};
 
 class TESObjectREFR
 {
@@ -16626,24 +16553,15 @@ void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_GetBestLightFunctor(void*
 
 // @f4 0x140420c40  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetBestWeaponFunctor {
-// BSReadWriteLock (write side used here).
-struct BSReadWriteLock
-{
-    void BSReadWriteLock_LockForRead() throw();     // LockForWrite
-    void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // Holds the write lock for its scope.
 struct BSAutoWriteLock
 {
-    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
+    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForRead(); }
     ~BSAutoWriteLock() throw()
     {
         if (lock)
-            lock->BSReadWriteLock_UnlockRead();
+            lock->UnlockRead();
     }
 
     BSReadWriteLock* lock;
@@ -16678,7 +16596,6 @@ struct Component
 Component* TESForm_GetFormComponent_2(void* form, uint32_t type);    // finds a component by type
 void* BGSInventoryItem_GetScratchItem();
 
-class TESBoundObject;
 class TESObjectREFR
 {
 public:
@@ -16837,24 +16754,15 @@ void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_GetWornMaskVisitor(void* 
 
 // @f4 0x140420e50  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_HasAliasedObjectFunctor {
-// BSReadWriteLock (write side used here).
-struct BSReadWriteLock
-{
-    void BSReadWriteLock_LockForRead() throw();     // LockForWrite
-    void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // Holds the write lock for its scope.
 struct BSAutoWriteLock
 {
-    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
+    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForRead(); }
     ~BSAutoWriteLock() throw()
     {
         if (lock)
-            lock->BSReadWriteLock_UnlockRead();
+            lock->UnlockRead();
     }
 
     BSReadWriteLock* lock;
@@ -16889,7 +16797,6 @@ struct Component
 Component* TESForm_GetFormComponent_2(void* form, uint32_t type);    // finds a component by type
 void* BGSInventoryItem_GetScratchItem();
 
-class TESBoundObject;
 class TESObjectREFR
 {
 public:

@@ -429,9 +429,6 @@ class ResourceId
 class FileTypeConstants
 {
 };
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -1374,9 +1371,6 @@ namespace Scaleform { namespace GFx {
 class ResourceId
 {
 };
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -1467,15 +1461,9 @@ class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, Stat
 public:
     typedef Matrix2F                    Matrix;
     typedef Render::BlendMode           BlendType;
-    struct GeomDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct GeomDataType;
+    struct IndirectTransformDataType;
+    struct PerspectiveDataType;
 protected:
     enum FlagMasks
     {
@@ -1566,9 +1554,7 @@ public:
     virtual RectF           GetBounds(const Matrix &t) const     ;
     virtual RectF           GetRectBounds(const Matrix &t) const ;
     virtual bool            PointTestLocal(const Render::PointF &pt, UInt8 hitTestMask = 0) const;
-    struct TopMostDescr
-    {
-    };
+    struct TopMostDescr;
     enum TopMostResult
     {
         TopMost_Found           = 1,
@@ -1616,9 +1602,7 @@ protected:
     UInt16                  ClipDepth;
     mutable UInt16          Flags;
 };
-class DisplayObject : public DisplayObjectBase
-{
-};
+class DisplayObject;
 }}
 namespace Scaleform { namespace GFx {
 struct CharPosInfoFlags
@@ -1702,9 +1686,7 @@ public:
     };
 private:
     ArrayLH<DisplayEntry>  DisplayObjectArray;
-    struct  DepthToIndexContainer : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct DepthToIndexContainer;
 	mutable DepthToIndexContainer *DepthToIndexMap;
     mutable DisplayObject*   pCachedChar;
     UInt16                   ModId;
@@ -2420,9 +2402,6 @@ public:
 };
 }}
 namespace Scaleform { namespace Render {
-class StateData
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class FilterSet;
@@ -2450,9 +2429,7 @@ class TreeNode : public Context::Entry
 }}
 namespace Scaleform {
 namespace GFx {
-class ASMovieRootBase : public RefCountBase<ASMovieRootBase, StatMV_Other_Mem>
-{
-};
+class ASMovieRootBase;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -2460,15 +2437,9 @@ class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, Stat
                           public LogBase<DisplayObjectBase>
 {
 public:
-    struct GeomDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct GeomDataType;
+    struct IndirectTransformDataType;
+    struct PerspectiveDataType;
 protected:
     enum FlagMasks
     {

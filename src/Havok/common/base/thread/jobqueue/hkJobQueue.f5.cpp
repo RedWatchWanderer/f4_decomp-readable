@@ -4,6 +4,7 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/hkSemaphore.h"
+#include "types/hkJob.h"
 
 // @f4 0x1418ef9b0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:921
 namespace ns_hkJobQueue_setMasterThreadFinishingFlags {
@@ -320,15 +321,6 @@ enum hkJobSpuType
 	HK_JOB_SPU_TYPE_INVALID,
 	HK_JOB_SPU_TYPE_ENABLED,
 	HK_JOB_SPU_TYPE_DISABLED
-};
-
-struct hkJob
-{
-	__declspec(align(16)) hkJobSubType m_jobSubType;
-	hkEnum<hkJobType, hkUint8> m_jobType;
-	hkEnum<hkJobSpuType, hkUint8> m_jobSpuType;
-	hkUint16 m_size;
-	hkInt16 m_threadAffinity;
 };
 
 class hkJobQueue

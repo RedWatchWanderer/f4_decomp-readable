@@ -324,9 +324,6 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 };
@@ -642,18 +639,9 @@ namespace ClassTraits
 {
     class Traits;
 }
-struct TypeInfo
-{
-};
-struct ClassInfo
-{
-};
 namespace Abc
 {
     typedef SInt32 SInd;
-    class MiInd
-    {
-    };
     class MbiInd
     {
     };

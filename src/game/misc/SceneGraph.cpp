@@ -20,6 +20,10 @@
 #include "types/Sky.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "types/BGSTerrainManager.h"
+#include "types/TES.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESWorldSpace.h"
 
 // @f4 0x140d55d60  game/misc/SceneGraph.cpp:44
 namespace ns_SceneGraph_ctor {
@@ -59,35 +63,6 @@ float SceneGraph::GetNearDistance()
 
 // @f4 0x140d55e60  game/misc/SceneGraph.cpp:103
 namespace ns_SceneGraph_GetFarDistance {
-class TESObjectCELL
-{
-public:
-    float GetDataClipDist();
-};
-
-class BGSTerrainManager
-{
-public:
-    char cPad[0x10];
-    BGSTerrainNode* pRootNode;
-};
-
-class TESWorldSpace
-{
-public:
-    BGSTerrainManager* GetTerrainManager(bool abCreate);
-};
-
-
-class TES
-{
-public:
-    TESWorldSpace* GetWorldSpace() const;
-    char cPad[0x58];
-    TESObjectCELL* pInteriorCell;
-    char cPad60[0x38];
-    Sky* pSky;
-};
 
 extern TES* tes;
 // BSSceneGraph's fNoLODFarDistance INI settings (value members): Max, Min, Pct.

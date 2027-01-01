@@ -20,6 +20,8 @@
 #include "types/BGSPropertySheet.h"
 #include "enums/NOTE_TYPE.h"
 #include "BSFixedString.h"
+#include "types/TESFullName.h"
+#include "types/TESTexture.h"
 
 // @f4 0x14056e330  shared/tesforms/character/BGSNote.cpp:68
 namespace ns_BGSNote_ctor {
@@ -42,17 +44,9 @@ public:
     virtual ~TESBoundObject();
     uint8_t pad20[0x48];
 };
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class DestructibleObjectData;
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
-class BGSTerminal;
 
 // A form's weight.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
 class TESWeightForm : public BaseFormComponent {
@@ -256,20 +250,6 @@ class TESModel
 public:
     virtual void Unk00();
     uint64_t unk08[5];
-};
-
-class TESFullName
-{
-public:
-    virtual void Unk00();
-    uint64_t strFullName;
-};
-
-class TESTexture
-{
-public:
-    virtual void Unk00();
-    uint64_t TextureName;
 };
 
 class BGSNote : public TESBoundObject, public NoteWeightForm, public TESModel, public TESFullName, public TESTexture

@@ -14,6 +14,8 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/TESContainer.h"
 #include "AIProcess.h"
+#include "MagicTarget.h"
+#include "types/Script.h"
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
@@ -135,14 +137,6 @@ struct ConditionCheckParams {
 
 class Actor;
 
-
-class MagicTarget {
-public:
-    void Dispel(TESBoundObject* apObj, bool abNoEvent);
-    uint64_t m00;
-    uint64_t pPostUpdateDispelList;
-    uint64_t m10;
-};
 
 class TESObjectREFR : public TESForm {
 public:
@@ -309,22 +303,8 @@ namespace SendUIMessage {
     void SendInventoryUpdateMessage(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& aHandle, const TESBoundObject* apItem);
 }
 
-class Script : public TESForm {
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, unsigned int& auiOffset,
-                                TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, ...);
-    static bool GetItemCountConditionFunction(ConditionCheckParams& arParams, void* apParam1, void* apParam2, float& afResult);
-    static bool RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
-                                   TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
-                                   Script* apScript, ScriptLocals* apScriptLocals,
-                                   float& afReturnValue, unsigned int& auiOffset);
-};
-
 // src: PC_PDB_2019 0x1404efb60
-bool Script::RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
-                                TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
-                                Script* apScript, ScriptLocals* apScriptLocals,
-                                float& afReturnValue, unsigned int& auiOffset)
+bool Script::RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     TESForm* pform = 0;
     int isilent = 0;
