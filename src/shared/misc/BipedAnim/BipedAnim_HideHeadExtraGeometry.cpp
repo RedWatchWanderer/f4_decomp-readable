@@ -396,7 +396,7 @@ void BipedAnim::HideHeadExtraGeometry(BIPED_OBJECT aeBipedObject)
     if (spactorRef)
     {
         TESBoundObject* pbase = spactorRef->GetObjectReference();
-        if (pbase && pbase->cFormType == NPC__ID)   // NPC__ID
+        if (pbase && pbase->cFormType == NPC__ID)
         {
             NiPointer<BSFaceGenNiNode> spfaceNode(spactorRef->GetFaceNodeSkinned());
             HideHeadTri(spfaceNode, aeBipedObject);

@@ -3521,9 +3521,9 @@ namespace PowerArmor
                     TESBoundObject* pObject = arItem.pObject;
                     if (pObject)
                     {
-                        if (pObject->cFormType == ARMO_ID)   // ARMO_ID
+                        if (pObject->cFormType == ARMO_ID)
                         {
-                            BSExtraData* pExtraData = arItem.spStackData->spExtra->GetExtraData(EXTRA_OBJECTINSTANCE);   // EXTRA_OBJECTINSTANCE
+                            BSExtraData* pExtraData = arItem.spStackData->spExtra->GetExtraData(EXTRA_OBJECTINSTANCE);
                             if (pExtraData)
                                 static_cast<BGSObjectInstanceExtra*>(pExtraData)->Queue(arQueueData);
                         }

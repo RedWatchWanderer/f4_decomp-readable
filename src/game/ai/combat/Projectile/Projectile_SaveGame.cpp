@@ -231,7 +231,7 @@ public:
 
     static TESForm* GetFormByNumericID(unsigned int aiSearchID);
     unsigned int GetFormID() const { return iFormID; }
-    Actor* IsActor() { return (cFormType == ACHR_ID) ? reinterpret_cast<Actor*>(this) : 0; }   // ACHR_ID
+    Actor* IsActor() { return (cFormType == ACHR_ID) ? reinterpret_cast<Actor*>(this) : 0; }
 
     static TESForm::InitItemFunctor InitItemFunc;
     static bool bFormIDsBashed;

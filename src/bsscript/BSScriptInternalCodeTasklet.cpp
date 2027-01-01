@@ -2002,7 +2002,7 @@ void BSScriptInternalCodeTasklet_lambda_1f3d803f_operator_call(OpcodeError* a_ca
 
     const char* pString = serrorBuffer.pString;
     const char* errorText = (pString != nullptr) ? pString : "";
-    BSScript_FormatError_Stack(a_captures->context->stack, errorText, BSScript::ErrorLogger::ERR_ERROR /* ERR_ERROR */, serrorWithStack, 0x400);
+    BSScript_FormatError_Stack(a_captures->context->stack, errorText, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, 0x400);
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_1f3d803f_operator_call
@@ -2435,7 +2435,7 @@ void BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call(ArraySizeError* a
     char serrorWithStack[1024];
 
     BSsprintf_char_uint64(serror, 0x400, "Array size of %d must be greater then or equal to 0", a_args->arraySize);
-    BSScript_FormatError_Stack(a_args->context->stack, serror, BSScript::ErrorLogger::ERR_ERROR /* ERR_ERROR */, serrorWithStack, 0x400);
+    BSScript_FormatError_Stack(a_args->context->stack, serror, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, 0x400);
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call
@@ -4008,7 +4008,7 @@ void BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call(FindArrayElementE
         *a_captures->aStartIndex,
         *a_captures->aReverseFind ? -1 : 0,
         a_captures->aspArray->pPtr->elements.size - 1);
-    BSScript_FormatError_Stack(a_captures->__this->pStack, error, BSScript::ErrorLogger::ERR_ERROR /* ERR_ERROR */, errorWithStack, 0x400);
+    BSScript_FormatError_Stack(a_captures->__this->pStack, error, BSScript::ErrorLogger::ERR_ERROR, errorWithStack, 0x400);
     BSFixedString_operator_shl(arError, errorWithStack);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call

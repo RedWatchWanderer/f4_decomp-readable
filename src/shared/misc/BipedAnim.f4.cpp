@@ -4885,7 +4885,7 @@ void BipedAnim::GetTorchObject(BGSEquipIndex aEquipIndex, NiPointer<NiAVObject>&
     else
         eBipObject = BO_WEAPON_HAND;
 
-    arspTorch = object[eBipObject].Parent.pObject && object[eBipObject].Parent.pObject->cFormType == LIGH_ID   // LIGH_ID
+    arspTorch = object[eBipObject].Parent.pObject && object[eBipObject].Parent.pObject->cFormType == LIGH_ID
         ? NiPointer<NiAVObject>(object[eBipObject].spPartClone)
         : NiPointer<NiAVObject>();
 }

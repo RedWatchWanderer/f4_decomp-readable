@@ -104,7 +104,7 @@ bool ActiveEffectFactory::CheckTargetLevelMagnitude(int aiTargetLevel, ActiveEff
 
     bool result = (float)aiTargetLevel <= arArgs.fMagnitude;
     if (!result)
-        arArgs.eFailReason = ::ActiveEffectFactory::CheckTargetArgs_FailReason::CTFR_TARGET_LEVEL_TOO_HIGH; // CTFR_TARGET_LEVEL_TOO_HIGH
+        arArgs.eFailReason = ::ActiveEffectFactory::CheckTargetArgs_FailReason::CTFR_TARGET_LEVEL_TOO_HIGH;
 
     TBO_InstanceData* spellData = spellInstance.pInstanceData;
     if (spellData != nullptr && _InterlockedDecrement(&spellData->refCount) == 0)
