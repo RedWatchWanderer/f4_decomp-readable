@@ -505,8 +505,8 @@ void BSMagicShaderParticles::Remove()
         if (spParticlesRoot_m_pObject->m_pkParent != 0)
         {
             NiNode* pparent = spParticlesRoot_m_pObject->m_pkParent;
-            BSXFlags* result2 = BSXFlags_Find(spParticlesRoot_m_pObject->m_pkParent);
-            result2->m_iValue &= -0x401;
+            BSXFlags* pflags = BSXFlags_Find(spParticlesRoot_m_pObject->m_pkParent);
+            pflags->m_iValue &= -0x401;
             BSFadeNode* result3 = BSFadeNode_FindParentFadeNode(spParticlesRoot_m_pObject);
             if (result3 != 0)
             {

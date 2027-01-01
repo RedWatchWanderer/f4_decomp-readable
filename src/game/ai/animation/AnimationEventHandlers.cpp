@@ -7573,9 +7573,9 @@ uint64_t AIProcess_TransitionToExpression(uint64_t);
 
 uint8_t FaceEmotionalIdleHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arActor + 0x300);
-    if (!(value1 == 0)) {
-        AIProcess_TransitionToExpression(value1);
+    const uint64_t pprocess = *reinterpret_cast<const uint64_t*>(arActor + 0x300);
+    if (!(pprocess == 0)) {
+        AIProcess_TransitionToExpression(pprocess);
         return 1;
     }
     return 0;

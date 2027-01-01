@@ -6172,18 +6172,18 @@ struct BSTArray_BGSCharacterTint_Template_Palette_ColorValue { void* pBuffer; };
 void BSTArray_ConstructDefaultItems_BGSCharacterTint(BSTArray_BGSCharacterTint_Template_Palette_ColorValue* self, uint32_t aiStartIndex,uint32_t aiCount)
 {
     struct { uint64_t v; } w_v1;
-    uint64_t *v2;
+    uint64_t *ploc;
 
-    v2 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 0x18);
+    ploc = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 0x18);
     if (aiCount != 0) {
         w_v1.v = (uint64_t)aiCount;
         do {
-            if (v2 != (uint64_t *)0x0) {
-                *v2 = 0;
-                v2[1] = 0;
-                *(uint16_t *)(v2 + 2) = 0;
+            if (ploc != (uint64_t *)0x0) {
+                *ploc = 0;
+                ploc[1] = 0;
+                *(uint16_t *)(ploc + 2) = 0;
             }
-            v2 = v2 + 3;
+            ploc = ploc + 3;
             w_v1.v = w_v1.v - 1;
         } while (w_v1.v != 0);
     }

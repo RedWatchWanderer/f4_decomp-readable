@@ -374,8 +374,8 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, TESForm* apForm)
     unsigned int value5;
     __int64 value6;
     unsigned int value7;
-    __int64 value2 = (__int64)((TESForm *)apForm)->IsReference();
-    if (value2 != 0) {
+    __int64 pref = (__int64)((TESForm *)apForm)->IsReference();
+    if (pref != 0) {
         BGSSaveFormBuffer_ctor((__int64)&saveFormBuffer);
         value3 = *(__int64*)pSaveLoadManager;
         value4 = apForm->cFormType;
@@ -383,7 +383,7 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, TESForm* apForm)
         BGSSaveFormBuffer_SetHeader((__int64)&saveFormBuffer, value5, 4, value4, BGSSaveLoadManager_GetMinorVersion(value3));
         value6 = (__int64)&saveFormBuffer;
         saveFormBuffer.sixth = reinterpret_cast<__int64>(apForm);
-        TESObjectREFR_SaveHavokData(value2, value6);
+        TESObjectREFR_SaveHavokData(pref, value6);
         BGSLoadGameSubBuffer_CopyBuffer(value, (__int64)&saveFormBuffer);
         BGSSaveGameBuffer_dtor((__int64)&saveFormBuffer);
     } else {

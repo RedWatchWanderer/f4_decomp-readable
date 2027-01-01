@@ -1828,11 +1828,11 @@ struct Cls {
 
 extern "C" uint32_t GameScript_FindBaseObjVisitor_operator_call_ExtraDataList(Cls* self, void* arExtra)
 {
-    uint16_t local30 = 0;
+    uint16_t usinventoryID = 0;
     uint32_t uicontainerID = 0;
     uint32_t edi = 0;
-    ExtraDataList_GetUniqueID(arExtra, &local30, &uicontainerID);
-    if (local30 == self->usTargetInventoryID) {
+    ExtraDataList_GetUniqueID(arExtra, &usinventoryID, &uicontainerID);
+    if (usinventoryID == self->usTargetInventoryID) {
         self->pFoundObj = self->pCurrentObj;
     }
     uint8_t dil = (self->pFoundObj == nullptr) ? 1 : 0;

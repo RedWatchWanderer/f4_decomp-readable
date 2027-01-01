@@ -43,7 +43,7 @@ void TESRegionObject_AddToSaveArray(uint8_t* self, uint8_t* apData, int32_t aiPa
     uint64_t v1;
     uint64_t v2;
     uint32_t t0;
-    uint64_t t1;
+    uint64_t pTemp;
     uint8_t* r2;
     uint32_t t3;
     int32_t islot;
@@ -52,16 +52,16 @@ void TESRegionObject_AddToSaveArray(uint8_t* self, uint8_t* apData, int32_t aiPa
         if ((*(uint32_t*)(apData + 0x8) == *(uint32_t*)(apData + 0xc))) {
             *(uint32_t*)(apData + 0x10) = (*(uint32_t*)(apData + 0x10) + 1);
             t0 = *(uint32_t*)(apData + 0x10);
-            t1 = *(uint64_t*)(apData);
+            pTemp = *(uint64_t*)(apData);
             *(uint32_t*)(apData + 0x8) = ((t0 + 1) << (uint8_t)0x8);
             r2 = (uint8_t*)new Slot52[((t0 + 1) << (uint8_t)0x8)];
             t3 = *(uint32_t*)(apData + 0xc);
             *(uint64_t*)(apData) = (uint64_t)r2;
-            memcpy_2(r2, t1, ((int64_t)t3 * (int64_t)0x34));
+            memcpy_2(r2, pTemp, ((int64_t)t3 * (int64_t)0x34));
             if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t1, false);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)pTemp, false);
         }
         islot = *(int32_t*)(apData + 0xc);
         *(uint16_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x4) = (uint16_t)aiParentIndex;

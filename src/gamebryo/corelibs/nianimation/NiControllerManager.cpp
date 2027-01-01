@@ -216,14 +216,14 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
             if ((((void**)m_kSequenceArray_m_pBase)[ui]) != 0)
             {
                 NiControllerSequence* pkSequence = (NiControllerSequence*)(((void**)m_kSequenceArray_m_pBase)[ui]);
-                void* result2 = pkSequence->CreateClone(kCloning);
+                void* pkNewSequence = pkSequence->CreateClone(kCloning);
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
                     BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
                     BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
                     atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
                 }
-                NiControllerManager_AddSequence(pkDest, result2, BSFixedString_QEmptyString_empty, 0);
+                NiControllerManager_AddSequence(pkDest, pkNewSequence, BSFixedString_QEmptyString_empty, 0);
             }
             ui = ui + 1;
         } while (((unsigned int)(ui)) < (unsigned int)m_kSequenceArray_m_usSize);

@@ -2368,7 +2368,7 @@ void NonMorphFaceManagement_RequestInstanceHandle(__int64, int, __int64, __int64
 
 void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData, Actor* arActor)
 {
-    layout::TESRace* v1002;
+    layout::TESRace* prace;
     unsigned int uichannelCount;
     unsigned int v1004;
     unsigned int v1005;
@@ -2376,10 +2376,10 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
     __int64 v1007;
     unsigned char t3;
     if ((__int64)arData->NonMorphChannelsInstance.pInstanceData == (__int64)0) {
-        v1002 = reinterpret_cast<layout::TESRace*>(arActor->pRace);
+        prace = reinterpret_cast<layout::TESRace*>(arActor->pRace);
         uichannelCount = (unsigned int)(static_cast<int>((reinterpret_cast<layout::TESRace*>(arActor->pRace))->pPhonemeTargetsA.iSize));
         if (uichannelCount == (unsigned int)0) {
-            v1004 = (unsigned int)(v1002->Data.iFlags);
+            v1004 = (unsigned int)(prace->Data.iFlags);
             v1005 = (unsigned int)(v1004 >> (int)1);
             t3 = (unsigned char)((unsigned char)(v1005) & (unsigned char)1);
             if (t3 != (unsigned char)0) {
@@ -2387,8 +2387,8 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
             }
             std::atomic_signal_fence(std::memory_order_seq_cst); if (uichannelCount == (unsigned int)0) return;
         }
-        if ((int)v1002->pPhonemeTargetsA.iSize != (int)0) {
-            v1006 = (__int64)(v1002->pPhonemeTargetsA.pBuffer);
+        if ((int)prace->pPhonemeTargetsA.iSize != (int)0) {
+            v1006 = (__int64)(prace->pPhonemeTargetsA.pBuffer);
             v1007 = (__int64)((__int64)72 + reinterpret_cast<__int64>(arActor));
             NonMorphFaceManagement_RequestInstanceHandle((__int64)(arData), (int)((int)(uichannelCount)), (__int64)(v1006), (__int64)(v1007));
             return;

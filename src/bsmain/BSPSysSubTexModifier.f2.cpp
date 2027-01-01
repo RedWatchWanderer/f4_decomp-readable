@@ -67,7 +67,7 @@ unsigned char BSPSysSubTexModifier_Update(__int64 self, __int64 a1, __int64 pkDa
     int v1012;
     __int64 v1013;
     Elem141cf* v1014;
-    unsigned int v1015;
+    unsigned int ipreviousFrame;
     float v1016;
     float v1017;
     float v1025;
@@ -97,8 +97,8 @@ unsigned char BSPSysSubTexModifier_Update(__int64 self, __int64 a1, __int64 pkDa
             v1013 = (unsigned int)((unsigned int)(v1004));
             do {
                 v1014 = *(Elem141cf**)((char*)(v1010) + 144);
-                v1015 = (unsigned int)(v1014[v1012].m1c);
-                if (v1015 == (unsigned int)(-1)) {
+                ipreviousFrame = (unsigned int)(v1014[v1012].m1c);
+                if (ipreviousFrame == (unsigned int)(-1)) {
                     v1016 = (float)(*(float*)((char*)(v1011) + 72));
                     v1017 = (float)((float)0);
                     v1025 = (float)BSRandom_Float((float)(v1017), (float)(v1016));
@@ -110,9 +110,9 @@ unsigned char BSPSysSubTexModifier_Update(__int64 self, __int64 a1, __int64 pkDa
                 v1034 = (float)(v1014[v1012].m0c);
                 v1035 = (float)(v1034 / (float)v1014[v1012].m10);
                 v1004 = (__int64)((float)(int)v1033 * v1035);
-                if ((int)((unsigned int)(v1004)) > (int)(v1015)) {
+                if ((int)((unsigned int)(v1004)) > (int)(ipreviousFrame)) {
                     v1014[v1012].m1c = (unsigned short)((unsigned short)(v1004));
-                    if (v1015 == (unsigned int)(-1)) {
+                    if (ipreviousFrame == (unsigned int)(-1)) {
                         v1039 = (float)(*(float*)((char*)(v1011) + 52));
                         v1040 = (float)((float)0);
                         v1048 = (float)BSRandom_Float((float)(v1040), (float)(v1039));

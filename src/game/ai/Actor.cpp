@@ -10246,9 +10246,9 @@ bool Actor_DetachCharController(Actor* self)
 {
     AIProcess* value1 = self->pCurrentProcess;
     if (value1 != 0) {
-        char* result2 = AIProcess_GetCharController(value1);
-        if (result2 != 0) {
-            bhkCharacterController_SetWorld(result2, 0);
+        char* pcon = AIProcess_GetCharController(value1);
+        if (pcon != 0) {
+            bhkCharacterController_SetWorld(pcon, 0);
             return true;
         }
         return false;
@@ -15437,17 +15437,17 @@ unsigned __int64 Actor::GetPackageSetAsPcurrent()
 	AIProcess* p3002 = (AIProcess*)pCurrentProcess;
 	if (p3002)
 	{
-	unsigned __int64 u202 = p3002->CurrentPackage_pPackage;
-	if (u202)
+	unsigned __int64 ppack = p3002->CurrentPackage_pPackage;
+	if (ppack)
 	{
-	unsigned char interruptPackage = TESPackage_IsInterruptPackage(u202);
+	unsigned char interruptPackage = TESPackage_IsInterruptPackage(ppack);
 	if ((unsigned char)interruptPackage)
 	{
 	return ExtraDataList_GetPackageExtra(spExtraList);
 
 	}
 	}
-	return u202;
+	return ppack;
 	}
 	return 0;
 }
@@ -20965,7 +20965,7 @@ inline bool bit_13(uint32_t f) { return (f >> 13) & 1; }
 PROCESS_TYPE Actor::GetDesiredProcessLevel() const
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *v1;
+    uint8_t *pparentCell;
     bool v2;
     uint8_t *v3;
 
@@ -20978,21 +20978,21 @@ PROCESS_TYPE Actor::GetDesiredProcessLevel() const
     }
     v2 = ((TESObjectREFR *)((uint8_t *)self))->GetEditorDead();
     if (!v2) {
-        v1 = *(uint8_t **)(self + 0xb8);
+        pparentCell = *(uint8_t **)(self + 0xb8);
         if (((bit_1(pSaveLoadGame->iGlobalFlags)) || (v3 = ((uint8_t *)(((TESObjectREFR *)((uint8_t *)self))->TESObjectREFR::Get3D())), v3 != (uint8_t *)0x0)) || (v2 = ((ModelLoader *)(BSTSingletonSDMBase_pinstanceS_ModelLoader))->IsReferenceQueued((TESObjectREFR const *)((uint8_t *)self)), v2)) {
-            if (((!bit_1(pSaveLoadGame->iGlobalFlags)) && (v1 != (uint8_t *)0x0)) && ((bit_13(*(uint32_t *)(v1 + 0x10)) && (v2 = ((Actor *)(self))->OutsideSkyCellRange(), v2)))) {
+            if (((!bit_1(pSaveLoadGame->iGlobalFlags)) && (pparentCell != (uint8_t *)0x0)) && ((bit_13(*(uint32_t *)(pparentCell + 0x10)) && (v2 = ((Actor *)(self))->OutsideSkyCellRange(), v2)))) {
                 return (PROCESS_TYPE)(2);
             }
-            v2 = ((TES *)(tes))->IsCellLoaded((TESObjectCELL *)(v1), true);
+            v2 = ((TES *)(tes))->IsCellLoaded((TESObjectCELL *)(pparentCell), true);
             if (v2) {
                 return (PROCESS_TYPE)(0);
             }
-            v2 = ((TES *)(tes))->IsCellLoaded((TESObjectCELL *)(v1), false);
+            v2 = ((TES *)(tes))->IsCellLoaded((TESObjectCELL *)(pparentCell), false);
             if (v2) {
                 return (PROCESS_TYPE)(1);
             }
         }
-        if ((((v1 != (uint8_t *)0x0) && (v2 = ((TESObjectCELL *)(v1))->GetLowestProcessMiddleLow(), v2)) && (!bit_13(*(uint32_t *)(v1 + 0x10)))) || (v2 = ((TES *)(tes))->IsCellLoaded((TESObjectCELL *)(v1), false), v2)) {
+        if ((((pparentCell != (uint8_t *)0x0) && (v2 = ((TESObjectCELL *)(pparentCell))->GetLowestProcessMiddleLow(), v2)) && (!bit_13(*(uint32_t *)(pparentCell + 0x10)))) || (v2 = ((TES *)(tes))->IsCellLoaded((TESObjectCELL *)(pparentCell), false), v2)) {
             return (PROCESS_TYPE)(2);
         }
     }
@@ -24330,10 +24330,10 @@ TESPackage* AIProcess_GetPackageThatIsRunning_2(unsigned __int64);
 
 unsigned char Actor::IsProcessingTresPassAlarm()
 {
-	unsigned __int64 u3002 = pCurrentProcess;
-	if (u3002)
+	unsigned __int64 pproc = pCurrentProcess;
+	if (pproc)
 	{
-	TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(u3002);
+	TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
 	TESPackage* v1 = ppack;
 	if (v1)
 	{

@@ -1697,10 +1697,10 @@ uint64_t ActorCopyGraphVariableChannel_Actor_int_operator_call(uint64_t, uint64_
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVariableChannel(uint64_t self, uint64_t abAllowEventQueuesC)
 {
-    uint32_t outputValue1;
+    uint32_t val;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    ActorCopyGraphVariableChannel_Actor_int_operator_call((self + 0x20), self + 0x10, static_cast<uint32_t>(static_cast<uint8_t>(abAllowEventQueuesC)), value1, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = outputValue1;
+    ActorCopyGraphVariableChannel_Actor_int_operator_call((self + 0x20), self + 0x10, static_cast<uint32_t>(static_cast<uint8_t>(abAllowEventQueuesC)), value1, reinterpret_cast<uintptr_t>(&val));
+    const uint32_t value3 = val;
     *reinterpret_cast<uint32_t*>(self + 0x18) = value3;
 }
 

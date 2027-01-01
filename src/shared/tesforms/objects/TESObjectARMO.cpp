@@ -2812,20 +2812,20 @@ struct InstanceData {
 
 extern "C" void ModfWeight(InstanceData* arData, void* arMod, void* apObj, uint8_t acRank)
 {
-    float xmm2;
+    float basedata;
     if (apObj != nullptr) {
         void* r = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
         if (r != nullptr) {
             void* r2 = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
-            xmm2 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r2) + 0x40);
+            basedata = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r2) + 0x40);
         } else {
-            xmm2 = 0.0f;
+            basedata = 0.0f;
         }
     } else {
-        xmm2 = 0.0f;
+        basedata = 0.0f;
     }
     float xmm1 = arData->fWeight;
-    float result = BGSMod_Property_Mod_StepValue_float(arMod, xmm1, xmm2, acRank);
+    float result = BGSMod_Property_Mod_StepValue_float(arMod, xmm1, basedata, acRank);
     arData->fWeight = result;
 }
 }   // namespace ns_ModfWeight

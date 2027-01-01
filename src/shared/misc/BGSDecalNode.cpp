@@ -368,7 +368,7 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
     uint8_t* v5;
     uint64_t v6;
     uint64_t t0;
-    uint64_t r2;
+    uint64_t pdecal;
     if ((*(uint32_t *)&((fields::BGSDecalNode *)self)->m_kWorldBound_m_iRadiusAsInt != 0)) {
         v0 = (((((fields::BGSDecalNode *)self)->DecalA_iSize == 0)) ? (0) : ((*(uint64_t *)&((fields::BGSDecalNode *)self)->DecalA_pBuffer + ((uint64_t)(((fields::BGSDecalNode *)self)->DecalA_iSize + 0xffffffffu) * (uint64_t)8))));
         decalA_iSize = (((((fields::BGSDecalNode *)self)->DecalA_iSize == 0)) ? (0) : (((fields::BGSDecalNode *)self)->DecalA_iSize));
@@ -384,9 +384,9 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
             v5 = arCuller;
             do {
                 t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v4);
-                r2 = (uint64_t)((BSTempEffect *)t0)->Get3D();
-                if ((r2 != (uint64_t)0)) {
-                    NiAVObject_Cull((uint8_t*)r2, arCuller);
+                pdecal = (uint64_t)((BSTempEffect *)t0)->Get3D();
+                if ((pdecal != (uint64_t)0)) {
+                    NiAVObject_Cull((uint8_t*)pdecal, arCuller);
                 }
                 v4 = (v4 - (uint64_t)8);
             } while ((v4 != v3));

@@ -11466,10 +11466,10 @@ unsigned __int64 BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(Object*, un
 
 void BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt(Object* apNode, unsigned int auiPos)
 {
-	unsigned int v0 = apNode->uffc - 1;
-	unsigned __int64 shiftLeft = BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(apNode, (unsigned int)auiPos - 1, v0);
+	unsigned int uinewActive = apNode->uffc - 1;
+	unsigned __int64 shiftLeft = BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(apNode, (unsigned int)auiPos - 1, uinewActive);
 	unsigned __int64 v1 = shiftLeft;
-	apNode->uffc = v0;
+	apNode->uffc = uinewActive;
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt
 

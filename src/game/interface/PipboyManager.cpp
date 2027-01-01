@@ -2571,10 +2571,10 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 void PipboyManager_DisablePipboyShader(char* self)
 {
     char* result1 = InterfaceStrings_QPipboyMenu();
-    char* result2 = Interface3D_Renderer_GetByName(result1);
-    if (result2 != 0) {
-        Interface3D_Renderer_Disable(result2);
-        Interface3D_Renderer_Release(result2);
+    char* prenderer = Interface3D_Renderer_GetByName(result1);
+    if (prenderer != 0) {
+        Interface3D_Renderer_Disable(prenderer);
+        Interface3D_Renderer_Release(prenderer);
     }
     uint32_t value6 = BSFixedString_QEmptyString_local_static_guard;
     if ((value6 & 1) == 0) {

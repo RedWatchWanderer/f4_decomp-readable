@@ -2563,7 +2563,7 @@ void* BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(BSTObjectArena* apArg1)
     void* result;
     Object5* sub;
     void* value6;
-    Object7* value8;
+    Object7* presult;
     if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
     {
         Object4* value3;
@@ -2596,10 +2596,10 @@ void* BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(BSTObjectArena* apArg1)
             apArg1->pCurrHeadPos = value3;
         }
     }
-    value8 = apArg1->pCurrAddPos;
+    presult = apArg1->pCurrAddPos;
     ++apArg1->Size;
-    apArg1->pCurrAddPos = (Object7*)&value8->m8;
-    return value8;
+    apArg1->pCurrAddPos = (Object7*)&presult->m8;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_Reserve_bhkRagdollPenetrationUtil
 
@@ -2666,7 +2666,7 @@ void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(BSTObj
     void* result;
     Object5* sub;
     void* value6;
-    Object7* value8;
+    Object7* presult;
     if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
     {
         Object4* value3;
@@ -2699,10 +2699,10 @@ void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(BSTObj
             apArg1->pCurrHeadPos = value3;
         }
     }
-    value8 = apArg1->pCurrAddPos;
+    presult = apArg1->pCurrAddPos;
     ++apArg1->Size;
-    apArg1->pCurrAddPos = (Object7*)&value8->m8;
-    return value8;
+    apArg1->pCurrAddPos = (Object7*)&presult->m8;
+    return presult;
 }
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve
 

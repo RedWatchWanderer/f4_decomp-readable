@@ -2071,9 +2071,9 @@ void CombatGroup_IsTarget(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_IsInCombatWithActor(char* self, char* apActor)
 {
-    char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(self)->GetCombatGroup());
-    if (result2 != 0) {
-        CombatGroup_IsTarget(result2, apActor);
+    char* pcombatGroup = reinterpret_cast<char*>(reinterpret_cast<Actor*>(self)->GetCombatGroup());
+    if (pcombatGroup != 0) {
+        CombatGroup_IsTarget(pcombatGroup, apActor);
     }
 }
 

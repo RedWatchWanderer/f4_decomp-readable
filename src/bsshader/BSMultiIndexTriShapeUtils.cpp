@@ -818,8 +818,8 @@ void BSMultiIndexTriShape_RemoveAdditionalTriList(unsigned __int64);
 
 unsigned int BSMultiIndexTriShapeUtils_DoClearMultiIndexData_operator_call(void*, BSGeometry* apGeom)
 {
-	unsigned __int64 r0 = apGeom->IsMultiIndexTriShape();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 pmitrishape = apGeom->IsMultiIndexTriShape();
+	unsigned __int64 v0 = pmitrishape;
 	if (v0)
 	{
 	BSMultiIndexTriShape_RemoveAdditionalTriList(v0);

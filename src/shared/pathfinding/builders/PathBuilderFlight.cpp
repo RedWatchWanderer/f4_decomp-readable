@@ -1617,20 +1617,20 @@ void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(BSTLis
 {
   BSTListNode_PathBuilderFlight_ActionPathData* value1;
   uint64_t threadScrapHeap;
-  BSTListNode_PathBuilderFlight_ActionPathData* value3;
+  BSTListNode_PathBuilderFlight_ActionPathData* pcurrent;
 
   value1 = self->pList;
   if (value1 != 0) {
-    value3 = value1->pNext;
-    if (value3 != value1) {
+    pcurrent = value1->pNext;
+    if (pcurrent != value1) {
       do {
-        value1 = value3->pNext;
+        value1 = pcurrent->pNext;
         if (MemoryManager_Instance_uiinitFence != 2) {
           MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
         }
         threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-        ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value3));
-        value3 = value1;
+        ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(pcurrent));
+        pcurrent = value1;
       } while (reinterpret_cast<int64_t*>(value1) != (int64_t *)self->pList);
     }
     self->pList->pPrev = self->pList;

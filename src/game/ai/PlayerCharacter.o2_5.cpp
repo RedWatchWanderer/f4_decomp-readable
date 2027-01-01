@@ -11056,7 +11056,7 @@ void TESObjectCELL_QueueGrassData(uint64_t);
 uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t self,uint64_t arFunctor,int64_t apStartCell)
 
 {
-  int64_t value1;
+  int64_t pcell;
   uint32_t iDimension2;
   int64_t *get;
   uint32_t index2;
@@ -11070,14 +11070,14 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t self,uint64_t
       if (iDimension2 != 0) {
         do {
           get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
-          value1 = *get;
-          if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
+          pcell = *get;
+          if ((pcell != 0) && (((TESObjectCELL*)pcell)->cCellState == '\b')) {
             if (apStartCell != 0) {
-              if (apStartCell != value1) goto finish;
+              if (apStartCell != pcell) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_QueueReferences((uint64_t)(value1),(uint64_t)(0));
-            TESObjectCELL_QueueGrassData((uint64_t)(value1));
+            TESObjectCELL_QueueReferences((uint64_t)(pcell),(uint64_t)(0));
+            TESObjectCELL_QueueGrassData((uint64_t)(pcell));
           }
 finish:
           index2 = index2 + 1;

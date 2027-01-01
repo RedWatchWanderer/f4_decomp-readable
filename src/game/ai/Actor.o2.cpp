@@ -18862,8 +18862,8 @@ struct Type2_58
 
 void CachedUtils_SetCachedRadius(const Actor& arOwner, float afRadius)
 {
-	AIProcess* p3002 = arOwner.pCurrentProcess;
-	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
+	AIProcess* pprocess = arOwner.pCurrentProcess;
+	Type2_58* v1 = pprocess ? (Type2_58*)pprocess->p58 : 0;
 	if (v1)
 	{
 	v1->u2c = v1->u2c | 1;
@@ -18894,8 +18894,8 @@ struct Type2_58
 
 void CachedUtils_SetCachedWidth(const Actor& arOwner, float afWidth)
 {
-	AIProcess* p3002 = (AIProcess*)arOwner.pCurrentProcess;
-	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
+	AIProcess* pprocess = (AIProcess*)arOwner.pCurrentProcess;
+	Type2_58* v1 = pprocess ? (Type2_58*)pprocess->p58 : 0;
 	if (v1)
 	{
 	v1->u2c = v1->u2c | 2;
@@ -18926,8 +18926,8 @@ struct Type2_58
 
 void CachedUtils_SetCachedLength(const Actor& arOwner, float afLength)
 {
-	AIProcess* p3002 = (AIProcess*)arOwner.pCurrentProcess;
-	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
+	AIProcess* pprocess = (AIProcess*)arOwner.pCurrentProcess;
+	Type2_58* v1 = pprocess ? (Type2_58*)pprocess->p58 : 0;
 	if (v1)
 	{
 	v1->u2c = v1->u2c | 4;
@@ -18958,8 +18958,8 @@ struct Type2_58
 
 void CachedUtils_SetCachedForwardLength(const Actor& arOwner, float afLength)
 {
-	AIProcess* p3002 = (AIProcess*)arOwner.pCurrentProcess;
-	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
+	AIProcess* pprocess = (AIProcess*)arOwner.pCurrentProcess;
+	Type2_58* v1 = pprocess ? (Type2_58*)pprocess->p58 : 0;
 	if (v1)
 	{
 	v1->u2c = v1->u2c | 0x8000;
@@ -18990,8 +18990,8 @@ struct Type2_58
 
 void CachedUtils_SetCachedEyeLevel(const Actor& arOwner, float afEyeLevel)
 {
-	AIProcess* p3002 = (AIProcess*)arOwner.pCurrentProcess;
-	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
+	AIProcess* pprocess = (AIProcess*)arOwner.pCurrentProcess;
+	Type2_58* v1 = pprocess ? (Type2_58*)pprocess->p58 : 0;
 	if (v1)
 	{
 	v1->u2c = v1->u2c | 0x200;

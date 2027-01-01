@@ -1118,13 +1118,13 @@ struct Cls_arg2_inner {
 
 extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, PlayerRadiationDamageData* arData, uint8_t* abRemove)
 {
-    float xmm0 = PlayerRadiationDamageData_GetDamageAmount(arData);
+    float damageAmount = PlayerRadiationDamageData_GetDamageAmount(arData);
     Cls_arg2_inner* inner = static_cast<Cls_arg2_inner*>(arData->spEffect);
     uint32_t edx = inner->flags;
     edx >>= 0xf;
     uint8_t dl = static_cast<uint8_t>(~edx);
     int eax;
-    if ((dl & 1) != 0 && xmm0 > 0.0f) {
+    if ((dl & 1) != 0 && damageAmount > 0.0f) {
         eax = 0;
     } else {
         eax = 1;
@@ -1132,7 +1132,7 @@ extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, Player
     *abRemove = static_cast<uint8_t>(eax);
     if (static_cast<uint8_t>(eax) == 0) {
         float* rcx = static_cast<float*>(self->environmentalDamage);
-        *rcx = *rcx + xmm0;
+        *rcx = *rcx + damageAmount;
     }
     return BSContainer::Continue;
 }

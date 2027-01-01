@@ -8736,11 +8736,11 @@ uint64_t GameScript_ReadExtraData_lambda_fc5a5468(uint64_t, uint64_t);
 uint32_t GameScript_mem_ObjectReference_IsQuestItem(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf)
 {
     uint64_t outputValue1;
-    uint8_t outputValue2;
-    outputValue1 = reinterpret_cast<uintptr_t>(&outputValue2);
-    outputValue2 = 0;
+    uint8_t retVal;
+    outputValue1 = reinterpret_cast<uintptr_t>(&retVal);
+    retVal = 0;
     GameScript_ReadExtraData_lambda_fc5a5468(apSelf, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint8_t value4 = outputValue2;
+    const uint8_t value4 = retVal;
     return static_cast<uint32_t>(value4);
 }
 

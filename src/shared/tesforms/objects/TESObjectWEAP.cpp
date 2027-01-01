@@ -7497,20 +7497,20 @@ struct TESBoundObject {
 
 extern "C" void WeaponProperties_ModfDamageToWeaponMult(InstanceData* arData, void* arMod, TESBoundObject* apObj, uint8_t acRank)
 {
-    float xmm2;
+    float basedata;
     if (apObj != nullptr) {
         WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->func2b8(apObj);
         if (result != nullptr) {
             WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->func2b8(apObj);
-            xmm2 = result2->unkdc;
+            basedata = result2->unkdc;
         } else {
-            xmm2 = 0.0f;
+            basedata = 0.0f;
         }
     } else {
-        xmm2 = 0.0f;
+        basedata = 0.0f;
     }
     float xmm1 = arData->fDamageToWeaponMult;
-    float xmm0 = BGSMod_Property_Mod_StepValue_float(arMod, xmm1, xmm2, acRank);
+    float xmm0 = BGSMod_Property_Mod_StepValue_float(arMod, xmm1, basedata, acRank);
     arData->fDamageToWeaponMult = xmm0;
 }
 }   // namespace ns_WeaponProperties_ModfDamageToWeaponMult
@@ -12372,21 +12372,21 @@ uint64_t BGSMod_Property_Mod_StepValue_int(uint64_t, uint64_t, uint64_t, uint64_
 void WeaponProperties_ModcAccuracyBonus(layout::TESObjectWEAP_InstanceData* arData,uint64_t arMod,int64_t *apObj,uint8_t acRank)
 
 {
-  uint8_t value1;
+  uint8_t basedata;
   int64_t value2;
 
   if (apObj != (int64_t *)0x0) {
     value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
     if (value2 != 0) {
       value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
-      value1 = *(uint8_t *)(value2 + 0x136);
+      basedata = *(uint8_t *)(value2 + 0x136);
       goto finish;
     }
   }
-  value1 = 0;
+  basedata = 0;
 finish:
-  value1 = (uint8_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(arData->cAccuracyBonus),(uint64_t)(value1),(uint64_t)(acRank)));
-  arData->cAccuracyBonus = value1;
+  basedata = (uint8_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(arData->cAccuracyBonus),(uint64_t)(basedata),(uint64_t)(acRank)));
+  arData->cAccuracyBonus = basedata;
   return;
 }
 }   // namespace ns_WeaponProperties_ModcAccuracyBonus
@@ -12420,19 +12420,19 @@ struct InstanceData {
 
 extern "C" float WeaponProperties_ModfAttackSeconds(InstanceData* arData, void* arMod, void* apObj, uint8_t acRank)
 {
-    float xmm2;
+    float basedata;
     if (apObj != nullptr) {
         void* r = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
         if (r != nullptr) {
             void* r2 = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
-            xmm2 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r2) + 0xc0);
+            basedata = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r2) + 0xc0);
         } else {
-            xmm2 = 0.0f;
+            basedata = 0.0f;
         }
     } else {
-        xmm2 = 0.0f;
+        basedata = 0.0f;
     }
-    float result = BGSMod_Property_Mod_StepValue_float(arMod, arData->fAttackSeconds, xmm2, acRank);
+    float result = BGSMod_Property_Mod_StepValue_float(arMod, arData->fAttackSeconds, basedata, acRank);
     arData->fAttackSeconds = result;
     return result;
 }

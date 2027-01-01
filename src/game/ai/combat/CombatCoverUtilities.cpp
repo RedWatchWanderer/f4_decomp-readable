@@ -1476,13 +1476,13 @@ CombatObject*CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &m30, 4 + 8, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &m3c, 4 + 8, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &m48, 4 + 8, 4);
-    int result20 = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(&SecondaryThreatArray_pBuffer, result20);
-    unsigned __int64 value25 = result20;
-    if (result20 != 0)
+    int saveGameArrayCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
+    BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(&SecondaryThreatArray_pBuffer, saveGameArrayCount);
+    unsigned __int64 value25 = saveGameArrayCount;
+    if (saveGameArrayCount != 0)
     {
         __int64 cur = 0;
-        unsigned __int64 cur2 = (unsigned int)result20;
+        unsigned __int64 cur2 = (unsigned int)saveGameArrayCount;
         do
         {
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (uint8_t*)SecondaryThreatArray_pBuffer + cur, 4 + 8, 4);

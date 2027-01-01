@@ -720,7 +720,7 @@ void BGSSaveGameBuffer_SaveVariableSizedValue(uint8_t*, uint32_t);
 
 void ExtraCulledBone_SaveGame(uint8_t* self, uint8_t* apSaveGameBuffer)
 {
-    uint32_t v0;
+    uint32_t saveGameArrayCount;
     uint8_t* v1;
     uint64_t v2;
     uint64_t v3;
@@ -728,12 +728,12 @@ void ExtraCulledBone_SaveGame(uint8_t* self, uint8_t* apSaveGameBuffer)
     uint64_t v5;
     uint64_t t0;
     uint8_t* string;
-    v0 = ((((uint64_t)(self + 0x18) != (uint64_t)0)) ? (((fields::ExtraCulledBone *)self)->CulledBoneA_iSize) : (0));
+    saveGameArrayCount = ((((uint64_t)(self + 0x18) != (uint64_t)0)) ? (((fields::ExtraCulledBone *)self)->CulledBoneA_iSize) : (0));
     v1 = ((((uint64_t)(self + 0x18) != (uint64_t)0)) ? ((self + 0x18)) : (0));
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, v0);
-    if ((v0 != 0)) {
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, saveGameArrayCount);
+    if ((saveGameArrayCount != 0)) {
         v2 = 0;
-        v3 = (uint64_t)v0;
+        v3 = (uint64_t)saveGameArrayCount;
         do {
             t0 = *(uint64_t*)(v1);
             string = BSFixedString_QString((uint8_t*)(t0 + v2));

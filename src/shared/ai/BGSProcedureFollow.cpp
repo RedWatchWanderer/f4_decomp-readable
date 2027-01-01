@@ -1305,11 +1305,11 @@ void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool abRide
 {
 	Local10 kLocal10;
 	Actor* ractor = apArg1.rParams->rProcessingActor;
-	unsigned __int64 u3002 = apArg1.rParams->rProcessingActor->pCurrentProcess;
-	if (u3002)
+	unsigned __int64 pproc = apArg1.rParams->rProcessingActor->pCurrentProcess;
+	if (pproc)
 	{
 	kLocal10.u0 = hTarget;
-	AIProcess_SetFollowTarget(u3002, &kLocal10);
+	AIProcess_SetFollowTarget(pproc, &kLocal10);
 	unsigned int eprocLevel = Actor_GetProcessLevel(ractor);
 	if ((unsigned int)eprocLevel)
 	{
@@ -1325,7 +1325,7 @@ void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool abRide
 	if (hTarget == hPlayer)
 	{
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-	AIProcess_SetLastTimeProcessed(u3002, hour - 1.0f, 1);
+	AIProcess_SetLastTimeProcessed(pproc, hour - 1.0f, 1);
 	}
 	}
 	else

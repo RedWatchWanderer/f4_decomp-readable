@@ -2970,7 +2970,7 @@ PipboyPrimitiveValue_BGSLocalizedString* PipboyObject_CreateMember_BGSLocalizedS
     const BSFixedString* arName,
     const BGSLocalizedString* aValue)
 {
-    void* v6;
+    void* pmember;
     __int64 aRhs[1];
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2978,23 +2978,23 @@ PipboyPrimitiveValue_BGSLocalizedString* PipboyObject_CreateMember_BGSLocalizedS
         MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
 
-    v6 = MemoryManager_Allocate((char*)MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    pmember = MemoryManager_Allocate((char*)MemoryManager_Instance_cbuffer, 0x20, 0, false);
 
-    if (v6 != nullptr)
+    if (pmember != nullptr)
     {
         BSFixedStringCS_ctor_2(aRhs, aValue);
-        PipboyValue_ctor(v6, thisPtr);
-        *(__int64*)v6 = (__int64)PipboyPrimitiveValue_BGSLocalizedString_vftable;
-        BSFixedStringCS_ctor_2((void*)((char*)v6 + 0x18), aRhs);
+        PipboyValue_ctor(pmember, thisPtr);
+        *(__int64*)pmember = (__int64)PipboyPrimitiveValue_BGSLocalizedString_vftable;
+        BSFixedStringCS_ctor_2((void*)((char*)pmember + 0x18), aRhs);
         BSFixedStringCS_dtor(aRhs);
     }
     else
     {
-        v6 = nullptr;
+        pmember = nullptr;
     }
 
-    PipboyObject_AddMember(thisPtr, arName, (PipboyValue*)v6);
-    return (PipboyPrimitiveValue_BGSLocalizedString*)v6;
+    PipboyObject_AddMember(thisPtr, arName, (PipboyValue*)pmember);
+    return (PipboyPrimitiveValue_BGSLocalizedString*)pmember;
 }
 }   // namespace ns_PipboyObject_CreateMember_BGSLocalizedString
 

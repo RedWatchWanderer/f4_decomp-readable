@@ -332,13 +332,13 @@ void BSScript_Struct_DestructVariables(Struct* self)
         return;
     } else {
         layout::BSScript_StructTypeInfo* value151 = self->pType.pPtr;
-        const uint32_t value191 = value151->VariablesA.iSize;
-        if (value191 == 0) {
+        const uint32_t uicount = value151->VariablesA.iSize;
+        if (uicount == 0) {
             self->bConstructed = false;
             return;
         } else {
             uint64_t loopValue1 = reinterpret_cast<uint64_t>(self) + 0x20;
-            uint64_t loopValue2 = static_cast<uint64_t>(value191);
+            uint64_t loopValue2 = static_cast<uint64_t>(uicount);
             for (;;) {
                 BSScript_Variable_Cleanup(loopValue1);
                 loopValue1 = (loopValue1 + 16);

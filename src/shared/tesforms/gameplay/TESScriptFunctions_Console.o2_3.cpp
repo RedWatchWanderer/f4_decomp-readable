@@ -3525,35 +3525,35 @@ uint32_t std_basic_stringbuf_Getstate(uint64_t self,uint8_t _Mode)
 
 {
 
-  uint32_t value1;
+  uint32_t _State;
 
-  value1 = 0;
+  _State = 0;
 
   if ((_Mode & 1) == 0) {
 
-    value1 = 4;
+    _State = 4;
 
   }
 
   if ((_Mode & 2) == 0) {
 
-    value1 = value1 | 2;
+    _State = _State | 2;
 
   }
 
   if ((_Mode & 8) != 0) {
 
-    value1 = value1 | 8;
+    _State = _State | 8;
 
   }
 
   if ((_Mode & 4) != 0) {
 
-    value1 = value1 | 0x10;
+    _State = _State | 0x10;
 
   }
 
-  return value1;
+  return _State;
 
 }
 

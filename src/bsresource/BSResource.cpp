@@ -2916,17 +2916,17 @@ uint64_t BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor(Locat
 
   Location* value1;
 
-  uint64_t value2;
+  uint64_t eresult;
 
   value1 = self->pLhs;
 
-  value2 = 0;
+  eresult = 0;
 
   if ((value1 != 0) &&
 
-     (value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arFunctor->rTraverser)), (int)value2 == 0)) {
+     (eresult = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arFunctor->rTraverser)), (int)eresult == 0)) {
 
-    return value2;
+    return eresult;
 
   }
 
@@ -2934,11 +2934,11 @@ uint64_t BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor(Locat
 
   if (value1 != 0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arFunctor->rTraverser));
+    eresult = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arFunctor->rTraverser));
 
   }
 
-  return value2;
+  return eresult;
 
 }
 }   // namespace ns_BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor

@@ -247,9 +247,9 @@ uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 void TESModel_LoadFlags(uint64_t apModel, uint64_t apFile)
 {
-    uint8_t outputValue1;
-    TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&outputValue1), 1);
-    const uint8_t value2 = outputValue1;
+    uint8_t cflags;
+    TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&cflags), 1);
+    const uint8_t value2 = cflags;
     *reinterpret_cast<uint8_t*>(apModel + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
 }
 

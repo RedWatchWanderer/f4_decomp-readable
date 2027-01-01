@@ -195,15 +195,15 @@ extern void CombatInventory_ForceEquipmentUpdate(uint64_t);
 
 void CombatBehaviorContextFlee_Enter(void)
 {
-  int64_t value1;
+  int64_t pcombatController;
 
-  value1 = *(int64_t *)
+  pcombatController = *(int64_t *)
            (*(int64_t *)
              (*(int64_t *)
                &CombatBehaviorController_pCurrentThread + 0x158) + 0x68);
-  *(uint8_t *)(*(int64_t *)(value1 + 0x48) + 0x6d) = 1;
-  CombatController_ForceUpdateCombatArea((uint64_t)(value1));
-  CombatInventory_ForceEquipmentUpdate((uint64_t)(*(uint64_t *)(value1 + 0x50)));
+  *(uint8_t *)(*(int64_t *)(pcombatController + 0x48) + 0x6d) = 1;
+  CombatController_ForceUpdateCombatArea((uint64_t)(pcombatController));
+  CombatInventory_ForceEquipmentUpdate((uint64_t)(*(uint64_t *)(pcombatController + 0x50)));
   return;
 }
 }   // namespace ns_CombatBehaviorContextFlee_Enter

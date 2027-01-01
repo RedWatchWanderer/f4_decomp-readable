@@ -703,7 +703,7 @@ extern "C" int CombatPathingGoalPolicyFindAttackLocation_CalculateKey(CombatPath
     uint8_t* rax = self->spAimController;
     float z = arLocation->z;
     float y = arLocation->y;
-    float out0 = 0.0f;
+    float fheadingAngle = 0.0f;
     float flookingAngle = 0.0f;
     z -= *reinterpret_cast<float*>(rax + 0x20);
     y -= *reinterpret_cast<float*>(rax + 0x1c);
@@ -713,10 +713,10 @@ extern "C" int CombatPathingGoalPolicyFindAttackLocation_CalculateKey(CombatPath
     in[0] = x;
     in[1] = y;
     in[2] = z;
-    CombatUtilities_GetAimAnglesFromVector(in, &out0, &flookingAngle);
+    CombatUtilities_GetAimAnglesFromVector(in, &fheadingAngle, &flookingAngle);
     float scale = 1.0f / fCombatFindAttackLocationKeyAngle_uValue_str;
     float q = RAD_TO_DEG_CombatBehaviorFindAttackLocation;
-    float a = q * out0 * scale;
+    float a = q * fheadingAngle * scale;
     float b = q * flookingAngle * scale;
     int ic = static_cast<int>(b);
     int ia = static_cast<int>(a);

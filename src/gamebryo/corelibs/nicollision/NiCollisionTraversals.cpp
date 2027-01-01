@@ -2099,13 +2099,13 @@ unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, NiCollisionGrou
 
 unsigned int NiCollisionTraversals_Find_NIBOUNDvsNIBOUND(void*, NiAVObject* pkObj1, Arg2* pkObj2, bool bCalcNormals, NiCollisionGroup_Intersect* kIntr, Arg5* bCollision)
 {
-	Type5_100* p1002 = pkObj1->m_spCollisionObject;
-	Type4_100* p1003 = pkObj2->m_spCollisionObject;
+	Type5_100* pkCD1 = pkObj1->m_spCollisionObject;
+	Type4_100* pkCD2 = pkObj2->m_spCollisionObject;
 	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)((unsigned char)bCalcNormals), &kIntr->kNormal0, &kIntr->k3c);
 	if ((unsigned char)k3c2)
 	{
 	bCollision->u0 = 1;
-	return NiCollisionData_FindCollisionProcessing(p1002, kIntr, p1002->u30, p1003->u30);
+	return NiCollisionData_FindCollisionProcessing(pkCD1, kIntr, pkCD1->u30, pkCD2->u30);
 
 	}
 	return 0;
@@ -2527,13 +2527,13 @@ unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, NiCollisionGrou
 
 unsigned int NiCollisionTraversals_Find_ABVvsABV(void*, NiAVObject* pkObj1, Arg2* pkObj2, bool bCalcNormals, NiCollisionGroup_Intersect* kIntr, Arg5* bCollision)
 {
-	Type5_100* p1002 = pkObj1->m_spCollisionObject;
-	Type4_100* p1003 = pkObj2->m_spCollisionObject;
+	Type5_100* pkCD1 = pkObj1->m_spCollisionObject;
+	Type4_100* pkCD2 = pkObj2->m_spCollisionObject;
 	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)((unsigned char)bCalcNormals), &kIntr->kNormal0, &kIntr->k3c);
 	if ((unsigned char)k3c2)
 	{
 	bCollision->u0 = 1;
-	return NiCollisionData_FindCollisionProcessing(p1002, kIntr, p1002->u30, p1003->u30);
+	return NiCollisionData_FindCollisionProcessing(pkCD1, kIntr, pkCD1->u30, pkCD2->u30);
 
 	}
 	return 0;

@@ -3991,13 +3991,13 @@ public:
 
 uint64_t CombatPathDestinationNone_SetupRequest(uint64_t self, uint64_t apPath)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_a*>(apPath)->GetRequest();
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x144);
+    const uint64_t prequest = reinterpret_cast<DispatchInterface_a*>(apPath)->GetRequest();
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(prequest + 0x144);
     if ((static_cast<uint8_t>((value3 >> 1)) & 1) != 0) {
-        return callResult1;
+        return prequest;
     }
-    *reinterpret_cast<uint8_t*>(callResult1 + 0x82) = (*reinterpret_cast<const uint8_t*>(callResult1 + 0x82) | 2);
-    return callResult1;
+    *reinterpret_cast<uint8_t*>(prequest + 0x82) = (*reinterpret_cast<const uint8_t*>(prequest + 0x82) | 2);
+    return prequest;
 }
 
 // @f4 0x1411dd4b0  game/ai/combat/CombatPath.cpp:1364
@@ -5441,14 +5441,14 @@ static __forceinline void DecRefCount(uint8_t *obj)
 bool CombatPathManager_QueuePath(uint8_t *self,uint8_t *apPath, uint8_t *arspRequest)
 {
     uint8_t *v2;
-    bool v5;
+    bool bresult;
     uint8_t *movementControllerNPC;
     int64_t *v7;
     uint32_t home_10;
     uint8_t *spactor [2];
 
     home_10 = ((fields::CombatPath *)apPath)->hActor_iBits;
-    v5 = false;
+    bresult = false;
     spactor[0] = (uint8_t *)0x0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint8_t *)&home_10, (uint8_t *)spactor);
     v2 = spactor[0];
@@ -5458,11 +5458,11 @@ bool CombatPathManager_QueuePath(uint8_t *self,uint8_t *apPath, uint8_t *arspReq
         if (v7 != (int64_t *)0x0) {
             ((BSPathingRequest *)(*(uint8_t **)arspRequest))->RemoveAvoidNodes((BSPathingAvoidNode::AVOID_NODE_TYPE)(2));
             (*(void (**)(int64_t *, uint8_t *))(*v7 + 0x10))(v7,arspRequest);
-            v5 = CombatPathManager_QueueRequest(self,apPath,arspRequest);
+            bresult = CombatPathManager_QueueRequest(self,apPath,arspRequest);
         }
         DecRefCount(v2 + 0x20);
     }
-    return v5;
+    return bresult;
 }
 }   // namespace ns_CombatPathManager_QueuePath
 

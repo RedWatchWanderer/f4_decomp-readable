@@ -103,10 +103,10 @@ void ScopeMenu_dtor(char* self)
     *reinterpret_cast<char**>(((self + 0x48) - 0x38)) = ScopeMenu_vftable_BSInputEventUser;
     char* value1 = pPlayer;
     *((value1 + 0xE01)) &= 0xF7;
-    char* result2 = Interface3D_Renderer_GetByName((self + 0x48));
-    if (result2 != 0) {
-        Interface3D_Renderer_Disable(result2);
-        Interface3D_Renderer_Release(result2);
+    char* prenderer = Interface3D_Renderer_GetByName((self + 0x48));
+    if (prenderer != 0) {
+        Interface3D_Renderer_Disable(prenderer);
+        Interface3D_Renderer_Release(prenderer);
     }
     char* value6 = *reinterpret_cast<char**>((self + 0xF0));
     if (value6 != 0) {

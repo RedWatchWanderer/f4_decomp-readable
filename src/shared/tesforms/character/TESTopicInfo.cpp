@@ -1245,19 +1245,19 @@ void TESTopicInfo_CreateGroupData(TESTopicInfo* self, FORM* apOutGroupFORM, FORM
     if (!(reinterpret_cast<uintptr_t>(apOutGroupFORM) == 0)) {
         apOutGroupFORM->form = 0;
         if (!(reinterpret_cast<uintptr_t>(apParentGroup) == 0)) {
-            const uint64_t value401 = reinterpret_cast<uint64_t>(self->pParentTopic);
-            if (!(value401 == 0)) {
+            const uint64_t pparenttopic = reinterpret_cast<uint64_t>(self->pParentTopic);
+            if (!(pparenttopic == 0)) {
                 const uint32_t value491 = apParentGroup->GroupData_iFormID;
                 if (!(value491 == 0)) {
                     if (!(value491 != 10)) {
                         const uint32_t value621 = apParentGroup->GroupData_flags;
                         const uint64_t callResult661 = TESForm_GetFormByNumericID(value621);
-                        const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value401 + 0x40);
+                        const uint64_t value711 = *reinterpret_cast<const uint64_t*>(pparenttopic + 0x40);
                         if (!(callResult661 != value711)) {
                             const uint32_t value771 = formEnumString_2_iFormString;
                             apOutGroupFORM->iFormID = 7;
                             apOutGroupFORM->form = value771;
-                            const uint32_t value921 = *reinterpret_cast<const uint32_t*>(value401 + 0x14);
+                            const uint32_t value921 = *reinterpret_cast<const uint32_t*>(pparenttopic + 0x14);
                             apOutGroupFORM->length = 0;
                             apOutGroupFORM->iVersionControl = 0;
                             apOutGroupFORM->flags = value921;
@@ -1270,7 +1270,7 @@ void TESTopicInfo_CreateGroupData(TESTopicInfo* self, FORM* apOutGroupFORM, FORM
                         const uint32_t value1321 = formEnumString_2_iFormString;
                         apOutGroupFORM->iFormID = 10;
                         apOutGroupFORM->form = value1321;
-                        const uint64_t value1471 = *reinterpret_cast<const uint64_t*>(value401 + 0x40);
+                        const uint64_t value1471 = *reinterpret_cast<const uint64_t*>(pparenttopic + 0x40);
                         const uint32_t value1511 = *reinterpret_cast<const uint32_t*>(value1471 + 0x14);
                         apOutGroupFORM->length = 0;
                         apOutGroupFORM->iVersionControl = 0;

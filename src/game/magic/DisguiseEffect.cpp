@@ -568,8 +568,8 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
             if (tmp != 0)
             {
                 Object3* value2 = (Object3*)tmp;
-                void* result2 = MagicTarget_FindEffect(&tmp->m110, EffectArchetypes::DISGUISE, 1);
-                apThis->pDisguiseEffect = (DisguiseEffect*)result2;
+                void* peffect = MagicTarget_FindEffect(&tmp->m110, EffectArchetypes::DISGUISE, 1);
+                apThis->pDisguiseEffect = (DisguiseEffect*)peffect;
                 NiRefObject* sub = (NiRefObject*)&value2->m20;
                 long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
                 if (((result3 - 1) & 0x3ff) == 0)

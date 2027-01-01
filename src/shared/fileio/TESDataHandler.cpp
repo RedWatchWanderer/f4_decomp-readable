@@ -6986,7 +6986,7 @@ void TESObjectCELL_AttachModels(uint64_t, uint8_t);
 uint64_t GridCellArray_ForEachAttachedCell_lambda_48af346b(int64_t self,uint64_t arFunctor,int64_t apStartCell)
 
 {
-  int64_t value1;
+  int64_t pcell;
   uint32_t iDimension2;
   int64_t *get;
   uint32_t index2;
@@ -7000,14 +7000,14 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_48af346b(int64_t self,uint64_t
       if (iDimension2 != 0) {
         do {
           get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
-          value1 = *get;
-          if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
+          pcell = *get;
+          if ((pcell != 0) && (((TESObjectCELL*)pcell)->cCellState == '\b')) {
             if (apStartCell != 0) {
-              if (apStartCell != value1) goto finish;
+              if (apStartCell != pcell) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_AttachToWorld((uint64_t)(value1),(uint64_t)(*(uint64_t *)(tes + 0x20)));
-            TESObjectCELL_AttachModels((uint64_t)(value1),(uint8_t)(1));
+            TESObjectCELL_AttachToWorld((uint64_t)(pcell),(uint64_t)(*(uint64_t *)(tes + 0x20)));
+            TESObjectCELL_AttachModels((uint64_t)(pcell),(uint8_t)(1));
           }
 finish:
           index2 = index2 + 1;
@@ -7032,7 +7032,7 @@ void TESObjectCELL_Clear3D(uint64_t);
 uint64_t GridCellArray_ForEachAttachedCell_lambda_75764778(int64_t self,uint64_t arFunctor,int64_t apStartCell)
 
 {
-  int64_t value1;
+  int64_t pcell;
   uint32_t iDimension2;
   int64_t *get;
   uint32_t index2;
@@ -7046,16 +7046,16 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_75764778(int64_t self,uint64_t
       if (iDimension2 != 0) {
         do {
           get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
-          value1 = *get;
-          if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
+          pcell = *get;
+          if ((pcell != 0) && (((TESObjectCELL*)pcell)->cCellState == '\b')) {
             if (apStartCell != 0) {
-              if (apStartCell != value1) goto finish;
+              if (apStartCell != pcell) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_Detach((uint64_t)(value1),(uint8_t)(1),(uint64_t)(0));
-            TESObjectCELL_ClearWaterObjects((uint64_t)(value1));
-            TESObjectCELL_ClearReference3D((uint64_t)(value1));
-            TESObjectCELL_Clear3D((uint64_t)(value1));
+            TESObjectCELL_Detach((uint64_t)(pcell),(uint8_t)(1),(uint64_t)(0));
+            TESObjectCELL_ClearWaterObjects((uint64_t)(pcell));
+            TESObjectCELL_ClearReference3D((uint64_t)(pcell));
+            TESObjectCELL_Clear3D((uint64_t)(pcell));
           }
 finish:
           index2 = index2 + 1;
@@ -7080,7 +7080,7 @@ void TESObjectCELL_Clear3D(uint64_t);
 uint64_t GridCellArray_ForEachAttachedCell_lambda_dbd4a933(int64_t self,uint64_t arFunctor,int64_t apStartCell)
 
 {
-  int64_t value1;
+  int64_t pcell;
   uint32_t iDimension2;
   int64_t *get;
   uint32_t index2;
@@ -7094,16 +7094,16 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_dbd4a933(int64_t self,uint64_t
       if (iDimension2 != 0) {
         do {
           get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
-          value1 = *get;
-          if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
+          pcell = *get;
+          if ((pcell != 0) && (((TESObjectCELL*)pcell)->cCellState == '\b')) {
             if (apStartCell != 0) {
-              if (apStartCell != value1) goto finish;
+              if (apStartCell != pcell) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_Detach((uint64_t)(value1),(uint8_t)(1),(uint64_t)(0));
-            TESObjectCELL_ClearWaterObjects((uint64_t)(value1));
-            TESObjectCELL_ClearReference3D((uint64_t)(value1));
-            TESObjectCELL_Clear3D((uint64_t)(value1));
+            TESObjectCELL_Detach((uint64_t)(pcell),(uint8_t)(1),(uint64_t)(0));
+            TESObjectCELL_ClearWaterObjects((uint64_t)(pcell));
+            TESObjectCELL_ClearReference3D((uint64_t)(pcell));
+            TESObjectCELL_Clear3D((uint64_t)(pcell));
           }
 finish:
           index2 = index2 + 1;

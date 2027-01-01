@@ -655,33 +655,33 @@ void NiAnimationKey_GuaranteeKeyAtStartAndEnd(int, int, void*, void*, float, flo
 void NiTransformData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime)
 {
     int tmp;
-    void* tmp2;
+    void* pkKeys;
     if (this->m_usNumRotKeys != 0)
     {
         int value = this->m_eRotType;
         tmp = this->m_usNumRotKeys;
-        tmp2 = this->m_pkRotKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::ROTKEY, value, &tmp2, &tmp, fStartTime, fEndTime);
+        pkKeys = this->m_pkRotKeys;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::ROTKEY, value, &pkKeys, &tmp, fStartTime, fEndTime);
         this->m_usNumRotKeys = (*(unsigned short*)&tmp);
-        this->m_pkRotKeys = tmp2;
+        this->m_pkRotKeys = pkKeys;
     }
     if (this->m_usNumPosKeys != 0)
     {
         int value2 = this->m_ePosType;
         tmp = this->m_usNumPosKeys;
-        tmp2 = this->m_pkPosKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::POSKEY, value2, &tmp2, &tmp, fStartTime, fEndTime);
+        pkKeys = this->m_pkPosKeys;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::POSKEY, value2, &pkKeys, &tmp, fStartTime, fEndTime);
         this->m_usNumPosKeys = (*(unsigned short*)&tmp);
-        this->m_pkPosKeys = tmp2;
+        this->m_pkPosKeys = pkKeys;
     }
     if (this->m_usNumScaleKeys != 0)
     {
         int value3 = this->m_eScaleType;
         tmp = this->m_usNumScaleKeys;
-        tmp2 = this->m_pkScaleKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value3, &tmp2, &tmp, fStartTime, fEndTime);
+        pkKeys = this->m_pkScaleKeys;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value3, &pkKeys, &tmp, fStartTime, fEndTime);
         this->m_usNumScaleKeys = (*(unsigned short*)&tmp);
-        this->m_pkScaleKeys = tmp2;
+        this->m_pkScaleKeys = pkKeys;
     }
 }
 

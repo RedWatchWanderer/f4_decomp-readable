@@ -972,7 +972,7 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, NiPSysMeshUpdate
     layout::NiPointer_NiAVObject* v1019;
     __int64 v1021;
     __int64 v1022;
-    __int64 v1027;
+    __int64 pclone;
     __int64 v1036;
     unsigned int v1037;
     __int64 v1038;
@@ -1013,11 +1013,11 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, NiPSysMeshUpdate
                 if (v1020 != (__int64)0) {
                     v1021 = (__int64)(*(__int64*)((char*)(v1020)));
                     v1022 = (__int64)((__int64)&lframe);
-                    v1027 = (__int64)((vc0*)(v1020))->CreateClone((__int64)(v1022));
+                    pclone = (__int64)((vc0*)(v1020))->CreateClone((__int64)(v1022));
                     v1036 = (__int64)((__int64)&v_lh2);
                     v1037 = (unsigned int)(i);
                     v1038 = (__int64)(((__int64)((__int64)(self))));
-                    v1039 = (__int64)(v1027);
+                    v1039 = (__int64)(pclone);
                     v_lh2.m_p = v1009;
                     NiPSysMeshUpdateModifier_SetMeshAt((__int64)(v1038), (int)((unsigned int)(v1037)), (__int64)(v1039), (__int64)&v_lh2);
                     if (v_lh2) {

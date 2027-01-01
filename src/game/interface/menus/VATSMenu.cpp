@@ -3365,13 +3365,13 @@ uint32_t VATSMenu_lambda_1d21f37d_operator_call(char* self, char* arREFR)
         void* f8;
     };
     Local20 out1;
-    uint8_t out2;
+    uint8_t btargeted;
     char* value1 = *reinterpret_cast<char**>(self);
     out1.f0 = arREFR;
-    out2 = 0x0;
-    out1.f8 = &out2;
+    btargeted = 0x0;
+    out1.f8 = &btargeted;
     BSTArray_ForEach_lambda_b157552f((value1 + 0x6A0), &out1);
-    uint8_t value3 = out2;
+    uint8_t value3 = btargeted;
     return value3;
 }
 }   // namespace ns_VATSMenu_lambda_1d21f37d_operator_call

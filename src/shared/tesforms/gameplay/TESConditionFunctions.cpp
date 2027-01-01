@@ -21598,7 +21598,7 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
 {
     struct { __int64 q[1]; } sptar;
     __int64 v1003;
-    __int64 v1010;
+    __int64 pscene;
     __int64 v1019;
     __int64 v1020;
     __int64 lastTarget;
@@ -21619,10 +21619,10 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
     unsigned int t12;
     v1003 = (__int64)(*(__int64*)((char*)((__int64)(arData))));
     (*(__int64*)((char*)(v1003)));
-    v1010 = (__int64)((TESObjectREFR*)(v1003))->GetCurrentScene();
-    if (v1010 != (__int64)0) {
+    pscene = (__int64)((TESObjectREFR*)(v1003))->GetCurrentScene();
+    if (pscene != (__int64)0) {
         v1019 = (__int64)((__int64)&v_lh0);
-        v1020 = (__int64)(v1010);
+        v1020 = (__int64)(pscene);
         lastTarget = (__int64)BGSScene_GetLastTarget((__int64)(v1020), (__int64)(v1019));
         v1034 = (__int64)((__int64)&sptar);
         v1035 = (unsigned int)((unsigned int)0);

@@ -522,8 +522,8 @@ void TESActorBase_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     if ((static_cast<uint8_t>((value5 >> 5)) & 1) == 0) {
         return;
     }
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_53*>(self + 0x120)->GetFullName();
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult5, 0);
+    const uint64_t pfullname = reinterpret_cast<DispatchInterface_53*>(self + 0x120)->GetFullName();
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, pfullname, 0);
     return;
 }
 
