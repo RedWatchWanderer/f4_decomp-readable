@@ -4226,7 +4226,8 @@ struct Actor : TESForm {
 };
 
 // Interrupts the form's casting: actors directly, other references through their caster extra data.
-bool Script_InterruptCastFunction(void* apParameters, void* apCompiledParams, TESForm* apRefObject) {
+bool Script_InterruptCastFunction(void* apParameters, void* apCompiledParams, TESForm* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+    ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset) {
     if (apRefObject) {
         Actor* pact = apRefObject->cFormType == 0x41 ? static_cast<Actor*>(apRefObject) : 0;
         if (pact) {

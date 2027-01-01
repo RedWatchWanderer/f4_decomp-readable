@@ -233918,7 +233918,7 @@
 },
 {
 "address":"0x1402d20b0",
-"symbol":"?RemoveFirstEqual_BGSDefaultObject@ns_RemoveFirstEqual_BGSDefaultObject@@YA_NPEAUPointerArray@1@PEAPEAX@Z",
+"symbol":"?RemoveFirstEqual_BGSDefaultObject@ns_RemoveFirstEqual_BGSDefaultObject@@YA_NPEAUPointerArray@1@PEAPEAXAEBU?$ArrayEqualFunctor@PEAVBGSDefaultObject@@PEAV1@@@@Z",
 "size":160
 },
 {
