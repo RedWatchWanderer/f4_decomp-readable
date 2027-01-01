@@ -2372,15 +2372,15 @@ void VATS_DestroyVATSLight(VATS* self)
     if (!(self->spVATSLight.m_pObject == 0)) {
         ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, self->spVATSLight.m_pObject->spLight.m_pObject);
         const uint64_t value481 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St);
-        NiLight* value511 = self->spVATSLight.m_pObject->spLight.m_pObject;
-        (*reinterpret_cast<const MemberCallback_3a*>(value481 + 0x1e8))(BSShaderManager_St, reinterpret_cast<uint64_t>(value511));
-        BSLight* value641 = self->spVATSLight.m_pObject;
-        if (!(value641 == 0)) {
+        NiLight* light = self->spVATSLight.m_pObject->spLight.m_pObject;
+        (*reinterpret_cast<const MemberCallback_3a*>(value481 + 0x1e8))(BSShaderManager_St, reinterpret_cast<uint64_t>(light));
+        BSLight* vatsLight = self->spVATSLight.m_pObject;
+        if (!(vatsLight == 0)) {
             self->spVATSLight.m_pObject = nullptr;
-            const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
+            const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(vatsLight)->value));
             if (!(atomicValue811 != 0)) {
-                const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value641);
-                reinterpret_cast<NiRefObject*>(value641)->DeleteThis();
+                const uint64_t value871 = *reinterpret_cast<const uint64_t*>(vatsLight);
+                reinterpret_cast<NiRefObject*>(vatsLight)->DeleteThis();
             }
         }
     }

@@ -6867,8 +6867,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterReanimate_GetClassType_local_static_guard |= 1;
             CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterReanimate");
         }
-        uint32_t value2 = CombatMagicCasterReanimate_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterReanimate_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterReanimate;
 }

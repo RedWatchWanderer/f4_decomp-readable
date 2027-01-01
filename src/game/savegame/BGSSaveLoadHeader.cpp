@@ -460,11 +460,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadFileEntry_SetPlayerName(BGSSaveLoadFileEntry* self, char* apString)
 {
-    char* value2 = self->pPlayerName;
+    char* playerName = self->pPlayerName;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, playerName, 0);
     self->pPlayerName = reinterpret_cast<char*>(apString);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayerName

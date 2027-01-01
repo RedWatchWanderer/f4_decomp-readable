@@ -5721,8 +5721,8 @@ void TESObjectREFR::AttachAllChildRef3D()
                     if (value16 != 0)
                     {
                         NiRefObject* sub = (NiRefObject*)&value16->m20;
-                        long result12 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                        if (((result12 - 1) & 0x3ff) == 0)
+                        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                        if (((oldRefCount - 1) & 0x3ff) == 0)
                         {
                             sub->DeleteThis();
                         }

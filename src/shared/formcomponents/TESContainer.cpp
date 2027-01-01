@@ -199,9 +199,9 @@ void ContainerObject_InitItem(uint64_t self, uint64_t apOwner)
             reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
         }
     }
-    const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (!(value1141 == 0)) {
-        ContainerItemExtra_InitItem(value1141, apOwner);
+    const uint64_t itemExtra = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (!(itemExtra == 0)) {
+        ContainerItemExtra_InitItem(itemExtra, apOwner);
     }
 }
 }   // namespace ns_ContainerObject_InitItem

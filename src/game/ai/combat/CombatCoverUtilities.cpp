@@ -2104,15 +2104,15 @@ char CombatCoverSearch::CombatCoverSearch_CheckSearchArea(NiPoint3* arLocation, 
     {
         StackObj20 tmp;
         void* tmp2;
-        float value2 = arLocation->x;
-        float value3 = arLocation->y;
+        float locationX = arLocation->x;
+        float locationY = arLocation->y;
         tmp.m0 = 0;
-        float value4 = arLocation->z;
-        tmp.m4 = value2;
-        tmp.m8 = value3;
+        float locationZ = arLocation->z;
+        tmp.m4 = locationX;
+        tmp.m8 = locationY;
         tmp.m2 = CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
         tmp2 = &tmp;
-        tmp.mc = value4;
+        tmp.mc = locationZ;
         tmp.m3 = 0;
         return BSTArray_ForEach_lambda_162f7a33(((uint8_t*)searchArea) + 0x10, &tmp2) == BSContainer::Continue;
     }

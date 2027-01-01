@@ -630,22 +630,22 @@ public:
 
 void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Destroy(StorageType* arStorage)
 {
-    NiNode* value131 = arStorage->spNode.m_pObject;
-    if (!(value131 == 0)) {
+    NiNode* node = arStorage->spNode.m_pObject;
+    if (!(node == 0)) {
         arStorage->spNode.m_pObject = nullptr;
-        const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+        const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(node)->value));
         if (!(atomicValue281 != 0)) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(node);
+            reinterpret_cast<NiRefObject*>(node)->DeleteThis();
         }
     }
-    LoadTask* value401 = arStorage->spOwner.m_pObject;
-    if (!(value401 == 0)) {
+    LoadTask* owner = arStorage->spOwner.m_pObject;
+    if (!(owner == 0)) {
         arStorage->spOwner.m_pObject = nullptr;
-        const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value401)->value));
+        const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(owner)->value));
         if (!(atomicValue571 != 0)) {
-            const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value401);
-            reinterpret_cast<IOTask*>(value401)->Invoke(1);
+            const uint64_t value631 = *reinterpret_cast<const uint64_t*>(owner);
+            reinterpret_cast<IOTask*>(owner)->Invoke(1);
         }
     }
 }

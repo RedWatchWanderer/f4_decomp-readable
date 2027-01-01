@@ -3448,10 +3448,10 @@ void TextField::AddIdImageDescAssoc(void* idStr, ImageDesc* apArg3)
     }
     tmp3 = apArg3;
     Scaleform_String_ctor_char_SF_String_2(&tmp2, idStr);
-    void* value3 = pImageDescAssoc;
+    void* imageDescAssoc = pImageDescAssoc;
     tmp4.pFirst = &tmp2;
     tmp4.pSecond = &tmp3;
-    Scaleform_HashSetBase_Set_ImageDesc(value3, value3, &tmp4);
+    Scaleform_HashSetBase_Set_ImageDesc(imageDescAssoc, imageDescAssoc, &tmp4);
     Object5* sub = (Object5*)(((unsigned __int64)tmp2) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {

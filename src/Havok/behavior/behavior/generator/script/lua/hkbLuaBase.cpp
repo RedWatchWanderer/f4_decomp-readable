@@ -8231,10 +8231,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkQsTransformf_operator_new(void)
 {
-  int64_t value1;
+  int64_t threadData;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
+  threadData = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(threadData + 0x58))->blockAlloc(0x30);
   return;
 }
 }   // namespace ns_hkQsTransformf_operator_new

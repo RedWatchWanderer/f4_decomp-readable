@@ -425,17 +425,17 @@ void* hkDataWorldNative_findClass(hkDataWorldNative* apArg1, void* name)
     {
         value3 = 0;
     }
-    Object3* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object5* result4 = result3->m58->blockAlloc(0x20);
+    Object3* threadData = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object5* memory = threadData->m58->blockAlloc(0x20);
     Object5* value7;
-    if (result4 != 0)
+    if (memory != 0)
     {
-        result4->m_memSizeAndExternalCount = 0xffff0000;
-        result4->m_count = 0;
-        result4->m0 = hkDataClassNative_vftable;
-        result4->m10 = value3;
-        result4->m18 = apArg1;
-        value7 = result4;
+        memory->m_memSizeAndExternalCount = 0xffff0000;
+        memory->m_count = 0;
+        memory->m0 = hkDataClassNative_vftable;
+        memory->m10 = value3;
+        memory->m18 = apArg1;
+        value7 = memory;
     }
     else
     {

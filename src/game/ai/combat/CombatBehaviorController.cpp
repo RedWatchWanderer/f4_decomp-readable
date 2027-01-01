@@ -486,7 +486,7 @@ void CombatBehaviorController::Abort()
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t *v1;
-    uint64_t v2;
+    uint64_t currentThread;
     bool v3;
 
     if (*(int64_t *)(self + 0x60) != 0) {
@@ -498,7 +498,7 @@ void CombatBehaviorController::Abort()
                 *(uint32_t *)(self + 0x58) = *(int *)(self + 0x58) - 1U;
                 v3 = ((CombatBehaviorThread *)(v1))->StartUpdate();
                 if (v3) {
-                    v2 = CombatBehaviorController_pCurrentThread;
+                    currentThread = CombatBehaviorController_pCurrentThread;
                     CombatBehaviorController_pCurrentThread = (uint64_t)(v1);
                     do {
                         v3 = ((CombatBehaviorThread *)(v1))->Update();
@@ -506,7 +506,7 @@ void CombatBehaviorController::Abort()
                     if (*(int64_t *)(v1 + 0x138) == 0) {
                         ((CombatBehaviorController *)(self))->RemoveThread((CombatBehaviorThread *)(v1));
                     }
-                    CombatBehaviorController_pCurrentThread = v2;
+                    CombatBehaviorController_pCurrentThread = currentThread;
                 }
             }
         }

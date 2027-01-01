@@ -1026,16 +1026,16 @@ extern float real_3f800000;
 
 float TESPackage_GetDialogueFOV(layout::TESPackage* self)
 {
-    const uint8_t value1 = self->PackData.cPackType;
+    const uint8_t packType = self->PackData.cPackType;
     const float value2 = real_3f800000;
-    if (static_cast<uint8_t>(static_cast<uint32_t>(value1)) == 15) {
+    if (static_cast<uint8_t>(static_cast<uint32_t>(packType)) == 15) {
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->pPackData);
         if (value3 == 0) {
             return value2;
         }
         return *reinterpret_cast<const float*>(value3 + 0x8);
     }
-    if (static_cast<uint8_t>(static_cast<uint32_t>(value1)) != 0x1c) {
+    if (static_cast<uint8_t>(static_cast<uint32_t>(packType)) != 0x1c) {
         return value2;
     }
     const uint64_t value3 = reinterpret_cast<uint64_t>(self->pPackData);

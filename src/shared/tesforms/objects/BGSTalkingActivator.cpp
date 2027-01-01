@@ -389,8 +389,8 @@ void BGSTalkingActivator_LoadGame(layout::BGSTalkingActivator* self, BGSLoadForm
 {
     uint32_t outputValue1;
     TESObjectACTI_LoadGame();
-    const uint32_t value2 = apLoadGameBuffer->iChangeFlags.iFlags;
-    if ((static_cast<uint8_t>((value2 >> 0x17)) & 1) == 0) {
+    const uint32_t flags = apLoadGameBuffer->iChangeFlags.iFlags;
+    if ((static_cast<uint8_t>((flags >> 0x17)) & 1) == 0) {
         return;
     }
     outputValue1 = 0;

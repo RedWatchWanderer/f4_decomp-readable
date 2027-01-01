@@ -5876,10 +5876,10 @@ void* GameScript_CustomEventHandler_scalar_deleting_dtor(CustomEventHandler* apA
     BSTScatterTableBase_dtor_CustomEventRelay(&apArg1->m28, apArg2);
     if (apArg1->pVM != 0)
     {
-        IVirtualMachine* value2 = apArg1->pVM;
+        IVirtualMachine* vm = apArg1->pVM;
         if (_InterlockedDecrement((long*)&apArg1->pVM->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            vm->vf0(1);
         }
     }
     BSTSingletonSDMBase_pinstanceS_CustomEventHandler = 0;

@@ -10805,33 +10805,33 @@ void BSGraphics::Renderer::SetShaders(BSGraphics::VertexShader * apVShader, BSGr
     uint8_t * a4 = (uint8_t *)apPShader;
     uint64_t v2;
     uint32_t *v3;
-    uint64_t v5;
+    uint64_t shader;
     int64_t v4;
 
         v4 = (BSGraphics_pCurContext != 0) ? BSGraphics_pCurContext + 0x1b70 : BSGraphics_pDefaultContext + 0x1b70;
     v3 = (uint32_t *)(v4);
-    v5 = 0;
+    shader = 0;
     if (a1 != *(uint8_t **)(v4 + 0x688)) {
-        v2 = v5;
+        v2 = shader;
         (*(void (**)(int64_t *, uint64_t, uint64_t, uint64_t))(*BSGraphics_pContext + 0x58))(BSGraphics_pContext,(a1 != (uint8_t *)0x0 ? *(uint64_t *)(a1 + 8) : v2),0,0);
         *v3 = *v3 | 0x20;
         *(uint8_t **)(v4 + 0x688) = a1;
     }
     if (a2 != *(uint8_t **)(v4 + 0x698)) {
-        v2 = v5;
+        v2 = shader;
         (*(void (**)(int64_t *, uint64_t, uint64_t, uint64_t))(*BSGraphics_pContext + 0x1e0))(BSGraphics_pContext,(a2 != (uint8_t *)0x0 ? *(uint64_t *)(a2 + 8) : v2),0,0);
         *(uint8_t **)(v4 + 0x698) = a2;
     }
     if (a3 != *(uint8_t **)(v4 + 0x690)) {
-        v2 = v5;
+        v2 = shader;
         (*(void (**)(int64_t *, uint64_t, uint64_t, uint64_t))(*BSGraphics_pContext + 0x200))(BSGraphics_pContext,(a3 != (uint8_t *)0x0 ? *(uint64_t *)(a3 + 8) : v2),0,0);
         *(uint8_t **)(v4 + 0x690) = a3;
     }
     if (a4 != *(uint8_t **)(v4 + 0x6a0)) {
         if (a4 != (uint8_t *)0x0) {
-            v5 = *(uint64_t *)(a4 + 8);
+            shader = *(uint64_t *)(a4 + 8);
         }
-        (*(void (**)(int64_t *, uint64_t, uint64_t, uint64_t))(*BSGraphics_pContext + 0x48))(BSGraphics_pContext,v5,0,0);
+        (*(void (**)(int64_t *, uint64_t, uint64_t, uint64_t))(*BSGraphics_pContext + 0x48))(BSGraphics_pContext,shader,0,0);
         *(uint8_t **)(v4 + 0x6a0) = a4;
     }
     if ((a2 == (uint8_t *)0x0) && (a3 == (uint8_t *)0x0)) {

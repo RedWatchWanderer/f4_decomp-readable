@@ -7909,7 +7909,7 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
     __int64 value;
     unsigned int value2;
     __int64 ptr2;
-    __int64 value4;
+    __int64 crc;
     __int64 ptr3;
     __int64 ptr4;
     __int64 value6;
@@ -7928,10 +7928,10 @@ int BSTObjectArena_ForEach_lambda_67678690(__int64 obj, __int64 aFunctor)
         ptr2 = *(__int64*)aFunctor;
         --count;
         ptr3 = ptr2 + 288;
-        BSCRC32_GenerateCRC_2((__int64)&value4, value2, 0);
+        BSCRC32_GenerateCRC_2((__int64)&crc, value2, 0);
         ptr4 = *(__int64*)(ptr3 + 0x20);
         if (ptr4 != 0) {
-            value6 = ((unsigned int)*(int*)(ptr3 + 4) - 1) & (__int64)(unsigned int)(int)value4;
+            value6 = ((unsigned int)*(int*)(ptr3 + 4) - 1) & (__int64)(unsigned int)(int)crc;
             value7 = value6 + (value6 << 1);
             ptr5 = ptr4 + (value7 << 3);
             if (*(__int64*)(ptr4 + value7 * 8 + 16) != 0) {

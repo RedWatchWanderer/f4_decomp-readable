@@ -6908,14 +6908,14 @@ uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 uint8_t Actor_ShouldSwimAtSurface(int64_t self)
 
 {
-  char value1;
+  char hasKeyword;
   int64_t instance;
 
   instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  value1 = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x660)), nullptr));
-  if (value1 == '\0') {
-    value1 = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(KeywordActorTypeDogDO_SC_pForm), nullptr));
-    if (value1 == '\0') {
+  hasKeyword = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x660)), nullptr));
+  if (hasKeyword == '\0') {
+    hasKeyword = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(KeywordActorTypeDogDO_SC_pForm), nullptr));
+    if (hasKeyword == '\0') {
       return 0;
     }
   }

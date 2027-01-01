@@ -10691,8 +10691,8 @@ void* hkgpAbstractMesh_scalar_deleting_dtor_hkgpTriangulatorType(hkgpAbstractMes
         {
             value5 = apArg1->ma;
         }
-        Object2* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result5->m58->blockFree(apArg1, value5);
+        Object2* threadData = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        threadData->m58->blockFree(apArg1, value5);
     }
     return apArg1;
 }

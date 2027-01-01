@@ -1182,7 +1182,7 @@ unsigned char ActorMover::IsPathing()
     MovementControllerNPC* value3;
     void* value2;
     IMovementQueryPathingState* pqueryPathingState;
-    unsigned char result3;
+    unsigned char isPathing;
     void* result4;
     result = Actor_QMovementControllerNPC(pActor);
     value3 = result->pPtr;
@@ -1200,8 +1200,8 @@ unsigned char ActorMover::IsPathing()
         {
             goto L_4c;
         }
-        result3 = pqueryPathingState->IsPathing();
-        if (result3 == 0)
+        isPathing = pqueryPathingState->IsPathing();
+        if (isPathing == 0)
         {
             goto L_4c;
         }

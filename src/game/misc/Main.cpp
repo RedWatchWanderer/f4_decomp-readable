@@ -6870,10 +6870,10 @@ extern char* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSingletonSDMBase_KillSDM_SubtitleManager()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_SubtitleManager;
-    if (value1 != 0) {
-        BSTValueEventSource_HUDSubtitleDisplayEvent_dtor((value1 + 0x28));
-        BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor((value1 + 0x8));
+    char* subtitleManager = BSTSingletonSDMBase_pinstanceS_SubtitleManager;
+    if (subtitleManager != 0) {
+        BSTValueEventSource_HUDSubtitleDisplayEvent_dtor((subtitleManager + 0x28));
+        BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor((subtitleManager + 0x8));
         BSTSingletonSDMBase_pinstanceS_SubtitleManager = 0;
     }
 }

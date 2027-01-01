@@ -790,7 +790,7 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(DistanceEventData*
         __int64 sixth;
         __int64 seventh;
     } locals;
-    __int64 value7;
+    __int64 errorLogger;
     __int64 fourth2;
     __int64 third2;
     if (obj->pObject.pPtr != 0) {
@@ -802,14 +802,14 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(DistanceEventData*
             locals.fifth = aScriptName;
             locals.sixth = aVM;
             locals.seventh = reinterpret_cast<__int64>(obj);
-            value7 = ((IVirtualMachine*)aVM)->GetErrorLogger();
+            errorLogger = ((IVirtualMachine*)aVM)->GetErrorLogger();
             BSScript_ICachedErrorMessage_ctor((__int64)&locals);
             locals.first = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_vftable;
             fourth2 = (__int64)&locals.fourth;
             third2 = (__int64)&locals.third;
             locals.second = fourth2;
             BSFixedString_ctor(third2);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value7, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(errorLogger, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
             BSFixedString_dtor((__int64)&locals.third);
             BSScript_ICachedErrorMessage_dtor((__int64)&locals);
         }

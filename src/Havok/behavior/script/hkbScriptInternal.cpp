@@ -3895,7 +3895,7 @@ hkbInternal::lua_State * hkbInternal::hksi_hks_newstate(hkbInternal::HksStateSet
     uint8_t *self;
     uint8_t *v1;
     uint8_t *v2;
-    uint8_t *v3;
+    uint8_t *memoryNoHeader;
 
     self = (uint8_t *)(*(uint64_t (**)(uint64_t, uint64_t, uint64_t, uint64_t))(a1 + 8))(*(uint64_t *)(a1 + 0x10),0,0,0x5a8);
     memset(self,0,0x5a8);
@@ -3920,8 +3920,8 @@ hkbInternal::lua_State * hkbInternal::hksi_hks_newstate(hkbInternal::HksStateSet
     *(uint32_t *)(*(int64_t *)(v1 + 0x10) + 0x1c8) = 5;
     v2 = ((uint8_t *)(hkbInternal::hks::HashTable::Create((hkbInternal::lua_State *)(v1), 0, 0x10)));
     *(uint8_t **)(*(int64_t *)(v1 + 0x10) + 0x1e8) = v2;
-    v3 = ((uint8_t *)(hkbInternal::hks::getMemoryNoHeader((hkbInternal::lua_State *)(v1), 0x80, (hkbInternal::hks::AllocTypes)(0x13))));
-    *(uint8_t **)(*(int64_t *)(v1 + 0x10) + 0x1d8) = v3;
+    memoryNoHeader = ((uint8_t *)(hkbInternal::hks::getMemoryNoHeader((hkbInternal::lua_State *)(v1), 0x80, (hkbInternal::hks::AllocTypes)(0x13))));
+    *(uint8_t **)(*(int64_t *)(v1 + 0x10) + 0x1d8) = memoryNoHeader;
     *(uint16_t *)(*(int64_t *)(v1 + 0x10) + 0x1e0) = 0;
     *(uint16_t *)(*(int64_t *)(v1 + 0x10) + 0x1e2) = 0x10;
     v2 = ((uint8_t *)(hkbInternal::hks::HashTable::Create((hkbInternal::lua_State *)(v1), 0, *(uint32_t *)(a1 + 0x34))));

@@ -1412,14 +1412,14 @@ extern void Scaleform_GFx_DisplayObjContainer_ForceShutdown(void);
 
 void Scaleform_GFx_Sprite_ForceShutdown(int64_t self)
 {
-  uint8_t value1;
+  uint8_t avmObjOffset;
   int64_t *value2;
 
   Scaleform_GFx_DisplayObjContainer_ForceShutdown();
-  value1 = ((Scaleform::GFx::Sprite*)self)->AvmObjOffset;
-  if (value1 != 0) {
+  avmObjOffset = ((Scaleform::GFx::Sprite*)self)->AvmObjOffset;
+  if (avmObjOffset != 0) {
     value2 = (int64_t *)
-             ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)value1 * 4) + 0x10)))((uint64_t)(self + (uint64_t)value1 * 4));
+             ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)avmObjOffset * 4) + 0x10)))((uint64_t)(self + (uint64_t)avmObjOffset * 4));
     ((Callback1V)(*(uint64_t *)(*value2 + 0xe0)))((uint64_t)(value2));
   }
   Scaleform_GFx_InteractiveObject_RemoveFromPlayList((uint64_t)(self));

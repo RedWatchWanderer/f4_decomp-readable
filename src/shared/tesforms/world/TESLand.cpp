@@ -236,11 +236,11 @@ void TESObjectLAND_dtor(TESObjectLAND* apArg1)
     etMemContextS = value;
     if (apArg1->spQueuedTextures != 0)
     {
-        QueuedFile* value5 = apArg1->spQueuedTextures;
+        QueuedFile* queuedTextures = apArg1->spQueuedTextures;
         long count0 = _InterlockedDecrement((long*)&apArg1->spQueuedTextures->iRefCount);
         if (count0 == 0)
         {
-            value5->vf0(1);
+            queuedTextures->vf0(1);
         }
     }
     apArg1->m20 = TESChildCell_vftable;

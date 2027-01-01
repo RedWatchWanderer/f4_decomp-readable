@@ -14071,19 +14071,19 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs(int64_t self,int64_t *pvisitor)
 {
-  uint64_t value1;
+  uint64_t size;
   uint64_t index;
   int64_t index2;
 
-  value1 = *(uint64_t *)(self + 0x28);
+  size = *(uint64_t *)(self + 0x28);
   index = 0;
-  if (value1 != 0) {
+  if (size != 0) {
     index2 = 0;
     do {
       ((Callback3V)(*(uint64_t *)(*pvisitor + 8)))((uint64_t)(pvisitor), (uint64_t)(index & 0xffffffff), (uint64_t)(*(int64_t *)(self + 0x20) + index2));
       index = index + 1;
       index2 = index2 + 0x40;
-    } while (index < value1);
+    } while (index < size);
   }
   return;
 }

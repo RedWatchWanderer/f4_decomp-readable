@@ -274,7 +274,7 @@ void AIProcess_FadeAndDelete(__int64, __int64);
 
 void SummonCreatureEffect_Finish(__int64 self)
 {
-    __int64 v1005;
+    __int64 target;
     __int64 targetAsActor;
     __int64 v1019;
     unsigned int v1020;
@@ -282,7 +282,7 @@ void SummonCreatureEffect_Finish(__int64 self)
     unsigned int v1037;
     unsigned int processLevel;
     __int64 v1055;
-    unsigned char v1060;
+    unsigned char isDead;
     float v1069;
     unsigned char v1070;
     unsigned int v1071;
@@ -301,15 +301,15 @@ void SummonCreatureEffect_Finish(__int64 self)
     unsigned int v1163;
     __int64 v1164;
     __int64 v1165;
-    __int64 v1178;
+    __int64 summonVisual;
     __int64 v1194;
     unsigned char t7;
     __int64 t37;
     unsigned int t39;
     int count;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 88));
-    if (v1005 != (__int64)0) {
-        targetAsActor = (__int64)MagicTarget_GetTargetAsActor((__int64)(v1005));
+    target = (__int64)(*(__int64*)((char*)((__int64)(self)) + 88));
+    if (target != (__int64)0) {
+        targetAsActor = (__int64)MagicTarget_GetTargetAsActor((__int64)(target));
         v1019 = (__int64)(targetAsActor);
     } else {
         v1019 = (unsigned int)((unsigned int)0);
@@ -336,13 +336,13 @@ void SummonCreatureEffect_Finish(__int64 self)
                     processLevel = (int)Actor_GetProcessLevel((__int64)(v1036));
                     if (processLevel == (unsigned int)0) {
                         v1055 = (__int64)(v1036);
-                        v1060 = (unsigned char)((Actor *)v1055)->IsDead((int)((int)(0)));
-                        if (v1060 == (unsigned char)0) {
+                        isDead = (unsigned char)((Actor *)v1055)->IsDead((int)((int)(0)));
+                        if (isDead == (unsigned char)0) {
                             v1069 = (float)((float)0);
                             v1070 = (unsigned char)((unsigned char)1);
                             v1071 = (unsigned int)((unsigned int)0);
                             v1072 = (__int64)(v1036);
-                            Actor_Kill((__int64)(v1072), (int)((int)(v1071)), (float)(v1069), (unsigned char)(v1070), (unsigned char)(v1060));
+                            Actor_Kill((__int64)(v1072), (int)((int)(v1071)), (float)(v1069), (unsigned char)(v1070), (unsigned char)(isDead));
                         }
                         v1086 = (__int64)(*(__int64*)((char*)(v1036) + 768));
                         v1087 = (__int64)(v1036);
@@ -371,9 +371,9 @@ void SummonCreatureEffect_Finish(__int64 self)
             BGSDynamicPersistenceManager_DemoteReference((__int64)(v1162), (__int64)(v1165), (__int64)(v1164), (int)((int)(v1163)));
         }
     }
-    v1178 = (__int64)(*(__int64*)((char*)(self) + 184));
-    if (v1178 != (__int64)0) {
-        ((ReferenceEffect*)(v1178))->Detach();
+    summonVisual = (__int64)(*(__int64*)((char*)(self) + 184));
+    if (summonVisual != (__int64)0) {
+        ((ReferenceEffect*)(summonVisual))->Detach();
     }
     if (v1036 != (__int64)0) {
         v1194 = (__int64)(v1036 + (__int64)32);

@@ -10936,11 +10936,11 @@ bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFollow(char*
         if (result2 != 0) {
             CombatPathingGoalPolicyFollow_operator_assign(result2, (self + 0x168));
         }
-        char* result5 = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
-        if (result5 != 0) {
-            *reinterpret_cast<char**>(result5) = *reinterpret_cast<char**>((self + 0x1D0));
-            *reinterpret_cast<char**>((result5 + 0x8)) = *reinterpret_cast<char**>((self + 0x1D8));
-            *reinterpret_cast<char**>((result5 + 0x10)) = *reinterpret_cast<char**>((self + 0x1E0));
+        char* searchPolicy = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
+        if (searchPolicy != 0) {
+            *reinterpret_cast<char**>(searchPolicy) = *reinterpret_cast<char**>((self + 0x1D0));
+            *reinterpret_cast<char**>((searchPolicy + 0x8)) = *reinterpret_cast<char**>((self + 0x1D8));
+            *reinterpret_cast<char**>((searchPolicy + 0x10)) = *reinterpret_cast<char**>((self + 0x1E0));
         }
     }
     return bresult;

@@ -840,16 +840,16 @@ static inline void HkRemoveReference(void* p)
 void hkcdPlanarGeometry::copyVerticesCacheFrom(Object5* other)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkcdPlanarGeometry_VertexStorage* result2 = result->m58->blockAlloc(0x20);
+    hkcdPlanarGeometry_VertexStorage* memory = result->m58->blockAlloc(0x20);
     hkcdPlanarGeometry_VertexStorage* value4;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        result2->m_memSizeAndRefCount = 0xffff0001;
-        result2->m_data = 0;
-        result2->m_size = 0;
-        result2->m_capacityAndFlags = 0x80000000;
-        result2->m0 = hkcdPlanarGeometry_VertexStorage_vftable;
-        value4 = result2;
+        memory->m_memSizeAndRefCount = 0xffff0001;
+        memory->m_data = 0;
+        memory->m_size = 0;
+        memory->m_capacityAndFlags = 0x80000000;
+        memory->m0 = hkcdPlanarGeometry_VertexStorage_vftable;
+        value4 = memory;
     }
     else
     {

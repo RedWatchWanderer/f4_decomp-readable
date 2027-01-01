@@ -613,12 +613,12 @@ void* BSAttachRefController_scalar_deleting_dtor(BSAttachRefController* apArg1, 
     if (apArg1->spParentRef != 0)
     {
         NiRefObject* sub = (NiRefObject*)&apArg1->spParentRef->m20;
-        long result2 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if (((result2) & 0x3ff) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if (((refCount) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
-        value6 = result2;
+        value6 = refCount;
     }
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)

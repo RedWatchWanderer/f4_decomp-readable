@@ -1749,8 +1749,8 @@ uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read
     uint32_t i = 0;
     if (!(isize <= 0)) {
         for (;;) {
-            const uint64_t value611 = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
-            AvoidActorInfo_Read(((static_cast<uint64_t>(i) << 6) + value611), arStream);
+            const uint64_t buffer = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
+            AvoidActorInfo_Read(((static_cast<uint64_t>(i) << 6) + buffer), arStream);
             i = (i + 1);
             if (!(i < isize)) {
                 break;

@@ -2934,17 +2934,17 @@ void TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(float, vo
 void TESWorldSpace_FindClosestLandingZones(void*, NiPoint3* arLocation, Arg2* arpClosestLandMarker, Arg3* arpClosestCrashMarker)
 {
 	Localm38 functor;
-	float v0 = arLocation->x;
-	float v1 = arLocation->y;
+	float locationX = arLocation->x;
+	float locationY = arLocation->y;
 	functor.uc = 0x7f7fffff;
 	functor.u10 = 0;
 	functor.u18 = 0x7f7fffff;
 	functor.u20 = 0;
-	functor.f0 = v0;
-	float v2 = arLocation->z;
-	functor.f4 = v1;
-	functor.f8 = v2;
-	TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(v2, &functor);
+	functor.f0 = locationX;
+	float locationZ = arLocation->z;
+	functor.f4 = locationY;
+	functor.f8 = locationZ;
+	TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(locationZ, &functor);
 	arpClosestLandMarker->u0 = functor.u10;
 	unsigned __int64 u202 = functor.u20;
 	arpClosestCrashMarker->u0 = u202;

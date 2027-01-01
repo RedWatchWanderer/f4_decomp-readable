@@ -2371,9 +2371,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_system_IME_scalar_deleting_dtor(IME* apAr
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* iTraits = apArg1->ITraits;
                 apArg1->ITraits->RefCount = apArg1->ITraits->RefCount - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(iTraits, apArg2);
             }
         }
     }

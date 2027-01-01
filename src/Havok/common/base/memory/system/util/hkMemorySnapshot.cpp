@@ -706,11 +706,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 int64_t hkMemorySnapshot_Provider_scalar_deleting_dtor(int64_t argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t threadData;
 
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
+    threadData = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(threadData + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
 }

@@ -18092,8 +18092,8 @@ uint64_t TESObjectREFR_QBoundInsideMultibound(uint64_t, uint64_t);
 
 bool CheckRefAgainstBound(uint64_t apRef, uint64_t aspBoundRef, uint64_t aspBoundNode)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspBoundNode);
-    const uint64_t pbound = *reinterpret_cast<const uint64_t*>(value1 + 0x140);
+    const uint64_t boundNode = *reinterpret_cast<const uint64_t*>(aspBoundNode);
+    const uint64_t pbound = *reinterpret_cast<const uint64_t*>(boundNode + 0x140);
     if (!(pbound == 0)) {
         const uint64_t callResult1 = TESObjectREFR_QBoundInsideMultibound(apRef, pbound);
         return static_cast<uint8_t>(callResult1) != 0;

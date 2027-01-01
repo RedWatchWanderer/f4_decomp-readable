@@ -1670,8 +1670,8 @@ uint64_t BSProceduralLightningTasklet_ctor(uint64_t self, uint64_t arGenParams, 
     BSProceduralGeometry_Lightning_Instance_ctor(self + 0x20);
     *reinterpret_cast<uint64_t*>(self + 0x90) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x98) = *reinterpret_cast<const uint32_t*>(arGenParams);
-    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(arGenParams + 0x4);
-    *reinterpret_cast<uint16_t*>(self + 0x9c) = static_cast<uint16_t>(static_cast<uint32_t>(value7));
+    const uint16_t numBranchesVar = *reinterpret_cast<const uint16_t*>(arGenParams + 0x4);
+    *reinterpret_cast<uint16_t*>(self + 0x9c) = static_cast<uint16_t>(static_cast<uint32_t>(numBranchesVar));
     *reinterpret_cast<uint32_t*>(self + 0xa0) = *reinterpret_cast<const uint32_t*>(arProcParams);
     *reinterpret_cast<uint32_t*>(self + 0xa4) = *reinterpret_cast<const uint32_t*>(arProcParams + 0x4);
     *reinterpret_cast<uint32_t*>(self + 0xa8) = *reinterpret_cast<const uint32_t*>(arProcParams + 0x8);

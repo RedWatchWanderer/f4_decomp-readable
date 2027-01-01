@@ -650,14 +650,14 @@ static inline void Help_2(__int64& v1001, __int64 v1007)
 __int64 BSSkyShader_RestoreGeometry(__int64 self, __int64 apCurrentPass)
 {
     __int64 v1007;
-    __int64 v1001;
-    v1001 = ((*(__int64*)((char*)((__int64)(apCurrentPass)) + 0x10)));
-    unsigned int v1002 = (unsigned int)((*(int*)((char*)(v1001) + 168)));
+    __int64 shaderProperty;
+    shaderProperty = ((*(__int64*)((char*)((__int64)(apCurrentPass)) + 0x10)));
+    unsigned int v1002 = (unsigned int)((*(int*)((char*)(shaderProperty) + 168)));
     if (Cond_1(v1002))
     {
         if (v1002 != (unsigned int)0x6u)
         {
-            return (__int64)((v1001));
+            return (__int64)((shaderProperty));
         }
     }
     v1007 = (__int64)(((__int64)(*(__int64*)BSGraphics_pCurContext)));
@@ -665,9 +665,9 @@ __int64 BSSkyShader_RestoreGeometry(__int64 self, __int64 apCurrentPass)
     {
         v1007 = (__int64)BSGraphics_pDefaultContext;
     }
-    Help_2(v1001, v1007);
-    Help_1(v1001);
-    return (__int64)((v1001));
+    Help_2(shaderProperty, v1007);
+    Help_1(shaderProperty);
+    return (__int64)((shaderProperty));
 }
 }   // namespace ns_BSSkyShader_RestoreGeometry
 

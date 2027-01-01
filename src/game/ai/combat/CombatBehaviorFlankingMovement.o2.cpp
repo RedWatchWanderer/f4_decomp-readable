@@ -2437,11 +2437,11 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_Enter(CombatB
 {
     int value = apThread->Stack_uiSize + 0x10;
     CombatBehaviorStack_CheckBuffer(apThread, apThread->Stack_uiSize + 0x10);
-    int value3 = apThread->Stack_uiSize;
+    int stackSize = apThread->Stack_uiSize;
     apThread->Stack_uiSize = value;
-    if (((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3)) != 0)
+    if (((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)stackSize)) != 0)
     {
-        CombatBehaviorWatchTarget_ctor((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3), apArg1->Data1, 3.402823466e+38f, 0);
+        CombatBehaviorWatchTarget_ctor((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)stackSize), apArg1->Data1, 3.402823466e+38f, 0);
     }
     CombatBehaviorMovementIdle_Enter((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)apThread->uiStackPosition));
 }

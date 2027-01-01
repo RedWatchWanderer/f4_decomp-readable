@@ -2480,12 +2480,12 @@ extern char GameScript_LatentPlayerMover_vftable[];
 void GameScript_LatentPlayerMover_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = GameScript_LatentPlayerMover_vftable;
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* vm = *reinterpret_cast<char**>((self + 0x18));
+    if (vm != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+            char* value3 = *reinterpret_cast<char**>(vm);
+            (*reinterpret_cast<void (***)(char*, uint32_t)>(vm))[0](vm, 1);
         }
     }
     *reinterpret_cast<char**>(self) = BSTEventSink_BGSActorCellEvent_vftable;

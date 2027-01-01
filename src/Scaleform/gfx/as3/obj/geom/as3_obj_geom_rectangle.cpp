@@ -2579,8 +2579,8 @@ layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(layout
 
 uint64_t Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom(uint64_t arg1, layout::AS3_StringManager* arg2)
 {
-    layout::ASStringManager* value1 = arg2->pStringManager;
-    layout::ASStringNode* callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(value1, reinterpret_cast<uintptr_t>("eulerAngles"), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
+    layout::ASStringManager* stringManager = arg2->pStringManager;
+    layout::ASStringNode* callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(stringManager, reinterpret_cast<uintptr_t>("eulerAngles"), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uint64_t>(callResult1);
     callResult1->RefCount = (callResult1->RefCount + 1);
     return arg1;

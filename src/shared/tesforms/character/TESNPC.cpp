@@ -2786,7 +2786,7 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
     unsigned int v1006;
     unsigned char v_lh0;
     __int64 morphPreset;
-    TESRace* v1020;
+    TESRace* formRace;
     __int64 ownerMorphGroupForPreset;
     layout::BSTHashMap_unsigned_int_float* v1035;
     __int64 v1036;
@@ -2826,8 +2826,8 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
     if (self->pFormRace != (__int64)0) {
         morphPreset = (__int64)TESRace_GetMorphPreset((__int64)(self->pFormRace));
         if (morphPreset != (__int64)0) {
-            v1020 = self->pFormRace;
-            ownerMorphGroupForPreset = (__int64)TESRace_GetOwnerMorphGroupForPreset((__int64)(v1020), (int)((int)(v1006)));
+            formRace = self->pFormRace;
+            ownerMorphGroupForPreset = (__int64)TESRace_GetOwnerMorphGroupForPreset((__int64)(formRace), (int)((int)(v1006)));
             v1035 = self->pMorphSliderValues;
             *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(ownerMorphGroupForPreset);
             if (v1035 != (__int64)0) {

@@ -2628,9 +2628,9 @@ struct Scaleform_List2 { layout::Render_GlyphSlot Root; };   // the members used
 
 void Scaleform_List2_PushBack(Scaleform_List2* self, layout::Render_GlyphSlot* p)
 {
-    layout::Render_GlyphSlot* value1 = self->Root.pPrevInBand;
+    layout::Render_GlyphSlot* prevInBand = self->Root.pPrevInBand;
     p->pNextInBand = reinterpret_cast<layout::Render_GlyphSlot*>(self);
-    p->pPrevInBand = value1;
+    p->pPrevInBand = prevInBand;
     self->Root.pPrevInBand->pNextInBand = p;
     self->Root.pPrevInBand = p;
 }

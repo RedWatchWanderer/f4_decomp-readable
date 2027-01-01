@@ -1495,8 +1495,8 @@ void TerminalMenuButtons_Call(char* self, char* params)
     uint32_t value1 = *reinterpret_cast<uint32_t*>((params + 0x30));
     if (value1 != 0xA) {
         if (value1 == 0xD) {
-            char* result3 = InterfaceStrings_QTerminalMenu();
-            BSUIMessageData_SendUIStringMessage(result3, UIMT_USER_EVENT, TerminalMenuUtils_strHolotapeActivate);
+            char* terminalMenuString = InterfaceStrings_QTerminalMenu();
+            BSUIMessageData_SendUIStringMessage(terminalMenuString, UIMT_USER_EVENT, TerminalMenuUtils_strHolotapeActivate);
         }
         return;
     }

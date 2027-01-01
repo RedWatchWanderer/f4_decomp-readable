@@ -75,17 +75,17 @@ void PromptMenu_AcquireRequestObject(char* self, char* arMessage)
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
     if (result2 != 0) {
         char* result4 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
-        char* value5 = *reinterpret_cast<char**>((self + 0x100));
+        char* requestObj = *reinterpret_cast<char**>((self + 0x100));
         char* value6 = *reinterpret_cast<char**>((result4 + 0x18));
-        if (value6 != value5) {
+        if (value6 != requestObj) {
             if (value6 != 0) {
                 long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value6 + 0x8)));
             }
             *reinterpret_cast<char**>((self + 0x100)) = value6;
-            if (value5 != 0) {
-                long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value5 + 0x8)));
+            if (requestObj != 0) {
+                long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((requestObj + 0x8)));
                 if (interlockedDecrement == 0) {
-                    delete reinterpret_cast<IPromptMenuRequest*>(value5);
+                    delete reinterpret_cast<IPromptMenuRequest*>(requestObj);
                 }
             }
         }

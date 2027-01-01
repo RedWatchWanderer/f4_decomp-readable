@@ -8195,9 +8195,9 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 void CombatBehaviorIgnoreFailure_Update()
 {
-    const uint64_t value321 = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(value321, 0);
-    CombatBehaviorThread_Ascend(value321);
+    const uint64_t currentThread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread_SetFailed(currentThread, 0);
+    CombatBehaviorThread_Ascend(currentThread);
 }
 }   // namespace ns_CombatBehaviorIgnoreFailure_Update
 

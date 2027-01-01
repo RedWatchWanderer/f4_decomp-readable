@@ -502,18 +502,18 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
     }
     if (apThis->spNoiseTexture1_m_pObject != 0)
     {
-        NiRefObject* value12 = apThis->spNoiseTexture1_m_pObject;
+        NiRefObject* noiseTexture1 = apThis->spNoiseTexture1_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spNoiseTexture1_m_pObject->m_uiRefCount) == 0)
         {
-            value12->DeleteThis();
+            noiseTexture1->DeleteThis();
         }
     }
     if (apThis->spNoiseTexture0_m_pObject != 0)
     {
-        NiTexture* value14 = apThis->spNoiseTexture0_m_pObject;
+        NiTexture* noiseTexture0 = apThis->spNoiseTexture0_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spNoiseTexture0_m_pObject->m_uiRefCount) == 0)
         {
-            value14->DeleteThis();
+            noiseTexture0->DeleteThis();
         }
     }
     TESTexture_dtor(&apThis->m88);

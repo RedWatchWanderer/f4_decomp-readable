@@ -10204,15 +10204,15 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorSearch(CombatPathRequestGen
     }
     self->GoalData.pSearch = arg2->GoalData.pSearch;
     self->GoalData.spCoverSearch.m_pObject = arg2->GoalData.spCoverSearch.m_pObject;
-    CombatCoverSearch* value341 = arg2->GoalData.spCoverSearch.m_pObject;
-    if (!(value341 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value);
+    CombatCoverSearch* coverSearch = arg2->GoalData.spCoverSearch.m_pObject;
+    if (!(coverSearch == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(coverSearch)->value);
     }
-    self->GoalData.spCoverSearch.m_pObject = value341;
+    self->GoalData.spCoverSearch.m_pObject = coverSearch;
     self->GoalData.GoalLocation.pSearch = arg2->GoalData.GoalLocation.pSearch;
     self->GoalData.GoalLocation.Goal.pNavMesh = arg2->GoalData.GoalLocation.Goal.pNavMesh;
-    const uint16_t value671 = arg2->GoalData.GoalLocation.Goal.usTriangle;
-    self->GoalData.GoalLocation.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value671));
+    const uint16_t triangle = arg2->GoalData.GoalLocation.Goal.usTriangle;
+    self->GoalData.GoalLocation.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(triangle));
     const uint32_t value751 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.Goal.Location.x);
     *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.Goal.Location.x) = value751;
     const uint32_t value811 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.Goal.Location.y);

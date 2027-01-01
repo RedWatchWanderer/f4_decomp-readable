@@ -141,7 +141,7 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
     unsigned int v1004;
 
     unsigned char v1006;
-    __int64 v1008;
+    __int64 target;
     __int64 v1014;
     __int64 v1023;
     __int64 v1025;
@@ -156,13 +156,13 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
     __int64 referenceFor3D;
 
     __int64 v1086;
-    __int64 v1100;
+    __int64 initFence;
     __int64 v1101;
     unsigned int v1115;
     __int64 v1116;
     unsigned int v1118;
     __int64 allocate;
-    __int64 v1133;
+    __int64 doorsToReenable;
     __int64 v1132;
     __int64 v1134;
     __int64 v1135;
@@ -176,10 +176,10 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
             *(unsigned char*)((char*)((__int64)(self)) + 72) = (unsigned char)((unsigned char)0);
             return;
         }
-        v1008 = (__int64)((*(__int64*)((char*)((__int64)(self)) + 56)));
-        if (v1008 != (__int64)0) {
-            (*(__int64*)((char*)(v1008)));
-            v1014 = (__int64)((NiObject*)(v1008))->IsNode();
+        target = (__int64)((*(__int64*)((char*)((__int64)(self)) + 56)));
+        if (target != (__int64)0) {
+            (*(__int64*)((char*)(target)));
+            v1014 = (__int64)((NiObject*)(target))->IsNode();
             v1023 = (__int64)(v1014);
             if (v1014 == (__int64)0) goto LocalL;
             if ((unsigned short)*(unsigned short*)((char*)(v1014) + 306) <= (unsigned short)0) goto LocalL;
@@ -212,9 +212,9 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
                                 ((void (*)(__int64))((__int64)(*(__int64*)imp_EnterCriticalSection)))((__int64)(v1086));
                                 if ((__int64)(*(__int64*)DoorsToReenable) != (__int64)0) {
                                     if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                                        v1100 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
+                                        initFence = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
                                         v1101 = ((__int64)MemoryManager_Instance_cbuffer);
-                                        MemoryManager_UpdateInitState((__int64)(v1101), (__int64)(v1100));
+                                        MemoryManager_UpdateInitState((__int64)(v1101), (__int64)(initFence));
                                     }
                                     v1115 = (int)((unsigned int)0);
                                     v1116 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
@@ -222,9 +222,9 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
                                     allocate = (__int64)MemoryManager_Allocate((__int64)(v1116), (int)((int)(v1118)), (int)((int)(0)), (int)((int)(v1115)));
                                     v1132 = (__int64)(allocate);
                                     if (allocate != (__int64)0) {
-                                        v1133 = (__int64)((__int64)(*(__int64*)DoorsToReenable));
+                                        doorsToReenable = (__int64)((__int64)(*(__int64*)DoorsToReenable));
                                         *(__int64*)((char*)(allocate) + 8) = (__int64)((__int64)0);
-                                        *(__int64*)((char*)(allocate)) = (__int64)(v1133);
+                                        *(__int64*)((char*)(allocate)) = (__int64)(doorsToReenable);
                                     } else {
                                         v1132 = (unsigned int)((unsigned int)0);
                                     }

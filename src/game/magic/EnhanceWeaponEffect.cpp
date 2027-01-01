@@ -2054,12 +2054,12 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
     if ((&result->data_pAssociatedForm)[0] != 0)
     {
         EffectSetting* result2 = ActiveEffect_QEffectSetting(this);
-        void* value4 = 0;
+        void* associatedForm = 0;
         if (result2->data_pAssociatedForm->cFormType == 0x18)
         {
             EffectSetting* result3 = ActiveEffect_QEffectSetting(this);
-            value4 = result3->data_pAssociatedForm;
-            value5 = value4;
+            associatedForm = result3->data_pAssociatedForm;
+            value5 = associatedForm;
         }
     }
     penchantment = value5;

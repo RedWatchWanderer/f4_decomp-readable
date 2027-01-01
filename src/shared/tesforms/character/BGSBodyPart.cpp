@@ -1586,17 +1586,17 @@ void ScrapHeap_Deallocate(uint64_t, uint64_t);
 void BSScrapList_ModelReferenceEffect_dtor(BSScrapList_ModelReferenceEffect_ptr* self)
 
 {
-  BSTListNode_ModelReferenceEffect* value1;
+  BSTListNode_ModelReferenceEffect* list;
   uint64_t threadScrapHeap;
 
   BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear();
-  value1 = self->pList;
-  if (value1 != 0) {
+  list = self->pList;
+  if (list != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value1));
+    ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(list));
     self->pList = nullptr;
   }
   return;

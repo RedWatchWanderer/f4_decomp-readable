@@ -529,12 +529,12 @@ void hknpMultithreadedSimulation::solveStage1(hknpSimulationThreadContext* threa
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result3 = result2->m58->blockAlloc(0xc0);
+    Object* threadData = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* memory = threadData->m58->blockAlloc(0xc0);
     void* value7;
-    if (result3 != 0)
+    if (memory != 0)
     {
-        value7 = hknpSolverTask_ctor(result3, simulationContext, solverData);
+        value7 = hknpSolverTask_ctor(memory, simulationContext, solverData);
     }
     else
     {

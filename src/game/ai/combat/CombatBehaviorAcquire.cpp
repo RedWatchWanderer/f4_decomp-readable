@@ -2147,10 +2147,10 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorAcquireReso
 {
 	unsigned int v0 = this->uiSize + 0x18;
 	CombatBehaviorStack_CheckBuffer(this, v0);
-	unsigned int v1 = this->uiSize;
-	Arg1 kResult(this, v1);
+	unsigned int size = this->uiSize;
+	Arg1 kResult(this, size);
 	this->uiSize = (unsigned int)v0;
-	Blob3* v2 = (Blob3*)(this->pBuffer + (unsigned __int64)v1);
+	Blob3* v2 = (Blob3*)(this->pBuffer + (unsigned __int64)size);
 	if (v2)
 	{
 	CombatBehaviorAcquireResource_ctor_BSFixedString(v2, arData1, arData2->u0, arData3->u0);

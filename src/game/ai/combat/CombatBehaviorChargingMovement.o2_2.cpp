@@ -770,11 +770,11 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter(CombatBehavior
     CombatBehaviorStack_CheckBuffer(reinterpret_cast<uint64_t>(apThread), (value1 + 8));
     const uint32_t value3 = apThread->Stack.uiSize;
     apThread->Stack.uiSize = (value1 + 8);
-    const uint64_t value5 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
-    if ((static_cast<uint64_t>(value3) + value5) == 0) {
+    const uint64_t stackBuffer = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    if ((static_cast<uint64_t>(value3) + stackBuffer) == 0) {
         return;
     }
-    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value5), self->Data1);
+    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + stackBuffer), self->Data1);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter
 

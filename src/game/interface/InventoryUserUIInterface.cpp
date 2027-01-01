@@ -4693,8 +4693,8 @@ uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(lambda_5ea149dd*
             const uint64_t callResult941 = BGSInventoryItem_IsEquipped_uint(value671, 0);
             if (!(static_cast<uint8_t>(callResult941) == 0)) {
                 const uint64_t callResult1061 = BGSInventoryItem_GetEquippedStackID(value671);
-                BSScrapArray* value1111 = value631->aComparisonItems;
-                BSTArray_Add_BGSInventoryItem_uint(reinterpret_cast<uint64_t>(value1111), value671, static_cast<uint32_t>(callResult1061));
+                BSScrapArray* comparisonItems = value631->aComparisonItems;
+                BSTArray_Add_BGSInventoryItem_uint(reinterpret_cast<uint64_t>(comparisonItems), value671, static_cast<uint32_t>(callResult1061));
             }
         }
     }

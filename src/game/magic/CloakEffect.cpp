@@ -497,9 +497,9 @@ void ActiveEffect_Adjust(char*, float, uint32_t);
 void CloakEffectCallbackFunctor_ModifyActiveEffect(char* self, char* apEffect)
 {
     if (apEffect != 0) {
-        char* value1 = *reinterpret_cast<char**>((self + 0x10));
-        char* value2 = *reinterpret_cast<char**>((self + 0x8));
-        if (value2 != value1) {
+        char* costliest = *reinterpret_cast<char**>((self + 0x10));
+        char* curr = *reinterpret_cast<char**>((self + 0x8));
+        if (curr != costliest) {
             ActiveEffect_EnableAudioVisuals(apEffect, 0);
         }
         ActiveEffect_Adjust(apEffect, 1.0f, 0);

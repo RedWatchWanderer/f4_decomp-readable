@@ -813,10 +813,10 @@ void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, in
     }
     if (apArg1->spCamera != 0)
     {
-        NiCamera* value2 = apArg1->spCamera;
+        NiCamera* camera = apArg1->spCamera;
         if (_InterlockedDecrement((long*)&apArg1->spCamera->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            camera->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

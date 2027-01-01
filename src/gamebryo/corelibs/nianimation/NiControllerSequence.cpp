@@ -4555,9 +4555,9 @@ uint64_t BSFixedString_operator_assign(uint64_t);
 
 uint8_t NiTextKeyMatch_IsKeyMatch(uint64_t self, uint64_t kTextKey)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kTextKey);
-    if (!(value2 != value1)) {
+    const uint64_t matchKey = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t textKey = *reinterpret_cast<const uint64_t*>(kTextKey);
+    if (!(textKey != matchKey)) {
         BSFixedString_operator_assign((self + 16));
         return 1;
     }

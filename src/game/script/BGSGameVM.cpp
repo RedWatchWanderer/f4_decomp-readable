@@ -13878,10 +13878,10 @@ void BSTObjectArena_ClearFront_Object(char* self, uint8_t abFreeMemory)
             MemoryManager_Instance_cbuffer.Deallocate(value2, false);
         }
     }
-    char* value11 = *reinterpret_cast<char**>((self + 0x8));
+    char* head = *reinterpret_cast<char**>((self + 0x8));
     *reinterpret_cast<uint64_t*>((self + 0x30)) += 0x8;
-    char* value12 = *reinterpret_cast<char**>((self + 0x30));
-    if (value12 >= (value11 + 0x100)) {
+    char* currHeadPos = *reinterpret_cast<char**>((self + 0x30));
+    if (currHeadPos >= (head + 0x100)) {
         BSTObjectArena_RemoveHeadPage_Object(self, abFreeMemory);
     }
     *reinterpret_cast<uint32_t*>((self + 0x38)) -= 1;

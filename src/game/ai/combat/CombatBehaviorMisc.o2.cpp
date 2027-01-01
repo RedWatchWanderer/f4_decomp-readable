@@ -7529,8 +7529,8 @@ void CombatPathingGoalPolicyReturnToCombatArea_Setup(layout::CombatPathingGoalPo
     self->pSearch = reinterpret_cast<CombatNavmeshSearch*>(apSearch);
     CombatPathingGoalPolicyLocation_SetupGoal(reinterpret_cast<uint64_t>(self), apSearch->spRequest.pPtr);
     layout::CombatNavmeshSearch* value4 = reinterpret_cast<layout::CombatNavmeshSearch*>(self->pSearch);
-    layout::CombatPathBuilder* value5 = reinterpret_cast<layout::CombatPathBuilder*>(value4->pBuilder);
-    value5->spSolution.pPtr->bRequestGoalUnused = true;
+    layout::CombatPathBuilder* builder = reinterpret_cast<layout::CombatPathBuilder*>(value4->pBuilder);
+    builder->spSolution.pPtr->bRequestGoalUnused = true;
 }
 
 // @f4 0x141183c40  game/ai/combat/CombatPath.h:269

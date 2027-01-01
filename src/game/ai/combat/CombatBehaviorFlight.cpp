@@ -7626,10 +7626,10 @@ void* CombatBehaviorFlyingAttack_scalar_deleting_dtor(CombatBehaviorFlyingAttack
     }
     if (apArg1->spTargetSelector_m_pObject != 0)
     {
-        CombatTargetSelectorFixed* value2 = apArg1->spTargetSelector_m_pObject;
+        CombatTargetSelectorFixed* targetSelector = apArg1->spTargetSelector_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spTargetSelector_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            targetSelector->DeleteThis();
         }
     }
     if (apArg1->spPath_m_pObject != 0)

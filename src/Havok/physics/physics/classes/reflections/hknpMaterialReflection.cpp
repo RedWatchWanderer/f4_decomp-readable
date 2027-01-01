@@ -253,8 +253,8 @@ hknpMaterialDescriptor* hknpMaterialDescriptor_scalar_deleting_dtor(hknpMaterial
     hkStringPtr_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x18);
+        Object2* threadData = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        threadData->m58->blockFree(apArg1, 0x18);
     }
     return apArg1;
 }

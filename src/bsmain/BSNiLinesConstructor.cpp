@@ -121,26 +121,26 @@ void BSNiLinesConstructor_dtor(BSNiLinesConstructor* apArg1)
     void* value7 = apArg1->pColorArray;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value5 = apArg1->pColorArray;
+        void* colorArray = apArg1->pColorArray;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value7 = value5;
+        value7 = colorArray;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value7, 0);
     void* value11 = apArg1->pBoolArray;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value9 = apArg1->pBoolArray;
+        void* boolArray = apArg1->pBoolArray;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value11 = value9;
+        value11 = boolArray;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value11, 0);
     if (apArg1->spParentNode != 0)
     {
-        NiNode* value13 = apArg1->spParentNode;
+        NiNode* parentNode = apArg1->spParentNode;
         long count0 = _InterlockedDecrement((long*)&apArg1->spParentNode->m_uiRefCount);
         if (count0 == 0)
         {
-            value13->DeleteThis();
+            parentNode->DeleteThis();
         }
     }
 }

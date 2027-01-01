@@ -1483,7 +1483,7 @@ Object* PipboyObject_CreateMember_BSFixedString(void* arName, void* aValue, void
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg1);
     }
     Object* result2 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
-    Object* value8;
+    Object* result;
     if (result2 != 0)
     {
         void* result3 = BSFixedString_ctor_2(&tmp, apArg1);
@@ -1491,14 +1491,14 @@ Object* PipboyObject_CreateMember_BSFixedString(void* arName, void* aValue, void
         result2->m0 = PipboyPrimitiveValue_BSFixedString_vftable;
         BSFixedString_ctor_2(&result2->m18, result3);
         BSFixedString_dtor(result3);
-        value8 = result2;
+        result = result2;
     }
     else
     {
-        value8 = 0;
+        result = 0;
     }
-    PipboyObject_AddMember(arName, aValue, value8);
-    return value8;
+    PipboyObject_AddMember(arName, aValue, result);
+    return result;
 }
 }   // namespace ns_PipboyObject_CreateMember_BSFixedString
 

@@ -10891,12 +10891,12 @@ void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront(Object
     if (value4->m8 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value4->m8->m20;
-        long result2 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if (((result2) & 0x3ff) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if (((refCount) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
-        value8 = result2;
+        value8 = refCount;
     }
     Object6* value9 = abFreeMemory->pHead;
     (*(__int64*)&abFreeMemory->pCurrHeadPos) += 0x18;

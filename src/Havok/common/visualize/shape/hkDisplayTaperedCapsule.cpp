@@ -95,11 +95,11 @@ struct Obj_hkDisplayTaperedCapsule_buildGeometry : Base_hkDisplayTaperedCapsule_
 void hkDisplayTaperedCapsule::buildGeometry()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t * v1;
+    uint8_t * threadData;
     uint8_t *v2;
 
-    v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    v2 = (uint8_t *)(*(hkMemoryAllocator **)((int64_t)v1 + 0x58))->blockAlloc(0x30);
+    threadData = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    v2 = (uint8_t *)(*(hkMemoryAllocator **)((int64_t)threadData + 0x58))->blockAlloc(0x30);
     if (v2 != (uint8_t *)0x0) {
         new (v2) Obj_hkDisplayTaperedCapsule_buildGeometry();
     }

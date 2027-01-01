@@ -19982,9 +19982,9 @@ int32_t VM::exec_lookupswitch()
         }
         else
         {
-            void* value7 = OpStack_pCurrent;
+            void* current = OpStack_pCurrent;
             Scaleform_GFx_AS3_Value_ReleaseInternal(OpStack_pCurrent);
-            value11 = value7;
+            value11 = current;
             value12 = value14;
             value13 = value11;
         }

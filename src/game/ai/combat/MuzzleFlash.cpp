@@ -439,13 +439,13 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
 // @f4 0x140fc7920  game/ai/combat/MuzzleFlash.cpp:268
 void MuzzleFlash_Enable(MuzzleFlash* self)
 {
-    const float value1 = self->fEnableTimer;
-    if (!(!(_mm_cvtss_f32(_mm_setzero_ps()) >= value1))) {
+    const float enableTimer = self->fEnableTimer;
+    if (!(!(_mm_cvtss_f32(_mm_setzero_ps()) >= enableTimer))) {
         layout::BGSProjectile* value2 = reinterpret_cast<layout::BGSProjectile*>(self->pProjectile);
         self->bEnabled = true;
         self->bUpdateLight = true;
-        const uint32_t value5 = *reinterpret_cast<uint32_t*>(&value2->Data.fMuzzleFlashDuration);
-        *reinterpret_cast<uint32_t*>(&self->fDurationTimer) = value5;
+        const uint32_t muzzleFlashDuration = *reinterpret_cast<uint32_t*>(&value2->Data.fMuzzleFlashDuration);
+        *reinterpret_cast<uint32_t*>(&self->fDurationTimer) = muzzleFlashDuration;
         _mm_setzero_ps();
         return;
     }

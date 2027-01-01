@@ -11537,28 +11537,28 @@ struct Scaleform_HashNode {
 
 uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_NodeRef(Scaleform_HashNode* typed1, const ObservedLayout2* src)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(src->pFirst);
-    typed1->First = value61;
-    *reinterpret_cast<uint32_t*>(value61 + 0x18) = (*reinterpret_cast<const uint32_t*>(value61 + 0x18) + 1);
+    const uint64_t node = *reinterpret_cast<const uint64_t*>(src->pFirst);
+    typed1->First = node;
+    *reinterpret_cast<uint32_t*>(node + 0x18) = (*reinterpret_cast<const uint32_t*>(node + 0x18) + 1);
     const uint64_t value161 = src->pSecond;
     typed1->Second_Flags = *reinterpret_cast<const uint32_t*>(value161);
     typed1->Second_Bonus = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
     typed1->field18 = *reinterpret_cast<const uint64_t*>(value161 + 0x10);
     typed1->Second_value_2 = *reinterpret_cast<const uint64_t*>(value161 + 0x18);
-    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(value161);
-    if (!(static_cast<int32_t>((value501 & 0x1f)) <= static_cast<int32_t>(9))) {
-        if (!((static_cast<uint8_t>((value501 >> 9)) & 1) == 0)) {
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(value161);
+    if (!(static_cast<int32_t>((flags & 0x1f)) <= static_cast<int32_t>(9))) {
+        if (!((static_cast<uint8_t>((flags >> 9)) & 1) == 0)) {
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
             *reinterpret_cast<uint32_t*>(value711) = (*reinterpret_cast<const uint32_t*>(value711) + 1);
         } else {
-            if (!((value501 & 0x1f) == 10)) {
-                if (!(static_cast<int32_t>((value501 & 0x1f)) <= static_cast<int32_t>(10))) {
-                    if (!(static_cast<int32_t>((value501 & 0x1f)) <= static_cast<int32_t>(15))) {
-                        if (!(static_cast<int32_t>((value501 & 0x1f)) > static_cast<int32_t>(0x11))) {
+            if (!((flags & 0x1f) == 10)) {
+                if (!(static_cast<int32_t>((flags & 0x1f)) <= static_cast<int32_t>(10))) {
+                    if (!(static_cast<int32_t>((flags & 0x1f)) <= static_cast<int32_t>(15))) {
+                        if (!(static_cast<int32_t>((flags & 0x1f)) > static_cast<int32_t>(0x11))) {
                             const uint64_t value981 = *reinterpret_cast<const uint64_t*>(value161 + 0x18);
                             if (!(value981 == 0)) {
-                                const uint32_t value1131 = *reinterpret_cast<const uint32_t*>(value981 + 0x20);
-                                *reinterpret_cast<uint32_t*>(value981 + 0x20) = ((value1131 + 1) & 0x8fbfffffu);
+                                const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value981 + 0x20);
+                                *reinterpret_cast<uint32_t*>(value981 + 0x20) = ((refCount + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {

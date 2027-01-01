@@ -4443,11 +4443,11 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement(CombatPathReq
     const uint32_t value541 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value541;
     self->GoalData.spTargetLocationSearch.m_pObject = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    CombatTargetLocationSearch* value681 = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    if (!(value681 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value681)->value);
+    CombatTargetLocationSearch* targetLocationSearch = arg2->GoalData.spTargetLocationSearch.m_pObject;
+    if (!(targetLocationSearch == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(targetLocationSearch)->value);
     }
-    self->GoalData.spTargetLocationSearch.m_pObject = value681;
+    self->GoalData.spTargetLocationSearch.m_pObject = targetLocationSearch;
     self->SearchData.pSearch = arg2->SearchData.pSearch;
     self->SearchData.pRequest = arg2->SearchData.pRequest;
     const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arg2) + 0x48);
