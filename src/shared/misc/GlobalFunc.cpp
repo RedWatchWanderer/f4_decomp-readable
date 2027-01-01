@@ -3756,11 +3756,11 @@ void* BSEffectShaderData::QFillColor() {
 // @f4 0x1401d1c90  bssystem/BSSystemFile.h:124
 extern "C" {
 
-    int32_t BSSystemFile_DoRead();
+    int32_t BSSystemFile_DoRead(int32_t*, void*, unsigned __int64, unsigned __int64&);
 }
 
-void BSSystemFile_Read(int32_t* out_val) {
-    int32_t result = BSSystemFile_DoRead();
+void BSSystemFile_Read(int32_t* out_val, void* apvBuffer, unsigned __int64 auiBytes, unsigned __int64& auiRead) {
+    int32_t result = BSSystemFile_DoRead(out_val, apvBuffer, auiBytes, auiRead);
 
 
     out_val[0] &= 0x80000000;

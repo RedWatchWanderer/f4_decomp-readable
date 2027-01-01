@@ -6256,17 +6256,17 @@ public:
     HandleArray* spHandleA;   // +0x1C0, refcounted pointer
     uint64_t         RootHandle;   // +0x1C8, copied by the tail call
 
-    void BGSStaticCollection_RootFacade_CopyMembers(RootFacade* other);
+    void BGSStaticCollection_RootFacade_CopyMembers(RootFacade* other, NiCloningProcess& arCloning);
 };
 
 // Placeholder callees (Q9 debt): bound by address, signatures inferred from this call site.
-extern void BSFadeNode_CopyMembers(RootFacade* holder);
+extern void BSFadeNode_CopyMembers(RootFacade* holder, RootFacade*, NiCloningProcess&);
 extern void BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(HandleArray* thing);
 extern void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager(void* destField, void* srcField);
 
-void RootFacade::BGSStaticCollection_RootFacade_CopyMembers(RootFacade* apDest)
+void RootFacade::BGSStaticCollection_RootFacade_CopyMembers(RootFacade* apDest, NiCloningProcess& arCloning)
 {
-    BSFadeNode_CopyMembers(this);
+    BSFadeNode_CopyMembers(this, apDest, arCloning);
     HandleArray* src = spHandleA;
     HandleArray* old = apDest->spHandleA;
     if (src != old) {

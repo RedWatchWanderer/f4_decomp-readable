@@ -1121,7 +1121,7 @@
 },
 {
 "address":"0x1401d1c90",
-"symbol":"?BSSystemFile_Read@@YAXPEAH@Z",
+"symbol":"?BSSystemFile_Read@@YAXPEAHPEAX_KAEA_K@Z",
 "size":28
 },
 {

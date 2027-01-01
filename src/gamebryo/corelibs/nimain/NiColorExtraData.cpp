@@ -35,11 +35,11 @@ struct Arg1
 	unsigned int m_kColorA_a;
 };
 
-void NiExtraData_CopyMembers();
+void NiExtraData_CopyMembers(Object*, Arg1*, NiCloningProcess&);
 
-void NiColorExtraData_CopyMembers(Object* apThis, Arg1* pDest)
+void NiColorExtraData_CopyMembers(Object* apThis, Arg1* pDest, NiCloningProcess& kCloning)
 {
-	NiExtraData_CopyMembers();
+	NiExtraData_CopyMembers(apThis, pDest, kCloning);
 	pDest->m_kColorA_r = apThis->m_kColorA_r;
 	pDest->m_kColorA_g = apThis->m_kColorA_g;
 	pDest->m_kColorA_b = apThis->m_kColorA_b;

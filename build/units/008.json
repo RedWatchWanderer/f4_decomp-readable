@@ -16011,7 +16011,7 @@
 "functions":[
 {
 "address":"0x141bd0e80",
-"symbol":"?NiColorExtraData_CopyMembers@@YAXPEAUObject@@PEAUArg1@@@Z",
+"symbol":"?NiColorExtraData_CopyMembers@@YAXPEAUObject@@PEAUArg1@@AEAVNiCloningProcess@@@Z",
 "size":56
 },
 {
@@ -16252,7 +16252,7 @@
 "?NiCullingProcess_ms_RTTI@ns_init_NiCullingProcess_ms_RTTI@@3EA":"0x145c0a2c0",
 "?NiDefaultAVObjectPalette_ms_RTTI@ns_init_NiDefaultAVObjectPalette_ms_RTTI@@3UTypeRegistration@1@A":"0x145c0a268",
 "?NiDirectionalLight_ms_RTTI@ns_init_NiDirectionalLight_ms_RTTI@@3UTypeRegistration@1@A":"0x145c0a280",
-"?NiExtraData_CopyMembers@@YAXXZ":"0x141b963c0",
+"?NiExtraData_CopyMembers@@YAXPEAUObject@@PEAUArg1@@AEAVNiCloningProcess@@@Z":"0x141b963c0",
 "?NiExtraData_CopyMembers@ns_NiBooleanExtraData_CopyMembers@@YAXXZ":"0x141b963c0",
 "?NiExtraData_CopyMembers@ns_NiColorExtraData_CopyMembers@@YAXXZ":"0x141b963c0",
 "?NiExtraData_LinkObject@@YAXXZ":"0x141b96440",
