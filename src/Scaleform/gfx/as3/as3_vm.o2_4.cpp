@@ -3875,7 +3875,7 @@ int64_t * Scaleform_GFx_AS3_InstanceTraits_RTraits_GetName(int64_t argument1,int
 namespace ns_Scaleform_GFx_AS3_Abc_TraitInfo_GetName {
 struct TraitInfo {
     int32_t unk00;
-    int32_t Ind;
+    int32_t name_ind;
 };
 
 struct ConstPool {
@@ -3901,7 +3901,7 @@ struct ConstPool {
 
 uint64_t Scaleform_GFx_AS3_Abc_TraitInfo_GetName(TraitInfo* source, ConstPool* cp)
 {
-    return (uint64_t)source->Ind * 16 + cp->const_multiname_Data_Data;
+    return (uint64_t)source->name_ind * 16 + cp->const_multiname_Data_Data;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_TraitInfo_GetName
 

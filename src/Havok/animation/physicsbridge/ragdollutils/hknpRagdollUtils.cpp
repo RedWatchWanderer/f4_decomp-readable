@@ -1252,13 +1252,13 @@ public:
     void hkQueue_hknpRagdollUtils_ConstraintTreeNode_releaseMemory();
 
     void** m_elem;      // 0x00
-    int m_head;         // 0x08
-    int m_capacity;     // 0x0c
+    int m_capacity;         // 0x08
+    int m_head;     // 0x0c
 };
 
 void hkQueue::hkQueue_hknpRagdollUtils_ConstraintTreeNode_releaseMemory()
 {
-    int n = m_head;
+    int n = m_capacity;
     if (n)
     {
         void** p = m_elem;

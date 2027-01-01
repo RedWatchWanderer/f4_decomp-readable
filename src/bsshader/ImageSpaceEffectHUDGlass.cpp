@@ -74,7 +74,7 @@ struct ImageSpaceEffectHUDGlass
     uint8_t effectData[0x38];
     NiTPrimitiveArray_ImageSpaceTexture_ptr pTextures;
     uint8_t effectState[0x50];
-    bool bIsActive;
+    bool bUseDynamicResolution;
     uint8_t unkA9[7];
     bool bClearMode;
     uint32_t uiCurrentGeoemtry;
@@ -122,7 +122,7 @@ ImageSpaceEffectHUDGlass* ImageSpaceEffectHUDGlass_ctor(ImageSpaceEffectHUDGlass
         BSGeometry_SetRendererData(effect->pClearGeometry[index], BSGraphics_Renderer_CreateDynamicTriShape(&BSGraphics_gRenderer, vertexDesc, 0x400));
     }
 
-    effect->bIsActive = false;
+    effect->bUseDynamicResolution = false;
     effect->bClearMode = false;
     effect->uiCurrentGeoemtry = 0;
     return effect;

@@ -9032,7 +9032,7 @@ struct ASMovieRootBase
 struct FrameCounter
 {
     uint8_t pad0[0x20];
-    ASMovieRootBase* pRoot;
+    ASMovieRootBase* pASRoot;
 
     void AdvanceFrame(bool nextFrame, float framePos);
 };
@@ -9044,7 +9044,7 @@ extern "C" void Scaleform_GFx_AS3_MovieRoot_RequeueActionQueue(MovieRoot*, int, 
 
 void FrameCounter::AdvanceFrame(bool nextFrame, float framePos)
 {
-    MovieRoot* pMovieRoot = pRoot->pMovieImpl->pASMovieRoot;
+    MovieRoot* pMovieRoot = pASRoot->pMovieImpl->pASMovieRoot;
     if (!nextFrame)
         return;
 

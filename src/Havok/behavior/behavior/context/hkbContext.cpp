@@ -396,7 +396,7 @@ void hkbContext::setPhysicsInterface(hkbPhysicsInterface* physicsInterface)
 
 // @f4 0x141720750  Havok/behavior/behavior/context/hkbContext.cpp:157
 namespace ns_hkbContext_isActive {
-class hkbEventQueue;
+class hkbBehaviorGraph;
 
 class hkbBindable : public hkReferencedObject
 {
@@ -451,8 +451,8 @@ public:
 
 private:
     hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
     hkbBehaviorGraph* m_behavior;
-    hkbEventQueue* m_eventQueue;
     hkPointerMap<hkbNode*, hkbNode*>* m_nodeToCloneMap;
 };
 
@@ -462,7 +462,7 @@ bool hkbContext::isActive(hkbNode* node) const
     if (m_nodeToCloneMap)
         return m_nodeToCloneMap->hasKey(node);
 
-    const hkbBehaviorGraph* behavior = m_behavior ? m_behavior : m_character->m_behaviorGraph;
+    const hkbBehaviorGraph* behavior = m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph;
     return behavior->isActive(node);
 }
 }   // namespace ns_hkbContext_isActive

@@ -3590,11 +3590,11 @@ namespace ns_BShkbAnimationGraphHelpers_GetGraphFromContext {
 class BShkbAnimationGraph;
 class hkbBehaviorGraph { public: uint8_t pad[0x30]; BShkbAnimationGraph* m_userData; };
 class hkbCharacter { public: uint8_t pad[0x80]; hkbBehaviorGraph* m_behaviorGraph; };
-class hkbContext { public: hkbCharacter* m_character; hkbBehaviorGraph* m_behavior; };
+class hkbContext { public: hkbCharacter* m_character; hkbBehaviorGraph* m_rootBehavior; };
 namespace BShkbAnimationGraphHelpers {
 // src: PC_PDB_2019 0x141627da0
 BShkbAnimationGraph* GetGraphFromContext(const hkbContext& arContext) {
-hkbBehaviorGraph* prootBehavior = arContext.m_behavior ? arContext.m_behavior : arContext.m_character->m_behaviorGraph; return prootBehavior ? prootBehavior->m_userData : 0;
+hkbBehaviorGraph* prootBehavior = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behaviorGraph; return prootBehavior ? prootBehavior->m_userData : 0;
 }
 }
 }   // namespace ns_BShkbAnimationGraphHelpers_GetGraphFromContext

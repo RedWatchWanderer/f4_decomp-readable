@@ -585,7 +585,7 @@ struct MagicItem {
 // src: PC_PDB_2019 0x140c8abe0 (ValueModifierEffect, fields read only)
 struct ValueModifierEffect {
     uint8_t pad00[0x48];        // src: reasoned
-    MagicItem* pTarget;  // src: reasoned
+    MagicItem* pSpell;  // src: reasoned
     uint8_t pad50[0x34];        // src: reasoned
     uint32_t uiFlags;           // src: reasoned
     bool GetFlag8() const { return (uiFlags >> 8) & 1; }  // src: reasoned
@@ -597,10 +597,10 @@ bool ValueModifierEffect::ValueModifierEffect_IsZeroDurationException() const {
     bool result = false;
     if (GetFlag8()) {
         result = true;
-    } else if (pTarget->vtbl->GetCastingType(pTarget) == 2) {
+    } else if (pSpell->vtbl->GetCastingType(pSpell) == 2) {
         result = true;
     } else {
-        switch (pTarget->vtbl->GetSpellType(pTarget)) {
+        switch (pSpell->vtbl->GetSpellType(pSpell)) {
         case 1:
         case 4:
             result = true;

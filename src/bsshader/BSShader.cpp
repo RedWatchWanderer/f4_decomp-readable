@@ -459,7 +459,7 @@ public:
     const char *pVertexConstants, *pPixelConstants;
     BSGraphics::CommandBufferTexture *pTextures;
     BSGraphics::CommandBufferShaderResource *pShaderResources;
-    BSGraphics::VertexShader *pVertexShader;
+    BSGraphics::VertexShader *pVShader;
     BSGraphics::AlphaBlendMode eAlphaBlendMode;
     BSGraphics::AlphaBlendWriteMode eWriteMode;
     unsigned eRasterMode, uiStencilRef, uiWorldOffset, uiPreviousWorldOffset, uiInstanceCount;
@@ -523,7 +523,7 @@ void *BSShader::BuildCommandBuffer(BuildCommandBufferParam &aParam) {
   memcpy(ptexdata, aParam.pTextures, aParam.uiTextureCount * sizeof(BSGraphics::CommandBufferTexture));
   memcpy(psrdata, aParam.pShaderResources,
          aParam.uiShaderResourceCount * sizeof(BSGraphics::CommandBufferShaderResource));
-  BSGraphics_gRenderer.BuildDrawCommandBuffer(aParam.pGeometry->pRendererData, pplatdata, aParam.pVertexShader,
+  BSGraphics_gRenderer.BuildDrawCommandBuffer(aParam.pGeometry->pRendererData, pplatdata, aParam.pVShader,
                                        aParam.eAlphaBlendMode, aParam.eWriteMode,
                                        aParam.pVertexConstants, aParam.uiVertexConstantCount * 16,
                                        aParam.pPixelConstants, pixelBytes, pbuf->boneBytes);

@@ -95,8 +95,8 @@ class BSDynamicLines : public BSGeometry
 public:
     virtual void LoadBinary(NiStream& kStream); // src: PC_PDB_2019 0x1429769f0
     uint8_t pad8[0x158];
-    uint16_t usVertexCount; // src: PDB 1.10.155
     uint16_t usLineCount; // src: PDB 1.10.155
+    uint16_t usVertexCount; // src: PDB 1.10.155
     uint8_t pad164[0xc];
     union
     {
@@ -145,8 +145,8 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
 
     IRendererResourceManager* manager = IRendererResourceManager_pInstance;
     void** vtable = manager->vtable;
-    uint32_t vertexCount = usVertexCount * 2;
-    uint32_t lineCount = usLineCount;
+    uint32_t vertexCount = usLineCount * 2;
+    uint32_t lineCount = usVertexCount;
     uint64_t desc = BSGeometry::GetVertexDesc();
     void* result = ((CreateLineShapeFn)vtable[20])(IRendererResourceManager_pInstance, kStream, desc, lineCount, vertexCount);
     BSGeometry_SetRendererData(this, result);

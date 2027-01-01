@@ -134,14 +134,14 @@ struct hkbHoldFromBlendingTransitionEffect {
   char m_pad1[0xb0 - 0xa8];
   hkUint16 m_flags;
   char m_pad2[0x138 - 0xb2];
-  hkInt8 m_endMode;
+  hkInt8 m_toGeneratorSelfTranstitionMode;
 };
 // src: PC_PDB_2019 0x141f51270
 void hkbHoldFromBlendingTransitionEffect_getChildren(hkbHoldFromBlendingTransitionEffect *self, int flags, ChildrenInfo &childrenInfo) {
   if (flags & 1) {
     childrenInfo.m_childInfos.setSize(1);
     childrenInfo.m_childInfos[0].m_node = self->m_toGenerator;
-    childrenInfo.m_childInfos[0].m_reset = self->m_endMode == 2;
+    childrenInfo.m_childInfos[0].m_reset = self->m_toGeneratorSelfTranstitionMode == 2;
   }
   if (self->m_fromGenerator != self->m_toGenerator && (self->m_flags & 2)) {
     childrenInfo.m_childInfos[0].m_syncToParent = true;

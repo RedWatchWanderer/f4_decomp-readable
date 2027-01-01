@@ -220,10 +220,10 @@ private:
     void updateInternal(const hkbContext& context);
 
     hkUint8 precedingElapsedTime[0xbc - sizeof(hkbNode)];
-    float m_time;
+    float m_timeInTransition;
     float m_duration;
-    float m_blendInDuration;
-    float m_blendOutDuration;
+    float m_effectiveBlendInDuration;
+    float m_effectiveBlendOutDuration;
     hkUint8 precedingUpdateFlag[4];
     hkBool m_updateActiveNodes;
     hkEnum<ChildState, char> m_childState;
@@ -238,12 +238,12 @@ public:
 // src: PC_PDB_2019 0x1418d33d0
 void hkbGeneratorTransitionEffect::update(const hkbContext& context, float timestep)
 {
-    m_time += timestep;
+    m_timeInTransition += timestep;
     const ChildState previousState = m_childState;
     updateInternal(context);
 
     if (m_duration == 0.0f) {
-        if (m_blendInDuration == 0.0f)
+        if (m_effectiveBlendInDuration == 0.0f)
             m_childState = PLAYING_TRANSITION;
         else
             m_childState = BLENDING_IN;
@@ -252,10 +252,10 @@ void hkbGeneratorTransitionEffect::update(const hkbContext& context, float times
         float blendOut;
         hkbGeneratorTransitionEffectUtils::getCappedBlendInAndBlendOutDuration(*this, blendIn, blendOut);
         hkEnum<ChildState, char> nextState;
-        if (m_time < blendIn)
+        if (m_timeInTransition < blendIn)
             nextState = BLENDING_IN;
         else
-            nextState = blendOut > m_duration - m_time ? BLENDING_OUT : PLAYING_TRANSITION;
+            nextState = blendOut > m_duration - m_timeInTransition ? BLENDING_OUT : PLAYING_TRANSITION;
         m_childState = hkMath::max2(m_childState, nextState);
     }
 

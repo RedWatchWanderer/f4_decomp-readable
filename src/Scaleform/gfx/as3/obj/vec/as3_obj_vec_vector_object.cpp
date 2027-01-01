@@ -10212,7 +10212,7 @@ struct Value
 };
 struct UnboxArgV2
 {
-    VM* vm;
+    VM* Vm;
     Value* pResult;
     int Result;
     ASStringNode* pArg;
@@ -10224,7 +10224,7 @@ void UnboxArgV2::Scaleform_GFx_AS3_UnboxArgV2_long_Scaleform_GFx_ASString_long_d
     ASStringNode* n = pArg;
     if (--n->RefCount == 0)
         n->ReleaseNode();
-    if (!vm->HandleException)
+    if (!Vm->HandleException)
     {
         Value* p = pResult;
         int r = Result;

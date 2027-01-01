@@ -388,7 +388,7 @@ class NiLight : public NiAVObject
 {
 public:
     char pad120[0x138 - 0x120];
-    float m_fRadius;
+    float m_kSpec_r;
 };
 
 // src: PC_PDB_2019 0x141bac520
@@ -442,7 +442,7 @@ void BSShadowFrustumLight::SetLight(NiLight* apLight)
     BSLight::SetLight(apLight);
     NiCamera* pcam = pShadowMapData->spCamera;
     NiFrustum kfrustum = pcam->m_kViewFrustum;
-    kfrustum.m_fFar = apLight->m_fRadius;
+    kfrustum.m_fFar = apLight->m_kSpec_r;
     kfrustum.m_fNear = fNearClip;
     pcam->SetViewFrustum(kfrustum);
     pcam->m_Translate = spLight->m_Translate;

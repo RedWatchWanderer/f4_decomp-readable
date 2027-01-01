@@ -2956,7 +2956,7 @@ struct ParagraphFormat
     uint64_t pTabStops;
     uint16_t BlockIndent;
     uint16_t Indent;
-    uint16_t RightMargin;
+    uint16_t Leading;
     uint16_t LeftMargin;
     uint16_t unk20;
     uint16_t PresentMask;
@@ -2966,7 +2966,7 @@ struct ParagraphFormat
 void ParagraphFormat::SetLeading(uint16_t value)
 {
     PresentMask |= 8;
-    RightMargin = value;
+    Leading = value;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetLeading
 

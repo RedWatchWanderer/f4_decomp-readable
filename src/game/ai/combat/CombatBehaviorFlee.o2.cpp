@@ -967,9 +967,9 @@ struct ObjectPtr { void* pThread; unsigned long long uiPosition; };
 struct CombatBehaviorThread {
     CombatBehaviorStack Stack;
     unsigned char pad10[0x108];
-    unsigned int uiStackPosition;
+    unsigned int StackFrameArray_iSize;
     unsigned char pad11c[0xc];
-    ObjectPtr context;
+    ObjectPtr ContextPtr;
 };
 struct BGSLoadGameBuffer { void** vtable; unsigned char pad08[0x28]; };
 struct BGSLoadFormBuffer { BGSLoadGameBuffer base; unsigned char pad28[0x20]; };
@@ -1035,12 +1035,12 @@ void CombatBehaviorTreeCreateContextNode::LoadGame(CombatBehaviorThread* apThrea
     unsigned int secondPosition = (&stack->uiSize)[0];
     stack->uiSize = newSize;
     ObjectPtr* destination = (ObjectPtr*)(stack->pBuffer + secondPosition);
-    destination->pThread = apThread->context.pThread;
-    destination->uiPosition = apThread->context.uiPosition;
+    destination->pThread = apThread->ContextPtr.pThread;
+    destination->uiPosition = apThread->ContextPtr.uiPosition;
     ObjectPtr replacement;
     replacement.pThread = apThread;
-    *(unsigned int*)&replacement.uiPosition = apThread->uiStackPosition - 1;
-    apThread->context = replacement;
+    *(unsigned int*)&replacement.uiPosition = apThread->StackFrameArray_iSize - 1;
+    apThread->ContextPtr = replacement;
 }
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_LoadGame

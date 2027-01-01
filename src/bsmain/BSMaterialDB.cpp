@@ -150,8 +150,8 @@ enum ErrorCode { RC_OK = 0, RC_NOT_FOUND = 6 };
 struct ID
 {
     uint32_t uiFile;
-    uint32_t uiDir;
     uint32_t uiExt;
+    uint32_t uiDir;
 };
 }
 
@@ -179,7 +179,7 @@ extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 BSResource::ErrorCode BSMaterialDB::Request(const BSResource::ID& arNameID, RHandle& arResult, bool aAllowSearch, uint32_t aPriority)
 {
     DBTraits::ArgsType args;
-    args.IsEffectMaterial = arNameID.uiDir == BSMaterialDB_MaterialIDBGEM_uiExt;
+    args.IsEffectMaterial = arNameID.uiExt == BSMaterialDB_MaterialIDBGEM_uiExt;
     BSResource::ErrorCode eResult = BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData((MaterialEntryDB*)(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x100), 0, arNameID, arResult, aAllowSearch, aPriority, args);
     if (eResult == BSResource::RC_NOT_FOUND)
         BSResource_IEntryDB_QRequestQueuedCB_instance();

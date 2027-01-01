@@ -2323,7 +2323,7 @@ public:
     uint64_t spActionAtNode_pPtr[47];
     PATH_FOLLOWER_STATE eState;
     uint32_t unk1AC;
-    void* spRequest;
+    void* Lock;
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;
     uint64_t unk1C0[5];
     uint32_t unk1E8;

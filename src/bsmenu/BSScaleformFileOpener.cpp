@@ -4544,12 +4544,12 @@ namespace ns_Scaleform_MemoryFile_LGetLength {
 struct MemoryFile
 {
     char pad[32];
-    int FileIndex;
+    int FileSize;
 };
 
 __int64 Scaleform_MemoryFile_LGetLength(MemoryFile* p)
 {
-    return p->FileIndex;
+    return p->FileSize;
 }
 }   // namespace ns_Scaleform_MemoryFile_LGetLength
 

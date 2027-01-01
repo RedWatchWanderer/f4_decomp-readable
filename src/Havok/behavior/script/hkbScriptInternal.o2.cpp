@@ -14597,7 +14597,7 @@ HksObject* hkbInternal_hks_CallStack_getTop(CallStack* self, lua_State* state, i
 struct lua_Debug {
     uint8_t reserved[0x240];
     int level;
-    int event;
+    int is_tail_call;
 };
 
 struct CallStack {
@@ -14625,7 +14625,7 @@ struct HksObject {
 namespace hkbInternal {
 
 const char* getlocal(lua_State* s, lua_Debug* ar, int n) {  // src: PC_PDB_2019 0x141a2ecb0
-    if (ar->event == 0) {
+    if (ar->is_tail_call == 0) {
         const int level = ar->level;
         if (level >= 0) {
             if (level <= static_cast<int>((s->callStack.m_current - s->callStack.m_records) / 24)) {

@@ -8472,7 +8472,7 @@ private:
 public:
     virtual void Unk000();
     uint8_t unk008[0xb0];
-    TESObjectCELL* pLoadedData;
+    TESObjectCELL* pParentCell;
     uint8_t unkc0[0x20];
     TESBoundObject_140fd7850* pObjectReference;
     uint8_t unke8[0x38];
@@ -8497,7 +8497,7 @@ void Projectile::RequestArt()
         return;
     if (!pObjectReference)
         return;
-    if (!pLoadedData)
+    if (!pParentCell)
         return;
     if (Bit_140fd7850(uiFlags, 25))
     {

@@ -3442,7 +3442,7 @@ struct StateInfo {
 class hkbStateMachine {
 public:
     char reserved0[0xb4];
-    int m_transitionToNextLowerStateEventId;
+    int m_transitionToNextHigherStateEventId;
     char reserved1[8];
     int m_currentStateId;
     bool m_wrapAroundStateId;
@@ -3460,7 +3460,7 @@ bool hkbStateMachine::isThereNextClosestStateId(int stateId, int eventId, int& n
     int maxStateId = minStateId;
     nextClosestStateId = m_currentStateId;
 
-    const bool goToHigher = (m_transitionToNextLowerStateEventId != eventId);
+    const bool goToHigher = (m_transitionToNextHigherStateEventId != eventId);
 
     for (int i = 0; i < m_states_m_size; ++i)
     {

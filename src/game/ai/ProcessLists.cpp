@@ -1215,7 +1215,7 @@ public:
     char pad00[0x40];
     BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 HighActorHandleArray;     // 0x40
     char pad58[0x215 - 0x58];
-    bool bUpdateActorsInPlayerCell;                 // 0x215
+    bool bRunMovement;                 // 0x215
 
     void UpdateActorsMovementPlayerSleepWait(float afDelta) const;
 };
@@ -1223,7 +1223,7 @@ public:
 // src: PC_PDB_2019 0x140f05150
 void ProcessLists::UpdateActorsMovementPlayerSleepWait(float afDelta) const
 {
-    if (bUpdateActorsInPlayerCell)
+    if (bRunMovement)
     {
         BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5& arr = const_cast<BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5&>(HighActorHandleArray);
         uint32_t* it = arr.begin();

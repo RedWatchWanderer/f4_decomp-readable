@@ -3671,17 +3671,17 @@ struct MethodInfo
 struct Tracer
 {
     char pad[0x28];
-    MethodInfo* pCode;
+    MethodInfo* MI;
     char pad2[0x88 - 0x30];
-    Scaleform_ArrayDH_POD_unsigned___int64_328 NewOpCodePos;
+    Scaleform_ArrayDH_POD_unsigned___int64_328 NewOpcodePos;
     void Scaleform_GFx_AS3_Tracer_PopNewOpCode();
 };
 
 void Tracer::Scaleform_GFx_AS3_Tracer_PopNewOpCode()
 {
-    unsigned __int64 pos = NewOpCodePos.Back();
-    NewOpCodePos.PopBack();
-    pCode->Ops.Scaleform_ArrayData_Resize_AllocatorLH_POD_338(pos);
+    unsigned __int64 pos = NewOpcodePos.Back();
+    NewOpcodePos.PopBack();
+    MI->Ops.Scaleform_ArrayData_Resize_AllocatorLH_POD_338(pos);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_PopNewOpCode
 
@@ -6580,7 +6580,7 @@ namespace AS3 {
         void CalcOpStackSize(Abc::Code::OpCode op, UPInt arg1, UPInt arg2);
 
         char pad00[0x28];
-        CodeBuffer* pCode;                                                                   // 28
+        CodeBuffer* MI;                                                                   // 28
         char pad30[0x88 - 0x30];
         ArrayDataDH<UPInt, AllocatorDH_POD<UPInt, 328>, ArrayDefaultPolicy> OrigOpcodePos;  // 88
     };
@@ -6595,8 +6595,8 @@ using namespace Scaleform::GFx::AS3;
 void Tracer::PushNewOpCode(Abc::Code::OpCode opcode)
 {
     CalcOpStackSize(opcode, 0, 0);
-    OrigOpcodePos.PushBack(pCode->OpCode.GetSize());
-    pCode->OpCode.PushBack(opcode);
+    OrigOpcodePos.PushBack(MI->OpCode.GetSize());
+    MI->OpCode.PushBack(opcode);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All
 
@@ -6849,7 +6849,7 @@ namespace AS3 {
         void CalcOpStackSize(Abc::Code::OpCode op, UPInt arg1, UPInt arg2);
 
         char pad00[0x28];
-        CodeBuffer* pCode;                                                                   // 28
+        CodeBuffer* MI;                                                                   // 28
         char pad30[0x88 - 0x30];
         ArrayDataDH<UPInt, AllocatorDH_POD<UPInt, 328>, ArrayDefaultPolicy> OrigOpcodePos;  // 88
     };
@@ -6864,9 +6864,9 @@ using namespace Scaleform::GFx::AS3;
 void Tracer::PushNewOpCode(Abc::Code::OpCode opcode, Scaleform::UPInt arg1)
 {
     CalcOpStackSize(opcode, arg1, 0);
-    OrigOpcodePos.PushBack(pCode->OpCode.GetSize());
-    pCode->OpCode.PushBack(opcode);
-    pCode->OpCode.PushBack(arg1);
+    OrigOpcodePos.PushBack(MI->OpCode.GetSize());
+    MI->OpCode.PushBack(opcode);
+    MI->OpCode.PushBack(arg1);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_PushNewOpCode_uint64_AS3_All_2
 

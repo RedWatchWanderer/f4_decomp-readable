@@ -2863,7 +2863,7 @@ class BitmapData
 {
 public:
     uint8_t pad00[0x48];
-    ImageBase* pImageResource;
+    ImageBase* pImage;
     uint8_t pad50[8];
     uint32_t Width;
     uint32_t Height;
@@ -2885,9 +2885,9 @@ public:
 void Scaleform::GFx::AS3::Instances::fl_display::BitmapData::widthGet(long& result)
 {
     uint8_t local[16];
-    if (pImageResource != nullptr)
+    if (pImage != nullptr)
     {
-        Scaleform_GFx_ImageSize* size = pImageResource->GetRect(local);
+        Scaleform_GFx_ImageSize* size = pImage->GetRect(local);
         result = static_cast<long>(size->right - size->left);
     }
     else

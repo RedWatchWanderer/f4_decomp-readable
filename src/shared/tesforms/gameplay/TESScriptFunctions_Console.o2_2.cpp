@@ -5496,13 +5496,13 @@ struct Variable
     void BSScript_Variable_FromFloat(float value);
 
     uint64_t unk00;
-    uint64_t VarType; // 0x08
+    uint64_t uiValue; // 0x08
 };
 
 void Variable::BSScript_Variable_FromFloat(float afValue)
 {
     if (BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::FLOAT)
-        VarType = *(uint32_t*)&afValue;
+        uiValue = *(uint32_t*)&afValue;
 }
 }   // namespace ns_BSScript_Variable_FromFloat
 

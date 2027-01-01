@@ -4864,9 +4864,9 @@ class BGSChargenUtils {
     char pad1[0x2d0];
     BSTArray_BGSCharacterTint_Template_Entry_ptr** pGroups;
     char pad2[8];
-    unsigned int groupCount;
+    unsigned int FacePartCustomizationGroupEntriesA_iSize;
     char pad3[0x1c8];
-    bool bNeedsFaceUpdate;
+    bool bNeedsCustomizationUpdate;
 public:
     void SetFacePartCustomizationEntryValue(unsigned int auiGroupIndex,
         unsigned int auiEntryIndex, float afValue);
@@ -4875,7 +4875,7 @@ public:
 void BGSChargenUtils::SetFacePartCustomizationEntryValue(unsigned int auiGroupIndex,
     unsigned int auiEntryIndex, float afValue)
 {
-    if (auiGroupIndex >= groupCount)
+    if (auiGroupIndex >= FacePartCustomizationGroupEntriesA_iSize)
         return;
 
     BSTArray_BGSCharacterTint_Template_Entry_ptr* group = pGroups[auiGroupIndex];
@@ -4913,7 +4913,7 @@ void BGSChargenUtils::SetFacePartCustomizationEntryValue(unsigned int auiGroupIn
     pTargetNPC->SetTintingData(entry->usUniqueID, afValue, uicolor);
 
     ((::TESNPC *)pTargetNPC)->AddChange(0x800);
-    bNeedsFaceUpdate = true;
+    bNeedsCustomizationUpdate = true;
 }
 }   // namespace ns_BGSChargenUtils_SetFacePartCustomizationEntryValue
 

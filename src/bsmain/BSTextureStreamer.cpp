@@ -12223,10 +12223,10 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetLeftChild(void* apBlock, voi
 namespace ns_BSTextureStreamer_TextureRequestAccess_SetLeftChild {
 struct TextureRequest {
     char m_pad_0x0[0x98];
-    void* pRight;
+    void* pLeft;
 };
 
-void BSTextureStreamer_TextureRequestAccess_SetLeftChild(TextureRequest* apReq, void* apChild) { apReq->pRight = apChild; }
+void BSTextureStreamer_TextureRequestAccess_SetLeftChild(TextureRequest* apReq, void* apChild) { apReq->pLeft = apChild; }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetLeftChild
 
 // @f4 0x141cba170  bscore/bstintrusiverbtree.h:30
@@ -12380,10 +12380,10 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRightChild(void* apBlock, vo
 namespace ns_BSTextureStreamer_TextureRequestAccess_SetRightChild {
 struct TextureRequest {
     char m_pad_0x0[0xa0];
-    void* ppRoot;
+    void* pRight;
 };
 
-void BSTextureStreamer_TextureRequestAccess_SetRightChild(TextureRequest* apReq, void* apChild) { apReq->ppRoot = apChild; }
+void BSTextureStreamer_TextureRequestAccess_SetRightChild(TextureRequest* apReq, void* apChild) { apReq->pRight = apChild; }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetRightChild
 
 // @f4 0x141cba240  bsmain/BSTextureStreamer.cpp:744
@@ -12398,10 +12398,10 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRootPtr(void* apBlock, void*
 namespace ns_BSTextureStreamer_TextureRequestAccess_SetRootPtr {
 struct TextureRequest {
     char m_pad_0x0[0xa8];
-    void* pLeft;
+    void* ppRoot;
 };
 
-void BSTextureStreamer_TextureRequestAccess_SetRootPtr(TextureRequest* apReq, void* appRoot) { apReq->pLeft = appRoot; }
+void BSTextureStreamer_TextureRequestAccess_SetRootPtr(TextureRequest* apReq, void* appRoot) { apReq->ppRoot = appRoot; }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetRootPtr
 
 // @f4 0x141cba260  bsmain/BSTextureStreamer.cpp:504

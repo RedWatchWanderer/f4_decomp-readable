@@ -508,14 +508,14 @@ template <class C> class Ptr { public: C* operator->() const { return pObject; }
 namespace Render {
 struct VectorGlyphKey {
     bool operator==(const VectorGlyphKey& k) const {
-        return pFont == k.pFont && GlyphIndex == k.GlyphIndex && HintedVector == k.HintedVector && HintedRaster == k.HintedRaster && Outline == k.Outline && Flags == k.Flags;
+        return pFont == k.pFont && GlyphIndex == k.GlyphIndex && HintedVector == k.HintedVector && HintedRaster == k.HintedRaster && Flags == k.Flags && Outline == k.Outline;
     }
     void* pFont;          // 00
     uint16_t GlyphIndex;  // 08
     uint8_t HintedVector; // 0a
     uint8_t HintedRaster; // 0b
-    uint16_t Outline;     // 0c
-    uint16_t Flags;       // 0e
+    uint16_t Flags;     // 0c
+    uint16_t Outline;       // 0e
 };
 struct VectorGlyphShape {
     struct PtrHashFunctor {};

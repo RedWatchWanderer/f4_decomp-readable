@@ -1073,10 +1073,10 @@ struct hkbCharacter {
 class hkbContext {
 public:
     hkbCharacter* m_character;
-    hkbBehaviorGraph* m_behavior;
+    hkbBehaviorGraph* m_rootBehavior;
 
     __forceinline hkbBehaviorGraph* getBehavior() const {
-        return m_behavior ? m_behavior : m_character->m_behaviorGraph;
+        return m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph;
     }
 };
 

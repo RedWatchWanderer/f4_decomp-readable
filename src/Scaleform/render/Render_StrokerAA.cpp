@@ -30,8 +30,8 @@ public:
     unsigned StyleRight;
     unsigned unk20;
     unsigned unk24;
-    float WidthLeft;
-    float WidthRight;
+    float AaWidthLeft;
+    float AaWidthRight;
     float Tolerance;
     float IntersectionEpsilon;
     bool Closed;
@@ -57,8 +57,8 @@ StrokerAA::StrokerAA(LinearHeap* heap)
     StyleRight = 1;
     unk20 = 0;
     unk24 = 0;
-    WidthLeft = 0.5f;
-    WidthRight = 0.5f;
+    AaWidthLeft = 0.5f;
+    AaWidthRight = 0.5f;
     Tolerance = 1.0f;
     IntersectionEpsilon = 0.01f;
     Closed = false;

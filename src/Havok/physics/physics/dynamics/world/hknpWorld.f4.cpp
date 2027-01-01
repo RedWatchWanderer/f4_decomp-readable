@@ -3055,7 +3055,7 @@ struct __declspec(align(16)) hknpWorldCinfo {
     unsigned int m_maxApproachSpeedForHighQualitySolver;
     unsigned char m_enableSolverDynamicScheduling;
     unsigned char m_r8[3];
-    int m_unitScale;
+    int m_largeIslandSize;
 };
 
 class hknpWorld {
@@ -3125,7 +3125,7 @@ void hknpWorld::getCinfo(hknpWorldCinfo& cinfo) const {
     cinfo.m_collisionFilter = m_simContext->m_collisionFilter;
     cinfo.m_collisionTolerance = _mm_cvtss_f32(m_collisionTolerance.m_real);
     cinfo.m_enableDeactivation = m_contactCachingEnabled;
-    cinfo.m_unitScale = m_solverInfo->m_solverIterations;
+    cinfo.m_largeIslandSize = m_solverInfo->m_solverIterations;
     cinfo.m_enableSolverDynamicScheduling = m_enableSolverDynamicScheduling;
     cinfo.m_gravity = m_gravity;
     cinfo.m_solverTau = m_solverInfo_m_tau;

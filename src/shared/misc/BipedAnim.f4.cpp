@@ -819,7 +819,7 @@ public:
 	static void AddToBiped(const BGSObjectInstanceT<TESObjectARMO>& arArmor, TESRace* apRace, const BSTSmartPointer<BipedAnim>& arBiped, SEX aeSex, unsigned short ausRating);
 
 	uint8_t unk68[0x23e];
-	unsigned short usRating;
+	unsigned short data_usIndex;
 	uint8_t unk2a8[0x38];
 };
 
@@ -899,7 +899,7 @@ void BipedAnim::InitNaked(TESRace* apRace, TESObjectARMO* apSkin, SEX aeSex)
 	}
 
 	BSTSmartPointer<BipedAnim> apbipedAnim(this);
-	TESObjectARMO::AddToBiped(BGSObjectInstanceT<TESObjectARMO>(apSkin, 0), apRace, apbipedAnim, aeSex, apSkin->usRating);
+	TESObjectARMO::AddToBiped(BGSObjectInstanceT<TESObjectARMO>(apSkin, 0), apRace, apbipedAnim, aeSex, apSkin->data_usIndex);
 }
 }   // namespace ns_BipedAnim_InitNaked
 

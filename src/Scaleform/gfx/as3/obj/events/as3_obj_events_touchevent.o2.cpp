@@ -11874,13 +11874,13 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_altKeyGet {
 struct MouseEvent
 {
     unsigned char unknown[0x84];
-    unsigned char CtrlKey;
+    unsigned char AltKey;
     void altKeyGet(unsigned char* result) const;
 };
 
 void MouseEvent::altKeyGet(unsigned char* result) const
 {
-    *result = CtrlKey;
+    *result = AltKey;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_altKeyGet
 
@@ -14386,13 +14386,13 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isPrimaryTouchPoin
 struct TouchEvent
 {
     unsigned char unknown[0xac];
-    unsigned char ShiftKey;
+    unsigned char PrimaryPoint;
     void isPrimaryTouchPointGet(unsigned char* result) const;
 };
 
 void TouchEvent::isPrimaryTouchPointGet(unsigned char* result) const
 {
-    *result = ShiftKey;
+    *result = PrimaryPoint;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isPrimaryTouchPointGet
 
@@ -16247,7 +16247,7 @@ struct TouchEvent {
     uint64_t RelatedObj;
     uint64_t LocalX;
     uint64_t LocalY;
-    double SizeY;
+    double SizeX;
     void sizeXGet(double* out);
 };
 
@@ -16256,7 +16256,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_InitLocalCoords(TouchEvent
 void TouchEvent::sizeXGet(double* result)
 {
     Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_InitLocalCoords(this);
-    double value = SizeY;
+    double value = SizeX;
     value *= 0.05;
     *result = value;
 }

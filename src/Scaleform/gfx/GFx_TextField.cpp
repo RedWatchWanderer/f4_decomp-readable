@@ -7956,14 +7956,14 @@ namespace GFx
         uint8_t unk08[0xd8 - 0x08];
         TextDocView* pDocument;
         uint8_t unke0[0x128 - 0xe0];
-        unsigned int FocusGroupMask;
+        unsigned int FocusedControllerIdx;
     };
 
     bool TextField::IsFocusAllowed(MovieImpl* proot, unsigned int controllerIdx)
     {
         if (pDocument->IsNoFocus())
             return false;
-        return (FocusGroupMask == ~0u || FocusGroupMask == controllerIdx) &&
+        return (FocusedControllerIdx == ~0u || FocusedControllerIdx == controllerIdx) &&
                InteractiveObject::IsFocusAllowed(proot, controllerIdx);
     }
 }

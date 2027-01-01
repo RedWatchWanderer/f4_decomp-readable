@@ -472,17 +472,17 @@ public:
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
-    SysAllocPaged* pSrcAlloc;      // 148
+    SysAllocPaged* pSysAlloc;      // 148
     uint64_t unk150;
     uint64_t unk158;
-    size_t SysDirectFootprint;     // 160
+    size_t UsedSpace;     // 160
 };
 }}
 
 // src: PC_PDB_2019 0x1422f4200
 bool Scaleform::HeapPT::SysAllocWrapper::FreeSysDirect(void* ptr, size_t size, size_t alignment) {
-    SysDirectFootprint -= size;
-    return pSrcAlloc->FreeSysDirect(ptr, size, alignment);
+    UsedSpace -= size;
+    return pSysAlloc->FreeSysDirect(ptr, size, alignment);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_HeapPT_Root_2
 

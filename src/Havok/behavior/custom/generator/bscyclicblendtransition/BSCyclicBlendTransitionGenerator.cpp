@@ -162,7 +162,7 @@ public:
 class hkbContext {
 public:
     hkbCharacter* m_character;
-    hkbBehaviorGraph* m_behavior;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
 class BSCyclicBlendTransitionGenerator {
@@ -179,7 +179,7 @@ public:
 
 void BSCyclicBlendTransitionGenerator::activate(const hkbContext& arContext) {
     m_currentMode_m_storage = 0;
-    hkbBehaviorGraph* rootBeh = arContext.m_behavior ? arContext.m_behavior : arContext.m_character->m_behaviorGraph;
+    hkbBehaviorGraph* rootBeh = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behaviorGraph;
     if (m_pBlenderGenerator && rootBeh && m_pBlenderGenerator->m_type == 3) {
         hkbNode* clone = rootBeh->getOrCreateNodeClone(arContext, m_pBlenderGenerator, false);
         clone->m_flags &= ~0x10;

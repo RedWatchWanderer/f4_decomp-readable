@@ -2529,13 +2529,13 @@ struct GlyphIterator
     bool Scaleform_Render_Text_LineBuffer_GlyphIterator_IsSelected() const;
 
     uint8_t unk00[0x7C];
-    uint32_t UnderlineStyle; // 0x7C
+    uint32_t SelectionColor; // 0x7C
 };
 
 // Compares the field with zero.
 bool GlyphIterator::Scaleform_Render_Text_LineBuffer_GlyphIterator_IsSelected() const
 {
-    return UnderlineStyle != 0;
+    return SelectionColor != 0;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_IsSelected
 
