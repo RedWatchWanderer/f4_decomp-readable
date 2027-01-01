@@ -871,7 +871,7 @@ struct Actor {
 
 bool AIProcess_ProcessActivate_High(void* owner, Actor* subject, void* extra);   // the guarded work
 
-// src: the function's name is not known. Sets flag 0x40000000 around AIProcess_ProcessActivate_High and clears it again when that succeeds.
+// src: PDB 1.10.155 (name). Sets flag 0x40000000 around AIProcess_ProcessActivate_High and clears it again when that succeeds.
 void AIProcess_ProcessPickPocket_High(AIProcess* owner, Actor* apActor)
 {
     apActor->flags |= 0x40000000;
@@ -959,7 +959,7 @@ struct Actor {
 
 bool AIProcess_ProcessActivate_High(void* owner, Actor* subject, void* extra);   // the guarded work
 
-// src: the function's name is not known. Sets flag 0x40000000 around AIProcess_ProcessActivate_High and clears it again when that succeeds.
+// src: PDB 1.10.155 (name). Sets flag 0x40000000 around AIProcess_ProcessActivate_High and clears it again when that succeeds.
 void AIProcess_ProcessSteal_High(AIProcess* owner, Actor* apActor)
 {
     apActor->flags |= 0x40000000;
@@ -1046,7 +1046,7 @@ namespace ns_PendingHeadTrackQueue_InitSDM {
 extern uint8_t PendingTrackStaticDataA[0x400];   // the cleared buffer
 extern uint32_t uiCurrentNumPending;          // its count
 
-// src: the function's name is not known. Clears the 0x400-byte buffer PendingTrackStaticDataA and its count uiCurrentNumPending.
+// src: PDB 1.10.155 (name). Clears the 0x400-byte buffer PendingTrackStaticDataA and its count uiCurrentNumPending.
 void PendingHeadTrackQueue_InitSDM()
 {
     memset(PendingTrackStaticDataA, 0, 0x400);
@@ -1059,7 +1059,7 @@ namespace ns_PendingHeadTrackQueue_KillSDM {
 extern uint8_t PendingTrackStaticDataA[0x400];   // the cleared buffer
 extern uint32_t uiCurrentNumPending;          // its count
 
-// src: the function's name is not known. Clears the 0x400-byte buffer PendingTrackStaticDataA and its count uiCurrentNumPending.
+// src: PDB 1.10.155 (name). Clears the 0x400-byte buffer PendingTrackStaticDataA and its count uiCurrentNumPending.
 void PendingHeadTrackQueue_KillSDM()
 {
     memset(PendingTrackStaticDataA, 0, 0x400);
@@ -10335,7 +10335,7 @@ void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_DestructItems(Owner_140
 // @f4 0x140e6c500  game/ai/detection/DetectionListener.h:31
 class DetectionListener;
 
-// src: RTTI (slot 3 of DetectionListener's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of DetectionListener's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void DetectionListener_DetectionListenerAdded(DetectionListener* object)
 {
 }

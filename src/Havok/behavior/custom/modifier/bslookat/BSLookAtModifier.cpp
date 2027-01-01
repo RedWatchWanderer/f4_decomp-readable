@@ -106,7 +106,7 @@ BSLookAtModifier::BSLookAtModifier(hkFinishLoadedObjectFlag flag)
 // @f4 0x141f6d050  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:203
 class BSLookAtModifier;
 
-// src: RTTI (slot 10 of BSLookAtModifier's vtable); the function's name is not known. Clears the modifier's state flags
+// src: RTTI (slot 10 of BSLookAtModifier's vtable). Clears the modifier's state flags
 // at +0x2D0, +0x2FE, +0x2EC and +0x2ED.
 void BSLookAtModifier_deactivate(BSLookAtModifier* object)
 {

@@ -167,7 +167,7 @@ namespace ns_AppResourceCaching_Resume {
 void BSResource_GetCacheDrive(uint64_t*);
 void BSResource_CacheDrive_Resume(uint64_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void AppResourceCaching_Resume()
 {
     uint64_t pcache;
@@ -182,7 +182,7 @@ namespace ns_AppResourceCaching_Exit {
 void BSResource_GetCacheDrive(uint64_t*);
 void BSResource_CacheDrive_Exit(uint64_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void AppResourceCaching_Exit()
 {
     uint64_t pcache;

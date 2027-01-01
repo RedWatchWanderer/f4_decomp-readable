@@ -165,7 +165,7 @@ namespace ns_ExamineMenu_VirtualKeyboardDone {
 void memset_2(char*, uint32_t, uint32_t);
 extern void* imp_strcpy_s;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ExamineMenu_VirtualKeyboardDone(char* apData, char* apEnteredText)
 {
     if (apData != 0) {
@@ -195,7 +195,7 @@ char* BGSKeywordForm_GetFormAsKeywordForm(char*);
 extern char* nsUIUtils_pModdedObject;
 extern char* nsUIUtils_pModdedInstanceData;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ExamineMenu_ModdedItemHasKeyword(char* apKeyword)
 {
     char* value1 = nsUIUtils_pModdedObject;
@@ -215,7 +215,7 @@ void TESObjectREFR_GetHandle(char*, uint64_t*);
 void InventoryUserUIInterfaceEntry_GetEquipState(void*, uint64_t*, uint32_t);
 extern char* pPlayer_2;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ExamineMenu_GetInventoryEntryEquipState(const ExamineMenu* self, void* arEntry)
 {
     uint64_t hplayer;
@@ -626,7 +626,7 @@ void* CookingMenu::ExamineMenu_GetInitialObjectInstanceExtra()
 }   // namespace ns_ExamineMenu_GetInitialObjectInstanceExtra
 
 // @f4 0x140b1c880  game/interface/menus/ExamineMenu.cpp:3849
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* ExamineMenu_GetModdedInventoryItem(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x548));
@@ -935,7 +935,7 @@ void ExamineMenu::ExamineMenu_SetInspectModeState(MenuMode aeState)
 // @f4 0x140b1d840  game/interface/menus/ExamineMenu.cpp:2367
 void Inventory3DManager_StoreModelPosition(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ExamineMenu_RevertToInventoryItem(char* self)
 {
     Inventory3DManager_StoreModelPosition((self + 0x110));
@@ -948,7 +948,7 @@ void ExamineMenu_RevertToInventoryItem(char* self)
 namespace ns_ExamineMenu_GetCurrentName {
 char* BGSInventoryItem_GetDisplayFullName_uint(char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* ExamineMenu_GetCurrentName(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x548));
@@ -1390,7 +1390,7 @@ namespace ns_ExamineMenu_GetBuildConfirmQuestion {
 char* TESFullName_GetFullName_TESForm(char*);
 void BSsprintf_char_uint64(char*, uint32_t, const char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ExamineMenu_GetBuildConfirmQuestion(char* self, char* apBufferA, uint32_t aBufferLength)
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<ExamineMenu*>(self)->QCurrentModChoiceData());
@@ -1529,7 +1529,7 @@ void ExamineMenu_OnHideMenu(ExamineMenu* menu)
 namespace ns_ExamineMenu_OnSwitchBaseItem {
 class CookingMenu;
 
-// src: RTTI (slot 55 of CookingMenu's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 55 of CookingMenu's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void ExamineMenu_OnSwitchBaseItem(CookingMenu* object)
 {
 }
@@ -1538,7 +1538,7 @@ void ExamineMenu_OnSwitchBaseItem(CookingMenu* object)
 // @f4 0x140b1f9b0  game/interface/menus/ExamineMenu.cpp:4117
 void InventoryUserUIUtils_PopulateMenuObj(uint32_t*, void*, void*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ExamineMenu_PopulateInventoryItemObj(void* self, layout::BSPointerHandle_TESObjectREFR* ahOwner, void* arEntry, void* arItemObj)
 {
     uint32_t l38;
@@ -1551,7 +1551,7 @@ void ExamineMenu_PopulateInventoryItemObj(void* self, layout::BSPointerHandle_TE
 namespace ns_ExamineMenu_RepairSelectedItem {
 class CookingMenu;
 
-// src: RTTI (slot 58 of CookingMenu's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 58 of CookingMenu's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void ExamineMenu_RepairSelectedItem(CookingMenu* object)
 {
 }
@@ -1587,7 +1587,7 @@ void ExamineMenu_SetMouseRotation_Owner::ExamineMenu_SetMouseRotation(bool aRota
 namespace ns_ExamineMenu_ToggleItemEquipped {
 class CookingMenu;
 
-// src: RTTI (slot 61 of CookingMenu's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 61 of CookingMenu's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void ExamineMenu_ToggleItemEquipped(CookingMenu* object)
 {
 }
@@ -14345,7 +14345,7 @@ void BSTEventSource_ShowingFeaturedItemVaultBoyEvent::BSTEventSource_ShowingFeat
 }   // namespace ns_BSTEventSource_ShowingFeaturedItemVaultBoyEvent_Notify
 
 // @f4 0x140b30ee0  game/interface/menus/ExamineMenu.cpp:389
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ExitCallback_OnAccept(char* self)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x8));
@@ -14353,7 +14353,7 @@ void ExitCallback_OnAccept(char* self)
 }
 
 // @f4 0x140b30ef0  game/interface/menus/ExamineMenu.cpp:403
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ModConfirmCallback_OnAccept(char* self)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x8));
@@ -15134,7 +15134,7 @@ void FindFormFunc::Visit(
 namespace ns_Scaleform_GFx_Value_VisitElements_ExamineMenu {
 void Scaleform_GFx_Value_ObjectInterface_VisitElements(char*, char*, void*, uint32_t, uint32_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void Scaleform_GFx_Value_VisitElements_ExamineMenu(char* self, void* visitor)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x10));
@@ -15147,7 +15147,7 @@ void Scaleform_GFx_Value_VisitElements_ExamineMenu(char* self, void* visitor)
 namespace ns_Scaleform_GFx_Value_VisitElements_uint {
 void Scaleform_GFx_Value_ObjectInterface_VisitElements(char*, char*, void*, uint32_t, uint32_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void Scaleform_GFx_Value_VisitElements_uint(char* self, void* visitor, uint32_t idx, int count)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x10));

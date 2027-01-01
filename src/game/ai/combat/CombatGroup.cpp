@@ -1327,7 +1327,7 @@ struct CombatCluster {
 
 void CombatObjectT_LoadGame_CombatObject(CombatCluster* cluster, CombatClusterLoadBuffer* buffer);  // the base class's load
 
-// src: RTTI (slot 4 of CombatCluster's vtable); the function's name is not known. Loads the base, the form ID array
+// src: RTTI (slot 4 of CombatCluster's vtable). Loads the base, the form ID array
 // at +0x10 (count, then one form ID per element), the area shape at +0x30 and the 4-byte field at +0x90.
 void CombatCluster_LoadGame(CombatCluster* cluster, CombatClusterLoadBuffer* apLoadGameBuffer)
 {
@@ -4617,7 +4617,7 @@ class ResolvedValue;
 ResolvedValue* Actor_GetActorHandle(ResolvedKey* key, void** extra);       // resolves the key
 void* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(void* owner, ResolvedValue* value);              // the work on the value
 
-// src: the function's name is not known. Returns CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(owner, the value Actor_GetActorHandle resolves for the key), or null for
+// src: PDB 1.10.155 (name). Returns CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(owner, the value Actor_GetActorHandle resolves for the key), or null for
 // no key.
 void* CombatGroup_GetCombatTargetForActor(CombatGroup* owner, ResolvedKey* key)
 {

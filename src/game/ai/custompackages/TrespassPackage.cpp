@@ -337,7 +337,7 @@ struct TrespassPackageLoadView {
 
 void TESPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageLoadBuffer* buffer);  // TESPackage's load
 
-// src: RTTI (slot 18 of TrespassPackage's vtable); the function's name is not known. Loads the base package, the
+// src: RTTI (slot 18 of TrespassPackage's vtable). Loads the base package, the
 // 4-byte fields at +0xC8, +0xCC, +0xD8, +0xDC and +0xE0, then the form at +0xD0 (read as a form ID).
 void TrespassPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageLoadBuffer* buffer)
 {

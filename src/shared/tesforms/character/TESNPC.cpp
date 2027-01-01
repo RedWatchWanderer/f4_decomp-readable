@@ -6187,7 +6187,7 @@ void LocalTESNPC::TESNPC_ConvertFloatToMorphWeight(float afWeight, NiPoint3& ark
 // @f4 0x1405bad50  shared/tesforms/character/TESNPC.cpp:6986
 extern void* kDefaultMorphWeight;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143715478.
+// src: PDB 1.10.155 (name); a global accessor. Returns the address of global 0x143715478.
 void* TESNPC_QDefaultMorphWeight()
 {
     return &kDefaultMorphWeight;

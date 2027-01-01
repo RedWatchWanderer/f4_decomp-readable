@@ -1820,7 +1820,7 @@ struct FoundFloatObject {
 class FoundFloatKey;
 FoundFloatObject* CombatInventory_FindCurrentMaximumScoreItem(FoundFloatKey* key);   // finds the object
 
-// src: the function's name is not known. Returns the found object's +0x20 float, or 0 when there is none.
+// src: PDB 1.10.155 (name). Returns the found object's +0x20 float, or 0 when there is none.
 float CombatInventory_GetMaximumScore(FoundFloatKey* key)
 {
     FoundFloatObject* pbestItem = CombatInventory_FindCurrentMaximumScoreItem(key);

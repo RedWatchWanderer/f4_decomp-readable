@@ -245,7 +245,7 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementPostUpdateArbiter's vtable); the function's name is not known. Keeps the registry at +0xA0 and asks it
+// src: RTTI (slot 4 of MovementPostUpdateArbiter's vtable). Keeps the registry at +0xA0 and asks it
 // for its two interfaces, stored at +0x18 and +0x20.
 void MovementPostUpdateArbiter_RegisterWithController(MovementPostUpdateArbiter* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
@@ -271,7 +271,7 @@ struct IMovementControllerRegisterInterface {
     virtual void UnregisterInterface(const void* const* id);
 };
 
-// src: RTTI (slot 12 of MovementPostUpdateArbiter's vtable); the function's name is not known. Withdraws its two interfaces from the
+// src: RTTI (slot 12 of MovementPostUpdateArbiter's vtable). Withdraws its two interfaces from the
 // registry kept at +0xA0 and forgets the registry.
 void MovementPostUpdateArbiter_UnregisterWithController(MovementPostUpdateArbiter* object)
 {

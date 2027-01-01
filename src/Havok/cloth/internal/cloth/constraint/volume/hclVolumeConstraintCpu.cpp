@@ -129,7 +129,7 @@ struct LocalHclVolumeConstraint {
     Bool hclVolumeConstraint_spuSupported() const;
 };
 
-// src: RTTI (slot 5 of hclVolumeConstraint's vtable); the function's name is not known. Answers (as a one-byte boolean
+// src: RTTI (slot 5 of hclVolumeConstraint's vtable). Answers (as a one-byte boolean
 // returned by value) whether the constraint's 32-byte entries fit in 0x4000 bytes.
 Bool LocalHclVolumeConstraint::hclVolumeConstraint_spuSupported() const
 {

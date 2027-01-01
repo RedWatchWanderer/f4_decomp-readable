@@ -120,7 +120,7 @@ struct AnglePassThroughView {
     void* vtable;           // 00 (this)
 };
 
-// src: RTTI (slot 2 of MovementHandlerAgentAnglePassThrough's vtable); the function's name is not known. Passes the
+// src: RTTI (slot 2 of MovementHandlerAgentAnglePassThrough's vtable). Passes the
 // owner's current angles through, each limited by the parameters, into the output.
 void MovementHandlerAgentAnglePassThrough_UpdateSmallDelta(void* handler, AnglePassContext* arUpdateData)
 {

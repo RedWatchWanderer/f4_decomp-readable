@@ -4196,7 +4196,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
+// src: PDB 1.10.155 (name). Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
 void CombatBehaviorStack::Deallocate()
 {
@@ -4228,7 +4228,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
+// src: PDB 1.10.155 (name). Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
 void CombatBehaviorStack::Deallocate()
 {
@@ -4260,7 +4260,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
+// src: PDB 1.10.155 (name). Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
 void CombatBehaviorStack::Deallocate()
 {

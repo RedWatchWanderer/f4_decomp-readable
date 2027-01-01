@@ -5199,7 +5199,7 @@ class hclTransformSet;
 extern const __m128 g_vectorfConstants_32_m128_f32_0;  // a constant vector
 extern const __m128 g_vectorfConstants_3_m128_f32_0;  // a constant vector
 
-// src: RTTI (slot 6 of hclTransformSet's vtable); the function's name is not known. Writes the identity entry (a zero
+// src: RTTI (slot 6 of hclTransformSet's vtable). Writes the identity entry (a zero
 // vector, then the constants g_vectorfConstants_32_m128_f32_0 and g_vectorfConstants_3_m128_f32_0) into the output.
 void hclTransformSet_getDebugDisplayTransform(const hclTransformSet* object, __m128* transformOut)
 {
@@ -5634,7 +5634,7 @@ hkResult* hclBuffer_notifyInactive(void*, hkResult* apArg1)
 // @f4 0x141db4520  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.h:68
 
 
-// src: RTTI (slot 9 of hclInstantiationUtil's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 9 of hclInstantiationUtil's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void hclInstantiationUtil::postInstantiate()
 {
 }
@@ -5643,7 +5643,7 @@ void hclInstantiationUtil::postInstantiate()
 // @f4 0x141db4530  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.h:65
 
 
-// src: RTTI (slot 8 of hclInstantiationUtil's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclInstantiationUtil's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void hclInstantiationUtil::preInstantiate()
 {
 }

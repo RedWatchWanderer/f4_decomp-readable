@@ -197,7 +197,7 @@ void NiBlendInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* interpola
 void NiQuatTransform_SaveBinary(void* value, NiBlendStream& stream);                                          // streams a transform value
 void NiMatrix3_SaveBinary(void* value, NiBlendStream& stream);                                          // streams a matrix
 
-// src: RTTI (slot 30 of NiBlendAccumTransformInterpolator's vtable); the function's name is not known. Runs the base
+// src: RTTI (slot 30 of NiBlendAccumTransformInterpolator's vtable). Runs the base
 // step, streams the two transform values and the matrix of each blend item, then the accumulated value at +0x48.
 void NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* interpolator, NiBlendStream& kStream)
 {

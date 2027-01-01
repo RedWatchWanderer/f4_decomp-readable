@@ -198,7 +198,7 @@ namespace ns_DisguiseEffect_FinishLoadGame {
 void ActiveEffect_FinishLoadGame();
 void DisguiseEffect_InitiateDetectionCheck(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DisguiseEffect_FinishLoadGame(char* self)
 {
     ActiveEffect_FinishLoadGame();
@@ -934,7 +934,7 @@ void* ScalarDeletingDestructor(DisguiseEffect* object, unsigned int flags)
 // @f4 0x140c5bf30  game/ai/detection/DetectionListener.h:32
 class DetectionListener;
 
-// src: RTTI (slot 4 of DetectionListener's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 4 of DetectionListener's vtable, shared with 3 other vtables). It does nothing (an empty virtual function).
 void DetectionListener_DetectionListenerRemoved(DetectionListener* object)
 {
 }

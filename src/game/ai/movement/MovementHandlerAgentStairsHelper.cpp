@@ -337,7 +337,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(Data** arUpdateData)
 namespace ns_MovementHandlerAgentStairsHelper_UpdateLargeDelta {
 class MovementHandlerAgentStairsHelper;
 
-// src: RTTI (slot 3 of MovementHandlerAgentStairsHelper's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of MovementHandlerAgentStairsHelper's vtable). It does nothing (an empty virtual function).
 void MovementHandlerAgentStairsHelper_UpdateLargeDelta(MovementHandlerAgentStairsHelper* object)
 {
 }

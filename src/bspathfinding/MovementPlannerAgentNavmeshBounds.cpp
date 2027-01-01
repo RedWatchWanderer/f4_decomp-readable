@@ -207,7 +207,7 @@ class MovementPlannerAgentNavmeshBounds;
 extern void* IMovementPathManagerAgent_StageString;  // an interface id
 extern void* IMovementPlannerAgent_StageString;  // an interface id
 
-// src: RTTI (slot 3 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Returns the object's interface for the id
+// src: RTTI (slot 3 of MovementPlannerAgentNavmeshBounds's vtable). Returns the object's interface for the id
 // it is asked for: +0x20 for IMovementPathManagerAgent_StageString, +0x18 for IMovementPlannerAgent_StageString, otherwise null.
 void* MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface(MovementPlannerAgentNavmeshBounds* object, const BSFixedString* arStage)
 {
@@ -254,7 +254,7 @@ struct IMovementState {
     virtual uint32_t DoGetNumericID();
 };
 
-// src: RTTI (slot 6 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Caches the value the object at +0x10
+// src: RTTI (slot 6 of MovementPlannerAgentNavmeshBounds's vtable). Caches the value the object at +0x10
 // reports (its second virtual function) in the 32-bit member at +0x28.
 void MovementPlannerAgentNavmeshBounds_Activate(MovementPlannerAgentNavmeshBounds* object)
 {
@@ -367,7 +367,7 @@ struct IMovementState {
 
 void BSTArray_AppendTo_VelocityObstacle(void* bounds, void* navmesh);
 
-// src: RTTI (slot 2 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. While the owner
+// src: RTTI (slot 2 of MovementPlannerAgentNavmeshBounds's vtable). While the owner
 // (the pointer just before this base) is active, adds the context's navmesh (+0x58) to the bounds at +0x40.
 void MovementPlannerAgentNavmeshBounds_UpdateSmallDelta(char* base, void* unused, char* arRetData)
 {
@@ -413,7 +413,7 @@ struct NavmeshBoundsPlannerView {
 
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* target, void* source);  // copies the given value into the planner's member
 
-// src: RTTI (slot 2 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Resets the
+// src: RTTI (slot 2 of MovementPlannerAgentNavmeshBounds's vtable). Resets the
 // planner from the agent: two of the agent data's values, FLT_MAX, and the member at +0x2E8 from the argument.
 void MovementPlannerAgentNavmeshBounds_SetNewPath(NavmeshBoundsPlannerView* planner, NavmeshBoundsAgent** agent, void* value)
 {
@@ -513,7 +513,7 @@ struct MovementPlannerAgentNavmeshBounds {
 
 void BSPathingStream_Trait_Write_VelocityObstacle(BSPathingStreamWrite* stream, void* bounds);   // saves the bounds at +0x58
 
-// src: RTTI (slot 11 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Saves the value
+// src: RTTI (slot 11 of MovementPlannerAgentNavmeshBounds's vtable). Saves the value
 // at +0x40, the floats at +0x44 and +0x48, the bounds at +0x58, the handle at +0x308 and the float at +0x310.
 void MovementPlannerAgentNavmeshBounds_SaveGame(MovementPlannerAgentNavmeshBounds* agent, BSPathingStreamWrite* arStream)
 {
@@ -563,7 +563,7 @@ struct MovementPlannerAgentNavmeshBounds {
 
 void BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* stream, void* bounds);   // loads the bounds at +0x58
 
-// src: RTTI (slot 12 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Loads what slot
+// src: RTTI (slot 12 of MovementPlannerAgentNavmeshBounds's vtable). Loads what slot
 // 11 saves (a loaded 0 at +0x40 becomes -1).
 void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBounds* agent, BSPathingStreamRead& arStream)
 {

@@ -229,7 +229,7 @@ public:
     CulledObjectArray pObjectA;  // 1A0 the collected objects
 };
 
-// src: RTTI (slot 28 of BSGeometryListCullingProcess's vtable); the function's name is not known. Objects that
+// src: RTTI (slot 28 of BSGeometryListCullingProcess's vtable). Objects that
 // answer slot 8 go to slot 27 with that answer; the rest are appended to the list at +0x1A0.
 void GeometryListCullingView::BSGeometryListCullingProcess_AppendNonAccum(CulledObject* object)
 {

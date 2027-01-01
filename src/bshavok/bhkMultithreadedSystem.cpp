@@ -398,7 +398,7 @@ void bhkThreadPool_ProcessTaskQueueFn(const QueueOptions* options)
 // @f4 0x141db9720  bshavok/bhkMultithreadedSystem.cpp:243
 class bhkThreadPool;
 
-// src: RTTI (slot 10 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 10 of bhkThreadPool's vtable). It does nothing (an empty virtual function).
 void bhkThreadPool_appendTimerData(bhkThreadPool* object)
 {
 }
@@ -406,7 +406,7 @@ void bhkThreadPool_appendTimerData(bhkThreadPool* object)
 // @f4 0x141db9730  bshavok/bhkMultithreadedSystem.cpp:247
 class bhkThreadPool;
 
-// src: RTTI (slot 11 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 11 of bhkThreadPool's vtable). It does nothing (an empty virtual function).
 void bhkThreadPool_clearTimerData(bhkThreadPool* object)
 {
 }
@@ -414,7 +414,7 @@ void bhkThreadPool_clearTimerData(bhkThreadPool* object)
 // @f4 0x141db9740  bshavok/bhkMultithreadedSystem.cpp:255
 class bhkThreadPool;
 
-// src: RTTI (slot 12 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 12 of bhkThreadPool's vtable). It does nothing (an empty virtual function).
 void bhkThreadPool_gcThreadMemoryOnNextCompletion(bhkThreadPool* object)
 {
 }
@@ -626,7 +626,7 @@ class bhkThreadPool;
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
 
-// src: RTTI (slot 7 of bhkThreadPool's vtable); the function's name is not known. Waits without a time limit on the
+// src: RTTI (slot 7 of bhkThreadPool's vtable). Waits without a time limit on the
 // pool's event (the handle its +0x28 record holds).
 unsigned long bhkThreadPool_waitForCompletion(bhkThreadPool* object)
 {

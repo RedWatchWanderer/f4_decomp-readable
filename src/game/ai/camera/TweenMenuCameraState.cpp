@@ -66,7 +66,7 @@ float PlayerCamera_GetDefaultFOV(char*);
 extern char* NiPoint2_ZERO;
 extern float fTweenCamZoomFOVMod_uValue_str;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float TweenMenuCameraState_Begin(char* self)
 {
     *((self + 0x54)) = 0;
@@ -173,7 +173,7 @@ void LocalTweenMenuCameraState::TweenMenuCameraState_GetRotation(Quat* arRotatio
 // @f4 0x1412560f0  game/ai/camera/TweenMenuCameraState.cpp:182
 extern char* NiPoint2_ZERO;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void TweenMenuCameraState_ZoomInAndCloseCamera(char* self)
 {
     uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x54));

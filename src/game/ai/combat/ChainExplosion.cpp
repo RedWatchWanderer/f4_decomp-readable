@@ -284,7 +284,7 @@ void ChainExplosion::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_ChainExplosion_FindTargets {
 class ChainExplosion;
 
-// src: RTTI (slot 200 of ChainExplosion's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 200 of ChainExplosion's vtable). It does nothing (an empty virtual function).
 void ChainExplosion_FindTargets(ChainExplosion* object)
 {
 }

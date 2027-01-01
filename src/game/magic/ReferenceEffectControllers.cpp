@@ -149,7 +149,7 @@ void ReferenceEffectController::ReferenceEffectController_dtor()
 namespace ns_ReferenceEffectController_HandleEvent {
 class ReferenceEffectController;
 
-// src: RTTI (slot 1 of ReferenceEffectController's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 1 of ReferenceEffectController's vtable, shared with 4 other vtables). It does nothing (an empty virtual function).
 void ReferenceEffectController_HandleEvent(ReferenceEffectController* object)
 {
 }
@@ -175,7 +175,7 @@ float ReferenceEffectController_GetScale()
 namespace ns_ReferenceEffectController_SwitchAttachedRoot {
 class ReferenceEffectController;
 
-// src: RTTI (slot 4 of ReferenceEffectController's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 4 of ReferenceEffectController's vtable, shared with 4 other vtables). It does nothing (an empty virtual function).
 void ReferenceEffectController_SwitchAttachedRoot(ReferenceEffectController* object)
 {
 }
@@ -239,7 +239,7 @@ bool ReferenceEffectController_GetGoryVisuals(const ReferenceEffectController*)
 namespace ns_ReferenceEffectController_RemoveHitEffect {
 class ReferenceEffectController;
 
-// src: RTTI (slot 10 of ReferenceEffectController's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 10 of ReferenceEffectController's vtable, shared with 3 other vtables). It does nothing (an empty virtual function).
 void ReferenceEffectController_RemoveHitEffect(ReferenceEffectController* object)
 {
 }
@@ -615,7 +615,7 @@ bool ReferenceEffectController_IsReadyForAttach(const ReferenceEffectController*
 namespace ns_ReferenceEffectController_SetWindPoint {
 class ReferenceEffectController;
 
-// src: RTTI (slot 30 of ReferenceEffectController's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 30 of ReferenceEffectController's vtable, shared with 4 other vtables). It does nothing (an empty virtual function).
 void ReferenceEffectController_SetWindPoint(ReferenceEffectController* object)
 {
 }
@@ -651,7 +651,7 @@ bool ReferenceEffectController_GetAllowNo3D(const ReferenceEffectController*)
 namespace ns_ReferenceEffectController_SaveGame {
 class ReferenceEffectController;
 
-// src: RTTI (slot 33 of ReferenceEffectController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 33 of ReferenceEffectController's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void ReferenceEffectController_SaveGame(ReferenceEffectController* object)
 {
 }
@@ -661,7 +661,7 @@ void ReferenceEffectController_SaveGame(ReferenceEffectController* object)
 namespace ns_ReferenceEffectController_LoadGame {
 class ReferenceEffectController;
 
-// src: RTTI (slot 34 of ReferenceEffectController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 34 of ReferenceEffectController's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void ReferenceEffectController_LoadGame(ReferenceEffectController* object)
 {
 }
@@ -736,7 +736,7 @@ struct OwnedController { char pad00[0x24]; layout::BSPointerHandle_TESObjectREFR
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool OwnedController_EffectShouldFaceTarget(OwnedController* self)
 {
     uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
@@ -779,7 +779,7 @@ bool OwnedController_GetManagerHandlesSaveLoad(const OwnedController*)
 }
 
 // @f4 0x140c7d270  game/magic/ReferenceEffectControllers.cpp:314
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* OwnedController_GetAttachRoot(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x18));
@@ -1002,7 +1002,7 @@ void BGSLoadGameBuffer_LoadDataEndian(char*, char*, uint32_t, uint32_t);
 void OwnedController_LoadGame(char*, char*);
 extern char* Main_spWeatherRoot;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void OwnedCameraEffectController_LoadGame(char* self, char* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (self + 0x28), 1, 1);
@@ -1201,7 +1201,7 @@ void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControlle
 }   // namespace ns_ActiveEffectReferenceEffectController_SwitchAttachedRoot
 
 // @f4 0x140c7d890  game/magic/ReferenceEffectControllers.cpp:464
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* ActiveEffectReferenceEffectController_GetSourcePosition(ActiveEffectReferenceEffectController* self)
 {
     layout::ActiveEffect* value1 = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
@@ -1458,7 +1458,7 @@ unsigned int ActiveEffectReferenceEffectController_GetGoryVisuals(const ActiveEf
 namespace ns_ActiveEffectReferenceEffectController_RemoveHitEffect {
 void BSSimpleList_ReferenceEffect_Remove(layout::BSSimpleList_ReferenceEffect*, uint64_t*, uint32_t, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ActiveEffectReferenceEffectController_RemoveHitEffect(ActiveEffectReferenceEffectController* self, uint64_t apHitEffect)
 {
     uint64_t out1;
@@ -1719,7 +1719,7 @@ struct ActiveEffectReferenceEffectController {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the null reference handle
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const EffectRefHandle& handle, BSPointerHandleSmartPointer& reference) throw();  // looks the handle up (modding community: LookupREFRByHandle)
 
-// src: RTTI (slot 24 of ActiveEffectReferenceEffectController's vtable); the function's name is not known. Returns
+// src: RTTI (slot 24 of ActiveEffectReferenceEffectController's vtable). Returns
 // the reference the effect is on, looked up from the effect's target handle (the null handle without an effect).
 TESObjectREFR* ActiveEffectReferenceEffectController_GetFacingTarget(const ActiveEffectReferenceEffectController* controller)
 {

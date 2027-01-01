@@ -46,7 +46,7 @@ uint64_t UIBlurManager_dtor(uint64_t self)
 // @f4 0x1412b8360  game/interface/UIBlurManager.cpp:36
 char* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t UIBlurManager_ProcessEvent(char* self)
 {
     char* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(self);

@@ -804,7 +804,7 @@ void BSPathingRequest_Read(BSPathingRequest* pThis, BSPathingStreamRead& arStrea
 namespace ns_BSPathingRequest_CheckValid {
 class QuestPathingRequest;
 
-// src: RTTI (slot 5 of QuestPathingRequest's vtable, shared with 45 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of QuestPathingRequest's vtable, shared with 45 other vtables). It does nothing (an empty virtual function).
 void BSPathingRequest_CheckValid(QuestPathingRequest* object)
 {
 }
@@ -1143,7 +1143,7 @@ void BSPathingRequest::AddOptionalStart(const void* aLocation, bool abUseInitial
 // @f4 0x1424c2be0  bspathfinding/BSPathingRequest.cpp:447
 class QuestPathingRequest;
 
-// src: RTTI (slot 7 of QuestPathingRequest's vtable, shared with 22 other vtables); the function's name is not known. It returns true.
+// src: RTTI (slot 7 of QuestPathingRequest's vtable, shared with 22 other vtables). It returns true.
 bool BSPathingRequest_UpdateRequest(QuestPathingRequest* object)
 {
     return true;

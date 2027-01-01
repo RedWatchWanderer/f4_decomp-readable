@@ -372,7 +372,7 @@ extern char* Console_pVMBridge;
 extern char* Console_pCompiler;
 extern char* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Console_KillSDM()
 {
     char* value1 = Console_pVMBridge;
@@ -3765,7 +3765,7 @@ ConsoleMacro* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt(ConsoleMacro** i
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt
 
 // @f4 0x141262540  bsdevices/BSInputEvent.h:142
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t ButtonEvent_GetBSButtonCode(layout::ButtonEvent* self)
 {
     uint32_t value1 = self->eDevice;

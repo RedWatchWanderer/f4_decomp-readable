@@ -828,7 +828,7 @@ struct CombatTargetSelectorPreferred {
 
 void CombatTargetSelector_SaveGame(CombatTargetSelectorPreferred* selector, PreferredSaveBuffer* buffer);  // the base selector's save
 
-// src: RTTI (slot 3 of CombatTargetSelectorPreferred's vtable); the function's name is not known. Saves the base
+// src: RTTI (slot 3 of CombatTargetSelectorPreferred's vtable). Saves the base
 // selector, the member at +0x28, then the preferred target (looked up from its handle).
 void CombatTargetSelectorPreferred_SaveGame(CombatTargetSelectorPreferred* object, PreferredSaveBuffer* apSaveGameBuffer)
 {
@@ -872,7 +872,7 @@ struct CombatTargetSelectorPreferred {
 
 void CombatObjectT_LoadGame_CombatObject(CombatTargetSelectorPreferred* selector, SelectorLoadBuffer* buffer);  // the base object's load
 
-// src: RTTI (slot 4 of CombatTargetSelectorPreferred's vtable); the function's name is not known. Loads the base object,
+// src: RTTI (slot 4 of CombatTargetSelectorPreferred's vtable). Loads the base object,
 // clears +0x10, then reads the form ID at +0x18, the value at +0x1C, the members at +0x20 and +0x28 and the form ID
 // at +0x30.
 void CombatTargetSelectorPreferred_LoadGame(CombatTargetSelectorPreferred* selector, SelectorLoadBuffer* apLoadGameBuffer)
@@ -1072,7 +1072,7 @@ struct CombatTargetSelectorRandom {
 
 void CombatTargetSelector_SaveGame(CombatTargetSelectorRandom* selector, BGSSaveGameBuffer* buffer);  // the base selector's save
 
-// src: RTTI (slot 3 of CombatTargetSelectorRandom's vtable); the function's name is not known. Saves the base
+// src: RTTI (slot 3 of CombatTargetSelectorRandom's vtable). Saves the base
 // selector, then its two floats at +0x30 and +0x34.
 void CombatTargetSelectorRandom_SaveGame(CombatTargetSelectorRandom* selector, BGSSaveGameBuffer* apSaveGameBuffer)
 {
@@ -1104,7 +1104,7 @@ struct CombatTargetSelectorRandom {
 
 void CombatObjectT_LoadGame_CombatObject(CombatTargetSelectorRandom* selector, SelectorLoadBuffer* buffer);  // the base object's load
 
-// src: RTTI (slot 4 of CombatTargetSelectorRandom's vtable); the function's name is not known. Loads the base object,
+// src: RTTI (slot 4 of CombatTargetSelectorRandom's vtable). Loads the base object,
 // clears +0x10, then reads the form ID at +0x18, the value at +0x1C, the member at +0x20 and the floats at +0x30/+0x34.
 void CombatTargetSelectorRandom_LoadGame(CombatTargetSelectorRandom* selector, SelectorLoadBuffer* apLoadGameBuffer)
 {

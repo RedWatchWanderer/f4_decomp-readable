@@ -536,7 +536,7 @@ const BSFixedString& InterfaceStrings_QExamineMenu();     // the Pipboy menu's n
 void Inventory3DManager_Display(void* value);          // a Pipboy manager update
 void PipboyMapMenu_InitMapTextures(void* value);          // the menu's update
 
-// src: RTTI (slot 5 of PipboyMenu's vtable); the function's name is not known. Unless the Pipboy menu is open with
+// src: RTTI (slot 5 of PipboyMenu's vtable). Unless the Pipboy menu is open with
 // the manager idle (both flags clear and no count), updates the manager's +0x40 member and the menu's +0x1C0 member.
 void PipboyMenu_PreDisplay(PipboyMenu* menu)
 {
@@ -1209,7 +1209,7 @@ extern char* UserEvents_QPipboy_PipboyStr;
 extern uint32_t UserEvents_QCancel_local_static_guard;
 extern uint32_t UserEvents_QPipboy_local_static_guard;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool PipboyMenu_OnButtonEventRelease(char* self, char* arEventName)
 {
     uint32_t value1 = UserEvents_QCancel_local_static_guard;
@@ -1377,7 +1377,7 @@ extern uint32_t CurrPage;
 extern uint32_t UserEvents_QQuickInventory_local_static_guard;
 extern uint32_t UserEvents_QQuickStats_local_static_guard;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyMenu_UpdateStoredPipboyPage(char* arEventName)
 {
     uint32_t value1 = UserEvents_QQuickStats_local_static_guard;
@@ -1538,7 +1538,7 @@ namespace ns_PipboyMenu_UpdatePipboyData {
 void PipboyMenu_RefreshCursor(char*);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyMenu_UpdatePipboyData(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x110));
@@ -2178,7 +2178,7 @@ void PipboyMenu_RefreshCursor(char*);
 void PipboyManager_TriggerScreenEffect(char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void PipboyMenu_SetShowingModalMessage(char* self, uint8_t abShow)
 {
     *((self + 0x25A)) = abShow;

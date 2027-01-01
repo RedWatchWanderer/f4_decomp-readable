@@ -100,7 +100,7 @@ uint32_t MovementMessageActorCollision_GetClassType()
 // @f4 0x140f3b240  game/ai/movement/MovementMessageActorCollision.cpp:69
 class MovementMessageActorCollision;
 
-// src: RTTI (slot 3 of MovementMessageActorCollision's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of MovementMessageActorCollision's vtable). It does nothing (an empty virtual function).
 void MovementMessageActorCollision_Write(MovementMessageActorCollision* object)
 {
 }
@@ -109,7 +109,7 @@ void MovementMessageActorCollision_Write(MovementMessageActorCollision* object)
 namespace ns_MovementMessageActorCollision_Read {
 class MovementMessageActorCollision;
 
-// src: RTTI (slot 4 of MovementMessageActorCollision's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 4 of MovementMessageActorCollision's vtable). It does nothing (an empty virtual function).
 void MovementMessageActorCollision_Read(MovementMessageActorCollision* object)
 {
 }
@@ -119,7 +119,7 @@ void MovementMessageActorCollision_Read(MovementMessageActorCollision* object)
 namespace ns_MovementMessageActorCollision_FixupNumericID {
 class MovementMessageActorCollision;
 
-// src: RTTI (slot 5 of MovementMessageActorCollision's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of MovementMessageActorCollision's vtable). It does nothing (an empty virtual function).
 void MovementMessageActorCollision_FixupNumericID(MovementMessageActorCollision* object)
 {
 }

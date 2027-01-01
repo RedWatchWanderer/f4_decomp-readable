@@ -439,7 +439,7 @@ struct BSPathingStreamRead {
     virtual bool DoRead(void* value);
 };
 
-// src: RTTI (slot 3 of CheckParameterReachedFunctor's vtable); the function's name is not known. Lets the visitor it is
+// src: RTTI (slot 3 of CheckParameterReachedFunctor's vtable). Lets the visitor it is
 // given visit the functor's member at +0x8.
 void CheckParameterReachedFunctor_LoadGame(CheckParameterReachedFunctor* object, BSPathingStreamRead& arStream)
 {
@@ -500,7 +500,7 @@ struct BSPathingStreamRead {
     virtual bool DoRead(void* value);
 };
 
-// src: RTTI (slot 3 of CheckGoalReachedFunctor's vtable); the function's name is not known. Lets the visitor it is
+// src: RTTI (slot 3 of CheckGoalReachedFunctor's vtable). Lets the visitor it is
 // given visit the functor's member at +0x8.
 void CheckGoalReachedFunctor_LoadGame(CheckGoalReachedFunctor* object, BSPathingStreamRead& arStream)
 {
@@ -538,7 +538,7 @@ struct IMovementState {
     virtual float DoGetMovementSpeed();
 };
 
-// src: RTTI (slot 1 of CheckStoppedMovingFunctor's vtable); the function's name is not known. Answers whether the speed
+// src: RTTI (slot 1 of CheckStoppedMovingFunctor's vtable). Answers whether the speed
 // the context's mover (+0x30) reports is below the threshold real_40a00000.
 bool CheckStoppedMovingFunctor_IsEndReached(const CheckStoppedMovingFunctor* object, char* arUpdateData)
 {
@@ -1169,7 +1169,7 @@ struct MovementAgentPathFollowerStandard {
 extern uint8_t IMovementSelectIdle_TypeString;            // the key refreshed after loading
 void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(void* pending);       // releases the pending request
 
-// src: RTTI (slot 7 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Reads +0x1F4;
+// src: RTTI (slot 7 of MovementAgentPathFollowerStandard's vtable). Reads +0x1F4;
 // in states 2 and 6 refreshes the blackboard value for IMovementSelectIdle_TypeString and drops the pending request at +0x1C0.
 void MovementAgentPathFollowerStandard_Init(MovementAgentPathFollowerStandard* agent, BSPathingStreamRead& arInitStream)
 {
@@ -1207,7 +1207,7 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Keeps the
+// src: RTTI (slot 4 of MovementAgentPathFollowerStandard's vtable). Keeps the
 // registry at +0x198 and asks it for its two interfaces, stored at +0x28 and +0x30.
 void MovementAgentPathFollowerStandard_RegisterWithController(MovementAgentPathFollowerStandard* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
@@ -1233,7 +1233,7 @@ struct IMovementControllerRegisterInterface {
     virtual void UnregisterInterface(const void* const* id);
 };
 
-// src: RTTI (slot 10 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Withdraws its two interfaces from the
+// src: RTTI (slot 10 of MovementAgentPathFollowerStandard's vtable). Withdraws its two interfaces from the
 // registry kept at +0x198 and forgets the registry.
 void MovementAgentPathFollowerStandard_UnregisterWithController(MovementAgentPathFollowerStandard* object)
 {
@@ -1515,7 +1515,7 @@ void MovementAgentPathFollowerStandard_GetTweenerAgentType(const MovementAgentPa
 namespace ns_MovementAgentPathFollowerStandard_Update {
 class MovementAgentPathFollowerStandard;
 
-// src: RTTI (slot 2 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Copies the six
+// src: RTTI (slot 2 of MovementAgentPathFollowerStandard's vtable). Copies the six
 // 32-bit values at +0x108 (two points) into the output.
 void MovementAgentPathFollowerStandard_Update(MovementAgentPathFollowerStandard* object, void* unused, uint32_t* arRetData)
 {
@@ -1668,7 +1668,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (slot 2 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Under the read
+// src: RTTI (slot 2 of MovementAgentPathFollowerStandard's vtable). Under the read
 // lock at +0x178, answers whether the state at +0x180 is 9.
 bool MovementAgentPathFollowerStandard_QLastPathInterrupted(MovementAgentPathFollowerStandard* object)
 {
@@ -1828,7 +1828,7 @@ struct MovementAgentPathFollowerStandard {
     void* path;             // 188 (a BSTSmartPointer)
 };
 
-// src: RTTI (slot 6 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Under the
+// src: RTTI (slot 6 of MovementAgentPathFollowerStandard's vtable). Under the
 // follower's read lock, copies its path into the output and reports whether there is one.
 bool MovementAgentPathFollowerStandard_GetCurrentRequest(MovementAgentPathFollowerStandard* follower, BSTSmartPointer_BSPathingRequest& arspRetRequest)
 {

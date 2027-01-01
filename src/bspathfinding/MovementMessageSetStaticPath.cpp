@@ -134,7 +134,7 @@ struct BSPathingStreamRead {
     virtual bool DoRead(void* path);
 };
 
-// src: RTTI (slot 4 of MovementMessageSetStaticPath's vtable); the function's name is not known. Hands the message's
+// src: RTTI (slot 4 of MovementMessageSetStaticPath's vtable). Hands the message's
 // path (at +0x10) to the receiver it is given (the receiver's eleventh virtual function).
 void MovementMessageSetStaticPath_Read(MovementMessageSetStaticPath* object, BSPathingStreamRead& arStream)
 {

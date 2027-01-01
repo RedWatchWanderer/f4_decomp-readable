@@ -326,7 +326,7 @@ void BSGFxObject::BSGFxObject_Invoke_uint(void* name, void* presult, void* pargs
 // @f4 0x1420f0aa0  bsmenu/components/BSGFxObject.cpp:316
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char*, char*, uint8_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BSGFxObject_Invoke(char* self, char* name, char* presult)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));

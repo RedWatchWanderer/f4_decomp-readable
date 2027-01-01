@@ -260,7 +260,7 @@ void MovementHandlerAgentPlayerControlsActionTrigger_Deactivate(MovementHandlerA
 // @f4 0x140f38ee0  game/ai/movement/MovementHandlerAgentPlayerControlsActionTrigger.cpp:96
 class MovementHandlerAgentPlayerControlsActionTrigger;
 
-// src: RTTI (slot 2 of MovementHandlerAgentPlayerControlsActionTrigger's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 2 of MovementHandlerAgentPlayerControlsActionTrigger's vtable). It does nothing (an empty virtual function).
 void MovementHandlerAgentPlayerControlsActionTrigger_UpdateSmallDelta(MovementHandlerAgentPlayerControlsActionTrigger* object)
 {
 }
@@ -269,7 +269,7 @@ void MovementHandlerAgentPlayerControlsActionTrigger_UpdateSmallDelta(MovementHa
 namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_UpdateLargeDelta {
 class MovementHandlerAgentPlayerControlsActionTrigger;
 
-// src: RTTI (slot 3 of MovementHandlerAgentPlayerControlsActionTrigger's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of MovementHandlerAgentPlayerControlsActionTrigger's vtable). It does nothing (an empty virtual function).
 void MovementHandlerAgentPlayerControlsActionTrigger_UpdateLargeDelta(MovementHandlerAgentPlayerControlsActionTrigger* object)
 {
 }

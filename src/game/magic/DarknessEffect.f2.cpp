@@ -174,7 +174,7 @@ TESObjectREFR* MagicTarget_GetTargetAsActor(MagicTarget* target);  // the target
 void ValueModifierEffect_Start(DarknessEffect* effect);           // the base effect's finish
 void BSShaderManager_RecursiveSetForcedDarkness(NiAVObject* node, float value);        // sets the node's value
 
-// src: RTTI (slot 22 of DarknessEffect's vtable); the function's name is not known. Runs the base finish, then sets
+// src: RTTI (slot 22 of DarknessEffect's vtable). Runs the base finish, then sets
 // the target actor's node value to 1 minus the scaled +0x98 value, clamped to [0, 1].
 void DarknessEffect_Start(DarknessEffect* effect)
 {

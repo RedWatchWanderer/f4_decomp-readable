@@ -159,7 +159,7 @@ bool Actor_GetRider(Actor* form, NiPointer_Actor& reference) throw();  // the re
 
 class BSPassByTargetTriggerModifierInterface;
 
-// src: RTTI (slot 1 of BSPassByTargetTriggerModifierInterface's vtable); the function's name is not known. True
+// src: RTTI (slot 1 of BSPassByTargetTriggerModifierInterface's vtable). True
 // unless the passing object (or else the owner's) is backed by a type-0x41 form whose reference is the player.
 bool BSPassByTargetTriggerModifierInterface_GetEnabledImpl(BSPassByTargetTriggerModifierInterface* modifier, const hkbContext& arguments)
 {

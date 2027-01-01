@@ -752,7 +752,7 @@ void BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
 namespace ns_BGSCreatedObjectManager_PerformQueuedDeletes {
 void FreeFunc_RunOn_BSTSet_MagicItem_BSTScatterTableDefaultHashPolicy(uint64_t*, char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSCreatedObjectManager_PerformQueuedDeletes(char* self)
 {
     uint64_t out1;

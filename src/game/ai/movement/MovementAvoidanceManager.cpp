@@ -353,7 +353,7 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);  // TESForm::GetFormByID (
 void MovementAvoidanceManager_GetAvoidancePriorityHelper(MovementAvoidanceManager* manager, TESForm* form, uint32_t formID, float a, float b,
                    MovementAvoidancePriority* result);  // the avoidance computation for the form
 
-// src: RTTI (slot 3 of MovementAvoidanceManager's vtable); the function's name is not known. Clears the result,
+// src: RTTI (slot 3 of MovementAvoidanceManager's vtable). Clears the result,
 // then fills it for the form with that ID (type 0x41) from the two values its interface at +0x128 gives.
 void MovementAvoidanceManager_GetAvoidancePriority(MovementAvoidanceManager* manager, uint32_t aFormIDC, MovementAvoidancePriority* arRetPriority)
 {

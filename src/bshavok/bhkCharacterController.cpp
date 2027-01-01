@@ -378,7 +378,7 @@ float hkMath_cos_bhkCharacterController(const float r)
 namespace ns_bhkCharacterState_update {
 class bhkCharacterState;
 
-// src: RTTI (slot 5 of bhkCharacterState's vtable, shared with 7 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of bhkCharacterState's vtable, shared with 7 other vtables). It does nothing (an empty virtual function).
 void bhkCharacterState_update(bhkCharacterState* object)
 {
 }
@@ -388,7 +388,7 @@ void bhkCharacterState_update(bhkCharacterState* object)
 namespace ns_bhkCharacterState_change {
 class bhkCharacterState;
 
-// src: RTTI (slot 6 of bhkCharacterState's vtable, shared with 7 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 6 of bhkCharacterState's vtable, shared with 7 other vtables). It does nothing (an empty virtual function).
 void bhkCharacterState_change(bhkCharacterState* object)
 {
 }
@@ -5062,7 +5062,7 @@ void bhkICharOrientationController::bhkICharOrientationController_dtor()
 namespace ns_bhkICharOrientationController_UpdateSupportedImpl {
 class bhkICharOrientationController;
 
-// src: RTTI (slot 11 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 11 of bhkICharOrientationController's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void bhkICharOrientationController_UpdateSupportedImpl(bhkICharOrientationController* object)
 {
 }
@@ -5072,7 +5072,7 @@ void bhkICharOrientationController_UpdateSupportedImpl(bhkICharOrientationContro
 namespace ns_bhkICharOrientationController_SetWorldImpl {
 class bhkICharOrientationController;
 
-// src: RTTI (slot 12 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 12 of bhkICharOrientationController's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void bhkICharOrientationController_SetWorldImpl(bhkICharOrientationController* object)
 {
 }
@@ -5081,7 +5081,7 @@ void bhkICharOrientationController_SetWorldImpl(bhkICharOrientationController* o
 // @f4 0x141d9fa40  bshavok/bhkCharacterController.cpp:525
 
 
-// src: RTTI (slot 13 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 13 of bhkICharOrientationController's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void bhkICharOrientationController::UpdateNoSimImpl()
 {
 }
@@ -5091,7 +5091,7 @@ void bhkICharOrientationController::UpdateNoSimImpl()
 namespace ns_bhkICharOrientationController_EnableNoSimImpl {
 class bhkICharOrientationController;
 
-// src: RTTI (slot 14 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 14 of bhkICharOrientationController's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void bhkICharOrientationController_EnableNoSimImpl(bhkICharOrientationController* object)
 {
 }

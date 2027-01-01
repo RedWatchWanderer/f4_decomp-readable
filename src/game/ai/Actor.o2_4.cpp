@@ -229,7 +229,7 @@ bool TESObjectWEAP::TESObjectWEAP_GetCantDrop(const InstanceData* apData) const
 }   // namespace ns_TESObjectWEAP_GetCantDrop
 
 // @f4 0x140deae30  shared/formcomponents/TESForm.h:529
-// src: reasoned name (a flag test: bit 29 of the uint32_t at offset 0x10; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 29 of the uint32_t at offset 0x10.
 uint8_t TESForm_GetChildCanUse(const TESForm* object)
 {
     return (object->iFormFlags & 0x20000000) != 0;
@@ -467,7 +467,7 @@ float BGSBodyPart_GetExplosionSpecialDebrisScale(const BGSBodyPart* self)
 }
 
 // @f4 0x140deb140  game/ai/ActorPackage.h:123
-// src: reasoned name (a flag test: bit 6 of the uint8_t at offset 0x28; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 6 of the uint8_t at offset 0x28.
 uint8_t ActorPackage_GetFOEnableAggroRadiusBehavior(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0x28) & 0x40) != 0;
@@ -530,7 +530,7 @@ bool ActorPackage::GetFOEnableAvoidRadiationBehavior() const
 // @f4 0x140deb160  game/ai/ActorPackage.h:122
 namespace ns_ActorPackage_GetFOEnableFriendlyFireComments {
 class ActorPackage;
-// src: reasoned name (a flag test: bit 5 of the uint8_t at offset 0x28; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 5 of the uint8_t at offset 0x28.
 uint8_t ActorPackage_GetFOEnableFriendlyFireComments(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0x28) & 0x20) != 0;
@@ -538,7 +538,7 @@ uint8_t ActorPackage_GetFOEnableFriendlyFireComments(const void* object)
 }   // namespace ns_ActorPackage_GetFOEnableFriendlyFireComments
 
 // @f4 0x140deb170  game/ai/ActorPackage.h:120
-// src: reasoned name (a flag test: bit 3 of the uint8_t at offset 0x28; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 3 of the uint8_t at offset 0x28.
 uint8_t ActorPackage_GetFOEnableGreetCorpseBehavior(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0x28) & 0x8) != 0;
@@ -632,7 +632,7 @@ bool ActorPackage::ActorPackage_GetFOEnableIdleChatterOffforScene() const
 }   // namespace ns_ActorPackage_GetFOEnableIdleChatterOffforScene
 
 // @f4 0x140deb1b0  game/ai/ActorPackage.h:119
-// src: reasoned name (a flag test: bit 2 of the uint8_t at offset 0x28; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 2 of the uint8_t at offset 0x28.
 uint8_t ActorPackage_GetFOEnableObserveCombatBehavior(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0x28) & 0x4) != 0;
@@ -641,7 +641,7 @@ uint8_t ActorPackage_GetFOEnableObserveCombatBehavior(const void* object)
 // @f4 0x140deb1c0  game/ai/ActorPackage.h:118
 namespace ns_ActorPackage_GetFOEnableRandomConversations {
 class ActorPackage;
-// src: reasoned name (a flag test: bit 1 of the uint8_t at offset 0x28; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 1 of the uint8_t at offset 0x28.
 uint8_t ActorPackage_GetFOEnableRandomConversations(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0x28) & 0x2) != 0;
@@ -649,7 +649,7 @@ uint8_t ActorPackage_GetFOEnableRandomConversations(const void* object)
 }   // namespace ns_ActorPackage_GetFOEnableRandomConversations
 
 // @f4 0x140deb1d0  game/ai/ActorPackage.h:121
-// src: reasoned name (a flag test: bit 4 of the uint8_t at offset 0x28; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 4 of the uint8_t at offset 0x28.
 uint8_t ActorPackage_GetFOEnableReactionToPlayerActions(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0x28) & 0x10) != 0;
@@ -867,7 +867,7 @@ bool Actor_GetPowerAttackPercent(const Actor*)
 }   // namespace ns_Actor_GetPowerAttackPercent
 
 // @f4 0x140deb720  shared/formcomponents/TESActorBaseData.h:244
-// src: reasoned name (a flag test: bit 11 of the uint32_t at offset 0x8; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 11 of the uint32_t at offset 0x8.
 uint8_t TESActorBaseData_GetProtected(const TESActorBaseData* object)
 {
     return (static_cast<uint32_t>(object->actorData.iActorBaseFlags) & 0x800) != 0;
@@ -875,7 +875,7 @@ uint8_t TESActorBaseData_GetProtected(const TESActorBaseData* object)
 
 // @f4 0x140deb730  shared/tesforms/objects/TESObjectWEAP.h:464
 namespace ns_TESObjectWEAP_GetReach {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float TESObjectWEAP_GetReach(layout::TESObjectWEAP* self, layout::TESObjectWEAP_InstanceData* apData)
 {
     if (apData != 0) {
@@ -1467,7 +1467,7 @@ Owner* Actor_GetTargetStatsObject(Actor* member)
 }   // namespace ns_Actor_GetTargetStatsObject
 
 // @f4 0x140deb830  shared/tesforms/character/TESFaction.h:346
-// src: reasoned name (a flag test: bit 6 of the uint32_t at offset 0x58; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 6 of the uint32_t at offset 0x58.
 uint8_t TESFaction_GetTrackCrime(const TESFaction* object)
 {
     return (object->data.iFlags & 0x40) != 0;
@@ -1559,7 +1559,7 @@ bool Actor_GetVampireFeed(const Actor*)
 
 // @f4 0x140deb8b0  shared/tesforms/character/TESFaction.h:349
 namespace ns_TESFaction_GetVendorFaction {
-// src: reasoned name (a flag test: bit 14 of the uint32_t at offset 0x58; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 14 of the uint32_t at offset 0x58.
 uint8_t TESFaction_GetVendorFaction(const TESFaction* object)
 {
     return (object->data.iFlags & 0x4000) != 0;
@@ -1617,7 +1617,7 @@ bool TESPackage::GetWaiting() const
 namespace ns_Actor_GoToPrison {
 class Actor;
 
-// src: RTTI (slot 218 of Actor's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 218 of Actor's vtable). It does nothing (an empty virtual function).
 void Actor_GoToPrison(Actor* object)
 {
 }
@@ -2076,7 +2076,7 @@ bool MagicTarget_IsEffectTarget()
 
 // @f4 0x140debf00  game/ai/ActorState.h:41
 namespace ns_ActorState_IsSleeping {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ActorState_IsSleeping(char* self)
 {
     uint32_t result2 = reinterpret_cast<ActorState*>(self)->DoGetSitSleepState();
@@ -4420,7 +4420,7 @@ void BSTEventSource_bhkCharacterStateChangeEvent::BSTEventSource_bhkCharacterSta
 namespace ns_Actor_PayFine {
 class Actor;
 
-// src: RTTI (slot 220 of Actor's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 220 of Actor's vtable). It does nothing (an empty virtual function).
 void Actor_PayFine(Actor* object)
 {
 }
@@ -4878,7 +4878,7 @@ uint64_t ReadSharedQwordSlotB0() {
 namespace ns_bhkCharacterController_QIsSwimming {
 uint32_t hknpCharacterContext_getState(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool bhkCharacterController_QIsSwimming(char* self)
 {
     uint32_t result1 = hknpCharacterContext_getState((self + 0x2A0));
@@ -5087,7 +5087,7 @@ bool Actor::QSpeakingDone() const
 // @f4 0x140df0270  game/ai/PlayerCharacter.h:1366
 namespace ns_PlayerCharacter_QSpeechChallengeReward {
 class PlayerCharacter;
-// src: reasoned name (a flag test: bit 4 of the uint8_t at offset 0xE01; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 4 of the uint8_t at offset 0xE01.
 uint8_t PlayerCharacter_QSpeechChallengeReward(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0xE01) & 0x10) != 0;
@@ -5111,7 +5111,7 @@ const void* BGSProcedureRangeExecState::FixedStrings_QStaggerMagnitude() const
 }   // namespace ns_FixedStrings_QStaggerMagnitude
 
 // @f4 0x140df0290  game/ai/Actor.h:1197
-// src: reasoned name (a flag test: bit 6 of the uint32_t at offset 0x440; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 6 of the uint32_t at offset 0x440.
 uint8_t Actor_QStartSceneInfoRun(const Actor* object)
 {
     return (object->uiMoreFlags & 0x40) != 0;
@@ -5524,7 +5524,7 @@ float AIProcess::QTrackedDamage()
 }   // namespace ns_AIProcess_QTrackedDamage
 
 // @f4 0x140df0420  game/ai/PlayerCharacter.h:1837
-// src: reasoned name (a flag test: bit 2 of the uint8_t at offset 0xDFC; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 2 of the uint8_t at offset 0xDFC.
 uint8_t PlayerCharacter_QTravelUseDoor(const void* object)
 {
     return (*reinterpret_cast<const uint8_t*>(static_cast<const char*>(object) + 0xDFC) & 0x4) != 0;
@@ -7967,7 +7967,7 @@ void CombatQueuedEventT_CombatAnimationEvent_SendEvent(Obj* self, unsigned __int
 namespace ns_Actor_ServePrisonTime {
 class Actor;
 
-// src: RTTI (slot 219 of Actor's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 219 of Actor's vtable). It does nothing (an empty virtual function).
 void Actor_ServePrisonTime(Actor* object)
 {
 }
@@ -8124,7 +8124,7 @@ char* BSFixedString_ctor_char(uint64_t*);
 void BSFixedString_operator_assign_2(char*, char*);
 void BSFixedString_dtor(uint64_t*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void TESIdleForm_SetAnimFileName(char* self)
 {
     uint64_t out1;
@@ -8299,7 +8299,7 @@ void BSTScatterTableBase_SetAtImpl_Actor_2(HashMap* map, void** aKey, void** aVa
 namespace ns_Actor_SetCannibal {
 class Actor;
 
-// src: RTTI (slot 224 of Actor's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 224 of Actor's vtable). It does nothing (an empty virtual function).
 void Actor_SetCannibal(Actor* object)
 {
 }
@@ -8318,7 +8318,7 @@ void FleePackage::SetCombatMode(bool abCombatMode) { bCombatMode = abCombatMode;
 
 // @f4 0x140df3190  game/ai/PlayerCharacter.h:1579
 namespace ns_PlayerCharacter_SetCommandActorShouldRespond {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCharacter_SetCommandActorShouldRespond(char* self, bool abTalk)
 {
     *((self + 0xE02)) &= 0xF7;
@@ -9269,7 +9269,7 @@ namespace ns_ActorState_SetSprinting {
 void ActorState_DoClearMoveModeBits(char*, uint32_t);
 void ActorState_DoSetMoveModeBits(char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ActorState_SetSprinting(char* self, bool abTF)
 {
     if (abTF != 0) {
@@ -9286,7 +9286,7 @@ namespace ns_ActorState_SetSwimming {
 void ActorState_DoClearMoveModeBits(char*, uint32_t);
 void ActorState_DoSetMoveModeBits(char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ActorState_SetSwimming(char* self, bool abTF)
 {
     if (abTF != 0) {
@@ -9302,7 +9302,7 @@ bool ActorState_SetSwimming(char* self, bool abTF)
 namespace ns_Actor_SetVampireFeed {
 class Actor;
 
-// src: RTTI (slot 226 of Actor's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 226 of Actor's vtable). It does nothing (an empty virtual function).
 void Actor_SetVampireFeed(Actor* object)
 {
 }

@@ -6388,7 +6388,7 @@ namespace ns_BSScript_Object_GetBoundToCObject {
 char* BSScript_Object_GetHandle(char*);
 extern char* BSScript_Object_pHandlePolicy;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool BSScript_Object_GetBoundToCObject(char* self)
 {
     char* value1 = BSScript_Object_pHandlePolicy;

@@ -842,7 +842,7 @@ public:
     virtual bool TestBaseVisibility(NiBound& query);  // slot 31
 };
 
-// src: RTTI (slot 29 of BSParabolicCullingProcess's vtable); the function's name is not known. Builds the argument
+// src: RTTI (slot 29 of BSParabolicCullingProcess's vtable). Builds the argument
 // object's query block from the start point (slot 46) and hands it to the process's slot 31.
 void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(BSParabolicCullingProcess* process, BSMultiBound& aBound)
 {

@@ -358,7 +358,7 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
+// src: RTTI (slot 4 of MovementPlannerArbiter's vtable). Keeps the registry it is given at +0x60 and
 // asks it (its second virtual function) for the interface IMovementPlannerSetArbitration_TypeString, stored at +0x18.
 void MovementPlannerArbiter_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
@@ -382,7 +382,7 @@ struct IMovementControllerRegisterInterface {
     virtual void UnregisterInterface(const void* const* id);
 };
 
-// src: RTTI (slot 12 of MovementPlannerArbiter's vtable); the function's name is not known. Withdraws the interface IMovementPlannerSetArbitration_TypeString from the
+// src: RTTI (slot 12 of MovementPlannerArbiter's vtable). Withdraws the interface IMovementPlannerSetArbitration_TypeString from the
 // registry kept at +0x60 (its fifth virtual function) and forgets the registry.
 void MovementPlannerArbiter_UnregisterWithController(MovementPlannerArbiter* object)
 {
@@ -698,7 +698,7 @@ struct Counted {
     volatile long uiRefCount;
 };
 
-// src: RTTI (slot 3 of MovementPlannerArbiter's vtable); the function's name is not known. Stores the reference-counted
+// src: RTTI (slot 3 of MovementPlannerArbiter's vtable). Stores the reference-counted
 // pointer it is given at +0x40, taking a reference on it and releasing the old one.
 void MovementPlannerArbiter_SetMovementParametersArbitration(MovementPlannerArbiter* object, Counted* const* aspMovementParametersArbitration)
 {
@@ -765,7 +765,7 @@ struct BSPathingStreamWrite {
     virtual void WriteFlag(bool value);
 };
 
-// src: RTTI (slot 13 of MovementPlannerArbiter's vtable); the function's name is not known. Writes the flag at +0x24
+// src: RTTI (slot 13 of MovementPlannerArbiter's vtable). Writes the flag at +0x24
 // and the float at +0x20 to the stream.
 void MovementPlannerArbiter_SaveGame(const MovementPlannerArbiter* object, BSPathingStreamWrite& arStream)
 {

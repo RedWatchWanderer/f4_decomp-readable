@@ -1856,7 +1856,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_BGSLoadGameSubBuffer(void* const& a
 namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer {
 void BGSSaveGameBuffer_SaveDataToBuffer(layout::BGSSaveGameBuffer*, void*, void*, uint32_t, uint8_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer(layout::BGSSaveGameBuffer* self, void* apData, void* aiSize, bool abDirectSave)
 {
     uint32_t value1 = self->iBufferPosition;

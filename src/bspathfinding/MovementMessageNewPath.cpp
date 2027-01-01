@@ -30,7 +30,7 @@ void MovementMessage_dtor(void* self)
 namespace ns_MovementMessage_FixupNumericID {
 class MovementMessage;
 
-// src: RTTI (slot 5 of MovementMessage's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of MovementMessage's vtable, shared with 6 other vtables). It does nothing (an empty virtual function).
 void MovementMessage_FixupNumericID(MovementMessage* object)
 {
 }
@@ -85,7 +85,7 @@ struct BSPathingStreamWrite {
 };
 
 // src: RTTI (slot 3 of MovementMessagePathEvent's vtable, shared by its path-complete, failed and cleared messages); the
-// function's name is not known. Hands the message's data (at +0x10) to the receiver's thirteenth virtual function.
+//. Hands the message's data (at +0x10) to the receiver's thirteenth virtual function.
 void MovementMessagePathEvent_Write(MovementMessagePathEvent* object, BSPathingStreamWrite* arStream)
 {
     arStream->DoWritePathingRequest(reinterpret_cast<char*>(object) + 0x10);
@@ -114,7 +114,7 @@ struct BSPathingStreamRead {
 };
 
 // src: RTTI (slot 4 of MovementMessagePathEvent's vtable, shared by its path-complete, failed and cleared messages); the
-// function's name is not known. Hands the message's data (at +0x10) to the receiver's fourteenth virtual function.
+//. Hands the message's data (at +0x10) to the receiver's fourteenth virtual function.
 void MovementMessagePathEvent_Read(MovementMessagePathEvent* object, BSPathingStreamRead& arStream)
 {
     arStream.DoReadPathingRequest(reinterpret_cast<char*>(object) + 0x10);
@@ -125,7 +125,7 @@ void MovementMessagePathEvent_Read(MovementMessagePathEvent* object, BSPathingSt
 namespace ns_MovementMessagePathEvent_FixupNumericID {
 class MovementMessageNewPath;
 
-// src: RTTI (slot 5 of MovementMessageNewPath's vtable, shared with 5 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of MovementMessageNewPath's vtable, shared with 5 other vtables). It does nothing (an empty virtual function).
 void MovementMessagePathEvent_FixupNumericID(MovementMessageNewPath* object)
 {
 }
@@ -172,7 +172,7 @@ struct BSPathingStreamWrite {
 };
 
 // src: RTTI (slot 3 of the vtables of MovementMessageNewPath and MovementMessageUpdateRequestImmediate); the
-// function's name is not known. Hands the message's path (+0x10) and data (+0x18) to the receiver.
+//. Hands the message's path (+0x10) and data (+0x18) to the receiver.
 void MovementMessageNewPath_Write(MovementMessageNewPath* object, BSPathingStreamWrite* arStream)
 {
     char* bytes = reinterpret_cast<char*>(object);

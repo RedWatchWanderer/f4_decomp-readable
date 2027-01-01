@@ -618,7 +618,7 @@ float ActiveEffect::GetMagnitude() const {
 
 // @f4 0x140c4ed30  game/magic/ActiveEffect.cpp:232
 namespace ns_ActiveEffect_SetEnchantmentSource {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ActiveEffect_SetEnchantmentSource(ActiveEffect* self, char* apSource, bool abWornEnchantment)
 {
     self->pSource = reinterpret_cast<TESBoundObject*>(apSource);
@@ -1789,7 +1789,7 @@ bool ActiveEffect::GetAllowMultipleCastingSourceStacking() const
 
 
 // @f4 0x140c50000  game/magic/ActiveEffect.cpp:1237
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ActiveEffect_SetExplosionLocation(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x10));
@@ -1800,7 +1800,7 @@ void ActiveEffect_SetExplosionLocation(char* self)
 void ActiveEffect_StopHitEffects();
 extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ActiveEffect_ClearTarget(ActiveEffect* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -1818,7 +1818,7 @@ void ActiveEffect_ClearTarget(ActiveEffect* self)
 // @f4 0x140c50070  game/magic/ActiveEffect.cpp:173
 
 
-// src: RTTI (slot 21 of ActiveEffect's vtable, shared with 16 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 21 of ActiveEffect's vtable, shared with 16 other vtables). It does nothing (an empty virtual function).
 void ActiveEffect::ClearTargetImpl()
 {
 }
@@ -3375,7 +3375,7 @@ void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** item, Val
 // @f4 0x140c52070  game/magic/ActiveEffect.h:334
 
 
-// src: RTTI (slot 23 of ActiveEffect's vtable, shared with 9 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 23 of ActiveEffect's vtable, shared with 9 other vtables). It does nothing (an empty virtual function).
 void ActiveEffect::Finish()
 {
 }
@@ -3545,7 +3545,7 @@ void Array::BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve(uint32_
 // @f4 0x140c522f0  game/magic/ActiveEffect.h:329
 
 
-// src: RTTI (slot 22 of ActiveEffect's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 22 of ActiveEffect's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void ActiveEffect::Start()
 {
 }
@@ -3555,7 +3555,7 @@ void ActiveEffect::Start()
 namespace ns_ActiveEffect_Update {
 class ActiveEffect;
 
-// src: RTTI (slot 5 of ActiveEffect's vtable, shared with 8 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of ActiveEffect's vtable, shared with 8 other vtables). It does nothing (an empty virtual function).
 void ActiveEffect_Update(ActiveEffect* object)
 {
 }

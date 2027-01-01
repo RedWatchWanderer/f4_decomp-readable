@@ -143,7 +143,7 @@ struct BSTSmartPointer_BShkbAnimationGraph {
 class PlayerCharacterCreateView;
 BShkbAnimationGraph* BShkbAnimationGraph_ctor(void* memory, PlayerCharacterCreateView* player, uint32_t flags);  // the object's constructor; returns it
 
-// src: RTTI (slot 7 of PlayerCharacter's vtable for its base at +0x48); the function's name is not known. Makes a new
+// src: RTTI (slot 7 of PlayerCharacter's vtable for its base at +0x48). Makes a new
 // 0x3D0-byte object for the player on the engine heap (16-byte aligned), stores it in the pointer and says whether it
 // is set.
 bool PlayerCharacter_ConstructAnimationGraph(PlayerCharacter* base, BSTSmartPointer_BShkbAnimationGraph* aspAnimGraph)
@@ -507,7 +507,7 @@ void PlayerCharacter_DoShow1stPerson(PlayerCharacter* player, bool value);  // a
 void PlayerCharacter_SwitchBehaviorGraph(PlayerCharacter* player);             // the update when the event's value differs
 int32_t Actor_PreLoadAnimationGraphManager(PlayerCharacterSinkView* sink, PlayerEventData** event);  // the base class's handler
 
-// src: RTTI (slot 24 of PlayerCharacter's vtable for its base at +0x48); the function's name is not known. Updates the
+// src: RTTI (slot 24 of PlayerCharacter's vtable for its base at +0x48). Updates the
 // player from the camera when slot 139 gives an object, updates it again when a kind-2 event's value differs from
 // the inverse of bit 4 at +0xDB6, then passes the event to the base handler.
 int32_t PlayerCharacter_PreLoadAnimationGraphManager(PlayerCharacterSinkView* sink, PlayerEventData** aspAnimGraphMgrC)
@@ -1536,7 +1536,7 @@ bool PlayerControls_GetRightAttackHeld(PlayerTutorialManager* manager) throw(); 
 uint32_t ActorUtils_GetAttackAction_BGSObjectInstanceT(BGSObjectInstanceT_TESObjectWEAP* result) throw();                                          // the result's message
 void PlayerControls_DoAction(PlayerTutorialManager* manager, uint32_t message, uint32_t kind) throw();        // posts a message
 
-// src: RTTI (slot 38 of PlayerCharacter's vtable for its base at +0x128); the function's name is not known. Unless
+// src: RTTI (slot 38 of PlayerCharacter's vtable for its base at +0x128). Unless
 // the flag is set, runs the query and, for a type-9 item, posts message 0x6E (first state) or the result's message
 // (second state) to BSTSingletonSDMBase_pinstanceS_PlayerControls.
 void PlayerCharacter_SetReloadingImpl(PlayerCharacter* base, bool abReloading)
@@ -6156,7 +6156,7 @@ void BSReadWriteLock_LockForWrite(void* value);                              // 
 void BSTArray_ConditionalRemove_MagicItem(void* list, void** removed, void* extra);  // takes from the list
 void BSReadWriteLock_UnlockWrite(void* value);                              // the last step
 
-// src: the function's name is not known. Runs BSReadWriteLock_LockForWrite on SpellExpiredFeedback_RWLock, takes from the SpellExpiredFeedback_DataA list into a local, then
+// src: PDB 1.10.155 (name). Runs BSReadWriteLock_LockForWrite on SpellExpiredFeedback_RWLock, takes from the SpellExpiredFeedback_DataA list into a local, then
 // runs BSReadWriteLock_UnlockWrite on SpellExpiredFeedback_RWLock.
 void SpellExpiredFeedback_Process()
 {

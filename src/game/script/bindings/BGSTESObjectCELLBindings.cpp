@@ -19,7 +19,7 @@
 namespace ns_GameScript_mem_Cell_EnableFastTravel {
 void TESObjectCELL_SetCantTravelFrom(char*, bool);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Cell_EnableFastTravel(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
 {
     bool value1 = arg1 == 0;
@@ -92,7 +92,7 @@ void GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, uint32
 void TESObjectCELL_SetDetachTime_uint(char*, uint32_t, uint32_t);
 extern char* tes_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Cell_Reset(char* apVM, uint32_t auiStackID, char* apSelf)
 {
     char* value1 = tes_2;

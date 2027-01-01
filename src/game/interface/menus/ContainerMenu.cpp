@@ -154,7 +154,7 @@ char* OpenContainerMenuMessage_ctor(char* self, char* arOpenContainerData)
 }
 
 // @f4 0x141263730  game/interface/menus/ContainerMenu.cpp:85
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* OpenContainerMenuMessage_GetContainerMenuEventData(char* arMessage)
 {
     char* r2 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());

@@ -101,7 +101,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void ScriptLocals_dtor(char*);
 void ActiveEffect_ClearTargetImpl(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ScriptEffect_ClearTargetImpl(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0xA0));
@@ -159,7 +159,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void Script_RunScriptEffectFinish(Script*, char*, ScriptLocals*);
 void ScriptLocals_dtor(ScriptLocals*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ScriptEffect_Finish(ScriptEffect* self)
 {
     Script* value1 = self->pScript;

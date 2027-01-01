@@ -62,7 +62,7 @@ class BSShaderResourceManager;
 
 void* BSGraphics_Utility_CreateTriShape(uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15, bool p16);  // the renderer's creation call behind this slot
 
-// src: RTTI (slot 1 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
+// src: RTTI (slot 1 of BSShaderResourceManager's vtable). It forwards all its
 // arguments to BSGraphics_Utility_CreateTriShape unchanged.
 void* BSShaderResourceManager_CreateTriShape_uchar(BSShaderResourceManager* manager, uint32_t auiNumTriangles, void* apIndices, uint32_t auiNumVertices, NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1, NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, void* apSkinBoneIndices, NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, void* apEyeData, bool aGeneratePositionData)
 {
@@ -117,7 +117,7 @@ class BSShaderResourceManager;
 void* BSGraphics_Utility_CreateDynamicTriShape(uint32_t a, uint32_t b, void* c, void* d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
                     void* l, void* m, void* n, void* o, void* p);  // the renderer's creation call behind this slot
 
-// src: RTTI (slot 9 of BSShaderResourceManager's vtable); the function's name is not known. It forwards its
+// src: RTTI (slot 9 of BSShaderResourceManager's vtable). It forwards its
 // arguments to BSGraphics_Utility_CreateDynamicTriShape in that call's order, with the parameters this slot does not take left at 0.
 void* BSShaderResourceManager_CreateDynamicTriShape(BSShaderResourceManager* manager, uint32_t auiDynamicFlags, uint32_t auiNumTriangles, void* auiNumVertices, void* apPositions, void* apTexCoords, void* apColors, void* apIndices)
 {
@@ -292,7 +292,7 @@ class BSShaderResourceManager;
 
 void* BSGraphics_Utility_CreateLineShape(uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15);  // the renderer's creation call behind this slot
 
-// src: RTTI (slot 18 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
+// src: RTTI (slot 18 of BSShaderResourceManager's vtable). It forwards all its
 // arguments to BSGraphics_Utility_CreateLineShape unchanged.
 void* BSShaderResourceManager_CreateLineShape(BSShaderResourceManager* manager, uint32_t auiNumLines, void* apIndices, uint32_t auiNumVertices, NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1, NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, void* apSkinBoneIndices, NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, void* apEyeData)
 {
@@ -341,7 +341,7 @@ class BSShaderResourceManager;
 void* BSGraphics_Utility_CreateDynamicLineShape(uint32_t a, uint32_t b, void* c, void* d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
                     void* l, void* m, void* n, void* o, void* p);  // the renderer's creation call behind this slot
 
-// src: RTTI (slot 19 of BSShaderResourceManager's vtable); the function's name is not known. It forwards its
+// src: RTTI (slot 19 of BSShaderResourceManager's vtable). It forwards its
 // arguments to BSGraphics_Utility_CreateDynamicLineShape in that call's order, with the parameters this slot does not take left at 0.
 void* BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2(BSShaderResourceManager* manager, uint32_t auiDynamicFlags, uint32_t auiNumLines, void* auiNumVertices, NiPoint3* apPositions, NiPoint2* apTexCoords, NiColorA* apColors, void* apIndices)
 {
@@ -484,7 +484,7 @@ struct NiTexture {
 void BSGraphics_Renderer_SetTextureLoadLevel(void* renderer, uint8_t state);  // switches the renderer's resource state
 void* BSGraphics_Renderer_CreateStreamingTexture(void* renderer, void* vertices, bool option0, bool option1, void* indices, bool flag40);  // creates the renderer data
 
-// src: RTTI (slot 27 of BSShaderResourceManager's vtable); the function's name is not known. Creates the geometry's
+// src: RTTI (slot 27 of BSShaderResourceManager's vtable). Creates the geometry's
 // renderer data from the two buffers it is given, under the geometry's resource state.
 void BSShaderResourceManager_CreateStreamingTexture(BSShaderResourceManager* manager, NiTexture* apTexture, void* apUserDataIn, void* apUserDataOut)
 {
@@ -531,7 +531,7 @@ extern BSRenderState BSGraphics_gRenderer;   // the shared render state
 void BSGraphics_Renderer_SetTextureLoadLevel(BSRenderState* state, uint8_t mode);                                                   // sets the state's mode
 bool BSGraphics_Renderer_CreateStreamingTextureArraySlice(BSRenderState* state, void* renderData, void* a, void* b, uint32_t c);              // the work under that mode
 
-// src: RTTI (slot 29 of BSShaderResourceManager's vtable); the function's name is not known. With render data, runs
+// src: RTTI (slot 29 of BSShaderResourceManager's vtable). With render data, runs
 // the work under the geometry's mode on the shared render state, then resets the mode; false without render data.
 bool BSShaderResourceManager_CreateStreamingTextureArraySlice(BSShaderResourceManager* manager, NiTexture* apTexture, void* apUserDataIn, void* apUserDataOut, uint32_t auiSlice)
 {
@@ -602,7 +602,7 @@ struct NiTexture {
     }
 };
 
-// src: RTTI (slot 31 of BSShaderResourceManager's vtable); the function's name is not known. Refreshes the geometry's
+// src: RTTI (slot 31 of BSShaderResourceManager's vtable). Refreshes the geometry's
 // renderer data and recomputes the geometry flags that follow from it.
 void BSShaderResourceManager_FinishStreamingTexture(BSShaderResourceManager* manager, NiTexture* apTexture)
 {
@@ -691,7 +691,7 @@ uint32_t BSShaderResourceManager::BSShaderResourceManager_GetTextureFormat(NiTex
 
 // @f4 0x1428e12a0  bsshader/BSShaderResourceManager.cpp:336
 namespace ns_BSShaderResourceManager_UpdateTextureToDesiredMipLevel {
-// src: reasoned name; a virtual method of BSShaderResourceManager (RTTI). Its own name is not known yet.
+// src: reasoned name; a virtual method of BSShaderResourceManager (RTTI).
 struct BSShaderResourceManager;
 
 // Holder object referenced by a resource entry. Only the level byte is named; the other fields are unnamed

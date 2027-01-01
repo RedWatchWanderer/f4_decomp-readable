@@ -1403,7 +1403,7 @@ void Projectile::Kill()
 namespace ns_Projectile_OnKill {
 class ArrowProjectile;
 
-// src: RTTI (slot 204 of ArrowProjectile's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 204 of ArrowProjectile's vtable, shared with 6 other vtables). It does nothing (an empty virtual function).
 void Projectile_OnKill(ArrowProjectile* object)
 {
 }
@@ -1413,7 +1413,7 @@ void Projectile_OnKill(ArrowProjectile* object)
 namespace ns_Projectile_MoveHavok {
 class ArrowProjectile;
 
-// src: RTTI (slot 171 of ArrowProjectile's vtable, shared with 7 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 171 of ArrowProjectile's vtable, shared with 7 other vtables). It does nothing (an empty virtual function).
 void Projectile_MoveHavok(ArrowProjectile* object)
 {
 }
@@ -1793,7 +1793,7 @@ unsigned char Projectile_HavokDetached(__int64 obj)
 namespace ns_Projectile_Process3D {
 class BarrierProjectile;
 
-// src: RTTI (slot 205 of BarrierProjectile's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 205 of BarrierProjectile's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void Projectile_Process3D(BarrierProjectile* object)
 {
 }
@@ -3611,7 +3611,7 @@ void Projectile::TurnOffParticles(bool abDetach)
 namespace ns_Projectile_ReportHavokDeactivation {
 class ArrowProjectile;
 
-// src: RTTI (slot 214 of ArrowProjectile's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 214 of ArrowProjectile's vtable, shared with 6 other vtables). It does nothing (an empty virtual function).
 void Projectile_ReportHavokDeactivation(ArrowProjectile* object)
 {
 }
@@ -5243,7 +5243,7 @@ void Projectile::Do3DLoaded()
 namespace ns_Projectile_InitializeImpl {
 class BarrierProjectile;
 
-// src: RTTI (slot 226 of BarrierProjectile's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 226 of BarrierProjectile's vtable, shared with 4 other vtables). It does nothing (an empty virtual function).
 void Projectile_InitializeImpl(BarrierProjectile* object)
 {
 }
@@ -5656,7 +5656,7 @@ void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
 namespace ns_Projectile_Relaunch {
 class ArrowProjectile;
 
-// src: RTTI (slot 227 of ArrowProjectile's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 227 of ArrowProjectile's vtable, shared with 6 other vtables). It does nothing (an empty virtual function).
 void Projectile_Relaunch(ArrowProjectile* object)
 {
 }
@@ -5763,7 +5763,7 @@ void Projectile::DropRef(Tag)
 namespace ns_Projectile_OnEnterTrigger {
 class ArrowProjectile;
 
-// src: RTTI (slot 230 of ArrowProjectile's vtable, shared with 6 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 230 of ArrowProjectile's vtable, shared with 6 other vtables). It does nothing (an empty virtual function).
 void Projectile_OnEnterTrigger(ArrowProjectile* object)
 {
 }

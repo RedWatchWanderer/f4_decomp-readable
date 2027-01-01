@@ -951,7 +951,7 @@ struct NiPointer_Actor {
 class MountInteraction;
 bool RefrInteraction_GetTargetAsActor(MountInteraction* interaction, NiPointer_Actor& actor) throw();  // the interaction's actor
 
-// src: RTTI (slot 8 of MountInteraction's vtable); the function's name is not known. True when the interaction has an
+// src: RTTI (slot 8 of MountInteraction's vtable). True when the interaction has an
 // actor whose flag bit 1 (+0x43C) is set and whose slot 192 (with 0) answers false.
 bool PassengerInteraction_CanBeginInteractionImpl(MountInteraction* interaction, Actor* unused)
 {

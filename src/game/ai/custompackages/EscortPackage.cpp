@@ -361,7 +361,7 @@ struct EscortActorPackageData {
     void* pPackageData;             // 18
 };
 
-// src: RTTI (slot 6 of EscortActorPackageData's vtable); the function's name is not known. Reads the package (as a
+// src: RTTI (slot 6 of EscortActorPackageData's vtable). Reads the package (as a
 // form ID, cast to TESPackage), keeps TESPackage_GetEscortPackageData's value for it at +0x18, and stores the handle of the reference
 // the buffer holds at +0x08 (the null handle when it has none).
 void EscortActorPackageData_LoadGame(EscortActorPackageData* data, ActorPackageLoadFormBuffer* apCustomLoadGameBuffer)

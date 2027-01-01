@@ -1212,7 +1212,7 @@ struct BSPathingStreamRead {
 };
 
 // src: RTTI (slot 12 of the anonymous-namespace MovementHandlerAgentTranslationControllerLoadScrapper's vtable); the
-// function's name is not known. Reads a flag and a 32-bit value from the source and discards both.
+//. Reads a flag and a 32-bit value from the source and discards both.
 void MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame(MovementHandlerAgentTranslationControllerLoadScrapper* object, BSPathingStreamRead& arStream)
 {
     bool btoScrap = false;

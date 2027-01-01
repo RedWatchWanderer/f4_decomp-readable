@@ -35,7 +35,7 @@ ConsoleNativeUIMenu* ConsoleNativeUIMenu_ctor(ConsoleNativeUIMenu* apThis)
 }   // namespace ns_ConsoleNativeUIMenu_ctor
 
 // @f4 0x141263360  game/interface/menus/ConsoleNativeUIMenu.cpp:31
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t ConsoleNativeUIMenu_ProcessMessage(ConsoleNativeUIMenu* self, UIMessage* arMessage)
 {
     uint32_t value1 = arMessage->eType;

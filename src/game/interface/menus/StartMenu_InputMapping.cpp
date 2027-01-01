@@ -63,7 +63,7 @@ extern char* nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject;
 extern char* nsStartMenu_InputMapping_RemappingHandler_G_strRemapEventName;
 extern char* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_StartRemapMode(StartMenuBase* self, char* astrRemapEventName, char* arEntryList)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
@@ -152,7 +152,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern uint32_t UserEvents_QMove_local_static_guard;
 extern uint8_t bInvertMovementThumbstick_uValue_str;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_ResetControlsToDefaults(StartMenuBase* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_ControlMap;

@@ -156,7 +156,7 @@ uint32_t BGSUnloadedFormBuffer_CopyData(const uint8_t** cursor, void* apBuffer, 
 // @f4 0x140d0afb0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:137
 void LoadGameSizeFromBuffer_char_uint(char*, uint32_t*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
 {
     uint32_t out1;
@@ -238,7 +238,7 @@ void BGSSaveFormBuffer::GetFormType()
 }
 
 // @f4 0x140d0b0d0  game/savegame/buffers/BGSUnloadedFormBuffer.h:69
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
 {
     char* value1 = *reinterpret_cast<char**>(self);

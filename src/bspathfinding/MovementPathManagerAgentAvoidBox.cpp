@@ -559,7 +559,7 @@ void MovementAvoidBoxQuery_Read(void* value, AvoidBoxLoadStream* stream);   // l
 void BSTPathingFactoryManager_Read_BSPathingDoor(AvoidBoxLoadStream* stream, void* value);   // loads the member at +0x98
 void BSTPathingFactoryManager_Read_BSPathingLockData(AvoidBoxLoadStream* stream, void* value);   // loads the member at +0xA0
 
-// src: RTTI (slot 12 of MovementPathManagerAgentAvoidBox's vtable); the function's name is not known. Resets the
+// src: RTTI (slot 12 of MovementPathManagerAgentAvoidBox's vtable). Resets the
 // interface at +0x18, then loads the agent's values (a loaded 1 at +0x30 becomes 0) and members.
 void MovementPathManagerAgentAvoidBox_LoadGame(MovementPathManagerAgentAvoidBoxLoadView* agent, AvoidBoxLoadStream* stream)
 {

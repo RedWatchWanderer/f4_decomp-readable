@@ -388,7 +388,7 @@ void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprint
 namespace ns_MovementHandlerAgentSprintActionTrigger_UpdateLargeDelta {
 class MovementHandlerAgentSprintActionTrigger;
 
-// src: RTTI (slot 3 of MovementHandlerAgentSprintActionTrigger's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of MovementHandlerAgentSprintActionTrigger's vtable). It does nothing (an empty virtual function).
 void MovementHandlerAgentSprintActionTrigger_UpdateLargeDelta(MovementHandlerAgentSprintActionTrigger* object)
 {
 }
@@ -559,7 +559,7 @@ struct SprintActionTriggerLoadView {
     bool bCrippled;       // 3D
 };
 
-// src: RTTI (slot 12 of MovementHandlerAgentSprintActionTrigger's vtable); the function's name is not known. Reads
+// src: RTTI (slot 12 of MovementHandlerAgentSprintActionTrigger's vtable). Reads
 // the value at +0x38 and the flags at +0x3C and +0x3D; saves older than version 0x24 hold one more flag, skipped.
 void MovementHandlerAgentSprintActionTrigger_LoadGame(SprintActionTriggerLoadView* agent, SprintLoadStream* arStream)
 {

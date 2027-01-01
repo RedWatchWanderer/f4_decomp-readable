@@ -67,7 +67,7 @@ struct LocalBSAlignBoneModifier;
 
 void* BSAlignBoneModifier_ctor(void* memory, const LocalBSAlignBoneModifier* source);
 
-// src: RTTI (slot 15 of BSAlignBoneModifier's vtable); the function's name is not known. Clones the modifier: a
+// src: RTTI (slot 15 of BSAlignBoneModifier's vtable). Clones the modifier: a
 // 0xE0-byte block from the thread's heap, copy-constructed with BSAlignBoneModifier_ctor (null when out of memory).
 void* BSAlignBoneModifier_cloneNode(const LocalBSAlignBoneModifier* object)
 {

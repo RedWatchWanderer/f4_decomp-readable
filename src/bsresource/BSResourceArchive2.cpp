@@ -893,7 +893,7 @@ namespace BSResource {
     }
 }
 
-// src: RTTI (slot 19 of BSResource::Archive2::ReaderStream's vtable); the function's name is not known. It returns true.
+// src: RTTI (slot 19 of BSResource::Archive2::ReaderStream's vtable). It returns true.
 bool BSResource_Archive2_ReaderStream_DoGetIsFromArchive(BSResource::Archive2::ReaderStream* object)
 {
     return true;
@@ -7984,7 +7984,7 @@ namespace BSResource {
     class Stream;
 }
 
-// src: RTTI (slot 19 of BSResource::Stream's vtable, shared with 4 other vtables); the function's name is not known. It returns false.
+// src: RTTI (slot 19 of BSResource::Stream's vtable, shared with 4 other vtables). It returns false.
 bool BSResource_Stream_DoGetIsFromArchive(BSResource::Stream* object)
 {
     return false;
@@ -8097,7 +8097,7 @@ namespace BSResource {
     class Stream;
 }
 
-// src: RTTI (slot 17 of BSResource::Stream's vtable, shared with 4 other vtables); the function's name is not known. It returns false.
+// src: RTTI (slot 17 of BSResource::Stream's vtable, shared with 4 other vtables). It returns false.
 bool BSResource_Stream_DoQTaggedPrioritizedReadSupported(BSResource::Stream* object)
 {
     return false;

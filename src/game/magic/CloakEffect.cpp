@@ -129,7 +129,7 @@ void* CloakEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* a
 namespace ns_CloakEffect_Start {
 class CloakEffect;
 
-// src: RTTI (slot 22 of CloakEffect's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 22 of CloakEffect's vtable). It does nothing (an empty virtual function).
 void CloakEffect_Start(CloakEffect* object)
 {
 }
@@ -626,7 +626,7 @@ bool ScrapPointerArray::BSTArray_NiPointer_Actor_BSScrapArrayAllocator_InitialRe
 void ActiveEffect_EnableAudioVisuals(char*, uint32_t);
 void ActiveEffect_Adjust(char*, float, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void CloakEffectCallbackFunctor_ModifyActiveEffect(char* self, char* apEffect)
 {
     if (apEffect != 0) {

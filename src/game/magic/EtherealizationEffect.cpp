@@ -101,7 +101,7 @@ void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
 // @f4 0x140c5d5c0  game/magic/EtherealizationEffect.cpp:52
 class EtherealizationEffect;
 
-// src: RTTI (slot 5 of EtherealizationEffect's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of EtherealizationEffect's vtable). It does nothing (an empty virtual function).
 void EtherealizationEffect_Update(EtherealizationEffect* object)
 {
 }

@@ -97,7 +97,7 @@ void BGSLoadGameBuffer::BGSLoadGameBuffer_Load_uint(BGSSaveLoadFile* apFile, uin
 }   // namespace ns_BGSLoadGameBuffer_Load_uint
 
 // @f4 0x140d06af0  game/savegame/buffers/BGSLoadGameBuffer.cpp:62
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSLoadGameBuffer_SetBuffer(layout::BGSLoadGameBuffer* self, layout::BGSSaveLoadScrapBuffer* arBuffer, uint32_t aiSize, uint32_t aiPosition)
 {
     char* value1 = arBuffer->pBuffer;

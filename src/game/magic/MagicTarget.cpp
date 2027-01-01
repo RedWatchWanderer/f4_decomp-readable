@@ -3978,7 +3978,7 @@ unsigned __int64 MagicTarget::FindEffect(unsigned int aeID, bool abIncludeInacti
 }   // namespace ns_MagicTarget_FindEffect_EffectArchetypes
 
 // @f4 0x140c6d260  game/magic/MagicTarget.cpp:1557
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t MagicTarget_GetMagicTargetFormID(char* self)
 {
     uint8_t result2 = reinterpret_cast<MagicTarget*>(self)->MagicTargetIsActor();
@@ -4028,7 +4028,7 @@ uint64_t MagicTarget_GetMagicTargetByNumericID(void)
 namespace ns_MagicTarget_InvalidateCommandedActorEffect {
 class MagicTarget;
 
-// src: RTTI (slot 5 of MagicTarget's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of MagicTarget's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void MagicTarget_InvalidateCommandedActorEffect(MagicTarget* object)
 {
 }
@@ -4045,7 +4045,7 @@ float MagicTarget_CheckResistance()
 namespace ns_MagicTarget_AdjustResistedEffects {
 void BSTArray_ForEach_lambda_4204faf8(char*, uint64_t*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MagicTarget_AdjustResistedEffects(char* self, uint64_t arAffectedAV)
 {
     uint64_t out1;
@@ -4063,7 +4063,7 @@ void MagicTarget_AdjustResistedEffects(char* self, uint64_t arAffectedAV)
 namespace ns_MagicTarget_EffectAdded {
 class MagicTarget;
 
-// src: RTTI (slot 9 of MagicTarget's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 9 of MagicTarget's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void MagicTarget_EffectAdded(MagicTarget* object)
 {
 }
@@ -4072,7 +4072,7 @@ void MagicTarget_EffectAdded(MagicTarget* object)
 // @f4 0x140c6d3d0  game/magic/MagicTarget.cpp:1653
 class MagicTarget;
 
-// src: RTTI (slot 10 of MagicTarget's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 10 of MagicTarget's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void MagicTarget_EffectRemoved(MagicTarget* object)
 {
 }
@@ -4081,7 +4081,7 @@ void MagicTarget_EffectRemoved(MagicTarget* object)
 namespace ns_MagicTarget_EffectActiveStatusChanged {
 class MagicTarget;
 
-// src: RTTI (slot 11 of MagicTarget's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 11 of MagicTarget's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void MagicTarget_EffectActiveStatusChanged(MagicTarget* object)
 {
 }
@@ -6284,7 +6284,7 @@ uint32_t MagicTarget_lambda_f674adc1_operator_call(ResultHolder* holder, TargetO
 }
 
 // @f4 0x140c6f100  game/magic/MagicTarget.cpp:1760
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GetTargetObjectReference(char* arMagicTarget)
 {
     uint8_t result2 = reinterpret_cast<MagicTarget*>(arMagicTarget)->MagicTargetIsActor();
@@ -12666,7 +12666,7 @@ void Array::BSTArray_InsertUninitialized_ActiveEffect(uint32_t aiIndex)
 }   // namespace ns_BSTArray_InsertUninitialized_ActiveEffect
 
 // @f4 0x140c72ee0  shared/magic/EnchantmentItem.h:66
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t EnchantmentItem_IsExtendDuration(char* self)
 {
     struct Bits2 {

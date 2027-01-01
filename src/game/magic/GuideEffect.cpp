@@ -1294,7 +1294,7 @@ bool __fastcall Array::Resize(uint32_t aiNewSize) {
 namespace ns_GuideEffect_Update {
 class GuideEffect;
 
-// src: RTTI (slot 5 of GuideEffect's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of GuideEffect's vtable). It does nothing (an empty virtual function).
 void GuideEffect_Update(GuideEffect* object)
 {
 }

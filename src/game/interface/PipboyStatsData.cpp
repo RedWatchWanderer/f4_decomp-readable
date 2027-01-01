@@ -283,7 +283,7 @@ void PlayerActiveEffectChanged_UnregisterSink(void* sink);                      
 void ActorItemEquipped_UnregisterSink(void* sink);                             // removes the sink from its global source
 void BGSInventoryItemEvent_UnregisterSink(void* sink);                             // removes the sink from its global source
 
-// src: RTTI (slot 3 of PipboyStatsData's vtable); the function's name is not known. Unregisters the data's event
+// src: RTTI (slot 3 of PipboyStatsData's vtable). Unregisters the data's event
 // sinks (its bases at +0x98 to +0xC0) from their sources.
 void PipboyStatsData_DoClearSink(PipboyStatsData* data)
 {

@@ -64,7 +64,7 @@ void BGSSaveLoadFile_dtor(char* self)
 }
 
 // @f4 0x140cda3e0  game/savegame/BGSSaveLoadFile.cpp:45
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadFile_Read(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x108));
@@ -133,7 +133,7 @@ unsigned __int64 BGSSaveLoadFile::Write(const void* apBuffer, unsigned __int64 a
 namespace ns_BGSSaveLoadFile_Open {
 extern char* pSaveLoadManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool BGSSaveLoadFile_Open(char* self)
 {
     char* value1 = pSaveLoadManager;
@@ -175,7 +175,7 @@ uint64_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* self)
 namespace ns_BGSSaveLoadFile_GetFileSize {
 extern char* pSaveLoadManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadFile_GetFileSize(char* self)
 {
     char* value1 = pSaveLoadManager;
@@ -290,7 +290,7 @@ void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 }   // namespace ns_BGSSaveLoadFile_SeekCurrent
 
 // @f4 0x140cda5b0  game/savegame/BGSSaveLoadFile.cpp:114
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* BGSSaveLoadFile_GetFileName(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x108));
@@ -503,7 +503,7 @@ struct BGSSaveLoadFileEntry { char* pFileName; char pad08[0x58]; int iDeviceID; 
 void BGSSaveLoadManager_LoadGame(char*, char*, uint32_t, uint32_t, uint8_t, uint8_t);
 extern char* pSaveLoadManager;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSSaveLoadFileEntry_LoadGame(BGSSaveLoadFileEntry* self)
 {
     uint32_t value1 = self->iDeviceID;
@@ -521,7 +521,7 @@ void BGSSaveLoadManager_DeleteSaveFile(char*, char*, uint32_t, uint32_t);
 void BGSSaveLoadManager_RemoveSaveGame(char*, BGSSaveLoadFileEntry*);
 extern char* pSaveLoadManager;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSSaveLoadFileEntry_DeleteGame(BGSSaveLoadFileEntry* self)
 {
     uint32_t value1 = self->iDeviceID;
@@ -991,7 +991,7 @@ struct BGSSaveLoadFileEntry { char pad00[0x48]; unsigned int iScreenshotHeight; 
 
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t BGSSaveLoadFileEntry_GetScreenshotHeight(BGSSaveLoadFileEntry* self)
 {
     BGSSaveLoadFileEntry_LoadData(self);
@@ -1006,7 +1006,7 @@ struct BGSSaveLoadFileEntry { char pad00[0x44]; unsigned int iScreenshotWidth; }
 
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t BGSSaveLoadFileEntry_GetScreenshotWidth(BGSSaveLoadFileEntry* self)
 {
     BGSSaveLoadFileEntry_LoadData(self);

@@ -177,7 +177,7 @@ int MountInteraction_QInteractMethod(const MountInteraction*)
 // @f4 0x140e93a20  game/ai/Interactions.cpp:423
 class MountInteraction;
 
-// src: RTTI (slot 4 of MountInteraction's vtable); the function's name is not known. It returns true.
+// src: RTTI (slot 4 of MountInteraction's vtable). It returns true.
 bool MountInteraction_CanInteractionTeleport(MountInteraction* object)
 {
     return true;
@@ -446,7 +446,7 @@ struct NiPointer_Actor {
 class MountInteraction;
 bool RefrInteraction_GetTargetAsActor(MountInteraction* interaction, NiPointer_Actor& actor) throw();  // the interaction's actor
 
-// src: RTTI (slot 8 of MountInteraction's vtable); the function's name is not known. True when the interaction has an
+// src: RTTI (slot 8 of MountInteraction's vtable). True when the interaction has an
 // actor whose flag bit 1 (+0x43C) is set and whose slot 192 (with 0) answers false.
 bool MountInteraction_CanBeginInteractionImpl(MountInteraction* interaction, Actor* unused)
 {

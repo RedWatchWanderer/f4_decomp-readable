@@ -47,7 +47,7 @@ class MovementAgentActorAvoider;
 extern void* IMovementPathManagerAgent_StageString;  // an interface id
 extern void* IMovementPlannerAgent_StageString;  // an interface id
 
-// src: RTTI (slot 3 of MovementAgentActorAvoider's vtable); the function's name is not known. Returns the object's interface for the id
+// src: RTTI (slot 3 of MovementAgentActorAvoider's vtable). Returns the object's interface for the id
 // it is asked for: +0x20 for IMovementPathManagerAgent_StageString, +0x18 for IMovementPlannerAgent_StageString, otherwise null.
 void* MovementAgentActorAvoider_GetPipelineStageInterface(MovementAgentActorAvoider* object, const BSFixedString* arStage)
 {
@@ -73,7 +73,7 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementAgentActorAvoider's vtable); the function's name is not known. Keeps the registry it is given at +0x38 and
+// src: RTTI (slot 4 of MovementAgentActorAvoider's vtable). Keeps the registry it is given at +0x38 and
 // asks it (its second virtual function) for the interface IMovementQueryActorAvoidance_TypeString, stored at +0x28.
 void MovementAgentActorAvoider_RegisterWithController(MovementAgentActorAvoider* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
@@ -128,7 +128,7 @@ struct IMovementState {
     virtual uint32_t DoGetNumericID();
 };
 
-// src: RTTI (slot 6 of MovementAgentActorAvoider's vtable); the function's name is not known. Caches the value the object at +0x10
+// src: RTTI (slot 6 of MovementAgentActorAvoider's vtable). Caches the value the object at +0x10
 // reports (its second virtual function) in the 32-bit member at +0x30.
 void MovementAgentActorAvoider_Activate(MovementAgentActorAvoider* object)
 {
@@ -301,7 +301,7 @@ struct Avoider {
     virtual bool GetSphereObstacles(void* actor);
 };
 
-// src: RTTI (slot 2 of MovementAgentActorAvoider's vtable); the function's name is not known. While the owner (the
+// src: RTTI (slot 2 of MovementAgentActorAvoider's vtable). While the owner (the
 // pointer just before this base) is active, updates the avoider at +0x10 with the context's actor (+0x50).
 void MovementAgentActorAvoider_UpdateSmallDelta(char* base, void* unused, char* arRetData)
 {

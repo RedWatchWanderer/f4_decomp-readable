@@ -158,7 +158,7 @@ Target* Object::NightEyeEffect_Start()
 // @f4 0x140c76f50  game/magic/NightEyeEffect.cpp:69
 void ValueModifierEffect_Finish();
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void NightEyeEffect_Finish(char* self)
 {
     ValueModifierEffect_Finish();

@@ -936,7 +936,7 @@ int NullMovementState_DoGetNumericID(const NullMovementState*)
 namespace ns_NullMovementState_DoGetPathingLocation {
 struct NullMovementState;
 
-// src: RTTI (slot 2 of NullMovementState's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 2 of NullMovementState's vtable). It does nothing (an empty virtual function).
 void NullMovementState_DoGetPathingLocation(NullMovementState* object)
 {
 }
@@ -1033,7 +1033,7 @@ void NullMovementState_DoGetRotationSpeed(const NullMovementState* unused_rcx, N
 // @f4 0x1424cbfa0  bspathfinding/IMovementState.cpp:452
 struct NullMovementState;
 
-// src: RTTI (slot 9 of NullMovementState's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 9 of NullMovementState's vtable). It does nothing (an empty virtual function).
 void NullMovementState_DoGetMovementRotation(NullMovementState* object)
 {
 }
@@ -1320,7 +1320,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 1 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 1 of the object the state's virtual
+//. Forwards the call to virtual function 1 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetNumericID(MovementStateTransformOverride* state)
 {
@@ -1382,7 +1382,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 10 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call and its argument to virtual function 10 of the object the
+//. Forwards the call and its argument to virtual function 10 of the object the
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoGetCurrentMaxSpeeds(MovementStateTransformOverride* state, void* arRetMaxSpeeds)
 {
@@ -1447,7 +1447,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 11 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 11 of the object the state's virtual
+//. Forwards the call to virtual function 11 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetMovementRadius(MovementStateTransformOverride* state)
 {
@@ -1513,7 +1513,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 12 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 12 of the object the state's virtual
+//. Forwards the call to virtual function 12 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetMovementWidth(MovementStateTransformOverride* state)
 {
@@ -1580,7 +1580,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 13 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 13 of the object the state's virtual
+//. Forwards the call to virtual function 13 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetMovementLength(MovementStateTransformOverride* state)
 {
@@ -1648,7 +1648,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 14 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 14 of the object the state's virtual
+//. Forwards the call to virtual function 14 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetMovementHeight(MovementStateTransformOverride* state)
 {
@@ -1717,7 +1717,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 15 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 15 of the object the state's virtual
+//. Forwards the call to virtual function 15 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetMovementPitch(MovementStateTransformOverride* state)
 {
@@ -1785,7 +1785,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 16 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 16 of the object the state's virtual
+//. Forwards the call to virtual function 16 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetLookingHeight(MovementStateTransformOverride* state)
 {
@@ -1924,7 +1924,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 18 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call and its argument to virtual function 18 of the object the
+//. Forwards the call and its argument to virtual function 18 of the object the
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoMakeDefaultMovementParameters(MovementStateTransformOverride* state, void* aspParameters)
 {
@@ -1995,7 +1995,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 19 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 19 of the object the state's virtual
+//. Forwards the call to virtual function 19 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetDefaultMovementParameters(MovementStateTransformOverride* state)
 {
@@ -2067,7 +2067,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 20 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 20 of the object the state's virtual
+//. Forwards the call to virtual function 20 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetFlightAngleGain(MovementStateTransformOverride* state)
 {
@@ -2140,7 +2140,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 21 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 21 of the object the state's virtual
+//. Forwards the call to virtual function 21 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetCharacterState(MovementStateTransformOverride* state)
 {
@@ -2214,7 +2214,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 22 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 22 of the object the state's virtual
+//. Forwards the call to virtual function 22 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetUseVelocityObstacles(MovementStateTransformOverride* state)
 {
@@ -2327,7 +2327,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 23 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 23 of the object the state's virtual
+//. Forwards the call to virtual function 23 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetCollisionFilter(MovementStateTransformOverride* state)
 {
@@ -2403,7 +2403,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 24 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 24 of the object the state's virtual
+//. Forwards the call to virtual function 24 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoCanRotate(MovementStateTransformOverride* state)
 {
@@ -2480,7 +2480,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 25 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call and its argument to virtual function 25 of the object the
+//. Forwards the call and its argument to virtual function 25 of the object the
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoUpdatePathingRequest(MovementStateTransformOverride* state, void* arspRequest)
 {
@@ -2558,7 +2558,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 26 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call and its two arguments to virtual function 26 of the object the
+//. Forwards the call and its two arguments to virtual function 26 of the object the
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoGetFaceTargetSource(MovementStateTransformOverride* state, void* arLocation, void* arOrientation)
 {
@@ -2637,7 +2637,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 27 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 27 of the object the state's virtual
+//. Forwards the call to virtual function 27 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetFaceTargetAllowRoll(MovementStateTransformOverride* state)
 {
@@ -2717,7 +2717,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 28 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call with its float and pointer arguments to virtual function 28 of
+//. Forwards the call with its float and pointer arguments to virtual function 28 of
 // the object the state's virtual function 33 returns.
 void MovementStateTransformOverride_DoShouldDecelerateToStop(MovementStateTransformOverride* state, float afCurrentSpeedC, void* arfNonDecelerateStopDistance)
 {
@@ -2798,7 +2798,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 29 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call and its argument to virtual function 29 of the object the
+//. Forwards the call and its argument to virtual function 29 of the object the
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoGetMaxAngles(MovementStateTransformOverride* state, void* arMaxAngles)
 {
@@ -2880,7 +2880,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 30 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call and its argument to virtual function 30 of the object the
+//. Forwards the call and its argument to virtual function 30 of the object the
 // state's virtual function 33 returns.
 void MovementStateTransformOverride_DoGetLookingLocation(MovementStateTransformOverride* state, void* arLocation)
 {
@@ -2963,7 +2963,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 31 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 31 of the object the state's virtual
+//. Forwards the call to virtual function 31 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoGetSprinting(MovementStateTransformOverride* state)
 {
@@ -3047,7 +3047,7 @@ struct MovementStateTransformOverride {
 };
 
 // src: RTTI (slot 32 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
-// the function's name is not known. Forwards the call to virtual function 32 of the object the state's virtual
+//. Forwards the call to virtual function 32 of the object the state's virtual
 // function 33 returns.
 void MovementStateTransformOverride_DoIsHovering(MovementStateTransformOverride* state)
 {

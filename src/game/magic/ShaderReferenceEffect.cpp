@@ -1003,7 +1003,7 @@ void ShaderReferenceEffect_FinishLoadGame(void)
 // @f4 0x140c812a0  game/magic/ShaderReferenceEffect.cpp:143
 void ShaderReferenceEffect_ClearEffectShaderData(uint32_t*, char*, char*, char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ShaderReferenceEffect_QueuedClear(char* arTask)
 {
     uint32_t out1;
@@ -2705,7 +2705,7 @@ bool ShaderReferenceEffect_IsFlagSet_Object::ShaderReferenceEffect_IsFlagSet(uin
 }
 
 // @f4 0x140c82be0  game/magic/ShaderReferenceEffect.h:107
-// src: reasoned name (a flag test: bit 1 of the uint32_t at offset 0x118; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 1 of the uint32_t at offset 0x118.
 uint8_t ShaderReferenceEffect_IsInterfaceEffect(const void* object)
 {
     return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x118) & 0x2) != 0;

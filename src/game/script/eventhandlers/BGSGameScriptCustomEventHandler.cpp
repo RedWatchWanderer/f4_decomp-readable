@@ -1284,7 +1284,7 @@ bool GameScript_Internal_CustomEventRelay_SaveEmpty(BSStorage& arStorage)
 // @f4 0x141314b10  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:400
 void BSTScatterTableBase_ForEachImpl_lambda_d3568c71(char*, void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_Internal_CustomEventRelay_DumpReceiversToLog(char* self, char* apLinePrefix, char* arLogger)
 {
     struct Local20 {

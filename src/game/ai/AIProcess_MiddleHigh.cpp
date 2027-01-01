@@ -1116,7 +1116,7 @@ struct EquippedWeaponData {
     uint32_t eAttackState;    // 38
 };
 
-// src: RTTI (slot 2 of EquippedWeaponData's vtable); the function's name is not known. Saves the weapon form, the
+// src: RTTI (slot 2 of EquippedWeaponData's vtable). Saves the weapon form, the
 // value at +0x18 and the value at +0x38.
 void EquippedWeaponData_SaveGame(EquippedWeaponData* data, BGSSaveFormBuffer* apSaveGameBuffer)
 {
@@ -2656,7 +2656,7 @@ struct AIProcess {
 extern uint8_t FixedStrings_strShieldBone;                                              // the key passed on
 void* BSUtilities_GetObjectByName(void* target, const void* name, bool a, bool b);       // finds the named object under the target
 
-// src: the function's name is not known. When +8 is set and the argument holds an object, returns BSUtilities_GetObjectByName for that
+// src: PDB 1.10.155 (name). When +8 is set and the argument holds an object, returns BSUtilities_GetObjectByName for that
 // object's target with FixedStrings_strShieldBone; null otherwise.
 void* AIProcess::GetTorchBone(SmallTargetHolder** aspBiped)
 {
@@ -2688,7 +2688,7 @@ struct AIProcess {
 extern uint8_t FixedStrings_strShieldBone;                                              // the key passed on
 void* BSUtilities_GetObjectByName(void* target, const void* name, bool a, bool b);       // finds the named object under the target
 
-// src: the function's name is not known. When +8 is set and the argument holds an object, returns BSUtilities_GetObjectByName for that
+// src: PDB 1.10.155 (name). When +8 is set and the argument holds an object, returns BSUtilities_GetObjectByName for that
 // object's target with FixedStrings_strShieldBone; null otherwise.
 void* AIProcess::GetShieldBone(SmallTargetHolder** aspBiped)
 {
@@ -2720,7 +2720,7 @@ struct AIProcess {
 extern uint8_t FixedStrings_strQuiverBone;                                              // the key passed on
 void* BSUtilities_GetObjectByName(void* target, const void* name, bool a, bool b);       // finds the named object under the target
 
-// src: the function's name is not known. When +8 is set and the argument holds an object, returns BSUtilities_GetObjectByName for that
+// src: PDB 1.10.155 (name). When +8 is set and the argument holds an object, returns BSUtilities_GetObjectByName for that
 // object's target with FixedStrings_strQuiverBone; null otherwise.
 void* AIProcess::GetQuiverBone(SmallTargetHolder** aspBiped)
 {

@@ -425,7 +425,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float PlayerCamera_Get1stPersonCameraPosition(char* self, char* arPosition)
 {
     char* pstate = *reinterpret_cast<char**>((self + 0xE0));
@@ -715,7 +715,7 @@ void PlayerCamera_Force1stPerson(PlayerCamera* controller)
 // @f4 0x14124a2c0  game/ai/camera/PlayerCamera.cpp:276
 void FirstPersonState_Init3D(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCamera_Init1stPersonCamera3D(char* self, char* ar3DRoot, char* apCamera3D)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0xE0));
@@ -889,7 +889,7 @@ void BSTArray_Add_PlayerCamera_2(char*, char*);
 uint32_t TESCamera_SetState(char*, TESCameraState*);
 uint32_t BSTArray_Add_PlayerCamera(char*, TESCameraState*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t PlayerCamera_StartTempForced3rdPerson(layout::PlayerCamera* self)
 {
     TESCameraState* value1 = self->spCurrentState.pPtr;
@@ -1439,7 +1439,7 @@ void PlayerCamera::ModFreeRotation(const NiPoint2& arMod)
 }   // namespace ns_PlayerCamera_ModFreeRotation
 
 // @f4 0x14124a7a0  game/ai/camera/PlayerCamera.cpp:596
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCamera_ToggleAnimatorMode(char* self)
 {
     char* pstate = *reinterpret_cast<char**>((self + 0x120));
@@ -2062,7 +2062,7 @@ uint8_t PlayerCamera_IsInVATSState();
 uint32_t TESCamera_SetState(char*, TESCameraState*);
 extern uint32_t hPlayer_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCamera_ForceVATSMode(layout::PlayerCamera* self)
 {
     uint32_t value1 = hPlayer_2;
@@ -2114,7 +2114,7 @@ namespace ns_PlayerCamera_SetSpecialCameraPosition {
 uint32_t VATSCameraState_SetCameraTranslation(char*, char*, char*);
 uint32_t DialogueCameraState_SetCameraTranslation(char*, char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t PlayerCamera_SetSpecialCameraPosition(char* self, char* arNewPosition)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x28));
@@ -2135,7 +2135,7 @@ uint32_t PlayerCamera_SetSpecialCameraPosition(char* self, char* arNewPosition)
 uint32_t VATSCameraState_SetCameraRotation(char*, char*);
 uint32_t DialogueCameraState_SetCameraRotation(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t PlayerCamera_SetSpecialCameraRotation(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x28));
@@ -2645,7 +2645,7 @@ namespace ns_PlayerCamera_StopIronSightsMode {
 char* PlayerCamera_PopState();
 uint32_t TESCamera_SetState(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCamera_StopIronSightsMode(layout::PlayerCamera* self)
 {
     TESCameraState* value1 = self->spCurrentState.pPtr;
@@ -3930,7 +3930,7 @@ void PlayerCamera::UpdateCameraRigidBodyPos() throw() {
 extern float BSSceneGraph_fDefaultWorldFOV_uValue_str;
 extern float BSSceneGraph_fDefault1stPersonFOV_uValue_str;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float PlayerCamera_GetDefaultFOV(layout::PlayerCamera* self)
 {
     TESCameraState* value1 = self->spCurrentState.pPtr;
@@ -3992,7 +3992,7 @@ namespace ns_PlayerCamera_ResetFOVToDefaults {
 extern float BSSceneGraph_fDefaultWorldFOV_uValue_str;
 extern float BSSceneGraph_fDefault1stPersonFOV_uValue_str;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void PlayerCamera_ResetFOVToDefaults(PlayerCamera* self)
 {
     float v1 = BSSceneGraph_fDefault1stPersonFOV_uValue_str;

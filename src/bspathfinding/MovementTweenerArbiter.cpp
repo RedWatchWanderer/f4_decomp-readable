@@ -289,7 +289,7 @@ struct IMovementControllerRegisterInterface {
     virtual void UnregisterInterface(const void* const* id);
 };
 
-// src: RTTI (slot 12 of MovementTweenerArbiter's vtable); the function's name is not known. Withdraws its two interfaces from the
+// src: RTTI (slot 12 of MovementTweenerArbiter's vtable). Withdraws its two interfaces from the
 // registry kept at +0x100 and forgets the registry.
 void MovementTweenerArbiter_UnregisterWithController(MovementTweenerArbiter* object)
 {
@@ -311,7 +311,7 @@ struct IMovementState {
     virtual uint32_t DoGetNumericID();
 };
 
-// src: RTTI (slot 6 of MovementTweenerArbiter's vtable); the function's name is not known. Caches the value the object at +0x10
+// src: RTTI (slot 6 of MovementTweenerArbiter's vtable). Caches the value the object at +0x10
 // reports (its second virtual function) in the 32-bit member at +0xE0.
 void MovementTweenerArbiter_Activate(MovementTweenerArbiter* object)
 {
@@ -353,7 +353,7 @@ class MovementTweenerArbiter;
 
 void MovementTweenerArbiter_Update(MovementTweenerArbiter* object, void* first, void* second);
 
-// src: RTTI (slot 8 of MovementTweenerArbiter's vtable); the function's name is not known. Hands the two parts of the
+// src: RTTI (slot 8 of MovementTweenerArbiter's vtable). Hands the two parts of the
 // record it is given (at +0xF0 and +0x130) on to MovementTweenerArbiter_Update.
 void MovementTweenerArbiter_UpdateSmallDelta(MovementTweenerArbiter* object, char* arUpdateData)
 {
@@ -376,7 +376,7 @@ class MovementTweenerArbiter;
 
 void MovementCorrection_operator_assign(void* member);
 
-// src: RTTI (slot 1 of MovementTweenerArbiter's vtable); the function's name is not known. Calls MovementCorrection_operator_assign on the
+// src: RTTI (slot 1 of MovementTweenerArbiter's vtable). Calls MovementCorrection_operator_assign on the
 // member at +0x38 and answers true.
 bool MovementTweenerArbiter_SetupTweenerForNextAnim(MovementTweenerArbiter* object)
 {
@@ -434,7 +434,7 @@ extern bool bUseTweenedAnimationsSC_uValue_str;     // whether the tween data is
 extern uint8_t IMovementSetCorrectionData_TypeString;  // the blackboard key it is published under
 bool MovementCorrection_ComputeCorrection(void* tweener, void* agent, void* data);   // computes the tween data
 
-// src: RTTI (slot 3 of MovementTweenerArbiter's vtable); the function's name is not known. When enabled, computes the
+// src: RTTI (slot 3 of MovementTweenerArbiter's vtable). When enabled, computes the
 // tween data for the owner (the pointer just before this base) and publishes it on the blackboard, then calls slot 2.
 void MovementTweenerArbiter_InitTweeningCorrection(MovementTweenerArbiterView* arbiter)
 {
@@ -537,7 +537,7 @@ bool MovementTweenerArbiter::GetCCTransform(NiTransform& arRetTransform) const
 // @f4 0x1424f6a50  bspathfinding/MovementTweenerArbiter.cpp:391
 class MovementTweenerArbiter;
 
-// src: RTTI (slot 3 of MovementTweenerArbiter's vtable); the function's name is not known. Copies the three values at
+// src: RTTI (slot 3 of MovementTweenerArbiter's vtable). Copies the three values at
 // +0x20 into the point it is given and the value at +0x2C into *afRetRotationSpeed; answers true.
 bool MovementTweenerArbiter_GetSpeeds(MovementTweenerArbiter* object, uint32_t* arRetSpeedVector, uint32_t* afRetRotationSpeed)
 {
@@ -582,7 +582,7 @@ struct IMovementControllerRegisterInterface {
     virtual IMovementQueryTweenerState* GetInterface(const void* const* id);
 };
 
-// src: RTTI (slot 5 of MovementTweenerArbiter's vtable); the function's name is not known. Answers whether the tweener
+// src: RTTI (slot 5 of MovementTweenerArbiter's vtable). Answers whether the tweener
 // interface IMovementQueryTweenerState_TypeString of the registry at +0xE0 exists and reports itself active.
 bool MovementTweenerArbiter_GetTweenerActive(MovementTweenerArbiter* object)
 {
@@ -842,7 +842,7 @@ bool MovementTweenerArbiter::RemoveAgent(const BSTSmartPointer<MovementAgent, BS
 namespace ns_MovementTweenerArbiter_RemoveAllAgents {
 class MovementTweenerArbiter;
 
-// src: RTTI (slot 17 of MovementTweenerArbiter's vtable); the function's name is not known. Resets the 32-bit value at
+// src: RTTI (slot 17 of MovementTweenerArbiter's vtable). Resets the 32-bit value at
 // +0xF8 when the pointer at +0xE8 is set.
 void MovementTweenerArbiter_RemoveAllAgents(MovementTweenerArbiter* object)
 {

@@ -247,7 +247,7 @@ struct FirstPersonStateRotationView {
     float fSittingPitch;             // 64 (added to the second angle)
 };
 
-// src: RTTI (slot 12 of FirstPersonState's vtable); the function's name is not known. Gives the node's rotation with
+// src: RTTI (slot 12 of FirstPersonState's vtable). Gives the node's rotation with
 // the state's two angle offsets added, or the identity rotation without a node.
 void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQuaternion* arRotation)
 {
@@ -692,7 +692,7 @@ struct FirstPersonStateLoadView {
     uint8_t bIsOffsettingPitch;     // 82
 };
 
-// src: RTTI (slot 15 of FirstPersonState's vtable); the function's name is not known. Reads the 4-byte fields at
+// src: RTTI (slot 15 of FirstPersonState's vtable). Reads the 4-byte fields at
 // +0x60 to +0x6C and the bytes at +0x80, +0x81 and +0x82.
 void FirstPersonState_LoadGame(FirstPersonStateLoadView* state, FirstPersonStateLoadBuffer* apLoadGameBuffer)
 {

@@ -138,7 +138,7 @@ void SitWaitMenu_UpdateSitWaitVisibility(char*);
 void ControlMap_SetInputContext(char*, uint32_t, uint8_t);
 extern char* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void SitWaitMenu_OnMenuStackChanged(char* self)
 {
     IMenu_OnMenuStackChanged();

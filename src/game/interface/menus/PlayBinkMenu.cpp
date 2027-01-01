@@ -219,7 +219,7 @@ bool GetSuffixForLanguage(int aLanguage, void* aSuffix)
 }   // namespace ns_GetSuffixForLanguage
 
 // @f4 0x140ba1980  game/interface/menus/PlayBinkMenu.cpp:96
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* nsPlayBinkMenu_GetInitDataFromMessage(char* arMessage)
 {
     char* value1 = *reinterpret_cast<char**>(arMessage);

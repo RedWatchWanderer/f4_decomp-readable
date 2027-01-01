@@ -5204,7 +5204,7 @@ struct CombatPathDestinationFollowActor {
 
 void CombatPathDestinationRef_SaveGame(CombatPathDestinationFollowActor* object, BGSSaveGameBuffer* buffer);  // the base object's save
 
-// src: the function's name is not known (vtable slot; the owner's RTTI is not known). Saves the base object, then
+// src: PDB 1.10.155 (name) (vtable slot; the owner's RTTI is not known). Saves the base object, then
 // its two floats at +0x38 and +0x40.
 void CombatPathDestinationFollowActor::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {

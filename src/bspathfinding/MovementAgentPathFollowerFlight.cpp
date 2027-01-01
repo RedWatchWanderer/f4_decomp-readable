@@ -178,7 +178,7 @@ extern uint8_t IMovementQueryFlight_TypeString;   // the key bound to +0x48
 extern uint8_t IMovementSetState_TypeString;   // the key bound to +0x18
 extern uint8_t IMovementQueryState_TypeString;   // the key bound to +0x20
 
-// src: RTTI (slot 4 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Keeps the
+// src: RTTI (slot 4 of MovementAgentPathFollowerFlight's vtable). Keeps the
 // blackboard and binds the agent's four values to their keys.
 void MovementAgentPathFollowerFlight_RegisterWithController(MovementAgentPathFollowerFlight* agent, IMovementControllerRegisterInterface& arRegisterInterface)
 {
@@ -210,7 +210,7 @@ extern uint8_t IMovementQueryFlight_TypeString;   // the key bound to +0x48
 extern uint8_t IMovementSetState_TypeString;   // the key bound to +0x18
 extern uint8_t IMovementQueryState_TypeString;   // the key bound to +0x20
 
-// src: RTTI (slot 10 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Unbinds the
+// src: RTTI (slot 10 of MovementAgentPathFollowerFlight's vtable). Unbinds the
 // agent's four keys from its blackboard and forgets the blackboard.
 void MovementAgentPathFollowerFlight_UnregisterWithController(MovementAgentPathFollowerFlight* agent)
 {
@@ -233,7 +233,7 @@ struct IMovementState {
     virtual uint32_t DoGetNumericID();
 };
 
-// src: RTTI (slot 6 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Caches the value the object at +0x10
+// src: RTTI (slot 6 of MovementAgentPathFollowerFlight's vtable). Caches the value the object at +0x10
 // reports (its second virtual function) in the 32-bit member at +0xA8.
 void MovementAgentPathFollowerFlight_Activate(MovementAgentPathFollowerFlight* object)
 {
@@ -337,7 +337,7 @@ struct Self {
     virtual void SetFaceTarget(void* context, float first, float second);
 };
 
-// src: RTTI (slot 2 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Calls the object's
+// src: RTTI (slot 2 of MovementAgentPathFollowerFlight's vtable). Calls the object's
 // second virtual function with the context it is given and the constant real_3f800000 for both float arguments.
 void MovementAgentPathFollowerFlight_SetFaceTarget(Self* object, void* arNewFaceTargetC)
 {
@@ -424,7 +424,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (slot 1 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Takes and drops
+// src: RTTI (slot 1 of MovementAgentPathFollowerFlight's vtable). Takes and drops
 // the read lock at +0x98 and returns the interface at +0xA0.
 char* MovementAgentPathFollowerFlight_QFaceTarget(MovementAgentPathFollowerFlight* object)
 {
@@ -559,7 +559,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (slot 1 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Under the read
+// src: RTTI (slot 1 of MovementAgentPathFollowerFlight's vtable). Under the read
 // lock at +0x78, answers whether the state at +0x10 is 0 or 3.
 bool MovementAgentPathFollowerFlight_QLastGoalReached(MovementAgentPathFollowerFlight* object)
 {
@@ -608,7 +608,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (slot 4 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Under the read lock at +0x78,
+// src: RTTI (slot 4 of MovementAgentPathFollowerFlight's vtable). Under the read lock at +0x78,
 // answers whether the state at +0x10 is 1.
 bool MovementAgentPathFollowerFlight_IsPathing(MovementAgentPathFollowerFlight* object)
 {
@@ -706,7 +706,7 @@ struct BSTSmartPointer_BSPathingRequest {
     }
 };
 
-// src: RTTI (slot 6 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Under the
+// src: RTTI (slot 6 of MovementAgentPathFollowerFlight's vtable). Under the
 // follower's read lock, copies its path into the output and reports whether there is one.
 bool MovementAgentPathFollowerFlight_GetCurrentRequest(MovementAgentPathFollowerFlight* follower, BSTSmartPointer_BSPathingRequest& arspRetRequest)
 {
@@ -780,7 +780,7 @@ bool MovementAgentPathFollowerFlight_GetCurrentGoalAndRadius(const MovementAgent
 namespace ns_MovementAgentPathFollowerFlight_GetDistanceToCurrentGoal {
 class MovementAgentPathFollowerFlight;
 
-// src: RTTI (slot 9 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. In state 1 (+0x10)
+// src: RTTI (slot 9 of MovementAgentPathFollowerFlight's vtable). In state 1 (+0x10)
 // reports the distance left (+0x28 minus +0x2C and +0x14, at least 0) in *left; answers whether it is in state 1.
 bool MovementAgentPathFollowerFlight_GetDistanceToCurrentGoal(const MovementAgentPathFollowerFlight* object, float* arfRetDistance)
 {
@@ -834,7 +834,7 @@ struct MovementAgentPathFollowerFlight {
 void WriteBezierCurve(BSPathingStreamWrite* stream, void* value);   // saves the member at +0x78
 void BSPathingFaceTarget_Write(void* value, BSPathingStreamWrite* stream);   // saves the member at +0xC0
 
-// src: RTTI (slot 11 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Saves the
+// src: RTTI (slot 11 of MovementAgentPathFollowerFlight's vtable). Saves the
 // agent's values, its two handles and the members at +0x78 and +0xC0.
 void MovementAgentPathFollowerFlight_SaveGame(MovementAgentPathFollowerFlight* agent, BSPathingStreamWrite* arStream)
 {
@@ -891,7 +891,7 @@ struct MovementAgentPathFollowerFlightLoadView {
 void ReadBezierCurve(FlightLoadStream* stream, void* value);   // loads the member at +0x78
 void BSPathingFaceTarget_Read(void* value, FlightLoadStream* stream);   // loads the member at +0xC0
 
-// src: RTTI (slot 12 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Loads what slot
+// src: RTTI (slot 12 of MovementAgentPathFollowerFlight's vtable). Loads what slot
 // 11 saves.
 void MovementAgentPathFollowerFlight_LoadGame(MovementAgentPathFollowerFlightLoadView* agent, FlightLoadStream* stream)
 {

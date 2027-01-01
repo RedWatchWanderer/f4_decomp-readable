@@ -14451,7 +14451,7 @@ class BSWin32TaskletManager;
 class BSWin32Tasklet;
 BSWin32Tasklet* BSWin32TaskletGroupData_ctor(void* memory);  // the tasklet's constructor; returns it
 
-// src: RTTI (slot 4 of BSWin32TaskletManager's vtable); the function's name is not known. Makes a new 0x50-byte
+// src: RTTI (slot 4 of BSWin32TaskletManager's vtable). Makes a new 0x50-byte
 // tasklet on the engine heap, stores it in the result and says whether that worked.
 bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager* manager, BSWin32Tasklet** result)
 {

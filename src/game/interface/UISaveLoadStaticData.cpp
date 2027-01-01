@@ -158,7 +158,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
 extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 extern char* BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void UISaveLoadStaticData_LoadGame(char* apLoadGameBuffer)
 {
     uint8_t bmisc;

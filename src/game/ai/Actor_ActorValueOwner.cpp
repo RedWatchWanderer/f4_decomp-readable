@@ -945,7 +945,7 @@ extern "C" float Actor_GetModifier(void* self, int aeModifier, void* arInfo)
 char* Actor_GetLocalModifiers();
 void ActorValueStorage_GetModifiers(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_GetModifiers(char* self, char* arInfo)
 {
     char* result1 = Actor_GetLocalModifiers();
@@ -959,7 +959,7 @@ namespace ns_Actor_AddModifiers {
 char* Actor_GetLocalModifiers();
 void ActorValueStorage_AddModifiers(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_AddModifiers(char* self, char* arInfo)
 {
     char* result1 = Actor_GetLocalModifiers();
@@ -974,7 +974,7 @@ namespace ns_Actor_DeleteModifiers {
 char* Actor_GetLocalModifiers();
 void ActorValueStorage_DeleteModifiers(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DeleteModifiers(char* self, char* arInfo)
 {
     char* result1 = Actor_GetLocalModifiers();
@@ -988,7 +988,7 @@ void Actor_DeleteModifiers(char* self, char* arInfo)
 void AIProcess_ClearCachedActorValues(AIProcess*);
 void ActorValueStorage_ClearBaseValues(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ClearCachedActorValues(Actor* self, uint8_t abResetBaseValues)
 {
     AIProcess* value1 = self->pCurrentProcess;
@@ -1453,7 +1453,7 @@ void Actor_NotifyOfActorValueChanged(char*, char*);
 extern char* TESObjectREFR_pPlayerRefr;
 extern char* pPlayer_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ExperienceModifiedCallback(char* apActor, char* arInfo, float afOriginalValue, float afDelta)
 {
     char* value1 = TESObjectREFR_pPlayerRefr;

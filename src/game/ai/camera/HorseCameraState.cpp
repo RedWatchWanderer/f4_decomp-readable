@@ -410,7 +410,7 @@ struct HorseCameraState {
 
 void ThirdPersonState_Begin(HorseCameraState* state) throw();  // ThirdPersonState's update
 
-// src: RTTI (slot 9 of HorseCameraState's vtable); the function's name is not known. Runs the base update, then keeps
+// src: RTTI (slot 9 of HorseCameraState's vtable). Runs the base update, then keeps
 // the horse's slot-199 value (0 without a horse) at +0x13C.
 void HorseCameraState_Begin(HorseCameraState* state)
 {
@@ -552,7 +552,7 @@ struct HorseCameraState {
 
 void ThirdPersonState_LoadGame(HorseCameraState* state, HorseCameraStateLoadBuffer* buffer);  // ThirdPersonState's load
 
-// src: RTTI (slot 15 of HorseCameraState's vtable); the function's name is not known. Loads the base state, the byte
+// src: RTTI (slot 15 of HorseCameraState's vtable). Loads the base state, the byte
 // at +0x140, the horse's handle at +0x138 and the field at +0x13C, then hands the horse (when the handle resolves)
 // to the player camera.
 void HorseCameraState_LoadGame(HorseCameraState* state, HorseCameraStateLoadBuffer* apLoadGameBuffer)

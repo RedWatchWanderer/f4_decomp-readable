@@ -8554,7 +8554,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQu
 // @f4 0x140d65a50  game/misc/TaskQueueInterface.cpp:2750
 char* bhkNPCollisionObject_GetCollisionFilterInfo(char*, uint64_t*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool FilterBipedPartOnAdd_ShouldAddToWorld(char* self, char* apColObj)
 {
     uint64_t out1;

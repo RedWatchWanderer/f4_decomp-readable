@@ -142,7 +142,7 @@ extern char hkContainerHeapAllocator_s_alloc;  // the bone set
 
 void hkMapBase_insert_uint64(void* context, void* set, int64_t bone, int count);
 
-// src: RTTI (slot 21 of BSDirectAtCapturePoseModifier's vtable); the function's name is not known. Registers the
+// src: RTTI (slot 21 of BSDirectAtCapturePoseModifier's vtable). Registers the
 // modifier's bone (+0x58, when valid) in the context with hkMapBase_insert_uint64.
 void BSDirectAtCapturePoseModifier_getActiveEvents(BSDirectAtCapturePoseModifier* object, void* context)
 {
@@ -157,7 +157,7 @@ class BSDirectAtCapturePoseModifier;
 
 extern uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;  // the "pose captured" flag bits
 
-// src: RTTI (slot 9 of BSDirectAtCapturePoseModifier's vtable); the function's name is not known. When the event is
+// src: RTTI (slot 9 of BSDirectAtCapturePoseModifier's vtable). When the event is
 // the one the modifier waits for (+0x58, not -1), marks it captured (+0x5D) and sets the capture bits in the context.
 void BSDirectAtCapturePoseModifier_handleEvent(BSDirectAtCapturePoseModifier* object, char* context, const int* event)
 {

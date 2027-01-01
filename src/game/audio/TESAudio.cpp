@@ -1927,7 +1927,7 @@ namespace TESAudio
 // @f4 0x140c8ed50  game/audio/TESAudio.cpp:976
 extern uint32_t MenuModeHandler_RadioPauseCounter;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t TESAudio_QRadioCategoryPaused()
 {
     uint32_t value1 = MenuModeHandler_RadioPauseCounter;
@@ -13973,7 +13973,7 @@ bool BSTScatterTableBase_GetAtImpl_CategoryDuckingType(const void* table, const 
 namespace ns_NonDialogSubCategory_GetBlockSpeedChange {
 extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool NonDialogSubCategory_GetBlockSpeedChange()
 {
     char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
@@ -14093,7 +14093,7 @@ unsigned short NonDialogSubCategory::GetCategoryAttenuation(BSISoundCategoryUtil
 namespace ns_NonDialogSubCategory_GetCategoryFrequency {
 extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float NonDialogSubCategory_GetCategoryFrequency()
 {
     char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
@@ -14109,7 +14109,7 @@ float NonDialogSubCategory_GetCategoryFrequency()
 namespace ns_NonDialogSubCategory_GetCategoryVolume {
 extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float NonDialogSubCategory_GetCategoryVolume()
 {
     char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
@@ -14231,7 +14231,7 @@ bool ScatterSetContains(Owner* table, const uint32_t& arElem)
 namespace ns_NonDialogSubCategory_GetMinFrequencyMult {
 extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float NonDialogSubCategory_GetMinFrequencyMult()
 {
     char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
@@ -14719,7 +14719,7 @@ BGSReverbParameters* BGSAcousticSpace::GetReverbType() {
 namespace ns_NonDialogSubCategory_GetSkipOPMOverrides {
 extern char* NonDialogSubCategory_pNonDialogVoiceCategory;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool NonDialogSubCategory_GetSkipOPMOverrides()
 {
     char* value1 = NonDialogSubCategory_pNonDialogVoiceCategory;
@@ -14808,7 +14808,7 @@ void TESAudio_DuckingMgmt_InstancedIni_RegisterII(char*, char*);
 void SettingHandlerMap_InstallSettingHandler(char*, char*);
 extern char TESAudio_DuckingMgmt_InstancedIni_HandleINIChange_address[];
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void TESAudio_DuckingMgmt_InstancedIni_InitSettingHandler(char* self)
 {
     TESAudio_DuckingMgmt_InstancedIni_RegisterII((self + 0x8), self);

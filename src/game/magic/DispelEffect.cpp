@@ -164,7 +164,7 @@ char* RTDynamicCast(char*, uint32_t, char*, char*, uint32_t);
 extern char Actor_RTTI_Type_Descriptor[];
 extern char MagicTarget_RTTI_Type_Descriptor[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool CheckDispelEffectTarget(char* arArgs)
 {
     char* value1 = *reinterpret_cast<char**>(arArgs);

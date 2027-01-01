@@ -1801,7 +1801,7 @@ struct DiveBombPathController {
 
 void CombatPathController_SaveGame(DiveBombPathController* controller, DiveBombSaveBuffer* buffer) throw();  // the base controller's save
 
-// src: RTTI (slot 3 of DiveBombPathController's vtable); the function's name is not known. Saves the base
+// src: RTTI (slot 3 of DiveBombPathController's vtable). Saves the base
 // controller, then the reference its target handle at +0x18 resolves to.
 void DiveBombPathController_SaveGame(DiveBombPathController* controller, DiveBombSaveBuffer* apSaveGameBuffer)
 {
@@ -4646,7 +4646,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: the function's name is not known. Pops the stack's last 16-byte element: releases its pointer and shrinks the
+// src: PDB 1.10.155 (name). Pops the stack's last 16-byte element: releases its pointer and shrinks the
 // size.
 void CombatBehaviorStack::Deallocate()
 {
@@ -4678,7 +4678,7 @@ struct CombatBehaviorStack {
     void Deallocate();
 };
 
-// src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
+// src: PDB 1.10.155 (name). Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
 void CombatBehaviorStack::Deallocate()
 {

@@ -374,7 +374,7 @@ void IMenu_AdvanceMovie();
 char* BSScaleformExternalTexture_QGamebryoTexture(char*);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void LevelUpMenu_AdvanceMovie(char* self)
 {
     IMenu_AdvanceMovie();
@@ -410,7 +410,7 @@ void LevelUpMenu_AdvanceMovie(char* self)
 // @f4 0x140b38800  game/interface/menus/LevelUpMenu.cpp:211
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void LevelUpMenu_MapCodeObjectFunctions(char* self)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "RegisterPerkGridComponents", 0);
@@ -491,7 +491,7 @@ namespace ns_LevelUpMenu_ProcessEvent {
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 extern char* TESObjectREFR_pPlayerRefr;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t LevelUpMenu_ProcessEvent(char* self, char* arEvt)
 {
     char* value1 = *reinterpret_cast<char**>(arEvt);

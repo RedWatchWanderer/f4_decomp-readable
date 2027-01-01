@@ -405,7 +405,7 @@ void bhkWorld_SetMotion(NiAVObject* node, uint32_t a, bool b, void* c, bool d); 
 void Projectile_DropRef(GrenadeProjectile* grenade);                                         // a step when +0x178 is set
 void Projectile_Kill(GrenadeProjectile* grenade);                                         // the next step
 
-// src: RTTI (slot 214 of GrenadeProjectile's vtable); the function's name is not known. Updates the 3D node when
+// src: RTTI (slot 214 of GrenadeProjectile's vtable). Updates the 3D node when
 // the data has bit 2 and a positive +0xE0, then runs the two steps when +0x178 is set.
 void GrenadeProjectile_ReportHavokDeactivation(GrenadeProjectile* grenade)
 {

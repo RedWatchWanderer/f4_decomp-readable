@@ -1002,7 +1002,7 @@ TelekinesisState* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();     
 void Actor_PlayASound(PlayerCharacter* player, uint32_t* handle, void* value, bool flag);       // hands it to the player
 void ActiveEffect_Dispel(TelekinesisEffect* effect, uint32_t value);                           // an effect update
 
-// src: RTTI (slot 22 of TelekinesisEffect's vtable); the function's name is not known. Takes a handle from
+// src: RTTI (slot 22 of TelekinesisEffect's vtable). Takes a handle from
 // BSTSingletonSDMBase_pinstanceS_ViewCaster into +0xA0; when the test passes, hands the state's +0x728 value to the player and clears +0xA9,
 // otherwise updates the effect.
 void TelekinesisEffect_Start(TelekinesisEffect* effect)

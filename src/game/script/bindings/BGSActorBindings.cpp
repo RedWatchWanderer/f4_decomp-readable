@@ -1842,7 +1842,7 @@ namespace ns_GameScript_mem_Actor_GetPlayerControls {
 char* Actor_QMovementControllerNPC(char*);
 bool MovementControllerNPC_GetControlsDriven(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_Actor_GetPlayerControls(char* apVM, char* auiStackID, char* apSelf)
 {
     char* result1 = Actor_QMovementControllerNPC(apSelf);
@@ -2523,7 +2523,7 @@ namespace ns_GameScript_mem_Actor_IsPlayersLastRiddenHorse {
 char* TESObjectREFR_GetHandle(char*, uint64_t*);
 extern char* pPlayer_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_Actor_IsPlayersLastRiddenHorse(char* apVM, char* auiStackID, char* apSelf)
 {
     uint64_t out1;
@@ -3158,7 +3158,7 @@ void Actor_AttackAlarm(layout::Actor*, char*, uint32_t);
 uint32_t AIProcess_EnterCombat(AIProcess*, layout::Actor*, char*, uint32_t);
 extern char* pPlayer_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t GameScript_mem_Actor_SendAssaultAlarm(char* apVM, char* auiStackID, layout::Actor* apSelf)
 {
     char* value1 = pPlayer_2;
@@ -3427,7 +3427,7 @@ namespace ns_GameScript_mem_Actor_SetEssential {
 void ExtraDataList_OverrideEssential(ExtraDataList*, uint8_t);
 void Actor_CalculateEssentialProtected(layout::Actor*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_SetEssential(void* apVM, void* auiStackID, layout::Actor* apSelf, uint8_t arg1)
 {
     ExtraDataList* v1 = apSelf->spExtraList.pPtr;
@@ -3867,7 +3867,7 @@ void Actor_SetProcessMe(char*, bool, uint32_t);
 char* MovementControllerNPC_SetAIDriven(char*);
 char* MovementControllerNPC_SetControlsDriven(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
 {
     char* result1 = Actor_QMovementControllerNPC(apSelf);
@@ -3903,7 +3903,7 @@ namespace ns_GameScript_mem_Actor_SetProtected {
 void ExtraDataList_OverrideProtected(ExtraDataList*, uint8_t);
 void Actor_CalculateEssentialProtected(layout::Actor*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_SetProtected(void* apVM, void* auiStackID, layout::Actor* apSelf, uint8_t arg1)
 {
     ExtraDataList* v1 = apSelf->spExtraList.pPtr;
@@ -4120,7 +4120,7 @@ namespace ns_GameScript_mem_Actor_SetVehicle {
 char* TESObjectREFR_GetHandle(char*, uint64_t*);
 void ExtraDataList_SetHorse(ExtraDataList*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Actor_SetVehicle(char* apVM, char* auiStackID, layout::Actor* apSelf, char* arg3)
 {
     uint64_t out1;
@@ -4136,7 +4136,7 @@ void GameScript_mem_Actor_SetVehicle(char* apVM, char* auiStackID, layout::Actor
 namespace ns_GameScript_mem_Actor_SetOverrideVoiceType {
 void ExtraDataList_SetOverrideVoiceType(char*, void*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_SetOverrideVoiceType(void* apVM, void* auiStackID, char* apSelf, void* arg1)
 {
     char* v1 = *reinterpret_cast<char**>((apSelf + 0x100));
@@ -4318,7 +4318,7 @@ void ExtraDataList_RemovePlayerCrimeListExtra(char*, char*);
 void Actor_SetAngryAtPlayer(char*, uint32_t);
 extern char* TESObjectREFR_pPlayerRefr;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Actor_StopCombat(char* apVM, char* auiStackID, char* apSelf)
 {
     char* value1 = *reinterpret_cast<char**>((apSelf + 0x328));
@@ -4341,7 +4341,7 @@ void Actor_SetAngryAtPlayer(char*, uint32_t);
 void ProcessLists_StopCombatandAlarmonActor(char*, char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_StopCombatAlarm(void* apVM, void* auiStackID, char* apSelf)
 {
     char* v1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;

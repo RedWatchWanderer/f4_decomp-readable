@@ -113,7 +113,7 @@ void BGSBodyPartData_ClearData(void)
 namespace ns_BGSBodyPartData_InitializeData {
 class BGSBodyPart;
 
-// src: RTTI .?AVBGSBodyPartData@@; slot 7 of its vtable clears the body part table. Its real name is not known yet; the
+// src: RTTI .?AVBGSBodyPartData@@; slot 7 of its vtable clears the body part table; the
 // 26-entry table follows the public modding-community layout of the class.
 class BGSBodyPartData {
 public:

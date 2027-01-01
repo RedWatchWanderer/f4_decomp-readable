@@ -104,7 +104,7 @@ hkBool hclInputConvertOperator::hclOutputConvertOperator_spuSupported() const {
 // @f4 0x141ec1080  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:145
 class hclOutputConvertOperator;
 
-// src: RTTI (slot 7 of hclOutputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 7 of hclOutputConvertOperator's vtable). It does nothing (an empty virtual function).
 void hclOutputConvertOperator_getBufferUsage(hclOutputConvertOperator* object)
 {
 }
@@ -112,7 +112,7 @@ void hclOutputConvertOperator_getBufferUsage(hclOutputConvertOperator* object)
 // @f4 0x141ec1090  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:150
 class hclOutputConvertOperator;
 
-// src: RTTI (slot 8 of hclOutputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclOutputConvertOperator's vtable). It does nothing (an empty virtual function).
 void hclOutputConvertOperator_getTransformSetUsage(hclOutputConvertOperator* object)
 {
 }

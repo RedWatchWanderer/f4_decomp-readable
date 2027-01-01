@@ -8,7 +8,7 @@
 // @f4 0x141f76470  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:97
 class BSTweenerModifier;
 
-// src: RTTI (slot 25 of BSTweenerModifier's vtable); the function's name is not known. Takes the tween duration
+// src: RTTI (slot 25 of BSTweenerModifier's vtable). Takes the tween duration
 // (+0x80) from the modifier's own value (+0x5C) when it overrides it (+0x5A), else from the context when set there.
 void BSTweenerModifier_modifySyncInfo(BSTweenerModifier* object, void* unused, const char* context)
 {

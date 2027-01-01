@@ -125,7 +125,7 @@ void CombatArea_dtor(DispatchObject* self)
 namespace ns_CombatArea_Update {
 class CombatArea;
 
-// src: RTTI (slot 12 of CombatArea's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 12 of CombatArea's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void CombatArea_Update(CombatArea* object)
 {
 }
@@ -173,7 +173,7 @@ struct CombatArea {
 
 void CombatObjectT_SaveGame_CombatObject(CombatArea* area, BGSSaveGameBuffer* buffer);  // the base object's save
 
-// src: RTTI (slot 3 of CombatArea's vtable); the function's name is not known. Saves the base object, the form at
+// src: RTTI (slot 3 of CombatArea's vtable). Saves the base object, the form at
 // +0x18, the 4 bytes at +0x28, the bytes at +0x2C and +0x2D, then the member at +0x20.
 void CombatArea_SaveGame(CombatArea* area, BGSSaveGameBuffer* apSaveGameBuffer)
 {
@@ -210,7 +210,7 @@ struct CombatArea {
 
 void CombatObjectT_LoadGame_CombatObject(CombatArea* area, AreaBaseLoadBuffer* buffer);  // the base object's load
 
-// src: RTTI (slot 4 of CombatArea's vtable); the function's name is not known. Loads the base object, clears +0x10,
+// src: RTTI (slot 4 of CombatArea's vtable). Loads the base object, clears +0x10,
 // then reads the form at +0x18 (as an ID), the value at +0x28, the bytes at +0x2C and +0x2D and the member at +0x20.
 void CombatArea_LoadGame(CombatArea* area, AreaBaseLoadBuffer* apLoadGameBuffer)
 {
@@ -232,7 +232,7 @@ void CombatArea_LoadGame(CombatArea* area, AreaBaseLoadBuffer* apLoadGameBuffer)
 namespace ns_CombatArea_FinishLoadGame {
 class CombatArea;
 
-// src: RTTI (slot 14 of CombatArea's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 14 of CombatArea's vtable, shared with 3 other vtables). It does nothing (an empty virtual function).
 void CombatArea_FinishLoadGame(CombatArea* object)
 {
 }
@@ -817,7 +817,7 @@ struct CombatAreaReference {
 
 void CombatArea_LoadGame(CombatAreaReference* area, AreaReferenceLoadBuffer* buffer);  // CombatArea's load
 
-// src: RTTI (slot 4 of CombatAreaReference's vtable); the function's name is not known. Loads the base area, the value
+// src: RTTI (slot 4 of CombatAreaReference's vtable). Loads the base area, the value
 // at +0x30, the form at +0xD0 (as an ID), the handle at +0xD8 and the member at +0xDC.
 void CombatAreaReference_LoadGame(CombatAreaReference* area, AreaReferenceLoadBuffer* apLoadGameBuffer)
 {
@@ -955,7 +955,7 @@ struct CombatAreaStandard {
 
 void CombatArea_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* buffer);  // CombatArea's save
 
-// src: RTTI (slot 3 of CombatAreaStandard's vtable); the function's name is not known. Saves the base area, the value
+// src: RTTI (slot 3 of CombatAreaStandard's vtable). Saves the base area, the value
 // at +0x30, the form at +0xD0 and the float at +0xD8.
 void CombatAreaStandard_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* apSaveGameBuffer)
 {
@@ -985,7 +985,7 @@ struct CombatAreaStandard {
 
 void CombatArea_LoadGame(CombatAreaStandard* area, AreaLoadBuffer* buffer);  // CombatArea's load
 
-// src: RTTI (slot 4 of CombatAreaStandard's vtable); the function's name is not known. Loads the base area, the value
+// src: RTTI (slot 4 of CombatAreaStandard's vtable). Loads the base area, the value
 // at +0x30, the form at +0xD0 (read as an ID and looked up) and the float at +0xD8.
 void CombatAreaStandard_LoadGame(CombatAreaStandard* area, AreaLoadBuffer* apLoadGameBuffer)
 {

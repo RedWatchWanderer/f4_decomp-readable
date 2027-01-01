@@ -2906,7 +2906,7 @@ void ClearReferences(hkRefPtrArray* array, unsigned int aiStartIndex, unsigned i
 namespace ns_PlayerCharacter_EndDialogue {
 class PlayerCharacter;
 
-// src: RTTI (slot 246 of PlayerCharacter's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 246 of PlayerCharacter's vtable). It does nothing (an empty virtual function).
 void PlayerCharacter_EndDialogue(PlayerCharacter* object)
 {
 }
@@ -4213,7 +4213,7 @@ bool ScrapPointerArray::BSTArray_TESQuestTarget_BSScrapArrayAllocator_InitialRes
 namespace ns_PlayerCharacter_InitiateDialogue {
 class PlayerCharacter;
 
-// src: RTTI (slot 245 of PlayerCharacter's vtable); the function's name is not known. It returns false.
+// src: RTTI (slot 245 of PlayerCharacter's vtable). It returns false.
 bool PlayerCharacter_InitiateDialogue(PlayerCharacter* object)
 {
     return false;
@@ -11962,7 +11962,7 @@ extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_PlayerPitchDe
 namespace ns_PlayerCharacter_PotentiallyFixRagdollState {
 class PlayerCharacter;
 
-// src: RTTI (slot 211 of PlayerCharacter's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 211 of PlayerCharacter's vtable). It does nothing (an empty virtual function).
 void PlayerCharacter_PotentiallyFixRagdollState(PlayerCharacter* object)
 {
 }

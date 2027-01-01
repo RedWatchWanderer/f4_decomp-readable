@@ -278,7 +278,7 @@ unsigned int LoadStorageWrapper_Seek(const LoadStorageWrapper*)
 // @f4 0x140d0a6b0  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:162
 char* BGSSaveLoadFile_Read(char*, char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t LoadStorageWrapper_Read(char* self, char* auiNumBytes, char* aucBytes)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x20));

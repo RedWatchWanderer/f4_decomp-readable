@@ -5141,7 +5141,7 @@ struct CombatState {
     CombatUnreachableTarget* QUnreachableTarget(uint32_t index);
 };
 
-// src: the function's name is not known. Returns the address of the element at the index.
+// src: PDB 1.10.155 (name). Returns the address of the element at the index.
 CombatUnreachableTarget* CombatState::QUnreachableTarget(uint32_t index)
 {
     return &UnreachableTargetArray_pBuffer[index];

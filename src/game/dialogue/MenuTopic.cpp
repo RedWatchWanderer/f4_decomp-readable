@@ -953,7 +953,7 @@ struct MenuTopicManager { char pad00[0x18]; layout::BSPointerHandle_TESObjectREF
 char* TESObjectREFR_GetHandle(char*, uint64_t*);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MenuTopicManager_SetLastSpeaker(MenuTopicManager* self, char* apActor)
 {
     uint64_t out1;
@@ -1352,7 +1352,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 uint32_t BSInputEnableLayer_DecRef(BSInputEnableLayer*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MenuTopicManager_ResetInputLayer(MenuTopicManager* self)
 {
     BSInputEnableLayer* value1 = self->pInputLayer.pPtr;

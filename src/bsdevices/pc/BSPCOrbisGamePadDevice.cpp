@@ -639,7 +639,7 @@ inline float ClampStick(float value, float low, float high)
     return value;
 }
 
-// src: RTTI (slot 12 of BSPCOrbisGamepadDevice's vtable); the function's name is not known. Turns the raw stick
+// src: RTTI (slot 12 of BSPCOrbisGamepadDevice's vtable). Turns the raw stick
 // position (0..255 per axis) into [-1, 1] on both axes; the vertical axis is flipped.
 void BSPCOrbisGamepadDevice_NormalizeThumbstickValue(const BSPCOrbisGamepadDevice* device, int aiXHardware, int aiYHardware, float* arfXOut, float* arfYOut)
 {

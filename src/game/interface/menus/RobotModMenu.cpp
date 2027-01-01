@@ -379,7 +379,7 @@ void ExamineMenu_AdvanceMovie(RobotModMenu* menu, float time);   // the base men
 bool BuildABot_QModPreviewQueued();                                    // whether loading is still in progress
 void RobotModMenu_onUpdateItemCard(RobotModMenu* menu);              // the delayed refresh
 
-// src: RTTI (slot 4 of RobotModMenu's vtable); the function's name is not known. Runs the base update, the delayed
+// src: RTTI (slot 4 of RobotModMenu's vtable). Runs the base update, the delayed
 // refresh once loading is done, the pending refresh (slot 62) once the movie value is set, and keeps the frame time.
 void RobotModMenu_AdvanceMovie(RobotModMenu* menu, float afTimeDelta)
 {
@@ -540,7 +540,7 @@ int RobotModMenu_GetInitialObjectInstanceExtra(const RobotModMenu*)
 namespace ns_RobotModMenu_HighlightWeaponPart {
 class RobotModMenu;
 
-// src: RTTI (slot 40 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 40 of RobotModMenu's vtable). It does nothing (an empty virtual function).
 void RobotModMenu_HighlightWeaponPart(RobotModMenu* object)
 {
 }
@@ -558,7 +558,7 @@ void RobotModMenu_ShouldShowModSlot(void* apArg1, void* apKeyword)
 namespace ns_RobotModMenu_ShowCurrent3D {
 void UIUtils_SetText(char*, char*, uint32_t, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void RobotModMenu_ShowCurrent3D(char* self)
 {
     char* result2 = (char *)((RobotModMenu *)self)->GetCurrentName();
@@ -633,7 +633,7 @@ void RobotModMenu_SetMouseRotation(RobotModMenu* context, bool aRotation)
 namespace ns_RobotModMenu_UpdateItemCard {
 class RobotModMenu;
 
-// src: RTTI (slot 46 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 46 of RobotModMenu's vtable). It does nothing (an empty virtual function).
 void RobotModMenu_UpdateItemCard(RobotModMenu* object)
 {
 }
@@ -846,7 +846,7 @@ class MouseMoveEvent;
 void BuildABot_InputHandler_HandleEvent(char*);
 extern char BuildABot_inputHandler_at_10[];
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void RobotModMenu_HandleEvent(char* self, void* apEvent)
 {
     BuildABot_InputHandler_HandleEvent(BuildABot_inputHandler_at_10);
@@ -858,7 +858,7 @@ void RobotModMenu_HandleEvent(char* self, void* apEvent)
 namespace ns_RobotModMenu_PreDisplay {
 class RobotModMenu;
 
-// src: RTTI (slot 5 of RobotModMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of RobotModMenu's vtable). It does nothing (an empty virtual function).
 void RobotModMenu_PreDisplay(RobotModMenu* object)
 {
 }

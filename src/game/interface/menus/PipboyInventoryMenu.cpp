@@ -247,7 +247,7 @@ char* InterfaceStrings_QInventoryMenu();
 void Inventory3DManager_EnableRendering(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyInventoryMenu_EnableItem3D()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
@@ -474,7 +474,7 @@ void FavoritesManager_ToggleComponentFavorite(char*, char*);
 void UIUtils_PlayPipboySound(const char*);
 extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyInventoryMenu_ToggleComponentFavorite()
 {
     TESForm* result1 = TESForm_GetFormByNumericID();

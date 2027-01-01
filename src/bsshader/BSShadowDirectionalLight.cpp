@@ -179,7 +179,7 @@ bool CullingJob_QBatchEnabled();  // whether the shared shadow state needs a res
 void CullingJob_WaitBatch();  // resets it
 void BSShadowLight_RenderShadowMap(BSShadowDirectionalLightView* light, ShadowCascade* cascade);  // renders one cascade
 
-// src: RTTI (slot 10 of BSShadowDirectionalLight's vtable); the function's name is not known. Resets the shared shadow
+// src: RTTI (slot 10 of BSShadowDirectionalLight's vtable). Resets the shared shadow
 // state when needed, then handles every cascade whose bit is set in the mask.
 void BSShadowDirectionalLight_Render(BSShadowDirectionalLightView* light, uint32_t mask)
 {

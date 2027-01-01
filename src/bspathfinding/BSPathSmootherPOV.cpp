@@ -288,7 +288,7 @@ bool BSPathSmootherPOVSearch::GetNodeConnections(const AStarNode<BSPathSmootherP
 namespace ns_BSPathSmootherPOVSearch_IsGoalNode {
 class BSPathSmootherPOVSearch;
 
-// src: RTTI (slot 2 of BSPathSmootherPOVSearch's vtable); the function's name is not known. Answers whether the state
+// src: RTTI (slot 2 of BSPathSmootherPOVSearch's vtable). Answers whether the state
 // record the argument points to (its pointer at +0x8) has the value 3 in its first field.
 bool BSPathSmootherPOVSearch_IsGoalNode(BSPathSmootherPOVSearch* object, layout::AStarNode_BSPathSmootherPOVNode* apNode)
 {

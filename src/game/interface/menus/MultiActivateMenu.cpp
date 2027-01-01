@@ -159,7 +159,7 @@ const BSFixedString& InterfaceStrings_QMultiActivateMenu();                 // t
 bool nsMultiActivateMenu_CanShowMenu();                                 // whether the menu stays up
 void MultiActivateManager_ClearButtons(MultiActivateManager* manager);    // clears the manager's choices
 
-// src: RTTI (slot 1 of MultiActivateManager's vtable, its event sink); the function's name is not known. For an
+// src: RTTI (slot 1 of MultiActivateManager's vtable, its event sink). For an
 // event about another menu, unless the menu stays up, clears the choices and hides the open multi-activate menu
 // (message 3). Continues the event chain (0).
 uint32_t MultiActivateManager_ProcessEvent(MultiActivateManager* manager, const MenuOpenCloseEvent* arEvent)
@@ -2828,7 +2828,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 namespace ns_IMultiActivateUser_UpdatePickRef {
 class IMultiActivateUser;
 
-// src: RTTI (slot 1 of IMultiActivateUser's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 1 of IMultiActivateUser's vtable). It does nothing (an empty virtual function).
 void IMultiActivateUser_UpdatePickRef(IMultiActivateUser* object)
 {
 }

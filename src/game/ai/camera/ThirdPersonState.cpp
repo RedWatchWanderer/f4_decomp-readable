@@ -348,7 +348,7 @@ struct ThirdPersonState   // the members used here
 
 extern float fMinCurrentZoom_G_uValue_str;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ThirdPersonState_InitTransition(ThirdPersonState* self, bool abDolly)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>(&self->TargetShoulderOffset.x);

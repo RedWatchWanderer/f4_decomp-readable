@@ -285,7 +285,7 @@ extern char StartMenuBase_PopulateSaveLoadList_address[];
 extern char StartMenuBase_PopulateSaveLoadListForContinueCharacter_address[];
 extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_OnSaveLoadPress(char* self, char* arSaveList, char* auiBatchSize, bool aSetContinueCharacter)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
@@ -350,7 +350,7 @@ uint8_t UISaveLoadManager_PrepSaveGameScreenshot(char*, char*, char*, uint32_t);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_PrepSaveGameScreenshot(char* self, char* aiSaveIndex, char* arSaveEntry)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;

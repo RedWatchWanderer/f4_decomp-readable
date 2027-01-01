@@ -14,7 +14,7 @@
 struct GroundPathRayValidator;
 
 
-// src: RTTI (slot 2 of GroundPathRayValidator's vtable); the function's name is not known. Accepts the step when the
+// src: RTTI (slot 2 of GroundPathRayValidator's vtable). Accepts the step when the
 // height of the end point (+0x20) differs from the start point's (+0xC) by less than the tolerance real_43340000.
 bool GroundPathRayValidator_ValidateCastResult(GroundPathRayValidator* object, const BSPathSmootherPOV* arDestinationPOV, const BSFastNavmeshEdgeLocation* arCastEndLocation)
 {

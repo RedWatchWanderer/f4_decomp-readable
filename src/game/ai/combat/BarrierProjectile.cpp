@@ -1173,7 +1173,7 @@ void Projectile_ImpactDataArray::DestructItems(uint32_t aiStartIndex, uint32_t a
 namespace ns_Projectile_Handle3DLoaded {
 class BarrierProjectile;
 
-// src: RTTI (slot 232 of BarrierProjectile's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 232 of BarrierProjectile's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void Projectile_Handle3DLoaded(BarrierProjectile* object)
 {
 }

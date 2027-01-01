@@ -303,7 +303,7 @@ inline MemoryManager& GetNiAllocatorHeap() throw()
 
 class NiStandardAllocator;
 
-// src: RTTI (slot 5 of NiStandardAllocator's vtable); the function's name is not known (NiAllocator::Deallocate in
+// src: RTTI (slot 5 of NiStandardAllocator's vtable) (NiAllocator::Deallocate in
 // Gamebryo). Frees a block to the engine heap (as aligned for event type 0x10).
 void NiStandardAllocator_DeallocateExternal(NiStandardAllocator* allocator, void* pvMemory, uint32_t eEventType)
 {
@@ -412,7 +412,7 @@ struct NiAllocatorPool {
 extern NiAllocatorPool* NiStandardAllocator_ms_pkSmallAlloc;          // the pools
 void NiFixedAllocator_dtor(NiAllocatorPool* pool) throw();  // a pool's destructor
 
-// src: RTTI (slot 8 of NiStandardAllocator's vtable); the function's name is not known (NiAllocator::Shutdown in
+// src: RTTI (slot 8 of NiStandardAllocator's vtable) (NiAllocator::Shutdown in
 // Gamebryo). Destroys the 256 pools from the last one down, frees them to the engine heap and clears the pointer.
 void NiStandardAllocator_Shutdown(NiStandardAllocator* allocator)
 {

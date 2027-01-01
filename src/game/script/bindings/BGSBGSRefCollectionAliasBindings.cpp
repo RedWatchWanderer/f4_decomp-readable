@@ -235,7 +235,7 @@ namespace ns_GameScript_mem_RefCollectionAlias_RemoveRef {
 void GameScript_LogAliasError(char*, const char*, char*, uint32_t, uint32_t);
 void TESQuest_RemoveRefFromCollectionAlias(char*, char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_RefCollectionAlias_RemoveRef(char* apVM, uint32_t auiStackID, char* apSelf, char* arg1)
 {
     if (arg1 != 0) {

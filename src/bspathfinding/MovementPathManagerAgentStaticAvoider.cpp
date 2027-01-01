@@ -223,7 +223,7 @@ struct IMovementState {
     virtual uint32_t DoGetNumericID();
 };
 
-// src: RTTI (slot 6 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Caches the value the object at +0x10
+// src: RTTI (slot 6 of MovementPathManagerAgentStaticAvoider's vtable). Caches the value the object at +0x10
 // reports (its second virtual function) in the 32-bit member at +0x30.
 void MovementPathManagerAgentStaticAvoider_Activate(MovementPathManagerAgentStaticAvoider* object)
 {
@@ -266,7 +266,7 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Keeps the
+// src: RTTI (slot 4 of MovementPathManagerAgentStaticAvoider's vtable). Keeps the
 // registry at +0x38 and asks it for its two interfaces, stored at +0x20 and +0x28.
 void MovementPathManagerAgentStaticAvoider_RegisterWithController(MovementPathManagerAgentStaticAvoider* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
@@ -292,7 +292,7 @@ struct IMovementControllerRegisterInterface {
     virtual void UnregisterInterface(const void* const* id);
 };
 
-// src: RTTI (slot 10 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Withdraws
+// src: RTTI (slot 10 of MovementPathManagerAgentStaticAvoider's vtable). Withdraws
 // its two interfaces from the registry kept at +0x38 and forgets the registry.
 void MovementPathManagerAgentStaticAvoider_UnregisterWithController(MovementPathManagerAgentStaticAvoider* object)
 {
@@ -512,7 +512,7 @@ class MovementPathManagerAgentStaticAvoider;
 
 extern const float fAcceptableErrorRatioC_uValue_str;  // a scale factor (0.9)
 
-// src: RTTI (slot 2 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Answers true
+// src: RTTI (slot 2 of MovementPathManagerAgentStaticAvoider's vtable). Answers true
 // while the value at +0x9C is below +0x3C and the scaled value at +0x48 is below +0x40.
 bool MovementPathManagerAgentStaticAvoider_GetIsBlocked(const MovementPathManagerAgentStaticAvoider* object)
 {
@@ -612,7 +612,7 @@ struct MovementPathManagerAgentStaticAvoider {
 void MovementErrorTracker_Write(void* value, BSPathingStreamWrite* stream);   // saves the member at +0x40
 void BSPathingStream_Trait_Write_BSPathingAvoidNode(BSPathingStreamWrite* stream, void* value);   // saves the member at +0x78
 
-// src: RTTI (slot 11 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Saves the
+// src: RTTI (slot 11 of MovementPathManagerAgentStaticAvoider's vtable). Saves the
 // members at +0x40 and +0x78, the handle at +0xB0, the floats at +0xB8 and +0xBC and the value at +0xC0.
 void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamWrite* arStream)
 {
@@ -661,7 +661,7 @@ struct MovementPathManagerAgentStaticAvoider {
 void MovementErrorTracker_Read(void* value, BSPathingStreamRead* stream);   // loads the member at +0x40
 void BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* stream, void* value);   // loads the member at +0x78
 
-// src: RTTI (slot 12 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Loads what
+// src: RTTI (slot 12 of MovementPathManagerAgentStaticAvoider's vtable). Loads what
 // slot 11 saves: the members at +0x40 and +0x78, the handle at +0xB0, the floats at +0xB8 and +0xBC and the value at
 // +0xC0.
 void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamRead& arStream)

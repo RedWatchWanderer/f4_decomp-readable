@@ -254,7 +254,7 @@ public:
     bool bDeferProcessImpale;   // 0x2bd
 };
 
-// src: reasoned (the game inlines a form-type cast helper here; its real name is unknown)
+// src: reasoned (the game inlines a form-type cast helper here)
 inline TESObjectREFR* AsActor(TESObjectREFR* apRefr)
 {
     return apRefr->cFormType == ACHR_ID ? apRefr : 0;

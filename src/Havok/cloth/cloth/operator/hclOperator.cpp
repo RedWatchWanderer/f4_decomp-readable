@@ -35,7 +35,7 @@ int hclOperator_spuElfsSupported(const hclOperator*)
 // @f4 0x141f7e8d0  Havok/cloth/cloth/operator/hclOperator.cpp:25
 class hclOperator;
 
-// src: RTTI (slot 6 of hclOperator's vtable, shared with 33 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 6 of hclOperator's vtable, shared with 33 other vtables). It does nothing (an empty virtual function).
 void hclOperator_notifyPreExecution(hclOperator* object)
 {
 }

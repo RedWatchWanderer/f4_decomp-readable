@@ -181,7 +181,7 @@ struct LocalBSAssignVariablesModifier;
 
 void* BSAssignVariablesModifier_ctor_2(void* memory, const LocalBSAssignVariablesModifier* source);
 
-// src: RTTI (slot 15 of BSAssignVariablesModifier's vtable); the function's name is not known. Clones the modifier: a
+// src: RTTI (slot 15 of BSAssignVariablesModifier's vtable). Clones the modifier: a
 // 0x118-byte block from the thread's heap, copy-constructed with BSAssignVariablesModifier_ctor_2 (null when out of memory).
 void* BSAssignVariablesModifier_cloneNode(const LocalBSAssignVariablesModifier* object)
 {

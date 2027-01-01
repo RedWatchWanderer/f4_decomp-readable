@@ -622,7 +622,7 @@ struct FurnitureCameraState {
     bool bUseCurrentHeading;                 // 155 (set: the rotation comes from the angles)
 };
 
-// src: RTTI (slot 12 of FurnitureCameraState's vtable); the function's name is not known. Gives the state's own
+// src: RTTI (slot 12 of FurnitureCameraState's vtable). Gives the state's own
 // rotation, or (with +0x155 set) the rotation built from +0x14C, 0 and +0x150 plus the camera target's slot-199 value.
 void FurnitureCameraState_GetRotation(const FurnitureCameraState* state, NiQuaternion* arRotation)
 {

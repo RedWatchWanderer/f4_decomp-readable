@@ -2336,7 +2336,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 bool PlayerCharacter_CanFastTravel(char*, uint32_t, void*);
 extern char* pPlayer_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_st_Game_IsFastTravelEnabled(char* apVM, uint32_t auiStackID)
 {
     struct Local20 {
@@ -13600,7 +13600,7 @@ bool BSScript_NativeFunction6::MarshallAndDispatch(
 // @f4 0x1413ce880  game/script/bindings/BGSGameBindings.cpp:954
 extern Main* appMain;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_FadeThenMainMenuCallback_OnFadeComplete()
 {
     Main* v1 = appMain;

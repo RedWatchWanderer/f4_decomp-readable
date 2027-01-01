@@ -141,7 +141,7 @@ class MovementHandlerAgentStandard;
 extern void* IMovementHandlerAgent_StageString;  // an interface id
 extern void* IMovementTweenerAgent_StageString;  // an interface id
 
-// src: RTTI (slot 3 of MovementHandlerAgentStandard's vtable); the function's name is not known. Returns the object's interface for the id
+// src: RTTI (slot 3 of MovementHandlerAgentStandard's vtable). Returns the object's interface for the id
 // it is asked for: +0x18 for IMovementHandlerAgent_StageString, +0x20 for IMovementTweenerAgent_StageString, otherwise null.
 void* MovementHandlerAgentStandard_GetPipelineStageInterface(MovementHandlerAgentStandard* object, const BSFixedString* arStage)
 {
@@ -392,7 +392,7 @@ void MovementHandlerAgentStandard::Init(BSPathingStreamRead& arInitStream)
 // @f4 0x1425526b0  bspathfinding/MovementHandlerAgentStandard.cpp:597
 class MovementHandlerAgentStandard;
 
-// src: RTTI (slot 3 of MovementHandlerAgentStandard's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of MovementHandlerAgentStandard's vtable). It does nothing (an empty virtual function).
 void MovementHandlerAgentStandard_UpdateLargeDelta(MovementHandlerAgentStandard* object)
 {
 }
@@ -402,7 +402,7 @@ class MovementHandlerAgentStandard;
 
 extern const float NiPoint3_ZERO[3];  // the zero point
 
-// src: RTTI (slot 2 of MovementHandlerAgentStandard's vtable); the function's name is not known. Writes the zero point
+// src: RTTI (slot 2 of MovementHandlerAgentStandard's vtable). Writes the zero point
 // and the handler's point at +0x20 into the output.
 void MovementHandlerAgentStandard_Update(MovementHandlerAgentStandard* object, void* unused, MovementTweenerAgentOutputData* arRetData)
 {
@@ -453,7 +453,7 @@ struct MovementHandlerAgentStandard {
 
 void MovementLargeDelta_IdleSelectionData_SaveGame(void* value, BSPathingStreamWrite* stream);   // saves the member at +0x30
 
-// src: RTTI (slot 11 of MovementHandlerAgentStandard's vtable); the function's name is not known. Saves the member at
+// src: RTTI (slot 11 of MovementHandlerAgentStandard's vtable). Saves the member at
 // +0x30, two points (+0x40 and +0x50), the value at +0x70, a third point (+0x60) and the flag at +0x74.
 void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, BSPathingStreamWrite* arStream)
 {

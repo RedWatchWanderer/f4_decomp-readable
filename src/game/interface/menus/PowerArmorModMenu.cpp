@@ -540,7 +540,7 @@ void PowerArmorModMenu::PowerArmorModMenu_CreateModdedInventoryItem()
 char* ExamineMenu_GetBuildConfirmButtonLabel();
 extern char* pRepairConfirmButtonLabelC;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* PowerArmorModMenu_GetBuildConfirmButtonLabel(layout::PowerArmorModMenu* self)
 {
     uint8_t value1 = self->bRepairing;
@@ -1471,7 +1471,7 @@ void VatsEffectControl_Disable(bool flag);        // refreshes the inventory
 void TESObjectREFR_RemoveTemporaryInventoryItems(void* reference);  // updates the reference's 3D
 void TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals(ProcessLists* lists, void* reference, bool flag, void* change, bool a, bool b);  // queues the update
 
-// src: RTTI (slot 5 of PowerArmorModMenu's vtable); the function's name is not known. When the menu is dirty,
+// src: RTTI (slot 5 of PowerArmorModMenu's vtable). When the menu is dirty,
 // refreshes the inventory and the power armor's 3D, applies a pending change through slot 40, queues the update
 // and clears the flag.
 void PowerArmorModMenu_PreDisplay(PowerArmorModMenu* menu)
@@ -1492,7 +1492,7 @@ void PowerArmorModMenu_PreDisplay(PowerArmorModMenu* menu)
 // @f4 0x140ba3900  game/interface/menus/PowerArmorModMenu.cpp:314
 char* WorkbenchMenuBase_QCurrentModChoiceData();
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* PowerArmorModMenu_QCurrentModChoiceData(layout::PowerArmorModMenu* self)
 {
     uint8_t value1 = self->bRepairing;
@@ -5288,7 +5288,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSKeyword_BSTScatterTableScrapAllocator(uint
 }
 
 // @f4 0x140ba8110  game/interface/menus/PowerArmorModMenu.h:38
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool PowerArmorModMenu_GetCurrent3DLoaded(char* self)
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<PowerArmorModMenu*>(self)->GetCurrent3D());

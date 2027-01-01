@@ -2593,7 +2593,7 @@ namespace ns_Main_GetCameraRootMultiBound {
 class Main;
 char* DrawWorld_QGeometryListCullingProcess(void*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* Main_GetCameraRootMultiBound(Main* self)
 {
     char* result1 = DrawWorld_QGeometryListCullingProcess(self);
@@ -3239,7 +3239,7 @@ extern char BSGraphics_gRenderer[];
 extern char* appMain;
 extern char* Main_spWorldRoot;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t InitTESThread_ThreadProc(InitTESThread* self)
 {
     BSGraphics_Renderer_SetContext(BSGraphics_gRenderer, 0);

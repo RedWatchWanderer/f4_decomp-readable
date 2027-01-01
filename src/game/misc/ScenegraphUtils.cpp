@@ -198,7 +198,7 @@ bool ReparentChildrenByName(NiAVObject* apSceneRoot, const BSFixedString& arFrom
 void NiTransform_MakeIdentity(char*);
 void ScenegraphUtils_AccumulateTransformToChildRec(char*, char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ScenegraphUtils_AccumulateTransformToChild(char* apParentObject, char* apChildObject, char* arTransf)
 {
     NiTransform_MakeIdentity(arTransf);

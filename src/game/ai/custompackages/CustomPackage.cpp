@@ -390,7 +390,7 @@ struct CustomActorPackageData {
     IProcedureTreeExecState* pProcedureExecState;   // 20
 };
 
-// src: RTTI (slot 4 of CustomActorPackageData's vtable); the function's name is not known. Hands the object at
+// src: RTTI (slot 4 of CustomActorPackageData's vtable). Hands the object at
 // +0x20 to the registry's handler for its type (slot 5 key), then clears the pointer.
 void CustomActorPackageData_ClearProcedureExecState(CustomActorPackageData* data)
 {

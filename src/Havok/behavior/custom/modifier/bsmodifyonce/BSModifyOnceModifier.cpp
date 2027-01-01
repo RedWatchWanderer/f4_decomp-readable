@@ -422,7 +422,7 @@ struct hkbNode {
     virtual void precompute(void* context);
 };
 
-// src: RTTI (slot 14 of BSModifyOnceModifier's vtable); the function's name is not known. Passes the call on to both
+// src: RTTI (slot 14 of BSModifyOnceModifier's vtable). Passes the call on to both
 // child modifiers (+0x60 and +0x70) that are set.
 void BSModifyOnceModifier_precompute(BSModifyOnceModifier* object, void* arContext)
 {
@@ -486,7 +486,7 @@ extern "C" bool BSModifyOnceModifier_isValid(BSModifyOnceModifier_isValid_Struct
 // @f4 0x141f6f810  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:153
 class BSModifyOnceModifier;
 
-// src: RTTI (slot 11 of BSModifyOnceModifier's vtable); the function's name is not known. Returns 2 unless the
+// src: RTTI (slot 11 of BSModifyOnceModifier's vtable). Returns 2 unless the
 // modifier's state (+0x42) is 2 or bit 0 of the flags is set; then 0.
 int BSModifyOnceModifier_getMaxNumChildren(BSModifyOnceModifier* object, uint8_t flags)
 {

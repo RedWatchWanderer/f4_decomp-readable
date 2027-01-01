@@ -102,7 +102,7 @@ struct PromptMenu {
 extern float fPrompt_HoldDownSecs_uValue_str;            // the hold time a press needs
 const BSFixedString& InterfaceStrings_QPromptMenu();  // the prompt menu's name
 
-// src: RTTI (slot 8 of PromptMenu's vtable); the function's name is not known. When active, answers the prompt on a
+// src: RTTI (slot 8 of PromptMenu's vtable). When active, answers the prompt on a
 // long enough press (or on the release, by the callback's +0x24), hides the menu (message 3) and marks the event
 // handled.
 void PromptMenu_HandleEvent(PromptMenu* menu, ButtonEvent* apEvent)

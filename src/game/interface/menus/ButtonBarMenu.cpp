@@ -278,7 +278,7 @@ void ButtonHintData::SetButtonText()
 // @f4 0x140b050d0  game/interface/menus/ButtonBarMenu.cpp:298
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ButtonHintData_SetButtonDisabled(char* self, uint8_t abDisabled)
 {
     *((self + 0x91)) = abDisabled;
@@ -289,7 +289,7 @@ void ButtonHintData_SetButtonDisabled(char* self, uint8_t abDisabled)
 namespace ns_ButtonHintData_SetSecondaryButtonDisabled {
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ButtonHintData_SetSecondaryButtonDisabled(layout::ButtonHintData* self, bool abDisabled)
 {
     self->bSecondaryButtonDisabled = abDisabled;
@@ -301,7 +301,7 @@ void ButtonHintData_SetSecondaryButtonDisabled(layout::ButtonHintData* self, boo
 namespace ns_ButtonHintData_SetButtonVisible {
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ButtonHintData_SetButtonVisible(layout::ButtonHintData* self, bool abVisible)
 {
     self->bButtonVisible = abVisible;
@@ -332,7 +332,7 @@ void FlashingWidget::ButtonHintData_SetButtonFlashing(bool abFlashing)
 void ButtonHintData_ReadValues(char*);
 void ButtonHintData_ImportValues(char*, char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ButtonHintDataWithClone_onAnnounceDataChange(char* self)
 {
     ButtonHintData_ReadValues(self);

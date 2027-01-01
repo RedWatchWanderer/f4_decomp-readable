@@ -441,7 +441,7 @@ bool BGSSaveLoadGame::LoadForm(TESForm* apForm, BGSLoadFormBuffer& arBuffer) {
 // @f4 0x140cdc9b0  game/savegame/BGSSaveLoadGame.cpp:1071
 void BGSSaveLoadReferencesMap_LoadChangedReference(char*, void*, uint32_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSSaveLoadGame_LoadCreatedReference(char* self, void* auiRefID)
 {
     BGSSaveLoadReferencesMap_LoadChangedReference((self + 0xE0), auiRefID, 0);
@@ -1006,7 +1006,7 @@ bool BGSSaveLoadGame::BGSSaveLoadGame_GetOldChange(BGSSaveLoadGame_GetOldChange_
 namespace ns_BGSSaveLoadGame_GetChangeFlags {
 void BGSSaveLoadChangesMap_GetChangeFlags(char*, char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* BGSSaveLoadGame_GetChangeFlags(char* arg0, char* arg1, char* apForm)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((apForm + 0x14));
@@ -1211,7 +1211,7 @@ void BGSSaveLoadGame::RemoveChange(TESForm* apForm, BGSChangeFlags aiChanges)
 namespace ns_BGSSaveLoadGame_ClearChanges {
 void BGSSaveLoadChangesMap_RemoveChanges(char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadGame_ClearChanges(char* self, uint32_t aiFormID)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x350));
@@ -1886,7 +1886,7 @@ void BGSSaveLoadGame::BGSSaveLoadGame_IsFormIDInUse()
 // @f4 0x140cde3a0  game/savegame/BGSSaveLoadGame.cpp:1887
 char* BGSSaveLoadChangesMap_GetChangeBuffer(char*, uint64_t*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool BGSSaveLoadGame_IsFormUnloaded(char* self, uint32_t aiFormID)
 {
     uint64_t out1;
@@ -2003,7 +2003,7 @@ namespace ns_BGSSaveLoadGame_QueueMoveToEditorLocation {
 char* TESObjectREFR_GetHandle(char*, uint64_t*);
 void AddUnique_BSPointerHandle_TESObjectREFR(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadGame_QueueMoveToEditorLocation(char* self, char* arRef)
 {
     uint64_t out1;
@@ -5452,7 +5452,7 @@ void BGSSaveLoadGlobalData_InitInitialGlobalData()
 namespace ns_BGSSaveLoadGlobalData_InitStandardGlobalData {
 void BGSSaveLoadGlobalData_InitGlobalDataRange(uint32_t, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadGlobalData_InitStandardGlobalData()
 {
     uint32_t value1 = 0x76 - 0x12;

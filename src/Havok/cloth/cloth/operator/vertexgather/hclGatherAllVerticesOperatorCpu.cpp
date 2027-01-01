@@ -121,7 +121,7 @@ extern "C" void hclGatherAllVerticesOperator_getBufferUsage(Cls* self, void* arg
 // @f4 0x141e25eb0  Havok/cloth/cloth/operator/vertexgather/hclGatherAllVerticesOperatorCpu.cpp:283
 class hclGatherAllVerticesOperator;
 
-// src: RTTI (slot 8 of hclGatherAllVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclGatherAllVerticesOperator's vtable). It does nothing (an empty virtual function).
 void hclGatherAllVerticesOperator_getTransformSetUsage(hclGatherAllVerticesOperator* object)
 {
 }

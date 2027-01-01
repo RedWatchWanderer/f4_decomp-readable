@@ -573,7 +573,7 @@ struct BeamProjectile {
     }
 };
 
-// src: RTTI (slot 233 of BeamProjectile's vtable); the function's name is not known. True when the projectile is
+// src: RTTI (slot 233 of BeamProjectile's vtable). True when the projectile is
 // flagged (bit 29 of +0x260); otherwise when it has a second handle, the tracker holds it (in mode 1) and its shooter
 // is the player.
 bool BeamProjectile_ShouldUseDesiredTarget(BeamProjectile* projectile)

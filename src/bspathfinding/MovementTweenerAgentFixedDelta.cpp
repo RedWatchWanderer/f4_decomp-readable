@@ -152,7 +152,7 @@ struct IMovementState {
     virtual uint32_t DoGetNumericID();
 };
 
-// src: RTTI (slot 6 of MovementTweenerAgentFixedDelta's vtable); the function's name is not known. Caches the value the object at +0x10
+// src: RTTI (slot 6 of MovementTweenerAgentFixedDelta's vtable). Caches the value the object at +0x10
 // reports (its second virtual function) in the 32-bit member at +0x34.
 void MovementTweenerAgentFixedDelta_Activate(MovementTweenerAgentFixedDelta* object)
 {
@@ -547,7 +547,7 @@ extern "C" void MovementTweenerAgentFixedDelta_SetCorrectionData(void* thisPtr, 
 // @f4 0x1424f8a80  bspathfinding/MovementTweenerAgentFixedDelta.cpp:270
 class MovementTweenerAgentFixedDelta;
 
-// src: RTTI (slot 2 of MovementTweenerAgentFixedDelta's vtable); the function's name is not known. Returns how far the
+// src: RTTI (slot 2 of MovementTweenerAgentFixedDelta's vtable). Returns how far the
 // later of the two end times (+0x5C, +0x64) lies past the current time (+0x8), or 0 when it does not.
 float MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining(MovementTweenerAgentFixedDelta* object)
 {

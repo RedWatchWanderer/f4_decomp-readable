@@ -572,7 +572,7 @@ struct CombatMagicCasterRestore {
 
 void CombatMagicCasterRestore_CheckTotalMagnitude(CombatMagicCasterRestore* restore, void* target, float amount);  // applies what was restored
 
-// src: RTTI (slot 12 of CombatMagicCasterRestore's vtable); the function's name is not known. When running and the
+// src: RTTI (slot 12 of CombatMagicCasterRestore's vtable). When running and the
 // actor is in state 2, adds the time since the start times the rate to the restored amount, applies it, and stops.
 void CombatMagicCasterRestore_NotifyStopCast(CombatMagicCasterRestore* restore, void* apCombatController)
 {

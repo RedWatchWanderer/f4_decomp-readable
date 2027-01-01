@@ -66,7 +66,7 @@ void BSNavmeshInfoSearch_dtor(DispatchObject* self)
 // @f4 0x1424fc460  bspathfinding/BSNavmeshInfoSearch.cpp:264
 class BSNavmeshInfoSearch;
 
-// src: RTTI (slot 2 of BSNavmeshInfoSearch's vtable); the function's name is not known. Answers whether the entry's
+// src: RTTI (slot 2 of BSNavmeshInfoSearch's vtable). Answers whether the entry's
 // pointer at +0x8 is the navmesh info the search holds at +0x228.
 bool BSNavmeshInfoSearch_IsGoalNode(BSNavmeshInfoSearch* object, void** apNode)
 {
@@ -137,7 +137,7 @@ void BSPrecomputedNavmeshInfoSearch_dtor(DispatchObject* self)
 // @f4 0x1424fc6b0  bspathfinding/BSNavmeshInfoSearch.cpp:390
 class BSPrecomputedNavmeshInfoSearch;
 
-// src: RTTI (slot 2 of BSPrecomputedNavmeshInfoSearch's vtable); the function's name is not known. Accepts an entry
+// src: RTTI (slot 2 of BSPrecomputedNavmeshInfoSearch's vtable). Accepts an entry
 // whose navmesh info (+0x8) is the one the search holds at +0x228, or whose info has flag 0x40 set in its byte at +0x5A.
 bool BSPrecomputedNavmeshInfoSearch_IsGoalNode(BSPrecomputedNavmeshInfoSearch* object, void** apNode)
 {

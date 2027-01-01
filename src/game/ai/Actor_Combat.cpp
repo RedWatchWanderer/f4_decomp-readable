@@ -661,7 +661,7 @@ TESCombatStyle* Actor::GetCombatStyle() const
 void ExtraDataList_SetCombatStyle(char*);
 void CombatController_UpdateCurrentCombatStyle(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_SetCombatStyle(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x100));
@@ -1158,7 +1158,7 @@ bool Actor::IsInCombatantFaction() const
 // @f4 0x140dfe470  game/ai/Actor_Combat.cpp:3150
 void CombatGroup_IsInCombatWithGuard(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_IsInCombatWithGuard(char* self)
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(self)->GetCombatGroup());
@@ -1865,7 +1865,7 @@ namespace ns_Actor_CheckValidTarget {
 uint8_t AIProcess_GetIgnoringCombat(AIProcess*);
 bool CombatController_CheckValidTarget(CombatController*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool Actor_CheckValidTarget(Actor* self, char* arRef)
 {
     uint8_t result2 = reinterpret_cast<Actor*>(self)->IsInCombat();
@@ -2070,7 +2070,7 @@ void* Actor::Actor_GetAttackDataMap()
 // @f4 0x140dff960  game/ai/Actor_Combat.cpp:3746
 void CombatGroup_IsTarget(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_IsInCombatWithActor(char* self, char* apActor)
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(self)->GetCombatGroup());
@@ -2316,7 +2316,7 @@ namespace ns_Actor_GetUnarmedWeapon {
 void BGSObjectInstance_ctor_TESForm(char*, char*, uint32_t);
 extern char* pDefaultUnarmedWeapon;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetUnarmedWeapon(char* arg0, char* arg1)
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arg0)->GetVisualsRace());
@@ -3991,7 +3991,7 @@ struct Actor {
     bool CanEquip();
 };
 
-// src: the function's name is not known. Asks the +0x48 object's slot 17 for query 0x14, starting from true.
+// src: PDB 1.10.155 (name). Asks the +0x48 object's slot 17 for query 0x14, starting from true.
 bool Actor::CanEquip()
 {
     bool result = true;
@@ -4701,7 +4701,7 @@ void Actor::StartKillMove(Actor* apAttacker)
 }   // namespace ns_Actor_StartKillMove
 
 // @f4 0x140e03e20  game/ai/Actor_Combat.cpp:4182
-// src: reasoned name (a flag test: bit 14 of the uint32_t at offset 0x43c; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 14 of the uint32_t at offset 0x43c.
 uint8_t Actor_InKillMove(const Actor* object)
 {
     return (object->uiFlags & 0x4000) != 0;
@@ -5103,7 +5103,7 @@ struct Actor {
 
 extern uint8_t FixedStrings_strIsLeftCastReady;   // the key
 
-// src: the function's name is not known. Asks the +0x48 object's slot 21 about FixedStrings_strIsLeftCastReady, starting from false.
+// src: PDB 1.10.155 (name). Asks the +0x48 object's slot 21 about FixedStrings_strIsLeftCastReady, starting from false.
 bool Actor::IsLeftCastReady()
 {
     bool bcastReady = false;
@@ -5150,7 +5150,7 @@ struct Actor {
 
 extern uint8_t FixedStrings_strIsRightCastReady;   // the key
 
-// src: the function's name is not known. Asks the +0x48 object's slot 21 about FixedStrings_strIsRightCastReady, starting from false.
+// src: PDB 1.10.155 (name). Asks the +0x48 object's slot 21 about FixedStrings_strIsRightCastReady, starting from false.
 bool Actor::IsRightCastReady()
 {
     bool bcastReady = false;
@@ -5191,7 +5191,7 @@ struct Actor {
     bool IsEquipReady();
 };
 
-// src: the function's name is not known. Asks the +0x48 object's slot 17 for query 0x14, starting from true.
+// src: PDB 1.10.155 (name). Asks the +0x48 object's slot 17 for query 0x14, starting from true.
 bool Actor::IsEquipReady()
 {
     bool bequipReady = true;

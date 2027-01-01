@@ -163,7 +163,7 @@ void MainMenu::MainMenu_dtor()
 void StartMenuBase_MapCodeObjectFunctions();
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_MapCodeObjectFunctions(char* self)
 {
     StartMenuBase_MapCodeObjectFunctions();
@@ -608,7 +608,7 @@ namespace ns_MainMenu_CreateContinueConfirmation {
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 extern char* StartMenuBase_pMenu_S;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_CreateContinueConfirmation()
 {
     char* value1 = StartMenuBase_pMenu_S;
@@ -870,7 +870,7 @@ char* InterfaceStrings_QMainMenu();
 void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
 extern char MainMenu_ValidateUserFinishedFS[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_UserValidatedCB(bool abOperationResult)
 {
     char* result1 = InterfaceStrings_QMainMenu();
@@ -884,7 +884,7 @@ char* InterfaceStrings_QMainMenu();
 void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
 extern char MainMenu_LoadSaveListFinishedFS[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_LoadSavesCB(bool abOperationResult)
 {
     char* result1 = InterfaceStrings_QMainMenu();
@@ -900,7 +900,7 @@ struct MainMenu { char pad00[0x1f8]; BSTOptional_DifficultyLevel CurrentDisplayD
 void PlayerCharacter_SetDifficultyLevel(char*, uint32_t, uint32_t, uint32_t);
 extern char* pPlayer_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_SaveSettings_Derived(MainMenu* self)
 {
     uint8_t value1 = self->CurrentDisplayDifficultyLevel.hasValue;
@@ -1676,7 +1676,7 @@ extern char LoginFunctions_BnetServerStatusCallback[];
 extern char std_Func_impl_vftable_Callable_fun_BSExternalServerStatusInfo[];
 extern char* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void LoginFunctions_GetBnetServerStatus()
 {
     struct Local20 {
@@ -1705,7 +1705,7 @@ extern char std_Func_impl_vftable_Callable_fun_BSExternalServerStatusInfo[];
 extern char* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern uint32_t LoginFunctions_iAuthResult;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void LoginFunctions_BasicAuthCallback(int aResult)
 {
     struct Local20 {
@@ -1873,7 +1873,7 @@ void BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync(char*, uint32_t, voi
 extern char std_Func_impl_vftable_lambda_a83b60c3[];
 extern char* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void LoginFunctions_AcceptLegalDocument(int aiLegalDocIndex)
 {
     struct Local20 {
@@ -3663,7 +3663,7 @@ void* IMessageBoxCallback::nsMainMenu_NoDurangoUserSignedInCallback_scalar_delet
 // @f4 0x1412a6c80  bssystemutilities/BSSystemUtility.h:236
 void std_function_void_cdecl_void_operator_assign(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BSSystemUtility_SetNoUserWarningCallback(char* self, char* val)
 {
     std_function_void_cdecl_void_operator_assign((self + 0xC0));

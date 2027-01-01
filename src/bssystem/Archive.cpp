@@ -2368,7 +2368,7 @@ inline int64_t ArchiveStreamPosition(const ArchiveStream* stream) throw()
     return stream->positionOverride != -1 ? stream->positionOverride : stream->position;
 }
 
-// src: RTTI (slot 13 of ArchiveFile's vtable); the function's name is not known. Under the archive's lock, seeks the
+// src: RTTI (slot 13 of ArchiveFile's vtable). Under the archive's lock, seeks the
 // archive to this file's position when it is elsewhere, reads the file's read size into the buffer and advances the
 // position. Returns the bytes read.
 size_t ArchiveFile_ReadString_wchar_t(ArchiveStream* file, void* arString)

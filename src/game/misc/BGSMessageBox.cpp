@@ -97,7 +97,7 @@ void* ScalarDeletingDestructor(BGSGameWarningsHandler::GameWarningsSink* object,
 void BGSMessageBox_ctor(uint32_t, char*, const char*);
 extern uint8_t bBlockMessageBoxes_uValue_str;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* self, char* arEvent)
 {
     uint8_t value1 = bBlockMessageBoxes_uValue_str;

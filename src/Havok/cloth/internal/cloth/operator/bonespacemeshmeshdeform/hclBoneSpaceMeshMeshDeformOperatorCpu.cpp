@@ -230,7 +230,7 @@ uint8_t* hclBoneSpaceMeshMeshDeformOperator_spuSupported(Object* object, uint8_t
 // @f4 0x141f7f070  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:25
 class hclBoneSpaceMeshMeshDeformOperator;
 
-// src: RTTI (slot 8 of hclBoneSpaceMeshMeshDeformOperator's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclBoneSpaceMeshMeshDeformOperator's vtable, shared with 4 other vtables). It does nothing (an empty virtual function).
 void hclBoneSpaceMeshMeshDeformOperator_getTransformSetUsage(hclBoneSpaceMeshMeshDeformOperator* object)
 {
 }

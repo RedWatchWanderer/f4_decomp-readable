@@ -748,7 +748,7 @@ TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void* value);    
 void Actor_EndInterruptPackage(Actor* actor, uint32_t value);              // an actor update
 void TargetValueModifierEffect_Start(CalmEffect* effect);                              // the base effect's step
 
-// src: RTTI (slot 22 of CalmEffect's vtable); the function's name is not known. For a target actor with +0x328 set,
+// src: RTTI (slot 22 of CalmEffect's vtable). For a target actor with +0x328 set,
 // calls its slot 256 and tells BSTSingletonSDMBase_pinstanceS_CombatManager; otherwise, with +0x300 set, the state test passing and a kind-0x16
 // package, updates the actor with 0. Then runs the base step.
 void CalmEffect_Start(CalmEffect* effect)

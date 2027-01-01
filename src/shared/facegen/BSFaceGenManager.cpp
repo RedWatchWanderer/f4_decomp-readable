@@ -1429,7 +1429,7 @@ public:
 extern BSFaceGenManager* pIOManager_2;  // the face generation manager
 
 // src: RTTI .?AVBSFaceGenPendingHeadData@@; slot 12 of its vtable (inherited unchanged by derived tasks such as
-// ReplaceHeadTask) hands the head data to the face generation manager. Its real name is not known yet.
+// ReplaceHeadTask) hands the head data to the face generation manager.
 class BSFaceGenPendingHeadData {
 public:
     virtual void DoOnTaskFinished();  // vtable slot 12

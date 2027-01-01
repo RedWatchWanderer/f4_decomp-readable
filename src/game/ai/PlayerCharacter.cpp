@@ -396,7 +396,7 @@ class TripleHandler;
 TripleHandler* Bounty_QEventSource();                                              // the handler
 void BSTEventSource_Bounty_Event_Notify(TripleHandler* handler, Event* argument);   // takes the record
 
-// src: the function's name is not known. Passes the three arguments, as one record, to the handler from Bounty_QEventSource.
+// src: PDB 1.10.155 (name). Passes the three arguments, as one record, to the handler from Bounty_QEventSource.
 void Bounty_NotifyOfBounty(void* apInFaction, int32_t aiCurrentBounty, int32_t aiOldBounty)
 {
     Event argument = { apInFaction, aiCurrentBounty, aiOldBounty };
@@ -842,7 +842,7 @@ namespace ns_ItemCrafted_NotifyOfItemCrafted {
 char* ItemCrafted_QEventSource();
 void BSTEventSource_ItemCrafted_Event_Notify(char*, void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ItemCrafted_NotifyOfItemCrafted(char* apWorkbench, char* apRecipe)
 {
     struct Local20 {
@@ -888,7 +888,7 @@ namespace ns_ItemPickpocketed_NotifyOfItemPickpocketed {
 char* ItemPickpocketed_QEventSource();
 void BSTEventSource_ItemPickpocketed_Event_Notify(char*, void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ItemPickpocketed_NotifyOfItemPickpocketed(char* apPickpocket, char* apVictim, bool aFirstItemTaken)
 {
     struct Local20 {
@@ -1136,7 +1136,7 @@ class ByteHandler;
 ByteHandler* LocationMarkerArrayUpdate_QEventSource();                                 // the handler
 void* BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(ByteHandler* handler, uint8_t* value);    // passes it the byte
 
-// src: the function's name is not known. Passes the byte argument (by address) to the handler from LocationMarkerArrayUpdate_QEventSource.
+// src: PDB 1.10.155 (name). Passes the byte argument (by address) to the handler from LocationMarkerArrayUpdate_QEventSource.
 void* LocationMarkerArrayUpdate_NotifyOfLocationMarkerArrayUpdate(uint8_t aShouldClearMapMarkers)
 {
     uint8_t copy = aShouldClearMapMarkers;
@@ -1306,7 +1306,7 @@ class PairHandler;
 PairHandler* PlayerDifficultySettingChanged_QEventSource();                                          // the handler
 void BSTEventSource_PlayerDifficultySettingChanged_Event_Notify(PairHandler* handler, Event* argument);   // takes the pair
 
-// src: the function's name is not known. Passes the two arguments, as a pair, to the handler from PlayerDifficultySettingChanged_QEventSource.
+// src: PDB 1.10.155 (name). Passes the two arguments, as a pair, to the handler from PlayerDifficultySettingChanged_QEventSource.
 void PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged(int32_t aaOldDifficulty, int32_t aaNewDifficulty)
 {
     Event argument = { aaOldDifficulty, aaNewDifficulty };
@@ -1346,7 +1346,7 @@ class ByteHandler;
 ByteHandler* PlayerInDialogueChanged_QEventSource();                                 // the handler
 void* BSTEventSource_PlayerInDialogueChanged_Event_Notify(ByteHandler* handler, uint8_t* value);    // passes it the byte
 
-// src: the function's name is not known. Passes the byte argument (by address) to the handler from PlayerInDialogueChanged_QEventSource.
+// src: PDB 1.10.155 (name). Passes the byte argument (by address) to the handler from PlayerInDialogueChanged_QEventSource.
 void* PlayerInDialogueChanged_NotifyOfPlayerInDialogueChanged(bool aIsPlayerInDialogue)
 {
     uint8_t copy = aIsPlayerInDialogue;
@@ -1475,7 +1475,7 @@ class TripleHandler;
 TripleHandler* RelationshipChange_QEventSource();                                              // the handler
 void BSTEventSource_RelationshipChange_Event_Notify(TripleHandler* handler, PointerIntsArgument* argument);   // takes the record
 
-// src: the function's name is not known. Passes the three arguments, as one record, to the handler from RelationshipChange_QEventSource.
+// src: PDB 1.10.155 (name). Passes the three arguments, as one record, to the handler from RelationshipChange_QEventSource.
 void RelationshipChange_NotifyOfRelationshipChange(void* apWithThisNPC, int32_t aiPrevious, int32_t aiNew)
 {
     PointerIntsArgument argument = { apWithThisNPC, aiPrevious, aiNew };
@@ -9437,7 +9437,7 @@ public:
     virtual float GetHeading();  // slot 199
 };
 
-// src: RTTI (slot 230 of PlayerCharacter's vtable); the function's name is not known. Fills the two values either
+// src: RTTI (slot 230 of PlayerCharacter's vtable). Fills the two values either
 // through Actor_GetEyeAngles (when slot 142 says so) or from slot 199 and Actor_GetLooking.
 void PlayerCharacter_GetEyeAngles(PlayerCharacter* player, float* arfEyeHeading, float* arfEyeLooking)
 {
@@ -14527,7 +14527,7 @@ public:
     uint32_t iJailSentence;   // A30 (0 lets the sound play)
 };
 
-// src: RTTI (slot 198 of PlayerCharacter's vtable); the function's name is not known. With an argument and +0xA30
+// src: RTTI (slot 198 of PlayerCharacter's vtable). With an argument and +0xA30
 // clear, plays Actor_GetPickUpSound's sound following the player's slot-140 node.
 void PlayerCharacter_PlayPickUpSound(PlayerCharacter* player, void* argument)
 {
@@ -20888,7 +20888,7 @@ bool PlayerCharacter::DrinkPotion(AlchemyItem* apPotion, unsigned int auiStackID
 // @f4 0x140eb7f70  game/ai/PlayerCharacter.cpp:14609
 class PlayerCharacter;
 
-// src: RTTI (slot 10 of PlayerCharacter's vtable); the function's name is not known. It returns true.
+// src: RTTI (slot 10 of PlayerCharacter's vtable). It returns true.
 bool PlayerCharacter_GetIsPlayerOwner(PlayerCharacter* object)
 {
     return true;
@@ -21885,7 +21885,7 @@ void PlayerCharacter::AddRumorInfo(TESTopicInfo* apInfo)
 // @f4 0x140eb8a10  game/ai/PlayerCharacter.cpp:14783
 class MovementHandlerArbiter;
 
-// src: RTTI (slot 17 of MovementHandlerArbiter's vtable); the function's name is not known. Resets the 32-bit value at
+// src: RTTI (slot 17 of MovementHandlerArbiter's vtable). Resets the 32-bit value at
 // +0x9e8 when the pointer at +0x9d8 is set.
 void PlayerCharacter_ClearRumorInfos(MovementHandlerArbiter* object)
 {
@@ -22714,7 +22714,7 @@ struct PlayerCharacter {
 bool Actor_AddWornItem(PlayerCharacter* player, PlayerItemForm* form, BSTSmartPointer_ExtraDataList data, void* extra,
                    bool flag, uint32_t count) throw();  // the base class's handler
 
-// src: RTTI (slot 111 of PlayerCharacter's vtable); the function's name is not known. Clears +0xDA0 for a type-0x2B
+// src: RTTI (slot 111 of PlayerCharacter's vtable). Clears +0xDA0 for a type-0x2B
 // form of kind 10 or 11, then hands everything to the base class's handler.
 bool PlayerCharacter_AddWornItem(PlayerCharacter* player, PlayerItemForm* apObject, BSTSmartPointer_ExtraDataList aspExtra, void* aiNumber,
                    bool abForceEquip, uint32_t aEquipIndex)
@@ -23124,7 +23124,7 @@ void PlayerCharacter::ClearPrison()
 namespace ns_PlayerCharacter_GetAllowPromoteToPersistent {
 class PlayerCharacter;
 
-// src: RTTI (slot 89 of PlayerCharacter's vtable); the function's name is not known. It returns false.
+// src: RTTI (slot 89 of PlayerCharacter's vtable). It returns false.
 bool PlayerCharacter_GetAllowPromoteToPersistent(const PlayerCharacter* object)
 {
     return false;
@@ -25497,7 +25497,7 @@ void BSReadWriteLock_LockForWrite(void* value);                              // 
 void BSTArray_ConditionalRemove_MagicItem(void* list, void** removed, void* extra);  // takes from the list
 void BSReadWriteLock_UnlockWrite(void* value);                              // the last step
 
-// src: the function's name is not known. Runs BSReadWriteLock_LockForWrite on SpellExpiredFeedback_RWLock, takes from the SpellExpiredFeedback_DataA list into a local, then
+// src: PDB 1.10.155 (name). Runs BSReadWriteLock_LockForWrite on SpellExpiredFeedback_RWLock, takes from the SpellExpiredFeedback_DataA list into a local, then
 // runs BSReadWriteLock_UnlockWrite on SpellExpiredFeedback_RWLock.
 void PlayerCharacter_ProcessSpellExpiredFeedback()
 {
@@ -26674,7 +26674,7 @@ struct PlayerCharacter {
 
 void Actor_SetWeaponMagicDrawn(PlayerCharacter* base, bool flag);  // the base class's version of this slot
 
-// src: RTTI (slot 33 of PlayerCharacter's vtable for its base at +0x128); the function's name is not known. When one
+// src: RTTI (slot 33 of PlayerCharacter's vtable for its base at +0x128). When one
 // of the player's two handles is the tracker's, sets the tracker's byte (the first handle stores the inverse of the
 // flag, the second stores true); then resets +0xB98 and runs the base slot.
 void PlayerCharacter_SetWeaponMagicDrawn(PlayerCharacter* base, bool abDrawn)

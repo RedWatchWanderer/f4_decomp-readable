@@ -577,7 +577,7 @@ void Scaleform_MemoryHeapPT_SetLimitHandler(MemoryHeapPT* heap, void* handler)
 namespace ns_Scaleform_MemoryHeapPT_SetTracer {
 class DebugText;
 
-// src: RTTI (slot 67 of DebugText's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 67 of DebugText's vtable). It does nothing (an empty virtual function).
 void Scaleform_MemoryHeapPT_SetTracer(DebugText* object)
 {
 }
@@ -827,7 +827,7 @@ extern "C" void Scaleform_MemoryHeapPT_destroyItself(MemoryHeapPT* self)
 namespace ns_Scaleform_MemoryHeapPT_dumpMemoryLeaks {
 class DebugText;
 
-// src: RTTI (slot 71 of DebugText's vtable); the function's name is not known. It returns false.
+// src: RTTI (slot 71 of DebugText's vtable). It returns false.
 bool Scaleform_MemoryHeapPT_dumpMemoryLeaks(DebugText* object)
 {
     return false;

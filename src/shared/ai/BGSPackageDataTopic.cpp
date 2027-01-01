@@ -795,7 +795,7 @@ const BSFixedString& BGSPackageDataTopic::GetTypeName() const
 // @f4 0x1406b2d90  shared/ai/BGSPackageDataTopic.h:79
 extern void* BGSPackageDataTopic_Type;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a03030.
+// src: PDB 1.10.155 (name); a global accessor. Returns the address of global 0x145a03030.
 void* BGSPackageDataTopic_QTypeS()
 {
     return &BGSPackageDataTopic_Type;

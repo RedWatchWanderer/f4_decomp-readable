@@ -249,7 +249,7 @@ struct IMovementState {
     virtual uint32_t DoGetNumericID();
 };
 
-// src: RTTI (slot 6 of MovementHandlerArbiter's vtable); the function's name is not known. Caches the value the object at +0x10
+// src: RTTI (slot 6 of MovementHandlerArbiter's vtable). Caches the value the object at +0x10
 // reports (its second virtual function) in the 32-bit member at +0x44.
 void MovementHandlerArbiter_Activate(MovementHandlerArbiter* object)
 {
@@ -508,7 +508,7 @@ bool MovementHandlerArbiter_RemoveAgent(MovementHandlerArbiter* obj, MovementAge
 namespace ns_MovementHandlerArbiter_RemoveAllAgents {
 class MovementHandlerArbiter;
 
-// src: RTTI (slot 17 of MovementHandlerArbiter's vtable); the function's name is not known. Resets the 32-bit value at
+// src: RTTI (slot 17 of MovementHandlerArbiter's vtable). Resets the 32-bit value at
 // +0x58 when the pointer at +0x48 is set.
 void MovementHandlerArbiter_RemoveAllAgents(MovementHandlerArbiter* object)
 {
@@ -846,7 +846,7 @@ class MovementHandlerAgentAnimationDriven;
 extern void* IMovementHandlerAgent_StageString;  // the interface id this handler answers to
 
 // src: RTTI (slot 3 of the vtables of MovementHandlerAgentAnimationDriven and other movement handler agents); the
-// function's name is not known. Returns the handler's interface at +0x18 when asked for the id IMovementHandlerAgent_StageString.
+//. Returns the handler's interface at +0x18 when asked for the id IMovementHandlerAgent_StageString.
 void* MovementHandlerAgent_GetPipelineStageInterface(MovementHandlerAgentAnimationDriven* object, const BSFixedString* arStage)
 {
     if (arStage->pData == IMovementHandlerAgent_StageString && object) {

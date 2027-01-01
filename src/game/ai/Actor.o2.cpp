@@ -286,7 +286,7 @@ void Actor::Actor_ResetCachedValuesForPerk()
 void AIProcess_ApplyPerksFromBase(AIProcess*, Actor*);
 void Perks_ApplyPerksFromBase(Perks*, Actor*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ApplyPerksFromBase(Actor* self)
 {
     AIProcess* value1 = self->pCurrentProcess;
@@ -598,7 +598,7 @@ void Actor::SetBodyPartHitGraphVariable(const HitData* apHit)
 // @f4 0x140da6df0  game/ai/Actor.cpp:24033
 extern float fActorAlertSoundTimer_uValue_str;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void Actor_SetActionSoundValue(Actor* self, uint32_t aiValue)
 {
     self->iActionValue = aiValue;
@@ -1095,7 +1095,7 @@ void Actor_SetCommandState(Actor*, uint32_t, uint32_t);
 void PlayerCharacter_SetActorDoingPlayerCommand(char*, uint32_t);
 extern char* pPlayer_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_SetCanDoFavor(Actor* self, bool abCanDoFavor)
 {
     if (abCanDoFavor != 0) {
@@ -1319,7 +1319,7 @@ void Actor::SetLastSeenTime(unsigned int updateTime)
 
 
 // @f4 0x140da8850  game/ai/Actor.cpp:26234
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool Actor_IsTryingToEnterFurniture(char* self)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x134));
@@ -2105,7 +2105,7 @@ void Actor_SoundFileCallBack(Owner_140da99e0* apContext, bool abSucceeded)
 namespace ns_Actor_DisplaySubTitleCallback {
 TESForm* TESForm_GetFormByNumericID();
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DisplaySubTitleCallback()
 {
     TESForm* pform = TESForm_GetFormByNumericID();
@@ -2299,7 +2299,7 @@ extern "C" void Actor_CreateActorKnowledge(Actor* rcx, Actor* apTarget)
 namespace ns_Actor_GetDetectionState {
 char* AIProcess_GetActorKnowledge(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetDetectionState(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x300));
@@ -2396,7 +2396,7 @@ namespace ns_Actor_RemoveDetectionListener {
 char* AIProcess_GetActorKnowledge(char*);
 void ActorKnowledge_RemoveDetectionListener(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_RemoveDetectionListener(Actor* self, char* apTarget, char* apListener)
 {
     AIProcess* value1 = self->pCurrentProcess;
@@ -2500,7 +2500,7 @@ namespace ns_Actor_RequestLOSLocation {
 char* AIProcess_CreateActorKnowledge(AIProcess*, Actor*, char*);
 char* ActorKnowledge_RequestDetectionState(char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_RequestLOSLocation(Actor* self, char* apTarget, uint32_t aePriority)
 {
     if (apTarget != 0) {
@@ -2585,7 +2585,7 @@ namespace ns_Actor_RequestVisualDetectionLevel {
 char* AIProcess_CreateActorKnowledge(AIProcess*, Actor*, char*);
 layout::DetectionState* ActorKnowledge_RequestDetectionState(char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_RequestVisualDetectionLevel(Actor* self, char* apTarget, uint32_t aePriority)
 {
     if (apTarget != 0) {
@@ -2614,7 +2614,7 @@ namespace ns_Actor_RequestSoundDetectionLevel {
 char* AIProcess_CreateActorKnowledge(AIProcess*, Actor*, char*);
 layout::DetectionState* ActorKnowledge_RequestDetectionState(char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_RequestSoundDetectionLevel(Actor* self, char* apTarget, uint32_t aePriority)
 {
     if (apTarget != 0) {
@@ -4255,7 +4255,7 @@ Actor* Actor::QMovementControllerNPC() { return (Actor*)(this + 0x318); }
 
 // @f4 0x140dadd30  game/ai/Actor.cpp:20977
 namespace ns_Actor_DestroyMovementController {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DestroyMovementController(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x318));
@@ -7349,7 +7349,7 @@ BSContainer::ForEachResult Actor::OnPlayIdle(const MovementMessagePlayIdle& arPl
 // @f4 0x140db1d90  game/ai/Actor.cpp:32636
 void BSTEventSource_MovementMessageUpdateRequestImmediate_Notify(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t Actor_OnUpdateRequestImmediate(char* self)
 {
     BSTEventSource_MovementMessageUpdateRequestImmediate_Notify((self + 0x170));
@@ -7393,7 +7393,7 @@ extern "C" uint32_t Actor_OnPathFailed(Actor* self, MovementMessagePathFailed* a
 namespace ns_Actor_OnSetStaticPath {
 void MovementControllerNPC_SetStaticPathingState(MovementControllerNPC*, uint8_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_OnSetStaticPath(layout::Actor* self, MovementMessageSetStaticPath* arSetStaticPathMessage)
 {
     MovementControllerNPC* value1 = self->spMovementController.pPtr;
@@ -7408,7 +7408,7 @@ uint32_t Actor_OnSetStaticPath(layout::Actor* self, MovementMessageSetStaticPath
 // @f4 0x140db22b0  game/ai/Actor.cpp:32771
 void Actor_Jump(void*, float, void*, void*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t Actor_OnJump(void* self, char* arJumpMessage, void* arg2, void* arg3)
 {
     float value1 = *reinterpret_cast<float*>((arJumpMessage + 0x18));
@@ -9951,7 +9951,7 @@ void TESNPC_InitValues(char*, uint32_t);
 void Actor_ClearCachedActorValues(layout::Actor*, uint32_t);
 void Actor_ClearBaseSkillsAndAttributes(layout::Actor*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void Actor_InitValues(layout::Actor* self)
 {
     TESBoundObject* value1 = self->data.pObjectReference;
@@ -11621,7 +11621,7 @@ char* Actor_GetMovementType();
 uint8_t TESRace_GetMovementTypeDataForMovementType(TESRace*, char*, char*);
 void Actor_ModifyMovementTypeBasedOnCurrentState(Actor*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool Actor_ComputeCurrentMovementType(Actor* self, char* arRetMovementTypeData)
 {
     char* result1 = Actor_GetMovementType();
@@ -12127,7 +12127,7 @@ namespace ns_Actor_GetDesiredSpeed {
 uint8_t Actor_IsOnMount();
 float AIProcess_GetDesiredSpeed(AIProcess*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float Actor_GetDesiredSpeed(Actor* self)
 {
     AIProcess* value1 = self->pCurrentProcess;
@@ -12610,7 +12610,7 @@ namespace ns_Actor_GetVisualsRace {
 char* ExtraDataList_GetPowerArmorRace(ExtraDataList*);
 void TESObjectREFR_GetVisualsRace(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_GetVisualsRace(layout::Actor* self)
 {
     ExtraDataList* value1 = self->spExtraList.pPtr;
@@ -12626,7 +12626,7 @@ namespace ns_Actor_ShouldApplyHelmetAudioEffect {
 uint8_t PowerArmor_QActorInPowerArmor();
 bool PowerArmor_IsLimbCoveredByPowerArmor(char*, uint32_t*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool Actor_ShouldApplyHelmetAudioEffect(char* self)
 {
     uint32_t out1;
@@ -12737,7 +12737,7 @@ namespace ns_Actor_OnHeadInitialized {
 void Actor_SetFaceToArchetypeExpression();
 void AIProcess_CloseEyesInstantly(AIProcess*, Actor*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_OnHeadInitialized(Actor* self)
 {
     Actor_SetFaceToArchetypeExpression();
@@ -13963,7 +13963,7 @@ extern ActorPackageManager* BSTSingletonSDMBase_pinstanceS_BSResponse;          
 bool BSTObjectDictionary_getObjectDefinition_BSResponse(ActorPackageManager* manager, void* value, BSTSmartPointer* result) throw();  // the lookup
 void AIProcess_SetAnimationEventResponse(void* target, BSTSmartPointer* result) throw();                             // hands the result on
 
-// src: RTTI (slot 12 of Actor's vtable for its base at +0x48); the function's name is not known. When the argument is
+// src: RTTI (slot 12 of Actor's vtable for its base at +0x48). When the argument is
 // set and +0x2B8 exists, looks up the actor's slot-292 value with BSTSingletonSDMBase_pinstanceS_BSResponse and hands the result to +0x2B8.
 void Actor_PostCreateAnimationGraphManager(Actor* sink, layout::BSTSmartPointer_BSAnimationGraphManager* argument)
 {
@@ -14131,7 +14131,7 @@ bool Actor::SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph>& arsp
 // @f4 0x140dbc770  game/ai/Actor.cpp:7720
 namespace ns_Actor_ShouldUpdateAnimation {
 class Actor;
-// src: reasoned name (a flag test: bit 8 of the uint32_t at offset 0x3F4; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 8 of the uint32_t at offset 0x3F4.
 uint8_t Actor_ShouldUpdateAnimation(const void* object)
 {
     return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x3F4) & 0x100) != 0;
@@ -14549,7 +14549,7 @@ void Actor_PostChangeAnimationManager(__int64 obj, layout::BSTSmartPointer_BSAni
 namespace ns_Actor_EventSuccessfullyProcessed {
 class Actor;
 
-// src: RTTI (slot 2 of Actor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 2 of Actor's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void Actor_EventSuccessfullyProcessed(Actor* object)
 {
 }
@@ -15070,7 +15070,7 @@ void Actor::ApplyMovementDelta(float afTimeDelta, const Point3A& arMoveDelta, co
 // @f4 0x140dbd0e0  game/ai/Actor.cpp:6519
 void Actor_CheckInCombat(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_UpdateCombatControllerSettings(char* self)
 {
     uint8_t result2 = reinterpret_cast<Actor*>(self)->IsInCombat();
@@ -15482,7 +15482,7 @@ struct ActorMotionFeedbackOutput { float fSpeed; float fDirection; };   // the m
 void AIProcess_SetDesiredSpeed(AIProcess*, float);
 void AIProcess_SetDirection(AIProcess*, float);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_UpdateFeedbackGraphSpeedAndDirection(Actor* self, ActorMotionFeedbackOutput* arData)
 {
     AIProcess* value1 = self->pCurrentProcess;
@@ -16250,7 +16250,7 @@ void Actor_CreateActorMover(Actor* apThis)
 }   // namespace ns_Actor_CreateActorMover
 
 // @f4 0x140dc2570  game/ai/Actor.cpp:20911
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DestroyActorMover(Actor* self)
 {
     ActorMover* value1 = self->pActorMover;
@@ -16911,7 +16911,7 @@ struct bhkCharacterController { char pad00[0x334]; float fPitchAngle; };   // th
 
 bhkCharacterController* AIProcess_GetCharController(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float Actor_DoGetMovementPitch(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x1D8));
@@ -17319,7 +17319,7 @@ namespace ns_Actor_DoGetCharacterState {
 char* AIProcess_GetCharController(char*);
 uint32_t hknpCharacterContext_getState(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_DoGetCharacterState(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x1D8));
@@ -17645,7 +17645,7 @@ void Actor_DoGetMaxAngles(const Actor* a, float* arMaxAngles)
 }   // namespace ns_Actor_DoGetMaxAngles
 
 // @f4 0x140dc3cb0  game/ai/Actor.cpp:7329
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool Actor_DoIsHovering(char* self)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
@@ -17725,7 +17725,7 @@ namespace ns_Actor_FindHorsetoRide {
 void ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(char*, void*);
 extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_FindHorsetoRide(char* self, bool abSteal)
 {
     struct Local20 {
@@ -17987,7 +17987,7 @@ void BSBehaviorGraphSwapSingleton_UpdateForManager(char*, BSAnimationGraphManage
 extern char* BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
 extern char* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_PreUpdateAnimationGraphManager(char* self, layout::BSTSmartPointer_BSAnimationGraphManager* aspAnimGraphMgrC)
 {
     BSAnimationGraphManager* value1 = aspAnimGraphMgrC->pPtr;
@@ -18052,7 +18052,7 @@ void Actor::Actor_PostLoadAnimationGraphManager(EventObject** aspAnimGraphMgrC)
 // @f4 0x140dc44f0  game/ai/Actor.cpp:8461
 void AIProcess_RunQueuedAnimationActionAndAdjustments(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DoPostAnimationChannelUpdate(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x198));
@@ -18357,7 +18357,7 @@ ActorExtraEntry* BaseExtraList_GetExtraData(void* data, uint8_t type) throw();  
 uint32_t Actor_GetAnimationSex(Actor* actor) throw();                                // a value for the actor
 void TESNPC_GetRootBehaviorGraphName_TESRace(void* target, uint32_t value, void* argument, void* extra) throw(); // hands it to the target
 
-// src: RTTI (slot 150 of Actor's vtable); the function's name is not known. Finds the actor's extra data of type
+// src: RTTI (slot 150 of Actor's vtable). Finds the actor's extra data of type
 // 0xBB under its lock and, when it has a target, hands the actor's value and the argument to it.
 bool Actor_GetBehaviorRootNameReplacement(Actor* actor, void* arRootNameReplacement)
 {
@@ -19236,7 +19236,7 @@ char* ActorItemEquipped_QEventSource();
 void BSTEventSource_ActorItemEquipped_Event_Notify(char*, void*);
 extern char* TESObjectREFR_pPlayerRefr;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ActorItemEquipped_NotifyOfEquip(char* apItem, char* apBy)
 {
     struct Local20 {
@@ -19300,7 +19300,7 @@ LocalBSTEventSource* GetEventSource()
 char* ActorKill_QEventSource();
 void BSTEventSource_ActorKill_Event_Notify(char*, void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ActorKill_NotifyOfKill(char* apKiller, char* apVictim)
 {
     struct Local20 {
@@ -19379,7 +19379,7 @@ namespace ns_DisarmedEvent_NotifyOfDisarmedEvent {
 char* DisarmedEvent_QEventSource();
 void BSTEventSource_DisarmedEvent_Event_Notify(char*, void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DisarmedEvent_NotifyOfDisarmedEvent(char* apAttacker, char* apVictim)
 {
     struct Local20 {
@@ -19478,7 +19478,7 @@ namespace ns_FactionRankChange_NotifyOfFactionRankChange {
 char* FactionRankChange_QEventSource();
 void BSTEventSource_FactionRankChange_Event_Notify(char*, void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void FactionRankChange_NotifyOfFactionRankChange(char* apActor, char* apFaction, char acNewRank)
 {
     struct Local20 {

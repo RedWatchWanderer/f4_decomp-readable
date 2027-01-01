@@ -128,7 +128,7 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementHandlerAgentStorePlannerOutput's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
+// src: RTTI (slot 4 of MovementHandlerAgentStorePlannerOutput's vtable). Keeps the registry it is given at +0x60 and
 // asks it (its second virtual function) for the interface IMovementQueryDesiredDeltas_TypeString, stored at +0x20.
 void MovementHandlerAgentStorePlannerOutput_RegisterWithController(MovementHandlerAgentStorePlannerOutput* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
@@ -152,7 +152,7 @@ struct IMovementControllerRegisterInterface {
     virtual void UnregisterInterface(const void* const* id);
 };
 
-// src: RTTI (slot 10 of MovementHandlerAgentStorePlannerOutput's vtable); the function's name is not known. Withdraws the interface IMovementQueryDesiredDeltas_TypeString from the
+// src: RTTI (slot 10 of MovementHandlerAgentStorePlannerOutput's vtable). Withdraws the interface IMovementQueryDesiredDeltas_TypeString from the
 // registry kept at +0x60 (its fifth virtual function) and forgets the registry.
 void MovementHandlerAgentStorePlannerOutput_UnregisterWithController(MovementHandlerAgentStorePlannerOutput* object)
 {

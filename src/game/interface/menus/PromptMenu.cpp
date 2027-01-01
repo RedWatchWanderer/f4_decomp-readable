@@ -69,7 +69,7 @@ bool IPromptMenuRequest_Continue(const nsLevelUpMenu::LevelUpPromptRequest*)
 }
 
 // @f4 0x140ba9050  game/interface/menus/PromptMenu.cpp:140
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PromptMenu_AcquireRequestObject(char* self, char* arMessage)
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());

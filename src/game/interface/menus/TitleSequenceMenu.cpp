@@ -67,7 +67,7 @@ char* InterfaceStrings_QTitleSequenceMenu();
 void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void TitleSequenceMenu_StartSequence(char* arSequenceName)
 {
     uint32_t value1 = etMemContextS;
@@ -82,7 +82,7 @@ char* InterfaceStrings_QTitleSequenceMenu();
 void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void TitleSequenceMenuUtils_StartSequence(char* arString)
 {
     uint32_t value1 = etMemContextS;

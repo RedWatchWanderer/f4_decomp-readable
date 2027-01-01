@@ -361,7 +361,7 @@ namespace ns_BGSChargenUtils_PreLoadAllPresetTextures {
 void BSFaceGenManager_PreLoadPresetsTextures(char*, char*, char*, char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSChargenUtils_PreLoadAllPresetTextures(char* self)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x510));
@@ -660,7 +660,7 @@ Part* BGSChargenUtils::BGSChargenUtils_GetWeight()
 namespace ns_BGSChargenUtils_SetWeight {
 void TESNPC_SetMorphWeight(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSChargenUtils_SetWeight(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x60));
@@ -1459,7 +1459,7 @@ struct FacialBoneRegion { char pad00[0x3c]; int eAssociatedHeadPartType; };   //
 
 FacialBoneRegion* TESRace_GetFacialBoneRegion_uint(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSChargenUtils_GetHeadPartTypeFromFacialRegion(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x60));
@@ -1851,7 +1851,7 @@ namespace ns_BGSChargenUtils_GetFacialBoneRegionName {
 char* TESRace_GetFacialBoneRegion_uint(char*);
 void BGSLocalizedString_QString(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSChargenUtils_GetFacialBoneRegionName(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x60));
@@ -3845,7 +3845,7 @@ void BGSChargenUtils::RandomizeFacialBoneRegions()
 // @f4 0x140caf6d0  game/misc/ChargenUtils.cpp:1123
 void TESNPC_ResetMorphSliderValues(TESNPC*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSChargenUtils_ResetFacialMorphSliders(BGSChargenUtils* self)
 {
     TESNPC* value1 = self->pTargetNPC;
@@ -6298,7 +6298,7 @@ void BGSChargenUtils_Undo(void* self)
 }   // namespace ns_BGSChargenUtils_Undo
 
 // @f4 0x140cb0ec0  game/misc/ChargenUtils.cpp:1775
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSChargenUtils_ClearSaveData(layout::BGSChargenUtils* self)
 {
     self->kSaveData.eType = 0x8;
@@ -6733,7 +6733,7 @@ char* PlayerCharacter_FreeTintingData(char*, char*);
 char* BGSCharacterTint_Entries_CopyFrom(char*, char*);
 extern char* pPlayer_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* CopyNPCFaceData(char* arCopyTo)
 {
     TESNPC_CopyMorphAndHeadDataFromNPC();

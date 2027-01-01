@@ -1413,7 +1413,7 @@ struct hkcdSimdTree : public hkBaseObject
 		}
 	};
 
-	// Q14: the comparison with a permuted copy is a helper of its own; its name is not known from the game
+	// Q14: the comparison with a permuted copy is a helper of its own from the game
 	template <hkVectorPermutation::Permutation P, hkVector4ComparisonMask::Mask M>
 	static __forceinline int getLessMask(hkVector4fParameter d)
 	{

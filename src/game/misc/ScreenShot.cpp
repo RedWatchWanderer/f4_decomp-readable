@@ -177,7 +177,7 @@ void BSGraphics_Renderer_UnmapTexture(char*, layout::BSGraphics_Texture*);
 void BSGraphics_Renderer_Unlock(char*);
 extern char BSGraphics_gRenderer[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ScreenShot_SaveScreenShot(char* apSaveFile, layout::NiPointer_NiTexture* aspScreenshot)
 {
     struct Local20 {

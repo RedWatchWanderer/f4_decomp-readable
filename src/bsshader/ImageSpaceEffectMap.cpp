@@ -105,7 +105,7 @@ struct ImageSpaceEffectMapView {
 void ImageSpaceTexture_GetDimensions(void* texture, int* width, int* height);  // the texture's size in pixels
 void ImageSpaceShaderParam_SetPixelConstant_2(void* shader, int index, float x, float y, float z, float w);  // sets a four-float shader constant
 
-// src: RTTI (slot 9 of ImageSpaceEffectMap's vtable); the function's name is not known. It sets the first shader's
+// src: RTTI (slot 9 of ImageSpaceEffectMap's vtable). It sets the first shader's
 // constant 0 to one texel of the input texture (1/width, 1/height, 0, 0) and reports success. The second argument
 // (the effect parameters the slot is given) is not used here.
 bool ImageSpaceEffectMap_UpdateParams(ImageSpaceEffectMapView* effect, void* parameters)

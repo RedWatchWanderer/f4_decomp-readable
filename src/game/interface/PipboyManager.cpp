@@ -496,7 +496,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern char* TaskQueueInterface_pInstance;
 extern uint32_t S3_PipboyManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyManager_PlayPipboyOpenAnim(layout::PipboyManager* self, char* arMenuToOpen)
 {
     uint32_t value1 = S3_PipboyManager;
@@ -1703,7 +1703,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern char* StimpakObject_pForm;
 extern char* pPlayer_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyManager_PlayItemAnimOnClose(layout::PipboyManager* self)
 {
     struct Local60 {
@@ -2184,7 +2184,7 @@ char* InterfaceStrings_QPipboyMenu();
 char* Interface3D_Renderer_GetByName(char*);
 char* Interface3D_Renderer_Offscreen_QPipboyEffectControl(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyManager_TriggerVScan()
 {
     char* result1 = InterfaceStrings_QPipboyMenu();
@@ -2202,7 +2202,7 @@ char* InterfaceStrings_QPipboyMenu();
 char* Interface3D_Renderer_GetByName(char*);
 char* Interface3D_Renderer_Offscreen_QPipboyEffectControl(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyManager_TriggerFlicker()
 {
     char* result1 = InterfaceStrings_QPipboyMenu();
@@ -2400,7 +2400,7 @@ void PipboyManager::InitPipboy() throw() {
 namespace ns_PipboyManager_GetLoadMenuImmediate {
 char* InterfaceStrings_QPipboyMenu();
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool PipboyManager_GetLoadMenuImmediate(char* self, char* arMenuName)
 {
     char* result1 = InterfaceStrings_QPipboyMenu();
@@ -2581,7 +2581,7 @@ extern char BSFixedString_QEmptyString_empty[];
 extern char* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyManager_DisablePipboyShader(char* self)
 {
     char* result1 = InterfaceStrings_QPipboyMenu();

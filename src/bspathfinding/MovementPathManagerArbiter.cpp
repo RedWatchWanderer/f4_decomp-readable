@@ -485,7 +485,7 @@ struct IMovementState {
     virtual uint32_t DoGetNumericID();
 };
 
-// src: RTTI (slot 6 of MovementPathManagerArbiter's vtable); the function's name is not known. Caches the value the object at +0x10
+// src: RTTI (slot 6 of MovementPathManagerArbiter's vtable). Caches the value the object at +0x10
 // reports (its second virtual function) in the 32-bit member at +0x70.
 void MovementPathManagerArbiter_Activate(MovementPathManagerArbiter* object)
 {
@@ -917,7 +917,7 @@ struct BSTSmartPointer_BSPathingRequest {
     }
 };
 
-// src: RTTI (slot 1 of MovementPathManagerArbiter's vtable); the function's name is not known. Under the arbiter's read
+// src: RTTI (slot 1 of MovementPathManagerArbiter's vtable). Under the arbiter's read
 // lock, copies the current request into the output and reports whether there is one.
 bool MovementPathManagerArbiter_GetCurrentRequest(MovementPathManagerArbiter* arbiter, BSTSmartPointer_BSPathingRequest& aspRetRequest)
 {
@@ -1200,7 +1200,7 @@ int MovementPathManagerArbiter_GetCurrentPathingState(const Record* record)
 namespace ns_MovementPathManagerArbiter_GetRequestState {
 class MovementPathManagerArbiter;
 
-// src: RTTI (slot 8 of MovementPathManagerArbiter's vtable); the function's name is not known. Returns the 32-bit value
+// src: RTTI (slot 8 of MovementPathManagerArbiter's vtable). Returns the 32-bit value
 // at +0x28 when the key it is given matches the pointer at +0x30, otherwise -1.
 int MovementPathManagerArbiter_GetRequestState(MovementPathManagerArbiter* object, layout::BSTSmartPointer_BSPathingRequest* aspRequest)
 {
@@ -1233,7 +1233,7 @@ struct BSPathingStreamWrite {
     virtual bool DoWritePathingSolution(void* value);
 };
 
-// src: RTTI (slot 13 of MovementPathManagerArbiter's vtable); the function's name is not known. Writes the 32-bit value
+// src: RTTI (slot 13 of MovementPathManagerArbiter's vtable). Writes the 32-bit value
 // at +0x48 and the members at +0x50 and +0x58 to the stream.
 void MovementPathManagerArbiter_SaveGame(MovementPathManagerArbiter* object, BSPathingStreamWrite* arStream)
 {
@@ -1407,7 +1407,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (slot 9 of MovementPathManagerArbiter's vtable); the function's name is not known. Under the read lock
+// src: RTTI (slot 9 of MovementPathManagerArbiter's vtable). Under the read lock
 // at +0x48, answers whether there is a current request (+0x30) and the path state (+0x28) is 0.
 bool MovementPathManagerArbiter_DidPathingFail(MovementPathManagerArbiter* object)
 {
@@ -1438,7 +1438,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (slot 10 of MovementPathManagerArbiter's vtable); the function's name is not known. Under the read lock
+// src: RTTI (slot 10 of MovementPathManagerArbiter's vtable). Under the read lock
 // at +0x48, answers whether there is a current request (+0x30) and the path state (+0x28) is 3.
 bool MovementPathManagerArbiter_IsPathingComplete(MovementPathManagerArbiter* object)
 {
@@ -1542,7 +1542,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (slot 13 of MovementPathManagerArbiter's vtable); the function's name is not known. Under the read lock
+// src: RTTI (slot 13 of MovementPathManagerArbiter's vtable). Under the read lock
 // at +0x48, answers whether there is a current request (+0x30) and the path state (+0x28) is 1.
 bool MovementPathManagerArbiter_IsWaitingOnPath(MovementPathManagerArbiter* object)
 {

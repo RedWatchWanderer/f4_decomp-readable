@@ -7880,7 +7880,7 @@ class TESQuest;
 
 void TESQuest_FinishedLoadingQuestReferences(TESQuest* quest);  // promotes the quest's queued data
 
-// src: RTTI .?AVQueuedPromoteQuestTask@@; slot 6 of its vtable runs the task. Its real name is not known yet.
+// src: RTTI .?AVQueuedPromoteQuestTask@@; slot 6 of its vtable runs the task.
 class QueuedPromoteQuestTask {
 public:
     virtual void QueuedPromoteQuestTask_PostProcess();  // vtable slot 6
@@ -10330,7 +10330,7 @@ void CopyDword0ToD0And4ToD4And8ToD8(uint32_t* dest, const uint32_t* src) {
 // @f4 0x1405f7d00  shared/tesforms/world/TESObjectREFR.h:1866
 class bhkCharRigidBodyControllerCinfo;
 
-// src: RTTI (slot 1 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
+// src: RTTI (slot 1 of bhkCharRigidBodyControllerCinfo's vtable). Stores the 16-byte
 // vector it is given at +0xD0.
 void TESObjectREFR_SetLocationOnReferenceSimple(bhkCharRigidBodyControllerCinfo* object, const __m128* value)
 {

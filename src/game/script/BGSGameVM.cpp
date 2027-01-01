@@ -504,7 +504,7 @@ void GameScript_LOSEventHandler_PreSave(char*, IVMSaveLoadInterface*);
 extern char* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 extern char* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameVM_PreSave(GameVM* self)
 {
     IVMSaveLoadInterface* v1 = self->pSaveLoadInterface;
@@ -1411,7 +1411,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 extern char* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 extern char* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameVM_ForceReleaseObject(char* self, char* aObject)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x1E0));
@@ -1514,7 +1514,7 @@ void GameVM::EndSaveLoad()
 
 // @f4 0x141374150  game/script/BGSGameVM.cpp:1884
 namespace ns_GameVM_DumpStackFrameToLog {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameVM_DumpStackFrameToLog(char* self, char* auiStackID, char* auiFrame)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0xC0));
@@ -1809,7 +1809,7 @@ skipDumps:
 namespace ns_GameVM_GetProfiler {
 extern uint8_t bVMEnableProfiling_uValue_str;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* GameVM_GetProfiler(char* self)
 {
     uint8_t value1 = bVMEnableProfiling_uValue_str;

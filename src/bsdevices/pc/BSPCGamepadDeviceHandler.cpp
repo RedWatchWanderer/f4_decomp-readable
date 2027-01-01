@@ -152,7 +152,7 @@ public:
 
 extern bool bGamepadEnable_G_uValue_str;   // whether gamepad input is allowed
 
-// src: RTTI (slot 1 of BSPCGamepadDeviceHandler's vtable); the function's name is not known. Copies the enabled flag
+// src: RTTI (slot 1 of BSPCGamepadDeviceHandler's vtable). Copies the enabled flag
 // and user index to the device, resets the handler (slot 14) unless it is enabled with a user and input is allowed,
 // and polls a connected device with the frame time.
 void BSPCGamepadDeviceHandler_Poll(BSPCGamepadDeviceHandlerView* handler, float time)

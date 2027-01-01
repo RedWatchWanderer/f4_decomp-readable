@@ -441,7 +441,7 @@ void* ConcreteFormFactory_BGSIdleMarker_49_GetFormName(ConcreteFormFactory_BGSId
 
 // @f4 0x140568410  shared/tesforms/character/BGSIdleMarker.h:52
 namespace ns_BGSIdleMarker_GetIgnoredBySandbox {
-// src: RTTI .?AVBGSIdleMarker@@; slot 39 of its vtable reads one bit of the marker's flags. Its real name is not known
+// src: RTTI .?AVBGSIdleMarker@@; slot 39 of its vtable reads one bit of the marker's flags
 // yet.
 class BGSIdleMarker {
 public:

@@ -140,7 +140,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* secti
 
 extern char* Scaleform_HeapMH_GlobalRootMH;  // the image manager (its critical section at +0x8)
 
-// src: RTTI (slot 49 of hkDefaultImage's vtable); the function's name is not known. Adds a reference to the image
+// src: RTTI (slot 49 of hkDefaultImage's vtable). Adds a reference to the image
 // (+0x20) under the manager's critical section.
 void Scaleform_MemoryHeapMH_AddRef(hkDefaultImage* object)
 {

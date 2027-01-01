@@ -5975,7 +5975,7 @@ void BSTScatterTableBase_SetAtImpl_PlayerCharacter_4(HashMap* map, const uint32_
 namespace ns_PlayerCharacter_SetCannibal {
 class PlayerCharacter;
 
-// src: RTTI (slot 224 of PlayerCharacter's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 224 of PlayerCharacter's vtable). It does nothing (an empty virtual function).
 void PlayerCharacter_SetCannibal(PlayerCharacter* object)
 {
 }
@@ -6464,7 +6464,7 @@ bool BSTOptional<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > >::SetVa
 namespace ns_PlayerCharacter_SetVampireFeed {
 class PlayerCharacter;
 
-// src: RTTI (slot 226 of PlayerCharacter's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 226 of PlayerCharacter's vtable). It does nothing (an empty virtual function).
 void PlayerCharacter_SetVampireFeed(PlayerCharacter* object)
 {
 }
@@ -10830,7 +10830,7 @@ void BSTEventSource_UnregisterSink_PlayerCommandTypeEvent(BSTEventSource_BSTValu
 namespace ns_PlayerCharacter_UpdateCharacterControllerSimulationSettings {
 class PlayerCharacter;
 
-// src: RTTI (slot 210 of PlayerCharacter's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 210 of PlayerCharacter's vtable). It does nothing (an empty virtual function).
 void PlayerCharacter_UpdateCharacterControllerSimulationSettings(PlayerCharacter* object)
 {
 }
@@ -10840,7 +10840,7 @@ void PlayerCharacter_UpdateCharacterControllerSimulationSettings(PlayerCharacter
 namespace ns_PlayerCharacter_UpdateCombat {
 class PlayerCharacter;
 
-// src: RTTI (slot 255 of PlayerCharacter's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 255 of PlayerCharacter's vtable). It does nothing (an empty virtual function).
 void PlayerCharacter_UpdateCombat(PlayerCharacter* object)
 {
 }

@@ -208,7 +208,7 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementAgentActorState's vtable); the function's name is not known. Keeps the registry at
+// src: RTTI (slot 4 of MovementAgentActorState's vtable). Keeps the registry at
 // +0x50 and asks it for its two interfaces, stored at +0x20 and +0x28.
 void MovementAgentActorState_RegisterWithController(MovementAgentActorState* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
@@ -234,7 +234,7 @@ struct IMovementControllerRegisterInterface {
     virtual void UnregisterInterface(const void* const* id);
 };
 
-// src: RTTI (slot 10 of MovementAgentActorState's vtable); the function's name is not known. Withdraws its two
+// src: RTTI (slot 10 of MovementAgentActorState's vtable). Withdraws its two
 // interfaces from the registry kept at +0x50 and forgets the registry.
 void MovementAgentActorState_UnregisterWithController(MovementAgentActorState* object)
 {
@@ -256,7 +256,7 @@ struct IMovementState {
     virtual uint32_t DoGetNumericID();
 };
 
-// src: RTTI (slot 6 of MovementAgentActorState's vtable); the function's name is not known. Caches the value the object at +0x10
+// src: RTTI (slot 6 of MovementAgentActorState's vtable). Caches the value the object at +0x10
 // reports (its second virtual function) in the 32-bit member at +0x4C.
 void MovementAgentActorState_Activate(MovementAgentActorState* object)
 {
@@ -377,7 +377,7 @@ struct MovementAgentActorState {
     virtual void SetFaceTarget(void* context, float first, float second);
 };
 
-// src: RTTI (slot 2 of MovementAgentActorState's vtable); the function's name is not known. Calls the object's second
+// src: RTTI (slot 2 of MovementAgentActorState's vtable). Calls the object's second
 // virtual function with the context it is given, DefaultRotationSpeedMultS_z_MovementAgentActorState and real_3f800000.
 void MovementAgentActorState_SetFaceTarget(MovementAgentActorState* object, void* arNewFaceTargetC)
 {
@@ -406,7 +406,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (slot 1 of MovementAgentActorState's vtable); the function's name is not known. Takes and drops the read
+// src: RTTI (slot 1 of MovementAgentActorState's vtable). Takes and drops the read
 // lock at +0x40 and returns the interface at +0x8.
 char* MovementAgentActorState_QFaceTarget(MovementAgentActorState* object)
 {
@@ -452,7 +452,7 @@ struct MovementAgentActorStateView {
 
 void BSPathingFaceTarget_Write(void* value, MovementSaveStream* stream);   // saves the member at +0x30
 
-// src: RTTI (slot 11 of MovementAgentActorState's vtable); the function's name is not known. Saves the member at
+// src: RTTI (slot 11 of MovementAgentActorState's vtable). Saves the member at
 // +0x30, the data's point and speed, then the values at +0x58 and +0x70.
 void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, MovementSaveStream* stream)
 {

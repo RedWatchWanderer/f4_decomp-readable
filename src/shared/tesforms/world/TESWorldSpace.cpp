@@ -1000,7 +1000,7 @@ bool TESWorldSpace::FindLandDataInFile(int aiX, int aiY, TESFile*& apOutFile, un
 
 // @f4 0x140492f70  shared/tesforms/world/TESWorldSpace.cpp:2169
 namespace ns_TESWorldSpace_IsCoordValidForFixedWorld {
-extern int32_t uGridsToLoad_uValue_str;       // the fixed world's size in cells (its name is not known)
+extern int32_t uGridsToLoad_uValue_str;       // the fixed world's size in cells ()
 
 // src: PC_PDB_2019 (layout)
 class TESObjectCELL;

@@ -134,7 +134,7 @@ void BSIsActiveModifier_update(Actor* actor)
 // @f4 0x141f68bc0  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.cpp:97
 class BSIsActiveModifier;
 
-// src: RTTI (slot 10 of BSIsActiveModifier's vtable); the function's name is not known. While the modifier is enabled
+// src: RTTI (slot 10 of BSIsActiveModifier's vtable). While the modifier is enabled
 // (+0x50), copies each of its five "is active" inputs (+0x59, +0x5B, ...) into the output before it.
 void BSIsActiveModifier_deactivate(BSIsActiveModifier* object)
 {

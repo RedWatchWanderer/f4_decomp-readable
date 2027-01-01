@@ -115,7 +115,7 @@ void hclGatherSomeVerticesOperator::getBufferUsage(hclBufferUsageTracker& tracke
 // @f4 0x141e26910  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:243
 class hclGatherSomeVerticesOperator;
 
-// src: RTTI (slot 8 of hclGatherSomeVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclGatherSomeVerticesOperator's vtable). It does nothing (an empty virtual function).
 void hclGatherSomeVerticesOperator_getTransformSetUsage(hclGatherSomeVerticesOperator* object)
 {
 }

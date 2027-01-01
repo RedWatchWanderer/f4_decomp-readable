@@ -389,7 +389,7 @@ int32_t hknpCharacterContext_getState(void* state);                             
 void JetpackEffect_UpdateJetpack(JetpackEffect* effect, float* time);     // the in-flight update
 void JetpackEffect_JetpackStop(JetpackEffect* effect);                  // the step when +0xD8 is set
 
-// src: RTTI (slot 5 of JetpackEffect's vtable); the function's name is not known. Registers the effect's sink, then
+// src: RTTI (slot 5 of JetpackEffect's vtable). Registers the effect's sink, then
 // runs the in-flight update in controller state 6, or (on the ground, state 0, with time left) ends the boost.
 void JetpackEffect_Update(JetpackEffect* effect, float afSecondsElapsed)
 {

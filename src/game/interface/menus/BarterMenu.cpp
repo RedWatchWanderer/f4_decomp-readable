@@ -7905,7 +7905,7 @@ void BSTSingletonSDMBase_InitSDM_UI_BSTSingletonSDMOpStaticBuffer()
 namespace ns_Scaleform_GFx_Value_Invoke_BarterMenu {
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char*, char*, uint8_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Scaleform_GFx_Value_Invoke_BarterMenu(char* self, char* name, char* presult)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
@@ -7967,7 +7967,7 @@ void BSTScatterTableKernel_NoOpFunctor_uint_int()
 namespace ns_IMenu_PostDisplay {
 class BarterMenu;
 
-// src: RTTI (slot 6 of BarterMenu's vtable, shared with 54 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 6 of BarterMenu's vtable, shared with 54 other vtables). It does nothing (an empty virtual function).
 void IMenu_PostDisplay(BarterMenu* object)
 {
 }

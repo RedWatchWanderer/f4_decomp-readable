@@ -98,7 +98,7 @@ extern char* UserEvents_QAccept_AcceptStr;
 extern uint32_t UserEvents_QActivate_local_static_guard;
 extern uint32_t UserEvents_QAccept_local_static_guard;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
 {
     uint32_t value1 = UserEvents_QAccept_local_static_guard;
@@ -342,7 +342,7 @@ namespace ns_HoursPassed_NotifyOfHoursPassed {
 char* HoursPassed_QEventSource();
 void BSTEventSource_HoursPassed_Event_Notify(char*, uint8_t*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void HoursPassed_NotifyOfHoursPassed(bool abSleeping)
 {
     uint8_t out1;

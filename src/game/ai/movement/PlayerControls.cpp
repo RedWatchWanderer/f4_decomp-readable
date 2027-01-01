@@ -5264,7 +5264,7 @@ void BSTEventSource_MeleeAttackJustReleasedEvent::BSTEventSource_MeleeAttackJust
 namespace ns_PlayerInputHandler_PerFrameUpdate {
 class PlayerInputHandler;
 
-// src: RTTI (slot 9 of PlayerInputHandler's vtable, shared with 13 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 9 of PlayerInputHandler's vtable, shared with 13 other vtables). It does nothing (an empty virtual function).
 void PlayerInputHandler_PerFrameUpdate(PlayerInputHandler* object)
 {
 }

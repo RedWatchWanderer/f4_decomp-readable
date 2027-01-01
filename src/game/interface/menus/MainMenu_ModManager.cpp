@@ -578,7 +578,7 @@ struct StartMenuBase { char pad00[0x20]; Value MenuObj; };   // the members used
 
 void ModManager_AttemptToCloseManager(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_AttemptCloseModManager(StartMenuBase* self)
 {
     uint32_t value1 = self->MenuObj.Type;

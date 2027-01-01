@@ -13128,7 +13128,7 @@ namespace ns_AIProcess_ClearArchetypeChangeType {
 class AIProcess;
 void AIProcess_SetArchetypeChangeType(void*, uint8_t*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void AIProcess_ClearArchetypeChangeType(AIProcess* self)
 {
     uint8_t l38;
@@ -13974,7 +13974,7 @@ uint32_t ActorState::ActorState_GetAllowedToFly() const
 
 // @f4 0x140dea910  game/ai/ActorPackage.h:105
 namespace ns_ActorPackage_GetAllowsSwim {
-// src: reasoned name (a flag test: bit 18 of the uint32_t at offset 0x24; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 18 of the uint32_t at offset 0x24.
 uint8_t ActorPackage_GetAllowsSwim(const ActorPackage* object)
 {
     return (object->iModifiedPackageFlag & 0x40000) != 0;
@@ -13983,7 +13983,7 @@ uint8_t ActorPackage_GetAllowsSwim(const ActorPackage* object)
 
 // @f4 0x140dea920  game/ai/ActorPackage.h:104
 namespace ns_ActorPackage_GetAlwaysSneak {
-// src: reasoned name (a flag test: bit 17 of the uint32_t at offset 0x24; its real name is not known yet).
+// src: PDB 1.10.155 (name); a flag test: bit 17 of the uint32_t at offset 0x24.
 uint8_t ActorPackage_GetAlwaysSneak(const ActorPackage* object)
 {
     return (object->iModifiedPackageFlag & 0x20000) != 0;

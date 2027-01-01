@@ -168,7 +168,7 @@ namespace ns_JobListManager_StartThreads {
 extern char* BSTSingletonSDMBase_pinstanceS_JobListManager;
 extern void* imp_SetEvent;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_StartThreads()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_JobListManager;
@@ -189,7 +189,7 @@ namespace ns_JobListManager_WaitForThreads {
 extern char* BSTSingletonSDMBase_pinstanceS_JobListManager;
 extern void* imp_WaitForSingleObjectEx;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_WaitForThreads(char* arg0, uint32_t arg1)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_JobListManager;
@@ -489,7 +489,7 @@ char* TESObjectCELL_GetbhkWorld(char*);
 void bhkCollisionQuery_Process(char*);
 extern char* pPlayer_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_AsyncCollisionQuery()
 {
     char* value1 = pPlayer_2;
@@ -762,7 +762,7 @@ void JobListManager_RagdollAnim() {
 namespace ns_JobListManager_WaitDecals {
 void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_WaitDecals()
 {
     uint32_t value1 = 2 - 1;
@@ -841,7 +841,7 @@ namespace ns_JobListManager_VMRenderSafe {
 void GameVM_DispatchRenderSafeCalls(char*, float);
 extern char* BSTSingletonSDMBase_pinstanceS_GameVM;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_VMRenderSafe()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -1046,7 +1046,7 @@ void Main_OnIdle_AI(char*);
 void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
 extern char* appMain;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_WaitMainSceneRenderFunc()
 {
     char* value1 = appMain;
@@ -1100,7 +1100,7 @@ extern char* JobListManager_pPostPhysicsUpdateJobList;
 extern char* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
 extern char* appMain;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_PathUpdates()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
@@ -1190,7 +1190,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 extern char* BSTSingletonSDMBase_pinstanceS_BGSBttDB;
 extern char* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void JobListManager_MemCleanup_Terrain()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
@@ -1209,7 +1209,7 @@ namespace ns_JobListManager_MemCleanup_VisData {
 extern char* BSTSingletonSDMBase_pinstanceS_BSVisDB;
 extern char* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void JobListManager_MemCleanup_VisData()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
@@ -1251,7 +1251,7 @@ namespace ns_JobListManager_MemCleanup_Models {
 void ModelLoader_ClearUnusedModels(char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_MemCleanup_Models()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
@@ -2768,7 +2768,7 @@ namespace ns_JobListManager_ManagerJL_WaitOnEvent {
 void BSJobs_JobList_Wait(char*);
 extern void* imp_WaitForSingleObjectEx;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_ManagerJL_WaitOnEvent(char* self, uint32_t arg1)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x8));

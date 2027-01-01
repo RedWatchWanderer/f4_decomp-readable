@@ -838,7 +838,7 @@ void CallSetButtonVisibility(void* target)
 namespace ns_BookMenu_Call {
 void BookMenu_SetButtonVisibility(char*, uint32_t, uint32_t, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BookMenu_Call(char* self, char* arParams)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((arParams + 0x28));
@@ -856,7 +856,7 @@ void BookMenu_Call(char* self, char* arParams)
 
 extern char* pBookMenu;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BookMenu::SetBookVisibility(bool aVisible)
 {
     char* value1 = pBookMenu;
@@ -1015,7 +1015,7 @@ bool BookMenu_SetupAnimEventSinks(BookMenu* apThis, BSTSmartPointer_BShkbAnimati
 namespace ns_BookMenu_ModifyInitialAnimationStateImpl {
 extern char strOpen[];
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BookMenu_ModifyInitialAnimationStateImpl(char* self)
 {
     reinterpret_cast<SimpleAnimationGraphManagerHolder*>(self)->NotifyAnimationGraphImpl(*reinterpret_cast<const BSFixedString*>(strOpen));

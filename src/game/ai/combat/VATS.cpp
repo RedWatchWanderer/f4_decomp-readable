@@ -3752,7 +3752,7 @@ class PairHandler;
 PairHandler* QModeChangeSource();                                          // the handler
 void BSTEventSource_VATSEvents_ModeChange_Notify(PairHandler* handler, ModeChange* argument);   // takes the pair
 
-// src: the function's name is not known. Passes the two arguments, as a pair, to the handler from QModeChangeSource.
+// src: PDB 1.10.155 (name). Passes the two arguments, as a pair, to the handler from QModeChangeSource.
 void NotifyModeChange(int32_t aeOld, int32_t aeNew)
 {
     ModeChange evt = { aeOld, aeNew };

@@ -9457,7 +9457,7 @@ void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_SceneResultsCallBa
 namespace ns_SceneResultsCallBack_GetType {
 extern void* SceneResultsCallBack_sCallbackTypeC;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da8e0.
+// src: PDB 1.10.155 (name); a global accessor. Returns the address of global 0x1459da8e0.
 void* SceneResultsCallBack_GetType()
 {
     return &SceneResultsCallBack_sCallbackTypeC;

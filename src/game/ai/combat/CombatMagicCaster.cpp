@@ -1124,7 +1124,7 @@ unsigned __int64 CombatMagicCaster_GetMagicTarget(Object* apThis, unsigned __int
 // @f4 0x141054600  game/ai/combat/CombatMagicCaster.cpp:124
 class CombatMagicCaster;
 
-// src: RTTI (slot 11 of CombatMagicCaster's vtable, shared with 14 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 11 of CombatMagicCaster's vtable, shared with 14 other vtables). It does nothing (an empty virtual function).
 void CombatMagicCaster_NotifyStartCast(CombatMagicCaster* object)
 {
 }
@@ -1132,7 +1132,7 @@ void CombatMagicCaster_NotifyStartCast(CombatMagicCaster* object)
 // @f4 0x141054610  game/ai/combat/CombatMagicCaster.cpp:125
 class CombatMagicCaster;
 
-// src: RTTI (slot 12 of CombatMagicCaster's vtable, shared with 8 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 12 of CombatMagicCaster's vtable, shared with 8 other vtables). It does nothing (an empty virtual function).
 void CombatMagicCaster_NotifyStopCast(CombatMagicCaster* object)
 {
 }
@@ -1140,7 +1140,7 @@ void CombatMagicCaster_NotifyStopCast(CombatMagicCaster* object)
 // @f4 0x141054620  game/ai/combat/CombatMagicCaster.cpp:126
 class CombatMagicCaster;
 
-// src: RTTI (slot 13 of CombatMagicCaster's vtable, shared with 15 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 13 of CombatMagicCaster's vtable, shared with 15 other vtables). It does nothing (an empty virtual function).
 void CombatMagicCaster_SetupAimController(CombatMagicCaster* object)
 {
 }
@@ -2263,7 +2263,7 @@ bool CombatState_CheckTargetEngaged(CombatState* target);                       
 bool CombatMagicCasterWard_CheckForHostileTarget(CombatMagicCasterWard* caster, CombatController* context, uint32_t flags);  // a further check
 bool CombatMagicCasterWard_CheckForIncomingProjectile(CombatMagicCasterWard* caster, CombatController* context);                 // the last check
 
-// src: RTTI (slot 6 of CombatMagicCasterWard's vtable); the function's name is not known. After the three base
+// src: RTTI (slot 6 of CombatMagicCasterWard's vtable). After the three base
 // checks, answers by the caster's +0x40 value: above the upper threshold the target's flag, above the lower one the
 // target test, otherwise either of the two further checks.
 bool CombatMagicCasterWard_CheckStartCast(CombatMagicCasterWard* caster, CombatController* apCombatController)
@@ -2918,7 +2918,7 @@ struct CombatMagicCasterRestore {
 
 void CombatObjectT_SaveGame_CombatFormObject(CombatMagicCasterRestore* caster, BGSSaveFormBuffer* buffer);  // CombatObject's save
 
-// src: RTTI (slot 3 of CombatMagicCasterRestore's vtable); the function's name is not known. Saves the base object,
+// src: RTTI (slot 3 of CombatMagicCasterRestore's vtable). Saves the base object,
 // the object at +0x10, the member at +0x20, the float at +0x24 and the form at +0x28.
 void CombatMagicCasterRestore_SaveGame(CombatMagicCasterRestore* caster, BGSSaveFormBuffer* apSaveGameBuffer)
 {
@@ -2988,7 +2988,7 @@ struct CombatMagicCasterRestore {
 void CombatObjectT_LoadGame_CombatFormObject(CombatMagicCasterRestore* caster, CasterRestoreLoadBuffer* buffer);  // the base class's load
 void AITimeStamp_LoadGame(void* value, CasterRestoreLoadBuffer* buffer);                    // loads the member at +0x20
 
-// src: RTTI (slot 4 of CombatMagicCasterRestore's vtable); the function's name is not known. Loads the base, the
+// src: RTTI (slot 4 of CombatMagicCasterRestore's vtable). Loads the base, the
 // caster at +0x10 (and the value its slot 22 gives, at +0x18), the member at +0x20, the field at +0x24 and the
 // actor value at +0x28 (read as a form ID).
 void CombatMagicCasterRestore_LoadGame(CombatMagicCasterRestore* restore, CasterRestoreLoadBuffer* apLoadGameBuffer)

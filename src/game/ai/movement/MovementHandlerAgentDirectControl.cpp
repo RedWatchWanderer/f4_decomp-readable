@@ -217,7 +217,7 @@ uint8_t MovementHandlerAgentDirectControl_QClassAgentSaveType()
 namespace ns_MovementHandlerAgentDirectControl_UpdateLargeDelta {
 class MovementHandlerAgentDirectControl;
 
-// src: RTTI (slot 3 of MovementHandlerAgentDirectControl's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of MovementHandlerAgentDirectControl's vtable). It does nothing (an empty virtual function).
 void MovementHandlerAgentDirectControl_UpdateLargeDelta(MovementHandlerAgentDirectControl* object)
 {
 }

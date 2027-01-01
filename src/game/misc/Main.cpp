@@ -2209,7 +2209,7 @@ unsigned char IOManager_GetPaused(void* self, void* a2)
 }   // namespace ns_IOManager_GetPaused
 
 // @f4 0x140d4d200  bsmenu/MenuCursor.h:59
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t MenuCursor_GetShouldForceOSCursor(MenuCursor* self)
 {
     uint8_t breturn = self->bForceOSCursorPos;
@@ -2257,7 +2257,7 @@ namespace ns_BSSearchPath_InitCallback {
 extern char BSSearchPath_GetBSSearchPath[];
 extern char* NiSearchPath_spSearchPathCreateCallback;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BSSearchPath_InitCallback()
 {
     NiSearchPath_spSearchPathCreateCallback = BSSearchPath_GetBSSearchPath;
@@ -4400,7 +4400,7 @@ void BSTSingletonSDMBase_InitSDM_VATS()
 
 // @f4 0x140d4ecc0  bssystemutilities/BSAwardsSystemUtility.h:30
 namespace ns_BSAwardsSystemUtility_Initialize {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BSAwardsSystemUtility_Initialize(char* self)
 {
     reinterpret_cast<BSAwardsSystemUtility*>(self)->DoDestroy();
@@ -4414,7 +4414,7 @@ void BSThread_Close(char*);
 extern char* InitGameDataThread_pInstance;
 extern void* imp_WaitForSingleObject;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool InitGameDataThread_IsActive()
 {
     char* value1 = InitGameDataThread_pInstance;
@@ -9617,7 +9617,7 @@ namespace ns_VMInitThread_WaitEnd {
 extern char* VMInitThread_pInstance;
 extern void* imp_WaitForSingleObjectEx;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool VMInitThread_WaitEnd(char* arg0, uint32_t arg1)
 {
     char* value1 = VMInitThread_pInstance;

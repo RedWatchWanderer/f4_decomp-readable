@@ -94,7 +94,7 @@ PipboyDataGroup::PipboyDataGroup(PipboyThrottleManager& throttleManager, PipboyV
 extern void* imp_LeaveCriticalSection;
 extern void* imp_EnterCriticalSection;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void PipboyDataGroup_Clear(char* self)
 {
     reinterpret_cast<PipboyDataGroup*>(self)->DoClearSink();

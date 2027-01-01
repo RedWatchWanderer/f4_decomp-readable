@@ -255,7 +255,7 @@ struct FlameProjectile {
     BSPointerHandle_TESObjectREFR hShooter;  // 1A8
 };
 
-// src: RTTI (slot 233 of FlameProjectile's vtable); the function's name is not known. True when the tracker holds
+// src: RTTI (slot 233 of FlameProjectile's vtable). True when the tracker holds
 // this projectile (in mode 1) and the projectile's shooter is the player.
 bool FlameProjectile_ShouldUseDesiredTarget(FlameProjectile* projectile)
 {
@@ -302,7 +302,7 @@ struct FlameProjectileSaveView {
 
 void Projectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* buffer);  // the base projectile's save
 
-// src: RTTI (slot 17 of FlameProjectile's vtable); the function's name is not known. Saves the base projectile, then
+// src: RTTI (slot 17 of FlameProjectile's vtable). Saves the base projectile, then
 // its two floats at +0x270 and +0x274.
 void FlameProjectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* buffer)
 {

@@ -2769,7 +2769,7 @@ bool NiAVObject::BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty(
 }   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty
 
 // @f4 0x140c3a590  shared/tesforms/character/BGSInstancedQuestObjective.h:60
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool BGSInstancedQuestObjective_QFailed(BGSInstancedQuestObjective* self)
 {
     uint32_t value1 = self->eInstanceState;

@@ -557,7 +557,7 @@ uint64_t GameScript_HandlePolicy_EmptyHandle()
 }   // namespace ns_GameScript_HandlePolicy_EmptyHandle
 
 // @f4 0x1412e2630  game/script/BGSGameScriptHandlePolicy.cpp:961
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_HandlePolicy_HasParent(char* self, void* ahChildHandle)
 {
     reinterpret_cast<GameScript::HandlePolicy*>(self)->HandleIsType(0x40, reinterpret_cast<unsigned __int64>(ahChildHandle));
@@ -5286,7 +5286,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableHeapAllocator(Hash
 // @f4 0x1412e8910  game/script/BGSGameScriptHandlePolicy.cpp:424
 void ExtraDataList_SetUniqueID(ExtraDataList*, uint16_t, uint32_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_AddUniqueIDVisitor_WriteDataImpl(char* self, void* p1, layout::BGSInventoryItem_Stack* arStack)
 {
     uint16_t v1 = *reinterpret_cast<uint16_t*>((self + 0x1C));

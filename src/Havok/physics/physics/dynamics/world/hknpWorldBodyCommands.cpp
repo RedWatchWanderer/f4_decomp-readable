@@ -5887,7 +5887,7 @@ void hknpBody::setShape(const hknpShape* shape)
         shape->addReference();
         int shapeSize = shape->calcSize();
         m_shapeSizeDiv16 = (unsigned char)(shapeSize >> 4);
-        // large shapes, and shapes with flag 0x400 (its name is not known), are not handled on the SPU
+        // large shapes, and shapes with flag 0x400 (), are not handled on the SPU
         if (shapeSize > 0x800 || (shape->m_flags & ::hknpShape::SHAPE_NOT_SUPPORTED_ON_SPU))
             m_spuFlags |= FORCE_NARROW_PHASE_PPU;
     }

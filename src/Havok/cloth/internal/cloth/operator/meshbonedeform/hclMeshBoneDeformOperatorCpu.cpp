@@ -81,7 +81,7 @@ struct LocalHclMeshBoneDeformOperator {
     Bool hclMeshBoneDeformOperator_spuSupported(const Context* context) const;
 };
 
-// src: RTTI (slot 4 of hclMeshBoneDeformOperator's vtable); the function's name is not known. Answers (as a one-byte
+// src: RTTI (slot 4 of hclMeshBoneDeformOperator's vtable). Answers (as a one-byte
 // boolean by value) whether the operator's buffer has at most 0x400 vertices and 0x400 bones.
 Bool LocalHclMeshBoneDeformOperator::hclMeshBoneDeformOperator_spuSupported(const Context* context) const
 {

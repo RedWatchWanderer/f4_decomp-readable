@@ -116,7 +116,7 @@ struct PathFollowerStateKeepLastDirectionView {
     void* pCheckEndReachedFunctor;     // 28
 };
 
-// src: RTTI (slot 2 of PathFollowerStateKeepLastDirection's vtable); the function's name is not known. Saves the
+// src: RTTI (slot 2 of PathFollowerStateKeepLastDirection's vtable). Saves the
 // direction, the float at +0x20 and the saved ID of the object at +0x28.
 void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirectionView* state, KeepDirectionSaveStream* arStream, KeepDirectionIDMap* arFunctorMapper)
 {

@@ -71,7 +71,7 @@ unsigned char MovementHandlerAgentSpeedPassThrough_QClassAgentSaveType() { retur
 // @f4 0x142547b50  bspathfinding/MovementHandlerAgentSpeedPassThrough.cpp:65
 class MovementHandlerAgentSpeedPassThrough;
 
-// src: RTTI (slot 2 of MovementHandlerAgentSpeedPassThrough's vtable); the function's name is not known. Copies the
+// src: RTTI (slot 2 of MovementHandlerAgentSpeedPassThrough's vtable). Copies the
 // 32-bit value at +0x90 of the context's first record into +0x20 of its second record.
 void MovementHandlerAgentSpeedPassThrough_UpdateSmallDelta(MovementHandlerAgentSpeedPassThrough* object, char** context)
 {

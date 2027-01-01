@@ -174,7 +174,7 @@ extern "C" void JetpackEffect_FinishLoadGame(JetpackEffect* self)
 // @f4 0x140c60880  game/magic/JetpackEffect.cpp:149
 void ActiveEffect_Revert(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void JetpackEffect_Revert(char* self)
 {
     ActiveEffect_Revert(self);
@@ -404,7 +404,7 @@ JetpackActor* MagicTarget_GetTargetAsActor(MagicTarget* target);              //
 void JetpackEffect_JetpackStop(JetpackEffect* effect);                  // the step when +0xD8 is set
 void BSTEventSource_MenuModeChangeEvent_UnregisterSink(void* member, void* value);                  // updates the member with the effect's value
 
-// src: RTTI (slot 23 of JetpackEffect's vtable); the function's name is not known. Runs the base step; for a target
+// src: RTTI (slot 23 of JetpackEffect's vtable). Runs the base step; for a target
 // actor, runs JetpackEffect_JetpackStop when +0xD8 is set and, for the player, updates BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer's +0x70 member with +0xC8.
 void JetpackEffect_Finish(JetpackEffect* effect)
 {

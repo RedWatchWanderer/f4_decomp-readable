@@ -1262,7 +1262,7 @@ namespace BSResource {
     class MemoryFileStream;
 }
 
-// src: RTTI (slot 2 of BSResource::MemoryFileStream's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 2 of BSResource::MemoryFileStream's vtable). It does nothing (an empty virtual function).
 void BSResource_MemoryFileStream_DoClose(BSResource::MemoryFileStream* object)
 {
 }

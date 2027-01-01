@@ -214,7 +214,7 @@ struct PathFollowerStateUpdateData {
 };
 
 
-// src: RTTI (slot 1 of PathFollowerStatePlayIdle's vtable); the function's name is not known. Steps the idle
+// src: RTTI (slot 1 of PathFollowerStatePlayIdle's vtable). Steps the idle
 // state: 5 moves to 3; 3 waits while the context's idle still plays, then moves to 2; 2 reports 1.
 int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFollowerStateUpdateData* context)
 {

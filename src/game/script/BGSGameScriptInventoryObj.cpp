@@ -64,7 +64,7 @@ struct Obj {
 void* GameScript_FormOrInventoryObj_GetForm(Obj* self) { return self->usUniqueID == 0 ? self->pFormOrContainer : 0; }
 
 // @f4 0x1412c6540  game/script/BGSGameScriptInventoryObj.cpp:48
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void* GameScript_FormOrInventoryObj_GetContainer(char* self)
 {
     uint16_t value1 = *reinterpret_cast<uint16_t*>((self + 0x8));

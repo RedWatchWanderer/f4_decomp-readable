@@ -64,7 +64,7 @@ class bhkThreadMemorySource;
 
 void bhkThreadMemorySource_bufAlloc(bhkThreadMemorySource* object, const uint32_t* value);
 
-// src: RTTI (slot 1 of bhkThreadMemorySource's vtable); the function's name is not known. Hands the 32-bit value it is
+// src: RTTI (slot 1 of bhkThreadMemorySource's vtable). Hands the 32-bit value it is
 // given, by address, to bhkThreadMemorySource_bufAlloc.
 void bhkThreadMemorySource_blockAlloc(bhkThreadMemorySource* object, uint32_t ainBytes)
 {
@@ -167,7 +167,7 @@ extern "C" void* bhkThreadMemorySource_bufRealloc(bhkThreadMemorySource* self, v
 // @f4 0x141e22450  bshavok/bhkThreadMemorySource.cpp:1672
 class bhkThreadMemorySource;
 
-// src: RTTI (slot 8 of bhkThreadMemorySource's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of bhkThreadMemorySource's vtable). It does nothing (an empty virtual function).
 void bhkThreadMemorySource_getMemoryStatistics(bhkThreadMemorySource* object)
 {
 }
@@ -606,7 +606,7 @@ void bhkThreadMemorySource::GetHeapStats(HeapStats* apStats, bool abFullBlockInf
 namespace ns_bhkThreadMemorySource_ShouldTrySmallBlockPools {
 class bhkThreadMemorySource;
 
-// src: RTTI (slot 13 of bhkThreadMemorySource's vtable); the function's name is not known. Answers whether a block of
+// src: RTTI (slot 13 of bhkThreadMemorySource's vtable). Answers whether a block of
 // the given size is small enough (at most 0x200 bytes) for this source.
 bool bhkThreadMemorySource_ShouldTrySmallBlockPools(bhkThreadMemorySource* object, size_t auiSize)
 {

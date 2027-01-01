@@ -214,7 +214,7 @@ char* InterfaceStrings_QVignetteMenu();
 void UIMessageQueue_AddMessage(char*, char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void VignetteMenu_Call(char* self, char* arParams)
 {
     char* value1 = *reinterpret_cast<char**>((arParams + 0x30));

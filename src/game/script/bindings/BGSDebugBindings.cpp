@@ -507,7 +507,7 @@ namespace ns_GameScript_st_Debug_GetConfigName {
 char* BGSVersion_GetConfigName();
 void BSFixedString_ctor_char(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* GameScript_st_Debug_GetConfigName(char* arg0)
 {
     char* result1 = BGSVersion_GetConfigName();
@@ -521,7 +521,7 @@ namespace ns_GameScript_st_Debug_GetPlatformName {
 char* BGSVersion_GetTargetFileName();
 void BSFixedString_ctor_char(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* GameScript_st_Debug_GetPlatformName(char* arg0)
 {
     char* result1 = BGSVersion_GetTargetFileName();
@@ -535,7 +535,7 @@ namespace ns_GameScript_st_Debug_GetVersionNumber {
 char* BGSVersion_GetVersionNumber();
 void BSFixedString_ctor_char(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* GameScript_st_Debug_GetVersionNumber(char* arg0)
 {
     char* result1 = BGSVersion_GetVersionNumber();

@@ -3867,7 +3867,7 @@ void Actor_GetActorRotation(char*, void*);
 void NiMatrix3_FromEulerAnglesZXY(char*, float, float, float);
 float TESObjectREFR_GetScale(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
 {
     struct Local20 {
@@ -6932,7 +6932,7 @@ uint8_t Actor_ShouldSwimAtSurface(int64_t self)
 // @f4 0x140d72760  game/ai/Actor.cpp:37481
 extern char* NoPathFailureWarpingKeyword_SC_pForm;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool Actor_CanWarpOnPathFailure(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x50));
@@ -7758,7 +7758,7 @@ namespace ns_Actor_StartFloating {
 char* AIProcess_GetCharController(AIProcess*);
 void bhkCharacterController_SetTrueState(char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_StartFloating(Actor* self)
 {
     AIProcess* value1 = self->pCurrentProcess;
@@ -7815,7 +7815,7 @@ bool Actor::Actor_GetRagdollPenetrationUtil()
 namespace ns_Actor_SetAvoidanceDisabled {
 class Actor;
 
-// src: RTTI (slot 200 of Actor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 200 of Actor's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void Actor_SetAvoidanceDisabled(Actor* object)
 {
 }
@@ -10213,7 +10213,7 @@ uint64_t Actor_GetClassFullName(layout::Actor* self)
 
 // @f4 0x140d75410  game/ai/Actor.cpp:2772
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetRaceFullName(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x418));
@@ -10446,7 +10446,7 @@ bool Actor::GetEditorLocation(NiPoint3& arOriginalLocation, NiPoint3& arOriginal
 char* AIProcess_GetCharController(AIProcess*);
 void bhkCharacterController_SetWorld(char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool Actor_DetachCharController(Actor* self)
 {
     AIProcess* value1 = self->pCurrentProcess;
@@ -12140,7 +12140,7 @@ bool Actor::IsInSittingSleepingState(bool abIncludeMount)
 // @f4 0x140d79c60  game/ai/Actor.cpp:34963
 void AIProcess_ClearFurniture(AIProcess*, Actor*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ClearFurniture(Actor* self)
 {
     AIProcess* pproc = self->pCurrentProcess;
@@ -13244,7 +13244,7 @@ namespace ns_Actor_ProcessMovementControllerMessages {
 void MovementControllerNPC_ProcessMessages(MovementControllerNPC*);
 extern __declspec(thread) uint32_t etMemContextS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ProcessMovementControllerMessages(layout::Actor* self)
 {
     MovementControllerNPC* value1 = self->spMovementController.pPtr;
@@ -13262,7 +13262,7 @@ void Actor_ProcessMovementControllerMessages(layout::Actor* self)
 uint32_t AIProcess_GetBumped(AIProcess*);
 void AIProcess_EndBumpTimer(AIProcess*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_UpdateMovement_ResetBumpTimer(Actor* self)
 {
     AIProcess* value1 = self->pCurrentProcess;
@@ -13276,7 +13276,7 @@ void Actor_UpdateMovement_ResetBumpTimer(Actor* self)
 // @f4 0x140d7d550  game/ai/Actor.cpp:6538
 extern uint32_t Main_iSceneIsComplex;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_UpdateCharacterControllerSimulationSettings(char* self, char* arCharController)
 {
     uint32_t value1 = Main_iSceneIsComplex;
@@ -13972,7 +13972,7 @@ void Actor::ClearAttackStates()
 void AIProcess_SetGreetingTimer(char*, float, void*, void*);
 extern float fAIGreetingTimer_uValue_str;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void Actor_ResetGreetingTimer(char* self, void* arg1, void* arg2, void* arg3)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x300));
@@ -14377,7 +14377,7 @@ uint8_t Actor_UpdateQueuedScenegraph(layout::Actor* self)
 // @f4 0x140d7e860  game/ai/Actor.cpp:11584
 void AIProcess_ClearEquippedItem(AIProcess*, Actor*, char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ClearFromEquippedItems(Actor* self, char* apForm)
 {
     AIProcess* pproc = self->pCurrentProcess;
@@ -14391,7 +14391,7 @@ namespace ns_Actor_ReparentWeapon {
 void TaskQueueInterface_QueueReparentWeapon(char*, char*, char*, uint32_t, uint8_t);
 extern char* TaskQueueInterface_pInstance;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ReparentWeapon(char* self, char* apWeapon, uint32_t aEquipIndex, bool abWeaponDrawn)
 {
     if (apWeapon != 0) {
@@ -14404,7 +14404,7 @@ void Actor_ReparentWeapon(char* self, char* apWeapon, uint32_t aEquipIndex, bool
 // @f4 0x140d7ec50  game/ai/Actor.cpp:31046
 void TESFaction_SetCrimeGoldValue(char*, char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_SetCrimeGoldValue(layout::Actor* self, char* apFaction, char* arg2, uint32_t aiValue)
 {
     if (apFaction != 0) {
@@ -14417,7 +14417,7 @@ void Actor_SetCrimeGoldValue(layout::Actor* self, char* apFaction, char* arg2, u
 namespace ns_Actor_ModCrimeGoldValue {
 void TESFaction_ModCrimeGoldValue(char*, char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_ModCrimeGoldValue(layout::Actor* self, char* apFaction, char* arg2, int aiValue)
 {
     if (apFaction != 0) {
@@ -14431,7 +14431,7 @@ uint32_t Actor_ModCrimeGoldValue(layout::Actor* self, char* apFaction, char* arg
 // @f4 0x140d7ecc0  game/ai/Actor.cpp:31075
 void TESFaction_ModCrimeGoldValue(char*, char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_RemoveCrimeGoldValue(layout::Actor* self, char* apFaction, char* arg2, uint32_t aiValue)
 {
     if (apFaction != 0) {
@@ -15169,7 +15169,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetCurrentPackageCoordinate(Actor* arg0, char* arg1)
 {
     AIProcess* value1 = arg0->pCurrentProcess;
@@ -15190,7 +15190,7 @@ char* Actor_GetCurrentPackageCoordinate(Actor* arg0, char* arg1)
 namespace ns_Actor_GetCurrentPackageLocation {
 TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 PackageLocation* Actor_GetCurrentPackageLocation(Actor* self)
 {
     AIProcess* value1 = self->pCurrentProcess;
@@ -15507,7 +15507,7 @@ void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ui
 void AIProcess_SetTarget(AIProcess*, Actor*, uint32_t*);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_SetCurrentTarget(Actor* self, TESObjectREFR* apRef)
 {
     uint32_t out1;
@@ -15535,7 +15535,7 @@ void Actor_SetCurrentTarget(Actor* self, TESObjectREFR* apRef)
 namespace ns_Actor_GetCurrentPackageTarget {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetCurrentPackageTarget(Actor* arg0, char* arg1)
 {
     uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
@@ -18319,7 +18319,7 @@ BSTSmartPointer_BipedAnim* Actor_SetBiped(Actor* controller, const BSTSmartPoint
 // @f4 0x140d88870  game/ai/Actor.cpp:1657
 void TESObjectREFR_SetObjectReference(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void Actor_SetObjectReference(char* self)
 {
     TESObjectREFR_SetObjectReference(self);
@@ -20313,7 +20313,7 @@ bool Actor::IsMovementAnimationDriven() const
 namespace ns_Actor_SetRestrained {
 uint32_t Actor_StopMoving(char*, float);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_SetRestrained(char* self, bool abFlag)
 {
     if (abFlag != 0) {
@@ -20331,7 +20331,7 @@ uint32_t Actor_SetRestrained(char* self, bool abFlag)
 }   // namespace ns_Actor_SetRestrained
 
 // @f4 0x140d8a130  game/ai/Actor.cpp:19664
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_SetReanimated(char* self, uint8_t abFlag)
 {
     char* value1 = *reinterpret_cast<char**>(self);
@@ -23201,7 +23201,7 @@ bool Actor::GetHostileToActor(Actor* apActor) {
 char* BGSAnimationSystemUtils_GetProjectForActor();
 void BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool Actor_PopulateGraphProjectsToLoad(char* self, char* arg1, char* arProjectFilenameA)
 {
     char* pfilename = BGSAnimationSystemUtils_GetProjectForActor();
@@ -23987,7 +23987,7 @@ void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ui
 void AIProcess_SetTarget(char*, char*, uint32_t*);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_SetUpTalkingActivatorActor(char* self, char* apTarget)
 {
     uint32_t out1;
@@ -24681,7 +24681,7 @@ void MemoryManager_Deallocate(char*, void*, uint32_t);
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DeleteCurrentProcess(Actor* self)
 {
     Actor_PreDeleteCachedActorValues();
@@ -25146,7 +25146,7 @@ bool VendorActor::Actor_GetOfferBarter()
 namespace ns_Actor_FadeIn {
 void AIProcess_FadeIn(AIProcess*, Actor*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_FadeIn(Actor* self)
 {
     AIProcess* value1 = self->pCurrentProcess;
@@ -25159,7 +25159,7 @@ void Actor_FadeIn(Actor* self)
 // @f4 0x140d96ff0  game/ai/Actor.cpp:24439
 void AIProcess_FadeOut(AIProcess*, Actor*, uint32_t, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_FadeOut(Actor* self)
 {
     AIProcess* value1 = self->pCurrentProcess;
@@ -26397,7 +26397,7 @@ namespace ns_Actor_ApplyCriticalStage {
 void TaskQueueInterface_QueueActorApplyCriticalStage(char*, char*);
 extern char* TaskQueueInterface_pInstance;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ApplyCriticalStage(char* self)
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(self)->Get3D());

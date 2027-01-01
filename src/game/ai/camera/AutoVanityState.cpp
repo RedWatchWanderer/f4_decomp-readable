@@ -315,7 +315,7 @@ struct AutoVanityState {
     float fAutoVanityRot;            // 28
 };
 
-// src: RTTI (slot 9 of AutoVanityState's vtable); the function's name is not known. When the camera has a target,
+// src: RTTI (slot 9 of AutoVanityState's vtable). When the camera has a target,
 // updates the player, keeps the target's slot-199 value at +0x28 and runs SendHUDMessage_AutoVanityMode.
 void AutoVanityState_Begin(AutoVanityState* state)
 {

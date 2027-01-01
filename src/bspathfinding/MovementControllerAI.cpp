@@ -62,7 +62,7 @@ struct MovementControllerAI {
     virtual void* GetInterface(const void* const* id);
 };
 
-// src: RTTI (slot 5 of the vtables of MovementControllerNPC and MovementControllerAI); the function's name is not known.
+// src: RTTI (slot 5 of the vtables of MovementControllerNPC and MovementControllerAI).
 // Returns the controller's own interface for MovementManager_CurrentMovementStateInterfaceName, or BSTSingletonImplicit_NullMovementState_QInstance's answer when it has none.
 void* MovementControllerAI_QCurrentState(MovementControllerAI* object)
 {

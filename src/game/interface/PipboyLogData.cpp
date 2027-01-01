@@ -278,7 +278,7 @@ void PipboyLogData::DoClearData() {
 // @f4 0x140c1de30  game/interface/PipboyLogData.cpp:115
 uint32_t TESObjectREFR_Events_UnregisterForTrackedStatsEvent(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t PipboyLogData_DoClearSink(char* self)
 {
     if (self != 0) {
@@ -290,7 +290,7 @@ uint32_t PipboyLogData_DoClearSink(char* self)
 // @f4 0x140c1de50  game/interface/PipboyLogData.cpp:163
 void PipboyLogData_UpdateStat(char*, char*, uint32_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t PipboyLogData_ProcessEvent(char* self, char* evt)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((evt + 0x8));

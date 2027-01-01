@@ -521,7 +521,7 @@ bool ObjectListItem::Validate(BGSPackageDataValidationContext&) const
 namespace ns_ObjectListItem_QType {
 extern void* kPackageDataObjectListTypeName;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a03000.
+// src: PDB 1.10.155 (name); a global accessor. Returns the address of global 0x145a03000.
 void* ObjectListItem_QType()
 {
     return &kPackageDataObjectListTypeName;

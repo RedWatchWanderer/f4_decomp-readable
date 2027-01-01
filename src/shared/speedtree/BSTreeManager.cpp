@@ -1432,7 +1432,7 @@ float BSPrecisionTimer::ElapsedTime()
 namespace ns_BSFadeNodeCuller_GetRTTI {
 extern void* BSFadeNodeCuller_ms_RTTI;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x146732c90.
+// src: PDB 1.10.155 (name); a global accessor. Returns the address of global 0x146732c90.
 void* BSFadeNodeCuller_GetRTTI()
 {
     return &BSFadeNodeCuller_ms_RTTI;

@@ -349,7 +349,7 @@ bool ActorState::ActorState_DoGetMoveModeBits(uint16_t asBits) const
 // @f4 0x140e23090  game/ai/ActorState.cpp:160
 class Actor;
 
-// src: RTTI (slot 38 of Actor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 38 of Actor's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void ActorState_SetReloadingImpl(Actor* object)
 {
 }

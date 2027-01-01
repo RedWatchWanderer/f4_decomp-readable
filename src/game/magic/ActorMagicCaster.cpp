@@ -486,7 +486,7 @@ void MagicCaster_FinishCast(ActorMagicCaster* caster);   // the step without an 
 void MagicCaster_StartCast(ActorMagicCaster* caster);   // the interrupt step
 bool SourceActionMap_DoAction(MagicItem* spell, uint32_t id);  // whether the spell continues for the slot's ID
 
-// src: RTTI (slot 6 of ActorMagicCaster's vtable); the function's name is not known. Without an actor runs
+// src: RTTI (slot 6 of ActorMagicCaster's vtable). Without an actor runs
 // MagicCaster_FinishCast; for an actor in state 2, for slots 3 and 4, for a slot whose table ID is 0x18A, or when the current
 // spell does not continue, runs MagicCaster_StartCast.
 void ActorMagicCaster_StartReadyImpl(ActorMagicCaster* caster)
@@ -2623,7 +2623,7 @@ void* ActorMagicCaster_LoadReticuleController(char* apLoadGameBuffer)
 // @f4 0x140c54400  game/magic/ActorMagicCaster.cpp:1304
 void ShadowSceneNode_AddLight_BSLight(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ActorMagicCaster_ReAddLight(char* self, char* arShadowSceneNode)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0xC8));

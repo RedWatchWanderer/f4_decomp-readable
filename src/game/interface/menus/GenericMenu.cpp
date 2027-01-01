@@ -107,7 +107,7 @@ void GenericMenu_MapCodeObjectFunctions(void* apArg1)
 // @f4 0x140b33710  game/interface/menus/GenericMenu.cpp:175
 extern uint8_t GenericMenu_bRendersOnGeometry;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GenericMenu_PreDisplay(GenericMenu* self)
 {
     uint8_t value1 = GenericMenu_bRendersOnGeometry;

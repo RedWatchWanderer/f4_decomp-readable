@@ -3375,7 +3375,7 @@ bool BSTScatterTableBase_GetAtImpl_uint64_BSLog(BSTScatterTableBase* map, const 
 namespace ns_GameScript_ProfileCallQueryTranslator_GetFunctionName {
 void GameScript_ProfileCallQueryTranslator_CallQuery(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* GameScript_ProfileCallQueryTranslator_GetFunctionName(char* self)
 {
     GameScript_ProfileCallQueryTranslator_CallQuery(self);
@@ -3533,7 +3533,7 @@ BSTScatterTableEntry_unsigned___int64_BSLog_ptr* BSTScatterTableKernel::GetNewEn
 namespace ns_GameScript_ProfileCallQueryTranslator_GetScriptName {
 void GameScript_ProfileCallQueryTranslator_CallQuery(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* GameScript_ProfileCallQueryTranslator_GetScriptName(char* self)
 {
     GameScript_ProfileCallQueryTranslator_CallQuery(self);
@@ -3590,7 +3590,7 @@ void RawProfileCallQuery::GetSelfVariable(unsigned __int64 arkVar) { BSScript_Va
 namespace ns_GameScript_ProfileCallQueryTranslator_GetStateName {
 void GameScript_ProfileCallQueryTranslator_CallQuery(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* GameScript_ProfileCallQueryTranslator_GetStateName(char* self)
 {
     GameScript_ProfileCallQueryTranslator_CallQuery(self);

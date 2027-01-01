@@ -732,7 +732,7 @@ float CombatAIFormulas_CalcChargeDistance(void* apActor)
 // @f4 0x14123c640  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:263
 layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 float CombatAIFormulas_CalcFlipThrowProbability(void* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
@@ -745,7 +745,7 @@ float CombatAIFormulas_CalcFlipThrowProbability(void* apActor)
 class Actor;
 layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 float CombatAIFormulas::CalcSprintChargeProbability(Actor* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
@@ -759,7 +759,7 @@ float CombatAIFormulas::CalcSprintChargeProbability(Actor* apActor)
 class Actor;
 layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 float CombatAIFormulas::CalcSideswipeProbability(Actor* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
@@ -773,7 +773,7 @@ float CombatAIFormulas::CalcSideswipeProbability(Actor* apActor)
 class Actor;
 layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 float CombatAIFormulas::CalcDisengageProbability(Actor* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
@@ -785,7 +785,7 @@ float CombatAIFormulas::CalcDisengageProbability(Actor* apActor)
 // @f4 0x14123c6c0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:296
 layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t CombatAIFormulas_CalcThrowMaxTargets(void* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);

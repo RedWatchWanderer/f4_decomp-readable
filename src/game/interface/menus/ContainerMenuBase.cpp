@@ -85,7 +85,7 @@ namespace ns_DisableHeavyItemsFunc_SetContainerRef {
 class DisableHeavyItemsFunc;
 void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void DisableHeavyItemsFunc_SetContainerRef(DisableHeavyItemsFunc* self, layout::BSPointerHandle_TESObjectREFR* arContainerRef)
 {
     uint32_t l38;
@@ -355,7 +355,7 @@ void BarterMenu::ContainerMenuBase_AdvanceMovie(float afTimeDelta, unsigned auiT
 // @f4 0x140b0a880  game/interface/menus/ContainerMenuBase.cpp:685
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ContainerMenuBase_MapCodeObjectFunctions(char* self)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "PlaySound", 0);
@@ -513,7 +513,7 @@ void InventoryUserUIInterface_SetInventoryRef(char*, uint32_t*);
 void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 void BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink(char*, char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ContainerMenuBase_SetContainerRef(layout::ContainerMenuBase* self, layout::BSPointerHandle_TESObjectREFR* ahContainerRef)
 {
     uint32_t value1 = ahContainerRef->iBits;
@@ -534,7 +534,7 @@ void ContainerMenuBase_SetContainerRef(layout::ContainerMenuBase* self, layout::
 // @f4 0x140b0b810  game/interface/menus/ContainerMenuBase.cpp:624
 void BSGFxShaderFXTarget_SetToHUDColor(BSGFxShaderFXTarget*, bool);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ContainerMenuBase_SetContainerMenuMode(layout::ContainerMenuBase* self, uint32_t aeMode)
 {
     uint32_t value1 = aeMode - 1;
@@ -659,7 +659,7 @@ extern "C" uint32_t ContainerMenuBase_ProcessEvent(void* self, void* arg)
 namespace ns_ContainerMenuBase_ConfirmInvestment {
 class ContainerMenuBase;
 
-// src: RTTI (slot 20 of ContainerMenuBase's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 20 of ContainerMenuBase's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void ContainerMenuBase_ConfirmInvestment(ContainerMenuBase* object)
 {
 }
@@ -699,7 +699,7 @@ bool ContainerMenuBase_GetIsItemEquipped(const BarterMenu*)
 namespace ns_ContainerMenuBase_ToggleItemEquipped {
 class BarterMenu;
 
-// src: RTTI (slot 25 of BarterMenu's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 25 of BarterMenu's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void ContainerMenuBase_ToggleItemEquipped(BarterMenu* object)
 {
 }
@@ -810,7 +810,7 @@ void* ContainerMenuBase_GetInventoryItemByListIndex(layout::ContainerMenuBase* s
 namespace ns_ContainerMenuBase_UpdateItemPickpocketInfo {
 class BarterMenu;
 
-// src: RTTI (slot 31 of BarterMenu's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 31 of BarterMenu's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void ContainerMenuBase_UpdateItemPickpocketInfo(BarterMenu* object)
 {
 }

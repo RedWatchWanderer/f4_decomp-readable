@@ -158,7 +158,7 @@ void SWFToCodeFunctionHandler_UnregisterCodeObject(SWFToCodeFunctionHandler* apA
 namespace ns_SWFToCodeFunctionHandler_MapCodeObjectFunctions {
 class ButtonBarMenu;
 
-// src: RTTI (slot 2 of ButtonBarMenu's vtable, shared with 14 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 2 of ButtonBarMenu's vtable, shared with 14 other vtables). It does nothing (an empty virtual function).
 void SWFToCodeFunctionHandler_MapCodeObjectFunctions(ButtonBarMenu* object)
 {
 }
@@ -168,7 +168,7 @@ void SWFToCodeFunctionHandler_MapCodeObjectFunctions(ButtonBarMenu* object)
 namespace ns_SWFToCodeFunctionHandler_Call {
 class ButtonBarMenu;
 
-// src: RTTI (slot 1 of ButtonBarMenu's vtable, shared with 14 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 1 of ButtonBarMenu's vtable, shared with 14 other vtables). It does nothing (an empty virtual function).
 void SWFToCodeFunctionHandler_Call(ButtonBarMenu* object)
 {
 }

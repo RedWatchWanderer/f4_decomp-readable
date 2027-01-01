@@ -46,7 +46,7 @@ void MemoryManagerFile_dtor(MemoryManagerFile* apThis)
 // @f4 0x140d55240  game/misc/MemoryManagerFile.cpp:38
 uint32_t BSSystemFile_DoRead(char*, char*, char*, uint32_t*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t MemoryManagerFile_Read(MemoryManagerFile* self, char* apData, char* aSize)
 {
     uint32_t uiread;
@@ -60,7 +60,7 @@ uint32_t MemoryManagerFile_Read(MemoryManagerFile* self, char* apData, char* aSi
 // @f4 0x140d55270  game/misc/MemoryManagerFile.cpp:52
 uint32_t BSSystemFile_DoWrite(char*, char*, char*, uint32_t*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t MemoryManagerFile_Write(MemoryManagerFile* self, char* apData, char* aSize)
 {
     uint32_t uiwritten;
@@ -74,7 +74,7 @@ uint32_t MemoryManagerFile_Write(MemoryManagerFile* self, char* apData, char* aS
 // @f4 0x140d552a0  game/misc/MemoryManagerFile.cpp:64
 uint32_t BSSystemFile_DoGetSize(char*, uint32_t*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t MemoryManagerFile_Size(MemoryManagerFile* self)
 {
     uint32_t uisize;

@@ -1697,7 +1697,7 @@ ModelReferenceModel* ReferenceEffect_GetTargetActor(ModelReferenceEffectBase* ef
 void BSAnimationGraphManager_AddDependentManager(BSAnimationGraphManager* node, void** first, bool flag) throw();              // applies the first value
 void BSAnimationGraphManager_RemoveDependentManager(BSAnimationGraphManager* node, void** second) throw();                        // applies the second value
 
-// src: RTTI (slot 13 of ModelReferenceEffect's vtable for its base at +0x48); the function's name is not known. Gets
+// src: RTTI (slot 13 of ModelReferenceEffect's vtable for its base at +0x48). Gets
 // the model's node and applies each value that is set to it.
 void ModelReferenceEffect_PostChangeAnimationManager(ModelReferenceEffect* base, void** arspNewAnimGraphMgr, void** arspOldAnimGraphMgr)
 {
@@ -1886,7 +1886,7 @@ uint8_t ModelReferenceEffect_AttachHitEffectArt();
 void ModelReferenceEffect_RestoreLoadedAnimationData(ModelReferenceEffect*);
 void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ModelReferenceEffect_FinishArtReady(ModelReferenceEffect* self)
 {
     uint8_t result1 = ModelReferenceEffect_AttachHitEffectArt();
@@ -2289,7 +2289,7 @@ void ConcreteTempEffectFactory_ModelReferenceEffect_9_Create()
 
 // @f4 0x140c76cb0  game/magic/ReferenceEffect.h:139
 namespace ns_ReferenceEffect_GetClearWhenCellIsUnloaded {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ReferenceEffect_GetClearWhenCellIsUnloaded(ReferenceEffect* self)
 {
     ReferenceEffectController* value1 = self->pController;
@@ -2301,7 +2301,7 @@ bool ReferenceEffect_GetClearWhenCellIsUnloaded(ReferenceEffect* self)
 }   // namespace ns_ReferenceEffect_GetClearWhenCellIsUnloaded
 
 // @f4 0x140c76cd0  game/magic/ReferenceEffect.h:111
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ReferenceEffect_GetManagerHandlesSaveLoad(ReferenceEffect* self)
 {
     ReferenceEffectController* value1 = self->pController;

@@ -182,7 +182,7 @@ public:
     bool bisConnected;            // 68
 };
 
-// src: RTTI (slot 1 of BSCompanionSocket's vtable); the function's name is not known. Runs the base socket's
+// src: RTTI (slot 1 of BSCompanionSocket's vtable). Runs the base socket's
 // transfer and, when nothing moved and the result is one of the disconnect codes, marks the companion disconnected.
 BSSocketError BSCompanionSocket::BSCompanionSocket_Receive(void* apBuffer, void* auiBufferSize, uint64_t* aruiBytesReceived)
 {

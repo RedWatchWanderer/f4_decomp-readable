@@ -16,7 +16,7 @@ unsigned int bhkCharacterStateFlying_getType(const bhkCharacterStateFlying*)
 // @f4 0x141e14dc0  bshavok/bhkCharacterStateFlying.cpp:23
 class bhkCharacterStateFlying;
 
-// src: RTTI (slot 9 of bhkCharacterStateFlying's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 9 of bhkCharacterStateFlying's vtable). It does nothing (an empty virtual function).
 void bhkCharacterStateFlying_Update(bhkCharacterStateFlying* object)
 {
 }

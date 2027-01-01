@@ -353,7 +353,7 @@ extern char UserEvents_QCursor_CursorStr[];
 extern char* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern uint32_t UserEvents_QCursor_local_static_guard;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void CursorMenu_RefreshInputContext()
 {
     for (;;) {

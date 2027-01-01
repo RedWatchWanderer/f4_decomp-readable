@@ -103,7 +103,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 extern uint32_t cbuffer_1112;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MemoryLevelManager_CheckMemoryLevel(char* self)
 {
     int value1 = MemoryManager_Instance_uiinitFence;

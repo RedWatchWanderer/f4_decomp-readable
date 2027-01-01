@@ -20,7 +20,7 @@
 namespace ns_bhkQuadOrientationController_SetSizeImpl {
 class bhkQuadOrientationController;
 
-// src: RTTI (slot 1 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 1 of bhkQuadOrientationController's vtable). It does nothing (an empty virtual function).
 void bhkQuadOrientationController_SetSizeImpl(bhkQuadOrientationController* object)
 {
 }
@@ -133,7 +133,7 @@ int bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterContr
 // @f4 0x141e16b60  bshavok/bhkQuadOrientationController.cpp:642
 class bhkQuadOrientationController;
 
-// src: RTTI (slot 5 of bhkQuadOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of bhkQuadOrientationController's vtable). It does nothing (an empty virtual function).
 void bhkQuadOrientationController_AdjustMovingBumpedObjectImpl(bhkQuadOrientationController* object)
 {
 }

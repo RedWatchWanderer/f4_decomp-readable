@@ -315,7 +315,7 @@ Actor* MagicTarget_GetTargetAsActor(MagicTarget* target);                       
 void ValueModifierEffect_Start(ParalysisEffect* effect);                                     // the base effect's finish
 void TaskQueueInterface_QueueActorKnockParalyze(ProcessLists* lists, Actor* actor, uint32_t flags);  // updates the actor in the lists
 
-// src: RTTI (slot 22 of ParalysisEffect's vtable); the function's name is not known. Unless the target actor's slot
+// src: RTTI (slot 22 of ParalysisEffect's vtable). Unless the target actor's slot
 // 192 (true) holds, runs the base finish, updates the actor in the process lists and calls its slot 97 with 0.
 void ParalysisEffect_Start(ParalysisEffect* effect)
 {

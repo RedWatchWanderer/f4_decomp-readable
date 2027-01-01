@@ -159,7 +159,7 @@ void SettingHandlerMap_SettingUpdated(char*);
 extern char bDialogueSubtitles_G[];
 extern uint8_t bDialogueSubtitles_G_uValue_str;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void SubtitleManager::SetDialogueSubtitlesEnabled(bool abFlag)
 {
     bDialogueSubtitles_G_uValue_str = abFlag;

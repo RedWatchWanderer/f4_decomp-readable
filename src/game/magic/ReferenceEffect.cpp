@@ -202,7 +202,7 @@ namespace ns_ReferenceEffect_InitializeBipedAnimHitEffect {
 void ProcessLists_AddTempEffect(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ReferenceEffect_InitializeBipedAnimHitEffect(char* apEffect)
 {
     char* value1 = *reinterpret_cast<char**>(apEffect);
@@ -222,7 +222,7 @@ bool ReferenceEffect_InitializeBipedAnimHitEffect(char* apEffect)
 namespace ns_ReferenceEffect_Suspend {
 class ModelReferenceEffect;
 
-// src: RTTI (slot 59 of ModelReferenceEffect's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 59 of ModelReferenceEffect's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void ReferenceEffect_Suspend(ModelReferenceEffect* object)
 {
 }
@@ -232,7 +232,7 @@ void ReferenceEffect_Suspend(ModelReferenceEffect* object)
 namespace ns_ReferenceEffect_Resume {
 class ModelReferenceEffect;
 
-// src: RTTI (slot 60 of ModelReferenceEffect's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 60 of ModelReferenceEffect's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void ReferenceEffect_Resume(ModelReferenceEffect* object)
 {
 }
@@ -242,7 +242,7 @@ void ReferenceEffect_Resume(ModelReferenceEffect* object)
 namespace ns_ReferenceEffect_Update3D {
 class ModelReferenceEffect;
 
-// src: RTTI (slot 61 of ModelReferenceEffect's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 61 of ModelReferenceEffect's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void ReferenceEffect_Update3D(ModelReferenceEffect* object)
 {
 }
@@ -1007,7 +1007,7 @@ void ReferenceEffect::GetAimVectorEndpoint(TESObjectREFR* apReference, NiPoint3&
 // @f4 0x140c7c7c0  game/magic/ReferenceEffect.cpp:130
 
 
-// src: RTTI (slot 67 of ReferenceEffect's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 67 of ReferenceEffect's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void ReferenceEffect::DetachImpl()
 {
 }
@@ -1417,7 +1417,7 @@ void ReferenceEffect_SetOwnController(FlagObject *self, unsigned char abOwn)
 // @f4 0x140c7ce10  game/magic/ReferenceEffect.h:127
 
 
-// src: RTTI (slot 64 of ReferenceEffect's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 64 of ReferenceEffect's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void ReferenceEffect::UpdatePosition()
 {
 }

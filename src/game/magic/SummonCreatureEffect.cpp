@@ -152,7 +152,7 @@ void SummonCreatureEffect_dtor(ActiveEffect *self) // SummonCreatureEffect::~Sum
 // @f4 0x140c852c0  game/magic/SummonCreatureEffect.cpp:412
 void ActiveEffect_ClearTargetImpl(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void SummonCreatureEffect_ClearTargetImpl(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0xB8));

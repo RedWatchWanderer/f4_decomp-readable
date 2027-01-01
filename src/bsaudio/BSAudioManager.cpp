@@ -4512,7 +4512,7 @@ void BSAudioManager_ProcessMessages(BSAudioManager* manager);   // processes que
 void BSSystemFileStreamer_Signal();                              // a per-round update
 void BSAudioManager_ProcessSoundUpdates(BSAudioManager* manager);   // updates playing sounds
 
-// src: RTTI (slot 1 of BSAudioManagerThread's vtable, its thread body); the function's name is not known. Waits for
+// src: RTTI (slot 1 of BSAudioManagerThread's vtable, its thread body). Waits for
 // the start signal, then runs the audio manager's update rounds until told to stop, and signals that it is done.
 uint32_t BSAudioManagerThread_ThreadProc(BSAudioManagerThread* thread)
 {

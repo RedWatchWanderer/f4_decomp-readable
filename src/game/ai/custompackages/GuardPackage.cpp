@@ -473,7 +473,7 @@ struct GuardActorPackageDataView {
     GuardPackageMember* pWarnFromLoc;   // 38
 };
 
-// src: RTTI (slot 7 of GuardActorPackageData's vtable); the function's name is not known. Calls slot 26 with the
+// src: RTTI (slot 7 of GuardActorPackageData's vtable). Calls slot 26 with the
 // context's buffer on each member that is set: +0x20, +0x18, +0x28, then +0x38.
 void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, GuardPackageContext* apLoadGameBuffer)
 {

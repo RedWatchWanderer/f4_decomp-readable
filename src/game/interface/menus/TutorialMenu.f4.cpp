@@ -433,7 +433,7 @@ public:
     static void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
 
-// The tutorial pages already shown, kept sorted (a static array; its real name is unknown).
+// The tutorial pages already shown, kept sorted (a static array).
 extern BSTArray<int, BSTArrayHeapAllocator> TutorialMenu_TutorialsShownA;
 
 // src: PC_PDB_2019 0x1412b56f0

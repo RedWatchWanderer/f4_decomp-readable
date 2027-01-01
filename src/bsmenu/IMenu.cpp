@@ -1105,7 +1105,7 @@ bool IMenu_CacheShaderFXQuadsForRenderer_Impl(const IMenu*)
 // @f4 0x14210fbd0  bsmenu/IMenu.h:93
 class IMenu;
 
-// src: RTTI (slot 10 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 10 of IMenu's vtable). It does nothing (an empty virtual function).
 void IMenu_OnMenuDisplayStateChanged(IMenu* object)
 {
 }
@@ -1129,7 +1129,7 @@ unsigned char IMenu_QPassesTopMenuTest(void* self, void* a2)
 // @f4 0x14210fc00  bsmenu/IMenu.h:91
 class IMenu;
 
-// src: RTTI (slot 8 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of IMenu's vtable). It does nothing (an empty virtual function).
 void IMenu_SetIsTopButtonBar(IMenu* object)
 {
 }
@@ -1137,7 +1137,7 @@ void IMenu_SetIsTopButtonBar(IMenu* object)
 // @f4 0x14210fc10  bsmenu/IMenu.h:133
 class IMenu;
 
-// src: RTTI (slot 18 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 18 of IMenu's vtable). It does nothing (an empty virtual function).
 void IMenu_SetViewportRect(IMenu* object)
 {
 }
@@ -1145,7 +1145,7 @@ void IMenu_SetViewportRect(IMenu* object)
 // @f4 0x14210fc20  bsmenu/IMenu.h:132
 class IMenu;
 
-// src: RTTI (slot 17 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 17 of IMenu's vtable). It does nothing (an empty virtual function).
 void IMenu_TransferCachedShaderFXQuadsForRenderer(IMenu* object)
 {
 }

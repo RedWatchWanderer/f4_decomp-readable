@@ -332,7 +332,7 @@ struct DebugText {
 uint32_t DebugText_Print(DebugText* text, const char* line, float x, float y, uint32_t color, int unk1, float duration,
                    int unk2, void* unk3);  // queues one line of debug text; returns its ID
 
-// src: RTTI (slot 7 of DebugText's vtable); the function's name is not known. Formats the line,
+// src: RTTI (slot 7 of DebugText's vtable). Formats the line,
 // queues it at the corner's position, moves the corner down one line and returns the queued line's ID.
 uint32_t DebugText_VAPrintLine(DebugText* text, int aeLocation, uint32_t aeJustify, const char* apFormatString, va_list aArgs, void* apColor)
 {

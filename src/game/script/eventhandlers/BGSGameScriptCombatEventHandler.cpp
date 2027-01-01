@@ -3364,7 +3364,7 @@ namespace GameScript
 namespace ns_GameScript_Internal_HitRegistrationList_Save {
 void GameScript_SaveMap_HitFilterSet(char*, uint64_t*, void*, char*, char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_Internal_HitRegistrationList_Save(char* self, char* aSaveLoadInterface, char* aHandleReaderWriter, char* arStorage)
 {
     struct Local30 {
@@ -3454,7 +3454,7 @@ void HitRegistrationList::GameScript_Internal_HitRegistrationList_ForceReleaseOb
 namespace ns_GameScript_Internal_HitRegistrationList_HandleChanged {
 void BSTScatterTableBase_ForEachImpl_lambda_a7fcc10d(char*, void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_Internal_HitRegistrationList_HandleChanged(char* self, char* aOldHandle, char* aNewHandle)
 {
     struct Local20 {
@@ -4256,7 +4256,7 @@ void MagicEffectApplyRegistrationList::GameScript_Internal_MagicEffectApplyRegis
 namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_HandleChanged {
 void BSTScatterTableBase_ForEachImpl_lambda_34c6faf9(char*, void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_Internal_MagicEffectApplyRegistrationList_HandleChanged(char* self, char* aOldHandle, char* aNewHandle)
 {
     struct Local20 {

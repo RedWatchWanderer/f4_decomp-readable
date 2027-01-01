@@ -292,7 +292,7 @@ WorkshopEventTarget* Interface3D_Renderer_GetByName(void* source) throw();      
 void Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer(WorkshopEventTarget* target, void* first, void* second) throw(); // fills the target from the two lists
 void GameMenuBase_TransferCachedShaderFXQuadsForRenderer(WorkshopMenu* menu, const BSFixedString* event); // the menu's own event handling
 
-// src: RTTI (slot 17 of WorkshopMenu's vtable); the function's name is not known. Handles events from the menu's own
+// src: RTTI (slot 17 of WorkshopMenu's vtable). Handles events from the menu's own
 // source; for workshop events, fills the current target from the lists at +0x178 and +0x190 under the lock at +0x1A8.
 void WorkshopMenu_TransferCachedShaderFXQuadsForRenderer(WorkshopMenu* menu, const BSFixedString& arRendererName)
 {

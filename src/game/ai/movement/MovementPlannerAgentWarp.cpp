@@ -190,7 +190,7 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0xa8 and
+// src: RTTI (slot 4 of MovementPlannerArbiter's vtable). Keeps the registry it is given at +0xa8 and
 // asks it (its second virtual function) for the interface IMovementSetWarp_TypeString, stored at +0x20.
 void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
@@ -214,7 +214,7 @@ struct IMovementControllerRegisterInterface {
     virtual void UnregisterInterface(const void* const* id);
 };
 
-// src: RTTI (slot 12 of MovementPlannerArbiter's vtable); the function's name is not known. Withdraws the interface IMovementSetWarp_TypeString from the
+// src: RTTI (slot 12 of MovementPlannerArbiter's vtable). Withdraws the interface IMovementSetWarp_TypeString from the
 // registry kept at +0xa8 (its fifth virtual function) and forgets the registry.
 void MovementPlannerAgentWarp_UnregisterWithController(MovementPlannerArbiter* object)
 {
@@ -339,7 +339,7 @@ unsigned char MovementPlannerAgentWarp_QClassAgentSaveType()
 namespace ns_MovementPlannerAgentWarp_UpdateLargeDelta {
 class MovementPlannerAgentWarp;
 
-// src: RTTI (slot 3 of MovementPlannerAgentWarp's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of MovementPlannerAgentWarp's vtable). It does nothing (an empty virtual function).
 void MovementPlannerAgentWarp_UpdateLargeDelta(MovementPlannerAgentWarp* object)
 {
 }
@@ -462,7 +462,7 @@ struct WarpLockHolder {
     BSSpinLock* lock;
 };
 
-// src: RTTI (slot 3 of MovementPlannerAgentWarp's vtable); the function's name is not known. Under the lock at
+// src: RTTI (slot 3 of MovementPlannerAgentWarp's vtable). Under the lock at
 // +0x98, calls slot 6 when the event's source kind differs from PathingRequestStopMoving_GetClassType's.
 void MovementPlannerAgentWarp_OnPathComplete(MovementPlannerAgentWarp* agent, BSTSmartPointer_BSPathingRequest* aspRequest)
 {
@@ -521,7 +521,7 @@ struct MovementPlannerAgentWarpView {
 
 void BSPathingLocation_Write(void* location, WarpSaveStream* stream);  // saves a location
 
-// src: RTTI (slot 11 of MovementPlannerAgentWarp's vtable); the function's name is not known. Saves the locations at
+// src: RTTI (slot 11 of MovementPlannerAgentWarp's vtable). Saves the locations at
 // +0x28 and +0x58, the float at +0x88, the target's ID (0 without one) and the values at +0xB0 and +0xB4.
 void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, WarpSaveStream* arStream)
 {

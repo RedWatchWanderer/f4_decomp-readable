@@ -78,7 +78,7 @@ void hclCopyVerticesOperator_getBufferUsage(CopyVerticesOperator* self, void* de
 // @f4 0x141e27360  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperatorCpu.cpp:232
 class hclCopyVerticesOperator;
 
-// src: RTTI (slot 8 of hclCopyVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclCopyVerticesOperator's vtable). It does nothing (an empty virtual function).
 void hclCopyVerticesOperator_getTransformSetUsage(hclCopyVerticesOperator* object)
 {
 }

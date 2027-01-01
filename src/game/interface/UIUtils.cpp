@@ -4117,7 +4117,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_char(void*, void* a
 namespace ns_Scaleform_UTF8Util_DecodeNextChar {
 uint32_t Scaleform_UTF8Util_DecodeNextChar_Advance0();
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Scaleform_UTF8Util_DecodeNextChar(char* putf8Buffer)
 {
     uint32_t ch = Scaleform_UTF8Util_DecodeNextChar_Advance0();
@@ -4490,7 +4490,7 @@ size_t std_basic_string_find_first_of(const StringSearchView* text, char charact
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_substr {
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(char*, void*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* std_basic_string_char_std_char_traits_char_std_allocator_char_substr(void* p0, char* p1)
 {
     *reinterpret_cast<char**>((p1 + 0x18)) = reinterpret_cast<char*>(0xF);

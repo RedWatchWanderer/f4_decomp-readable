@@ -197,7 +197,7 @@ uint8_t TESObjectREFR_GetRefPersists();
 char* TESObjectREFR_GetHandle(char*, uint64_t*);
 void DeferredDeleter_Add_BSPointerHandle(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_DeleteRefr(char* apObjToDelete)
 {
     uint64_t out1;
@@ -1750,7 +1750,7 @@ namespace ns_GameScript_MoveToBaseFunctor_LogObjMoveError {
 char* TESForm_GetFormByNumericID(uint32_t);
 void GameScript_LogFormError_ushort(char*, uint16_t, char*, char*, uint32_t, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_MoveToBaseFunctor_LogObjMoveError(char* self, char* aErrMsg)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0xC));
@@ -5250,7 +5250,7 @@ char* TESObjectREFR_GetMapMarkerData(char*);
 void GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, uint32_t);
 bool MapMarkerData_GetTravelLoc(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_ObjectReference_CanFastTravelToMarker(char* apVM, uint32_t auiStackID, char* apSelf)
 {
     char* pmarkerData = TESObjectREFR_GetMapMarkerData(apSelf);
@@ -6142,7 +6142,7 @@ namespace GameScript
 // @f4 0x141405740  game/script/bindings/BGSTESObjectREFRBindings.cpp:4780
 void GameScript_EnableImpl(void*, uint8_t, uint32_t, void*, uint32_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_ObjectReference_EnableNoWait(void* apVM, uint32_t auiStackID, void* apSelf, uint8_t arg1)
 {
     GameScript_EnableImpl(apSelf, arg1, 0, apVM, auiStackID);
@@ -7109,7 +7109,7 @@ unsigned __int64 GameScript_mem_ObjectReference_GetContainer(void*, void*, const
 namespace ns_GameScript_mem_ObjectReference_GetKey {
 char* TESObjectREFR_GetLock(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* GameScript_mem_ObjectReference_GetKey(char* apVM, char* auiStackID, char* apSelf)
 {
     char* plock = TESObjectREFR_GetLock(apSelf);
@@ -7452,7 +7452,7 @@ void GameScript_mem_ObjectReference_GetLockLevel(void*, void*, void* apSelf)
 // @f4 0x141407250  game/script/bindings/BGSTESObjectREFRBindings.cpp:5418
 void TESHavokUtilities_GetSceneGraphMass(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_ObjectReference_GetMass(char* apVM, char* auiStackID, char* apSelf)
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(apSelf)->Get3D());
@@ -8061,7 +8061,7 @@ char* TESObjectREFR_GetTeleport(char*);
 void GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, uint32_t);
 uint32_t DoorTeleportData_GetTeleportCell(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t GameScript_mem_ObjectReference_GetTeleportCell(char* apVM, uint32_t auiStackID, char* apSelf)
 {
     char* result1 = TESObjectREFR_GetTeleport(apSelf);
@@ -8494,7 +8494,7 @@ bool GameScript_mem_ObjectReference_HasSharedPowerGrid(BSScript::IVirtualMachine
 // @f4 0x141408ad0  game/script/bindings/BGSTESObjectREFRBindings.cpp:6111
 void TESForm_SetIgnoreFriendlyHits(char*, uint8_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_ObjectReference_IgnoreFriendlyHits(void* apVM, void* auiStackID, char* apSelf, uint8_t arg1)
 {
     TESForm_SetIgnoreFriendlyHits(apSelf, arg1);
@@ -8502,7 +8502,7 @@ void GameScript_mem_ObjectReference_IgnoreFriendlyHits(void* apVM, void* auiStac
 }
 
 // @f4 0x141408b90  game/script/bindings/BGSTESObjectREFRBindings.cpp:6147
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_ObjectReference_Is3DLoaded(char* apVM, char* auiStackID, layout::GameScript_RefrOrInventoryObj* apSelf)
 {
     TESObjectREFR* value1 = apSelf->pRef;
@@ -10681,7 +10681,7 @@ void LocalFn(void*, void*, GameScript_RefrOrInventoryObj* apSelf) {
 namespace ns_GameScript_mem_ObjectReference_RemoveAllModsFromInventoryItem {
 void GameScript_ModifyInventoryItemMod_BSScript(void*, void*, void*, void*, uint64_t, uint8_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_ObjectReference_RemoveAllModsFromInventoryItem(void* apVM, void* auiStackID, void* apSelf, void* arg1)
 {
     GameScript_ModifyInventoryItemMod_BSScript(apVM, auiStackID, apSelf, arg1, 0x0, 0x0);
@@ -11363,7 +11363,7 @@ namespace ns_GameScript_mem_ObjectReference_SetHarvested {
 uint8_t TESProduceForm_SetHarvested(char*, uint8_t);
 void GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_ObjectReference_SetHarvested(char* apVM, uint32_t auiStackID, char* apSelf, uint8_t arg1)
 {
     uint8_t result1 = TESProduceForm_SetHarvested(apSelf, arg1);
@@ -11895,7 +11895,7 @@ uint8_t TESObjectREFR_SetReceiverActive(char*, uint8_t);
 void BGSOpenCloseForm_SetOpenState(char*, uint8_t, uint32_t);
 void GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_ObjectReference_SetRadioOn(char* apVM, uint32_t auiStackID, char* apSelf, uint8_t arg1)
 {
     uint8_t result1 = TESObjectREFR_SetReceiverActive(apSelf, arg1);
@@ -11912,7 +11912,7 @@ namespace ns_GameScript_mem_ObjectReference_SetRadioFrequency {
 uint8_t TESObjectREFR_SetReceiverFrequency(char*, float);
 void GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_ObjectReference_SetRadioFrequency(char* apVM, uint32_t auiStackID, char* apSelf, float arg1)
 {
     uint8_t result1 = TESObjectREFR_SetReceiverFrequency(apSelf, arg1);

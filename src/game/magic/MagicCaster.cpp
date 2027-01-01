@@ -1016,7 +1016,7 @@ void MagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast, TESObj
 namespace ns_MagicCaster_CastWornEnchantment {
 void MagicCaster_FindTargets_uint(MagicCaster*, float, uint32_t*, char*, uint8_t, uint8_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MagicCaster_CastWornEnchantment(MagicCaster* self, char* apSpell, char* apSource, bool abLoadCast)
 {
     uint32_t uitargetCount;
@@ -1181,7 +1181,7 @@ bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayR
 void BSSoundHandle_Stop(char*);
 void MagicCaster_FinishCast(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MagicCaster_InterruptCast(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x28));

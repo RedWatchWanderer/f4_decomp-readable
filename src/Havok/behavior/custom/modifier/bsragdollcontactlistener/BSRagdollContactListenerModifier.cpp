@@ -180,7 +180,7 @@ struct Listener {
     virtual void collectBindables(Visitor* visitor);
 };
 
-// src: RTTI (slot 4 of BSRagdollContactListenerModifier's vtable); the function's name is not known. Lets the visitor
+// src: RTTI (slot 4 of BSRagdollContactListenerModifier's vtable). Lets the visitor
 // visit the modifier, then hands it to the modifier's listener (+0x68) when there is one.
 void BSRagdollContactListenerModifier_collectBindables(char* object, Visitor* visitor)
 {

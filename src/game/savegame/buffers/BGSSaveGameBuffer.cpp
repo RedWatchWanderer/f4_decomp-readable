@@ -90,7 +90,7 @@ void SaveGameDataToFileFunction(char*, char*, uint32_t);
 void BGSSaveLoadFile_Write(char*, char*, uint32_t);
 extern layout::BGSSaveLoadManager* pSaveLoadManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveGameBuffer_Save(layout::BGSSaveGameBuffer* self, char* apFile)
 {
     SaveGameDataToFileFunction(apFile, (reinterpret_cast<char*>(self) + 0x14), 4);

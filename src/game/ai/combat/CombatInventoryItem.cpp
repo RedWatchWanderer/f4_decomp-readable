@@ -452,7 +452,7 @@ bool CombatInventoryItem_GetResource(const CombatInventoryItem*)
 namespace ns_CombatInventoryItem_Equip {
 class CombatInventoryItem;
 
-// src: RTTI (slot 14 of CombatInventoryItem's vtable, shared with 12 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 14 of CombatInventoryItem's vtable, shared with 12 other vtables). It does nothing (an empty virtual function).
 void CombatInventoryItem_Equip(CombatInventoryItem* object)
 {
 }
@@ -462,7 +462,7 @@ void CombatInventoryItem_Equip(CombatInventoryItem* object)
 namespace ns_CombatInventoryItem_Unequip {
 class CombatInventoryItem;
 
-// src: RTTI (slot 15 of CombatInventoryItem's vtable, shared with 12 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 15 of CombatInventoryItem's vtable, shared with 12 other vtables). It does nothing (an empty virtual function).
 void CombatInventoryItem_Unequip(CombatInventoryItem* object)
 {
 }
@@ -527,7 +527,7 @@ struct CombatInventoryItem {
 
 void CombatObjectT_SaveGame_CombatFormObject(CombatInventoryItem* item, BGSSaveFormBuffer* buffer);  // CombatObject's save
 
-// src: RTTI (slot 3 of CombatInventoryItem's vtable); the function's name is not known. Saves the base object, the
+// src: RTTI (slot 3 of CombatInventoryItem's vtable). Saves the base object, the
 // member at +0x10, the float at +0x20, then the members at +0x28 and +0x24.
 void CombatInventoryItem_SaveGame(CombatInventoryItem* item, BGSSaveFormBuffer* apSaveGameBuffer)
 {
@@ -731,7 +731,7 @@ struct CombatInventoryItemComposite {
 
 void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemComposite* item, CompositeLoadBuffer* buffer);  // the base object's load
 
-// src: RTTI (slot 4 of CombatInventoryItemComposite's vtable); the function's name is not known. Loads the base object,
+// src: RTTI (slot 4 of CombatInventoryItemComposite's vtable). Loads the base object,
 // the member at +0x10, the float at +0x20, the members at +0x28 and +0x24, then the form at +0x38 (read as an ID).
 void CombatInventoryItemComposite_LoadGame(CombatInventoryItemComposite* item, CompositeLoadBuffer* apLoadGameBuffer)
 {
@@ -2321,7 +2321,7 @@ struct CombatInventoryItemShield {
 
 extern float fCombatInventoryOptimalRangePercent_uValue_str;   // the scale
 
-// src: the function's name is not known. Returns the +0x38 value times fCombatInventoryOptimalRangePercent_uValue_str.
+// src: PDB 1.10.155 (name). Returns the +0x38 value times fCombatInventoryOptimalRangePercent_uValue_str.
 float CombatInventoryItemShield_GetOptimalRange(const CombatInventoryItemShield* owner)
 {
     return fCombatInventoryOptimalRangePercent_uValue_str * owner->fMaxRange;
@@ -3037,7 +3037,7 @@ struct CombatInventoryItemTorch {
 
 extern float fCombatInventoryOptimalRangePercent_uValue_str;   // the scale
 
-// src: the function's name is not known. Returns the +0x38 value times fCombatInventoryOptimalRangePercent_uValue_str.
+// src: PDB 1.10.155 (name). Returns the +0x38 value times fCombatInventoryOptimalRangePercent_uValue_str.
 float CombatInventoryItemTorch_GetOptimalRange(const CombatInventoryItemTorch* owner)
 {
     return fCombatInventoryOptimalRangePercent_uValue_str * owner->fMaxRange;
@@ -3364,7 +3364,7 @@ struct CombatInventoryItemTorch {
 
 void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemTorch* item, TorchLoadBuffer* buffer);  // the base object's load
 
-// src: RTTI (slot 4 of CombatInventoryItemTorch's vtable); the function's name is not known. Loads the base object,
+// src: RTTI (slot 4 of CombatInventoryItemTorch's vtable). Loads the base object,
 // the member at +0x10, the float at +0x20, the members at +0x28 and +0x24, then the float at +0x38.
 void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorch* item, TorchLoadBuffer* apLoadGameBuffer)
 {
@@ -4440,7 +4440,7 @@ CombatInventoryItemType GetType(const CombatInventoryItemStaff*)
 namespace ns_CombatInventoryItemPotion_CheckBusy {
 class CombatInventoryItemPotion;
 
-// src: RTTI (slot 11 of CombatInventoryItemPotion's vtable, shared with 16 other vtables); the function's name is not known. It returns false.
+// src: RTTI (slot 11 of CombatInventoryItemPotion's vtable, shared with 16 other vtables). It returns false.
 bool CombatInventoryItemPotion_CheckBusy(CombatInventoryItemPotion* object)
 {
     return false;

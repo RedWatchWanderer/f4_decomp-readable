@@ -12106,7 +12106,7 @@ Node* BSTScatterTableKernel_GetOccupied_TESTopicInfo(Node* apStart, Node* apEnd)
 namespace ns_TopicResultCallBack_GetType {
 extern void* TopicResultCallBack_sCallbackTypeC;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459db518.
+// src: PDB 1.10.155 (name); a global accessor. Returns the address of global 0x1459db518.
 void* TopicResultCallBack_GetType()
 {
     return &TopicResultCallBack_sCallbackTypeC;

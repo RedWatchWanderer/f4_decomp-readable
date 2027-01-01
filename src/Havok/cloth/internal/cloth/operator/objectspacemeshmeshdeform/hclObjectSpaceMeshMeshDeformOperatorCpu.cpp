@@ -223,7 +223,7 @@ hkBool hclObjectSpaceMeshMeshDeformOperator::spuSupported(const hclClothInstance
 // @f4 0x141f88540  Havok/cloth/internal/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformOperatorCpu.cpp:26
 class hclObjectSpaceMeshMeshDeformOperator;
 
-// src: RTTI (slot 8 of hclObjectSpaceMeshMeshDeformOperator's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclObjectSpaceMeshMeshDeformOperator's vtable, shared with 4 other vtables). It does nothing (an empty virtual function).
 void hclObjectSpaceMeshMeshDeformOperator_getTransformSetUsage(hclObjectSpaceMeshMeshDeformOperator* object)
 {
 }

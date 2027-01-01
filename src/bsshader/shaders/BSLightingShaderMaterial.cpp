@@ -1405,7 +1405,7 @@ inline void EnvmapLoadBinary(NiStream& stream, T& value)
 
 void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialEnvmap* material, NiStream& stream);   // the base material's load
 
-// src: RTTI (slot 13 of BSLightingShaderMaterialEnvmap's vtable); the function's name is not known. Loads the base
+// src: RTTI (slot 13 of BSLightingShaderMaterialEnvmap's vtable). Loads the base
 // material and the envmap scale, then (from stream version 0x7D) the two flags at +0xD4 and +0xD5.
 void BSLightingShaderMaterialEnvmap_LoadBinary(BSLightingShaderMaterialEnvmap* material, NiStream& kStream)
 {

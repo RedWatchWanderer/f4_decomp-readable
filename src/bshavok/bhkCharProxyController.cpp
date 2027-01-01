@@ -125,7 +125,7 @@ void bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl(layout::bhkCharP
 // @f4 0x141dc28c0  bshavok/bhkCharProxyController.cpp:98
 class bhkCharProxyControllerCinfo;
 
-// src: RTTI (slot 1 of bhkCharProxyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
+// src: RTTI (slot 1 of bhkCharProxyControllerCinfo's vtable). Stores the 16-byte
 // vector it is given at +0xB0.
 void bhkCharProxyControllerCinfo_SetPositionImpl(bhkCharProxyControllerCinfo* object, const __m128* arPosC)
 {
@@ -136,7 +136,7 @@ void bhkCharProxyControllerCinfo_SetPositionImpl(bhkCharProxyControllerCinfo* ob
 namespace ns_bhkCharProxyControllerCinfo_SetOrientationImpl {
 class bhkCharProxyControllerCinfo;
 
-// src: RTTI (slot 2 of bhkCharProxyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
+// src: RTTI (slot 2 of bhkCharProxyControllerCinfo's vtable). Stores the 16-byte
 // vector it is given at +0xC0.
 void bhkCharProxyControllerCinfo_SetOrientationImpl(bhkCharProxyControllerCinfo* object, const __m128* arOrientationC)
 {
@@ -2263,7 +2263,7 @@ void bhkCharProxyController::GetLinearVelocityImpl(__m128* arLinVel) const
 namespace ns_bhkCharProxyController_SetLinearVelocityImpl {
 class bhkCharProxyController;
 
-// src: RTTI (slot 58 of bhkCharProxyController's vtable); the function's name is not known. Stores the vector it is
+// src: RTTI (slot 58 of bhkCharProxyController's vtable). Stores the vector it is
 // given at +0xA0 of the controller's proxy (+0x470), when there is one.
 void bhkCharProxyController_SetLinearVelocityImpl(bhkCharProxyController* object, const __m128* arLinVelC)
 {
@@ -2412,7 +2412,7 @@ void bhkCharProxyController_RotateImpl(void)
 void BSTEventSource_bhkNonSupportContactEvent_RegisterSink(char* controller, void* argument);
 void BSTEventSource_bhkNonSupportContactEvent_UnregisterSink(char* controller, void* argument);
 
-// src: RTTI (slot 74 of bhkCharProxyController's vtable, a base at -0x88); the function's name is not known. Forwards
+// src: RTTI (slot 74 of bhkCharProxyController's vtable, a base at -0x88). Forwards
 // to BSTEventSource_bhkNonSupportContactEvent_RegisterSink when the flag is set, otherwise to BSTEventSource_bhkNonSupportContactEvent_UnregisterSink, for the full controller.
 void bhkCharProxyController_SendEventOnNonSupportContactsImpl(char* base, void* arSink, bool abReceiveEvent)
 {
@@ -2430,7 +2430,7 @@ class bhkCharProxyController;
 
 extern const __m128 g_vectorfConstants_33_m128_f32_0;  // the default up vector
 
-// src: RTTI (slot 54 of bhkCharProxyController's vtable); the function's name is not known. Resets the proxy (+0x470):
+// src: RTTI (slot 54 of bhkCharProxyController's vtable). Resets the proxy (+0x470):
 // clears its state (+0x18) and velocity (+0xB0), and restores the controller's up vector (+0x450).
 void bhkCharProxyController_ClearPreviousStepCachedDataImpl(bhkCharProxyController* object)
 {
@@ -2455,7 +2455,7 @@ void bhkCharProxyController_ApplyMoveImmediately(unsigned __int64 auiArg0)
 namespace ns_bhkCharProxyController_HasPhysicsStepSubscriptionsImpl {
 class bhkCharProxyController;
 
-// src: RTTI (slot 70 of bhkCharProxyController's vtable); the function's name is not known. Returns the flag byte at
+// src: RTTI (slot 70 of bhkCharProxyController's vtable). Returns the flag byte at
 // +0x138 of the controller's proxy (+0x470), or 0 without a proxy.
 uint8_t bhkCharProxyController_HasPhysicsStepSubscriptionsImpl(const bhkCharProxyController* object)
 {

@@ -124,7 +124,7 @@ int32_t REFR_LOCK_NumericValueToEnum(int32_t level);                      // the
 int32_t TESObjectREFR_GetLockLevel(OpenEffectReference* reference);     // the reference's lock level
 void TESObjectREFR_UnLock(OpenEffectReference* reference);        // unlocks the reference
 
-// src: RTTI (slot 22 of OpenEffect's vtable); the function's name is not known. Unlocks the target reference when it
+// src: RTTI (slot 22 of OpenEffect's vtable). Unlocks the target reference when it
 // is locked and the effect's magnitude ranks at least as high as the lock.
 void OpenEffect_Start(OpenEffectView* effect)
 {

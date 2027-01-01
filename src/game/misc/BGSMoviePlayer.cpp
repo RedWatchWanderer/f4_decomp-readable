@@ -13,7 +13,7 @@
 void MoviePlayer_StopCurrentMovie(char*);
 extern char* pMoviePlayer;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSMoviePlayer_Destroy()
 {
     char* value1 = pMoviePlayer;
@@ -84,7 +84,7 @@ void BGSMoviePlayer_UnmuteAudio()
 namespace ns_BGSMoviePlayer_PauseMusic {
 void BSMusicEvent_ProcessEvent(void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSMoviePlayer_PauseMusic()
 {
     struct Local20 {
@@ -105,7 +105,7 @@ void BGSMoviePlayer_PauseMusic()
 namespace ns_BGSMoviePlayer_UnPauseMusic {
 void BSMusicEvent_ProcessEvent(void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSMoviePlayer_UnPauseMusic()
 {
     struct Local20 {
@@ -246,7 +246,7 @@ void* DeleteBGSMoviePlayer(void* object, uint32_t flags) {
 namespace ns_BGSMoviePlayer_ResumeAudioThread {
 class BGSMoviePlayer;
 
-// src: RTTI (slot 6 of BGSMoviePlayer's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 6 of BGSMoviePlayer's vtable). It does nothing (an empty virtual function).
 void BGSMoviePlayer_ResumeAudioThread(BGSMoviePlayer* object)
 {
 }
@@ -256,7 +256,7 @@ void BGSMoviePlayer_ResumeAudioThread(BGSMoviePlayer* object)
 namespace ns_BGSMoviePlayer_SuspendAudioThread {
 class BGSMoviePlayer;
 
-// src: RTTI (slot 5 of BGSMoviePlayer's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of BGSMoviePlayer's vtable). It does nothing (an empty virtual function).
 void BGSMoviePlayer_SuspendAudioThread(BGSMoviePlayer* object)
 {
 }

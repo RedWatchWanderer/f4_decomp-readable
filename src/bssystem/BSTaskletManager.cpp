@@ -457,7 +457,7 @@ void BSTaskletData_Process(BSTaskletData*)
 // @f4 0x141b6caa0  bssystem/BSTaskletManager.cpp:37
 class BSTaskletData;
 
-// src: RTTI (slot 3 of BSTaskletData's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of BSTaskletData's vtable). It does nothing (an empty virtual function).
 void BSTaskletData_OnComplete(BSTaskletData* object)
 {
 }

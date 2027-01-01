@@ -2161,7 +2161,7 @@ extern char atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr[];
 extern char* UserEvents_QPrimaryAttack_PrimaryAttackStr;
 extern uint32_t UserEvents_QPrimaryAttack_local_static_guard;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool FavoritesMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 {
     uint32_t value1 = UserEvents_QPrimaryAttack_local_static_guard;

@@ -769,7 +769,7 @@ bool PathingStreamSaveGame::PathingStreamSaveGame_DoWrite_float(float aFloat)
 // @f4 0x140f40240  game/ai/movement/PathingStreamSaveLoadGame.cpp:160
 void BGSSaveGameBuffer_SaveFormID(char*, void*, uint32_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint8_t PathingStreamSaveGame_DoWriteNumericID(char* self, void* arRetID)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x8));

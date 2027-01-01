@@ -494,7 +494,7 @@ HelpMessageManager::Data::Data(const BGSMessage* apMsg, const BSFixedString& arE
 // @f4 0x141277530  game/interface/HelpMessageManager.cpp:65
 uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm(char* self)
 {
     char* value1 = *reinterpret_cast<char**>(self);

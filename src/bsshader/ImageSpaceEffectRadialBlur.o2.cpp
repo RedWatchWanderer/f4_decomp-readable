@@ -115,7 +115,7 @@ struct ImageSpaceEffectRadialBlurView {
 
 void ImageSpaceShaderParam_SetPixelConstant_2(void* shader, int index, float x, float y, float z, float w);  // sets a four-float shader constant
 
-// src: RTTI (slot 9 of ImageSpaceEffectRadialBlur's vtable); the function's name is not known. Copies the radial-blur
+// src: RTTI (slot 9 of ImageSpaceEffectRadialBlur's vtable). Copies the radial-blur
 // parameters into the first shader's constants 0 and 1 and reports success.
 bool ImageSpaceEffectRadialBlur_UpdateParams(ImageSpaceEffectRadialBlurView* effect, void* parameters)
 {

@@ -100,7 +100,7 @@ struct MovementPlannerAgentDirectControl {
 
 extern uint8_t IMovementQueryState_TypeString;   // the key
 
-// src: the function's name is not known. Passes IMovementQueryState_TypeString to the held object's slot 4 and forgets the object.
+// src: PDB 1.10.155 (name). Passes IMovementQueryState_TypeString to the held object's slot 4 and forgets the object.
 void MovementPlannerAgentDirectControl_UnregisterWithController(MovementPlannerAgentDirectControl* owner)
 {
     if (owner->pRegisterInterface) {
@@ -166,7 +166,7 @@ unsigned char MovementPlannerAgentDirectControl_QClassAgentSaveType()
 namespace ns_MovementPlannerAgentDirectControl_UpdateLargeDelta {
 class MovementPlannerAgentDirectControl;
 
-// src: RTTI (slot 3 of MovementPlannerAgentDirectControl's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of MovementPlannerAgentDirectControl's vtable). It does nothing (an empty virtual function).
 void MovementPlannerAgentDirectControl_UpdateLargeDelta(MovementPlannerAgentDirectControl* object)
 {
 }

@@ -137,7 +137,7 @@ struct AccumulatingEffectSaveView {
 
 void ActiveEffect_SaveGame(AccumulatingEffectSaveView* effect, AccumulatingEffectSaveBuffer* buffer);  // ActiveEffect's save
 
-// src: RTTI (slot 11 of AccumulatingValueModifierEffect's vtable); the function's name is not known. Saves the base
+// src: RTTI (slot 11 of AccumulatingValueModifierEffect's vtable). Saves the base
 // effect, then its three accumulator values.
 void AccumulatingValueModifierEffect_SaveGame(AccumulatingEffectSaveView* effect, AccumulatingEffectSaveBuffer* apSaveGameBuffer)
 {
@@ -181,7 +181,7 @@ struct AccumulatingValueModifierEffectView {
 
 void ActiveEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* buffer);  // the base effect's save
 
-// src: RTTI (slot 12 of AccumulatingValueModifierEffect's vtable); the function's name is not known. Saves the base
+// src: RTTI (slot 12 of AccumulatingValueModifierEffect's vtable). Saves the base
 // effect, then its three accumulator values.
 void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* apLoadGameBuffer)
 {
@@ -194,7 +194,7 @@ void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectVie
 // @f4 0x140c4d370  game/magic/AccumulatingValueModifierEffect.cpp:294
 extern float fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void AccumulatingValueModifierEffect_BeginHold(AccumulatingValueModifierEffect* self)
 {
     float value1 = fMagicAccumulatingModifierEffectHoldDuration_uValue_str;

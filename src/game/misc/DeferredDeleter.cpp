@@ -555,7 +555,7 @@ void Update()
 namespace ns_DeferredDeleter_DeleteTempEffects {
 extern char* BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DeferredDeleter_DeleteTempEffects()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
@@ -585,7 +585,7 @@ void DeferredDeleter_DeleteAll()
 namespace ns_DeferredDeleter_EnableDeferredDeleter {
 extern char* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void DeferredDeleter_EnableDeferredDeleter(bool abFlagSet)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
@@ -670,7 +670,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy;
 extern char* BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;
 extern char* BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DeferredDeleter_Initialize()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
@@ -745,7 +745,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy;
 extern char* BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;
 extern char* BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DeferredDeleter_Shutdown()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy;
@@ -1100,7 +1100,7 @@ void DDQueueCollection::DeleteAll()
 namespace ns_DDQueueCollection_DeleteAllTempEffects {
 extern char* BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void DDQueueCollection_DeleteAllTempEffects()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
@@ -1212,7 +1212,7 @@ void DDQueueCollection::PostCleanupAllQueues()
 // @f4 0x140d24f80  game/misc/DeferredDeleter.cpp:696
 void DDQueueCollection_DeleteAll();
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t DDQueueCollection_ProcessEvent(char* self, char* arEvent)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>(arEvent);
@@ -1465,7 +1465,7 @@ void DispatchValue(IDDQueueCollection* pChecked, void* aObject, DispatchTarget* 
 
 // @f4 0x140d25850  bssystem/IDeferredDeleter.h:492
 namespace ns_IDDQueueCollection_DeleteAllFromQueue {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void IDDQueueCollection_DeleteAllFromQueue(char* self, char* aQueue)
 {
     for (;;) {

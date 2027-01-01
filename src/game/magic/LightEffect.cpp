@@ -274,7 +274,7 @@ struct LightEffect {
     BSLight* spPointLight;        // 98
 };
 
-// src: RTTI (slot 5 of LightEffect's vtable); the function's name is not known. With a light, adds it to the light
+// src: RTTI (slot 5 of LightEffect's vtable). With a light, adds it to the light
 // manager when the manager lacks it; without one, updates the target actor's +0x110 member.
 void LightEffect_Update(LightEffect* effect)
 {
@@ -296,7 +296,7 @@ void LightEffect_Update(LightEffect* effect)
 namespace ns_LightEffect_Start {
 class LightEffect;
 
-// src: RTTI (slot 22 of LightEffect's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 22 of LightEffect's vtable). It does nothing (an empty virtual function).
 void LightEffect_Start(LightEffect* object)
 {
 }

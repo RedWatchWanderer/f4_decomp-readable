@@ -26,7 +26,7 @@ namespace ns_GameScript_mem_FormList_Find {
 uint32_t GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, uint32_t);
 uint32_t BGSListForm_GetItemIndex(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t GameScript_mem_FormList_Find(char* apVM, uint32_t auiStackID, char* apSelf, char* arg1)
 {
     if (arg1 != 0) {

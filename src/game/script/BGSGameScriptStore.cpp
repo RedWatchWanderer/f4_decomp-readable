@@ -92,7 +92,7 @@ bool Object::GameScript_Store_GetIsEOS()
 }
 
 // @f4 0x141358440  game/script/BGSGameScriptStore.cpp:320
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t GameScript_Store_GetSize(char* self)
 {
     uint8_t result2 = reinterpret_cast<GameScript::Store*>(self)->GetIsOpen();

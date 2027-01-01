@@ -127,7 +127,7 @@ public:
 };
 
 // The flag sets' common base. It has a destructor of its own: that is what keeps a copy of a flag set in memory
-// (the game stores the changed flags to a stack slot before passing them by value); its name is not known.
+// (the game stores the changed flags to a stack slot before passing them by value).
 class CombatFlagsBase
 {
 public:

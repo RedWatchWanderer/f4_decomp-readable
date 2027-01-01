@@ -1576,7 +1576,7 @@ bool BGSPackageDataLocationWrapper_IsRefAtLocation_Owner::BGSPackageDataLocation
 namespace ns_BGSPackageDataLocationWrapper_QTypeS {
 extern void* kPackageDataLocationWrapperTypeName;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145a02fd8.
+// src: PDB 1.10.155 (name); a global accessor. Returns the address of global 0x145a02fd8.
 void* BGSPackageDataLocationWrapper_QTypeS()
 {
     return &kPackageDataLocationWrapperTypeName;

@@ -86,7 +86,7 @@ void bhkBipedOrientationController_dtor(bhkBipedOrientationController* apThis)
 // @f4 0x141dd5e30  bshavok/bhkBipedOrientationController.cpp:141
 class bhkBipedOrientationController;
 
-// src: RTTI (slot 2 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 2 of bhkBipedOrientationController's vtable). It does nothing (an empty virtual function).
 void bhkBipedOrientationController_UpdateSupportQueryLocationsImpl(bhkBipedOrientationController* object)
 {
 }
@@ -94,7 +94,7 @@ void bhkBipedOrientationController_UpdateSupportQueryLocationsImpl(bhkBipedOrien
 // @f4 0x141dd5e40  bshavok/bhkBipedOrientationController.cpp:147
 class bhkBipedOrientationController;
 
-// src: RTTI (slot 3 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of bhkBipedOrientationController's vtable). It does nothing (an empty virtual function).
 void bhkBipedOrientationController_AddToClosestSupportImpl(bhkBipedOrientationController* object)
 {
 }
@@ -215,7 +215,7 @@ void bhkBipedOrientationController::AdjustMovingBumpedObjectImpl(bhkCharacterCon
 // @f4 0x141dd5f30  bshavok/bhkBipedOrientationController.cpp:168
 class bhkBipedOrientationController;
 
-// src: RTTI (slot 6 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 6 of bhkBipedOrientationController's vtable). It does nothing (an empty virtual function).
 void bhkBipedOrientationController_ApplyRotationForBumpedCharacterImpl(bhkBipedOrientationController* object)
 {
 }
@@ -231,7 +231,7 @@ bool bhkBipedOrientationController_IsContactPointTooHighImpl(const bhkBipedOrien
 // @f4 0x141dd60f0  bshavok/bhkBipedOrientationController.cpp:135
 class bhkBipedOrientationController;
 
-// src: RTTI (slot 9 of bhkBipedOrientationController's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 9 of bhkBipedOrientationController's vtable). It does nothing (an empty virtual function).
 void bhkBipedOrientationController_ResetSupportImpl(bhkBipedOrientationController* object)
 {
 }

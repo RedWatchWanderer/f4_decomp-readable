@@ -40,7 +40,7 @@ struct LocalHclBSClothParameterizedWindAction;
 
 void hclBSClothParameterizedWindAction_updateAirVelocity(LocalHclBSClothParameterizedWindAction* action, float time);
 
-// src: RTTI (slot 7 of hclBSClothParameterizedWindAction's vtable); the function's name is not known. Advances the
+// src: RTTI (slot 7 of hclBSClothParameterizedWindAction's vtable). Advances the
 // action's time (+0x40) by the step; while it is active (+0x58) continues in hclBSClothParameterizedWindAction_updateAirVelocity with the new time.
 void hclBSClothParameterizedWindAction_step(LocalHclBSClothParameterizedWindAction* action, float timestep)
 {

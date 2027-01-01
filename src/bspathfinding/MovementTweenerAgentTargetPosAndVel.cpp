@@ -133,7 +133,7 @@ struct IMovementState {
     virtual uint32_t DoGetNumericID();
 };
 
-// src: RTTI (slot 6 of MovementTweenerAgentTargetPosAndVel's vtable); the function's name is not known. Caches the value the object at +0x10
+// src: RTTI (slot 6 of MovementTweenerAgentTargetPosAndVel's vtable). Caches the value the object at +0x10
 // reports (its second virtual function) in the 32-bit member at +0x7C.
 void MovementTweenerAgentTargetPosAndVel_Activate(MovementTweenerAgentTargetPosAndVel* object)
 {
@@ -239,7 +239,7 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementTweenerAgentTargetPosAndVel's vtable); the function's name is not known. Keeps the registry at +0x98 and asks it
+// src: RTTI (slot 4 of MovementTweenerAgentTargetPosAndVel's vtable). Keeps the registry at +0x98 and asks it
 // for its two interfaces, stored at +0x20 and +0x28.
 void MovementTweenerAgentTargetPosAndVel_RegisterWithController(MovementTweenerAgentTargetPosAndVel* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
@@ -549,7 +549,7 @@ void Tweener::MovementTweenerAgentTargetPosAndVel_SetCorrectionData(MovementCorr
 namespace ns_MovementTweenerAgentTargetPosAndVel_GetTweenerActive {
 class MovementTweenerAgentTargetPosAndVel;
 
-// src: RTTI (slot 1 of MovementTweenerAgentTargetPosAndVel's vtable); the function's name is not known. Answers whether
+// src: RTTI (slot 1 of MovementTweenerAgentTargetPosAndVel's vtable). Answers whether
 // the time at +0x20 lies in the window [+0x58, +0x5C).
 bool MovementTweenerAgentTargetPosAndVel_GetTweenerActive(const MovementTweenerAgentTargetPosAndVel* object)
 {
@@ -563,7 +563,7 @@ bool MovementTweenerAgentTargetPosAndVel_GetTweenerActive(const MovementTweenerA
 namespace ns_MovementTweenerAgentTargetPosAndVel_GetTweenerTimeRemaining {
 class MovementTweenerAgentTargetPosAndVel;
 
-// src: RTTI (slot 2 of MovementTweenerAgentTargetPosAndVel's vtable); the function's name is not known. Returns the time
+// src: RTTI (slot 2 of MovementTweenerAgentTargetPosAndVel's vtable). Returns the time
 // left until the end of the window (+0x5C minus +0x20), or 0 when none is left.
 float MovementTweenerAgentTargetPosAndVel_GetTweenerTimeRemaining(const MovementTweenerAgentTargetPosAndVel* object)
 {

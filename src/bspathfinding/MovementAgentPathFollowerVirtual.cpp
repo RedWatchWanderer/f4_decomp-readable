@@ -181,7 +181,7 @@ class MovementAgentPathFollowerVirtual;
 extern void* IMovementPathManagerAgent_StageString;  // an interface id
 extern void* IMovementPlannerAgent_StageString;  // an interface id
 
-// src: RTTI (slot 3 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Returns the object's interface for the id
+// src: RTTI (slot 3 of MovementAgentPathFollowerVirtual's vtable). Returns the object's interface for the id
 // it is asked for: +0x20 for IMovementPathManagerAgent_StageString, +0x18 for IMovementPlannerAgent_StageString, otherwise null.
 void* MovementAgentPathFollowerVirtual_GetPipelineStageInterface(MovementAgentPathFollowerVirtual* object, const BSFixedString* arStage)
 {
@@ -224,7 +224,7 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Keeps the
+// src: RTTI (slot 4 of MovementAgentPathFollowerVirtual's vtable). Keeps the
 // registry at +0x58 and asks it for its two interfaces, stored at +0x28 and +0x30.
 void MovementAgentPathFollowerVirtual_RegisterWithController(MovementAgentPathFollowerVirtual* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
@@ -250,7 +250,7 @@ struct IMovementControllerRegisterInterface {
     virtual void UnregisterInterface(const void* const* id);
 };
 
-// src: RTTI (slot 10 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Withdraws its
+// src: RTTI (slot 10 of MovementAgentPathFollowerVirtual's vtable). Withdraws its
 // two interfaces from the registry kept at +0x58 and forgets the registry.
 void MovementAgentPathFollowerVirtual_UnregisterWithController(MovementAgentPathFollowerVirtual* object)
 {
@@ -713,7 +713,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (slot 1 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Under the read
+// src: RTTI (slot 1 of MovementAgentPathFollowerVirtual's vtable). Under the read
 // lock at +0x10, answers whether the state at +0x18 is 0 or 2.
 bool MovementAgentPathFollowerVirtual_QLastGoalReached(MovementAgentPathFollowerVirtual* object)
 {
@@ -745,7 +745,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (slot 2 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Under the read lock at +0x10,
+// src: RTTI (slot 2 of MovementAgentPathFollowerVirtual's vtable). Under the read lock at +0x10,
 // answers whether the state at +0x18 is 3.
 bool MovementAgentPathFollowerVirtual_QLastPathInterrupted(MovementAgentPathFollowerVirtual* object)
 {
@@ -782,7 +782,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (slot 4 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Under the read lock at +0x10,
+// src: RTTI (slot 4 of MovementAgentPathFollowerVirtual's vtable). Under the read lock at +0x10,
 // answers whether the state at +0x18 is 1.
 bool MovementAgentPathFollowerVirtual_IsPathing(MovementAgentPathFollowerVirtual* object)
 {
@@ -953,7 +953,7 @@ struct BSPathingStreamWrite {
     virtual bool DoWritePathingSolution(void* value);
 };
 
-// src: RTTI (slot 11 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Writes the 32-bit
+// src: RTTI (slot 11 of MovementAgentPathFollowerVirtual's vtable). Writes the 32-bit
 // value at +0x40 and the members at +0x48 and +0x50 to the stream.
 void MovementAgentPathFollowerVirtual_SaveGame(MovementAgentPathFollowerVirtual* object, BSPathingStreamWrite* arStream)
 {

@@ -103,7 +103,7 @@ class BSComputeAddBoneAnimModifier;
 
 void hkStringPtr_printf(void* report, const char* message);
 
-// src: RTTI (slot 13 of BSComputeAddBoneAnimModifier's vtable); the function's name is not known. Validates the
+// src: RTTI (slot 13 of BSComputeAddBoneAnimModifier's vtable). Validates the
 // modifier: without a bone index (+0x58 is -1) it reports the problem and answers false.
 bool BSComputeAddBoneAnimModifier_isValid(BSComputeAddBoneAnimModifier* object, void* unused, void* report)
 {

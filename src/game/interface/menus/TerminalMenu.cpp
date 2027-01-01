@@ -1208,7 +1208,7 @@ const BSFixedString& InterfaceStrings_QTerminalHolotapeMenu();                  
 bool IMenu_ShouldHandleEvent(TerminalMenu* menu, InputEvent* event);             // the base menu's check
 bool TerminalMenuUtils_IsCloseMenuButtonEvent(InputEvent* event);                                 // the terminal's own check
 
-// src: RTTI (slot 1 of TerminalMenu's vtable for its input handler); the function's name is not known. Takes the
+// src: RTTI (slot 1 of TerminalMenu's vtable for its input handler). Takes the
 // event only while the Pipboy manager is idle and the blocking menu is closed, by the base check or (for code 0) the
 // terminal's own check.
 bool TerminalMenu_ShouldHandleEvent(TerminalMenu* menu, InputEvent* apEvent)
@@ -1236,7 +1236,7 @@ extern char atexit_UserEvents_QActivate_ActivateStr[];
 extern char* UserEvents_QActivate_ActivateStr;
 extern uint32_t UserEvents_QActivate_local_static_guard;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 {
     uint32_t value1 = UserEvents_QActivate_local_static_guard;
@@ -1485,7 +1485,7 @@ void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
 extern char TerminalMenuUtils_strBackLevel[];
 extern char TerminalMenuUtils_strHolotapeActivate[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void TerminalMenuButtons_Call(char* self, char* params)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((params + 0x30));
@@ -6796,7 +6796,7 @@ uint64_t BSTArray_BGSTerminal_BSTArrayHeapAllocator_GetLast(uint64_t self)
 namespace ns_HackingGame_GetLockedOut {
 extern uint8_t HackingGame_ucFlags;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t HackingGame_GetLockedOut()
 {
     uint8_t value1 = HackingGame_ucFlags;
@@ -6884,7 +6884,7 @@ int HackingGame_GetNumSelectableChars()
 namespace ns_HackingGame_GetPositionDirty {
 extern uint8_t HackingGame_ucFlags;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t HackingGame_GetPositionDirty()
 {
     uint8_t value1 = HackingGame_ucFlags;
@@ -6911,7 +6911,7 @@ void* BSTSmartPointer_GetPtr_REFREventCallbacks(BSTSmartPointer_REFREventCallbac
 namespace ns_HackingGame_GetReplenishUsed {
 extern uint8_t HackingGame_ucFlags;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t HackingGame_GetReplenishUsed()
 {
     uint8_t value1 = HackingGame_ucFlags;
@@ -6969,7 +6969,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_void_Hash_TerminalMenu(void* unused, c
 namespace ns_TerminalRunResultsCallback_Load {
 void REFREventCallbacks_IEventCallback_Load(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void TerminalRunResultsCallback_Load(char* self)
 {
     *reinterpret_cast<uint32_t*>((self + 0x10)) = 0xFFFFFFFF;

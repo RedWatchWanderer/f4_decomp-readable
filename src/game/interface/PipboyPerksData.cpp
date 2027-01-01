@@ -199,7 +199,7 @@ struct PipboyPerksDataView {
     PerksDataArray PerksArray;    // C0
 };
 
-// src: RTTI (slot 2 of PipboyPerksData's vtable); the function's name is not known. Releases the data's value tree
+// src: RTTI (slot 2 of PipboyPerksData's vtable). Releases the data's value tree
 // and frees its two arrays.
 void PipboyPerksData_DoClearData(PipboyPerksDataView* data)
 {

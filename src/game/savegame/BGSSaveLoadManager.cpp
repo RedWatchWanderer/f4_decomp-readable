@@ -121,7 +121,7 @@ bool BGSSaveLoadManager_lambda_4b841932_operator_call(void* context, ManagedObje
 void BGSSaveLoadThread_ExecuteTask(char*);
 extern void* imp_WaitForSingleObjectEx;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadThread_ThreadProc(char* self, char* arg1)
 {
     uint8_t value1 = *((self + 0x50));
@@ -188,7 +188,7 @@ extern void* imp_CreateDirectoryA;
 extern void* imp_strcat_s;
 extern void* imp_strcpy_s;
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSSaveLoadManager_GetSaveDirectoryPath(BGSSaveLoadManager* self, void* apDirectoryPath)
 {
     reinterpret_cast<void (*)(void*, uint32_t, char*)>(imp_strcpy_s)(apDirectoryPath, 0x104, BSUtilities_pPersonalPath);
@@ -1500,7 +1500,7 @@ char* BGSLocalizedString_QString(char*);
 extern char* pPlayer_2;
 extern void* imp_strcpy_s;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadManager_GetPlayerLocationName(char* self, char* apLocationName)
 {
     char* value1 = pPlayer_2;
@@ -1808,7 +1808,7 @@ void BGSSaveLoadManager::BGSSaveLoadManager_SetMostRecentSaveGame(const char* ap
 namespace ns_BGSSaveLoadManager_LoadMostRecentSaveGame {
 bool LoadGameJob_Run(layout::BGSSaveLoadManager*, char*, uint32_t, uint32_t, uint8_t, uint8_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool BGSSaveLoadManager_LoadMostRecentSaveGame(layout::BGSSaveLoadManager* self)
 {
     char* value1 = self->pMostRecentSaveGame;
@@ -2288,7 +2288,7 @@ void BGSSaveLoadManager::QueueCheckAvailableDiskSpace()
 namespace ns_BGSSaveLoadManager_FillPlayerIDNameMap {
 uint32_t BGSSaveLoadManager_BuildSaveGameList(layout::BGSSaveLoadManager*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadManager_FillPlayerIDNameMap(layout::BGSSaveLoadManager* self)
 {
     uint32_t value1 = self->PlayerIDNameMap.uiSize;
@@ -2467,7 +2467,7 @@ void BGSSaveLoadManager::GetDisplayPlayerName(void* aPlayerID)
 namespace ns_BGSSaveLoadManager_ChangeDisplayPlayerID {
 char* BSSaveDataSystemUtility_QInstance();
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadManager_ChangeDisplayPlayerID(char* self, char* aNewID)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0xD8));
@@ -3484,7 +3484,7 @@ namespace ns_BGSSaveLoadManager_SysUtilDeleteCompleteCallback {
 char* BSSaveDataSystemUtility_QInstance();
 extern layout::BGSSaveLoadManager* pSaveLoadManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadManager_SysUtilDeleteCompleteCallback()
 {
     char* result1 = BSSaveDataSystemUtility_QInstance();
@@ -8629,7 +8629,7 @@ void* SavefileMetadata::GetPlayerID()
 namespace ns_BGSSaveLoadFileEntry_GetPlayerLevelProgress {
 void BGSSaveLoadFileEntry_LoadData(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSSaveLoadFileEntry_GetPlayerLevelProgress(char* self, char* afProgress, char* afThreshold)
 {
     BGSSaveLoadFileEntry_LoadData(self);

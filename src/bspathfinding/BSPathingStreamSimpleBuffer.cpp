@@ -359,7 +359,7 @@ struct BSPathingStreamSimpleBufferRead {
     }
 };
 
-// src: RTTI (slot 12 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a uint32_t
+// src: RTTI (slot 12 of BSPathingStreamSimpleBufferRead's vtable). Reads a uint32_t
 // (4 bytes) into *value when the buffer still holds one; answers whether it did.
 bool BSPathingStreamSimpleBufferRead_DoReadNumericID(BSPathingStreamSimpleBufferRead* stream, uint32_t* arRetID)
 {
@@ -757,7 +757,7 @@ struct BSPathingStreamSimpleBufferWrite {
     }
 };
 
-// src: RTTI (slot 11 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a uint32_t
+// src: RTTI (slot 11 of BSPathingStreamSimpleBufferWrite's vtable). Appends a uint32_t
 // (four bytes) when the buffer has room for it; answers whether it was written.
 bool BSPathingStreamSimpleBufferWrite_DoWriteNumericID(BSPathingStreamSimpleBufferWrite* stream, uint32_t aID)
 {

@@ -19,7 +19,7 @@
 namespace ns_GameScript_mem_ImageSpaceModifier_Apply {
 void ImageSpaceModifierInstanceForm_Trigger(void*, float, uint32_t);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_ImageSpaceModifier_Apply(void* apVM, void* auiStackID, void* apSelf, float arg1)
 {
     ImageSpaceModifierInstanceForm_Trigger(apSelf, arg1, 0);

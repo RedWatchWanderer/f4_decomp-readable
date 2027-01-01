@@ -1387,7 +1387,7 @@ bool IMenu_OnButtonEventRelease(const ButtonBarMenu*)
 namespace ns_IMenu_PreDisplay {
 class ButtonBarMenu;
 
-// src: RTTI (slot 5 of ButtonBarMenu's vtable, shared with 36 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of ButtonBarMenu's vtable, shared with 36 other vtables). It does nothing (an empty virtual function).
 void IMenu_PreDisplay(ButtonBarMenu* object)
 {
 }

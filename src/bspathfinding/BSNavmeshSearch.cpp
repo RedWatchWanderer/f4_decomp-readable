@@ -53,7 +53,7 @@ void BSNavmeshSearch_dtor(DispatchObject* self)
 // @f4 0x14251adb0  bspathfinding/BSNavmeshSearch.cpp:231
 class BSNavmeshSearch;
 
-// src: RTTI (slot 2 of BSNavmeshSearch's vtable); the function's name is not known. Accepts an entry whose navmesh
+// src: RTTI (slot 2 of BSNavmeshSearch's vtable). Accepts an entry whose navmesh
 // (+0x8) and 16-bit triangle (+0x10) are the ones the search holds at +0x188 and +0x190.
 bool BSNavmeshSearch_IsGoalNode(BSNavmeshSearch* object, const char* apNode)
 {

@@ -178,7 +178,7 @@ void CookingMenu_AttachModToPreview(void* context)
 namespace ns_CookingMenu_BuildPossibleModList {
 class CookingMenu;
 
-// src: RTTI (slot 32 of CookingMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 32 of CookingMenu's vtable). It does nothing (an empty virtual function).
 void CookingMenu_BuildPossibleModList(CookingMenu* object)
 {
 }
@@ -355,7 +355,7 @@ public:
 
 void ExamineMenu_UpdateRequiredPartsList(CookingMenu* menu);  // rebuilds the menu's display
 
-// src: RTTI (slot 43 of CookingMenu's vtable); the function's name is not known. Resets the menu's selection state,
+// src: RTTI (slot 43 of CookingMenu's vtable). Resets the menu's selection state,
 // re-selects the remembered entry, clears and rebuilds the lists, then runs slot 46.
 void CookingMenu_RevertToInventoryItem(CookingMenu* menu)
 {
@@ -377,7 +377,7 @@ void CookingMenu_RevertToInventoryItem(CookingMenu* menu)
 // @f4 0x140b11310  game/interface/menus/CookingMenu.cpp:229
 void ExamineMenu_SwitchMod(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void CookingMenu_SwitchMod(char* self)
 {
     *((self + 0x829)) = 0x1;

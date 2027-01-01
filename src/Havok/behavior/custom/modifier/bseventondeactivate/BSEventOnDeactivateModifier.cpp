@@ -116,7 +116,7 @@ class BSEventOnDeactivateModifier;
 
 void hkStringPtr_operator_assign_char(void* report, const char* message);
 
-// src: RTTI (slot 13 of BSEventOnDeactivateModifier's vtable); the function's name is not known. Validates the
+// src: RTTI (slot 13 of BSEventOnDeactivateModifier's vtable). Validates the
 // modifier: reports a missing event (+0x58 is -1) and answers whether it has one.
 bool BSEventOnDeactivateModifier_isValid(BSEventOnDeactivateModifier* object, void* unused, void* report)
 {

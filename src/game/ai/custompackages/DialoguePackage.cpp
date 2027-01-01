@@ -310,7 +310,7 @@ struct DialoguePackageLoadView {
 
 void TESPackage_LoadGame(DialoguePackageLoadView* package, DialoguePackageLoadBuffer* buffer);  // TESPackage's load
 
-// src: RTTI (slot 18 of DialoguePackage's vtable); the function's name is not known. Loads the base package, then the
+// src: RTTI (slot 18 of DialoguePackage's vtable). Loads the base package, then the
 // form IDs at +0xD0 and +0xD4, the handle at +0xCC and the bytes at +0xD8 and +0xD9.
 void DialoguePackage_LoadGame(DialoguePackageLoadView* package, DialoguePackageLoadBuffer* buffer)
 {

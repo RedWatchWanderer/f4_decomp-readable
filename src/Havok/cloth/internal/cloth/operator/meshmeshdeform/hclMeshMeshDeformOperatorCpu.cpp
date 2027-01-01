@@ -155,7 +155,7 @@ void hclMeshMeshDeformOperator::getBufferUsage(Context* tracker)
 // @f4 0x141eb2260  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:318
 class hclMeshMeshDeformOperator;
 
-// src: RTTI (slot 8 of hclMeshMeshDeformOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclMeshMeshDeformOperator's vtable). It does nothing (an empty virtual function).
 void hclMeshMeshDeformOperator_getTransformSetUsage(hclMeshMeshDeformOperator* object)
 {
 }

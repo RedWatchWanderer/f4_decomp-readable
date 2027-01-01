@@ -244,7 +244,7 @@ void VATSMenu_dtor(char* self)
 }   // namespace ns_VATSMenu_dtor
 
 // @f4 0x140bd3d30  game/interface/menus/VATSMenu.cpp:3850
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void VATSMenu_ShouldHandleEvent(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0xD8));
@@ -2172,7 +2172,7 @@ void SendHUDMessage_ShowVATSCritAppliedAnimation();
 ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigger(char*, float, uint32_t);
 extern char* VATSCriticalButtonImageSpaceModifier_pForm;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void VATSMenuPrivate_VatsMenuObj_PlayCriticalEffects()
 {
     SendHUDMessage_ShowVATSCritAppliedAnimation();
@@ -11885,7 +11885,7 @@ void TaskQueueInterface_QueueVATSOcclusionQuery(char*, char*);
 void VATSMenuPrivate_PartInfo_IssueRaycast(layout::VATSMenuPrivate_PartInfo*);
 extern char* TaskQueueInterface_pInstance;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void VATSMenuPrivate_PartInfo_IssueOcclusionQueries(layout::VATSMenuPrivate_PartInfo* self)
 {
     layout::VatsEffectTarget* value1 = reinterpret_cast<layout::VatsEffectTarget*>(self->spVatsEffectTarget.pPtr);

@@ -518,7 +518,7 @@ void* CreationClubMenu_PreDisplay()
 char* InterfaceStrings_QConsoleNativeUIMenu();
 void CreationClub_HandleStorePurchasesComplete(char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t CreationClubMenu_ProcessEvent(char* self, char* arEvent)
 {
     char* value1 = *reinterpret_cast<char**>((self - 0xA0));
@@ -2937,7 +2937,7 @@ char* CreationClub_GetAsyncRequestByID(char*);
 void BSReadWriteLock_UnlockRead(char*);
 extern char CreationClub_AsyncLogLock[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void CreationClub_BnetInt32CallbackFn(uint32_t aeResult, char* aRequestID, int aiInt32)
 {
     BSReadWriteLock_LockForRead(CreationClub_AsyncLogLock);
@@ -2957,7 +2957,7 @@ struct AsyncModRequest { char pad00[0x14]; int _Result; };   // the members used
 AsyncModRequest* CreationClub_GetAsyncRequestByID(char*);
 void BSPlatform_BSCreation_operator_assign(char*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void CreationClub_BnetCreationCallbackFn(uint32_t aeResult, char* aRequestID, char* arCreation)
 {
     AsyncModRequest* result1 = CreationClub_GetAsyncRequestByID(aRequestID);
@@ -2978,7 +2978,7 @@ void BSTArray_CopyTo_BSCreation(char*, char*);
 void BSReadWriteLock_UnlockRead(char*);
 extern char CreationClub_AsyncLogLock[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void CreationClub_BnetCreationListCallbackFn(uint32_t aeResult, char* aRequestID, char* arCreations)
 {
     BSReadWriteLock_LockForRead(CreationClub_AsyncLogLock);
@@ -4029,7 +4029,7 @@ extern uint8_t CreationClub_bDeletingMod;
 extern uint8_t CreationClub_bChangedPluginOrder;
 extern uint8_t Main_bGameDataLoaded;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool CreationClub_AttemptToCloseCreationClub()
 {
     uint8_t value1 = Main_bGameDataLoaded;

@@ -585,7 +585,7 @@ void MissileProjectile_DetachHavok(void)
 namespace ns_MissileProjectile_InitializeImpl {
 class ArrowProjectile;
 
-// src: RTTI (slot 226 of ArrowProjectile's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 226 of ArrowProjectile's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void MissileProjectile_InitializeImpl(ArrowProjectile* object)
 {
 }

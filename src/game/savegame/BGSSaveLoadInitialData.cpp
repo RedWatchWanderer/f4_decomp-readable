@@ -365,7 +365,7 @@ char* TESForm_GetFormByNumericID(uint32_t);
 bool GetLocationCellOrWorld_TESForm_TESObjectCELL(char*, char*, char*);
 char* TESWorldSpace_GetCellFromKey(char*, uint32_t, uint16_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, char* arpCell, char* arpWorld)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));

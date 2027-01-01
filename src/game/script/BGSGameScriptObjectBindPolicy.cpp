@@ -1246,7 +1246,7 @@ void ObjectBindPolicy::GameScript_ObjectBindPolicy_ReadAliases(LoadContext* arkH
 void BSScript_ObjectBindPolicy_ReadString(char*, char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_ObjectBindPolicy_ReadFragment(char* akStorage, char* arsObjName, char* arsFuncName)
 {
     uint64_t out1;

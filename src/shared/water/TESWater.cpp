@@ -7064,7 +7064,7 @@ void* BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_QBuffer()
 // @f4 0x1407e5860  game/misc/Main.h:304
 extern uint32_t Main_iFrameCounter;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the 32-bit global 0x14378e3a8.
+// src: PDB 1.10.155 (name); a global accessor. Returns the 32-bit global 0x14378e3a8.
 uint32_t Main_QFrameCount()
 {
     return Main_iFrameCounter;

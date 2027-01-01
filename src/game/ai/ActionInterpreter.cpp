@@ -15,7 +15,7 @@ char* BSFixedString_QString(char*);
 char* TESIdleManager_GetIdleToPlay_BGSActionData(char*, BGSActionData*);
 extern char* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ActionInterpreter_InterpretAction(BGSActionData* arData)
 {
     char* result1 = BSFixedString_QString((reinterpret_cast<char*>(&arData->AnimEvent)));

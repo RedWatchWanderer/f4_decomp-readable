@@ -78,7 +78,7 @@ int hclConstraintSet_spuElfsSupported(const hclConstraintSet*)
 // @f4 0x141f78330  Havok/cloth/cloth/constraint/hclConstraintSet.cpp:39
 class hclConstraintSet;
 
-// src: RTTI (slot 7 of hclConstraintSet's vtable, shared with 13 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 7 of hclConstraintSet's vtable, shared with 13 other vtables). It does nothing (an empty virtual function).
 void hclConstraintSet_getBufferUsage(hclConstraintSet* object)
 {
 }
@@ -86,7 +86,7 @@ void hclConstraintSet_getBufferUsage(hclConstraintSet* object)
 // @f4 0x141f78340  Havok/cloth/cloth/constraint/hclConstraintSet.cpp:44
 class hclConstraintSet;
 
-// src: RTTI (slot 8 of hclConstraintSet's vtable, shared with 15 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclConstraintSet's vtable, shared with 15 other vtables). It does nothing (an empty virtual function).
 void hclConstraintSet_getTransformSetUsage(hclConstraintSet* object)
 {
 }

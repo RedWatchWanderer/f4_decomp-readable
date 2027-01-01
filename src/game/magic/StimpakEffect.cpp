@@ -536,7 +536,7 @@ StimpakEffect* StimpakEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, Ef
 void DualValueModifierEffect_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(char*, char*, uint32_t, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StimpakEffect_LoadGame(char* self, char* apLoadGameBuffer)
 {
     DualValueModifierEffect_LoadGame();

@@ -497,7 +497,7 @@ class BSCyclicBlendTransitionGenerator;
 
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* node, void* other);
 
-// src: RTTI (slot 23 of BSCyclicBlendTransitionGenerator's vtable); the function's name is not known. Hands the node in
+// src: RTTI (slot 23 of BSCyclicBlendTransitionGenerator's vtable). Hands the node in
 // the slot and the other node to hkbGeneratorOutputUtils_copyGeneratorOutput when the slot holds a node other than that one.
 void BSCyclicBlendTransitionGenerator_generate(BSCyclicBlendTransitionGenerator* object, void* unused, void* const* slot, void* other)
 {

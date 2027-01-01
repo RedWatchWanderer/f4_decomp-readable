@@ -229,7 +229,7 @@ void JobListManager_ActorAndCellUpdates(uint32_t);
 void BSThreadStagesManager_WaitOnThreadStage(uint32_t, uint32_t);
 extern char* appMain;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_AllRenderEndJob()
 {
     char* value1 = appMain;

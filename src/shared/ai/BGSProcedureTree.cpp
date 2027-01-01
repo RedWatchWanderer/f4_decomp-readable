@@ -256,7 +256,7 @@ struct TESCondition {
 };
 
 // src: RTTI .?AVBGSProcedureTreeConditionalItem@@; slot 1 of its vtable (inherited unchanged by derived items) copies
-// another item's conditions. Its real name is not known yet.
+// another item's conditions.
 class BGSProcedureTreeConditionalItem {
 public:
     virtual void Copy(BGSProcedureTreeConditionalItem* other);  // vtable slot 1

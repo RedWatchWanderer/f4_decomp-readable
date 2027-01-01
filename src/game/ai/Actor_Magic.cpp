@@ -839,7 +839,7 @@ struct SlotTableOwner {
     void* pMagicCastersA[4];   // 3C8
 };
 
-// src: the function's name is not known. Returns the pointer in the slot, or null for slot 4.
+// src: PDB 1.10.155 (name). Returns the pointer in the slot, or null for slot 4.
 void* Actor_GetMagicCasterAt(SlotTableOwner* owner, int32_t slot)
 {
     if (slot != 4) {
@@ -6334,7 +6334,7 @@ namespace ns_SoulsTrapped_NotifyOfSoulTrapped {
 char* SoulsTrapped_QEventSource();
 void BSTEventSource_SoulsTrapped_Event_Notify(char*, void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void SoulsTrapped_NotifyOfSoulTrapped(char* apCaster, char* apVictim)
 {
     struct Local20 {

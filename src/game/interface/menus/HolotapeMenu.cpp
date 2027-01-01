@@ -655,7 +655,7 @@ bool HolotapeMenu::OnButtonEventRelease(const BSFixedString& arEventName) throw(
 // @f4 0x140b82720  game/interface/menus/HolotapeMenu.cpp:219
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void HolotapeMenu_MapCodeObjectFunctions(char* self)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "executeCommand", 0);
@@ -2300,7 +2300,7 @@ void UIUtils_PlayMenuSound_char(const char*);
 void TerminalMenuUtils_StopHolotapeMovie(layout::Movie*);
 extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void TerminalHolotapeMenu_ProcessCancel(TerminalHolotapeMenu* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -2316,7 +2316,7 @@ void TerminalHolotapeMenu_ProcessCancel(TerminalHolotapeMenu* self)
 namespace ns_HolotapeMenu_ProcessChatterImpl {
 class HolotapeMenu;
 
-// src: RTTI (slot 21 of HolotapeMenu's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 21 of HolotapeMenu's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void HolotapeMenu_ProcessChatterImpl(HolotapeMenu* object)
 {
 }

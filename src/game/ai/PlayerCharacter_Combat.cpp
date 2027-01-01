@@ -747,7 +747,7 @@ extern "C" void PlayerCharacter_StopPlayerCombat(PlayerCharacter* self)
 namespace ns_PlayerCharacter_CheckValidTarget {
 class PlayerCharacter;
 
-// src: RTTI (slot 244 of PlayerCharacter's vtable); the function's name is not known. It returns true.
+// src: RTTI (slot 244 of PlayerCharacter's vtable). It returns true.
 bool PlayerCharacter_CheckValidTarget(PlayerCharacter* object)
 {
     return true;

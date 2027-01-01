@@ -1860,7 +1860,7 @@ extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager
 const BSFixedString* UserEvents_QRightStick();                    // the control the manager takes
 bool BSInputDeviceManager_IsGamepadConnected(BSInputDeviceManager* manager);       // whether a gamepad is in use
 
-// src: RTTI (slot 1 of Inventory3DManager's vtable, its input handler); the function's name is not known. Takes
+// src: RTTI (slot 1 of Inventory3DManager's vtable, its input handler). Takes
 // events while an item is shown: its own control, or (without a gamepad) keyboard and mouse events.
 bool Inventory3DManager_ShouldHandleEvent(Inventory3DManager* manager, InputEvent* apEvent)
 {
@@ -2328,7 +2328,7 @@ extern "C" void Inventory3DManager_ClearModel(Inventory3DManager* self)
 // @f4 0x14128c750  game/interface/Inventory3DManager.cpp:1366
 void BGSInventoryItem_ShareWith(BGSInventoryItem*, char*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Inventory3DManager_QueueLoad3D(layout::Inventory3DManager* self, BGSInventoryItem* arItem, uint32_t auiItemExtraIndex, char* apItemBaseOverride)
 {
     BGSInventoryItem_ShareWith(arItem, (reinterpret_cast<char*>(&self->QueuedDisplayItem)));
@@ -2496,7 +2496,7 @@ void DestroyWorkshopMenuItemLoadTask(WorkshopLoadTask* task)
 // @f4 0x14128e4a0  game/interface/Inventory3DManager.cpp:1647
 void BSTScatterTableBase_ForEachImpl_lambda_08ce4627(char*, uint64_t*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_QueueMaterialSwap(uint64_t self, char* apSwap)
 {
     uint64_t l30;
@@ -8649,7 +8649,7 @@ unsigned int BSTInterpolator_QFinished(BSTInterpolator* self) {
 }   // namespace ns_BSTInterpolator_QFinished
 
 // @f4 0x141295800  game/interface/Inventory3DManager.h:122
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Inventory3DManager_QInputEnabled(layout::Inventory3DManager* self)
 {
     uint8_t value1 = self->DisableInputUserCount;

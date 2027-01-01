@@ -124,7 +124,7 @@ struct PathSmootherRayCastUsePreferredTris;
 
 bool CheckSegmentAgainstNavMesh_FlaggedPreferredTrianglesArePreferredFunctor(void* start, void* end, void* path, void* triangles, uint32_t* hit, void* options);
 
-// src: RTTI (slot 1 of PathSmootherRayCastUsePreferredTris's vtable); the function's name is not known. Casts the ray
+// src: RTTI (slot 1 of PathSmootherRayCastUsePreferredTris's vtable). Casts the ray
 // with CheckSegmentAgainstNavMesh_FlaggedPreferredTrianglesArePreferredFunctor against the preferred triangles at +0x8, into a scratch hit value.
 bool PathSmootherRayCastUsePreferredTris_CheckSegmentAgainstNavMesh(PathSmootherRayCastUsePreferredTris* object, void* arStartLocation, void* arEndLocation, void* arReturnLocation, void* arfRetCost)
 {

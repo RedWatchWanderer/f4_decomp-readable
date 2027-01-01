@@ -278,7 +278,7 @@ class BSLimbIKModifier;
 
 void hkStringPtr_printf(void* report, const char* message);
 
-// src: RTTI (slot 13 of BSLimbIKModifier's vtable); the function's name is not known. Validates the modifier: reports
+// src: RTTI (slot 13 of BSLimbIKModifier's vtable). Validates the modifier: reports
 // a start bone (+0x60) or end bone (+0x62) without a valid index and answers false; true when both are set.
 bool BSLimbIKModifier_isValid(const BSLimbIKModifier* object, const hkbCharacter* unused, void* errorString)
 {

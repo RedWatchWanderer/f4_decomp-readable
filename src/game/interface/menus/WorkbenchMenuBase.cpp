@@ -1157,7 +1157,7 @@ void WorkbenchMenuBase::UpdateOptimizedAutoBuildInv()
 // @f4 0x140bec2f0  game/interface/menus/WorkbenchMenuBase.cpp:507
 class CookingMenu;
 
-// src: RTTI (slot 22 of CookingMenu's vtable, shared with 3 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 22 of CookingMenu's vtable, shared with 3 other vtables). It does nothing (an empty virtual function).
 void WorkbenchMenuBase_BuildCanceled(CookingMenu* object)
 {
 }

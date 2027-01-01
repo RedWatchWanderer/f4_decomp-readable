@@ -214,7 +214,7 @@ bool MiscStatsSL_lambda_129e58cb_helper_func_cdecl(ManagedObject* const& object)
 char* BSFixedString_QString(char*);
 void MiscStatManager_SetStat(uint32_t, char*, char*, uint32_t, uint8_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t MiscStatManager_RevertStatVisitor_Visit(char* self, char* arStatID, char* arDisplayName, uint32_t aeType)
 {
     char* result1 = BSFixedString_QString(arDisplayName);

@@ -395,7 +395,7 @@ void* ScalarDeletingDestructor(AbsorbEffect* object, unsigned int flags)
 // @f4 0x140c4cf60  game/magic/ActiveEffect.h:276
 class AbsorbEffect;
 
-// src: RTTI (slot 16 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 16 of AbsorbEffect's vtable, shared with 42 other vtables). It does nothing (an empty virtual function).
 void ActiveEffect_HandleEvent(AbsorbEffect* object)
 {
 }
@@ -404,7 +404,7 @@ void ActiveEffect_HandleEvent(AbsorbEffect* object)
 namespace ns_ActiveEffect_HandleQueuedStart {
 class AbsorbEffect;
 
-// src: RTTI (slot 18 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 18 of AbsorbEffect's vtable, shared with 42 other vtables). It does nothing (an empty virtual function).
 void ActiveEffect_HandleQueuedStart(AbsorbEffect* object)
 {
 }
@@ -414,7 +414,7 @@ void ActiveEffect_HandleQueuedStart(AbsorbEffect* object)
 namespace ns_ActiveEffect_OnRemove {
 class AbsorbEffect;
 
-// src: RTTI (slot 3 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of AbsorbEffect's vtable, shared with 42 other vtables). It does nothing (an empty virtual function).
 void ActiveEffect_OnRemove(AbsorbEffect* object)
 {
 }
@@ -453,7 +453,7 @@ Handle ActiveEffect::ActiveEffect_QCaster()
 namespace ns_ActiveEffect_SetLocation {
 class AbsorbEffect;
 
-// src: RTTI (slot 10 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 10 of AbsorbEffect's vtable, shared with 42 other vtables). It does nothing (an empty virtual function).
 void ActiveEffect_SetLocation(AbsorbEffect* object)
 {
 }
@@ -462,7 +462,7 @@ void ActiveEffect_SetLocation(AbsorbEffect* object)
 // @f4 0x140c4cfb0  game/magic/ActiveEffect.h:296
 class AbsorbEffect;
 
-// src: RTTI (slot 17 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 17 of AbsorbEffect's vtable, shared with 42 other vtables). It does nothing (an empty virtual function).
 void ActiveEffect_SwitchAttachedRoot(AbsorbEffect* object)
 {
 }

@@ -736,7 +736,7 @@ public:
     AnimationFileReady AnimationFileManagerSingleton_CheckLoadingClipImpl(void* name, hkbClipGenerator* requester);
 };
 
-// src: RTTI (slot 4 of AnimationFileManagerSingleton's vtable); the function's name is not known. Reports a file as
+// src: RTTI (slot 4 of AnimationFileManagerSingleton's vtable). Reports a file as
 // ready when it has no table slot, or when its record's load state is 3 or 4.
 AnimationFileReady AnimationFileManagerSingleton::AnimationFileManagerSingleton_CheckLoadingClipImpl(void* arContext, hkbClipGenerator* arClipGen)
 {

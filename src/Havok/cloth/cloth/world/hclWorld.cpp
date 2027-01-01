@@ -2171,7 +2171,7 @@ void hkArray_hclCollidable_ptr::hkArray_hclCollidable_hkContainerHeapAllocator_c
 // @f4 0x141dd1970  Havok/cloth/cloth/world/hclWorldListener.h:27
 class hclWorldListener;
 
-// src: RTTI (slot 1 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 1 of hclWorldListener's vtable). It does nothing (an empty virtual function).
 void hclWorldListener_clothAddedCallback(hclWorldListener* object)
 {
 }
@@ -2179,7 +2179,7 @@ void hclWorldListener_clothAddedCallback(hclWorldListener* object)
 // @f4 0x141dd1980  Havok/cloth/cloth/world/hclWorldListener.h:30
 class hclWorldListener;
 
-// src: RTTI (slot 2 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 2 of hclWorldListener's vtable). It does nothing (an empty virtual function).
 void hclWorldListener_clothRemovedCallback(hclWorldListener* object)
 {
 }
@@ -2187,7 +2187,7 @@ void hclWorldListener_clothRemovedCallback(hclWorldListener* object)
 // @f4 0x141dd1990  Havok/cloth/cloth/world/hclWorldListener.h:33
 class hclWorldListener;
 
-// src: RTTI (slot 3 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of hclWorldListener's vtable). It does nothing (an empty virtual function).
 void hclWorldListener_collidableAddedCallback(hclWorldListener* object)
 {
 }
@@ -2195,7 +2195,7 @@ void hclWorldListener_collidableAddedCallback(hclWorldListener* object)
 // @f4 0x141dd19a0  Havok/cloth/cloth/world/hclWorldListener.h:36
 class hclWorldListener;
 
-// src: RTTI (slot 4 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 4 of hclWorldListener's vtable). It does nothing (an empty virtual function).
 void hclWorldListener_collidableRemovedCallback(hclWorldListener* object)
 {
 }
@@ -2420,7 +2420,7 @@ void UnkClass::hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs(uint64_t value, 
 // @f4 0x141dd1b20  Havok/cloth/cloth/world/hclWorldListener.h:42
 class hclWorldListener;
 
-// src: RTTI (slot 6 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 6 of hclWorldListener's vtable). It does nothing (an empty virtual function).
 void hclWorldListener_postSimulationCallback(hclWorldListener* object)
 {
 }
@@ -2428,7 +2428,7 @@ void hclWorldListener_postSimulationCallback(hclWorldListener* object)
 // @f4 0x141dd1b30  Havok/cloth/cloth/world/hclWorldListener.h:39
 class hclWorldListener;
 
-// src: RTTI (slot 5 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of hclWorldListener's vtable). It does nothing (an empty virtual function).
 void hclWorldListener_preSimulationCallback(hclWorldListener* object)
 {
 }

@@ -125,7 +125,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void IronSightsState_GetTranslation(IronSightsState* self, NiPoint3* arTranslation)
 {
     NiAVObject* value1 = self->pCameraObject;

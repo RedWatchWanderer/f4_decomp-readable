@@ -879,7 +879,7 @@ void BSSoundHandle_Stop(void* sound);                             // releases th
 HazardCell* TESObjectCELL_GetPortalGraph(void* data);                       // the hazard's cell
 void BSPortalGraph_DetachAlwaysRenderChild(HazardCell* cell, NiAVObject* node);      // detaches the node from the cell
 
-// src: RTTI (slot 135 of Hazard's vtable); the function's name is not known. Runs the base step; with a 3D node,
+// src: RTTI (slot 135 of Hazard's vtable). Runs the base step; with a 3D node,
 // stops its active controller, removes the hazard from the process lists, releases its sound and detaches the node
 // from its cell.
 void Hazard_Release3DRelatedData(Hazard* hazard)
@@ -1428,7 +1428,7 @@ struct Hazard {
 void TESObjectREFR_Revert(Hazard* hazard);  // the same slot of the base reference class
 void BSSoundHandle_Stop(void* field);         // resets the member at +0x140
 
-// src: RTTI (slot 21 of Hazard's vtable); the function's name is not known. It runs the base reference's version,
+// src: RTTI (slot 21 of Hazard's vtable). It runs the base reference's version,
 // then clears the hazard's own state: the value at +0x118 from a global, the block at +0x11C, the counter at +0x148,
 // the reference-counted pointer at +0x138, and the member at +0x140.
 void Hazard_Revert(Hazard* hazard)

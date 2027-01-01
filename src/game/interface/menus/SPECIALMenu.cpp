@@ -89,7 +89,7 @@ namespace ns_SPECIALMenuEvent_Notify {
 char* SPECIALMenuEvent_QSource();
 void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(char*, void*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void SPECIALMenuEvent_Notify(char* apFullName, bool abCommitted)
 {
     struct Local20 {

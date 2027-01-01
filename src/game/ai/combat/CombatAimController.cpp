@@ -879,7 +879,7 @@ struct CombatAimController {
 
 void CombatController_AddAimController(ForwardTarget* target, CombatAimController* owner);   // the target's handling of the owner
 
-// src: the function's name is not known. Passes the owner to its +0x10 target (CombatController_AddAimController) when it has one.
+// src: PDB 1.10.155 (name). Passes the owner to its +0x10 target (CombatController_AddAimController) when it has one.
 void CombatAimController::Register()
 {
     if (pCombatController) {
@@ -901,7 +901,7 @@ struct CombatAimController {
 
 void CombatController_RemoveAimController(ForwardTarget* target, CombatAimController* owner);   // the target's handling of the owner
 
-// src: the function's name is not known. Passes the owner to its +0x10 target (CombatController_RemoveAimController) when it has one.
+// src: PDB 1.10.155 (name). Passes the owner to its +0x10 target (CombatController_RemoveAimController) when it has one.
 void CombatAimController::Unregister()
 {
     if (pCombatController) {
@@ -1250,7 +1250,7 @@ void CombatAimController::CombatAimController_LoadGame(SaveStream* apLoadGameBuf
 namespace ns_CombatAimController_FinishLoadGame {
 class CombatAimController;
 
-// src: RTTI (slot 16 of CombatAimController's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 16 of CombatAimController's vtable, shared with 4 other vtables). It does nothing (an empty virtual function).
 void CombatAimController_FinishLoadGame(CombatAimController* object)
 {
 }
@@ -1414,7 +1414,7 @@ struct CombatTrackTargetAimController {
 
 void CombatAimController_SaveGame(CombatTrackTargetAimController* controller, BGSSaveGameBuffer* buffer);  // the base controller's save
 
-// src: RTTI (slot 3 of CombatTrackTargetAimController's vtable); the function's name is not known. Saves the base
+// src: RTTI (slot 3 of CombatTrackTargetAimController's vtable). Saves the base
 // controller, then its float at +0x40 and its flag at +0x44.
 void CombatTrackTargetAimController_SaveGame(CombatTrackTargetAimController* controller, BGSSaveGameBuffer* apSaveGameBuffer)
 {
@@ -1562,7 +1562,7 @@ public:
 MeleeTargetData* CombatAimController_GetTarget(CombatMeleeAimController* controller, MeleeTargetData* data) throw();  // fills the target data; returns it
 void CombatTargetPtr_ctor(CombatTargetPtr* target, MeleeTargetData* data) throw();                                     // builds the target from it
 
-// src: RTTI (slot 9 of CombatMeleeAimController's vtable); the function's name is not known. Builds the current
+// src: RTTI (slot 9 of CombatMeleeAimController's vtable). Builds the current
 // target and, when it has an actor, returns slot 8's answer for the actor's data at +0xD0; true otherwise.
 bool CombatMeleeAimController_CheckAim(CombatMeleeAimController* controller, void* arLocation)
 {
@@ -2419,7 +2419,7 @@ struct CombatProjectileAimController {
 CombatProjectileAimController* CombatProjectileAimController_ctor_CombatAimController(void* memory, CombatProjectileAimController* other);  // the copy constructor; returns the object
 void CombatController_AddAimController(void* owner, CombatProjectileAimController* controller);                           // registers the copy with its owner
 
-// src: RTTI (slot 15 of CombatProjectileAimController's vtable); the function's name is not known. Makes a copy of
+// src: RTTI (slot 15 of CombatProjectileAimController's vtable). Makes a copy of
 // the controller on the engine heap (0xD0 bytes) and registers it with its owner at +0x10 when it has one.
 CombatProjectileAimController* CombatProjectileAimController_Clone(CombatProjectileAimController* controller)
 {

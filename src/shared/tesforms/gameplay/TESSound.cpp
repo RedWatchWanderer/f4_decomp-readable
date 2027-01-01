@@ -629,7 +629,7 @@ void TESSound_InitItemImpl(uint64_t self, uint64_t arg2)
 
 // @f4 0x140559de0  shared/tesforms/gameplay/TESSound.cpp:75
 namespace ns_TESSound_InitializeData {
-// src: RTTI .?AVTESSound@@; slot 7 of its vtable resets the sound's runtime state. Its real name is not known yet.
+// src: RTTI .?AVTESSound@@; slot 7 of its vtable resets the sound's runtime state.
 class BGSSoundDescriptorForm;
 class TESSound {
 public:

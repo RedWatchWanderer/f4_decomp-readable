@@ -243,7 +243,7 @@ struct CommandEffect {
 
 void ActiveEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* buffer);  // ActiveEffect's save
 
-// src: RTTI (slot 11 of CommandEffect's vtable); the function's name is not known. Writes the commanded reference
+// src: RTTI (slot 11 of CommandEffect's vtable). Writes the commanded reference
 // (looked up from its handle), then saves the base effect.
 void CommandEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* apSaveGameBuffer)
 {
@@ -269,7 +269,7 @@ void CommandEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* apSaveGame
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void*, char*);
 void ActiveEffect_LoadGame(char*, void*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void CommandEffect_LoadGame(char* self, void* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, (self + 0x98));

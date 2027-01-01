@@ -448,7 +448,7 @@ float ActiveEffect_GetMagnitude(ActiveEffect* effect);                          
 bool PeakValueModifierEffect_IsPeakValueMatch(ActiveEffect* effect, ActiveEffect* other);            // whether the two compare
 int32_t ActiveEffect_Compare(ActiveEffect* effect, ActiveEffect* other);         // the base comparison
 
-// src: RTTI (slot 15 of PeakValueModifierEffect's vtable); the function's name is not known. Compares two peak-value
+// src: RTTI (slot 15 of PeakValueModifierEffect's vtable). Compares two peak-value
 // effects by magnitude (the other's minus this one's, truncated); other effects use the base comparison.
 int32_t PeakValueModifierEffect_Compare(ActiveEffect* effect, ActiveEffect* apCompare)
 {

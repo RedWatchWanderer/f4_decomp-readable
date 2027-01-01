@@ -719,7 +719,7 @@ int32_t BSFixedString_QLength(void* value);                 // tests the target'
 void BGSAnimationSystemUtils_CancelLoadingIdle(void* owner, void* value);       // hands the value to +0x60
 extern uint8_t IMovementSetTweener_TypeString;                       // the key for the lookup
 
-// src: RTTI (slot 5 of MovementControllerNPC's interface vtable at +0x130); the function's name is not known. Passes
+// src: RTTI (slot 5 of MovementControllerNPC's interface vtable at +0x130). Passes
 // the target's value to +0x60 when both are set and the value tests non-zero, drops the target reference, then calls
 // slot 2 of the service the controller finds for IMovementSetTweener_TypeString.
 void MovementControllerNPC_FlushIdle(MovementControllerNPC* view)
@@ -1425,7 +1425,7 @@ struct MovementControllerNPC {
     bool started;  // 6A
 };
 
-// src: RTTI (slot 1 of the MovementControllerNPC vtable for this part); the function's name is not known. Runs once:
+// src: RTTI (slot 1 of the MovementControllerNPC vtable for this part). Runs once:
 // slot 2 when slot 4 agrees; otherwise, when slot 5 agrees, slot 3 or slot 1 depending on slot 6.
 void MovementControllerNPC_SetDirectControl(MovementControllerNPC* part)
 {
@@ -1483,7 +1483,7 @@ public:
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, BSTSmartPointer_MovementAgent* result) throw();  // finds the named interface
 void MovementHandlerAgentDirectControl_SetMovementDirection(MovementAgent* control, void* value) throw();  // the step for this slot
 
-// src: RTTI (slot 2 of MovementControllerNPC's interface vtable at +0x138); the function's name is not known. Calls
+// src: RTTI (slot 2 of MovementControllerNPC's interface vtable at +0x138). Calls
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetMovementDirection(MovementControllerNPC* view, void* arDirectionEuler)
 {
@@ -1532,7 +1532,7 @@ public:
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, BSTSmartPointer_MovementAgent* result) throw();  // finds the named interface
 void MovementHandlerAgentDirectControl_SetMovementSpeed(MovementAgent* control, float value) throw();  // the step for this slot
 
-// src: RTTI (slot 3 of MovementControllerNPC's interface vtable at +0x138); the function's name is not known. Calls
+// src: RTTI (slot 3 of MovementControllerNPC's interface vtable at +0x138). Calls
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetMovementSpeed(MovementControllerNPC* view, float afSpeedMult)
 {
@@ -1581,7 +1581,7 @@ public:
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, BSTSmartPointer_MovementAgent* result) throw();  // finds the named interface
 void MovementHandlerAgentDirectControl_SetRotationSpeed(MovementAgent* control, void* value) throw();  // the step for this slot
 
-// src: RTTI (slot 2 of MovementControllerNPC's interface vtable at +0x138); the function's name is not known. Calls
+// src: RTTI (slot 2 of MovementControllerNPC's interface vtable at +0x138). Calls
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetMovementRotationSpeed(MovementControllerNPC* view, void* arRotationSpeedMult)
 {
@@ -1630,7 +1630,7 @@ public:
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, BSTSmartPointer_MovementAgent* result) throw();  // finds the named interface
 void MovementHandlerAgentDirectControl_RampToMovementDirection(MovementAgent* control, void* value, float amount) throw();  // the step for this slot
 
-// src: RTTI (slot 7 of MovementControllerNPC's interface vtable at +0x138); the function's name is not known. Calls
+// src: RTTI (slot 7 of MovementControllerNPC's interface vtable at +0x138). Calls
 // slot 1, then hands the arguments to the controller's "Direct Control" interface when it has one.
 void MovementControllerNPC_RampToMovementDirection(MovementControllerNPC* view, void* arDirectionEuler, float afTime)
 {
@@ -1679,7 +1679,7 @@ public:
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, BSTSmartPointer_MovementAgent* result) throw();  // finds the named interface
 void MovementHandlerAgentDirectControl_RampToMovementSpeed(MovementAgent* control, float a, float b) throw();  // the step for this slot
 
-// src: RTTI (slot 6 of MovementControllerNPC's interface vtable at +0x138); the function's name is not known. Calls
+// src: RTTI (slot 6 of MovementControllerNPC's interface vtable at +0x138). Calls
 // slot 1, then hands the arguments to the controller's "Direct Control" interface when it has one.
 void MovementControllerNPC_RampToMovementSpeed(MovementControllerNPC* view, float afSpeedMult, float afTime)
 {
@@ -1728,7 +1728,7 @@ public:
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, BSTSmartPointer_MovementAgent* result) throw();  // finds the named interface
 void MovementHandlerAgentDirectControl_RampToRotationSpeed(MovementAgent* control, void* value, float amount) throw();  // the step for this slot
 
-// src: RTTI (slot 7 of MovementControllerNPC's interface vtable at +0x138); the function's name is not known. Calls
+// src: RTTI (slot 7 of MovementControllerNPC's interface vtable at +0x138). Calls
 // slot 1, then hands the arguments to the controller's "Direct Control" interface when it has one.
 void MovementControllerNPC_RampToRotationSpeed(MovementControllerNPC* view, void* arRotationSpeedMult, float afTime)
 {
@@ -1787,7 +1787,7 @@ struct BSTSmartPointer_MovementAgent {
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, BSTSmartPointer_MovementAgent* result) throw();  // finds the named interface
 void MovementHandlerAgentDirectControl_ClearForcedMovement(MovementAgent* control) throw();  // the direct-control update step
 
-// src: RTTI (slot 8 of MovementControllerNPC's interface vtable at +0x138); the function's name is not known. When
+// src: RTTI (slot 8 of MovementControllerNPC's interface vtable at +0x138). When
 // the flag at +0x6A is set, clears it, updates the "Direct Control" interface (when the controller has one), then
 // drives the state interface at controller+0x128 through its slots.
 void MovementControllerNPC_ClearDirectControl(MovementControllerNPC* view)
@@ -1834,7 +1834,7 @@ struct MovementControllerPart18 {
     bool started;  // 63
 };
 
-// src: RTTI (slot 1 of the MovementControllerNPC vtable for this part); the function's name is not known. Runs once:
+// src: RTTI (slot 1 of the MovementControllerNPC vtable for this part). Runs once:
 // slot 2 when slot 4 agrees; otherwise, when slot 5 agrees, slot 3 or slot 1 depending on slot 6.
 void MovementControllerNPC_SetPlannerDirectControl(MovementControllerPart18* part)
 {
@@ -1891,7 +1891,7 @@ public:
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, BSTSmartPointer_MovementAgent* result) throw();  // finds the named interface
 void MovementPlannerAgentDirectControl_SetTargetDirection(MovementAgent* control, void* value) throw();  // the step for this slot
 
-// src: RTTI (slot 2 of MovementControllerNPC's interface vtable at +0x140); the function's name is not known. Calls
+// src: RTTI (slot 2 of MovementControllerNPC's interface vtable at +0x140). Calls
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetTargetDirection(MovementControllerNPC* view, void* arDirectionEuler)
 {
@@ -1940,7 +1940,7 @@ public:
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, BSTSmartPointer_MovementAgent* result) throw();  // finds the named interface
 void MovementPlannerAgentDirectControl_SetTargetSpeed(MovementAgent* control, float value) throw();  // the step for this slot
 
-// src: RTTI (slot 3 of MovementControllerNPC's interface vtable at +0x140); the function's name is not known. Calls
+// src: RTTI (slot 3 of MovementControllerNPC's interface vtable at +0x140). Calls
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetTargetSpeed(MovementControllerNPC* view, float afSpeedMult)
 {
@@ -2070,7 +2070,7 @@ struct BSTSmartPointer_MovementAgent {
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, BSTSmartPointer_MovementAgent* result) throw();  // finds the named interface
 void MovementPlannerAgentDirectControl_ClearTargetMovement(MovementAgent* control) throw();  // the planner direct-control update step
 
-// src: RTTI (slot 5 of MovementControllerNPC's planner interface vtable at +0x140); the function's name is not known.
+// src: RTTI (slot 5 of MovementControllerNPC's planner interface vtable at +0x140).
 // When the flag at +0x63 is set, clears it, updates the "Planner Direct Control" interface (when the controller has one), then
 // drives the state interface at controller+0x128 through its slots.
 void MovementControllerNPC_ClearPlannerDirectControl(MovementControllerNPC* view)
@@ -3282,7 +3282,7 @@ struct MovementControllerNPC {
     bool bCurrentlyInSmallDeltaUpdate;                      // 1A7
 };
 
-// src: RTTI (slot 10 of MovementControllerNPC's vtable); the function's name is not known. Clears the byte at +0x1A7
+// src: RTTI (slot 10 of MovementControllerNPC's vtable). Clears the byte at +0x1A7
 // and carries out the pending stop request on the part at +0x128, then clears the request.
 void MovementControllerNPC_PostUpdateSmallDelta(MovementControllerNPC* controller)
 {
@@ -3450,7 +3450,7 @@ struct MovementInterfaceArray {
     }
 };
 
-// src: RTTI (slot 2 of MovementControllerNPC's vtable); the function's name is not known. Under the controller's
+// src: RTTI (slot 2 of MovementControllerNPC's vtable). Under the controller's
 // lock, appends a reference to the given interface to the array at +0x38.
 void MovementControllerNPC_PostMessageA(MovementControllerNPC* controller, const BSTSmartPointer_MovementMessage& aspMessage)
 {

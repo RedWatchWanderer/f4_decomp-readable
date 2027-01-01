@@ -1851,7 +1851,7 @@ void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_StageItemFinishedC
 namespace ns_StageItemFinishedCallback_GetType {
 extern void* StageItemFinishedCallback_sCallbackTypeC;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459db198.
+// src: PDB 1.10.155 (name); a global accessor. Returns the address of global 0x1459db198.
 void* StageItemFinishedCallback_GetType()
 {
     return &StageItemFinishedCallback_sCallbackTypeC;

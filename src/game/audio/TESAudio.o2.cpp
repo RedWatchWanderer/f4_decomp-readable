@@ -1607,7 +1607,7 @@ void NonDialogSubCategory_SetCategoryFrequency()
 }
 
 // @f4 0x140c9fbb0  game/audio/TESAudio.cpp:264
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void NonDialogSubCategory_SetCategoryMute(char* self, uint8_t abMuted, uint8_t abExclusive)
 {
     if (abExclusive != 0) {
@@ -1618,7 +1618,7 @@ void NonDialogSubCategory_SetCategoryMute(char* self, uint8_t abMuted, uint8_t a
 }
 
 // @f4 0x140c9fbc0  game/audio/TESAudio.cpp:246
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void NonDialogSubCategory_SetCategoryPaused(char* self, uint8_t abPaused, uint8_t abExclusive)
 {
     if (abExclusive != 0) {

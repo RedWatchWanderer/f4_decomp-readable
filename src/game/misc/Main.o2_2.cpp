@@ -527,7 +527,7 @@ extern char* Main_spWorldRoot;
 extern char* appTimer_uiLastTime;
 extern float appTimer_fDelta;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Main_OnIdle_GeneralUpdate(Main* self)
 {
     uint8_t value1 = self->bInMenuMode;
@@ -607,7 +607,7 @@ void ProcessLists_PopRandomDialogueActorList(char*);
 extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern char* tes_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Main_OnIdle_AI(char* self)
 {
     uint8_t value1 = *((self + 0x1D0));
@@ -1712,7 +1712,7 @@ namespace ns_Main_Init_StreamingInstall {
 char* BSGameStreamUtility_QInstance();
 extern uint8_t bSkipStreamInstall_uValue_str;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Main_Init_StreamingInstall()
 {
     uint8_t value1 = bSkipStreamInstall_uValue_str;
@@ -2563,7 +2563,7 @@ void UIMessageQueue_AddMessage(char*, char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern uint8_t Main_bSaveDataMenuPauseActive;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void SystemUtilitySaveDataEventCallback(int32_t aeSaveDataEvent)
 {
     if (aeSaveDataEvent >= BSSaveDataSystemUtility::SAVE_DATA_EVENT_UNSPECIFIED_FAILURE) {

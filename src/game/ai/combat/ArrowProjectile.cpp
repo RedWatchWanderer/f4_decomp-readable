@@ -282,7 +282,7 @@ void Projectile_Manager_AddWobbleControl(ProjectileManager* manager, ArrowProjec
 void CombatThreatMap_RemoveThreat(ProjectileImpactManager* manager, ArrowProjectileImpactView* arrow);  // the impact notification
 void MissileProjectile_ProcessImpacts(ArrowProjectileImpactView* arrow);                                  // the base projectile's step
 
-// src: RTTI (slot 208 of ArrowProjectile's vtable); the function's name is not known. Unless flag bit 22 is set or
+// src: RTTI (slot 208 of ArrowProjectile's vtable). Unless flag bit 22 is set or
 // +0x120 is clear, runs the impact step and the notifications, then the base step.
 void ArrowProjectile_ProcessImpacts(ArrowProjectileImpactView* arrow)
 {
@@ -445,7 +445,7 @@ void Projectile_PostLoad3D(ArrowProjectile* arrow, NiAVObject* object);  // the 
 void TESObjectREFR_CullAddonNodes(void* value, bool flag);                                 // applied to the hit object's value
 float Projectile_GetSpeed(ArrowProjectile* arrow);                          // the value compared with the threshold
 
-// src: RTTI (slot 206 of ArrowProjectile's vtable); the function's name is not known. Runs the base step; for a hit
+// src: RTTI (slot 206 of ArrowProjectile's vtable). Runs the base step; for a hit
 // object, applies TESObjectREFR_CullAddonNodes to its slot-4 value and, unless flag bit 22 is set, sets bit 18 when Projectile_GetSpeed
 // reaches the threshold.
 void ArrowProjectile_PostLoad3D(ArrowProjectile* arrow, NiAVObject* ap3D)

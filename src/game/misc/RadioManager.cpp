@@ -1461,7 +1461,7 @@ namespace ns_ReceiverData_StopStatic {
 uint8_t BSSoundHandle_IsValid(char*);
 void BSSoundHandle_Release(char*, uint32_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ReceiverData_StopStatic(char* self)
 {
     uint8_t result1 = BSSoundHandle_IsValid((self + 0x30));
@@ -1623,7 +1623,7 @@ struct BSScrapArray { char pad00[0x18]; unsigned int iSize; };   // the members 
 void BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(char*, void*);
 extern char ReceiverMap_at_8[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t GetActiveReceivers(char* arTransData, BSScrapArray* arRcvrA)
 {
     struct Local20 {
@@ -2806,7 +2806,7 @@ namespace ns_TrySyncPlayback {
 void BSTScatterTableBase_ForEachImpl_lambda_8f3db67f(char*, void*);
 extern char TransmitterMap_at_8[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t TrySyncPlayback(char* arNewRcvr)
 {
     struct Local20 {
@@ -15334,7 +15334,7 @@ namespace
 namespace ns_WorkshopListener_ProcessEvent {
 void TESObjectREFR_MakeTransmitterRepeater(char*, uint32_t, float, float, uint8_t);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t WorkshopListener_ProcessEvent(char* self, char* arEvt)
 {
     char* value1 = *reinterpret_cast<char**>((arEvt + 0x8));

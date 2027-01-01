@@ -277,7 +277,7 @@ struct MovementTweenerAgentNodeFollower {
 
 extern uint8_t ITweenerNodeFollowerSetup_TypeString;   // the key
 
-// src: the function's name is not known. Passes ITweenerNodeFollowerSetup_TypeString to the held object's slot 4 and forgets the object.
+// src: PDB 1.10.155 (name). Passes ITweenerNodeFollowerSetup_TypeString to the held object's slot 4 and forgets the object.
 void MovementTweenerAgentNodeFollower_UnregisterWithController(MovementTweenerAgentNodeFollower* owner)
 {
     if (owner->pRegisterInterface) {
@@ -341,7 +341,7 @@ unsigned char MovementTweenerAgentNodeFollower_QClassAgentSaveType()
 // @f4 0x140f3f360  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:166
 class MovementTweenerAgentNodeFollower;
 
-// src: RTTI (slot 11 of MovementTweenerAgentNodeFollower's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 11 of MovementTweenerAgentNodeFollower's vtable). It does nothing (an empty virtual function).
 void MovementTweenerAgentNodeFollower_SaveGame(MovementTweenerAgentNodeFollower* object)
 {
 }
@@ -350,7 +350,7 @@ void MovementTweenerAgentNodeFollower_SaveGame(MovementTweenerAgentNodeFollower*
 namespace ns_MovementTweenerAgentNodeFollower_LoadGame {
 class MovementTweenerAgentNodeFollower;
 
-// src: RTTI (slot 12 of MovementTweenerAgentNodeFollower's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 12 of MovementTweenerAgentNodeFollower's vtable). It does nothing (an empty virtual function).
 void MovementTweenerAgentNodeFollower_LoadGame(MovementTweenerAgentNodeFollower* object)
 {
 }

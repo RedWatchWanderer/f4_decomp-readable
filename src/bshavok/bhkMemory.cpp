@@ -838,7 +838,7 @@ Result bhkMemorySystem::bhkMemorySystem_walkMemory()
 namespace ns_bhkMemorySystem_printStatistics {
 class bhkMemorySystem;
 
-// src: RTTI (slot 9 of bhkMemorySystem's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 9 of bhkMemorySystem's vtable). It does nothing (an empty virtual function).
 void bhkMemorySystem_printStatistics(bhkMemorySystem* object)
 {
 }
@@ -847,7 +847,7 @@ void bhkMemorySystem_printStatistics(bhkMemorySystem* object)
 // @f4 0x141dd6b80  bshavok/bhkMemory.cpp:384
 class bhkMemorySystem;
 
-// src: RTTI (slot 10 of bhkMemorySystem's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 10 of bhkMemorySystem's vtable). It does nothing (an empty virtual function).
 void bhkMemorySystem_getMemoryStatistics(bhkMemorySystem* object)
 {
 }
@@ -914,7 +914,7 @@ struct hkThreadMemory {
     virtual void Run();
 };
 
-// src: RTTI (slot 12 of bhkMemorySystem's vtable); the function's name is not known. Forwards the call to the
+// src: RTTI (slot 12 of bhkMemorySystem's vtable). Forwards the call to the
 // thirteenth virtual function of the context's object at +0x70, when there is one.
 void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const hkMemoryRouter* arRouter)
 {

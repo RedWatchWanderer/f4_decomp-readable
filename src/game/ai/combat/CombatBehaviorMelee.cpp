@@ -562,7 +562,7 @@ struct CombatBehaviorAttack {
 
 void CombatBehaviorEventSink_ctor_CombatBehaviorAttack(void* part);   // initializes the +1 part
 
-// src: the function's name is not known. Initializes the object: the +1 part, a null pointer and two floats at
+// src: PDB 1.10.155 (name). Initializes the object: the +1 part, a null pointer and two floats at
 // -FLT_MAX. Returns it.
 CombatBehaviorAttack* CombatBehaviorAttack_ctor(CombatBehaviorAttack* object)
 {

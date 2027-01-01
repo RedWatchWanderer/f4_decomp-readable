@@ -138,7 +138,7 @@ struct BGSSaveLoadFormInfo { unsigned char cData; };   // the members used here
 extern char cSaveGameFormTypes[];
 extern uint32_t iSaveGameFormTypeCount;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadFormInfo_GetFormType(BGSSaveLoadFormInfo* self)
 {
     uint8_t value1 = self->cData;
@@ -645,7 +645,7 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
 }   // namespace ns_BGSSaveLoadStatsMap_OutputSaveLoadStats
 
 // @f4 0x140cffe00  game/savegame/BGSSaveLoadStructs.cpp:398
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadStatsMap_CloseFile(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x30));

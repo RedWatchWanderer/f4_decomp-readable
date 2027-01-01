@@ -165,7 +165,7 @@ namespace ns_CombatAIFormulas_CalcRestoreRestrictTime {
 char* BSTSingletonImplicit_ActorValue_QInstance();
 extern float fCombatRestoreHealthRestrictTime_uValue_str;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float CombatAIFormulas_CalcRestoreRestrictTime(char* apActorValue)
 {
     char* result1 = BSTSingletonImplicit_ActorValue_QInstance();

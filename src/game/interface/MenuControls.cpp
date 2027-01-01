@@ -166,7 +166,7 @@ MenuControls::MenuControls() throw()
 }   // namespace ns_MenuControls_ctor
 
 // @f4 0x1412a7bf0  game/interface/MenuControls.cpp:753
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool MenuControls_IsScreenshotQueued(MenuControls* self)
 {
     ScreenshotHandler* value1 = self->pScreenshotHandler;
@@ -182,7 +182,7 @@ bool MenuControls_IsScreenshotQueued(MenuControls* self)
 }
 
 // @f4 0x1412a7c10  game/interface/MenuControls.cpp:766
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool MenuControls_IsMultiScreenshotQueued(MenuControls* self)
 {
     ScreenshotHandler* value1 = self->pScreenshotHandler;
@@ -3488,7 +3488,7 @@ extern char atexit_UserEvents_QClick_ClickStr[];
 extern char* UserEvents_QClick_ClickStr;
 extern uint32_t UserEvents_QClick_local_static_guard;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ClickHandler_ShouldHandleEvent(char* self, char* apEvent)
 {
     uint32_t value1 = UserEvents_QClick_local_static_guard;

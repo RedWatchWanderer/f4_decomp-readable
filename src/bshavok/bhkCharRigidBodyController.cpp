@@ -98,7 +98,7 @@ float bhkCharRigidBodyControllerCinfo_GetContactAngleSensitivityImpl()
 namespace ns_bhkCharRigidBodyControllerCinfo_SetContactAngleSensitivityImpl {
 class bhkCharRigidBodyControllerCinfo;
 
-// src: RTTI (slot 5 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of bhkCharRigidBodyControllerCinfo's vtable). It does nothing (an empty virtual function).
 void bhkCharRigidBodyControllerCinfo_SetContactAngleSensitivityImpl(bhkCharRigidBodyControllerCinfo* object)
 {
 }
@@ -107,7 +107,7 @@ void bhkCharRigidBodyControllerCinfo_SetContactAngleSensitivityImpl(bhkCharRigid
 // @f4 0x141dc99b0  bshavok/bhkCharRigidBodyController.cpp:63
 class bhkCharRigidBodyControllerCinfo;
 
-// src: RTTI (slot 1 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
+// src: RTTI (slot 1 of bhkCharRigidBodyControllerCinfo's vtable). Stores the 16-byte
 // vector it is given at +0xD0.
 void bhkCharRigidBodyControllerCinfo_SetPositionImpl(bhkCharRigidBodyControllerCinfo* object, const __m128* arPosC)
 {
@@ -118,7 +118,7 @@ void bhkCharRigidBodyControllerCinfo_SetPositionImpl(bhkCharRigidBodyControllerC
 namespace ns_bhkCharRigidBodyControllerCinfo_SetOrientationImpl {
 class bhkCharRigidBodyControllerCinfo;
 
-// src: RTTI (slot 2 of bhkCharRigidBodyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
+// src: RTTI (slot 2 of bhkCharRigidBodyControllerCinfo's vtable). Stores the 16-byte
 // vector it is given at +0xE0.
 void bhkCharRigidBodyControllerCinfo_SetOrientationImpl(bhkCharRigidBodyControllerCinfo* object, const __m128* arOrientationC)
 {
@@ -752,7 +752,7 @@ void bhkCharRigidBodyController::AddDynamicBodyContact(ContactPointInfo* arConta
 namespace ns_bhkCharRigidBodyController_UpdateWorldData {
 class bhkCharRigidBodyController;
 
-// src: RTTI (slot 41 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 41 of bhkCharRigidBodyController's vtable). It does nothing (an empty virtual function).
 void bhkCharRigidBodyController_UpdateWorldData(bhkCharRigidBodyController* object)
 {
 }
@@ -2233,7 +2233,7 @@ struct bhkCharRigidBodyController {
     virtual const hkTransformf* GetBodyImpl();
 };
 
-// src: RTTI (slot 55 of bhkCharRigidBodyController's vtable); the function's name is not known. Copies the transform
+// src: RTTI (slot 55 of bhkCharRigidBodyController's vtable). Copies the transform
 // its virtual function 66 returns into the output.
 void bhkCharRigidBodyController_GetTransformImpl(bhkCharRigidBodyController* object, hkTransformf* arTransform)
 {
@@ -2536,7 +2536,7 @@ struct bhkCharRigidBodyController {
     virtual void SetLinearVelocityImpl(void* member);
 };
 
-// src: RTTI (slot 60 of bhkCharRigidBodyController's vtable); the function's name is not known. Applies the member at
+// src: RTTI (slot 60 of bhkCharRigidBodyController's vtable). Applies the member at
 // +0x160 through the controller's virtual function 58 and answers false.
 bool bhkCharRigidBodyController_IntegrateStepImpl(bhkCharRigidBodyController* object)
 {
@@ -2617,7 +2617,7 @@ struct bhkCharRigidBodyController {
 
 void bhkWorld_RegisterCharacterForNextUpdate(void* world, void* controller);
 
-// src: RTTI (slot 61 of bhkCharRigidBodyController's vtable); the function's name is not known. Hands the controller
+// src: RTTI (slot 61 of bhkCharRigidBodyController's vtable). Hands the controller
 // to bhkWorld_RegisterCharacterForNextUpdate for the world its virtual function 64 returns, when there is one.
 void bhkCharRigidBodyController_FinishMoveImpl(bhkCharRigidBodyController* object)
 {
@@ -2641,7 +2641,7 @@ struct hknpCharacterRigidBody {
 
 class bhkCharRigidBodyController;
 
-// src: RTTI (slot 62 of bhkCharRigidBodyController's vtable); the function's name is not known. Clears flag 0x400
+// src: RTTI (slot 62 of bhkCharRigidBodyController's vtable). Clears flag 0x400
 // (+0x300), refreshes the position (+0x150) and velocity (+0x270) from the rigid body (+0x470), and keeps +0x280 at
 // +0x1E0.
 void bhkCharRigidBodyController_CheckSupportImpl(bhkCharRigidBodyController* object)
@@ -2967,7 +2967,7 @@ void bhkCharRigidBodyController::SendEventOnNonSupportContactsImpl(BSTEventSink<
 // @f4 0x141dcbfe0  bshavok/bhkCharRigidBodyController.cpp:1103
 class bhkCharRigidBodyController;
 
-// src: RTTI (slot 54 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 54 of bhkCharRigidBodyController's vtable). It does nothing (an empty virtual function).
 void bhkCharRigidBodyController_ClearPreviousStepCachedDataImpl(bhkCharRigidBodyController* object)
 {
 }
@@ -2976,7 +2976,7 @@ void bhkCharRigidBodyController_ClearPreviousStepCachedDataImpl(bhkCharRigidBody
 namespace ns_bhkCharRigidBodyController_HasPhysicsStepSubscriptionsImpl {
 class bhkCharRigidBodyController;
 
-// src: RTTI (slot 70 of bhkCharRigidBodyController's vtable); the function's name is not known. Returns the flag byte at
+// src: RTTI (slot 70 of bhkCharRigidBodyController's vtable). Returns the flag byte at
 // +0xA8 of the controller's rigid body (+0x470), or 0 without one.
 uint8_t bhkCharRigidBodyController_HasPhysicsStepSubscriptionsImpl(const bhkCharRigidBodyController* object)
 {
@@ -3087,7 +3087,7 @@ class bhkCharRigidBodyController;
 
 void hknpBSCharacterRigidBody_removeWorldSubscriptions(void* body);
 
-// src: RTTI (slot 72 of bhkCharRigidBodyController's vtable); the function's name is not known. When the controller's
+// src: RTTI (slot 72 of bhkCharRigidBodyController's vtable). When the controller's
 // rigid body (+0x470) is active (+0xA8), runs hknpBSCharacterRigidBody_removeWorldSubscriptions on it and answers true; otherwise false.
 bool bhkCharRigidBodyController_RemovePhysicsStepSubscriptionsImpl(bhkCharRigidBodyController* object)
 {
@@ -3103,7 +3103,7 @@ bool bhkCharRigidBodyController_RemovePhysicsStepSubscriptionsImpl(bhkCharRigidB
 namespace ns_bhkCharRigidBodyController_ApplyMoveImmediately {
 class bhkCharRigidBodyController;
 
-// src: RTTI (slot 75 of bhkCharRigidBodyController's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 75 of bhkCharRigidBodyController's vtable). It does nothing (an empty virtual function).
 void bhkCharRigidBodyController_ApplyMoveImmediately(bhkCharRigidBodyController* object)
 {
 }

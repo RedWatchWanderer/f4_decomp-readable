@@ -307,7 +307,7 @@ namespace ns_GameScript_mem_Faction_CanPayCrimeGold {
 uint32_t TESObjectREFR_GetGoldAmount(char*);
 extern char* pPlayer_2;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_Faction_CanPayCrimeGold(char* apVM, char* auiStackID, char* apSelf)
 {
     char* value1 = pPlayer_2;

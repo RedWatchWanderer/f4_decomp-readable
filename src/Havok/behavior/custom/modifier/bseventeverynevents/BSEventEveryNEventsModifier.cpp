@@ -126,7 +126,7 @@ class BSEventEveryNEventsModifier;
 
 void BSEventEveryNEventsModifier_ChooseNewRandomNumber(BSEventEveryNEventsModifier* object);
 
-// src: RTTI (slot 7 of BSEventEveryNEventsModifier's vtable); the function's name is not known. Restarts the modifier:
+// src: RTTI (slot 7 of BSEventEveryNEventsModifier's vtable). Restarts the modifier:
 // the period (+0x80) is at least 1, the event count (+0x7C) is cleared, and BSEventEveryNEventsModifier_ChooseNewRandomNumber runs when +0x7A is set.
 void BSEventEveryNEventsModifier_activate(BSEventEveryNEventsModifier* object)
 {

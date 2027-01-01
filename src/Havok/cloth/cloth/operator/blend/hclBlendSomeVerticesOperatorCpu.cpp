@@ -92,7 +92,7 @@ void hclBlendSomeVerticesOperator_getBufferUsage(Owner* owner, void* context)
 // @f4 0x141eb0190  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperatorCpu.cpp:62
 class hclBlendSomeVerticesOperator;
 
-// src: RTTI (slot 8 of hclBlendSomeVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclBlendSomeVerticesOperator's vtable). It does nothing (an empty virtual function).
 void hclBlendSomeVerticesOperator_getTransformSetUsage(hclBlendSomeVerticesOperator* object)
 {
 }

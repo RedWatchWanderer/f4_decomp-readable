@@ -95,7 +95,7 @@ void NiObject_CopyMembers(NiObject* apArg1, NiObject* pDest, NiCloningProcess& a
 namespace ns_NiObject_LoadBinary {
 class BSPortal;
 
-// src: RTTI (slot 27 of BSPortal's vtable, shared with 30 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 27 of BSPortal's vtable, shared with 30 other vtables). It does nothing (an empty virtual function).
 void NiObject_LoadBinary(BSPortal* object)
 {
 }
@@ -105,7 +105,7 @@ void NiObject_LoadBinary(BSPortal* object)
 namespace ns_NiObject_LinkObject {
 class BSPortal;
 
-// src: RTTI (slot 28 of BSPortal's vtable, shared with 30 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 28 of BSPortal's vtable, shared with 30 other vtables). It does nothing (an empty virtual function).
 void NiObject_LinkObject(BSPortal* object)
 {
 }
@@ -162,7 +162,7 @@ bool NiObject::NiObject_RegisterStreamables(NiStream& stream)
 namespace ns_NiObject_SaveBinary {
 class BSPortal;
 
-// src: RTTI (slot 30 of BSPortal's vtable, shared with 30 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 30 of BSPortal's vtable, shared with 30 other vtables). It does nothing (an empty virtual function).
 void NiObject_SaveBinary(BSPortal* object)
 {
 }

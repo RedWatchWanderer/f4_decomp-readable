@@ -7348,7 +7348,7 @@ struct ExplosionClosestHitCollectorView {
 
 void hknpClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const ExplosionRayHit& hit);  // the base collector's addition
 
-// src: RTTI (slot 3 of ExplosionClosestHitCollector's vtable); the function's name is not known. Takes a closer hit
+// src: RTTI (slot 3 of ExplosionClosestHitCollector's vtable). Takes a closer hit
 // unless it belongs to one of the two references the explosion ignores.
 void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const ExplosionRayHit& arHit)
 {

@@ -4123,7 +4123,7 @@ struct DamageResistanceCollector { const ActorValueInfo* pCondition; float fTota
 
 void TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(char*, DamageResistanceCollector*);
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* DamageResistanceCollector_ctor(DamageResistanceCollector* self, Actor* arActor, char* arInfo)
 {
     self->pCondition = reinterpret_cast<const ActorValueInfo*>(arInfo);
@@ -4973,7 +4973,7 @@ namespace ActorUtils {
     class ArmorRatingVisitorBase;
 }
 
-// src: RTTI (slot 1 of ActorUtils::ArmorRatingVisitorBase's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 1 of ActorUtils::ArmorRatingVisitorBase's vtable). It does nothing (an empty virtual function).
 void ActorUtils_ArmorRatingVisitorBase_PostProcess(ActorUtils::ArmorRatingVisitorBase* object)
 {
 }

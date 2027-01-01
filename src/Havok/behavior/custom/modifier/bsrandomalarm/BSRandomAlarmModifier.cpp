@@ -119,7 +119,7 @@ class BSRandomAlarmModifier;
 
 float BSRandomAlarmModifier_ChooseNewRandomNumber(BSRandomAlarmModifier* object);
 
-// src: RTTI (slot 7 of BSRandomAlarmModifier's vtable); the function's name is not known. Picks the next alarm time
+// src: RTTI (slot 7 of BSRandomAlarmModifier's vtable). Picks the next alarm time
 // with BSRandomAlarmModifier_ChooseNewRandomNumber and stores it at +0x74.
 void BSRandomAlarmModifier_activate(BSRandomAlarmModifier* object)
 {

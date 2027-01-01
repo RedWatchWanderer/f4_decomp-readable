@@ -141,7 +141,7 @@ void ICheckEndReachedFunctor_dtor(void* self)
 // @f4 0x142567920  bspathfinding/IPathFollowerState.cpp:82
 struct CheckStoppedMovingFunctor;
 
-// src: RTTI (slot 2 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 2 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void ICheckEndReachedFunctor_SaveGame(CheckStoppedMovingFunctor* object)
 {
 }
@@ -149,7 +149,7 @@ void ICheckEndReachedFunctor_SaveGame(CheckStoppedMovingFunctor* object)
 // @f4 0x142567930  bspathfinding/IPathFollowerState.cpp:88
 struct CheckStoppedMovingFunctor;
 
-// src: RTTI (slot 3 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 3 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void ICheckEndReachedFunctor_LoadGame(CheckStoppedMovingFunctor* object)
 {
 }

@@ -107,7 +107,7 @@ struct BSWin32TaskletGroupData {
 BSWin32TaskletManager* BSWin32TaskletManager_QWin32Instance();                                                       // the tasklet manager
 void BSWin32TaskletManager_ProcessTasklet(BSWin32TaskletManager* manager, BSWin32TaskletGroupData* group, void* x);  // runs one queued tasklet
 
-// src: RTTI (slot 1 of BSWin32TaskletGroupData's vtable); the function's name is not known. Waits for the group's
+// src: RTTI (slot 1 of BSWin32TaskletGroupData's vtable). Waits for the group's
 // tasklets (helping to run them, or blocking on the done event), then marks the group finished and idle.
 void BSWin32TaskletGroupData_WaitForCompletion(BSWin32TaskletGroupData* group, bool abPoll)
 {

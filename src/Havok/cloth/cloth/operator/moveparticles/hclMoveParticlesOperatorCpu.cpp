@@ -70,7 +70,7 @@ struct LocalHclMoveParticlesOperator {
     Bool hclMoveParticlesOperator_spuSupported(const Context* context) const;
 };
 
-// src: RTTI (slot 4 of hclMoveParticlesOperator's vtable); the function's name is not known. Answers (as a one-byte
+// src: RTTI (slot 4 of hclMoveParticlesOperator's vtable). Answers (as a one-byte
 // boolean by value) whether the operator's buffer has at most 0x400 particles.
 Bool LocalHclMoveParticlesOperator::hclMoveParticlesOperator_spuSupported(const Context* context) const
 {
@@ -113,7 +113,7 @@ void hclMoveParticlesOperator::getBufferUsage(ClothBufferUsage* tracker)
 // @f4 0x141eb1c00  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperatorCpu.cpp:170
 class hclMoveParticlesOperator;
 
-// src: RTTI (slot 8 of hclMoveParticlesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclMoveParticlesOperator's vtable). It does nothing (an empty virtual function).
 void hclMoveParticlesOperator_getTransformSetUsage(hclMoveParticlesOperator* object)
 {
 }

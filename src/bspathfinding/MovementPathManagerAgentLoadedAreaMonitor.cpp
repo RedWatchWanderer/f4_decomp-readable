@@ -101,7 +101,7 @@ struct IMovementState {
     virtual uint32_t DoGetNumericID();
 };
 
-// src: RTTI (slot 6 of MovementPathManagerAgentLoadedAreaMonitor's vtable); the function's name is not known. Caches the value the object at +0x10
+// src: RTTI (slot 6 of MovementPathManagerAgentLoadedAreaMonitor's vtable). Caches the value the object at +0x10
 // reports (its second virtual function) in the 32-bit member at +0x20.
 void MovementPathManagerAgentLoadedAreaMonitor_Activate(MovementPathManagerAgentLoadedAreaMonitor* object)
 {

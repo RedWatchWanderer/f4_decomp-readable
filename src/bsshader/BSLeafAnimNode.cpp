@@ -238,7 +238,7 @@ void BSFadeNode_ComputeFadeAmount(LeafAnimNodeView* node, const LeafAnimBound* b
 void BSFadeNode_DetermineMeshLODLevel(LeafAnimNodeView* node, float amount);                             // applies it
 void BSFadeNode_OnVisible_NiCullingProcess(LeafAnimNodeView* node, LeafAnimUpdateData* data);         // the base class's version of this slot
 
-// src: RTTI (slot 57 of BSLeafAnimNode's vtable); the function's name is not known. When leaf animation is on and
+// src: RTTI (slot 57 of BSLeafAnimNode's vtable). When leaf animation is on and
 // the update asks for it, feeds the camera's position and radius to the node's animation, then runs the base slot.
 void BSLeafAnimNode_OnVisible(LeafAnimNodeView* node, LeafAnimUpdateData* arCuller)
 {

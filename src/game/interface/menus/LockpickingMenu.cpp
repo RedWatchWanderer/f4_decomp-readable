@@ -488,7 +488,7 @@ void LockpickingMenu_RotateLockInputHelper(LockpickingMenu* menu, float value); 
 bool IMenu_ShouldHandleEvent(LockpickingInputHandler* handler, ButtonEvent* event);       // the base check
 void IMenu_HandleEvent(LockpickingInputHandler* handler, ButtonEvent* event);       // the base handling
 
-// src: RTTI (slot 8 of LockpickingMenu's vtable for its input handler at +0x10); the function's name is not known.
+// src: RTTI (slot 8 of LockpickingMenu's vtable for its input handler at +0x10).
 // For its control, turns the pick by the event's value and marks the event handled; other events go to the base.
 void LockpickingMenu_HandleEvent_ButtonEvent(LockpickingInputHandler* handler, ButtonEvent* apEvent)
 {
@@ -515,7 +515,7 @@ extern char* UserEvents_QCancel_CancelStr;
 extern char* uiUnlockDoorDelayTimer;
 extern uint32_t UserEvents_QCancel_local_static_guard;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool LockpickingMenu_OnButtonEventRelease(char* self, char* arEventName)
 {
     uint32_t value1 = UserEvents_QCancel_local_static_guard;
@@ -648,7 +648,7 @@ void LockpickingMenu_SendLockInfoToMenu(LockpickingMenu*);
 extern float real_42c80000;
 extern float LockpickingMenu_fPickHealth_S;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void LockpickingMenu_ResetLock(LockpickingMenu* self)
 {
     float value1 = real_42c80000;

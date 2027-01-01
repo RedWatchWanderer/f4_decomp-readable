@@ -567,7 +567,7 @@ BSPointerHandle_Actor* RefrInteraction_GetTargetActorHandle(void*, BSPointerHand
 // @f4 0x140f1cb10  game/ai/RefrInteraction.cpp:596
 class MountInteraction;
 
-// src: RTTI (slot 5 of MountInteraction's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 5 of MountInteraction's vtable, shared with 1 other vtables). It does nothing (an empty virtual function).
 void RefrInteraction_InitHavok(MountInteraction* object)
 {
 }
@@ -1777,7 +1777,7 @@ extern "C" bool RefrInteraction_BeginInteractionHelper(RefrInteraction* self, ui
 namespace ns_RefrInteraction_AssignInteractionImpl {
 class RefrInteraction;
 
-// src: RTTI (slot 7 of RefrInteraction's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 7 of RefrInteraction's vtable). It does nothing (an empty virtual function).
 void RefrInteraction_AssignInteractionImpl(RefrInteraction* object)
 {
 }
@@ -1787,7 +1787,7 @@ void RefrInteraction_AssignInteractionImpl(RefrInteraction* object)
 namespace ns_RefrInteraction_CanBeginInteractionImpl {
 class RefrInteraction;
 
-// src: RTTI (slot 8 of RefrInteraction's vtable); the function's name is not known. It returns true.
+// src: RTTI (slot 8 of RefrInteraction's vtable). It returns true.
 bool RefrInteraction_CanBeginInteractionImpl(RefrInteraction* object)
 {
     return true;
@@ -1849,7 +1849,7 @@ bool RefrInteraction_DesyncImpl(Record* record)
 namespace ns_RefrInteraction_SaveGameImpl {
 class PassengerInteraction;
 
-// src: RTTI (slot 11 of PassengerInteraction's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 11 of PassengerInteraction's vtable, shared with 2 other vtables). It does nothing (an empty virtual function).
 void RefrInteraction_SaveGameImpl(PassengerInteraction* object)
 {
 }
@@ -1859,7 +1859,7 @@ void RefrInteraction_SaveGameImpl(PassengerInteraction* object)
 namespace ns_RefrInteraction_LoadGameImpl {
 class PassengerInteraction;
 
-// src: RTTI (slot 12 of PassengerInteraction's vtable, shared with 2 other vtables); the function's name is not known. It returns true.
+// src: RTTI (slot 12 of PassengerInteraction's vtable, shared with 2 other vtables). It returns true.
 bool RefrInteraction_LoadGameImpl(PassengerInteraction* object)
 {
     return true;
@@ -1870,7 +1870,7 @@ bool RefrInteraction_LoadGameImpl(PassengerInteraction* object)
 namespace ns_RefrInteraction_FinishLoadGameImpl {
 class RefrInteraction;
 
-// src: RTTI (slot 13 of RefrInteraction's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 13 of RefrInteraction's vtable). It does nothing (an empty virtual function).
 void RefrInteraction_FinishLoadGameImpl(RefrInteraction* object)
 {
 }
@@ -1902,7 +1902,7 @@ void RefrInteraction_BeginInteractionFinalizeImpl(__int64 self)
 namespace ns_RefrInteraction_EndInteractionFinalizeImpl {
 class RefrInteraction;
 
-// src: RTTI (slot 15 of RefrInteraction's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 15 of RefrInteraction's vtable). It does nothing (an empty virtual function).
 void RefrInteraction_EndInteractionFinalizeImpl(RefrInteraction* object)
 {
 }

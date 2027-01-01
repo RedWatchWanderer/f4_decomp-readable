@@ -5907,7 +5907,7 @@ NiTexture* NiTexture::GetListNext() {
 // @f4 0x14054f070  bsshader/BSShaderManager.h:579
 extern uint8_t BSShaderManager_St_bLiteBrite;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the byte global 0x146721bc5.
+// src: PDB 1.10.155 (name); a global accessor. Returns the byte global 0x146721bc5.
 uint8_t BSShaderManager_GetLiteBrite()
 {
     return BSShaderManager_St_bLiteBrite;
@@ -6114,7 +6114,7 @@ TESQuest* TESQuestStageItem::GetOwner() {
 // @f4 0x14054f1a0  bsmain/BSUtilities.h:309
 extern void* BSUtilities_pPersonalPath;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x145edb640.
+// src: PDB 1.10.155 (name); a global accessor. Returns the address of global 0x145edb640.
 void* BSUtilities_GetPersonalPath()
 {
     return &BSUtilities_pPersonalPath;
@@ -6157,7 +6157,7 @@ void* TESQuestTarget::TESQuestTarget_GetRefData(uint32_t auiIndex)
 // @f4 0x14054f1e0  bsshader/BSShaderManager.h:206
 extern void* BSShaderManager_pShaderErrorCallback;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x146721a60.
+// src: PDB 1.10.155 (name); a global accessor. Returns the pointer stored in global 0x146721a60.
 void* BSShaderManager_GetShaderErrorCallback()
 {
     return BSShaderManager_pShaderErrorCallback;
@@ -6166,7 +6166,7 @@ void* BSShaderManager_GetShaderErrorCallback()
 // @f4 0x14054f1f0  shared/tesforms/character/TESTopic.h:437
 extern uint8_t TESTopic_bShowConversationStats;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the byte global 0x1459db488.
+// src: PDB 1.10.155 (name); a global accessor. Returns the byte global 0x1459db488.
 uint8_t TESTopic_GetShowConversationStats()
 {
     return TESTopic_bShowConversationStats;
@@ -6215,7 +6215,7 @@ uint8_t TESWaterSystem_GetWaterEnabled(void* object)
 // @f4 0x14054f240  shared/distantterrain/BGSTerrainManager.h:122
 extern void* BGSTerrainManager_spWaterNode;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x145a544c0.
+// src: PDB 1.10.155 (name); a global accessor. Returns the pointer stored in global 0x145a544c0.
 void* BGSTerrainManager_GetWaterNode()
 {
     return BGSTerrainManager_spWaterNode;
@@ -6684,7 +6684,7 @@ ShadowSceneNode* ShadowSceneNode::QEyePosition() { return (ShadowSceneNode*)(thi
 // @f4 0x14054fa10  shared/misc/LocalMap.h:88
 extern uint8_t LocalMapRenderer_bFogOfWarEnabled;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the byte global 0x1436da580.
+// src: PDB 1.10.155 (name); a global accessor. Returns the byte global 0x1436da580.
 uint8_t LocalMapRenderer_QFogOfWarEnabled()
 {
     return LocalMapRenderer_bFogOfWarEnabled;
@@ -6753,7 +6753,7 @@ float BSGraphics_RenderTargetManager_QIncreaseSpeed(layout::BSGraphics_RenderTar
 // @f4 0x14054fa90  shared/events/BGSMiscEvents.h:112
 extern uint32_t BGSDialogueEvent_uiIndex;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the 32-bit global 0x14374ab74.
+// src: PDB 1.10.155 (name); a global accessor. Returns the 32-bit global 0x14374ab74.
 uint32_t BGSDialogueEvent_QIndex()
 {
     return BGSDialogueEvent_uiIndex;
@@ -7374,7 +7374,7 @@ uint8_t ProcessLists_QRunSchedules(layout::ProcessLists* object)
 // @f4 0x14054ff90  game/interface/menus/Console.h:68
 extern void* Console_pScopeQuest;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x145adb408.
+// src: PDB 1.10.155 (name); a global accessor. Returns the pointer stored in global 0x145adb408.
 void* Console_QScopeQuest()
 {
     return Console_pScopeQuest;
@@ -7427,7 +7427,7 @@ int BSTObjectArena_QSize_BSInputEnableManager(BSTObjectArena* p) { return p->Siz
 // @f4 0x14054fff0  shared/misc/GlobalFunc.h:525
 extern void* FixedStrings_strSpecialIdle_AreaEffect;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1458d4e60.
+// src: PDB 1.10.155 (name); a global accessor. Returns the address of global 0x1458d4e60.
 void* FixedStrings_QSpecialIdle_AreaEffect()
 {
     return &FixedStrings_strSpecialIdle_AreaEffect;
@@ -7648,7 +7648,7 @@ unsigned short ActiveEffect::QUniqueID() const
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_QUseAsync {
 extern uint8_t ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync;
 
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the byte global 0x146723be0.
+// src: PDB 1.10.155 (name); a global accessor. Returns the byte global 0x146723be0.
 uint8_t ImageSpaceEffectScalableAmbientObscuranceCS_QUseAsync()
 {
     return ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync;

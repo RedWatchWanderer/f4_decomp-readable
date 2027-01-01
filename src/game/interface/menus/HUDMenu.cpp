@@ -723,7 +723,7 @@ namespace ns_HUDMenu_UpdateHUDOpacity {
 layout::Interface3D_Renderer* Interface3D_Renderer_GetByName(char*);
 extern float fHUDOpacity_uValue_str;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void HUDMenu_UpdateHUDOpacity(char* self)
 {
     layout::Interface3D_Renderer* pHUDRenderer = Interface3D_Renderer_GetByName((self + 0x48));
@@ -1136,7 +1136,7 @@ extern "C" void PowerArmorHUDMenu_AdvanceMovie(PowerArmorHUDMenu_AdvanceMovie_Se
 }
 
 // @f4 0x141279d60  game/interface/menus/HUDMenu.cpp:1176
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t PowerArmorHUDMenu_ProcessEvent(char* self, char* arEvent)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x8));
@@ -1976,7 +1976,7 @@ PowerArmorGeometry* PowerArmorGeometry::GetPipboyPAGeometry() { return (PowerArm
 // @f4 0x14127ac80  game/interface/menus/HUDMenu.cpp:1466
 void PowerArmorGeometry_RequestPowerArmorGeometry(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t PowerArmorGeometry_ProcessEvent(char* self)
 {
     PowerArmorGeometry_RequestPowerArmorGeometry((self - 0x18));

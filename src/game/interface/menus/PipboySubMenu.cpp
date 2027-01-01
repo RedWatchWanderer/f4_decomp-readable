@@ -80,7 +80,7 @@ namespace ns_PipboySubMenu_InvalidateData {
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 extern __declspec(thread) uint32_t etMemContextS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboySubMenu_InvalidateData(char* self)
 {
     uint32_t value1 = etMemContextS;

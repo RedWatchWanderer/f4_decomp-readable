@@ -361,7 +361,7 @@ extern "C" __declspec(dllimport) ISteamFriends* __cdecl SteamFriends();   // Ste
 
 class BSSteamSystemUtility;
 
-// src: RTTI (slot 12 of BSSteamSystemUtility's vtable); the function's name is not known. Opens the Steam overlay's
+// src: RTTI (slot 12 of BSSteamSystemUtility's vtable). Opens the Steam overlay's
 // store page for the DLC at the index (its app ID from Steam; the base store page without one).
 void BSSteamSystemUtility_DoDisplayMarketplaceDialog(BSSteamSystemUtility* utility, uint32_t aDLCIndex)
 {
@@ -470,7 +470,7 @@ extern "C" __declspec(dllimport) ISteamApps* __cdecl SteamApps();   // Steamwork
 
 class BSSteamSystemUtility;
 
-// src: RTTI (slot 15 of BSSteamSystemUtility's vtable); the function's name is not known. Says whether the DLC at the
+// src: RTTI (slot 15 of BSSteamSystemUtility's vtable). Says whether the DLC at the
 // index is available (index 0, the base game, always is) through Steam.
 bool BSSteamSystemUtility_DoGetAdditionalContentIsAvailable(const BSSteamSystemUtility* utility, uint32_t aDLCIndex)
 {
@@ -496,7 +496,7 @@ const char* BSGameDataSystemUtility_GetDLCMasterFile(uint32_t index);           
 
 class BSSteamSystemUtility;
 
-// src: RTTI (slot 16 of BSSteamSystemUtility's vtable); the function's name is not known. Says whether the content
+// src: RTTI (slot 16 of BSSteamSystemUtility's vtable). Says whether the content
 // file for the index is present (index 0, the base game, always is) by opening Data\<name>.
 bool BSSteamSystemUtility_DoGetAdditionalContentIsDownloaded(BSSteamSystemUtility* utility, uint32_t aDLCIndex)
 {

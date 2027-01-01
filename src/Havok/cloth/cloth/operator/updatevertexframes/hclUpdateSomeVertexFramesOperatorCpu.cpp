@@ -259,7 +259,7 @@ void hclUpdateSomeVertexFramesOperator_getBufferUsage(const hclUpdateSomeVertexF
 // @f4 0x141e2fbc0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:81
 class hclUpdateSomeVertexFramesOperator;
 
-// src: RTTI (slot 8 of hclUpdateSomeVertexFramesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
+// src: RTTI (slot 8 of hclUpdateSomeVertexFramesOperator's vtable). It does nothing (an empty virtual function).
 void hclUpdateSomeVertexFramesOperator_getTransformSetUsage(hclUpdateSomeVertexFramesOperator* object)
 {
 }

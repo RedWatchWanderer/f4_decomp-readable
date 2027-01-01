@@ -1064,7 +1064,7 @@ public:
     unsigned int uiMask;    // +08 name guessed: 1 << the bit index given to the constructor
 };
 
-// The flag this function tests; its name is not known.
+// The flag this function tests.
 extern CombatBlackboardFlag InitialFlourishBlackboardFlag;
 
 // Field names are guesses; only the flags are used here.

@@ -453,7 +453,7 @@ namespace ns_PipboyInventoryUtils_IsVaultSuit {
 char* BGSKeywordForm_GetFormAsKeywordFormConst();
 extern char* VaultSuit_DO_pForm;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyInventoryUtils_IsVaultSuit()
 {
     char* pkeyForm = BGSKeywordForm_GetFormAsKeywordFormConst();
@@ -848,7 +848,7 @@ namespace ns_PipboyInventoryData_DoClearData {
 void PipboyInventoryData_ClearAllItems(char*);
 void PipboyObject_Clear(char*);
 
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+// src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void PipboyInventoryData_DoClearData(char* self)
 {
     PipboyInventoryData_ClearAllItems(self);

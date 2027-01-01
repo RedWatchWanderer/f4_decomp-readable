@@ -213,7 +213,7 @@ void BSBoneSwitchGenerator_activate(Object* apThis, Arg1* apArg1)
 // @f4 0x141f5e930  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:112
 class BSBoneSwitchGenerator;
 
-// src: RTTI (slot 11 of BSBoneSwitchGenerator's vtable); the function's name is not known. Returns the child count at
+// src: RTTI (slot 11 of BSBoneSwitchGenerator's vtable). Returns the child count at
 // +0xA0, plus one when the default generator (+0x90) is set.
 int BSBoneSwitchGenerator_getMaxNumChildren(BSBoneSwitchGenerator* object)
 {
@@ -314,7 +314,7 @@ struct LocalBSBoneSwitchGenerator;
 
 void* BSBoneSwitchGenerator_ctor(void* memory, const LocalBSBoneSwitchGenerator* source);
 
-// src: RTTI (slot 15 of BSBoneSwitchGenerator's vtable); the function's name is not known. Clones the generator: a
+// src: RTTI (slot 15 of BSBoneSwitchGenerator's vtable). Clones the generator: a
 // 0xB0-byte block from the thread's heap, copy-constructed with BSBoneSwitchGenerator_ctor (null when out of memory).
 void* BSBoneSwitchGenerator_cloneNode(const LocalBSBoneSwitchGenerator* object)
 {

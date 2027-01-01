@@ -194,7 +194,7 @@ struct CombatMagicCasterReanimate {
 
 void CombatObjectT_SaveGame_CombatFormObject(CombatMagicCasterReanimate* caster, ReanimateSaveBuffer* buffer);  // CombatObject's save
 
-// src: RTTI (slot 3 of CombatMagicCasterReanimate's vtable); the function's name is not known. Saves the base object,
+// src: RTTI (slot 3 of CombatMagicCasterReanimate's vtable). Saves the base object,
 // the objects at +0x10 and +0x20, then the reference held by the handle at +0x28.
 void CombatMagicCasterReanimate_SaveGame(CombatMagicCasterReanimate* object, ReanimateSaveBuffer* apSaveGameBuffer)
 {
@@ -687,7 +687,7 @@ public:
 };
 
 
-// The combat blackboard key this timer is stored under (its name is not known).
+// The combat blackboard key this timer is stored under ().
 extern CombatBlackboardKey<AITimer> MagicScriptRestrictionTimerKey;
 
 class CombatBlackboard
