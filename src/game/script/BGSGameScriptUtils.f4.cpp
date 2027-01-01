@@ -31,6 +31,7 @@
 #include "types/BGSStoryEventManager.h"
 #include "types/BGSKeyword.h"
 #include "enums/BSStorageDefs.h"
+#include "NiPointer.h"
 
 // @f4 0x141358f50  game/script/BGSGameScriptUtils.cpp:402
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -5545,44 +5546,6 @@ namespace ns_GameScript_RefStoryEventArgConverter_ConvertVariable {
 // Reconstructed using Library L0582 (measured, proposed), probe 0x140c7dc40.
 // Current target 0x14136bf10 has its own packet and ownership semantics.
 
-// A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    NiPointer(const NiPointer& aRhs) : m_pObject(aRhs.m_pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int I, int J>
@@ -5628,16 +5591,16 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = rEntry.spPointer.m_pObject;
+        spSmartPointerOut = rEntry.spPointer;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
     } else {
         spSmartPointerOut = nullptr;
     }
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut != nullptr;
 }
 
 // Points the smart pointer at the handle's object, or at nothing when the handle is null or stale.
@@ -5650,15 +5613,15 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
         spSmartPointerOut = nullptr;
     }
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut != nullptr;
 }
 
 
@@ -5703,7 +5666,7 @@ public: void ConvertVariable(const BGSStoryEvent&, BSScript::IVirtualMachine&, B
 // src: PC_PDB_2019 0x14136bf10
 void RefStoryEventArgConverter::ConvertVariable(const BGSStoryEvent& aEvent, BSScript::IVirtualMachine& arVM, BSScript::Variable& arVariable) const {
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > pobj(aEvent.QRef(uiIndex));
-    BSScript::Variable converted = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptUtils(pobj.m_pObject, arVM);
+    BSScript::Variable converted = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptUtils(pobj, arVM);
     arVariable = std::move(converted);
 }
 } }

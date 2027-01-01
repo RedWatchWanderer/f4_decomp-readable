@@ -926,15 +926,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiProperty;
 
-template <class T>
-class NiPointer
-{
-public:
-	T* m_pObject;
-};
-
-
-
 class NiObject : public NiRefObject
 {
 public:
@@ -1014,7 +1005,7 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting(NiNode*
 	unsigned int n = childCount - 1;
 	for (;;)
 	{
-		NiAVObject* child = apNode->m_kChildren.m_pBase[n].m_pObject;
+		NiAVObject* child = apNode->m_kChildren.m_pBase[n];
 		if (child != 0)
 		{
 			NiNode* pnode = child->IsNode_2();
@@ -1023,14 +1014,14 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting(NiNode*
 			{
 				if (pnode->m_kChildren.m_usSize > 0)
 				{
-					NiAVObject* firstChild = pnode->m_kChildren.m_pBase[0].m_pObject;
+					NiAVObject* firstChild = pnode->m_kChildren.m_pBase[0];
 					if (firstChild != 0)
 						pgeom = firstChild->IsGeometry();
 				}
 			}
 			if (pgeom != 0)
 			{
-				NiProperty* property = pgeom->spProperties[1].m_pObject;
+				NiProperty* property = pgeom->spProperties[1];
 				if (property != 0 && property->GetRTTI() == (const NiRTTI*)BSLightingShaderProperty_ms_RTTI)
 					return static_cast<BSLightingShaderProperty*>(property);
 			}

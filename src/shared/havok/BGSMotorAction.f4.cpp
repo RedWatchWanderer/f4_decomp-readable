@@ -455,21 +455,6 @@ unsigned int FanMotor::OnInit(TESObjectREFR& arReference)
 // @f4 0x14005b030  shared/havok/BGSMotorAction.cpp:292
 namespace ns_BGSMotorAction_FanMotor_Remove {
 
-template <typename T>
-struct NiPointer
-{
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-};
-
 struct BSFlattenedBoneRef
 {
     NiPointer<NiAVObject> spBaseObj;
@@ -531,9 +516,9 @@ BGSMotorAction::Errors BGSMotorAction::FanMotor::Remove(TESObjectREFR& arReferen
             BSFlattenedBoneRef refData;
             if (BSFlattenedBoneTree_GetBoneByName(pobject, Target, refData))
             {
-                if (refData.spBaseObj.m_pObject)
+                if (refData.spBaseObj)
                 {
-                    bhkNPCollisionObject* pCol = bhkNPCollisionObject_GetbhkNPCollisionObject(refData.spBaseObj.m_pObject);
+                    bhkNPCollisionObject* pCol = bhkNPCollisionObject_GetbhkNPCollisionObject(refData.spBaseObj);
                     if (pCol)
                     {
                         hknpBSWorld* pWorld = bhkNPCollisionObject_AccessWorld(pCol);

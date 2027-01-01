@@ -237,37 +237,6 @@ class NiCollisionObject;
 class BSShaderMaterial;
 class BSGeometry;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        T* p = m_pObject;
-        if (p) p->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arPointer) {
-        T* pold = m_pObject;
-        if (pold != arPointer.m_pObject) {
-            if (arPointer.m_pObject) arPointer.m_pObject->IncRefCount();
-            m_pObject = arPointer.m_pObject;
-            if (pold) pold->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject) {
-        T* pold = m_pObject;
-        if (pold != apObject) {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pold) pold->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
 namespace BSStringPool {
 class Entry;
 }
@@ -404,7 +373,7 @@ public:
 // src: PC_PDB_2019 0x140646710
 void Clouds::SetBaseTexturesFromWeather(const TESWeather& arWeather) {
     for (int i = 0; i < usNumLayers; ++i) {
-        BSSkyShaderProperty* pskyprop = static_cast<BSSkyShaderProperty*>(spClouds[i].m_pObject->spProperties[1].m_pObject);
+        BSSkyShaderProperty* pskyprop = static_cast<BSSkyShaderProperty*>(spClouds[i]->spProperties[1].getPtr());
         if (!(arWeather.uiCloudLayerDisabledBits & (1 << i))) {
             BSStringT<char, 260, FixedLengthMemoryManagementPol> strfilename;
             const TESTexture* ptexture = &arWeather.cloudTexture[i];
@@ -414,15 +383,15 @@ void Clouds::SetBaseTexturesFromWeather(const TESWeather& arWeather) {
                 NiPointer<NiTexture> spTex;
                 BSShaderManager::GetTexture(strfilename.QString(), true, spTex, false, true, false);
                 if (spTex) {
-                    pskyprop->spTexture[0] = spTex.m_pObject;
+                    pskyprop->spTexture[0] = spTex.getPtr();
                     pskyprop->TextureFilename = BSFixedString(strfilename.QString());
                     pskyprop->fBlendValue = 0.0f;
                 }
             }
-            spClouds[i].m_pObject->SetAppCulled(false);
+            spClouds[i]->SetAppCulled(false);
         } else {
             pskyprop->spTexture[0] = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
-            spClouds[i].m_pObject->SetAppCulled(true);
+            spClouds[i]->SetAppCulled(true);
         }
     }
 }

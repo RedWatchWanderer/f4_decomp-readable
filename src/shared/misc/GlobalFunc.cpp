@@ -1551,12 +1551,6 @@ void bhkNPCollisionObject::GetCollisionObjectByIndex(ObjectRecData* arData)
 namespace ns_RecurseAndGetObjectIndexInSceneGraph {
 class NiNode;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -1636,7 +1630,7 @@ bool RecurseAndGetObjectIndexInSceneGraph(NiAVObject* apRoot, NiAVObject* apObje
         NiNode* pnode = apRoot->IsNode();
         if (pnode) {
             for (unsigned int i = 0; i < pnode->m_kChildren.GetSize(); ++i) {
-                bool bresult = RecurseAndGetObjectIndexInSceneGraph(pnode->m_kChildren.GetAt(i).m_pObject, apObject, ariIndex, abIgnoreDecals, abIgnoreSkinnedDecals);
+                bool bresult = RecurseAndGetObjectIndexInSceneGraph(pnode->m_kChildren.GetAt(i), apObject, ariIndex, abIgnoreDecals, abIgnoreSkinnedDecals);
                 if (bresult) {
                     return bresult;
                 }

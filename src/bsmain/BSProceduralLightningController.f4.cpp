@@ -23,15 +23,6 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 class BSProceduralLightningTasklet;
 struct BSProceduralGeomEvent;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-
-    T* pObject;
-};
-
-
 class NiInterpController : public NiTimeController {
 protected:
     NiInterpController();

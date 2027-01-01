@@ -849,58 +849,6 @@ public:
 
 };
 
-template <class T>
-
-class NiPointer {
-
-public:
-
-    NiPointer() : m_pObject(nullptr) {}
-
-    ~NiPointer()
-
-    {
-
-        if (m_pObject) {
-
-            m_pObject->DecRefCount();
-
-        }
-
-    }
-
-    NiPointer& operator=(T* apObject)
-
-    {
-
-        T* pOld = m_pObject;
-
-        if (pOld != apObject) {
-
-            if (apObject) {
-
-                apObject->IncRefCount();
-
-            }
-
-            m_pObject = apObject;
-
-            if (pOld) {
-
-                pOld->DecRefCount();
-
-            }
-
-        }
-
-        return *this;
-
-    }
-
-    T* m_pObject;
-
-};
-
 template <int I, int J>
 
 class BSUntypedPointerHandle {
@@ -984,11 +932,11 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
 
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
 
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
 
-            || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->uiRefCount) >> 11) != iIndex) {
+            || (static_cast<unsigned int>(spSmartPointerOut->uiRefCount) >> 11) != iIndex) {
 
             spSmartPointerOut = nullptr;
 
@@ -1000,7 +948,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
     }
 
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut != nullptr;
 
 }
 
@@ -1040,7 +988,7 @@ public:
 
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aProxy.handle, spObject);
 
-            pObject = spObject.m_pObject;
+            pObject = spObject;
 
         } else {
 
@@ -7079,13 +7027,6 @@ public:
 };
 
 template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
-template <class T>
 class CombatFlagsT {
 public:
     T Flags;
@@ -7389,8 +7330,8 @@ public:
     NiPointer<CombatChargingSearchData> spSearchData;
     __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
         RESULT res = NONE;
-        if (spTargetLocationSearch.m_pObject) {
-            if (spTargetLocationSearch.m_pObject->eState != 3) {
+        if (spTargetLocationSearch) {
+            if (spTargetLocationSearch->eState != 3) {
                 return NONE;
             }
             res = GOAL;
@@ -7398,7 +7339,7 @@ public:
             res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? GOAL : NONE;
         }
         if (res == GOAL) {
-            spSearchData.m_pObject->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
+            spSearchData->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
         }
         return res;
     }
@@ -7409,8 +7350,8 @@ public:
     NiPointer<CombatFlankingSearchData> spSearchData;
     __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
         RESULT res = NONE;
-        if (spTargetLocationSearch.m_pObject) {
-            if (spTargetLocationSearch.m_pObject->eState != 3) {
+        if (spTargetLocationSearch) {
+            if (spTargetLocationSearch->eState != 3) {
                 return NONE;
             }
             res = GOAL;
@@ -7418,7 +7359,7 @@ public:
             res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? GOAL : NONE;
         }
         if (res == GOAL) {
-            spSearchData.m_pObject->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
+            spSearchData->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
         }
         return res;
     }

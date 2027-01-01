@@ -780,15 +780,6 @@ public:
     BGSSaveGameBuffer* pBuffer;     // 0x08
 };
 
-// A counted pointer that does not touch the reference count.
-template <class T>
-class NiPointer
-{
-public:
-    T* Get() const { return pObject; }
-
-    T* pObject;                     // 0x00
-};
 
 // A pair as the engine stores it in its arrays.
 template <class T1, class T2>
@@ -862,7 +853,7 @@ void CombatCoveredPathDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
     {
         const BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData> >& entry = (*pSearchData)[i];
         apSaveGameBuffer->SaveUInt32(entry.first);
-        CombatObject::Save(apSaveGameBuffer, entry.second.Get());
+        CombatObject::Save(apSaveGameBuffer, entry.second.getPtr());
     }
 }
 }   // namespace ns_CombatCoveredPathDebugData_SaveGame

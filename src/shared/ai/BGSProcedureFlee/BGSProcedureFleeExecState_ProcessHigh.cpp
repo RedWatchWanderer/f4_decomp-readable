@@ -12,6 +12,7 @@
 #include "types/BGSProcedureTravelExecState.h"
 #include "types/TESPackage.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x1406d46e0
 
@@ -32,38 +33,6 @@ enum DEFAULT_OBJECT
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 
-// src: PDB 1.10.155 (class template, member, the constructor, the destructor, the conversion, the dereference, the assignment
-// of a pointer and getPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pReleased = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pReleased) pReleased->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class, base, the constants, the destructor, IncRefCount, DecRefCount and QHandleEntryIndex)
 class BSHandleRefObject : public NiRefObject

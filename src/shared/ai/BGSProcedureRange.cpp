@@ -6449,12 +6449,6 @@ struct NiAVObject
     volatile long m_uiRefCount;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
 struct NiPointerArrayCookie
 {
     int count;
@@ -6493,12 +6487,12 @@ void* DestroyNiAVObjectPointers(NiPointer<NiAVObject>* self, unsigned int flags)
         int count = header->count;
         NiPointer<NiAVObject>* p = self + count;
         while (--count >= 0)
-            Release((--p)->m_pObject);
+            Release((--p)->getPtr());
         if (flags & 1)
             MemoryManager::FreeBlock(header);
         return header;
     }
-    Release(self->m_pObject);
+    Release(self->getPtr());
     if (flags & 1)
         MemoryManager::FreeBlock(self);
     return self;

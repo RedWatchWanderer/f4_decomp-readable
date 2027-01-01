@@ -540,32 +540,6 @@ void CombatBehaviorContextFindAttackLocation::Enter()
 namespace ns_CombatBehaviorFindLateralAttackLocation_Enter {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  T *operator->() const { return m_pObject; }
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   unsigned int QRefCount() const { return BSHandleRefObject::GetRefCount(); }
@@ -630,7 +604,7 @@ public:
       }
     } else
       spSmartPointerOut = 0;
-    return spSmartPointerOut.m_pObject != 0;
+    return spSmartPointerOut != 0;
   }
 };
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
@@ -646,7 +620,7 @@ struct CombatHandlePtr_Actor {
   explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.handle, spObject);
-      pObject = spObject.m_pObject;
+      pObject = spObject;
     } else {
       pObject = source.direct;
     }
@@ -822,7 +796,7 @@ void CombatBehaviorFindLateralAttackLocation::Enter() {
       }
     }
   }
-  if (!spPath.m_pObject) {
+  if (!spPath) {
     CombatBehaviorThread *pThread = CombatBehaviorController_pCurrentThread;
     pThread->SetFailed(true);
     pThread->Ascend();

@@ -54,6 +54,7 @@
 #include "layout/NiPointer_NiTexture.h"
 #include "layout/ProcessLists.h"
 #include "layout/TESObjectTREE.h"
+#include "NiPointer.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -2246,16 +2247,6 @@ struct Entry
 };
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-
-
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 
 namespace BSContainer
@@ -2284,10 +2275,10 @@ BSContainer::ForEachResult anonymous_namespace::OutputFaceGenModelsToFile::opera
     BSContainer::ForEachResult eResult = BSContainer::Stop;
     if (pFile)
     {
-        if (aspEntry.m_pObject)
+        if (aspEntry)
         {
             const char* name = aName.QString();
-            FormatTextBuffer(cOutputBuffer, sizeof(cOutputBuffer), "\t%3u\t%s\r\n", aspEntry.m_pObject->spModel->m_uiRefCount - 1, name);
+            FormatTextBuffer(cOutputBuffer, sizeof(cOutputBuffer), "\t%3u\t%s\r\n", aspEntry->spModel->m_uiRefCount - 1, name);
             pFile->PutS(cOutputBuffer);
         }
         eResult = BSContainer::Continue;

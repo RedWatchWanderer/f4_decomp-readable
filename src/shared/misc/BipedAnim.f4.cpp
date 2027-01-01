@@ -4617,59 +4617,6 @@ public:
     unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-// src: PDB 1.10.155 (member, the default constructor and the one from a pointer, the destructor, the assignment from a pointer, the conversion,
-// operator->, getPtr, Acquire and Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    NiPointer(TObject* apObject) : m_pObject(apObject) { Acquire(apObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
 template <class TUntyped>
@@ -4745,7 +4692,7 @@ public:
             const unsigned int uiEntryIndex = aHandle.QIndex();
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
-            spSmartPointerOut = rentry.spPointer.getPtr();
+            spSmartPointerOut = rentry.spPointer;
             if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
             {
                 aHandle = 0;
@@ -4945,48 +4892,6 @@ public:
     unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-// src: PDB 1.10.155 (member, the default constructor and the one from a pointer, the destructor, the assignment from a pointer, the conversion,
-// operator->, getPtr, operator!= with its parameter, Acquire and Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObject* apObject) : m_pObject(apObject) { Acquire(apObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
 template <class TUntyped>
@@ -7209,26 +7114,6 @@ BSContainer::ForEachResult BipedAnim_lambda_626d7614_operator_call(AttachBoneClo
 
 // @f4 0x1401c51e0  shared/misc/BipedAnim.cpp:2447
 namespace ns_BipedAnim_lambda_85d514ab_operator_call {
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -7298,7 +7183,7 @@ public:
         if (spBaseObj)
         {
             if (iBone >= 0)
-                pkWorld = &static_cast<BSFlattenedBoneTree*>(spBaseObj.m_pObject)->GetBoneWorldTransform(iBone);
+                pkWorld = &static_cast<BSFlattenedBoneTree*>(spBaseObj.getPtr())->GetBoneWorldTransform(iBone);
             else
                 pkWorld = &spBaseObj->m_kWorld;
         }

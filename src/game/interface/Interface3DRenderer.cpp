@@ -3886,20 +3886,6 @@ uint32_t Interface3DRenderer_lambda_4866592b_helper_func_cdecl(Slot45Target* tar
 // @f4 0x140aeaae0  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_NiPointer_BSGeometry_BSTArrayHeapAllocator {
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
-
 class Element;
 
 // A BSTArray of NiPointer<Element>: data, capacity, then the array base holding the size.
@@ -3919,7 +3905,7 @@ public:
 	{
 		unsigned int result = 0xFFFFFFFF;
 		for (unsigned int i = 0; i < m_size && result == 0xFFFFFFFF; ++i) {
-			if (m_allocator.m_data[i].m_pObject == a_object.m_pObject) {
+			if (m_allocator.m_data[i].getPtr() == a_object.getPtr()) {
 				result = i;
 			}
 		}
@@ -4560,13 +4546,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
-
 class NiNode : public NiAVObject
 {
 public:
@@ -4626,7 +4605,7 @@ namespace BSVisit
                 visitor(pnode);
                 const unsigned int icount = pnode->m_kChildren.m_usSize;
                 for (unsigned int i = 0; i < icount && control != Stop; ++i) {
-                    NiAVObject* pthing = pnode->m_kChildren.m_pBase[i].m_pObject;
+                    NiAVObject* pthing = pnode->m_kChildren.m_pBase[i].getPtr();
                     if (pthing)
                         control = TraverseScenegraphNodes(pthing, visitor);
                 }

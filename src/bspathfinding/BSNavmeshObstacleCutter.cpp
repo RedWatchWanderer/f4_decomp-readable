@@ -1533,12 +1533,6 @@ public:
     volatile long m_refCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
 static inline void releaseObject(BSNavmeshObstacleData* p) throw()
 {
     if (p) {
@@ -1612,10 +1606,10 @@ bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apTable, uns
                             pPrev->pNext = pTerminator;
                         }
                         pentry->pNext = 0;
-                        releaseObject(pentry->value.m_pObject);
+                        releaseObject(pentry->value);
                     } else {
                         pentry->pNext = 0;
-                        releaseObject(pentry->value.m_pObject);
+                        releaseObject(pentry->value);
                         memcpy_s(pentry, sizeof(entry_type), pfree, sizeof(entry_type));
                         pfree->pNext = 0;
                     }

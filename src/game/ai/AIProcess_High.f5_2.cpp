@@ -686,48 +686,6 @@ enum SIT_SLEEP_STATE
 };
 
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the conversion,
-// operator->, operator* and getPtr, Acquire and Release with their parameters)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject& operator*() const { return *m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (struct BSIntrusiveRefCounted: IncRef and DecRef)
 struct BSIntrusiveRefCounted
@@ -1607,7 +1565,7 @@ bool AIProcess::ProcessDialogueActivate_High(Actor* apActor)
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > sptargettalker(pdpack->GetTargetOfConversation());
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spstartedconversation(pdpack->GetActorStartedConversation());
 
-        if (apActor == spstartedconversation.getPtr())
+        if (apActor == spstartedconversation)
         {
             float fradius;
             if (pCurrent->GetPackageTarget())
@@ -1654,16 +1612,16 @@ bool AIProcess::ProcessDialogueActivate_High(Actor* apActor)
             }
             else if (apActor->GetDistanceSqFromReference(sptargettalker, false, false, true) < fradius * fradius)
             {
-                if (sptargettalker.getPtr())
+                if (sptargettalker)
                 {
-                    if (spstartedconversation.getPtr())
+                    if (spstartedconversation)
                     {
                         // Q14: the talker's sit state read before the rotate speed, kept for the bytes (the PDB lists no such local; inline, or read after the speed, the target DIFFERS)
                         SIT_SLEEP_STATE eTalkerSitSleepState = sptargettalker->GetSitSleepState();
                         float fRotateSpeed = FLT_MIN;
-                        if (eTalkerSitSleepState == SIT_SLEEP_NORMAL && sptargettalker.getPtr() != apActor)
+                        if (eTalkerSitSleepState == SIT_SLEEP_NORMAL && sptargettalker != apActor)
                             sptargettalker->RequestRotate(spstartedconversation->data.Location, fRotateSpeed);
-                        if (spstartedconversation->GetSitSleepState() == SIT_SLEEP_NORMAL && spstartedconversation.getPtr() != sptargettalker.getPtr())
+                        if (spstartedconversation->GetSitSleepState() == SIT_SLEEP_NORMAL && spstartedconversation != sptargettalker)
                             spstartedconversation->RequestRotate(sptargettalker->data.Location, fRotateSpeed);
                         if (apActor->GetCurrentScene())
                             apActor->GetCurrentScene()->m_uFlags.SetBit(false, 1 << BGSScene::ShowAllTextInEditor);

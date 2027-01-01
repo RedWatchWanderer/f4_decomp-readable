@@ -4719,13 +4719,6 @@ public:
 };
 
 template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
-template <class T>
 class CombatFlagsT {
 public:
     T Flags;
@@ -5058,13 +5051,6 @@ class BSTSmartPointer {
 public:
     T* p;
 };
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
 
 template <class T>
 class CombatFlagsT {

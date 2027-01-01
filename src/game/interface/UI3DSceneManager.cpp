@@ -1171,12 +1171,6 @@ void MenuLight_ClearLights(MenuLight* object)
 namespace ns_MenuLight_AttachLightsToNode {
 // src: PC_PDB_2019 0x1412b7610
 
-template <class T> struct NiPointer
-{
-    T* pObject;
-};
-
-
 class NiLight;
 
 
@@ -1228,7 +1222,7 @@ void MenuLight::AttachLightsToNode(NiNode* apNode)
     if (pNext)
         pNext->AttachLightsToNode(apNode);
 
-    if (spLight.pObject && apNode)
+    if (spLight && apNode)
     {
         NiNode* pParent;
         if (bAttachedToNode && pNode)
@@ -1236,8 +1230,8 @@ void MenuLight::AttachLightsToNode(NiNode* apNode)
         else
             pParent = BSTSingletonSDMBase_pinstanceS_UI3DSceneManager->pShadowNode;
 
-        pParent->DetachChild(spLight.pObject->spLight.pObject);
-        apNode->AttachChild(spLight.pObject->spLight.pObject, true);
+        pParent->DetachChild(spLight->spLight);
+        apNode->AttachChild(spLight->spLight, true);
         pNode = apNode;
         bAttachedToNode = true;
     }

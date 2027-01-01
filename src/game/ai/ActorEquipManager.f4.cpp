@@ -807,28 +807,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    // stores the pointer, then again after the count goes up: the game's own BSTArray<EquippedItem>::Add copy
-    // (0x140011500) has the same two stores
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
-
 struct BSIntrusiveRefCounted
 {
     long uiRefCount;

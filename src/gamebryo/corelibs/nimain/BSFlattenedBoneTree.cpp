@@ -2068,11 +2068,6 @@ namespace ns_CanBeCollapsed {
 class NiNode;
 
 // src: RTTI for the object classes. Field names are reasoned from their roles.
-template <class T>
-class NiPointer {
-public:
-    T* object;
-};
 
 
 // src: PC_PDB_2019, NiExtraDataContainer member symbols.
@@ -2122,7 +2117,7 @@ namespace {
 // src: PC_PDB_2019 0x141ba33b0
 bool CanBeCollapsed(const NiNode& arNode)
 {
-    return !arNode.controllers.object && !arNode.collisionObject.object &&
+    return !arNode.controllers && !arNode.collisionObject &&
            arNode.GetExtraDataSize() == 0;
 }
 

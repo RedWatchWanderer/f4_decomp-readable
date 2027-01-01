@@ -3712,11 +3712,6 @@ public:
   char pad08[0x120 - 8];
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
-
 template <class T> struct NiTObjectArray {
   void *vtbl;
   T *m_pBase;
@@ -3840,7 +3835,7 @@ void ModelLoader::LoadAddons(NiNode *apNode) {
     }
   }
   for (unsigned int n = 0; n < apNode->m_kChildren.GetSize(); ++n) {
-    NiAVObject *pobj = apNode->m_kChildren.GetAt(n).m_pObject;
+    NiAVObject *pobj = apNode->m_kChildren.GetAt(n).getPtr();
     if (pobj) {
       NiNode *pnode = pobj->IsNode();
       if (pnode)
@@ -7893,29 +7888,6 @@ struct BSHandleRefObject {
 
 class TESObjectREFR;
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(0) {}
@@ -7947,12 +7919,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut->uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut.getPtr() != 0;
 }
 
 template <class Interface>
@@ -8036,7 +8008,7 @@ bool QueuedHead::TryCompleteTask()
     ScopedMemoryContext scope(0x4d);
     BSPointerHandleSmartPointer<RefManager> spref(hRef);
     TESNPC* pBaseNPC = pNPC;
-    if (spref.m_pObject && pBaseNPC)
+    if (spref.getPtr() && pBaseNPC)
     {
         if (!bGeneticsApplied)
         {
@@ -8064,7 +8036,7 @@ bool QueuedHead::TryCompleteTask()
         }
         return UpdateLoadState();
     }
-    return bCancelled || !spref.m_pObject;
+    return bCancelled || !spref.getPtr();
 }
 }   // namespace ns_QueuedHead_TryCompleteTask
 

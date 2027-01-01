@@ -90,6 +90,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140502f30  shared/tesforms/gameplay/TESScriptFunctions.cpp:1668
 namespace ns_Script_IsActorsAIOff {
@@ -6856,12 +6857,6 @@ bool Script_SetMinimalUseFunction(void* apParameters,void* apCompiledParams,TESO
 namespace ns_Script_ShowQuestStagesFunction {
 class Script;
 
-// src: PDB 1.10.155
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 extern void MemoryManager_Deallocate(void* apCbuffer, void* apBlock, bool abAligned);  // MemoryManager::Deallocate
 extern void MemoryManager_UpdateInitState(void* apCbuffer, unsigned int* apuiInitFence);    // MemoryManager::UpdateInitState
@@ -6974,7 +6969,7 @@ bool Script::ShowQuestStagesFunction(const SCRIPT_PARAMETER* apParameters, const
     if (Script_m_bSystemOutput != 0 && pquest != nullptr)
     {
         if (((unsigned char)pquest->data.usFlags & 1) == 0 || ((unsigned char)(pquest->data.usFlags >> 7) & 1) != 0
-            || pquest->spPromoteTask.m_pObject != nullptr)
+            || pquest->spPromoteTask != nullptr)
         {
             BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&line, "Quest: %s - Stopped", pquest->GetFormEditorID());
         }

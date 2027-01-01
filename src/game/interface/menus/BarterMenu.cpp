@@ -61,6 +61,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/InventoryInterface_Handle.h"
+#include "NiPointer.h"
 
 // @f4 0x140af96f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
@@ -1892,11 +1893,6 @@ public:
   ObjectHandle GetItemDropper() const;
 };
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-};
-
 class BGSInventoryItem {
 public:
   class Stack {
@@ -2082,7 +2078,7 @@ int BarterMenu_lambda_f3ce9742_operator_call(const lambda_f3ce97426037ea9a8f185f
       } else if (self->__this->sellList.RemoveEntry(*self->pitem, aStackID)) {
         self->updatedTentativeContainerItems = true;
       }
-      if (!self->spdroppedItem.ptr) {
+      if (!self->spdroppedItem) {
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(stack->spExtra->GetItemDropper(), self->spdroppedItem);
       }
       if (!self->paliasextra)

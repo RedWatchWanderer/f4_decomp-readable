@@ -1439,32 +1439,6 @@ class BSPointerHandle : public Handle
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
-
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
 {
@@ -1490,14 +1464,14 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<unsigned int>(arspObject.m_pObject->uiRefCount) >> 11) != uiIndex)
+                || (static_cast<unsigned int>(arspObject->uiRefCount) >> 11) != uiIndex)
                 arspObject = 0;
         }
         else
         {
             arspObject = 0;
         }
-        return arspObject.m_pObject != 0;
+        return arspObject != 0;
     }
 
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
@@ -1512,7 +1486,7 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<unsigned int>(arspObject.m_pObject->uiRefCount) >> 11) != uiIndex)
+                || (static_cast<unsigned int>(arspObject->uiRefCount) >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 arspObject = 0;
@@ -1522,7 +1496,7 @@ public:
         {
             arspObject = 0;
         }
-        return arspObject.m_pObject != 0;
+        return arspObject != 0;
     }
 };
 
@@ -1547,14 +1521,14 @@ public:
     explicit CombatHandlePtr(BSPointerHandle<T> ahHandle)
     {
         BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spObject);
-        pObject = spObject.m_pObject;
+        pObject = spObject;
     }
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
         if (arProxy.hObject.uiHandle != 0)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hObject, spObject);
-            pObject = spObject.m_pObject;
+            pObject = spObject;
         }
         else
         {
@@ -1580,7 +1554,7 @@ public:
 
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtrProxy<Actor>(spCachedAttacker.m_pObject, GetAttackerHandle());
+        return CombatHandlePtrProxy<Actor>(spCachedAttacker, GetAttackerHandle());
     }
 };
 

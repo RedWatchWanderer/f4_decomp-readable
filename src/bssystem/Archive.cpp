@@ -2390,11 +2390,6 @@ struct RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void EnterCriticalSection(RTL_CRITICAL_SECTION* lpSection);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(RTL_CRITICAL_SECTION* lpSection);
 
-// NiPointer<T>: smart pointer wrapper (src: reasoned)
-template <typename T>
-struct NiPointer {
-    T* m_pObject;
-};
 
 // Archive forward declaration (src: PDB 1.10.155)
 struct Archive;
@@ -2447,7 +2442,7 @@ struct Archive {
 // ArchiveFile::ReadString  // src: PDB 1.10.155
 uint64_t ArchiveFile_ReadString_char(ArchiveFile* pThis, BSStringT<char, -1, int>* arString, uint64_t auiMaxLength)
 {
-    Archive* pArchive = pThis->spArchive.m_pObject;
+    Archive* pArchive = pThis->spArchive;
     if (pArchive != nullptr) {
         EnterCriticalSection((RTL_CRITICAL_SECTION*)((char*)pArchive + 0x210));
     }
@@ -2459,7 +2454,7 @@ uint64_t ArchiveFile_ReadString_char(ArchiveFile* pThis, BSStringT<char, -1, int
     }
     int64_t targetPos = pos + pThis->iArchiveOffset;
 
-    Archive* pArchive2 = pThis->spArchive.m_pObject;
+    Archive* pArchive2 = pThis->spArchive;
     int64_t archivePos = (int64_t)pArchive2->iAuxTrueFilePos;
     if ((int32_t)archivePos == -1) {
         archivePos = pArchive2->uiTrueFilePos;
@@ -2469,12 +2464,12 @@ uint64_t ArchiveFile_ReadString_char(ArchiveFile* pThis, BSStringT<char, -1, int
         pArchive2->vtable->Seek(pArchive2, targetPos, 0);
     }
 
-    Archive* pArchive3 = pThis->spArchive.m_pObject;
+    Archive* pArchive3 = pThis->spArchive;
     uint64_t uibytesRead = pArchive3->vtable->ReadString(pArchive3, arString, pThis->uiFileSize);
 
     pThis->uiTrueFilePos += uibytesRead;
 
-    Archive* pArchive4 = pThis->spArchive.m_pObject;
+    Archive* pArchive4 = pThis->spArchive;
     if (pArchive4 != nullptr) {
         LeaveCriticalSection((RTL_CRITICAL_SECTION*)((char*)pArchive4 + 0x210));
     }

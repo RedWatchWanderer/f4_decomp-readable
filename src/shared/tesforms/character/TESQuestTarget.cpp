@@ -29,6 +29,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NiPointer.h"
 
 // @f4 0x1405fabe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESQuestTarget_lambda_3917b636_operator_call {
@@ -672,38 +673,6 @@ namespace ns_TESQuestTarget_lambda_23e71211_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 0x1405fbd70
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    NiPointer(const NiPointer& arRhs) : m_pObject(arRhs.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& arRhs)
-    {
-        if (m_pObject != arRhs.m_pObject) {
-            T* pOldObject = m_pObject;
-            if (arRhs.m_pObject) arRhs.m_pObject->IncRefCount();
-            m_pObject = arRhs.m_pObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOldObject = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 class HandleManager {
 public:
     struct HandleEntry {
@@ -736,17 +705,17 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         typename Manager::HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) ||
             (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }
     } else {
         spSmartPointerOut = 0;
     }
-    return spSmartPointerOut.m_pObject != 0;
+    return spSmartPointerOut != 0;
 }
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
@@ -784,7 +753,7 @@ extern "C" int TESQuestTarget_lambda_23e71211_operator_call(const lambda_closure
 {
     RefPointer spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
-    if (spref.m_pObject)
+    if (spref)
     {
         unsigned int count = capture->__this->TargetA.size;
         unsigned int found = -1;
@@ -803,7 +772,7 @@ extern "C" int TESQuestTarget_lambda_23e71211_operator_call(const lambda_closure
             bool create = true;
             if (capture->apCheckParams)
             {
-                capture->apCheckParams->pActionRef = spref.m_pObject;
+                capture->apCheckParams->pActionRef = spref;
                 create = !capture->__this->objConditions.pHead ||
                     capture->__this->objConditions.IsTrue(*capture->apCheckParams);
                 capture->apCheckParams->pActionRef = 0;

@@ -68,38 +68,6 @@ public:
     }
 };
 
-template <typename T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pPrevious = m_pObject;
-        if (pPrevious != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arOther) { return *this = arOther.m_pObject; }
-
-    operator T*() const { return m_pObject; }
-};
-
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -147,7 +115,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
     arSmartPointer = rEntry.pObject ? T::FromHandleRef(rEntry.pObject) : 0;
     if ((rEntry.uiBits & 0x4000000) != 0 && (rEntry.uiBits & 0x3e00000) == (uiValue & 0x3e00000) &&
-        (static_cast<uint32_t>(arSmartPointer.m_pObject->handleRef.m_uiRefCount) >> 11) == uiIndex)
+        (static_cast<uint32_t>(arSmartPointer->handleRef.m_uiRefCount) >> 11) == uiIndex)
     {
         return true;
     }

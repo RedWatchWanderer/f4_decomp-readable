@@ -1231,13 +1231,6 @@ public:
     CombatBehaviorThread* pOwner;
 };
 
-template <class T> class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
-
 class CombatBehavior
 {
 protected:
@@ -1285,7 +1278,7 @@ void CombatBehaviorAcquireResource::Update()
     else
     {
         pChildThread = CreateChildThread(0, true);
-        CombatBehaviorResource* resource = spResource.m_pObject;
+        CombatBehaviorResource* resource = spResource;
         CombatBehaviorThread* child = pChildThread;
         if (!resource->pOwner || !child->CheckParent(resource->pOwner))
             resource->pOwner = child;

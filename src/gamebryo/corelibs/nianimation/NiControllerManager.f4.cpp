@@ -2434,30 +2434,6 @@ public:
   }
 };
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer(T *value) : ptr(value) {
-    if (ptr)
-      ptr->IncRefCount();
-  }
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  NiPointer &operator=(const NiPointer &other) {
-    T *old = ptr;
-    T *value = other.ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 class NiControllerSequence : public NiObject {
 public:
   bool NiControllerSequence_StoreTargets(NiAVObject *);
@@ -2545,7 +2521,7 @@ void NiControllerManager::ProcessClone(NiCloningProcess &kCloning) {
   const NiTObjectArray<NiPointer<NiControllerSequence>> &sequences =
       m_kSequenceArray;
   for (unsigned i = 0; i < sequences.m_usSize; ++i) {
-    NiControllerSequence *sequence = sequences.m_pBase[i].ptr;
+    NiControllerSequence *sequence = sequences.m_pBase[i];
     if (sequence) {
       sequence->ProcessClone(kCloning);
       sequence->NiControllerSequence_StoreTargets(target);
@@ -2556,14 +2532,14 @@ void NiControllerManager::ProcessClone(NiCloningProcess &kCloning) {
   NiControllerManager *manager = static_cast<NiControllerManager *>(clone);
   for (unsigned i = 0; i < m_kTempBlendSeqs.size; ++i) {
     NiObject *seqClone;
-    if (kCloning.Lookup(m_kTempBlendSeqs.data[i].ptr, seqClone))
+    if (kCloning.Lookup(m_kTempBlendSeqs.data[i], seqClone))
       manager->m_kTempBlendSeqs.Add(
           static_cast<NiControllerSequence *>(seqClone));
     else
       manager->m_kTempBlendSeqs.Add(m_kTempBlendSeqs.data[i]);
   }
-  if (m_spObjectPalette.ptr)
-    m_spObjectPalette.ptr->ProcessClone(kCloning);
+  if (m_spObjectPalette)
+    m_spObjectPalette->ProcessClone(kCloning);
 }
 }   // namespace ns_NiControllerManager_ProcessClone
 

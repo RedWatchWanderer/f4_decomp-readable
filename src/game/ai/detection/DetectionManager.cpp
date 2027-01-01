@@ -1169,14 +1169,6 @@ bool BSTBinaryHeap_AdjustPriorityHelper_NiPointer(BSTBinaryHeap_NiPointer_ActorK
 // @f4 0x140f61610  bscore/bstbinaryheap.inl:270
 namespace ns_BSTBinaryHeap_AdjustPriorityImpl_NiPointer {
 // A pointer that keeps the object it holds alive.  src: RTTI
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject; // 0x00
-
-    T* operator->() const { return m_pObject; }
-};
 
 
 
@@ -1211,7 +1203,7 @@ bool BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHea
     uint32_t uiIndex = (uint32_t)-1;
     for (uint32_t i = 0; i < uiHeapSize && uiIndex == (uint32_t)-1; i++)
     {
-        if (HeapArray[i].m_pObject == arElement.m_pObject)
+        if (HeapArray[i].getPtr() == arElement.getPtr())
             uiIndex = i;
     }
 

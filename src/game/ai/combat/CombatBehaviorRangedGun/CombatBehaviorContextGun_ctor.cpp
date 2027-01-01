@@ -22,6 +22,7 @@
 #include <intrin.h>
 #include "shared/ActorStance.h"
 #include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -44,40 +45,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) { }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOldObject = m_pObject;
-        if (pOldObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-
-            m_pObject = apObject;
-
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-
-private:
-    NiPointer(NiPointer&);
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -784,13 +751,13 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
     CombatController* const pCombatController = CombatBehaviorAccessors::GetCombatController();
     const ActorHandle hContext = pCombatController->hAttacker;
     CombatActorRef kRef;
-    kRef.pActor = pCombatController->spCachedAttacker.m_pObject;
+    kRef.pActor = pCombatController->spCachedAttacker;
     kRef.hActor = kRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hContext;
     CombatActorPtr spattacker;
     if (kRef.hActor.iBits)
     {
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spObject);
-        spattacker.pObject = spattacker.spObject.m_pObject;
+        spattacker.pObject = spattacker.spObject;
     }
     else
     {
@@ -826,7 +793,7 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
 
         spAimController = pAimController;
 
-        CombatProjectileAimController* const pAimOwner = spAimController.m_pObject;
+        CombatProjectileAimController* const pAimOwner = spAimController;
         const BGSEquipIndex kOwnerIndex = EquipIndex;
         unsigned int uiOwnerID;
         if (Weapon.pObject != 0)
@@ -843,42 +810,42 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
         else
             bSilenced = ((Weapon.QObject()->Data.uiFlags >> 15) & 1) != 0;
 
-        spAimController.m_pObject->Flags.SetBit(10, bSilenced);
+        spAimController->Flags.SetBit(10, bSilenced);
 
         float ffireTime = 0.0f;
         CombatAnimation fireAnim(spattacker.pObject, CombatAnimation::ANIM_FIRE, EquipIndex);
 
-        if (!spAimController.m_pObject->Flags.GetBit(10) && fireAnim.Check()
+        if (!spAimController->Flags.GetBit(10) && fireAnim.Check()
             && fireAnim.GetEventData(FixedStrings_strWeaponFire, ffireTime))
         {
-            spAimController.m_pObject->fFireTime = ffireTime;
+            spAimController->fFireTime = ffireTime;
         }
 
-        spAimController.m_pObject->fAimVariance = fCombatRangedGunAimVariance_uValue_str;
+        spAimController->fAimVariance = fCombatRangedGunAimVariance_uValue_str;
 
-        CombatProjectileAimController* const pAim = spAimController.m_pObject;
+        CombatProjectileAimController* const pAim = spAimController;
         if (pAim->UpdateTimer.Elapsed() && pAim->Flags.IsBitClear(1))
             pAim->Update();
 
-        spSuppressionAimController = spAimController.m_pObject->Clone();
+        spSuppressionAimController = spAimController->Clone();
 
-        spSuppressionAimController.m_pObject->SetPriority(CombatAimController::MEDIUM);
-        spSuppressionAimController.m_pObject->Flags.SetMask(0x2000);
-        CombatProjectileAimController* const pRangeOwner = spSuppressionAimController.m_pObject;
+        spSuppressionAimController->SetPriority(CombatAimController::MEDIUM);
+        spSuppressionAimController->Flags.SetMask(0x2000);
+        CombatProjectileAimController* const pRangeOwner = spSuppressionAimController;
         pRangeOwner->SetMaxRange(
             CombatUtilities::GetProjectileMaximumRange(pprojectile, 0.0f));
-        CombatProjectileAimController* const pSuppression = spSuppressionAimController.m_pObject;
+        CombatProjectileAimController* const pSuppression = spSuppressionAimController;
         pSuppression->Flags.SetMask(2);
         pSuppression->ClearAim();
 
-        pCurrentAimController = spAimController.m_pObject;
+        pCurrentAimController = spAimController;
     }
 
     GunStateUpdateTimer.Reset(
         spattacker.pObject->CanUseGunState(GUN_STATE_RELAXED)
             || spattacker.pObject->CanUseGunState(GUN_STATE_SIGHTED) ? 0.0f : -FLT_MAX);
     TargetUpdateTimer.Reset(
-        spAimController.m_pObject != 0
+        spAimController != 0
             && spattacker.pObject->GetIntelligenceLevel() >= ACTOR_INTELLIGENCE_LEVEL_AVERAGE
             ? 0.0f : -FLT_MAX);
 }

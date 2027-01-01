@@ -3467,41 +3467,6 @@ public:
     uint8_t unknown110[0x380];
 };
 
-// src: PDB 1.10.155 (class template, member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& aRhs) : m_pObject(aRhs.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry)
 template <class Handle>
@@ -3535,16 +3500,16 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }
     } else {
         spSmartPointerOut = 0;
     }
-    return spSmartPointerOut.m_pObject != 0;
+    return spSmartPointerOut != 0;
 }
 
 // src: PDB 1.10.155 (the base, the constructor with its parameter)
@@ -3586,7 +3551,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetActorRef
     for (BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor : HighActorHandleArray)
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(hactor);
-        if (spactor.getPtr() && !spactor->GetDeleted() &&
+        if (spactor && !spactor->GetDeleted() &&
             (apNpc == spactor->GetObjectReference() || spactor->QExtra().GetLevCreaOriginalBase() == apNpc))
         {
             result = hactor;
@@ -3651,49 +3616,6 @@ public:
     unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the assignment from a pointer, the conversion,
-// operator->, operator* and getPtr, Acquire and Release with their parameters)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject& operator*() const { return *m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* apObject) const { return m_pObject != apObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 
 // src: PDB 1.10.155 (struct template, Acquire and Release with their parameter)
@@ -3819,7 +3741,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(rentry.spPointer.getPtr());
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut.getPtr()->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
             {
                 aHandle = 0;
                 spSmartPointerOut = 0;
@@ -3840,7 +3762,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(rentry.spPointer.getPtr());
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut.getPtr()->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
                 spSmartPointerOut = 0;
         }
         else
@@ -4270,10 +4192,10 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetOwnerIfS
     for (BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor : HighActorHandleArray)
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(hactor);
-        if (spactor.getPtr() && !spactor->GetDeleted())
+        if (spactor && !spactor->GetDeleted())
         {
             if ((apNpc && (apNpc == spactor->GetObjectReference() || spactor->QExtra().GetLevCreaOriginalBase() == apNpc)) ||
-                (apFaction && spactor->GetActorBase()->GetFactionRank(apFaction, spactor.getPtr() == pPlayer.getPtr()) > -1))
+                (apFaction && spactor->GetActorBase()->GetFactionRank(apFaction, spactor == pPlayer) > -1))
             {
             if (!spactor->IsDead(false) && spactor->nLifeState != 3)
             {
@@ -4284,7 +4206,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetOwnerIfS
                 unsigned int uiLOSCount = 0;
                 if (!abPlayerCriminal)
                 {
-                    int iDetection = BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer.getPtr(), uiLOSCount);
+                    int iDetection = BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer, uiLOSCount);
                     if (static_cast<float>(iDetection) + fweight > 0.0f)
                     {
                         hresult = hactor;
@@ -4293,15 +4215,15 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetOwnerIfS
                 }
                 else
                 {
-                    int iDetectionLevel = spactor->RequestDetectionLevel(pPlayer.getPtr(), DETECTION_PRIORITY_NORMAL);
+                    int iDetectionLevel = spactor->RequestDetectionLevel(pPlayer, DETECTION_PRIORITY_NORMAL);
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcrim(apCrime->GetCriminal());
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(apCrime->GetCrimeTarget());
                     PackageNS::CRIME_TYPE eCrimeType = apCrime->GetCrimeType();
                     unsigned int uiValue = apCrime->CalculateValueofStolenItem();
-                    if (spactor->GetIgnoreCrime(eCrimeType, spcrim.getPtr(), sptarget.getPtr(), uiValue))
+                    if (spactor->GetIgnoreCrime(eCrimeType, spcrim, sptarget, uiValue))
                     {
                         if (iDetectionLevel > 0)
-                            spactor->SayCrimeDialogue(apCrime->GetCrimeType(), spcrim.getPtr(), sptarget.getPtr(), DST_COMBAT_STEAL_NC);
+                            spactor->SayCrimeDialogue(apCrime->GetCrimeType(), spcrim, sptarget, DST_COMBAT_STEAL_NC);
                     }
                     else if (static_cast<float>(iDetectionLevel) + fweight > 0.0f)
                     {
@@ -6879,40 +6801,6 @@ struct ActorVTable {
 };
 
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(nullptr) {}
-  NiPointer(const NiPointer &aRhs) : m_pObject(aRhs.m_pObject) {
-    if (m_pObject) {
-      m_pObject->IncRefCount();
-    }
-  }
-  ~NiPointer() {
-    if (m_pObject) {
-      m_pObject->DecRefCount();
-    }
-  }
-
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject) {
-        apObject->IncRefCount();
-      }
-      m_pObject = apObject;
-      if (pOld) {
-        pOld->DecRefCount();
-      }
-    }
-    return *this;
-  }
-
-  T *operator->() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
@@ -6954,16 +6842,16 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
         BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
       spSmartPointerOut = nullptr;
     }
   } else {
     spSmartPointerOut = nullptr;
   }
-  return spSmartPointerOut.m_pObject != nullptr;
+  return spSmartPointerOut != nullptr;
 }
 
 template <class T> struct BSPointerHandleSmartPointer : NiPointer<T> {
@@ -7033,14 +6921,14 @@ void ProcessLists::UpdateTheCrimeList() {
 
           TESFaction *faction = pcrime->pCrimeFaction;
           if (faction) {
-            if (spcriminal.m_pObject)
-              (*reinterpret_cast<ActorVTable **>(spcriminal.m_pObject))
-                  ->ModifyCrimeGold(spcriminal.m_pObject, faction,
+            if (spcriminal)
+              (*reinterpret_cast<ActorVTable **>(spcriminal.getPtr()))
+                  ->ModifyCrimeGold(spcriminal, faction,
                                     Crime_IsCrimeViolent(pcrime),
                                     -static_cast<int>(pcrime->iCrimeGoldAdded));
-            if (sptarget.m_pObject) {
-              Actor *actor = sptarget.m_pObject->cFormType == 65
-                                 ? static_cast<Actor *>(sptarget.m_pObject)
+            if (sptarget) {
+              Actor *actor = sptarget->cFormType == 65
+                                 ? static_cast<Actor *>(sptarget.getPtr())
                                  : 0;
               if (actor)
                 Actor_SetAngryAtPlayer(actor, false);
@@ -7349,52 +7237,6 @@ public:
     unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-// src: PDB 1.10.155 (class template, member, the constructors, the destructor, the assignment from a pointer, the
-// dereference, getPtr and the conversion)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPtr);
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, the member, IsBitwiseNull, QIndex and QAge)
 template <int iIndexBits, int iAgeBits>
@@ -7769,7 +7611,7 @@ void ProcessLists::BuildFollowerListRecursive(Actor* apActor, BSTArray<BSPointer
                 {
                     aReturnArray.Add(hactor);
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(hactor);
-                    BuildFollowerListRecursive(spactor.getPtr(), aReturnArray);
+                    BuildFollowerListRecursive(spactor, aReturnArray);
                 }
             }
         }
@@ -7781,7 +7623,7 @@ void ProcessLists::BuildFollowerListRecursive(Actor* apActor, BSTArray<BSPointer
         if (spactor)
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarg(spactor->GetCurrentPackageTarget());
-            if (spactor->GetCurrentPackage() && (spactor->GetCurrentPackage()->PackData.cPackType == PTYPE_ESCORT || spactor->GetCurrentPackage()->PackData.cPackType == PTYPE_ACCOMPANY) && sptarg.getPtr() == apActor)
+            if (spactor->GetCurrentPackage() && (spactor->GetCurrentPackage()->PackData.cPackType == PTYPE_ESCORT || spactor->GetCurrentPackage()->PackData.cPackType == PTYPE_ACCOMPANY) && sptarg == apActor)
             {
                 int iFoundIndex = -1;
                 for (unsigned int uiIndex = 0; uiIndex < aReturnArray.size && iFoundIndex == -1; ++uiIndex)
@@ -7791,7 +7633,7 @@ void ProcessLists::BuildFollowerListRecursive(Actor* apActor, BSTArray<BSPointer
                 if (iFoundIndex == -1)
                 {
                     aReturnArray.Add(hactor);
-                    BuildFollowerListRecursive(spactor.getPtr(), aReturnArray);
+                    BuildFollowerListRecursive(spactor, aReturnArray);
                 }
             }
         }
@@ -9516,16 +9358,6 @@ public:
     TESEffectShader* effectShader;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return pointer; }
-
-private:
-    T* pointer;
-};
-
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -9554,8 +9386,8 @@ void ProcessLists::FinishShaderEffect(TESObjectREFR* apEffectTarget, TESEffectSh
     auto&& entry = MagicEffectA.begin();
     const auto end = MagicEffectA.end();
     for (; entry != end; ++entry) {
-        if ((*entry).get() && (*entry).get()->GetRTTI() == &ShaderReferenceEffect_ms_RTTI) {
-            ShaderReferenceEffect* pshaderEffect = static_cast<ShaderReferenceEffect*>((*entry).get());
+        if ((*entry) && (*entry)->GetRTTI() == &ShaderReferenceEffect_ms_RTTI) {
+            ShaderReferenceEffect* pshaderEffect = static_cast<ShaderReferenceEffect*>((*entry).getPtr());
             const auto effectTarget = pshaderEffect->target.GetHandle();
             if (effectTarget == apEffectTarget->GetHandle().GetHandle() && pshaderEffect->effectShader == apShader) {
                 pshaderEffect->finished = true;
@@ -9610,16 +9442,6 @@ public:
     BGSArtObject* artObject;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return pointer; }
-
-private:
-    T* pointer;
-};
-
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -9648,8 +9470,8 @@ void ProcessLists::FinishModelEffect(TESObjectREFR* apEffectTarget, BGSArtObject
     auto&& entry = MagicEffectA.begin();
     const auto end = MagicEffectA.end();
     for (; entry != end; ++entry) {
-        if ((*entry).get() && (*entry).get()->GetRTTI() == &ModelReferenceEffect_ms_RTTI) {
-            ModelReferenceEffect* pmodelEffect = static_cast<ModelReferenceEffect*>((*entry).get());
+        if ((*entry) && (*entry)->GetRTTI() == &ModelReferenceEffect_ms_RTTI) {
+            ModelReferenceEffect* pmodelEffect = static_cast<ModelReferenceEffect*>((*entry).getPtr());
             const auto effectTarget = pmodelEffect->target.GetHandle();
             if (effectTarget == apEffectTarget->GetHandle().GetHandle() && pmodelEffect->artObject == apArt) {
                 pmodelEffect->finished = true;

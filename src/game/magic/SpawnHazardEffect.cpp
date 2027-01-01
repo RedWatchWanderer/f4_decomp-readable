@@ -32,6 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_ActorCause.h"
+#include "NiPointer.h"
 
 // @f4 0x140d57540  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpawnHazardEffect_lambda_3917b636_operator_call {
@@ -501,14 +502,6 @@ public:
         }
         return CreateHandle(apObject);
     }
-};
-
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
 };
 
 class TESFileArray;

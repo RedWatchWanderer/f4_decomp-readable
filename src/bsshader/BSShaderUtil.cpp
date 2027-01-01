@@ -3928,12 +3928,6 @@ public:
 };
 
 template <class T>
-class NiPointer { // src: RTTI
-public:
-    T* m_pObject;
-};
-
-template <class T>
 class NiTObjectArray { // src: RTTI
 public:
     virtual ~NiTObjectArray();
@@ -3998,7 +3992,7 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* apAVObject, NiAVObject*& visit
                     if (econtrol == kStop) {
                         break;
                     }
-                    NiAVObject* child = pnode->m_kChildren.m_pBase[childIndex].m_pObject;
+                    NiAVObject* child = pnode->m_kChildren.m_pBase[childIndex];
                     econtrol = FindGeometryByShaderFlags(child, visitor);
                 }
             }

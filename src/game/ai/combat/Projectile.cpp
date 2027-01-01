@@ -84,6 +84,7 @@
 #include "layout/NiPointer_bhkNPCollisionObject.h"
 #include "layout/OBJ_REFR.h"
 #include "layout/Projectile.h"
+#include "NiPointer.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace InventoryKill { struct Event; }
@@ -2894,12 +2895,6 @@ class BGSMaterialType;
 class NiNode;
 
 // src: Gamebryo (NiPointer; only its layout is needed here)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (TESObjectREFR, 272 bytes; GetHandle)
 class TESObjectREFR
@@ -3846,12 +3841,6 @@ class NiAVObject;
 class NiNode;
 
 template <class T>
-class NiPointer {
-public:
-	T* m_pObject;
-};
-
-template <class T>
 class NiTObjectArray {
 public:
 	void* __vftable;
@@ -3919,7 +3908,7 @@ bool Projectile::FindBlastNodes(NiAVObject* apRoot, NiPoint3& arBlastPosition)
 	NiNode* pnode = apRoot->IsNode();
 	if (pnode) {
 		for (unsigned int i = 0; !bblastNodeFound && i < pnode->m_kChildren.m_usSize; ++i) {
-			NiAVObject* pChild = pnode->m_kChildren.m_pBase[i].m_pObject;
+			NiAVObject* pChild = pnode->m_kChildren.m_pBase[i];
 			bblastNodeFound |= FindBlastNodes(pChild, arBlastPosition);
 		}
 	}
@@ -4796,17 +4785,6 @@ public:
     const hknpBody* GetBody() const;
 };
 
-// src: PDB 1.10.155 (member, the conversion and the member access)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
 class TESForm

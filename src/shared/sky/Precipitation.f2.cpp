@@ -14,35 +14,10 @@
 #include "types/ShadowSceneNode.h"
 #include "types/TESWaterSystem.h"
 #include "types/Sky.h"
+#include "NiPointer.h"
 
 // @f4 0x140649480  shared/sky/Precipitation.cpp:411
 namespace ns_Precipitation_Update {
-
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  void operator=(const NiPointer &rhs) {
-    T *old = m_pObject;
-    T *p = rhs.m_pObject;
-    if (old != p) {
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-  void operator=(T *p) {
-    T *old = m_pObject;
-    if (old != p) {
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
 
 class NiNode {
 public:
@@ -168,9 +143,9 @@ void Precipitation::Update(float afSecondsPassed) {
   if (hidden)
     scene->fWorldWetnessLevel = scene->fWorldRainLevel = 0.0f;
 
-  if (fcurrentPct >= 1.0f && spLastPrecip.m_pObject) {
+  if (fcurrentPct >= 1.0f && spLastPrecip) {
     if (Main_spWeatherRoot)
-      Main_spWeatherRoot->methods->DetachChild(Main_spWeatherRoot, spLastPrecip.m_pObject);
+      Main_spWeatherRoot->methods->DetachChild(Main_spWeatherRoot, spLastPrecip);
     spLastPrecip = 0;
   }
   if ((sky->HasFlag(3) || loading) && pcurrentWeather) {
@@ -184,9 +159,9 @@ void Precipitation::Update(float afSecondsPassed) {
     fLastParticleDensity = fCurrentParticleDensity;
     if (data)
       CreatePrecip(spCurrentPrecip, *data, Precipitation_fCurrentCubeSize, fCurrentParticleDensity);
-    else if (spCurrentPrecip.m_pObject) {
-      if (spCurrentPrecip.m_pObject != spLastPrecip.m_pObject && Main_spWeatherRoot)
-        Main_spWeatherRoot->methods->DetachChild(Main_spWeatherRoot, spCurrentPrecip.m_pObject);
+    else if (spCurrentPrecip) {
+      if (spCurrentPrecip != spLastPrecip && Main_spWeatherRoot)
+        Main_spWeatherRoot->methods->DetachChild(Main_spWeatherRoot, spCurrentPrecip);
       spCurrentPrecip = 0;
     }
   }
@@ -195,9 +170,9 @@ void Precipitation::Update(float afSecondsPassed) {
     UpdateRainOcclusionData(data);
   float density =
       !hidden && fcurrentPct > start ? fCurrentParticleDensity * (fcurrentPct - start) / (1.0f - start) : 0.0f;
-  UpdateParticles(spCurrentPrecip.m_pObject, density, afSecondsPassed, Precipitation_fCurrentCubeSize);
+  UpdateParticles(spCurrentPrecip, density, afSecondsPassed, Precipitation_fCurrentCubeSize);
   density = !hidden && fcurrentPct < fendPct ? (1.0f - fcurrentPct / fendPct) * fLastParticleDensity : 0.0f;
-  UpdateParticles(spLastPrecip.m_pObject, density, afSecondsPassed, fLastCubeSize);
+  UpdateParticles(spLastPrecip, density, afSecondsPassed, fLastCubeSize);
   UpdateWetnessEnvMap();
   Precipitation_bRainOcclusion = (rain || wasRain) && scene->fWorldRainLevel > 0.0f;
   PrevWetness = scene->fWorldWetnessLevel;

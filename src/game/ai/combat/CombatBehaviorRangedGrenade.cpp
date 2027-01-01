@@ -677,13 +677,6 @@ enum ATTACK_STATE_ENUM
     ATTACK_STATE_COUNT = 0x12
 };
 
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // Combat handle with its cached smart pointer, raw pointer and original target.  // src: reasoned
 struct CombatHandlePtr
@@ -801,7 +794,7 @@ void CombatBehaviorGrenadeThrow::Update()
         CombatController* controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
 
         unsigned int iBitsLocal = controller->hAttacker.iBits;
-        Actor* attacker = controller->spCachedAttacker.m_pObject;
+        Actor* attacker = controller->spCachedAttacker.getPtr();
 
         unsigned int* selected = (unsigned int*)BSUntypedPointerHandle_21_5_hNull;
         if (attacker == nullptr)

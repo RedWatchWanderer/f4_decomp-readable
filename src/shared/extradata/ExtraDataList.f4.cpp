@@ -8839,16 +8839,6 @@ public:
 struct NiPoint4 { float x, y, z, w; };   // field names are guesses
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
 class NiAVObject : public NiObjectNET
 {
 public:

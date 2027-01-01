@@ -47,6 +47,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiTFlags_unsigned_int64.h"
+#include "NiPointer.h"
 
 // @f4 0x14063b7c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TEShavokUtilities_lambda_3917b636_operator_call {
@@ -2614,9 +2615,6 @@ public:
     const hknpBSWorld* bhkPhysicsSystem_getWorld() const throw();   // getWorld
 };
 
-template <class T>
-class NiPointer { public: T* m_pObject; };
-
 class bhkNPCollisionObject
 {
 public:
@@ -2637,7 +2635,7 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_GetProperty_unsigned_int(unsigne
     hknpBodyId bodyId = bhkNPCollisionObject_GetBodyId();
     if (bodyId.isValid())
     {
-        pprop = spSystem.m_pObject->bhkPhysicsSystem_getWorld()->getBodyProperty<uint32_t>(bodyId, key);
+        pprop = spSystem->bhkPhysicsSystem_getWorld()->getBodyProperty<uint32_t>(bodyId, key);
         if (pprop)
             arPropOut = *pprop;
     }
@@ -2727,9 +2725,6 @@ public:
     const hknpBSWorld* bhkPhysicsSystem_getWorld() const throw();   // getWorld
 };
 
-template <class T>
-class NiPointer { public: T* m_pObject; };
-
 class bhkNPCollisionObject
 {
 public:
@@ -2750,7 +2745,7 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_GetProperty_float(unsigned short
     hknpBodyId bodyId = bhkNPCollisionObject_GetBodyId();
     if (bodyId.isValid())
     {
-        prop = spSystem.m_pObject->bhkPhysicsSystem_getWorld()->getBodyProperty<uint32_t>(bodyId, key);
+        prop = spSystem->bhkPhysicsSystem_getWorld()->getBodyProperty<uint32_t>(bodyId, key);
         if (prop)
             arPropOut = *prop;
     }

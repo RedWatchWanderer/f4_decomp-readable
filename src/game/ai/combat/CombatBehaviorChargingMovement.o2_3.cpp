@@ -52,6 +52,7 @@
 #include "shared/CombatPathingGoalPolicyWithdraw.h"
 #include "types/CombatBehaviorThread.h"
 #include "layout/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
 
 // @f4 0x14087b390  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame {
@@ -613,12 +614,6 @@ public:
 typedef CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatObjectSaved;
 typedef CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatSharedObjectSaved;
 
-// src: symbol map (NiPointer<T>)
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 
@@ -752,10 +747,10 @@ void CombatSharedPathT<CombatCoveredPath>::SaveGame(BGSSaveGameBuffer* apSaveGam
     PathingStreamSaveGame stream(apSaveGameBuffer);
     BSPathingStreamWrite& writer = stream;
     writer.DoWritePathingSolution(spPath);
-    CombatObjectSaved::Save(apSaveGameBuffer, spMeetPartnerPath.m_pObject);
-    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerPath.m_pObject);
-    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerFollowPath.m_pObject);
-    CombatSharedObjectSaved::SavePointer(apSaveGameBuffer, spMovementRequest.m_pObject);
+    CombatObjectSaved::Save(apSaveGameBuffer, spMeetPartnerPath);
+    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerPath);
+    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerFollowPath);
+    CombatSharedObjectSaved::SavePointer(apSaveGameBuffer, spMovementRequest);
     const BSTArray<ActorHandle>* partners = &PartnerArray;
     const uint32_t saveGameArrayCount = partners ? PartnerArray.size : 0;
     apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
@@ -917,12 +912,6 @@ public:
 typedef CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatObjectSaved;
 typedef CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatSharedObjectSaved;
 
-// src: symbol map (NiPointer<T>)
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 
@@ -1049,10 +1038,10 @@ void CombatSharedPathT<CombatPath>::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
     PathingStreamSaveGame stream(apSaveGameBuffer);
     BSPathingStreamWrite& writer = stream;
     writer.DoWritePathingSolution(spPath);
-    CombatObjectSaved::Save(apSaveGameBuffer, spMeetPartnerPath.m_pObject);
-    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerPath.m_pObject);
-    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerFollowPath.m_pObject);
-    CombatSharedObjectSaved::SavePointer(apSaveGameBuffer, spMovementRequest.m_pObject);
+    CombatObjectSaved::Save(apSaveGameBuffer, spMeetPartnerPath);
+    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerPath);
+    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerFollowPath);
+    CombatSharedObjectSaved::SavePointer(apSaveGameBuffer, spMovementRequest);
     const BSTArray<ActorHandle>* partners = &PartnerArray;
     const uint32_t saveGameArrayCount = partners ? PartnerArray.size : 0;
     apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);

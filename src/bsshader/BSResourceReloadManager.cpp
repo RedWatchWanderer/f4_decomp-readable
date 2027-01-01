@@ -20,6 +20,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "NiPointer.h"
 
 // @f4 0x14289a860  bsshader/BSResourceReloadManager.cpp:48
 namespace ns_BSResourceReloadManager_ctor {
@@ -254,14 +255,6 @@ struct ArrayElementDeleter {
 
 // The collision object of a scene-graph object.  src: RTTI
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -327,7 +320,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_6de13da0<ListChild
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild) {
             result = aFunctor(pchild);
         }

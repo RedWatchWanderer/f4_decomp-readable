@@ -385,31 +385,6 @@ class NiNode;
 class BSGeometry;
 class NiShadeProperty;
 
-// src: modding community, intrusive ownership of scene graph objects
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return object; }
-    T* operator->() const { return object; }
-
-    NiPointer& operator=(T* replacement)
-    {
-        T* previous = object;
-        if (previous != replacement)
-        {
-            if (replacement)
-                replacement->IncRefCount();
-            object = replacement;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* object;
-};
 
 // src: modding community, scene object and streaming interface
 class NiObject : public NiRefObject
@@ -729,7 +704,7 @@ void BGSDistantTreeBlock::Attach()
             translation.x = static_cast<float>(terrain->sBaseCellX) * CELL_WIDTH_FLOAT;
             translation.y = static_cast<float>(terrain->sBaseCellY) * CELL_WIDTH_FLOAT;
             translation.z = 0.0f;
-            shape = group.spGeometry.get();
+            shape = group.spGeometry;
             shape->local.translate.x = translation.x;
             shape->local.translate.z = translation.z;
             shape->local.translate.y = translation.y;
@@ -738,12 +713,12 @@ void BGSDistantTreeBlock::Attach()
             shader->SetFlag(0x24, true);
             SetupInstanceVB(group);
 
-            shape = group.spGeometry.get();
+            shape = group.spGeometry;
             if (shader)
                 shader->SetupGeometry(shape);
             shape->shaderProperty = shader;
             group.spGeometry->SetTreeRenderProperty(BGSDistantTreeBlock_spSharedAlpha);
-            BGSTerrainManager_spTreeNode->AttachChild(group.spGeometry.get(), true);
+            BGSTerrainManager_spTreeNode->AttachChild(group.spGeometry, true);
 
             foobar.Reset();
             group.spGeometry->Update(foobar);

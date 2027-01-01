@@ -21,6 +21,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/CombatBehaviorContextFlee.h"
 #include "types/CombatAimController.h"
+#include "NiPointer.h"
 
 // @f4 0x14113c060  game/ai/combat/CombatBehaviorFlee.cpp:530
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -31,35 +32,6 @@ class CombatPath;
 #define NIREFOBJECT_CTOR_SPECIAL_MEMBERS
 
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  NiPointer(T *p) {
-    if (p)
-      p->IncRefCount();
-    ptr = p;
-  }
-  NiPointer(const NiPointer &o) {
-    T *p = o.ptr;
-    if (p)
-      p->IncRefCount();
-    ptr = p;
-  }
-  void Release(T *p) { if (p) p->DecRefCount(); }
-  ~NiPointer() { Release(ptr); }
-  NiPointer &operator=(T *p) {
-    if (ptr != p) {
-      T *old = ptr;
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -76,12 +48,12 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<Actor *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut != 0;
 }
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
@@ -98,7 +70,7 @@ struct CombatHandlePtr_Actor {
   explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
       BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
-      pObject = spObject.ptr;
+      pObject = spObject;
     } else {
       pObject = source.direct;
     }
@@ -279,20 +251,20 @@ void CombatBehaviorFlee::Enter() {
         spattacker.pObject, FleeRequest(fleePolicy, CombatPathingSearchPolicyStandard()),
         destination, parameters);
     spPath = path;
-    CombatBehaviorContextFlee_AddFleeAvoidNodes(spPath.ptr, fAvoidNodeCost);
-    spPath.ptr->GetState()->pathFlags |= 1;
-    CombatPath *fleePath = spPath.ptr;
+    CombatBehaviorContextFlee_AddFleeAvoidNodes(spPath, fAvoidNodeCost);
+    spPath->GetState()->pathFlags |= 1;
+    CombatPath *fleePath = spPath;
     bool walk = Actor_DoesSwim(spattacker.pObject);
     PathState *movement = fleePath->GetState();
     if (walk)
       movement->movementFlags |= 2;
     else
       movement->movementFlags &= ~2;
-    spPath.ptr->Start();
+    spPath->Start();
     spAimController = new CombatDisableAimController(
         CurrentController(), CombatAimController::VERY_HIGH,
         CommandFlag(0));
-    CombatDisableAimController *aim = spAimController.ptr;
+    CombatDisableAimController *aim = spAimController;
     if (AITimer_fTimer - aim->UpdateTimer.fStartTime >=
             aim->UpdateTimer.fTargetTime &&
         aim->IsClear(1))

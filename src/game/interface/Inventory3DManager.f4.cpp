@@ -1414,13 +1414,6 @@ public:
     void QueueMe();
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 class BSQueuedResourceCollection : public QueuedFile
 {
 public:
@@ -1540,8 +1533,8 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                     void* pTexMem = operator_new(0xd8);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(&spMaterialSwapTextureTask, pTexMem ? new (pTexMem) NewInventoryMenuItemMaterialSwapTextureLoadTask(this) : 0);
                     void* pMatMem = operator_new(0xd0);
-                    NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.m_pObject) : 0);
-                    collector1.__this = spMaterialSwapMaterialTask.m_pObject;
+                    NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.getPtr()) : 0);
+                    collector1.__this = spMaterialSwapMaterialTask.getPtr();
                     BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pswap->materialSwapTable, collector1);
                 }
             }
@@ -1569,8 +1562,8 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                     void* pTexMem = operator_new(0xd8);
                     NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(&spMaterialSwapTextureTask, pTexMem ? new (pTexMem) NewInventoryMenuItemMaterialSwapTextureLoadTask(this) : 0);
                     void* pMatMem = operator_new(0xd0);
-                    NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.m_pObject) : 0);
-                    collector2.__this = spMaterialSwapMaterialTask.m_pObject;
+                    NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.getPtr()) : 0);
+                    collector2.__this = spMaterialSwapMaterialTask.getPtr();
                     BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pswap->materialSwapTable, collector2);
                 }
             }
@@ -1584,8 +1577,8 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                 void* pTexMem = operator_new(0xd8);
                 NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapTextureLoadTask(&spMaterialSwapTextureTask, pTexMem ? new (pTexMem) NewInventoryMenuItemMaterialSwapTextureLoadTask(this) : 0);
                 void* pMatMem = operator_new(0xd0);
-                NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.m_pObject) : 0);
-                collector3.__this = spMaterialSwapMaterialTask.m_pObject;
+                NiPointer_operator_assign_NewInventoryMenuItemMaterialSwapMaterialLoadTask(&spMaterialSwapMaterialTask, pMatMem ? new (pMatMem) NewInventoryMenuItemMaterialSwapMaterialLoadTask(spMaterialSwapTextureTask.getPtr()) : 0);
+                collector3.__this = spMaterialSwapMaterialTask.getPtr();
                     BSTScatterTableBase_ForEachImpl_lambda_08ce4627(&pSwap->materialSwapTable, collector3);
             }
         }
@@ -1623,8 +1616,8 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
             }
         }
     }
-    if (spMaterialSwapMaterialTask.m_pObject)
-        spMaterialSwapMaterialTask.m_pObject->QueueMe();
+    if (spMaterialSwapMaterialTask.getPtr())
+        spMaterialSwapMaterialTask->QueueMe();
 }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_DoRequestHandles
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

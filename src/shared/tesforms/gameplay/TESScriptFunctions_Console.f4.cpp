@@ -1408,37 +1408,6 @@ public:
       DeleteThis();
   }
 };
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  NiPointer &operator=(const NiPointer &other) {
-    T *old = ptr;
-    T *value = other.ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  NiPointer &operator=(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 struct Texture {
   char pad[0x3d];
   unsigned char uiDegradeLevel;
@@ -1580,7 +1549,7 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
         do {
           if (slot != -1)
             break;
-          if (!pLargestTex[idx].ptr)
+          if (!pLargestTex[idx])
             slot = idx;
           idx++;
         } while (++n < 3000);
@@ -1594,7 +1563,7 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
     int i = 0;
     NiPointer<NiTexture> *entry = pLargestTex;
     for (; i < 3000; i++, entry++) {
-      NiTexture *tex = entry->ptr;
+      NiTexture *tex = entry->getPtr();
       if (!tex)
         continue;
       char ptextext[260];

@@ -52,6 +52,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/TESWorldSpace.h"
+#include "NiPointer.h"
 
 // @f4 0x1401dc720  bsmain/BSModelDB.h:365
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -247,14 +248,6 @@ extern const __m128 DirectX_g_XMIdentityR2;
 extern const __m128 DirectX_g_XMNegateX;
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
-
 template <class T, class Ops>
 class BSTPoint3
 {
@@ -369,7 +362,7 @@ void LocalMapCamera::SetZRotation(float afRot)
         _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(col2, col2, 0x00), rot0), _mm_mul_ps(_mm_shuffle_ps(col2, col2, 0x55), rot1)),
         _mm_mul_ps(_mm_shuffle_ps(col2, col2, 0xaa), rot2));
 
-    NiMatrix3& localRotate = spCameraRoot.m_pObject->m_kLocal.m_Rotate;
+    NiMatrix3& localRotate = spCameraRoot->m_kLocal.m_Rotate;
     _mm_store_ss(&localRotate.m_pEntry[0].v.x, out0);
     _mm_store_ss(&localRotate.m_pEntry[1].v.x, out1);
     _mm_store_ss(&localRotate.m_pEntry[0].v.y, _mm_shuffle_ps(out0, out0, 0x55));
@@ -388,7 +381,7 @@ void LocalMapCamera::SetZRotation(float afRot)
     updateData.Flags = 0;
     updateData.RenderObjects = 0;
     updateData.FadeNodeDepth = 0;
-    spCameraRoot.m_pObject->Update(updateData);
+    spCameraRoot->Update(updateData);
 }
 }   // namespace ns_LocalMapCamera_SetZRotation
 

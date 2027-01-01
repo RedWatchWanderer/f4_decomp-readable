@@ -1157,13 +1157,6 @@ public:
 
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 namespace InventoryUserUIUtils
 {
     bool FindDroppedItemReference(TESObjectREFR& arOwner, const ExtraDataList& arExtraData, NiPointer<TESObjectREFR>& arDroppedRef);
@@ -1215,9 +1208,9 @@ BSContainer::ForEachResult lambda_ddaa98aa32d5d4bf21938e7fed09bc7a::operator()(c
     BSContainer::ForEachResult eResult = BSContainer::Continue;
     *uistackCount += static_cast<int32_t>(arStack.uiCount);
 
-    if (pOwner->bFlag43d && !spdroppedItem->m_pObject)
+    if (pOwner->bFlag43d && !spdroppedItem->getPtr())
     {
-        InventoryUserUIUtils::FindDroppedItemReference(*spcontainer->m_pObject, *arStack.spExtra, *spdroppedItem);
+        InventoryUserUIUtils::FindDroppedItemReference(*spcontainer->getPtr(), *arStack.spExtra, *spdroppedItem);
     }
 
     if (!*paliasextra)

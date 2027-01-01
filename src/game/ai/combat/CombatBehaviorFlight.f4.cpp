@@ -2724,42 +2724,6 @@ namespace ns_CombatBehaviorOrbitDistant_Enter {
 
 
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) { }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOldObject = m_pObject;
-        if (pOldObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-
-            m_pObject = apObject;
-
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-
-private:
-    NiPointer(const NiPointer&);
-};
 
 
 // src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h)
@@ -3128,14 +3092,14 @@ void CombatBehaviorOrbitDistant::Enter()
     CombatController* const pAttackerController = CombatBehaviorAccessors::GetCombatController();
     const ActorHandle hContext = pAttackerController->hAttacker;
     CombatActorRef kRef;
-    kRef.pActor = pAttackerController->spCachedAttacker.m_pObject;
+    kRef.pActor = pAttackerController->spCachedAttacker;
     kRef.hActor = kRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hContext;
     Actor* pAttacker = (reinterpret_cast<uintptr_t>(kRef.pActor) & 1) != 0 ? kRef.pActor
                                                                             : kRef.pActor;
     if (kRef.hActor.iBits)
     {
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spObject);
-        pAttacker = spattacker.spObject.m_pObject;
+        pAttacker = spattacker.spObject;
     }
     spattacker.pObject = pAttacker;
 
@@ -3151,7 +3115,7 @@ void CombatBehaviorOrbitDistant::Enter()
     {
         const ActorHandle hTargetContext = pController->hTarget;
         CombatActorRef kTargetRef;
-        kTargetRef.pActor = pController->spCachedTarget.m_pObject;
+        kTargetRef.pActor = pController->spCachedTarget;
         CombatHandlePtr_Actor sptarget;
         kTargetRef.hActor = kTargetRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hTargetContext;
         Actor* pTarget = (reinterpret_cast<uintptr_t>(kTargetRef.pActor) & 1) != 0
@@ -3160,7 +3124,7 @@ void CombatBehaviorOrbitDistant::Enter()
         if (kTargetRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kTargetRef.hActor, sptarget.spObject);
-            pTarget = sptarget.spObject.m_pObject;
+            pTarget = sptarget.spObject;
         }
         sptarget.pObject = pTarget;
 

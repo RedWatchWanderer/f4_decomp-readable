@@ -61,6 +61,7 @@
 #include "layout/BGSTypedKeywordValueArray.h"
 #include "layout/BSTSmartPointer_TBO_InstanceData.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "NiPointer.h"
 
 class BGSAttachParentArray;
 
@@ -4068,14 +4069,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
-
 // the extra data naming a dismembered limb
 extern BSFixedString BSConnectPoint_ChildOrigin_TagS;
 
@@ -4119,7 +4112,7 @@ public:
     {
         if (auiIndex >= m_kChildren.m_usSize)
             return false;
-        arpChild = m_kChildren.m_pBase[auiIndex].m_pObject;
+        arpChild = m_kChildren.m_pBase[auiIndex];
         return true;
     }
 

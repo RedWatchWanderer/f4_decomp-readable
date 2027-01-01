@@ -5,14 +5,10 @@
 #include "NiRefObject.h"
 #include <stdlib.h>
 #include "types/BSCompoundFrustum.h"
+#include "NiPointer.h"
 
 class NiRTTI;
 class NiLight;
-template <class T> class NiPointer
-{
-  public:
-    T *m_pObject;
-};
 class BSPortalGraphEntry;
 class BSCullingProcess
 {
@@ -146,7 +142,7 @@ static __forceinline bool AffectsSpace(BSLight *light, const Space *space, BSFad
         if (light->pCullingProcess)
             visible = light->pCullingProcess->methods->TestBaseVisibility(light->pCullingProcess, bound);
         else
-            visible = BSLight_BoundWithinLightRadius(light, bound, light->spLight.m_pObject, 1.0f);
+            visible = BSLight_BoundWithinLightRadius(light, bound, light->spLight, 1.0f);
     }
     return !light->GetIsShadowLight() && visible && (!graph || BSPortalGraphEntry_GetVisibilityFromMap(graph, space));
 }
@@ -205,12 +201,12 @@ bool ShadowSceneNode::UpdateQueuedObjectLightingStart(BSFadeNode *apFadeNode, co
                 heap->Allocate((apSceneNode->lLightList.size + 1) * sizeof(LightListEntry), 8));
             for (const NiPointer<BSLight> &ptr : apSceneNode->lLightList)
             {
-                BSLight *light = ptr.m_pObject;
+                BSLight *light = ptr;
                 if (!light)
                     continue;
                 light->IncRefCount();
                 if ((!abActiveLightsOnly || light->usFrustumCull != 0xff) &&
-                    BSLight_BoundWithinLightRadius(light, bound, light->spLight.m_pObject, 1.0f) && !light->GetIsShadowLight())
+                    BSLight_BoundWithinLightRadius(light, bound, light->spLight, 1.0f) && !light->GetIsShadowLight())
                 {
                     entries[ilightcount].light = light;
                     entries[ilightcount].luminance = light->CalculateLuminanceToBound(&bound);

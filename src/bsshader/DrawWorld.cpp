@@ -587,16 +587,6 @@ public:
       ucPreviousMeshLODLevel;
 };
 class BSGeometry : public NiAVObject {};
-template <class T> class NiPointer {
-public:
-  T *Get() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 template <class T> class NiTObjectArray {
 public:
   virtual ~NiTObjectArray();
@@ -673,7 +663,7 @@ BSVisitControl TraverseScenegraphGeometries(NiAVObject *object,
     else if (NiNode *node = object->IsNode()) {
       unsigned count = node->m_kChildren.m_usSize;
       for (unsigned i = 0; i < count && result != Stop; ++i)
-        result = TraverseScenegraphGeometries(node->m_kChildren.GetAt(i).Get(),
+        result = TraverseScenegraphGeometries(node->m_kChildren.GetAt(i),
                                               visitor);
     }
   }
@@ -696,7 +686,7 @@ void DrawWorld::Add1stPersonGeomToCuller() {
     DrawWorld_k1stPersonCullingGroup.bCallFadeNodeOnVisible = true;
     unsigned uichildcount = p1stnode->m_kChildren.m_usSize;
     for (unsigned i = 0; i < uichildcount; ++i) {
-      NiAVObject *child = p1stnode->m_kChildren.GetAt(i).Get();
+      NiAVObject *child = p1stnode->m_kChildren.GetAt(i);
       if (child)
         DrawWorld_k1stPersonCullingGroup.Add(child, child->m_kWorldBound, 0);
     }
@@ -704,13 +694,13 @@ void DrawWorld::Add1stPersonGeomToCuller() {
     if (DrawWorld_Additional1stPersonFunc)
       DrawWorld_Additional1stPersonFunc(DrawWorld_Additional1stPersonGeom);
     for (const auto &item : DrawWorld_Additional1stPersonGeom) {
-      NiAVObject *object = item.Get();
+      NiAVObject *object = item;
       object->m_uFlags |= 0x800;
-      NiAVObject *subtree = item.Get();
+      NiAVObject *subtree = item;
       object->m_kWorldBound.m_fRadius = 1.0f;
       BSVisit::DrawWorldGeometryFunctor visitor = {};
       BSVisit::TraverseScenegraphGeometries(subtree, visitor);
-      DrawWorld_k1stPersonCullingGroup.Add(item.Get(), item.Get()->m_kWorldBound, 0);
+      DrawWorld_k1stPersonCullingGroup.Add(item, item->m_kWorldBound, 0);
     }
   }
 }
@@ -4091,14 +4081,6 @@ struct ArrayElementDeleter {
 
 // The collision object of a scene-graph object.  src: RTTI
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -4158,7 +4140,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_e531183c<AddToGrou
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t i = 0; result == BSContainer::Continue && i < m_kChildren.m_usSize; ++i) {
-        NiAVObject* child = m_kChildren.m_pBase[i].get();
+        NiAVObject* child = m_kChildren.m_pBase[i];
         if (child) {
             result = functor(child);
         }

@@ -9599,7 +9599,6 @@ BSContainer::ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeap
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dee7d91d {
 namespace BSContainer{enum ForEachResult{Stop,Continue};}
 class ActorValueInfo;class TESBoundObject:public TESForm{};
-template<class T>class NiPointer{public:T* m_pObject;};
 template<class T>class BSTArrayConstIterator{const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T* p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T* end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
 template<class T,class A>class BSTArray:public A,public BSTArrayBase{public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}template<class F>BSContainer::ForEachResult ForEach(const F& functor)const{BSTArrayConstIterator<T> current=begin();const T* finish=end();BSContainer::ForEachResult result=BSContainer::Continue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}return result;}};
 class BGSObjectInstance{public:TESBoundObject* pObject;TBO_InstanceData* spInstanceData;};class EquippedItem{public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;};
@@ -9611,7 +9610,7 @@ struct WeaponSetupAction{Actor* actor;const bool& playIdle;
  void operator()(const EquippedItem& entry,BGSEquipIndex index)const{
  const BGSObjectInstance& item=entry.Item;
  const BGSObjectInstanceT<TESObjectWEAP>& instance=static_cast<const BGSObjectInstanceT<TESObjectWEAP>&>(item);
- static_cast<EquippedWeaponData*>(entry.spData.m_pObject)->PreloadWeapon(actor,instance);static_cast<EquippedWeaponData*>(entry.spData.m_pObject)->SetupFireSounds(*actor,instance);
+ static_cast<EquippedWeaponData*>(entry.spData.getPtr())->PreloadWeapon(actor,instance);static_cast<EquippedWeaponData*>(entry.spData.getPtr())->SetupFireSounds(*actor,instance);
  if(playIdle){const TESObjectWEAP::InstanceData* data=static_cast<const TESObjectWEAP::InstanceData*>(static_cast<const void*>(item.spInstanceData));BGSSoundDescriptorForm* sound=data?data->pIdleSound:static_cast<const TESObjectWEAP*>(item.pObject)->GetIdleSound();if(sound)ActorSounds::PlayWeaponIdleSound(*actor,index,*sound);}
  }
 };

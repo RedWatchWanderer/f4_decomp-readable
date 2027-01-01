@@ -18,6 +18,7 @@
 #include "shared/CombatEventT.h"
 #include "types/CombatEventSource.h"
 #include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1411db230  game/ai/combat/CombatPath.cpp:475
 namespace ns_CombatPath_GetSpeedName {
@@ -31,41 +32,6 @@ class CombatPathingRequest;
 class BSPathingRequest;
 class NiPoint3;
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the assignment from a pointer, the conversion,
-// the dereference and getPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low
@@ -165,7 +131,7 @@ public:
     CombatHandlePtr(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > ahObject)
     {
         BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahObject, spObject);
-        pObject = spObject.getPtr();
+        pObject = spObject;
     }
 
     operator T*() const { return pObject; }
@@ -537,17 +503,17 @@ void CombatPath::GetSpeedName(char* apSpeedName, unsigned int auiLength) const
     spRequest = GetRequest();
     if (!spRequest)
         return;
-    if (spactor.spObject.getPtr() && spactor.spObject.getPtr()->GetWantSprinting())
+    if (spactor.spObject && spactor.spObject->GetWantSprinting())
     {
         strcpy_s(apSpeedName, auiLength, "SPRINTING");
         return;
     }
-    if (!spactor.spObject.getPtr())
+    if (!spactor.spObject)
         return;
     float fCurrentSpeed;
     if (spRequest->spDefaultParameters.GetPtr())
     {
-        fCurrentSpeed = spactor.spObject.getPtr()->DenormalizeSpeed(spRequest->spDefaultParameters->GetMaxSpeed());
+        fCurrentSpeed = spactor.spObject->DenormalizeSpeed(spRequest->spDefaultParameters->GetMaxSpeed());
     }
     else
         fCurrentSpeed = 0.0f;

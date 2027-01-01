@@ -806,20 +806,6 @@ private:
     long refCount;
 };
 }
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        T *task = ptr;
-        if (task) {
-            const long newRefCount = task->DecRefCount();
-            if (newRefCount == 0)
-                delete task;
-        }
-    }
-
-private:
-    T *ptr;
-};
 typedef BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> LoadEntry;
 template <> class BSTArray<LoadEntry, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:

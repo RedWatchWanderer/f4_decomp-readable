@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 class Actor;
 class TESObjectCELL;
@@ -27,35 +28,6 @@ struct GlobalState
 };
 extern GlobalState* pPlayer;
 
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

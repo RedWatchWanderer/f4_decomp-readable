@@ -23,6 +23,7 @@
 #include "layout/NiNode.h"
 #include "layout/NiPointer_NiProperty.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140265b30  shared/nvflex/DebrisNode.cpp:37
 namespace ns_NVFlex_DebrisNode_CreateClone {
@@ -307,8 +308,6 @@ public:
     virtual BSGeometry* IsGeometry();
 };
 
-template<class T> struct NiPointer { T* m_pObject; };
-
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_kName;
@@ -375,7 +374,7 @@ enum BSVisitControl { Continue, Stop };
 namespace BSVisit {
 struct DebrisGeometryVisitor {
     BSVisitControl operator()(BSGeometry* geometry) const {
-        NiProperty* property = geometry->spProperties[1].m_pObject;
+        NiProperty* property = geometry->spProperties[1];
         if (property && property->GetRTTI() == &BSLightingShaderProperty_ms_RTTI)
             static_cast<BSLightingShaderProperty*>(property)->uiStencilRef = 1;
         return Continue;
@@ -393,7 +392,7 @@ BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, const Visito
         } else if (NiNode* pnode = apAVObject->IsNode()) {
             const unsigned int icount = pnode->m_kChildren.m_usSize;
             for (unsigned int i = 0; i < icount && econtrol != BSVisit::Stop; ++i) {
-                NiAVObject* child = pnode->m_kChildren.m_pBase[i].m_pObject;
+                NiAVObject* child = pnode->m_kChildren.m_pBase[i];
                 econtrol = TraverseScenegraphGeometries(child, visitor);
             }
         }

@@ -13,6 +13,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140265bd0  shared/nvflex/DebrisNode.cpp:57
 namespace ns_NVFlex_DebrisNode_ctor {
@@ -66,12 +67,6 @@ namespace ns_NVFlex_DebrisNode_dtor {
 class NiNode;
 
 
-template<class T> class NiPointer {
-public:
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* m_pObject;
-};
-
 template<class T> class NiTArray {
 public:
     virtual ~NiTArray();
@@ -80,7 +75,7 @@ public:
     bool TryGet(unsigned int i, NiAVObject*& apOut) const {
         if (i >= m_usSize)
             return false;
-        apOut = m_pBase[i].m_pObject;
+        apOut = m_pBase[i];
         return true;
     }
     T* m_pBase;
@@ -117,7 +112,7 @@ NVFlex::DebrisNode::~DebrisNode()
     NiAVObject* pChild = 0;
     for (unsigned int i = 0; m_kChildren.TryGet(i, pChild); ++i) {
         if (pChild)
-            m_instanceManager.m_pObject->RemoveDebrisInstance(pChild);
+            m_instanceManager->RemoveDebrisInstance(pChild);
     }
 }
 }   // namespace ns_NVFlex_DebrisNode_dtor

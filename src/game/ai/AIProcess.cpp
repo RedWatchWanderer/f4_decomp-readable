@@ -3377,20 +3377,6 @@ public:
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     EquippedWeaponData(Actor*, const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex);
 };
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* object = 0) : m_pObject(object) { if (object) object->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* object) {
-        if (object != m_pObject) {
-            if (object) object->IncRefCount();
-            if (m_pObject) m_pObject->DecRefCount();
-            m_pObject = object;
-        }
-        return *this;
-    }
-};
 class EquippedItem {
 public:
     EquippedItem(const BGSObjectInstance& item, const BGSEquipSlot* slot, BGSEquipIndex index, EquippedItemData* data)
@@ -3461,7 +3447,7 @@ void AIProcess::SetEquippedItem(Actor* apActor, const BGSObjectInstance& arItem,
         NiPointer<EquippedItemData> spdata;
         if (arItem.pObject->cFormType == 0x2b)
             spdata = new EquippedWeaponData(apActor, static_cast<const BGSObjectInstanceT<TESObjectWEAP>&>(arItem), equipIndex);
-        EquippedItem insertedItem(arItem, apSlot, equipIndex, spdata.m_pObject);
+        EquippedItem insertedItem(arItem, apSlot, equipIndex, spdata.getPtr());
         {
             BSAutoLock<BSSpinLock> lock(AIProcess_GetEquippedItemArrayLock(this));
             SortedInsert(pMiddleHigh->EquippedItems, insertedItem);

@@ -489,20 +489,6 @@ public:
 };
 class BSTriShape : public NiAVObject {};
 class NiNode : public NiAVObject {};
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  void operator=(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
 class BGSLoadGameBuffer {
 public:
   virtual ~BGSLoadGameBuffer();
@@ -627,10 +613,10 @@ void BSTempEffectGeometryDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
                   isSRGB, true);
   }
   BSLoadGameAVObject(apLoadGameBuffer, spGeometry, true, true);
-  if (spGeometry.ptr)
-    spParent = spGeometry.ptr->m_pkParent;
+  if (spGeometry)
+    spParent = spGeometry->m_pkParent;
   BSLoadGameAVObject(apLoadGameBuffer, spDecalParent, true, false);
-  if (spGeometry.ptr && spDecalParent.ptr)
+  if (spGeometry && spDecalParent)
     (*reinterpret_cast<EffectVTable **>(this))->initialize(this);
   bDecalLoaded = true;
 }

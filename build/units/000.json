@@ -197330,7 +197330,7 @@
 },
 {
 "address":"0x141ad17c0",
-"symbol":"?HandleRegisterMovingSound@BSAudioManager@ns_BSAudioManager_HandleRegisterMovingSound@@IEAAXIAEBV?$NiPointer@VNiAVObject@ns_BSAudioManager_HandleRegisterMovingSound@@@2@@Z",
+"symbol":"?HandleRegisterMovingSound@BSAudioManager@ns_BSAudioManager_HandleRegisterMovingSound@@IEAAXIAEBV?$NiPointer@VNiAVObject@ns_BSAudioManager_HandleRegisterMovingSound@@@@@Z",
 "size":949
 },
 {
@@ -197390,7 +197390,7 @@
 },
 {
 "address":"0x141ad4950",
-"symbol":"??Rlambda_037b8cc2a7e1f195f0308f289d35efbc@ns_BSAudioManager_lambda_037b8cc2_operator_call@@QEBA?AW4ForEachResult@BSContainer@1@IAEBV?$NiPointer@VNiAVObject@ns_BSAudioManager_lambda_037b8cc2_operator_call@@@1@AEA_N@Z",
+"symbol":"??Rlambda_037b8cc2a7e1f195f0308f289d35efbc@ns_BSAudioManager_lambda_037b8cc2_operator_call@@QEBA?AW4ForEachResult@BSContainer@1@IAEBV?$NiPointer@VNiAVObject@ns_BSAudioManager_lambda_037b8cc2_operator_call@@@@AEA_N@Z",
 "size":481
 },
 {
@@ -197459,7 +197459,7 @@
 "?AcquireMessage@BSAudioManager@ns_BSAudioManager_SetFrequency@@IEAAPEAVBSSoundMessage@2@W4SOUND_MSG@2@I_JPEAXPEAVNiAVObject@@AEBVNiPoint3@@@Z":"0x141ad2080",
 "?Add@NiObjectGarbage@@SA_NAEBV?$NiPointer@VNiRefObject@@@@@Z":"0x141ba5830",
 "?Add@NiObjectGarbage@ns_BSAudioManager_DeleteSound@@SA_NAEBV?$NiPointer@VNiRefObject@@@2@@Z":"0x141ba5830",
-"?Add@NiObjectGarbage@ns_BSAudioManager_lambda_037b8cc2_operator_call@@SA_NAEBV?$NiPointer@VNiRefObject@@@2@@Z":"0x141ba5830",
+"?Add@NiObjectGarbage@ns_BSAudioManager_lambda_037b8cc2_operator_call@@SA_NAEBV?$NiPointer@VNiRefObject@@@@@Z":"0x141ba5830",
 "?Add@NiObjectGarbage@ns_atexit_NullMessageC@@SA_NAEBV?$NiPointer@VNiRefObject@@@2@@Z":"0x141ba5830",
 "?Add@NiObjectGarbage@ns_atexit_NullMessageC@@SA_NAEBV?$NiPointer@VNiRefObject@@@@@Z":"0x141ba5830",
 "?AddFront@?$BSTList@PEAVBSGameSound@ns_BSAudioManager_GetFromCache@@VBSTListHeapAllocator@2@@ns_BSAudioManager_GetFromCache@@QEAA_NAEBQEAVBSGameSound@2@@Z":"0x141ae14d0",
@@ -197517,12 +197517,12 @@
 "?BSTObjectArena_ForEach_lambda_67678690@ns_BSAudioManager_UpdateMultisounds@@YAXPEAV?$BSTObjectArena@IUBSTObjectArenaScrapAlloc@@$0CA@@1@PEAUMultisoundRemover@1@@Z":"0x141ad7350",
 "?BSTObjectArena_ForEach_lambda_67678690@ns_BSAudioManager_UpdateMultisounds@@YAXPEAV?$BSTObjectArena@IUBSTObjectArenaScrapAlloc@ns_BSAudioManager_UpdateMultisounds@@$0CA@@1@PEAUMultisoundRemover@1@@Z":"0x141ad7350",
 "?BSTScatterTableBase_ConditionalRemoveImpl_NiAVObject@ns_BSAudioManager_ProcessSoundUpdates@@YAXPEAXPEAPEAVBSAudioManager@1@@Z":"0x141ad65d0",
-"?BSTScatterTableBase_Rehash_NiPointer_NiAVObject@ns_BSAudioManager_HandleRegisterMovingSound@@YAXPEAUKernel@?$SoundMapTable@IV?$NiPointer@VNiAVObject@ns_BSAudioManager_HandleRegisterMovingSound@@@ns_BSAudioManager_HandleRegisterMovingSound@@@1@@Z":"0x141ae6ed0",
+"?BSTScatterTableBase_Rehash_NiPointer_NiAVObject@ns_BSAudioManager_HandleRegisterMovingSound@@YAXPEAUKernel@?$SoundMapTable@IV?$NiPointer@VNiAVObject@ns_BSAudioManager_HandleRegisterMovingSound@@@@@1@@Z":"0x141ae6ed0",
 "?BSTScatterTableBase_Rehash_SyncedSeekInfo@ns_BSAudioManager_SyncedPlaybackManager_HandleSeek@@YAXPEAX@Z":"0x141ae6cb0",
 "?BSTScatterTableKernel_ConditionalRemoveAt_BSAudioManager@ns_BSAudioManager_DeleteSound@@YA_NPEAX0IAEBI0@Z":"0x141ad5bd0",
 "?BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor@ns_BSAudioManager_DeleteSound@@YA_NPEAX0IAEBI0@Z":"0x141ad5e80",
 "?BSTScatterTableKernel_SetAt_BSAudioManager_2@ns_BSAudioManager_SyncedPlaybackManager_HandleSeek@@YA_NPEAX0IAEBIAEBUSyncedSeekPtr@1@0@Z":"0x141ada0b0",
-"?BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_NoOpPreviousValueFunctor@ns_BSAudioManager_HandleRegisterMovingSound@@YA_NPEAUKernel@?$SoundMapTable@IV?$NiPointer@VNiAVObject@ns_BSAudioManager_HandleRegisterMovingSound@@@ns_BSAudioManager_HandleRegisterMovingSound@@@1@PEAUEntry@31@IAEBIAEBV?$NiPointer@VNiAVObject@ns_BSAudioManager_HandleRegisterMovingSound@@@1@AEAUNoOpPreviousValueFunctor@@@Z":"0x141ada450",
+"?BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_NoOpPreviousValueFunctor@ns_BSAudioManager_HandleRegisterMovingSound@@YA_NPEAUKernel@?$SoundMapTable@IV?$NiPointer@VNiAVObject@ns_BSAudioManager_HandleRegisterMovingSound@@@@@1@PEAUEntry@31@IAEBIAEBV?$NiPointer@VNiAVObject@ns_BSAudioManager_HandleRegisterMovingSound@@@@AEAUNoOpPreviousValueFunctor@@@Z":"0x141ada450",
 "?BSTSmallArrayHeapAllocatorCore_Deallocate@ns_BSAudioManager_GetSoundHandle@@YAXPEAUSmallArrayStorage@1@@Z":"0x141b11be0",
 "?BSTSmallArrayHeapAllocatorCore_Deallocate@ns_TrackPendingIO@@YAXPEAX@Z":"0x141b11be0",
 "?CacheSpinLock@ns_BSAudioManager_ClearCache@@3UBSSpinLock@@A":"0x145b0d380",

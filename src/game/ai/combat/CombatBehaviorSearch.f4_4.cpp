@@ -9,6 +9,7 @@
 #include "types/CombatGroup.h"
 #include "types/CombatAimController.h"
 #include "types/CombatPath.h"
+#include "NiPointer.h"
 
 // @f4 0x141199a10  game/ai/combat/CombatBehaviorSearch.cpp:1273
 #pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
@@ -21,27 +22,6 @@ static inline bool inCover(const Actor &state) {
 static inline bool exitingCover(const ActorState *state) {
   return (state->nStance - 2u <= 3) && ((state->nGunState - 6u) & ~2u) == 0;
 }
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  T *operator->() const { return ptr; }
-  NiPointer &operator=(T *p) {
-    if (ptr != p) {
-      T *old = ptr;
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
   unsigned state;
@@ -56,12 +36,12 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
     HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
     out = static_cast<Actor *>(entry.object);
     if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-        (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+        (static_cast<unsigned>(out->m_uiRefCount) >> 11) != index) {
       out = 0;
     }
   } else
     out = 0;
-  return out.ptr != 0;
+  return out != 0;
 }
 
 // A by-value copy gives the selected handle its own storage.
@@ -83,7 +63,7 @@ struct CombatHandlePtr_Actor {
   explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.id.iBits) {
       BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.id, spObject);
-      pObject = spObject.ptr;
+      pObject = spObject;
     } else {
       pObject = source.direct;
     }
@@ -182,27 +162,27 @@ public:
 };
 // src: PC_PDB_2019 0x141199a10
 void CombatBehaviorSearchTakeCover::Update() {
-  if (spPath.ptr) {
+  if (spPath) {
     spPath->Update();
-    CombatPath *path = spPath.ptr;
+    CombatPath *path = spPath;
     if (path->eState == ::CombatPath::FAILED) {
       CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
       CombatBehaviorThread_SetFailed(thread, true);
       CombatBehaviorThread_Ascend(thread);
       return;
     }
-    if (spCoverSearchResult.ptr &&
+    if (spCoverSearchResult &&
         (path->eLastState == ::CombatPath::BUILDING || path->eLastState == ::CombatPath::QUEUED) && !spPath->moving()) {
-      CombatCoverSearchResult_GetResult(spCoverSearchResult.ptr, spCoverLocation);
+      CombatCoverSearchResult_GetResult(spCoverSearchResult, spCoverLocation);
       spCoverSearchResult = 0;
       CombatEnterCoverPathController *penterCoverController =
-          new CombatEnterCoverPathController(spCoverLocation.ptr, -FLT_MAX,
+          new CombatEnterCoverPathController(spCoverLocation, -FLT_MAX,
                                              -FLT_MAX, -FLT_MAX,
                                              -FLT_MAX);
       CombatDisableAimController *aim = new CombatDisableAimController(
           CombatBehaviorController_pCurrentThread->GetCombatController(), ::CombatAimController::CRITICAL, 0x80000000);
       CombatEnterCoverPathController_SetDisableAimController(penterCoverController, aim);
-      CombatPath_AddPathController(spPath.ptr, penterCoverController);
+      CombatPath_AddPathController(spPath, penterCoverController);
       spPath->Repath();
     } else if (path->eState == ::CombatPath::COMPLETED) {
       float wait = BSRandom_Float(fCombatSearchTakeCoverWaitTimeMin_uValue_str, fCombatSearchTakeCoverWaitTimeMax_uValue_str);

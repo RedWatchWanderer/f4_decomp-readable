@@ -1288,12 +1288,6 @@ class CombatAimController : public CombatObjectT<CombatObject, CombatObjectSaveL
 {
 };
 
-// src: symbol map (NiPointer<T>)
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatRange)
 class CombatRange
@@ -1388,7 +1382,7 @@ void CombatCoverSearchData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
     for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         apSaveGameBuffer->Write((*threats)[i]);
-    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spAimController.m_pObject);
+    CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spAimController.getPtr());
 }
 }   // namespace ns_CombatCoverSearchData_SaveGame
 
@@ -5114,12 +5108,6 @@ public:
 
 typedef CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatObjectSaved;
 
-// src: symbol map (NiPointer<T>)
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>)
 template <class T>
@@ -5178,9 +5166,9 @@ public:
 void CombatCoverSearchDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 {
     CombatObjectSaved::SaveGame(apSaveGameBuffer);
-    CombatObjectSaved::Save(apSaveGameBuffer, spCoverSearch.m_pObject);
-    CombatObjectSaved::Save(apSaveGameBuffer, spPathingDebugData.m_pObject);
-    CombatObjectSaved::Save(apSaveGameBuffer, spSearchArea.m_pObject);
+    CombatObjectSaved::Save(apSaveGameBuffer, spCoverSearch.getPtr());
+    CombatObjectSaved::Save(apSaveGameBuffer, spPathingDebugData.getPtr());
+    CombatObjectSaved::Save(apSaveGameBuffer, spSearchArea.getPtr());
     const BSTArray<EdgeData>* results = &ResultArray;
     const uint32_t saveGameArrayCount = results ? ResultArray.size : 0;
     apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);

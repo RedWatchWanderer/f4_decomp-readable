@@ -609,12 +609,6 @@ public:
 };
 
 template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-template <class T>
 class NiTObjectArray {
 public:
     void* _vptr;
@@ -643,7 +637,7 @@ BGSDecalNode* BGSDecalManager::FindBGSDecalNode(NiNode* apRoot, bool abSkinnedNo
     {
         for (unsigned int i = 0; i < apRoot->m_kChildren.m_usESize && !result; ++i)
         {
-            BGSDecalNode* pchild = (BGSDecalNode*)apRoot->m_kChildren.m_pBase[i].m_pObject;
+            BGSDecalNode* pchild = (BGSDecalNode*)apRoot->m_kChildren.m_pBase[i].getPtr();
             if (pchild && pchild->GetRTTI() == &BGSDecalNode_ms_RTTI)
             {
                 result = pchild;

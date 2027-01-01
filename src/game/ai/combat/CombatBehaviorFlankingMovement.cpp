@@ -20960,16 +20960,6 @@ namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFlankDista
 // QNavmeshID call comes from a register, and the copy is what lands on the stack before the call.
 
 template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;  // +0x00
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
-
-template <class T>
 class BSTSmartPointer
 {
 public:

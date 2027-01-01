@@ -8926,19 +8926,6 @@ void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::Conditional
 // @f4 0x140f155f0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_c12dc436 {
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (pointer)
-            pointer->DecRefCount();
-    }
-
-    T* pointer; // src: reasoned from the smart pointer's single stored reference
-};
-
 // src: PC_PDB_2019 0x140f155f0
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -8999,7 +8986,7 @@ struct EffectRemovalPredicate // src: reasoned from the captured predicate
 
     bool operator()(const NiPointer<BSTempEffect>& effect) const
     {
-        return UpdateAndRemoveFunctor_operator_call(functor, effect.pointer);
+        return UpdateAndRemoveFunctor_operator_call(functor, effect);
     }
 };
 
@@ -9011,7 +8998,7 @@ void BSTArray_ConditionalRemove_lambda_c12dc436(EffectArray* effects, const Effe
     {
         if (aFunctor(*curr))
         {
-            if ((*curr).pointer)
+            if ((*curr))
                 DeferredDeleter_Add_BSTempEffect(*curr);
 
             if (abRemoveFast)
@@ -9498,14 +9485,6 @@ public:
     void* pUnknownB8;       // meaning unknown
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
 namespace {
 struct FindTempEffectFunctor {
     uint32_t uiEffectID;
@@ -9653,14 +9632,6 @@ public:
     uint64_t uiUnknownA8;   // meaning unknown
     uint64_t uiUnknownB0;   // meaning unknown
     void* pUnknownB8;       // meaning unknown
-};
-
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
 };
 
 namespace {

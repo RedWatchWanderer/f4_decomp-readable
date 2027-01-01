@@ -1935,20 +1935,6 @@ enum DETECTION_PRIORITY
     DETECTION_PRIORITY_NONE = 0
 };
 
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-
-    TObject* m_pObject;
-};
-
 template <class TObject, class THandleManager>
 class BSPointerHandleManagerInterface
 {
@@ -1967,7 +1953,7 @@ public:
     CombatHandlePtr(BSPointerHandle<TObject, BSUntypedPointerHandle<21, 5> > ahObject)
     {
         BSPointerHandleManagerInterface<TObject, HandleManager>::GetSmartPointer(ahObject, spObject);
-        pObject = spObject.getPtr();
+        pObject = spObject;
     }
 
     operator TObject*() const { return pObject; }

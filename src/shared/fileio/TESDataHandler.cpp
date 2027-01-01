@@ -1475,8 +1475,6 @@ class BSTArray : public Alloc, public BSTArrayBase {};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer { public: T* pPtr; };
-template <class T>
-class NiPointer { public: T* m_pObject; };
 
 template <class T> struct BSTScatterTableTraits {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};

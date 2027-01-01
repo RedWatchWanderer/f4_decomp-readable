@@ -6402,14 +6402,6 @@ class NiNode;
 class BSGeometry;
 
 template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-
-template <class T>
 class NiTArray
 {
 public:
@@ -6480,7 +6472,7 @@ bool FindEmittanceProperty(NiAVObject* apObj)
         BSGeometry* pgeom = apObj->IsGeometry();
         if (pgeom)
         {
-            BSShaderProperty* pprop = pgeom->spShaderProperty.m_pObject;
+            BSShaderProperty* pprop = pgeom->spShaderProperty;
             if (pprop && (pprop->ulFlags & 0x20000000) > 0)
                 bResult = true;
         }

@@ -73098,7 +73098,7 @@
 "??_7hclWorld@ns_hclWorld_ctor@@6B@":"0x142e44bf8",
 "??_7hclWorld@ns_hclWorld_dtor@@6B@":"0x142e44bf8",
 "??_7hkBaseObject@@6B@":"0x142c4a7c0",
-"?Compact@?$NiTArray@V?$NiPointer@VNiAVObject@ns_BSPistonController_AttachPiston@@@ns_BSPistonController_AttachPiston@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@ns_BSPistonController_AttachPiston@@@ns_BSPistonController_AttachPiston@@@@@ns_BSPistonController_AttachPiston@@QEAAXXZ":"0x1401c8680",
+"?Compact@?$NiTArray@V?$NiPointer@VNiAVObject@ns_BSPistonController_AttachPiston@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@ns_BSPistonController_AttachPiston@@@@@@@ns_BSPistonController_AttachPiston@@QEAAXXZ":"0x1401c8680",
 "?FindParent@Parent@BSConnectPoint@ns_BSPistonController_AttachPiston@@QEBAPEAVNiNode@3@PEAV43@PEBD0@Z":"0x141d670b0",
 "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A":"0x14382a4d0",
 "__imp_DeleteCriticalSection":"0x142c17318"
@@ -76987,7 +76987,7 @@
 "functions":[
 {
 "address":"0x141cf7f90",
-"symbol":"?GenerateDebugGeometry@BSBezierCurve@ns_BSBezierCurve_GenerateDebugGeometry@@QEBAXAEAV?$NiPointer@VNiNode@ns_BSBezierCurve_GenerateDebugGeometry@@@2@MIM@Z",
+"symbol":"?GenerateDebugGeometry@BSBezierCurve@ns_BSBezierCurve_GenerateDebugGeometry@@QEBAXAEAV?$NiPointer@VNiNode@ns_BSBezierCurve_GenerateDebugGeometry@@@@MIM@Z",
 "size":640
 }
 ],
@@ -152564,7 +152564,7 @@
 },
 {
 "address":"0x1424b55b0",
-"symbol":"?RemoveObstacle@BSNavmesh@ns_BSNavmesh_RemoveObstacle_NiPointer@@QEAA_NAEBV?$NiPointer@VBSNavmeshObstacleData@@@2@_N@Z",
+"symbol":"?RemoveObstacle@BSNavmesh@ns_BSNavmesh_RemoveObstacle_NiPointer@@QEAA_NAEBV?$NiPointer@VBSNavmeshObstacleData@@@@_N@Z",
 "size":145
 },
 {
@@ -157122,7 +157122,7 @@
 },
 {
 "address":"0x142560070",
-"symbol":"??$ConditionalRemoveAt@UAlwaysMatchFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@GV?$NiPointer@VBSNavmeshObstacleData@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@UBSTScatterTableDefaultKVStorage@2@U?$BSTScatterTableDefaultHashPolicy@G@2@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@GV?$NiPointer@VBSNavmeshObstacleData@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@UBSTScatterTableDefaultKVStorage@2@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@@$07@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@GV?$NiPointer@VBSNavmeshObstacleData@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@UBSTScatterTableDefaultKVStorage@2@U?$BSTScatterTableDefaultHashPolicy@G@2@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@GV?$NiPointer@VBSNavmeshObstacleData@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@UBSTScatterTableDefaultKVStorage@2@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@@$07@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@QEAA_NPEAU?$BSTScatterTableEntry@GV?$NiPointer@VBSNavmeshObstacleData@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@UBSTScatterTableDefaultKVStorage@2@@1@IAEBGAEAUAlwaysMatchFunctor@01@@Z",
+"symbol":"??$ConditionalRemoveAt@UAlwaysMatchFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@GV?$NiPointer@VBSNavmeshObstacleData@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@@UBSTScatterTableDefaultKVStorage@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@U?$BSTScatterTableDefaultHashPolicy@G@3@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@GV?$NiPointer@VBSNavmeshObstacleData@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@@UBSTScatterTableDefaultKVStorage@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@@$07@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@GV?$NiPointer@VBSNavmeshObstacleData@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@@UBSTScatterTableDefaultKVStorage@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@U?$BSTScatterTableDefaultHashPolicy@G@3@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@GV?$NiPointer@VBSNavmeshObstacleData@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@@UBSTScatterTableDefaultKVStorage@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@@$07@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@QEAA_NPEAU?$BSTScatterTableEntry@GV?$NiPointer@VBSNavmeshObstacleData@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@@UBSTScatterTableDefaultKVStorage@ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData@@@1@IAEBGAEAUAlwaysMatchFunctor@01@@Z",
 "size":281
 },
 {

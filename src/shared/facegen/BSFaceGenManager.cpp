@@ -985,10 +985,6 @@ void* BSFaceGenManager_QueueCustomizationTexturesForNPC_2(BSFaceGenManager* targ
 namespace ns_BSFaceGenManager_HasNextPendingCustomization {
 class TESNPC;
 namespace BSFaceGenUtils { class FaceGenData; }
-template <class T> class NiPointer {
-public:
-    T* ptr;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer { T* ptr; };
 
@@ -1056,7 +1052,7 @@ class BSFaceGenManager {
 
 // src: PC_PDB_2019 0x14067a7e0
 bool BSFaceGenManager::HasNextPendingCustomization() {
-    return (next.pNPC && next.spGeom.ptr) || queue.pLLQueue->Queued.Count() || overflow.Size;
+    return (next.pNPC && next.spGeom) || queue.pLLQueue->Queued.Count() || overflow.Size;
 }
 }   // namespace ns_BSFaceGenManager_HasNextPendingCustomization
 

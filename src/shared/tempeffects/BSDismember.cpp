@@ -1567,7 +1567,6 @@ public:
   }
 };
 
-template <class T> class NiPointer;
 class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
@@ -1657,18 +1656,6 @@ public:
   }
   ~BoneMap() { BSTBTreePolicy_dtor_BSDismember(this); }
 };
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  explicit NiPointer(T *p = 0) : m_pObject(p) {
-    if (p)
-      p->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 class ActorValueInfo;
 struct DISMEMBERMENT_CREATION_DATA {
   struct __declspec(align(16)) NiTransform {
@@ -1747,9 +1734,9 @@ void BGSDismembermentManager::MergePreviousSeveredLimbs(
     NiPointer<NiNode> &aspPrevLimb, Actor *apActor) throw() {
   BoneMap boneMap;
   CollectBones previous = {boneMap};
-  BSVisit_TraverseScenegraphGeometries_lambda_c4d368fb(aspPrevLimb.m_pObject, previous);
+  BSVisit_TraverseScenegraphGeometries_lambda_c4d368fb(aspPrevLimb.getPtr(), previous);
   CollectBones current = {boneMap};
-  BSVisit_TraverseScenegraphGeometries_lambda_ecf340cc(aspLimb.m_pObject, current);
+  BSVisit_TraverseScenegraphGeometries_lambda_ecf340cc(aspLimb.getPtr(), current);
   NiCloningProcess cproc(1.0f);
   cproc.m_eCopyType = NiObjectNET::COPY_EXACT;
   BSDismember::FindRootFunctor fr = {boneMap, 0, 0};
@@ -1759,24 +1746,24 @@ void BGSDismembermentManager::MergePreviousSeveredLimbs(
   NiPointer<NiNode> sprootBoneParent(cb.Clone());
   NiNode *phitbone = cb.pHitBone;
   MergeBones previousBones = {phitbone, sprootBoneParent};
-  BSVisit_TraverseScenegraphGeometries_lambda_d62e5c9d(aspPrevLimb.m_pObject, previousBones);
+  BSVisit_TraverseScenegraphGeometries_lambda_d62e5c9d(aspPrevLimb.getPtr(), previousBones);
   MergeBones currentBones = {phitbone, sprootBoneParent};
-  BSVisit_TraverseScenegraphGeometries_lambda_4d6011ae(aspLimb.m_pObject, currentBones);
+  BSVisit_TraverseScenegraphGeometries_lambda_4d6011ae(aspLimb.getPtr(), currentBones);
   FixRootBoneCollision(sprootBoneParent);
   NiNode *pactorRoot = apActor ? (*reinterpret_cast<ActorSceneMethods **>(apActor))
                                 ->Get3D(apActor, false)
                           : 0;
   NiNode *pseveredRoot =
       static_cast<NiNode *>(BSUtilities_GetObjectByName(pactorRoot, FixedStrings_strLimbNodeName, true, true));
-  NiAVObject *detached = aspLimb.m_pObject;
+  NiAVObject *detached = aspLimb.getPtr();
   while (detached->m_pkParent && detached->m_pkParent != pseveredRoot)
     detached = detached->m_pkParent;
-  bhkUtilFunctions_MoveCollisionToNewObject(detached, sprootBoneParent.m_pObject);
+  bhkUtilFunctions_MoveCollisionToNewObject(detached, sprootBoneParent.getPtr());
   NiAVObject_DetachFromScenegraph(detached);
-  pseveredRoot->AttachChild(sprootBoneParent.m_pObject, true);
+  pseveredRoot->AttachChild(sprootBoneParent.getPtr(), true);
   if (apActor && apActor->pCurrentProcess)
     AIProcess_StoreDismemberedLimbNode(apActor->pCurrentProcess, arInput.eLimb,
-                  sprootBoneParent.m_pObject);
+                  sprootBoneParent.getPtr());
 }
 }   // namespace ns_BGSDismembermentManager_MergePreviousSeveredLimbs
 
@@ -6997,14 +6984,6 @@ struct ArrayElementDeleter {
 
 // The collision object of a scene-graph object.  src: RTTI
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -7050,7 +7029,7 @@ void RemovePhysicsSubSystemFromWorld(NiAVObject& object);
 struct RemovePhysicsBa8e1b11 {
     BSContainer::ForEachResult operator()(NiAVObject* child)
     {
-        if (child->m_spCollisionObject.get()) {
+        if (child->m_spCollisionObject.getPtr()) {
             bhkUtilFunctions::RemovePhysicsSubSystemFromWorld(*child);
             removed = true;
         }
@@ -7066,7 +7045,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_ccbfbb41<RemovePhy
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].getPtr();
         if (pchild) {
             result = aFunctor(pchild);
         }
@@ -7328,26 +7307,6 @@ namespace BSContainer
     };
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
-
 class NiExtraData : public NiRefObject
 {
 public:
@@ -7405,7 +7364,7 @@ BSContainer::ForEachResult NiNode::ForEachChild<lambda_ec2ceb6391c7248898396184d
     BSContainer::ForEachResult econtinue = BSContainer::Continue;
     for (unsigned int uicurChild = 0; econtinue == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild)
     {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].m_pObject;
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].getPtr();
         if (pchild)
         {
             NiExtraData* pExtra = pchild->GetExtraData(BSDismembermentLimbExtraData_sTag);
@@ -13011,12 +12970,6 @@ void BSTArray_DestructItems_BSSubIndexTriShape(NiRefObject*** apThis, unsigned i
 namespace ns_BSDismember_FindRootFunctor_DoFind {
 class NiNode;
 
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 class NiObject : public NiRefObject
 {
 public:
@@ -13060,7 +13013,7 @@ public:
         BSContainer::ForEachResult result = BSContainer::Continue;
         for (unsigned int i = 0; result == BSContainer::Continue && i < m_kChildren.m_usSize; ++i)
         {
-            NiAVObject* child = m_kChildren.m_pBase[i].m_pObject;
+            NiAVObject* child = m_kChildren.m_pBase[i].getPtr();
             if (child)
                 result = visit(child);
         }

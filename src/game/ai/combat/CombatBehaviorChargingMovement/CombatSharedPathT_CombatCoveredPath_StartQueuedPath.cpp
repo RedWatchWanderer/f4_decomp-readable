@@ -21,6 +21,7 @@ public:
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
@@ -30,37 +31,6 @@ inline void operator delete(void* apMemory)
 {
     MemoryManager::Instance().Deallocate(apMemory, false);
 }
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class BSPathingSolution : public BSIntrusiveRefCounted
 {

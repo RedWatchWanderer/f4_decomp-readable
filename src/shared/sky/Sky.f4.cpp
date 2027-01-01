@@ -405,32 +405,6 @@ public:
     }
     static void *operator new(size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes, 0, false); }
 };
-template <class T> class NiPointer {
-public:
-    T *m_pObject;
-    T *operator->() const { return m_pObject; }
-    void Acquire(T *p) {
-        if (p)
-            p->IncRefCount();
-    }
-    void Release(T *p) {
-        if (p)
-            p->DecRefCount();
-    }
-    NiPointer(T *p) : m_pObject(p) { Acquire(m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-    NiPointer &operator=(T *value) {
-        T *old = m_pObject;
-        if (old != value) {
-            if (value)
-                value->IncRefCount();
-            m_pObject = value;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-};
 class SkyObject {
 public:
     virtual ~SkyObject();
@@ -501,10 +475,10 @@ public:
 // src: PC_PDB_2019 0x14064d560
 void Sky::Initialize(BSMultiBoundNode *apRoot, BSFogProperty *apFog) {
     SkyMemoryContext context;
-    if (spRoot.m_pObject) {
+    if (spRoot) {
         NiNode *parent = spRoot->parent;
         if (parent)
-            parent->Methods()->detachChild(parent, spRoot.m_pObject);
+            parent->Methods()->detachChild(parent, spRoot);
         spRoot = 0;
     }
     if (apRoot)
@@ -518,15 +492,15 @@ void Sky::Initialize(BSMultiBoundNode *apRoot, BSFogProperty *apFog) {
     spRoot->localTranslate = NiPoint3::ZERO;
     delete pAtmosphere;
     pAtmosphere = new Atmosphere;
-    pAtmosphere->Init(spRoot.m_pObject, apFog);
+    pAtmosphere->Init(spRoot, apFog);
     delete pStars;
     pStars = new Stars;
-    pStars->Init(spRoot.m_pObject);
+    pStars->Init(spRoot);
     delete pSun;
     pSun = new Sun;
-    pSun->Init(spRoot.m_pObject);
+    pSun->Init(spRoot);
     spMoonsRoot = new NiNode(0);
-    spRoot->Methods()->attachChild(spRoot.m_pObject, spMoonsRoot.m_pObject, true);
+    spRoot->Methods()->attachChild(spRoot, spMoonsRoot, true);
     InitMoons();
     delete pPrecip;
     if (bPrecipitation_uValue_str)
@@ -536,7 +510,7 @@ void Sky::Initialize(BSMultiBoundNode *apRoot, BSFogProperty *apFog) {
     fLastExtWetness = 0.0f;
     delete pClouds;
     pClouds = new Clouds;
-    pClouds->Init(spRoot.m_pObject);
+    pClouds->Init(spRoot);
     {
         NiAlphaProperty *created = new NiAlphaProperty;
         const NiPointer<BSMultiBoundNode> &root = spRoot;
@@ -544,7 +518,7 @@ void Sky::Initialize(BSMultiBoundNode *apRoot, BSFogProperty *apFog) {
         // Enable blending with source alpha and inverse source alpha, without sorting.
         alpha->m_uFlags.m_flags &= 0xfeed;
         alpha->m_uFlags.m_flags |= 0x20ed;
-        root->Methods()->attachProperty(root.m_pObject, alpha.m_pObject);
+        root->Methods()->attachProperty(root, alpha);
     }
     Precipitation_bRainOcclusion = bPrecipitationOcclusion_uValue_str;
     BSSkyShader_pLUMRamp = 1.0f;

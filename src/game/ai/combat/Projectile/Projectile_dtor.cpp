@@ -16,6 +16,7 @@
 #include <xmmintrin.h>
 #include "shared/BGSEquipIndex.h"
 #include "ActorState.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -129,61 +130,6 @@ enum FLY_STATE
     FLY_STATE_ACTION = 6
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the copy assignment, the conversion, the dereference,
-// getPtr, the comparisons, Acquire and Release); the bodies as the game's own copies have them
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    NiPointer(TObject* apObject) : m_pObject(apObject) { m_pObject = Acquire(apObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator==(TObject* apObject) const { return m_pObject == apObject; }
-    bool operator!=(TObject* apObject) const { return m_pObject != apObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
@@ -1062,9 +1008,9 @@ Projectile::~Projectile()
     hSndHandle.Stop();
     if (BSTSingletonSDMBase_pinstanceS_VATS)
     {
-        if (BSTSingletonSDMBase_pinstanceS_VATS->spFirstProjectile.getPtr() == this)
+        if (BSTSingletonSDMBase_pinstanceS_VATS->spFirstProjectile == this)
             BSTSingletonSDMBase_pinstanceS_VATS->SetFirstProjectile(NiPointer<Projectile>());
-        if (BSTSingletonSDMBase_pinstanceS_VATS->spLastProjectile.getPtr() == this)
+        if (BSTSingletonSDMBase_pinstanceS_VATS->spLastProjectile == this)
             BSTSingletonSDMBase_pinstanceS_VATS->SetLastProjectile(NiPointer<Projectile>());
     }
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget = BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(hDesiredTarget);
@@ -1077,7 +1023,7 @@ Projectile::~Projectile()
     }
     if (spLight)
     {
-        BSShaderManager_St.pShadowSceneNode[0]->RemoveLight(spLight.getPtr());
+        BSShaderManager_St.pShadowSceneNode[0]->RemoveLight(spLight);
         spLight = 0;
     }
     RemoveImpacts();

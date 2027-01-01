@@ -4055,12 +4055,6 @@ struct BGSAttackData {
     uint32_t Data_uiFlags;
 };
 
-template <class T>
-struct NiPointer {
-    T* m_pObject;
-};
-
-
 struct BGSObjectInstanceT_TESObjectWEAP {
     uint8_t data[0x10];
 };
@@ -4085,7 +4079,7 @@ extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 // src: PC_PDB_2019 0x140e012e0
 void Actor::StartMeleeAttack(BGSEquipIndex aEquipIndex, NiPointer<BGSAttackData> const& arspAttackData)
 {
-    uint32_t info = arspAttackData.m_pObject->Data_uiFlags >> 1;
+    uint32_t info = arspAttackData->Data_uiFlags >> 1;
     int state = (info & 1) != 0 ? 6 : 1;
 
     SetAttackState(aEquipIndex, state, info);

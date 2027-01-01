@@ -3274,15 +3274,6 @@ public:
     Actor* AsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : nullptr; }
 };
 
-// A reference-counted pointer.  src: PC_PDB_2019 (NiPointer)
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // Sent when a reference leaves a trigger.  src: PC_PDB_2019 (TESTriggerLeaveEvent)
 struct TESTriggerLeaveEvent {
@@ -3307,8 +3298,8 @@ public:
 // src: PC_PDB_2019 0x1409d2910
 BSEventNotifyControl EventHandler::ProcessEvent(const TESTriggerLeaveEvent& arEvent, BSTEventSource<TESTriggerLeaveEvent>*)
 {
-    TESObjectREFR* pTrigger = arEvent.hTrigger.get();
-    if (pTrigger && arEvent.hActionRef.get() && pTrigger->HasKeyword(PowerArmor_GetPreventExitTriggerKeyword(), nullptr)
+    TESObjectREFR* pTrigger = arEvent.hTrigger.getPtr();
+    if (pTrigger && arEvent.hActionRef.getPtr() && pTrigger->HasKeyword(PowerArmor_GetPreventExitTriggerKeyword(), nullptr)
         && arEvent.hActionRef->AsActor() && QActorInPowerArmor(*arEvent.hActionRef->AsActor())) {
         arEvent.hActionRef->pExtraList->SetCanExitPowerArmor(true);
     }

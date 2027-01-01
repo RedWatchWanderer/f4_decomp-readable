@@ -761,16 +761,6 @@ public:
     virtual void* GetGroup() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
-
 class NiObjectNET : public NiObject
 {
 public:
@@ -846,7 +836,7 @@ class NiNode : public NiAVObject
 {
 public:
     unsigned int GetChildCount() const { return m_kChildren.GetEffectiveSize(); }
-    NiAVObject* GetAt(unsigned int index) const { return m_kChildren[index].get(); }
+    NiAVObject* GetAt(unsigned int index) const { return m_kChildren[index]; }
 
 private:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
@@ -891,7 +881,7 @@ private:
 void BGSDistantObjectBlock::UpdateToggles()
 {
     unsigned int i = 0;
-    const NiNode* root = spNode.get();
+    const NiNode* root = spNode;
     unsigned int count = root->GetChildCount();
     if (count) {
         do {
@@ -917,7 +907,7 @@ void BGSDistantObjectBlock::UpdateToggles()
                     BSCoreMessage::Assert("LOD toggle parent %x could not be found. Regenerate object LOD.", id);
                 }
             }
-            root = spNode.get();
+            root = spNode;
             ++i;
             count = root->GetChildCount();
         } while (i < count);

@@ -55,6 +55,7 @@
 #include "enums/AttackBlockHandler_POWER_ATTACK_STATE.h"
 #include "types/bhkCharacterController.h"
 #include "layout/ButtonEvent.h"
+#include "NiPointer.h"
 
 // @f4 0x140f42340  game/ai/movement/PlayerControls.cpp:876
 // Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
@@ -1293,14 +1294,6 @@ bool ProcessLists_AreHostileActorsNear(ProcessLists* processLists, void* target)
 void TESObjectREFR_Events_SendOnPlayerFireWeapon(TESBoundObject* object);
 void Actor_GetCurrentWeapon(PlayerCharacter* player, BGSObjectInstanceT<TESObjectWEAP>* result, unsigned int equipIndex);
 
-// src: PDB 1.10.155 (NiPointer: the player pointer object)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    T* operator->() { return m_pObject; }
-};
 
 extern NiPointer<PlayerCharacter> pPlayer;
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
@@ -1354,7 +1347,7 @@ void AttackBlockHandler::DoRightAttack()
     {
         bRightAttackQueued = false;
 
-        int attackAction = ActorUtils_GetAttackAction_Actor(pPlayer.m_pObject);
+        int attackAction = ActorUtils_GetAttackAction_Actor(pPlayer);
 
         if (PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, attackAction, ActionInput::AP_TRY))
         {
@@ -1367,7 +1360,7 @@ void AttackBlockHandler::DoRightAttack()
             if (!(0.0f < pPlayer->fFireWeaponEventTimer) && !pPlayer->IsInCombat() && !ProcessLists_AreHostileActorsNear(BSTSingletonSDMBase_pinstanceS_ProcessLists, nullptr))
             {
                 BGSObjectInstanceT<TESObjectWEAP> currentWeapon;
-                Actor_GetCurrentWeapon(pPlayer.m_pObject, &currentWeapon, BGSEquipIndex_DEFAULT);
+                Actor_GetCurrentWeapon(pPlayer, &currentWeapon, BGSEquipIndex_DEFAULT);
                 TESObjectREFR_Events_SendOnPlayerFireWeapon((TESBoundObject*)currentWeapon.pObject);
                 TBO_InstanceData* instanceData = currentWeapon.spInstanceData;
                 if (instanceData != nullptr && _InterlockedDecrement(&instanceData->uiRefCount) == 0)

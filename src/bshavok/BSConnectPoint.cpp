@@ -3087,15 +3087,6 @@ public:
 };
 
 template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-
-    T* get() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
-
-template <class T>
 class NiTObjectArray {
 public:
     void* _vptr;
@@ -3120,7 +3111,7 @@ BSContainer::ForEachResult NiNode::ForEachChild(void const*) const
 {
     BSContainer::ForEachResult res = BSContainer::Continue;
     for (unsigned int uicurChild = 0; res == BSContainer::Continue && uicurChild < m_kChildren.m_usESize; ++uicurChild) {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].m_pObject;
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild) {
             if (pchild->GetAsNiNode()) {
                 pchild->RemoveExtraData(BSConnectPoint_ChildOrigin_TagS);

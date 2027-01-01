@@ -889,7 +889,6 @@ public:
     unsigned int uiFlags;             // 0x43c
 };
 
-template <class T> class NiPointer { public: T* m_pObject; };
 extern NiPointer<PlayerCharacter> pPlayer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -898,7 +897,7 @@ extern "C" float Calendar_GetHour(Calendar* apCalendar);
 unsigned int* AIProcess_GetCurrentFurnitureHandle(void* apProcess, unsigned int* apOutHandle);
 
 void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayerXP) {
-    if ((void*)this == pPlayer.m_pObject) {
+    if ((void*)this == pPlayer) {
         return;
     }
 
@@ -918,9 +917,9 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
     }
 
     if (abValue && !IsPlayerTeammate()) {
-        pPlayer.m_pObject->iTeammateCount++;
+        pPlayer->iTeammateCount++;
     } else if (!abValue && IsPlayerTeammate()) {
-        pPlayer.m_pObject->iTeammateCount--;
+        pPlayer->iTeammateCount--;
     }
 
     m_uFlags.SetBit(abValue, 0x4000000u);
@@ -953,7 +952,7 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
         return;
     }
     if (this == TESObjectREFR_pPlayerRefr) {
-        if (!pPlayer.m_pObject->GetUnderAIControl()) {
+        if (!pPlayer->GetUnderAIControl()) {
             return;
         }
         if (pCurrentProcess) {
@@ -16236,13 +16235,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
 {
@@ -16313,14 +16305,14 @@ bool Actor::ShouldRespondToActorCollision(const MovementMessageActorCollision&,
         goto fail;
     if (((::Actor *)this)->IsInCombat())
         goto fail;
-    if (!aspOtherActor.m_pObject)
+    if (!aspOtherActor.getPtr())
         goto fail;
     if (!(pCurrentProcess->GetFollowTarget() == hPlayer
         || !pRace || pRace->Data_eRaceSize < 2
         || (void *)((::Actor *)this)->GetVisualsRace() == PowerArmor::GetPowerArmorRace()))
         goto fail;
     {
-        const char* pState = (const char*)aspOtherActor.m_pObject + 0x128;
+        const char* pState = (const char*)aspOtherActor.getPtr() + 0x128;
         if (((ActorState *)pState)->DoGetSprinting())
             return true;
         if (!GetMoving())

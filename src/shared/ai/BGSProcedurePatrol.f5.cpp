@@ -26,6 +26,7 @@
 #include "types/BGSProcedureUseIdleMarkerExecState.h"
 #include "types/BGSProcedureSitSleepExecState.h"
 #include "types/BGSProcessParams.h"
+#include "NiPointer.h"
 
 // @f4 0x1406ec010  shared/ai/BGSProcedurePatrol.cpp:223
 namespace ns_BGSProcedurePatrol_InitExecState {
@@ -885,47 +886,6 @@ public:
     unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the conversion and operator->, getPtr, the comparison with a pointer, Acquire and Release)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-    bool operator!=(T* pObject) const { return m_pObject != pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, IsBitwiseNull, QIndex and QAge)
 template <unsigned int IndexBits, unsigned int AgeBits>

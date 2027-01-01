@@ -5430,16 +5430,6 @@ public:
 // the data handler (src: PDB 1.10.155): a global the shared map does not name, read through its placeholder
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-// src: PDB 1.10.155 (member, the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the member at its offset)
 class PlayerCharacter

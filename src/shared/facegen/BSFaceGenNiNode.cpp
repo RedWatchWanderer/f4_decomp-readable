@@ -1570,15 +1570,6 @@ public:
     uint64_t unk118;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return object; }
-    T* operator->() const { return object; }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, class TAlloc>

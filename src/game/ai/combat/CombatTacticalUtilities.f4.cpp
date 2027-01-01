@@ -48,48 +48,6 @@ public:
     uint8_t unknown2d4[0x1bc];
 };
 
-// src: PDB 1.10.155 (the class template: the member, the constructors, the destructor, the assignment, the conversion, the dereference, Acquire and Release; the bodies as the game's own copies of the reference instance have them)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-    bool operator!=(T* pObject) const { return m_pObject != pObject; }
-    bool operator==(T* pObject) const { return m_pObject == pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, member; the size, 0x4)
 template <int IndexBits, int AgeBits>
@@ -149,7 +107,7 @@ public:
         {
             aspObject = 0;
         }
-        return aspObject.getPtr() != 0;
+        return aspObject != 0;
     }
 };
 
@@ -267,15 +225,15 @@ void CombatSuppressiveFireBehavior::StartedSuppression()
     WaitTimer.StartFor(fCombatSuppressiveFirePathingWaitTime_uValue_str);
 
     CombatHandlePtr<Actor> spsuppressor(hSuppressor);
-    if (spsuppressor.getPtr())
+    if (spsuppressor)
     {
-        if (hSuppressor != hRequester && !spsuppressor.getPtr()->m_uFlags.GetBit(14)
+        if (hSuppressor != hRequester && !spsuppressor->m_uFlags.GetBit(14)
             && eType != NONE && !QFlag(4))
         {
             if (QFlag(3))
             {
                 CombatHandlePtr<Actor> spRequester(hRequester);   // Q14: the resolved requester, kept for the bytes (the PDB lists no such local); 578 B with the named handles, 528 B with a temporary handle
-                BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(), 3, DST_COMBAT_PROVIDE_SUPPORT,
+                BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor, spRequester, 3, DST_COMBAT_PROVIDE_SUPPORT,
                                              false, -1.0f);
             }
             else
@@ -287,7 +245,7 @@ void CombatSuppressiveFireBehavior::StartedSuppression()
                     bool bresult;   // Q14: the dialogue result kept across the requester release, kept for the bytes (the PDB lists no such local); 578 B with the named requester handles and this result local, 528 B with a temporary handle and the result passed straight to the flag setter
                     {
                         CombatHandlePtr<Actor> spRequester(hRequester);   // Q14: the resolved requester, kept for the bytes (the PDB lists no such local); 578 B with the named handles, 528 B with a temporary handle
-                        bresult = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(),
+                        bresult = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor, spRequester,
                                                                 3, edialogueTopicArray[eSuppressionType],
                                                                 false, -1.0f);
                     }

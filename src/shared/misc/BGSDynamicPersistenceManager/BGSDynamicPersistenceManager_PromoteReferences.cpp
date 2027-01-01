@@ -7,35 +7,12 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/UnloadedRefData.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "NiPointer.h"
 
 class TESFileArray {
 public:
   TESFile **pElements;
   unsigned uiNumElements;
-};
-
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  explicit NiPointer(T *value = 0) : m_pObject(value) {
-    if (value)
-      value->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *value) {
-    if (m_pObject != value) {
-      T *old = m_pObject;
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
 };
 
 class TESObjectCELL : public TESForm {};
@@ -114,9 +91,9 @@ void ConstructUnloadedRef(const UnloadedRefData &arData, NiPointer<TESObjectREFR
     TESForm *form = TESForm_GetFormByNumericID(arData.iRefID);
     arspOutRef = form ? form->IsReference() : 0;
   }
-  if (arspOutRef.m_pObject) {
-    TESForm_InitItem(arspOutRef.m_pObject);
-    Actor *actor = asActor(arspOutRef.m_pObject);
+  if (arspOutRef) {
+    TESForm_InitItem(arspOutRef);
+    Actor *actor = asActor(arspOutRef);
     if (actor && isInitiallyDisabled(actor)) {
       ProcessLists *lists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
       ActorHandle handle;
@@ -312,9 +289,9 @@ void BGSDynamicPersistenceManager::PromoteReferences(const RefDataArray *apRefDa
     } else {
       ConstructUnloadedRef(*data, spref);
     }
-    if (spref.m_pObject && PromoteReference(spref.m_pObject, apOwner)) {
+    if (spref && PromoteReference(spref, apOwner)) {
       RefHandle handle;
-      Add(apPromotedReferences, TESObjectREFR_GetHandle(spref.m_pObject, handle));
+      Add(apPromotedReferences, TESObjectREFR_GetHandle(spref, handle));
     }
   }
   TESDataHandler_bPromoteReferences = false;

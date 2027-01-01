@@ -6,6 +6,7 @@
 #include "shared/HandleManager.h"
 #include "types/BGSKeyword.h"
 #include "types/BSActorPathingMessage.h"
+#include "NiPointer.h"
 
 namespace BSContainer {
     enum ForEachResult {
@@ -27,37 +28,6 @@ template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
 {
 };
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
 
 struct BSHandleEntry
 {
@@ -83,7 +53,7 @@ public:
             aspObject = static_cast<T*>(entry->pObject);
             unsigned int flags = entry->uiFlags;
             if ((flags & 0x04000000) == 0 || (flags & 0x3e00000) != age ||
-                (aspObject.m_pObject->m_uiRefCount >> 11) != index)
+                (aspObject->m_uiRefCount >> 11) != index)
             {
                 ahHandle.iBits = 0;
                 aspObject = 0;

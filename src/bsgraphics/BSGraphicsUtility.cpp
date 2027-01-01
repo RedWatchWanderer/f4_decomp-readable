@@ -994,7 +994,6 @@ void BSGraphics_Utility_CopyNiColorToFloat(Value* afConstant, const Value* aNewV
 
 // @f4 0x141d28150  bsgraphics/BSGraphicsUtility.cpp:1399
 namespace ns_BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape {
-template <class T> class NiPointer;
 class BSDynamicTriShape;
 class BSGeometry;
 class BSTriShape;
@@ -1063,21 +1062,6 @@ class NiCollisionObject : public NiObject {
 public:
   NiAVObject *m_pkSceneObject;
   virtual void SetSceneGraphObject(NiAVObject *);
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer &operator=(T *object) {
-    T *old = m_pObject;
-    if (old != object) {
-      if (object)
-        object->IncRefCount();
-      m_pObject = object;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
 };
 class NiObjectNET : public NiObject {
 public:
@@ -1172,9 +1156,9 @@ public:
   }
   __forceinline void SetCollisionObject(NiCollisionObject *object) {
     m_spCollisionObject = object;
-    if (m_spCollisionObject.m_pObject &&
-        m_spCollisionObject.m_pObject->m_pkSceneObject != this)
-      m_spCollisionObject.m_pObject->SetSceneGraphObject(this);
+    if (m_spCollisionObject &&
+        m_spCollisionObject->m_pkSceneObject != this)
+      m_spCollisionObject->SetSceneGraphObject(this);
   }
 };
 class __declspec(align(16)) BSTriShape : public BSGeometry {
@@ -1235,11 +1219,11 @@ BSDynamicTriShape *
 ConvertBSTriShapeToBSDynamicTriShape(BSTriShape *apTriShape,
                                      NiDefaultAVObjectPalette *apObjectPal) {
   BSDynamicTriShape *pgeom = 0;
-  if (apTriShape->spShaderProperty.m_pObject) {
+  if (apTriShape->spShaderProperty) {
     NiBinaryExtraData *vertices = static_cast<NiBinaryExtraData *>(
         apTriShape->GetExtraData(BSDynPosData_TagS));
     if (vertices) {
-      BSShaderProperty *pprop = apTriShape->spShaderProperty.m_pObject;
+      BSShaderProperty *pprop = apTriShape->spShaderProperty;
       bool preserveAttribute8 = pprop && pprop->GetFlag(17) > 0;
       unsigned uidynamicSize = apTriShape->GetVertexCount() * 12;
       pgeom = new BSDynamicTriShape(apTriShape->GetVertexDesc(),
@@ -1257,11 +1241,11 @@ ConvertBSTriShapeToBSDynamicTriShape(BSTriShape *apTriShape,
       BSGeometry_SetRendererData(pgeom, BSGraphics_gRenderer.ConvertTriShapeToDynamicTriShape(
                                renderer, apTriShape->GetVertexCount()));
       pgeom->AttachProperty(apTriShape->spAlphaProperty);
-      pgeom->SetShaderProperty(apTriShape->spShaderProperty.m_pObject);
+      pgeom->SetShaderProperty(apTriShape->spShaderProperty);
       pgeom->SetSegmentData(apTriShape->GetSegmentData());
       pgeom->CopyTransforms(apTriShape);
       NiObjectNET_SetName(pgeom, static_cast<BSFixedString &&>(apTriShape->m_kName));
-      pgeom->SetCollisionObject(apTriShape->m_spCollisionObject.m_pObject);
+      pgeom->SetCollisionObject(apTriShape->m_spCollisionObject);
       pgeom->m_uFlags = apTriShape->m_uFlags;
       pgeom->SetSkinInstance(apTriShape->spSkinInstance);
       CopyExtraData copy = {pgeom};
@@ -2128,15 +2112,6 @@ namespace BSStringPool
 }
 
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the allocator base's members, its constructor, destructor, Deallocate and buffer accessors)
 class BSTAlignedHeapArrayAllocatorBase

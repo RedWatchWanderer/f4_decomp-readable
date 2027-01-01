@@ -2870,14 +2870,6 @@ class ClipGeneratorData;
 class BoundAnimationData;
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return pObject; }
-    T* pObject;
-};
-
 template <class M>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {};
 
@@ -2917,7 +2909,7 @@ void SendAnimObjectEnterEvents(Actor& arActor, BSPointerHandleSmartPointer<BSPoi
 {
     BSScrapArray<InteractionUtils::InteractionData> actionIdlesA;
     actionIdlesA.Reserve(9);
-    InteractionUtils::CollectActionIdlesAndInteractionData((const TESObjectREFR&)arActor, arspFurniture.get(), 0x8a, false, actionIdlesA);
+    InteractionUtils::CollectActionIdlesAndInteractionData((const TESObjectREFR&)arActor, arspFurniture.getPtr(), 0x8a, false, actionIdlesA);
     if (actionIdlesA.size)
     {
         BSScrapArray<AnimationSystemUtils::UtilsClipData>& kClipsA = actionIdlesA[0].kClipsA;

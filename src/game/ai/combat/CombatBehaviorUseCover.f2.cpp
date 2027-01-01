@@ -84,6 +84,7 @@
 #include "enums/BSContainer.h"
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatPath.h"
+#include "NiPointer.h"
 
 // @f4 0x1411b9eb0  game/ai/combat/CombatBehaviorUseCover.cpp:263
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -217,36 +218,6 @@ public:
     unsigned int bInSyncAnim : 1;
 };
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 class Actor;
@@ -511,7 +482,7 @@ public:
     ActorHandle hAttacker;                     // +0x068
     unsigned __int64 unk070[0x21];             // +0x070
     NiPointer<Actor> spCachedAttacker;         // +0x178
-    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker.m_pObject, hAttacker); }
+    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
 };
 
 // src: PC_PDB_2019 CombatBehaviorController

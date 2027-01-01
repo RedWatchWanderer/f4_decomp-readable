@@ -357,13 +357,6 @@ public:
 };
 
 template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
-template <class T>
 class CombatStaticBlackboard {
 public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
@@ -403,7 +396,7 @@ void CombatBehaviorContextMelee::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) c
     EquipIndex.SaveGame(apSaveGameBuffer);
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(
         apSaveGameBuffer,
-        spAimController.m_pObject);
+        spAimController.getPtr());
 
     uint32_t uiattackDataCount = AttackDataArray.GetSize();
     apSaveGameBuffer->SaveData(&uiattackDataCount, sizeof(uiattackDataCount));

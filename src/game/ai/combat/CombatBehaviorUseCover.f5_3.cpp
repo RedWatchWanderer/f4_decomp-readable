@@ -20,6 +20,7 @@
 #include "types/CombatCoverEdgeSegment.h"
 #include "types/CombatState.h"
 #include "types/CombatBehaviorTreeNode.h"
+#include "NiPointer.h"
 
 // @f4 0x1411bc0d0  game/ai/combat/CombatBehaviorUseCover.cpp:785
 namespace ns_CombatBehaviorContextCover_RequestSuppressiveFire {
@@ -37,42 +38,6 @@ namespace ns_CombatBehaviorContextCover_RequestSuppressiveFire {
 
 
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) { }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOldObject = m_pObject;
-        if (pOldObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-
-            m_pObject = apObject;
-
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-
-private:
-    NiPointer(NiPointer&);
-};
 
 
 // src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
@@ -368,7 +333,7 @@ public:
     static Actor* GetCachedAttacker()
     {
         return CombatBehaviorThread::GetCurrentThread()->pController->pCombatController
-            ->spCachedAttacker.m_pObject;
+            ->spCachedAttacker;
     }
 
     static Actor* GetAttacker(CombatHandlePtr_Actor& arAttacker)
@@ -383,7 +348,7 @@ public:
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
                 kRef.hActor, arAttacker.spObject);
-            pAttacker = arAttacker.spObject.m_pObject;
+            pAttacker = arAttacker.spObject;
         }
         arAttacker.pObject = pAttacker;
         return pAttacker;
@@ -494,13 +459,13 @@ bool CombatBehaviorContextCover::RequestSuppressiveFire(
     CombatController* const pCombatController = pController->pCombatController;
     const ActorHandle hContext = pCombatController->hAttacker;
     CombatActorRef kRef;
-    kRef.pActor = pCombatController->spCachedAttacker.m_pObject;
+    kRef.pActor = pCombatController->spCachedAttacker;
     kRef.hActor = kRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hContext;
     Actor* pAttacker = kRef.pActor;
     if (kRef.hActor.iBits)
     {
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spObject);
-        pAttacker = spattacker.spObject.m_pObject;
+        pAttacker = spattacker.spObject;
     }
     spattacker.pObject = pAttacker;
 
@@ -516,7 +481,7 @@ bool CombatBehaviorContextCover::RequestSuppressiveFire(
 
             CombatSuppressiveFireRequest request(
                 *pAttacker, CombatBehaviorAccessors::GetCombatState()->GetTargetLocation(), arDestination,
-                !spCoverLocation.m_pObject ||
+                !spCoverLocation ||
                     fAttackedFromCoverTimeStamp.GetElapsedTime() < fCombatCoverAttackedFromCoverRecently_uValue_str);
 
             arspBehavior = CombatTacticalUtilities::RequestSuppressiveFireBehavior(request);
@@ -528,6 +493,6 @@ bool CombatBehaviorContextCover::RequestSuppressiveFire(
         }
     }
 
-    return arspBehavior.m_pObject != 0;
+    return arspBehavior != 0;
 }
 }   // namespace ns_CombatBehaviorContextCover_RequestSuppressiveFire

@@ -2949,22 +2949,6 @@ public:
 class NiNode : public NiAVObject {};
 
 
-template <class T> class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T *p) : m_pObject(p) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T *() const { return m_pObject; }
-    T *operator->() const { return m_pObject; }
-};
-
 class CFilter {
 public:
     unsigned uiFilter;

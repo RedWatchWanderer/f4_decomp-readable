@@ -706,18 +706,6 @@ public:
     uint64_t ulFlags;  // 30
 };
 
-// src: CommonLibF4 NiSmartPointer.h (NiPointer: one pointer)
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const
-    {
-        return m_pObject;
-    }
-
-    T* m_pObject;
-};
 
 // src: RTTI (NiAVObject), flags after CommonLibF4 NiAVObject.h
 class NiAVObject
@@ -764,7 +752,7 @@ void NiParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, uint
         }
         BSGeometry::UpdateSelectedDownwardPass(UpdateData, uFlags);
     }
-    BSShaderProperty* shaderProperty = static_cast<BSShaderProperty*>(spProperties[1].get());
+    BSShaderProperty* shaderProperty = static_cast<BSShaderProperty*>(spProperties[1].getPtr());
     if (shaderProperty && (shaderProperty->ulFlags & (1ull << BSShaderProperty::BSSP_FLAG_EFFECT_LIGHTING)) > 0) {
         UpdateData.Flags |= 0x200000;
     }
@@ -1174,14 +1162,6 @@ public:
     const NiRTTI* m_pkBaseRTTI;
 };
 
-template<class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-};
-
 class NiObject : public NiRefObject
 {
 public:
@@ -1417,7 +1397,7 @@ public:
 
 void NiParticleSystem::PerformSystemReset()
 {
-    NiPSysData* pkData = static_cast<NiPSysData*>(m_spModelData.m_pObject);
+    NiPSysData* pkData = static_cast<NiPSysData*>(m_spModelData.getPtr());
     pkData->SetActiveVertexCount(0);
     pkData->m_usNumAddedParticles = 0;
     pkData->m_usAddedParticlesBase = 0;

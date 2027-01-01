@@ -13,6 +13,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSConstructibleObject.h"
 #include "types/BGSBodyPart.h"
+#include "NiPointer.h"
 
 // @f4 0x140bd69b0  game/interface/menus/VATSMenu.cpp:1313
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -31,18 +32,6 @@ public:
 };
 
 class BSFixedStringCS : public BSFixedString {
-};
-
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;
 };
 
 template <class T>

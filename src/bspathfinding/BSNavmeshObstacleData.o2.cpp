@@ -13,6 +13,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSDynamicTriShape.h"
 #include "types/bhkNPCollisionObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1424faf60  bspathfinding/BSNavmeshObstacleData.cpp:53
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -22,17 +23,6 @@ namespace ns_BSNavmeshObstacleData_CheckMoved {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_BSNavmeshObstacleData
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject; // src: shared NiPointer specialization
-};
-
-
-
-
 
 // src: PC_PDB_2019 0x1424faf60
 class BSNavmeshObstacleData : public NiRefObject
@@ -71,9 +61,9 @@ extern const float OBSTACLE_MIN_ANGLE_DELTA; // src: PC_PDB_2019 OBSTACLE_MIN_AN
 bool BSNavmeshObstacleData::CheckMoved() const
 {
     bool bmoved = true;
-    if (pColObj.m_pObject->GetBodyId().isValid())
+    if (pColObj->GetBodyId().isValid())
     {
-        const hkTransformf& transform = pColObj.m_pObject->GetBody()->m_transform;
+        const hkTransformf& transform = pColObj->GetBody()->m_transform;
         const hkVector4f& translation = transform.getTranslation();
         const NiPoint3 position = {
             translation.getComponent(0).getReal() * fHk2BSScaleSC_BSNavmeshObstacleData,

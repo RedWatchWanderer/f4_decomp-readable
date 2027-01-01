@@ -24,6 +24,7 @@
 #include "types/BSMovementDataChangedEvent.h"
 #include "types/BSTransformDeltaEvent.h"
 #include "types/BSSubGraphActivationUpdate.h"
+#include "NiPointer.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -244,27 +245,6 @@ public:
     unsigned __int64 uiFlags;   // 0x260: src: reasoned (bit 0x10000000: dual cast)
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
 // src: PC_PDB_2019 (BSIntrusiveRefCounted: the reference count at +8)
 class TBO_InstanceData {
 public:
@@ -342,7 +322,7 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
             if (eprojectileMotionType == BGSProjectile::kMissile || eprojectileMotionType == BGSProjectile::kBeam) {
                 ProjectileLaunchData data;
                 data.pProjectileBase = pProjectile;
-                data.pShooter = pPlayer.m_pObject;
+                data.pShooter = pPlayer;
                 data.bForceConeOfFire = true;
                 data.pSpell = &arSpell;
 
@@ -377,11 +357,11 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
                 }
 
                 CreatePredictionProjectile(eprojectileMotionType, data, aspProjectile);
-                if (aspProjectile.m_pObject) {
+                if (aspProjectile) {
                     if (bisDualCasting)
-                        aspProjectile.m_pObject->uiFlags |= 0x10000000;
+                        aspProjectile->uiFlags |= 0x10000000;
                     else
-                        aspProjectile.m_pObject->uiFlags &= ~0x10000000ui64;
+                        aspProjectile->uiFlags &= ~0x10000000ui64;
                 }
             }
         }

@@ -3895,15 +3895,6 @@ struct __declspec(align(8)) CombatTarget : CombatActor
 };
 
 template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    T* m_pObject;
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-};
-
-template <class T>
 struct CombatHandlePtr
 {
     NiPointer<T> spObject;
@@ -3937,7 +3928,7 @@ inline CombatHandlePtr<T>::CombatHandlePtr(const BSPointerHandle<T, BSUntypedPoi
 
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > handle = ahObject;
     BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handle, spObject);
-    pObject = spObject.m_pObject;
+    pObject = spObject;
 }
 
 // Inferred inline helper (name invented): the per-target body is a separate inline
@@ -5386,12 +5377,6 @@ public:
 
 typedef CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatObjectSaved;
 
-// src: symbol map (NiPointer<T>)
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 
@@ -5470,7 +5455,7 @@ public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, const CombatGroup* apGroup) const
     {
         CombatActor::SaveGame(apSaveGameBuffer, apGroup);
-        CombatObjectSaved::Save(apSaveGameBuffer, spCombatController.m_pObject);
+        CombatObjectSaved::Save(apSaveGameBuffer, spCombatController);
     }
 
     NiPointer<CombatController> spCombatController;     // 10 src: reasoned name
@@ -5621,7 +5606,7 @@ void CombatGroup::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     const uint32_t clusterCount = clusters ? ClusterArray.size : 0;
     apSaveGameBuffer->SaveVariableSizedValue(clusterCount);
     for (uint32_t i = 0; i < clusterCount; ++i)
-        CombatObjectSaved::Save(apSaveGameBuffer, (*clusters)[i].m_pObject);
+        CombatObjectSaved::Save(apSaveGameBuffer, (*clusters)[i]);
 
     UpdateTimer.SaveGame(apSaveGameBuffer);
     StealthPointUpdateTimer.SaveGame(apSaveGameBuffer);

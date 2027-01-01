@@ -7,6 +7,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiAdditionalGeometryData.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141bafc20  gamebryo/corelibs/nimain/NiGeometryData.cpp:60
 namespace ns_NiGeometryData_ctor_ushort {
@@ -189,7 +190,6 @@ class BSReadWriteLock
 public:
     BSReadWriteLock();
 };
-template<class T> class NiPointer { T* m_pObject; public: NiPointer(T* pointer=0) : m_pObject(pointer) {} operator T*() const {return m_pObject;} T* operator->() const {return m_pObject;} };
 class NiPoint2;
 class NiGeometryData : public NiObject
 {

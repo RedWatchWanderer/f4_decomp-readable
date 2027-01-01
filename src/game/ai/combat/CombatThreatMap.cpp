@@ -3089,17 +3089,6 @@ public:
     ActorHandle hTarget;      // 0x58
 };
 
-// src: PC_PDB_2019 (NiPointer: the object)
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 // src: PC_PDB_2019 (BSTArray over the scrap allocator: data at 8, size at 0x18)
@@ -3178,7 +3167,7 @@ public:
 // src: PC_PDB_2019 0x1410a99e0
 BSContainer::ForEachResult lambda_9c04280e47993e33d810220192b6c744::operator()(unsigned int, const NiPointer<CombatThreat>& arspThreat) const
 {
-    CombatThreat* pThreat = arspThreat.get();
+    CombatThreat* pThreat = arspThreat.getPtr();
     if (pThreat != rpIgnoredThreat)
     {
         if (pThreat->ThreatensActor(rpActor->GetActorHandle())
@@ -3259,17 +3248,6 @@ public:
     ActorHandle hTarget;      // 0x58
 };
 
-// src: PC_PDB_2019 (NiPointer: the object)
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 // src: PC_PDB_2019 (BSTArray over the scrap allocator: data at 8, size at 0x18)
@@ -3347,7 +3325,7 @@ public:
 // src: PC_PDB_2019 0x1410a9b90
 BSContainer::ForEachResult lambda_d01f0cae6567f8c47dea01d1ea997392::operator()(unsigned int, const NiPointer<CombatThreat>& arspThreat) const
 {
-    CombatThreat* pThreat = arspThreat.get();
+    CombatThreat* pThreat = arspThreat.getPtr();
     if (pThreat != rpIgnoredThreat
         && pThreat->ThreatensActor(rhActor)
         && !(pThreat->fStartTime - AITimer_fTimer > rfEndTime)
@@ -3390,13 +3368,6 @@ using CombatMathUtilities::GenericShape;
 typedef bool (*CollisionTest)(const Shape&, const Shape&);
 extern CollisionTest** CombatMathUtilities_pCheckIntersectionFunctionArray;
 extern float AITimer_fTimer;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // The source and target are serialized as reference handles.
 template<unsigned int IndexBits, unsigned int AgeBits>
@@ -3463,7 +3434,7 @@ BSContainer::ForEachResult lambda_42492db2c56243c15d783fe48a92317a::operator()(
     const unsigned int& __formal, const NiPointer<CombatThreat>& arspThreat) const
 {
     const BSPointerHandle<Actor> actor = actorHandle;
-    const CombatThreat& threat = *arspThreat.m_pObject;
+    const CombatThreat& threat = *arspThreat.getPtr();
     if (threat.hOwner != actor
         && (!threat.hTarget || threat.hTarget == actor)
         && !(threat.fStartTimeStamp.fTimeStamp - AITimer_fTimer > end)
@@ -3578,16 +3549,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
 // src: PC_PDB_2019 (BSPathingAvoidNode: a sphere to keep away from)
 struct BSPathingAvoidNode
 {
@@ -3631,7 +3592,7 @@ BSContainer::ForEachResult lambda_6945c082a0351eb8eb2746ffe9620434::operator()(u
     if (arspThreat->GetObjectType() == CombatThreatExplosion::GetClassType())
     {
         CombatPathingRequest* pRequest = apRequest;
-        CombatThreat* pThreat = arspThreat.get();
+        CombatThreat* pThreat = arspThreat.getPtr();
         if (pThreat->ThreatensActor(pRequest->hActor)
             && !(pThreat->fStartTime - AITimer_fTimer > fCombatThreatSetupPathEndTime.uValue.f)
             && pThreat->fEndTime - AITimer_fTimer >= fCombatThreatSetupPathStartTime.uValue.f)

@@ -75,6 +75,7 @@
 #include "layout/TESNPC.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1406877b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call {
@@ -631,14 +632,6 @@ extern "C" const NiRTTI BSFaceGenAnimationData_ms_RTTI; // BSFaceGenAnimationDat
 
 
 
-template <class T> class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-private:
-    T* ptr;
-};
-
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     const T& operator[](unsigned int index) const { return static_cast<const T*>(data)[index]; }
@@ -655,7 +648,7 @@ public:
     NiExtraData* GetAt(unsigned short index) const
     {
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(Lock);
-        return ExtraA[index].get();
+        return ExtraA[index];
     }
 
 private:
@@ -1180,10 +1173,6 @@ int BSFaceGenUtils_QCustomizationBufferSize()
 
 // @f4 0x14068aa60  shared/facegen/BSFaceGenUtils.cpp:2448
 namespace ns_BSFaceGenUtils_PollFaceCustomizationLoads {
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 class NiTexture;
 namespace BSTextureArray {
 class StaticTexture {
@@ -1233,8 +1222,8 @@ bool PollFaceCustomizationLoads(const FaceGenData& arFaceGenData)
 {
     bool ready = !arFaceGenData.HairLookupTexture.IsLoading();
     for (unsigned ui = 0; ui < 4 && ready; ++ui) {
-        if (arFaceGenData.spTexturesA[ui].m_pObject)
-            ready &= arFaceGenData.spTexturesA[ui].m_pObject->PollLoadSlices();
+        if (arFaceGenData.spTexturesA[ui])
+            ready &= arFaceGenData.spTexturesA[ui]->PollLoadSlices();
     }
     return ready;
 }
@@ -6737,16 +6726,6 @@ public:
     virtual void* GetGroup() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return object; }
-
-private:
-    T* object;
-};
-
 class NiObjectNET : public NiObject
 {
 public:
@@ -6898,7 +6877,7 @@ BSVisitControl TraverseScenegraphAVObjectsPostOrder(NiAVObject* apAVObject, Visi
         if (NiNode* pnode = apAVObject->AsNode()) {
             const unsigned int icount = pnode->GetChildren().GetSize();
             for (unsigned int i = 0; i < icount && econtrol != Stop; ++i)
-                econtrol = TraverseScenegraphAVObjectsPostOrder(pnode->GetChildren()[i].get(), visitor);
+                econtrol = TraverseScenegraphAVObjectsPostOrder(pnode->GetChildren()[i], visitor);
         }
         if (econtrol != Stop)
             econtrol = visitor(apAVObject);

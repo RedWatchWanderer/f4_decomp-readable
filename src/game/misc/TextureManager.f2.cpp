@@ -19,6 +19,7 @@
 #include "types/TextureUpdateStage.h"
 #include "types/NiTimeController.h"
 #include "types/NiSwitchNode.h"
+#include "NiPointer.h"
 
 // @f4 0x140d6a120  game/misc/TextureManager.cpp:98
 namespace ns_ResetToggle {
@@ -72,13 +73,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
-
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 class NiNode : public NiAVObject
@@ -89,7 +83,7 @@ public:
         BSContainer::ForEachResult result = BSContainer::Continue;
         for (unsigned int i = 0; result == BSContainer::Continue && i < m_kChildren.m_usSize; ++i)
         {
-            NiAVObject* child = m_kChildren.m_pBase[i].m_pObject;
+            NiAVObject* child = m_kChildren.m_pBase[i];
             if (child)
                 result = visit(child);
         }
@@ -623,12 +617,6 @@ public:
 };
 
 template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
-template <class T>
 struct NiTObjectArray
 {
     virtual ~NiTObjectArray();
@@ -646,7 +634,7 @@ public:
         BSContainer::ForEachResult result = BSContainer::Continue;
         for (unsigned int i = 0; result == BSContainer::Continue && i < m_kChildren.m_usSize; ++i)
         {
-            NiAVObject* child = m_kChildren.m_pBase[i].m_pObject;
+            NiAVObject* child = m_kChildren.m_pBase[i];
             if (child)
                 result = visit(child);
         }
@@ -759,7 +747,7 @@ BSVisit::BSVisitControl ProcessObjectsLocal::UpdateRec(NiAVObject* apObject)
     if (apObject) {
         BSGeometry* pgeom = apObject->IsGeometry();
         if (pgeom) {
-            BSShaderProperty* pprop = static_cast<BSShaderProperty*>(pgeom->spProperties[1].m_pObject);
+            BSShaderProperty* pprop = static_cast<BSShaderProperty*>(pgeom->spProperties[1].getPtr());
             if (pprop)
                 pprop->ForEachTexture(this);
         } else {

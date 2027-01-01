@@ -497,44 +497,6 @@ class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 struct PerformOpFunc;
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *object) {
-    if (m_pObject != object) {
-      T *old = m_pObject;
-      if (object)
-        object->IncRefCount();
-      m_pObject = object;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  NiPointer &operator=(const NiPointer &rhs) {
-    if (m_pObject != rhs.m_pObject) {
-      T *old = m_pObject;
-      m_pObject = rhs.m_pObject;
-      if (m_pObject)
-        m_pObject->IncRefCount();
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  bool operator!() const { return m_pObject == 0; }
-  T *operator->() const { return m_pObject; }
-};
 class NiObject : public NiRefObject {
 public:
   virtual const NiRTTI *GetRTTI() const;

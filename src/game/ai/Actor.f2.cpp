@@ -111,6 +111,7 @@
 #include "types/hknpCharacterState.h"
 #include "types/BGSAwakeSoundData.h"
 #include "types/BGSSaveLoadGame.h"
+#include "NiPointer.h"
 
 // @f4 0x140d6e4c0  game/ai/Actor.cpp:35810
 namespace ns_ActorSounds_FadeAwakeSound {
@@ -3380,14 +3381,6 @@ public:
     bool IsFadeNode() const { return (m_uFlags >> 14) & 1; }
 };
 
-template <class T> class NiPointer {
-    T* object;
-
-public:
-    T* get() const { return object; }
-};
-
-
 template <class T, class Allocator> class NiTArray {
     T* data;
     uint16_t capacity, size, count, growBy;
@@ -3405,7 +3398,7 @@ class NiNode : public NiAVObject {
 
 public:
     unsigned int GetArrayCount() const { return m_kChildren.GetSize(); }
-    NiAVObject* GetAt(unsigned int index) const { return m_kChildren.GetAt(index).get(); }
+    NiAVObject* GetAt(unsigned int index) const { return m_kChildren.GetAt(index).getPtr(); }
 };
 
 
@@ -7613,30 +7606,6 @@ namespace ns_Actor_StartFlightActionEntry {
 class BSPathingRequest;
 class PathingRequestFlyAction;
 class TESIdleForm;
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* object) {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) object->IncRefCount();
-            m_pObject = object;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -7670,15 +7639,15 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
         spSmartPointerOut = nullptr;
     }
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut.getPtr() != nullptr;
 }
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESObjectREFRHandle;
@@ -7852,7 +7821,7 @@ extern "C" void Actor_StartFlightActionEntry(Actor* apActor)
                 const TESObjectREFRHandle& target = pflyActionRequest->hTarget;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(target, spflyActionTarget);
 
-                TESObjectREFR* pTarget = spflyActionTarget.m_pObject;
+                TESObjectREFR* pTarget = spflyActionTarget.getPtr();
                 NiPoint3 vecToTarget;
                 if (pTarget != nullptr)
                 {

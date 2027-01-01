@@ -15,6 +15,7 @@
 #include "shared/BGSObjectInstanceT.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/BGSObjectInstance.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140003110
 inline void operator delete(void* apPtr)
@@ -401,26 +402,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class TPtrObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TPtrObject* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator TPtrObject*() const { return m_pObject; }
-    TPtrObject* operator->() const { return m_pObject; }
-
-    TPtrObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, QInstance)
 template <class TInstance>

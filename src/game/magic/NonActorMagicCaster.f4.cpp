@@ -32,6 +32,7 @@
 #include "types/MagicCaster.h"
 #include "types/ExtraMagicCaster.h"
 #include "types/NonActorMagicCaster.h"
+#include "NiPointer.h"
 
 // @f4 0x140c77730  game/magic/NonActorMagicCaster.cpp:83
 namespace ns_NonActorMagicCaster_Manager_Add {
@@ -178,30 +179,6 @@ public:
   bool GetFlag(unsigned int bit) const { return ((formFlags >> bit) & 1) != 0; }
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  bool operator!=(T *p) const { return m_pObject != p; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   unsigned int iBits;
@@ -233,16 +210,16 @@ inline bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.m_pObject->uiRefCount) >> 11) != iIndex) {
+        (static_cast<unsigned int>(spSmartPointerOut->uiRefCount) >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {

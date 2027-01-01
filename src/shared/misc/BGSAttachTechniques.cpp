@@ -684,14 +684,6 @@ bool BGSMultiTechniqueAttach::Attach(AttachTechniqueInput* a_args)
 
 // @f4 0x140172270  shared/misc/BGSAttachTechniques.cpp:1178
 namespace ns_BGSMultiTechniqueAttach_Detach {
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -742,13 +734,13 @@ struct AttachObjKernel {
 
   bool GetAt(const NiPointer<NiAVObject> &key, AttachObjArray *&value) {
     unsigned hash;
-    BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key.m_pObject), 0);
+    BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key.getPtr()), 0);
     Entry *found = 0;
     if (entries) {
       Entry *e = entries + (hash & (capacity - 1));
       if (e && e->pNext) {
         do {
-          if (e->Key.m_pObject == key.m_pObject) {
+          if (e->Key == key) {
             found = e;
             break;
           }
@@ -793,7 +785,7 @@ bool BGSMultiTechniqueAttach::Detach(const BSAttachTechniques::AttachTechniqueIn
   bool bResult = rPolicy.Process(pattachObjsA, const_cast<RefAttachTechniqueInput &>(static_cast<const RefAttachTechniqueInput &>(arData)));
   if (bResult) {
     unsigned hash;
-    BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(arData.spAttaching.m_pObject), 0);
+    BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(arData.spAttaching.getPtr()), 0);
     AttachObjKernel::AlwaysMatchFunctor kFunctor;
     BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTArray(&kernel, kernel.entries, hash, arData.spAttaching, kFunctor);
   }
@@ -902,21 +894,6 @@ bool BGSAttachTechniques_lambda_e5f51dd1_helper_func_cdecl(void** aHandle)
 // @f4 0x140172780  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_NiPointer_NiAVObject_BSTArrayHeapAllocator {
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
-
-
 // A BSTArray of NiPointer<NiAVObject>: data, capacity, then the array base holding the size.
 class NiAVObjectNiPtrArray
 {
@@ -934,7 +911,7 @@ public:
 	{
 		unsigned int result = 0xFFFFFFFF;
 		for (unsigned int i = 0; i < m_size && result == 0xFFFFFFFF; ++i) {
-			if (m_allocator.m_data[i].m_pObject == a_object.m_pObject) {
+			if (m_allocator.m_data[i] == a_object) {
 				result = i;
 			}
 		}

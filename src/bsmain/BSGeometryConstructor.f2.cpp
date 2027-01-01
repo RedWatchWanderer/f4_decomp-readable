@@ -23,6 +23,7 @@
 #include "types/BSNiLinesConstructor.h"
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
+#include "NiPointer.h"
 
 // @f4 0x141ce2760  bsmain/BSGeometryConstructor.cpp:181
 namespace ns_BSGeometryConstructor_AddWireCapsule {
@@ -350,19 +351,6 @@ extern const NiMatrix3 NiMatrix3_IDENTITY;
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
-
-
-
-
-
-
 class BSGeometryConstructor
 {
     BSNiTriShapeConstructor TriShapeConstructor;
@@ -378,7 +366,7 @@ protected:
 void BSGeometryConstructor::TransformVertices(BSScrapArray<NiPoint3>& arVertexArray, const NiPoint3& arCenter,
                                              const NiMatrix3& arOrientation)
 {
-    NiNode* pParentNode = spParentNode.m_pObject;
+    NiNode* pParentNode = spParentNode;
     if (NiPoint3::ZERO == pParentNode->m_kLocal.m_Translate)
     {
         NiPoint3 kTranslate = static_cast<NiPoint3*>(arVertexArray.QBuffer())[0] + arCenter;

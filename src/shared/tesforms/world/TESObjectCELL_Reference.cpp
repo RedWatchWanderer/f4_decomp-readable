@@ -7795,13 +7795,6 @@ public:
     } handle;           // 0x20
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, TESObjectREFR** out) throw();
 
@@ -7823,7 +7816,7 @@ void QueuedAttachData::QueuedAttachData_PerformAttach(const NiPointer<NiNode>& a
     if (childRef)
     {
         if (childRef->Get3D())
-            apPerformAttachFunc(*childRef, aspParent.m_pObject, RunMultiboundTest);
+            apPerformAttachFunc(*childRef, aspParent, RunMultiboundTest);
         childRef->handle.DecRefHandle();
     }
 }

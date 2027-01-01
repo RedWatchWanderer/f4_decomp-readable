@@ -29,6 +29,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiTimeController.h"
 #include "types/NiCollisionObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1404872b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectREFR_Sync_lambda_3917b636_operator_call {
@@ -838,13 +839,6 @@ class NiNode;
 class NiTimeController;
 struct NiRTTI;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 class NiObject : public NiRefObject
 {
 public:
@@ -918,7 +912,7 @@ namespace BSVisit
                     if (econtrol == Stop)
                         break;
 
-                    NiAVObject* child = pnode->m_kChildren.m_pBase[i].m_pObject;
+                    NiAVObject* child = pnode->m_kChildren.m_pBase[i];
                     econtrol = TraverseScenegraphAVObjects(child, visitor);
                 }
             }

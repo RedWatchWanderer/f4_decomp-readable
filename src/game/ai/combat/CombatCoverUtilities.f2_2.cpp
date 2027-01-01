@@ -32,6 +32,7 @@
 #include "types/CombatState.h"
 #include "types/CombatAnimation.h"
 #include "enums/BSContainer.h"
+#include "NiPointer.h"
 
 // @f4 0x141011200  game/ai/combat/CombatCoverUtilities.cpp:2747
 namespace ns_CombatCoverActorUtilities_CheckCoverLocation {
@@ -2397,13 +2398,6 @@ public:
 };
 
 template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
-template <class T>
 class CombatFlagsT {
 public:
     T Flags;
@@ -2736,13 +2730,6 @@ class BSTSmartPointer {
 public:
     T* p;
 };
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
 
 template <class T>
 class CombatFlagsT {

@@ -17,6 +17,7 @@
 #include "types/TESConditionItem.h"
 #include "types/STARTSCENEACTIONDATA.h"
 #include "types/TESTopicInfo.h"
+#include "NiPointer.h"
 
 // @f4 0x1402c8460  shared/tesforms/character/BGSSceneActionStartScene.cpp:31
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -535,35 +536,6 @@ public:
     Handle handle;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arSmartPointer)
 {
     unsigned int uiHandle = arHandle.handle.uiHandle;
@@ -723,7 +695,7 @@ void BGSSceneActionStartScene::StartAction(BGSScene* apParentScene)
         RefSmartPointer spref(apParentScene->pParentQuest->GetAliasedRef(actorID));
         if (spref)
         {
-            Actor* pactor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
+            Actor* pactor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.getPtr()) : 0;
             if (pactor)
             {
                 pactor->StopCurrentDialogue(true);

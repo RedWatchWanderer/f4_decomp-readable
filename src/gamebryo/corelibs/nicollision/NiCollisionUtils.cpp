@@ -351,12 +351,6 @@ public:
     unsigned short m_usNumTriangles;     // +0x74
 };
 
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 class NiAVObject
 {
 public:
@@ -415,8 +409,8 @@ int TriTriFindIntersect(float fTime, NiAVObject* pkGeom1, NiAVObject* pkGeom2, b
 int NiCollisionUtils::TriTriFindIntersect(float fTime, NiAVObject* pkGeom1, NiAVObject* pkGeom2, bool bCalcNormals,
     NiCollisionGroup::Intersect& kIntr, bool& bCollision)
 {
-    NiCollisionData* pkData1 = (NiCollisionData*)pkGeom1->m_spCollisionObject.m_pObject;
-    NiCollisionData* pkData2 = (NiCollisionData*)pkGeom2->m_spCollisionObject.m_pObject;
+    NiCollisionData* pkData1 = (NiCollisionData*)pkGeom1->m_spCollisionObject.getPtr();
+    NiCollisionData* pkData2 = (NiCollisionData*)pkGeom2->m_spCollisionObject.getPtr();
     if (!pkData1 || !pkData2)
         return NiCollisionGroup::CONTINUE_COLLISIONS;
 

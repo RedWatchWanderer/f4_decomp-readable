@@ -29,43 +29,6 @@
 
 // @f4 0x1410cf900  game/ai/combat/CombatBehaviorAcquire.cpp:929
 namespace ns_CombatBehaviorAcquireItem_Update {
-template <class T> class NiPointer {
-  public:
-    T *m_pObject;
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer &other) : m_pObject(other.m_pObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() { Release(m_pObject); }
-    T *Acquire(T *object) {
-        if (object)
-            object->IncRefCount();
-        return object;
-    }
-    void Release(T *object) {
-        if (object)
-            object->DecRefCount();
-    }
-    NiPointer &operator=(const NiPointer &other) {
-        if (m_pObject != other.m_pObject) {
-            T *old = m_pObject;
-            m_pObject = Acquire(other.m_pObject);
-            Release(old);
-        }
-        return *this;
-    }
-    NiPointer &operator=(T *object) {
-        if (m_pObject != object) {
-            T *old = m_pObject;
-            m_pObject = Acquire(object);
-            Release(old);
-        }
-        return *this;
-    }
-    operator T *() const { return m_pObject; }
-    T *operator->() const { return m_pObject; }
-};
 template <int I, int J> class BSUntypedPointerHandle {
   public:
     unsigned int iBits;
@@ -139,15 +102,15 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
             unsigned int age = bits & 0x3e00000;
             BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &entry =
                 BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-            out = static_cast<T *>(entry.spPointer.m_pObject);
+            out = static_cast<T *>(entry.spPointer.getPtr());
             if (!(entry.iHandleEntryBits & 0x4000000) ||
                 (entry.iHandleEntryBits & 0x3e00000) != age ||
-                (out.m_pObject->m_uiRefCount >> 11) != index)
+                (out->m_uiRefCount >> 11) != index)
                 out = 0;
         } else {
             out = 0;
         }
-        return out.m_pObject != 0;
+        return out != 0;
     }
 };
 template <class I> class BSPointerHandleSmartPointer : public NiPointer<typename I::ObjectType> {
@@ -175,7 +138,7 @@ template <class T> class CombatHandlePtr {
         if (proxy.hObject.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(proxy.hObject,
                                                                                spObject);
-            pObject = spObject.m_pObject;
+            pObject = spObject;
         } else {
             pObject = proxy.pObject;
         }
@@ -370,9 +333,9 @@ void CombatBehaviorAcquireItem::Update() {
                 if (spref && !spref->IsDisabled() && !spref->IsDeleted()) {
                     CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
                     CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(
-                        controller->spCachedAttacker.m_pObject, controller->hAttacker));
+                        controller->spCachedAttacker, controller->hAttacker));
                     Actor *referenceActor =
-                        spref->cFormType == 65 ? static_cast<Actor *>(spref.m_pObject) : 0;
+                        spref->cFormType == 65 ? static_cast<Actor *>(spref.getPtr()) : 0;
                     float height = 0.0f;
                     if (!referenceActor)
                         height = spref->GetModelBoundHeight();

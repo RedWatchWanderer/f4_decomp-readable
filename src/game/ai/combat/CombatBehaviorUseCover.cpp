@@ -701,13 +701,6 @@ namespace ns_CombatBehaviorContextCover_CalcChangeStanceChance {
 struct CombatCoverLocation;            // src: PDB 1.10.155
 struct CombatSuppressiveFireBehavior;  // src: PDB 1.10.155
 
-template <typename T>
-struct NiPointer  // src: PDB 1.10.155
-{
-  T* m_pObject;
-};
-
-
 struct AITimeStamp  // src: PDB 1.10.155
 {
   float fTimeStamp;
@@ -737,7 +730,7 @@ extern "C" float fCombatCoverChangeStanceThreatenedInvalidBonus_uValue_str;
 float CombatBehaviorContextCover::CalcChangeStanceChance()
 {
   float chance = 0.0f;
-  if (spCoverLocation.m_pObject != nullptr && ucAttackFromCoverFailedCount <= 0)
+  if (spCoverLocation.getPtr() != nullptr && ucAttackFromCoverFailedCount <= 0)
   {
     chance = CombatAIFormulas_CalcCoverChangeStanceChance();
     if (chance > 0.0f && (bAttackLocationThreatened || bAttackLocationInvalid))

@@ -11129,15 +11129,6 @@ namespace bhkUtilFunctions
 int GetCollisionObjectIndexInSceneGraph(NiAVObject* apRoot, bhkNPCollisionObject* apCollisionObject, bool abArg3,
                                         bool abArg4, bool abArg5);
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019
 class TESForm
@@ -11369,7 +11360,7 @@ public:
         bool GetArrowIndex(NiAVObject* apRoot3D, uint16_t& arIndex) const
         {
             bool bfound = false;
-            if (spArrow3D.m_pObject && apRoot3D) {
+            if (spArrow3D.getPtr() && apRoot3D) {
                 const int iindex = GetCollisionObjectIndexInSceneGraph(
                     apRoot3D, bhkUtilFunctions::FindFirstCollisionObject((NiAVObject*)spArrow3D->m_pkParent), true,
                     true, true);
@@ -11407,7 +11398,7 @@ void ExtraAttachedArrows3D::DataItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
     if (pSource) {
         uint16_t usindex;
         bool bdataOK = false;
-        if (spArrow3D.m_pObject) {
+        if (spArrow3D.getPtr()) {
             NiAVObject* proot3D = GetCurrent3D(apSaveGameBuffer->GetActor());
             bdataOK = GetArrowIndex(proot3D, usindex);
         }

@@ -1326,27 +1326,6 @@ public:
       DeleteThis();
   }
 };
-template <class T> class NiPointer {
-public:
-  NiPointer() throw() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  T *operator->() const throw() { return m_pObject; }
-  T *m_pObject;
-};
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -1376,7 +1355,7 @@ struct CombatHandlePtr_Actor {
   explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.handle, spObject);
-      pObject = spObject.m_pObject;
+      pObject = spObject;
     } else {
       pObject = source.direct;
     }

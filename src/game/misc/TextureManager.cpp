@@ -37,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NiPointer.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BSResource { class CacheEvent; }
@@ -1441,14 +1442,6 @@ struct ArrayElementDeleter {
 
 // An object in the scene graph.  src: RTTI
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // An array of scene-graph pointers.  src: modding community (Buffout 4 PDB, name); layout src: modding community
 // (CommonLibF4 NiTArray)
@@ -1499,7 +1492,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_a5847fce<UpdateChi
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild) {
             result = aFunctor(pchild);
         }

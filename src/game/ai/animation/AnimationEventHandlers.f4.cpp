@@ -3801,7 +3801,6 @@ struct BGSObjectInstance {TESBoundObject* object;TBO_InstanceData* instanceData;
 class EquippedWeaponData {
 public:unsigned int AttackState()const{return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this)+56);}
 };
-template<class T>class NiPointer {public:T* m_pObject;};
 class EquippedItem {public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;};
 template<class T>class BSTArrayConstIterator {
  const T* item;
@@ -3823,7 +3822,7 @@ struct AttackStateResult {
 };
 struct EquippedAttackVisitor {
  AttackStateResult& result;
- BSContainer::ForEachResult operator()(const EquippedItem& item)const{return result(item.spData.m_pObject);}
+ BSContainer::ForEachResult operator()(const EquippedItem& item)const{return result(item.spData);}
 };
 class AIProcess {public:template<class F>BSContainer::ForEachResult ForEachEquippedItem(unsigned char,const F&)const;};
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess*);

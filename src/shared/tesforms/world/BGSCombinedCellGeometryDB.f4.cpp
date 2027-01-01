@@ -2008,32 +2008,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 // @f4 0x140369150  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1072
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_CreateData {
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-
-    T* Get() const { return m_pObject; }
-
-    NiPointer& operator=(T* incoming)
-    {
-        T* old = m_pObject;
-        if (old != incoming)
-        {
-            if (incoming)
-                incoming->IncRefCount();
-            m_pObject = incoming;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* m_pObject;
-};
-
 struct ModelEntry
 {
     unsigned char pad00[0x20];
@@ -2302,7 +2276,7 @@ BGSCombinedCellGeometryDB::Data* BGSCombinedCellGeometryDB::LoadTask::CreateData
 {
     Data* result = new Data(KeyA.GetSize());
     QueuedHandle* handles = (handleCapacityAndLocal & 0x80000000u) ? handleBuffer.local : handleBuffer.heap;
-    result->PhysicsNode = handles[PhysicsHandleIndex].entry->node.Get();
+    result->PhysicsNode = handles[PhysicsHandleIndex].entry->node.getPtr();
 
     for (unsigned int i = 0; i < KeyA.GetSize(); ++i)
     {

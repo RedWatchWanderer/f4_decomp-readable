@@ -8,6 +8,7 @@
 #include "NiTransform.h"
 #include "types/NiProperty.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141bc87e0  gamebryo/corelibs/nimain/NiGeometry.cpp:132
 namespace ns_NiGeometry_UpdateWorldBound {
@@ -39,11 +40,6 @@ class NiGeometryData
 public:
     unsigned char prefix[0x20];
     NiBound modelBound;
-};
-template<class T> class NiPointer
-{
-public:
-    T* ptr;
 };
 template<class T, class Owner> class NiTFlags
 {
@@ -88,15 +84,15 @@ void NiGeometry::UpdateWorldBound()
     if (flags.Get(13) && oldBound.fRadius != 0.0f)
         return;
 
-    if (m_spSkinInstance.ptr)
+    if (m_spSkinInstance)
     {
         NiBound kskinBound;
-        m_spSkinInstance.ptr->UpdateModelBound(kskinBound);
+        m_spSkinInstance->UpdateModelBound(kskinBound);
         worldBound.Update(kskinBound, world);
     }
     else
     {
-        worldBound.Update(m_spModelData.ptr->modelBound, world);
+        worldBound.Update(m_spModelData->modelBound, world);
     }
 
     if (flags.Get(30))

@@ -10,6 +10,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "types/NiTextKey.h"
+#include "NiPointer.h"
 
 // @f4 0x1401cec80  shared/misc/GlobalFunc.cpp:358
 namespace ns_RemoveEditorMarkers {
@@ -19,39 +20,6 @@ class NiAVObject;
 class NiNode;
 class NiObjectNET;
 
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-};
 
 class NiIntegerExtraData : public NiExtraData
 {
@@ -138,7 +106,7 @@ bool RemoveEditorMarkers(NiNode* apNode)
         NiControllerManager* pManager =
             static_cast<NiControllerManager*>(apNode->GetController(&NiControllerManager_ms_RTTI));
         if (pManager)
-            removeVisitor.spPalette = pManager->spUnknownC0.m_pObject;
+            removeVisitor.spPalette = pManager->spUnknownC0;
         BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(removeVisitor.spRoot, removeVisitor);
         if (!bLoadMarkers_uValue_str)
             pbsx->m_iValue &= ~0x20u;

@@ -68,6 +68,7 @@
 #include "enums/HitData_Flag.h"
 #include "layout/Actor.h"
 #include "layout/OBJ_REFR.h"
+#include "NiPointer.h"
 
 // @f4 0x1413865c0  game/script/bindings/BGSActorBindings.cpp:151
 namespace ns_GameScript_PlayIdleAction {
@@ -7188,12 +7189,6 @@ namespace ns_GameScript_mem_Actor_DogPlaceInMouth {
 
 
 
-// src: PC_PDB_2019 (template name)
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 
 
@@ -7566,10 +7561,10 @@ namespace {
         ModelHandle kHandle;
         NiAVObject* p3D = pRef ? pRef->Get3D() : nullptr;
         if (!p3D) {
-            if ((!BSModelDB::GetCached(pObj->GetModelFileName(nullptr), kHandle) || !(p3D = kHandle.pEntry->Data.m_pObject))
+            if ((!BSModelDB::GetCached(pObj->GetModelFileName(nullptr), kHandle) || !(p3D = kHandle.pEntry->Data))
                 && BSModelDB::Demand(pObj->GetModelFileName(nullptr), kHandle, BSModelDB::DBTraits::ArgsType()) == BSResource::kErrorCode_None
                 && kHandle.pEntry) {
-                p3D = kHandle.pEntry->Data.m_pObject;
+                p3D = kHandle.pEntry->Data;
             }
         }
 

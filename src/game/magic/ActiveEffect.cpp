@@ -1627,23 +1627,6 @@ class BSUntypedPointerHandle {
 };
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(nullptr) {}
-
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-    T* get() const { return object; }
-
-private:
-    T* object;
-};
-
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -1708,7 +1691,7 @@ private:
             NiPointer<Actor> spcaster;
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
                 decltype(hCaster)(hCaster), spcaster);
-            caster = spcaster.get();
+            caster = spcaster;
         }
         return caster;
     }

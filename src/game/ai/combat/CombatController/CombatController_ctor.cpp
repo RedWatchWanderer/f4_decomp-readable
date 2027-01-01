@@ -22,6 +22,7 @@
 #include "BSFixedString.h"
 #include "shared/HandleManager.h"
 #include "shared/CombatBehaviorTree.h"
+#include "NiPointer.h"
 
 
 // src: PC_PDB_2019 (the BSTScatterTable building blocks; layout as in the matched 0x1411ba4e0)
@@ -106,29 +107,6 @@ struct BSTDefaultScatterTable
 template <class Key, class Value, template <class, class> class Table = BSTDefaultScatterTable>
 class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key, Value> > >
 {
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
 };
 
 // src: PDB 1.10.155 (class template BSUntypedPointerHandle, its member iBits)

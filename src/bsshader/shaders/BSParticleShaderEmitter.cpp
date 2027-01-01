@@ -659,11 +659,6 @@ namespace ns_BSParticleShaderRayEmitter_Generate {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
-
 namespace BSRandom {
     float Float0To1();
     float Float(float aMin, float aMax);
@@ -680,7 +675,7 @@ public:
 
 // src: PC_PDB_2019 0x14284b220
 bool BSParticleShaderRayEmitter::Generate(bool abWorldSpace, NiPoint3& arOutPosition, NiPoint3& arOutNormal) {
-    NiAVObject* pObject = spObject.m_pObject;
+    NiAVObject* pObject = spObject;
     if (pObject) {
         float fy = BSRandom::Float0To1() * fRayLength;
         arOutPosition.x = 0.0f;
