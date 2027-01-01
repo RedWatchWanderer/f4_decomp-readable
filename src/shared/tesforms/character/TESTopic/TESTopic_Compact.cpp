@@ -7,34 +7,16 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/TESTopicInfo.h"
 #include "types/DIALOGUE_DATA.h"
-
-extern char MemoryManager_Instance_cbuffer[]; // cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence; // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t, unsigned, bool);
-    void Deallocate(void*, bool);
-protected:
-    static void UpdateInitState(char*, unsigned*);
-};
+#include "MemoryManager.h"
 
 inline void* operator new[](size_t size)
 {
-    return MemoryManager::GetSingleton().Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline void operator delete[](void* ptr)
 {
-    MemoryManager::GetSingleton().Deallocate(ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 class TESFileArray;

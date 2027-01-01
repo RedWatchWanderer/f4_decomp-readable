@@ -2194,12 +2194,7 @@ struct BSTSmartPointer_PathingSpace {
 };
 
 Form* TESForm_GetFormByNumericID(uint32_t formId);
-void MemoryManager_UpdateInitState(void* lock, int* state);
-void* MemoryManager_Allocate(void* lock, uint32_t size, uint32_t flags, uint32_t extra);
 PathingSpace* PathingSpace_ctor(void* owner, void* first, void* second);
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Looks the form up, splits it into the two roles by type and stores the result.
 void Pathing_MakePathingSpace(Pathing* unused, uint32_t aiSpaceID, BSTSmartPointer_PathingSpace* aspRetSpace)
@@ -2212,10 +2207,7 @@ void Pathing_MakePathingSpace(Pathing* unused, uint32_t aiSpaceID, BSTSmartPoint
     else
         secondary = form;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* owner = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    void* owner = MemoryManager::Instance().Allocate(0x20, 0, false);
     PathingSpace* created = owner ? PathingSpace_ctor(owner, secondary, primary) : 0;
 
     PathingSpace* previous = aspRetSpace->pPtr;
@@ -2259,24 +2251,13 @@ void* ResolveOptionalTaggedFormReferenceAt0(const void*, const layout::BSTSmartP
 // @f4 0x14076c880  shared/pathfinding/pathing/Pathfind.cpp:2245
 namespace ns_Pathing_MakePathingDoor_TESObjectREFR {
 class Pathing;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 CreatedObject* PathingDoor_ctor(void* memory, uint32_t id);
 
 
 // Creates a 0x78-byte object for source's id; null when out of memory.
 CreatedObject* Pathing_MakePathingDoor_TESObjectREFR(Pathing* unused, TESObjectREFR* apDoor) {
-    void* memory = GetMemoryManager().Allocate(0x78, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x78, 0, false);
     if (memory) {
         return PathingDoor_ctor(memory, apDoor->iFormID);
     }
@@ -2287,18 +2268,11 @@ CreatedObject* Pathing_MakePathingDoor_TESObjectREFR(Pathing* unused, TESObjectR
 // @f4 0x14076c8e0  shared/pathfinding/pathing/Pathfind.cpp:2255
 namespace ns_Pathing_MakePathingDoor_uint {
 class Pathing;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
 extern "C" void PathingDoor_ctor(void* self, uint32_t flags);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" void Pathing_MakePathingDoor_uint(Pathing* self, uint32_t aiDoorID)
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);
+    void* p = MemoryManager::Instance().Allocate(0x78, 0, false);
     if (p != nullptr) {
         PathingDoor_ctor(p, aiDoorID);
     }
@@ -5027,19 +5001,6 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_Pathfind(BSTScatterTable
 
 // @f4 0x140771970  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_PathingCellInfo {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // Smart pointer that releases its object when the last reference goes away.
 struct BSTSmartPointer_PathingCell
 {
@@ -5088,7 +5049,7 @@ void BSTScatterTableBase_KillTable_PathingCellInfo(BSTScatterTableBase* table, H
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
-            GetMemoryManager().Deallocate(storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -5945,10 +5906,6 @@ void* BSTScatterTable_ctor_PathingCellInfo(void* apThis)
 // @f4 0x140772620  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_PathingCellInfo {
 extern char BSTScatterTableKernel_deadbeef_PathingCellInfo;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* manager, void* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 struct BSTScatterTableEntry {
     uint64_t Key;
@@ -5987,9 +5944,7 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_PathingCellInfo(BSTScatterTableBas
     table->pTerminator = &BSTScatterTableKernel_deadbeef_PathingCellInfo;
     BSTScatterTableEntry* entries;
     if (auiSize != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(BSTScatterTableEntry), 0, false));
+        entries = static_cast<BSTScatterTableEntry*>(MemoryManager::Instance().Allocate(capacity * sizeof(BSTScatterTableEntry), 0, false));
     } else {
         entries = 0;
     }
@@ -6853,11 +6808,7 @@ struct Object2
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSPathfindingTemporary_BSPathingSolution_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingSolution_dtor(Object2*, int);
 
 void* BSPathfindingTemporary_BSPathingSolution_scalar_deleting_dtor(Object* apArg1, int apArg2)
@@ -6868,11 +6819,7 @@ void* BSPathfindingTemporary_BSPathingSolution_scalar_deleting_dtor(Object* apAr
     BSPathingSolution_dtor(sub, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6881,11 +6828,7 @@ void* BSPathfindingTemporary_BSPathingSolution_scalar_deleting_dtor(Object* apAr
 // @f4 0x140773ee0
 namespace ns_BSPathfindingTemporary_PathingRequest_scalar_deleting_dtor {
 extern "C" void PathingRequest_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSPathfindingTemporary_PathingRequest_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct BSPathfindingTemporary_PathingRequest {
     void* vtable;
@@ -6909,10 +6852,7 @@ extern "C" BSPathfindingTemporary_PathingRequest* BSPathfindingTemporary_Pathing
     _InterlockedDecrement(&self->uiRefCount);
     PathingRequest_dtor(self);
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -6922,7 +6862,7 @@ extern "C" BSPathfindingTemporary_PathingRequest* BSPathfindingTemporary_Pathing
 namespace ns_BSPathfindingTemporary_PathingRequestClosePoint_scalar_deleting_dtor {
 // Reference: saved FNV nimaterialcolorcontroller.cpp retained child/base/free lifecycle; target includes self-count decrement and embedded cleanup.
 struct IValidateGoalFunctor {virtual ~IValidateGoalFunctor();long uiRefCount;};inline void Release(IValidateGoalFunctor* p){if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;}
-struct Member {void* field0;void BSPathingLocation_dtor();};struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSPathfindingTemporary_PathingRequestClosePoint_vftable[];
+struct Member {void* field0;void BSPathingLocation_dtor();};extern const unsigned char BSPathfindingTemporary_PathingRequestClosePoint_vftable[];
 class PathingRequestClosePoint;
 // src: original RTTI BSPathfindingTemporary<PathingRequestClosePoint>. Explicit ABI prefix; member148 extent not asserted.
 template<class Request>struct BSPathfindingTemporary {const void* vtable;long uiRefCount;unsigned fieldc;
@@ -6965,7 +6905,7 @@ void* field128;
 void* field130;
 void* field138;
 IValidateGoalFunctor* spValidGoalFunc;Member member;void PathingRequest_dtor();BSPathfindingTemporary* BSPathfindingTemporary_PathingRequestClosePoint_scalar_deleting_dtor(unsigned);};
-template<> BSPathfindingTemporary<PathingRequestClosePoint>* BSPathfindingTemporary<PathingRequestClosePoint>::BSPathfindingTemporary_PathingRequestClosePoint_scalar_deleting_dtor(unsigned flags){vtable=BSPathfindingTemporary_PathingRequestClosePoint_vftable;_InterlockedDecrement(&uiRefCount);member.BSPathingLocation_dtor();Release(spValidGoalFunc);PathingRequest_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+template<> BSPathfindingTemporary<PathingRequestClosePoint>* BSPathfindingTemporary<PathingRequestClosePoint>::BSPathfindingTemporary_PathingRequestClosePoint_scalar_deleting_dtor(unsigned flags){vtable=BSPathfindingTemporary_PathingRequestClosePoint_vftable;_InterlockedDecrement(&uiRefCount);member.BSPathingLocation_dtor();Release(spValidGoalFunc);PathingRequest_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_BSPathfindingTemporary_PathingRequestClosePoint_scalar_deleting_dtor
 
 // @f4 0x140773ff0
@@ -6973,7 +6913,7 @@ namespace ns_BSPathfindingTemporary_scalar_deleting_dtor {
 // Sibling family: own task1022; independently checked target instructions, request type and vtable binding.
 // Reference: saved FNV nimaterialcolorcontroller.cpp retained child/base/free lifecycle; target includes self-count decrement and embedded cleanup.
 struct IValidateGoalFunctor {virtual ~IValidateGoalFunctor();long uiRefCount;};inline void Release(IValidateGoalFunctor* p){if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;}
-struct Member {void* field0;void BSPathingLocation_dtor();};struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSPathfindingTemporary_PathingRequestSafeStraightLine_vftable[];
+struct Member {void* field0;void BSPathingLocation_dtor();};extern const unsigned char BSPathfindingTemporary_PathingRequestSafeStraightLine_vftable[];
 class PathingRequestSafeStraightLine;
 // src: original RTTI BSPathfindingTemporary<PathingRequestSafeStraightLine>. Explicit ABI prefix; member148 extent not asserted.
 template<class Request>struct BSPathfindingTemporary {const void* vtable;long uiRefCount;unsigned fieldc;
@@ -7016,18 +6956,12 @@ void* field128;
 void* field130;
 void* field138;
 IValidateGoalFunctor* spValidGoalFunc;Member member;void PathingRequest_dtor();BSPathfindingTemporary* BSPathfindingTemporary_scalar_deleting_dtor(unsigned);};
-template<> BSPathfindingTemporary<PathingRequestSafeStraightLine>* BSPathfindingTemporary<PathingRequestSafeStraightLine>::BSPathfindingTemporary_scalar_deleting_dtor(unsigned flags){vtable=BSPathfindingTemporary_PathingRequestSafeStraightLine_vftable;_InterlockedDecrement(&uiRefCount);member.BSPathingLocation_dtor();Release(spValidGoalFunc);PathingRequest_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+template<> BSPathfindingTemporary<PathingRequestSafeStraightLine>* BSPathfindingTemporary<PathingRequestSafeStraightLine>::BSPathfindingTemporary_scalar_deleting_dtor(unsigned flags){vtable=BSPathfindingTemporary_PathingRequestSafeStraightLine_vftable;_InterlockedDecrement(&uiRefCount);member.BSPathingLocation_dtor();Release(spValidGoalFunc);PathingRequest_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_BSPathfindingTemporary_scalar_deleting_dtor
 
 // @f4 0x140774090
 namespace ns_BSTEventSink_CellAttachDetachEvent_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_CellAttachDetachEvent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_CellAttachDetachEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -7036,12 +6970,7 @@ void* BSTEventSink_CellAttachDetachEvent_scalar_deleting_dtor(PolymorphicObject*
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -7050,11 +6979,6 @@ void* BSTEventSink_CellAttachDetachEvent_scalar_deleting_dtor(PolymorphicObject*
 
 // @f4 0x1407740e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PathingCellInfo {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*, int);
 
 struct PathingCell {
@@ -7079,10 +7003,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Pathi
         }
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -7091,8 +7012,6 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Pathi
 // @f4 0x140774160
 namespace ns_BSTTuple_scalar_deleting_dtor_uint64 {
 // Releases a held reference-counted object and optionally frees the holder.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
 
 struct PathingCell
 {
@@ -7106,18 +7025,13 @@ struct BSTTuple
     PathingCell* Second;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, unsigned int* a_state);
-
 BSTTuple* BSTTuple_scalar_deleting_dtor_uint64(BSTTuple* a_this, unsigned int a_flags)
 {
     PathingCell* object = a_this->Second;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(a_this, false);
+        MemoryManager::Instance().Deallocate(a_this, false);
     }
     return a_this;
 }
@@ -7125,12 +7039,8 @@ BSTTuple* BSTTuple_scalar_deleting_dtor_uint64(BSTTuple* a_this, unsigned int a_
 
 // @f4 0x1407741d0
 namespace ns_BSPathingCellManager_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint8_t BSPathingCellManager_vftable;
 extern "C" uint64_t BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct BSPathingCellManager {
     void* vtable;
@@ -7141,10 +7051,7 @@ extern "C" BSPathingCellManager* BSPathingCellManager_scalar_deleting_dtor(BSPat
     self->vtable = &BSPathingCellManager_vftable;
     BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS = 0;
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -7152,22 +7059,14 @@ extern "C" BSPathingCellManager* BSPathingCellManager_scalar_deleting_dtor(BSPat
 
 // @f4 0x140774230
 namespace ns_Pathing_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void Pathing_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* Pathing_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     Pathing_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7180,14 +7079,10 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PathingCoverLocation_vftable[];
 void BSPathingLocation_dtor(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* PathingCoverLocation_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -7435,22 +7330,12 @@ uint32_t BSTSmartPointerBSNavmeshBSTSmartPointerIntrusiveRefCountArray::AddUnini
 
 // @f4 0x140774820  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingCellInfo {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_PathingCellInfo(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingCellInfo
 
@@ -7528,20 +7413,9 @@ template void BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocato
 
 // @f4 0x140774a30  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PathingCellInfo {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_PathingCellInfo(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PathingCellInfo
 
@@ -7967,23 +7841,7 @@ void BSTScatterTableBase::Rehash()
 
 // @f4 0x140775680  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_PathingCellInfo {
-struct MemoryManager;
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_Pathfind_2(
@@ -8011,9 +7869,7 @@ void BSTScatterTable::Grow() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
+        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
     capacity = uinewsize;
@@ -8041,7 +7897,7 @@ void BSTScatterTable::Grow() {
             }
             ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PathingCellInfo

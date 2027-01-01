@@ -10,6 +10,7 @@
 #include "types/BSIReverbType.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "MemoryManager.h"
 
 // @f4 0x1404bc6f0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -792,11 +793,6 @@ ConcreteFormFactory<BGSReverbParameters, 138>::~ConcreteFormFactory()
 
 // @f4 0x1404bcd70
 namespace ns_ConcreteFormFactory_BGSReverbParameters_138_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSReverbParameters (form type 0x8a).
 struct BGSReverbParametersFormFactory {
     const void* vtable;
@@ -813,9 +809,7 @@ BGSReverbParametersFormFactory* BGSReverbParametersFormFactory_DeletingDestructo
     IFormFactory_UnregisterFormFactory(0x8a);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -826,10 +820,6 @@ namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSReverbParameters 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSReverbParameters_138_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfBGSReverbParameters; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfBGSReverbParameters(void* object, uint32_t flags) {
@@ -837,10 +827,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSReverbParameters(void* object, uint32_
     IFormFactory_UnregisterFormFactory(138);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -848,11 +835,6 @@ void* DeleteConcreteObjectFormFactoryOfBGSReverbParameters(void* object, uint32_
 
 // @f4 0x1404bce50
 namespace ns_BGSReverbParameters_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BGSReverbParameters (src: RTTI)
 struct BGSReverbParameters {
     const void* const* vtable;
@@ -873,9 +855,7 @@ BGSReverbParameters* BGSReverbParameters_ScalarDeletingDestructor(BGSReverbParam
     object->vtableBSIReverbType = BGSReverbParameters_vftable_BSIReverbType;
     TESForm_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -883,17 +863,11 @@ BGSReverbParameters* BGSReverbParameters_ScalarDeletingDestructor(BGSReverbParam
 
 // @f4 0x1404bcec0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSReverbParameters_138_Create {
-// MemoryManager globals (src: PDB 1.10.155)
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 // Vtables (src: PDB 1.10.155)
 extern char BGSReverbParameters_vftable_TESForm;
 extern char BGSReverbParameters_vftable_BSIReverbType;
 
 // Callees (src: PDB 1.10.155)
-extern void MemoryManager_UpdateInitState(void* apBuffer, int* apInitFence);
-extern void* MemoryManager_Allocate(void* apBuffer, unsigned int auiSize, unsigned int auiAlignment, bool abZeroed);
 extern void TESForm_ctor(void* apForm);
 
 // src: PDB 1.10.155 - BGSReverbParameters layout (0x40 bytes total)
@@ -926,12 +900,7 @@ struct BGSReverbParameters
 // src: PDB 1.10.155 - ConcreteFormFactory<BGSReverbParameters,138>::Create
 BGSReverbParameters* ConcreteFormFactory_BGSReverbParameters_138_Create(void* apFactory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    BGSReverbParameters* pForm = (BGSReverbParameters*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    BGSReverbParameters* pForm = (BGSReverbParameters*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (pForm)
     {
         TESForm_ctor(pForm);

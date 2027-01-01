@@ -2847,10 +2847,6 @@ void RuleData::BGSInstanceNamingRules_RuleData_dtor()
 // @f4 0x1402d55f0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -2872,10 +2868,7 @@ ConcreteFormFactory<BGSInstanceNamingRules, 147>* ConcreteFormFactory_BGSInstanc
 {
     object->ConcreteFormFactory<BGSInstanceNamingRules, 147>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2885,15 +2878,9 @@ ConcreteFormFactory<BGSInstanceNamingRules, 147>* ConcreteFormFactory_BGSInstanc
 // @f4 0x1402d5660
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSInstanceNamingRules {
 class BGSInstanceNamingRules;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(void* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 template<class Form, uint8_t FormType>
 class ConcreteFormFactory
@@ -2917,11 +2904,7 @@ InstanceNamingRulesFactory* InstanceNamingRulesFactory::ConcreteObjectFormFactor
     ConcreteFormFactory<BGSInstanceNamingRules, 0x93>::~ConcreteFormFactory();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2929,13 +2912,6 @@ InstanceNamingRulesFactory* InstanceNamingRulesFactory::ConcreteObjectFormFactor
 
 // @f4 0x1402d56d0
 namespace ns_BGSInstanceNamingRules_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
-
 struct BGSInstanceNamingRules
 {
     void BGSInstanceNamingRules_dtor();
@@ -2947,9 +2923,7 @@ BGSInstanceNamingRules* BGSInstanceNamingRules::BGSInstanceNamingRules_scalar_de
     BGSInstanceNamingRules_dtor();
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2957,10 +2931,6 @@ BGSInstanceNamingRules* BGSInstanceNamingRules::BGSInstanceNamingRules_scalar_de
 
 // @f4 0x1402d5730
 namespace ns_BGSInstanceNamingRules_RuleData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BGSKeywordForm_dtor(void*, int);
 void BSFixedStringCS_dtor(void*);
 
@@ -2970,11 +2940,7 @@ void* BGSInstanceNamingRules_RuleData_scalar_deleting_dtor(void* apArg1, int apA
     BSFixedStringCS_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3090,14 +3056,9 @@ void BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Construc
 
 // @f4 0x1402d5a90  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_Create {
-class MemoryManager;
 class BGSInstanceNamingRules;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSInstanceNamingRules* BGSInstanceNamingRules_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -3113,12 +3074,9 @@ public:
 BGSInstanceNamingRules* ConcreteFormFactory<BGSInstanceNamingRules, static_cast<ENUM_FORM_ID>(147)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x130;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSInstanceNamingRules_ctor(storage);
     }

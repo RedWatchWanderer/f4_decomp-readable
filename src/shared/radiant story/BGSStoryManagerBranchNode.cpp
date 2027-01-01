@@ -306,10 +306,6 @@ namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_scalar_deleting_d
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSStoryManagerBranchNode_116_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteFormFactoryOfBGSStoryManagerBranchNode; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteFormFactoryOfBGSStoryManagerBranchNode(void* object, uint32_t flags) {
@@ -317,10 +313,7 @@ void* DeleteConcreteFormFactoryOfBGSStoryManagerBranchNode(void* object, uint32_
     IFormFactory_UnregisterFormFactory(116);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -333,19 +326,12 @@ template unsigned int BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator>:
 template unsigned int BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407f16c0  shared/formcomponents/TESForm.h:210
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void BGSStoryManagerBranchNode_ctor(void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void ConcreteFormFactory_BGSStoryManagerBranchNode_116_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 96, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(96, 0, false);
     if (result != 0) {
         BGSStoryManagerBranchNode_ctor(result);
     }

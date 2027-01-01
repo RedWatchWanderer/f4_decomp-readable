@@ -27,10 +27,6 @@ ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory()
     IFormFactory_UnregisterFormFactory(FORM_TYPE);
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 // Vtable slot 0 (the scalar deleting destructor): destroys the factory and, when bit 0 of the flags is set,
 // returns its memory to the heap.
 template <class T, uint32_t FORM_TYPE>
@@ -38,10 +34,7 @@ void* ConcreteFormFactory<T, FORM_TYPE>::DeletingDestructor(uint32_t a_flags)
 {
     this->ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

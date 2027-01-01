@@ -335,10 +335,6 @@ namespace ns_NavMesh_LoadSave_lambda_fef6a1d2_operator_call {
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Alloc {
     void* pBuffer;
@@ -357,10 +353,7 @@ extern "C" int NavMesh_LoadSave_lambda_fef6a1d2_operator_call(Alloc* self, void*
         }
         BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(apTrisA) + 0x10);
         BSTArrayHeapAllocator_dtor(apTrisA);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apTrisA, false);
+        MemoryManager::Instance().Deallocate(apTrisA, false);
     }
     return BSContainer::Continue;
 }
@@ -374,17 +367,6 @@ class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; void Deallo
 // NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl: deletes a heap array (its block goes back to its allocator, then the array to the heap) and returns
 // 1. The first argument is not used. The array uses include/ BSTArray.h; its base destructors (0x141b10fc0,
 // 0x141b11250 in BSTArray.h's list) are called as placeholders; MemoryManager::Deallocate is bound by name.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase's destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator's destructor
@@ -402,7 +384,7 @@ struct HeapArray
         BSTArrayHeapAllocator_dtor(&allocator);
     }
 
-    static void operator delete(void* pointer) { GetMemoryManager().Deallocate(pointer, false); }
+    static void operator delete(void* pointer) { MemoryManager::Instance().Deallocate(pointer, false); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -660,10 +642,6 @@ uint32_t Find_unsigned_short_BSScrapArrayAllocator_unsigned_short(layout::BSTArr
 // @f4 0x14074ae20  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fef6a1d2 {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* manager, int32_t* state);
-void MemoryManager_Deallocate(HeapManager* manager, void* memory, bool aligned);
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -683,9 +661,7 @@ struct OwnedArray
         }
         BSTArrayBase_dtor(&base);
         BSTArrayHeapAllocator_dtor(&allocator);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 };
 
@@ -776,12 +752,6 @@ void EntryTable::BSTScatterTableBase_ForEachImpl_lambda_fef6a1d2()
 namespace ns_BSTScatterTableBase_KillTable_BSTArray_ushort {
 struct PoolAllocator;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
 void BSTScatterTableBase_KillTable_BSTArray_ushort(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* pentry = owner->entries;
@@ -797,10 +767,7 @@ void BSTScatterTableBase_KillTable_BSTArray_ushort(PoolOwner* owner, void (*aFun
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
             owner->count = 0;
             owner->entries = 0;
         }
@@ -904,13 +871,8 @@ template BSTArray<ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_dtor::Nav
 
 // @f4 0x14074b250
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_unsigned_short {
@@ -929,9 +891,7 @@ void* BSTArray_unsigned_short_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArra
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -939,41 +899,25 @@ void* BSTArray_unsigned_short_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArra
 
 // @f4 0x14074b2d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_ushort {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_ushort(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_ushort
 
 // @f4 0x14074b320
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NavMeshWarningData_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

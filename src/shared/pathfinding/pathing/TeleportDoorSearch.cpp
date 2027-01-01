@@ -32,6 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTBTreePolicy_unsigned_int64_AStarNode_ParentSpaceNode.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x14077c8a0  shared/pathfinding/pathing/TeleportDoorSearch.cpp:32
 namespace ns_TeleportDoorSearch_ctor {
@@ -1816,20 +1817,11 @@ void SmallArray::BSTSmallArray_AStarNode_ParentSpaceNode_TeleportLink_1_dtor()
 
 // @f4 0x14077eae0
 namespace ns_AStarNode_ParentSpaceNode_TeleportLink_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* AStarNode_ParentSpaceNode_TeleportLink_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1837,22 +1829,14 @@ void* AStarNode_ParentSpaceNode_TeleportLink_scalar_deleting_dtor(void* apArg1, 
 
 // @f4 0x14077eb30
 namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void AStarSearch_ParentSpaceNode_TeleportLink_1_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* AStarSearch_ParentSpaceNode_TeleportLink_1_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     AStarSearch_ParentSpaceNode_TeleportLink_1_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1861,10 +1845,6 @@ void* AStarSearch_ParentSpaceNode_TeleportLink_1_scalar_deleting_dtor(void* apAr
 // @f4 0x14077eb90
 extern "C" void* BSPathfindingTemporary_PathingDoor_vftable;
 extern "C" void PathingDoor_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_scalar_deleting_dtor(BSPathfindingTemporary* self, uint32_t flags)
 {
@@ -1872,10 +1852,7 @@ extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_scalar_del
     _InterlockedDecrement(&self->refCount);
     PathingDoor_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1883,20 +1860,13 @@ extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_scalar_del
 // @f4 0x14077ec00
 namespace ns_TeleportDoorSearch_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t TeleportDoorSearch_vftable[];
 void BSPathingLocation_dtor(void* ptr);
 void AStarSearch_ParentSpaceNode_TeleportLink_1_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* TeleportDoorSearch_scalar_deleting_dtor(void** self, uint32_t flags) {

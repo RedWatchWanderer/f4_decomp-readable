@@ -138,12 +138,6 @@ void Entries::Sort(const Template::Groups *apTemplate) {
 
 // @f4 0x1402a5330  shared/tesforms/character/BGSCharacterTint.cpp:93
 namespace ns_BGSCharacterTint_Entry_Create {
-class MemoryManager;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);  // MemoryManager::UpdateInitState
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);  // MemoryManager::Allocate
-
 namespace BGSCharacterTint {
 
 enum EntrySlot {
@@ -207,9 +201,7 @@ public:
 
     static void* operator new(size_t aSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
     static void operator delete(void* apMem);
 

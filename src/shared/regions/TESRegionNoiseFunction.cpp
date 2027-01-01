@@ -6,6 +6,7 @@
 #include "shared/PolymorphicObject.h"
 #include "NiPoint2.h"
 #include "types/TESRegionPoint.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402933e0  shared/regions/TESRegionNoiseFunction.cpp:222
 namespace ns_TESRegionNoiseFunction_SmoothedNoise {
@@ -360,13 +361,7 @@ float TESRegionNoiseFunction::GetValue(float afVal1, float afVal2, bool abInterp
 }
 
 // @f4 0x140294430
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char TESRegionNoiseFunction_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRegionNoiseFunction_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -375,12 +370,7 @@ void* TESRegionNoiseFunction_scalar_deleting_dtor(PolymorphicObject* object, uin
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

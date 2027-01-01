@@ -8,6 +8,7 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
+#include "MemoryManager.h"
 
 // @f4 0x14078d3c0  shared/pathfinding/searches/NavMeshSearchSLPoint.cpp:36
 namespace ns_NavMeshSearchSLPoint_ctor {
@@ -124,13 +125,6 @@ bool NavMeshSearchSLPoint::BuildPathToSafeStraightLine(BSFastNavmeshTriLocation&
 
 // @f4 0x14078e500
 namespace ns_NavMeshSearchSLPoint_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BSNavmeshSearch_dtor(void* object);
 
@@ -147,9 +141,7 @@ void* NavMeshSearchSLPoint::NavMeshSearchSLPoint_scalar_deleting_dtor(unsigned i
 {
 	this->NavMeshSearchSLPoint::~NavMeshSearchSLPoint();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

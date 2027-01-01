@@ -300,10 +300,6 @@ namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_scalar_deleting_dt
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSStoryManagerEventNode_118_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteFormFactoryOfBGSStoryManagerEventNode; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteFormFactoryOfBGSStoryManagerEventNode(void* object, uint32_t flags) {
@@ -311,10 +307,7 @@ void* DeleteConcreteFormFactoryOfBGSStoryManagerEventNode(void* object, uint32_t
     IFormFactory_UnregisterFormFactory(118);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -324,10 +317,6 @@ void* DeleteConcreteFormFactoryOfBGSStoryManagerEventNode(void* object, uint32_t
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSStoryManagerEventNode {
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char formType);
 extern "C" void IFormFactory_dtor(void *obj);
-extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
-extern "C" void MemoryManager_Deallocate(void *pool, void *item, unsigned int mode);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 extern "C" char ConcreteFormFactory_BGSStoryManagerEventNode_118_vftable;
 
 // src: RTTI vtable ??_7?$ConcreteFormFactory@VBGSStoryManagerEventNode@@struct FactoryStubHG@@@6B@ (form type 0x76).
@@ -343,9 +332,7 @@ void *FactoryStub::ConstructStoryManagerEventNodeFactory(unsigned int mode)
     IFormFactory_dtor(this);
 
     if (mode & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     return this;
@@ -356,10 +343,6 @@ void *FactoryStub::ConstructStoryManagerEventNodeFactory(unsigned int mode)
 void BGSStoryManagerNodeBase_ClearData(void* object);
 extern const void* const BGSStoryManagerEventNode_vftable[];
 void BGSStoryManagerBranchNode_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BGSStoryManagerEventNode; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBGSStoryManagerEventNode(void* object, uint32_t flags) {
@@ -367,28 +350,18 @@ void* DeleteBGSStoryManagerEventNode(void* object, uint32_t flags) {
     BGSStoryManagerNodeBase_ClearData(object);
     BGSStoryManagerBranchNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x1407f1cd0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void BGSStoryManagerEventNode_ctor(void* object);
 
 void ConcreteFormFactory_BGSStoryManagerEventNode_118_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x68, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x68, 0, false);
     if (memory != NULL)
         BGSStoryManagerEventNode_ctor(memory);
 }

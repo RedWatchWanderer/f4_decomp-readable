@@ -36,6 +36,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/BSNavmeshTriangle.h"
 #include "NiPointer.h"
+#include "MemoryManager.h"
 
 // @f4 0x14073e2b0  shared/pathfinding/navmesh/NavMesh.cpp:513
 namespace ns_NavMesh_DeleteDoorPortalFromArray {
@@ -236,24 +237,6 @@ void NavMesh::DeleteDoorPortalFromArray(unsigned int aiIndex)
 
 // @f4 0x14073e3f0  shared/pathfinding/navmesh/NavMesh.cpp:3028
 namespace ns_NavMesh_UpdateNavMeshInfo {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
 class NavMesh;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -317,7 +300,7 @@ public:
 bool NavMesh::UpdateNavMeshInfo()
 {
     if (!pNavmeshInfo) {
-        void* storage = MemoryManager::GetSingleton()->Allocate(sizeof(NavMeshInfo), 0, false);
+        void* storage = MemoryManager::Instance().Allocate(sizeof(NavMeshInfo), 0, false);
         NavMeshInfo* pnavInfo = storage ? new (storage) NavMeshInfo : nullptr;
         pnavInfo->CreateFromNavMesh(*this);
         pnavInfo->SetNavMesh(this);

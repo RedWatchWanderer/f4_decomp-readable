@@ -50,6 +50,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTBTreePolicy_NiAVObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x140734370  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectParticle_lambda_3917b636_operator_call {
@@ -2386,22 +2387,14 @@ RefCounted** NiPointer_BGSParticleObjectCloneTask_operator_assign(RefCounted** a
 
 // @f4 0x140736a60
 namespace ns_BGSParticleObjectCloneTask_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSParticleObjectCloneTask_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSParticleObjectCloneTask_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSParticleObjectCloneTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2409,42 +2402,26 @@ void* BGSParticleObjectCloneTask_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140736ac0
 namespace ns_BSTempEffectParticle_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTempEffectParticle_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTempEffectParticle_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTempEffectParticle_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSTempEffectParticle_scalar_deleting_dtor
 
 // @f4 0x140736b20
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTScrapSet_Entry_scalar_deleting_dtor_NiAVObject(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

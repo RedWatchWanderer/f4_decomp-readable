@@ -1293,24 +1293,6 @@ public:
 
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > TESObjectREFRSmartPointer;
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
 class Pathing {
 public:
     TESForm* GetFormByNumericID(unsigned int id) const;
@@ -1344,7 +1326,7 @@ public:
 class PathingDoor : public BSPathingDoor {
 public:
     static void* operator new(size_t size) {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     PathingDoor(unsigned int id);
     virtual bool GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& aspOutMatchingDoor) const;
@@ -1490,11 +1472,6 @@ void PathingDoor::PrintDebugText(char* apDebugText, int aiMaxSize) const {
 
 // @f4 0x1407795e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingDoor_BSPathingDoor_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 class BSPathingLocation;
 extern void BSPathingLocation_ctor(BSPathingLocation*);
 
@@ -1542,10 +1519,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1407795e0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Derived), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
     return new (storage) Derived;
 }
 

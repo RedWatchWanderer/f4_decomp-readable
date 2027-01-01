@@ -6425,15 +6425,10 @@ void SettingDestructor_sWorkshopWire()
 
 // @f4 0x142b609c0
 struct Object;
-struct MemoryManager;
 
 extern Object* Workshop_spInputLayer;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 int BSInputEnableLayer_DecRef(Object* object);
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void atexit_Workshop_spInputLayer()
 {
@@ -6442,9 +6437,7 @@ void atexit_Workshop_spInputLayer()
         return;
     if (BSInputEnableLayer_DecRef(object) != 0)
         return;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 
 // @f4 0x142b60a20

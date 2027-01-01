@@ -1526,11 +1526,6 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BGSTextureSet(BSTBTreePolicy* pool, void* 
 // @f4 0x1404ae010  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_KillTable_BGSImpactData {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
@@ -1550,10 +1545,7 @@ void BSTScatterTableBase_KillTable_BGSImpactData(unsigned char* table, void (*aF
         }
         if (abFreeMemory) {
             unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             counts.capacity = 0;
             entries = nullptr;
         }
@@ -2021,10 +2013,6 @@ struct Collection {
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BGSImpactData(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
 void BSTScatterTableBase_dtor_BGSImpactData(Collection* object)
@@ -2039,9 +2027,7 @@ void BSTScatterTableBase_dtor_BGSImpactData(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+        MemoryManager::Instance().Deallocate(memory, false);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -2180,26 +2166,6 @@ int ImpactDataSetUtilFunctor_operator_call(ImpactVisitor **cache, BGSMaterialTyp
 
 // @f4 0x1404aef10
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSImpactData {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BGSMaterialType*, BGSImpactData*>: one slot of the hash table.
 struct BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr {
     void* Key;
@@ -2215,7 +2181,7 @@ BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* BSTScatterTableEntry
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2224,10 +2190,6 @@ BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* BSTScatterTableEntry
 // @f4 0x1404aef60
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -2249,10 +2211,7 @@ ConcreteFormFactory<BGSImpactDataSet, 104>* ConcreteFormFactory_BGSImpactDataSet
 {
     object->ConcreteFormFactory<BGSImpactDataSet, 104>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2261,20 +2220,15 @@ ConcreteFormFactory<BGSImpactDataSet, 104>* ConcreteFormFactory_BGSImpactDataSet
 
 // @f4 0x1404aefd0
 namespace ns_ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_scalar_deleting_dtor {
-struct MemoryManager;
 struct ImpactDataSetFactory
 {
     const void** vtable;
 };
 
 extern const void* ConcreteFormFactory_BGSImpactDataSet_104_vftable[]; // impact data set factory vtable
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(ImpactDataSetFactory* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 ImpactDataSetFactory* ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_scalar_deleting_dtor(ImpactDataSetFactory* factory, uint32_t deleteFlags)
 {
@@ -2284,11 +2238,7 @@ ImpactDataSetFactory* ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_scalar
 
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -2298,18 +2248,13 @@ ImpactDataSetFactory* ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_scalar
 namespace ns_BGSImpactDataSet_scalar_deleting_dtor {
 struct ImpactEntryTable;
 struct BGSImpactDataSet;
-struct MemoryManager;
 
 extern const void* const BGSImpactDataSet_vftable_TESForm[];
 extern const void* const BGSImpactDataSet_vftable_BGSPreloadable[];
 extern const void* const BaseFormComponent_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSTScatterTableBase_dtor_BGSImpactData(ImpactEntryTable* table);
 void TESForm_dtor(BGSImpactDataSet* form);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct ImpactEntryTable
 {
@@ -2339,9 +2284,7 @@ BGSImpactDataSet* BGSImpactDataSet_scalar_deleting_dtor(BGSImpactDataSet* form, 
     form->Destroy();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, form, false);
+        MemoryManager::Instance().Deallocate(form, false);
     }
     return form;
 }
@@ -2349,20 +2292,11 @@ BGSImpactDataSet* BGSImpactDataSet_scalar_deleting_dtor(BGSImpactDataSet* form, 
 
 // @f4 0x1404af0d0
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BGSImpactData {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSImpactData(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2370,20 +2304,11 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSImpactData(void* apArg1, unsigne
 
 // @f4 0x1404af120
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BGSTextureSet {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSTextureSet(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2437,26 +2362,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSTextureSet(Output* output, BSTB
 
 // @f4 0x1404af230  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSImpactData {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BGSMaterialType*, BGSImpactData*>: one slot of the hash table.
 struct BGSMaterialTypeBGSImpactDataEntry {
     void* key;
@@ -2473,7 +2378,7 @@ struct BGSMaterialTypeBGSImpactDataEntryAllocator {
 // Allocates the entry block for count entries.
 void* BGSMaterialTypeBGSImpactDataEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSImpactData(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(BGSMaterialTypeBGSImpactDataEntry), 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * sizeof(BGSMaterialTypeBGSImpactDataEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSImpactData
 
@@ -2520,20 +2425,10 @@ void BSTBTreePolicy_ClearImpl_BGSTextureSet(void* self, bool abFreeMemory)
 }   // namespace ns_BSTBTreePolicy_ClearImpl_BGSTextureSet
 
 // @f4 0x1404af4a0  bscore/BSTScatterTable.h:1666
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void BSTScatterTableHeapAllocator_Deallocate_BGSImpactData(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 
 // @f4 0x1404af4e0  bscore/bstbtree.h:1122
@@ -3094,11 +2989,6 @@ void* BSTScrapSet_Entry_QValue_BGSTextureSet(void* self) { return self; }
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BGSImpactData {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -3118,10 +3008,7 @@ void BSTScatterTableBase_Rehash_BGSImpactData(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -3141,10 +3028,7 @@ void BSTScatterTableBase_Rehash_BGSImpactData(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSImpactData

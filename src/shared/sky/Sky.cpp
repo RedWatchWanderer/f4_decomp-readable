@@ -54,6 +54,7 @@
 #include "layout/NiPointer_NiTexture.h"
 #include "layout/TES.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x14064c340  shared/sky/Sky.cpp:230
 namespace ns_Sky_ctor {
@@ -2276,14 +2277,10 @@ struct SkyEffectController
 };
 
 extern BGSSaveLoadGame* pSaveLoadGame;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* buffer, uint32_t* formID);
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 ReferenceEffect* ModelReferenceEffect_ctor_ReferenceEffectController(void* memory, SkyEffectController* owner);
 
 inline void AssignEffect(ReferenceEffect*& slot, ReferenceEffect* effect)
@@ -2380,22 +2377,14 @@ void Sky::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
     if (ucwhich & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd8, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
         ReferenceEffect* effect = memory ? ModelReferenceEffect_ctor_ReferenceEffectController(memory, &effectOwner) : 0;
         AssignEffect(spCurrentReferenceEffect, effect);
         spCurrentReferenceEffect->LoadGame(apLoadGameBuffer);
     }
     if (ucwhich & 2)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd8, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
         ReferenceEffect* effect = memory ? ModelReferenceEffect_ctor_ReferenceEffectController(memory, &effectOwner) : 0;
         AssignEffect(spLastReferenceEffect, effect);
         spLastReferenceEffect->LoadGame(apLoadGameBuffer);
@@ -4413,11 +4402,6 @@ VtableObject* TempLoadGameBuffer_ctor(VtableObject* object)
 
 // @f4 0x140656d60  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_ReferenceEffect_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_ReferenceEffect_dtor(ListNode* list)
 {
@@ -4427,9 +4411,7 @@ void BSSimpleList_ReferenceEffect_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ReferenceEffect_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -4439,11 +4421,6 @@ void BSSimpleList_ReferenceEffect_dtor(ListNode* list)
 
 // @f4 0x140656e00  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_SkySound_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_SkySound_dtor(ListNode* list)
 {
@@ -4453,9 +4430,7 @@ void BSSimpleList_SkySound_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_SkySound_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -4664,10 +4639,6 @@ Vector3& Vector3::NiColor_operator_add_assign(const Vector3& other) { x += other
 
 // @f4 0x140657250
 namespace ns_BSSimpleList_ReferenceEffect_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_ReferenceEffect_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -4682,10 +4653,7 @@ Cls* Cls::BSSimpleList_ReferenceEffect_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_ReferenceEffect_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -4694,22 +4662,15 @@ Cls* Cls::BSSimpleList_ReferenceEffect_scalar_deleting_dtor(int flags)
 // @f4 0x1406572b0
 namespace ns_BSSimpleList_SkySound_scalar_deleting_dtor {
 struct Entry;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_SkySound_dtor(Entry* entry);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 Entry* BSSimpleList_SkySound_scalar_deleting_dtor(Entry* entry, uint32_t flags)
 {
     BSSimpleList_SkySound_dtor(entry);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
     }
     return entry;
 }
@@ -4717,18 +4678,8 @@ Entry* BSSimpleList_SkySound_scalar_deleting_dtor(Entry* entry, uint32_t flags)
 
 // @f4 0x140657310
 namespace ns_NiPointer_NiTexture_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_NiTexture_scalar_deleting_dtor(layout::NiPointer_NiTexture* self, uint32_t flags) {
@@ -4745,13 +4696,7 @@ void* NiPointer_NiTexture_scalar_deleting_dtor(layout::NiPointer_NiTexture* self
 
 // @f4 0x140657380
 namespace ns_Sky_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void Sky_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Sky_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4759,9 +4704,7 @@ void* Sky_scalar_deleting_dtor(void* object, uint32_t flags)
     Sky_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4769,13 +4712,7 @@ void* Sky_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1406573e0
 namespace ns_SkyEffectController_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void SkyEffectController_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* SkyEffectController_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4783,9 +4720,7 @@ void* SkyEffectController_scalar_deleting_dtor(void* object, uint32_t flags)
     SkyEffectController_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4793,13 +4728,7 @@ void* SkyEffectController_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140657440
 namespace ns_TempLoadGameBuffer_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSLoadGameBuffer_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TempLoadGameBuffer_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4807,9 +4736,7 @@ void* TempLoadGameBuffer_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSLoadGameBuffer_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4817,12 +4744,6 @@ void* TempLoadGameBuffer_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1406574b0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_SkySound_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_SkySound_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -4839,10 +4760,7 @@ void BSSimpleList_SkySound_AddHead(ValueChainNode* head, void** item, ValueChain
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -4895,12 +4813,6 @@ void BGSSaveLoadBuffer_AllocateBuffer(BGSSaveLoadBuffer* block, uint32_t auiSize
 // @f4 0x140657660  game/savegame/buffers/BGSSaveLoadBuffer.h:85
 namespace ns_BGSSaveLoadScrapBuffer_AllocateBuffer {
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-
 // The container being allocated.
 struct BGSSaveLoadScrapBuffer
 {
@@ -4909,11 +4821,8 @@ struct BGSSaveLoadScrapBuffer
     uint32_t uiSize;            // 0x10
 };
 
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" __declspec(thread) int32_t etMemContextS;
 
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern "C" void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t align);
 
 // Allocates the container's storage from the thread scrap heap.
@@ -4929,9 +4838,7 @@ extern "C" void BGSSaveLoadScrapBuffer_AllocateBuffer(BGSSaveLoadScrapBuffer* se
     self->uiSize = auiSize;
     ScrapGuard guard;
     guard.Begin();
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->GetThreadScrapHeap();
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     self->pScrapHeap = heap;
     self->pBuffer = ScrapHeap_Allocate(heap, auiSize, 8);
     guard.End();
@@ -5053,7 +4960,6 @@ namespace ns_BGSSaveLoadScrapBuffer_CopyBuffer {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t destinationSize, const void* source, size_t count);
 
 // A heap-backed byte buffer: data, owning heap, capacity.
-class ScrapHeap;
 struct BGSSaveLoadScrapBuffer {
     void* pBuffer;         // 00
     ScrapHeap* pScrapHeap;         // 08
@@ -5531,18 +5437,8 @@ struct BSSimpleList_ReferenceEffect_ptr   // the members used here
     BSSimpleList_ReferenceEffect_ptr* m_pkNext;   // 0x08
 };
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSSimpleList_ReferenceEffect_RemoveAll(BSSimpleList_ReferenceEffect_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -5618,7 +5514,6 @@ namespace ns_BGSSaveLoadScrapBuffer_SetBufferSize {
 extern "C" void ScrapHeap_Deallocate(void* allocator, void* data);
 extern "C" void BGSSaveLoadScrapBuffer_AllocateBuffer(void* self, uint32_t count);
 
-class ScrapHeap;
 struct BGSSaveLoadScrapBuffer {
     void* pBuffer;
     ScrapHeap* pScrapHeap;

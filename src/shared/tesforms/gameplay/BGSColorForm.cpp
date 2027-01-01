@@ -433,10 +433,6 @@ void BGSColorForm_dtor(BGSColorForm* apThis)
 // @f4 0x1404a8bd0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSColorForm_137_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -458,10 +454,7 @@ ConcreteFormFactory<BGSColorForm, 137>* ConcreteFormFactory_BGSColorForm_137_sca
 {
     object->ConcreteFormFactory<BGSColorForm, 137>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -471,10 +464,6 @@ ConcreteFormFactory<BGSColorForm, 137>* ConcreteFormFactory_BGSColorForm_137_sca
 // @f4 0x1404a8c40
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSColorForm_137_101_4_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -496,10 +485,7 @@ ConcreteFormFactory<BGSColorForm, 137>* ConcreteObjectFormFactory_BGSColorForm_1
 {
     object->ConcreteFormFactory<BGSColorForm, 137>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -508,10 +494,6 @@ ConcreteFormFactory<BGSColorForm, 137>* ConcreteObjectFormFactory_BGSColorForm_1
 
 // @f4 0x1404a8cb0
 namespace ns_BGSColorForm_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct BGSLocalizedString
 {
 	char data[0x10];
@@ -538,9 +520,7 @@ BGSColorForm* BGSColorForm_scalar_deleting_dtor(BGSColorForm* apThis, unsigned i
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -548,11 +528,6 @@ BGSColorForm* BGSColorForm_scalar_deleting_dtor(BGSColorForm* apThis, unsigned i
 
 // @f4 0x1404a8d30  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSColorForm_137_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 class TESFileArray;
@@ -611,9 +586,7 @@ template<>
 // src: PC_PDB_2019 0x1404a8d30
 TESForm* ConcreteFormFactory<BGSColorForm, 137>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BGSColorForm), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSColorForm), 0, false);
     return new (storage) BGSColorForm;
 }
 }   // namespace ns_ConcreteFormFactory_BGSColorForm_137_Create

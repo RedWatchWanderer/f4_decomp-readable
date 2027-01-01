@@ -334,13 +334,8 @@ ConcreteFormFactory<BGSMenuIcon, 10>::~ConcreteFormFactory()
 
 // @f4 0x1404b4ae0
 namespace ns_ConcreteFormFactory_BGSMenuIcon_10_scalar_deleting_dtor {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(void* factory);
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* initFlag);
-void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
 
 class BGSMenuIcon {  // src: RTTI
 };
@@ -354,10 +349,7 @@ public:
     }
 
     static void FreeMemory(void* ptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
     }
 };
 
@@ -376,10 +368,6 @@ ConcreteFormFactory<BGSMenuIcon, 10>* ConcreteFormFactory_BGSMenuIcon_10_scalar_
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSMenuIcon_10_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfBGSMenuIcon; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfBGSMenuIcon(void* object, uint32_t flags) {
@@ -387,10 +375,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSMenuIcon(void* object, uint32_t flags)
     IFormFactory_UnregisterFormFactory(10);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -406,15 +391,11 @@ struct BGSMenuIcon
     void* m20; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSMenuIcon_vftable_TESForm[];
 extern unsigned char BGSMenuIcon_vftable_TESIcon[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESForm_dtor(void*);
 void* TESForm_ClearData(BGSMenuIcon*, int);
 void* TESTexture_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSMenuIcon_scalar_deleting_dtor(BGSMenuIcon* apArg1, int apArg2)
 {
@@ -425,11 +406,7 @@ void* BGSMenuIcon_scalar_deleting_dtor(BGSMenuIcon* apArg1, int apArg2)
     TESForm_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -437,13 +414,9 @@ void* BGSMenuIcon_scalar_deleting_dtor(BGSMenuIcon* apArg1, int apArg2)
 
 // @f4 0x1404b4c50  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMenuIcon_10_Create {
-extern "C" void MemoryManager_UpdateInitState(void* self, void* src);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool a4);
 extern "C" void TESForm_ctor(void* self);
 extern "C" void TESIcon_ctor(void* self);
 extern "C" void TESForm_InitializeData(void* self);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint8_t BGSMenuIcon_vftable_TESForm;
 extern "C" uint8_t BGSMenuIcon_vftable_TESIcon;
 
@@ -454,10 +427,7 @@ struct TESForm {
 
 extern "C" TESForm* ConcreteFormFactory_BGSMenuIcon_10_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    TESForm* obj = static_cast<TESForm*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false));
+    TESForm* obj = static_cast<TESForm*>(MemoryManager::Instance().Allocate(0x30, 0, false));
     if (obj != nullptr) {
         TESForm_ctor(obj);
         TESIcon_ctor(reinterpret_cast<uint8_t*>(obj) + 0x20);

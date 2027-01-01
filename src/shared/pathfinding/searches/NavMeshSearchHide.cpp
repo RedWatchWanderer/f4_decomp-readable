@@ -5,6 +5,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/RefCounted.h"
 #include "shared/BSPathingLockData.h"
+#include "MemoryManager.h"
 
 // @f4 0x14078a020  shared/pathfinding/searches/NavMeshSearchHide.cpp:139
 namespace ns_NavMeshSearchHide_ctor {
@@ -123,8 +124,6 @@ extern "C" void BSNavmeshSearchFilters_dtor(BSNavmeshSearchFilters* self)
 }   // namespace ns_BSNavmeshSearchFilters_dtor
 
 // @f4 0x14078a610
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSNavmeshSearchFilters_dtor(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
@@ -134,11 +133,7 @@ void* BSNavmeshSearchHideFilter_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNavmeshSearchFilters_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -153,9 +148,6 @@ struct HeapPool
 	void MemoryManager_UpdateInitState(int32_t* a_initState);
 	void MemoryManager_Deallocate(void* a_memory, int32_t a_flags);
 };
-
-extern HeapPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 class NavMeshSearchHide
 {
@@ -174,9 +166,7 @@ NavMeshSearchHide* NavMeshSearchHide::NavMeshSearchHide_scalar_deleting_dtor(uin
 {
 	this->NavMeshSearchHide::~NavMeshSearchHide();
 	if (a_flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this, 0);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

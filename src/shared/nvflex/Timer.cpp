@@ -196,10 +196,6 @@ namespace ns_std_Allocate_char_Timer {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
 };
@@ -207,10 +203,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 Item* std_Allocate_char_Timer(size_t _Count)
@@ -552,11 +545,6 @@ void std_sort_heap_char_NVFlex_printTimerInfo_6_compCharStar(void* _First, void*
 
 // @f4 0x140272770  VC/list:706
 namespace ns_std_List_alloc_ctor {
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // A node of a doubly linked list with a 16-byte value.
 struct ListNode
 {
@@ -580,9 +568,7 @@ List* List::std_List_alloc_ctor()
 {
 	m_head = 0;
 	m_size = 0;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ListNode* node = static_cast<ListNode*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(ListNode), 0, false));
+	ListNode* node = static_cast<ListNode*>(MemoryManager::Instance().Allocate(sizeof(ListNode), 0, false));
 	if (!node)
 		std::_Xbad_alloc();
 	node->m_next = node;
@@ -594,11 +580,6 @@ List* List::std_List_alloc_ctor()
 
 // @f4 0x1402727e0  VC/list:829
 namespace ns_std_List_buy_ctor {
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // A node of a doubly linked list with a 16-byte value.
 struct ListNode
 {
@@ -622,9 +603,7 @@ List* List::std_List_buy_ctor()
 {
 	m_head = 0;
 	m_size = 0;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ListNode* node = static_cast<ListNode*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(ListNode), 0, false));
+	ListNode* node = static_cast<ListNode*>(MemoryManager::Instance().Allocate(sizeof(ListNode), 0, false));
 	if (!node)
 		std::_Xbad_alloc();
 	node->m_next = node;
@@ -757,12 +736,6 @@ namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(void);
 }
 
-extern unsigned char MemoryManager_Instance_cbuffer[];   // MemoryManager allocation buffer for the node allocator
-extern unsigned MemoryManager_Instance_uiinitFence;          // the buffer's initialization fence
-
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned* initFence);                          // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned int align, bool zeroed); // MemoryManager::Allocate        // src: PDB 1.10.155
-
 // One list node holding a pair of doubles.  // src: PDB 1.10.155
 struct std__List_node_std_pair_double_double_void_ptr
 {
@@ -786,10 +759,7 @@ std_list_std_pair_double_double* std_list_ctor(std_list_std_pair_double_double* 
     self->_Myhead = nullptr;
     self->_Mysize = 0;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    std__List_node_std_pair_double_double_void_ptr* node = (std__List_node_std_pair_double_double_void_ptr*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(std__List_node_std_pair_double_double_void_ptr), 0, false);
+    std__List_node_std_pair_double_double_void_ptr* node = (std__List_node_std_pair_double_double_void_ptr*)MemoryManager::Instance().Allocate(sizeof(std__List_node_std_pair_double_double_void_ptr), 0, false);
     if (node == nullptr)
     {
         std::_Xbad_alloc();
@@ -841,43 +811,21 @@ void* std_map_ctor_long(std_map_char_ptr_std_pair_long_double_std_less_char* apA
 
 // @f4 0x140272ba0  VC/list:712
 namespace ns_std_List_alloc_dtor {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_List_alloc_dtor(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 }   // namespace ns_std_List_alloc_dtor
 
 // @f4 0x140272be0
 namespace ns_std_List_buy_dtor {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_List_buy_dtor(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 }   // namespace ns_std_List_buy_dtor
 
@@ -953,145 +901,71 @@ void* std_Tree_dtor_long(std__Tree* head)
 
 // @f4 0x140272ce0  VC/xtree:782
 namespace ns_std_Tree_alloc_dtor_char_double {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_alloc_dtor_char_double(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 }   // namespace ns_std_Tree_alloc_dtor_char_double
 
 // @f4 0x140272d20  VC/xtree:782
 namespace ns_std_Tree_alloc_dtor_long {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_alloc_dtor_long(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 }   // namespace ns_std_Tree_alloc_dtor_long
 
 // @f4 0x140272d60
 namespace ns_std_Tree_buy_dtor_char_double {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_buy_dtor_char_double(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 }   // namespace ns_std_Tree_buy_dtor_char_double
 
 // @f4 0x140272da0
 namespace ns_std_Tree_buy_dtor_long {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_buy_dtor_long(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 }   // namespace ns_std_Tree_buy_dtor_long
 
 // @f4 0x140272de0
 namespace ns_std_Tree_comp_dtor_char_double {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_comp_dtor_char_double(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 }   // namespace ns_std_Tree_comp_dtor_char_double
 
 // @f4 0x140272e20
 namespace ns_std_Tree_comp_dtor_long {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_comp_dtor_long(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 }   // namespace ns_std_Tree_comp_dtor_long
 
 // @f4 0x140272e60  VC/list:1091
 namespace ns_std_list_dtor {
-struct MemoryManager;
 struct ListNode;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 inline void ReleaseListNode(ListNode* node)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    MemoryManager::Instance().Deallocate(node, false);
 }
 
 struct std_list_std_pair_double_double
@@ -1113,11 +987,6 @@ void std_list_std_pair_double_double::std_list_dtor()
 // @f4 0x140272eb0
 namespace ns_std_map_dtor_char_double {
 extern "C" void std_Tree_erase_Tmap_traits_char_double_Timer(void* self, void* value, void* field, void* node);
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-extern "C" void MemoryManager_Deallocate(void* manager, void* object, bool unk);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 // The node held by the owner.  src: reasoned name
 struct Node
@@ -1141,9 +1010,7 @@ void std_map_dtor_char_double(std_map_char_ptr_double_std_less_char* self)
     }
 
     Node* object = self->_Myhead;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_std_map_dtor_char_double
 
@@ -1193,10 +1060,6 @@ struct std_vector_char_ptr {
 struct Cache;
 
 extern void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 
 // Releases the held entry through the cache, then clears the slot.
 void std_vector_char_std_allocator_char_dtor_Timer(std_vector_char_ptr* self)
@@ -1204,9 +1067,7 @@ void std_vector_char_std_allocator_char_dtor_Timer(std_vector_char_ptr* self)
     if (self->_Myfirst) {
         ((void (*)(std_vector_char_ptr*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
         void* entry = self->_Myfirst;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, 0);
+        MemoryManager::Instance().Deallocate(entry, false);
         self->_Myfirst = 0;
         self->_Mylast = 0;
         self->_Myend = 0;
@@ -1216,11 +1077,6 @@ void std_vector_char_std_allocator_char_dtor_Timer(std_vector_char_ptr* self)
 
 // @f4 0x140273340  VC/xtree:841
 namespace ns_std_Tree_alloc_Buyheadnode_long {
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
-
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
@@ -1241,10 +1097,7 @@ static inline void linkSelf(void** slot, void* self)
 
 Node* std_Tree_alloc_Buyheadnode_long()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
-
-    Node* node = static_cast<Node*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, 0));
+    Node* node = static_cast<Node*>(MemoryManager::Instance().Allocate(0x38, 0, false));
     if (!node)
         std::_Xbad_alloc();
 
@@ -1269,19 +1122,9 @@ struct std__Tree_node_std_pair_char_double_void_ptr
     bool _Isnil;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
-
 inline void FreeTreeNode(std__Tree_node_std_pair_char_double_void_ptr* node)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    MemoryManager::Instance().Deallocate(node, false);
 }
 
 void std_Tree_Erase_char_double(OrderedTree* tree, std__Tree_node_std_pair_char_double_void_ptr* _Rootnode)
@@ -1297,12 +1140,6 @@ void std_Tree_Erase_char_double(OrderedTree* tree, std__Tree_node_std_pair_char_
 
 // @f4 0x140273450  VC/xtree:2060
 namespace ns_std_Tree_Erase_long {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct std__Tree_node_std_pair_char_std_pair_long_double_void_ptr
 {
     std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Left;     // 0x00
@@ -1324,67 +1161,32 @@ void Tree::std_Tree_Erase_long(std__Tree_node_std_pair_char_std_pair_long_double
     {
         std_Tree_Erase_long(node->_Right);
         node = node->_Left;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Rootnode, false);
+        MemoryManager::Instance().Deallocate(_Rootnode, false);
     }
 }
 }   // namespace ns_std_Tree_Erase_long
 
 // @f4 0x1402734d0  VC/list:777
 namespace ns_std_List_alloc_Freeheadnode {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_List_alloc_Freeheadnode(void*, void* _Pnode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
+    MemoryManager::Instance().Deallocate(_Pnode, false);
 }
 }   // namespace ns_std_List_alloc_Freeheadnode
 
 // @f4 0x140273510  VC/xtree:862
 namespace ns_std_Tree_alloc_Freeheadnode_char_double {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_alloc_Freeheadnode_char_double(void*, void* _Pnode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
+    MemoryManager::Instance().Deallocate(_Pnode, false);
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_char_double
 
 // @f4 0x140273550  VC/xtree:862
 namespace ns_std_Tree_alloc_Freeheadnode_long {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_alloc_Freeheadnode_long(void*, void* _Pnode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
+    MemoryManager::Instance().Deallocate(_Pnode, false);
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_long
 
@@ -1398,18 +1200,6 @@ namespace std {
     template <class T> class allocator;
     template <class T, class A> class vector;
 }
-
-class MemoryManager {
-    friend class std::vector<char const*, std::allocator<char const*> >;
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-public:
-    void* Allocate(unsigned __int64 bytes, unsigned int align, bool clear);
-    void Deallocate(void* block, bool aligned);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 namespace std {
     template <class T, class A> class vector : public _Container_base0 {
@@ -1425,14 +1215,10 @@ namespace std {
 // src: PC_PDB_2019 0x140273610
 void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigned __int64 _Count)
 {
-    MemoryManager* manager = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-
     char const** fresh = nullptr;
     if (_Count != 0) {
         if (_Count <= 0x1fffffffffffffffull) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            fresh = static_cast<char const**>(manager->Allocate(_Count * 8, 0, false));
+            fresh = static_cast<char const**>(MemoryManager::Instance().Allocate(_Count * 8, 0, false));
         }
         if (!fresh)
             std::_Xbad_alloc();
@@ -1444,9 +1230,7 @@ void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigne
     char* oldFirst = _Myfirst;
     ptrdiff_t oldCount = (_Mylast - _Myfirst) >> 3;
     if (oldFirst) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        manager->Deallocate(oldFirst, false);
+        MemoryManager::Instance().Deallocate(oldFirst, false);
     }
 
     _Orphan_all();
@@ -1564,12 +1348,7 @@ void std_Tree_Tidy_long(std__Tree* owner) {
 
 // @f4 0x140273800  VC/vector:1535
 namespace ns_std_vector_char_std_allocator_char_Tidy_Timer {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct std_vector_char_ptr {
     void* _Myfirst;
@@ -1584,10 +1363,7 @@ extern "C" void std_vector_char_std_allocator_char_Tidy_Timer(std_vector_char_pt
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;
@@ -1608,10 +1384,6 @@ namespace ns_std_Wrap_alloc_std_allocator_char_allocate_Timer {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
 };
@@ -1619,10 +1391,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -1648,10 +1417,6 @@ namespace ns_std_allocator_char_allocate_Timer {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
 };
@@ -1659,10 +1424,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -1765,39 +1527,17 @@ void std_list_clear(list* self)
 
 // @f4 0x140273ac0  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_Timer {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Wrap_alloc_std_allocator_char_deallocate_Timer(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_Timer
 
 // @f4 0x140273b00  VC/xmemory0:585
 namespace ns_std_allocator_char_deallocate_Timer {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_char_deallocate_Timer(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_char_deallocate_Timer
 
@@ -1892,9 +1632,7 @@ TreeIterator std__Tree::std_Tree_erase_Tmap_traits_char_double_Timer(TreeIterato
 // @f4 0x140273c50  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_char_double_Timer_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
-extern int MemoryManager_Instance_uiinitFence;
 struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
-extern Allocator MemoryManager_Instance_cbuffer;
 struct std__Tree_node_std_pair_char_double_void_ptr{std__Tree_node_std_pair_char_double_void_ptr* _Left;std__Tree_node_std_pair_char_double_void_ptr* _Parent;std__Tree_node_std_pair_char_double_void_ptr* _Right;char _Color;char _Isnil;};
 template<class T> void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
 struct std__Tree{
@@ -2105,8 +1843,7 @@ std__Tree::iterator std__Tree::std_Tree_erase_Tmap_traits_char_double_Timer_2(co
         _Color(_Fixnode) = _Black;  // ensure stopping node is black
     }
 
-    if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(_Erasednode,false);
+    MemoryManager::Instance().Deallocate(_Erasednode,false);
 
     if (0 < _Mysize)
         --_Mysize;
@@ -2211,8 +1948,7 @@ inline void FreeTreeMemory(void* p){if(std_Alloc_destroy_Fn_data)std_Alloc_destr
 struct String {union {wchar_t buffer[8];wchar_t* pointer;};size_t size,capacity;};
 struct std__Tree_node_std_pair_char_std_pair_long_double_void_ptr {std__Tree_node_std_pair_char_std_pair_long_double_void_ptr *_Left,*_Parent,*_Right;char _Color,_Isnil;unsigned short field1a;unsigned int field1c;};
 template<class T> inline void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*,int*);
+
 struct std__Tree {typedef std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Nodeptr;std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Myhead;size_t _Mysize;
     enum
     {
@@ -2530,8 +2266,7 @@ std__Tree::iterator std__Tree::std_Tree_erase_Tmap_traits_char_pair_Timer_2(cons
 
     }
 
-    if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(_Erasednode,false);
+    MemoryManager::Instance().Deallocate(_Erasednode,false);
 
     if (0 < _Mysize)
 
@@ -2604,11 +2339,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Timer()
 
 // @f4 0x1429be3a0  shared/nvflex/timer.cpp:30
 namespace ns_init_NVFlex_timeStack {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 void std_Wrap_alloc_ctor_List_node(void* object);
 void atexit_NVFlex_timeStack();
 
@@ -2636,10 +2366,7 @@ void init_NVFlex_timeStack()
         std_Wrap_alloc_ctor_List_node(&allocator1);
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    Node* node = (Node*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    Node* node = (Node*)MemoryManager::Instance().Allocate(0x20, 0, false);
     if (!node)
         std::_Xbad_alloc();
 
@@ -2748,24 +2475,6 @@ namespace ns_init_NVFlex_timingsCountAndLast {
 extern "C" void atexit_atonexit(void (*)(void));
 extern "C" void atexit_NVFlex_timingsCountAndLast();
 
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t a_size, unsigned int a_alignment, bool a_aligned);
-
-protected:
-    static void UpdateInitState(char* a_buffer, unsigned int* a_initFence);
-};
-
 namespace std {
     __declspec(dllimport, noreturn) void _Xbad_alloc();
 
@@ -2793,7 +2502,7 @@ namespace std {
 
         T* allocate(size_t a_count)
         {
-            T* p = static_cast<T*>(MemoryManager::GetSingleton()->Allocate(a_count * sizeof(T), 0, false));
+            T* p = static_cast<T*>(MemoryManager::Instance().Allocate(a_count * sizeof(T), 0, false));
             if (!p) {
                 std::_Xbad_alloc();
             }
@@ -2861,30 +2570,17 @@ struct NVFlexTimeNode {
 extern "C" {
     extern NVFlexTimeNode* NVFlex_timeStack;
     extern size_t NVFlex_timeStack_Mysize;
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
     void std_Wrap_alloc_ctor_List_node(void* apAlloc);
     void std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache(void* apAlloc, NVFlexTimeNode** apPtr);
     void std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache_2(void* apAlloc, void* apPair);
 }
-
-class MemoryManager {
-public:
-    void Deallocate(void* apMem, bool abAligned);
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-    friend struct NVFlexWrapAlloc;
-};
 
 struct NVFlexWrapAlloc {
     NVFlexWrapAlloc() { std_Wrap_alloc_ctor_List_node(this); }
     void DestroyPtr(NVFlexTimeNode** apPtr) { std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache(this, apPtr); }
     void DestroyVal(void* apPair) { std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache_2(this, apPair); }
     void Deallocate(NVFlexTimeNode* apMem) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(apMem, false);
+        MemoryManager::Instance().Deallocate(apMem, false);
     }
 };
 
@@ -2926,11 +2622,7 @@ namespace ns_atexit_NVFlex_timings {
 extern "C" void std_Tree_erase_Tmap_traits_char_double_Timer(void* a, void* b, void* c, void* d);
 extern "C" void std_Wrap_alloc_ctor_Tree_node_char(void* self);
 extern "C" void std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache(void* self, void* ptr);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* NVFlex_timings;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" void atexit_NVFlex_timings()
 {
@@ -2947,10 +2639,7 @@ extern "C" void atexit_NVFlex_timings()
     std_Wrap_alloc_ctor_Tree_node_char(local);
     std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache(local, reinterpret_cast<uint8_t*>(rbx) + 0x10);
     std_Wrap_alloc_ctor_Tree_node_char(local);
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+    MemoryManager::Instance().Deallocate(rbx, false);
 }
 }   // namespace ns_atexit_NVFlex_timings
 
@@ -2959,11 +2648,7 @@ namespace ns_atexit_NVFlex_timingsCountAndLast {
 extern "C" void std_Tree_erase_Tmap_traits_char_pair_Timer(void* a, void* b, void* c, void* d);
 extern "C" void std_Wrap_alloc_ctor_long(void* self);
 extern "C" void std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_2(void* self, void* ptr);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* NVFlex_timingsCountAndLast;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" void atexit_NVFlex_timingsCountAndLast()
 {
@@ -2980,9 +2665,6 @@ extern "C" void atexit_NVFlex_timingsCountAndLast()
     std_Wrap_alloc_ctor_long(local);
     std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_2(local, reinterpret_cast<uint8_t*>(rbx) + 0x10);
     std_Wrap_alloc_ctor_long(local);
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+    MemoryManager::Instance().Deallocate(rbx, false);
 }
 }   // namespace ns_atexit_NVFlex_timingsCountAndLast

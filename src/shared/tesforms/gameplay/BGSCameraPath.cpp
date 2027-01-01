@@ -98,12 +98,7 @@ void BGSCameraPath::InitializeData()
 
 // @f4 0x14049f4f0  shared/tesforms/gameplay/BGSCameraPath.cpp:133
 namespace ns_BGSCameraPath_ClearData {
-extern unsigned char MemoryManager_Instance_cbuffer[];     // MemoryManager cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;            // MemoryManager uiinitFence
 extern "C" __declspec(thread) unsigned char TESDataHandler_bSaveLoad;
-
-void MemoryManager_UpdateInitState(void* manager, unsigned* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 class BGSCameraShot;
 class BGSCameraPath;
@@ -163,9 +158,7 @@ void BGSCameraPath::ClearData()
         if (cur)
         {
             BSSimpleList_BGSCameraShot_RemoveAll(cur, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, cur, false);
+            MemoryManager::Instance().Deallocate(cur, false);
         }
         ShotList.m_pkNext = next;
     }
@@ -460,17 +453,6 @@ public:
     uint8_t pad08[0x10 - 0x08];
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: modding community (BSSimpleList)
 template <class T>
 class BSSimpleList
@@ -479,7 +461,7 @@ public:
     struct Node
     {
         Node(T item) : m_item(item), m_pkNext(0) {}
-        void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
+        void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
         T m_item;       // 00
         Node* m_pkNext;   // 08
@@ -749,16 +731,6 @@ typedef BSSimpleList<BGSCameraShot *> ShotListT;
 extern void BSSimpleList_BGSCameraShot_Remove(ShotListT *self, BGSCameraShot *const &item, void *apDeallocateFn, void *apArg);
 extern void BSSimpleList_BGSCameraShot_RemoveAll(ShotListT *self, void *apDeallocateFn, void *apArg);
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
-static __forceinline MemoryManager *GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
-
 class BGSCameraPath : public TESForm {
 public:
     virtual void InitItemImpl();
@@ -789,7 +761,7 @@ void BGSCameraPath::InitItemImpl() {
                     plist->m_item = pnext->m_item;
                     pnext->m_pkNext = 0;
                     BSSimpleList_BGSCameraShot_RemoveAll(pnext, 0, 0);
-                    MemoryManager_Deallocate(GetMemoryManager(), pnext, false);
+                    MemoryManager::Instance().Deallocate(pnext, false);
                 } else {
                     plist->m_item = 0;
                 }
@@ -901,16 +873,6 @@ struct AllocContext
 	int32_t saved;
 };
 
-class MemoryManager  // src: RTTI
-{
-public:
-	void MemoryManager_UpdateInitState(int32_t* a_state);  // initialize
-	void* Allocate(size_t a_size, uint32_t a_alignment, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 struct FormArrayStorage
 {
 	FormArrayStorage()
@@ -935,9 +897,7 @@ public:
 
 	static void* operator new(size_t a_size)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+		return MemoryManager::Instance().Allocate(a_size, 0, false);
 	}
 	static void operator delete(void* a_memory);
 };
@@ -1183,26 +1143,6 @@ namespace ns_BGSCameraPath_InsertChildAtIndex {
 // BGSCameraPath::InsertChildAtIndex: links a child camera path into this path's child list at the given index
 // (-1 appends), creating the list on first use and fixing up the parent and previous-path links.
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager storage (cbuffer)
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence (uiinitFence)
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 // src: PC_PDB_2019 (NiFormArray : NiTLargePrimitiveArray<TESForm*>)
 class NiFormArray
 {
@@ -1217,7 +1157,7 @@ public:
     }
     virtual ~NiFormArray();
 
-    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 
     unsigned int GetSize() const { return m_uiSize; }
@@ -1810,11 +1750,6 @@ extern "C" NiTLargePrimitiveArray* NiTLargePrimitiveArray_TESForm_ctor(NiTLargeP
 
 // @f4 0x1404a11d0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_BGSCameraShot_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_BGSCameraShot_dtor(ListNode* list)
 {
@@ -1824,9 +1759,7 @@ void BSSimpleList_BGSCameraShot_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_BGSCameraShot_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -1861,10 +1794,6 @@ ConcreteFormFactory<BGSCameraPath, 100>::~ConcreteFormFactory()
 
 // @f4 0x1404a1300
 namespace ns_BSSimpleList_BGSCameraShot_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_BGSCameraShot_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -1879,10 +1808,7 @@ Cls* Cls::BSSimpleList_BGSCameraShot_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_BGSCameraShot_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1891,10 +1817,6 @@ Cls* Cls::BSSimpleList_BGSCameraShot_scalar_deleting_dtor(int flags)
 // @f4 0x1404a1360
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSCameraPath_100_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1916,10 +1838,7 @@ ConcreteFormFactory<BGSCameraPath, 100>* ConcreteFormFactory_BGSCameraPath_100_s
 {
     object->ConcreteFormFactory<BGSCameraPath, 100>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1929,19 +1848,12 @@ ConcreteFormFactory<BGSCameraPath, 100>* ConcreteFormFactory_BGSCameraPath_100_s
 // @f4 0x1404a13d0
 namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable[];
 void NiFree_NiMemoryDefines(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1957,19 +1869,12 @@ void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_scalar_deleting_dtor(void
 // @f4 0x1404a1440
 namespace ns_NiTLargePrimitiveArray_TESForm_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable[];
 void NiFree_NiMemoryDefines(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTLargePrimitiveArray_TESForm_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1997,9 +1902,7 @@ void* BGSCameraPath_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSCameraPath_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2007,19 +1910,12 @@ void* BGSCameraPath_scalar_deleting_dtor(void* object, uint32_t flags)
 // @f4 0x1404a1510
 namespace ns_NiFormArray_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable[];
 void NiFree_NiMemoryDefines(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiFormArray_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2036,18 +1932,10 @@ void* NiFormArray_scalar_deleting_dtor(void** self, uint32_t flags) {
 namespace ns_BSSimpleList_BGSCameraShot_AddHead {
 struct ListItem;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAlloc(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Singly linked list node (BSSimpleList).
@@ -2091,12 +1979,6 @@ void BSSimpleList_BGSCameraShot_AddHead(BSSimpleList_BGSCameraShot_ptr* list, Li
 
 // @f4 0x1404a1620  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_BGSCameraShot_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_BGSCameraShot_ptr {
     explicit BSSimpleList_BGSCameraShot_ptr(void* const& value)
@@ -2131,11 +2013,7 @@ void BSSimpleList_BGSCameraShot_ptr::BSSimpleList_BGSCameraShot_AddTail(void* co
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_BGSCameraShot_ptr), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_BGSCameraShot_ptr), 0, false);
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_BGSCameraShot_ptr(item) : NULL;
         return;
     }
@@ -2491,18 +2369,8 @@ namespace ns_BSSimpleList_BGSCameraShot_RemoveAll {
 class BGSCameraShot;
 struct BSSimpleList_BGSCameraShot_ptr { BGSCameraShot* m_item; BSSimpleList_BGSCameraShot_ptr* m_pkNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSSimpleList_BGSCameraShot_RemoveAll(BSSimpleList_BGSCameraShot_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -2564,22 +2432,13 @@ struct BSSimpleList_BGSCameraShot_ptr
     BSSimpleList_BGSCameraShot_ptr* m_pkNext;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSSimpleList_BGSCameraShot_RemoveAll(BSSimpleList_BGSCameraShot_ptr* node, void* context, bool releaseValue);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 typedef void (*NodeDisposer)(BSSimpleList_BGSCameraShot_ptr*, void*);
 
 inline void FreeNode(BSSimpleList_BGSCameraShot_ptr* node)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    return MemoryManager::Instance().Deallocate(node, false);
 }
 
 void BSSimpleList_BGSCameraShot_RemoveHead(BSSimpleList_BGSCameraShot_ptr* head, NodeDisposer apDeallocateFn, void* apArg)

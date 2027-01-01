@@ -19,6 +19,7 @@
 #include "types/BGSSoundOutput.h"
 #include "types/TESTopic.h"
 #include "enums/BSContainer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402c0c20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionConversationBase_lambda_3917b636_operator_call {
@@ -1086,26 +1087,6 @@ TESTopic* TESForm_DefaultFormIDResolver_TESTopic_operator_call(Context* context,
 
 // @f4 0x1402c1e70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BGSScene {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<TESTopic*, BGSScene*>: one slot of the hash table.
 struct BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr {
     void* Key;
@@ -1121,7 +1102,7 @@ BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* BSTScatterTableEntry_TESTopic_pt
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1134,7 +1115,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSSceneAction_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSSceneAction_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1143,12 +1123,7 @@ void* BGSSceneAction_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1167,11 +1142,7 @@ struct BGSSceneActionConversationBase
     int iHeadTrackTargetA_iSize; // +0x78
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSSceneAction_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BGSSceneActionConversationBase*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1188,11 +1159,7 @@ BGSSceneActionConversationBase* BGSSceneActionConversationBase_scalar_deleting_d
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1200,26 +1167,6 @@ BGSSceneActionConversationBase* BGSSceneActionConversationBase_scalar_deleting_d
 
 // @f4 0x1402c1fa0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESTopic_BGSScene {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<TESTopic*, BGSScene*>: one slot of the hash table.
 struct TESTopicBGSSceneEntry {
     void* key;
@@ -1236,26 +1183,15 @@ struct TESTopicBGSSceneEntryAllocator {
 // Allocates the entry block for count entries.
 void* TESTopicBGSSceneEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TESTopic_BGSScene(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(TESTopicBGSSceneEntry), 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * sizeof(TESTopicBGSSceneEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESTopic_BGSScene
 
 // @f4 0x1402c2010  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESTopic_BGSScene {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_TESTopic_BGSScene(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESTopic_BGSScene
 
@@ -1453,9 +1389,6 @@ void* BSTScatterTableEntry_QValue_BGSScene(UnkObject* self) {
 
 // @f4 0x1402c2270  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESTopic_BGSScene {
-extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
-extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
-
 // Private stand-ins (Q5 debt): scatter table cells — 24 bytes, the chain
 // link at +0x10, the entry stored tagged in the first word.
 struct BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr {
@@ -1474,9 +1407,6 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* pTable;       // 0x20
 };
 
-void  MemoryManager_UpdateInitState(void* lock, void* state);
-void* MemoryManager_Allocate(void* lock, unsigned long long size, void* a3, void* a4);
-void  MemoryManager_Deallocate(void* lock, void* data, unsigned int flags);
 void  SetAt(BSTScatterTableBase* self, BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* table,
                     unsigned long long key, BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* cell);
 
@@ -1494,13 +1424,8 @@ void BSTScatterTableBase_Rehash_TESTopic_BGSScene(BSTScatterTableBase* self)
         newCount = 8;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* newTable = (BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr*)MemoryManager_Allocate(
-        &MemoryManager_Instance_cbuffer, static_cast<unsigned long long>(newCount) * 0x18,
-        NULL, NULL);
+    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* newTable = (BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr*)MemoryManager::Instance().Allocate(static_cast<unsigned long long>(newCount) * 0x18,
+        NULL, false);
 
     self->uiSize = newCount;
     self->uiFree = newCount;
@@ -1527,10 +1452,7 @@ void BSTScatterTableBase_Rehash_TESTopic_BGSScene(BSTScatterTableBase* self)
                 ++pentry;
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, 0);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESTopic_BGSScene

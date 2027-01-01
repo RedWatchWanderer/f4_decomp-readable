@@ -3567,11 +3567,6 @@ template void BSTEventSource<Workshop::WorkshopModeEvent>::RegisterSink(BSTEvent
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BSTSet {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -3591,10 +3586,7 @@ void BSTScatterTableBase_Rehash_BSTSet(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -3614,10 +3606,7 @@ void BSTScatterTableBase_Rehash_BSTSet(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BSTSet_PowerUtils_GridConnection_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSTSet
@@ -3628,11 +3617,6 @@ void BSTScatterTableBase_Rehash_BSTSet(unsigned char* table)
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BSTTuple3 {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -3652,10 +3636,7 @@ void BSTScatterTableBase_Rehash_BSTTuple3(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -3675,10 +3656,7 @@ void BSTScatterTableBase_Rehash_BSTTuple3(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectREFR_BSTArray_Workshop_2(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSTTuple3
@@ -5685,11 +5663,7 @@ bool PowerUtils::PowerGrid::UpdateDetectionForWirelessPower(TESObjectREFR& arRef
 
 // @f4 0x14024eba0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_054c0f92 {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char std_Func_impl_vftable_lambda_054c0f92;
-extern void MemoryManager_UpdateInitState(char* scratch, int* flag);
-extern void* MemoryManager_Allocate(char* scratch, size_t size, size_t align, size_t hint);
 
 namespace std
 {
@@ -5709,10 +5683,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_054c0f92(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -5731,7 +5702,6 @@ namespace std
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
-struct MemoryManager;
 struct PowerGrid;
 struct ConnectionVisitor;
 
@@ -5743,20 +5713,12 @@ struct ConnectionCallback
 };
 
 extern const void* const std_Func_impl_vftable_lambda_0fbe6c20[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 ConnectionCallback* std_Func_impl_Copy_lambda_0fbe6c20(const ConnectionCallback* source, ConnectionCallback* _Where)
 {
     if (!_Where)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        _Where = static_cast<ConnectionCallback*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 32, 0, false));
+        _Where = static_cast<ConnectionCallback*>(MemoryManager::Instance().Allocate(32, 0, false));
         if (!_Where)
         {
             std::_Xbad_alloc();
@@ -5771,9 +5733,6 @@ ConnectionCallback* std_Func_impl_Copy_lambda_0fbe6c20(const ConnectionCallback*
 
 // @f4 0x14024eca0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_1e2e2f32 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -5793,9 +5752,7 @@ Object* std_Func_impl_Copy_lambda_1e2e2f32(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x28, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -5810,7 +5767,6 @@ Object* std_Func_impl_Copy_lambda_1e2e2f32(Object* apThis, void* _Where)
 
 // @f4 0x14024ed20  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_8ecb0e8b {
-struct MemoryManager;
 struct GridAdjacencyVisitor
 {
     const void* vtable;
@@ -5819,19 +5775,13 @@ struct GridAdjacencyVisitor
     GridAdjacencyVisitor* std_Func_impl_Copy_lambda_8ecb0e8b(GridAdjacencyVisitor* destination) const;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* std_Func_impl_vftable_lambda_8ecb0e8b;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 GridAdjacencyVisitor* GridAdjacencyVisitor::std_Func_impl_Copy_lambda_8ecb0e8b(GridAdjacencyVisitor* _Where) const
 {
     if (!_Where)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        _Where = static_cast<GridAdjacencyVisitor*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false));
+        _Where = static_cast<GridAdjacencyVisitor*>(MemoryManager::Instance().Allocate(24, 0, false));
         if (!_Where)
             std::_Xbad_alloc();
     }
@@ -5846,12 +5796,8 @@ namespace ns_std_Func_impl_Copy_lambda_929d9fe2 {
 // FuncImpl::_Copy: std::_Func_impl<...>::_Copy, virtual slot 0. // src: RTTI (owner in pack.json)
 
 extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     extern char std_Func_impl_vftable_lambda_929d9fe2[];
     extern void* imp_Xbad_alloc_std_YAXXZ;
-    void MemoryManager_UpdateInitState(void*, void*);
-    void* MemoryManager_Allocate(void*, unsigned long long, unsigned long long, unsigned long long);
 }
 
 __declspec(noreturn) inline void bad_alloc()
@@ -5876,10 +5822,8 @@ struct FuncImpl {
 void* FuncImpl::_Copy(void* _Where)
 {
     if (_Where == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* p = 0;
-        if ((p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0)) == 0)
+        if ((p = MemoryManager::Instance().Allocate(0x28, 0, false)) == 0)
             bad_alloc();
         _Where = p;
     }
@@ -5893,7 +5837,6 @@ void* FuncImpl::_Copy(void* _Where)
 
 // @f4 0x14024ee10  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_9656ec23 {
-struct MemoryManager;
 struct GridConnectionVisitorVTable;
 struct GridConnectionVisitorContext;
 
@@ -5905,21 +5848,14 @@ struct GridConnectionVisitor
 };
 
 extern const GridConnectionVisitorVTable std_Func_impl_vftable_lambda_9656ec23;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 GridConnectionVisitor* std_Func_impl_Copy_lambda_9656ec23(const GridConnectionVisitor* visitor,
                                     GridConnectionVisitor* _Where)
 {
     if (!_Where)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         _Where = static_cast<GridConnectionVisitor*>(
-            MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(GridConnectionVisitor), 0, false));
+            MemoryManager::Instance().Allocate(sizeof(GridConnectionVisitor), 0, false));
         if (!_Where)
             std::_Xbad_alloc();
     }
@@ -5935,11 +5871,7 @@ namespace ns_std_Func_impl_Copy_lambda_99b9e662 {
 // std::_Func_impl callable-object copy thunk.
 // src: RTTI (?$_Func_impl::U?$_Callable_obj::V<lambda_99b9e662d59d0132ee41231>)
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char std_Func_impl_vftable_lambda_99b9e662;
-extern void MemoryManager_UpdateInitState(char* scratch, int* flag);
-extern void* MemoryManager_Allocate(char* scratch, size_t size, size_t align, size_t hint);
 
 namespace std
 {
@@ -5959,10 +5891,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_99b9e662(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -5977,11 +5906,6 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_99b9e662(FuncImpl* _Where)
 // @f4 0x14024ef00  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_a3113fde {
 extern char std_Func_impl_vftable_lambda_a3113fde;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
 
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -5990,10 +5914,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_lambda_a3113fde(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -6006,9 +5927,6 @@ CopyableBlock* std_Func_impl_Copy_lambda_a3113fde(CopyableBlock* source, Copyabl
 
 // @f4 0x14024ef70  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_ad2bacf6 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -6029,9 +5947,7 @@ Object* std_Func_impl_Copy_lambda_ad2bacf6(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x30, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6047,11 +5963,7 @@ Object* std_Func_impl_Copy_lambda_ad2bacf6(Object* apThis, void* _Where)
 
 // @f4 0x14024f000  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_c29ad068 {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char std_Func_impl_vftable_lambda_c29ad068;
-extern void MemoryManager_UpdateInitState(char* scratch, int* flag);
-extern void* MemoryManager_Allocate(char* scratch, size_t size, size_t align, size_t hint);
 
 namespace std
 {
@@ -6071,10 +5983,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_c29ad068(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -6088,7 +5997,6 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_c29ad068(FuncImpl* _Where)
 
 // @f4 0x14024f080  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_e0e04721 {
-struct MemoryManager;
 struct GridVisitorOperations;
 
 struct GridVisitor
@@ -6097,18 +6005,11 @@ struct GridVisitor
     uint8_t callable;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const GridVisitorOperations std_Func_impl_vftable_lambda_e0e04721;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateVisitor(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 GridVisitor* std_Func_impl_Copy_lambda_e0e04721(const GridVisitor* source, GridVisitor* _Where)
@@ -6128,11 +6029,6 @@ GridVisitor* std_Func_impl_Copy_lambda_e0e04721(const GridVisitor* source, GridV
 // @f4 0x14024f0e0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_f84b8c60 {
 extern char std_Func_impl_vftable_lambda_f84b8c60;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
 
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -6141,10 +6037,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_lambda_f84b8c60(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -6157,7 +6050,6 @@ CopyableBlock* std_Func_impl_Copy_lambda_f84b8c60(CopyableBlock* source, Copyabl
 
 // @f4 0x14024f150  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_054c0f92 {
-struct MemoryManager;
 struct GridVisitor;
 
 struct GridVisitorOperations
@@ -6175,21 +6067,12 @@ struct GridVisitor
     const GridVisitorOperations* operations;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 void std_Func_impl_Delete_this_lambda_054c0f92(GridVisitor* visitor, bool _Deallocate)
 {
     visitor->operations->destroy(visitor, false);
     if (_Deallocate)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, visitor, false);
+        MemoryManager::Instance().Deallocate(visitor, false);
     }
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_054c0f92
@@ -6200,20 +6083,12 @@ namespace ns_std_Func_impl_Delete_this_lambda_0fbe6c20 {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6244,20 +6119,12 @@ namespace ns_std_Func_impl_Delete_this_lambda_1e2e2f32 {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6284,12 +6151,6 @@ void Lambda1e2e2f32FuncImpl::_Delete_this(bool _Deallocate)
 
 // @f4 0x14024f270  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_8ecb0e8b {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct GridAdjacencyCallable
 {
     virtual void Copy();
@@ -6307,24 +6168,13 @@ void GridAdjacencyCallable::std_Func_impl_Delete_this_lambda_8ecb0e8b(bool _Deal
     Destroy(false);
     if (_Deallocate)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_8ecb0e8b
 
 // @f4 0x14024f2d0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_929d9fe2 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct CallableImpl {
     virtual void _Copy() = 0;
     virtual void _Move() = 0;
@@ -6340,12 +6190,7 @@ void std_Func_impl_Delete_this_GridConnection(CallableImpl* object, bool _Deallo
 
     if (_Deallocate)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_929d9fe2
@@ -6356,20 +6201,12 @@ namespace ns_std_Func_impl_Delete_this_lambda_9656ec23 {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6400,20 +6237,12 @@ namespace ns_std_Func_impl_Delete_this_lambda_99b9e662 {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6444,20 +6273,12 @@ namespace ns_std_Func_impl_Delete_this_lambda_a3113fde {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6488,20 +6309,12 @@ namespace ns_std_Func_impl_Delete_this_lambda_ad2bacf6 {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6532,20 +6345,12 @@ namespace ns_std_Func_impl_Delete_this_lambda_c29ad068 {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6576,20 +6381,12 @@ namespace ns_std_Func_impl_Delete_this_lambda_e0e04721 {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6620,20 +6417,12 @@ namespace ns_std_Func_impl_Delete_this_lambda_f84b8c60 {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -7208,11 +6997,7 @@ bool std__Func_class::std_Func_class_Local_GridConnection()
 
 // @f4 0x14024f9a0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_054c0f92 {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char std_Func_impl_vftable_lambda_054c0f92;
-extern void MemoryManager_UpdateInitState(char* scratch, int* flag);
-extern void* MemoryManager_Allocate(char* scratch, size_t size, size_t align, size_t hint);
 
 namespace std
 {
@@ -7232,10 +7017,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_054c0f92(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -7249,11 +7031,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_054c0f92(FuncImpl* _Where)
 
 // @f4 0x14024fa20  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_0fbe6c20 {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char std_Func_impl_vftable_lambda_0fbe6c20;
-extern void MemoryManager_UpdateInitState(char* scratch, int* flag);
-extern void* MemoryManager_Allocate(char* scratch, size_t size, size_t align, size_t hint);
 
 namespace std
 {
@@ -7273,10 +7051,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0fbe6c20(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -7290,9 +7065,6 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0fbe6c20(FuncImpl* _Where)
 
 // @f4 0x14024faa0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_1e2e2f32 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -7312,9 +7084,7 @@ Object* std_Func_impl_Move_lambda_1e2e2f32(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x28, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7330,11 +7100,6 @@ Object* std_Func_impl_Move_lambda_1e2e2f32(Object* apThis, void* _Where)
 // @f4 0x14024fb20  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_8ecb0e8b {
 extern char std_Func_impl_vftable_lambda_8ecb0e8b;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
 
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -7343,10 +7108,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_lambda_8ecb0e8b(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -7359,9 +7121,6 @@ CopyableBlock* std_Func_impl_Move_lambda_8ecb0e8b(CopyableBlock* source, Copyabl
 
 // @f4 0x14024fb90  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_929d9fe2 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -7381,9 +7140,7 @@ Object* std_Func_impl_Move_lambda_929d9fe2(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x28, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7399,11 +7156,6 @@ Object* std_Func_impl_Move_lambda_929d9fe2(Object* apThis, void* _Where)
 // @f4 0x14024fc10  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_9656ec23 {
 extern char std_Func_impl_vftable_lambda_9656ec23;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
 
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -7412,10 +7164,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_lambda_9656ec23(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -7428,11 +7177,7 @@ CopyableBlock* std_Func_impl_Move_lambda_9656ec23(CopyableBlock* source, Copyabl
 
 // @f4 0x14024fc80  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_99b9e662 {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char std_Func_impl_vftable_lambda_99b9e662;
-extern void MemoryManager_UpdateInitState(char* scratch, int* flag);
-extern void* MemoryManager_Allocate(char* scratch, size_t size, size_t align, size_t hint);
 
 namespace std
 {
@@ -7452,10 +7197,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_99b9e662(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-		_Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -7470,11 +7212,6 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_99b9e662(FuncImpl* _Where)
 // @f4 0x14024fd00  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_a3113fde {
 extern char std_Func_impl_vftable_lambda_a3113fde;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
 
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -7483,10 +7220,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_lambda_a3113fde(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -7499,9 +7233,6 @@ CopyableBlock* std_Func_impl_Move_lambda_a3113fde(CopyableBlock* source, Copyabl
 
 // @f4 0x14024fd70  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_ad2bacf6 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -7522,9 +7253,7 @@ Object* std_Func_impl_Move_lambda_ad2bacf6(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x30, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7540,7 +7269,6 @@ Object* std_Func_impl_Move_lambda_ad2bacf6(Object* apThis, void* _Where)
 
 // @f4 0x14024fe00  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_c29ad068 {
-struct MemoryManager;
 struct GridVisitorOperations;
 struct GridVisitorContext;
 struct GridAdjacencyMap;
@@ -7553,22 +7281,14 @@ struct GridVisitor
     std::allocator<GridVisitor> _Myal;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const GridVisitorOperations std_Func_impl_vftable_lambda_c29ad068;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 GridVisitor* std_Func_impl_Move_lambda_c29ad068(const GridVisitor* source, GridVisitor* _Where)
 {
     if (!_Where)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
         _Where = static_cast<GridVisitor*>(
-            MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(GridVisitor), 0, false));
+            MemoryManager::Instance().Allocate(sizeof(GridVisitor), 0, false));
         if (!_Where)
             std::_Xbad_alloc();
     }
@@ -7582,9 +7302,6 @@ GridVisitor* std_Func_impl_Move_lambda_c29ad068(const GridVisitor* source, GridV
 
 // @f4 0x14024fe80  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_e0e04721 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -7601,9 +7318,7 @@ Object* std_Func_impl_Move_lambda_e0e04721(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7616,11 +7331,6 @@ Object* std_Func_impl_Move_lambda_e0e04721(Object* apThis, void* _Where)
 // @f4 0x14024fee0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_f84b8c60 {
 extern char std_Func_impl_vftable_lambda_f84b8c60;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
 
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -7629,10 +7339,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_lambda_f84b8c60(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -9847,10 +9554,6 @@ namespace ns_std_allocator_allocate_lambda_1e2e2f32 {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t arRefr;  // 08
@@ -9862,10 +9565,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -9935,10 +9635,6 @@ namespace ns_std_allocator_allocate_lambda_929d9fe2 {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t bvalid;  // 08
@@ -9950,10 +9646,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -10062,24 +9755,6 @@ Elem32* std_allocator_allocate_lambda_99b9e662(void* self, unsigned __int64 _Cou
 
 // @f4 0x140252110  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_a3113fde {
-extern char     MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-	static MemoryManager& GetSingleton() throw()
-	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-	}
-	void* Allocate(uint64_t a_size, uint32_t a_alignment, bool a_aligned) throw();
-
-protected:
-	static void UpdateInitState(char* a_instance, uint32_t* a_state) throw();
-};
-
 namespace std { __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(); }
 
 // src: PC_PDB_2019 0x140252110 - std::allocator<_Func_impl<lambda,...>>::allocate (24-byte function object)
@@ -10095,7 +9770,7 @@ FuncImplStorage* FuncImplAllocator::std_allocator_allocate_lambda_a3113fde(size_
 	void* ptr = 0;
 	if (_Count == 0)
 		;
-	else if (static_cast<size_t>(-1) / sizeof(FuncImplStorage) < _Count || (ptr = MemoryManager::GetSingleton().Allocate(_Count * sizeof(FuncImplStorage), 0, false)) == 0)
+	else if (static_cast<size_t>(-1) / sizeof(FuncImplStorage) < _Count || (ptr = MemoryManager::Instance().Allocate(_Count * sizeof(FuncImplStorage), 0, false)) == 0)
 		std::_Xbad_alloc();
 	return static_cast<FuncImplStorage*>(ptr);
 }
@@ -10106,10 +9781,6 @@ namespace ns_std_allocator_allocate_lambda_ad2bacf6 {
 // std_allocator_allocate_lambda_ad2bacf6: allocates room for a_count 48-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
 
 struct Item {
     uint64_t unk00;  // 00
@@ -10123,10 +9794,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -10857,35 +10525,17 @@ hknpTriangleShape* hknpTriangleShape::createTriangleShape(hkVector4f const& a, h
 
 // @f4 0x1402530f0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_054c0f92 {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_allocator_deallocate_lambda_054c0f92(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_054c0f92
 
 // @f4 0x140253130  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_0fbe6c20 {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_allocator_deallocate_lambda_0fbe6c20(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_0fbe6c20
 
@@ -10897,163 +10547,78 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void std_allocator_deallocate_lambda_1e2e2f32(void* apArg1, void* apArg2, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+    MemoryManager::Instance().Deallocate(apArg2, false);
 }
 
 // @f4 0x1402531b0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_8ecb0e8b {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_allocator_deallocate_lambda_8ecb0e8b(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_8ecb0e8b
 
 // @f4 0x1402531f0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_929d9fe2 {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_allocator_deallocate_lambda_929d9fe2(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_929d9fe2
 
 // @f4 0x140253230  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_9656ec23 {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_allocator_deallocate_lambda_9656ec23(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_9656ec23
 
 // @f4 0x140253270  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_99b9e662 {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_allocator_deallocate_lambda_99b9e662(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_99b9e662
 
 // @f4 0x1402532b0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_a3113fde {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_allocator_deallocate_lambda_a3113fde(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_a3113fde
 
 // @f4 0x1402532f0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_ad2bacf6 {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_allocator_deallocate_lambda_ad2bacf6(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_ad2bacf6
 
 // @f4 0x140253330  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_c29ad068 {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_allocator_deallocate_lambda_c29ad068(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_c29ad068
 
 // @f4 0x140253370  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_e0e04721 {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_allocator_deallocate_lambda_e0e04721(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_e0e04721
 
 // @f4 0x1402533b0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_f84b8c60 {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_allocator_deallocate_lambda_f84b8c60(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_f84b8c60
 

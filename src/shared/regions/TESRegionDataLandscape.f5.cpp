@@ -2,23 +2,9 @@
 #include "f4_common.h"
 #include <math.h>
 #include "TESForm.h"
+#include "MemoryManager.h"
 
 // @f4 0x14028d140  shared/regions/TESRegionDataLandscape.cpp:145
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void*, bool);
-protected:
-    static void UpdateInitState(char*, unsigned*);
-};
 
 template<class T, int N> class DynamicMemoryManagementPol {};
 template<class T, int N, template<class, int> class Policy>
@@ -28,7 +14,7 @@ public:
     ~BSStringT() {
         T* buffer = pString;
         if (buffer) {
-            MemoryManager::GetSingleton().Deallocate(buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
             pString = 0;
         }
     }

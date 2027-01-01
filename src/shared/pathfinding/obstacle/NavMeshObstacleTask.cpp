@@ -23,6 +23,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x140766510  bsmain/BSModelDB.h:365
 // Capture object for the obstacle-task navigation-mesh operation lambda.
@@ -839,22 +840,14 @@ BSTSmartPointer_BSNavmesh* BSTSmartPointer_BSNavmesh::BSTSmartPointer_operator_a
 }   // namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleTask
 
 // @f4 0x140767a40
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void ObstacleTaskData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ObstacleTaskData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     ObstacleTaskData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -886,11 +879,6 @@ struct BSNavmeshObstacleData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* ObstacleTaskNavMeshOperation_scalar_deleting_dtor(ObstacleTaskNavMeshOperation* apArg1, int apArg2)
 {
     if (apArg1->spNavMesh != 0)
@@ -912,11 +900,7 @@ void* ObstacleTaskNavMeshOperation_scalar_deleting_dtor(ObstacleTaskNavMeshOpera
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

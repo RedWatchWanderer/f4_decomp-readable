@@ -105,10 +105,6 @@ public:
   }
 };
 class BSPathingLocation;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void BSPathingLocation_ctor_2(BSPathingLocation *,
                           const BSPathingLocation &) throw();
 extern void BSPathingLocation_dtor(BSPathingLocation *) throw();
@@ -141,9 +137,7 @@ public:
   BSPathingLOSMap(NiPoint3, float) throw();
   static void operator delete(void *) throw();
   static void *operator new(size_t n) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, n, 0, false);
+    return MemoryManager::Instance().Allocate(n, 0, false);
   }
 };
 class PathingRequestLOS {

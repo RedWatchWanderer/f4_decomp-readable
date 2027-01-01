@@ -353,10 +353,6 @@ namespace ns_ConcreteFormFactory_TESEyes_16_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESEyes_16_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteFormFactoryOfTESEyes; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteFormFactoryOfTESEyes(void* object, uint32_t flags) {
@@ -364,10 +360,7 @@ void* DeleteConcreteFormFactoryOfTESEyes(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(16);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -378,10 +371,6 @@ namespace ns_ConcreteObjectFormFactory_TESEyes_16_51_9_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESEyes_16_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfTESEyes; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfTESEyes(void* object, uint32_t flags) {
@@ -389,10 +378,7 @@ void* DeleteConcreteObjectFormFactoryOfTESEyes(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(16);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -400,11 +386,6 @@ void* DeleteConcreteObjectFormFactoryOfTESEyes(void* object, uint32_t flags) {
 
 // @f4 0x1405a41a0
 namespace ns_TESEyes_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // TESEyes (src: RTTI)
 struct TESEyes {
     const void* const* vtable;
@@ -437,28 +418,19 @@ TESEyes* TESEyes_ScalarDeletingDestructor(TESEyes* object, uint32_t flags)
     object->vtableTESFullName = BaseFormComponent_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_TESEyes_scalar_deleting_dtor
 
 // @f4 0x1405a4240  shared/formcomponents/TESForm.h:210
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void TESEyes_ctor(void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void ConcreteFormFactory_TESEyes_16_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 72, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(72, 0, false);
     if (result != 0) {
         TESEyes_ctor(result);
     }

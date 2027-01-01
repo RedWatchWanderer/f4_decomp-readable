@@ -165,18 +165,12 @@ public:
   }
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();
-
 class BaseTreeData {
 public:
   long uiRefCount;
   ~BaseTreeData() throw();
   static void operator delete(void *apMem) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Deallocate(apMem, false);
+    MemoryManager::Instance().Deallocate(apMem, false);
   }
 };
 class TESBoundObject {
@@ -987,18 +981,8 @@ void UpdateSkinnedTreeAnimationsFunctor_operator_call(uint8_t* self, uint8_t* ap
 namespace ns_NiPointer_BSTreeNode_scalar_deleting_dtor {
 struct NiPointer_BSTreeNode { BSTreeNode* m_pObject; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_BSTreeNode_scalar_deleting_dtor(NiPointer_BSTreeNode* self, uint32_t flags) {
@@ -1015,22 +999,15 @@ void* NiPointer_BSTreeNode_scalar_deleting_dtor(NiPointer_BSTreeNode* self, uint
 
 // @f4 0x1406981c0
 struct NiCullingProcess;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiCullingProcess_dtor(NiCullingProcess* process);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 NiCullingProcess* BSFadeNodeCuller_scalar_deleting_dtor(NiCullingProcess* process, uint32_t deletionFlags)
 {
     NiCullingProcess_dtor(process);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, process, false);
+        MemoryManager::Instance().Deallocate(process, false);
     }
     return process;
 }

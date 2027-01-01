@@ -3256,13 +3256,6 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(void* ap3D, void* visit
 
 // @f4 0x14029f2f0  VC/xmemory0:22
 namespace ns_std_Allocate_BSFlattenedBoneTree {
-// The scrap-heap manager and the word holding its one-time setup state.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 namespace std {
     __declspec(dllimport, noreturn) void _Xbad_alloc(void);
 }
@@ -3270,9 +3263,7 @@ namespace std {
 // Take a block from the shared scrap heap, setting the manager up on first use.
 inline void* ScrapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* std_Allocate_BSFlattenedBoneTree(size_t _Count)
@@ -3434,8 +3425,6 @@ namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUtils {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-class ScrapHeap;
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -3867,8 +3856,6 @@ struct TriShape {
     uint32_t uiNumCustomIndices;    // 180
 };
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSGraphics_gRenderer;
 extern const __m128 xmm_7f7fffff7f7fffff7f7fffff7f7fffff;
 extern const __m128 xmm_ff7fffffff7fffffff7fffffff7fffff;
@@ -3876,8 +3863,6 @@ extern const __m128 xmm_ff7fffffff7fffffff7fffffff7fffff;
 BSGraphics::TriShapeDataAccess* BSGraphics_Utility_GetTriShapeDataAccess(TriShape* shape, bool create);                                   // Utility::GetTriShapeDataAccess
 BSGraphics::TriShapeDataAccess* BSGraphics_Renderer_GetTriShapeDataAccess_IndexBuffer(void* renderer, IndexBuffer* buffer, bool create);  // Renderer::GetTriShapeDataAccess
 uint64_t BSGeometry_GetVertexDesc(TriShape* shape);                                                                        // BSGeometry::GetVertexDesc
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);                                                             // MemoryManager::UpdateInitState
-void* MemoryManager_GetThreadScrapHeap(void* manager);                                                                             // MemoryManager::GetThreadScrapHeap
 void* ScrapHeap_Allocate(void* scrapHeap, uint64_t size, uint64_t alignment);                                        // ScrapHeap::Allocate
 
 namespace BSDismember {
@@ -3950,10 +3935,7 @@ DismembermentData::DismembermentData(const InitParams& arInitParams)
         }
         uiVertDesc = BSGeometry_GetVertexDesc(pOriginalTri);
         uiStride = static_cast<uint32_t>((uiVertDesc << 2) & 0x3c);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        pFlags = static_cast<uint8_t*>(ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), uiNumTris, 16));
+        pFlags = static_cast<uint8_t*>(ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), uiNumTris, 16));
         memset(pFlags, 0, uiNumTris);
         const __m128 minExtents = _mm_load_ps(reinterpret_cast<const float*>(&xmm_7f7fffff7f7fffff7f7fffff7f7fffff));
         const __m128 maxExtents = _mm_load_ps(reinterpret_cast<const float*>(&xmm_ff7fffffff7fffffff7fffffff7fffff));
@@ -4171,7 +4153,6 @@ void BSScrapArray_BSDismember_ConnectedTRI_dtor(void)
 // @f4 0x14029ff20
 namespace ns_BSScrapArray_BSDismember_SortedBoneData_dtor {
 struct BSDismember_SortedBoneData;  // BSDismember::SortedBoneData
-class ScrapHeap;
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4545,19 +4526,8 @@ void BSDismember_ConnectedTRI_dtor(ConnectedTRI* self) {
 
 // @f4 0x1402a03f0  shared/tempeffects/BSDismember.h:368
 namespace ns_BSDismember_DismembermentData_dtor {
-class ScrapHeap;
-
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char BSGraphics_gRenderer;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 void BSGraphics_Renderer_ReleaseTriShapeDataAccess(void* pool, void* block);
 
@@ -4577,9 +4547,7 @@ void DismembermentData::BSDismember_DismembermentData_dtor()
 {
     if (pFlags)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), pFlags);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pFlags);
     }
     if (pTriData)
         BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, pTriData);
@@ -4911,11 +4879,6 @@ void std_Func_class_operator_call_BSFlattenedBoneTree(std__Func_class* self, int
 // @f4 0x1402a0870
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_NiPointer_BSSubIndexTriShape_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
 class NiRefObject {
@@ -4933,10 +4896,7 @@ NiRefObject** NiPointer_BSSubIndexTriShape_scalar_deleting_dtor(NiRefObject** ob
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4945,13 +4905,7 @@ NiRefObject** NiPointer_BSSubIndexTriShape_scalar_deleting_dtor(NiRefObject** ob
 
 // @f4 0x1402a08e0
 namespace ns_std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSFlattenedBoneTree;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* object, uint32_t flags)
@@ -4960,12 +4914,7 @@ void* std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4974,13 +4923,7 @@ void* std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* 
 
 // @f4 0x1402a0930
 namespace ns_std_Func_impl_scalar_deleting_dtor_BSFlattenedBoneTree {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSFlattenedBoneTree;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* object, uint32_t flags)
@@ -4989,12 +4932,7 @@ void* std_Func_impl_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5003,27 +4941,6 @@ void* std_Func_impl_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* 
 
 // @f4 0x1402a0980
 namespace ns_BSDismember_ConnectedTRI_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class BSScrapArrayAllocator {
 public:
@@ -5054,8 +4971,8 @@ public:
 namespace BSDismember {
     // src: PC_PDB_2019 (struct and member names, layout)
     struct ConnectedTRI {
-        static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
-        static void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
+        static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
+        static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
         uint64_t uiMyTriID;                    // 00
         BSScrapArray<unsigned int> EdgeIndex;  // 08
@@ -5075,13 +4992,7 @@ namespace BSDismember {
 
 // @f4 0x1402a0a00
 namespace ns_BSDismember_DismembermentData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSDismember_DismembermentData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSDismember_DismembermentData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5089,9 +5000,7 @@ void* BSDismember_DismembermentData_scalar_deleting_dtor(void* object, uint32_t 
     BSDismember_DismembermentData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5123,8 +5032,6 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_SortedBoneData::Sort
 
 // @f4 0x1402a0c30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_Clear {
-struct ScrapHeap;
-
 template <class Entry>
 struct ScrapArray
 {
@@ -5346,11 +5253,7 @@ void BSTObjectArena::Clear(bool freePages) {
 // @f4 0x1402a0fa0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSDismember {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSGraphics_gRenderer[];
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_GetThreadScrapHeap(void* mgr);
 void __fastcall ScrapHeap_Deallocate(void* heap, void* ptr);
 void __fastcall BSGraphics_Renderer_ReleaseTriShapeDataAccess(void* pool, void* ptr);
 }
@@ -5365,10 +5268,7 @@ struct Item {
 
     ~Item() {
         if (pBuf) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* heap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+            void* heap = MemoryManager::Instance().GetThreadScrapHeap();
             ScrapHeap_Deallocate(heap, pBuf);
         }
         if (pA) {
@@ -5448,7 +5348,6 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 // @f4 0x1402a1170  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_uint_BSTObjectArenaScrapAlignAlloc {
 // src: reasoned
-struct ScrapHeap;
 
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* memory);  // frees a scrap-heap block  src: reasoned
 
@@ -5540,7 +5439,6 @@ void SmartPointerQueue::BSTObjectArena_ClearFront_BSSubIndexTriShape(bool a_flag
 
 // @f4 0x1402a1260  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSDismember {
-struct ScrapHeap;
 struct WorkBlock;
 
 struct WorkRecord
@@ -5668,8 +5566,6 @@ void Object::FixedLengthMemoryManagementPol_char_4096_Deallocate(void** arpArray
 
 // @f4 0x1402a13e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_DestructItems {
-class ScrapHeap;
-
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator*);
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 
@@ -6450,7 +6346,6 @@ extern "C" void* BSTObjectArena_Reserve_BSSubIndexTriShape(BSTObjectArena* self)
 
 // @f4 0x1402a1c90  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSDismember {
-struct ScrapHeap;
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, size_t alignment);
 
 struct WorkRecord
@@ -6653,9 +6548,6 @@ int BSString::Format(char* apFormat, va_list aList)
 
 // @f4 0x1402a2210  VC/functional:239
 namespace ns_std_Func_impl_Copy_BSFlattenedBoneTree {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -6675,9 +6567,7 @@ Object* std_Func_impl_Copy_BSFlattenedBoneTree(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x28, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6696,20 +6586,12 @@ namespace ns_std_Func_impl_Delete_this_BSFlattenedBoneTree {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -6816,9 +6698,6 @@ bool std__Func_class::std_Func_class_Local_BSFlattenedBoneTree()
 
 // @f4 0x1402a23a0  VC/functional:239
 namespace ns_std_Func_impl_Move_BSFlattenedBoneTree {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -6838,9 +6717,7 @@ Object* std_Func_impl_Move_BSFlattenedBoneTree(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		_Where = MemoryManager::Instance().Allocate(0x28, 0, false);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6902,10 +6779,6 @@ namespace ns_std_allocator_allocate_BSFlattenedBoneTree {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t processBone;  // 08
@@ -6917,10 +6790,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 // The allocator object; this function does not use it.
@@ -6952,20 +6822,15 @@ struct ConnectedTRI {
 template BSTArrayIterator<ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin::ConnectedTRI> BSTArray<ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin::ConnectedTRI, BSScrapArrayAllocator>::begin();
 
 // @f4 0x1402a2520  VC/xmemory0:585
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_allocator_deallocate_BSFlattenedBoneTree(void*, void* block, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x1402a2560  bscore/BSTArray.inl:297

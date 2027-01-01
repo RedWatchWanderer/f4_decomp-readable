@@ -734,13 +734,10 @@ struct BSResource_REntryCache {  // src: reasoned name from the hashed slots and
 };
 
 extern BSResource_Entry BSResource_REntryCache_deadbeef_NiNode;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 BSResource_Entry* BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(BSResource_REntryCache* cache, const CacheKey& key);
 void BSResource_REntryCache_RemoveTombstones_NiNode(BSResource_REntryCache* cache);
 BSResource_Entry** BSResource_REntryCache_Search_NiNode(BSResource_REntryCache* cache, const CacheKey& key, BSResource_Entry* deletedEntry);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializationState);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(CacheKey* destination, const CacheKey& key);
 void BSResource_SDirectory2_Retrieve_Stream(const CacheValue* value, CacheValue** destination);
 void* BSResource_DAP_Allocate(uint32_t size);
@@ -849,10 +846,7 @@ BSResource_Entry* BSResource_REntryCache::GetOrInsert(const CacheKey& arID, cons
             }
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        BSResource_Entry* storage = static_cast<BSResource_Entry*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(BSResource_Entry), 0, false));
+        BSResource_Entry* storage = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
         if (storage) {
             BSResource_EntryBase_ctor_BSResourceEntryDB(&storage->key, arID);
             storage->pNext = nullptr;
@@ -1605,13 +1599,9 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ITempEffectFactory_vftable[];
 extern unsigned char ConcreteTempEffectFactory_BSTerrainEffect_0_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ITempEffectFactory_UnregisterFactory(int, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ConcreteTempEffectFactory_BSTerrainEffect_0_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
@@ -1620,11 +1610,7 @@ void* ConcreteTempEffectFactory_BSTerrainEffect_0_scalar_deleting_dtor(Object* a
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1632,22 +1618,14 @@ void* ConcreteTempEffectFactory_BSTerrainEffect_0_scalar_deleting_dtor(Object* a
 
 // @f4 0x14073cfc0
 namespace ns_BSTerrainEffect_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTerrainEffect_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTerrainEffect_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTerrainEffect_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1655,13 +1633,7 @@ void* BSTerrainEffect_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14073d020
 namespace ns_BSPSysHavokUpdateModifier_ICollisionObjectHandler_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSPSysHavokUpdateModifier_ICollisionObjectHandler_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1670,12 +1642,7 @@ void* BSPSysHavokUpdateModifier_ICollisionObjectHandler_scalar_deleting_dtor(Pol
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1684,9 +1651,6 @@ void* BSPSysHavokUpdateModifier_ICollisionObjectHandler_scalar_deleting_dtor(Pol
 
 // @f4 0x14073d070
 namespace ns_PhysicsWorldHandler_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -1712,9 +1676,7 @@ PhysicsWorldHandler* PhysicsWorldHandler_scalar_deleting_dtor(PhysicsWorldHandle
 	apThis->pVtable = BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable;
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -1744,14 +1706,9 @@ template void BSTArray<ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAl
 
 // @f4 0x14073d3a0  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_BSTerrainEffect_0_Create {
-class MemoryManager;
 class BSTerrainEffect;
 enum class TEMP_EFFECT_TYPE : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BSTerrainEffect* BSTerrainEffect_ctor(void* storage);
 
 template <class Effect, TEMP_EFFECT_TYPE Type>
@@ -1768,12 +1725,9 @@ public:
 BSTerrainEffect* ConcreteTempEffectFactory<BSTerrainEffect, static_cast<TEMP_EFFECT_TYPE>(0)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0xb8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BSTerrainEffect_ctor(storage);
     }

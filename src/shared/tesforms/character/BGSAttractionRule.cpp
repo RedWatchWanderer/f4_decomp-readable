@@ -358,10 +358,6 @@ ConcreteFormFactory<BGSAttractionRule, 151>::~ConcreteFormFactory()
 // @f4 0x1402a29b0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSAttractionRule_151_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -383,10 +379,7 @@ ConcreteFormFactory<BGSAttractionRule, 151>* ConcreteFormFactory_BGSAttractionRu
 {
     object->ConcreteFormFactory<BGSAttractionRule, 151>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -396,10 +389,6 @@ ConcreteFormFactory<BGSAttractionRule, 151>* ConcreteFormFactory_BGSAttractionRu
 // @f4 0x1402a2a20
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSAttractionRule {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -421,10 +410,7 @@ ConcreteFormFactory<BGSAttractionRule, 151>* ConcreteObjectFormFactory_scalar_de
 {
     object->ConcreteFormFactory<BGSAttractionRule, 151>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -433,19 +419,14 @@ ConcreteFormFactory<BGSAttractionRule, 151>* ConcreteObjectFormFactory_scalar_de
 
 // @f4 0x1402a2a90
 namespace ns_BGSAttractionRule_scalar_deleting_dtor {
-struct MemoryManager;
 struct BGSAttractionRule;
 struct InternedString;
 
 extern const void* BGSAttractionRule_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void TESForm_ClearData(BGSAttractionRule* rule);
 void BSFixedString_dtor(InternedString* text);
 void TESForm_dtor(BGSAttractionRule* rule);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 struct BGSAttractionRule
 {
@@ -470,9 +451,7 @@ BGSAttractionRule* BGSAttractionRule::BGSAttractionRule_scalar_deleting_dtor(uin
     TESForm_dtor(this);
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -500,10 +479,7 @@ struct Result1
 	Member30_Result1 k30;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSAttractionRule_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void TESForm_ctor(Result1*);
 void BSFixedString_ctor(void*);
 void TESForm_InitializeData(Result1*);
@@ -511,11 +487,7 @@ void TESForm_SetInitialized(Result1*, unsigned char);
 
 Result1* ConcreteFormFactory_BGSAttractionRule_151_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x38, 0, false));
 	if (r1)
 	{
 	TESForm_ctor(r1);

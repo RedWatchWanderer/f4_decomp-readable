@@ -11,6 +11,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "MemoryManager.h"
 
 // @f4 0x140645920  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -303,13 +304,8 @@ bool Clouds_lambda_c973a2c3_helper_func_cdecl(void* const& aHandle)
 }   // namespace ns_Clouds_lambda_c973a2c3_helper_func_cdecl
 
 // @f4 0x140646bc0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void Clouds_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Clouds_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -317,9 +313,7 @@ void* Clouds_scalar_deleting_dtor(void* object, uint32_t flags)
     Clouds_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

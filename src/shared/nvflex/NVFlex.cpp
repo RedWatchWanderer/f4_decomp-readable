@@ -149,20 +149,10 @@ namespace ns_NVFlex_Reset {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
-
-static __forceinline MemoryManager *GetMemoryManager() throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
-
 class FlexSimulation {
 public:
-    static void *operator new(size_t aSize) throw() { return GetMemoryManager()->Allocate(aSize, 0, false); }
-    static void operator delete(void *apMem) throw() { GetMemoryManager()->Deallocate(apMem, false); }
+    static void *operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
+    static void operator delete(void *apMem) throw() { MemoryManager::Instance().Deallocate(apMem, false); }
     ~FlexSimulation() throw();
 };
 
@@ -1038,11 +1028,7 @@ struct FlexThread
     void* workFinished; // +0x60
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSThread_dtor(void*);
 
 void* NVFlex_FlexThread_scalar_deleting_dtor(FlexThread* apArg1, int apArg2)
@@ -1052,11 +1038,7 @@ void* NVFlex_FlexThread_scalar_deleting_dtor(FlexThread* apArg1, int apArg2)
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1064,13 +1046,7 @@ void* NVFlex_FlexThread_scalar_deleting_dtor(FlexThread* apArg1, int apArg2)
 
 // @f4 0x14026a320
 namespace ns_NVFlex_Simulation_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void NVFlex_Simulation_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* NVFlex_Simulation_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1078,9 +1054,7 @@ void* NVFlex_Simulation_scalar_deleting_dtor(void* object, uint32_t flags)
     NVFlex_Simulation_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1088,10 +1062,6 @@ void* NVFlex_Simulation_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14026a380
 namespace ns_NVFlex_SpawnDebrisEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void* NVFlex_SpawnDebrisEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1099,11 +1069,7 @@ void* NVFlex_SpawnDebrisEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 0x18);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1268,20 +1234,13 @@ struct DebrisInstanceManager {
     uint32_t m_uiRefCount;
 };
 
-void MemoryManager_UpdateInitState(void* lock, int* state);
-void* MemoryManager_Allocate(void* lock, uint32_t size, uint32_t flags, uint32_t extra);
 DebrisInstanceManager* NVFlex_DebrisInstanceManager_ctor(void* memory);
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern DebrisInstanceManager* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
 
 DebrisInstanceManager* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     DebrisInstanceManager* created = memory ? NVFlex_DebrisInstanceManager_ctor(memory) : 0;
 
     DebrisInstanceManager* previous = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;

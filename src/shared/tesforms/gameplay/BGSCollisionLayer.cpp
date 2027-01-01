@@ -802,10 +802,6 @@ struct BSTScatterTableBase {
 };
 
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 
 // Invokes the callback on each active node, optionally returns the list to the cache, and syncs the counts.
 void BSTScatterTableBase_KillTable_BGSCollisionLayer(BSTScatterTableBase* cont, void (*aFunctor)(BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr*, void*), bool abFreeMemory)
@@ -821,9 +817,7 @@ void BSTScatterTableBase_KillTable_BGSCollisionLayer(BSTScatterTableBase* cont, 
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* head = cont->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, head, 0);
+            MemoryManager::Instance().Deallocate(head, false);
             cont->uiSize = 0;
             cont->pTable = 0;
         }
@@ -1003,10 +997,6 @@ struct Collection {
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
 void BSTScatterTableBase_dtor_BGSCollisionLayer(Collection* object)
@@ -1021,9 +1011,7 @@ void BSTScatterTableBase_dtor_BGSCollisionLayer(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+        MemoryManager::Instance().Deallocate(memory, false);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -1090,26 +1078,6 @@ template void InstantiateVtable<BGSCollisionLayer>();
 
 // @f4 0x1404a7c70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCollisionLayer {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BGSCollisionLayer*>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr {
     uint32_t Key;
@@ -1125,7 +1093,7 @@ BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* BSTScatterTableEntry_un
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1134,10 +1102,6 @@ BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* BSTScatterTableEntry_un
 // @f4 0x1404a7cc0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1159,10 +1123,7 @@ ConcreteFormFactory<BGSCollisionLayer, 136>* ConcreteFormFactory_BGSCollisionLay
 {
     object->ConcreteFormFactory<BGSCollisionLayer, 136>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1172,10 +1133,6 @@ ConcreteFormFactory<BGSCollisionLayer, 136>* ConcreteFormFactory_BGSCollisionLay
 // @f4 0x1404a7d30
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSCollisionLayer {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1197,10 +1154,7 @@ ConcreteFormFactory<BGSCollisionLayer, 136>* ConcreteObjectFormFactory_scalar_de
 {
     object->ConcreteFormFactory<BGSCollisionLayer, 136>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1210,12 +1164,6 @@ ConcreteFormFactory<BGSCollisionLayer, 136>* ConcreteObjectFormFactory_scalar_de
 // @f4 0x1404a7da0
 namespace ns_BGSCollisionLayer_scalar_deleting_dtor {
 struct HeapManager;
-
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void MemoryManager_Deallocate(HeapManager* manager, void* memory, bool aligned);
 
 class BGSCollisionLayer
 {
@@ -1231,9 +1179,7 @@ void* BGSCollisionLayer::ScalarDeletingDestructor(uint32_t flags)
     BGSCollisionLayer_dtor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1257,26 +1203,6 @@ template unsigned int BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::AddUn
 
 // @f4 0x1404a7f40  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCollisionLayer {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BGSCollisionLayer*>: one slot of the hash table.
 struct UintBGSCollisionLayerEntry {
     uint32_t key;
@@ -1293,7 +1219,7 @@ struct UintBGSCollisionLayerEntryAllocator {
 // Allocates the entry block for count entries.
 void* UintBGSCollisionLayerEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSCollisionLayer(uint32_t auiCount)
 {
-    return GetMemoryManager().Allocate(auiCount * sizeof(UintBGSCollisionLayerEntry), 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * sizeof(UintBGSCollisionLayerEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCollisionLayer
 
@@ -1307,14 +1233,9 @@ template void BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1404a8020  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_Create {
-class MemoryManager;
 class BGSCollisionLayer;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSCollisionLayer* BGSCollisionLayer_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1331,12 +1252,9 @@ public:
 BGSCollisionLayer* ConcreteFormFactory<BGSCollisionLayer, static_cast<ENUM_FORM_ID>(136)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x68;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BGSCollisionLayer_ctor(storage);
     }
@@ -1351,14 +1269,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void BSTScatterTableHeapAllocator_Deallocate_BGSCollisionLayer(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 
 // @f4 0x1404a80f0  bscore/BSTScatterTable.h:301
@@ -1624,11 +1538,6 @@ void* BSTScatterTableEntry_QValue_BGSCollisionLayer(UnkObject* self) {
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BGSCollisionLayer {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -1648,10 +1557,7 @@ void BSTScatterTableBase_Rehash_BGSCollisionLayer(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -1671,10 +1577,7 @@ void BSTScatterTableBase_Rehash_BGSCollisionLayer(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSCollisionLayer

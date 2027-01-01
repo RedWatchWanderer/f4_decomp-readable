@@ -54,6 +54,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "TESObjectREFR.h"
+#include "MemoryManager.h"
 
 // @f4 0x1405a24c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESActorBase_lambda_3917b636_operator_call {
@@ -806,13 +807,7 @@ uint32_t TESActorBase_lambda_f086e72f_operator_call(Functor* self, Form** arEqui
 }   // namespace ns_TESActorBase_lambda_f086e72f_operator_call
 
 // @f4 0x1405a3000
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char MobIterOperator_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* Reset3DMobIterator_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -821,12 +816,7 @@ void* Reset3DMobIterator_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

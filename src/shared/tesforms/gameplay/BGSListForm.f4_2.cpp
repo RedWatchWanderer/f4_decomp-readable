@@ -109,10 +109,6 @@ BGSListForm::~BGSListForm()
 
 // @f4 0x1404b0ac0  shared/tesforms/gameplay/BGSListForm.cpp:288
 namespace ns_BGSListForm_AddScriptAddedForm {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 class TESForm;
@@ -158,9 +154,7 @@ public:
     new (static_cast<T *>(allocator.data) + index) T(value);
   }
   static void *operator new(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size,
+    return MemoryManager::Instance().Allocate(size,
                          0, false);
   }
 };
@@ -202,11 +196,6 @@ void BGSListForm::AddScriptAddedForm(TESForm *apAddedForm) {
 
 // @f4 0x1404b15a0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSListForm_94_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 extern void TESForm_ctor(TESForm*);
 
@@ -267,9 +256,7 @@ template<>
 // src: PC_PDB_2019 0x1404b15a0
 TESForm* ConcreteFormFactory<BGSListForm, 94>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BGSListForm), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSListForm), 0, false);
     return new (storage) BGSListForm;
 }
 }   // namespace ns_ConcreteFormFactory_BGSListForm_94_Create
