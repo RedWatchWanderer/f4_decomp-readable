@@ -7083,7 +7083,7 @@ uint32_t Find_lambda_b4b60dbe(const FormCountArray& arArray, TESForm* const* __r
 // @f4 0x140b2a4e0  bscore/bstarrayalg.h:197
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
-void Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsigned int aiStartIndex)
+unsigned int Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsigned int aiStartIndex)
 {
   int64_t value2;
   uint64_t entry;
@@ -7106,7 +7106,7 @@ void Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsig
       aiStartIndex = 1 + aiStartIndex;
     } while (aiStartIndex < *(unsigned int *)(0x2 + arArray));
   }
-  return;
+  return value1;
 }
 
 // @f4 0x140b2a530  bscore/bstarrayalg.h:197

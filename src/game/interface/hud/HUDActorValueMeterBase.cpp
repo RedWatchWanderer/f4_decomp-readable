@@ -339,11 +339,10 @@ struct HUDComponentBase {
 };
 
 
-void HUDActorValueMeterBase_CanPlaySoundEffects(__int64 self)
+bool HUDActorValueMeterBase_CanPlaySoundEffects(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((HUDComponentBase*)((__int64)(self)))->CanBeVisible();
-    return;
+    return ((HUDComponentBase*)((__int64)(self)))->CanBeVisible();
 }
 }   // namespace ns_HUDActorValueMeterBase_CanPlaySoundEffects
 

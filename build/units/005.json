@@ -86971,7 +86971,7 @@
 },
 {
 "address":"0x140a0df50",
-"symbol":"?HUDActorValueMeterBase_CanPlaySoundEffects@ns_HUDActorValueMeterBase_CanPlaySoundEffects@@YAX_J@Z",
+"symbol":"?HUDActorValueMeterBase_CanPlaySoundEffects@ns_HUDActorValueMeterBase_CanPlaySoundEffects@@YA_N_J@Z",
 "size":7
 },
 {
@@ -193853,7 +193853,7 @@
 },
 {
 "address":"0x140b2a4e0",
-"symbol":"?Find_lambda_e3bc5ae5@@YAXPEA_KPEIA_KI@Z",
+"symbol":"?Find_lambda_e3bc5ae5@@YAIPEA_KPEIA_KI@Z",
 "size":69
 },
 {
