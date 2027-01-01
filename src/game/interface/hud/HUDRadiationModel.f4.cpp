@@ -2,7 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -42,12 +42,6 @@ enum BSEventNotifyControl : int
     Continue = 0,
     Stop = 1
 };
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 struct BSIntrusiveRefCounted
 {
@@ -449,12 +443,6 @@ namespace ns_HUDRadiationModel_AcquireActiveRadiationEffects {
 // are gaps named by their offset)
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 namespace BSContainer
 {
@@ -1289,12 +1277,6 @@ namespace ns_HUDRadiationModel_lambda_5cc831d3_operator_call {
 // names of the stand-in types; untouched ranges are gaps named by their offset)
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 namespace BSContainer
 {

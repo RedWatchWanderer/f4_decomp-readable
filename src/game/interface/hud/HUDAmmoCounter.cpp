@@ -4,7 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -6359,7 +6359,7 @@ void* BSTEventSink<HUDExplosiveAmmoCounterData>::BSTEventSink_HUDExplosiveAmmoCo
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6384,7 +6384,7 @@ void* BSTEventSink<PlayerAmmoCountEvent>::BSTEventSink_PlayerAmmoCountEvent_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6411,7 +6411,7 @@ CrosshairModeEventSink* CrosshairModeEventSink::BSTEventSink_PlayerCrosshairMode
     BSTEventSink<PlayerCrosshairModeEvent>::~BSTEventSink();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6436,7 +6436,7 @@ void* BSTEventSink<PlayerSetWeaponStateEvent>::BSTEventSink_PlayerSetWeaponState
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6461,7 +6461,7 @@ void* BSTEventSink<PlayerWeaponReloadEvent>::BSTEventSink_PlayerWeaponReloadEven
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6495,7 +6495,7 @@ extern "C" BSTValueEventSink* BSTValueEventSink_PlayerAmmoCountEvent_scalar_dele
     }
     self->vtable = &BSTEventSink_PlayerAmmoCountEvent_vftable;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6551,7 +6551,7 @@ BSTValueEventSink<PlayerCrosshairModeEvent>* BSTValueEventSink_PlayerCrosshairMo
 {
     sink->BSTValueEventSink<PlayerCrosshairModeEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -6595,7 +6595,7 @@ BSTValueEventSink_PlayerSetWeaponStateEvent* BSTValueEventSink_PlayerSetWeaponSt
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -6651,7 +6651,7 @@ BSTValueEventSink<PlayerWeaponReloadEvent>* BSTValueEventSink_PlayerWeaponReload
 {
     sink->BSTValueEventSink<PlayerWeaponReloadEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -6669,7 +6669,7 @@ void* DeleteEventSourceOfHUDExplosiveAmmoCounterData(void* object, uint32_t flag
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6687,7 +6687,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerAmmoCountEvent(vo
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6705,7 +6705,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerCrosshairModeEven
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6723,7 +6723,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerSetWeaponStateEve
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6762,7 +6762,7 @@ void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerWeaponReloadEvent(BS
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6780,7 +6780,7 @@ void* DeleteEventSourceOfPlayerAmmoCountEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6798,7 +6798,7 @@ void* DeleteEventSourceOfPlayerCrosshairModeEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6831,7 +6831,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6849,7 +6849,7 @@ void* DeleteEventSourceOfPlayerWeaponReloadEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6871,7 +6871,7 @@ BSTValueEventSink_PlayerAmmoCountEvent_BSTEventValueData* BSTValueEventSink_BSTE
         holder->OptionalValue_hasValue = false;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -6889,7 +6889,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerCrosshairMo
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6907,7 +6907,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerSetWeaponSt
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6922,7 +6922,7 @@ void* HUDAmmoCounter_scalar_deleting_dtor(void* object, uint32_t flags)
 {
     HUDAmmoCounter_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6937,7 +6937,7 @@ void* HUDExplosiveAmmoCounter_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDExplosiveAmmoCounter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

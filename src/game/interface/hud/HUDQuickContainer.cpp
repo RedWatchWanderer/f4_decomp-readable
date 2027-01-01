@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTValueEventSourceSingleton.h"
@@ -2623,7 +2623,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_280(void** self, uint32_t flags) {
@@ -2653,7 +2653,7 @@ void* BSTEventSink<ControlsRemappedEvent>::BSTEventSink_ControlsRemappedEvent_sc
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2678,7 +2678,7 @@ void* BSTEventSink<QuickContainerStateEvent>::BSTEventSink_QuickContainerStateEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2734,7 +2734,7 @@ BSTValueEventSink<ControlsRemappedEvent>* BSTValueEventSink_ControlsRemappedEven
 {
     sink->BSTValueEventSink<ControlsRemappedEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -2749,7 +2749,7 @@ void* BSTValueEventSink_QuickContainerStateEvent_scalar_deleting_dtor(void* apAr
     BSTValueEventSink_QuickContainerStateEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2767,7 +2767,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventControlsRemappedEvent(v
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2785,7 +2785,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventQuickContainerStateEven
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2803,7 +2803,7 @@ void* DeleteEventSourceOfControlsRemappedEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2821,7 +2821,7 @@ void* DeleteEventSourceOfQuickContainerStateEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2836,7 +2836,7 @@ void* HUDQuickContainer_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDQuickContainer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2865,7 +2865,7 @@ InventoryItemDisplayData* InventoryItemDisplayData::InventoryItemDisplayData_sca
 {
 	BSFixedStringCS_dtor();
 	if (a_flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2890,7 +2890,7 @@ extern "C" void* QuickContainerStateData_scalar_deleting_dtor(QuickContainerStat
     BSFixedStringCS_dtor(p + 0x90);
     BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

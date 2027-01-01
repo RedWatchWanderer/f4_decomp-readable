@@ -1,6 +1,7 @@
 // Functions of game/interface/PipboyStatsData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
@@ -2852,7 +2853,7 @@ void* ScalarDeletingDestructor(PipboyStatsData* object, unsigned int flags)
 {
     PipboyStatsData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2868,7 +2869,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_ActiveEffect(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ActiveEffect
 
@@ -3108,9 +3109,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ActiveEffect() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -3136,7 +3135,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ActiveEffect() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ActiveEffect

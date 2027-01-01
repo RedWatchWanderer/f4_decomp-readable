@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <memory>
@@ -106,7 +107,7 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 // The heap policy of a BSStringT.  src: PC_PDB_2019 DynamicMemoryManagementPol
 class DynamicMemoryManagementPol {
 public:
-    static void Deallocate(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+    static void Deallocate(void* apMemory) { operator delete[](apMemory); }
 };
 
 // The empty string.
@@ -336,7 +337,7 @@ class BSStringT : public Policy<T, MaxLen> {
 
     ~BSStringT() {
         if (pString)
-            MemoryManager::Instance().Deallocate(pString, false);
+            operator delete[](pString);
     }
     unsigned short StoredLength() const { return sLen; }
     const T *QData() const { return pString; }
@@ -454,7 +455,6 @@ class UIMessage {
 class MessageBoxData : public UIMessage {
   public:
     virtual ~MessageBoxData();
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     BSString header, body;
     BSTArray<BSString, BSTArrayHeapAllocator> buttonNames;
     WARNING_TYPES _WarningContext;

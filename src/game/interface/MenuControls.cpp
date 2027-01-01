@@ -1,7 +1,7 @@
 // Functions of game/interface/MenuControls in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <functional>
 #include <memory>
@@ -1720,7 +1720,7 @@ namespace ns_CameraZoomHandler_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct SharedHandler;
@@ -1832,7 +1832,7 @@ void* BSTEventSink<BlockPipboyOpeningEvent>::BSTEventSink_BlockPipboyOpeningEven
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1857,7 +1857,7 @@ void* DeleteBSTValueEventSinkOfBlockPipboyOpeningEvent(void* object, uint32_t fl
     }
     *static_cast<const void* const**>(object) = BSTEventSink_BlockPipboyOpeningEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1875,7 +1875,7 @@ void* DeleteEventSourceOfBGSAppPausedEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1890,7 +1890,7 @@ void* CameraZoomHandler_scalar_deleting_dtor(void* apArg1, int apArg2)
     CameraZoomHandler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1911,7 +1911,7 @@ void* BSInputEventUser::ClickHandler_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1932,7 +1932,7 @@ void* BSInputEventUser::DisconnectHandler_scalar_deleting_dtor(unsigned int flag
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1953,7 +1953,7 @@ void* BSInputEventUser::GFxConvertHandler_scalar_deleting_dtor(unsigned int flag
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1974,7 +1974,7 @@ void* BSInputEventUser::MenuOpenHandler_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2021,7 +2021,7 @@ void* PipboyHandler_scalar_deleting_dtor(PipboyHandler* apArg1, int apArg2)
     apArg1->m0 = BSInputEventUser_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2042,7 +2042,7 @@ void* BSInputEventUser::QuickSaveLoadHandler_scalar_deleting_dtor(unsigned int f
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2063,7 +2063,7 @@ void* BSInputEventUser::ScreenshotHandler_scalar_deleting_dtor(unsigned int flag
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

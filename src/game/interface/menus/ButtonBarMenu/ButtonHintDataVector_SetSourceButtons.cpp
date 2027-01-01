@@ -4,7 +4,7 @@
 #include <memory>
 #include <new>
 #include "types/BSGFxFunctionBase.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace Scaleform
 {
@@ -168,11 +168,6 @@ public:
     Scaleform::GFx::Value SourceButtons;
     BSTArray<std::unique_ptr<ButtonHintDataWithClone> > LocalButtonA;
 };
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x140b05740
 void ButtonHintDataVector::SetSourceButtons(const Scaleform::GFx::Value& arSourceButtons)

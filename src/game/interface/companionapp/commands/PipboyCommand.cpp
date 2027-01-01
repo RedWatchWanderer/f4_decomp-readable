@@ -1,6 +1,6 @@
 // Functions of game/interface/companionapp/commands/PipboyCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/ManagedObject.h"
@@ -132,7 +132,7 @@ struct PipboyCommand {
 void PipboyCommand::PipboyCommand_Validate()
 {
     if (!IsReadOnly && PipboyDataManager_IsReadOnly(BSTSingletonSDMBase_pinstanceS_PipboyDataManager)) {
-        void* mem = MemoryManager::Instance().Allocate(0x10, 0, false);
+        void* mem = operator new(0x10);
         pValidationResult = mem ? PipboyCommandResult_ctor(mem, uiId, 0, 0) : mem;
     } else {
         pValidationResult = DoValidate();
@@ -166,7 +166,7 @@ extern "C" void PipboyCommandResult_ctor(void* self, uint32_t a, bool b, uint32_
 
 extern "C" void PipboyCommand_DoValidate(const PipboyCommand* self)
 {
-    void* result = MemoryManager::Instance().Allocate(0x10U, 0U, 0U);
+    void* result = operator new(0x10U);
     if (result != nullptr) {
         PipboyCommandResult_ctor(result, self->uiId, true, 0U);
     }
@@ -319,7 +319,7 @@ void* PipboyCommand_scalar_deleting_dtor(PipboyCommand* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -238,7 +239,7 @@ void MenuTopicManager_dtor(MenuTopicManager* apThis)
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
 	if (!decRef)
 	{
-	MemoryManager::Instance().Deallocate((void*)u202, false);
+	operator delete((void*)u202);
 	}
 	}
 	apThis->pVtable8 = BSTEventSink_PositionPlayerEvent_vftable;
@@ -540,7 +541,7 @@ void MenuTopicManager::ClearData()
         pInputLayer = nullptr;
         if (BSInputEnableLayer_DecRef(pLayer) == 0)
         {
-            MemoryManager::Instance().Deallocate(pLayer, false);
+            operator delete(pLayer);
         }
     }
 
@@ -1818,7 +1819,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_0183a108(void** self, uint32_t flags) {
@@ -1841,7 +1842,7 @@ void* ScalarDeletingDestructor(MenuTopicManager* object, unsigned int flags)
 {
     MenuTopicManager_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

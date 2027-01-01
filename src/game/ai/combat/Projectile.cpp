@@ -32,6 +32,7 @@
 #include <new>
 #include <utility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/CFilter.h"
@@ -11266,7 +11267,7 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11288,7 +11289,7 @@ void* ApplyTypedDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ApplyTypedDamageFunctor::~ApplyTypedDamageFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11303,7 +11304,7 @@ void* BSClonePools_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSClonePools_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -11325,7 +11326,7 @@ void* HealthDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->HealthDamageFunctor::~HealthDamageFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

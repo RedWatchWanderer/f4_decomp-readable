@@ -9,7 +9,7 @@
 #include <emmintrin.h>
 #include <stddef.h>
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "Setting.h"
 #include <cstdint>
@@ -1309,9 +1309,6 @@ struct INISettingCollection {
         settings.item = 0;
         settings.next = 0;
         methods = &INISettingCollection_vftable;
-    }
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*);
     static INISettingCollection* GetSingleton();
@@ -3441,7 +3438,7 @@ extern "C" void ActivateHandler_dtor(ActivateHandler* self)
     void* ptr = self->spInputLayer;
     if (ptr != nullptr) {
         if (BSInputEnableLayer_DecRef(ptr) == 0) {
-            MemoryManager::Instance().Deallocate(ptr, false);
+            operator delete(ptr);
         }
     }
     self->vtable = &BSInputEventUser_vftable;
@@ -3482,7 +3479,7 @@ extern "C" void TogglePOVHandler_dtor(TogglePOVHandler* self)
     void* ptr = self->spInputLayer;
     if (ptr != nullptr) {
         if (BSInputEnableLayer_DecRef(ptr) == 0) {
-            MemoryManager::Instance().Deallocate(ptr, false);
+            operator delete(ptr);
         }
     }
     self->vtable = &BSInputEventUser_vftable;
@@ -3501,7 +3498,7 @@ void* ScalarDeletingDestructor(ActivateHandler* object, unsigned int flags)
 {
     ActivateHandler_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3539,7 +3536,7 @@ AttackBlockHandler* AttackBlockHandler::AttackBlockHandler_scalar_deleting_dtor(
     this->BSInputEventUser::~BSInputEventUser();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3573,7 +3570,7 @@ void* AutoMoveHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->AutoMoveHandler::~AutoMoveHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3613,7 +3610,7 @@ void* GrabRotationHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->GrabRotationHandler::~GrabRotationHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3634,7 +3631,7 @@ void* BSInputEventUser::HeldStateHandler_scalar_deleting_dtor(unsigned int flags
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3652,7 +3649,7 @@ void* ScalarDeletingDestructor(IMovementPlayerControls* object, unsigned int fla
 {
     IMovementInterface_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3686,7 +3683,7 @@ void* JumpHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->JumpHandler::~JumpHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3720,7 +3717,7 @@ void* LookHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->LookHandler::~LookHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3760,7 +3757,7 @@ void* MeleeThrowHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->MeleeThrowHandler::~MeleeThrowHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3794,7 +3791,7 @@ void* MovementHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->MovementHandler::~MovementHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3809,7 +3806,7 @@ void* PlayerControls_scalar_deleting_dtor(void* apArg1, int apArg2)
     PlayerControls_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3837,7 +3834,7 @@ void* PlayerInputHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->PlayerInputHandler::~PlayerInputHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3871,7 +3868,7 @@ void* ReadyWeaponHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ReadyWeaponHandler::~ReadyWeaponHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3911,7 +3908,7 @@ void* RunHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->RunHandler::~RunHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3945,7 +3942,7 @@ void* SneakHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->SneakHandler::~SneakHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3985,7 +3982,7 @@ void* SprintHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->SprintHandler::~SprintHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4003,7 +4000,7 @@ void* ScalarDeletingDestructor(TogglePOVHandler* object, unsigned int flags)
 {
     TogglePOVHandler_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4037,7 +4034,7 @@ void* ToggleRunHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ToggleRunHandler::~ToggleRunHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5112,7 +5109,7 @@ extern "C" void ActivateHandler_ReenableInput(ActivateHandler* self)
     if (BSInputEnableLayer_DecRef(p) != 0) {
         return;
     }
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_ActivateHandler_ReenableInput
 

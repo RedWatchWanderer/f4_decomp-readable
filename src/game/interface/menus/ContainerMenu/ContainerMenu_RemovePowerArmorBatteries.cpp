@@ -14,7 +14,7 @@
 #include "OBJ_REFR.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSObjectInstance.h"
 #include "BSFixedString.h"
 #include "shared/BSStringT.h"
@@ -788,10 +788,6 @@ protected:
 
 // The engine's global deallocation, through its memory manager
 // src: PC_PDB_2019 0x140003110 (the parameter apPtr)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x141266530
 void ContainerMenu::RemovePowerArmorBatteries()

@@ -14,6 +14,7 @@
 #include "BSScrapArray.h"
 #include <emmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "NiPoint3.h"
 #include <stddef.h>
@@ -608,7 +609,7 @@ struct MovementControllerNPC
 
 void MovementControllerNPC_PlayIdle(MovementControllerNPC* self, uint32_t aIdleFormIDC, void* arDynamicIdleNameC, void* arCorrectionC, void* aspRequesterC)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb8, 0, false);
+    void* memory = operator new(0xb8);
     MovementMessagePlayIdle* created = memory ? MovementMessagePlayIdle_ctor_uint(memory, aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, aspRequesterC) : 0;
     MovementMessagePlayIdle* old = self->object;
     if (created != old)
@@ -6011,7 +6012,7 @@ extern "C" uint32_t SaveArbiter_operator_call(Holder* self, Obj* apArbiter)
 // @f4 0x140f2e070
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MovementMessage {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MovementMessage(void** self, uint32_t flags) {
@@ -6033,7 +6034,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6042,7 +6043,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter(void* apArg1, in
 // @f4 0x140f2e120
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_MovementMessage {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_MovementMessage(void** self, uint32_t flags) {
@@ -6075,7 +6076,7 @@ void* IMovementDirectControl::IMovementDirectControl_scalar_deleting_dtor(unsign
 {
 	this->IMovementDirectControl::~IMovementDirectControl();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6098,7 +6099,7 @@ IMovementMessageInterface* IMovementMessageInterface_ScalarDeletingDestructor(IM
     object->vtable = IMovementMessageInterface_vftable;
     IMovementInterface_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6122,7 +6123,7 @@ void* IMovementMotionDrivenControl::IMovementMotionDrivenControl_scalar_deleting
 {
 	this->IMovementMotionDrivenControl::~IMovementMotionDrivenControl();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6146,7 +6147,7 @@ void* IMovementPlannerDirectControl::IMovementPlannerDirectControl_scalar_deleti
 {
 	this->IMovementPlannerDirectControl::~IMovementPlannerDirectControl();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6164,7 +6165,7 @@ void* ScalarDeletingDestructor(IMovementQueryAnimDeltas* object, unsigned int fl
 {
     IMovementQueryAnimDeltas_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6182,7 +6183,7 @@ void* ScalarDeletingDestructor(IMovementSelectIdle* object, unsigned int flags)
 {
     IMovementSelectIdle_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6204,7 +6205,7 @@ void* IdleResultMovementData_scalar_deleting_dtor(IdleResultMovementData* object
 {
     BSFixedString_dtor(object->DynamicAnimationFilename);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6222,7 +6223,7 @@ void* ScalarDeletingDestructor(MovementControllerNPC* object, unsigned int flags
 {
     MovementControllerNPC_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6236,7 +6237,7 @@ void* OptWarpToMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

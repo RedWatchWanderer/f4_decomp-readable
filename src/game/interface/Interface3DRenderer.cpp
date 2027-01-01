@@ -15,6 +15,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <math.h>
@@ -69,7 +70,6 @@ namespace Interface3D {
 class Renderer {
 public:
     static void KillSDM();
-    static void operator delete(void* ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
 private:
     ~Renderer();
 };
@@ -145,7 +145,7 @@ Renderer* LocalFn(void* astrName, uint32_t aeDepth, float aFOV, uint8_t aAlwaysR
     BSReadWriteLock_LockForWrite(&Interface3D_RenderersRWLock);
     Renderer* pr = Interface3D_Renderer_GetByName(astrName);
     if (!pr) {
-        void* mem = MemoryManager::Instance().Allocate(0x248, 0, false);
+        void* mem = operator new(0x248);
         pr = mem ? Interface3D_Renderer_ctor(mem, astrName, aFOV, aAlwaysRenderWhenEnabled) : 0;
         MsgAe59b0 msg(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &Interface3D_Renderers);
         int32_t idx = BSTArrayBase_AddUninitialized(&Interface3D_Renderers.count, &msg, Interface3D_Renderers.cap, 8);
@@ -168,10 +168,6 @@ namespace Interface3D
     {
     public:
         void Release();
-        void operator delete(void* pMemory)
-        {
-            MemoryManager::Instance().Deallocate(pMemory, false);
-        }
     private:
         ~Renderer();
     };
@@ -1170,7 +1166,7 @@ void Renderer::Highlight_SetElement(NiAVObject* ap3D, bool abOffscreen)
 
     VatsEffectControl_ClearTargets();
 
-    VatsEffectTarget* target = (VatsEffectTarget*)MemoryManager::Instance().Allocate(0xa8, 0, false);
+    VatsEffectTarget* target = (VatsEffectTarget*)operator new(0xa8);
     if (nullptr != target)
         target = VatsEffectTarget_ctor(target, highlightedElement);
 
@@ -3251,7 +3247,7 @@ void Interface3DRenderer_lambda_b1e03932_operator_call(void* unused, void* pR)
 
     Interface3D_Renderer_dtor(pR);
 
-    MemoryManager::Instance().Deallocate(pR, false);
+    operator delete(pR);
 }
 }   // namespace ns_Interface3DRenderer_lambda_b1e03932_operator_call
 
@@ -3263,7 +3259,7 @@ void Interface3DRenderer_lambda_b1e03932_helper_func_cdecl(void* pR)
 {
     if (pR != 0) {
         Interface3D_Renderer_dtor(pR);
-        MemoryManager::Instance().Deallocate(pR, false);
+        operator delete(pR);
     }
 }
 
@@ -4035,10 +4031,7 @@ unsigned int Interface3DEnumHelper::Enumerate(void* arFn, bool abEnabledOnly) {
     for (unsigned int i = 0; i < Interface3D_Renderer_Create_data; ++i) {
         if (!abEnabledOnly || Interface3D_Renderers[i]->unk4c != 0) {
             Interface3D::Renderer* r = Interface3D_Renderers[i];
-            if (r) {
-                r->~Renderer();
-                MemoryManager::Instance().Deallocate(r, false);
-            }
+            delete r;
             ++uicount;
         }
     }
@@ -4829,7 +4822,7 @@ void* Interface3D_Renderer_LightParams_scalar_deleting_dtor(LightParams* apArg1,
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4844,7 +4837,7 @@ void* Interface3D_Renderer_scalar_deleting_dtor(void* apArg1, int apArg2)
     Interface3D_Renderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

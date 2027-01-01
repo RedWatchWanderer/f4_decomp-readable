@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/Collector.h"
@@ -950,7 +951,7 @@ void TESPackage_dtor(AlarmPackage* package);
 
 inline void ReleaseListNode(BSSimpleList_Crime_ptr* node)
 {
-    MemoryManager::Instance().Deallocate(node, false);
+    operator delete(node);
 }
 
 void AlarmPackage_dtor(AlarmPackage* package)
@@ -1010,7 +1011,7 @@ void AlarmPackage::Copy(TESForm * apCopy)
         this_00 = *(uint8_t **)(self + 0xd0);
         if (this_00 != nullptr) {
             BSSimpleList_Crime_RemoveAll(this_00,(vfunc_t *)0x0, (uint8_t *)0x0);
-            MemoryManager::Instance().Deallocate((void *)(this_00), false);
+            operator delete((void *)(this_00));
         }
         *(int64_t *)(self + 0xd0) = v3;
     }
@@ -1019,7 +1020,7 @@ void AlarmPackage::Copy(TESForm * apCopy)
     if (v3 != 0) {
         for (v1 = (int64_t *)(v3 + 200); (v1 != nullptr && (v3 = *v1, v3 != 0)); v1 = (int64_t *)v1[1]) {
             if (*(int64_t *)(self + 200) != 0) {
-                v4 = (uint64_t *)(((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false))));
+                v4 = (uint64_t *)(((uint8_t *)(operator new(0x10))));
                 if (v4 != nullptr) {
                     v2 = *(uint64_t *)(self + 200);
                     v4[1] = 0;
@@ -1064,7 +1065,7 @@ void AlarmPackage::AddCrime(unsigned __int64 apcrime)
 	{
 	if (Crimes_m_item)
 	{
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x10, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x10));
 	Result1* v1;
 	if (r1)
 	{
@@ -1293,7 +1294,7 @@ template <class T>
 __forceinline void AddHead(BSSimpleList<T>& arList, T aItem)
 {
     if (arList.m_item) {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList<T>), 0, false);
+        void* pMemory = operator new(sizeof(BSSimpleList<T>));
         BSSimpleList<T>* pNode = pMemory ? InitNode(pMemory, arList.m_item) : 0;
         pNode->m_pkNext = arList.m_pkNext;
         arList.m_pkNext = pNode;
@@ -1689,7 +1690,7 @@ void* ScalarDeletingDestructor(AlarmPackage* object, unsigned int flags)
 {
     AlarmPackage_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

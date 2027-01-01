@@ -22,7 +22,7 @@
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
 #include "BSTEventSource.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSink.h"
 #include "shared/BSGFxDisplayObject.h"
 #include "types/BGSSoundDescriptorForm.h"
@@ -1870,7 +1870,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState_vftabl
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ShowingPerkVaultBoyState(void** self, uint32_t flags) {
@@ -1901,7 +1901,7 @@ void* BSTEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventSink_HUDPerkVaultBoy
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1917,7 +1917,7 @@ void* DeleteBSTFunctionOfHUDPerkVaultBoy(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTFunction_HUDPerkVaultBoy_vftable;
     BSGFxFunctionBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1932,7 +1932,7 @@ void* BSTValueEventSource_ShowingPerkVaultBoyState_scalar_deleting_dtor(void* ap
     BSTValueEventSource_ShowingPerkVaultBoyState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1965,7 +1965,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1983,7 +1983,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingPerkVaultBoyStat
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2001,7 +2001,7 @@ void* DeleteEventSourceOfHUDPerkVaultBoySwfDisplayEvent(void* object, uint32_t f
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2028,7 +2028,7 @@ void* BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_scalar_deleting_dtor(K
     object->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = 0;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2042,7 +2042,7 @@ void* HUDPerkVaultBoy_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDPerkVaultBoy_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2056,7 +2056,7 @@ void* HUDPerkVaultBoyData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

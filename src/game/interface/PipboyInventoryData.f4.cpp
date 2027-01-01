@@ -15,6 +15,7 @@
 #include "BSFixedString.h"
 #include "ENUM_FORM_ID.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "Setting.h"
 #include "shared/BSTListHeapAllocator.h"
@@ -370,7 +371,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     {
         uint32_t count = PipboyInventoryUtils_GetPlayerUnderwearType();
         PipboyObject* object = data->rInventoryObject;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(object, count);
@@ -380,7 +381,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(object, false);
@@ -400,7 +401,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<int>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<int>(object, 0);
@@ -410,7 +411,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(object, 0);
@@ -420,7 +421,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(object, 0);
@@ -430,7 +431,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(object, 0);
@@ -440,7 +441,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(object, false);
@@ -450,7 +451,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(object, false);
@@ -1429,7 +1430,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
 
     {
         int id = source->pObject->iFormID;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<int>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<int>(apData, id);
@@ -1444,7 +1445,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         uint32_t count = apStack->uiCount;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(apData, count);
@@ -1454,7 +1455,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         uint32_t count = PipboyInventoryUtils_GetEquipState(source, apStack);
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(apData, count);
@@ -1464,7 +1465,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         uint32_t count = PipboyInventoryUtils_GetFilterFlag(source, apStack);
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(apData, count);
@@ -1476,7 +1477,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
 
     {
         uint32_t count = PipboyInventoryData_GetItemIconID(source->pObject, apStack);
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(apData, count);
@@ -1486,7 +1487,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         bool flag = FavoritesManager_CanFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, source->pObject);
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(apData, flag);
@@ -1496,7 +1497,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         bool flag = ExtraDataList_GetLegendaryMod(apStack->spExtra) != 0;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(apData, flag);
@@ -1506,7 +1507,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         bool flag = BGSInventoryItem_Stack_HasKeyword(apStack, PowerArmor_GetArmorKeyword(), pbaseKeywords);
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(apData, flag);
@@ -1516,7 +1517,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         int id = ExtraDataList_GetQuickkeyIndex(apStack->spExtra);
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<int>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<int>(apData, id);
@@ -1526,7 +1527,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         bool flag = FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, source->pObject);
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(apData, flag);
@@ -1580,7 +1581,7 @@ uint64_t PipboyInventoryData_AddItemCardInfoEntry_int(PipboyInventoryData* self,
     uint64_t object = PipboyInventoryData_BaseAddItemCardInfoEntry(self, BSFixedStringCS_ctor_2(storage), arItemCardSection);
     BSFixedStringCS_dtor(storage);
     {
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<int>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<int>(object, aValue);
@@ -1589,7 +1590,7 @@ uint64_t PipboyInventoryData_AddItemCardInfoEntry_int(PipboyInventoryData* self,
         PipboyObject_AddMember(object, &PipboyInventoryData_ValueKeySC, value);
     }
     {
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(object, 0);
@@ -2041,11 +2042,6 @@ class BSTArray {
 class PipboyArray : public PipboyValue {
 public:
     explicit PipboyArray(PipboyValue* parent);
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
 private:
     struct AddedIdEntry {
@@ -2830,10 +2826,6 @@ class PipboyInventoryData {
         PipboyObject* object;
         InventoryInterface::Handle handle;
 
-        static void operator delete(void* storage)
-        {
-            MemoryManager::Instance().Deallocate(storage, false);
-        }
     };
 
     struct ItemEntry {

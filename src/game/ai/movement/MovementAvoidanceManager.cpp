@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <atomic>
@@ -1675,7 +1676,7 @@ void* BSTTuple_scalar_deleting_dtor_IMovementAvoidanceManager(void* apArg1, unsi
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1687,7 +1688,7 @@ void* IMovementAvoidanceManager_AvoidanceData_scalar_deleting_dtor(void* apArg1,
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1704,7 +1705,7 @@ char* IMovementAvoidanceManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = IMovementAvoidanceManager_vftable;
     BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS = 0;
     if ((arg1 & 1) != 0) {
-        MemoryManager::Instance().Deallocate(arg0, false);
+        operator delete(arg0);
     }
     return arg0;
 }
@@ -1722,7 +1723,7 @@ void* ScalarDeletingDestructor(MovementAvoidanceManager* object, unsigned int fl
 {
     MovementAvoidanceManager_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

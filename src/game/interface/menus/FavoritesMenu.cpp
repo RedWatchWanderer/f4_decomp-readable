@@ -13,7 +13,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AllocatorStub.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/Collector.h"
@@ -4283,7 +4283,7 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call(cha
 // @f4 0x141274a00
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructibleObject_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -4302,7 +4302,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_FavoritesMenu(OwnedObject* objec
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4317,7 +4317,7 @@ void* FavoritesManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     FavoritesManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5383,7 +5383,7 @@ void atexit_spInputLayer_FavoritesMenu()
     void* value = spInputLayer;
     if (value != 0) {
         if (BSInputEnableLayer_DecRef(value) == 0) {
-            MemoryManager::Instance().Deallocate(value, false);
+            operator delete(value);
         }
     }
 }

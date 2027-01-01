@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -2190,7 +2191,7 @@ void atexit_BookMenu_strBookText()
     void* rbx = BookMenu_strBookText;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         BookMenu_strBookText = 0;
     }
 }

@@ -1,6 +1,6 @@
 // Functions of game/interface/PipboyThrottleManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include <type_traits>
@@ -314,7 +314,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IPipboyThrottledValue(OwnedObjec
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

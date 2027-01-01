@@ -8,7 +8,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/UseItemCommand.h"
 
 // @f4 0x1409fc640  bsmain/BSQueuedResourceCollection.h:216
@@ -120,7 +120,7 @@ static __forceinline bool IsSatisfied(UseItemCommand* request)
 void* UseItemCommand_DoValidate(UseItemCommand* request)
 {
     bool satisfied = IsSatisfied(request);
-    void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
+    void* memory = operator new(0x10);
     if (memory)
         return PipboyCommandResult_ctor(memory, request->uiId, satisfied, 0);
     return 0;
@@ -239,7 +239,7 @@ Message* UseItemCommand::UseItemCommand_DoExecute()
         if (!handled)
             PipboyInventoryMenu_UseItem(uiItemHandleId, uiStackId, &success, &updated);
     }
-    void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
+    void* memory = operator new(0x10);
     if (memory)
         return static_cast<Message*>(memory)->PipboyCommandResult_ctor(uiId, success, false);
     return 0;
@@ -502,7 +502,7 @@ void* UseItemCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -32,7 +32,7 @@
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class CompanionMenuEnabled;
@@ -785,7 +785,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_CompanionMenuEnab
     BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

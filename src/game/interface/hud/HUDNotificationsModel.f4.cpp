@@ -29,7 +29,7 @@
 #include "types/CountdownTimer.h"
 #include "types/HUDTutorialTextEvent.h"
 #include "types/HUDNotificationDisplayEvent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a65800  game/interface/hud/HUDNotificationsModel.cpp:499
 namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent {
@@ -1869,7 +1869,7 @@ void* BSTValueEventSource_HUDObjectiveDisplayEvent_scalar_deleting_dtor(BSTValue
 {
     p->BSTValueEventSource<HUDObjectiveDisplayEvent>::~BSTValueEventSource();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSource_HUDObjectiveDisplayEvent_scalar_deleting_dtor
@@ -1984,7 +1984,7 @@ void* BSTValueEventSource_HUDQuestVaultBoySwfName_scalar_deleting_dtor(BSTValueE
 {
     p->BSTValueEventSource<HUDQuestVaultBoySwfName>::~BSTValueEventSource();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_scalar_deleting_dtor
@@ -2099,7 +2099,7 @@ void* BSTValueEventSource_HUDTutorialTextEvent_scalar_deleting_dtor(BSTValueEven
 {
     p->BSTValueEventSource<HUDTutorialTextEvent>::~BSTValueEventSource();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSource_HUDTutorialTextEvent_scalar_deleting_dtor

@@ -19,7 +19,7 @@
 #include "types/HUDModeType.h"
 #include "Actor.h"
 #include "types/MenuCursor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b38060  game/interface/menus/LevelUpMenu.cpp:155
 namespace ns_LevelUpMenu_ctor {
@@ -952,7 +952,7 @@ public:
     {
         C* string = pString;
         if (string) {
-            MemoryManager::Instance().Deallocate(string, false);
+            operator delete[](string);
         }
     }
     // src: PC_PDB_2019 (bound name)

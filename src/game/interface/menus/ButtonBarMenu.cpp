@@ -12,7 +12,7 @@
 #include "shared/BSGFxDisplayObject.h"
 #include "types/BSFixedStringCS.h"
 #include "types/UIMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/HUDColorTypes.h"
@@ -1200,11 +1200,6 @@ public:
 
     virtual void Call(void* params);
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     Fn pFunc;       // 0x20
     T* pOwner;      // 0x30
 };
@@ -1289,7 +1284,7 @@ struct UsesBSGFXFunctionHandler : BSTArrayHeapAllocator, BSTArrayBase {
 // Binds a method of the hint into a new callback and appends it to the array (a null entry when allocation fails).
 void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone(ButtonHintDataWithClone* arOwner, HintFunction::Method pMemberFunc, void* arFuncName, void* arFlashTarget)
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(HintFunction), 0, false);
+    void* memory = operator new(sizeof(HintFunction));
     HintFunction* function = memory ? ConstructHintFunction(memory, arOwner, pMemberFunc, arFuncName, arFlashTarget) : 0;
     PushBack(function);
 }
@@ -1513,7 +1508,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* sou
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_36(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)

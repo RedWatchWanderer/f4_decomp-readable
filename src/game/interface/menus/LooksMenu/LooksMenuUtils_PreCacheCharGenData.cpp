@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class BGSChargenUtils;
 namespace LooksMenuUtils { void PreCacheCharGenData(); }
@@ -50,7 +50,7 @@ void LooksMenuUtils::PreCacheCharGenData()
 LAB:
         v4 = pPlayer;
     }
-    self = ((uint8_t *)(MemoryManager::Instance().Allocate(0x548, 0, false)));
+    self = ((uint8_t *)(operator new(0x548)));
     if (self != (uint8_t *)0x0) {
         if (v4[0x1a] == (uint8_t)0x41) {
             v3 = v4;

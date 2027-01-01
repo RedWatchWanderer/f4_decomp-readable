@@ -1,7 +1,7 @@
 // Functions of game/ai/movement/MovementHandlerAgentSprintActionTrigger in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -921,7 +921,7 @@ MovementAgentCreator* AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAg
     creator->vtable = IBSTCreator_MovementAgent_vftable;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -970,7 +970,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1037,7 +1037,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerA
 {
     object->AutoRegisterMovementAgentCreator<MovementHandlerAgentSprintActionTrigger>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1073,7 +1073,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentSprintActio
 {
     object->BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1097,7 +1097,7 @@ void* IMovementSetSprinting::IMovementSetSprinting_scalar_deleting_dtor(unsigned
 {
 	this->IMovementSetSprinting::~IMovementSetSprinting();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1131,7 +1131,7 @@ MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintActionTrigger
     IMovementInterface_dtor(&object->vtable20);
     MovementHandlerAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1165,7 +1165,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentSprintActionTrigger* object);
 // src: RTTI (allocates and constructs a MovementHandlerAgentSprintActionTrigger)
 MovementHandlerAgentSprintActionTrigger* CreateMovementHandlerAgentSprintActionTrigger()
 {
-    MovementHandlerAgentSprintActionTrigger* object = static_cast<MovementHandlerAgentSprintActionTrigger*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentSprintActionTrigger), 0, false));
+    MovementHandlerAgentSprintActionTrigger* object = static_cast<MovementHandlerAgentSprintActionTrigger*>(operator new(sizeof(MovementHandlerAgentSprintActionTrigger)));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentSprintActionTrigger_vftable_MovementAgent;

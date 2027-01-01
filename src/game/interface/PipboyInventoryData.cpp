@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <type_traits>
 #include <string.h>
@@ -4805,13 +4806,13 @@ ForEachResult PipboyInventoryData_lambda_5333a19a_operator_call(ItemCardContext*
 	char* pDescriptionText = effectDescription.pString;
 	if (pDescriptionText != nullptr)
 	{
-		MemoryManager::Instance().Deallocate(pDescriptionText, false);
+		operator delete[](pDescriptionText);
 		effectDescription.pString = nullptr;
 	}
 
 	if (pAbbrevText != nullptr)
 	{
-		MemoryManager::Instance().Deallocate(pAbbrevText, false);
+		operator delete[](pAbbrevText);
 	}
 
 	BSFixedStringCS_dtor(&entryText);
@@ -5485,7 +5486,7 @@ void PipboyArray_AddElement(unsigned __int64, Result1*);
 
 Result1* PipboyArray_CreateElement_unsigned_int(unsigned __int64 auiArg0, unsigned int aValue)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x20));
 	Result1* result;
 	if (r1)
 	{
@@ -5513,7 +5514,7 @@ extern void PipboyArray_AddElement(PipboyArray*, MenuView*);
 
 static inline void* AllocateView()
 {
-    return MemoryManager::Instance().Allocate(0x98, 0, false);
+    return operator new(0x98);
 }
 
 MenuView* PipboyArray_CreateElement_PipboyObject(PipboyArray* menu)
@@ -5542,7 +5543,7 @@ void PipboyArray_AddElement(unsigned __int64, Result1*);
 
 Result1* PipboyArray_CreateElement_bool(unsigned __int64 auiArg0, unsigned char aValue)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x20));
 	Result1* result;
 	if (r1)
 	{
@@ -5579,7 +5580,7 @@ void PipboyArray_InsertElement(PipboyArray* array, PipboyPrimitiveValue_unsigned
 
 inline void* AllocateValue(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 PipboyPrimitiveValue_unsigned_int* PipboyArray_CreateElementAt_unsigned_int(PipboyArray* array, uint32_t aiIndex, uint32_t aValue, bool abReplace)
@@ -5622,7 +5623,7 @@ struct PipboyPrimitiveValue {
 
 extern "C" void* PipboyObject_CreateMember_int(void* self, void* arName, int32_t* aValue)
 {
-    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* mem = operator new(0x20);
     PipboyPrimitiveValue* obj;
     if (mem != nullptr) {
         int32_t v = *aValue;
@@ -5661,7 +5662,7 @@ void PipboyObject_AddMember(unsigned __int64, unsigned __int64, Result1*);
 
 Result1* PipboyObject_CreateMember_unsigned_int(unsigned __int64 auiArg0, unsigned __int64 arName, Arg2* aValue)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x20));
 	Result1* result;
 	if (r1)
 	{
@@ -5716,7 +5717,7 @@ void PipboyObject_AddMember(PipboyDataGroup* group, const BSFixedString* name, P
 
 PipboyValue* PipboyObject_CreateMember_float_PipboyInventoryData(PipboyDataGroup* group, const BSFixedString* arName, const float* aValue)
 {
-    void* block = MemoryManager::Instance().Allocate(sizeof(PipboyValue), 0, false);
+    void* block = operator new(sizeof(PipboyValue));
     PipboyValue* value;
     if (block != 0)
     {
@@ -5783,7 +5784,7 @@ void PipboyObject_AddMember(uint64_t id, Registry* registry, PipboyValue* value)
 
 PipboyValue* PipboyObject_CreateMember_BSFixedStringCS(uint64_t id, Registry* arName, const StrArg_BSFixedStringCS_ctor_2* aValue)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* memory = operator new(0x20);
     PipboyValue* value = memory ? new (memory) PipboyPrimitiveValue<BSFixedStringCS>(id, *aValue) : 0;
     PipboyObject_AddMember(id, arName, value);
     return value;
@@ -5805,7 +5806,7 @@ struct PipboyPrimitiveValue_bool {
 
 extern "C" void* PipboyObject_CreateMember_bool_PipboyInventoryData(void* self, void* arName, uint8_t* aValue)
 {
-    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* mem = operator new(0x20);
     PipboyPrimitiveValue_bool* obj = static_cast<PipboyPrimitiveValue_bool*>(mem);
     if (obj != nullptr) {
         uint8_t val = *aValue;
@@ -8483,7 +8484,7 @@ void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_dtor(layout::BS
     void* obj = apArg1->pList;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->pList = nullptr;
     }
 }
@@ -8551,7 +8552,7 @@ void PipboyInventoryData_ItemEntry_dtor(ItemEntry* apArg1)
     void* obj = apArg1->StackEntries.pList;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->StackEntries.pList = nullptr;
     }
 }
@@ -8651,7 +8652,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSInventoryItem(void** self, uint32_t flags) {
@@ -8672,7 +8673,7 @@ void* DeletePipboyPrimitiveValueInt(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_int_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8688,7 +8689,7 @@ void* DeletePipboyPrimitiveValueUnsignedInt(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_unsigned_int_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8723,7 +8724,7 @@ PipboyPrimitiveValue<float>* PipboyPrimitiveValue<float>::PipboyPrimitiveValue_f
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8753,7 +8754,7 @@ PipboyPrimitiveValue<T>::PipboyPrimitiveValue(int arg) {
     BSFixedStringCS_dtor(&Value);
     PipboyValue_dtor(this);
     if (arg & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 
@@ -8770,7 +8771,7 @@ void* DeletePipboyPrimitiveValueBool(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_bool_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8828,7 +8829,7 @@ void* ScalarDeletingDestructor(PipboyInventoryData* object, unsigned int flags)
 {
     PipboyInventoryData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8843,7 +8844,7 @@ void* PipboyInventoryData_StackEntry_scalar_deleting_dtor(void* apArg1, int apAr
     InventoryInterface_Handle_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8877,7 +8878,7 @@ namespace RenderTargetManager {
 
 struct BSTListHeapAllocator {
     static void* Allocate(uint64_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
+        return ourMalloc(size);
     }
 };
 
@@ -8939,7 +8940,7 @@ template unsigned int BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEve
 namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Allocate {
 void* BSTListHeapAllocator_PipboyInventoryData_StackEntry_Allocate()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return ourMalloc(24);
 }
 }   // namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Allocate
 
@@ -8984,7 +8985,7 @@ void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear(BSTList_P
         while (pcurrent != owner->pList)
         {
             BSTListNode_PipboyInventoryData_StackEntry_ptr* pnext = pcurrent->pNext;
-            MemoryManager::Instance().Deallocate(pcurrent, false);
+            ourFree(pcurrent);
             pcurrent = pnext;
         }
         owner->pList->pPrev = owner->pList;
@@ -9046,7 +9047,7 @@ struct NodeList
 
 BSTListNode_PipboyInventoryData_StackEntry_ptr* NodeList::BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_CreateNode(const NodeValue& aP0)
 {
-    BSTListNode_PipboyInventoryData_StackEntry_ptr* node = static_cast<BSTListNode_PipboyInventoryData_StackEntry_ptr*>(MemoryManager::Instance().Allocate(sizeof(BSTListNode_PipboyInventoryData_StackEntry_ptr), 0, false));
+    BSTListNode_PipboyInventoryData_StackEntry_ptr* node = static_cast<BSTListNode_PipboyInventoryData_StackEntry_ptr*>(ourMalloc(sizeof(BSTListNode_PipboyInventoryData_StackEntry_ptr)));
     if (node)
         new (&node->Data) NodeValue(aP0);
     return node;
@@ -9057,7 +9058,7 @@ BSTListNode_PipboyInventoryData_StackEntry_ptr* NodeList::BSTList_PipboyInventor
 namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Deallocate {
 void BSTListHeapAllocator_PipboyInventoryData_StackEntry_Deallocate(void*, void* apNode)
 {
-    MemoryManager::Instance().Deallocate(apNode, false);
+    ourFree(apNode);
 }
 }   // namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Deallocate
 
@@ -9070,7 +9071,7 @@ namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Destroy
 void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList(layout::BSTList_StackEntry* apArg1)
 {
     void* lValue = apArg1->pList;
-    MemoryManager::Instance().Deallocate(lValue, false);
+    ourFree(lValue);
     apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList

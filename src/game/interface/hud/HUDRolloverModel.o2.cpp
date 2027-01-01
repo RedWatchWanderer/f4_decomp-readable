@@ -7,6 +7,7 @@
 #include <atomic>
 #include <utility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Actor.h"
@@ -1994,7 +1995,7 @@ extern bool BGSEntryPoint_HandleEntryPoint(uint32_t entryPoint, void* actor, ...
 
 inline void FreeStringBuffer(void* ptr) {
     if (ptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        operator delete[](ptr);
     }
 }
 
@@ -2577,7 +2578,7 @@ void* BSTEventSink<AutoLoadDoorRolloverEvent>::BSTEventSink_AutoLoadDoorRollover
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2602,7 +2603,7 @@ void* BSTEventSink<HUDReinitializedEvent>::BSTEventSink_HUDReinitializedEvent_sc
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2627,7 +2628,7 @@ void* BSTEventSink<PickRefStateChangedEvent>::BSTEventSink_PickRefStateChangedEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2652,7 +2653,7 @@ void* BSTEventSink<TESCommandModeEnterEvent>::BSTEventSink_TESCommandModeEnterEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2677,7 +2678,7 @@ void* BSTEventSink<TESCommandModeExitEvent>::BSTEventSink_TESCommandModeExitEven
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2690,7 +2691,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_HUDCommmandModeEvent(void** self, uint32_t flags) {
@@ -2709,7 +2710,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_HUDRolloverIsCrime_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_HUDRolloverIsCrime(void** self, uint32_t flags) {
@@ -2739,7 +2740,7 @@ EventSink* EventSink::BSTEventSink_scalar_deleting_dtor_HUDRolloverStateEvent(ui
     vftable = BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2752,7 +2753,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_PlayerActivatePickRefEvent_vfta
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_PlayerActivatePickRefEvent(void** self, uint32_t flags) {
@@ -2780,7 +2781,7 @@ BSTEventSinkPlayerCrosshairMode* BSTEventSink_scalar_deleting_dtor_PlayerCrossha
     self->vftable = BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent_vftable;
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2792,7 +2793,7 @@ namespace ns_BSTEventSink_CompanionMenuEnabled_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -2840,7 +2841,7 @@ void* BSTEventSink<InventoryUpdateEvent>::BSTEventSink_InventoryUpdateEvent_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2865,7 +2866,7 @@ void* BSTEventSink<PlayerCommandTypeEvent>::BSTEventSink_PlayerCommandTypeEvent_
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2890,7 +2891,7 @@ void* BSTEventSink<QuickContainerStateRequiresUpdate>::BSTEventSink_QuickContain
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2913,7 +2914,7 @@ void* BSTEventSink<RolloverSuppressedEvent>::BSTEventSink_RolloverSuppressedEven
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2940,7 +2941,7 @@ BSTOptional_BGSLocalizedString* BSTOptional_BGSLocalizedString_scalar_deleting_d
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2987,7 +2988,7 @@ void* BSTValueEventSink_AutoLoadDoorRolloverEvent_scalar_deleting_dtor(BSTValueE
     apArg1->m0 = BSTEventSink_AutoLoadDoorRolloverEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3042,7 +3043,7 @@ BSTValueEventSink<HUDReinitializedEvent>* BSTValueEventSink_HUDReinitializedEven
 {
     sink->BSTValueEventSink<HUDReinitializedEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3097,7 +3098,7 @@ BSTValueEventSink<PickRefStateChangedEvent>* BSTValueEventSink_PickRefStateChang
 {
     sink->BSTValueEventSink<PickRefStateChangedEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3153,7 +3154,7 @@ BSTValueEventSink<CompanionMenuEnabled>* BSTValueEventSink_CompanionMenuEnabled_
 {
     sink->BSTValueEventSink<CompanionMenuEnabled>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3209,7 +3210,7 @@ BSTValueEventSink<InventoryUpdateEvent>* BSTValueEventSink_InventoryUpdateEvent_
 {
     sink->BSTValueEventSink<InventoryUpdateEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3265,7 +3266,7 @@ BSTValueEventSink<PlayerCommandTypeEvent>* BSTValueEventSink_PlayerCommandTypeEv
 {
     sink->BSTValueEventSink<PlayerCommandTypeEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3321,7 +3322,7 @@ BSTValueEventSink<QuickContainerStateRequiresUpdate>* BSTValueEventSink_QuickCon
 {
     sink->BSTValueEventSink<QuickContainerStateRequiresUpdate>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3371,7 +3372,7 @@ BSTValueEventSink<RolloverSuppressedEvent>* BSTValueEventSink_RolloverSuppressed
 {
     sink->BSTValueEventSink<RolloverSuppressedEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3386,7 +3387,7 @@ void* BSTValueEventSource_HUDCommmandModeEvent_scalar_deleting_dtor(void* apArg1
     BSTValueEventSource_HUDCommmandModeEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3401,7 +3402,7 @@ void* BSTValueEventSource_HUDRolloverIsCrime_scalar_deleting_dtor(void* apArg1, 
     BSTValueEventSource_HUDRolloverIsCrime_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3416,7 +3417,7 @@ void* BSTValueEventSource_HUDRolloverStateEvent_scalar_deleting_dtor(void* apArg
     BSTValueEventSource_HUDRolloverStateEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3431,7 +3432,7 @@ void* BSTValueEventSource_PlayerActivatePickRefEvent_scalar_deleting_dtor(void* 
     BSTValueEventSource_PlayerActivatePickRefEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3446,7 +3447,7 @@ void* BSTValueEventSource_PlayerCrosshairModeEvent_scalar_deleting_dtor(void* ap
     BSTValueEventSource_PlayerCrosshairModeEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3464,7 +3465,7 @@ void* DeleteEventSourceOfHUDCommmandModeEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3497,7 +3498,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_HUDReinitializedE
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3515,7 +3516,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventAutoLoadDoorRolloverEve
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3533,7 +3534,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDCommmandModeEvent(vo
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3551,7 +3552,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDReinitializedEvent(v
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3569,7 +3570,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPickRefStateChangedEven
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3602,7 +3603,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3620,7 +3621,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventInventoryUpdateEvent(vo
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3638,7 +3639,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerCommandTypeEvent(
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3667,7 +3668,7 @@ void* __fastcall BSTGlobalEvent_EventSource_scalar_deleting_dtor_QuickContainerS
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -3685,7 +3686,7 @@ void* DeleteEventSourceOfInventoryUpdateEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3703,7 +3704,7 @@ void* DeleteEventSourceOfPipboyLightEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3736,7 +3737,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_PlayerCommandType
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3759,7 +3760,7 @@ BSTValueEventSink_CompanionMenuEnabled_BSTEventValueData* BSTValueEventSink_Comp
 
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3783,7 +3784,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_MultiActivateUseR
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3804,7 +3805,7 @@ BSTValueEventSink_RolloverSuppressedEvent_BSTEventValueData* BSTValueEventSink_B
         holder->OptionalValue_hasValue = false;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -3828,7 +3829,7 @@ extern "C" BSTValueEventSink_ViewCasterUpdateEvent_BSTEventValueData* BSTValueEv
         self->OptionalValue_hasValue = 0;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3843,7 +3844,7 @@ void* HUDRolloverModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDRolloverModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5019,7 +5020,7 @@ void BSTOptional_BSStringT_char_1_DynamicMemoryManagementPol_DestructValue(BSTOp
 {
     void* block = owner->block;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
         owner->block = 0;
     }
     owner->hasValue = false;

@@ -17,7 +17,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include <atomic>
 #include "shared/AllocatorStub.h"
@@ -3983,7 +3983,7 @@ struct HUDMenu {
 
 void HUDMenu::AddItem(void* apMemberName) {
     void* ownerSub = &pFilterHolder->unk08;
-    void* mem = MemoryManager::Instance().Allocate(0xf8, 0, false);
+    void* mem = operator new(0xf8);
     ItemBase* item = mem ? FlashHitIndicator_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4081,7 +4081,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_FlashVaultBoyCondition(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x168, 0, false);
+    void* mem = operator new(0x168);
     ItemBase* item = mem ? FlashVaultBoyCondition_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4157,7 +4157,7 @@ struct HUDMenu {
 void HUDMenu::AddHUDObject(void* apMemberName)
 {
     void* parentField = pFilterHolder->field_08;
-    void* memory = MemoryManager::Instance().Allocate(0x4e0, 0, false);
+    void* memory = operator new(0x4e0);
     HUDComponentBase* indicator = memory ? HUDActionPointMeter_ctor(memory, parentField, apMemberName) : 0;
 
     IndicatorArray& list = HUDObjectsA;
@@ -4250,7 +4250,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDActiveEffectsDisplay(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x218, 0, false);
+    void* mem = operator new(0x218);
     ItemBase* item = mem ? HUDActiveEffectsDisplay_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4348,7 +4348,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDAmmoCounter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x230, 0, false);
+    void* mem = operator new(0x230);
     ItemBase* item = mem ? HUDAmmoCounter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4446,7 +4446,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDCompass(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x588, 0, false);
+    void* mem = operator new(0x588);
     ItemBase* item = mem ? HUDCompass_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4544,7 +4544,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDCriticalMeter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x3e0, 0, false);
+    void* mem = operator new(0x3e0);
     ItemBase* item = mem ? HUDCriticalMeter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4642,7 +4642,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDCrosshair(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x630, 0, false);
+    void* mem = operator new(0x630);
     ItemBase* item = mem ? HUDCrosshair_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4740,7 +4740,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDEnemyHealthMeter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x4d0, 0, false);
+    void* mem = operator new(0x4d0);
     ItemBase* item = mem ? HUDEnemyHealthMeter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4838,7 +4838,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDExperienceMeter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x3e8, 0, false);
+    void* mem = operator new(0x3e8);
     ItemBase* item = mem ? HUDExperienceMeter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4936,7 +4936,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDExplosiveAmmoCounter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x1b0, 0, false);
+    void* mem = operator new(0x1b0);
     ItemBase* item = mem ? HUDExplosiveAmmoCounter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5034,7 +5034,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDFatigueWarning(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x288, 0, false);
+    void* mem = operator new(0x288);
     ItemBase* item = mem ? HUDFatigueWarning_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5148,7 +5148,7 @@ void HUDMenu::AddHUDObject(char const* apMemberName)
     const char* objectName = apMemberName;
 
     Widget* widget =
-        (Widget*)MemoryManager::Instance().Allocate(0x110, 0, false);
+        (Widget*)operator new(0x110);
     if (widget)
     {
         const InitParams& params = nsHUDModes_QFlashLightWidgetModesA();
@@ -5261,7 +5261,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDFloatingQuestMarkers(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x118, 0, false);
+    void* mem = operator new(0x118);
     ItemBase* item = mem ? HUDFloatingQuestMarkers_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5359,7 +5359,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDMessages(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x1e0, 0, false);
+    void* mem = operator new(0x1e0);
     ItemBase* item = mem ? HUDMessages_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5457,7 +5457,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDObjectiveUpdates(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x270, 0, false);
+    void* mem = operator new(0x270);
     ItemBase* item = mem ? HUDObjectiveUpdates_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5555,7 +5555,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDPerkVaultBoy(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x150, 0, false);
+    void* mem = operator new(0x150);
     ItemBase* item = mem ? HUDPerkVaultBoy_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5653,7 +5653,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDPlayerHealthMeter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x4f0, 0, false);
+    void* mem = operator new(0x4f0);
     ItemBase* item = mem ? HUDPlayerHealthMeter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5751,7 +5751,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDPowerArmorLowBatterWarningText(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x158, 0, false);
+    void* mem = operator new(0x158);
     ItemBase* item = mem ? HUDPowerArmorLowBatterWarningText_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5849,7 +5849,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDQuestUpdates(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x288, 0, false);
+    void* mem = operator new(0x288);
     ItemBase* item = mem ? HUDQuestUpdates_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5947,7 +5947,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDQuestVaultBoy(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x128, 0, false);
+    void* mem = operator new(0x128);
     ItemBase* item = mem ? HUDQuestVaultBoy_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6045,7 +6045,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDQuickContainer(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x7f8, 0, false);
+    void* mem = operator new(0x7f8);
     ItemBase* item = mem ? HUDQuickContainer_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6143,7 +6143,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDRadiationMeter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x360, 0, false);
+    void* mem = operator new(0x360);
     ItemBase* item = mem ? HUDRadiationMeter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6241,7 +6241,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDRollover(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x5a8, 0, false);
+    void* mem = operator new(0x5a8);
     ItemBase* item = mem ? HUDRollover_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6339,7 +6339,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDSubtitleText(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x2d0, 0, false);
+    void* mem = operator new(0x2d0);
     ItemBase* item = mem ? HUDSubtitleText_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6437,7 +6437,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDTutorialText(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    void* mem = MemoryManager::Instance().Allocate(0x120, 0, false);
+    void* mem = operator new(0x120);
     ItemBase* item = mem ? HUDTutorialText_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -9114,7 +9114,7 @@ void* BSTEventSink<CurrentRadiationSourceCount>::BSTEventSink_CurrentRadiationSo
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9141,7 +9141,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ExitPowerArmor::Event>* object, unsi
 {
     object->BSTEventSink<ExitPowerArmor::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9168,7 +9168,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PreloadPowerArmor::Event>* object, u
 {
     object->BSTEventSink<PreloadPowerArmor::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9193,7 +9193,7 @@ void* BSTEventSink<PowerArmorLightData>::BSTEventSink_PowerArmorLightData_scalar
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9218,7 +9218,7 @@ void* BSTEventSink<RequestHUDModesEvent>::BSTEventSink_RequestHUDModesEvent_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9243,7 +9243,7 @@ void* BSTEventSink<DirectionalHitIndicatorResultEvent>::BSTEventSink_Directional
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9268,7 +9268,7 @@ void* BSTEventSink<ExplosiveIndicatorResultEvent>::BSTEventSink_ExplosiveIndicat
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9293,7 +9293,7 @@ void* BSTEventSink<PipboyLightEvent>::BSTEventSink_PipboyLightEvent_scalar_delet
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -9318,7 +9318,7 @@ void* DeleteBSTValueEventSinkOfCurrentRadiationSourceCount(void* object, uint32_
     }
     *static_cast<const void* const**>(object) = BSTEventSink_CurrentRadiationSourceCount_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9333,7 +9333,7 @@ void* BSTValueEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(
     BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9348,7 +9348,7 @@ void* BSTValueEventSink_ExplosiveIndicatorResultEvent_scalar_deleting_dtor(void*
     BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9373,7 +9373,7 @@ void* DeleteBSTValueEventSinkOfPipboyLightEvent(void* object, uint32_t flags) {
     }
     *static_cast<const void* const**>(object) = BSTEventSink_PipboyLightEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9406,7 +9406,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_PowerArmorLightDa
     BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9424,7 +9424,7 @@ void* DeleteEventSourceOfRequestHUDModesEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9442,7 +9442,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPipboyLightEvent(void* 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9461,7 +9461,7 @@ std_unique_ptr_HUDComponentBase* std_unique_ptr_scalar_deleting_dtor_HUDComponen
     delete owner->_Myptr;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(owner, false);
+        operator delete(owner);
     }
     return owner;
 }
@@ -9496,7 +9496,7 @@ DirectionalHitIndicators* DirectionalHitIndicators_scalar_deleting_dtor(Directio
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -9543,7 +9543,7 @@ ExplosiveIndicators* ExplosiveIndicators::ExplosiveIndicators_scalar_deleting_dt
 {
 	this->~ExplosiveIndicators();
 	if (a_flags & 1)
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	return this;
 }
 }   // namespace ns_ExplosiveIndicators_scalar_deleting_dtor
@@ -9557,7 +9557,7 @@ void* HUDFlashLightWidget_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDFlashLightWidget_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9600,7 +9600,7 @@ HUDLocationText* HUDLocationText::HUDLocationText_scalar_deleting_dtor(uint32_t 
     HUDComponentBase_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9638,7 +9638,7 @@ void* HUDPowerArmorLowBatterWarningText_scalar_deleting_dtor(void* apArg1, int a
     HUDPowerArmorLowBatterWarningText_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9653,7 +9653,7 @@ void* HUDStealthMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDComponentBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9684,7 +9684,7 @@ PowerArmorHUDUtils::MainStatusHandler* PowerArmorHUDUtils_MainStatusHandler_scal
     MainStatus_UnregisterForStageEvents(handler);
     handler->vftable = (void*)BSTEventSink_MainStatus_StageEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(handler, false);
+        operator delete(handler);
     }
     return handler;
 }
@@ -9699,7 +9699,7 @@ void* PowerArmorGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
     PowerArmorGeometry_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

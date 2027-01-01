@@ -2,6 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <functional>
@@ -23,7 +24,7 @@ namespace ns_ModManager_PopulateModData {
 class DynamicMemoryManagementPol
 {
 public:
-    static void Deallocate(void* block) { MemoryManager::Instance().Deallocate(block, false); }
+    static void Deallocate(void* block) { operator delete[](block); }
 };
 
 // A heap string with a 16-bit length and capacity.
@@ -215,8 +216,6 @@ struct AsyncModRequest
     {
     }
     virtual ~AsyncModRequest();
-
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     unsigned __int64 _ID;
     uint32_t _Type;
@@ -993,7 +992,7 @@ public:
     {
         C* string = pString;
         if (string) {
-            MemoryManager::Instance().Deallocate(string, false);
+            operator delete[](string);
             pString = 0;
         }
     }
@@ -1048,8 +1047,6 @@ namespace ModManager {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         virtual ~AsyncModRequest();
 
         uint64_t handle;
@@ -1870,7 +1867,7 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 // The heap policy of a BSStringT.  src: PC_PDB_2019 DynamicMemoryManagementPol
 class DynamicMemoryManagementPol {
 public:
-    static void Deallocate(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+    static void Deallocate(void* apMemory) { operator delete[](apMemory); }
 };
 
 // A string on the heap.  src: PC_PDB_2019 BSStringT (layout), f4decomp_symbols.json (Set)
@@ -2010,7 +2007,6 @@ public:
     virtual ~IMessageBoxCallback();
     virtual void operator()(char acButtonPressed) = 0;
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory) { DynamicMemoryManagementPol::Deallocate(apMemory); }
 };
 

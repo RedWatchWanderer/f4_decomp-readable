@@ -1,6 +1,7 @@
 // Functions of game/ai/movement/ActorMover in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -101,7 +102,6 @@ public:
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 };
 
 class TESObjectREFR;

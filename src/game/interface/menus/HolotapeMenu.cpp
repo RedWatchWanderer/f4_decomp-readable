@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -1899,7 +1899,7 @@ extern "C" HolotapeDataManager* HolotapeDataManager_scalar_deleting_dtor(Holotap
     BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(&self->HolotapesDataA_pBuffer);
     BSTSingletonSDMBase_pinstanceS_HolotapeDataManager = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1935,7 +1935,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* HolotapeSaveData_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

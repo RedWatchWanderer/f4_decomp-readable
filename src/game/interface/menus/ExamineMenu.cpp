@@ -18,6 +18,7 @@
 #include "BSSpinLock.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
@@ -3726,7 +3727,6 @@ public:
     ExtraDataList();
     ~ExtraDataList();
 
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void SetModRank(unsigned int auiRank);
@@ -13249,7 +13249,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingFeatured
 {
     object->BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13269,7 +13269,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<ShowingFeaturedItemVaultBoyEv
 {
     BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13293,7 +13293,7 @@ void* Scaleform_GFx_Value_ObjectInterface_ArrVisitor_scalar_deleting_dtor(ArrVis
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate((OwnedObject*)sink, false);
+        operator delete((OwnedObject*)sink);
     }
     return sink;
 }
@@ -13309,7 +13309,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CheckItemSelectListFunc_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -13332,7 +13332,7 @@ void* ScalarDeletingDestructor(ComponentCountVerifyFunc* object, unsigned int fl
 {
     ComponentCountVerifyFunc_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13382,7 +13382,7 @@ void* ScalarDeletingDestructor(ExitCallback* object, unsigned int flags)
 {
     object->ExitCallback::~ExitCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13397,7 +13397,7 @@ void* ExamineMenu_FXExamineMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
     ExamineMenu_FXExamineMenu_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -13407,7 +13407,7 @@ void* ExamineMenu_FXExamineMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor {
 
 struct BSGFxShaderFXTarget{void* field0;void* pObjectInterface;void* field10;void* mValue;void* DataAux;void* pFunctionsA_pBuffer;void* field30;void* field38;void* pParentDisplayObject;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* ShaderFXObjectsA_pBuffer;void* field98;void* fielda0;void* fielda8;void BSGFxShaderFXTarget_dtor();};struct FXExamineSubMenu:BSGFxShaderFXTarget{BSGFxShaderFXTarget Bracket_mc;FXExamineSubMenu* ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned);};
-FXExamineSubMenu* FXExamineSubMenu::ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned flags){Bracket_mc.BSGFxShaderFXTarget_dtor();BSGFxShaderFXTarget::BSGFxShaderFXTarget_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+FXExamineSubMenu* FXExamineSubMenu::ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned flags){Bracket_mc.BSGFxShaderFXTarget_dtor();BSGFxShaderFXTarget::BSGFxShaderFXTarget_dtor();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor
 
 // @f4 0x140b30210
@@ -13461,7 +13461,7 @@ void* FindFormFunc::Destroy(unsigned int flags)
     visitorVtable = Scaleform_GFx_Value_ObjectInterface_ArrVisitor_vftable;
 
     if ((flags & 1) != 0)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
 
     return this;
 }
@@ -13487,7 +13487,7 @@ void* ScalarDeletingDestructor(InspectModeRepeatHandler* object, unsigned int fl
 {
     object->InspectModeRepeatHandler::~InspectModeRepeatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13516,7 +13516,7 @@ void* ScalarDeletingDestructor(ModConfirmCallback* object, unsigned int flags)
 {
     object->ModConfirmCallback::~ModConfirmCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13534,7 +13534,7 @@ void* ScalarDeletingDestructor(RemoveUsedCountFunc* object, unsigned int flags)
 {
     RemoveUsedCountFunc_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13563,7 +13563,7 @@ void* ScalarDeletingDestructor(ScrapItemCallback* object, unsigned int flags)
 {
     object->ScrapItemCallback::~ScrapItemCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

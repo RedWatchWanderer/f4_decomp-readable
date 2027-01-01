@@ -6,7 +6,7 @@
 #include <new>
 #include <type_traits>
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <utility>
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/EntryManager.h"
@@ -2373,7 +2373,7 @@ void* ScalarDeletingDestructor(PipboyInventoryMenu* object, unsigned int flags)
 {
     object->PipboyInventoryMenu::~PipboyInventoryMenu();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

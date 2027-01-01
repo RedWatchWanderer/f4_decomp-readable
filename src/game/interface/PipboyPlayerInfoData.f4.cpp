@@ -8,6 +8,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -977,7 +978,6 @@ extern PlayerCharacter* pPlayer;
 class PipboyValue
 {
 public:
-    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMem);
 
     PipboyValue(PipboyValue* apParent);
@@ -1491,7 +1491,6 @@ extern PlayerCharacter* pPlayer;
 class PipboyValue
 {
 public:
-    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMem);
 
     PipboyValue(PipboyValue* apParent);

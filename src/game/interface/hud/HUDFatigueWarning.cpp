@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTValueEventSourceSingleton.h"
@@ -917,7 +917,7 @@ void* BSTEventSink<DisplayFatigueWarningEvent>::BSTEventSink_DisplayFatigueWarni
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -973,7 +973,7 @@ BSTValueEventSink<DisplayFatigueWarningEvent>* BSTValueEventSink_DisplayFatigueW
 {
     sink->BSTValueEventSink<DisplayFatigueWarningEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -991,7 +991,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventDisplayFatigueWarningEv
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1009,7 +1009,7 @@ void* DeleteEventSourceOfDisplayFatigueWarningEvent(void* object, uint32_t flags
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1024,7 +1024,7 @@ void* HUDFatigueWarning_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDFatigueWarning_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

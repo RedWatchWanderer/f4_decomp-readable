@@ -11,7 +11,7 @@
 #include "BSTEventSink.h"
 #include "types/HUDTutorialTextEvent.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140ae0100  game/interface/hud/HUDTutorialText.cpp:29
 namespace ns_HUDTutorialText_UpdateDisplayObject {
@@ -250,7 +250,7 @@ void* BSTValueEventSink_HUDTutorialTextEvent_scalar_deleting_dtor(BSTValueEventS
 {
     p->BSTValueEventSink<HUDTutorialTextEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDTutorialTextEvent_scalar_deleting_dtor

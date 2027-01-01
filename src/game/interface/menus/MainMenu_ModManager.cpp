@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "BSSimpleList.h"
 #include <functional>
@@ -627,7 +628,7 @@ namespace ns_stbi_image_free_MainMenu_ModManager {
 // stbi_image_free: releases an image returned by the loader (STBI_FREE is the game heap).  src: stb_image (public domain library)
 void stbi_image_free_MainMenu_ModManager(void* retval_from_stbi_load)
 {
-    MemoryManager::Instance().Deallocate(retval_from_stbi_load, false);
+    ourFree(retval_from_stbi_load);
 }
 }   // namespace ns_stbi_image_free_MainMenu_ModManager
 
@@ -651,7 +652,7 @@ extern int stbi_parse_zlib_MainMenu_ModManager(stbi__zbuf* a, int parse_header);
 char* stbi_zlib_decode_malloc_guesssize_headerflag(const char* buffer, int len, int initial_size, int* outlen, int parse_header)
 {
     stbi__zbuf a;
-    char* p = static_cast<char*>(MemoryManager::Instance().Allocate(initial_size, 0, false));
+    char* p = static_cast<char*>(ourMalloc(initial_size));
     if (!p) {
         return 0;
     }
@@ -730,7 +731,7 @@ namespace ns_stbi_malloc_MainMenu_ModManager {
 // stbi__malloc: allocates from the game heap (STBI_MALLOC).  src: stb_image (public domain library)
 void* stbi_malloc_MainMenu_ModManager(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return ourMalloc(size);
 }
 }   // namespace ns_stbi_malloc_MainMenu_ModManager
 
@@ -927,12 +928,7 @@ extern const char* stbi_g_failure_reason_MainMenu_ModManager;
 
 static inline void* stbi_malloc(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-static inline void stbi_free(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
+    return ourMalloc(size);
 }
 
 static inline uint8_t compute_y(int r, int g, int b)
@@ -949,7 +945,7 @@ uint8_t* convert_format(uint8_t* data, int img_n, int req_comp, unsigned int x, 
 
     uint8_t* good = (uint8_t*)stbi_malloc(req_comp * x * y);
     if (good == 0) {
-        stbi_free(data);
+        ourFree(data);
         stbi_g_failure_reason_MainMenu_ModManager = "outofmem";
         return 0;
     }
@@ -1000,7 +996,7 @@ uint8_t* convert_format(uint8_t* data, int img_n, int req_comp, unsigned int x, 
         }
     }
 
-    stbi_free(data);
+    ourFree(data);
     return good;
 }
 }   // namespace ns_stbi_convert_format_MainMenu_ModManager
@@ -1763,7 +1759,7 @@ static inline int stbi__err(const char* str)
 
 static inline void* stbi__malloc(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return ourMalloc(size);
 }
 
 static int stbi__paeth(int a, int b, int c)
@@ -1993,12 +1989,7 @@ int stbi_create_png_image_raw_MainMenu_ModManager(stbi__png* image, uint8_t* sou
 
 static inline void* AllocMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-static inline void FreeMemory(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
+    return ourMalloc(size);
 }
 
 // Interlaced image: decode seven passes and scatter each into the full-size buffer.
@@ -2021,7 +2012,7 @@ int stbi_create_png_image_MainMenu_ModManager(stbi__png* a, uint8_t* image_data,
         if (columns && rows) {
             unsigned int passSize = (((a->s->img_n * columns * depth + 7) >> 3) + 1) * rows;
             if (!stbi_create_png_image_raw_MainMenu_ModManager(a, image_data, image_data_len, out_n, columns, rows, depth, color)) {
-                FreeMemory(buffer);
+                ourFree(buffer);
                 return 0;
             }
 
@@ -2034,7 +2025,7 @@ int stbi_create_png_image_MainMenu_ModManager(stbi__png* a, uint8_t* image_data,
                 }
             }
 
-            FreeMemory(a->out);
+            ourFree(a->out);
             image_data += passSize;
             image_data_len -= passSize;
         }
@@ -2082,7 +2073,7 @@ extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failur
 // Allocates from the game heap, setting the heap up first if needed (STBI_MALLOC).
 inline void* GameHeapAlloc(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return ourMalloc(size);
 }
 
 // Returns memory to the game heap, setting the heap up first if needed (STBI_FREE).
@@ -2539,7 +2530,7 @@ extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failur
 // Returns memory to the game heap, setting the heap up first if needed (STBI_FREE).
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 
@@ -4270,7 +4261,7 @@ void ModManager_CleanUpTextureData() {
             --slot;
             BSScaleformExternalTexture_dtor(slot);
         }
-        MemoryManager::Instance().Deallocate(cookie, false);
+        operator delete[](cookie);
     }
     ModManager_QueuedActions.bits &= ~0x10u;
     ModManager_DownloadedTexturesA = 0;
@@ -4463,7 +4454,7 @@ void MessageMenuManager_CreateYesNoMessage(unsigned __int64, void*, void*, IMess
 
 void ModManager_DeleteAllMods()
 {
-	IMessageBoxCallback* r1 = static_cast<IMessageBoxCallback*>(MemoryManager::Instance().Allocate(0x10, 0, false));
+	IMessageBoxCallback* r1 = static_cast<IMessageBoxCallback*>(operator new(0x10));
 	if (r1)
 	{
 	r1->uiRefCount = 0;
@@ -4629,7 +4620,7 @@ void LoadDownloadedPngTexture(ModManager_DownloadImageRequest* request, ImageRec
     MemoryManager_AutoScrapBuffer_ctor_uint64(&imageBuffer, size, 8);
     memcpy_s(imageBuffer, size, pixels, size);
 
-    MemoryManager::Instance().Deallocate(pixels, false);
+    ourFree(pixels);
 
     NiTexture* pthumbNiTexture;
     {
@@ -4650,7 +4641,7 @@ void LoadDownloadedPngTexture(ModManager_DownloadImageRequest* request, ImageRec
     BSScaleformExternalTexture_QGamebryoTexture(apDestData);
 
     void* encodedData = request->_ImageBuffer;
-    MemoryManager::Instance().Deallocate(encodedData, false);
+    operator delete[](encodedData);
     MemoryManager_AutoScrapBuffer_dtor(&imageBuffer);
 }
 }   // namespace ns_ModManager_LoadPNGIntoScaleformTexture
@@ -4948,7 +4939,7 @@ Request* ModManager_AddAsyncRequest(int aType, uint64_t aID, void* aAffectedCont
         break;
     default:
         {
-            void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+            void* memory = operator new(0x20);
             request = (Request*)new (memory) ModManager::AsyncModRequest(aID, aType, aAffectedContent);
         }
         break;
@@ -5555,7 +5546,7 @@ void ModManager_ShowDetailsPageError(const char* astrErrorText, int aErrorType, 
 
     if (text != 0)
     {
-        MemoryManager::Instance().Deallocate((void*)text, false);
+        operator delete[]((void*)text);
     }
     if ((uint8_t)(errorTextVal.Type >> 6) & 1)
     {
@@ -6488,7 +6479,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_Callable_fun_BSTArray_BSUserContent(size_t _Count)
@@ -6518,7 +6509,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_Callable_fun_BNetResult_BSUserContent(size_t _Count)
@@ -8455,7 +8446,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_9[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_MainMenu_ModManager(void** self, uint32_t flags) {
@@ -8474,7 +8465,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_8[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSUserContent_MainMenu_ModManager(void** self, uint32_t flags) {
@@ -8493,7 +8484,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_9[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_fun_BSTArray_BSUserContent(void** self, uint32_t flags) {
@@ -8519,7 +8510,7 @@ struct CallableImpl {
 CallableImpl* std_Func_impl_scalar_deleting_dtor_Callable_fun_BSPlatform_BSUserContent(CallableImpl* self, char flags) {
     self->vtable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_8;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -8541,7 +8532,7 @@ void* ScalarDeletingDestructor(ModManager::AsyncModRequest* object, unsigned int
 {
     object->ModManager::AsyncModRequest::~AsyncModRequest();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8556,7 +8547,7 @@ void* BSPlatform_BSUserContent_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPlatform_BSUserContent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8586,7 +8577,7 @@ CategorySearchRequest* ModManager_CategorySearchRequest_scalar_deleting_dtor(Cat
 	apThis->pVtable = ModManager_AsyncModRequest_vftable;
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -8614,7 +8605,7 @@ void* ScalarDeletingDestructor(ModManager::CloseModManager_ConfirmCallback* obje
 {
     object->ModManager::CloseModManager_ConfirmCallback::~CloseModManager_ConfirmCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8642,7 +8633,7 @@ void* ScalarDeletingDestructor(ModManager::DeleteAllMods_ConfirmCallback* object
 {
     object->ModManager::DeleteAllMods_ConfirmCallback::~DeleteAllMods_ConfirmCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8707,7 +8698,7 @@ void* ModManager::DeleteLibraryMod_ConfirmCallback::Destroy(unsigned int flags)
     callbackVtable = IMessageBoxCallback_vftable;
 
     if ((flags & 1) != 0)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
 
     return this;
 }
@@ -8772,7 +8763,7 @@ void* ModManager::DeleteMod_ConfirmCallback::Destroy(unsigned int flags)
     callbackVtable = IMessageBoxCallback_vftable;
 
     if ((flags & 1) != 0)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
 
     return this;
 }
@@ -8792,7 +8783,7 @@ void* ScalarDeletingDestructor(ModManager::DownloadImageRequest* object, unsigne
 {
     ModManager_DownloadImageRequest_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8812,7 +8803,7 @@ void* ScalarDeletingDestructor(ModManager::DownloadModRequest* object, unsigned 
 {
     ModManager_DownloadModRequest_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8851,7 +8842,7 @@ GetDependencyRequest* ModManager_GetDependencyRequest_scalar_deleting_dtor(GetDe
 	apThis->pVtable = ModManager_AsyncModRequest_vftable;
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -8881,7 +8872,7 @@ GetDetailsRequest* ModManager_GetDetailsRequest_scalar_deleting_dtor(GetDetailsR
 	apThis->pVtable = ModManager_AsyncModRequest_vftable;
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -8911,7 +8902,7 @@ void* ScalarDeletingDestructor(ModManager::GetIntRequest* object, unsigned int f
 {
     object->ModManager::GetIntRequest::~GetIntRequest();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8939,7 +8930,7 @@ void* ScalarDeletingDestructor(ModManager::ModsChanged_ConfirmResetCallback* obj
 {
     object->ModManager::ModsChanged_ConfirmResetCallback::~ModsChanged_ConfirmResetCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8954,7 +8945,7 @@ void* BSPlatform_BSUserContent_ReleaseNote_scalar_deleting_dtor(void* apArg1, in
     BSPlatform_BSUserContent_ReleaseNote_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9019,7 +9010,7 @@ void* ModManager::ReportMod_CategoryCallback::Destroy(unsigned int flags)
     callbackVtable = IMessageBoxCallback_vftable;
 
     if ((flags & 1) != 0)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
 
     return this;
 }
@@ -9084,7 +9075,7 @@ void* ModManager::ReportMod_ConfirmCallback::Destroy(unsigned int flags)
     callbackVtable = IMessageBoxCallback_vftable;
 
     if ((flags & 1) != 0)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
 
     return this;
 }
@@ -9151,7 +9142,7 @@ void* ModManager::SavedGFxValueRequest::Destroy(unsigned int flags)
     requestVtable = ModManager_AsyncModRequest_vftable;
 
     if ((flags & 1) != 0)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
 
     return this;
 }
@@ -9171,7 +9162,7 @@ void* ScalarDeletingDestructor(ModManager::StringStringRequest* object, unsigned
 {
     ModManager_StringStringRequest_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9911,7 +9902,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_Callable_fun_BSTArray_BSUserContent(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -9933,7 +9924,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_Callable_fun_BSPlatform_BSUserContent(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -9955,7 +9946,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -9998,7 +9989,7 @@ void FuncImpl::std_Func_impl_Delete_this_Callable_fun(bool _Deallocate)
 	destroy(0);
 	if (_Deallocate)
 	{
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 }
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_BSPlatform_BSUserContent
@@ -10111,7 +10102,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_Callable_fun_BSTArray_BSUserContent(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -10133,7 +10124,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_Callable_fun_BSPlatform_BSUserContent(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -10253,7 +10244,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
     void* memory = nullptr;
     if (_Count != 0) {
         if (_Count <= SIZE_MAX / elementSize) {
-            memory = MemoryManager::Instance().Allocate(_Count * elementSize, 0, false);
+            memory = operator new(_Count * elementSize);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -10274,7 +10265,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
     void* memory = nullptr;
     if (_Count != 0) {
         if (_Count <= SIZE_MAX / elementSize) {
-            memory = MemoryManager::Instance().Allocate(_Count * elementSize, 0, false);
+            memory = operator new(_Count * elementSize);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -10392,7 +10383,7 @@ void* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_begin_MainMenu
 namespace ns_std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent {
 void std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent
 
@@ -10400,7 +10391,7 @@ void std_allocator_deallocate_Callable_fun_BSTArray_BSUserContent(void*, void* _
 namespace ns_std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent {
 void std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BNetResult_BSUserContent
 
@@ -11237,7 +11228,7 @@ void atexit_ModManager_strCKMDownloadFolder()
     void* rbx = ModManager_strCKMDownloadFolder;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         ModManager_strCKMDownloadFolder = 0;
     }
 }
@@ -11252,7 +11243,7 @@ void atexit_ModManager_strDefaultEmail()
     void* rbx = ModManager_strDefaultEmail;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         ModManager_strDefaultEmail = 0;
     }
 }
@@ -11267,7 +11258,7 @@ void atexit_ModManager_strEnteredText()
     void* rbx = ModManager_strEnteredText;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         ModManager_strEnteredText = 0;
     }
 }
@@ -11282,7 +11273,7 @@ void atexit_ModManager_strLastPassword()
     void* rbx = ModManager_strLastPassword;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         ModManager_strLastPassword = 0;
     }
 }
@@ -11297,7 +11288,7 @@ void atexit_ModManager_strLastUsername()
     void* rbx = ModManager_strLastUsername;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         ModManager_strLastUsername = 0;
     }
 }

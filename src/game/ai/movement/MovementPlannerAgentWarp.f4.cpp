@@ -10,7 +10,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
 #include "shared/IMovementPlannerAgent.h"
@@ -388,8 +388,6 @@ public:
 class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
 {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24> > kMessages;   // +0x08
     InitializedSpinLock kLock;                                                    // +0x30

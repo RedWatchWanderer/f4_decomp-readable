@@ -18,6 +18,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/PoolState.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FixedString.h"
 #include "types/IFadeDoneCallback.h"
 #include "types/IUIMessageData.h"
@@ -639,7 +640,7 @@ inline LoadingMenuData* InitializeLoadingMenuData(LoadingMenuData* data)
 LoadingMenuData** UIMessageDataFactory_CreateT_LoadingMenuData(LoadingMenuData** result)
 {
     LoadingMenuData* data = static_cast<LoadingMenuData*>(
-        MemoryManager::Instance().Allocate(sizeof(LoadingMenuData), 0, false));
+        operator new(sizeof(LoadingMenuData)));
     *result = data ? InitializeLoadingMenuData(data) : 0;
     return result;
 }
@@ -663,7 +664,7 @@ void UIMessage_ctor(ConstructedObject*);
 
 RefHandleUIData** UIMessageDataFactory_CreateT_RefHandleUIData(RefHandleUIData** out)
 {
-    RefHandleUIData* data = (RefHandleUIData*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    RefHandleUIData* data = (RefHandleUIData*)operator new(0x20);
     if (data)
     {
         UIMessage_ctor((ConstructedObject*)data);
@@ -697,7 +698,7 @@ void UIMessage_ctor(ConstructedObject* data);
 
 TESFormUIData** UIMessageDataFactory_CreateT_TESFormUIData(TESFormUIData** out)
 {
-    TESFormUIData* data = (TESFormUIData*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    TESFormUIData* data = (TESFormUIData*)operator new(0x20);
     if (data)
     {
         UIMessage_ctor((ConstructedObject*)data);
@@ -875,7 +876,7 @@ void DialogueMessageData::DialogueMenuUtils_DialogueMessageData_dtor() {
     strAction.~BSFixedString();
     void* p = strInfoText_pString;
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete[](p);
         strInfoText_pString = 0;
     }
     this->IUIMessageData::~IUIMessageData();
@@ -928,7 +929,7 @@ void* DialogueMenuUtils_DialogueMessageData_scalar_deleting_dtor(void* apArg1, i
     DialogueMenuUtils_DialogueMessageData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -970,7 +971,7 @@ void* FaderData_scalar_deleting_dtor(FaderData* apArg1, int apArg2)
     UIMessage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1010,7 +1011,7 @@ StringUIMessageData* LoadingMenuData_scalar_deleting_dtor(StringUIMessageData* d
 {
     data->StringUIMessageData::~StringUIMessageData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
     return data;
 }
@@ -1025,7 +1026,7 @@ IUIMessageData* RefHandleUIData_scalar_deleting_dtor(IUIMessageData* self, uint3
     self->IUIMessageData::IUIMessageData();
     UIMessage_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1048,7 +1049,7 @@ void* IUIMessageData::TESFormUIData_scalar_deleting_dtor(unsigned int flags)
 {
 	this->IUIMessageData::~IUIMessageData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

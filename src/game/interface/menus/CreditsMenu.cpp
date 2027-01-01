@@ -12,7 +12,7 @@
 #include "enums/UI_MESSAGE_RESULTS.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14126a380  game/interface/menus/CreditsMenu.cpp:62
 namespace ns_CreditsMenu_dtor {
@@ -402,7 +402,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* ar
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_17(Object** slot, char* source, void* argument)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* created;
     if (memory) {
         if (source)
