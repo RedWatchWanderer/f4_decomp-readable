@@ -6706,7 +6706,7 @@ void BGSCharacterTint_Template_Palette_ColorValueArray::MoveItems(uint32_t aiDes
 
 // @f4 0x1402aaea0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry {
-void BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry()
+void BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry(BGSCharacterTint::Entry* const&, const unsigned int&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry

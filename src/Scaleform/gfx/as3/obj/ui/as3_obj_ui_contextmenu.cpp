@@ -396,7 +396,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenuBuiltInItems(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenuBuiltInItems(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -437,7 +438,8 @@ struct Value
     Keyboard* value_VNumber;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_0(void* self, CallState* vm, Value* obj, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_0(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext args = { vm, out, false };
     (obj->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Keyboard)(args.result);
@@ -466,7 +468,8 @@ struct Value
     Keyboard* value_VNumber;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_1(void* self, CallState* vm, Value* obj, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_1(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext args = { vm, out, false };
     (obj->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_1)(args.result);
@@ -540,7 +543,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_Array(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_Array(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -581,7 +585,8 @@ struct Value
     Keyboard* value_VNumber;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_2(void* self, CallState* vm, Value* obj, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_2(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext args = { vm, out, false };
     (obj->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_2)(args.result);
@@ -1074,7 +1079,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_2(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_2(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_long args;
     args.Vm = vm;
@@ -1163,7 +1169,8 @@ extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Multitouch_Vector_String_at_8
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(ResultReceiver* receiver, ScriptObject* object);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_String(void* unusedContext, VM* vm, const Value* obj, ResultReceiver* receiver)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_String(void* unusedContext, VM* vm, const Value* obj, ResultReceiver* receiver, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0 args = { vm, receiver, { 0 } };
     Scaleform_GFx_AS3_ThunkFunc0_Method_Multitouch_Vector_String(obj->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_Multitouch_Vector_String_at_8, &args.r);
@@ -1193,7 +1200,8 @@ struct Value
     Multitouch* value_VNumber;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_4(void* self, CallState* vm, Value* obj, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_4(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext args = { vm, out, false };
     (obj->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_4)(args.result);
@@ -1222,7 +1230,8 @@ struct Value
     Multitouch* value_VNumber;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_5(void* self, CallState* vm, Value* obj, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_5(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext args = { vm, out, false };
     (obj->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_5)(args.result);

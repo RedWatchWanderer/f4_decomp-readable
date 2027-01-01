@@ -7,6 +7,8 @@
 #include "shared/MemberFnPtr.h"
 #include "shared/ThunkInfo.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x1422a6ea0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_system_ApplicationDomain {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
@@ -2802,7 +2804,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_System_1(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_System_1.adj;

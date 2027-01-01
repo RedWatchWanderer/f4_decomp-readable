@@ -3909,12 +3909,12 @@
 },
 {
 "address":"0x14143b190",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSImpactDataSet_ExtractFromVariable@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSImpactDataSet_ExtractFromVariable@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
 "address":"0x14143b250",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSSoundOutput_ExtractFromVariable@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSSoundOutput_ExtractFromVariable@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
@@ -3934,7 +3934,7 @@
 },
 {
 "address":"0x14143b550",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSTESObjectREFRBindings@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSTESObjectREFRBindings@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {

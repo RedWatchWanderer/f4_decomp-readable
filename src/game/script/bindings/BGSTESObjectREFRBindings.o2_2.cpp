@@ -4504,7 +4504,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x68)
-void* UnpackScriptForm(const void* akVar) {
+void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(akVar);
     if (valid) {
@@ -4540,7 +4540,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x87)
-void* UnpackScriptForm(const void* akVar) {
+void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(akVar);
     if (valid) {
@@ -4696,7 +4696,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x4)
-void* UnpackScriptForm(const void* akVar) {
+void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(akVar);
     if (valid) {

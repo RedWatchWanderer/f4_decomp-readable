@@ -15176,7 +15176,7 @@ void BSTScatterTableKernel_NoOpFunctor_SnapTransitionData()
 // @f4 0x140c9c930  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableScrapAllocator()
+void BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableScrapAllocator(const BGSScene* const&, const float&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScene_float_BSTScatterTableScrapAllocator

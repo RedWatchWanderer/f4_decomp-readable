@@ -154,7 +154,7 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Object(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Object(void* unused, VM* ctx, Value* holder, void* target, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -396,7 +396,8 @@ struct UnboxArgV0
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1)(char* instance, bool* result);
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1_at_8;
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_1(const void* formal, VM* vm, const Value* obj, Value* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_1(const void* formal, VM* vm, const Value* obj, Value* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     UnboxArgV0<bool> args;
 

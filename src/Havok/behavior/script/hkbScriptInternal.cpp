@@ -16416,12 +16416,12 @@ struct StructProto {
     uint32_t m_hasBacking;
     uint8_t unk10[0x1c];
     uint32_t entries[1];
-    void addBacking();
+    void addBacking(hkbInternal::lua_State* s);
 };
 
 uint8_t hkbInternal_hks_StructProto_addSlotImpl(StructProto* self, const void* table, int a3, int a4);
 
-void StructProto::addBacking()
+void StructProto::addBacking(hkbInternal::lua_State* s)
 {
     uint8_t index = hkbInternal_hks_StructProto_addSlotImpl(this, &hkbInternal_hks_StaticStringCache_s_strings_24_m_flags, hkbInternal::TTABLE, 0xffff);
     entries[index * 6] = 2;

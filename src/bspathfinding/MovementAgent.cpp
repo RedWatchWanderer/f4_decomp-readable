@@ -902,7 +902,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_unsigned_char_Hash(void* object, void*
 
 // @f4 0x1424e7940  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_uchar_64()
+void BSTScatterTableKernel_NoOpFunctor_uchar_64(const unsigned char&, const BSFixedString&)
 {
 }
 

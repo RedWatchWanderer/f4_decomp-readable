@@ -343,7 +343,8 @@ struct Value
     DropShadowFilter* target;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_12(void* self, CallState* vm, Value* obj, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_12(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext args = { vm, out, false };
     (obj->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_12)(args.result);
@@ -417,7 +418,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorMatrixFilter_Array(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorMatrixFilter_Array(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -475,7 +477,8 @@ struct Frame {
     void* spare;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BitmapFilter(void* context, VM* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_BitmapFilter(void* context, VM* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Frame args;
     args.caller = vm;
@@ -657,7 +660,7 @@ struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_6(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_6(void* unused, VM* vm, Source* obj, Value* record, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
     args.Vm = vm;
@@ -735,7 +738,8 @@ struct UnboxArgV0
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_14)(char* instance, bool* result);
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_14_at_8;
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_14(const void* formal, VM* vm, const Value* obj, Value* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_14(const void* formal, VM* vm, const Value* obj, Value* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     UnboxArgV0<bool> args;
 
@@ -816,7 +820,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorMatrixFilter_BitmapFilter(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorMatrixFilter_BitmapFilter(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -1177,7 +1182,8 @@ struct Value
     GlowFilter* target;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_8(void* self, CallState* vm, Value* obj, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_8(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext args = { vm, out, false };
     (obj->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_8)(args.result);
@@ -1206,7 +1212,8 @@ struct Value
     DropShadowFilter* target;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_16(void* self, CallState* vm, Value* obj, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_16(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext args = { vm, out, false };
     (obj->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_16)(args.result);
@@ -1618,7 +1625,8 @@ struct Value
     GlowFilter* target;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_10(void* self, CallState* vm, Value* obj, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_10(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext args = { vm, out, false };
     (obj->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_GlowFilter_10)(args.result);
@@ -1668,7 +1676,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_18(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_18(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_long args;
     args.Vm = vm;
@@ -1932,7 +1941,7 @@ struct Scaleform_GFx_AS3_UnboxArgV0_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_12(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_12(void* unused, VM* vm, Source* obj, Value* record, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_long args;
     args.Vm = vm;
@@ -2467,7 +2476,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_22(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_22(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -2632,7 +2642,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_10(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_10(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
     args.Vm = vm;
@@ -2940,7 +2951,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_16(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_GlowFilter_16(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -3091,7 +3103,8 @@ struct Value
     BevelFilter* target;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_12(void* self, CallState* vm, Value* obj, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_12(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext args = { vm, out, false };
     (obj->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_BevelFilter_12)(args.result);
@@ -3169,7 +3182,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_14(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_14(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_long args;
     args.Vm = vm;
@@ -3460,7 +3474,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_18(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_18(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
     args.Vm = vm;
@@ -3641,7 +3656,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_2(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_2(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
     args.Vm = vm;
@@ -3994,7 +4010,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_4(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_4(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
     args.Vm = vm;
@@ -4286,7 +4303,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_6(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_6(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
     args.Vm = vm;
@@ -4523,7 +4541,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_24(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_24(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -4807,7 +4826,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapData(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapData(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -4989,7 +5009,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_Point(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_Point(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -5154,7 +5175,7 @@ struct Scaleform_GFx_AS3_UnboxArgV0_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_BlurFilter_4(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_BlurFilter_4(void* unused, VM* vm, Source* obj, Value* record, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_long args;
     args.Vm = vm;
@@ -5429,7 +5450,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_BlurFilter_BitmapFilter(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_BlurFilter_BitmapFilter(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -5991,7 +6013,7 @@ double Scaleform_GFx_NumberUtil_NaN();
 extern void (Listener::*Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_16)(double*);
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_16_double(void* handler, VM* vm, const CallbackTarget* obj,
-                  Value* result)
+                  Value* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Listener* listener = obj->listener;
     CallbackArguments args;
@@ -6228,7 +6250,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapFilter(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapFilter(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -6409,7 +6432,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_8(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_8(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
     args.Vm = vm;

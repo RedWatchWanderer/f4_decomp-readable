@@ -1374,7 +1374,7 @@
 "functions":[
 {
 "address":"0x1412b5260",
-"symbol":"?TutorialMenu_ctor@ns_TutorialMenu_ctor@@YAPEAUTutorialMenu@1@PEAU21@@Z",
+"symbol":"?TutorialMenu_ctor@ns_TutorialMenu_ctor@@YAPEAUTutorialMenu@1@PEAU21@AEBVUIMessage@@@Z",
 "size":114
 },
 {
@@ -99855,7 +99855,7 @@
 },
 {
 "address":"0x140caa4a0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_BGSDamageType@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_BGSDamageType@@YAXAEBQEBVBGSDamageType@@AEBH@Z",
 "size":3
 },
 {
@@ -158987,7 +158987,7 @@
 },
 {
 "address":"0x140ce7fb0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool@ns_BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool@ns_BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool@@YAXAEBQEAVTESGlobal@@AEB_N@Z",
 "size":3
 },
 {
@@ -169106,7 +169106,7 @@
 },
 {
 "address":"0x140d04cc0",
-"symbol":"?BGSSaveLoadUtilities_ZLibAllocator_Free@ns_BGSSaveLoadUtilities_ZLibAllocator_Free@@YAXXZ",
+"symbol":"?BGSSaveLoadUtilities_ZLibAllocator_Free@ns_BGSSaveLoadUtilities_ZLibAllocator_Free@@YAXPEAX0@Z",
 "size":3
 },
 {
@@ -205708,17 +205708,17 @@
 },
 {
 "address":"0x14139f7d0",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSTextureSet_ExtractFromVariable@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSTextureSet_ExtractFromVariable@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
 "address":"0x14139f890",
-"symbol":"?BSScript_TypeTraits_BGSVoiceType_ExtractFromVariable@ns_BSScript_TypeTraits_BGSVoiceType_ExtractFromVariable@@YA_KPEBUScriptValue@1@@Z",
+"symbol":"?BSScript_TypeTraits_BGSVoiceType_ExtractFromVariable@ns_BSScript_TypeTraits_BGSVoiceType_ExtractFromVariable@@YA_KPEBUScriptValue@1@AEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
 "address":"0x14139f950",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_EffectSetting_ExtractFromVariable@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_EffectSetting_ExtractFromVariable@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
@@ -205728,7 +205728,7 @@
 },
 {
 "address":"0x14139fad0",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_TESCombatStyle_ExtractFromVariable@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_TESCombatStyle_ExtractFromVariable@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
@@ -205753,7 +205753,7 @@
 },
 {
 "address":"0x14139fe90",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_TESRace_ExtractFromVariable@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_TESRace_ExtractFromVariable@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
@@ -212991,7 +212991,7 @@
 },
 {
 "address":"0x1413a5450",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_AlchemyItem_ExtractFromVariable@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_AlchemyItem_ExtractFromVariable@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
@@ -225211,12 +225211,12 @@
 },
 {
 "address":"0x1412c7e30",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
 "address":"0x1412c7ef0",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
@@ -241936,7 +241936,7 @@
 },
 {
 "address":"0x1413b76e0",
-"symbol":"?BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable@@YAPEAXPEBX@Z",
+"symbol":"?BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
@@ -247865,7 +247865,7 @@
 },
 {
 "address":"0x1413b8d70",
-"symbol":"?BSScript_TypeTraits_BGSTerminal_ExtractFromVariable@ns_BSScript_TypeTraits_BGSTerminal_ExtractFromVariable@@YAPEAXPEBX@Z",
+"symbol":"?BSScript_TypeTraits_BGSTerminal_ExtractFromVariable@ns_BSScript_TypeTraits_BGSTerminal_ExtractFromVariable@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
@@ -253348,7 +253348,7 @@
 },
 {
 "address":"0x1413bf900",
-"symbol":"?BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable@@YAPEAXPEBX@Z",
+"symbol":"?BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
@@ -255312,7 +255312,7 @@
 },
 {
 "address":"0x1413cc050",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSGameBindings@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSGameBindings@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {
@@ -268799,7 +268799,7 @@
 },
 {
 "address":"0x1413e6960",
-"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_ScrollItem_ExtractFromVariable@@YAPEAXPEBX@Z",
+"symbol":"?UnpackScriptForm@ns_BSScript_TypeTraits_ScrollItem_ExtractFromVariable@@YAPEAXPEBXAEAVIVirtualMachine@BSScript@@@Z",
 "size":188
 },
 {

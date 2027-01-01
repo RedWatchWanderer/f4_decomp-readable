@@ -39,6 +39,8 @@
 #include "types/TESActorBase.h"
 #include "layout/TESActorBaseData.h"
 
+class TESLevCharacter;
+
 template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140147d40  bsmain/BSQueuedResourceCollection.h:216
@@ -4248,7 +4250,7 @@ NiTMapItem<TESForm*, bool>* NiTMap_TESForm_bool_NewItem(NiTMap<TESForm*, bool>*)
 
 // @f4 0x14014c140  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESLevCharacter {
-void BSTScatterTableKernel_NoOpFunctor_TESLevCharacter()
+void BSTScatterTableKernel_NoOpFunctor_TESLevCharacter(TESLevCharacter* const&, TESForm* const&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESLevCharacter

@@ -56,6 +56,10 @@
 #include "layout/hkRefPtr_hkbBehaviorGraph.h"
 #include "layout/hkRefPtr_hknpPhysicsSystem.h"
 
+namespace BShkbUtils { struct SavedStateMachineData; }
+namespace BShkbUtils { struct SavedSyncClipGenData; }
+namespace BShkbUtils { struct SavedTweenerModifierData; }
+
 namespace BShkbUtils { struct SavedLookAtModifierData; }
 
 // @f4 0x141636e10  bscore/BSTScatterTable.h:1024
@@ -12050,7 +12054,7 @@ void BSTScatterTableKernel_NoOpFunctor_SavedPoseMatchingGenData()
 // @f4 0x1416428f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_SavedStateMachineData {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_SavedStateMachineData()
+void BSTScatterTableKernel_NoOpFunctor_SavedStateMachineData(const BSFixedString&, const BShkbUtils::SavedStateMachineData&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SavedStateMachineData
@@ -12058,7 +12062,7 @@ void BSTScatterTableKernel_NoOpFunctor_SavedStateMachineData()
 // @f4 0x141642900  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_SavedSyncClipGenData {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_SavedSyncClipGenData()
+void BSTScatterTableKernel_NoOpFunctor_SavedSyncClipGenData(const BSFixedString&, const BShkbUtils::SavedSyncClipGenData&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SavedSyncClipGenData
@@ -12066,7 +12070,7 @@ void BSTScatterTableKernel_NoOpFunctor_SavedSyncClipGenData()
 // @f4 0x141642910  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_SavedTweenerModifierData {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_SavedTweenerModifierData()
+void BSTScatterTableKernel_NoOpFunctor_SavedTweenerModifierData(const BSFixedString&, const BShkbUtils::SavedTweenerModifierData&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SavedTweenerModifierData

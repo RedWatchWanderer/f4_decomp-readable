@@ -70504,7 +70504,7 @@
 },
 {
 "address":"0x1410c2bc0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread@ns_BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread@ns_BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread@@YAXAEBIAEBQEAVCombatBehaviorThread@@@Z",
 "size":3
 },
 {
@@ -156629,7 +156629,7 @@
 },
 {
 "address":"0x1408a93b0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_CombatController_2@ns_BSTScatterTableKernel_NoOpFunctor_CombatController_2@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_CombatController_2@ns_BSTScatterTableKernel_NoOpFunctor_CombatController_2@@YAXAEBVBSFixedString@@AEBQEBVCombatBehaviorTree@@@Z",
 "size":3
 },
 {
@@ -305775,7 +305775,7 @@
 },
 {
 "address":"0x140fea270",
-"symbol":"?SegmentedDwordArray_IndexOf@@YAHPEAUSegmentedDwordArray@@PEBI@Z",
+"symbol":"?SegmentedDwordArray_IndexOf@@YAHPEAUSegmentedDwordArray@@PEBIAEBU?$ArrayEqualFunctor@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@V1@@@@Z",
 "size":201
 },
 {

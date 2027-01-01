@@ -3649,7 +3649,7 @@ void CombatBehaviorThreadPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSr
 // @f4 0x1410c2bc0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread()
+void BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread(const unsigned int&, CombatBehaviorThread* const&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatBehaviorThread

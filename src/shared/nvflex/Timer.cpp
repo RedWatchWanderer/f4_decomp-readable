@@ -253,7 +253,8 @@ void std_Insertion_sort_char_NVFlex_printTimerInfo_6_compCharStar(const char** _
 // @f4 0x140271b40  VC/algorithm:2664
 namespace ns_std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar {
 // std::_Make_heap over const char*, sifting timer names with a strcmp comparator.
-void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, const char** _Last, __int64* _Pred)	// src: PDB 1.10.155
+void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char** _First, const char** _Last, __int64* _Pred, __int64*,
+    const char**)	// src: PDB 1.10.155
 {
 	(void)_Pred;
 	__int64 bottom = _Last - _First;

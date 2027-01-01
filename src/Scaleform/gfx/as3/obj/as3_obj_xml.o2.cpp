@@ -21160,7 +21160,8 @@ void* Scaleform_GFx_AS3_VM_Error_ctor(void*,uint32_t,void*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*,void*);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3valueOf(void* ti, void* vm, Value* _this, void* result)
+void Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3valueOf(void* ti, void* vm, Value* _this, void* result, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     if ((_this->Flags & 0x1F) != 0x0A)
     {

@@ -148694,7 +148694,7 @@
 },
 {
 "address":"0x1406a64a0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_BGSAttackData@ns_BSTScatterTableKernel_NoOpFunctor_BGSAttackData@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_BGSAttackData@ns_BSTScatterTableKernel_NoOpFunctor_BGSAttackData@@YAXAEBVBSFixedString@@AEBV?$NiPointer@VBGSAttackData@@@@@Z",
 "size":3
 },
 {
@@ -155560,7 +155560,7 @@
 },
 {
 "address":"0x1406b0060",
-"symbol":"?Find_ObjectListItem@HandleArray@ns_Find_ObjectListItem@@QEAAIPEAVTESObjectREFR@2@I@Z",
+"symbol":"?Find_ObjectListItem@HandleArray@ns_Find_ObjectListItem@@QEAAIPEAVTESObjectREFR@2@IAEBUObjectListValidTargetFunctor@@@Z",
 "size":183
 },
 {

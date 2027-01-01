@@ -41,6 +41,8 @@
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
 
+struct ObjectListValidTargetFunctor;
+
 template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x1406ae3c0  bsmain/BSModelDB.h:365
@@ -1967,12 +1969,12 @@ struct HandleArray
     char pad08[8];
     uint32_t size;          // 0x10
 
-    uint32_t Find_ObjectListItem(TESObjectREFR* target, uint32_t start);
+    uint32_t Find_ObjectListItem(TESObjectREFR* target, uint32_t start, const ObjectListValidTargetFunctor& arFunctor);
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* handle, NiPointer_TESObjectREFR* reference);
 
-uint32_t HandleArray::Find_ObjectListItem(TESObjectREFR* arValue, uint32_t aiStartIndex)
+uint32_t HandleArray::Find_ObjectListItem(TESObjectREFR* arValue, uint32_t aiStartIndex, const ObjectListValidTargetFunctor& arFunctor)
 {
     uint32_t iretIndex = (uint32_t)-1;
     uint32_t isize = size;

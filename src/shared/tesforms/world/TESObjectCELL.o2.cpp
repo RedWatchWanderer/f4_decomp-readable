@@ -12573,7 +12573,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSMultiBoundNode_BSPointerHandle()
 // @f4 0x1403db960  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR()
+void BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR(NiNode* const&, TESObjectREFR* const&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR

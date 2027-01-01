@@ -29,6 +29,8 @@
 #include "shared/ScaleformHeap.h"
 #include "shared/ASStringNode.h"
 
+namespace Scaleform { namespace GFx { class ASString; } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1423b8cf0  Scaleform/gfx/as3/as3_marshalling.h:2636
@@ -601,7 +603,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_0(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_0(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
     args.Vm = vm;
@@ -656,7 +659,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_long {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1(void* unused, VM* vm, Source* obj, Value* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_UnboxArgV0_long args;
     args.Vm = vm;
@@ -735,7 +739,7 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ID3Info(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_ID3Info(void* unused, VM* ctx, Value* holder, void* target, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -1590,7 +1594,8 @@ static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_SoundTransform(void* unused, VM* ctx, Value* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_SoundTransform(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     struct Locals
     {
@@ -4830,10 +4835,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
-    void bytesLoadedGet() const;
+    void bytesLoadedGet(unsigned long& result) const;
 };
 
-void Sound::bytesLoadedGet() const
+void Sound::bytesLoadedGet(unsigned long& result) const
 {
     runtime->services->log->Output(2, "The method Sound::bytesLoadedGet() is not implemented\n");
 }
@@ -4849,10 +4854,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
-    void bytesTotalGet() const;
+    void bytesTotalGet(long& result) const;
 };
 
-void Sound::bytesTotalGet() const
+void Sound::bytesTotalGet(long& result) const
 {
     runtime->services->log->Output(2, "The method Sound::bytesTotalGet() is not implemented\n");
 }
@@ -4906,10 +4911,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
-    void isBufferingGet() const;
+    void isBufferingGet(bool& result) const;
 };
 
-void Sound::isBufferingGet() const
+void Sound::isBufferingGet(bool& result) const
 {
     runtime->services->log->Output(2, "The method Sound::isBufferingGet() is not implemented\n");
 }
@@ -4925,10 +4930,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
-    void leftPeakGet() const;
+    void leftPeakGet(double& result) const;
 };
 
-void SoundChannel::leftPeakGet() const
+void SoundChannel::leftPeakGet(double& result) const
 {
     runtime->services->log->Output(2, "The method SoundChannel::leftPeakGet() is not implemented\n");
 }
@@ -4944,10 +4949,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
-    void leftToLeftGet() const;
+    void leftToLeftGet(double& result) const;
 };
 
-void SoundTransform::leftToLeftGet() const
+void SoundTransform::leftToLeftGet(double& result) const
 {
     runtime->services->log->Output(2, "The method SoundTransform::leftToLeftGet() is not implemented\n");
 }
@@ -4982,10 +4987,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
-    void leftToRightGet() const;
+    void leftToRightGet(double& result) const;
 };
 
-void SoundTransform::leftToRightGet() const
+void SoundTransform::leftToRightGet(double& result) const
 {
     runtime->services->log->Output(2, "The method SoundTransform::leftToRightGet() is not implemented\n");
 }
@@ -5020,10 +5025,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
-    void lengthGet() const;
+    void lengthGet(double& result) const;
 };
 
-void Sound::lengthGet() const
+void Sound::lengthGet(double& result) const
 {
     runtime->services->log->Output(2, "The method Sound::lengthGet() is not implemented\n");
 }
@@ -5058,10 +5063,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
-    void panGet() const;
+    void panGet(double& result) const;
 };
 
-void SoundTransform::panGet() const
+void SoundTransform::panGet(double& result) const
 {
     runtime->services->log->Output(2, "The method SoundTransform::panGet() is not implemented\n");
 }
@@ -5115,10 +5120,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
-    void positionGet() const;
+    void positionGet(double& result) const;
 };
 
-void SoundChannel::positionGet() const
+void SoundChannel::positionGet(double& result) const
 {
     runtime->services->log->Output(2, "The method SoundChannel::positionGet() is not implemented\n");
 }
@@ -5134,10 +5139,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
-    void rightPeakGet() const;
+    void rightPeakGet(double& result) const;
 };
 
-void SoundChannel::rightPeakGet() const
+void SoundChannel::rightPeakGet(double& result) const
 {
     runtime->services->log->Output(2, "The method SoundChannel::rightPeakGet() is not implemented\n");
 }
@@ -5153,10 +5158,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
-    void rightToLeftGet() const;
+    void rightToLeftGet(double& result) const;
 };
 
-void SoundTransform::rightToLeftGet() const
+void SoundTransform::rightToLeftGet(double& result) const
 {
     runtime->services->log->Output(2, "The method SoundTransform::rightToLeftGet() is not implemented\n");
 }
@@ -5191,10 +5196,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
-    void rightToRightGet() const;
+    void rightToRightGet(double& result) const;
 };
 
-void SoundTransform::rightToRightGet() const
+void SoundTransform::rightToRightGet(double& result) const
 {
     runtime->services->log->Output(2, "The method SoundTransform::rightToRightGet() is not implemented\n");
 }
@@ -5333,10 +5338,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
-    void urlGet() const;
+    void urlGet(Scaleform::GFx::ASString& result) const;
 };
 
-void Sound::urlGet() const
+void Sound::urlGet(Scaleform::GFx::ASString& result) const
 {
     runtime->services->log->Output(2, "The method Sound::urlGet() is not implemented\n");
 }
@@ -5352,10 +5357,10 @@ struct FlashUI
 struct Services { unsigned char unknown[0x20]; FlashUI* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
     struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
-    void volumeGet() const;
+    void volumeGet(double& result) const;
 };
 
-void SoundTransform::volumeGet() const
+void SoundTransform::volumeGet(double& result) const
 {
     runtime->services->log->Output(2, "The method SoundTransform::volumeGet() is not implemented\n");
 }

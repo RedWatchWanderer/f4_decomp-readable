@@ -275,7 +275,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_20_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_20)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_20(Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_20_at_8 + obj->unknown010, result, obj, result);
 }
@@ -1009,7 +1009,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_25_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_25)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_25(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_25(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_25(Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_25_at_8 + obj->unknown010, result, obj, result);
 }
@@ -1043,7 +1044,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_18_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_18)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_18(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_18(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_18(Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_18_at_8 + obj->unknown010, result, obj, result);
 }
@@ -1298,7 +1300,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Event_9_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Event_9)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Event_9(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Event_9(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Event_9(Scaleform_GFx_AS3_ThunkFunc0_Method_Event_9_at_8 + obj->unknown010, result, obj, result);
 }
@@ -1315,7 +1317,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Event_10_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Event_10)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Event_10(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Event_10(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Event_10(Scaleform_GFx_AS3_ThunkFunc0_Method_Event_10_at_8 + obj->unknown010, result, obj, result);
 }
@@ -1568,7 +1570,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Event_11_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Event_11)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Event_11(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Event_11(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Event_11(Scaleform_GFx_AS3_ThunkFunc0_Method_Event_11_at_8 + obj->unknown010, result, obj, result);
 }
@@ -1585,7 +1587,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_32_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_32)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_32(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_32(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_32(Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_32_at_8 + obj->unknown010, result, obj, result);
 }

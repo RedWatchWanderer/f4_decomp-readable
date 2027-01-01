@@ -5433,7 +5433,8 @@ struct SegmentedDwordArray {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* value)
+int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* value,
+    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     int iretIndex = 0;
     SegmentIterator it = array->Begin();

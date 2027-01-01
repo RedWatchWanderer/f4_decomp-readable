@@ -6027,7 +6027,7 @@ bool BSConnectPoint_Parents_KeepForExport()
 
 // @f4 0x141d6bb30  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFlattenedBoneRef()
+void BSTScatterTableKernel_NoOpFunctor_BSFlattenedBoneRef(const NiPointer<NiAVObject>&, const BSFlattenedBoneRef&)
 {
 }
 

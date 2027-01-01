@@ -39107,7 +39107,7 @@
 },
 {
 "address":"0x14189f1b0",
-"symbol":"?setStateInternal@hkbStateMachine@ns_hkbStateMachine_setStateInternal@@QEAAXHEPEAX@Z",
+"symbol":"?setStateInternal@hkbStateMachine@ns_hkbStateMachine_setStateInternal@@QEAAXHEPEAX_N@Z",
 "size":193
 },
 {
@@ -75353,7 +75353,7 @@
 },
 {
 "address":"0x141a0dac0",
-"symbol":"?addBacking@StructProto@ns_hkbInternal_hks_StructProto_addBacking@@QEAAXXZ",
+"symbol":"?addBacking@StructProto@ns_hkbInternal_hks_StructProto_addBacking@@QEAAXPEAUlua_State@hkbInternal@@@Z",
 "size":61
 },
 {

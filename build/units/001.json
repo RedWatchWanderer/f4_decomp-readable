@@ -70359,7 +70359,7 @@
 },
 {
 "address":"0x141d6bb30",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_BSFlattenedBoneRef@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_BSFlattenedBoneRef@@YAXAEBV?$NiPointer@VNiAVObject@@@@AEBVBSFlattenedBoneRef@@@Z",
 "size":3
 },
 {

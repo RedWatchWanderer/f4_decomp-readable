@@ -2196,7 +2196,7 @@ struct ProcessLists {
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // Updates every actor in the list.
-void QueuedTextDataCallback() {
+void QueuedTextDataCallback(void*) {
     Array<Actor*>& actors = BSTSingletonSDMBase_pinstanceS_TESDataHandler->actors;
     for (Array<Actor*>::It it = actors.begin(), last = actors.end(); it != last; ++it) {
         Actor* actor = *it;

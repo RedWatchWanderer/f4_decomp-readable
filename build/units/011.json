@@ -1169,12 +1169,12 @@
 },
 {
 "address":"0x141951420",
-"symbol":"?reportBadAreaTriangle@hkgpMesh@ns_hkgpMesh_reportBadAreaTriangle@@QEAAXXZ",
+"symbol":"?reportBadAreaTriangle@hkgpMesh@ns_hkgpMesh_reportBadAreaTriangle@@QEAAXAEBVhkVector4f@@00@Z",
 "size":8
 },
 {
 "address":"0x141951430",
-"symbol":"?reportBadEdgeLength@hkgpMesh@ns_hkgpMesh_reportBadEdgeLength@@QEAAXXZ",
+"symbol":"?reportBadEdgeLength@hkgpMesh@ns_hkgpMesh_reportBadEdgeLength@@QEAAXAEBVhkVector4f@@0@Z",
 "size":8
 },
 {
@@ -33895,7 +33895,7 @@
 },
 {
 "address":"0x14174a220",
-"symbol":"?hkNativePackfileUtils_getRequiredBufferSize@ns_hkNativePackfileUtils_getRequiredBufferSize@@YAH_J@Z",
+"symbol":"?hkNativePackfileUtils_getRequiredBufferSize@ns_hkNativePackfileUtils_getRequiredBufferSize@@YAH_JH@Z",
 "size":140
 },
 {
@@ -44076,7 +44076,7 @@
 },
 {
 "address":"0x141a8ee80",
-"symbol":"?hkMemorySnapshotProcess_ctor@ns_hkMemorySnapshotProcess_ctor@@YAPEAUhkMemorySnapshotProcess@1@PEAU21@@Z",
+"symbol":"?hkMemorySnapshotProcess_ctor@ns_hkMemorySnapshotProcess_ctor@@YAPEAUhkMemorySnapshotProcess@1@PEAU21@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
 "size":36
 },
 {

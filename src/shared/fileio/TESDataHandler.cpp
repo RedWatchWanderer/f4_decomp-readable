@@ -15547,7 +15547,7 @@ void* BGSLoadGameBuffer_ctor(void*);
 void* BGSLoadGameBuffer_dtor(void*);
 void* ScrapHeap_Deallocate(void*, void*);
 
-void InitJL_DoIntInit()
+void InitJL_DoIntInit(void*)
 {
     BGSLoadFormBuffer lfb;
     BGSLoadGameBuffer_ctor(&lfb);

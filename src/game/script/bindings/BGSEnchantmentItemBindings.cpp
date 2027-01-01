@@ -298,7 +298,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var) {
+void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(var);
     if (valid) {

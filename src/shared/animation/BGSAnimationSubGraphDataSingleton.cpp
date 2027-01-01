@@ -2162,7 +2162,8 @@ struct BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8
 
 const FixedString& BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_operator_index(const BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* array, uint32_t index);
 
-bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor(const BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* arArray, const BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* arOtherArray)
+bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor(const BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* arArray, const BSTArray_BGSKeyword_ptr_BSTSmallArrayHeapAllocator_8* arOtherArray,
+    const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword const*>& arFunctor)
 {
     const uint32_t actualCount = arOtherArray->iSize;
     const uint32_t expectedCount = arArray->iSize;

@@ -10461,7 +10461,8 @@ void BSTScatterTableKernel_NoOpFunctor_BSNavmeshReferenceObstacleArray()
 // @f4 0x140764bd0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy()
+void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy(const bhkNPCollisionObject* const&,
+    const bhkNPCollisionObject* const&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy

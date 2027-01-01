@@ -62,6 +62,8 @@
 #include "layout/BSTSmartPointer_TBO_InstanceData.h"
 #include "layout/NiPointer_NiAVObject.h"
 
+class BGSAttachParentArray;
+
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BGSMod { namespace Attachment { class Mod; } }
 
@@ -8827,7 +8829,7 @@ unsigned Actor_IsPlayerTeammate(const Record* self)
 }
 
 // @f4 0x140043a30  bscore/BSTScatterTable.h:148
-void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BGSAttachParentArray()
+void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_BGSAttachParentArray(BGSKeyword* const&, const BGSAttachParentArray* const&)
 {
 }
 

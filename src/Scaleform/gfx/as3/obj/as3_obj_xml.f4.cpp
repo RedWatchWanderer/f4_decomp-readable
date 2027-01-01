@@ -18,6 +18,8 @@
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 #include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x142155c10  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Math_0 {
 // src: PC_PDB_2019 0x142155c10
@@ -67469,7 +67471,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_GlobalObjectCPP(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_GlobalObjectCPP.adj;
@@ -68283,7 +68285,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_XML_10(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_XML_10.adj;
@@ -68744,7 +68746,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_XML_22(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_XML_22.adj;
@@ -71963,7 +71965,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_XMLList_26(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_26.adj;

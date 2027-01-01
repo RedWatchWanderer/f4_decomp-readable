@@ -2054,7 +2054,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_12(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_12.adj;
@@ -3456,7 +3456,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_events_Event(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Event_3.adj;
@@ -7065,7 +7065,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_28(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_28.adj;
@@ -12674,7 +12674,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_4(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_4.adj;
@@ -13878,7 +13878,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ErrorEvent(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_long.adj;
@@ -14751,7 +14751,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_events_KeyboardEvent(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_ulong.adj;
@@ -15341,7 +15341,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_11(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_11.adj;
@@ -17220,7 +17220,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Value& result
+    Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_ulong.adj;

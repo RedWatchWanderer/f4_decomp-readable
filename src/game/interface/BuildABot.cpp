@@ -13584,7 +13584,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSMod_Attachment_Mod_BSTSetKeyValuePolic
 // @f4 0x1409f5830  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_BSGeometry {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiPointer_BSGeometry()
+void BSTScatterTableKernel_NoOpFunctor_NiPointer_BSGeometry(const NiPointer<BSGeometry>&, const NiPointer<BSGeometry>&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPointer_BSGeometry

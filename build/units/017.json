@@ -60320,7 +60320,7 @@
 },
 {
 "address":"0x140271b40",
-"symbol":"?std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar@ns_std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar@@YAXPEAPEBD0PEA_J@Z",
+"symbol":"?std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar@ns_std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar@@YAXPEAPEBD0PEA_J10@Z",
 "size":309
 },
 {
@@ -61741,7 +61741,7 @@
 },
 {
 "address":"0x14027f3f0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint@ns_BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint@ns_BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint@@YAXAEBVNiPoint3@@AEBI@Z",
 "size":3
 },
 {
@@ -82864,7 +82864,7 @@
 },
 {
 "address":"0x140764bd0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy@ns_BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy@ns_BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy@@YAXAEBQEBVbhkNPCollisionObject@@0@Z",
 "size":3
 },
 {
@@ -151892,7 +151892,7 @@
 },
 {
 "address":"0x1402aaea0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry@ns_BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry@ns_BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Entry@@YAXAEBQEAVEntry@BGSCharacterTint@@AEBI@Z",
 "size":3
 },
 {
@@ -221090,7 +221090,7 @@
 },
 {
 "address":"0x14062be20",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BGSLocalizedString@ns_BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BGSLocalizedString@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BGSLocalizedString@ns_BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BGSLocalizedString@@YAXAEBQEBVTESTopicInfo@@AEBVBGSLocalizedString@@@Z",
 "size":3
 },
 {

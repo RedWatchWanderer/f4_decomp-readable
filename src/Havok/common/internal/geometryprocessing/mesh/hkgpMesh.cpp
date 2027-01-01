@@ -2898,11 +2898,11 @@ struct hkgpMesh
 {
     uint8_t pad0[0x88];
     unsigned char m_hasErrors; // +0x88
-    void reportBadAreaTriangle();
+    void reportBadAreaTriangle(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c);
 };
 
 
-void hkgpMesh::reportBadAreaTriangle()
+void hkgpMesh::reportBadAreaTriangle(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c)
 {
     m_hasErrors = 1;
 }
@@ -2916,11 +2916,11 @@ struct hkgpMesh
 {
     uint8_t pad0[0x88];
     unsigned char m_hasErrors; // +0x88
-    void reportBadEdgeLength();
+    void reportBadEdgeLength(const hkVector4f& a, const hkVector4f& b);
 };
 
 
-void hkgpMesh::reportBadEdgeLength()
+void hkgpMesh::reportBadEdgeLength(const hkVector4f& a, const hkVector4f& b)
 {
     m_hasErrors = 1;
 }

@@ -1833,7 +1833,7 @@ void ResetAndReserveHeapArrayForCByteEntries(uint8_t* fields, uint32_t aiReserve
 // @f4 0x14027f3f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint()
+void BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(const NiPoint3&, const unsigned int&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint

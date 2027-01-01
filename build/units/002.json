@@ -15803,7 +15803,7 @@
 },
 {
 "address":"0x1424e7940",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_uchar_64@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_uchar_64@@YAXAEBEAEBVBSFixedString@@@Z",
 "size":3
 },
 {
@@ -128055,7 +128055,7 @@
 },
 {
 "address":"0x14272dee0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_ByteCode@ns_BSTScatterTableKernel_NoOpFunctor_ByteCode@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_ByteCode@ns_BSTScatterTableKernel_NoOpFunctor_ByteCode@@YAXAEBVBSFixedString@@AEBVArgument@ByteCode@BSScript@@@Z",
 "size":3
 },
 {

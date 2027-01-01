@@ -10032,7 +10032,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatController()
 // @f4 0x1408a93b0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController_2 {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_CombatController_2()
+void BSTScatterTableKernel_NoOpFunctor_CombatController_2(const BSFixedString&, const CombatBehaviorTree* const&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController_2

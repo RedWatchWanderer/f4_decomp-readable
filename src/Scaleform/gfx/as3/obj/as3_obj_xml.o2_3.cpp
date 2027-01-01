@@ -22,6 +22,8 @@
 #include "layout/StringDataPtr.h"
 #include "layout/fl_Domain.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x14219ae30  Scaleform/gfx/as3/obj/as3_obj_function.cpp:316
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_PushResult {
 struct Record;
@@ -17361,7 +17363,8 @@ void* Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(void* source, LocalRefCount
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* context, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
-void Scaleform_GFx_AS3_Instances_fl_RegExp_toStringProto(void* ti, void* vm, Value* source, void* result)
+void Scaleform_GFx_AS3_Instances_fl_RegExp_toStringProto(void* ti, void* vm, Value* source, void* result, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     LocalRefCounted* local;
     void* value = Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(source->unk10, &local);

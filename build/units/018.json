@@ -97183,7 +97183,7 @@
 },
 {
 "address":"0x14031dcc0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_TESLevItem_BGSLocalizedString@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_TESLevItem_BGSLocalizedString@@YAXAEBQEAVTESLevItem@@AEBVBGSLocalizedString@@@Z",
 "size":3
 },
 {
@@ -153773,7 +153773,7 @@
 },
 {
 "address":"0x1403db960",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR@ns_BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR@ns_BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR@@YAXAEBQEAVNiNode@@AEBQEAVTESObjectREFR@@@Z",
 "size":3
 },
 {
@@ -190913,7 +190913,7 @@
 },
 {
 "address":"0x1404869c0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator@ns_BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator@ns_BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator@@YAXAEBQEAVTESObjectREFR@@AEB_N@Z",
 "size":3
 },
 {

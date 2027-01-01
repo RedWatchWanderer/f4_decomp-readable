@@ -1965,7 +1965,7 @@ void BGSAttackDataMap_GetNextAttackData(const BGSAttackDataMap* object, Iterator
 // @f4 0x1406a64a0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttackData {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSAttackData()
+void BSTScatterTableKernel_NoOpFunctor_BGSAttackData(const BSFixedString&, const NiPointer<BGSAttackData>&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttackData

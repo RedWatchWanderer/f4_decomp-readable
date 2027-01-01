@@ -45,6 +45,8 @@
 #include "layout/BSTScatterTableKernel_BSFixedString_Function.h"
 #include "layout/UnlinkedTypes_Object.h"
 
+namespace BSScript { namespace ByteCode { class Argument; } }
+
 // @f4 0x14271d990  bsscript/BSScriptCompiledScriptLoader.cpp:34
 namespace ns_BSScript_CompiledScriptLoader_ctor {
 // src: PC_PDB_2019 0x14271d990
@@ -9838,7 +9840,7 @@ void BSTScatterTableKernel_NoOpFunctor_ObjVariable()
 // @f4 0x14272dee0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_ByteCode {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ByteCode()
+void BSTScatterTableKernel_NoOpFunctor_ByteCode(const BSFixedString&, const BSScript::ByteCode::Argument&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ByteCode
