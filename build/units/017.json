@@ -30231,9 +30231,8 @@
 "?pCollection@?$SettingT@VINISettingCollection@@@@1PEAVINISettingCollection@@EA":"0x145edb528",
 "?pPlayer@ns_Workshop_AddOtherContainers@@3PEAVPlayerCharacter@1@EA":"0x145aa4388",
 "?pPlayer@ns_Workshop_ScrapAll@@3PEAVPlayerCharacter@1@EA":"0x145aa4388",
-"?pPlayer@ns_Workshop_WorkshopCanShowRecipe@@3PEAVTESObjectREFR@1@EA":"0x145aa4388",
+"?pPlayer@ns_Workshop_WorkshopCanShowRecipe@@3PEAVTESObjectREFR@@EA":"0x145aa4388",
 "?pPlayer_2@ns_Workshop_GetLoadedCounts@@3PEAVPlayerCharacter@1@EA":"0x145aa4388",
-"?pPlayer_2@ns_Workshop_WorkshopCanShowRecipe@@3PEAVTESObjectREFR@@EA":"0x145aa4388",
 "?pSplineEndpointMarker@ns_Workshop_BuildWorkShopMenuNodeTree@@3PEAVTESForm@@EA":"0x1459d6fb0",
 "?pSplineEndpointMarker@ns_Workshop_RequestScrapRef@@3PEAVTESForm@1@EA":"0x1459d6fb0",
 "?pSplineEndpointMarker@ns_Workshop_lambda_a75a944e_operator_call@@3PEAVTESObjectSTAT@1@EA":"0x1459d6fb0",
@@ -182570,8 +182569,7 @@
 "?StartGreetingPlayer@Actor@ns_BGSSceneActionStartScene_StartAction@@QEAA_NPEAVTESTopicInfo@2@_N@Z":"0x140d7e0e0",
 "?StartGreetingPlayer@Actor@ns_BGSSceneActionStartScene_StartAction@@QEAA_NPEAVTESTopicInfo@@_N@Z":"0x140d7e0e0",
 "?UpdateInitState@MemoryManager@ns_BGSSceneActionStartScene_Load@@KAXPEADPEAI@Z":"0x141b0f450",
-"?pPlayer@ns_BGSSceneActionStartScene_StartAction@@3PEAVTESObjectREFR@1@EA":"0x145aa4388",
-"?pPlayer_2@ns_BGSSceneActionStartScene_StartAction@@3PEAVTESObjectREFR@@EA":"0x145aa4388",
+"?pPlayer@ns_BGSSceneActionStartScene_StartAction@@3PEAVTESObjectREFR@@EA":"0x145aa4388",
 "__real@3f800000":"0x142c48d60",
 "_tls_index":"0x1467347b4"
 }

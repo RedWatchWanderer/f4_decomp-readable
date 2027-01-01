@@ -2186,6 +2186,16 @@ void SetHeadTrackTargetUtil(HighProcessData* arData, void* arMHData, void* apFor
 
 // @f4 0x140e62ec0  game/ai/AIProcess_High.cpp:1336
 namespace ns_SetHeadTrackTargetActorsOnly {
+struct TESObjectREFR;
+
+struct TESObjectREFR
+{
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
+    uint8_t pad0[0x1a];
+    unsigned char cFormType; // +0x1a
+    uint8_t pad1b[0xd];
+    int m_uiRefCount; // +0x28
+};
 
 struct StackObj58
 {

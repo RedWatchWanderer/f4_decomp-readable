@@ -259237,7 +259237,7 @@
 },
 {
 "address":"0x14063baf0",
-"symbol":"?TESHavokUtilities_FindBodyIdRef@ns_TESHavokUtilities_FindBodyIdRef@@YAPEAVTESObjectREFR@@PEAXUhknpBodyId@1@@Z",
+"symbol":"?TESHavokUtilities_FindBodyIdRef@ns_TESHavokUtilities_FindBodyIdRef@@YAPEAUTESObjectREFR@1@PEAXUhknpBodyId@1@@Z",
 "size":42
 },
 {
@@ -259257,7 +259257,7 @@
 },
 {
 "address":"0x14063bdc0",
-"symbol":"?Should3DRagDoll@TESHavokUtilities@ns_TESHavokUtilities_Should3DRagDoll@@YA_NPEBVTESObjectREFR@@PEAVNiAVObject@2@@Z",
+"symbol":"?Should3DRagDoll@TESHavokUtilities@ns_TESHavokUtilities_Should3DRagDoll@@YA_NPEBVTESObjectREFR@2@PEAVNiAVObject@2@@Z",
 "size":134
 },
 {
