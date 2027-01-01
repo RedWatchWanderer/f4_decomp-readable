@@ -168,7 +168,7 @@ class BGSDestructibleObjectForm { public: static void RemoveDestructibleObject(T
 class RefrInteraction { public: static void ClearAllInteractions(TESObjectREFR&); };
 extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 class TESDataHandler {
 public:
   char handlerState[0x100d];
@@ -180,7 +180,7 @@ public:
   bool IsCellLoaded(TESObjectCELL *, bool);
 };
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern TES *tes_2;
+extern TES *tes;
 extern __declspec(thread) unsigned BGSSaveLoadGame_iThreadSpecificFlags;
 extern __declspec(thread) bool TESDataHandler_bHotLoading;
 struct OBJ_REFR {
@@ -283,7 +283,7 @@ void TESObjectREFR::Predestroy() {
       Script::RemoveDelayedScriptActionReference(this);
       if ((iFormFlags & 0x40000) && cFormType != ACHR_ID) {
         BSTSingletonSDMBase_pinstanceS_ProcessLists->ReferDestructorNullOut(this);
-        pPlayer_2->RemoveAllActionsForObject(this);
+        pPlayer->RemoveAllActionsForObject(this);
         BSTSingletonSDMBase_pinstanceS_ProcessLists->NullOutTargetRef(this, true);
         BSTSingletonSDMBase_pinstanceS_ProcessLists->NullOutActorInCrimeList(this);
         BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveReferenceMuzzleFlash(this);
@@ -317,7 +317,7 @@ void TESObjectREFR::Predestroy() {
   }
   if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && TESDataHandler_bHotLoading && methods()->Get3D(this)) {
     unsigned id = data.pObjectReference->iFormID;
-    if ((id == 0x15 || id == 0x1f || id == 0x20) && tes_2->IsCellLoaded(pParentCell, false))
+    if ((id == 0x15 || id == 0x1f || id == 0x20) && tes->IsCellLoaded(pParentCell, false))
       pParentCell->ClearPortalGraph();
   }
   if (!IsReverting()) RemoveLight(false);
@@ -2374,7 +2374,7 @@ struct NEW_REFR_DATA {
 
 };
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 extern bool PlayerCharacter_GetDropPoint(PlayerCharacter*, TESBoundObject*, NiPoint3&, bool, bool);
@@ -2390,7 +2390,7 @@ ObjectRefHandle TESObjectREFR::DropItemIntoWorld(TESBoundObject* apObject, int a
     if (apPoint) point = *apPoint;
     else {
         point = data.location;
-        if (this != TESObjectREFR_pPlayerRefr || !PlayerCharacter_GetDropPoint(pPlayer_2, apObject, point, true, true)) {
+        if (this != TESObjectREFR_pPlayerRefr || !PlayerCharacter_GetDropPoint(pPlayer, apObject, point, true, true)) {
             NiMatrix3 rotation;
             NiMatrix3_FromEulerAnglesXYZ(&rotation, data.angle.x, data.angle.y, data.angle.z);
             point += rotation * NiPoint3(0.0f, 50.0f, 30.0f);
@@ -3706,7 +3706,7 @@ public:
 extern void ExamineMenu_ShowInspectMenu(const ObjectRefHandle& ahOwner, const InventoryInterface::Handle& ahItem, unsigned int aStackID,
                           bool aSingleItemOnly, bool aForFeaturedItem, bool aShowFeaturedItemMessage);
 
-extern Actor* pPlayer_2;              // the player
+extern Actor* pPlayer;              // the player
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;      // the player again (a second global the listing compares this with)
 extern bool gbInitializing;                // set while container events are suppressed
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -3716,7 +3716,7 @@ extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 // Singleton accessors (names by use). At the sites that use them the listing loads the global before it evaluates the
 // other arguments' calls, which cl does for an inline accessor's result and not for a direct read of the global.
-inline Actor* GetPlayer() { return pPlayer_2; }
+inline Actor* GetPlayer() { return pPlayer; }
 inline UI* GetUI() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }
 inline ActorEquipManager* GetEquipManager() { return BSTSingletonSDMBase_pinstanceS_ActorEquipManager; }
 inline BGSKeyword* GetFeaturedItemKeyword() { return FeaturedItem_DO_pForm; }
@@ -3831,7 +3831,7 @@ void TESObjectREFR::AddInventoryItem(TESBoundObject* apObj, BSTSmartPointer<Extr
                     bool barterMenuIsOpen = GetUI()->GetMenuOpen(InterfaceStrings::QBarterMenu());
                     if (!GetUI()->GetMenuOpen(InterfaceStrings::QContainerMenu()) && !barterMenuIsOpen) {
                         if (BGSInventoryInterface::IsValidHandle(hitem.uiID) && featuredStack < 0xffffffffu) {
-                            ExamineMenu_ShowInspectMenu(pPlayer_2->GetHandle(), hitem, featuredStack, true, true, true);
+                            ExamineMenu_ShowInspectMenu(pPlayer->GetHandle(), hitem, featuredStack, true, true, true);
                             if (pKeywordForm && pKeywordForm->HasKeyword(BobbleheadKeyword_DO_pForm, 0))
                                 BobbleheadCollected::NotifyOfBobbleheadCollected();
                         }
@@ -3851,7 +3851,7 @@ void TESObjectREFR::AddInventoryItem(TESBoundObject* apObj, BSTSmartPointer<Extr
                         }
                         if (pRef || usuniqueID != 0)
                             TESObjectREFR_Events::SendBookRead(NiPointer<TESObjectREFR>(const_cast<TESObjectREFR*>(pRef)), usuniqueID, uibaseID);
-                        static_cast<TESObjectBOOK*>(apObj)->Read(pPlayer_2);
+                        static_cast<TESObjectBOOK*>(apObj)->Read(pPlayer);
                     }
                 }
                 if (featuredStack == 0xffffffffu) {
@@ -3876,12 +3876,12 @@ void TESObjectREFR::AddInventoryItem(TESBoundObject* apObj, BSTSmartPointer<Extr
             if (this == TESObjectREFR_pPlayerRefr) {
                 HUDInventoryChangeMessageEvent::HandlePlayerItemAdded(apObj, *aspExtra.pPtr, auiCount);
                 if (apObj->cFormType == AMMO_ID) {
-                    BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+                    BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
                     if (weapon.pObject) {
                         TESObjectWEAP::InstanceData* pWeaponData = static_cast<TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pPtr);
                         TESAmmo* pAmmo = pWeaponData ? pWeaponData->pAmmo : static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.pAmmo;
                         if (pAmmo && pAmmo == static_cast<void*>(apObj)) {
-                            if (Actor_GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT) != pAmmo) {
+                            if (Actor_GetCurrentAmmo(pPlayer, BGSEquipIndex_DEFAULT) != pAmmo) {
                                 BGSObjectInstance kAmmoInstance(reinterpret_cast<TESForm*>(pAmmo), 0);
                                 GetEquipManager()->EquipObject(GetPlayer(), kAmmoInstance, 0,
                                                            GetPlayer()->GetInventoryObjectCount(reinterpret_cast<TESBoundObject*>(pAmmo)), 0,
@@ -6738,8 +6738,8 @@ public:
     ExtraDataList* spExtraList;      // 0x100
 };
 
-extern TES* tes_2;                                                  // the TES singleton
-extern TESObjectREFR* pPlayer_2;                                        // the player
+extern TES* tes;                                                  // the TES singleton
+extern TESObjectREFR* pPlayer;                                        // the player
 extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;     // the multi-cell visibility data
 extern bool bUseAttachRefController_uValue_str;
 
@@ -6747,7 +6747,7 @@ extern bool bUseAttachRefController_uValue_str;
 // src: PC_PDB_2019 0x140401640
 void TESObjectREFR::RegisterWithPrecomputedVisibility() const
 {
-    if (!Get3D() || !pParentCell || !tes_2->IsCellLoaded(pParentCell, true))
+    if (!Get3D() || !pParentCell || !tes->IsCellLoaded(pParentCell, true))
         return;
     if (UsesStaticVisibility())
     {
@@ -6777,7 +6777,7 @@ void TESObjectREFR::RegisterWithPrecomputedVisibility() const
         else
             BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->RegisterDynamicObject(pobj);
     }
-    else if (pobj != pPlayer_2->Get3D(true) && !IsMarker())
+    else if (pobj != pPlayer->Get3D(true) && !IsMarker())
         BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->RegisterDynamicObject(pobj);
     BSPreCulledObjects::UpdateIDto3DMap(iFormID, 0);
 }
@@ -8948,7 +8948,7 @@ extern TESObject* pPlaneMarker;
 extern TESObject* pCollisionMarker;
 extern RefManager* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern ActorManager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern CellGrid* tes_2;
+extern CellGrid* tes;
 extern SettingsBlock* pSaveLoadGame;
 
 bool TESObjectCELL_CheckRefWants3D(TESObjectCELL* base, ObjectRef* ref);
@@ -9035,7 +9035,7 @@ void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
                 BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessLists_RemoveActorFromTempChangeList(pactor);
             }
             RefManager* manager = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-            manager->ModelLoader_QueueReference(ref, tes_2->TES_GetCellPriority(ref->baseForm, 0), true);
+            manager->ModelLoader_QueueReference(ref, tes->TES_GetCellPriority(ref->baseForm, 0), true);
         }
     }
 
@@ -10196,7 +10196,7 @@ extern "C" {
 extern BSSpinLock RefActivateLock;
 extern const BGSKeyword* IsAshPile_DO_pForm;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern bool bscriptactivate;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -10278,16 +10278,16 @@ ashPileDone:
                 deferredResult = kFailed;
                 goto finish;
             }
-            if (pPlayer_2->IsChild() && !pPlayer_2->CanChildUseObject(this)) {
+            if (pPlayer->IsChild() && !pPlayer->CanChildUseObject(this)) {
                 deferredResult = kFailed;
                 goto finish;
             }
 
-            Actor* commandedActor = pPlayer_2->GetActorDoingPlayerCommand();
+            Actor* commandedActor = pPlayer->GetActorDoingPlayerCommand();
             Actor* pthisAsActor = GetAsActor_TESForm(this);
             const bool issueCommand = commandedActor &&
-                (!pPlayer_2->CloseEnoughForPlayerToActivate(this) || commandedActor == pthisAsActor ||
-                 pPlayer_2->commandState == PlayerCharacter::kSelectTarget);
+                (!pPlayer->CloseEnoughForPlayerToActivate(this) || commandedActor == pthisAsActor ||
+                 pPlayer->commandState == PlayerCharacter::kSelectTarget);
 
             TESBoundObject* base = baseObject;
             const uint8_t type = static_cast<uint8_t>(base->formType);
@@ -10306,13 +10306,13 @@ ashPileDone:
                 case static_cast<uint8_t>(FormType::AlchemyItem):
                 case static_cast<uint8_t>(FormType::Note):
                 case static_cast<uint8_t>(FormType::Projectile):
-                    if (pPlayer_2->ObjectCloseEnoughToPickUp(this))
+                    if (pPlayer->ObjectCloseEnoughToPickUp(this))
                         break;
                     // An out-of-reach pickup is issued as a companion command.
                 default:
-                    pPlayer_2->SetCurrentCommandTarget(this);
-                    pPlayer_2->EvaluateAndSetCommandTypeForTarget(this);
-                    pPlayer_2->SayCommand();
+                    pPlayer->SetCurrentCommandTarget(this);
+                    pPlayer->EvaluateAndSetCommandTypeForTarget(this);
+                    pPlayer->SayCommand();
                     deferredResult = kSucceeded;
                     goto finish;
                 }
@@ -10360,8 +10360,8 @@ ashPileDone:
             deferredResult = bscriptactivate ? kSucceeded : kFailed;
         }
 
-        if (!(actor && actor == pPlayer_2->GetActorDoingPlayerCommand() &&
-              !pPlayer_2->ObjectCloseEnoughToPickUp(this) && actor->process &&
+        if (!(actor && actor == pPlayer->GetActorDoingPlayerCommand() &&
+              !pPlayer->ObjectCloseEnoughToPickUp(this) && actor->process &&
               actor->process->QCommandType() == COMMAND_RETRIEVE) && IsActivationBlocked()) {
             deferredResult = kFailed;
             goto finish;
@@ -10373,7 +10373,7 @@ ashPileDone:
     extraData->NotifyGuardsAboutActivation(this, apActionRef, true);
     switch (static_cast<unsigned>(baseObject->formType)) {
     case static_cast<unsigned>(FormType::Door):
-        if (GetTeleport() && apActionRef == pPlayer_2 && extraData->GetOpenCloseActivateRef().HasValue()) {
+        if (GetTeleport() && apActionRef == pPlayer && extraData->GetOpenCloseActivateRef().HasValue()) {
             deferredResult = kFailed;
             goto finish;
         }
@@ -10403,7 +10403,7 @@ ashPileDone:
             if (Actor* actor = AsActor(*apActionRef)) {
                 actor->ActivatedReference(this, apObjecttoGet, itemCount, false);
                 if (apActionRef != TESObjectREFR_pPlayerRefr)
-                    pPlayer_2->CheckForQuestTargetUpdate(apActionRef);
+                    pPlayer->CheckForQuestTargetUpdate(apActionRef);
             }
         }
         bscriptactivate = true;
@@ -10676,7 +10676,7 @@ class ProcessLists;
 class ModelLoader;
 class TES;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern TES *tes_2;
+extern TES *tes;
 extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
 struct PACKAGE_DATA {
     unsigned int iPackFlags;
@@ -10737,7 +10737,7 @@ class ProcessLists {
 class NiPoint3;
 class TES {
   public:
-    static TES *GetSingleton() { return tes_2; }
+    static TES *GetSingleton() { return tes; }
     bool IsCellLoaded(TESObjectCELL *apCell, bool abIgnorebuffered);
     IO_TASK_PRIORITY GetCellPriority(const TESObjectCELL *apCell, NiPoint3 *apPos);
 };
@@ -10754,7 +10754,7 @@ class PlayerCharacter {
 namespace DeferredDeleter {
 void Add(const ObjectRefHandle &ahRef);
 }
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 // src: PC_PDB_2019 0x14040da90
 void TESObjectREFR::Enable(bool aResetInventory) {
@@ -10829,7 +10829,7 @@ void TESObjectREFR::Enable(bool aResetInventory) {
                     pactor->EquipBestWeapon();
             }
         }
-        pPlayer_2->CheckForQuestTargetUpdate(this);
+        pPlayer->CheckForQuestTargetUpdate(this);
         ObjectRefHandleList *plist = GetEnableStateChildList();
         while (plist) {
             ObjectRefHandleList *pNext = plist->m_pkNext;

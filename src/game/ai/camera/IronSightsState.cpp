@@ -64,12 +64,13 @@ void BSInputEventUser::IronSightsState_dtor()
 }
 
 // @f4 0x1412484e0  game/ai/camera/IronSightsState.cpp:23
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_Show1stPerson(void*, unsigned char);
 
 void IronSightsState_Begin()
 {
-    PlayerCharacter_Show1stPerson(pPlayer_2, 1);
+    PlayerCharacter_Show1stPerson(pPlayer, 1);
 }
 
 // @f4 0x141248650  game/ai/camera/IronSightsState.cpp:56

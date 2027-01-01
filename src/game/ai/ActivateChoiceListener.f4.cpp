@@ -92,7 +92,7 @@ public:
 };
 
 // The player (set at run time).
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 
 class BGSEntryPoint {
@@ -154,10 +154,10 @@ void ActivateChoiceListener::UpdatePickRef(const PickRefUpdateEvent& arEvent)
     if (sppickRef) {
         ActivateChoiceListA.Free();
         SkipDefaultChoice = 0.0f;
-        Actor* pActor = pPlayer_2->GetActorDoingPlayerCommand();
-        if (!pActor || pActor == sppickRef || pPlayer_2->CloseEnoughForPlayerToActivate(sppickRef)) {
+        Actor* pActor = pPlayer->GetActorDoingPlayerCommand();
+        if (!pActor || pActor == sppickRef || pPlayer->CloseEnoughForPlayerToActivate(sppickRef)) {
             BGSObjectInstance pickRefInstance(sppickRef, nullptr);
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_0E, pPlayer_2, &pickRefInstance,
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_0E, pPlayer, &pickRefInstance,
                                             &ActivateChoiceListA, sppickRef.get(), &SkipDefaultChoice);
         }
     }

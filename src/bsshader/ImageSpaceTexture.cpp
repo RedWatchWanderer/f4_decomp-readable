@@ -1403,7 +1403,8 @@ namespace ns_ImageSpaceTexture_SetCSTextureToDevice {
 
 extern unsigned tls_index;                  // _tls_index  // src: PDB 1.10.155
 extern __declspec(thread) void* BSGraphics_pCurContext;  // BSGraphics::pCurrentContext  // src: PDB 1.10.155
-extern void* BSGraphics_pDefaultContext;                     // BSGraphics::pDefaultContext  // src: CommonLibF4
+namespace BSGraphics { class Context; }
+extern BSGraphics::Context* BSGraphics_pDefaultContext;                     // BSGraphics::pDefaultContext  // src: CommonLibF4
 extern unsigned char BSGraphics_gRenderTargetManager[];           // BSGraphics::gRenderTargetManager  // src: PDB 1.10.155
 extern unsigned char BSGraphics_gRenderer[];           // BSGraphics::gRenderer  // src: PDB 1.10.155
 

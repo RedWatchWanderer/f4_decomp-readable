@@ -151,7 +151,11 @@ void CombatBehaviorPursueTarget::Update()
 	if ((unsigned int)(spPath->eState - 1) > 3)
 	{
 		extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-		CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
+		CombatBehaviorThread_Ascend(CombatBehaviorAccessors::GetThread());
 	}
 }
 }   // namespace ns_CombatBehaviorPursueTarget_Update

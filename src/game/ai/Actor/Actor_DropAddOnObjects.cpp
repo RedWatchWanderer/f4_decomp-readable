@@ -308,7 +308,7 @@ public:
 };
 
 extern "C" {
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern NiPoint3 NiPoint3_ZERO;
 
 BIPED_OBJECT TESObjectREFR_GetShieldObject(Actor*);
@@ -364,7 +364,7 @@ void Actor::DropAddOnObjects()
                 }
 
                 if (bdying)
-                    TESObjectREFR_SetItemOwnership(this, addonObj.pObject, nullptr, pPlayer_2->data_pObjectReference);
+                    TESObjectREFR_SetItemOwnership(this, addonObj.pObject, nullptr, pPlayer->data_pObjectReference);
 
                 BSPointerHandle droppedHandle;
                 const BSPointerHandle* handle =

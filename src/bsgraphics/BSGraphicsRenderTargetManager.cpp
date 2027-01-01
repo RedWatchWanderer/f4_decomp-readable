@@ -1462,7 +1462,8 @@ struct RendererState {
 };
 
 extern __declspec(thread) RendererState* BSGraphics_pCurContext;
-extern RendererState* BSGraphics_pDefaultContext;
+namespace BSGraphics { class Context; }
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
 
 // The renderer state block of the calling thread, or the default one when the thread has none.
 inline uint8_t* GetShadowState()
@@ -3053,13 +3054,14 @@ struct Context {
 
 extern __declspec(thread) Context* BSGraphics_pCurContext;
 extern Context* BSGraphics_pDefaultContext;
+inline RenderState& GetRendererShadowState() { return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state; }
 extern char BSGraphics_gRenderer[];
 
 void BSGraphics_Renderer_UpdateViewPort(void* a, void* state, uint64_t b, uint64_t c, bool flag);
 
 void BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions()
 {
-    RenderState& rshadowState = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+    RenderState& rshadowState = GetRendererShadowState();
     BSGraphics_Renderer_UpdateViewPort(BSGraphics_gRenderer, &rshadowState, 0, 0, true);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions
@@ -16243,7 +16245,8 @@ struct RenderState
 };
 
 extern "C" __declspec(thread) RenderState* BSGraphics_pCurContext;
-extern "C" void* BSGraphics_pDefaultContext;
+namespace BSGraphics { class Context; }
+extern "C" BSGraphics::Context* BSGraphics_pDefaultContext;
 
 void BSGraphics::Renderer::SetVSTextureDepthStencil(unsigned int auiStage, int aiDepthStencilTarget)
 {

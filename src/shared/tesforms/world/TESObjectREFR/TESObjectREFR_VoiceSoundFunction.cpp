@@ -257,7 +257,7 @@ inline RefHandle HandleFor(TESObjectREFR *ref) {
   return h;
 }
 extern SubtitleManager *BSTSingletonSDMBase_pinstanceS_SubtitleManager;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 
 struct LipEntry;
 struct LipQueue {
@@ -411,7 +411,7 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
           if (extra)
             extra->fVoiceTimer = fSubtitleSpeechDelay.uValue.f;
         }
-        bool spokenToPlayer = apTarget == pPlayer_2 ||
+        bool spokenToPlayer = apTarget == pPlayer ||
                               (apOutputModel && !(apOutputModel->uiFlags & 1));
         if (!brefIsRadioTransmitter || !GetCurrentScene())
           SubtitleManager_ShowSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this, presponse->cText, ptopicinfo,

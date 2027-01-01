@@ -35,7 +35,7 @@ public:
     BSPathingLocation MakePathingLocation(const NiPoint3&, TESObjectCELL*);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern const char FindTriangleForLocationFilterCheckDeltaZ_vftable;
 extern float fBS2HkScaleSC_LoadedAreaBound;
@@ -68,7 +68,7 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
     TESForm* plocForm = 0;
     TESObjectCELL* pcell = apRef ? apRef->pParentCell : 0;
     if (!pcell || ((unsigned char)(pcell->iFormFlags >> 13) & 1))
-        pcell = TES_GetCellForPoint(tes_2, arCurLoc);
+        pcell = TES_GetCellForPoint(tes, arCurLoc);
     if (!pcell)
         pcell = pCurrentCell;
 
@@ -93,7 +93,7 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
             }
         } else if ((*reinterpret_cast<ReferenceLocationTable**>(apRef))->GetEditorLocation(
                        apRef, tmpLoc, rot, plocForm, 0)) {
-            TESObjectCELL* ptmpLocCell = TES_GetCellForPoint(tes_2, tmpLoc);
+            TESObjectCELL* ptmpLocCell = TES_GetCellForPoint(tes, tmpLoc);
             if (ptmpLocCell && ptmpLocCell->cCellState == TESObjectCELL::CS_ATTACHED) {
                 arWarpLoc = tmpLoc;
                 found = true;

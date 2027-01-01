@@ -1014,7 +1014,7 @@ public:
   static bool RunExplosionLOSPick(const NiPoint3 &arLocation, Actor *apTarget) throw();
 };
 class PlayerCharacter;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 struct HighActorArray {
   void *data;
   unsigned capacity;
@@ -1067,7 +1067,7 @@ struct CombatMagicCaster::AreaEffectTargetCheck {
 
 template <class F> __forceinline void ForEachActor(const F &arFunctor) throw() {
   ProcessLists *pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-  arFunctor(pPlayer_2);
+  arFunctor(pPlayer);
   pLists->ForEachHighActor(arFunctor);
 }
 

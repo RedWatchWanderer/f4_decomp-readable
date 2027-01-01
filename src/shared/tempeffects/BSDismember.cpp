@@ -367,7 +367,8 @@ public:
     LocalBSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> LimbObjectsA[16];
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern void TaskQueueInterface_QueueNodeDetach(void* pQueue, NiAVObject* pObject);
 
 void BSDismembermentExtraData::BSDismembermentExtraData_ClearAndDetachAllObjectsForBodyPart(LIMB_ENUM aeBodyPart)
@@ -3406,7 +3407,8 @@ public:
 
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_a2c6cc6d(void* sceneGraph, void* lambda);
 extern "C" void TaskQueueInterface_QueueBiped3DDetach(void* queue, const RefHandle* handle, void* obj, bool flag);
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 int Lambda::operator()(BSTTuple_NiPointer_NiAVObject_bool& aDetachObj) const
 {
@@ -5336,7 +5338,8 @@ struct Filter {
 };
 
 extern void* BSDismembermentLimbExtraData_sTag;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 Candidate* NiObjectNET_GetExtraData(void* object, void* type);
 void TaskQueueInterface_QueueBiped3DDetach(void* manager, uint32_t* id, void* object, uint32_t flag);
 

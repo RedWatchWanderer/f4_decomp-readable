@@ -76,7 +76,8 @@ BGSSaveGameBuffer::~BGSSaveGameBuffer() throw()
 
 // @f4 0x140d09940  game/savegame/buffers/BGSSaveGameBuffer.cpp:39
 namespace ns_BGSSaveGameBuffer_GetVersion {
-extern void* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 void BGSSaveLoadManager_GetMinorVersion(void*);
 
 void BGSSaveGameBuffer_GetVersion()

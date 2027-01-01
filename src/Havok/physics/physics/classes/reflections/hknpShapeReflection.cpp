@@ -143,13 +143,13 @@ namespace ns_init_hknpShapeClass {
 extern unsigned char hknpShapeEnums[];
 extern unsigned char hknpShape_Members[];
 extern unsigned char hknpShapeClass[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hknpShapeClass()
 {
-    hkClass_ctor(hknpShapeClass, "hknpShape", hkReferencedObjectClass_2, 48, 0, 0, hknpShapeEnums, 3, hknpShape_Members, 6, 0, 0, 0, 2);
+    hkClass_ctor(hknpShapeClass, "hknpShape", hkReferencedObjectClass, 48, 0, 0, hknpShapeEnums, 3, hknpShape_Members, 6, 0, 0, 0, 2);
 }
 }   // namespace ns_init_hknpShapeClass
 
@@ -158,7 +158,7 @@ void init_hknpShapeClass()
 // checker binds only placeholders.
 
 extern unsigned char hknpShapeMassPropertiesClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpShapeMassPropertiesClass[];
 
 void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
@@ -168,7 +168,7 @@ void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize
 
 void init_hknpShapeMassPropertiesClass()
 {
-    hkClass_ctor(hknpShapeMassPropertiesClass, "hknpShapeMassProperties", hkReferencedObjectClass_2, 48,
+    hkClass_ctor(hknpShapeMassPropertiesClass, "hknpShapeMassProperties", hkReferencedObjectClass, 48,
                   0, 0, 0, 0, hknpShapeMassPropertiesClass_Members, 1, 0, 0, 0, 0);
 }
 

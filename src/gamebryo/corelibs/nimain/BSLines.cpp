@@ -171,7 +171,8 @@ BSLines::BSLines() : BaseHelper(this)
 // @f4 0x142976710  gamebryo/corelibs/nimain/BSLines.cpp:41
 namespace ns_BSLines_dtor {
 extern "C" void* BSLines_vftable;
-extern "C" void* IRendererResourceManager_pInstance;
+class IRendererResourceManager;
+extern "C" IRendererResourceManager* IRendererResourceManager_pInstance;
 extern "C" void BSGeometry_SetRendererData(void* self, void* ptr);
 extern "C" void BSGeometry_dtor(void* self);
 

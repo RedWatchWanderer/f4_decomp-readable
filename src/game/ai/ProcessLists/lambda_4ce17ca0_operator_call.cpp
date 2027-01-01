@@ -10,7 +10,7 @@ public:
     unsigned int * AddEntry();
 };
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 
 uint64_t ProcessLists_lambda_4ce17ca0_operator_call(uint64_t *self,int64_t *aspPassenger)
 {
@@ -20,7 +20,7 @@ uint64_t ProcessLists_lambda_4ce17ca0_operator_call(uint64_t *self,int64_t *aspP
     uint32_t *v4;
 
     w_v2.v = *(uint32_t *)(*aspPassenger + 0x10);
-    if (w_v2.v != hPlayer_2) {
+    if (w_v2.v != hPlayer) {
         v4 = ((::ChunkedQueue *)((uint8_t *)*self))->AddEntry();
         if (v4 != (uint32_t *)0x0) {
             *v4 = w_v2.v;

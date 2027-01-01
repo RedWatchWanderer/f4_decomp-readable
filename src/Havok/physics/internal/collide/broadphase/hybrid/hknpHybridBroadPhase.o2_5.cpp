@@ -782,6 +782,7 @@ public:
 };
 struct hkTimerEntry
 {
+    void setTime() { m_ticks = static_cast<unsigned int>(__rdtsc()); }
 	const char* m_label;
 	unsigned int m_ticks;
 };
@@ -800,7 +801,7 @@ inline void hkTimerRecord(hkMonitorStreamHolder* stream, const char* label)
 	{
 		hkTimerEntry* entry = stream->m_cursor;
 		entry->m_label = label;
-		entry->m_ticks = (unsigned int)__rdtsc();
+		entry->setTime();
 		stream->m_cursor = entry + 1;
 	}
 }

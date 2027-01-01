@@ -508,7 +508,7 @@ extern "C" void hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_swap(hk
 extern "C" void hkOArchive_write32(hkOArchive* self, unsigned int u);   // hkOArchive::write32u (its decorated name ?write32u@hkOArchive@@QEAAXI@Z is not in the checker's symbol map, so the call binds by address)
 
 extern const hkClass hkClassClass; // hkClassClass (src: PC_PDB_2019)
-extern const hkClass hkClassMemberClass_2; // hkClassMemberClass (src: PC_PDB_2019)
+extern const hkClass hkClassMemberClass; // hkClassMemberClass (src: PC_PDB_2019)
 extern const hkClass hkClassEnumClass; // hkClassEnumClass (src: PC_PDB_2019)
 extern const hkClass hkClassEnumItemClass; // hkClassEnumItemClass (src: PC_PDB_2019)
 extern const char* hkPackfileWriter_SECTION_TAG_TYPES; // hkPackfileWriter::SECTION_TAG_TYPES (src: PC_PDB_2019)
@@ -524,7 +524,7 @@ void hkBinaryPackfileWriter::writeAllObjects(SaveContext& context)
 
     {
         hkStringMap<hkBool32> writtenClassnames;
-        const hkClass* specialClasses[] = { &hkClassClass, &hkClassMemberClass_2, &hkClassEnumClass, &hkClassEnumItemClass };
+        const hkClass* specialClasses[] = { &hkClassClass, &hkClassMemberClass, &hkClassEnumClass, &hkClassEnumItemClass };
         for (int i = 0; i < int(sizeof(specialClasses)/sizeof(const char*)); i++)
         {
             writtenClassnames.insert(specialClasses[i]->getName(), true);

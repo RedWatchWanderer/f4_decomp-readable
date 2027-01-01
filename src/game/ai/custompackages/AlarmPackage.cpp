@@ -388,7 +388,7 @@ struct PlayerCharacter {
     char pad2[0xdff - 0xd00];
     unsigned char flags;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 
 class TESObjectREFR {
@@ -479,9 +479,9 @@ Crime::~Crime() {
                     BSSimpleList_Crime_Remove(list, this, 0, 0);
             }
         }
-        if (this == pPlayer_2->pResistArrestCrime) {
-            pPlayer_2->pResistArrestCrime = 0;
-            pPlayer_2->flags &= ~4;
+        if (this == pPlayer->pResistArrestCrime) {
+            pPlayer->pResistArrestCrime = 0;
+            pPlayer->flags &= ~4;
         }
         hCrimetarget.iBits = 0;
         hCriminal.iBits = 0;

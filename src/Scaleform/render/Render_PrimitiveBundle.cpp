@@ -1248,7 +1248,8 @@ namespace ns_Scaleform_Render_BlendModeBundle_dtor {
 extern "C" char Scaleform_Render_Bundle_vftable[];
 
 // The global manager.  src: reasoned name
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Initialises the base record.  src: reasoned name
 extern "C" void Scaleform_Render_CacheablePrimitive_dtor(void* aField);
@@ -2123,7 +2124,8 @@ extern const unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern const unsigned char Scaleform_Render_Bundle_vftable[]; // Bundle vftable
 extern const unsigned char Scaleform_Render_ComplexPrimitiveBundle_vftable_Bundle[]; // ComplexPrimitiveBundle vftable (Bundle base)
 extern const unsigned char Scaleform_Render_ComplexPrimitiveBundle_vftable_RenderQueueItem[]; // ComplexPrimitiveBundle vftable (Interface base)
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap;      // Scaleform::Memory::pGlobalHeap
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;      // Scaleform::Memory::pGlobalHeap
 
 void Scaleform_RefCountNTSImplCore_dtor(void* self);      // Scaleform::RefCountNTSImplCore::~RefCountNTSImplCore  // src: PDB 1.10.155
 void Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle(void* instances); // Scaleform::ArrayDataBase<InstanceEntry>::~ArrayDataBase  // src: PDB 1.10.155
@@ -2694,7 +2696,8 @@ void** Scaleform_Render_SortKeyInterface_RefCountImpl_scalar_deleting_dtor(void*
 
 extern "C" {
 void Scaleform_Render_UserDataBundle_dtor(void* self, uint32_t flags);
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 }
 
 // src: modding community (the engine's global allocator exposes its free routine
@@ -2703,7 +2706,7 @@ void* Scaleform_Render_UserDataBundle_scalar_deleting_dtor(void* self, uint32_t 
 {
     Scaleform_Render_UserDataBundle_dtor(self, flags);
     if (flags & 1u) {
-        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(self);
+        Scaleform_Memory_pGlobalHeap->Free(self);
     }
     return self;
 }
@@ -6153,7 +6156,8 @@ namespace ns_Scaleform_Render_SKI_ComplexPrimitive_UpdateBundleEntry {
 extern "C" void* Scaleform_Render_ComplexPrimitiveBundle_ctor(void* self);
 extern "C" void Scaleform_Render_BundleEntry_SetBundle(void* self, void* a, uint32_t b);
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct BundleEntry {
     uint8_t unk00[0x28];
@@ -6494,7 +6498,8 @@ bool SKI_Primitive::UpdateBundleEntry(void* d, Object* p, void* tr, void* r)
 
 // @f4 0x14239b930  Scaleform/render/Render_PrimitiveBundle.cpp:743
 namespace ns_Scaleform_Render_SKI_ProjectionMatrix3D_UpdateBundleEntry {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_ProjectionMatrix3DBundle_ctor(void* self, void* a);
 extern "C" void Scaleform_Render_BundleEntry_SetBundle(void* self, void* a, uint32_t b);
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);

@@ -117,7 +117,7 @@ void BGSAIOperationsMeter::NewFrame()
 }
 
 // @f4 0x1406a2db0  shared/ai/BGSAIOpsMeter.cpp:137
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
 
 struct BGSAIOperationsMeter_CheckPermissionForPathing_Struct {
@@ -133,7 +133,7 @@ extern "C" bool BGSAIOperationsMeter_CheckPermissionForPathing(BGSAIOperationsMe
 {
     uint32_t value = self->uiPathRequestsAllowedPerFrame;
     if (self->uiPathRequestsAllowedThisFrame >= value) {
-        if (!PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
+        if (!PlayerCharacter_IsSleepingorResting(pPlayer)) {
             ++self->uiPathRequestsDeniedThisFrame;
             ++self->uiPathRequestsDeniedTotal;
             return false;

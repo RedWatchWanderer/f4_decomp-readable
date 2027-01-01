@@ -642,7 +642,7 @@ public:
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern NiPointer<Actor> pPlayer_2;               // pPlayer
+extern NiPointer<Actor> pPlayer;               // pPlayer
 
 namespace TESObjectREFR_Util { bool ExistInSameSpace(const TESObjectREFR* apFirst, const TESObjectREFR* apSecond, bool abCheckWorld); }
 namespace BSRandom { float Float(float afMin, float afMax); float FloatTwoPi(); }
@@ -1008,7 +1008,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
             fMaxRange += pInfo->fAbsoluteRowSpacing;
         }
 
-        const bool bInDialogue = pLeader == pPlayer_2 && pLeader->GetMovementSpeed() < fDialogueMaxSpeed && IsPlayerInDialogue();
+        const bool bInDialogue = pLeader == pPlayer && pLeader->GetMovementSpeed() < fDialogueMaxSpeed && IsPlayerInDialogue();
         const bool bDialogueStarted = bInDialogue && rState.eState != BGSProcedureRangeExecState::RANGE_STATE_STAND;
         if (bDialogueStarted)
             rState.eState = BGSProcedureRangeExecState::RANGE_STATE_STAND;
@@ -1164,7 +1164,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                     break;
                 }
 
-                if (btransitionToWanderMode && (pLeader != pPlayer_2 || !IsPlayerInDialogue()))
+                if (btransitionToWanderMode && (pLeader != pPlayer || !IsPlayerInDialogue()))
                 {
                     const float fMinRadius = QFloatParam(arContext, PARAM_MIN_IDLE_RADIUS, fDefaultMinIdleRadius);
                     const float fMaxRadius = QFloatParam(arContext, PARAM_MAX_IDLE_RADIUS, fDefaultMaxIdleRadius);

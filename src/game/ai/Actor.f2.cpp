@@ -745,7 +745,7 @@ public:
 };
 
 extern BGSSaveLoadGame* pSaveLoadGame;
-extern uint8_t * tes_2;
+extern TES* tes;
 extern float fBS2HkScaleSC_Actor;
 extern uint8_t NiPoint3_ZERO;
 extern __declspec(thread) char TESDataHandler_bSaveLoad;
@@ -791,7 +791,7 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
                         TESObjectCELL_GetWaterHeight(*(uint8_t **)(self + 0xb8),(uint8_t *)(self + 0xd0), (float *)(*(int64_t *)(self + 0xf0) + 0x18), (uint8_t *)0x0);
                     }
                     else {
-                        v5 = ((TES *)(tes_2))->GetWaterHeight(*(NiPoint3 const *)((uint8_t *)(self + 0xd0)));
+                        v5 = ((TES *)(tes))->GetWaterHeight(*(NiPoint3 const *)((uint8_t *)(self + 0xd0)));
                         *(float *)(*(int64_t *)(self + 0xf0) + 0x18) = v5;
                     }
                 }
@@ -1459,14 +1459,14 @@ void Update(Actor&, float);
 }
 
 extern "C" {
-extern PlayerCharacter* pPlayer_2;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern PlayerCharacter* pPlayer;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern TES* tes_2;
+extern TES* tes;
 extern float appTimer_fDelta;
 extern float AIProcess_fCurrentGameHour;
 extern bool bUseMovementBlockedPackage_uValue_str;
@@ -1476,11 +1476,11 @@ extern bool bUseMovementBlockedPackage_uValue_str;
 void Actor::Process(float afDelta)
 {
     if (IsInitiallyDisabled() || !HasAI() ||
-        (IsFollowing(pPlayer_2) && (pPlayer_2->scheduleFlags & 0x10)))
+        (IsFollowing(pPlayer) && (pPlayer->scheduleFlags & 0x10)))
         return StopMoving(1.0f);
 
     CanSpeak();
-    if (this != TESObjectREFR_pPlayerRefr || !pPlayer_2->QHoloTapeScene()) {
+    if (this != TESObjectREFR_pPlayerRefr || !pPlayer->QHoloTapeScene()) {
         UpdateVoiceTimer(false);
         vtable->UpdateSoundCallBack(this, true);
     }
@@ -1514,9 +1514,9 @@ void Actor::Process(float afDelta)
         CalculateEssentialProtected();
 
     float fdelta = appTimer_fDelta;
-    if ((GetCurrentProcessType() != kHighProcess || pPlayer_2->IsSleepingorResting()) &&
+    if ((GetCurrentProcessType() != kHighProcess || pPlayer->IsSleepingorResting()) &&
         lifeState != kUnconscious) {
-        if (!pPlayer_2->IsSleepingorResting()) {
+        if (!pPlayer->IsSleepingorResting()) {
             if (AIProcess_fCurrentGameHour != GetLastTimeProcessed()) {
                 if (AIProcess_fCurrentGameHour > GetLastTimeProcessed())
                     fdelta = AIProcess_fCurrentGameHour - GetAdjustedLastTimeProcessed();
@@ -1557,7 +1557,7 @@ void Actor::Process(float afDelta)
             if (bUseMovementBlockedPackage_uValue_str)
                 pCurrentProcess->IsRunningRunOnce();
 
-            if (pPlayer_2->GetPlayerProcess()->GetEndAlarm()) {
+            if (pPlayer->GetPlayerProcess()->GetEndAlarm()) {
                 RemoveEnemyFlagFromAllFactions();
                 if (TESFaction* faction = GetCrimeTrackingFaction())
                     faction->RemoveResistArrestTimeStamp();
@@ -1580,9 +1580,9 @@ void Actor::Process(float afDelta)
                         (!AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pCurrentProcess) || RunsPackageInScene()) && !ForcesPackageUpdate() &&
                         StopsWithoutPackage() && !GetCurrentScene()->AllowsPackageOverride() &&
                         !pCurrentProcess->IsRunningRunOnce()) {
-                        if (this != TESObjectREFR_pPlayerRefr || !pPlayer_2->GetUnderAIControl())
+                        if (this != TESObjectREFR_pPlayerRefr || !pPlayer->GetUnderAIControl())
                             goto updateRider;
-                        const BGSScene* scene = pPlayer_2->GetCurrentScene();
+                        const BGSScene* scene = pPlayer->GetCurrentScene();
                         if (!(scene->pTemplateScene ? BGSScene_QPlayerDialogueScene(scene->pTemplateScene) : scene->GetLocalPlayerPackageFlag()))
                             goto updateRider;
                     }
@@ -1594,7 +1594,7 @@ void Actor::Process(float afDelta)
                             else
                                 InitiateClearMountPosition();
                         }
-                    } else if (afDelta > 0.0f && this != pPlayer_2) {
+                    } else if (afDelta > 0.0f && this != pPlayer) {
                         pCurrentProcess->Update(this, afDelta);
                     } else {
                         pCurrentProcess->Update(this);
@@ -1618,7 +1618,7 @@ void Actor::Process(float afDelta)
                     pCurrentProcess->CloseEyesInstantly(*this);
             } else {
                 if (!PreventsRecovery() && (!IsEssential() || !vtable->IsInActiveCombat(this) ||
-                                         IsInCombatWithActor(pPlayer_2)) && lifeState == kEssentialDown) {
+                                         IsInCombatWithActor(pPlayer)) && lifeState == kEssentialDown) {
                     pCurrentProcess->ModEssentialDownTimer();
                     if (!(AIProcess_GetEssentialDownTimer(pCurrentProcess) > 0.0f)) {
                         TaskQueueInterface_pInstance->QueueActorStopCombat(*this);
@@ -1635,14 +1635,14 @@ void Actor::Process(float afDelta)
                           0.0f)) {
                         Kill(0, 0.0f, true, false);
                     }
-                } else if (GetRefRespawns() && !tes_2->IsCellLoaded(parentCell, false) &&
+                } else if (GetRefRespawns() && !tes->IsCellLoaded(parentCell, false) &&
                            ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false)) {
                     BSTSingletonSDMBase_pinstanceS_ProcessLists->AddActorToTempChangeList(this);
                 }
             }
         }
 
-        if (this != pPlayer_2 && loadedData && GetCurrentProcessType() != kHighProcess)
+        if (this != pPlayer && loadedData && GetCurrentProcessType() != kHighProcess)
             CheckForCellChange();
     }
 }
@@ -3746,7 +3746,7 @@ inline bool ResolveHandle(const unsigned* handle, SmartPtr& out) {
 struct Conversation {char data[0x14]; unsigned speaker;};
 extern Conversation* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 extern float appTimer_fDelta, fDialoguePaddedAudioSubtitlePercent_uValue_str, fAIPercentSpokenRunStartSceneEnd_uValue_str, fAIPercentSpokenRunEndResult_uValue_str, fAIPercentPCapSpokenRunEndResult_uValue_str, fAISpeechChallengeRewardDelay_uValue_str;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -3850,17 +3850,17 @@ void Actor::UpdateVoiceTimer(bool abForce)
         if (fVoiceTimer <= 0 || abForce) {
             SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager,this);
             uiMoreFlags &= ~128u;
-            TESTopicInfo* challenge = pPlayer_2->GetChallengeTestInfo();
-            if (!(pPlayer_2->challengeFlags & 16) && this == TESObjectREFR_pPlayerRefr && challenge && challenge->GetSuccessLevel() == CC_SUCCESS_SUCCEED) {
+            TESTopicInfo* challenge = pPlayer->GetChallengeTestInfo();
+            if (!(pPlayer->challengeFlags & 16) && this == TESObjectREFR_pPlayerRefr && challenge && challenge->GetSuccessLevel() == CC_SUCCESS_SUCCEED) {
                 SmartPtr spspeaker = {0};
                 unsigned handle = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->speaker;
                 ResolveHandle(&handle,spspeaker);
-                PlayerCharacter* player = pPlayer_2;
+                PlayerCharacter* player = pPlayer;
                 unsigned level = challenge->GetChallengeLevel();
                 SpeakerRef* speaker = spspeaker.m_pObject;
                 player->RewardExperience(AiFormulas_GetSpeechChallangeXP(level,speaker),false,0,0);
                 fVoiceTimer = fAISpeechChallengeRewardDelay_uValue_str;
-                pPlayer_2->challengeFlags |= 16;
+                pPlayer->challengeFlags |= 16;
                 DialogueMenuUtils_ShowSpeechChallengeAnim();
                 SpeechChallengeSucceeded_NotifyOfSpeechChallengeSucceeded();
                 if (speaker) speaker->handleRef.Drop();
@@ -3870,7 +3870,7 @@ void Actor::UpdateVoiceTimer(bool abForce)
                     item->bCanSkip = true;
                 pCurrentProcess->SetSoundHandle(Voice,BSSoundHandle_NullHandle);
                 fVoiceTimer = fVoiceLengthTotal = 0;
-                if (((unsigned char)(uiMoreFlags >> 3) & 1) && (this != TESObjectREFR_pPlayerRefr || pPlayer_2->dialogueHandle == BSUntypedPointerHandle_21_5_hNull)) {
+                if (((unsigned char)(uiMoreFlags >> 3) & 1) && (this != TESObjectREFR_pPlayerRefr || pPlayer->dialogueHandle == BSUntypedPointerHandle_21_5_hNull)) {
                     SetSoundCallback(2);
                 } else {
                     SetSoundCallback(1);
@@ -5066,7 +5066,7 @@ public:
     float fDefaultEyeHeight;   // 0xb90
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 // src: PC_PDB_2019 (TESObjectREFR)
 class TESObjectREFR
@@ -5239,7 +5239,7 @@ float Actor::CalculateCachedEyeLevel() const
     float fEyeLevel = (p3d ? GetLookingAtLocation() : NiPoint3(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z)).z;
     if (!p3d || fEyeLevel == 0.0f)
     {
-        const float fDefaultHeight = pPlayer_2->fDefaultEyeHeight;
+        const float fDefaultHeight = pPlayer->fDefaultEyeHeight;
         fEyeLevel = fDefaultHeight * GetScale();
     }
     else
@@ -5557,7 +5557,7 @@ extern float NiPoint3_GetZAngleFromVector(const NiPoint3*) throw();
 extern bool Actor_RequestLOS(Actor*, Actor*, int) throw();
 extern bool Actor_Request360LOS(Actor*, Actor*, int) throw();
 extern int Actor_RequestDetectionLevel(Actor*, Actor*, int) throw();
-extern Actor *pPlayer_2, *TESObjectREFR_pPlayerRefr;
+extern Actor *pPlayer, *TESObjectREFR_pPlayerRefr;
 extern float fAIMaxLargeCreatureHeadTrackDistance_uValue_str, fAIMaxHeadTrackDistanceFromPC_uValue_str, fAIMaxHeadTrackDistanceWhileMoving_uValue_str, DEG_1_Actor, TWOPI_Actor;
 
 class bhkCharacterController {
@@ -5670,7 +5670,7 @@ bool Actor::CanHeadTrack(const TESObjectREFR& arRef, bool abCheckLineOfSight) th
         fmaxAngle = tracking ? DEG_1_Actor * 180.0f : DEG_1_Actor * 120.0f;
     }
     if (distanceSq > maxDistance * maxDistance) return false;
-    if (distanceSq < 10000.0f && &arRef != pPlayer_2 && &arRef != NiPointer(pCurrentProcess->GetLastHeadTrackTarget()).ptr)
+    if (distanceSq < 10000.0f && &arRef != pPlayer && &arRef != NiPointer(pCurrentProcess->GetLastHeadTrackTarget()).ptr)
         return false;
     if (delta.x == 0 && delta.y == 0)
         return false;
@@ -5686,7 +5686,7 @@ bool Actor::CanHeadTrack(const TESObjectREFR& arRef, bool abCheckLineOfSight) th
             bool blinesight = Actor_RequestLOS(this, pact, DETECTION_PRIORITY_NORMAL);
             bool b360lineofsight = Actor_Request360LOS(this, pact, DETECTION_PRIORITY_NORMAL);
             int level = Actor_RequestDetectionLevel(this, pact, DETECTION_PRIORITY_NORMAL);
-            if ((this != TESObjectREFR_pPlayerRefr && level <= 0) || (pact == pPlayer_2 && tracking && !b360lineofsight) ||
+            if ((this != TESObjectREFR_pPlayerRefr && level <= 0) || (pact == pPlayer && tracking && !b360lineofsight) ||
                 (Actor_GetMoving(this) && !blinesight))
                 return false;
         }
@@ -5739,7 +5739,7 @@ public:
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 enum AimGraphVariable {
     kAimHeading = 0x16,
@@ -5758,7 +5758,7 @@ float Actor::GetAimHeading() const {
 
     float faimHeading = 0.0f;
     float faimLooking = 0.0f;
-    if (this == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsThirdPerson()) {
+    if (this == TESObjectREFR_pPlayerRefr && !pPlayer->IsThirdPerson()) {
         faimHeading = 0.0f;
         faimLooking = GetLooking();
     } else if (GetGraphVariable(kAimHeading, faimHeading) && GetGraphVariable(kAimPitch, faimLooking)) {
@@ -5811,8 +5811,8 @@ public:
 };
 
 
-extern Actor *TESObjectREFR_pPlayerRefr;
-extern ReferenceVTable **pPlayer_2;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
+extern ReferenceVTable **pPlayer;
 
 extern const float NI_HALF_PI_Actor;
 
@@ -5828,7 +5828,7 @@ static inline float NiASin(float fValue) {
 // src: PC_PDB_2019 0x140db7010
 float Actor::GetAimLooking() const {
   float fresult = 0.0f;
-  if (this == TESObjectREFR_pPlayerRefr && !(*pPlayer_2)->Is3rdPersonVisible((const TESObjectREFR *)pPlayer_2))
+  if (this == TESObjectREFR_pPlayerRefr && !(*pPlayer)->Is3rdPersonVisible((const TESObjectREFR *)pPlayer))
     return GetLooking();
   NiPoint3 actorRotation;
   GetActorRotation(actorRotation);
@@ -5838,7 +5838,7 @@ float Actor::GetAimLooking() const {
   }
   float faimHeading = 0.0f;
   float faimLooking = 0.0f;
-  if (this == TESObjectREFR_pPlayerRefr && !(*pPlayer_2)->Is3rdPersonVisible((const TESObjectREFR *)pPlayer_2)) {
+  if (this == TESObjectREFR_pPlayerRefr && !(*pPlayer)->Is3rdPersonVisible((const TESObjectREFR *)pPlayer)) {
     faimHeading = 0.0f;
     faimLooking = GetLooking();
   } else {
@@ -6481,7 +6481,7 @@ protected:
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_16_Actor[4];
 extern float fHk2BSScaleSC_Actor, fHardLandingDamageThreshold_uValue_str, fFallLegDamageMult_uValue_str;
 extern unsigned iFallLegDamageChance_uValue_str;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 class BSSoundHandle {
 public:
   unsigned iSoundID;
@@ -6920,7 +6920,7 @@ public:
 };
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
 class Actor;
-extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
+extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer;
 extern float appTimer_fDelta, fSprintBatteryDrainRate_uValue_str, fOutOfBreathActionPointsRegenDelay_uValue_str;
 extern bool BGSEntryPoint_HandleEntryPoint(int, Actor *, ...);
 namespace GamePlayFormulas {
@@ -6967,7 +6967,7 @@ void Actor::UpdateSprinting() {
       (DoGetSprinting() && !IsOnMount() && !IsInvulnerable() &&
        (this == TESObjectREFR_pPlayerRefr ||
         (TestBit(uiFlags, 1) &&
-         GetHandle().uiHandle == pPlayer_2->GetMountHandle().uiHandle)))) {
+         GetHandle().uiHandle == pPlayer->GetMountHandle().uiHandle)))) {
     const ActorValueInfo &ravToDrain = GetActionCostActorValue();
     float fstartValue = values.GetActorValue(ravToDrain);
     float fdamage = 1;

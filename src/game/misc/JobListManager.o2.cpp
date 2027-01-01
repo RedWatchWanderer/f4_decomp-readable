@@ -18,14 +18,14 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 
 // @f4 0x140cbe130  game/misc/JobListManager.cpp:1297
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void bhkWorld_FinishClothStep(void* self);
 extern "C" void BSClothJobs_Clear();
 
 extern "C" void JobListManager_FinishClothStep()
 {
-    void* pcell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer_2) + 0xB8);
+    void* pcell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer) + 0xB8);
     if (pcell != nullptr) {
         void* pworld = TESObjectCELL_GetbhkWorld(pcell);
         if (pworld != nullptr) {
@@ -112,7 +112,7 @@ public:
 	static void Hide();
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 void* ResolveEffectiveObjectReference(void* apObject);
@@ -129,14 +129,14 @@ public:
 void JobListManager::UpdatePartialBGSTerrainManager(void* __formal)
 {
 	bool bFixedWorldspace = false;
-	if (!tes_2->pInteriorCell)
+	if (!tes->pInteriorCell)
 	{
-		TESWorldSpace* pTESWorldSpace = tes_2->GetWorldSpace();
+		TESWorldSpace* pTESWorldSpace = tes->GetWorldSpace();
 		if (pTESWorldSpace && (pTESWorldSpace->cFlags & 0x40) != 0)
 			bFixedWorldspace = true;
 	}
 
-	TESObjectCELL* pCell = tes_2->GetCurrentCell();
+	TESObjectCELL* pCell = tes->GetCurrentCell();
 	TESWorldSpace* pworldSpace = static_cast<TESWorldSpace*>(ResolveEffectiveObjectReference(pCell));
 	if (pworldSpace)
 	{
@@ -158,7 +158,8 @@ void JobListManager::UpdatePartialBGSTerrainManager(void* __formal)
 
 // @f4 0x140cbe290  game/misc/JobListManager.cpp:1355
 namespace ns_JobListManager_AudioUpdate {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdateAudio(void*);
 
 void JobListManager_AudioUpdate()

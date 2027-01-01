@@ -226,7 +226,7 @@ public:
     BSPathingLocation MakePathingLocation(const TESObjectREFR* apRef);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 namespace BSContainer {
@@ -345,7 +345,7 @@ public:
 // src: PC_PDB_2019 0x140754fc0
 void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers()
 {
-    tes_2->GetNavMeshInfoMap()->ClearAllPrecomputedPathFlags();
+    tes->GetNavMeshInfoMap()->ClearAllPrecomputedPathFlags();
     BSTObjectArena<const TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> roadMarkers;
     FindRoadMarkersFunctor findRoadMarkers(roadMarkers);
     TESForm* pForm = BGSDefaultObjectManager::QInstance().GetDefaultObject(272);
@@ -379,7 +379,7 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers()
                 markerInfos.Add(pInfo);
                 uint32_t uiNavMeshID = pInfo->NavMeshID;
                 NavMeshInfo* pactualInfo = nullptr;
-                tes_2->GetNavMeshInfoMap()->GetNavmeshInfo(uiNavMeshID, pactualInfo);
+                tes->GetNavMeshInfoMap()->GetNavmeshInfo(uiNavMeshID, pactualInfo);
                 if (!(pactualInfo->uiFlags & 0x40)) {
                     pactualInfo->uiFlags |= 0x40;
                     pactualInfo->SetAltered(true);

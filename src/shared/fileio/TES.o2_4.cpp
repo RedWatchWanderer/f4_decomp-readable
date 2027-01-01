@@ -434,7 +434,7 @@ struct TESWorldSpace : TESForm, TESFullName {
 };
 class TES;
 class TESObjectCELL;
-extern TES* tes_2;
+extern TES* tes;
 extern short uGridsToLoad_uValue_str;
 extern void TES_SetWorldSpace(TES*, TESWorldSpace*, bool);
 extern TESObjectCELL* TESWorldSpace_GetCellFromKey(const TESWorldSpace*, unsigned);
@@ -460,7 +460,7 @@ public:
 BSContainer::ForEachResult RunCellTestFunctor::operator()(TESForm* apForm) {
     TESWorldSpace* world = static_cast<TESWorldSpace*>(apForm);
     if (world) {
-        TES_SetWorldSpace(tes_2, world, true);
+        TES_SetWorldSpace(tes, world, true);
         short minX = CellCoordinate(world->MinimumCoords.x);
         short minY = CellCoordinate(world->MinimumCoords.y);
         short maxX = CellCoordinate(world->MaximumCoords.x);
@@ -473,7 +473,7 @@ BSContainer::ForEachResult RunCellTestFunctor::operator()(TESForm* apForm) {
                 unsigned key = (static_cast<unsigned>(x) << 16) | static_cast<unsigned short>(y);
                 TESObjectCELL* pcell = TESWorldSpace_GetCellFromKey(world, key);
                 if (!pcell) pcell = TESWorldSpace_LoadCell(world, x, y);
-                if (pcell) TES_TestCell(tes_2, pcell, testFlags, testStartTime);
+                if (pcell) TES_TestCell(tes, pcell, testFlags, testStartTime);
             }
         }
     }

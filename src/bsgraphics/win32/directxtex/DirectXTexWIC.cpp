@@ -1020,9 +1020,9 @@ struct WICConvert {  // src: reasoned (g_WICConvert entry)
 
 extern const WICConvert g_WICConvert[35];  // g_WICConvert // src: reasoned
 extern const GUID8 g_WICConvert_0_target_Data1[];  // &g_WICConvert[0].target (entries 32 bytes apart) // src: reasoned
-extern const GUID8 GUID_WICPixelFormat32bppRGBA_2;  // GUID_WICPixelFormat32bppRGBA // src: reasoned
-extern const GUID8 GUID_WICPixelFormat32bppRGBA1010102_2;  // GUID_WICPixelFormat32bppRGBA1010102 // src: reasoned
-extern const GUID8 GUID_WICPixelFormat8bppGray_2;  // GUID_WICPixelFormat8bppGray // src: reasoned
+extern const GUID8 GUID_WICPixelFormat32bppRGBA;  // GUID_WICPixelFormat32bppRGBA // src: reasoned
+extern const GUID8 GUID_WICPixelFormat32bppRGBA1010102;  // GUID_WICPixelFormat32bppRGBA1010102 // src: reasoned
+extern const GUID8 GUID_WICPixelFormat8bppGray;  // GUID_WICPixelFormat8bppGray // src: reasoned
 
 DXGI_FORMAT DirectX_DetermineFormat(const GUID& pixelFormat, unsigned long flags, GUID* pConvert)
 {
@@ -1048,7 +1048,7 @@ DXGI_FORMAT DirectX_DetermineFormat(const GUID& pixelFormat, unsigned long flags
     if (flags & 1) {
       format = (DXGI_FORMAT)28;
       if (pConvert)
-        *(GUID8*)pConvert = GUID_WICPixelFormat32bppRGBA_2;
+        *(GUID8*)pConvert = GUID_WICPixelFormat32bppRGBA;
     }
     break;
 
@@ -1056,7 +1056,7 @@ DXGI_FORMAT DirectX_DetermineFormat(const GUID& pixelFormat, unsigned long flags
     if (flags & 2) {
       format = (DXGI_FORMAT)24;
       if (pConvert)
-        *(GUID8*)pConvert = GUID_WICPixelFormat32bppRGBA1010102_2;
+        *(GUID8*)pConvert = GUID_WICPixelFormat32bppRGBA1010102;
     }
     break;
 
@@ -1065,7 +1065,7 @@ DXGI_FORMAT DirectX_DetermineFormat(const GUID& pixelFormat, unsigned long flags
     if (flags & 4) {
       format = (DXGI_FORMAT)28;
       if (pConvert)
-        *(GUID8*)pConvert = GUID_WICPixelFormat32bppRGBA_2;
+        *(GUID8*)pConvert = GUID_WICPixelFormat32bppRGBA;
     }
     break;
 
@@ -1073,7 +1073,7 @@ DXGI_FORMAT DirectX_DetermineFormat(const GUID& pixelFormat, unsigned long flags
     if (!(flags & 8)) {
       format = (DXGI_FORMAT)61;
       if (pConvert)
-        *(GUID8*)pConvert = GUID_WICPixelFormat8bppGray_2;
+        *(GUID8*)pConvert = GUID_WICPixelFormat8bppGray;
     }
   }
 
@@ -1221,7 +1221,7 @@ struct IWICImagingFactory {
   virtual long CreateBitmapScaler(IWICBitmapScaler** scaler) = 0;
 };
 
-extern const GUID GUID_NULL_2;  // GUID_NULL // src: reasoned
+extern const GUID GUID_NULL;  // GUID_NULL // src: reasoned
 
 namespace DirectX {
 enum TEX_DIMENSION { TEX_DIMENSION_TEXTURE2D = 3 };
@@ -1284,7 +1284,7 @@ long DirectX_DecodeSingleFrame(unsigned long flags, const DirectX::TexMetadata& 
   IWICImagingFactory* pWIC = DirectX::_GetWIC();
   if (!pWIC) return (long)0x80004002;
 
-  if (memcmp(&convertGUID, &GUID_NULL_2, sizeof(GUID)) == 0) {
+  if (memcmp(&convertGUID, &GUID_NULL, sizeof(GUID)) == 0) {
     hr = frame->CopyPixels(0, (unsigned int)img->rowPitch, (unsigned int)img->slicePitch, img->pixels);
     if (hr < 0) return hr;
   } else {
@@ -1717,7 +1717,7 @@ long DirectX_EncodeImage(const DirectX::Image& image, unsigned long flags, IWICB
 // @f4 0x141d3e4c0  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:470
 namespace ns_DirectX_EncodeSingleFrame {
 struct IStream;
-extern uint64_t GUID_ContainerFormatBmp_2;
+extern uint64_t GUID_ContainerFormatBmp;
 
 struct WicObject
 {
@@ -1813,7 +1813,7 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
     if (failed(hr))
         return hr;
 
-    if (memcmp(guidContainerFormat, &GUID_ContainerFormatBmp_2, 16) == 0)
+    if (memcmp(guidContainerFormat, &GUID_ContainerFormatBmp, 16) == 0)
     {
         PropertyBlock option;
         option.unk00 = 0;

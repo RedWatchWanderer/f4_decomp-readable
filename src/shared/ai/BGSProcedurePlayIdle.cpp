@@ -1790,7 +1790,7 @@ bool Actor_GetBit(const Record* record, unsigned int mask)
 // @f4 0x1400146c0  shared/ai/IPackageData.h:148
 namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataTargetSelector {
 // Shared type-check object for target-selector package data.
-extern uint8_t kPackageDataTargetSelectorTypeName_2[];
+extern uint8_t kPackageDataTargetSelectorTypeName[];
 
 // src: RTTI (BGSPackageDataTypeCheck<BGSPackageDataTargetSelector,1>, virtual function slot 2)
 struct BGSPackageDataTypeCheckTargetSelector {
@@ -1800,7 +1800,7 @@ struct BGSPackageDataTypeCheckTargetSelector {
 // Returns the shared type-check object.
 void* BGSPackageDataTypeCheckTargetSelector::BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataTargetSelector()
 {
-    return kPackageDataTargetSelectorTypeName_2;
+    return kPackageDataTargetSelectorTypeName;
 }
 }   // namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataTargetSelector
 
@@ -1838,7 +1838,7 @@ unsigned Actor::GetShouldRotateToTrack() { return (m_uFlags >> 22) & 1; }
 // @f4 0x140014700  shared/ai/IPackageData.h:143
 namespace ns_BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataTargetSelector {
 // Shared type-check object for target-selector package data.
-extern uint8_t kPackageDataTargetSelectorTypeName_2[];
+extern uint8_t kPackageDataTargetSelectorTypeName[];
 
 // src: RTTI (BGSPackageDataTypeCheck<BGSPackageDataTargetSelector,1>, virtual function slot 1)
 struct BGSPackageDataTypeCheckTargetSelector {
@@ -1848,7 +1848,7 @@ struct BGSPackageDataTypeCheckTargetSelector {
 // Returns the shared type-check object.
 void* BGSPackageDataTypeCheckTargetSelector::BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataTargetSelector()
 {
-    return kPackageDataTargetSelectorTypeName_2;
+    return kPackageDataTargetSelectorTypeName;
 }
 }   // namespace ns_BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataTargetSelector
 
@@ -1937,11 +1937,11 @@ bool BSTArray_unsigned_int_BSScrapArrayAllocator_InitialSetup(UIntScrapArray* th
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x140014820  shared/ai/BGSProcedure.h:342
-extern void* kProcedurePlayIdleParamTypes_2[];
+extern void* kProcedurePlayIdleParamTypes[];
 
 void* BGSProcedureTyped_QExpectedParamName_kProcedurePlayIdleParamTypes(unsigned int, unsigned int index)
 {
-    return kProcedurePlayIdleParamTypes_2[(uint64_t)index * 3];
+    return kProcedurePlayIdleParamTypes[(uint64_t)index * 3];
 }
 
 // @f4 0x140014840  shared/ai/BGSProcedure.h:336
@@ -2041,12 +2041,12 @@ const void* BGSTypedItem<BGSProcedurePlayIdleExecState, IProcedureTreeExecState>
 
 // @f4 0x140014920  shared/ai/BGSNamedPackageData.h:554
 namespace ns_BGSPackageDataPointerTemplate_QTypeS_IPackageData {
-extern uint8_t kPackageDataTargetSelectorTypeName_2[];
+extern uint8_t kPackageDataTargetSelectorTypeName[];
 
 // Returns the address of a static object.
 void* BGSPackageDataPointerTemplate_QTypeS_IPackageData()
 {
-    return kPackageDataTargetSelectorTypeName_2;
+    return kPackageDataTargetSelectorTypeName;
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_QTypeS_IPackageData
 

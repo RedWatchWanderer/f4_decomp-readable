@@ -165,7 +165,7 @@ struct Elem {
 };
 
 
-template struct hkArray<Elem>;
+template struct hkArray<Elem, hkContainerTempAllocator>;
 }   // namespace ns_hkArray_hkClass_hkContainerTempAllocator_dtor
 
 // @f4 0x1417fa930  Havok/common/base/container/array/hkarray.inl:169

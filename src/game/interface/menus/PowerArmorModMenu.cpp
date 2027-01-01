@@ -143,7 +143,7 @@ struct PowerArmorModMenu
 };
 
 extern unsigned __int64 TaskQueueInterface_pInstance;
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 extern void* PowerArmorModMenu_vftable_SWFToCodeFunctionHandler[];
 extern void* PowerArmorModMenu_vftable_BSInputEventUser[];
 void TESObjectREFR_RemoveTemporaryInventoryItems(unsigned __int64);
@@ -158,7 +158,7 @@ void PowerArmorModMenu_dtor(PowerArmorModMenu* apThis)
 	TESObjectREFR_RemoveTemporaryInventoryItems(apThis->spWorkbenchRef);
 	unsigned __int64 u2f82 = apThis->spWorkbenchRef;
 	TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals(TaskQueueInterface_pInstance, u2f82, 0, 0, 0, 0);
-	TESObjectREFR_RemoveTemporaryInventoryItems(pPlayer_2);
+	TESObjectREFR_RemoveTemporaryInventoryItems(pPlayer);
 	WorkbenchMenuBase_ModChoiceData_dtor(&apThis->RepairData);
 	ExamineMenu_dtor(apThis);
 }
@@ -370,7 +370,7 @@ class TESContainer;
 class BGSSoundDescriptorForm;
 class BGSInventoryInterface;
 extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern BGSSoundDescriptorForm *ExamineMenuCraftingLoopSound_DO_pForm;
 struct InventoryUserUIInterfaceEntry {
   unsigned handle, owner;
@@ -491,7 +491,7 @@ void PowerArmorModMenu::BuildConfirmed(bool) {
       BGSInventoryItem::CheckStackIDFunctor findStackFunctor(
           entry.FirstStack());
       BGSInventoryItem::SetHealthFunctor setHealthFunctor(1.0f);
-      TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(pPlayer_2, pitem->pObject, &findStackFunctor,
+      TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(pPlayer, pitem->pObject, &findStackFunctor,
                     &setHealthFunctor,
                     BGSInventoryList::StandardObjectCompareCallbackFn, false);
       if (pequippedItem) {
@@ -2176,7 +2176,8 @@ void BGSInventoryItem_ctor(Temp* temp); // constructor
 void BGSInventoryItem_dtor(Temp* temp); // destructor
 void TESObjectREFR_AddTemporaryInventoryItem(void* manager, Temp* temp);
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct Object
 {
@@ -2189,7 +2190,7 @@ int Object::PowerArmorModMenu_lambda_765d97b0_operator_call(Form** arItem)
     {
         Temp newItem;
         BGSInventoryItem_ctor(&newItem);
-        TESObjectREFR_AddTemporaryInventoryItem(pPlayer_2, &newItem);
+        TESObjectREFR_AddTemporaryInventoryItem(pPlayer, &newItem);
         BGSInventoryItem_dtor(&newItem);
     }
     return BSContainer::Continue;
@@ -2218,7 +2219,8 @@ struct Temp
     void* spStackData;                // 0x08
 };
 
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void BGSInventoryItem_ctor(Temp* temp, BGSInventoryItem* self);
 extern "C" void BGSInventoryItem_dtor(Temp* temp);
 extern "C" void TESObjectREFR_AddTemporaryInventoryItem(void* owner, Temp* temp);
@@ -2231,7 +2233,7 @@ extern "C" int32_t PowerArmorModMenu_lambda_765d97b0_helper_func_cdecl(BGSInvent
     {
         Temp temp;
         BGSInventoryItem_ctor(&temp, arItem);
-        TESObjectREFR_AddTemporaryInventoryItem(pPlayer_2, &temp);
+        TESObjectREFR_AddTemporaryInventoryItem(pPlayer, &temp);
         BGSInventoryItem_dtor(&temp);
     }
     return BSContainer::Continue;
@@ -2819,7 +2821,8 @@ struct TESBoundObject
     unsigned char cFormType; // +0x1a
 };
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void* BGSInventoryItem_ctor(void*, void*, void*);
 void* BGSInventoryItem_dtor(void*);
 void* TESObjectREFR_AddTemporaryInventoryItem(void*, void*);
@@ -2839,7 +2842,7 @@ int PowerArmorModMenu_lambda_ba7a0f48_operator_call(Object* apArg1, ContainerObj
         if (apArg1->ritem->pObject->cFormType == 0x1d)
         {
             BGSInventoryItem_ctor(tmp, apArg1->ritem, value);
-            TESObjectREFR_AddTemporaryInventoryItem(pPlayer_2, tmp);
+            TESObjectREFR_AddTemporaryInventoryItem(pPlayer, tmp);
             BGSInventoryItem_dtor(tmp);
         }
     }
@@ -3178,7 +3181,8 @@ struct List
 void BGSInventoryItem_ctor(Temp* out, BGSInventoryItem* entry) throw();
 void BGSInventoryItem_dtor(Temp* temp) throw();
 void TESObjectREFR_AddTemporaryInventoryItem(void* target, Temp* temp) throw();
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_765d97b0(List* list)
 {
@@ -3190,7 +3194,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_765d97b0(List
         {
             Temp temp;
             BGSInventoryItem_ctor(&temp, it);
-            TESObjectREFR_AddTemporaryInventoryItem(pPlayer_2, &temp);
+            TESObjectREFR_AddTemporaryInventoryItem(pPlayer, &temp);
             BGSInventoryItem_dtor(&temp);
         }
     }
@@ -3744,7 +3748,8 @@ struct Local {
     uint64_t spStackData;
 };
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void BGSInventoryItem_ctor(Local* local, Context* ctx);
 void TESObjectREFR_AddTemporaryInventoryItem(void* global, Local* local);
@@ -3769,7 +3774,7 @@ uint32_t TESContainer::ForEachContainerObject(Context** arFunc)
             {
                 Local local;
                 BGSInventoryItem_ctor(&local, *arFunc);
-                TESObjectREFR_AddTemporaryInventoryItem(pPlayer_2, &local);
+                TESObjectREFR_AddTemporaryInventoryItem(pPlayer, &local);
                 BGSInventoryItem_dtor(&local);
             }
         }
@@ -4866,19 +4871,9 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_BGSKeyword_BSTScatterTableScrapAll
 namespace ns_BSTScatterTableScrapAllocator_ctor_BGSKeyword_uint {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_BGSKeyword(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BGSKeyword_uint

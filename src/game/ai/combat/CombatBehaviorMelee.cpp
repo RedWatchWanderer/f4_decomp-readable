@@ -2859,6 +2859,10 @@ struct CombatDelegateBase {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatMotionStateChangeEvent_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegateBase* request, CombatBehaviorThread* context, char* item);
@@ -2868,7 +2872,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegateBase* requ
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorAttack(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegateBase delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttack;
@@ -3449,6 +3453,10 @@ struct BehaviorContext
 };
 
 extern __declspec(thread) BehaviorContext* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static BehaviorContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern uint32_t CombatEventT_CombatMotionStateChangeEvent_uiEventID;      // the event id
 
 // The waiter's tag byte and its event sink (the sink sits at +1, so converting back subtracts 1).
@@ -3483,7 +3491,7 @@ void CombatEventSource_Unregister(void* dispatcher, uint32_t eventID, const Comb
 // Registers the sink's waiter for the event with the thread's combat dispatcher.
 void CombatBehaviorEventSink_dtor_CombatBehaviorAttack(EventSink* sink)
 {
-    BehaviorContext* pthread = CombatBehaviorController_pCurrentThread;
+    BehaviorContext* pthread = CombatBehaviorAccessors::GetThread();
     EventWaiter* waiter = static_cast<EventWaiter*>(sink);
     void* dispatcher = pthread->state->dispatcher;
     CombatEventSource_Unregister(dispatcher, CombatEventT_CombatMotionStateChangeEvent_uiEventID, CombatPtr_ctor_CombatBehaviorThread(pthread, waiter));
@@ -3538,6 +3546,10 @@ namespace ns_CombatBehaviorAttack_dtor {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -3574,7 +3586,7 @@ extern uint32_t CombatEventT_CombatMotionStateChangeEvent_uiEventID;  // the eve
 void CombatBehaviorAttack_dtor(CombatBehaviorAttack* whole)
 {
     EventObjectHeldPart* part = whole->Part();
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* state = CombatBehaviorAccessors::GetThread();
     CombatBehaviorAttack* object = static_cast<CombatBehaviorAttack*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
     EventObjectHandle handle;
@@ -3588,6 +3600,10 @@ namespace ns_CombatBehaviorRetargetAttack_dtor {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -3624,7 +3640,7 @@ extern uint32_t CombatEventT_CombatMotionStateChangeEvent_uiEventID;  // the eve
 void CombatBehaviorRetargetAttack_dtor(CombatBehaviorRetargetAttack* whole)
 {
     EventObjectHeldPart* part = whole->Part();
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* state = CombatBehaviorAccessors::GetThread();
     CombatBehaviorRetargetAttack* object = static_cast<CombatBehaviorRetargetAttack*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
     EventObjectHandle handle;
@@ -4330,11 +4346,15 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 const CombatPtr& CombatPtr_ctor_CombatBehaviorThread(CombatPtr* listener, CombatBehaviorThread* thread, CombatBehaviorAttack* behavior);
 
 inline AttackListener::~AttackListener()
 {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* thread = CombatBehaviorAccessors::GetThread();
     CombatBehaviorAttack* behavior = static_cast<CombatBehaviorAttack*>(this);
     CombatEventSource* source = thread->events->pCombatController;
     CombatPtr listener;
@@ -4431,11 +4451,15 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 const CombatPtr& CombatPtr_ctor_CombatBehaviorThread(CombatPtr* listener, CombatBehaviorThread* thread, CombatBehaviorRetargetAttack* behavior);
 
 inline RetargetAttackListener::~RetargetAttackListener()
 {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* thread = CombatBehaviorAccessors::GetThread();
     CombatBehaviorRetargetAttack* behavior = static_cast<CombatBehaviorRetargetAttack*>(this);
     CombatEventSource* source = thread->events->pCombatController;
     CombatPtr listener;

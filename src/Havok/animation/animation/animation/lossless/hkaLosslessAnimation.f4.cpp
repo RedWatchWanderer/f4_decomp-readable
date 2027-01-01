@@ -9,8 +9,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // src: reasoned (hkQsTransformf::getIdentity() reads the float array hkQsTransformf_identityStorage, which has no map
-// name yet: it is hkQsTransformf_identityStorage_2)
-extern hkFloat32 hkQsTransformf_identityStorage_2[];
+// name yet: it is hkQsTransformf_identityStorage)
+extern hkFloat32 hkQsTransformf_identityStorage[];
 
 class hkaAnnotationTrack;
 class hkaChunkCache;
@@ -95,7 +95,7 @@ hkaLosslessCompressedAnimation::hkaLosslessCompressedAnimation(const hkaInterlea
     m_rotationTypeAndOffsets.setSize(m_numberOfTransformTracks, 0);
     m_scaleTypeAndOffsets.setSize(m_numberOfTransformTracks, 0);
     // hkQsTransformf::getIdentity(), read through its float storage (unaligned loads, as the game's movups)
-    const hkQsTransformf referenceTransform = *reinterpret_cast<const hkQsTransformf*>(hkQsTransformf_identityStorage_2);
+    const hkQsTransformf referenceTransform = *reinterpret_cast<const hkQsTransformf*>(hkQsTransformf_identityStorage);
     for (int track = 0; track < animation.m_numberOfTransformTracks; ++track)
     {
         hkQsTransformf firstFrame;

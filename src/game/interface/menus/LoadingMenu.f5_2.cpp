@@ -439,7 +439,8 @@ protected:
 };
 
 extern bool bUseAllNonDefaultLoadScreensFirst_uValue_str;
-extern void* pPlayer_2;                 // the player
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;                 // the player
 extern unsigned int LoadingMenu_uiLoadGameLevel;
 extern float LoadingMenu_fLoadGameLevelProgress;
 extern float LoadingMenu_fLoadGameLevelThreshold;
@@ -497,7 +498,7 @@ void LoadingMenu::SendLoadingText()
             MemoryManager::Instance().Deallocate(pData, false);
     }
 
-    if (pPlayer_2)
+    if (pPlayer)
     {
         LvlParams[0].SetInt(LoadingMenu_uiLoadGameLevel);
         float progressPercent = LoadingMenu_fLoadGameLevelProgress / LoadingMenu_fLoadGameLevelThreshold;

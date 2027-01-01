@@ -162,7 +162,7 @@ void BSScript_Variable_Assign(Out* out, InitState* state);
 
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern uint8_t atexit_BSScript_Variable_QNoneValue_noneVar_address;
-extern Dispatcher* pPlayer_2;
+extern Dispatcher* pPlayer;
 extern InitState BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 }
@@ -173,7 +173,7 @@ Out* GameScript_SendPlayerToJailFunctor_operator_call(Request* request, Out* out
     if (pform != 0) {
         if (pform->cFormType == FACT_ID) {
             uint8_t flags = request->bFlags;
-            Dispatcher* dispatcher = pPlayer_2;
+            Dispatcher* dispatcher = pPlayer;
             DispatcherVtable* vtbl = dispatcher->vtbl;
             vtbl->unk6d0(dispatcher, pform, (flags & 1) != 0, ((flags >> 1) & 1) != 0);
         } else {
@@ -305,12 +305,12 @@ uint8_t GameScript_SendPlayerToJailFunctor_LoadImpl(uint64_t self, uint64_t aSto
 // @f4 0x1413ea130  game/script/bindings/BGSTESFactionBindings.cpp:126
 namespace ns_GameScript_mem_Faction_CanPayCrimeGold {
 uint32_t TESObjectREFR_GetGoldAmount(char*);
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_Faction_CanPayCrimeGold(char* apVM, char* auiStackID, char* apSelf)
 {
-    char* value1 = pPlayer_2;
+    char* value1 = pPlayer;
     uint32_t result3 = reinterpret_cast<PlayerCharacter*>(value1)->GetCrimeGoldValue(reinterpret_cast<const TESFaction*>(apSelf));
     uint32_t result4 = TESObjectREFR_GetGoldAmount(value1);
     bool value5 = result4 >= result3;
@@ -327,11 +327,11 @@ struct Operations
     void (*invoke)(Service*, void*);
 };
 struct Service { Operations* operations; };
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void GameScript_mem_Faction_GetCrimeGold(void*, void*, void* apSelf)
 {
-    Service* service = static_cast<Service*>(pPlayer_2);
+    Service* service = static_cast<Service*>(pPlayer);
     service->operations->invoke(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGold
@@ -345,11 +345,11 @@ struct Operations
     void (*invoke)(Service*, void*);
 };
 struct Service { Operations* operations; };
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void GameScript_mem_Faction_GetCrimeGoldNonViolent(void*, void*, void* apSelf)
 {
-    Service* service = static_cast<Service*>(pPlayer_2);
+    Service* service = static_cast<Service*>(pPlayer);
     service->operations->invoke(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGoldNonViolent
@@ -363,11 +363,11 @@ struct Operations
     void (*invoke)(Service*, void*);
 };
 struct Service { Operations* operations; };
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void GameScript_mem_Faction_GetCrimeGoldViolent(void*, void*, void* apSelf)
 {
-    Service* service = static_cast<Service*>(pPlayer_2);
+    Service* service = static_cast<Service*>(pPlayer);
     service->operations->invoke(service, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGoldViolent
@@ -376,12 +376,13 @@ void GameScript_mem_Faction_GetCrimeGoldViolent(void*, void*, void* apSelf)
 namespace ns_GameScript_mem_Faction_GetInfamy {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_GetTotalAccumulatedCrimeGold(void*, void*, void*);
 
 void GameScript_mem_Faction_GetInfamy(void* apVM, void* auiStackID, void* apSelf)
 {
-    PlayerCharacter_GetTotalAccumulatedCrimeGold(pPlayer_2, apSelf, apSelf);
+    PlayerCharacter_GetTotalAccumulatedCrimeGold(pPlayer, apSelf, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetInfamy
 
@@ -389,12 +390,13 @@ void GameScript_mem_Faction_GetInfamy(void* apVM, void* auiStackID, void* apSelf
 namespace ns_GameScript_mem_Faction_GetInfamyNonViolent {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(void*, void*, void*);
 
 void GameScript_mem_Faction_GetInfamyNonViolent(void* apVM, void* auiStackID, void* apSelf)
 {
-    PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(pPlayer_2, apSelf, apSelf);
+    PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(pPlayer, apSelf, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetInfamyNonViolent
 
@@ -402,12 +404,13 @@ void GameScript_mem_Faction_GetInfamyNonViolent(void* apVM, void* auiStackID, vo
 namespace ns_GameScript_mem_Faction_GetInfamyViolent {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(void*, void*, void*);
 
 void GameScript_mem_Faction_GetInfamyViolent(void* apVM, void* auiStackID, void* apSelf)
 {
-    PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(pPlayer_2, apSelf, apSelf);
+    PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(pPlayer, apSelf, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetInfamyViolent
 
@@ -524,12 +527,13 @@ uint32_t GameScript_mem_Faction_GetFactionReaction(IVirtualMachine* apVM, uint32
 namespace ns_GameScript_mem_Faction_GetStolenItemValueCrime {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_GetStolenItemValueCrime(void*, void*, void*);
 
 void GameScript_mem_Faction_GetStolenItemValueCrime(void* apVM, void* auiStackID, void* apSelf)
 {
-    PlayerCharacter_GetStolenItemValueCrime(pPlayer_2, apSelf, apSelf);
+    PlayerCharacter_GetStolenItemValueCrime(pPlayer, apSelf, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetStolenItemValueCrime
 
@@ -537,12 +541,13 @@ void GameScript_mem_Faction_GetStolenItemValueCrime(void* apVM, void* auiStackID
 namespace ns_GameScript_mem_Faction_GetStolenItemValueNoCrime {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_GetStolenItemValueNoCrime(void*, void*, void*);
 
 void GameScript_mem_Faction_GetStolenItemValueNoCrime(void* apVM, void* auiStackID, void* apSelf)
 {
-    PlayerCharacter_GetStolenItemValueNoCrime(pPlayer_2, apSelf, apSelf);
+    PlayerCharacter_GetStolenItemValueNoCrime(pPlayer, apSelf, apSelf);
 }
 }   // namespace ns_GameScript_mem_Faction_GetStolenItemValueNoCrime
 
@@ -772,11 +777,11 @@ struct PlayerCharacter
     virtual void ModCrimeGoldValue(void*, int, void*);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 void GameScript_mem_Faction_ModCrimeGold(void* apVM, void* auiStackID, void* apSelf, void* arg1, unsigned char arg2)
 {
-    pPlayer_2->ModCrimeGoldValue(apSelf, arg2, arg1);
+    pPlayer->ModCrimeGoldValue(apSelf, arg2, arg1);
 }
 }   // namespace ns_GameScript_mem_Faction_ModCrimeGold
 
@@ -1011,11 +1016,11 @@ struct PlayerCharacter
     virtual void PayFine(void*, int, void*);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 void GameScript_mem_Faction_PlayerPayCrimeGold(void* apVM, void* auiStackID, void* apSelf, void* arg1, unsigned char arg2)
 {
-    pPlayer_2->PayFine(apSelf, arg2, arg1);
+    pPlayer->PayFine(apSelf, arg2, arg1);
 }
 }   // namespace ns_GameScript_mem_Faction_PlayerPayCrimeGold
 
@@ -1024,11 +1029,11 @@ namespace ns_GameScript_mem_Faction_SetCrimeGold {
 struct Service;
 struct Operations { void* preceding[214]; void (*set)(Service*, void*, bool); };
 struct Service { Operations* operations; };
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void GameScript_mem_Faction_SetCrimeGold(void*, void*, void* apSelf)
 {
-    Service* service = static_cast<Service*>(pPlayer_2);
+    Service* service = static_cast<Service*>(pPlayer);
     service->operations->set(service, apSelf, false);
 }
 }   // namespace ns_GameScript_mem_Faction_SetCrimeGold
@@ -1038,11 +1043,11 @@ namespace ns_GameScript_mem_Faction_SetCrimeGoldViolent {
 struct Service;
 struct Operations { void* preceding[214]; void (*set)(Service*, void*, bool); };
 struct Service { Operations* operations; };
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void GameScript_mem_Faction_SetCrimeGoldViolent(void*, void*, void* apSelf)
 {
-    Service* service = static_cast<Service*>(pPlayer_2);
+    Service* service = static_cast<Service*>(pPlayer);
     service->operations->set(service, apSelf, true);
 }
 }   // namespace ns_GameScript_mem_Faction_SetCrimeGoldViolent
@@ -3774,6 +3779,7 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
+    Variable& GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const;
     Stack* rkParent;
     StackFrame* pPreviousFrame;
     void* pOwningFunction;
@@ -3810,6 +3816,7 @@ public:
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+inline BSScript::Variable& BSScript::StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(BSScript::Variable* variable, BSScript::IVirtualMachine& vm);
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_Actor(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESFaction, unsigned int, Actor*>::Callback callback, Actor* arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
@@ -3822,7 +3829,7 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtua
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_Actor_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_Actor_ExtractFromVariable(&arStackFrame.GetVariable(0, uipageHint), arVM) : A1();
     return BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_Actor(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 
@@ -4007,6 +4014,7 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
+    Variable& GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const;
     Stack* rkParent;
     StackFrame* pPreviousFrame;
     void* pOwningFunction;
@@ -4043,6 +4051,7 @@ public:
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+inline BSScript::Variable& BSScript::StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) const { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 TESFaction* BSScript_TypeTraits_TESFaction_ExtractFromVariable(BSScript::Variable* variable, BSScript::IVirtualMachine& vm);
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESFaction, bool, TESFaction*>::Callback callback, TESFaction* arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
@@ -4055,7 +4064,7 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtua
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESFaction_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESFaction_ExtractFromVariable(&arStackFrame.GetVariable(0, uipageHint), arVM) : A1();
     return BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 

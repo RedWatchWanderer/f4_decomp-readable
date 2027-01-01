@@ -351,7 +351,7 @@ struct MenuTopicManager
     bool forceGreet; // 0x5a
 };
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t& handle, Actor*& outActor);
@@ -403,7 +403,7 @@ void BGSProcedureForceGreet::InitExecState(BGSProcessContext& arContext) const
         }
         else
         {
-            rexecState.targetHandle = hPlayer_2;
+            rexecState.targetHandle = hPlayer;
             AllocateLocation(arContext, 1, rexecState.loc1);
             AllocateLocation(arContext, 2, rexecState.loc2);
             rexecState.active = true;
@@ -1284,11 +1284,11 @@ void BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_Destroy(void*, IProcedu
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406e19b0  shared/ai/BGSProcedure.h:354
-extern const BGSProcedureParamInfo kProcedureForceGreetParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureForceGreetParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureForceGreetParamTypes(const void*, uint32_t index)
 {
-    return kProcedureForceGreetParamTypes_2[index].type;
+    return kProcedureForceGreetParamTypes[index].type;
 }
 
 // @f4 0x1406e19d0  shared/ai/BGSProcedureForceGreet.h:59
@@ -1321,11 +1321,11 @@ void* BGSPackageDataTopic_QData(UnkObject* self) {
 
 // @f4 0x1406e19f0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureForceGreetParamTypes {
-extern const BGSProcedureParamInfo kProcedureForceGreetParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureForceGreetParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureForceGreetParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureForceGreetParamTypes_2[iparamIndex].name;
+    return kProcedureForceGreetParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureForceGreetParamTypes
 

@@ -303,7 +303,7 @@ public:
 };
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140ebabb0, PlayerCharacter::AddPlayerLight.
 extern "C" void PlayerCharacter_AddPlayerLight(PlayerCharacter* player, const NiPointer<NiLight>& light, bool firstPerson);
@@ -341,9 +341,9 @@ BSVisit::BSVisitControl lambda_b548809170cc7245b61d6187626d0412::operator()(NiAV
 
         pssn->AddLight(plight, true);
         if (pactor == TESObjectREFR_pPlayerRefr) {
-            PlayerCharacter_AddPlayerLight(pPlayer_2, plight, bfirstPerson);
+            PlayerCharacter_AddPlayerLight(pPlayer, plight, bfirstPerson);
 
-            const bool appCulled = pPlayer_2->Get3D(false)->GetAppCulled();
+            const bool appCulled = pPlayer->Get3D(false)->GetAppCulled();
             plight->SetAppCulled(appCulled != bfirstPerson || BipedAnim::FadeNodeOrParentCulled(plight));
         }
         return BSVisit::kContinue;

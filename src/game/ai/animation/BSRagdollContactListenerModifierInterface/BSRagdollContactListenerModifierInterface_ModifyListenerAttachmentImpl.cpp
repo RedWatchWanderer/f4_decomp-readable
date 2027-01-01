@@ -82,7 +82,7 @@ struct ListenerArray {
         return data[index];
     }
 };
-extern ListenerArray ContactListenerDataA_2;
+extern ListenerArray ContactListenerDataA;
 extern BSSpinLock QueueLock;
 extern hkClass hkbnpRagdollSkeletonRemapDataClass_sInstance;
 // The array address is the receiver of the append call.
@@ -152,12 +152,12 @@ void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl(
     if (abAttach) {
         hkbnpRagdollInterface *pragdollInterface = BSRagdollUtils_GetNPRagdollInterface(GetRagdollInterface(arContext));
         if (pragdollInterface && pragdollInterface->ragdoll) {
-            unsigned index = BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Add(&ContactListenerDataA_2);
-            ContactListenerDataA_2[index].ragdoll = pragdollInterface->ragdoll;
-            ContactListenerDataA_2[index].modifier = &arListener;
+            unsigned index = BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Add(&ContactListenerDataA);
+            ContactListenerDataA[index].ragdoll = pragdollInterface->ragdoll;
+            ContactListenerDataA[index].modifier = &arListener;
             const hkArray<short> &bones = arListener.m_bones->m_boneIndices;
             int numBones = pragdollInterface->ragdoll->m_skeleton->m_bones_m_size;
-            BitField *contacts = &ContactListenerDataA_2[index].contactBones;
+            BitField *contacts = &ContactListenerDataA[index].contactBones;
             contacts->hkBitFieldBase_trySetSize(0, numBones, 0);
             hknpBSWorld *world = pragdollInterface->ragdoll->m_world;
             BoneMap *map = 0;
@@ -173,19 +173,19 @@ void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl(
                     sboneIdx = mapped;
                 hknpBodyId id = pragdollInterface->ragdoll->GetBody(sboneIdx);
                 if (SubscribeToBodyContact_hknpBodyId_hknpBSWorld(id, world))
-                    ContactListenerDataA_2[index].contactBones.Set(sboneIdx);
+                    ContactListenerDataA[index].contactBones.Set(sboneIdx);
             }
         } else {
             BShkbAnimationGraph *pgraph = BShkbAnimationGraphHelpers_GetGraphFromContext(arContext);
             if (pgraph) {
-                unsigned index = BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Add(&ContactListenerDataA_2);
-                ContactListenerData &rcontactListenerData = ContactListenerDataA_2[index];
+                unsigned index = BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Add(&ContactListenerDataA);
+                ContactListenerData &rcontactListenerData = ContactListenerDataA[index];
                 rcontactListenerData.modifier = &arListener;
                 BSVisit_TraverseScenegraphNPCollision_lambda_500810f2(BShkbAnimationGraph_GetTargetImpl(pgraph), AttachVisitor(&arListener, &rcontactListenerData));
             }
         }
     } else {
         DetachVisitor visitor = {&arListener, &arContext};
-        BSTArray_ConditionalRemove_lambda_ef047d21(&ContactListenerDataA_2, visitor, 0);
+        BSTArray_ConditionalRemove_lambda_ef047d21(&ContactListenerDataA, visitor, 0);
     }
 }

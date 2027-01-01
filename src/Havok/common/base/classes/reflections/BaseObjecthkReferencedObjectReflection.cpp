@@ -8,11 +8,11 @@
 
 // @f4 0x1417b9d30  Havok/common/base/classes/reflections/BaseObjecthkReferencedObjectReflection.cpp:62
 namespace ns_hkReferencedObject_staticClass {
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 
 void* hkReferencedObject_staticClass()
 {
-    return hkReferencedObjectClass_2;
+    return hkReferencedObjectClass;
 }
 }   // namespace ns_hkReferencedObject_staticClass
 
@@ -63,14 +63,14 @@ void* hkReferencedObject_operator_new_BaseObjecthkReferencedObjectReflection(uns
 // @f4 0x142ae1ae0  Havok/common/base/classes/reflections/BaseObjecthkReferencedObjectReflection.cpp:59
 namespace ns_init_hkReferencedObjectClass {
 extern unsigned char hkReferencedObject_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
-extern unsigned char hkBaseObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
+extern unsigned char hkBaseObjectClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkReferencedObjectClass()
 {
-    hkClass_ctor(hkReferencedObjectClass_2, "hkReferencedObject", hkBaseObjectClass_2, 16, 0, 0, 0, 0, hkReferencedObject_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkReferencedObjectClass, "hkReferencedObject", hkBaseObjectClass, 16, 0, 0, 0, 0, hkReferencedObject_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkReferencedObjectClass
 

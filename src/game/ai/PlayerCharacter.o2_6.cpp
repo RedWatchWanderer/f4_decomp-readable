@@ -937,7 +937,7 @@ public:
     template<class F> ForEachResult ForEachLoadedCell(const F& arFunc, TESObjectCELL* apStartCell) const;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 static __forceinline ForEachResult VisitCell(TESObjectCELL* apCell)
 {
@@ -950,7 +950,7 @@ static __forceinline ForEachResult VisitCell(TESObjectCELL* apCell)
 template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
 {
     ForEachResult result;
-    if (TESObjectCELL* interior = tes_2->pInteriorCell) {
+    if (TESObjectCELL* interior = tes->pInteriorCell) {
         result = VisitCell(interior);
     } else {
         ForEachResult r = pGridCellA->ForEachAttachedCell();

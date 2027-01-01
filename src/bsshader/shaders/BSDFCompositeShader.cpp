@@ -23,7 +23,8 @@ public:
 
 extern unsigned char BSDFCompositeShader_vftable_NiRefObject[];
 extern unsigned char BSDFCompositeShader_vftable_BSReloadShaderI[];
-extern uint64_t BSDFCompositeShader_pInstance;
+class BSDFCompositeShader;
+extern BSDFCompositeShader* BSDFCompositeShader_pInstance;
 
 uint64_t BSDFCompositeShader_dtor(uint64_t self)
 {
@@ -83,7 +84,7 @@ struct RenderPassContext {
 extern __declspec(thread) RenderPassContext* BSGraphics_pCurContext;
 extern RenderPassContext* BSGraphics_pDefaultContext;
 
-inline RenderPassState& CurrentPassState()
+inline RenderPassState& GetRendererShadowState()
 {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
@@ -96,28 +97,28 @@ extern void BSShader_EndTechnique(BSDFCompositeShader*);
 // src: RTTI BSDFCompositeShader, BSShader virtual slot 3
 void BSDFCompositeShader::RestoreTechnique(unsigned) {
     {
-        RenderPassState& state = CurrentPassState();
+        RenderPassState& state = GetRendererShadowState();
         if (state.blendMode != 0) {
             state.dirty |= 16;
             state.blendMode = 0;
         }
     }
     {
-        RenderPassState& state = CurrentPassState();
+        RenderPassState& state = GetRendererShadowState();
         if (state.writeMode != 1) {
             state.dirty |= 16;
             state.writeMode = 1;
         }
     }
     {
-        RenderPassState& state = CurrentPassState();
+        RenderPassState& state = GetRendererShadowState();
         if (state.depthMode != 3) {
             state.dirty |= 4;
             state.depthMode = 3;
         }
     }
     {
-        RenderPassState& state = CurrentPassState();
+        RenderPassState& state = GetRendererShadowState();
         if (state.vertexViews[7]) {
             state.vertexViewsDirty |= 1u << 7;
             state.dirty |= 1;
@@ -125,16 +126,16 @@ void BSDFCompositeShader::RestoreTechnique(unsigned) {
             state.useTexture = false;
         }
     }
-    CurrentPassState().clearVertexView(0);
-    CurrentPassState().clearVertexView(1);
-    CurrentPassState().clearVertexView(2);
-    CurrentPassState().clearVertexView(3);
-    CurrentPassState().clearVertexView(5);
-    CurrentPassState().clearVertexView(7);
-    CurrentPassState().clearVertexView(8);
-    CurrentPassState().clearVertexView(10);
-    CurrentPassState().clearVertexView(13);
-    CurrentPassState().clearVertexView(14);
+    GetRendererShadowState().clearVertexView(0);
+    GetRendererShadowState().clearVertexView(1);
+    GetRendererShadowState().clearVertexView(2);
+    GetRendererShadowState().clearVertexView(3);
+    GetRendererShadowState().clearVertexView(5);
+    GetRendererShadowState().clearVertexView(7);
+    GetRendererShadowState().clearVertexView(8);
+    GetRendererShadowState().clearVertexView(10);
+    GetRendererShadowState().clearVertexView(13);
+    GetRendererShadowState().clearVertexView(14);
     BSShader_EndTechnique(this);
 }
 }   // namespace ns_BSDFCompositeShader_RestoreTechnique
@@ -730,7 +731,7 @@ extern void BSGraphics_CheckCurrentThread();
 // The returned reference is used as a pointer to the buffer and its mapped data.
 extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_VertexShader(Renderer *, ShaderLayout *, unsigned);
 extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(Renderer *, ShaderLayout *, unsigned);
-static inline RendererShadowState &currentState() {
+static inline RendererShadowState &GetRendererShadowState() {
   return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 static inline void mapGroup(ConstantGroup *group) {
@@ -748,14 +749,14 @@ static inline float *pixelConstant(ConstantGroup *group, unsigned slot) {
 static __forceinline void SetTexture(Texture *texture,
                                      unsigned addressMode) {
   void *view = texture ? texture->pSRView : 0;
-  RendererShadowState &resources = currentState();
+  RendererShadowState &resources = GetRendererShadowState();
   if (resources.pPSTexture[9] != view) {
     resources.uiPSTextureDirty |= 1 << 9;
     resources.pPSTexture[9] = view;
     if (texture)
       resources.SetMinLod(9, texture->uiMinLOD);
   }
-  RendererShadowState &samplers = currentState();
+  RendererShadowState &samplers = GetRendererShadowState();
   if (samplers.ePSTextureAddressMode[9] != addressMode) {
     samplers.uiPSTextureStateDirty |= 1 << 9;
     samplers.ePSTextureAddressMode[9] = addressMode;
@@ -806,12 +807,12 @@ void BSDFCompositeShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         }
       }
     }
-    RendererShadowState &raster = currentState();
+    RendererShadowState &raster = GetRendererShadowState();
     if (raster.depthBias != 0) {
       raster.depthBias = 0;
       raster.uiDirty |= 8;
     }
-    RendererShadowState &depth = currentState();
+    RendererShadowState &depth = GetRendererShadowState();
     if (depth.depthMode != 1) {
       depth.uiDirty |= 4;
       depth.depthMode = 1;
@@ -832,7 +833,7 @@ void BSDFCompositeShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     float *direction = pixelConstant(pixel, 2);
     __declspec(align(16)) NiPoint3A vect(-light->m_kWorldDir);
     __m128 v = _mm_load_ps(&vect.x);
-    ShaderMatrix &view = currentState().view;
+    ShaderMatrix &view = GetRendererShadowState().view;
     __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0), view.row[0]);
     __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), view.row[1]);
     __m128 z = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), view.row[2]);
@@ -857,7 +858,7 @@ void BSDFCompositeShader::SetupGeometry(BSRenderPass *apCurrentPass) {
   if (pixel->pBuffer)
     BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pixel->pBuffer, 0);
   BSGraphics_CheckCurrentThread();
-  RendererShadowState &bindings = currentState();
+  RendererShadowState &bindings = GetRendererShadowState();
   if (vertex->pBuffer != bindings.vertexConstants) {
     BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1,
                                                  &vertex->pBuffer);
@@ -1348,11 +1349,11 @@ struct RenderStateBlock {
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
-static inline RenderStateBlock& StateOf(RenderContext* current)
+static inline RenderStateBlock& GetRendererShadowState()
 {
     const size_t stateOffset = 0x1b70;
-    if (current)
-        return RenderField<RenderStateBlock>(current, stateOffset);
+    if (BSGraphics_pCurContext)
+        return RenderField<RenderStateBlock>(BSGraphics_pCurContext, stateOffset);
     return RenderField<RenderStateBlock>(BSGraphics_pDefaultContext, stateOffset);
 }
 
@@ -1363,13 +1364,13 @@ struct BSDFCompositeShader {
 void BSDFCompositeShader::RestoreGeometry()
 {
     {
-        RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
+        RenderStateBlock& state = GetRendererShadowState();
         if (state.ModeC0() != 0) {
             state.Dirty() |= 8;
             state.ModeC0() = 0;
         }
     }
-    StateOf(BSGraphics_pCurContext).SetBlendMode(3);
+    GetRendererShadowState().SetBlendMode(3);
 }
 
 // @f4 0x1428781b0  bsshader/shaders/BSDFCompositeShader.cpp:133
@@ -1493,7 +1494,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSDFCompositeShader_vftable_NiRefObject[];
 extern unsigned char BSDFCompositeShader_vftable_BSReloadShaderI[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSDFCompositeShader_pInstance;
+extern BSDFCompositeShader* BSDFCompositeShader_pInstance;
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSShader_dtor(void*);

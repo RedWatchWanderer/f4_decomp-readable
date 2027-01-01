@@ -553,7 +553,7 @@ namespace PoisonedWeapon
 }
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // The created-object manager singleton's instance pointer, read at its use through its placeholder because the checker binds only placeholders (src: PDB 1.10.155)
 extern BGSCreatedObjectManager* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
@@ -563,29 +563,29 @@ extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 // src: PC_PDB_2019 0x140ea0fd0
 void PlayerCharacter::PoisonWeapon(char acButtonPressed)
 {
-    if (pPlayer_2->pPendingPoison && acButtonPressed == 0)
+    if (pPlayer->pPendingPoison && acButtonPressed == 0)
     {
-        BGSObjectInstanceT<TESObjectWEAP> weaponInstance = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+        BGSObjectInstanceT<TESObjectWEAP> weaponInstance = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         TESObjectWEAP* pWeapon = weaponInstance.QObject(); // Q14: the weapon read into a local once (the game keeps it in a register across the calls)
         if (pWeapon)
         {
             float fcount = 1.0f;
-            BGSObjectInstance poisonInstance(pPlayer_2->pPendingPoison, 0);
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::SET_RUN_WHILE_OVER_ENCUMBERED, pPlayer_2, &weaponInstance, &poisonInstance, &fcount);
-            if (pPlayer_2->pInventoryList)
+            BGSObjectInstance poisonInstance(pPlayer->pPendingPoison, 0);
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::SET_RUN_WHILE_OVER_ENCUMBERED, pPlayer, &weaponInstance, &poisonInstance, &fcount);
+            if (pPlayer->pInventoryList)
             {
                 const float fPoisonCount = floorf(fcount); // Q14: clamped with a ternary at the call (an if-assign keeps 1.0f out of a register)
-                pPlayer_2->pInventoryList->PoisonObject(pWeapon, pPlayer_2->pPendingPoison, static_cast<unsigned int>(fPoisonCount < 1.0f ? 1.0f : fPoisonCount));
+                pPlayer->pInventoryList->PoisonObject(pWeapon, pPlayer->pPendingPoison, static_cast<unsigned int>(fPoisonCount < 1.0f ? 1.0f : fPoisonCount));
             }
-            TESObjectREFR::RemoveItemData data(pPlayer_2->pPendingPoison, 1, IRR_NONE, 0xffffffff, 0, 0, 0);
-            pPlayer_2->RemoveItem(data);
-            SendUIMessage::SendInventoryUpdateMessage(pPlayer_2->GetHandle(), 0);
+            TESObjectREFR::RemoveItemData data(pPlayer->pPendingPoison, 1, IRR_NONE, 0xffffffff, 0, 0, 0);
+            pPlayer->RemoveItem(data);
+            SendUIMessage::SendInventoryUpdateMessage(pPlayer->GetHandle(), 0);
             PoisonedWeapon::Event poisonedEvent;
             PoisonedWeapon::QEventSource().Notify(poisonedEvent);
             UIUtils::PlayMenuSound("ITMPoisonUse");
-            if (pPlayer_2->pPendingPoison->IsCreated())
-                BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->DecrementRef(pPlayer_2->pPendingPoison);
+            if (pPlayer->pPendingPoison->IsCreated())
+                BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->DecrementRef(pPlayer->pPendingPoison);
         }
     }
-    pPlayer_2->pPendingPoison = 0;
+    pPlayer->pPendingPoison = 0;
 }

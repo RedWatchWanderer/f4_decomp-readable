@@ -589,7 +589,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1415178b0  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.inl:31
 namespace ns_hkcdGskBase_findClosestTriangleBackup {
-extern const unsigned char hkVector4Comparison_maskToFirstIndex_2[];
+extern const unsigned char hkVector4Comparison_maskToFirstIndex[];
 
 class hkcdGskBase
 {
@@ -649,7 +649,7 @@ int hkcdGskBase::findClosestTriangleBackup(const hkVector4f& a0, const hkVector4
     }
 
     if (mask & 7)
-        return hkVector4Comparison_maskToFirstIndex_2[mask];
+        return hkVector4Comparison_maskToFirstIndex[mask];
     return -1;
 }
 }   // namespace ns_hkcdGskBase_findClosestTriangleBackup

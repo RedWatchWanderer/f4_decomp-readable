@@ -2491,7 +2491,7 @@ public:
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BGSAction* ActionSwimStart_pForm;
 extern BGSAction* ActionSwimStop_pForm;
 void SetDwordAtBA4To3F000000(unsigned int* player);
@@ -2512,7 +2512,7 @@ bool Actor::SetSwimming(bool abTF)
         } else {
             action = ActionSwimStop_pForm;
             if (this == TESObjectREFR_pPlayerRefr && !UseScreenSpaceMovement())
-                SetDwordAtBA4To3F000000(reinterpret_cast<unsigned int*>(pPlayer_2));
+                SetDwordAtBA4To3F000000(reinterpret_cast<unsigned int*>(pPlayer));
         }
 
         TESActionData actionData(ActionInput::kTry, this, action, nullptr, ActionInput::Data());
@@ -3772,7 +3772,7 @@ enum ForEachResult
 };
 }
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 
 namespace
@@ -3799,7 +3799,7 @@ BSContainer::ForEachResult ProcessDamageImpactsVisitor::operator()(bhkNPCollisio
         NiPointer<TESObjectREFR> spRef;
         NiPointer<TESObjectREFR> spgrab;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
-            pPlayer_2->QGrabbedRef(), spgrab);
+            pPlayer->QGrabbedRef(), spgrab);
         if (pav)
         {
             spRef = TESObjectREFR::FindReferenceFor3D(pav);

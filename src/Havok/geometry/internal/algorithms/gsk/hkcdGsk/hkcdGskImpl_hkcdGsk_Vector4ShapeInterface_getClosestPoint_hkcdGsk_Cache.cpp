@@ -11,7 +11,7 @@
 
 extern const hkInt8 hkcdGskBase_maskToIndex[];
 extern const hkInt8 hkcdGskBase_vertexToEdgeLut[];
-extern const hkUint8 hkVector4Comparison_maskToFirstIndex_2[];
+extern const hkUint8 hkVector4Comparison_maskToFirstIndex[];
 extern const int hkcdGskBase_dimToMaskY[];	// hkcdGskBase::dimToMaskY
 extern const int hkcdGskBase_dimToMaskZ[];	// hkcdGskBase::dimToMaskZ
 extern unsigned long hkMonitorStream_m_instance;	// hkMonitorStream's thread-local slot
@@ -333,7 +333,7 @@ __forceinline int hkcdGskBase::findClosestTriangleBackup( const hkVector4& a0, c
 	}
 	if ( mask & 7 )
 	{
-		return hkVector4Comparison_maskToFirstIndex_2[mask];
+		return hkVector4Comparison_maskToFirstIndex[mask];
 	}
 	return -1;
 }

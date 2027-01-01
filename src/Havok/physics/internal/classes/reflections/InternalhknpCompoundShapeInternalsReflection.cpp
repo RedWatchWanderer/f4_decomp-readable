@@ -2008,7 +2008,7 @@ namespace ns_init_hknpStaticCompoundShapeDataClass {
 // checker binds only placeholders.
 
 extern unsigned char hknpStaticCompoundShapeDataClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpStaticCompoundShapeDataClass[];
 
 void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
@@ -2018,7 +2018,7 @@ void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize
 
 void init_hknpStaticCompoundShapeDataClass()
 {
-    hkClass_ctor(hknpStaticCompoundShapeDataClass, "hknpStaticCompoundShapeData", hkReferencedObjectClass_2, 64,
+    hkClass_ctor(hknpStaticCompoundShapeDataClass, "hknpStaticCompoundShapeData", hkReferencedObjectClass, 64,
                   0, 0, 0, 0, hknpStaticCompoundShapeDataClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hknpStaticCompoundShapeDataClass

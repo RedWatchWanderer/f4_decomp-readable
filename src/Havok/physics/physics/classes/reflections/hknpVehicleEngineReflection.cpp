@@ -2,12 +2,12 @@
 #include "f4_common.h"
 
 // @f4 0x142b0e950  Havok/physics/physics/classes/reflections/hknpVehicleEngineReflection.cpp:53
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpVehicleEngineClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
 
 void init_hknpVehicleEngineClass()
 {
-    hkClass_ctor(hknpVehicleEngineClass, "hknpVehicleEngine", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(hknpVehicleEngineClass, "hknpVehicleEngine", hkReferencedObjectClass, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }

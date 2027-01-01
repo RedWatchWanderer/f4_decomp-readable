@@ -87,7 +87,7 @@ bool GetBoundValues(const TESObjectREFR &arRefr, NiPoint3 &arCenter, float &arMa
 
 // Actor::IsOnMovingObject reads the actor and a minimum speed flag.
 extern bool Actor_IsOnMovingObject(Actor const *self, bool aCheckMinimumSpeed);
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
 extern const float RAD_TO_DEG_VATSCameraStates, fDefaultFOV_uValue_str, fVATSTargetSelectMinFOVDegrees_uValue_str;
@@ -162,10 +162,10 @@ void ModFuncLookAtRefr::Execute(StateOutput &arOutput, Data &arInput) {
   else if (ffov < fVATSTargetSelectMinFOVDegrees_uValue_str)
     ffov = fVATSTargetSelectMinFOVDegrees_uValue_str;
   arOutput.fFOV = ffov;
-  if (Actor_IsOnMovingObject(pPlayer_2, false)) {
+  if (Actor_IsOnMovingObject(pPlayer, false)) {
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->Get1stPersonCameraPosition(arOutput.Translation);
     NiPoint3 &position = arOutput.Translation;
-    position += pPlayer_2->data.Location;
+    position += pPlayer->data.Location;
   }
 }
 }

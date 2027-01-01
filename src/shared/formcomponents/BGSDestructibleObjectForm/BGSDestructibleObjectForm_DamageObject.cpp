@@ -165,7 +165,7 @@ extern float fCombatThreatDangerousObjectHealth_uValue_str;
 extern float fCombatThreatExplosiveObjectThreatTime_uValue_str;
 extern ShadowSceneNode* BSShaderManager_St;
 extern BGSSaveLoadGame* pSaveLoadGame;
-extern TES* tes_2;
+extern TES* tes;
 extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
 float FloatCeil(float afValue); // FloatCeil (src: PC_PDB_2019 0x14013e930)
@@ -977,7 +977,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
             apRef->spExtraList->SetModelSwap(preplacementModel, apRef->data.pObjectReference);
             apRef->AddChange(0x80000000);
             apRef->spExtraList->RemoveSavedHavokData();
-            tes_2->AttachModel(apRef, apRef->pParentCell, 0, false, 0);
+            tes->AttachModel(apRef, apRef->pParentCell, 0, false, 0);
             if (apRef->Get3D())
             {
                 NiAVObject* pNode = apRef->Get3D();

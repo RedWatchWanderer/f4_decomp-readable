@@ -156,7 +156,7 @@ extern bool InteractionUtils_GetAllAvailableEntryPoints(TESObjectREFR& arInterac
                           TESObjectREFR& arInteractionObject, BSScrapArray<InteractionUtils::MarkerData>& arMarkerDataA);
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern float fApproximateDistanceToWalkSpeedFromStanding_uValue_str;
 extern float fFurnitureWalkingEntryMinAcceptableDistance_uValue_str;
 extern float DEG_90_AIProcess_MiddleHigh;
@@ -195,7 +195,7 @@ bool CalculateFurnitureEntryPointandAnimation(AIProcess* self, Actor& arActor, b
             } else if (ReferenceTable(*spfurniture).GetFurniture(spfurniture)) {
                 BSScrapArray<InteractionUtils::MarkerData> markersA;
                 bool bplayerOverride = &arActor == TESObjectREFR_pPlayerRefr &&
-                    (*reinterpret_cast<PlayerMethods**>(pPlayer_2))->AllowOverride(pPlayer_2);
+                    (*reinterpret_cast<PlayerMethods**>(pPlayer))->AllowOverride(pPlayer);
                 BSAutoReadLock locker(spfurniture->spExtraList.pPtr->ExtraRWLock);
                 const TESRace* prace = ReferenceTable(arActor).GetRace(&arActor);
                 if (prace)

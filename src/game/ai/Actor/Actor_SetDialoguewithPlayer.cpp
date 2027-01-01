@@ -217,7 +217,7 @@ static inline bool IsFlagSet(const Actor *actor, unsigned bit) {
 extern RefHandle *AIProcess_GetCurrentFurniture(const AIProcess *, RefHandle *);
 // The mount accessor uses the same indirect return convention.
 extern ActorHandle *Actor_GetMountHandle(const Actor *, ActorHandle *);
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern BGSStoryTeller *BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern const float fAICommentWaitingForPlayerInput_uValue_str, fAIInDialogueModewithPlayerTimer_uValue_str;
@@ -274,7 +274,7 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
         } else {
           TESTopicInfo *plastgreeting = AIProcess_GetLastGreeting(self->pCurrentProcess);
           greeting = TESObjectREFR_GetTopicInfoForPlayerGreeting(self);
-          AIProcess_SetAwarePlayerTimer(pPlayer_2->pCurrentProcess, fAICommentWaitingForPlayerInput_uValue_str);
+          AIProcess_SetAwarePlayerTimer(pPlayer->pCurrentProcess, fAICommentWaitingForPlayerInput_uValue_str);
           bvaliddialogue = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, self, false, plastgreeting, true);
         }
       }
@@ -291,9 +291,9 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
           refs.spmount.release();
         }
         if (abForceGreet) {
-          Actor_InterruptCast(pPlayer_2, true);
+          Actor_InterruptCast(pPlayer, true);
           if (barresting)
-            PlayerCharacter_AttemptYield(pPlayer_2, true);
+            PlayerCharacter_AttemptYield(pPlayer, true);
         }
         ControllerReference controller(self->spMovementController.pPtr);
         if (controller.p)
@@ -305,7 +305,7 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
         if (!abFlag)
           AIProcess_ClearDialogHeadTrackTarget(self->pCurrentProcess, self, true);
         else
-          AIProcess_SetDialogHeadTrackTarget(self->pCurrentProcess, self, pPlayer_2);
+          AIProcess_SetDialogHeadTrackTarget(self->pCurrentProcess, self, pPlayer);
         if (self->pSpeakingAnimArchType) {
           Actor_SetFaceToArchetypeExpression(self);
           self->pSpeakingAnimArchType = 0;
@@ -314,11 +314,11 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
           DialogueMenuUtils_CloseMenu();
           if (!greeting) {
             TESTopicInfo *candidate =
-                BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, self, pPlayer_2, 0, 0, 0);
-            greeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_HELLO, self, pPlayer_2, 0, 0, 0);
+                BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, self, pPlayer, 0, 0, 0);
+            greeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_HELLO, self, pPlayer, 0, 0, 0);
             if (candidate) {
               TESTopicInfo *pplayergreet =
-                  BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer_2, self, 0, 0, 0);
+                  BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, DST_MISC_GREETING, pPlayer, self, 0, 0, 0);
               if (!pplayergreet || pplayergreet->pParentTopic->pOwnerQuest->ucPriority <=
                                    candidate->pParentTopic->pOwnerQuest->ucPriority)
                 greeting = candidate;

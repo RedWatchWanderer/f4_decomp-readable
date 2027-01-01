@@ -148,7 +148,7 @@ struct TESObjectCELL_Fields
 extern float fAIEscortWaitDistanceExterior_uValue_str;
 extern float fAIEscortWaitDistanceInterior_uValue_str;
 extern TESForm* pXMarker;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 bool TESObjectREFR_HasObjectId(const TESObjectREFR* apRef, unsigned int auiFormID, bool abA);
 void* TESObjectREFR_HasContainer(TESObjectREFR* apRef);
@@ -467,7 +467,7 @@ void AIProcess::ProcessEscort_MiddleHigh(Actor* apActor)
         pact = AsActor(sptarget);
         if (pact && pact != apActor) {
             TESPackage* prun = pact->pCurrentProcess->CurrentPackage.pPackage;
-            if (pact != pPlayer_2 && (!prun || (prun->eType != 1 && !prun->GetIsCreated()))) {
+            if (pact != pPlayer && (!prun || (prun->eType != 1 && !prun->GetIsCreated()))) {
                 SetProcedureIndexRunning(0);
                 return;
             }
@@ -483,7 +483,7 @@ void AIProcess::ProcessEscort_MiddleHigh(Actor* apActor)
         int idistpack = pPack->pPackTarg->GetTargValue();
         if (idistpack <= 0)
             idistpack = 200;
-        if (pact == pPlayer_2)
+        if (pact == pPlayer)
             fwaitdistance = static_cast<float>(idistpack);
         else if (reinterpret_cast<TESObjectCELL_Fields*>(apActor->pParentCell)->sCellFlags & 1)
             fwaitdistance = fAIEscortWaitDistanceInterior_uValue_str;
@@ -537,7 +537,7 @@ void AIProcess::ProcessEscort_MiddleHigh(Actor* apActor)
             AlignedPoint3A kActorDelta = SubPoint3A(apActor->data.Location, AlignedPoint3A(pPack->GetLocationCoord(apActor)));
             AlignedPoint3A kCompDelta = SubPoint3A(ptarg->data.Location, AlignedPoint3A(pPack->GetLocationCoord(apActor)));
             if ((VecLen(kDiff) > fwaitdistance && !(VecLen(kActorDelta) > VecLen(kCompDelta))) ||
-                (ptarg != pPlayer_2 && Actor_GetCurrentPackage(ptarg) && Actor_GetCurrentPackage(ptarg)->IsInterruptPackage())) {
+                (ptarg != pPlayer && Actor_GetCurrentPackage(ptarg) && Actor_GetCurrentPackage(ptarg)->IsInterruptPackage())) {
                 if (!Actor_IsPathingComplete(apActor)) {
                     AddToProcedureIndexRunning(apActor, -1);
                     return;

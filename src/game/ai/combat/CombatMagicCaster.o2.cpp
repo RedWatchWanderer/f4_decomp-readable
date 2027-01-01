@@ -2873,12 +2873,12 @@ namespace ns_ProcessLists_ForEachLoadedActor_lambda_046db60e {
 uint64_t CombatMagicCaster_lambda_046db60e_operator_call(uint64_t, uint64_t);
 uint64_t BSTArray_ForEach_lambda_ac43a502(uint64_t, uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint64_t ProcessLists_ForEachLoadedActor_lambda_046db60e(uint64_t self, uint64_t arFunctor)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = pPlayer_2;
+    const uint64_t value1 = pPlayer;
     const uint64_t callResult1 = CombatMagicCaster_lambda_046db60e_operator_call(arFunctor, value1);
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
@@ -2894,12 +2894,12 @@ namespace ns_ProcessLists_ForEachLoadedActor_lambda_3e443665 {
 uint64_t CombatMagicCaster_lambda_3e443665_operator_call(uint64_t, uint64_t);
 uint64_t BSTArray_ForEach_lambda_edb3efbe(uint64_t, uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint64_t ProcessLists_ForEachLoadedActor_lambda_3e443665(uint64_t self, uint64_t arFunctor)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = pPlayer_2;
+    const uint64_t value1 = pPlayer;
     const uint64_t callResult1 = CombatMagicCaster_lambda_3e443665_operator_call(arFunctor, value1);
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;

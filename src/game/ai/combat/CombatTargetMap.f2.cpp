@@ -1,3 +1,4 @@
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 // Functions of game/ai/combat/CombatTargetMap in the original source (src: PDB 1.10.155).
 #include <float.h>
 #include "f4_common.h"
@@ -105,9 +106,7 @@ bool CombatTargetLocation::CheckAngle(const NiPoint3& arTargetLocation, const Ni
 {
     bool bresult = false;
     NiPoint3 vec;
-    vec.x = arPoint.x - arTargetLocation.x;
-    vec.y = arPoint.y - arTargetLocation.y;
-    vec.z = arPoint.z - arTargetLocation.z;
+    vec = arPoint - arTargetLocation;
     float fangle;
     if (vec.x == 0.0f && vec.y == 0.0f)
         fangle = fAngle;

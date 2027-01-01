@@ -211,7 +211,8 @@ unsigned int BSShaderMaterial_ComputeCRC32(BSShaderMaterial* apThis, unsigned in
 
 // @f4 0x14283adf0  bsshader/BSShaderMaterial.cpp:77
 namespace ns_BSShaderMaterial_GetDefault {
-extern void* BSShaderMaterial_pDefault;
+class BSShaderMaterial;
+extern BSShaderMaterial* BSShaderMaterial_pDefault;
 
 void* BSShaderMaterial_GetDefault()
 {
@@ -263,7 +264,8 @@ void BSShaderMaterial_CreateDefault()
 // @f4 0x14283ae80  bsshader/BSShaderMaterial.cpp:43
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
-extern void* BSShaderMaterial_pDefault;
+class BSShaderMaterial;
+extern BSShaderMaterial* BSShaderMaterial_pDefault;
 void BSMaterialManager_UnregisterMaterial(void*, void*);
 
 void BSShaderMaterial::DestroyDefault()

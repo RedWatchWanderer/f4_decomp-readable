@@ -14,12 +14,12 @@ void init_hkaAnimation_Members()
 // @f4 0x142ae4970  Havok/animation/animation/classes/reflections/hkaAnimationReflection.cpp:85
 extern unsigned char hkaAnimationEnums[];
 extern unsigned char hkaAnimation_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkaAnimationClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkaAnimationClass()
 {
-    hkClass_ctor(hkaAnimationClass, "hkaAnimation", hkReferencedObjectClass_2, 56, 0, 0, hkaAnimationEnums, 1, hkaAnimation_Members, 6, 0, 0, 0, 3);
+    hkClass_ctor(hkaAnimationClass, "hkaAnimation", hkReferencedObjectClass, 56, 0, 0, hkaAnimationEnums, 1, hkaAnimation_Members, 6, 0, 0, 0, 3);
 }

@@ -24,7 +24,7 @@ namespace ns_TESParameters_InitItem {
 
 
 // The condition function table (indexed by function id).
-extern SCRIPT_FUNCTION scriptFunctions_2[];
+extern SCRIPT_FUNCTION scriptFunctions[];
 
 // One 8-byte entry of the script parameter type table (indexed by parameter type).  src: reasoned name
 struct SCRIPT_PARAM_TYPE_INFO {
@@ -85,12 +85,12 @@ class MagicItem : public TESForm {
 
 class TESParameters {
 public:
-    static uint32_t GetParamCount(const FUNCTION_DATA& arFuncData) { return scriptFunctions_2[arFuncData.iFunction].sParamCount; }
+    static uint32_t GetParamCount(const FUNCTION_DATA& arFuncData) { return scriptFunctions[arFuncData.iFunction].sParamCount; }
     static bool GetParamIsTESForm(const FUNCTION_DATA& arFuncData, uint32_t aiParam)
     {
         if (arFuncData.iFunction + 0x1000 == 0x1197) return FOScriptFunctions::GetParamIsTESForm(arFuncData, aiParam);
         if (aiParam < GetParamCount(arFuncData)) {
-            const int32_t eType = scriptFunctions_2[arFuncData.iFunction].pParameters[aiParam].eParamType;
+            const int32_t eType = scriptFunctions[arFuncData.iFunction].pParameters[aiParam].eParamType;
             if (eType != 0x43) return scriptParameterDefs[eType].bIsForm;
         }
         return false;
@@ -99,7 +99,7 @@ public:
     {
         bool bReference = false;
         if (aiParam < GetParamCount(arFuncData)) {
-            switch (scriptFunctions_2[arFuncData.iFunction].pParameters[aiParam].eParamType) {
+            switch (scriptFunctions[arFuncData.iFunction].pParameters[aiParam].eParamType) {
             case 4:
             case 6:
             case 0x18:
@@ -150,7 +150,7 @@ void TESParameters::InitItem(TESForm* apOwner, FUNCTION_DATA* apFuncData, CONDIT
                     TESForm::AddCompileIndex(formID, pownerFile);
                     SetParameter(*apFuncData, i, TESForm::GetFormByNumericID(formID));
                     if (GetParameter(*apFuncData, i)) {
-                        if (scriptParameterDefs[scriptFunctions_2[apFuncData->iFunction].pParameters[i].eParamType].eType == 0xb) {
+                        if (scriptParameterDefs[scriptFunctions[apFuncData->iFunction].pParameters[i].eParamType].eType == 0xb) {
                             SetParameter(*apFuncData, i, dynamic_cast<MagicItem*>((TESForm*)GetParameter(*apFuncData, i)));
                             if (!GetParameter(*apFuncData, i)) {
                                 char ownerstring[0x200];
@@ -163,7 +163,7 @@ void TESParameters::InitItem(TESForm* apOwner, FUNCTION_DATA* apFuncData, CONDIT
                     }
                 }
             }
-        } else if (scriptFunctions_2[apFuncData->iFunction].pParameters[i].eParamType == 0x43) {
+        } else if (scriptFunctions[apFuncData->iFunction].pParameters[i].eParamType == 0x43) {
             formID = (uint32_t)(uintptr_t)GetParameter(*apFuncData, i);
             TESForm::AddCompileIndex(formID, pownerFile);
             SetParameter(*apFuncData, i, (void*)(uintptr_t)formID);
@@ -177,7 +177,7 @@ namespace ns_TESParameters_Copy {
 
 
 // The condition function table (indexed by function id).
-extern SCRIPT_FUNCTION scriptFunctions_2[];
+extern SCRIPT_FUNCTION scriptFunctions[];
 
 // One 8-byte entry of the script parameter type table (indexed by parameter type).  src: reasoned name
 struct SCRIPT_PARAM_TYPE_INFO {
@@ -223,12 +223,12 @@ public:
 
 class TESParameters {
 public:
-    static uint32_t GetParamCount(const FUNCTION_DATA& arFuncData) { return scriptFunctions_2[arFuncData.iFunction].sParamCount; }
+    static uint32_t GetParamCount(const FUNCTION_DATA& arFuncData) { return scriptFunctions[arFuncData.iFunction].sParamCount; }
     static bool GetParamIsTESForm(const FUNCTION_DATA& arFuncData, uint32_t aiParam)
     {
         if (arFuncData.iFunction + 0x1000 == 0x1197) return FOScriptFunctions::GetParamIsTESForm(arFuncData, aiParam);
         if (aiParam < GetParamCount(arFuncData)) {
-            const int32_t eType = scriptFunctions_2[arFuncData.iFunction].pParameters[aiParam].eParamType;
+            const int32_t eType = scriptFunctions[arFuncData.iFunction].pParameters[aiParam].eParamType;
             if (eType != 0x43) return scriptParameterDefs[eType].bIsForm;
         }
         return false;
@@ -237,7 +237,7 @@ public:
     {
         bool bReference = false;
         if (aiParam < GetParamCount(arFuncData)) {
-            switch (scriptFunctions_2[arFuncData.iFunction].pParameters[aiParam].eParamType) {
+            switch (scriptFunctions[arFuncData.iFunction].pParameters[aiParam].eParamType) {
             case 4:
             case 6:
             case 0x18:
@@ -271,7 +271,7 @@ public:
     static bool GetParamIsString(const FUNCTION_DATA& arFuncData, uint32_t aiParam)
     {
         if (aiParam < GetParamCount(arFuncData)) {
-            const int32_t eType = scriptFunctions_2[arFuncData.iFunction].pParameters[aiParam].eParamType;
+            const int32_t eType = scriptFunctions[arFuncData.iFunction].pParameters[aiParam].eParamType;
             if (eType == 0 || eType == 0x4a || eType == 0x53) return true;
         }
         return false;
@@ -328,7 +328,7 @@ enum SCRIPT_PARAM_TYPE
 };
 
 
-extern "C" SCRIPT_FUNCTION scriptFunctions_2[];
+extern "C" SCRIPT_FUNCTION scriptFunctions[];
 
 
 // src: PC_PDB_2019 0x14072da30
@@ -337,15 +337,15 @@ bool TESParameters::Compare(const FUNCTION_DATA& arFuncData, const FUNCTION_DATA
 	if (arCompareToFuncData.iFunction == arFuncData.iFunction)
 	{
 		bool bdifferent = false;
-		for (unsigned int i = 0; i < scriptFunctions_2[arFuncData.iFunction].sParamCount; ++i)
+		for (unsigned int i = 0; i < scriptFunctions[arFuncData.iFunction].sParamCount; ++i)
 		{
 			if (bdifferent || i >= 2)
 				return bdifferent;
 
-			if (i < scriptFunctions_2[arFuncData.iFunction].sParamCount
-				&& (scriptFunctions_2[arFuncData.iFunction].pParameters[i].eParamType == SCRIPT_PARAM_VM_SCRIPT_VAR
-					|| scriptFunctions_2[arFuncData.iFunction].pParameters[i].eParamType == SCRIPT_PARAM_CHAR
-					|| scriptFunctions_2[arFuncData.iFunction].pParameters[i].eParamType == SCRIPT_PARAM_VM_REF_OR_ALIAS_SCRIPT))
+			if (i < scriptFunctions[arFuncData.iFunction].sParamCount
+				&& (scriptFunctions[arFuncData.iFunction].pParameters[i].eParamType == SCRIPT_PARAM_VM_SCRIPT_VAR
+					|| scriptFunctions[arFuncData.iFunction].pParameters[i].eParamType == SCRIPT_PARAM_CHAR
+					|| scriptFunctions[arFuncData.iFunction].pParameters[i].eParamType == SCRIPT_PARAM_VM_REF_OR_ALIAS_SCRIPT))
 			{
 				const void** pstring = (const void**)arFuncData.pParam[i];
 				const void** potherstring = (const void**)arCompareToFuncData.pParam[i];
@@ -386,7 +386,7 @@ namespace ns_TESParameters_GetParamDataIsRemapped {
 
 
 // The condition function table (indexed by function id).
-extern SCRIPT_FUNCTION scriptFunctions_2[];
+extern SCRIPT_FUNCTION scriptFunctions[];
 
 // One 8-byte entry of the script parameter type table (indexed by parameter type).  src: reasoned name
 struct SCRIPT_PARAM_TYPE_INFO {
@@ -406,12 +406,12 @@ enum CONDITION_PARAM_TYPE {
 
 class TESParameters {
 public:
-    static uint32_t GetParamCount(const FUNCTION_DATA& arFuncData) { return scriptFunctions_2[arFuncData.iFunction].sParamCount; }
+    static uint32_t GetParamCount(const FUNCTION_DATA& arFuncData) { return scriptFunctions[arFuncData.iFunction].sParamCount; }
     static bool GetParamIsTESForm(const FUNCTION_DATA& arFuncData, uint32_t aiParam)
     {
         if (arFuncData.iFunction + 0x1000 == 0x1197) return FOScriptFunctions::GetParamIsTESForm(arFuncData, aiParam);
         if (aiParam < GetParamCount(arFuncData)) {
-            const int32_t eType = scriptFunctions_2[arFuncData.iFunction].pParameters[aiParam].eParamType;
+            const int32_t eType = scriptFunctions[arFuncData.iFunction].pParameters[aiParam].eParamType;
             if (eType != 0x43) return scriptParameterDefs[eType].bIsForm;
         }
         return false;
@@ -420,7 +420,7 @@ public:
     {
         bool bReference = false;
         if (aiParam < GetParamCount(arFuncData)) {
-            switch (scriptFunctions_2[arFuncData.iFunction].pParameters[aiParam].eParamType) {
+            switch (scriptFunctions[arFuncData.iFunction].pParameters[aiParam].eParamType) {
             case 4:
             case 6:
             case 0x18:
@@ -498,7 +498,7 @@ bool __fastcall TESParameters_GetParamIsTESForm(const FUNCTION_DATA* arFuncData,
 // @f4 0x14072dd00  shared/ai/TESParameters.cpp:446
 namespace ns_TESParameters_GetParamIsReference {
 // The lookup table; entries are 0x50 bytes (ten 8-byte words).  src: reasoned name
-extern "C" char scriptFunctions_2[];
+extern "C" char scriptFunctions[];
 
 // One element of the per-entry array.  src: reasoned name
 struct Elem
@@ -514,7 +514,7 @@ struct Elem
 bool TESParameters_GetParamIsReference(const FUNCTION_DATA& arFuncData, unsigned int aiParam)
 {
     unsigned long long i = (unsigned long long)arFuncData.iFunction * 10;
-    char* base = scriptFunctions_2;
+    char* base = scriptFunctions;
     if (aiParam < *(unsigned short*)(base + i * 8 + 0x22))
     {
         unsigned int v = (unsigned int)((Elem*)*(int**)(base + i * 8 + 0x28))[aiParam].m_i8;
@@ -546,12 +546,12 @@ struct Record
     uint8_t unknown030[0x20];
 };
 
-extern Record scriptFunctions_2[];
+extern Record scriptFunctions[];
 
 bool TESParameters_GetParamIsScriptVariable(FUNCTION_DATA* arFuncData, unsigned int aiParam)
 {
-    if (aiParam < scriptFunctions_2[arFuncData->iFunction].count &&
-        scriptFunctions_2[arFuncData->iFunction].entries[aiParam].unknown008 == 0x16)
+    if (aiParam < scriptFunctions[arFuncData->iFunction].count &&
+        scriptFunctions[arFuncData->iFunction].entries[aiParam].unknown008 == 0x16)
         return true;
     return false;
 }
@@ -576,14 +576,14 @@ struct TableEntry
 };
 
 
-extern "C" TableEntry scriptFunctions_2[];
+extern "C" TableEntry scriptFunctions[];
 
 bool TESParameters_GetParamIsVMScriptVariable(const FUNCTION_DATA& arFuncData, uint32_t aiParam)
 {
     uint32_t n = arFuncData.iFunction;
-    if (aiParam < scriptFunctions_2[n].m_uCount)
+    if (aiParam < scriptFunctions[n].m_uCount)
     {
-        Item* p = scriptFunctions_2[n].m_pItems;
+        Item* p = scriptFunctions[n].m_pItems;
         if (p[aiParam].m_uType == 0x4a)
             return true;
     }
@@ -611,14 +611,14 @@ struct TableRecord {
 };
 
 // The global record table.  src: reasoned name
-extern "C" TableRecord scriptFunctions_2[];
+extern "C" TableRecord scriptFunctions[];
 
 // Checks whether the indexed entry in the keyed record has kind 0x53.
 // src: reasoned name
 bool TESParameters_GetParamIsVMRefOrAliasScript(FUNCTION_DATA* arFuncData, uint32_t aiParam)
 {
-    return aiParam < scriptFunctions_2[arFuncData->iFunction].count &&
-           scriptFunctions_2[arFuncData->iFunction].entries[aiParam].kind == 0x53;
+    return aiParam < scriptFunctions[arFuncData->iFunction].count &&
+           scriptFunctions[arFuncData->iFunction].entries[aiParam].kind == 0x53;
 }
 }   // namespace ns_TESParameters_GetParamIsVMRefOrAliasScript
 
@@ -640,14 +640,14 @@ struct Group
     uint8_t unknown030[0x20];
 };
 
-extern Group scriptFunctions_2[];
+extern Group scriptFunctions[];
 
 bool TESParameters_GetParamIsString(const FUNCTION_DATA* arFuncData, uint32_t aiParam)
 {
     uint16_t kind = arFuncData->iFunction;
-    if (aiParam < scriptFunctions_2[kind].count)
+    if (aiParam < scriptFunctions[kind].count)
     {
-        uint32_t value = scriptFunctions_2[kind].entries[aiParam].unknown008;
+        uint32_t value = scriptFunctions[kind].entries[aiParam].unknown008;
         if (value == 0 || value == 0x4a || value == 0x53)
             return true;
     }
@@ -735,7 +735,7 @@ struct FUNCTION_DATA {
     void* pParam[2];     // 08
 };
 
-extern ConditionFunctionInfo scriptFunctions_2[];  // the condition functions
+extern ConditionFunctionInfo scriptFunctions[];  // the condition functions
 
 void* operator_new(size_t size);                                      // allocates from the engine heap
 ConditionString* BSFixedString_ctor_char(ConditionString* string, const char* text);  // BSFixedString's constructor from text
@@ -749,9 +749,9 @@ void BSFixedString_dtor(ConditionString* string);                             //
 void TESParameters_SetParameter(FUNCTION_DATA& condition, uint32_t auiParam, void* apData)
 {
     const uint16_t function = condition.iFunction;
-    if (scriptFunctions_2[function].paramCount <= 2) {
-        if (auiParam < scriptFunctions_2[function].paramCount) {
-            const uint32_t type = scriptFunctions_2[function].params[auiParam].type;
+    if (scriptFunctions[function].paramCount <= 2) {
+        if (auiParam < scriptFunctions[function].paramCount) {
+            const uint32_t type = scriptFunctions[function].params[auiParam].type;
             if (type == 0x4A || type == 0 || type == 0x53) {
                 ConditionString** slot = reinterpret_cast<ConditionString**>(&condition.pParam[auiParam]);
                 ConditionString* string = *slot;

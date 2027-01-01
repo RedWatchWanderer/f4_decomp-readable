@@ -19,7 +19,8 @@
 // @f4 0x14039a040  shared/tesforms/world/TESImageSpaceModifier.cpp:231
 extern "C" {
 extern void* TESImageSpaceModifier_pGetHit;
-extern void* TESImageSpaceModifier_pConcussion;
+class TESImageSpaceModifier;
+extern TESImageSpaceModifier* TESImageSpaceModifier_pConcussion;
 extern void* TESImageSpaceModifier_pExplosionInFace;
 extern void* ImageSpaceManager_pInstance;
 extern unsigned char ImageSpaceManager_kInitBaseData;

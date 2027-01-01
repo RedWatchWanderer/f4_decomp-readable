@@ -436,13 +436,13 @@ int32_t MagicFormulas_GetActorSoulLevel(uint32_t auiActorLevel, bool abActorIsNP
 uint64_t BGSEntryPoint_HandleEntryPoint(uint32_t, uint64_t, uint64_t);
 
 extern uint32_t iMaxPlayerRunes_uValue_str;
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint32_t MagicFormulas::CalcMaxPlayerRunes()
 {
     uint32_t outputValue1;
     const uint32_t value1 = iMaxPlayerRunes_uValue_str;
-    const uint64_t value2 = pPlayer_2;
+    const uint64_t value2 = pPlayer;
     outputValue1 = value1;
     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MODIFY_MAX_PLACEABLE_MINES, value2, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value5 = outputValue1;

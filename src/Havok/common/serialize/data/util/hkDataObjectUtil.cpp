@@ -21,7 +21,7 @@
 
 // @f4 0x1417db800  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:480
 namespace ns_hkDataObjectUtil_toResource {
-extern void* hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 void hkDataObjectUtil_toResourceWithRegistry(void* self, void* value, uint32_t index);
 

@@ -191,7 +191,7 @@ struct hkVariant {
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern void* hkSingleton_hkBuiltinTypeRegistry_s_instance;
+extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 extern "C" {
 
 uint32_t hkClass_getObjectSize(hkClass* item);

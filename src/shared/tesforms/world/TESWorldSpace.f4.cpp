@@ -2702,7 +2702,7 @@ protected:
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();
 
 class IOManager;
-extern "C" IOManager* pIOManager_2;
+extern "C" IOManager* pIOManager;
 
 class IOManager {
 public:
@@ -2757,7 +2757,7 @@ void TESWorldSpace::LoadLowResMaxHeightData()
 {
     AutoMemContext memoryContext(0x68);
     if (!pMaxHeightData) {
-        IOManager* ioManager = pIOManager_2;
+        IOManager* ioManager = pIOManager;
         const unsigned long currentThreadId = GetCurrentThreadId();
         bool paused;
         if (currentThreadId != ioManager->GetThreadID()) {
@@ -2782,7 +2782,7 @@ void TESWorldSpace::LoadLowResMaxHeightData()
         }
 
         if (paused)
-            pIOManager_2->Resume();
+            pIOManager->Resume();
     }
 }
 }   // namespace ns_TESWorldSpace_LoadLowResMaxHeightData

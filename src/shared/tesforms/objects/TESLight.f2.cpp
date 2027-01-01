@@ -680,7 +680,7 @@ struct LightingState {
   char pad[0x58];
   void *pShadowCaster;
 };
-extern LightingState *tes_2;
+extern LightingState *tes;
 extern unsigned int ATTENUATION_SETTINGS_cUsageFlags;
 
 extern SettingT<INISettingCollection> ATTENUATION_SETTINGS_fConstantValue; // fConstantValue
@@ -705,7 +705,7 @@ void SetLightAttenuation(NiLight *apLight, unsigned int aiRadius) {
   ppointLight->m_fAtten2 = 0.0f;
 
   if ((ATTENUATION_SETTINGS_cUsageFlags & 2) ||
-      (tes_2->pShadowCaster && ATTENUATION_SETTINGS_bOutQuadInLin.uValue.b == true)) {
+      (tes->pShadowCaster && ATTENUATION_SETTINGS_bOutQuadInLin.uValue.b == true)) {
     float useRadius = (float)aiRadius * ATTENUATION_SETTINGS_fLinearRadiusMult.uValue.f;
     switch (ATTENUATION_SETTINGS_eLinearMethod.uValue.u) {
     case 0:
@@ -725,7 +725,7 @@ void SetLightAttenuation(NiLight *apLight, unsigned int aiRadius) {
   }
 
   if ((ATTENUATION_SETTINGS_cUsageFlags & 4) ||
-      (!tes_2->pShadowCaster && ATTENUATION_SETTINGS_bOutQuadInLin.uValue.b == true)) {
+      (!tes->pShadowCaster && ATTENUATION_SETTINGS_bOutQuadInLin.uValue.b == true)) {
     float useRadius = (float)aiRadius * ATTENUATION_SETTINGS_fQuadraticRadiusMult.uValue.f;
     switch (ATTENUATION_SETTINGS_eQuadraticMethod.uValue.u) {
     case 0:

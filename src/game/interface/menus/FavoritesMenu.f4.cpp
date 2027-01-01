@@ -503,7 +503,7 @@ extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;     
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;    // BSInputEnableManager's pinstanceS (src: PDB 1.10.155)
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;         // PlayerControls's pinstanceS (src: PDB 1.10.155)
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;           // PlayerCamera's pinstanceS (src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;  // the player (pPlayer, src: PDB 1.10.155)
+extern NiPointer<PlayerCharacter> pPlayer;  // the player (pPlayer, src: PDB 1.10.155)
 
 bool FavoritesManager::ShouldHandleEvent(const InputEvent* apEvent)
 {
@@ -512,9 +512,9 @@ bool FavoritesManager::ShouldHandleEvent(const InputEvent* apEvent)
         !pUI->GetMenuOpen(InterfaceStrings::QFavoritesMenu()) &&
         BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x20) && BSTSingletonSDMBase_pinstanceS_PlayerControls->QAllowChangePOV() &&
         !BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0xc);
-    const bool bPlayerDyingOrDead = pPlayer_2 &&
-        (pPlayer_2->GetLifeState() == ACTOR_LIFE_STATE_DYING ||
-         pPlayer_2->GetLifeState() == ACTOR_LIFE_STATE_DEAD);
+    const bool bPlayerDyingOrDead = pPlayer &&
+        (pPlayer->GetLifeState() == ACTOR_LIFE_STATE_DYING ||
+         pPlayer->GetLifeState() == ACTOR_LIFE_STATE_DEAD);
     const bool inWorkbench = Workshop::QEnabled();
     bool bHasQuickContainerEvent = false;
     {
@@ -640,7 +640,7 @@ public:
 
 extern "C" unsigned int GetCurrentWeaponQuickkey();
 extern "C" const BGSEquipIndex BGSEquipIndex_DEFAULT;
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern "C" ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern "C" TESBoundObject* SuperStimpakObject_pForm;
@@ -681,7 +681,7 @@ bool FavoritesManager::UseQuickkeyItem(int aQuickkeyIndex) {
     if (quickkeyEntry) {
         const unsigned int currentQuickkey = GetCurrentWeaponQuickkey();
         if (currentQuickkey <= kQuickkeyCount - 1) {
-            const unsigned int ammo = pPlayer_2->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT);
+            const unsigned int ammo = pPlayer->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT);
             WeaponLoadedAmmo_ExtendedBuffer[currentQuickkey] = static_cast<int>(ammo);
         }
 
@@ -694,22 +694,22 @@ bool FavoritesManager::UseQuickkeyItem(int aQuickkeyIndex) {
             if (bstimpak)
                 goto done;
         } else if (bstimpak) {
-            pPlayer_2->SetStimpakTarget(nullptr);
+            pPlayer->SetStimpakTarget(nullptr);
         }
 
         if (object && object->formType == TESForm::kWeapon) {
             const TESObjectWEAP* weapon = static_cast<const TESObjectWEAP*>(object);
             if ((weapon->weaponType == TESObjectWEAP::kGun || weapon->weaponType == TESObjectWEAP::kLauncher) &&
                 WeaponLoadedAmmo_ExtendedBuffer[aQuickkeyIndex] >= 0) {
-                pPlayer_2->queuedWeaponAmmo = WeaponLoadedAmmo_ExtendedBuffer[aQuickkeyIndex];
+                pPlayer->queuedWeaponAmmo = WeaponLoadedAmmo_ExtendedBuffer[aQuickkeyIndex];
                 WeaponLoadedAmmo_ExtendedBuffer[aQuickkeyIndex] = -1;
             }
         }
         {
             const InventoryInterface::Handle handle(handleID);
-            success = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->ToggleEquipItem(pPlayer_2, handle, uistackID, nullptr, false, false);
+            success = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->ToggleEquipItem(pPlayer, handle, uistackID, nullptr, false, false);
         }
-        PlayerCharacter* player = pPlayer_2;
+        PlayerCharacter* player = pPlayer;
         if (AIProcess* process = player->currentProcess)
             process->Update3dModel(player, true);
     }
@@ -841,7 +841,7 @@ extern void DeferredDeleter_Add_QueuedFile(const NiPointer<BSCloneReserver> &asp
 extern BSFixedString PipboyInventoryData_HandleIDKeySC;
 extern BSFixedString PipboyInventoryData_StackIDKeySC;
 extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 
 class FavoritesManager {
   char favoriteState[240];
@@ -868,7 +868,7 @@ void FavoritesManager::QueueBufferedGeometry(int aStoredSlot) {
     unsigned uistackID = static_cast<const PipboyPrimitiveValue<unsigned int> *>(stackIDs->Elements[0])->value;
     TESBoundObject *pcurrentObj = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
     if (pcurrentObj && pcurrentObj->cFormType == 43) {
-      TBO_InstanceData *instance = pPlayer_2->GetInventoryItemInstanceData(pcurrentObj, uistackID);
+      TBO_InstanceData *instance = pPlayer->GetInventoryItemInstanceData(pcurrentObj, uistackID);
       spBufferedFavGeometryA[aStoredSlot] = new QueuedFile(IO_TASK_PRIORITY_DEFAULT, 0, true);
       BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> queued(
           IO_TASK_PRIORITY_DEFAULT, spBufferedFavGeometryA[aStoredSlot]);
@@ -1636,7 +1636,7 @@ struct PipboyArray : PipboyValue {
 extern BSFixedString PipboyInventoryData_HandleIDKeySC;
 extern BSFixedString PipboyInventoryData_StackIDKeySC;
 extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern const PipboyObject *FavoritesManager_GetQuickkeyInvEntry(FavoritesManager *, int);
 extern void DeferredDeleter_Add_QueuedFile(void *);
 extern TESBoundObject *BGSInventoryInterface_GetObjectA(const BGSInventoryInterface *,
@@ -1670,7 +1670,7 @@ void FavoritesManager::PreloadFavoritesGeometry() {
       TESBoundObject *object = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, handle);
       if (object && object->cFormType == 43) {
         TBO_InstanceData *instance =
-            TESObjectREFR_GetInventoryItemInstanceData(pPlayer_2, object, stackID);
+            TESObjectREFR_GetInventoryItemInstanceData(pPlayer, object, stackID);
         spBufferedFavGeometryA[i].assign(
             new QueuedFile(IO_TASK_PRIORITY_DEFAULT, 0, true));
         QueuedFile *parent = spBufferedFavGeometryA[i].ptr;
@@ -1871,7 +1871,7 @@ extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 // The favorites menu's input layer.  src: PC_PDB_2019 (spInputLayer)
-extern BSTSmartPointer<BSInputEnableLayer> spInputLayer_3;
+extern BSTSmartPointer<BSInputEnableLayer> spInputLayer;
 
 // The favorites menu (the quick keys).  src: PC_PDB_2019 (class name and field names)
 class FavoritesMenu : public GameMenuBase {
@@ -1897,13 +1897,13 @@ FavoritesMenu::FavoritesMenu(const UIMessage&)
         BSGFxObject::make_unique_ptr(filterHolder, menuObj);
         filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
         shaderFXObjects.push_back(filterHolder.get());
-        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer_3, "Favorites Menu Input Layer");
-        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer_3, 0xffffffff, false, UserEvents::kSender_Menu);
-        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer_3, 0x44b, true, UserEvents::kSender_Menu);
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer, "Favorites Menu Input Layer");
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer, 0xffffffff, false, UserEvents::kSender_Menu);
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer, 0x44b, true, UserEvents::kSender_Menu);
     }
     if (!BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->QUsingGamepad()) {
         menuFlags |= 0x8000000;
-        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer_3, 0x41, false, UserEvents::kSender_Menu);
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer, 0x41, false, UserEvents::kSender_Menu);
     }
 }
 }   // namespace ns_FavoritesMenu_ctor
@@ -1915,7 +1915,7 @@ extern const unsigned char FavoritesMenu_vftable_SWFToCodeFunctionHandler[];
 extern const unsigned char FavoritesMenu_vftable_BSInputEventUser[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern unsigned __int64 spInputLayer_3;
+extern unsigned __int64 spInputLayer;
 
 int BSInputEnableLayer_DecRef(void* apLayer);  // BSInputEnableLayer::DecRef
 void MemoryManager_UpdateInitState(void* apBuffer, unsigned* apInitState);  // MemoryManager::UpdateInitState
@@ -1945,10 +1945,10 @@ void FavoritesMenu_dtor(FavoritesMenu* apThis)
     apThis->vftableCodeHandler = FavoritesMenu_vftable_SWFToCodeFunctionHandler;
     apThis->vftableInputUser = FavoritesMenu_vftable_BSInputEventUser;
 
-    unsigned __int64 layer = spInputLayer_3;
+    unsigned __int64 layer = spInputLayer;
     if (layer)
     {
-        spInputLayer_3 = 0;
+        spInputLayer = 0;
         if (BSInputEnableLayer_DecRef((void*)layer) == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -2182,7 +2182,7 @@ public:
 };
 
 // The user event that refreshes the favorites.
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 
 
 
@@ -2279,7 +2279,7 @@ UI_MESSAGE_RESULTS FavoritesMenu::ProcessMessage(UIMessage& arMessage)
         UIUtils::PlayMenuSound("UIPipBoyFavoriteMenuDown");
         break;
     case UIMT_INVENTORY_UPDATE:
-        if (arMessage.QData() && static_cast<Unknown_EventData*>(arMessage.QData())->uiEventID == hPlayer_2) {
+        if (arMessage.QData() && static_cast<Unknown_EventData*>(arMessage.QData())->uiEventID == hPlayer) {
             PopulateFavorites();
         }
         break;

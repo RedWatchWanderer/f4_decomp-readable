@@ -501,7 +501,7 @@ template void hkArrayUtil::destruct<hkArray<hkHandle<unsigned int, 0, hkcdConvex
 // @f4 0x141fdacb0  Havok/common/base/math/largeint/hkInt64Vector4.inl:49
 namespace ns_hkInt64Vector4_getIndexOfMaxComponent_3 {
 extern "C" const __m128 hkVector4fComparison_maskToComparison_28_hkcdConvexCellsTree3D;
-extern "C" const unsigned char hkVector4Comparison_maskToFirstIndex_2[];
+extern "C" const unsigned char hkVector4Comparison_maskToFirstIndex[];
 
 struct __declspec(align(32)) hkQuadUlong {
     __m128i m_quad[2];
@@ -535,7 +535,7 @@ int hkInt64Vector4::getIndexOfMaxComponent<3>() const
     __m128 eq = _mm_and_ps(hi, lo);
     __m128 masked = _mm_and_ps(eq, hkVector4fComparison_maskToComparison_28_hkcdConvexCellsTree3D);
     int mask = _mm_movemask_ps(masked);
-    return hkVector4Comparison_maskToFirstIndex_2[mask];
+    return hkVector4Comparison_maskToFirstIndex[mask];
 }
 }   // namespace ns_hkInt64Vector4_getIndexOfMaxComponent_3
 

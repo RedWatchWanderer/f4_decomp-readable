@@ -1680,7 +1680,7 @@ struct PlayerCharacter {
     virtual GlobalState* unk458(int mode);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 
 struct TESEffectShader {
@@ -1760,11 +1760,11 @@ void ShaderReferenceEffect::StartParticleShaders()
     if (matched && !bactorRoot && !pController)
         bactorRoot = true;
 
-    if (target == reinterpret_cast<TESObjectREFR*>(pPlayer_2))
+    if (target == reinterpret_cast<TESObjectREFR*>(pPlayer))
     {
-        if (pPlayer_2->unk458(0))
+        if (pPlayer->unk458(0))
         {
-            GlobalState* state = pPlayer_2->unk458(0);
+            GlobalState* state = pPlayer->unk458(0);
             if ((static_cast<uint8_t>(~state->unk108) & 1) != 0)
                 uiFlags |= 1;
             else

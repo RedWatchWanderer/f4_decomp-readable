@@ -177,6 +177,10 @@ namespace ns_CombatBehaviorDiveBomb_Update {
 // The per-thread combat context.  src: reasoned name
 struct CombatContext;
 extern __declspec(thread) CombatContext* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
@@ -210,11 +214,11 @@ void CombatBehaviorDiveBomb::CombatBehaviorDiveBomb_Update()
 {
     spPath->Update();
     if (spPath->IsDone()) {
-        CombatContext* context = CombatBehaviorController_pCurrentThread;
+        CombatContext* context = CombatBehaviorAccessors::GetThread();
         CombatBehaviorThread_SetFailed(context, true);
         CombatBehaviorThread_Ascend(context);
     } else if (!spPath->IsRunning()) {
-        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(CombatBehaviorAccessors::GetThread());
     }
 }
 }   // namespace ns_CombatBehaviorDiveBomb_Update
@@ -11559,6 +11563,10 @@ struct CombatBehaviorThread
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 struct Object;
 
@@ -11568,7 +11576,7 @@ void CombatBehaviorFallbackSelector_WeightedRandomChildSelector_Enter(Object* ob
 
 void CombatBehaviorFallbackSelector_WeightedRandomChildSelector_Update(Object* object)
 {
-    CombatBehaviorThread* context = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* context = CombatBehaviorAccessors::GetThread();
     if (context->eStatus != 1)
     {
         CombatBehaviorThread_Ascend(context);

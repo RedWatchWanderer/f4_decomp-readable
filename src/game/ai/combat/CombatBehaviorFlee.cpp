@@ -214,6 +214,10 @@ namespace ns_CombatBehaviorFleeBase_Update {
 // The per-thread combat context.  src: reasoned name
 struct CombatContext;
 extern __declspec(thread) CombatContext* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
@@ -248,11 +252,11 @@ void CombatBehaviorFleeBase::CombatBehaviorFleeBase_Update()
 {
     spPath->Update();
     if (spPath->IsDone()) {
-        CombatContext* context = CombatBehaviorController_pCurrentThread;
+        CombatContext* context = CombatBehaviorAccessors::GetThread();
         CombatBehaviorThread_SetFailed(context, true);
         CombatBehaviorThread_Ascend(context);
     } else if (!spPath->IsRunning()) {
-        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(CombatBehaviorAccessors::GetThread());
     }
 }
 }   // namespace ns_CombatBehaviorFleeBase_Update
@@ -1086,11 +1090,12 @@ namespace ns_GetPlayer {
 class TESObjectREFR;
 // Same code as 0x140043c10 (matched). Original name unknown.
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void* GetPlayer()
 {
-    return pPlayer_2;
+    return pPlayer;
 }
 }   // namespace ns_GetPlayer
 
@@ -11409,10 +11414,14 @@ public:
 
 // Current behavior thread; no published name for this TLS variable.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: PC_PDB_2019 0x141147030
 template <> void CombatBehaviorContext<CombatBehaviorContextFlee>::Abort() {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     if (pthread->state() == CombatBehaviorThread::Aborted && pthread->flags().abortDuringUpdate() && (!pthread->parent() || pthread->parent()->state() != CombatBehaviorThread::Aborted)) {
             pthread->state() = CombatBehaviorThread::Normal;
             pthread->flags().clearAbort();

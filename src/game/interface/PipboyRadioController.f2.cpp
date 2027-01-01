@@ -33,7 +33,7 @@ extern int S3_PipboyRadioController;
 extern BSFixedString strRadioTuneVar;
 extern uint8_t atexit_PipboyRadioController_SetRadioStation_strRadioTuneVar;
 extern float fRadioStaticBurstFreq_uValue_str;
-extern RadioHolder* pPlayer_2;
+extern RadioHolder* pPlayer;
 
 extern "C" void BSFixedString_ctor_char(BSFixedString* str, const char* text);
 extern "C" void atexit_atonexit(void* func);
@@ -76,12 +76,12 @@ void PipboyRadioController::SetRadioStation(float afStation, bool abTemporary)
 
         RadioManager_TunePlayerRadio(target, abTemporary);
 
-        RadioHolder* holder = pPlayer_2;
+        RadioHolder* holder = pPlayer;
         IAnimationGraphManagerHolder_SetGraphVariable_float((uint8_t*)holder + 0x48, strRadioTuneVar, weight);
-        RadioNode* node = ((RadioHolderVtbl*)pPlayer_2->vtbl)->getNode(pPlayer_2, true);
+        RadioNode* node = ((RadioHolderVtbl*)pPlayer->vtbl)->getNode(pPlayer, true);
         if (node->entries != 0)
         {
-            RadioHolder* holder2 = pPlayer_2;
+            RadioHolder* holder2 = pPlayer;
             RadioNode* node2 = ((RadioHolderVtbl*)holder2->vtbl)->getNode(holder2, true);
             uint8_t* entriesBase = (uint8_t*)node2->entries;
             int index = TESObjectREFR_GetPipboyObject(holder2);

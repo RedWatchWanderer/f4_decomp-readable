@@ -695,7 +695,7 @@ extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern BGSSaveLoadManager *pSaveLoadManager;
 extern BackgroundScreenModel *BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BSFixedString TogglePauseFS;
 extern bool bSaveGameOnQuitToMainMenu_uValue_str;
 extern bool bQuitConfirmed;
@@ -772,8 +772,8 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
     break;
   }
   case kShow:
-    if (pPlayer_2)
-      PlayerCharacter_TogglePlayingTimeFreezing(pPlayer_2, true);
+    if (pPlayer)
+      PlayerCharacter_TogglePlayingTimeFreezing(pPlayer, true);
     UIUtils_KillScreenEffects();
     TutorialMenu_OpenTutorialMenu(DO_HELP_JOURNAL);
     PauseMenu_CheckIfSaveLoadPossible(this);
@@ -784,8 +784,8 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
     BookMenu_SetBookVisibility(true);
     if (HideScreen3D && BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel)
       BackgroundScreenModel_Hide(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel);
-    if (pPlayer_2)
-      PlayerCharacter_TogglePlayingTimeFreezing(pPlayer_2, false);
+    if (pPlayer)
+      PlayerCharacter_TogglePlayingTimeFreezing(pPlayer, false);
     break;
   case kScaleformEvent: {
     Value value;
@@ -965,7 +965,7 @@ const BSFixedString& QFavoritesMenu();
 
 extern "C" UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" const BSFixedString TogglePauseFS;
 
 // src: PC_PDB_2019 0x140b7f980
@@ -973,7 +973,7 @@ void PauseMenu::TogglePauseMenu()
 {
     AutoMemContext context(kUIContext);
     if (QIsInRemapMode() || BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->IsPauseMenuDisabled() ||
-        pPlayer_2->QIsBusyActivatingTeleportDoor())
+        pPlayer->QIsBusyActivatingTeleportDoor())
         return;
     UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const BSFixedString& pauseMenu = InterfaceStrings::QPauseMenu();
@@ -1178,7 +1178,7 @@ public:
     DifficultyLevel GetDifficultyLevel() const;
 };
 // The player singleton.  src: reasoned
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // The pause menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: IMenu::menuObj at +20)
 class PauseMenu {
@@ -1201,7 +1201,7 @@ void PauseMenu::InitMainList()
     propsList[2].SetBoolean(false);
     propsList[3].SetBoolean(false);
     propsList[4].SetBoolean(pSaveLoadManager && pSaveLoadManager->IsSavingAllowed()
-        && pPlayer_2->GetDifficultyLevel() != kDifficultySurvival);
+        && pPlayer->GetDifficultyLevel() != kDifficultySurvival);
     propsList[5].SetBoolean(pSaveLoadManager && pSaveLoadManager->IsLoadingAllowed());
     propsList[6].SetBoolean(true);
     if (!MenuObj.IsUndefined()) {

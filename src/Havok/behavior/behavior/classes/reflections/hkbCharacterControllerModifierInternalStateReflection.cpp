@@ -159,13 +159,13 @@ struct LocalHkClass
 };
 
 extern LocalHkClass             hkbCharacterControllerModifierInternalStateClass;
-extern const LocalHkClass       hkReferencedObjectClass_2; // the parent class
+extern const LocalHkClass       hkReferencedObjectClass; // the parent class
 extern const hkClassMember hkbCharacterControllerModifierInternalStateClass_Members[3];
 
 // Static initialiser: the class description of hkbCharacterControllerModifierInternalState.
 void init_hkbCharacterControllerModifierInternalStateClass()
 {
-    hkbCharacterControllerModifierInternalStateClass.hkClass_ctor("hkbCharacterControllerModifierInternalState", &hkReferencedObjectClass_2, 0x30, NULL, 0, NULL, 0, hkbCharacterControllerModifierInternalStateClass_Members, 3, NULL, NULL, 0, 0);
+    hkbCharacterControllerModifierInternalStateClass.hkClass_ctor("hkbCharacterControllerModifierInternalState", &hkReferencedObjectClass, 0x30, NULL, 0, NULL, 0, hkbCharacterControllerModifierInternalStateClass_Members, 3, NULL, NULL, 0, 0);
 }
 }   // namespace ns_init_hkbCharacterControllerModifierInternalStateClass
 

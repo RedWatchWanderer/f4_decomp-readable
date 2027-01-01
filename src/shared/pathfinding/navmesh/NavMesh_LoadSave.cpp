@@ -55,7 +55,7 @@ extern "C" void* BSNavmesh_QNavmeshInfo(void* self);
 extern "C" void NavMesh_FixPortalsFromNavMeshDeletion_NavMeshInfo(void* self);
 extern "C" void* TES_GetNavMeshInfoMap(void* self);
 extern "C" void NavMeshInfoMap_DeleteNavMeshInfo(void* self, uint32_t a);
-extern "C" void* tes_2;
+extern "C" void* tes;
 
 struct NavMesh {
     uint8_t unk00[0x10];
@@ -83,7 +83,7 @@ extern "C" void NavMesh_SetDelete(NavMesh* self, bool abDeleted)
         void* p = BSNavmesh_QNavmeshInfo(&self->unk18[0x10]);
         NavMesh_FixPortalsFromNavMeshDeletion_NavMeshInfo(p);
         uint32_t v = self->iFormID;
-        void* q = TES_GetNavMeshInfoMap(tes_2);
+        void* q = TES_GetNavMeshInfoMap(tes);
         NavMeshInfoMap_DeleteNavMeshInfo(q, v);
     }
 }

@@ -487,7 +487,7 @@ void BSGraphics_Renderer_UpdateViewPort(
     uint32_t auiHeight,
     bool abForce);
 
-inline RendererShadowState& GetShadowState() {
+inline RendererShadowState& GetRendererShadowState() {
     if (BSGraphics_pCurContext) {
         return BSGraphics_pCurContext->kShadowState;
     }
@@ -502,12 +502,12 @@ void State::BSGraphics_State_SetCameraViewPort(
     const NiRect_float& kPort,
     float afNearDepth,
     float afFarDepth) {
-    RendererShadowState& rkState = GetShadowState();
+    RendererShadowState& rkState = GetRendererShadowState();
     rkState.kViewPort = kPort;
     rkState.CameraData_kViewDepthRange_x = afNearDepth;
     rkState.CameraData_kViewDepthRange_y = afFarDepth;
 
-    RendererShadowState& shadowState = GetShadowState();
+    RendererShadowState& shadowState = GetRendererShadowState();
     BSGraphics_Renderer_UpdateViewPort(
         &BSGraphics_gRenderer,
         shadowState,

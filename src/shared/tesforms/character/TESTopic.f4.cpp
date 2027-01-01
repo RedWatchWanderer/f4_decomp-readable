@@ -414,7 +414,7 @@ struct BGSVoiceType {
 extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern bool bUseSeparatePlayerAddressTitle_uValue_str;
 extern const char* TESResponse_sFileTypeGame_uValue_str;
 extern const char* sDefaultPlayerAddressDisplayMr_uValue_str;
@@ -503,7 +503,7 @@ bool TESTopic::InitDialogueItem(
         {
             BSFixedString nameStr;
             bAddPrefix = TESTopicInfo_GetPlayerAddressDataForName(
-                *BSFixedString_ctor_char(&nameStr, Actor_GetNPC(pPlayer_2)->fullName.GetFullName()),
+                *BSFixedString_ctor_char(&nameStr, Actor_GetNPC(pPlayer)->fullName.GetFullName()),
                 outdisplayname,
                 outvoicefilename);
             BSFixedString_dtor(&nameStr);
@@ -525,7 +525,7 @@ bool TESTopic::InitDialogueItem(
             } else {
                 BGSVoiceType* voiceType = TESObjectREFR_GetVoiceType(apSpeaker);
                 const char* ext = TESResponse_sFileTypeGame_uValue_str;
-                Actor* player = pPlayer_2;
+                Actor* player = pPlayer;
                 const char* voiceFile = BSFixedString_QString(&outvoicefilename);
                 const char* sexTag = Actor_GetSex(player) == SEX_MALE ? "M" : "F";
                 BSsprintf_char_uint64(
@@ -542,7 +542,7 @@ bool TESTopic::InitDialogueItem(
 
         if (bAddPrefix) {
             char ptemp[260];
-            const char* title = Actor_GetSex(pPlayer_2) == SEX_MALE ? sDefaultPlayerAddressDisplayMr_uValue_str : sDefaultPlayerAddressDisplayMiss_uValue_str;
+            const char* title = Actor_GetSex(pPlayer) == SEX_MALE ? sDefaultPlayerAddressDisplayMr_uValue_str : sDefaultPlayerAddressDisplayMiss_uValue_str;
             BSsprintf_char_uint64(ptemp, 260, "%s %s", title, BSFixedStringCS_QString(&outdisplayname));
             BSFixedStringCS_operator_shl(&outdisplayname, ptemp);
         }
@@ -555,7 +555,7 @@ bool TESTopic::InitDialogueItem(
         DialogueItem_InsertResponse(&arOutItem, response);
 
         if (bAddPrefix && bUseSeparatePlayerAddressTitle_uValue_str) {
-            if (Actor_GetSex(pPlayer_2) == SEX_MALE) {
+            if (Actor_GetSex(pPlayer) == SEX_MALE) {
                 BSFixedString_operator_shl(&outvoicefilename, sDefaultPlayerAddressFileMr_uValue_str);
             } else {
                 BSFixedString_operator_shl(&outvoicefilename, sDefaultPlayerAddressFileMiss_uValue_str);
@@ -1008,7 +1008,7 @@ class PlayerCharacter {
   public:
     bool HasSaidTopicInfo(const TESTopicInfo *apTopicInfo) const;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 namespace BSRandom {
 unsigned int UnsignedInt(unsigned int aMin, unsigned int aMax);
@@ -1085,7 +1085,7 @@ TESTopicInfo *TESTopic::GetMatchingInfoHelper(TESQuest *apQuest, bool &abDisposi
             if (pInfo) {
                 bool bDispositionInfoFailure = false;
                 if ((!pInfo->m_Data.usTimeUntilReset && !pInfo->pResetGlobal) ||
-                    !pPlayer_2->HasSaidTopicInfo(pInfo)) {
+                    !pPlayer->HasSaidTopicInfo(pInfo)) {
                     bool bCheckConditions = true;
                     if (apAllowedInfoGroup && apAllowedInfoGroup->GetInfoFlagClear(11))
                         bCheckConditions = !apAllowedInfoGroup->CheckChildInfoSaid(*pInfo);
@@ -1293,7 +1293,7 @@ public:
   bool HasSaidTopicInfo(const TESTopicInfo *) const;
   void SetChallengeTestInfo(TESTopicInfo *);
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 struct TopicSubtype {
   unsigned category;
@@ -1336,14 +1336,14 @@ bool TESTopic::GetAllMatchingInfosHelper(InfoArray *apAddToArray, bool &abDispos
       bool eligible = true;
       bool bDispositionInfoFailure = false;
       if (!info->m_Data.timeUntilReset && !info->pResetGlobal) {
-        if (m_Data.iSubtype == 2 && pPlayer_2->HasRumorInfo(info))
+        if (m_Data.iSubtype == 2 && pPlayer->HasRumorInfo(info))
           eligible = false;
-      } else if (pPlayer_2->HasSaidTopicInfo(info))
+      } else if (pPlayer->HasSaidTopicInfo(info))
         eligible = false;
       if (eligible && apAllowedInfoGroup && apAllowedInfoGroup->CanRepeatChildren())
         eligible = !apAllowedInfoGroup->CheckChildInfoSaid(*info);
       if (apSpeaker == TESObjectREFR_pPlayerRefr && info->GetChallengeLevel())
-        pPlayer_2->SetChallengeTestInfo(info);
+        pPlayer->SetChallengeTestInfo(info);
       if (eligible && info->CheckCondition(bDispositionInfoFailure, apSpeaker, apTarget)) {
         abDispositionFailure = false;
         if (info->IsGroup()) {

@@ -117,7 +117,7 @@ class MultiCellVisibilityData {
 };
 }
 extern BSPrecomputedVisibility::MultiCellVisibilityData *BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
@@ -139,8 +139,8 @@ void MuzzleFlash::Position3D(TESObjectREFR *apParentRef, bool abUpdateWorld) {
     MemoryContext context;
     if (spFireNode) {
         NiTransform ktrans;
-        if (apParentRef == pPlayer_2 && !MethodsOf(pPlayer_2)->Is3rdPersonVisible(pPlayer_2)) {
-            NiNode *root = MethodsOf(pPlayer_2)->GetView3D(pPlayer_2, true);
+        if (apParentRef == pPlayer && !MethodsOf(pPlayer)->Is3rdPersonVisible(pPlayer)) {
+            NiNode *root = MethodsOf(pPlayer)->GetView3D(pPlayer, true);
             NiTransform kplayerInvTransform;
             kplayerInvTransform.m_fScale = 1.0f;
             if (root) {

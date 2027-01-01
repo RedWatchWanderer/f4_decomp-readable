@@ -213,7 +213,7 @@ class hkCustomAttributes;
 struct hkClassInterface;
 
 extern hkClass hkbLayerGeneratorInternalStateClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern const hkClassMember hkbLayerGeneratorInternalStateClass_Members[];
 
 hkClass* hkClass_ctor(hkClass* type, const char* name, const hkClass* parent, int32_t objectSize,
@@ -223,7 +223,7 @@ hkClass* hkClass_ctor(hkClass* type, const char* name, const hkClass* parent, in
 
 void init_hkbLayerGeneratorInternalStateClass()
 {
-    hkClass_ctor(&hkbLayerGeneratorInternalStateClass, "hkbLayerGeneratorInternalState", &hkReferencedObjectClass_2, 0x30,
+    hkClass_ctor(&hkbLayerGeneratorInternalStateClass, "hkbLayerGeneratorInternalState", &hkReferencedObjectClass, 0x30,
         0, 0, 0, 0, hkbLayerGeneratorInternalStateClass_Members, 3, 0, 0, 0, 0);
 }
 

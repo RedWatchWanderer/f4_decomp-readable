@@ -66,13 +66,13 @@ void* getVtablehkbProjectData()
 // @f4 0x142ae1810  Havok/behavior/behavior/classes/reflections/hkbProjectDataReflection.cpp:62
 extern unsigned char hkbProjectDataClass_Members[];
 extern unsigned char hkbProjectDataClass[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbProjectDataClass()
 {
-    hkClass_ctor(hkbProjectDataClass, "hkbProjectData", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbProjectDataClass_Members, 3, 0, 0, 0, 2);
+    hkClass_ctor(hkbProjectDataClass, "hkbProjectData", hkReferencedObjectClass, 48, 0, 0, 0, 0, hkbProjectDataClass_Members, 3, 0, 0, 0, 2);
 }
 
 // @f4 0x142ae1880  Havok/behavior/behavior/classes/reflections/hkbProjectDataReflection.cpp:45

@@ -104,7 +104,7 @@ struct PlayerCharacter {
   TESObjectCELL *parentCell;
   TESObjectCELL *GetParentCell() const { return parentCell; }
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern const char *sSplashParticles_uValue_str;
 extern const float fSplashSoundHeavy_uValue_str, fSplashSoundMedium_uValue_str, fSplashSoundLight_uValue_str, fSplashScale1_uValue_str, fSplashScale2_uValue_str, fSplashScale3_uValue_str;
@@ -167,16 +167,16 @@ void PlaySplashEffects(float afSplashingBodySize,
     BSSoundHandle_SetPosition(&waterSound, arSplashLocation);
     BSSoundHandle_Play(&waterSound);
   }
-  if (fscale > 0 && pPlayer_2->GetParentCell() &&
-      TESObjectCELL_GetWaterType(pPlayer_2->GetParentCell()) &&
-      !TESObjectCELL_GetWaterType(pPlayer_2->GetParentCell())
+  if (fscale > 0 && pPlayer->GetParentCell() &&
+      TESObjectCELL_GetWaterType(pPlayer->GetParentCell()) &&
+      !TESObjectCELL_GetWaterType(pPlayer->GetParentCell())
            ->SuppressesSplashParticles()) {
     RotationMatrix result = RotationMatrix::aroundZ(-BSRandom_FloatTwoPi());
     NiMatrix3 rotation;
     rotation.m_pEntry[0] = result.x;
     rotation.m_pEntry[1] = result.y;
     rotation.m_pEntry[2] = result.z;
-    BSTempEffectParticle_Spawn_NiMatrix3(pPlayer_2->GetParentCell(), 1.0f, sSplashParticles_uValue_str,
+    BSTempEffectParticle_Spawn_NiMatrix3(pPlayer->GetParentCell(), 1.0f, sSplashParticles_uValue_str,
                   rotation, arSplashLocation, fscale, 1, 0);
   }
   TaskQueueInterface_QueueAddRipple(TaskQueueInterface_pInstance, 0.01f, arSplashLocation);
@@ -762,7 +762,7 @@ extern float fSplashTimer;
 extern __m128 vBS2HkScaleSC_BGSWaterCollisionManager;
 extern __m128 DirectX_g_XMMask3;
 extern __m128 PlayerPosition;
-extern State* pPlayer_2;
+extern State* pPlayer;
 extern BGSWaterCollisionManager_BGSWaterUpdateI* BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
 
 void BSTScatterTableKernel_NoOpFunctor_hknpBodyId_BSTSetKeyValuePolicy(Entry* entry, Entry* other);
@@ -786,7 +786,7 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float afDeltaTime)
     BGSWaterCollisionManager_FrameProcessedBodySet_uiFree = BGSWaterCollisionManager_FrameProcessedBodySet_uiSize;
     BGSWaterCollisionManager_FrameProcessedBodySet_uiLastFree = BGSWaterCollisionManager_FrameProcessedBodySet_uiSize;
 
-    State* pState = pPlayer_2;
+    State* pState = pPlayer;
     float scale = fSubmergedLODDistance_uValue_str;
     float lod = scale * scale * fBS2HkScaleSC_BGSWaterCollisionManager;
     __m128 vec = _mm_mul_ps(pState->unk0d0, vBS2HkScaleSC_BGSWaterCollisionManager);
@@ -964,7 +964,7 @@ public:
     TESObjectCELL *GetCurrentCell() throw();
 };
 
-extern TES *tes_2;
+extern TES *tes;
 
 namespace BGSWaterCollisionManager {
     class RefInWater {
@@ -1007,7 +1007,7 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::Update(float afDeltaTime)
         TESWaterForm *pwater = pWaterType;
         pwaterRef->Update(afDeltaTime, fwaterHeight, pwater, pCurrents, GetIsSwimmable(), RemovePostUpdate);
     }
-    TESObjectCELL *pcurCell = tes_2->GetCurrentCell();
+    TESObjectCELL *pcurCell = tes->GetCurrentCell();
     hknpBSWorld *pworld = pcurCell ? pcurCell->GetbhkWorld()->spWorldNP : 0;
     RemovePostUpdate.ForEach([&](hknpBodyId aBodyId) -> BSContainer::ForEachResult {
         Remove(aBodyId, pworld);

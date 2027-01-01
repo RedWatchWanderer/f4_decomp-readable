@@ -789,7 +789,7 @@ public:
 };
 
 // pPlayer (src: PDB 1.10.155), the player: a global the shared map does not name
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PDB 1.10.155 (iGlobalFlags, GetSaveGameLoading with the body of the game's copy 0x1400b31f0; the size, 0x370)
 class BGSSaveLoadGame
@@ -908,11 +908,11 @@ void BipedAnim::AttachBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWea
     Actor* pactor = 0;
     if (spactorRef->cFormType == 0x41)   // ACHR_ID
         pactor = static_cast<Actor*>(spactorRef.getPtr());
-    if (spactorRef == pPlayer_2)
+    if (spactorRef == pPlayer)
     {
-        bfirstPerson = pPlayer_2->Is1stPersonBiped(spthis);
+        bfirstPerson = pPlayer->Is1stPersonBiped(spthis);
         object[eboWeapon].spPartClone = LoadAndAttachAddOn(object[eboWeapon].pPart, eboWeapon, spactorRef, spthis,
-                                                              pPlayer_2->Get3D(bfirstPerson));
+                                                              pPlayer->Get3D(bfirstPerson));
     }
     else
     {

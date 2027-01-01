@@ -141,14 +141,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x142afb3f0  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierInternalStateReflection.cpp:56
 extern unsigned char hkbDetectCloseToGroundModifierInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbDetectCloseToGroundModifierInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbDetectCloseToGroundModifierInternalStateClass()
 {
-    hkClass_ctor(hkbDetectCloseToGroundModifierInternalStateClass, "hkbDetectCloseToGroundModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbDetectCloseToGroundModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbDetectCloseToGroundModifierInternalStateClass, "hkbDetectCloseToGroundModifierInternalState", hkReferencedObjectClass, 24, 0, 0, 0, 0, hkbDetectCloseToGroundModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
 // @f4 0x142afb460  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierInternalStateReflection.cpp:98

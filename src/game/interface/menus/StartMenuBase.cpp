@@ -469,7 +469,8 @@ extern "C" void StartMenuBase_HandleEvent(void* self, CreationClubMenu_HandleEve
 }
 
 // @f4 0x140bbd0e0  game/interface/menus/StartMenuBase.cpp:689
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_RequestQuitGame(void*);
 
 void StartMenuBase_QuitToDesktop()
@@ -593,7 +594,7 @@ public:
     DifficultyLevel GetDifficultyLevel() const;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class StartMenuBase {
 protected:
@@ -623,7 +624,7 @@ private:
 DifficultyLevel StartMenuBase::GetMenuDifficultyLevel()
 {
     if (!CurrentDisplayDifficultyLevel.hasValue)
-        CurrentDisplayDifficultyLevel.Set(pPlayer_2->GetDifficultyLevel());
+        CurrentDisplayDifficultyLevel.Set(pPlayer->GetDifficultyLevel());
     return CurrentDisplayDifficultyLevel.AlignedBuffer;
 }
 }   // namespace ns_StartMenuBase_GetMenuDifficultyLevel

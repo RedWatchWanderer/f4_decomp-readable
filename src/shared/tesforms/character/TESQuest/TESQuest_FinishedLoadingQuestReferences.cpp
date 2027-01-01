@@ -51,7 +51,7 @@ struct RefHandle : BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> 
     RefHandle(const RefHandle& arHandle) { iBits = arHandle.iBits; }
 };
 extern RefHandle BSUntypedPointerHandle_21_5_hNull; // the null handle
-extern RefHandle hPlayer_2; // the player's handle
+extern RefHandle hPlayer; // the player's handle
 
 struct HandleEntry {
     unsigned int iHandleEntryBits;
@@ -194,7 +194,7 @@ public:
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class TES;
-extern TES* tes_2;
+extern TES* tes;
 extern bool TES_IsCellLoaded(TES* self, TESObjectCELL* apCell, bool abIgnorebuffered);          // IsCellLoaded
 extern int TES_GetCellPriority(TES* self, const TESObjectCELL* apCell, NiPoint3* apPos);          // GetCellPriority
 extern bool TESObjectCELL_CheckRefWants3D(const TESObjectCELL* apCell, const TESObjectREFR* apRef);         // CheckRefWants3D
@@ -459,7 +459,7 @@ __forceinline RefHandle TESQuest::GetAliasedRefHandle(unsigned int auiAliasID) c
 {
     RefHandle hRef = BSUntypedPointerHandle_21_5_hNull;
     if (auiAliasID == 0xfffffffe) {
-        hRef = hPlayer_2;
+        hRef = hPlayer;
     } else {
         unsigned int uiIndex = TESQuest_GetAliasIndex_uint(this, auiAliasID);
         if (uiIndex != 0xffffffff)
@@ -570,10 +570,10 @@ void TESQuest::FinishedLoadingQuestReferences()
                                     ExtraDataList_SetLevCreaModifier(GetExtraList(spnewref), levelMod);
                                     Actor_RecalcLeveledActor(spnewref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spnewref)) : 0,
                                                   0xffffffff);
-                                    if (spnewref->pParentCell && TES_IsCellLoaded(tes_2, spnewref->pParentCell, false) &&
+                                    if (spnewref->pParentCell && TES_IsCellLoaded(tes, spnewref->pParentCell, false) &&
                                         TESObjectCELL_CheckRefWants3D(spnewref->pParentCell, spnewref))
                                         ModelLoader_QueueReference(GetModelLoader(), spnewref,
-                                                      TES_GetCellPriority(tes_2, spnewref->pParentCell, 0), false);
+                                                      TES_GetCellPriority(tes, spnewref->pParentCell, 0), false);
                                 }
                                 ExtraTextDisplayData* ptextextra = ExtraDataList_UnlinkTextData(GetExtraList(spref));
                                 if (ptextextra) {

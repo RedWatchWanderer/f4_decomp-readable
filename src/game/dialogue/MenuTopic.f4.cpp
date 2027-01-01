@@ -112,7 +112,7 @@ private:
 namespace DialogueMenuUtils {
 void HideButtons();
 }
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern "C" SettingT<INISettingCollection> bDialogueSwingCameraNewPlayerInput; // src: STRING "bDialogueSwingCameraNewPlayerInput:Dialogue"
 
@@ -124,15 +124,15 @@ void MenuTopicManager::SetCanSkip(bool abSkip)
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hSpeaker, spspeaker);
         ScopedDialogueActor actor(spspeaker.get());
         if (actor.get() && !bCanSkip && bDialogueSwingCameraNewPlayerInput.uValue.b)
-            pPlayer_2->StartDialogueRotation(nullptr, false);
+            pPlayer->StartDialogueRotation(nullptr, false);
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShowhelpbutton = true;
-        if (pPlayer_2->GetCurrentScene())
-            pPlayer_2->GetCurrentScene()->SetDialogueSkippable();
+        if (pPlayer->GetCurrentScene())
+            pPlayer->GetCurrentScene()->SetDialogueSkippable();
         bCanSkip = abSkip;
-        pPlayer_2->EnableDialogueSkipInput();
+        pPlayer->EnableDialogueSkipInput();
         return;
     }
-    if (BGSScene* pscene = pPlayer_2->GetCurrentScene())
+    if (BGSScene* pscene = pPlayer->GetCurrentScene())
         pscene->ClearDialogueSkippable();
     bCanSkip = false;
     BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShowhelpbutton = false;
@@ -282,7 +282,7 @@ public:
 extern bool AIProcess_GetDonotInterruptAnimation(const AIProcess*);
 extern void AIProcess_QueueDialogueInterrupt(AIProcess*, bool);
 namespace BSRandom { float Float(float, float); }
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern float fAICanInterruptGreetingTimer_uValue_str, fAIRandomChancePlayerInterrupt_uValue_str;
 class MenuTopicManager {
 public:
@@ -309,8 +309,8 @@ void MenuTopicManager::TryToInterruptDialogueLine(DIALOGUE_SUBTYPE esubtype) {
             NiPointer<TESObjectREFR> spspeak(pscene->GetLastSpeaker());
             if (spspeak)
                 spref = spspeak;
-            if (pPlayer_2->IsTalking()) {
-                pPlayer_2->FadeCurrentDialogue();
+            if (pPlayer->IsTalking()) {
+                pPlayer->FadeCurrentDialogue();
             } else {
                 Actor* pact = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.ptr) : 0;
                 if (pact && (!pact->pCurrentProcess || AIProcess_GetDonotInterruptAnimation(pact->pCurrentProcess))) {
@@ -318,7 +318,7 @@ void MenuTopicManager::TryToInterruptDialogueLine(DIALOGUE_SUBTYPE esubtype) {
                         AIProcess_QueueDialogueInterrupt(pact->pCurrentProcess, true);
                 } else {
                     if (!(BSRandom::Float(0.0f, 100.0f) > fAIRandomChancePlayerInterrupt_uValue_str))
-                        pPlayer_2->pCurrentProcess->ProcessGreet(pPlayer_2, kMiscDialogue, esubtype, spref, 0, false, false, false, false);
+                        pPlayer->pCurrentProcess->ProcessGreet(pPlayer, kMiscDialogue, esubtype, spref, 0, false, false, false, false);
                     spref->FadeCurrentDialogue();
                     if (pact && pact->pCurrentProcess)
                         AIProcess_QueueDialogueInterrupt(pact->pCurrentProcess, false);
@@ -673,7 +673,7 @@ public:
 // MenuTopicManager::pinstanceS
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 // The player.
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140ca3160
 void MenuTopicManager::OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aType)
@@ -705,8 +705,8 @@ void MenuTopicManager::OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aType
     if (!bAllowInput) {
         TryToInterruptDialogueLine(esubtype);
     } else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bAllowInput) {
-        pPlayer_2->SetLastDialogueInput(aType);
-        RefVirtualResult* pResult = pPlayer_2->GetCurrentScene();
+        pPlayer->SetLastDialogueInput(aType);
+        RefVirtualResult* pResult = pPlayer->GetCurrentScene();
         if (pResult) {
             pResult->uiFlags &= ~0x400;
         }
@@ -717,7 +717,7 @@ void MenuTopicManager::OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aType
         }
         bAllowInput = false;
     } else {
-        pPlayer_2->currentProcess->ProcessGreet(pPlayer_2, (DIALOGUE_TYPE)DT_MISCELLANEOUS, esubtype, spref, nullptr, false, false, false, false);
+        pPlayer->currentProcess->ProcessGreet(pPlayer, (DIALOGUE_TYPE)DT_MISCELLANEOUS, esubtype, spref, nullptr, false, false, false, false);
     }
 }
 }   // namespace ns_MenuTopicManager_OnMenuButtonPress
@@ -1214,7 +1214,7 @@ public:
     bool b3rdPersonCameraReady;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern BGSSaveLoadGame* pSaveLoadGame;
 // How long the speaker keeps track of the player after the menu closes.
@@ -1222,7 +1222,7 @@ extern BGSSaveLoadGame* pSaveLoadGame;
 // src: PC_PDB_2019 0x140ca3f50
 void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrentScene, bool abShutMenu)
 {
-    BGSScene* pscene = pPlayer_2->GetCurrentScene();
+    BGSScene* pscene = pPlayer->GetCurrentScene();
     if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
         return;
     if (pscene && apCurrentScene != pscene && apCurrentScene)
@@ -1235,7 +1235,7 @@ void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrent
         return;
 
     spspeaker->SetDialoguewithPlayer(false, false, 0);
-    pPlayer_2->pCurrentProcess->ClearDialogHeadTrackTarget(pPlayer_2, false);
+    pPlayer->pCurrentProcess->ClearDialogHeadTrackTarget(pPlayer, false);
 
     Actor* pact = 0;
     if (apRef)
@@ -1248,7 +1248,7 @@ void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrent
     {
         pact->m_uFlags &= ~0x1000;
         pact->ResetGreetingTimer();
-        pact->ForceDetect(pPlayer_2, false, -1.0f);
+        pact->ForceDetect(pPlayer, false, -1.0f);
         if (!pact->IsInCombat() && !static_cast<bool>((pact->uiMoreFlags >> 4) & 1) && pact->pCurrentProcess->CheckforNewPackage(pact, true))
         {
             pact->pCurrentProcess->ClearCurrentDataforProcess(pact);
@@ -1463,7 +1463,7 @@ public:
 };
 
 // pPlayer (src: PDB 1.10.155), the global pointer to the player, not named in the shared map
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PDB 1.10.155 (members, FinishLoadGame; the size, 0x60)
 class MenuTopicManager
@@ -1486,9 +1486,9 @@ void MenuTopicManager::FinishLoadGame(BGSLoadGameBuffer*)
     if (bMenuOpen)
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > speaker(hSpeaker);
-        pPlayer_2->SetLastDialogueInput(SAPR_NONE);
+        pPlayer->SetLastDialogueInput(SAPR_NONE);
         if (speaker)
-            pPlayer_2->SetCurrentScene(speaker->GetCurrentScene());
+            pPlayer->SetCurrentScene(speaker->GetCurrentScene());
         else
             bMenuOpen = false;
     }

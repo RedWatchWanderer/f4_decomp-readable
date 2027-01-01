@@ -616,7 +616,7 @@ public:
 
 extern "C" const Actor* GetAsActor_TESForm_2(const TESForm*);
 extern "C" const BGSKeyword* PowerArmor_GetFurnitureKeyword();
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 namespace Workshop {
 bool IsWorkshopActi(const TESObjectREFR&);
@@ -646,7 +646,7 @@ QuickContainerMode HUDQuickContainerDataModel::CalculateMode(const TESObjectREFR
     } else if (arContainer.IsFurniture()) {
         const TESFurniture* pfurn = static_cast<const TESFurniture*>(arContainer.data.pObjectReference);
         if (pfurn->HasKeyword(PowerArmor_GetFurnitureKeyword(), nullptr)) {
-            const bool owns = arContainer.IsAnOwner(pPlayer_2, true, false);
+            const bool owns = arContainer.IsAnOwner(pPlayer, true, false);
             outMode = !owns ? STEALING_POWER_ARMOR : POWER_ARMOR;
         } else {
             outMode = (pfurn->IsWorkbench(nullptr) || pfurn->workbenchType == TESFurniture::kPowerArmor)
@@ -655,7 +655,7 @@ QuickContainerMode HUDQuickContainerDataModel::CalculateMode(const TESObjectREFR
     } else if (pactor) {
         if (pactor->IsPlayerTeammate())
             outMode = TEAMMATE;
-    } else if (!arContainer.IsAnOwner(pPlayer_2, true, false) && !arContainer.spExtraList->GetOwnedNoCrime()) {
+    } else if (!arContainer.IsAnOwner(pPlayer, true, false) && !arContainer.spExtraList->GetOwnedNoCrime()) {
         outMode = STEALING;
     }
     return outMode;

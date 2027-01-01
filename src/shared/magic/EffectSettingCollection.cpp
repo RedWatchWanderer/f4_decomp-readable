@@ -532,7 +532,7 @@ struct EffectSetting {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern void *pUsageMonitorEffectSetting;
+extern EffectSetting* pUsageMonitorEffectSetting;
 
 void *TESForm_GetFormByNumericID(uint32_t formId);
 void MemoryManager_UpdateInitState(void *lock, void *state);

@@ -151,7 +151,8 @@ bool BSGraphics::Renderer::ReadStreamingTextureData(BSGraphics::Texture* apTextu
 namespace ns_BSGraphics_Renderer_Create3DTextureFrom2D_BSResourceNiBinaryStream {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern unsigned __int64 BSGraphics_pDevice;
+class ID3D11Device;
+extern ID3D11Device* BSGraphics_pDevice;
 
 // Callees.  // src: PDB 1.10.155
 void MemoryManager_UpdateInitState(void* a_buffer, unsigned* a_fence);

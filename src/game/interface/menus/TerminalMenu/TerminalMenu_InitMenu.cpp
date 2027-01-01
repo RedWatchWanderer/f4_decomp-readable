@@ -130,7 +130,7 @@ public:
   char playerState[0xa40 - sizeof(Actor)];
   BGSNote *holotape;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern NiPointer<TESObjectREFR> TerminalMenuUtils_spTerminalRef;
 extern BGSTerminal *TerminalMenuUtils_pDefaultTerminalObj;
 extern BGSTerminal *TerminalMenuUtils_pTerminalObj;
@@ -230,8 +230,8 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
     terminal = GetBaseObject(TerminalMenuUtils_spTerminalRef.get());
   else if (TerminalMenuUtils_pDefaultTerminalObj)
     terminal = TerminalMenuUtils_pDefaultTerminalObj;
-  else if (pPlayer_2->holotape)
-    terminal = BGSNote_GetNoteTerminal(pPlayer_2->holotape);
+  else if (pPlayer->holotape)
+    terminal = BGSNote_GetNoteTerminal(pPlayer->holotape);
   TerminalMenuUtils_pTerminalObj = terminal;
   TerminalMenuUtils_bHolotapeButtonEnabled = false;
   TerminalMenuUtils_bHolotapeButtonVisible = false;
@@ -261,7 +261,7 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
           Keywords(TerminalMenuUtils_spTerminalRef.get()).HasKeyword(IsCircularTerminal_DO_pForm, 0));
       Interface3D_Renderer_Enable(prenderer, false);
     } else {
-      TerminalMenuUtils_RenderArea.Set(PowerArmor_QActorInPowerArmor(*pPlayer_2));
+      TerminalMenuUtils_RenderArea.Set(PowerArmor_QActorInPowerArmor(*pPlayer));
       BSUIMessageData_SendUIStringBoolMessage(InterfaceStrings_QPipboyMenu(), UIMT_UPDATE, InterfaceStrings_QTerminalRenderOverride(), true);
     }
     Interface3D_Renderer_SetViewport(prenderer, *pUIMovie, TerminalMenuUtils_RenderArea);

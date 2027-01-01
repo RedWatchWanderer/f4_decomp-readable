@@ -52,7 +52,7 @@ class PlayerCharacter : public Actor
 {
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 
 struct HandleEntry
@@ -215,7 +215,7 @@ void TESWaterSystem::UpdateActorInWater(BSPointerHandle<Actor> ahActor, bool abA
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spact);
     if (spact && abAdd)
     {
-        NiPoint3 playerpos = pPlayer_2->data.Location;
+        NiPoint3 playerpos = pPlayer->data.Location;
         NiPoint3 actorpos = spact->data.Location;
         WadingWaterData* pdata = 0;
         if (!WadingWaterMap.GetAt(ahActor, pdata))

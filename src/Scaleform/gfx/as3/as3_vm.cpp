@@ -16443,7 +16443,8 @@ Scaleform_GFx_AS3_RefCountCollector_328_ListRootNode* Scaleform_GFx_AS3_RefCount
 namespace ns_Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_utils {
 extern char Scaleform_GFx_LoadQueueEntry_vftable[];
 extern char Scaleform_GFx_AS3_LoadQueueEntry_vftable[];
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_String_ctor_char_SF_String_2(void*, const char*);
 void Scaleform_String_ctor_SF_String_2(void*);

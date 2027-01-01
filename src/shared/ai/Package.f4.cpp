@@ -1525,7 +1525,7 @@ public:
 };
 
 // src: modding-community layout (the pointer to the player character)
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // src: reasoned name (0x140482e10: the form kept as the reference's package start location when that form is a
 // worldspace, form type 74; null otherwise)
@@ -1590,7 +1590,7 @@ TESWorldSpace* TESPackage::GetSecondLocationWorld(Actor* apActor)
                     pWorld = spgenericsecondloc->GetWorldSpace();
                 else
                     pWorld = apActor->GetWorldSpace();
-            } else if (apActor == pPlayer_2 && PackData_cPackType == 0x1c) {
+            } else if (apActor == pPlayer && PackData_cPackType == 0x1c) {
                 // The player under a package of type 0x1c: the worldspace of the reference that package holds.
                 // Q14: the same two holders as above.
                 BSScopedHandleRef<TESObjectREFR> spref(
@@ -1670,7 +1670,7 @@ public:
     ObjectRefHandle targetHandle;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 PackageLocation* TESPackage_GetPackageSecondLocation(TESPackage* package);
 int32_t PackageLocation_GetLocType(PackageLocation* location);
@@ -1726,7 +1726,7 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor) {
             } else {
                 result = apActor->pParentCell;
             }
-        } else if (apActor == pPlayer_2 && PackData_cPackType == 0x1C) {
+        } else if (apActor == pPlayer && PackData_cPackType == 0x1C) {
             NiPointer<TESObjectREFR> targetRef;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&targetHandle, &targetRef);
             if (targetRef.m_pObject) {

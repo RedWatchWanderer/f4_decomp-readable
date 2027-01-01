@@ -144,7 +144,7 @@ struct GameSettingsFlags
 extern GameSettingsFlags* pSaveLoadGame;
 extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
-extern TES* tes_2;
+extern TES* tes;
 extern BSFixedString BGSOpenCloseForm_OpenStringSC, BGSOpenCloseForm_CloseStringSC;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
@@ -339,7 +339,7 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
         else if (!Methods(self).Get3D(self) && self->pParentCell && self->pParentCell->cCellState == TESObjectCELL::CS_ATTACHED)
         {
             ModelLoader* loader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-            loader->QueueReference(self, TES_GetCellPriority(tes_2, self->pParentCell, 0), true);
+            loader->QueueReference(self, TES_GetCellPriority(tes, self->pParentCell, 0), true);
         }
     }
     if (pSaveLoadGame->StoreAttachPos() && IAnimationGraphManagerHolder_HasAnimationGraphManager(self) && !apLoadGameBuffer->HasChange(28))

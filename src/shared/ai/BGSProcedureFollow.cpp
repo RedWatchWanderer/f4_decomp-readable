@@ -1315,7 +1315,7 @@ struct Local10
 	char pad04[0x4];
 };
 
-extern unsigned int hPlayer_2;
+extern unsigned int hPlayer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 void AIProcess_SetFollowTarget(unsigned __int64, void*);
 unsigned int Actor_GetProcessLevel(Actor*);
@@ -1345,7 +1345,7 @@ void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool abRide
 	return;
 	}
 	BGSProcedureFollowExecState_ProcessHigh(this, &apArg1, (unsigned char)((unsigned char)abRideHorse));
-	if (hTarget == hPlayer_2)
+	if (hTarget == hPlayer)
 	{
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
 	AIProcess_SetLastTimeProcessed(u3002, hour - 1.0f, 1);
@@ -3459,11 +3459,11 @@ bool BGSProcedureFollow::GetCanSucceed()
 // @f4 0x1406e08a0  shared/ai/IPackageData.h:148
 // src: reasoned name
 
-extern unsigned char kPackageDataRef2TypeName_2[];
+extern unsigned char kPackageDataRef2TypeName[];
 
 void* BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataRef()
 {
-    return kPackageDataRef2TypeName_2;
+    return kPackageDataRef2TypeName;
 }
 
 // @f4 0x1406e08b0  bspathfinding/BSPathingRequest.h:173
@@ -3556,21 +3556,21 @@ void ActorState_GetMoveMode(void)
 
 // @f4 0x1406e0910  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes {
-extern const BGSProcedureParamInfo kProcedureFollowParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureFollowParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFollowParamTypes_2[iparamIndex].type;
+    return kProcedureFollowParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowParamTypes
 
 // @f4 0x1406e0930  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes {
-extern const BGSProcedureParamInfo kProcedureFollowToParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureFollowToParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFollowToParamTypes_2[iparamIndex].type;
+    return kProcedureFollowToParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes
 
@@ -3623,20 +3623,20 @@ void* BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataRef()
 }   // namespace ns_BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataRef
 
 // @f4 0x1406e0a30  shared/ai/BGSProcedure.h:342
-extern const BGSProcedureParamInfo kProcedureFollowParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureFollowParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureFollowParamTypes(const void*, uint32_t index)
 {
-    return kProcedureFollowParamTypes_2[index].name;
+    return kProcedureFollowParamTypes[index].name;
 }
 
 // @f4 0x1406e0a50  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFollowToParamTypes {
-extern const BGSProcedureParamInfo kProcedureFollowToParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureFollowToParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureFollowToParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFollowToParamTypes_2[iparamIndex].name;
+    return kProcedureFollowToParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFollowToParamTypes
 
@@ -4446,7 +4446,7 @@ struct PackageParameter {
 };
 
 extern int atexit_atonexit(void (*cleanup)());
-extern PackageParameter kProcedureFollowToParamTypes_2[];
+extern PackageParameter kProcedureFollowToParamTypes[];
 
 typedef BGSPackageDataTypeCheck<IAITarget, BGSPackageDataRef> AITargetRefTypeCheck;
 extern AITargetRefTypeCheck BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
@@ -4475,62 +4475,62 @@ void init_kProcedureFollowToParamTypes()
         new (&BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance) AITargetRefTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef);
     }
-    kProcedureFollowToParamTypes_2[0].checker = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
-    kProcedureFollowToParamTypes_2[0].required = true;
+    kProcedureFollowToParamTypes[0].checker = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
+    kProcedureFollowToParamTypes[0].required = true;
 
-    kProcedureFollowToParamTypes_2[1].name = "EndLocation";
+    kProcedureFollowToParamTypes[1].name = "EndLocation";
     if (!(BGSPackageDataTypeCheck_local_static_guard_IPackageDataAIWorldLocationHandle_BGSPackageDataRef & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_IPackageDataAIWorldLocationHandle_BGSPackageDataRef |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataRef) AIWorldLocationHandleRefTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_IPackageDataAIWorldLocationHandle_BGSPackageDataRef);
     }
-    kProcedureFollowToParamTypes_2[1].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataRef;
-    kProcedureFollowToParamTypes_2[1].required = false;
+    kProcedureFollowToParamTypes[1].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataRef;
+    kProcedureFollowToParamTypes[1].required = false;
 
-    kProcedureFollowToParamTypes_2[2].name = "MinRadius";
+    kProcedureFollowToParamTypes[2].name = "MinRadius";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat) FloatTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureFollowToParamTypes_2[2].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureFollowToParamTypes_2[2].required = true;
+    kProcedureFollowToParamTypes[2].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureFollowToParamTypes[2].required = true;
 
-    kProcedureFollowToParamTypes_2[3].name = "MaxRadius";
+    kProcedureFollowToParamTypes[3].name = "MaxRadius";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat) FloatTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureFollowToParamTypes_2[3].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureFollowToParamTypes_2[3].required = true;
+    kProcedureFollowToParamTypes[3].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureFollowToParamTypes[3].required = true;
 
-    kProcedureFollowToParamTypes_2[4].name = "GoToLeadersGoal";
+    kProcedureFollowToParamTypes[4].name = "GoToLeadersGoal";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataBool) BoolTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureFollowToParamTypes_2[4].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureFollowToParamTypes_2[4].required = true;
+    kProcedureFollowToParamTypes[4].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureFollowToParamTypes[4].required = true;
 
-    kProcedureFollowToParamTypes_2[5].name = "RideHorseIfPossible";
+    kProcedureFollowToParamTypes[5].name = "RideHorseIfPossible";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataBool) BoolTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureFollowToParamTypes_2[5].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureFollowToParamTypes_2[5].required = false;
+    kProcedureFollowToParamTypes[5].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureFollowToParamTypes[5].required = false;
 
-    kProcedureFollowToParamTypes_2[6].name = "NeedLOS";
+    kProcedureFollowToParamTypes[6].name = "NeedLOS";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1)) {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         new (&BGSPackageDataTypeCheck_Instance_BGSPackageDataBool) BoolTypeCheck;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureFollowToParamTypes_2[6].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureFollowToParamTypes_2[6].required = false;
+    kProcedureFollowToParamTypes[6].checker = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureFollowToParamTypes[6].required = false;
 }
 }   // namespace ns_init_kProcedureFollowToParamTypes
 

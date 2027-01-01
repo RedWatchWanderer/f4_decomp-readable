@@ -100,7 +100,7 @@ extern BGSTerminal *TerminalMenuUtils_pTerminalObj, *TerminalMenuUtils_pDefaultT
 extern BGSListForm *FutureRetroHolotapes_DO_pForm;
 extern BSFixedString TESTrackedEvents_strPlayedFutureRetroHolotape, tmButtons, thButtonState;
 extern BGSLocalizedString TerminalMenuUtils_holotapeMenuItemHandler;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern NiPointer<TESObjectREFR> TerminalMenuUtils_spTerminalRef;
 extern bool TerminalMenuUtils_bHolotapeButtonEnabled;
 extern unsigned S34_TerminalMenu;
@@ -125,7 +125,7 @@ static __forceinline BGSTerminal *topLevel() {
     top = GetBaseObject(TerminalMenuUtils_spTerminalRef.get());
   else if (TerminalMenuUtils_pDefaultTerminalObj)
     top = TerminalMenuUtils_pDefaultTerminalObj;
-  else if (BGSNote *tape = pPlayer_2->pCurrHolotape)
+  else if (BGSNote *tape = pPlayer->pCurrHolotape)
     top = BGSNote_GetNoteTerminal(tape);
   return top;
 }
@@ -156,7 +156,7 @@ void TerminalMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
       if (note)
         switch (note->cType) {
         case NT_VOICE:
-          PlayerCharacter_PlayHolotape(pPlayer_2, note);
+          PlayerCharacter_PlayHolotape(pPlayer, note);
           BGSLocalizedString_SetString(&TerminalMenuUtils_holotapeMenuItemHandler, sStopTape_uValue_str);
           TerminalMenu_SetMode(this, TMM_LIST);
           break;
@@ -185,7 +185,7 @@ void TerminalMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
     TerminalRunResultsCallback_Run(spTerminalRunResultsCallback);
   if (eMode == TMM_LIST && TerminalMenuUtils_pTerminalObj == topLevel()) {
     BGSNote *note = currentHolotape();
-    if (note && !PlayerCharacter_IsHolotapePlaying(pPlayer_2, note) && BGSLocalizedString_GetEquals_char(&TerminalMenuUtils_holotapeMenuItemHandler, sStopTape_uValue_str)) {
+    if (note && !PlayerCharacter_IsHolotapePlaying(pPlayer, note) && BGSLocalizedString_GetEquals_char(&TerminalMenuUtils_holotapeMenuItemHandler, sStopTape_uValue_str)) {
       BGSLocalizedString_SetString(&TerminalMenuUtils_holotapeMenuItemHandler, sPlayTape_uValue_str);
       TerminalMenu_PopulateList(this);
     }

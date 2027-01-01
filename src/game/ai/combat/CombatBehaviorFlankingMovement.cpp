@@ -20697,6 +20697,10 @@ typedef struct {
 } CombatBehaviorThread;
 
 extern "C" __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 class CombatBehaviorContextFlankingMovement;
 
@@ -20709,7 +20713,7 @@ public:
 
 template <>
 void CombatBehaviorContext<CombatBehaviorContextFlankingMovement>::Abort() {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     if (pthread->state == 2) {
         bool active = (pthread->flags >> 3) & 1;
         if (active) {

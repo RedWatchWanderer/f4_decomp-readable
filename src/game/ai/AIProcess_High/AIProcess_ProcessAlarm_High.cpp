@@ -158,7 +158,7 @@ extern NiPointer<PlayerCharacter> pPlayer;
 extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
-extern Handle hPlayer_2;
+extern Handle hPlayer;
 
 // The actor and process calls below pass the receiver as the first argument.
 extern void PlayerCharacter_SetEscaping(PlayerCharacter *self, bool abFlag, bool abEscaped);
@@ -287,7 +287,7 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
                                     extra->IsActorAtLocation(apActor, false, -1.0f, false))) {
           AIProcess_AddToProcedureIndexRunning(process, apActor, 4);
         } else if (pCriminal == pPlayer && IsTrespassing(pCriminal)) {
-          Handle targetHandle = hPlayer_2;
+          Handle targetHandle = hPlayer;
           AIProcess_SetTarget(process, apActor, &targetHandle);
           AIProcess_ProcessFollow(process, apActor, false, -1, false);
         } else

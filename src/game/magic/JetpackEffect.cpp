@@ -148,7 +148,8 @@ namespace ns_JetpackEffect_FinishLoadGame {
 extern "C" void ActiveEffect_FinishLoadGame(void* self);
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void BSTEventSource_MenuModeChangeEvent_RegisterSink(void* self, void* ptr);
-extern "C" void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 struct JetpackEffect {
@@ -358,7 +359,8 @@ extern "C" void ValueModifierEffect_Start(void* self);
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void BSTEventSource_MenuModeChangeEvent_RegisterSink(void* self, void* ptr);
 extern "C" void BSInputEventQueue_RestartTimeCount(void* self, void* ptr);
-extern "C" void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
@@ -427,7 +429,8 @@ void JetpackEffect_Finish(JetpackEffect* effect)
 namespace ns_JetpackEffect_RegisterHandlers {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void BSTEventSource_MenuModeChangeEvent_RegisterSink(void* self, void* arg);
-extern "C" void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 extern "C" void JetpackEffect_RegisterHandlers(JetpackEffect* self)

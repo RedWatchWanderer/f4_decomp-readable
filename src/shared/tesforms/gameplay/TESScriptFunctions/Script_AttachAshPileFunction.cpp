@@ -184,7 +184,7 @@ class TESDataHandler {
 public:
   ObjectRefHandle CreateReferenceAtLocation(NEW_REFR_DATA &);
 };
-extern TES *tes_2;
+extern TES *tes;
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TESBoundObject *pAshPile1, *pAshPile2;
@@ -238,7 +238,7 @@ bool Script::AttachAshPileFunction(const SCRIPT_PARAMETER *apParameters,
   bool bHit = false;
   bhkPickData pd(CFilter(0u, 6), from, to);
   pd.CustomCollideLayers = 0x802280a;
-  TES_Pick(tes_2, pd);
+  TES_Pick(tes, pd);
   if (bhkPickData_HasHit(&pd)) {
     unsigned emat =
         bhkUtilFunctions_GetMaterialForShape(bhkPickData_GetBody(&pd)->m_shape,

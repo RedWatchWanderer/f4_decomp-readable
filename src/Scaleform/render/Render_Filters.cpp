@@ -651,7 +651,8 @@ struct GlobalHeap
     GlobalHeapVtable* vtable;
 };
 
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap // src: PDB 1.10.155
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap // src: PDB 1.10.155
 extern void Scaleform_RefCountImpl_Release(Filter* pObject); // Scaleform::RefCountImpl::Release // src: PDB 1.10.155
 
 // Scaleform::ArrayBase<ArrayData<Ptr<Filter>, ...> >::~ArrayBase // src: PDB 1.10.155
@@ -1038,7 +1039,8 @@ Scaleform_Render_CacheAsBitmapFilter_scalar_deleting_dtor_Object* Scaleform_Rend
 // @f4 0x1423281a0
 namespace ns_Scaleform_Render_ColorMatrixFilter_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_ColorMatrixFilter_vftable;
 
 struct ColorMatrixFilter {
@@ -1063,7 +1065,8 @@ extern "C" ColorMatrixFilter* Scaleform_Render_ColorMatrixFilter_scalar_deleting
 // @f4 0x1423281f0
 namespace ns_Scaleform_Render_DisplacementMapFilter_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct DisplacementMapFilter {
     uint8_t unk00[0x18];
@@ -2063,7 +2066,7 @@ void Scaleform_ArrayBase_RemoveAt_Filter(void* self, void* arg);
 
 extern char Scaleform_RefCountImplCore_vftable;
 extern char Scaleform_Render_CacheAsBitmapFilter_vftable;
-extern void* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct MemoryHeap {
     virtual void slot0() {}

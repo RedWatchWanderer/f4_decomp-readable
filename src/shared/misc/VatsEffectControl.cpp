@@ -437,7 +437,8 @@ struct Manager
 };
 
 extern uint8_t VatsEffectControl_bEffectEnabled;
-extern void* ImageSpaceManager_pInstance;
+class ImageSpaceManager;
+extern ImageSpaceManager* ImageSpaceManager_pInstance;
 
 static ImageSpaceEffect* LocalGetFlag()
 {

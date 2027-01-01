@@ -716,7 +716,7 @@ namespace
 }
 
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;   // the inventory interface
-extern Actor* pPlayer_2;                   // the player
+extern Actor* pPlayer;                   // the player
 
 // The instance data a weapon stack fires with: the stack's own, or the weapon's base data.
 __forceinline const TESObjectWEAP::InstanceData* GetWeaponInstanceData(const TESObjectWEAP* apWeapon, const BGSInventoryItem::Stack* apStack)
@@ -802,10 +802,10 @@ namespace InventoryUserUIUtils
                 TESObjectARMO* parmor = static_cast<TESObjectARMO*>(pobject);
                 if (!parmor->keywords.HasKeyword(PowerArmor_GetArmorKeyword(), 0))
                 {
-                    if (PowerArmor::QActorInPowerArmor(*pPlayer_2))
+                    if (PowerArmor::QActorInPowerArmor(*pPlayer))
                         break;
                 }
-                else if (!PowerArmor::QActorInPowerArmor(*pPlayer_2))
+                else if (!PowerArmor::QActorInPowerArmor(*pPlayer))
                 {
                     break;
                 }
@@ -1089,7 +1089,7 @@ namespace InventoryUserUIUtils
 }
 
 // a .data global with no name in the shared map: the reference whose equipped items are walked
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // src: PC_PDB_2019 0x140aef920
 void InventoryUserUIUtils::GetTotalDamageTypesInfo(Scaleform::GFx::Value& aInfoArray)
@@ -1097,7 +1097,7 @@ void InventoryUserUIUtils::GetTotalDamageTypesInfo(Scaleform::GFx::Value& aInfoA
     if (aInfoArray.IsArray())
     {
         BSScrapArray<BSTTuple<unsigned int, float> > DamageValuesPerType;
-        pPlayer_2->ForEachEquippedItem(FillEquippedDamageTypesFunctor(DamageValuesPerType));
+        pPlayer->ForEachEquippedItem(FillEquippedDamageTypesFunctor(DamageValuesPerType));
 
         aInfoArray.ClearElements();
 
@@ -1373,7 +1373,7 @@ namespace InventoryUserUIUtils
 }
 
 // a .data global with no name in the shared map: the player reference, whose equipped items are walked (pPlayer, src: PDB 1.10.155)
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // src: PC_PDB_2019 0x140aefb70
 void InventoryUserUIUtils::GetTotalResistTypesInfo(Scaleform::GFx::Value& aTotalInfoArray, Scaleform::GFx::Value& aSlotInfoArray)
@@ -1382,7 +1382,7 @@ void InventoryUserUIUtils::GetTotalResistTypesInfo(Scaleform::GFx::Value& aTotal
     {
         BSScrapArray<BSTTuple<unsigned int, float> > TotalResistanceValues;
         BSScrapArray<BSTTuple<unsigned int, float> > SlotResistanceValues[9];
-        pPlayer_2->ForEachEquippedItem(FillEquippedResistTypesClosure(TotalResistanceValues, SlotResistanceValues));
+        pPlayer->ForEachEquippedItem(FillEquippedResistTypesClosure(TotalResistanceValues, SlotResistanceValues));
 
         aTotalInfoArray.ClearElements();
 

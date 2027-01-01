@@ -782,7 +782,7 @@ namespace ns_RewardWorkshopExperience {
 
 
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern float fWorkshopExperienceMult_uValue_str;
 extern float fWorkshopExperienceBase_uValue_str;
 extern float fWorkshopExperienceMax_uValue_str;
@@ -799,7 +799,7 @@ void RewardWorkshopExperience(BGSConstructibleObject& arObject)
     float fCap = fWorkshopExperienceMax_uValue_str;
     if (fxp >= fCap)
         fxp = fCap;
-    pPlayer_2->RewardExperience(fxp, false, 0, 0);
+    pPlayer->RewardExperience(fxp, false, 0, 0);
 }
 }   // namespace ns_RewardWorkshopExperience
 
@@ -2770,7 +2770,7 @@ public:
     void Notify(const Event& event);
 };
 
-extern "C" TESObjectREFR* pPlayer_2; // Player character.
+extern "C" TESObjectREFR* pPlayer; // Player character.
 extern "C" float fPlayerOutsideBuildAreaTimer;         // Remaining time before an automatic Workshop exit.
 extern "C" SettingT<GameSettingCollection> Workshop_fPlayerOutsideBuildAreaTimerDuration; // fPlayerOutsideBuildAreaTimerDuration
 extern "C" float appTimer_fDelta; // Frame time.
@@ -2797,7 +2797,7 @@ void CheckPlayerPosition(TESObjectREFR* apWorkshop)
 {
     bool boutside = false;
     if (apWorkshop)
-        boutside = !IsReferenceWithinBuildableArea(*apWorkshop, *pPlayer_2);
+        boutside = !IsReferenceWithinBuildableArea(*apWorkshop, *pPlayer);
 
     if (boutside) {
         if (fPlayerOutsideBuildAreaTimer == 0.0f) {

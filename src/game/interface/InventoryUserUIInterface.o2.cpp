@@ -62,7 +62,7 @@ public:
   BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex) const;
   float CalcArmorRating(const BGSInventoryItem &, unsigned) const;
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 namespace nsInventoryUserUIInterface {
 float GetInventoryDisplayDamageHelper(const BGSInventoryItem &, unsigned);
 }
@@ -138,7 +138,7 @@ void ItemChangeComparator::CompareItem(const BGSInventoryItem &arItem,
       TESObjectWEAP *pplayerWeap;
       {
         BGSObjectInstanceT<TESObjectWEAP> equippedWeapon =
-            pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+            pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         pplayerWeap = static_cast<TESObjectWEAP *>(equippedWeapon.pObject);
       }
       if (pplayerWeap) {
@@ -159,7 +159,7 @@ void ItemChangeComparator::CompareItem(const BGSInventoryItem &arItem,
     if (equipped && abReturnDelta)
       armorRating = 0.0f;
     else {
-      float rating = pPlayer_2->CalcArmorRating(arItem, ~0u);
+      float rating = pPlayer->CalcArmorRating(arItem, ~0u);
       int base = static_cast<int>(rating);
       armorRating = static_cast<float>(base + (rating - base >= 0.5f));
     }

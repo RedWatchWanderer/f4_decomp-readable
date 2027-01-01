@@ -190,7 +190,7 @@ public:
 };
 extern const float real_3f800000;
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 class CombatUtilities {
 public:
@@ -286,9 +286,9 @@ bool FOScriptFunctions::GetVATSValueConditionFunction(
       Actor *actor = target ? AsActor(target) : 0;
       if (actor)
         afReturnValue =
-            CombatUtilities::CalculateMeleeRange(pPlayer_2, actor);
+            CombatUtilities::CalculateMeleeRange(pPlayer, actor);
       else
-        afReturnValue = TESObjectREFR_GetDistanceFromReference(pPlayer_2, target, false, false);
+        afReturnValue = TESObjectREFR_GetDistanceFromReference(pPlayer, target, false, false);
       break;
     }
     case 11: {
@@ -340,7 +340,7 @@ bool FOScriptFunctions::GetVATSValueConditionFunction(
       TESObjectWEAP *pweapon = spvatsCommand->hitData.Weapon.GetObject();
       if (spvatsCommand->eAction == 4 && pweapon &&
           pweapon->WeaponData.eType >= 7 && pweapon->WeaponData.eType <= 9) {
-        TESAmmo *ammo = Actor_GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT);
+        TESAmmo *ammo = Actor_GetCurrentAmmo(pPlayer, BGSEquipIndex_DEFAULT);
         if (ammo) {
           BGSProjectile *projectile = pweapon->GetProjectile(
               ammo, spvatsCommand->hitData.Weapon.GetInstanceData());
@@ -353,15 +353,15 @@ bool FOScriptFunctions::GetVATSValueConditionFunction(
         }
       } else if (spvatsCommand->eAction == 3) {
         MagicSystem::CastingSource source = MagicSystem::RightHand;
-        bool dual = Actor_GetIsDualCasting(pPlayer_2);
+        bool dual = Actor_GetIsDualCasting(pPlayer);
         MagicItem *spell = 0;
         if (!dual && spvatsCommand->bLeftHandCast)
           source = MagicSystem::LeftHand;
-        MagicItem *selected = pPlayer_2->pSelectedSpell[source];
+        MagicItem *selected = pPlayer->pSelectedSpell[source];
         if (selected) {
           if (dual || selected->methods->IsTwoHanded(selected))
             source = MagicSystem::LeftHand;
-          MagicCaster *caster = Actor_GetMagicCasterAt(pPlayer_2, source);
+          MagicCaster *caster = Actor_GetMagicCasterAt(pPlayer, source);
           if (caster)
             spell = caster->pCurrentSpell;
         }
@@ -380,15 +380,15 @@ bool FOScriptFunctions::GetVATSValueConditionFunction(
     }
     case SpellDeliveryIs: {
       MagicSystem::CastingSource source = MagicSystem::RightHand;
-      bool dual = Actor_GetIsDualCasting(pPlayer_2);
+      bool dual = Actor_GetIsDualCasting(pPlayer);
       MagicItem *spell = 0;
       if (!dual && spvatsCommand->bLeftHandCast)
         source = MagicSystem::LeftHand;
-      MagicItem *selected = pPlayer_2->pSelectedSpell[source];
+      MagicItem *selected = pPlayer->pSelectedSpell[source];
       if (selected) {
         if (dual || selected->methods->IsTwoHanded(selected))
           source = MagicSystem::LeftHand;
-        MagicCaster *caster = Actor_GetMagicCasterAt(pPlayer_2, source);
+        MagicCaster *caster = Actor_GetMagicCasterAt(pPlayer, source);
         if (caster)
           spell = caster->pCurrentSpell;
       }
@@ -398,15 +398,15 @@ bool FOScriptFunctions::GetVATSValueConditionFunction(
     }
     case SpellCastingTypeIs: {
       MagicSystem::CastingSource source = MagicSystem::RightHand;
-      bool dual = Actor_GetIsDualCasting(pPlayer_2);
+      bool dual = Actor_GetIsDualCasting(pPlayer);
       MagicItem *spell = 0;
       if (!dual && spvatsCommand->bLeftHandCast)
         source = MagicSystem::LeftHand;
-      MagicItem *selected = pPlayer_2->pSelectedSpell[source];
+      MagicItem *selected = pPlayer->pSelectedSpell[source];
       if (selected) {
         if (dual || selected->methods->IsTwoHanded(selected))
           source = MagicSystem::LeftHand;
-        MagicCaster *caster = Actor_GetMagicCasterAt(pPlayer_2, source);
+        MagicCaster *caster = Actor_GetMagicCasterAt(pPlayer, source);
         if (caster)
           spell = caster->pCurrentSpell;
       }

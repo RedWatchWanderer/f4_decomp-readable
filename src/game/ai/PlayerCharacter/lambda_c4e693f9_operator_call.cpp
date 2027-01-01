@@ -15,7 +15,7 @@ public:
     void PreloadWorld(::TESWorldSpace *, int, int, bool);
 };
 
-extern uint8_t * tes_2;
+extern TES* tes;
 
 uint8_t PlayerCharacter_lambda_419f76bc_operator_call(uint64_t, uint8_t *);
 
@@ -33,9 +33,9 @@ uint64_t PlayerCharacter_lambda_c4e693f9_operator_call(uint64_t *self,uint8_t *a
         v1 = ((uint8_t *)(((::TESObjectREFR *)(apRef))->GetTeleport()));
         pworld = ((uint8_t *)(((::DoorTeleportData *)(v1))->GetTeleportWorldSpace()));
         if (pworld != (uint8_t *)0x0) {
-            v3 = ((uint8_t *)(((::TES *)(tes_2))->GetWorldSpace()));
-            if (!((v3 == (uint8_t *)0x0) || (v3 = ((uint8_t *)(((::TES *)(tes_2))->GetWorldSpace())), v3 == pworld))) {
-                ((::TES *)(tes_2))->ClearOldestBufferedCell();
+            v3 = ((uint8_t *)(((::TES *)(tes))->GetWorldSpace()));
+            if (!((v3 == (uint8_t *)0x0) || (v3 = ((uint8_t *)(((::TES *)(tes))->GetWorldSpace())), v3 == pworld))) {
+                ((::TES *)(tes))->ClearOldestBufferedCell();
             }
             else {
                 v1 = ((uint8_t *)(((::TESObjectREFR *)(apRef))->GetTeleport()));
@@ -48,7 +48,7 @@ uint64_t PlayerCharacter_lambda_c4e693f9_operator_call(uint64_t *self,uint8_t *a
                 if (!(0.0f <= *(float *)coord - v6)) {
                     v6 = v6 - 1.0f;
                 }
-                ((::TES *)(tes_2))->PreloadWorld((::TESWorldSpace *)(pworld), (int)v6 >> 0xc, (int)v7 >> 0xc, false);
+                ((::TES *)(tes))->PreloadWorld((::TESWorldSpace *)(pworld), (int)v6 >> 0xc, (int)v7 >> 0xc, false);
             }
             *(uint8_t *)*self = 1;
         }

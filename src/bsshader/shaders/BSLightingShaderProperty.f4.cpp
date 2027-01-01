@@ -165,7 +165,8 @@ class BSShaderAccumulator;
 extern __declspec(thread) int32_t etMemContextS;
 
 extern uint8_t BSGraphics_gRenderer;
-extern void* BSUtilityShader_pInstance;
+class BSUtilityShader;
+extern BSUtilityShader* BSUtilityShader_pInstance;
 
 // Switches the thread's allocation context for one scope.  src: reasoned
 struct MemoryContextScope {

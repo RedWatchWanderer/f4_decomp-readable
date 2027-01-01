@@ -54,7 +54,7 @@ public:
     TESObjectCELL* pParentCell;
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player singleton
+extern PlayerCharacter* pPlayer;   // the player singleton
 extern const float fHk2BSScaleSC_utility;   // fHk2BSScaleSC (Havok to game units)
 
 namespace NVFlex
@@ -62,7 +62,7 @@ namespace NVFlex
     // src: PC_PDB_2019 0x14027a120
     void printWorld(const hkAabb16& aabb16)
     {
-        PlayerCharacter* player = pPlayer_2;
+        PlayerCharacter* player = pPlayer;
         if (player)
         {
             TESObjectCELL* cell = player->pParentCell;

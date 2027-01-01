@@ -609,7 +609,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PC_PDB_2019 0x1401a3650 (RequestInventoryItem); src: PDB 1.10.155 (class)
 class BGSInventoryInterface
@@ -948,7 +948,7 @@ void PowerArmorModMenu::EquipSelectedItem()
             TESObjectREFR::RemoveItemData rid(pobj, 1, IRR_STORE_IN_CONTAINER, equippableStack, spWorkbenchRef, 0, 0);
             BSTSmartPointer<const ExtraDataList, BSTSmartPointerIntrusiveRefCount> spextra;
             spextra = pitem->GetStackAt(equippableStack)->spExtra.GetPtr();
-            pPlayer_2->RemoveItem(rid);
+            pPlayer->RemoveItem(rid);
             PowerArmor::HandleItemTransfer(*spWorkbenchRef, *pobj, false, spextra);
             UIUtils::PlayMenuSound(BGSPickupPutdownSounds::GetPickupSound(pobj, true), true);
             AddTemporaryItemsToPlayer();

@@ -374,7 +374,8 @@ namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_scalar_deleting_d
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 extern "C" void* Scaleform_Render_RenderBuffer_vftable;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct DepthStencilBuffer {
     void* vtable;
@@ -468,7 +469,8 @@ RenderBufferManager* Scaleform_Render_RBGenericImpl_RenderBufferManager_scalar_d
 // @f4 0x14233d050
 namespace ns_Scaleform_Render_RenderBufferManager_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_RenderBufferManager_vftable;
 
 struct RenderBufferManager {

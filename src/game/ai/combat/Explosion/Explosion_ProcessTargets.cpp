@@ -589,7 +589,7 @@ namespace TESObjectREFR_Events
 }
 
 extern NiPointer<PlayerCharacter> pPlayer;
-extern unsigned int hPlayer_2;
+extern unsigned int hPlayer;
 extern TESForm* IgnoreExplosionKnockdownAV_DO_pForm;
 extern const __m128 DirectX_g_XMInfinity;   // infinity in every lane
 
@@ -722,7 +722,7 @@ void Explosion::ProcessTargets()
                     uiSourceID = data.pObjectReference->GetFormID();
                 TESObjectREFR_Events::SendHit(sptargetRef, sprefrCause, uiSourceID, 0, BSFixedString::QEmptyString());
 
-                if (sptargetRef->IsBit23() && hOwner.iBits == hPlayer_2)
+                if (sptargetRef->IsBit23() && hOwner.iBits == hPlayer)
                     pPlayer->AddPlayerAction(PLAYER_ACTION9, sptargetRef);
 
                 if (pActor)

@@ -570,7 +570,7 @@ uint32_t CombatTunnelPathController_GetObjectType()
 
 // @f4 0x1409bab60  game/ai/combat/CombatTunnelPath.cpp:243
 class LookupTable;
-extern LookupTable* tes_2;  // the table looked in
+extern LookupTable* tes;  // the table looked in
 
 // src: reasoned name. What the lookup finds: its flags word at +0x7c.
 struct FoundRecord7C {
@@ -589,7 +589,7 @@ inline bool HasFlag2(FoundRecord7C* record)
 // src: reasoned name. Whether the key's record exists and has flag bit 2.
 bool CanTunnel(void* key)
 {
-    FoundRecord7C* pmaterial = TES_GetMaterial(tes_2, key);
+    FoundRecord7C* pmaterial = TES_GetMaterial(tes, key);
     if (pmaterial && HasFlag2(pmaterial)) {
         return true;
     }

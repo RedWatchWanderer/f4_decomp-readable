@@ -730,7 +730,7 @@ extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern CameraHolder* Main_spWorldRoot;
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern LoadFlagsHolder* pSaveLoadGame;
 extern ExteriorCellSingleton* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
@@ -828,7 +828,7 @@ void BGSSaveLoadManager::EndLoadGame()
         pworldSpace->GetTerrainManager(false)->Update(Main_spWorldRoot->pCameraRoot->m_kWorld.m_Translate, BGSTerrainManager::UPDATE_LOAD, false);
         tes->UpdateCurrentGridCell(pPlayer->data.Location, true, 0);
     }
-    pIOManager_2->LoadQueuedPriority(IO_PRIORITY_LOADGAME);
+    pIOManager->LoadQueuedPriority(IO_PRIORITY_LOADGAME);
     tes->HideLoadingMenu(TESObjectREFR_GetCurrentLocation(pPlayer), false, -1.0f, false);
     BSTSingletonSDMBase_pinstanceS_ProcessLists->RebuildActorsCloseToPlayer();
     pSaveLoadGame->uiFlags &= ~0x40u;

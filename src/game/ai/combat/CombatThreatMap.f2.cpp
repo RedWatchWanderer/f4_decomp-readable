@@ -284,9 +284,7 @@ public:
 bool CombatThreat::CheckDetection(NiPoint3 const& arActorLocation, float afActorHeading) const
 {
     NiPoint3 vec;
-    vec.x = ThreatLocation.x - arActorLocation.x;
-    vec.y = ThreatLocation.y - arActorLocation.y;
-    vec.z = ThreatLocation.z - arActorLocation.z;
+    vec = ThreatLocation - arActorLocation;
 
     float angle;
     if (vec.x != 0.0f || vec.y != 0.0f)

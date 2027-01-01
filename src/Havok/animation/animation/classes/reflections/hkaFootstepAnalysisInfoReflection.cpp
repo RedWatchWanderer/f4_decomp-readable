@@ -478,14 +478,14 @@ void hkArray<hkRefPtr<hkaFootstepAnalysisInfo>, hkContainerHeapAllocator>::clear
 // @f4 0x142b13f80  Havok/animation/animation/classes/reflections/hkaFootstepAnalysisInfoReflection.cpp:71
 namespace ns_init_hkaFootstepAnalysisInfoClass {
 extern unsigned char hkaFootstepAnalysisInfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkaFootstepAnalysisInfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkaFootstepAnalysisInfoClass()
 {
-    hkClass_ctor(hkaFootstepAnalysisInfoClass, "hkaFootstepAnalysisInfo", hkReferencedObjectClass_2, 208, 0, 0, 0, 0, hkaFootstepAnalysisInfoClass_Members, 14, 0, 0, 0, 1);
+    hkClass_ctor(hkaFootstepAnalysisInfoClass, "hkaFootstepAnalysisInfo", hkReferencedObjectClass, 208, 0, 0, 0, 0, hkaFootstepAnalysisInfoClass_Members, 14, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hkaFootstepAnalysisInfoClass
 

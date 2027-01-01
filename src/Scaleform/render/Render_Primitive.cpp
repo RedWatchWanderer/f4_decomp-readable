@@ -1808,7 +1808,7 @@ struct MemoryHeap {
 };
 
 extern EntryHandle Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(void* ptr);
@@ -6516,7 +6516,7 @@ struct MemoryHeap
     virtual void Free(PrimitiveBatch* object);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 static inline void unlinkList(ListNode** head, ListNode** tail)
 {

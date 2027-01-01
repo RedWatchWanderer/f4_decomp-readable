@@ -2927,22 +2927,22 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureSleepParamTypes(void*
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureSleepParamTypes
 
 // @f4 0x140701ef0  shared/ai/BGSProcedure.h:342
-extern const BGSProcedureParamInfo kProcedureSitParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureSitParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureSitParamTypes(const void*, uint32_t index)
 {
-    return kProcedureSitParamTypes_2[index].name;
+    return kProcedureSitParamTypes[index].name;
 }
 
 // @f4 0x140701f10  shared/ai/BGSProcedure.h:342
 
-extern const BGSProcedureParamInfo kProcedureSleepParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureSleepParamTypes[];
 
 // src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
 // Looks up the parameter name stored in the table entry for the given index.
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureSleepParamTypes(const void* object, uint32_t index)
 {
-    return kProcedureSleepParamTypes_2[index].name;
+    return kProcedureSleepParamTypes[index].name;
 }
 
 // @f4 0x140701f30  shared/ai/BGSProcedure.h:336

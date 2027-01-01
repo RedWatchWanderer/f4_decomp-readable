@@ -597,7 +597,7 @@ class hkCustomAttributes;
 struct hkClassInterface;
 
 extern hkClass hkbExpressionDataArrayClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern const hkClassMember hkbExpressionDataArrayClass_Members;
 
 hkClass* hkClass_ctor(hkClass* type, const char* name, const hkClass* parent,
@@ -609,7 +609,7 @@ hkClass* hkClass_ctor(hkClass* type, const char* name, const hkClass* parent,
 void init_hkbExpressionDataArrayClass()
 {
     hkClass_ctor(&hkbExpressionDataArrayClass, "hkbExpressionDataArray",
-        &hkReferencedObjectClass_2, 0x20, 0, 0, 0, 0, &hkbExpressionDataArrayClass_Members, 1, 0, 0, 0, 0);
+        &hkReferencedObjectClass, 0x20, 0, 0, 0, 0, &hkbExpressionDataArrayClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbExpressionDataArrayClass
 

@@ -27,7 +27,7 @@ struct GlobalState
 };
 
 extern "C" {
-extern GlobalState* pPlayer_2;
+extern GlobalState* pPlayer;
 }
 
 namespace HUDMenuUtils
@@ -38,8 +38,8 @@ float CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInfo const& arInf
 // src: PC_PDB_2019 0x140a0da30
 float HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInfo const& arInfo)
 {
-    float fCurrentValue = pPlayer_2->actorValues.vtable->getActorValue(
-        &pPlayer_2->actorValues, arInfo);
+    float fCurrentValue = pPlayer->actorValues.vtable->getActorValue(
+        &pPlayer->actorValues, arInfo);
     if (fCurrentValue > 0.0f)
     {
     }
@@ -48,7 +48,7 @@ float HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInf
         fCurrentValue = 0.0f;
     }
 
-    ActorValueOwner* owner = &pPlayer_2->actorValues;
+    ActorValueOwner* owner = &pPlayer->actorValues;
     float maximum = owner->vtable->getActorValue(owner, arInfo);
     float adjusted = owner->vtable->getAdjustedMaximum(owner, 2, arInfo);
     float fAdjustedMaximumValue = maximum - adjusted;

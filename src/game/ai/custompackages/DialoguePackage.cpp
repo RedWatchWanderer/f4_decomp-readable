@@ -110,7 +110,7 @@ struct DialoguePackageRegistry {
     void* pendingPackage;
 };
 
-extern "C" DialoguePackageRegistry* pPlayer_2;
+extern "C" DialoguePackageRegistry* pPlayer;
 extern "C" void TESPackage_dtor(void* package);
 
 class DialoguePackage {
@@ -124,10 +124,10 @@ private:
 
 // src: RTTI (the vtable written at entry is ??_7DialoguePackage@@6B@)
 DialoguePackage::~DialoguePackage() {
-    if (this == pPlayer_2->activePackage)
-        pPlayer_2->activePackage = nullptr;
-    if (this == pPlayer_2->pendingPackage)
-        pPlayer_2->pendingPackage = nullptr;
+    if (this == pPlayer->activePackage)
+        pPlayer->activePackage = nullptr;
+    if (this == pPlayer->pendingPackage)
+        pPlayer->pendingPackage = nullptr;
     dialogueData = nullptr;
     TESPackage_dtor(this);
 }

@@ -421,7 +421,7 @@ struct EatContainerObjectFunc {
 extern void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6(BGSInventoryList::Items *,
                           const EatInventoryItemFunc &);
 extern int TESContainer_ForEachContainerObject_lambda_c57f90ee(TESContainer *, const EatContainerObjectFunc &);
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern bool AIProcess_GetEating(AIProcess const *self);
 extern bool Actor_IsPathing(Actor const *self);
@@ -460,7 +460,7 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
     return;
   if (AIProcess_GetEating(pproc)) {
     if ((Actor_IsPathing(ractor) && ractor->GetSitSleepState() != 3) ||
-        PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
+        PlayerCharacter_IsSleepingorResting(pPlayer)) {
       AIProcess_StopCurrentIdle(pproc, *ractor, false, true);
       AIProcess_SetEating(pproc, false);
     }
@@ -470,7 +470,7 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
   unsigned estate = ractor->GetSitSleepState();
   if (ractor->IsTalking() || AIProcess_GetGreetingFlag(ractor->pCurrentProcess) ||
       (estate != 3 && (estate != 0 || Actor_IsPathing(ractor))) ||
-      PlayerCharacter_IsSleepingorResting(pPlayer_2) || !AIProcess_GetPackageThatIsRunning_2(pproc))
+      PlayerCharacter_IsSleepingorResting(pPlayer) || !AIProcess_GetPackageThatIsRunning_2(pproc))
     return;
   if (!bCreateFakeFood && !bAteRealFood) {
     bool bfoundItem = false;

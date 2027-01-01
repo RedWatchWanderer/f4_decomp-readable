@@ -504,7 +504,7 @@ struct AggroCheck {
 };
 extern bool Projectile_Manager_IsProjectileCellAttached(ProjectileHandle const &);
 extern int AIProcess_High_lambda_53ba5a99_operator_call(AggroCheck const &, ProjectileHandle const &);
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern ProjectileManager *BSTSingletonSDMBase_pinstanceS_Projectile;
 extern SettingT<GameSettingCollection> fAggroRadiusViolatedAttackRadiusMult;
 extern SettingT<GameSettingCollection> fAggroRadiusViolatedWarnAttackRadiusMult;
@@ -515,8 +515,8 @@ extern float AITimer_fTimer;
 // src: PC_PDB_2019 0x140e4b750
 void AIProcess::ComputeIsAggroRadiusViolated(Actor *apActor) {
   if (!apActor->GetActorBase()->ai.HasAnAggroRadius() ||
-      apActor->IsInCombatWithActor(pPlayer_2) ||
-      !apActor->GetShouldAttackActor(pPlayer_2, 1))
+      apActor->IsInCombatWithActor(pPlayer) ||
+      !apActor->GetShouldAttackActor(pPlayer, 1))
     return;
   float faggroRadius;
   if (static_cast<float>(apActor->GetActorBase()->ai.GetAggroRadius(2)) >
@@ -529,13 +529,13 @@ void AIProcess::ComputeIsAggroRadiusViolated(Actor *apActor) {
   }
   if (faggroRadius > 0.0f) {
     bool bviolated = false;
-    HighProcessData *high = pPlayer_2->pCurrentProcess->pHigh;
+    HighProcessData *high = pPlayer->pCurrentProcess->pHigh;
     DetectionEvent *event = high ? high->pActorsGeneratedDetectionEvent : 0;
     if (event && AITimer_fTimer - event->fTimeStamp < 0.1f) {
       NiPoint3 offset = event->Location - apActor->position;
       if (offset.x * offset.x + offset.y * offset.y + offset.z * offset.z <
           faggroRadius * faggroRadius) {
-        apActor->ForceDetectEvent(*pPlayer_2, kAggroEvent, event->Location);
+        apActor->ForceDetectEvent(*pPlayer, kAggroEvent, event->Location);
         bviolated = true;
       }
     }
@@ -554,9 +554,9 @@ void AIProcess::ComputeIsAggroRadiusViolated(Actor *apActor) {
     }
     if (bviolated) {
       if (!Actor_GetActorAggression(apActor) && apActor->GetActorConfidence() == kCowardly)
-        StartCombatFleePackage(apActor, pPlayer_2);
+        StartCombatFleePackage(apActor, pPlayer);
       else
-        EnterCombat(apActor, pPlayer_2, 0);
+        EnterCombat(apActor, pPlayer, 0);
     }
   }
 }
@@ -1826,8 +1826,8 @@ public:
       m_pObject->ReleaseHandleRef();
   }
 };
-extern Actor *pPlayer_2;
-extern unsigned hPlayer_2, BSUntypedPointerHandle_21_5_hNull;
+extern Actor *pPlayer;
+extern unsigned hPlayer, BSUntypedPointerHandle_21_5_hNull;
 extern float appTimer_fDelta;
 extern float fTakeBackTimerSetting_uValue_str, fAIForceGreetingTimer_uValue_str;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -1903,13 +1903,13 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
                  ? static_cast<Actor *>(sptarget.m_pObject)
                  : 0;
   } else {
-    SetTarget(apActor, ObjectHandle(hPlayer_2));
+    SetTarget(apActor, ObjectHandle(hPlayer));
     BSPointerHandleManagerInterface<TESObjectREFR,
                                     HandleManager>::GetSmartPointer(hTarget,
                                                                     sptarget);
   }
   if (!pactor)
-    pactor = pPlayer_2;
+    pactor = pPlayer;
   if (pHigh->fTakeBackTimer == -1.0f)
     pHigh->fTakeBackTimer = fTakeBackTimerSetting_uValue_str;
   else
@@ -1930,19 +1930,19 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
       AIProcess_ProcessTravel(this, apActor, false, false, 0x81, false);
     else
       AIProcess_ProcessTravel(this, apActor, false, false, 0x41, false);
-  } else if (!AIProcess_GetCurrentActionComplete(this) && !Actor_CalculateIsFacingActor(apActor, pPlayer_2)) {
-    apActor->RequestRotate(pPlayer_2->data.Location, FLT_MIN);
+  } else if (!AIProcess_GetCurrentActionComplete(this) && !Actor_CalculateIsFacingActor(apActor, pPlayer)) {
+    apActor->RequestRotate(pPlayer->data.Location, FLT_MIN);
   } else if (!AIProcess_GetCurrentActionComplete(this)) {
     apActor->movement.methods->SetWeaponState(&apActor->movement, 4);
-    Actor *player = pPlayer_2;
+    Actor *player = pPlayer;
     ActorHandle handle = GetDialogueHandle(player);
     apActor->hDialogueItemTarget = handle.value;
     pHigh->bActivateAnim = true;
     AIProcess_StopCurrentIdle(this, *apActor, false, true);
     if (!IMovementState_RequestedMoving(&apActor->movement)) {
       AIProcess_SetCurrentActionComplete(this, true);
-      AIProcess_FindSpecialIdletoPlay(this, *apActor, DO_ACTION_ACTIVATE, pPlayer_2->data.pObjectReference,
-                    pPlayer_2);
+      AIProcess_FindSpecialIdletoPlay(this, *apActor, DO_ACTION_ACTIVATE, pPlayer->data.pObjectReference,
+                    pPlayer);
       CrimeList *list = ExtraDataList_GetPlayerCrimeList(apActor->spExtraList);
       while (list && list->m_item) {
         Crime *pcrime = list->m_item;

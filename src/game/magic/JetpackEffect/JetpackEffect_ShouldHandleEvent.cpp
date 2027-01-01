@@ -55,7 +55,7 @@ public:
     virtual bool ShouldHandleEvent(InputEvent const* apEvent);
 };
 
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 extern "C" BSFixedString UserEvents_QJump_JumpStr;      // JumpStr
 extern "C" unsigned int UserEvents_QJump_local_static_guard;       // JumpStr init guard
 extern "C" void atexit_UserEvents_QJump_JumpStr();             // JumpStr teardown, registered with atexit
@@ -65,7 +65,7 @@ inline void* operator new(size_t, void* apWhere) throw() { return apWhere; }
 // src: PC_PDB_2019 0x140c608e0
 bool JetpackEffect::ShouldHandleEvent(InputEvent const* apEvent)
 {
-    Actor* pTarget = pPlayer_2;
+    Actor* pTarget = pPlayer;
     if (GetTarget() == pTarget)
     {
         if (!(UserEvents_QJump_local_static_guard & 1))

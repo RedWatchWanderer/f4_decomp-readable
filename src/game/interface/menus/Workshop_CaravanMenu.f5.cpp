@@ -85,7 +85,7 @@ struct PlayerCharacter {
     unsigned char field_0000[0x8b0];
     TESWorldSpace* pCachedWorldspace;
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float fPotentialVassalDistance_uValue_str;
 template<class T, class Manager> struct BSPointerHandleManagerInterface {
     typedef T Object;
@@ -118,7 +118,7 @@ bool lambda_ab131299b07137ee5991641e2f4c3c34::operator()(WorkshopPtr OwnedWorksh
     bool matchingParents = false;
     TESWorldSpace* ptestWorld2 = OwnedWorkshop.m_pObject->GetWorldspace();
     if (!ptestWorld2)
-        ptestWorld2 = pPlayer_2->pCachedWorldspace;
+        ptestWorld2 = pPlayer->pCachedWorldspace;
     while (CompareWorkshop.m_pObject && !matchingParents && ptestWorld2)
     {
         TESWorldSpace* ptestWorld1 = CompareWorkshop.m_pObject->GetWorldspace();
@@ -207,7 +207,7 @@ struct PlayerCharacter {
     unsigned char field_0000[0x8b0];
     TESWorldSpace* pCachedWorldspace;
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float fPotentialVassalDistance_uValue_str;
 template<class T, class Manager> struct BSPointerHandleManagerInterface {
     typedef T Object;
@@ -240,7 +240,7 @@ bool lambda_cee154a69a2c89ef8887db0d52f61c00::operator()(WorkshopPtr OwnedWorksh
     bool matchingParents = false;
     TESWorldSpace* ptestWorld2 = OwnedWorkshop.m_pObject->GetWorldspace();
     if (!ptestWorld2)
-        ptestWorld2 = pPlayer_2->pCachedWorldspace;
+        ptestWorld2 = pPlayer->pCachedWorldspace;
     while (CompareWorkshop.m_pObject && !matchingParents && ptestWorld2)
     {
         TESWorldSpace* ptestWorld1 = CompareWorkshop.m_pObject->GetWorldspace();

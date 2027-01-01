@@ -115,8 +115,10 @@ int GameScript_st_Utility_GetCurrentStackID(int apVM, int auiStackID)
 
 // @f4 0x141451f00  game/script/bindings/BGSUtilityBindings.cpp:178
 namespace ns_GameScript_GetSetting {
-extern void* SettingT_INIPrefSettingCollection_pCollection;
-extern void* SettingT_INISettingCollection_pCollection;
+class INIPrefSettingCollection;
+extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
+class INISettingCollection;
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 void SettingT_INISettingCollection_InitCollection();
 void SettingT_INIPrefSettingCollection_InitCollection();
@@ -233,8 +235,10 @@ struct Setting
 };
 
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable_2[];  // CachedErrorMessageImpl<char *> vftable
-extern void* SettingT_INIPrefSettingCollection_pCollection;                   // INIPrefSettingCollection::pCollection
-extern void* SettingT_INISettingCollection_pCollection;                   // INISettingCollection::pCollection
+class INIPrefSettingCollection;
+extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;                   // INIPrefSettingCollection::pCollection
+class INISettingCollection;
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;                   // INISettingCollection::pCollection
 
 extern "C" {
 const char* BSFixedString_QString(BSFixedString* self);                       // BSFixedString::QString

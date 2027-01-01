@@ -840,7 +840,7 @@ extern SettingT<INISettingCollection> bAccumulateInstantDamage;
 extern SettingT<INISettingCollection> uInstantRadiationDisplayDurationMS;
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 PlayerRadiationDamageData::PlayerRadiationDamageData(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect) :
     spEffect(arspEffect)
@@ -881,7 +881,7 @@ bool PlayerRadiationDamageData::IsIngestionDamage() const
 
 void HUDRadiationModel::AcquireActiveRadiationEffects()
 {
-    if (pPlayer_2)
+    if (pPlayer)
     {
         auto addRadsEffect = [this](const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect) -> BSContainer::ForEachResult
         {
@@ -892,7 +892,7 @@ void HUDRadiationModel::AcquireActiveRadiationEffects()
             }
             return BSContainer::Continue;
         };
-        pPlayer_2->ForEachActiveEffect(addRadsEffect);
+        pPlayer->ForEachActiveEffect(addRadsEffect);
     }
 }
 
@@ -1121,7 +1121,7 @@ namespace PowerArmor
     bool QActorInPowerArmor(const Actor& arActor);
 }
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const float fPowerArmorEnvironmentalRadsMultiplier_uValue_str;
 
 
@@ -1275,7 +1275,7 @@ float HUDRadiationModel::CalculateEnvironmentalDamage()
     BSAutoLock<BSSpinLock> locker(RadiationDamageArrayLock);
     float environmentalDamage = 0.0f;
     EnvironmentalDamageA.ConditionalRemove(SumEnvironmentalDamage(environmentalDamage), true);
-    if (PowerArmor::QActorInPowerArmor(*(Actor*)pPlayer_2))
+    if (PowerArmor::QActorInPowerArmor(*(Actor*)pPlayer))
         environmentalDamage *= fPowerArmorEnvironmentalRadsMultiplier_uValue_str;
     return environmentalDamage;
 }
@@ -1674,7 +1674,7 @@ extern SettingT<INISettingCollection> bAccumulateInstantDamage;
 extern SettingT<INISettingCollection> uInstantRadiationDisplayDurationMS;
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 bool PlayerRadiationDamageData::operator==(const PlayerRadiationDamageData& arRHS) const
 {

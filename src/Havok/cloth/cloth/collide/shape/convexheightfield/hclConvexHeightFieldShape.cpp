@@ -238,7 +238,7 @@ PositionAndRadius& hclConvexHeightFieldShape_BoundingVolume_ctor(PositionAndRadi
 }
 
 // @f4 0x141f84710  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.cpp:136
-extern const unsigned char hkVector4Comparison_maskToLastIndex_2[16];  // src: reasoned name, last set component
+extern const unsigned char hkVector4Comparison_maskToLastIndex[16];  // src: reasoned name, last set component
 extern const __m128 xmm_3f0000003f0000003f0000003f000000;  // src: reasoned name, half scale
 extern const __m128 magicQuad_hclConvexHeightFieldShape;  // src: PC_PDB_2019, magicQuad
 
@@ -282,7 +282,7 @@ void hclConvexHeightFieldShape::_resolve(
     const hkVector4fComparison xyzMask =
         hkVector4fComparison::convert(_mm_castsi128_ps(_mm_setr_epi32(-1, -1, -1, 0)));
     isMax.setAnd(isMax, xyzMask);
-    const unsigned int axis = hkVector4Comparison_maskToLastIndex_2[isMax.getMask()];
+    const unsigned int axis = hkVector4Comparison_maskToLastIndex[isMax.getMask()];
 
     const __m128 zero = _mm_setzero_ps();
     if (mapSpaceDir.m_quad.m128_f32[axis] < _mm_cvtss_f32(zero))

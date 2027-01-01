@@ -51,7 +51,7 @@ class Unknown_MusicArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 // Moves the music type at an index to its place in the priority order.
 void BSTBinaryHeap_MoveUp_BSIMusicType(Unknown_MusicArray* apArray, uint32_t auiIndex);
 
-extern BSIMusicType* pCurrent_2;
+extern BSIMusicType* pCurrent;
 extern Unknown_MusicArray MusicQueue;
 extern BSTEventSource<BSMusicEvent> MESource;
 extern BSIMusicType NoMusicType;
@@ -77,7 +77,7 @@ void BSMusicManager::InitSDM()
         }
         BSTBinaryHeap_MoveUp_BSIMusicType(&MusicQueue, index);
     }
-    pCurrent_2 = &NoMusicType;
+    pCurrent = &NoMusicType;
     MESource.RegisterSink(&MESink);
 }
 
@@ -215,7 +215,7 @@ public:
     }
 };
 
-extern BSIMusicType* pCurrent_2;
+extern BSIMusicType* pCurrent;
 extern uint32_t uiPauseCount;
 extern BSSpinLock MusicLock;
 extern Unknown_MusicArray MusicQueue;
@@ -264,9 +264,9 @@ BSEventNotifyControl MusicEventSink::MusicEventSink_ProcessEvent(const BSMusicEv
     case BSMusicEvent::MUSIC_REMOVE:
     case BSMusicEvent::MUSIC_REMOVE_IMMEDIATE:
         if (aEvt.pMusicType) {
-            if (pCurrent_2 == aEvt.pMusicType) {
-                pCurrent_2->uiFlags |= BSIMusicType::MST_REMOVAL_QUEUED;
-                pCurrent_2->DoFinish(aEvt.eMsgType == BSMusicEvent::MUSIC_REMOVE_IMMEDIATE);
+            if (pCurrent == aEvt.pMusicType) {
+                pCurrent->uiFlags |= BSIMusicType::MST_REMOVAL_QUEUED;
+                pCurrent->DoFinish(aEvt.eMsgType == BSMusicEvent::MUSIC_REMOVE_IMMEDIATE);
             } else {
                 aEvt.pMusicType->DoFinish(true);
                 for (uint32_t i = 0; i < MusicQueue.size; ++i) {
@@ -279,16 +279,16 @@ BSEventNotifyControl MusicEventSink::MusicEventSink_ProcessEvent(const BSMusicEv
         }
         break;
     case BSMusicEvent::MUSIC_PAUSE:
-        if (pCurrent_2 && uiPauseCount == 0 && pCurrent_2->eTypeStatus != 2) {
-            pCurrent_2->DoPause();
+        if (pCurrent && uiPauseCount == 0 && pCurrent->eTypeStatus != 2) {
+            pCurrent->DoPause();
         }
         ++uiPauseCount;
         break;
     case BSMusicEvent::MUSIC_UNPAUSE:
         if (uiPauseCount) {
             --uiPauseCount;
-            if (pCurrent_2 && uiPauseCount == 0 && pCurrent_2->eTypeStatus == 2) {
-                pCurrent_2->DoPlay();
+            if (pCurrent && uiPauseCount == 0 && pCurrent->eTypeStatus == 2) {
+                pCurrent->DoPlay();
             }
         }
         break;

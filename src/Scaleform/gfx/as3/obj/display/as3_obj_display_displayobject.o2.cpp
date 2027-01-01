@@ -563,7 +563,8 @@ public:
 
 }  // namespace Scaleform
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 template class Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::DisplayObjectBase>,
                                       Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::DisplayObjectBase>, 2>,
@@ -8629,7 +8630,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_MovieClip_scalar_deleting_dtor
 
 // @f4 0x14224dff0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_scalar_deleting_dtor {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_FrameScript_Clear(void* object);
 extern "C" void Scaleform_GFx_AS3_Instances_fl_display_Sprite_dtor(void* object);

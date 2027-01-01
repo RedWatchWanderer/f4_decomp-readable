@@ -119,13 +119,13 @@ public:
     static bool HandleEntryPoint(ENTRY_POINT entryPoint, Actor* actor, ...);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 namespace GamePlayFormulas {
 // src: PC_PDB_2019 0x140665370
 unsigned int GetAdjustedScrapCount(const TESForm& arRewardItem, unsigned int aOriginalCount, bool aBuildable, bool aMiscItem) {
     float multiplier = aBuildable ? 0.5f : 1.0f;
-    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModScrapReward, reinterpret_cast<Actor*>(pPlayer_2), &multiplier);
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModScrapReward, reinterpret_cast<Actor*>(pPlayer), &multiplier);
     aOriginalCount = static_cast<unsigned int>(aOriginalCount * multiplier);
     if (!aMiscItem) {
         const TESForm* form = &arRewardItem;

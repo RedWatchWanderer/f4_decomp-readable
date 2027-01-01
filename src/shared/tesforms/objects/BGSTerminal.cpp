@@ -746,7 +746,7 @@ public:
 
 
 extern SettingT<GameSettingCollection> fHackLevelMult; // src: PC_PDB_2019 0x1436e29f8
-extern Actor* pPlayer_2; // src: PDB 1.10.155 pPlayer
+extern Actor* pPlayer; // src: PDB 1.10.155 pPlayer
 
 // src: PC_PDB_2019 0x1403080b0
 class BGSTerminal
@@ -765,7 +765,7 @@ LOCK_LEVEL BGSTerminal::GetHackDifficultyLockLevel(TESObjectREFR* apRef)
         difficulty = plock->GetLockLevel(apRef);
         if (plock->IsLeveled())
         {
-            const unsigned short level = apRef ? apRef->GetCalcLevel(false) : pPlayer_2->GetLevel();
+            const unsigned short level = apRef ? apRef->GetCalcLevel(false) : pPlayer->GetLevel();
             const int maxDifficulty = LL_VERYHARD;
             const int adjustment = static_cast<int>(static_cast<unsigned int>(
                 fHackLevelMult.uValue.f * level));
@@ -893,7 +893,7 @@ public:
 class BGSTerminal;
 
 extern Actor_BGSTerminal_Activate* TESObjectREFR_pPlayerRefr;
-extern PlayerData_BGSTerminal_Activate* pPlayer_2;
+extern PlayerData_BGSTerminal_Activate* pPlayer;
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -946,9 +946,9 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
     {
         if (bplayerActivated)
         {
-            pPlayer_2->state = 0;
+            pPlayer->state = 0;
             SitWaitMenu_OnExitFurniture();
-            ProcessLists_AIProcess_GetOccupiedFurniture* lists = pPlayer_2->pCurrentProcess;
+            ProcessLists_AIProcess_GetOccupiedFurniture* lists = pPlayer->pCurrentProcess;
             ObjectRefHandle handle(lists ? ObjectRefHandle(lists->GetHandle_AIProcess_GetOccupiedFurniture()) : ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull));
             TESObjectREFR* spoccupiedFurniture = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, spoccupiedFurniture);
@@ -978,7 +978,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
             bool blockedOut;
             uint32_t tmp;
             PlayerData_BGSTerminal_Activate* data;
-            if (bplayerActivated && (data = pPlayer_2)->IsKnown_PlayerCharacter_IsLockedOutOfTerminal(TESObjectREFR_GetHandle(apItemActivated, &tmp)))
+            if (bplayerActivated && (data = pPlayer)->IsKnown_PlayerCharacter_IsLockedOutOfTerminal(TESObjectREFR_GetHandle(apItemActivated, &tmp)))
                 blockedOut = true;
             else
                 blockedOut = false;
@@ -1022,7 +1022,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
 
         uint32_t uiLOSCount = 1;
         if (bplayerActivated && apItemActivated && TESObjectREFR_GetHasOwner(apItemActivated) && !TESObjectREFR_IsAnOwner(apItemActivated, apActionRef, true, 0) &&
-            ProcessLists_RequestHighestDetectionLevelAgainstActor(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer_2, &uiLOSCount) > 0)
+            ProcessLists_RequestHighestDetectionLevelAgainstActor(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer, &uiLOSCount) > 0)
         {
             Actor_TrespassAlarm(apActionRef, apItemActivated, TESObjectREFR_GetOwner(apItemActivated), -1);
         }

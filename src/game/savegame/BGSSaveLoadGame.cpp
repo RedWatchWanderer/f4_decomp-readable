@@ -245,7 +245,8 @@ void BGSSaveLoadGame_Create()
 namespace ns_BGSSaveLoadGame_Destroy {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
@@ -4706,7 +4707,8 @@ struct Handler
 
 void TESObjectCELL_AddReference_TESObjectCELL_Reference(void* a, void* b, int c);
 void BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(void* a, void* b, void* c);
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 struct TESForm
 {

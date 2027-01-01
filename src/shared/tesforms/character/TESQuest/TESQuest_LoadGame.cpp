@@ -34,7 +34,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle
 
 // Q14: the null handle and the player's handle, bound by address in the symbol map.
 extern const RefHandle BSUntypedPointerHandle_21_5_hNull;
-extern RefHandle hPlayer_2;
+extern RefHandle hPlayer;
 
 extern BSFixedString BGSRefAlias_Type;
 extern BSFixedString BGSRefAlias_CollType;
@@ -666,7 +666,7 @@ void TESQuest::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 					RefHandle hcreateat = BSUntypedPointerHandle_21_5_hNull;
 					unsigned int uiCreateAtID = pRefAlias->GetCreateAtAliasID();
 					if (uiCreateAtID == (unsigned int)-2)
-						hcreateat = hPlayer_2;
+						hcreateat = hPlayer;
 					else
 					{
 						unsigned int uiCreateAtIndex = GetAliasIndex(uiCreateAtID);

@@ -106,7 +106,7 @@ public:
 };
 
 // a .data pointer with no name in the shared map: the game world instance (src: PDB 1.10.155)
-extern TES* tes_2;
+extern TES* tes;
 
 // a string literal with no name in the shared map: the empty cell name (src: PDB 1.10.155)
 extern const char str_empty[];
@@ -220,7 +220,7 @@ public:
 };
 
 // a .data pointer with no name in the shared map: the player reference (src: PDB 1.10.155)
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // the null handle (src: PDB 1.10.155)
 extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
@@ -361,9 +361,9 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESDataHandler::C
             short sCellX = static_cast<short>(WorldToCellCoord(aLocation.x));  // Q14: cell column, kept for the bytes (the PDB lists no such local)
             short sCellY = static_cast<short>(WorldToCellCoord(aLocation.y));  // Q14: cell row, kept for the bytes (the PDB lists no such local)
             pnewparent = apWorld->GetCellFromKey((static_cast<short>(sCellX) << 16) | static_cast<unsigned short>(sCellY));
-            if (!pnewparent || !tes_2->IsCellLoaded(pnewparent, false))
+            if (!pnewparent || !tes->IsCellLoaded(pnewparent, false))
             {
-                if (apWorld == pPlayer_2->GetWorldSpace())
+                if (apWorld == pPlayer->GetWorldSpace())
                     pnewparent = apWorld->GetSkyCell();
             }
         }
@@ -371,7 +371,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESDataHandler::C
         {
             pnewparent = apInterior;
         }
-        if (pnewparent && tes_2->IsCellLoaded(pnewparent, false))
+        if (pnewparent && tes->IsCellLoaded(pnewparent, false))
         {
             NiMatrix3 rot;
             rot.FromEulerAnglesZYX(aDirection.z, aDirection.y, aDirection.x);

@@ -41,7 +41,8 @@ void init_hkbHandIkControlDataClass()
 }
 
 // @f4 0x142b012e0  Havok/behavior/behavior/classes/reflections/hkbHandIkControlDataReflection.cpp:208
-extern void* hkbHandIkControlDataHandleChangeModeEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbHandIkControlDataHandleChangeModeEnum;
 extern void* hkbHandIkControlDataClass_Members_10_m_enum;
 
 void* init_hkbHandIkControlDataClass_Members()

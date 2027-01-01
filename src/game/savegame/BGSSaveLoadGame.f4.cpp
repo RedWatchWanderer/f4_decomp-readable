@@ -107,8 +107,8 @@ public:
   char queueData[0x1424];
   int eLoadingQueuedPriority;
 };
-extern IOManager *pIOManager_2;
-extern TES *tes_2;
+extern IOManager *pIOManager;
+extern TES *tes;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern long SaveLoadInitFormsLock;
 extern __declspec(thread) unsigned BGSSaveLoadGame_iThreadSpecificFlags;
@@ -213,7 +213,7 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
   BGSSaveLoadGame_iThreadSpecificFlags |= 8;
   iGlobalFlags |= 8;
   if (abLoadModels)
-    pIOManager_2->eLoadingQueuedPriority = 5;
+    pIOManager->eLoadingQueuedPriority = 5;
   BGSLoadFormBuffer lfb;
   for (unsigned i = 0; i < FormDataArray.size; ++i) {
     BGSLoadFormData *data = FormDataArray[i];
@@ -226,10 +226,10 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
     }
   }
   if (abLoadModels) {
-    TES_QueueReferencesForAttachedCells(tes_2);
-    IOManager_Resume(pIOManager_2);
-    IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_VERY_LOW);
-    TES_ActivateAllSubmergedReferencesIslands(tes_2);
+    TES_QueueReferencesForAttachedCells(tes);
+    IOManager_Resume(pIOManager);
+    IOManager_LoadQueuedPriority(pIOManager, IO_TASK_PRIORITY_VERY_LOW);
+    TES_ActivateAllSubmergedReferencesIslands(tes);
   }
   BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(&QueuedSubBuffersMap);
   if (!Main_CheckForExit()) {

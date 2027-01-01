@@ -561,7 +561,7 @@ struct PlayerCharacter {
     BGSInventoryList* inventoryList;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 namespace PipboyInventoryUtils {
 
@@ -571,7 +571,7 @@ uint32_t GetPlayerUnderwearType()  // src: PC_PDB_2019 0x140c0abb0
     uint32_t undiesType = 0;
     CountItems functor;
     functor.count = &undiesType;
-    BGSInventoryList* list = pPlayer_2->inventoryList;
+    BGSInventoryList* list = pPlayer->inventoryList;
     if (list) {
         BSAutoReadLock locker(&list->lock);
         struct Cursor { BGSInventoryItem* item; } cursor = { list->items.begin() };
@@ -892,7 +892,7 @@ struct InventorySources
     uint8_t source220[8];        // +0x220
 };
 
-extern InventorySources* pPlayer_2;
+extern InventorySources* pPlayer;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
@@ -910,12 +910,12 @@ void BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_UnregisterSink(voi
 
 void PipboyInventoryData_DoClearSink(PipboyInventoryData* data)
 {
-    if (pPlayer_2)
+    if (pPlayer)
     {
-        BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_UnregisterSink(pPlayer_2->source220, data ? &data->sinkB0 : 0);
-        BSTEventSource_PerkValueEvents_PerkValueChangedEvent_UnregisterSink(pPlayer_2->source1C8, data ? &data->sinkB8 : 0);
-        BSTEventSource_ActorValueEvents_ActorValueChangedEvent_UnregisterSink(pPlayer_2->source60, data ? &data->sinkA8 : 0);
-        TESObjectREFR_UnregisterInventoryEventSink(pPlayer_2, data ? &data->sink98 : 0);
+        BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_UnregisterSink(pPlayer->source220, data ? &data->sinkB0 : 0);
+        BSTEventSource_PerkValueEvents_PerkValueChangedEvent_UnregisterSink(pPlayer->source1C8, data ? &data->sinkB8 : 0);
+        BSTEventSource_ActorValueEvents_ActorValueChangedEvent_UnregisterSink(pPlayer->source60, data ? &data->sinkA8 : 0);
+        TESObjectREFR_UnregisterInventoryEventSink(pPlayer, data ? &data->sink98 : 0);
     }
     BSTEventSource_ActorEquipManagerEvent_Event_UnregisterSink(BSTSingletonSDMBase_pinstanceS_ActorEquipManager + 8, data ? &data->sinkA0 : 0);
     BSTEventSource_InventoryInterface_FavoriteChangedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface + 0x60, data ? &data->sinkC0 : 0);
@@ -1253,8 +1253,9 @@ struct Event
 
 struct PipboyInventoryData;
 
-extern uint32_t hPlayer_2;
-extern void* pPlayer_2;
+extern uint32_t hPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PipboyDataGroup_LockDataGroup(PipboyInventoryData* data);
 void PipboyDataGroup_UnlockDataGroup(PipboyInventoryData* data);
 void PipboyInventoryData_ClearAllItems(PipboyInventoryData* data);
@@ -1274,7 +1275,7 @@ struct PipboyInventoryData
 
 int PipboyInventoryData::PipboyInventoryData_ProcessEvent_BGSInventoryListEvent(Event* arEvent)
 {
-    if (arEvent->hOwner == hPlayer_2)
+    if (arEvent->hOwner == hPlayer)
     {
         PipboyInventoryData* data = Owner();
         PipboyDataGroup_LockDataGroup(data);
@@ -1285,7 +1286,7 @@ int PipboyInventoryData::PipboyInventoryData_ProcessEvent_BGSInventoryListEvent(
         }
         else if (arEvent->pObjAffected)
         {
-            void* pinventoryItem = TESObjectREFR_GetInventoryItem(pPlayer_2, arEvent->pObjAffected);
+            void* pinventoryItem = TESObjectREFR_GetInventoryItem(pPlayer, arEvent->pObjAffected);
             Stack* pstack = BGSInventoryItem_GetStackAt(pinventoryItem, arEvent->uiStackId);
             uint16_t type = arEvent->ChangeType;
             if (type == 3 || (pstack && !(bool)((pstack->usFlags >> 5) & 1)))
@@ -1325,7 +1326,7 @@ extern "C" uint32_t PipboyInventoryUtils_GetPlayerUnderwearType();
 extern "C" void* PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(void* owner, const uint64_t* key);
 extern "C" void PipboyInventoryData_QueueItemCardRepopulate(void* self, uint32_t arg);
 extern "C" void PipboyDataGroup_UnlockDataGroup(void* self);
-extern "C" uint64_t pPlayer_2;
+extern "C" uint64_t pPlayer;
 extern "C" uint64_t PipboyInventoryData_UnderwearTypeKeySC;
 
 struct PipboyInventoryData {
@@ -1347,13 +1348,13 @@ struct ScatterEntry {
 
 extern "C" int PipboyInventoryData_ProcessEvent_ActorEquipManagerEvent(PipboyInventoryData* self, Event* arEvent)
 {
-    if (arEvent->pActorAffected == pPlayer_2) {
+    if (arEvent->pActorAffected == pPlayer) {
         uint8_t* base = reinterpret_cast<uint8_t*>(self) - 0xa0;
         PipboyDataGroup_LockDataGroup(base);
         void* p = *reinterpret_cast<void**>(arEvent->pItemAffected);
         uint32_t formType = *(reinterpret_cast<uint8_t*>(p) + 0x1a);
         if (formType == 0x1d || formType == 0x2b) {
-            void* pinventoryItem = TESObjectREFR_GetInventoryItem(reinterpret_cast<void*>(pPlayer_2));
+            void* pinventoryItem = TESObjectREFR_GetInventoryItem(reinterpret_cast<void*>(pPlayer));
             if (pinventoryItem != nullptr) {
                 PipboyInventoryData_RepopulateItem(base, pinventoryItem);
             }
@@ -1379,12 +1380,12 @@ extern "C" int PipboyInventoryData_ProcessEvent_ActorEquipManagerEvent(PipboyInv
 // @f4 0x140c0d0e0  game/interface/PipboyInventoryData.cpp:2462
 namespace ns_PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent {
 void PipboyInventoryData_QueueItemCardRepopulate(char*, uint32_t);
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent(char* self, char* arEvent)
 {
-    uint32_t value1 = hPlayer_2;
+    uint32_t value1 = hPlayer;
     uint32_t value2 = *reinterpret_cast<uint32_t*>(arEvent);
     if (value2 == value1) {
         char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
@@ -1404,12 +1405,12 @@ uint32_t PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent(char* self, char
 // @f4 0x140c0d150  game/interface/PipboyInventoryData.cpp:2495
 namespace ns_PipboyInventoryData_ProcessEvent_PerkValueChangedEvent {
 void PipboyInventoryData_QueueItemCardRepopulate(char*, uint32_t);
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_ProcessEvent_PerkValueChangedEvent(char* self, char* arEvent)
 {
-    uint32_t value1 = hPlayer_2;
+    uint32_t value1 = hPlayer;
     uint32_t value2 = *reinterpret_cast<uint32_t*>((arEvent + 0x4));
     if (value2 == value1) {
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), WEAP_ID);
@@ -1469,7 +1470,7 @@ struct PlayerCharacter
     BGSNote* pCurrHolotape;     // A40
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class PipboyValue
 {
@@ -1556,14 +1557,14 @@ struct PipboyInventoryData
 
 inline BGSScene* GetHolotapeForm()
 {
-    BGSNote* holotape = pPlayer_2->pCurrHolotape;
+    BGSNote* holotape = pPlayer->pCurrHolotape;
     return holotape->BGSNote_GetNoteScene();
 }
 
 int PipboyInventoryData::PipboyInventoryData_ProcessEvent_HolotapeStateChanged(const void*, void*)
 {
     bool playing;
-    if (pPlayer_2->pCurrHolotape && pPlayer_2->IsHolotapePlaying(false) && !GetHolotapeForm()->IsPlaying())
+    if (pPlayer->pCurrHolotape && pPlayer->IsHolotapePlaying(false) && !GetHolotapeForm()->IsPlaying())
         playing = true;
     else
         playing = false;
@@ -1623,7 +1624,7 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint32_t aData, uint32_t aSize);
 }
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 void PipboyDataGroup_LockDataGroup(void* apThis);
@@ -1681,7 +1682,7 @@ protected:
 // src: PC_PDB_2019 0x140c0d2f0
 BSEventNotifyControl PipboyInventoryData::ProcessEvent(const BGSInventoryItemEvent::Event& rEvent, BSTEventSource<BGSInventoryItemEvent::Event>* apSource) {
     (void)apSource;
-    if (rEvent.hOwner == hPlayer_2) {
+    if (rEvent.hOwner == hPlayer) {
         PipboyDataGroup_LockDataGroup(this);
         const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(rEvent.hItem);
         if (pitem) {
@@ -1961,7 +1962,7 @@ public:
   unsigned uiID;
 };
 } // namespace InventoryInterface
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
@@ -2102,7 +2103,7 @@ void PipboyInventoryData::CreateItemInData(
   StackEntry *pnewStackEntry =
       storage
           ? new (storage)
-                StackEntry(pPlayer_2->GetHandle(), apInventoryItem->pObject)
+                StackEntry(pPlayer->GetHandle(), apInventoryItem->pObject)
           : 0;
   pnewStackEntry->pLinkedObject = pnewItemData;
   int formID = apInventoryItem->pObject->iFormID;
@@ -2877,7 +2878,7 @@ struct PlayerCharacter {
   char playerData[0xd80];
   TESObjectREFR* weaponAmmoRef;
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 class BGSInventoryItem {
 public:
   struct Stack {
@@ -2970,7 +2971,7 @@ void PipboyInventoryData::RepopulateItem(const BGSInventoryItem* apInventoryItem
             same = operator_eq_char_BSFixedStringCS(BGSLocalizedString_QString(&pammo->shortDesc), text);
           }
           if (!same) continue;
-          if (TESAmmo_GetReloadsWithAmmoRef(pammo) && pPlayer_2->weaponAmmoRef) {
+          if (TESAmmo_GetReloadsWithAmmoRef(pammo) && pPlayer->weaponAmmoRef) {
             PipboyPrimitiveValue_BSFixedStringCS* amount = PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS(stats->GetObject(j), PipboyInventoryData_ValueKeySC);
             if (amount) amount->Set("-");
           } else {
@@ -4013,7 +4014,8 @@ struct Context
     BSScrapArray_BSTTuple_unsigned_int_float* aDamageValuesPerType;
 };
 
-extern "C" GlobalState* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 void* EffectSetting_GetResistanceVariable(EffectSetting* object);
 float EffectItem_GetMagnitude(EffectItem* arg);
@@ -4027,7 +4029,7 @@ int PipboyInventoryData_lambda_e2ac6d63_operator_call(Context* context, EffectIt
     {
     void* pinfo = EffectSetting_GetResistanceVariable(object);
     float mag = EffectItem_GetMagnitude(arg);
-    BGSEntryPoint_HandleEntryPoint(0x1d, (*&pPlayer_2), context->enchantment, context->unknownTarget, &mag);
+    BGSEntryPoint_HandleEntryPoint(0x1d, (*&pPlayer), context->enchantment, context->unknownTarget, &mag);
 
     if (pinfo != 0 && mag > 0.0f)
     {
@@ -4698,7 +4700,8 @@ extern char MemoryManager_Instance_cbuffer[];                  // the memory man
 extern unsigned int MemoryManager_Instance_uiinitFence;            // its one-time init state
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;         // the shared empty fixed string
 extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;            // its one-time init guard
-extern unsigned __int64 pPlayer_2;        // the player reference
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;        // the player reference
 extern BSFixedStringCS PipboyInventoryData_DurationKeySC;         // the duration key
 extern BSFixedStringCS PipboyInventoryData_ShowAsPercentKeySC;         // the show-as-percent key
 extern BSFixedStringCS PipboyInventoryData_ScaleWithDurationKeySC;         // the show-as-duration key
@@ -4712,8 +4715,8 @@ ForEachResult PipboyInventoryData_lambda_5333a19a_operator_call(ItemCardContext*
 {
 	if (((unsigned char)(apItem->pEffectSetting->data.iFlags >> 15) & 1) != 0
 		|| (!*pContext->isSyringerAmmo
-			&& (!TESCondition_IsTrue_TESObjectREFR(&apItem->Conditions, (TESObjectREFR*)pPlayer_2, (TESObjectREFR*)pPlayer_2)
-				|| !EffectSetting_CheckConditions(apItem->pEffectSetting, (TESObjectREFR*)pPlayer_2, (TESObjectREFR*)pPlayer_2))))
+			&& (!TESCondition_IsTrue_TESObjectREFR(&apItem->Conditions, (TESObjectREFR*)pPlayer, (TESObjectREFR*)pPlayer)
+				|| !EffectSetting_CheckConditions(apItem->pEffectSetting, (TESObjectREFR*)pPlayer, (TESObjectREFR*)pPlayer))))
 	{
 		return ForEachResult::Continue;
 	}
@@ -4915,7 +4918,8 @@ uint32_t PipboyInventoryData_lambda_21694398_operator_call(EffectItem* apItem, u
 
 // @f4 0x140c140a0  game/interface/PipboyInventoryData.cpp:1673
 namespace ns_PipboyInventoryData_lambda_2be16369_operator_call {
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 class Str_BSFixedStringCS_dtor
 {
@@ -4974,7 +4978,7 @@ int PipboyInventoryData_lambda_2be16369_operator_call(Ctx* self, EffectItem* ref
 {
     if (ref->pEffectSetting && !ref->pEffectSetting->IsFlagSet())
     {
-        if (TESCondition_IsTrue_TESObjectREFR(ref->sub, pPlayer_2, pPlayer_2) && EffectSetting_CheckConditions(ref->pEffectSetting, pPlayer_2, pPlayer_2))
+        if (TESCondition_IsTrue_TESObjectREFR(ref->sub, pPlayer, pPlayer) && EffectSetting_CheckConditions(ref->pEffectSetting, pPlayer, pPlayer))
         {
             void* pinfo = *(void**)((char*)ref->pEffectSetting + 0xd8);
             float mag = EffectItem_GetMagnitude(ref);
@@ -5124,13 +5128,14 @@ struct ValueList {
     Iter end() const { Iter it; it.p = empty() ? 0 : data + size; return it; }
 };
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern ValueList* HC_ActorValueCausesAlchemyItemRepopulateList_pForm;
 int PlayerCharacter_GetDifficultyLevel(void*) throw();
 
 bool HC_ActorValueCausesAlchemyItemRepopulate(ActorValueInfo const& rActorValue)
 {
-    if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) == 6)
+    if (PlayerCharacter_GetDifficultyLevel(pPlayer) == 6)
     {
         if (HC_ActorValueCausesAlchemyItemRepopulateList_pForm != 0)
         {

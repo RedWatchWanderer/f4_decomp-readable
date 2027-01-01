@@ -94,7 +94,7 @@ extern uint8_t BGSTerrainManager_bEnabled;
 extern uint8_t bUseNewTerrainSystem_uValue_str;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TES* tes_2;
 extern BSSpinLock cameraTerrainLock;
 extern CamHolder* BGSTerrainManager_spLODRoot;
@@ -195,7 +195,7 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
     BGSTerrainManager_bCameraAboveMaxHeight = 0;
     if (!tes_2->pInteriorCell) {
         if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(3)) {
-            TESObjectCELL* pcurCell = pPlayer_2->parentCell;
+            TESObjectCELL* pcurCell = pPlayer->parentCell;
             if (pcurCell) {
                 fmaxHeight = 1.17549435e-38f;
                 if (pcurCell->GetMaxHeightAtPoint(aViewPos, fmaxHeight)) {
@@ -259,7 +259,7 @@ void BGSTerrainManager::Update(const NiPoint3& aViewPos, const UPDATE_TYPE& aeUp
             LoadedRectUpdateDelay--;
         }
         if (pRootNode) {
-            TESObjectCELL* playerCell = pPlayer_2->parentCell;
+            TESObjectCELL* playerCell = pPlayer->parentCell;
             if (bfullupdate || !bInitialUpdateDone) {
                 BGSTerrainManager_Show();
                 BGSTerrainNode* root = pRootNode;

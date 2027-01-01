@@ -1845,7 +1845,8 @@ bool TESBoundObject::GetActivateText(TESObjectREFR* apItemActivated, BSString& a
 namespace ns_TESBoundObject_CalculateDoFavor {
 class TESBoundObject;
 
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
 
@@ -1855,7 +1856,7 @@ uint32_t TESBoundObject_CalculateDoFavor(const TESBoundObject* object, Actor* ap
     {
         if (afMoralityMult > 2.0f)
         {
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer_2, nullptr, 0, 0, 1, 0);
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer, nullptr, 0, 0, 1, 0);
             return COMMAND_REFUSAL_MORAL;
         }
     }

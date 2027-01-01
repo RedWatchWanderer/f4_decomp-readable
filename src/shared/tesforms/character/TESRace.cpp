@@ -907,7 +907,8 @@ NiPoint3* TESRace::TESRace_GetWeight(int aeSex)
 // @f4 0x140602970  shared/tesforms/character/TESRace.cpp:1873
 namespace ns_TESRace_GetBodyPartData {
 extern "C" {
-    extern void* BGSBodyPartData_pDefaultBodyPartData;
+    class BGSBodyPartData;
+    extern BGSBodyPartData* BGSBodyPartData_pDefaultBodyPartData;
 }
 
 struct TESRace {
@@ -2148,7 +2149,8 @@ void TESRace::StripFacegenTextures(NiAVObject* apObj)
 
 // @f4 0x1406039a0  shared/tesforms/character/TESRace.cpp:3115
 namespace ns_TESRace_GetBloodImpactMaterial {
-extern "C" void* BGSBodyPartData_pDefaultBodyPartData;
+class BGSBodyPartData;
+extern "C" BGSBodyPartData* BGSBodyPartData_pDefaultBodyPartData;
 extern "C" layout::BGSBodyPart* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, int32_t id);
 
 struct TESRace {
@@ -2183,7 +2185,8 @@ extern "C" void* TESRace_GetBloodImpactMaterial(const TESRace* self, int32_t aeL
 
 // @f4 0x140603a00  shared/tesforms/character/TESRace.cpp:3136
 namespace ns_TESRace_GetDismemberBloodArt {
-extern "C" void* BGSBodyPartData_pDefaultBodyPartData;
+class BGSBodyPartData;
+extern "C" BGSBodyPartData* BGSBodyPartData_pDefaultBodyPartData;
 extern "C" layout::BGSBodyPart* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, uint32_t index);
 
 struct TESRace {
@@ -2234,7 +2237,8 @@ struct TESRace
     void* TESRace_GetMeatCapTextureSet(int index);
 };
 
-extern void* BGSBodyPartData_pDefaultBodyPartData;
+class BGSBodyPartData;
+extern BGSBodyPartData* BGSBodyPartData_pDefaultBodyPartData;
 BGSBodyPart* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* source, int index);
 
 void* TESRace::TESRace_GetMeatCapTextureSet(int aeLimb)
@@ -2256,7 +2260,8 @@ void* TESRace::TESRace_GetMeatCapTextureSet(int aeLimb)
 
 // @f4 0x140603ad0  shared/tesforms/character/TESRace.cpp:3188
 namespace ns_TESRace_GetMeatCollarTextureSet {
-extern "C" void* BGSBodyPartData_pDefaultBodyPartData;
+class BGSBodyPartData;
+extern "C" BGSBodyPartData* BGSBodyPartData_pDefaultBodyPartData;
 extern "C" layout::BGSBodyPart* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, int index);
 
 struct TESRace {

@@ -10,7 +10,7 @@ class PlayerCharacter : public Actor {
 public:
   ExtraDataList *GetExtraList() const { return spExtraList.pPtr; }
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 struct ExtraFollower;
 class ExtraDataList {
 public:
@@ -207,15 +207,15 @@ st_Game_GetPlayerFollowers(BSScript::IVirtualMachine *apVM, unsigned auiStackID,
                            void *) throw() {
   BSScript::ArrayWrapper<Actor *> result(*apVM);
   ActorArray temparray;
-  ReadLock lock(pPlayer_2->GetExtraList()->lock);
-  ExtraFollower *followers = ExtraDataList_GetFollowerExtra(pPlayer_2->GetExtraList());
+  ReadLock lock(pPlayer->GetExtraList()->lock);
+  ExtraFollower *followers = ExtraDataList_GetFollowerExtra(pPlayer->GetExtraList());
   if (followers) {
     ExtraFollower::Iterator it(followers->beginPtr());
     const ExtraFollower::Iterator last(followers->endPtr());
     for (; it != last; ++it) {
       const Follower &f = *it;
       NiPointer<Actor> spactor(f.handle);
-      if (spactor.m_pObject && Actor_IsFollowing_2(spactor.m_pObject, pPlayer_2))
+      if (spactor.m_pObject && Actor_IsFollowing_2(spactor.m_pObject, pPlayer))
         temparray.AddUnique(spactor.m_pObject);
     }
   }

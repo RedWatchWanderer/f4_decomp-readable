@@ -1061,7 +1061,7 @@ struct TES {
   char grid[0x58];
   TESObjectCELL *pInteriorCell;
 };
-extern TES *tes_2;
+extern TES *tes;
 extern bool BGSTerrainManager_bLoadScreen;
 class BGSTerrainNode {
 public:
@@ -1088,7 +1088,7 @@ void BGSTerrainNode::UpdateBlockVisibility() {
   if (!pblock)
     return;
   const bool &active = HasState(14);
-  const bool &hideLOD = active && !tes_2->pInteriorCell;
+  const bool &hideLOD = active && !tes->pInteriorCell;
   unsigned i;
   unsigned meshCount = pblock->spNode->m_kChildren_m_usESize;
   if (!hideLOD) {

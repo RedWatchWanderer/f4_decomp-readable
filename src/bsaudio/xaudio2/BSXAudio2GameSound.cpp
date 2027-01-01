@@ -1753,7 +1753,8 @@ struct BSXAudio2GameSound {
     IXAudio2SourceVoice* pSourceVoice;
 };
 
-extern void* BSXAudio2GameSound_pAudioImplementation;
+class BSXAudio2Audio;
+extern BSXAudio2Audio* BSXAudio2GameSound_pAudioImplementation;
 
 bool BSGameSound_Is3DSound(BSXAudio2GameSound* obj);
 void BSXAudio2Audio_PatchVoiceToReverbIndex(void* context, void* ptr, uint16_t value, SubObject* sub, uint8_t byte, float amount, bool flag);
@@ -2349,19 +2350,9 @@ ScrapTable::ScrapTable(uint32_t auiSize)
 namespace ns_BSTScatterTableScrapAllocator_ctor_uint_float {
 struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableScrapAllocator_ctor_uint_float(BSTScatterTableScrapAllocator* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    apArg1->pThreadScrapHeap = reinterpret_cast<ScrapHeap*>(result);
+    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_uint_float

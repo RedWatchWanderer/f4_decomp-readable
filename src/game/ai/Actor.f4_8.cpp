@@ -123,8 +123,8 @@ public:
   bool : 4;
   bool bPositioning : 1;
 };
-extern PlayerCharacter *pPlayer_2;
-extern TES *tes_2;
+extern PlayerCharacter *pPlayer;
+extern TES *tes;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern __declspec(thread) unsigned etMemContextS;
 extern char IMovementSetStaticAvoider_TypeString;
@@ -140,7 +140,7 @@ void Actor::WarpTo(const NiPoint3 &arPos, float fHeading, float fPitch,
                    TESObjectCELL *apInterior, TESWorldSpace *apWorld,
                    bool abUpdateData, bool abFromMount,
                    bool abIgnorePlayerFollowerWarpRestrictions) {
-  if (!abIgnorePlayerFollowerWarpRestrictions && IsFollowing(pPlayer_2) &&
+  if (!abIgnorePlayerFollowerWarpRestrictions && IsFollowing(pPlayer) &&
       !IsInPlayerFollowerWarpRestrictedArea()) {
     if ((apWorld && apWorld->PlayerFollowersCantWarpHere()) ||
         (apInterior && apInterior->PlayerFollowersCantWarpHere()))
@@ -164,8 +164,8 @@ void Actor::WarpTo(const NiPoint3 &arPos, float fHeading, float fPitch,
   SetRotation(NiPoint3(fPitch,
                        pCurrentProcess ? AIProcess_GetRoll(pCurrentProcess) : 0.0f,
                        fHeading));
-  if (!pnewcell || !tes_2->IsCellLoaded(pnewcell, true) ||
-      pPlayer_2->bPositioning || pPlayer_2->bTransporting)
+  if (!pnewcell || !tes->IsCellLoaded(pnewcell, true) ||
+      pPlayer->bPositioning || pPlayer->bTransporting)
     spExtraList->AddBadPositionExtra();
   MoveRefToNewSpace(this, apInterior, apWorld);
   if (pstartworld && GetWorldspace() == pstartworld &&
@@ -174,7 +174,7 @@ void Actor::WarpTo(const NiPoint3 &arPos, float fHeading, float fPitch,
     TESObjectREFR_Events::SendActorLocationChange(spref, pstartloc,
                                                   GetCurrentLocation());
   }
-  if (tes_2->IsCellLoaded(pnewcell, true))
+  if (tes->IsCellLoaded(pnewcell, true))
     TaskQueueInterface_pInstance->QueueActorSetPosition(this, pnewcell, data.location, fHeading,
                                          true, false);
   if (abUpdateData) {

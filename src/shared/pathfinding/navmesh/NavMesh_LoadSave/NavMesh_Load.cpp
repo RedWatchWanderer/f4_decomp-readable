@@ -81,7 +81,7 @@ class TES {
 public:
   NavMeshInfoMap *GetNavMeshInfoMap();
 };
-extern TES *tes_2;
+extern TES *tes;
 // The precut map is passed by address and only the file reader accesses it.
 extern void LoadPrecutMap(TESFile *, void *);
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
@@ -246,12 +246,12 @@ bool NavMesh::Load(TESFile *apFile) {
     } while (apFile->NextChunk());
   }
 
-  NavMeshInfoMap *map = tes_2->GetNavMeshInfoMap();
+  NavMeshInfoMap *map = tes->GetNavMeshInfoMap();
   if (map) {
     if (IsDeleted()) {
       unsigned deletedID = iFormID;
       result = false;
-      tes_2->GetNavMeshInfoMap()->OnNavmeshDeleted(deletedID);
+      tes->GetNavMeshInfoMap()->OnNavmeshDeleted(deletedID);
     } else {
       BSNavmeshInfo *info = map->GetNavMeshInfo(iFormID);
       if (!info)

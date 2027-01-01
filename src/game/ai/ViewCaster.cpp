@@ -193,7 +193,7 @@ struct ViewCasterUpdateData
     BSTOptional<ACTOR_LIFE_STATE> eActorLifeState;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 Actor* GetAsActor_TESForm(TESObjectREFR* apRef);
 
 // src: PC_PDB_2019 0x1409ddc10
@@ -205,7 +205,7 @@ ViewCasterUpdateData::ViewCasterUpdateData(const ViewCasterData& arVCData)
     NiPointer<TESObjectREFR> spHeld = sppickRef;
     if (spHeld.m_pObject)
     {
-        PlayerShouldActivate = pPlayer_2->CloseEnoughForPlayerToActivate(spHeld.m_pObject);
+        PlayerShouldActivate = pPlayer->CloseEnoughForPlayerToActivate(spHeld.m_pObject);
         Actor* pActor = GetAsActor_TESForm(spHeld.m_pObject);
         if (pActor)
             eActorLifeState = pActor->GetLifeState();
@@ -575,7 +575,7 @@ public:
 	bool TargetPositionIsWithinCommandCone(const NiPoint3& arCameraPos, const NiPoint3& arTargetPosition);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const float TWOPI_ViewCaster;
 extern const float fTeammateCommandMenuDegrees_uValue_str;
@@ -583,7 +583,7 @@ extern float DEG_1_ViewCaster;
 
 bool ViewCaster_TargetPositionIsWithinCommandCone(ViewCaster*, const NiPoint3& arCameraPos, const NiPoint3& arTargetPosition) {
 	NiPoint3 rot = CombatUtilities::GetAngleToProjectedPoint(arCameraPos, arTargetPosition);
-	float fLooking = pPlayer_2->GetLooking();
+	float fLooking = pPlayer->GetLooking();
 	rot.x -= fLooking;
 	rot.z -= BSTSingletonSDMBase_pinstanceS_PlayerCamera->fYaw;
 	if (rot.z > 3.1415927f)

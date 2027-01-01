@@ -1718,6 +1718,10 @@ struct CombatBehaviorCircleDistant
 };
 
 extern __declspec(thread) CombatContext* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 bool CombatBehavior_CheckTargetChanged(CombatBehaviorCircleDistant* task);
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool reset);
 void CombatBehaviorThread_Ascend(CombatContext* context);
@@ -1728,13 +1732,13 @@ void CombatBehaviorCircleDistant::Update()
     spPath->Update();
     if (!memcmp(&spPath->eState, &finished, sizeof(finished)))
     {
-        CombatContext* context = CombatBehaviorController_pCurrentThread;
+        CombatContext* context = CombatBehaviorAccessors::GetThread();
         CombatBehaviorThread_SetFailed(context, true);
         return CombatBehaviorThread_Ascend(context);
     }
 
     if (spPath->eState - 1 > 3 || CombatBehavior_CheckTargetChanged(this))
-        return CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
+        return CombatBehaviorThread_Ascend(CombatBehaviorAccessors::GetThread());
 }
 }   // namespace ns_CombatBehaviorCircleDistant_Update
 

@@ -94,14 +94,14 @@ void* hkbClipGeneratorInternalState_operator_new_hkbClipGeneratorInternalStateRe
 
 // @f4 0x142afa510  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorInternalStateReflection.cpp:67
 extern unsigned char hkbClipGeneratorInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbClipGeneratorInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbClipGeneratorInternalStateClass()
 {
-    hkClass_ctor(hkbClipGeneratorInternalStateClass, "hkbClipGeneratorInternalState", hkReferencedObjectClass_2, 112, 0, 0, 0, 0, hkbClipGeneratorInternalStateClass_Members, 9, 0, 0, 0, 0);
+    hkClass_ctor(hkbClipGeneratorInternalStateClass, "hkbClipGeneratorInternalState", hkReferencedObjectClass, 112, 0, 0, 0, 0, hkbClipGeneratorInternalStateClass_Members, 9, 0, 0, 0, 0);
 }
 
 // @f4 0x142afa580  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorInternalStateReflection.cpp:109

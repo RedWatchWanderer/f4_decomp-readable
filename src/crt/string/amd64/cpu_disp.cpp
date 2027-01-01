@@ -6,7 +6,7 @@
 // @f4 0x14293792c  VC/crt_bld/self_64_amd64/crt/prebuild/string/amd64/cpu_disp.c:53
 extern int isa_available;   // __isa_available
 extern int isa_enabled;   // __isa_enabled
-extern int favor_2;   // __favor
+extern int favor;   // __favor
 
 // src: PC_PDB_2019 0x14293792c (the CRT's instruction-set detection for its optimised routines)
 extern "C" int __cdecl __isa_available_init()
@@ -34,7 +34,7 @@ extern "C" int __cdecl __isa_available_init()
     __cpuidex(CPUID, 7, 0);
     if (CPUID[1] & (1 << 9))
     {
-        favor_2 |= 2;
+        favor |= 2;
     }
 
     __cpuid(CPUID, 0);
@@ -45,7 +45,7 @@ extern "C" int __cdecl __isa_available_init()
         if (Family == 0x106c0 || Family == 0x20660 || Family == 0x20670 ||
             Family == 0x30650 || Family == 0x30660 || Family == 0x30670)
         {
-            favor_2 |= 1;
+            favor |= 1;
         }
     }
     return 0;

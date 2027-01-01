@@ -193,7 +193,7 @@ public:
 };
 
 // TES::pinstanceS (no decorated name in the shared symbol map)
-extern TES* tes_2;
+extern TES* tes;
 
 
 template <class T, class Manager>
@@ -255,7 +255,7 @@ BSScript::Variable GameScript::ScrollCastFunctor::operator()()
             if (pcaster)
             {
                 TESObjectCELL* pparentCell = hpcaster->pParentCell;
-                if (pparentCell && tes_2->IsCellLoaded(pparentCell, true) && tes_2->IsCellLoaded(pparentCell, false))
+                if (pparentCell && tes->IsCellLoaded(pparentCell, true) && tes->IsCellLoaded(pparentCell, false))
                 {
                     pcaster->InterruptCast(false);
                     pcaster->CastSpellImmediate(reinterpret_cast<MagicItem*>(pScroll), false, hptarget, 1.0f, false, 0.0f, 0);

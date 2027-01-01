@@ -458,7 +458,7 @@ public:
     float GetLevelThreshold() const;
 };
 // The player singleton.  src: reasoned
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // The menu cursor singleton.  src: reasoned
 extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
@@ -516,9 +516,9 @@ void LevelUpMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         break;
     case 6:
         if (params.ArgCount == 1) {
-            params.pArgs[0].SetMember("level", Scaleform::GFx::Value(static_cast<unsigned int>(pPlayer_2->GetLevel())));
-            params.pArgs[0].SetMember("currXP", Scaleform::GFx::Value(static_cast<double>(pPlayer_2->GetLevelProgress())));
-            params.pArgs[0].SetMember("maxXP", Scaleform::GFx::Value(static_cast<double>(pPlayer_2->GetLevelThreshold())));
+            params.pArgs[0].SetMember("level", Scaleform::GFx::Value(static_cast<unsigned int>(pPlayer->GetLevel())));
+            params.pArgs[0].SetMember("currXP", Scaleform::GFx::Value(static_cast<double>(pPlayer->GetLevelProgress())));
+            params.pArgs[0].SetMember("maxXP", Scaleform::GFx::Value(static_cast<double>(pPlayer->GetLevelThreshold())));
         }
         break;
     case 7:

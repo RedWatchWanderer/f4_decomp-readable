@@ -983,7 +983,7 @@ class TESFurniture;
 class IMovementPlannerDirectControl;
 
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;              // BSUntypedPointerHandle<21,5>::hNull
-extern NiPointer<PlayerCharacter> pPlayer_2;                  // the player
+extern NiPointer<PlayerCharacter> pPlayer;                  // the player
 extern Actor* TESObjectREFR_pPlayerRefr;                             // the actor the player controls while he uses furniture
 extern TESForm* pXMarker;                           // the marker object without a heading
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;                          // Calendar::pinstanceS
@@ -1609,7 +1609,7 @@ inline void NiMatrix3::MakeZRotation(float fAngle)
 
 // src: PC_PDB_2019 0x140e52110
 // The player, as every caller asks for it
-inline PlayerCharacter* GetPlayer() { return pPlayer_2; }
+inline PlayerCharacter* GetPlayer() { return pPlayer; }
 
 inline float SqrLength(const NiPoint3A& arVector) { return DirectX::XMVectorGetX(DirectX::XMVector3LengthSq(arVector)); }
 

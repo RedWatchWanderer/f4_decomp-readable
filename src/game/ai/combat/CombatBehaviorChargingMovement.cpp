@@ -16155,6 +16155,10 @@ struct CombatDelegate_void_CombatNonSupportContactEvent {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatNonSupportContactEvent_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegate_void_CombatNonSupportContactEvent* request, CombatBehaviorThread* context, char* item);
@@ -16164,7 +16168,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegate_void_Comb
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorChargePast(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate_void_CombatNonSupportContactEvent delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorChargePast;
@@ -16203,6 +16207,10 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;  // the running combat behavior thread
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 class CombatPtr
 {
@@ -16256,7 +16264,7 @@ class CombatBehaviorContextChargingMovement
 template <class Behavior, class Event>
 CombatBehaviorEventSink<Behavior, Event>::CombatBehaviorEventSink()
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate<Event> delegate;
     delegate.Ptr.CombatPtr_ctor_CombatBehaviorThread(pthread, static_cast<Behavior*>(this));
     delegate.pFunction = &EvalBehaviorFunction;
@@ -16271,6 +16279,10 @@ namespace ns_CombatBehaviorEventSink_ctor_CombatMeleeAttackEvent {
 // The thread-local block pointer lives at TLS offset 0x8f0.  src: reasoned name from the
 // TLS-relative access and the registry walk in the callees.
 extern "C" __declspec(thread) struct CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 extern "C" uint32_t CombatEventT_CombatMeleeAttackEvent_uiEventID;
 
@@ -16298,7 +16310,7 @@ extern "C" void CombatEventSource_Register(void* target, uint32_t id, CombatDele
 // CombatBehaviorEventSink_ctor_CombatBehaviorContextChargingMovement: registers a callback context for the supplied argument.
 void* CombatBehaviorEventSink_ctor_CombatBehaviorContextChargingMovement(char* arg)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate_void_CombatMeleeAttackEvent delegate;
     char* adjusted = arg ? (arg - 0x11) : nullptr;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, (intptr_t)adjusted);
@@ -16337,6 +16349,10 @@ struct CombatDelegate_void_CombatNonSupportContactEvent
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;
 WorkRange* CombatPtr_ctor_CombatBehaviorThread(WorkRange* range, CombatBehaviorThread* context, uintptr_t index);
 void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorFlipDynamicObject(WorkRange* range);
@@ -16344,7 +16360,7 @@ void CombatEventSource_Register(WorkQueue* queue, uint32_t category, CombatDeleg
 
 uintptr_t CombatBehaviorEventSink_ctor_CombatBehaviorFlipDynamicObject(uintptr_t handle)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate_void_CombatNonSupportContactEvent delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate.range, pthread, handle ? handle - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorFlipDynamicObject;
@@ -16374,6 +16390,10 @@ struct CombatDelegate_void_CombatNonSupportContactEvent {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatNonSupportContactEvent_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegate_void_CombatNonSupportContactEvent* request, CombatBehaviorThread* context, char* item);
@@ -16383,7 +16403,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegate_void_Comb
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate_void_CombatNonSupportContactEvent delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSideswipe;
@@ -16413,6 +16433,10 @@ struct CombatDelegate_void_CombatNonSupportContactEvent {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatNonSupportContactEvent_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegate_void_CombatNonSupportContactEvent* request, CombatBehaviorThread* context, char* item);
@@ -16422,7 +16446,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegate_void_Comb
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate_void_CombatNonSupportContactEvent delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorSprintAway;
@@ -16452,6 +16476,10 @@ struct CombatDelegate_void_CombatNonSupportContactEvent {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatNonSupportContactEvent_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegate_void_CombatNonSupportContactEvent* request, CombatBehaviorThread* context, char* item);
@@ -16461,7 +16489,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegate_void_Comb
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorWithdraw(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate_void_CombatNonSupportContactEvent delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWithdraw;

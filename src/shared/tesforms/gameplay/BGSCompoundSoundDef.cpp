@@ -3676,7 +3676,7 @@ done:
 // @f4 0x1429c0af0  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:24
 namespace ns_init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef {
 extern uint32_t uiCompoundSoundDefKey;
-extern void* registerBGSSoundDescriptorCompound_2;
+extern void* registerBGSSoundDescriptorCompound;
 extern char AutoRegisterFactory_vftable_BGSCompoundSoundDef;
 extern char AutoRegisterCreator_vftable_BGSCompoundSoundDef;
 extern char atexit_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef;
@@ -3701,8 +3701,8 @@ int init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef() {
     {
         uint8_t result;
         uint32_t id = uiCompoundSoundDefKey;
-        registerBGSSoundDescriptorCompound_2 = &AutoRegisterFactory_vftable_BGSCompoundSoundDef;
-        void* factory = &registerBGSSoundDescriptorCompound_2;
+        registerBGSSoundDescriptorCompound = &AutoRegisterFactory_vftable_BGSCompoundSoundDef;
+        void* factory = &registerBGSSoundDescriptorCompound;
         Registry* registry = reinterpret_cast<Registry*>(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSSoundDescriptor()) + 8);
         uint32_t key;
         BSCRC32_GenerateCRC_2(&key, id, 0);
@@ -3711,7 +3711,7 @@ int init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef() {
             BSTScatterTableBase_Rehash_BGSSoundDescriptor(registry);
         }
     }
-    registerBGSSoundDescriptorCompound_2 = &AutoRegisterCreator_vftable_BGSCompoundSoundDef;
+    registerBGSSoundDescriptorCompound = &AutoRegisterCreator_vftable_BGSCompoundSoundDef;
     return atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef);
 }
 }   // namespace ns_init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef
@@ -3721,10 +3721,10 @@ namespace ns_atexit_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef {
 // Same code as 0x141b0f540 (matched). Original name unknown.
 
 extern char IBSTCreator_BGSSoundDescriptor_vftable;
-extern void* registerBGSSoundDescriptorCompound_2;
+extern void* registerBGSSoundDescriptorCompound;
 
 void atexit_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef()
 {
-    registerBGSSoundDescriptorCompound_2 = &IBSTCreator_BGSSoundDescriptor_vftable;
+    registerBGSSoundDescriptorCompound = &IBSTCreator_BGSSoundDescriptor_vftable;
 }
 }   // namespace ns_atexit_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef

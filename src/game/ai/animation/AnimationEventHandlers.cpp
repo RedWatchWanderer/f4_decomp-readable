@@ -5299,7 +5299,8 @@ struct Actor
 
 struct Ragdoll;
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 Ragdoll* Actor_GetRoot3D(Actor* ref);
 void TaskQueueInterface_QueueHavokRemove(void* manager, Ragdoll* ragdoll);
@@ -5615,7 +5616,8 @@ bool ExecuteHandler(NPCDetachHandler* handler, Actor& arActor, const BSFixedStri
 
 // @f4 0x140f6dea0  game/ai/animation/AnimationEventHandlers.cpp:2925
 namespace ns_EnableCharacterBumperHandler_executeHandler {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueCharConBumperState(void* manager, void* argument, bool flag);
 
 bool EnableCharacterBumperHandler_executeHandler(void* unused, void* arActor)
@@ -6051,7 +6053,8 @@ bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor& acto
 
 // @f4 0x140f6e250  game/ai/animation/AnimationEventHandlers.cpp:3094
 namespace ns_AnimatedCameraStartHandler_executeHandler {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueStartAnimatedCamera(void*, void*, int);
 
@@ -6064,7 +6067,8 @@ bool AnimatedCameraStartHandler_executeHandler(void*, void*, void* arPayload)
 
 // @f4 0x140f6e280  game/ai/animation/AnimationEventHandlers.cpp:3103
 namespace ns_AnimatedCameraDeltaStartHandler_executeHandler {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueStartAnimatedCamera(void*, void*, bool);
 
@@ -6878,7 +6882,7 @@ public:
     uint8_t playerFlags;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 struct TESForm;
 TESForm** BSAnimationGraphEventUtils_QStateExitPayload();
@@ -6892,7 +6896,7 @@ struct PlayerSightedStateChangeHandler {
 
 // Adds the form unless the player is in the special state and it is the current form.
 bool PlayerSightedStateChangeHandler::PlayerSightedStateChangeHandler_executeHandler(TargetList* arActor, TESForm** arPayload) {
-    PlayerCharacter* player = pPlayer_2;
+    PlayerCharacter* player = pPlayer;
     if (!(player->playerFlags & 2) || player->Is3rdPersonVisible() || *arPayload != *BSAnimationGraphEventUtils_QStateExitPayload()) {
         HandleSightedStageChangeEvent(arActor, arPayload);
     }
@@ -7520,7 +7524,7 @@ struct Player {
     char pad[0xe02];
     uint8_t flags;
 };
-extern Player* pPlayer_2;
+extern Player* pPlayer;
 
 struct BSFixedString {
     uint64_t pData;
@@ -7539,7 +7543,7 @@ struct PlayerSneakStateChangeHandler {
 
 bool PlayerSneakStateChangeHandler::PlayerSneakStateChangeHandler_executeHandler(Actor& arActor, const BSFixedString& arPayload)
 {
-    if (!(pPlayer_2->flags & 2)) {
+    if (!(pPlayer->flags & 2)) {
         if (arPayload.pData == BSAnimationGraphEventUtils_QStateEnterPayload()->pData)
             arActor.SetSneaking(true);
         else if (arPayload.pData == BSAnimationGraphEventUtils_QStateExitPayload()->pData)
@@ -7551,15 +7555,17 @@ bool PlayerSneakStateChangeHandler::PlayerSneakStateChangeHandler_executeHandler
 
 // @f4 0x140f6eac0  game/ai/animation/AnimationEventHandlers.cpp:3432
 namespace ns_LoopingActivateHandler_executeHandler {
-extern void* TESObjectREFR_pPlayerRefr;
-extern void* pPlayer_2;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void PlayerCharacter_DoLoopingActivate(void*);
 
 bool LoopingActivateHandler_executeHandler(void*, void* arActor)
 {
     if (arActor == TESObjectREFR_pPlayerRefr) {
-        PlayerCharacter_DoLoopingActivate(pPlayer_2);
+        PlayerCharacter_DoLoopingActivate(pPlayer);
     }
     return true;
 }
@@ -7889,7 +7895,7 @@ extern __int64 TESObjectREFR_pPlayerRefr;
 extern __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern __int64 BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern __int64 StealthBoyObject_pForm;
-extern __int64 pPlayer_2;
+extern __int64 pPlayer;
 void BGSObjectInstance_ctor_TESForm(__int64, __int64, int);
 unsigned char TESObjectREFR_HasObjectId(__int64, int, int);
 int ActorEquipManager_EquipObject(__int64, __int64, __int64, int, int, __int64, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
@@ -7914,7 +7920,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 arActo
     __int64 ptr4;
     ptr = StealthBoyObject_pForm;
     if (arActor == TESObjectREFR_pPlayerRefr) {
-        value2 = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+        value2 = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
         value3 = value2;
     } else {
         value3 = 0;
@@ -7932,7 +7938,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 arActo
                             ((TBO_InstanceData*)ptr2)->Unk_00(1);
                         }
                     }
-                    PlayerCharacter_SetActorDoingPlayerCommand(pPlayer_2, 0);
+                    PlayerCharacter_SetActorDoingPlayerCommand(pPlayer, 0);
                     result = 1;
                     return result;
                 }
@@ -7967,12 +7973,12 @@ namespace ns_HolotapeLoadedHandler_executeHandler {
 struct PlayerCharacter;
 struct ObjectReference;
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_PlayHolotape(PlayerCharacter* player, ObjectReference* target);
 
 bool HolotapeLoadedHandler_executeHandler()
 {
-    PlayerCharacter_PlayHolotape(pPlayer_2, 0);
+    PlayerCharacter_PlayHolotape(pPlayer, 0);
     return true;
 }
 }   // namespace ns_HolotapeLoadedHandler_executeHandler

@@ -58,7 +58,8 @@ void* Scaleform_GFx_Loader_ctor_LoaderConfig(Loader* apArg1)
 // @f4 0x142040a90  Scaleform/gfx/GFx_Loader.cpp:282
 namespace ns_Scaleform_GFx_Loader_ctor {
 extern void* Scaleform_GFx_Loader_vftable;
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void GFx_ValidateEvaluation(void* object);
 void* Scaleform_GFx_LoaderImpl_ctor(void* object, void* arg);

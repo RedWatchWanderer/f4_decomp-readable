@@ -964,7 +964,8 @@ void BGSTextureSet::GetTexturesFromMaterial()
 
 // @f4 0x1404c4100  shared/tesforms/gameplay/BGSTextureSet.cpp:547
 namespace ns_BGSTextureSet_ClearNullTextureSet {
-extern void* BGSTextureSet_pNullTextureSet;
+class BGSTextureSet;
+extern BGSTextureSet* BGSTextureSet_pNullTextureSet;
 
 void BGSTextureSet_ClearNullTextureSet()
 {
@@ -975,7 +976,7 @@ void BGSTextureSet_ClearNullTextureSet()
 // @f4 0x1404c4120  shared/tesforms/gameplay/BGSTextureSet.cpp:553
 namespace ns_BGSTextureSet_GetNullTextureSet {
 class BGSTextureSet;
-extern void* BGSTextureSet_pNullTextureSet;
+extern BGSTextureSet* BGSTextureSet_pNullTextureSet;
 
 void* BGSTextureSet_GetNullTextureSet()
 {

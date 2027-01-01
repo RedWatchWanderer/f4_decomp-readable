@@ -828,7 +828,7 @@ extern "C" void TESDataHandler_UnloadCell_TESObjectCELL(void* self, void* cell);
 
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" void* tes_2;
+extern "C" void* tes;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 struct TESWorldSpace {
@@ -846,7 +846,7 @@ extern "C" void TESWorldSpace_FreeLoadedWorldData(TESWorldSpace* self)
     self->pMaxHeightData = nullptr;
     void* pskycell = TESWorldSpace_GetSkyCell(self);
     if (pskycell != nullptr) {
-        if (TES_IsCellLoaded(tes_2, pskycell, 0)) {
+        if (TES_IsCellLoaded(tes, pskycell, 0)) {
             TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pskycell);
         }
     }
@@ -4454,7 +4454,7 @@ struct TESWorldSpace {
 };
 
 
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 extern "C" ZoneData pZoneDataA[8];
 extern "C" Setting* pZoneDataA_8_pMin;
 extern "C" float fLeveledActorMultEasy_uValue_str;
@@ -4472,7 +4472,7 @@ unsigned int TESWorldSpace::GetDefaultLevelForCell(int aX, int aY) const
             const unsigned int zone = pLvlDataCellA[iy * LvlDataCellWidthX + ix];
             if (zone)
             {
-                Actor* const pActor = pPlayer_2;
+                Actor* const pActor = pPlayer;
                 unsigned int playerLevel;
                 if (zone < 9)
                 {
@@ -4498,7 +4498,7 @@ unsigned int TESWorldSpace::GetDefaultLevelForCell(int aX, int aY) const
     }
     {
         const float scale = fLeveledActorMultEasy_uValue_str;
-        const unsigned short level = pPlayer_2->GetLevel();
+        const unsigned short level = pPlayer->GetLevel();
         const float scaled = (float)level * scale;
         const unsigned int scaledLevel = (unsigned int)(__int64)scaled;
         result = scaledLevel > 1u ? scaledLevel : 1u;

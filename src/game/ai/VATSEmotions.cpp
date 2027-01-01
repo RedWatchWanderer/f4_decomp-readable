@@ -145,14 +145,14 @@ uint32_t VATSEmotions_lambda_c41512d4_operator_call(VisitedItem* const& item)
 namespace ns_FaceEmotionalIdles_InitVATSFaceIdles {
 void VATSEvents_RegisterForCommandEvent(void* object);
 void VATSEvents_RegisterForModeChange(void (*callback)());
-void mgr_2();
+void mgr();
 extern uint64_t mgr_at_8;
 
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
 void FaceEmotionalIdles_InitVATSFaceIdles() {
     VATSEvents_RegisterForCommandEvent(&mgr_at_8);
-    VATSEvents_RegisterForModeChange(mgr_2);
+    VATSEvents_RegisterForModeChange(mgr);
 }
 }   // namespace ns_FaceEmotionalIdles_InitVATSFaceIdles
 
@@ -160,7 +160,7 @@ void FaceEmotionalIdles_InitVATSFaceIdles() {
 namespace ns_FaceEmotionalIdles_KillVATSFaceIdles {
 struct RegistryEntry;
 extern RegistryEntry mgr_at_8;
-extern RegistryEntry mgr_2;
+extern RegistryEntry mgr;
 
 void VATSEvents_UnregisterForCommandEvent(RegistryEntry* entry);
 void VATSEvents_UnregisterForModeChange(RegistryEntry* entry);
@@ -168,7 +168,7 @@ void VATSEvents_UnregisterForModeChange(RegistryEntry* entry);
 void FaceEmotionalIdles_KillVATSFaceIdles()
 {
     VATSEvents_UnregisterForCommandEvent(&mgr_at_8);
-    return VATSEvents_UnregisterForModeChange(&mgr_2);
+    return VATSEvents_UnregisterForModeChange(&mgr);
 }
 }   // namespace ns_FaceEmotionalIdles_KillVATSFaceIdles
 
@@ -454,7 +454,7 @@ struct Object4
 
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_VATS;
-extern void* pPlayer_2;
+extern void* pPlayer;
 void* Actor_SetFaceToArchetypeExpression(void*);
 
 int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* apArg2)
@@ -469,9 +469,9 @@ int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* apArg2)
             Actor_SetFaceToArchetypeExpression(value);
             value3 = (Object3*)value;
         }
-        if (value3 != pPlayer_2)
+        if (value3 != pPlayer)
         {
-            Actor_SetFaceToArchetypeExpression(pPlayer_2);
+            Actor_SetFaceToArchetypeExpression(pPlayer);
         }
         if (value3 != 0)
         {
@@ -649,7 +649,7 @@ namespace ns_init_mgr {
 void atexit_mgr();
 int atexit_atonexit(void (*fn)());
 
-// src: RTTI (the destroyed object mgr_2 is statically initialised with the `anonymous namespace'::VATSFaceEmotionManager vtable)
+// src: RTTI (the destroyed object mgr is statically initialised with the `anonymous namespace'::VATSFaceEmotionManager vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::VATSFaceEmotionManager object.
 int RegisterExitDestructor_VATSFaceEmotionManager()
 {
@@ -787,12 +787,12 @@ class VATSFaceEmotionManager :
     public BSTEventSink<VATSCommand>
 {
 };
-extern VATSFaceEmotionManager mgr_2;
+extern VATSFaceEmotionManager mgr;
 
 // Exit-time destructor of the global object: every base class is destroyed, the last one first.
 void atexit_mgr()
 {
-    mgr_2.VATSFaceEmotionManager::~VATSFaceEmotionManager();
+    mgr.VATSFaceEmotionManager::~VATSFaceEmotionManager();
 }
 }   // namespace ns_atexit_mgr
 

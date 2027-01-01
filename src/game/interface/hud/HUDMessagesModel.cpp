@@ -241,7 +241,7 @@ typedef void (__fastcall *PlayInventorySoundFn)(InventoryAudioHandler* apSelf, T
 
 extern "C" const char* sRemoveItemfromInventory_uValue_str;
 extern "C" const char* sAddItemtoInventory_uValue_str;
-extern "C" InventoryAudioHandler* pPlayer_2;
+extern "C" InventoryAudioHandler* pPlayer;
 
 extern "C" bool PlayerCharacter_ScopedInventoryChangeMessageContext_IsMessageSuppressed();
 extern "C" bool PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed();
@@ -286,7 +286,7 @@ BSEventNotifyControl HUDMessagesModel::ProcessEvent(
 
         if (!PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed())
         {
-            InventoryAudioHandler* pHandler = pPlayer_2;
+            InventoryAudioHandler* pHandler = pPlayer;
             ((PlayInventorySoundFn)pHandler->vtable[0xc6])(pHandler, arEvent.pBoundObject, added, 0);
         }
     }

@@ -441,8 +441,8 @@ void* InterfaceStrings_QContainerMenu();
 void UI_UpdateMenuMode(UI* ui, void* a, bool b);
 void NiAVObject_UpdateSelected(void* a, NiUpdateData* params);
 
-extern BSPointerHandle_TESObjectREFR hPlayer_2;
-extern PlayerObject* pPlayer_2;
+extern BSPointerHandle_TESObjectREFR hPlayer;
+extern PlayerObject* pPlayer;
 extern void* strTakeAllTheThings;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
@@ -480,9 +480,9 @@ static inline void SetList(ContainerMenu* menu, bool value, int index)
 
 static inline void RefreshPlayer(ItemMessageData* data)
 {
-    if (data->handle == hPlayer_2) {
-        if (AIProcess_GetAll3DUpdateFlags(GetInventory(pPlayer_2)))
-            AIProcess_Update3dModel(pPlayer_2->unk300, pPlayer_2, true);
+    if (data->handle == hPlayer) {
+        if (AIProcess_GetAll3DUpdateFlags(GetInventory(pPlayer)))
+            AIProcess_Update3dModel(pPlayer->unk300, pPlayer, true);
     }
 }
 
@@ -503,7 +503,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
             }
         }
         if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0) && !menu->bMenuOpening) {
-            void* pFirstPersonGraph = ((PlayerCharacter *)pPlayer_2)->Get3D(true);
+            void* pFirstPersonGraph = ((PlayerCharacter *)pPlayer)->Get3D(true);
             if (pFirstPersonGraph) {
                 NiUpdateData data;
                 data.pCamera = 0;
@@ -576,13 +576,13 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         ContainerMenu_RemoveTempItems(menu);
         if (container.ref) {
             if (BGSOpenCloseForm_GetOpenState(container.ref) == BGSOpenCloseForm::OBJECT_OPEN)
-                BGSOpenCloseForm_HandleActivate(container.ref, pPlayer_2);
+                BGSOpenCloseForm_HandleActivate(container.ref, pPlayer);
             value = menu->eMode;
             if ((value == 1 || value == 8) && menu->uiValueStolenFromContainer > 0) {
-                PlayerObject* player = pPlayer_2;
+                PlayerObject* player = pPlayer;
                 Actor_StealAlarm(player, container.ref, 0, 0, menu->uiValueStolenFromContainer, TESObjectREFR_GetOwner(container.ref), true);
             } else if (value == 5 || value == 7) {
-                PlayerCharacter_UpdateLoadedAmmoRefCount(pPlayer_2);
+                PlayerCharacter_UpdateLoadedAmmoRefCount(pPlayer);
             }
         }
         break;
@@ -600,10 +600,10 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         if (message.QData()) {
             ItemMessageData* data = (ItemMessageData*)message.QData();
             value = data->handle.iBits;
-            if (value == hPlayer_2.iBits || value == menu->hContainerRef.iBits) {
+            if (value == hPlayer.iBits || value == menu->hContainerRef.iBits) {
                 void* item = data->item;
                 if (item) {
-                    if (value == hPlayer_2.iBits && !Contains(&menu->playerItems, item))
+                    if (value == hPlayer.iBits && !Contains(&menu->playerItems, item))
                         Insert(&menu->playerItems, item);
                     else if (value == menu->hContainerRef.iBits && !Contains(&menu->containerItems, item))
                         Insert(&menu->containerItems, item);
@@ -967,7 +967,7 @@ extern void PowerArmor_HandleItemTransfer(TESObjectREFR &, TESBoundObject &, boo
 extern void AIProcess_Update3dModel(AIProcess *, Actor *, bool);
 
 extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern const char *sCantPlaceItemInContainer_uValue_str;
 extern const char *sCantEquipBrokenItem_uValue_str;
@@ -1103,7 +1103,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
         unsigned int uistackCount = 0;
         TESObjectREFR::RemoveItemData data(pobj, 1);
         if (abFromContainer)
-          data.pOtherContainer = pPlayer_2;
+          data.pOtherContainer = pPlayer;
         else
           data.pOtherContainer = spcontainer;
         isFeaturedItem = abFromContainer && InventoryUserUIInterfaceEntry_GetIsFeaturedItem(&arEntry);
@@ -1113,18 +1113,18 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
         const unsigned int uicount = bplantExplosive ? 1 : (auiAmount < uistackCount ? auiAmount : uistackCount);
         data.iNumber = uicount;
         if (abFromContainer)
-          pPlayer_2->PlayPickUpSound(pobj, true, false);
+          pPlayer->PlayPickUpSound(pobj, true, false);
         else
           UIUtils_PlayMenuSound_BGSSoundDescriptorForm(BGSPickupPutdownSounds_GetPutdownSound(pobj, true), true);
         InspectFeaturedItemFunc inspectFeaturedItemAfterLoot = {&isFeaturedItem, &abFromContainer, this, &pobj};
         if (abFromContainer && spdroppedItem && !spdroppedItem->IsDisabled() && !spdroppedItem->IsDeleted()) {
-          pPlayer_2->PickUpObject(spdroppedItem, uicount, true);
+          pPlayer->PickUpObject(spdroppedItem, uicount, true);
           data.pOtherContainer = 0;
           spcontainer->RemoveItem(data);
           ContainerMenu_lambda_f62d03b7_operator_call(&inspectFeaturedItemAfterLoot);
         } else {
           Actor *pactor = AsActor(spcontainer);
-          if (eMode == 2 && !PlayerCharacter_AttemptPickpocket(pPlayer_2, spcontainer, arEntry, *pitem, uicount, abFromContainer)) {
+          if (eMode == 2 && !PlayerCharacter_AttemptPickpocket(pPlayer, spcontainer, arEntry, *pitem, uicount, abFromContainer)) {
             eresult = PICKPOCKET_ALARM;
           } else if (abFromContainer) {
             TESForm *powner = pactor ? spcontainer->pObjectReference : TESObjectREFR_GetOwner(spcontainer);
@@ -1135,21 +1135,21 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
                   Actor_InitiateClearPowerArmorExit(pactor);
                 }
               }
-              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, AQUIRE_TYPE_PICKPOCKET);
-              ItemPickpocketed_NotifyOfItemPickpocketed(pPlayer_2, AsActor(spcontainer), !bContainerAccessed);
+              PlayerCharacter_AddPlayerAddItemEvent(pPlayer, pobj, powner, spcontainer, AQUIRE_TYPE_PICKPOCKET);
+              ItemPickpocketed_NotifyOfItemPickpocketed(pPlayer, AsActor(spcontainer), !bContainerAccessed);
             } else if (pactor && pactor->IsDead(false)) {
-              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, AQUIRE_TYPE_DEADBODY);
+              PlayerCharacter_AddPlayerAddItemEvent(pPlayer, pobj, powner, spcontainer, AQUIRE_TYPE_DEADBODY);
             } else if (eMode == 1 || eMode == 8) {
-              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, AQUIRE_TYPE_STEAL);
+              PlayerCharacter_AddPlayerAddItemEvent(pPlayer, pobj, powner, spcontainer, AQUIRE_TYPE_STEAL);
             } else {
-              PlayerCharacter_AddPlayerAddItemEvent(pPlayer_2, pobj, powner, spcontainer, AQUIRE_TYPE_CONTAINER);
+              PlayerCharacter_AddPlayerAddItemEvent(pPlayer, pobj, powner, spcontainer, AQUIRE_TYPE_CONTAINER);
               if (!bContainerAccessed)
                 ChestLooted_NotifyOfChestLooted(spcontainer->GetHandle());
             }
             bContainerAccessed = true;
             data.eReason = eMode == 3 ? IRR_STORE_IN_TEAMMATE : ((eMode == 1 || eMode == 2 || eMode == 8) ? 1 : 4);
             if (eMode == 1 || eMode == 8) {
-              TESForm *pplayerBase = pPlayer_2->pObjectReference;
+              TESForm *pplayerBase = pPlayer->pObjectReference;
               if (BGSInventoryInterface_GetItemOwnership(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.hInvHandle) != pplayerBase) {
                 uiValueStolenFromContainer += Max<unsigned int>(
                     1, BGSInventoryInterface_GetStealValue(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.hInvHandle, arEntry.usStackIndexA[0], spcontainer, uicount,
@@ -1202,9 +1202,9 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
                 if (ContainerMenu_PlantExplosiveWeapon(this, *pitem))
                   data.pOtherContainer = 0;
               }
-              pPlayer_2->RemoveItem(data);
+              pPlayer->RemoveItem(data);
             }
-            pobj->HandleRemoveItemFromContainer(pPlayer_2);
+            pobj->HandleRemoveItemFromContainer(pPlayer);
           }
           if (eresult == SUCCESS) {
             if (spcontainer->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
@@ -1278,7 +1278,7 @@ public:
     ExtraDataList* spExtraList;              // +100  (a BSTSmartPointer)
 };
 // The player.  src: reasoned
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // How the container menu opens.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum ContainerMenuMode {
@@ -1347,7 +1347,7 @@ public:
 void ContainerMenu::OpenContainerMenu(TESObjectREFR& arContainer, ContainerMenuMode aeMode, bool aContainerAnimatingOpen)
 {
     OpenContainerMenuEventData data = { arContainer.GetHandle(), aeMode, aContainerAnimatingOpen };
-    if (aeMode == LOOT && !arContainer.AsActor() && !arContainer.IsAnOwner(pPlayer_2, true, false) &&
+    if (aeMode == LOOT && !arContainer.AsActor() && !arContainer.IsAnOwner(pPlayer, true, false) &&
         !arContainer.spExtraList->GetOwnedNoCrime()) {
         data.eMode = STEALING_FROM_CONTAINER;
     }
@@ -1445,7 +1445,7 @@ template <class Interface>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {
 };
 // The player's handle.  src: reasoned
-extern BSPointerHandle<TESObjectREFR> hPlayer_2;
+extern BSPointerHandle<TESObjectREFR> hPlayer;
 
 // The weight of a form.  src: PC_PDB_2019 (class name)
 class TESWeightForm {
@@ -1576,7 +1576,7 @@ void ContainerMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRe
     ContainerMenuBase::PopulateMenuObj(ahInventoryRef, arEntry, arMenuObj);
     const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
     if (apItem) {
-        if (ahInventoryRef != hPlayer_2) {
+        if (ahInventoryRef != hPlayer) {
             if (eMode != TEAMMATE) {
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spRef;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahInventoryRef, spRef);
@@ -2254,7 +2254,7 @@ class PlayerCharacter : public Actor
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PC_PDB_2019 0x1401a3650 (RequestInventoryItem), 0x1401a38f0 (GetStealValue); src: PDB 1.10.155 (class)
 class BGSInventoryInterface
@@ -2603,11 +2603,11 @@ void ContainerMenu::UpdateItemPickpocketInfo(int aSelectedIndex, bool aInContain
                     const float fWeight =
                         TESWeightForm::GetFormWeight(pitem->QObject(), 0) * static_cast<unsigned int>(aQuantity);
                     iPickpocketResult = AiFormulas::ComputePickpocketSuccess(
-                        pPlayer_2->GetActorValue(ActorValue::QAGILITY()),
+                        pPlayer->GetActorValue(ActorValue::QAGILITY()),
                         pActor->GetActorValue(ActorValue::QPERCEPTION()),
                         BSMAX(uiStealValue, 1u),
                         fWeight,
-                        pPlayer_2,
+                        pPlayer,
                         pActor,
                         pitem->QObject(),
                         !aInContainer);
@@ -2921,7 +2921,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 
 
@@ -3214,7 +3214,7 @@ namespace nsContainerMenu
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spInventoryRef(ahInventoryRef);
             Actor* pInventoryActor = spInventoryRef ? spInventoryRef->IsActor() : 0;
-            iDetectionLevel = pInventoryActor ? pInventoryActor->RequestDetectionLevel(pPlayer_2, DETECTION_PRIORITY_NORMAL) : 0;
+            iDetectionLevel = pInventoryActor ? pInventoryActor->RequestDetectionLevel(pPlayer, DETECTION_PRIORITY_NORMAL) : 0;
         }
 
         virtual bool operator()(const BGSInventoryItem&, unsigned int) const;
@@ -3251,7 +3251,7 @@ void ContainerMenu::UpdateList(bool abInContainer)
     }
     else
     {
-        BSPointerHandle<TESObjectREFR> hplayerRef = pPlayer_2->GetHandle();
+        BSPointerHandle<TESObjectREFR> hplayerRef = pPlayer->GetHandle();
         nsContainerMenu::ValidFunc playerValidFunc(hplayerRef, *this, eMode);
         MenuObj.GetMember("playerListArray", &listArray);
         UpdateList_Helper(PlayerInv, PartialPlayerUpdateList, listArray, playerValidFunc, false);
@@ -4083,7 +4083,7 @@ protected:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // The two singletons' instance pointers, each read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr, one per
@@ -4098,7 +4098,7 @@ bool ContainerMenu::GetCanEquipItem(int aItemIndex, bool aInContainer)
     if (aItemIndex > -1)
     {
         // the player equips, or in the container's list the container itself when it is an actor
-        Actor* pactor = pPlayer_2;
+        Actor* pactor = pPlayer;
         if (aInContainer)
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(QContainerRef());
@@ -4287,7 +4287,7 @@ extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern void* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
-extern unsigned int hPlayer_2;
+extern unsigned int hPlayer;
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle& arHandle, NiPointer<TESObjectREFR>& arOut);
 const BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(const BGSInventoryInterface* apInterface, const unsigned int& aruiHandleID);
@@ -4372,7 +4372,7 @@ void ContainerMenu::ToggleItemEquipped(int aItemIndex, bool aInContainer)
                     if (aInContainer)
                         pinvData->hInventoryRef.iBits = this->hContainerRef.iBits;
                     else
-                        pinvData->hInventoryRef.iBits = hPlayer_2;
+                        pinvData->hInventoryRef.iBits = hPlayer;
 
                     UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                     UIMessageQueue_AddMessage_InventoryUpdateData(pQueue, InterfaceStrings_QContainerMenu(), UIMT_INVENTORY_UPDATE, pinvData);
@@ -4389,9 +4389,10 @@ struct Value;
 struct Handle;
 struct BGSKeywordForm;
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BobbleheadKeyword_DO_pForm;
 
 void** InterfaceStrings_QContainerMenu();
@@ -4500,7 +4501,7 @@ void InspectFeaturedItem(InspectFeaturedItemContext* ctx) {
     }
 
     Handle invHandle;
-    uint32_t refHandle = hPlayer_2;
+    uint32_t refHandle = hPlayer;
     InventoryInterface_Handle_ctor_TESBoundObject(&invHandle, &refHandle, *ctx->pobj);
 
     if (BGSInventoryInterface_IsValidHandle(&invHandle)) {
@@ -4512,7 +4513,7 @@ void InspectFeaturedItem(InspectFeaturedItemContext* ctx) {
             Inventory3DManager_DisableRendering(ctx->__this->extraComponent, &ctx->__this->MenuName);
             ctx->__this->menuObj.SetMember("inspectingFeaturedItem", true);
 
-            void* target = TESObjectREFR_GetHandle(pPlayer_2, &refHandle);
+            void* target = TESObjectREFR_GetHandle(pPlayer, &refHandle);
             ExamineMenu_ShowInspectMenu(target, &invHandle, index, true, true, true);
             BGSInventoryInterface_SetPlayerHasTakenStack(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &invHandle, index);
 
@@ -5113,7 +5114,7 @@ public:
     int RequestDetectionLevel(Actor*, DETECTION_PRIORITY);
 };
 inline Actor* AsActor(TESObjectREFR* reference) { return reference->cFormType == ACHR_ID ? static_cast<Actor*>(reference) : 0; }
-extern Actor* pPlayer_2;enum ContainerMenuMode { LOOT=0 };
+extern Actor* pPlayer;enum ContainerMenuMode { LOOT=0 };
 class ContainerMenuBase {
 public:
     class IValidFunc {
@@ -5142,7 +5143,7 @@ ValidFunc::ValidFunc(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> 
     int level = 0;
     if (spContainerRef.m_pObject) {
         Actor* actor = AsActor(spContainerRef.m_pObject);
-        if (actor) level = actor->RequestDetectionLevel(pPlayer_2, DETECTION_NORMAL);
+        if (actor) level = actor->RequestDetectionLevel(pPlayer, DETECTION_NORMAL);
     }
     iDetectionLevel = level;
 }

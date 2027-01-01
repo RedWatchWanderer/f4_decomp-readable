@@ -587,7 +587,8 @@ struct TESActorBase
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 unsigned char TESDataHandler_IsFormIDCreated(void*, int);
 void TESActorBaseData_AddChangeFlags(void*, int);
 bool TESForm_AddChange(TESActorBase*, int);
@@ -611,7 +612,8 @@ bool TESActorBase_AddChange(TESActorBase* apArg1, int aiChangeFlags)
 // @f4 0x1405a29d0  shared/tesforms/character/TESActorBase.cpp:168
 namespace ns_TESActorBase_RemoveChange {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern "C" void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern "C" BGSSaveLoadGame* pSaveLoadGame;
 extern "C" bool TESDataHandler_IsFormIDCreated(void* self, uint32_t id);
 extern "C" bool BGSSaveLoadGame_ShouldRemoveChanges(void* self, void* obj);
 extern "C" void TESActorBaseData_RemoveChangeFlags(void* self, uint32_t flags);
@@ -725,7 +727,7 @@ void TESActorBase_Revert(void)
 namespace ns_TESActorBase_Reset3DForLoadedActors {
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern char Reset3DMobIterator_vftable;
 
 void ProcessLists_IterateMobs(void* queue, void* iterator);
@@ -764,8 +766,8 @@ void TESActorBase_Reset3DForLoadedActors(TESActorBase* owner, bool acResetFlags)
     iterator.eType = 1;
     ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_ProcessLists, &iterator);
 
-    if (Actor_GetActorBase(pPlayer_2) == owner) {
-        void* handler = ((GlobalMobState*)pPlayer_2)->resetHandler;
+    if (Actor_GetActorBase(pPlayer) == owner) {
+        void* handler = ((GlobalMobState*)pPlayer)->resetHandler;
         if (handler)
             AIProcess_Set3DUpdateFlag(handler, acResetFlags);
     }

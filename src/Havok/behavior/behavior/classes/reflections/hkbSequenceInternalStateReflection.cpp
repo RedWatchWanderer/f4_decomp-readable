@@ -76,14 +76,14 @@ void * hkbSequenceInternalState::operator new(unsigned __int64, void * arg1)
 
 // @f4 0x142aff200  Havok/behavior/behavior/classes/reflections/hkbSequenceInternalStateReflection.cpp:61
 extern unsigned char hkbSequenceInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbSequenceInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbSequenceInternalStateClass()
 {
-    hkClass_ctor(hkbSequenceInternalStateClass, "hkbSequenceInternalState", hkReferencedObjectClass_2, 88, 0, 0, 0, 0, hkbSequenceInternalStateClass_Members, 6, 0, 0, 0, 0);
+    hkClass_ctor(hkbSequenceInternalStateClass, "hkbSequenceInternalState", hkReferencedObjectClass, 88, 0, 0, 0, 0, hkbSequenceInternalStateClass_Members, 6, 0, 0, 0, 0);
 }
 
 // @f4 0x142aff270  Havok/behavior/behavior/classes/reflections/hkbSequenceInternalStateReflection.cpp:103

@@ -127,14 +127,14 @@ void* hkbBehaviorGraphData_operator_new_hkbBehaviorGraphDataReflection(unsigned 
 
 // @f4 0x142ae4f30  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphDataReflection.cpp:69
 extern unsigned char hkbBehaviorGraphData_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbBehaviorGraphDataClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbBehaviorGraphDataClass()
 {
-    hkClass_ctor(hkbBehaviorGraphDataClass, "hkbBehaviorGraphData", hkReferencedObjectClass_2, 112, 0, 0, 0, 0, hkbBehaviorGraphData_Members, 7, 0, 0, 0, 3);
+    hkClass_ctor(hkbBehaviorGraphDataClass, "hkbBehaviorGraphData", hkReferencedObjectClass, 112, 0, 0, 0, 0, hkbBehaviorGraphData_Members, 7, 0, 0, 0, 3);
 }
 
 // @f4 0x142ae4fa0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphDataReflection.cpp:111

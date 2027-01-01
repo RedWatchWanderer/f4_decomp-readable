@@ -248,13 +248,14 @@ namespace ns_JobListManager_PlayerCharacterUpdateTimers {
 extern "C" float VATS_GetPlayerUpdateMult(void* self);
 extern "C" void PlayerCharacter_UpdateTimers(void* self, float value);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" float appTimer_fDelta;
 
 extern "C" void JobListManager_PlayerCharacterUpdateTimers()
 {
     void* a = BSTSingletonSDMBase_pinstanceS_VATS;
-    void* b = pPlayer_2;
+    void* b = pPlayer;
     float scale = appTimer_fDelta;
     float v = VATS_GetPlayerUpdateMult(a) * scale;
     PlayerCharacter_UpdateTimers(b, v);
@@ -263,12 +264,13 @@ extern "C" void JobListManager_PlayerCharacterUpdateTimers()
 
 // @f4 0x140cbd0e0  game/misc/JobListManager.cpp:1116
 namespace ns_JobListManager_PlayerCharacterUpdateNearbyMapMarkers {
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_UpdateNearbyMapMarkers(void*);
 
 void JobListManager_PlayerCharacterUpdateNearbyMapMarkers()
 {
-    PlayerCharacter_UpdateNearbyMapMarkers(pPlayer_2);
+    PlayerCharacter_UpdateNearbyMapMarkers(pPlayer);
 }
 }   // namespace ns_JobListManager_PlayerCharacterUpdateNearbyMapMarkers
 
@@ -440,7 +442,8 @@ void JobListManager_NonActorMagicCaster()
 
 // @f4 0x140cbd430  game/misc/JobListManager.cpp:711
 namespace ns_JobListManager_Trees {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_TreeUpdate(void*);
 
 void JobListManager_Trees()
@@ -460,7 +463,8 @@ struct ContextData {
 };
 static_assert(sizeof(ContextData) == 0x30,
               "reference snapshot layout");
-extern void *pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void *BSTSingletonImplicit_MemoryLevelManager_QInstance();
 extern void MemoryLevelManager_CheckMemoryLevel(void *manager, bool enabled);
 extern bool Workshop_QEnabled();
@@ -474,7 +478,7 @@ void ApplyCurrentReferenceSnapshot() {
   MemoryLevelManager_CheckMemoryLevel(BSTSingletonImplicit_MemoryLevelManager_QInstance(), true);
   if (Workshop_QEnabled()) {
     ContextData workshopContext;
-    Workshop_ContextData_ctor(&workshopContext, pPlayer_2);
+    Workshop_ContextData_ctor(&workshopContext, pPlayer);
     Workshop_Update(&workshopContext);
     BSThreadStagesManager_SetThreadStage(3);
   } else {
@@ -487,12 +491,12 @@ void ApplyCurrentReferenceSnapshot() {
 namespace ns_JobListManager_AsyncCollisionQuery {
 char* TESObjectCELL_GetbhkWorld(char*);
 void bhkCollisionQuery_Process(char*);
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_AsyncCollisionQuery()
 {
-    char* value1 = pPlayer_2;
+    char* value1 = pPlayer;
     char* value2 = *reinterpret_cast<char**>((value1 + 0xB8));
     if (value2 != 0) {
         char* result3 = TESObjectCELL_GetbhkWorld(value2);
@@ -513,7 +517,8 @@ extern "C" void** JobListManager_pJobListA;
 extern "C" uint32_t JobListManager_ActorProcessJobListIndex;
 extern "C" uint32_t JobListManager_DynamicJobListIndex;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Projectile;
-extern "C" void* tes_2;
+class TES;
+extern "C" TES* tes;
 
 extern "C" void JobListManager_UIJob();
 extern "C" void JobListManager_AsyncCollisionQuery();
@@ -537,14 +542,15 @@ void JobListManager_TESAnimations(void)
     BSJobs_JobList_AddJob(params.pPostRenderJobList, &JobListManager_AsyncCollisionQuery, 0, 0);
 
     Projectile_Manager_Update_RunAnimationsParams(BSTSingletonSDMBase_pinstanceS_Projectile, &params);
-    TES_RunAnimations(tes_2, &params);
+    TES_RunAnimations(tes, &params);
     BSThreadStagesManager_SetThreadStage(2);
 }
 }   // namespace ns_JobListManager_TESAnimations
 
 // @f4 0x140cbd5b0  game/misc/JobListManager.cpp:779
 namespace ns_JobListManager_AnimsAndEffects {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdateAnimationsAndEffects(void*);
 
 void JobListManager_AnimsAndEffects()
@@ -610,7 +616,8 @@ void JobListManager_FootIKReset()
 
 // @f4 0x140cbd670  game/misc/JobListManager.cpp:823
 namespace ns_JobListManager_SkyUD {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdateSky(void*);
 
 void JobListManager_SkyUD()
@@ -621,7 +628,8 @@ void JobListManager_SkyUD()
 
 // @f4 0x140cbd690  game/misc/JobListManager.cpp:828
 namespace ns_JobListManager_PollControls {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_PollControls(void*);
 
 void JobListManager_PollControls()
@@ -631,7 +639,8 @@ void JobListManager_PollControls()
 }   // namespace ns_JobListManager_PollControls
 
 // @f4 0x140cbd6b0  game/misc/JobListManager.cpp:833
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdatePlayer(void*);
 
 void JobListManager_UpdatePlayer()
@@ -642,7 +651,8 @@ void JobListManager_UpdatePlayer()
 // @f4 0x140cbd6d0  game/misc/JobListManager.cpp:840
 namespace ns_JobListManager_Detection {
 extern void* BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager;
-extern void* pDetectionManager;
+class DetectionManager;
+extern DetectionManager* pDetectionManager;
 void AttractionObjectLOSManager_ProcessAttractionObjectLOSQueue(void*);
 void DetectionManager_RunDetection(void*);
 
@@ -667,7 +677,7 @@ void JobListManager_Destructible(void)
 // @f4 0x140cbd710  game/misc/JobListManager.cpp:858
 namespace ns_JobListManager_AutoAim_PickRef {
 struct Manager;
-extern Manager* pPlayer_2;
+extern Manager* pPlayer;
 
 bool Workshop_QEnabled() throw();
 void PlayerCharacter_UpdateAutoAimActor(Manager* manager, float value, uint32_t flags) throw();
@@ -697,13 +707,13 @@ void JobListManager_AutoAim_PickRef()
 {
     if (Workshop_QEnabled()) {
         {
-            Scratch workshopContext(pPlayer_2);
+            Scratch workshopContext(pPlayer);
         }
     } else {
-        PlayerCharacter_UpdateAutoAimActor(pPlayer_2, 0.0f, 0);
-        PlayerCharacter_UpdateHomingTargetActor(pPlayer_2);
+        PlayerCharacter_UpdateAutoAimActor(pPlayer, 0.0f, 0);
+        PlayerCharacter_UpdateHomingTargetActor(pPlayer);
     }
-    PlayerCharacter_UpdatePickRef(pPlayer_2);
+    PlayerCharacter_UpdatePickRef(pPlayer);
 }
 }   // namespace ns_JobListManager_AutoAim_PickRef
 
@@ -782,7 +792,8 @@ void JobListManager_RunDeferredHavokPhysicsCommands(void)
 }   // namespace ns_JobListManager_RunDeferredHavokPhysicsCommands
 
 // @f4 0x140cbd830  game/misc/JobListManager.cpp:949
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdateIOManager(void*);
 void Main_OnIdle_UpdateMessageBox(void*);
 
@@ -923,7 +934,8 @@ void JobListManager_ApplyActorFootIKResults()
 
 // @f4 0x140cbd9e0  game/misc/JobListManager.cpp:1003
 namespace ns_JobListManager_MiddleHighProcessLists {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdateProcessLists(void*);
 
 void JobListManager_MiddleHighProcessLists()
@@ -1348,7 +1360,8 @@ void* JobListManager_ScriptClear()
 }   // namespace ns_JobListManager_ScriptClear
 
 // @f4 0x140cbded0  game/misc/JobListManager.cpp:1196
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_PostSwapProcess(void*);
 
 void JobListManager_PostSwap()
@@ -1358,14 +1371,16 @@ void JobListManager_PostSwap()
 
 // @f4 0x140cbdef0  game/misc/JobListManager.cpp:1202
 namespace ns_JobListManager_NonRendersafeAI {
-extern void* appMain;
-extern void* tes_2;
+class Main;
+extern Main* appMain;
+class TES;
+extern TES* tes;
 void TES_RunReferenceMovement(void*);
 void Main_UpdateNonRenderSafeAITasks(void*);
 
 void JobListManager_NonRendersafeAI()
 {
-    TES_RunReferenceMovement(tes_2);
+    TES_RunReferenceMovement(tes);
     Main_UpdateNonRenderSafeAITasks(appMain);
 }
 }   // namespace ns_JobListManager_NonRendersafeAI
@@ -1396,7 +1411,7 @@ void JobListManager_SetThreadStageJob(void)
 namespace ns_JobListManager_PlayerClothFilter {
 uint64_t TESObjectREFR_FindReferenceFor3D(uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 {
@@ -1405,7 +1420,7 @@ bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
         const uint32_t value121 = *reinterpret_cast<const uint32_t*>(apTransformSet + 0x188);
         if (!(value121 == 0xffffffffu)) {
             const uint64_t value231 = *reinterpret_cast<const uint64_t*>(apTransformSet + 0x88);
-            const uint64_t value351 = pPlayer_2;
+            const uint64_t value351 = pPlayer;
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value231 + (static_cast<uint64_t>(value121) * 8));
             const uint64_t callResult461 = TESObjectREFR_FindReferenceFor3D(value421);
             bplayerCloth = value351 == callResult461;
@@ -1420,7 +1435,8 @@ bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 }   // namespace ns_JobListManager_PlayerClothFilter
 
 // @f4 0x140cbdfa0  game/misc/JobListManager.cpp:1245
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 
 
@@ -1452,7 +1468,7 @@ bool JobListManager::NonPlayerClothFilter(BSClothUtils::BSTransformSet* apTransf
         if (rootIdx != 0xFFFFFFFF)
         {
             NiAVObject** boneMap = apTransformSet->BoneMap;
-            void* globalRef = pPlayer_2;
+            void* globalRef = pPlayer;
             NiAVObject* bone = boneMap[rootIdx];
             void* foundRef = TESObjectREFR::FindReferenceFor3D(bone);
             result = (globalRef == foundRef);
@@ -1526,7 +1542,7 @@ public:
     void GetWindUpdateData(WindUpdateData& arData) const;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern BSJobs::JobList* JobListManager_pPlayerClothJobList;
 void BSJobs_JobList_Wait(BSJobs::JobList* apJobList);
 uint32_t BSJobs_GetNumJobThreads();
@@ -1540,13 +1556,13 @@ void BuildClothJobs(BSJobs::JobList* apJobList) {
     ThreadAllocContext allocContext;
     allocContext.Enter(0x3a);
 
-    TESObjectCELL* pcell = pPlayer_2->pParentCell;
+    TESObjectCELL* pcell = pPlayer->pParentCell;
     if (pcell) {
         bhkWorld* pworld = pcell->GetHavokWorld();
         if (pworld) {
             Sky* pSky = Sky::GetInstance();
             if (pSky) {
-                if (!pPlayer_2->GetInterior()) {
+                if (!pPlayer->GetInterior()) {
                     pworld->SetGlobalWindActivated(true);
                     WindUpdateData updateData;
                     pSky->GetWindUpdateData(updateData);
@@ -1660,7 +1676,7 @@ extern "C" void BSJobs_JobList_Submit(void* self, uint32_t a, uint32_t b);
 
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
 extern "C" float bhkWorld_fPhysicsUpdateTimeS;
-extern "C" layout::TES* tes_2;
+extern "C" layout::TES* tes;
 extern "C" void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 extern "C" void* JobListManager_pPostPhysicsUpdateJobList;
 
@@ -1669,7 +1685,7 @@ extern "C" void JobListManager_lambda_1677db30_helper_func_cdecl()
     BSRagdollContactListenerModifierInterface_ProcessQueue(BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface);
     BGSWaterCollisionManager_Update(bhkWorld_fPhysicsUpdateTimeS);
 
-    void* cell = tes_2->pInteriorCell;
+    void* cell = tes->pInteriorCell;
     void* world;
     if (cell != nullptr) {
         world = TESObjectCELL_GetbhkWorld(cell);
@@ -2055,7 +2071,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInte
 extern "C" void BSRagdollContactListenerModifierInterface_ProcessQueue(void* p);
 extern "C" void BGSWaterCollisionManager_Update(float amount);
 extern float bhkWorld_fPhysicsUpdateTimeS;
-extern CellContext* tes_2;
+extern CellContext* tes;
 extern bhkWorld** BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 extern void* JobListManager_pPostPhysicsUpdateJobList;
 
@@ -2067,7 +2083,7 @@ void JobListManager_lambda_1677db30_operator_call() {
     BSRagdollContactListenerModifierInterface_ProcessQueue(BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface);
     BGSWaterCollisionManager_Update(bhkWorld_fPhysicsUpdateTimeS);
 
-    TESObjectCELL* cell = tes_2->cell;
+    TESObjectCELL* cell = tes->cell;
     bhkWorld* world;
     if (cell)
         world = cell->GetHavokWorld();

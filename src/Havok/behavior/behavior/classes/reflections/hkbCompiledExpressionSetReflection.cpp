@@ -141,14 +141,14 @@ void* hkbCompiledExpressionSet_operator_new_hkbCompiledExpressionSetReflection(u
 // @f4 0x142afa860  Havok/behavior/behavior/classes/reflections/hkbCompiledExpressionSetReflection.cpp:188
 namespace ns_init_hkbCompiledExpressionSetClass {
 extern unsigned char hkbCompiledExpressionSet_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbCompiledExpressionSetClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkbCompiledExpressionSetClass()
 {
-    hkClass_ctor(hkbCompiledExpressionSetClass, "hkbCompiledExpressionSet", hkReferencedObjectClass_2, 56, 0, 0, 0, 0, hkbCompiledExpressionSet_Members, 3, 0, 0, 0, 1);
+    hkClass_ctor(hkbCompiledExpressionSetClass, "hkbCompiledExpressionSet", hkReferencedObjectClass, 56, 0, 0, 0, 0, hkbCompiledExpressionSet_Members, 3, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hkbCompiledExpressionSetClass
 

@@ -15,7 +15,8 @@
 // @f4 0x1418e9ea0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:33
 namespace ns_hkDebugDisplayProcess_ctor {
 extern int hkDebugDisplayProcess_m_tag;
-extern void* hkSingleton_hkDebugDisplay_s_instance;
+class hkDebugDisplay;
+extern hkDebugDisplay* hkSingleton_hkDebugDisplay_s_instance;
 
 extern void* hkDebugDisplayProcess_vftable_hkReferencedObject;
 extern void* hkDebugDisplayProcess_vftable_hkProcess;
@@ -58,7 +59,8 @@ extern uint8_t hkProcess_vftable[];
 extern uint8_t hkDebugDisplayProcess_vftable_hkReferencedObject[];
 extern uint8_t hkDebugDisplayProcess_vftable_hkProcess[];
 extern uint8_t hkDebugDisplayProcess_vftable_hkDebugDisplayHandler[];
-extern uint64_t hkSingleton_hkDebugDisplay_s_instance;
+class hkDebugDisplay;
+extern hkDebugDisplay* hkSingleton_hkDebugDisplay_s_instance;
 extern void hkDebugDisplay_removeDebugDisplayHandler(uint64_t, uint64_t);
 
 void hkDebugDisplayProcess_dtor(uint64_t *self)
@@ -97,7 +99,8 @@ int64_t hkDebugDisplayProcess_create(void)
 
 // @f4 0x1418e9fd0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:42
 extern int hkDebugDisplayProcess_m_tag;
-extern void* hkSingleton_hkProcessFactory_s_instance;
+class hkProcessFactory;
+extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
 void hkDebugDisplayProcess_create();
 int hkProcessFactory_registerProcess(void*, const char*, void (*)());
 
@@ -1473,7 +1476,8 @@ int hkProcess_getConsumableCommands(hkProcess* apArg1, Object* commands, Object2
 }   // namespace ns_hkProcess_getConsumableCommands
 
 // @f4 0x1418ea8f0  Havok/common/base/object/hkSingleton.h:28
-extern void* hkSingleton_hkProcessFactory_s_instance;
+class hkProcessFactory;
+extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
 
 void* hkSingleton_hkProcessFactory_getInstance()
 {

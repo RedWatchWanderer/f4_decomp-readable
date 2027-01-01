@@ -14,7 +14,7 @@
 // @f4 0x1401ad640  shared/misc/BGSInventoryList.cpp:252
 namespace ns_BGSInventoryList_AddItem_PostLock {
 extern CRITICAL_SECTION BGSInventoryItem_InventoryCS;
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
 
 class TESBoundObject;
@@ -285,7 +285,7 @@ void BGSInventoryList::AddItem_PostLock(
         LeaveCriticalSection(&BGSInventoryItem_InventoryCS);
     }
 
-    if (hOwner.uiHandle == hPlayer_2 && fCachedWeight != -1.0f) {
+    if (hOwner.uiHandle == hPlayer && fCachedWeight != -1.0f) {
         BGSInventoryList_fPreviousPlayerInventoryWeight = fCachedWeight;
     }
     fCachedWeight = -1.0f;

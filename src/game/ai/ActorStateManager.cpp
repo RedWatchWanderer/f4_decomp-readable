@@ -460,7 +460,7 @@ extern const BSFixedString FixedStrings_strSyncStrafeState;
 extern const BSFixedString FixedStrings_strSyncJumpState;
 extern const BSFixedString FixedStrings_strSyncSwimState;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TESForm* ActionSwimStop_pForm;
 extern TESForm* ActionSwimStart_pForm;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -503,9 +503,9 @@ void TESActionData::ActorStateManager_SetStatesBeforeAction()
         if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex94))
         {
             IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncLocomotionState, 1);
-            if (spRef == TESObjectREFR_pPlayerRefr && Actor_IsOverEncumbered(pPlayer_2))
+            if (spRef == TESObjectREFR_pPlayerRefr && Actor_IsOverEncumbered(pPlayer))
             {
-                Actor_ForceUpdateCachedMovementType(pPlayer_2);
+                Actor_ForceUpdateCachedMovementType(pPlayer);
             }
         }
         else
@@ -667,7 +667,8 @@ struct BGSObjectInstance
     TBO_InstanceData* spInstanceData;    // 08
 };
 
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 bool TESAmmo_GetReloadsWithAmmoRef(TESAmmo* target);
 void* TESObjectREFR_GetInventoryItem(void* actor, TESAmmo* target);
 void BGSInventoryItem_ForEachStack_lambda_81e8e7cb(void* entry, FloatSink* sink);

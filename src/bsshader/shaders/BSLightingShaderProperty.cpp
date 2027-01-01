@@ -1857,7 +1857,8 @@ void* BSLightingShaderProperty::BSLightingShaderProperty_GetBaseTexture() const
 }   // namespace ns_BSLightingShaderProperty_GetBaseTexture
 
 // @f4 0x1427d0110  gamebryo/corelibs/nimain/NiAlphaProperty.inl:145
-extern void* NiAlphaProperty_ms_spDefault;
+class NiAlphaProperty;
+extern NiAlphaProperty* NiAlphaProperty_ms_spDefault;
 
 void* NiAlphaProperty_GetDefault()
 {

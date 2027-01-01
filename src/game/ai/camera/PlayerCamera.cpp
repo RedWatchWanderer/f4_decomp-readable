@@ -579,7 +579,7 @@ void PlayerCamera::PlayerCamera_Get1stPersonDampeningOffset(NiPoint3& arOffset)
 // @f4 0x14124a040  game/ai/camera/PlayerCamera.cpp:1309
 namespace ns_PlayerCamera_Get3rdPersonCameraEyeHeight {
 struct ScaleSettings;
-extern ScaleSettings* pPlayer_2;
+extern ScaleSettings* pPlayer;
 extern float fDefaultEyeHeightSC_uValue_str;
 float TESObjectREFR_GetScale(ScaleSettings* settings);
 
@@ -609,7 +609,7 @@ float PlayerCamera::PlayerCamera_Get3rdPersonCameraEyeHeight() const
     {
         const ScaleData* scale = source->scale;
         if (scale)
-            return TESObjectREFR_GetScale(pPlayer_2) * scale->multiplier;
+            return TESObjectREFR_GetScale(pPlayer) * scale->multiplier;
     }
     return fDefaultEyeHeightSC_uValue_str;
 }
@@ -617,8 +617,9 @@ float PlayerCamera::PlayerCamera_Get3rdPersonCameraEyeHeight() const
 
 // @f4 0x14124a190  game/ai/camera/PlayerCamera.cpp:489
 namespace ns_PlayerCamera_Set1stPerson {
-extern void* pPlayer_2;
-extern uint32_t hPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
+extern uint32_t hPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 bool Actor_IsOnMount(void* arg);
@@ -639,22 +640,22 @@ struct PlayerCamera {
 
 void PlayerCamera::Set1stPerson()
 {
-    if (Actor_IsOnMount(pPlayer_2))
+    if (Actor_IsOnMount(pPlayer))
     {
         uint32_t value;
-        uint32_t* result = Actor_GetMountHandle(pPlayer_2, &value);
+        uint32_t* result = Actor_GetMountHandle(pPlayer, &value);
         if (hCameraTarget_iBits == *result)
-            hCameraTarget_iBits = hPlayer_2;
+            hCameraTarget_iBits = hPlayer;
     }
 
-    if (hCameraTarget_iBits == hPlayer_2)
+    if (hCameraTarget_iBits == hPlayer)
     {
         void* p = spCurrentState_pPtr;
         if (p == 0 || p != unkE0)
         {
             if (PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls))
             {
-                if (!PlayerCharacter_TryDialogueCamera(pPlayer_2, 1, 0))
+                if (!PlayerCharacter_TryDialogueCamera(pPlayer, 1, 0))
                 {
                     TESCamera_SetState(this, unkE0);
                 }
@@ -683,8 +684,8 @@ struct PlayerCamera
     CombatTarget* fallbackTarget;
 };
 
-extern PlayerCharacter* pPlayer_2;
-extern BSPointerHandle_Actor hPlayer_2;
+extern PlayerCharacter* pPlayer;
+extern BSPointerHandle_Actor hPlayer;
 
 bool Actor_IsOnMount(PlayerCharacter* player);
 BSPointerHandle_Actor* Actor_GetMountHandle(PlayerCharacter* player, BSPointerHandle_Actor* handle);
@@ -693,18 +694,18 @@ void TESCamera_SetState(PlayerCamera* controller, CombatTarget* target);
 
 void PlayerCamera_Force1stPerson(PlayerCamera* controller)
 {
-    if (Actor_IsOnMount(pPlayer_2))
+    if (Actor_IsOnMount(pPlayer))
     {
         BSPointerHandle_Actor playerHandle;
-        if (controller->hCameraTarget.iBits == Actor_GetMountHandle(pPlayer_2, &playerHandle)->iBits)
-            controller->hCameraTarget = hPlayer_2;
+        if (controller->hCameraTarget.iBits == Actor_GetMountHandle(pPlayer, &playerHandle)->iBits)
+            controller->hCameraTarget = hPlayer;
     }
 
-    if (controller->hCameraTarget.iBits == hPlayer_2.iBits)
+    if (controller->hCameraTarget.iBits == hPlayer.iBits)
     {
         CombatTarget* current = controller->currentTarget;
         if ((!current || current != controller->fallbackTarget) &&
-            !PlayerCharacter_TryDialogueCamera(pPlayer_2, true, false))
+            !PlayerCharacter_TryDialogueCamera(pPlayer, true, false))
         {
             return TESCamera_SetState(controller, controller->fallbackTarget);
         }
@@ -857,7 +858,7 @@ struct PlayerCamera
 
 struct CameraController;
 extern CameraOffsets NiPoint2_ZERO;
-extern CameraController* pPlayer_2;
+extern CameraController* pPlayer;
 
 void Actor_SetLooking(CameraController* controller, float vertical);
 
@@ -877,7 +878,7 @@ void PlayerCamera::SetSittingRotationPitch(float afRotation, float afPitch)
             CameraOffsets freeRotation = NiPoint2_ZERO;
             freeRotation.horizontal = afRotation;
             rig->offsets = freeRotation;
-            Actor_SetLooking(pPlayer_2, afPitch);
+            Actor_SetLooking(pPlayer, afPitch);
         }
     }
 }
@@ -1050,14 +1051,14 @@ public:
 };
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;     // PlayerControls singleton
-extern PlayerCharacter* pPlayer_2;    // PlayerCharacter singleton
+extern PlayerCharacter* pPlayer;    // PlayerCharacter singleton
 
 // src: PC_PDB_2019 0x14124a480
 void PlayerCamera::Set3rdPerson()
 {
-    if (!IsInThirdPerson() && BSTSingletonSDMBase_pinstanceS_PlayerControls->QAllowChangePOV() && !pPlayer_2->TryDialogueCamera(true, false)) {
-        if (pPlayer_2->IsOnMount())
-            hCameraTarget = pPlayer_2->GetMountHandle();
+    if (!IsInThirdPerson() && BSTSingletonSDMBase_pinstanceS_PlayerControls->QAllowChangePOV() && !pPlayer->TryDialogueCamera(true, false)) {
+        if (pPlayer->IsOnMount())
+            hCameraTarget = pPlayer->GetMountHandle();
         ThirdPersonState* pstate = static_cast<ThirdPersonState*>(static_cast<TESCameraState*>(CameraStatesA[8]));
         pstate->InitTransition(true);
         SetCameraState(pstate);
@@ -1181,14 +1182,14 @@ public:
     bool TryDialogueCamera(bool abForce, bool abInstant);
 };
 
-extern PlayerCharacter* pPlayer_2;    // PlayerCharacter singleton
+extern PlayerCharacter* pPlayer;    // PlayerCharacter singleton
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;                  // UI::pinstanceS
 extern TaskQueueInterface* TaskQueueInterface_pInstance;  // TaskQueueInterface singleton
 
 // src: PC_PDB_2019 0x14124a520
 void PlayerCamera::Force3rdPerson()
 {
-    if (!IsInThirdPerson() && !pPlayer_2->TryDialogueCamera(true, false)) {
+    if (!IsInThirdPerson() && !pPlayer->TryDialogueCamera(true, false)) {
         if (!bPipboyMode) {
             UI* pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (pUI->GetMenuOpen(InterfaceStrings::QPipboyMenu())) {
@@ -1197,8 +1198,8 @@ void PlayerCamera::Force3rdPerson()
                 return;
             }
         }
-        if (pPlayer_2->IsOnMount())
-            hCameraTarget = pPlayer_2->GetMountHandle();
+        if (pPlayer->IsOnMount())
+            hCameraTarget = pPlayer->GetMountHandle();
         ThirdPersonState* pstate = static_cast<ThirdPersonState*>(static_cast<TESCameraState*>(CameraStatesA[8]));
         pstate->InitTransition(false);
         SetCameraState(pstate);
@@ -1584,7 +1585,7 @@ public:
 };
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;     // PlayerControls singleton
-extern PlayerCharacter* pPlayer_2;    // PlayerCharacter singleton
+extern PlayerCharacter* pPlayer;    // PlayerCharacter singleton
 
 // src: PC_PDB_2019 0x14124a800
 NiAVObject* PlayerCamera::GetCameraNode() const
@@ -1827,8 +1828,8 @@ private:
     bool bPipboyMode;                                    // 0x1AB
 };
 
-extern PlayerCharacter* pPlayer_2;   // pPlayer.m_pObject  // src: PDB 1.10.155
-extern unsigned hPlayer_2;           // hPlayer.iBits  // src: PDB 1.10.155
+extern PlayerCharacter* pPlayer;   // pPlayer.m_pObject  // src: PDB 1.10.155
+extern unsigned hPlayer;           // hPlayer.iBits  // src: PDB 1.10.155
 extern unsigned char ThirdPersonState_bSkipDialogueCamera;      // ThirdPersonState::bSkipDialogueCamera  // src: PDB 1.10.155
 
 extern BSPointerHandle_Actor* Actor_GetMountHandle(PlayerCharacter* self, BSPointerHandle_Actor* out); // Actor::GetMountHandle  // src: PDB 1.10.155
@@ -1843,7 +1844,7 @@ void PlayerCamera::StartPipboyMode(bool abForcePipboyModeC)
     if (spCurrentState.pPtr != nullptr && spCurrentState.pPtr == CameraStatesA[CS_DIALOGUE].pPtr)
     {
         SetCameraState(PopState());
-        pPlayer_2->bDialogueCameraConsiderResume = true;
+        pPlayer->bDialogueCameraConsiderResume = true;
     }
 
     if (spCurrentState.pPtr != nullptr && spCurrentState.pPtr == CameraStatesA[CS_FIRSTPERSON].pPtr)
@@ -1856,13 +1857,13 @@ void PlayerCamera::StartPipboyMode(bool abForcePipboyModeC)
     if (spCurrentState.pPtr != nullptr)
         bThirdPersonOrAbove = spCurrentState.pPtr->uiID >= CS_THIRDPERSON;
 
-    unsigned int iBits = hPlayer_2;
+    unsigned int iBits = hPlayer;
     if (hCameraTarget.iBits != iBits)
     {
         BSPointerHandle_Actor mountHandle;
-        if (hCameraTarget.iBits != Actor_GetMountHandle(pPlayer_2, &mountHandle)->iBits)
+        if (hCameraTarget.iBits != Actor_GetMountHandle(pPlayer, &mountHandle)->iBits)
             return;
-        iBits = hPlayer_2;
+        iBits = hPlayer;
     }
 
     if (!bThirdPersonOrAbove && !abForcePipboyModeC)
@@ -1995,7 +1996,7 @@ public:
 };
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;     // PlayerControls singleton
-extern PlayerCharacter* pPlayer_2;    // PlayerCharacter singleton
+extern PlayerCharacter* pPlayer;    // PlayerCharacter singleton
 extern bool ThirdPersonState_bSkipDialogueCamera;
 
 // src: PC_PDB_2019 0x14124a980
@@ -2008,8 +2009,8 @@ void PlayerCamera::StopPipboyMode()
         else
             SetCameraState(PopState());
         if (!QCameraEquals(0)) {
-            if (IsInThirdPerson() && pPlayer_2->IsOnMount())
-                hCameraTarget = pPlayer_2->GetMountHandle();
+            if (IsInThirdPerson() && pPlayer->IsOnMount())
+                hCameraTarget = pPlayer->GetMountHandle();
             TESCamera::Update();
         }
     }
@@ -2019,7 +2020,7 @@ void PlayerCamera::StopPipboyMode()
 
 // @f4 0x14124aa30  game/ai/camera/PlayerCamera.cpp:676
 namespace ns_PlayerCamera_StartVATSMode {
-extern int32_t hPlayer_2;
+extern int32_t hPlayer;
 
 bool PlayerCamera_IsInVATSState(char* self);
 void DialogueCameraState_SetCameraTranslation(void* target, void** out);
@@ -2030,7 +2031,7 @@ void TESCamera_SetState(char* self, void* value);
 
 // Refreshes the object's cached item when its generation counter is current and it is not disabled.
 void PlayerCamera_StartVATSMode(char* self) {
-    if (*reinterpret_cast<int32_t*>(self + 0x64) != hPlayer_2) {
+    if (*reinterpret_cast<int32_t*>(self + 0x64) != hPlayer) {
         return;
     }
     if (PlayerCamera_IsInVATSState(self)) {
@@ -2060,12 +2061,12 @@ void PlayerCamera_StartVATSMode(char* self) {
 // @f4 0x14124ab10  game/ai/camera/PlayerCamera.cpp:692
 uint8_t PlayerCamera_IsInVATSState();
 uint32_t TESCamera_SetState(char*, TESCameraState*);
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCamera_ForceVATSMode(layout::PlayerCamera* self)
 {
-    uint32_t value1 = hPlayer_2;
+    uint32_t value1 = hPlayer;
     uint32_t value2 = self->hCameraTarget.iBits;
     if (value2 == value1) {
         uint8_t result3 = PlayerCamera_IsInVATSState();
@@ -2153,8 +2154,9 @@ uint32_t PlayerCamera_SetSpecialCameraRotation(char* self)
 
 // @f4 0x14124ac10  game/ai/camera/PlayerCamera.cpp:664
 namespace ns_PlayerCamera_StartPlayerDeathCamera {
-extern "C" uint32_t hPlayer_2;
-extern "C" void* pPlayer_2;
+extern "C" uint32_t hPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" bool PlayerCamera_IsInVATSState();
 extern "C" void PlayerCharacter_StopDialogueCamera(void* self, uint32_t a, uint32_t b);
 extern "C" void PlayerCamera_StartVATSMode(void* self);
@@ -2166,9 +2168,9 @@ struct PlayerCamera {
 
 extern "C" void PlayerCamera_StartPlayerDeathCamera(PlayerCamera* self)
 {
-    if (self->hCameraTarget_iBits == hPlayer_2) {
+    if (self->hCameraTarget_iBits == hPlayer) {
         if (!PlayerCamera_IsInVATSState()) {
-            PlayerCharacter_StopDialogueCamera(pPlayer_2, 0, 0);
+            PlayerCharacter_StopDialogueCamera(pPlayer, 0, 0);
             PlayerCamera_StartVATSMode(self);
         }
     }
@@ -2250,7 +2252,7 @@ public:
 extern "C" void DialogueCameraState_SetEnteredFrom1stP(DialogueCameraState* state, bool allowFirstPerson); // src: PC_PDB_2019 DialogueCameraState::SetAllow1stP
 extern "C" void BSPrecomputedVisibility_EnableCameraBufferZone(bool enabled); // src: PC_PDB_2019 BSPrecomputedVisibility::EnableCameraZShift
 extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern "C" unsigned int hPlayer_2;
+extern "C" unsigned int hPlayer;
 extern "C" const NiPoint3 NiTransform_PlayerAdjust;
 
 class TESCamera {
@@ -2290,7 +2292,7 @@ private:
 // src: PC_PDB_2019 0x14124ac60
 void PlayerCamera::StartDialogueMode(bool abIsResume)
 {
-    if (hCameraTarget == hPlayer_2) {
+    if (hCameraTarget == hPlayer) {
         bAllowAutoVanityMode = false;
         NiPoint3 currentCameraPos;
         currentState.get()->GetTranslation(currentCameraPos);
@@ -2383,7 +2385,7 @@ public:
     void StopDialogueMode(bool abSwitchingTo1stP);
 };
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern BSSceneGraph* Main_spWorldRoot;
 extern Setting BSSceneGraph_fDefault1stPersonFOV;
@@ -2400,7 +2402,7 @@ extern "C" void BSShaderUtil_SetCameraFOV_BSSceneGraph(BSSceneGraph* apSceneGrap
 // src: PC_PDB_2019 0x14124ad90
 void PlayerCamera::StopDialogueMode(bool abSwitchingTo1stP)
 {
-    if (hCameraTarget == hPlayer_2) {
+    if (hCameraTarget == hPlayer) {
         if (!abSwitchingTo1stP || (pDialogueCameraState && pDialogueCameraState->bForceThirdPerson)) {
             TESCamera_SetState(this, PlayerCamera_PopState(this));
         } else {
@@ -2612,14 +2614,14 @@ struct PlayerCamera
     void StartIronSightsMode();
 };
 
-extern unsigned int hPlayer_2;
+extern unsigned int hPlayer;
 void BSTArray_Add_PlayerCamera(void*, unsigned __int64);
 void BSTArray_Add_PlayerCamera_2(void*, void*);
 void TESCamera_SetState(PlayerCamera*, unsigned __int64);
 
 void PlayerCamera::StartIronSightsMode()
 {
-	if (hCameraTarget == hPlayer_2)
+	if (hCameraTarget == hPlayer)
 	{
 	unsigned __int64 u282 = spCurrentState;
 	if (!u282 || u282 != u100)
@@ -3530,7 +3532,7 @@ public:
     return GetCurrentScene() ? GetCurrentScene() : pScene;
   }
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern float fCameraCasterTargetFurnitureSize_G_uValue_str, fCameraCasterTargetPASize_G_uValue_str, fCameraCasterTargetSize_G_uValue_str, fBS2HkScaleSC_PlayerCamera;
 extern float fCharControllerCheckHeightOffset_G_uValue_str, fMinTimeInvisible_G_uValue_str, appTimer_fDelta;
 template <class T> class NiPointer;
@@ -3636,7 +3638,7 @@ void PlayerCamera::CollideAndFadeOutActor(NiPoint3 &arCollisionPoint,
   if (spCurrentState && spCurrentState == CameraStatesA[5])
     return;
   NiPointer<Actor> spplayerMount;
-  Actor_GetMount(pPlayer_2, spplayerMount);
+  Actor_GetMount(pPlayer, spplayerMount);
   if (arCollidedActorP && spplayerMount.ptr == arCollidedActorP)
     arCollidedActorP = 0;
   if (sptarget.ptr) {
@@ -3645,7 +3647,7 @@ void PlayerCamera::CollideAndFadeOutActor(NiPoint3 &arCollisionPoint,
       bool inFurniture = pactor->pCurrentProcess->GetOccupiedFurniture().valid();
       if (inFurniture && pactor->actorState.GetSitSleepState() != 3 &&
           pactor->actorState.GetSitSleepState() != 7) {
-        if (arCollidedActorP != pPlayer_2)
+        if (arCollidedActorP != pPlayer)
           fCurPlayerVisible = 1.0f;
       } else {
         float radius = inFurniture                       ? fCameraCasterTargetFurnitureSize_G_uValue_str
@@ -3660,7 +3662,7 @@ void PlayerCamera::CollideAndFadeOutActor(NiPoint3 &arCollisionPoint,
             fCurPlayerVisible = 0.0f;
           fCurPlayerVisible += appTimer_fDelta;
           if (!arCollidedActorP)
-            arCollidedActorP = pPlayer_2;
+            arCollidedActorP = pPlayer;
         }
       }
     }
@@ -3668,7 +3670,7 @@ void PlayerCamera::CollideAndFadeOutActor(NiPoint3 &arCollisionPoint,
   NiPointer<Actor> spOldCollidedActor;
   BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
       hSavedCollidedActor, spOldCollidedActor);
-  BGSScene *pscene = pPlayer_2->GetScene();
+  BGSScene *pscene = pPlayer->GetScene();
   if (pscene && BSTSingletonSDMBase_pinstanceS_PlayerCamera->spCurrentState &&
       BSTSingletonSDMBase_pinstanceS_PlayerCamera->spCurrentState == BSTSingletonSDMBase_pinstanceS_PlayerCamera->CameraStatesA[12]) {
     NiPointer<TESObjectREFR> spspeak(pscene->GetLastSpeaker());
@@ -4045,7 +4047,7 @@ extern "C" void PlayerCamera_SetCameraTarget(PlayerCamera* self, Actor* arg)
 // @f4 0x14124d340  game/ai/camera/PlayerCamera.cpp:2227
 namespace ns_PlayerCamera_CanActivateObjects {
 class PlayerCharacter : public Actor {};
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 class PlayerCamera
 {
@@ -4065,7 +4067,7 @@ private:
 // src: PC_PDB_2019 0x14124d340
 bool PlayerCamera::CanActivateObjects() const
 {
-    return IsEnabled() && (QCameraEquals(kFirstPerson) || (QCameraEquals(kThirdPerson) && !pPlayer_2->IsOnMount()) || QCameraEquals(kMount));
+    return IsEnabled() && (QCameraEquals(kFirstPerson) || (QCameraEquals(kThirdPerson) && !pPlayer->IsOnMount()) || QCameraEquals(kMount));
 }
 }   // namespace ns_PlayerCamera_CanActivateObjects
 
@@ -4189,7 +4191,7 @@ struct InterfaceFlags
 };
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
-extern InterfaceFlags* pPlayer_2;
+extern InterfaceFlags* pPlayer;
 extern float appTimer_fDelta;
 extern float fPitchZeroBlendTime_G_uValue_str;
 
@@ -4228,7 +4230,7 @@ void PlayerCamera::UpdateTargetLooking()
     if (found) {
         TESCameraState* firstPerson = CameraStatesA[0];
         if (spCurrentState && spCurrentState == firstPerson && firstPerson->hasCameraNode) {
-            if (!(pPlayer_2->menuFlags & 0x20))
+            if (!(pPlayer->menuFlags & 0x20))
                 target->SetLooking(firstPerson->FirstPersonState_GetCameraPitchFromNode());
         } else if (bZeroOutPitch) {
             const float pitchZeroRate = appTimer_fDelta;
@@ -4249,7 +4251,8 @@ void PlayerCamera::UpdateTargetLooking()
 
 // @f4 0x14124d4f0  game/ai/camera/PlayerCamera.cpp:2058
 namespace ns_PlayerCamera_ProcessWeaponDrawnChange {
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 bool Actor_IsOnMount(void* device);
 
@@ -4284,7 +4287,7 @@ struct ThirdPersonState {
 
 void PlayerCamera::ProcessWeaponDrawnChange(bool abDrawn)
 {
-    uint32_t index = Actor_IsOnMount(pPlayer_2) ? 10 : 8;
+    uint32_t index = Actor_IsOnMount(pPlayer) ? 10 : 8;
     ThirdPersonState* pstate = slots[index];
     if (pstate) {
         pstate->ProcessWeaponDrawnChange(abDrawn);
@@ -4293,7 +4296,8 @@ void PlayerCamera::ProcessWeaponDrawnChange(bool abDrawn)
 }   // namespace ns_PlayerCamera_ProcessWeaponDrawnChange
 
 // @f4 0x14124d550  game/ai/camera/PlayerCamera.cpp:2070
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(void* manager, unsigned char value);
 
 // src: reasoned name; notifies the manager before updating a changed byte property.
@@ -4304,7 +4308,7 @@ void UpdateManagedByteProperty(layout::PlayerCamera* owner, unsigned char abEnab
         unsigned char* currentValue =
             reinterpret_cast<unsigned char*>(static_cast<char*>(pstate) + 0x80);
         if (*currentValue != abEnable) {
-            PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(pPlayer_2, abEnable);
+            PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(pPlayer, abEnable);
             *currentValue = abEnable;
         }
     }
@@ -4503,7 +4507,8 @@ struct PlayerCamera {
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 bool PlayerControls_QAllowChangePOV(void* manager);
 bool Actor_IsOnMount(void* ref);
@@ -4519,9 +4524,9 @@ void TargetTrackingState_Refresh(PlayerCamera* state)
     if (!PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls)) {
         return;
     }
-    if (Actor_IsOnMount(pPlayer_2)) {
+    if (Actor_IsOnMount(pPlayer)) {
         uint32_t handle;
-        state->hCameraTarget = *Actor_GetMountHandle(pPlayer_2, &handle);
+        state->hCameraTarget = *Actor_GetMountHandle(pPlayer, &handle);
     }
     PlayerCamera_PushState(state, CS_AUTOVANITY);
 }
@@ -4533,8 +4538,9 @@ extern "C" bool Actor_IsOnMount(void* self);
 extern "C" void* Actor_GetMountHandle(void* self, void* out);
 extern "C" void* PlayerCamera_PopState(void* self);
 extern "C" void TESCamera_SetState(void* self, void* arg);
-extern "C" void* pPlayer_2;
-extern "C" int hPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
+extern "C" int hPlayer;
 
 struct PlayerCamera {
     uint8_t unk00[0x28];
@@ -4549,11 +4555,11 @@ extern "C" void PlayerCamera_StopAutoVanityMode(PlayerCamera* self)
 {
     void* rax = self->spCurrentState_pPtr;
     if (rax != nullptr && rax == self->unk_e8) {
-        if (Actor_IsOnMount(pPlayer_2)) {
+        if (Actor_IsOnMount(pPlayer)) {
             void* out;
-            void* p = Actor_GetMountHandle(pPlayer_2, &out);
+            void* p = Actor_GetMountHandle(pPlayer, &out);
             if (self->hCameraTarget_iBits == *reinterpret_cast<int*>(p)) {
-                self->hCameraTarget_iBits = hPlayer_2;
+                self->hCameraTarget_iBits = hPlayer;
             }
         }
     } else {

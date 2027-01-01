@@ -425,7 +425,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PDB 1.10.155 (base, the size, 0x10)
 class BSPathingDoor : public BSIntrusiveRefCounted
@@ -522,7 +522,7 @@ BSContainer::ForEachResult Actor::OnActivateDoor(const MovementMessageActivateDo
                 return eResult;
             if (sptesDoor.getPtr())
             {
-                if (GetProcessLevel() == 0 && !pPlayer_2->IsSleepingorResting())
+                if (GetProcessLevel() == 0 && !pPlayer->IsSleepingorResting())
                 {
                     TESObjectDOOR* pDoorForm = static_cast<TESObjectDOOR*>(sptesDoor.getPtr()->data.pObjectReference);  // Q14: holds the door base form, kept for the bytes (613 B with it, 590 B without; the PDB lists no such local)
                     if (sptesDoor.getPtr()->GetTeleport() && !pDoorForm->QHidden() &&

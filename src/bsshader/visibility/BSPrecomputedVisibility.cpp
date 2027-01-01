@@ -500,7 +500,7 @@ class IOManager {
 public:
     bool AddTask(IOTask* apTask) throw();
 };
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -555,7 +555,7 @@ void MultiCellVisibilityData::SubmitTomeCollectionBuildJob(bool aBuildImmediatel
         spTomeCollectionBuildTask->CellVisibilityDataA.SetAllocSize(ActiveCellVisibilityDataA.GetSize());
         ActiveCellVisibilityDataA.CopyTo(spTomeCollectionBuildTask->CellVisibilityDataA);
         if (!aBuildImmediately) {
-            pIOManager_2->AddTask(spTomeCollectionBuildTask);
+            pIOManager->AddTask(spTomeCollectionBuildTask);
         } else {
             spTomeCollectionBuildTask->Run();
             spTomeCollectionBuildTask->eState = TASK_FINISHED;
@@ -956,7 +956,8 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // The Umbra gate-state vector and the gate count that goes with it.
 // src: symbol (Umbra::GateStateVector)
-extern "C" void* BSPrecomputedVisibility_DoorStateData_pDoors;
+namespace Umbra { class GateStateVector; }
+extern "C" Umbra::GateStateVector* BSPrecomputedVisibility_DoorStateData_pDoors;
 extern "C" uint32_t BSPrecomputedVisibility_DoorStateData_uiDoorCount;
 
 // Releases the Umbra gate-state vector and its storage.  src: reasoned name
@@ -4750,7 +4751,8 @@ extern "C" void BSPrecomputedVisibility_BackgroundQuery_PopulateObjects(Backgrou
 
 // @f4 0x1427b5a90  bsshader/visibility/BSPrecomputedVisibility.cpp:1013
 namespace ns_BSPrecomputedVisibility_BackgroundQuery_Query {
-extern void* BSPrecomputedVisibility_DoorStateData_pDoors;
+namespace Umbra { class GateStateVector; }
+extern Umbra::GateStateVector* BSPrecomputedVisibility_DoorStateData_pDoors;
 extern uint8_t BSPrecomputedVisibility_bUseCameraBufferZone;
 extern uint8_t BSPrecomputedVisibility_bUseCameraZShift;
 extern float BSPrecomputedVisibility_fUncertaintyDistance;

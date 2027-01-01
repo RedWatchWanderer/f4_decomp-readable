@@ -34,7 +34,8 @@ extern char Scaleform_GFx_AS3_fl_VerifyErrorTI;
 struct ScopeTimer;
 void Scaleform_StringBuffer_ctor_SF_String_2(ScopeTimer*, void*);
 void Scaleform_StringBuffer_dtor(ScopeTimer*);
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 struct ScopeTimer {
     char data[0x30];
     ScopeTimer(void* id) { Scaleform_StringBuffer_ctor_SF_String_2(this, id); }

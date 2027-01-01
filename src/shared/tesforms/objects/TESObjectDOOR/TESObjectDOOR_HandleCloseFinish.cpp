@@ -140,7 +140,7 @@ class PlayerCharacter : public Actor {
 public:
   void RequestPositionPlayer(const PLAYER_TARGET_LOC &);
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
@@ -171,8 +171,8 @@ void TESObjectDOOR::HandleCloseFinish(TESObjectREFR *apItemActivated, TESObjectR
   if (apItemActivated) {
     DoorTeleportData *ptel = TESObjectREFR_GetTeleport(apItemActivated);
     if (ptel) {
-      if (ptel->pTransitionCell && apActionRef && apActionRef == pPlayer_2 &&
-          IsRefInTransitionCell(*pPlayer_2, *apItemActivated)) {
+      if (ptel->pTransitionCell && apActionRef && apActionRef == pPlayer &&
+          IsRefInTransitionCell(*pPlayer, *apItemActivated)) {
         NiTransform inv;
         TESObjectREFR *ptransdoor;
         {
@@ -188,7 +188,7 @@ void TESObjectDOOR::HandleCloseFinish(TESObjectREFR *apItemActivated, TESObjectR
           {
             NiTransform playertrans;
             playertrans.m_fScale = 1.0f;
-            TESObjectREFR_GetTransform(pPlayer_2, playertrans);
+            TESObjectREFR_GetTransform(pPlayer, playertrans);
             PLAYER_TARGET_LOC loc;
             loc.Clear();
             loc.bIsValid = true;
@@ -218,12 +218,12 @@ void TESObjectDOOR::HandleCloseFinish(TESObjectREFR *apItemActivated, TESObjectR
             Copy(playertrans.m_Rotate.m_pEntry[1], rotation.m_pEntry[1]);
             Copy(playertrans.m_Rotate.m_pEntry[2], rotation.m_pEntry[2]);
             playertrans.m_Rotate.ToEulerAnglesXYZ(loc.Angle.x, loc.Angle.y, loc.Angle.z);
-            loc.Angle.x = Actor_GetLooking(pPlayer_2);
+            loc.Angle.x = Actor_GetLooking(pPlayer);
             loc.pInterior = ptel->pTransitionCell;
             loc.pTransitionTel = ptel;
             loc.bAllowAutoSave = (ptel->cFlags & 2) == 0;
             loc.bPreventLoadMenu = true;
-            pPlayer_2->RequestPositionPlayer(loc);
+            pPlayer->RequestPositionPlayer(loc);
           }
           RequestTransitionCell(*ptel->pTransitionCell);
           {

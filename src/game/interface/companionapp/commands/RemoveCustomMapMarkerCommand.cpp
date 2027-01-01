@@ -73,7 +73,7 @@ struct RemoveCustomMapMarkerCommand
 	unsigned int uiId;
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void PlayerCharacter_RemovePlayerMapMarker(unsigned __int64);
@@ -82,7 +82,7 @@ void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, uns
 
 void RemoveCustomMapMarkerCommand_DoExecute(RemoveCustomMapMarkerCommand* apThis)
 {
-	PlayerCharacter_RemovePlayerMapMarker(pPlayer_2);
+	PlayerCharacter_RemovePlayerMapMarker(pPlayer);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

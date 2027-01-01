@@ -141,7 +141,7 @@ struct World {
 extern World *BSShaderManager_St;
 extern Cursor *BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-extern SceneRoot *tes_2;
+extern SceneRoot *tes;
 extern CameraSettings *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern BSSceneGraph *Main_spWorldRoot;
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight, Console_iCurrentPickIndex;
@@ -252,11 +252,11 @@ public:
 // src: PC_PDB_2019 0x14125bfc0
 void Console::CalculateConsolePickRefs() {
 
-  if (!tes_2)
+  if (!tes)
     return;
   NiPick activatePick(0, 8);
   activatePick.m_bObserveAppCullFlag = true;
-  activatePick.m_spRoot = tes_2->root;
+  activatePick.m_spRoot = tes->root;
   activatePick.m_eSortType = ::NiPick::SORT;
   UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
   bool open = UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QConsole());

@@ -80,7 +80,8 @@ namespace ns_WorldCameraMode_ReturnAllToNormal {
 extern "C" void WorldCameraMode_UndoCameraMoveTransition();
 extern "C" void WorldCameraMode_ReturnWorldToNormal();
 extern "C" BSPortalGraphEntry* Main_GetCameraPortalGraphEntry(void* self);
-extern "C" void* appMain;
+class Main;
+extern "C" Main* appMain;
 extern "C" uint8_t WorldCameraMode_bSwitchLODImmediately;
 extern "C" uint8_t WorldCameraMode_bUndidCameraMoveTransition;
 extern "C" uint8_t WorldCameraMode_bInMapMode;
@@ -106,9 +107,9 @@ extern "C" void WorldCameraMode_ReturnAllToNormal()
 
 // @f4 0x140840c60  game/ai/camera/WorldCameraMode.cpp:255
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern uint8_t WorldCameraMode_bInMapMode;
-extern void* tes_2;
+extern void* tes;
 extern void* sWorldDefaultWorldSpace_G_uValue_str;
 extern void* BGSTerrainManager_spLODLandRoot;
 extern uint8_t WorldCameraMode_bUndidCameraMoveTransition;
@@ -187,12 +188,12 @@ void WorldCameraMode_SwitchWorldToLOD();
 
 void WorldCameraMode::DoImmediateTransition()
 {
-    GlobalRoot* root = (GlobalRoot*)pPlayer_2;
+    GlobalRoot* root = (GlobalRoot*)pPlayer;
     WorldCameraMode_bInMapMode = 1;
     Object* actor = root->actor;
 
     if (!actor)
-        actor = TES_GetWorldSpace((TES*)tes_2);
+        actor = TES_GetWorldSpace((TES*)tes);
 
     while (actor && TESWorldSpace_GetParentWorldSimple(actor))
         actor = TESWorldSpace_GetParentWorldSimple(actor);
@@ -209,7 +210,7 @@ void WorldCameraMode::DoImmediateTransition()
     BGSTerrainManager_bEnablePrecompVis = 0;
     WorldCameraMode_bLODCulled = enabled;
 
-    TES* controller = (TES*)tes_2;
+    TES* controller = (TES*)tes;
     if (controller->pInteriorCell == 0 && actor == TES_GetWorldSpace(controller))
     {
         int mode = 2;
@@ -245,7 +246,8 @@ extern "C" char WorldCameraMode_bInMapMode;
 extern "C" char WorldCameraMode_bSwitchLODImmediately;
 extern "C" char WorldCameraMode_bUndidCameraMoveTransition;
 extern "C" char BGSTerrainManager_bLockedUpdates;
-extern "C" void* appMain;
+class Main;
+extern "C" Main* appMain;
 
 extern "C" void WorldCameraMode_UndoImmediateTransition()
 {
@@ -422,7 +424,7 @@ public:
 
 extern unsigned char WorldCameraMode_bSwitchLODImmediately;
 extern unsigned char BGSTerrainManager_bLockedUpdates;
-extern LocalType* tes_2;
+extern LocalType* tes;
 extern unsigned char BSSegmentedTriShape_bDisableSegmentedTriShapes;
 extern Type* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern unsigned __int64 WorldCameraMode_pPreviousRegion;
@@ -452,7 +454,7 @@ void WorldCameraMode_DoCameraMoveTransition()
 	{
 	WorldCameraMode_SwitchWorldToLOD();
 	}
-	LocalType* v0 = tes_2;
+	LocalType* v0 = tes;
 	BSSegmentedTriShape_bDisableSegmentedTriShapes = 1;
 	Type4_98* psky = v0->p98;
 	if (psky)
@@ -518,7 +520,7 @@ extern char WorldCameraMode_bInMapMode;
 extern uint8_t WorldCameraMode_bPreviousUnderwater;
 extern uint64_t WorldCameraMode_pPreviousRegion;
 extern uint64_t WorldCameraMode_pPreviousLightingTemplate;
-extern int64_t tes_2;
+extern int64_t tes;
 extern uint8_t BSSegmentedTriShape_bDisableSegmentedTriShapes;
 extern uint8_t * ImageSpaceManager_pInstance;
 
@@ -540,7 +542,7 @@ void WorldCameraMode::UndoCameraMoveTransition()
         }
         BGSTerrainChunk::SetMapMode(false);
         BGSDistantObjectBlock::SetMapMode(false);
-        self = *(uint8_t **)(tes_2 + 0x98);
+        self = *(uint8_t **)(tes + 0x98);
         if (self != (uint8_t *)0x0) {
             ((Sky *)(self))->PerformWeatherStateOp((Sky::WeatherStateOperation)(1));
             {
@@ -777,8 +779,8 @@ public:
     TESWorldSpace* pMapWorldOverride;   // 0x8b0
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
-extern TES* tes_2;               // the world
+extern PlayerCharacter* pPlayer;   // the player
+extern TES* tes;               // the world
 extern const char* sWorldDefaultWorldSpace_G_uValue_str;        // the editor ID of the default map world
 
 TESWorldSpace* TESForm_GetFormByEditorID_char(const char* apEditorID);   // the world space with that editor ID
@@ -795,9 +797,9 @@ public:
 // src: PC_PDB_2019 0x140841230
 TESWorldSpace* WorldCameraMode::DetermineMapWorld()
 {
-    TESWorldSpace* pworld = pPlayer_2->pMapWorldOverride;
+    TESWorldSpace* pworld = pPlayer->pMapWorldOverride;
     if (!pworld)
-        pworld = tes_2->GetWorldSpace();
+        pworld = tes->GetWorldSpace();
     while (pworld && pworld->GetParentWorldSimple())
         pworld = pworld->GetParentWorldSimple();
     if (!pworld)
@@ -923,12 +925,12 @@ struct MoveMapRefFunctor
     void* pDest;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BGSTerrainManager* BGSTerrainManager_pActiveManager;
 extern bool WorldCameraMode_bLODCulled;
-extern TES* tes_2;
+extern TES* tes;
 extern uint32_t WorldCameraMode_CulledCellNodes[6];
-extern void* BGSTerrainManager_spLODLandRoot;
+extern NiNode* BGSTerrainManager_spLODLandRoot;
 
 void CullCellNodeFunctor_operator_call(CullCellNodeFunctor* apFunctor, TESObjectCELL* apCell);
 void TESObjectCELL_ForEachReference_MoveMapRefFunctor(TESObjectCELL* apCell, MoveMapRefFunctor* apFunctor);
@@ -960,7 +962,7 @@ inline void CullCellNodes(TESObjectCELL* apCell)
 void WorldCameraMode::SwitchWorldToLOD()
 {
     TESWorldSpace* pworld = DetermineMapWorld();
-    for (TESWorldSpace* pnonMapworld = pPlayer_2->pWorldSpace;
+    for (TESWorldSpace* pnonMapworld = pPlayer->pWorldSpace;
          pnonMapworld && pnonMapworld != pworld && pnonMapworld->GetTerrainManager(false);
          pnonMapworld = pnonMapworld->GetParentWorldSimple())
     {
@@ -989,7 +991,7 @@ void WorldCameraMode::SwitchWorldToLOD()
     if (WorldCameraMode_bLODCulled)
         BGSTerrainChunk::AttachWater(true);
 
-    TES* ptes = tes_2;
+    TES* ptes = tes;
     {
     CullCellNodeFunctor kcullFunc;
     kcullFunc.bCull = true;
@@ -1017,7 +1019,7 @@ void WorldCameraMode::SwitchWorldToLOD()
     }
     }
 
-    TESObjectCELL* pskyCell = tes_2->GetSkyCell();
+    TESObjectCELL* pskyCell = tes->GetSkyCell();
     if (pskyCell)
     {
         MoveMapRefFunctor kmoveFunc;
@@ -1044,7 +1046,7 @@ struct CullCellNodeFunctor
     bool bCull;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern void* tes_2;
 extern void* BGSTerrainManager_pActiveManager;
 extern uint32_t WorldCameraMode_CulledCellNodes;
@@ -1068,7 +1070,7 @@ static inline void CullNode(void* node)
 void WorldCameraMode::ReturnWorldToNormal()
 {
     TESWorldSpace* pworld = (TESWorldSpace*)WorldCameraMode_DetermineMapWorld();
-    TESWorldSpace* pnonMapworld = *(TESWorldSpace**)((uint8_t*)pPlayer_2 + 0x8b0);
+    TESWorldSpace* pnonMapworld = *(TESWorldSpace**)((uint8_t*)pPlayer + 0x8b0);
 
     while (pnonMapworld != 0 && pnonMapworld != pworld &&
         TESWorldSpace_GetTerrainManager(pnonMapworld, false) != 0)
@@ -1365,14 +1367,14 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
 BSContainer::ForEachResult TES::TES_ForEachLoadedCell_CullCellNodeFunctor(const CullCellNodeFunctor& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* pskyCell = tes_2->pInteriorCell;
+    TESObjectCELL* pskyCell = tes->pInteriorCell;
     if (pskyCell)
         result = CullCellNodeFunctor_operator_call(arFunc, pskyCell);
     else

@@ -28,7 +28,7 @@ struct hkBinaryPackfileWriter
 };
 
 extern unsigned char hkBinaryPackfileWriter_vftable[];
-extern unsigned char hkClassMemberClass_2[];
+extern unsigned char hkClassMemberClass[];
 extern unsigned char hkClassEnumItemClass[];
 extern unsigned char hkClassEnumClass[];
 extern unsigned char hkClassClass[];
@@ -44,7 +44,7 @@ void* hkBinaryPackfileWriter_ctor(hkBinaryPackfileWriter* apArg1)
     apArg1->m0 = hkBinaryPackfileWriter_vftable;
     hkPackfileWriter_addSection(apArg1, hkBinaryPackfileWriter_SECTION_TAG_CLASSNAMES);
     hkPackfileWriter_setSectionForClass(apArg1, hkClassClass, hkPackfileWriter_SECTION_TAG_TYPES);
-    hkPackfileWriter_setSectionForClass(apArg1, hkClassMemberClass_2, hkPackfileWriter_SECTION_TAG_TYPES);
+    hkPackfileWriter_setSectionForClass(apArg1, hkClassMemberClass, hkPackfileWriter_SECTION_TAG_TYPES);
     hkPackfileWriter_setSectionForClass(apArg1, hkClassEnumClass, hkPackfileWriter_SECTION_TAG_TYPES);
     hkPackfileWriter_setSectionForClass(apArg1, hkClassEnumItemClass, hkPackfileWriter_SECTION_TAG_TYPES);
     return apArg1;

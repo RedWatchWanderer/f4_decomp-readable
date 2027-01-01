@@ -503,7 +503,7 @@ int init_iIsLiveEventLogging()
 namespace ns_init_iMinHttpResonseStatusToLog {
 // src: placeholder name init_iMinHttpResonseStatusToLog (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42630)
 
-extern SettingT<INISettingCollection> iMinHttpResonseStatusToLog_2;
+extern SettingT<INISettingCollection> iMinHttpResonseStatusToLog;
 extern void atexit_iMinHttpResonseStatusToLog();
 
 struct IniSettingAccess : SettingT<INISettingCollection> {
@@ -525,13 +525,13 @@ struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {
         ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&iMinHttpResonseStatusToLog_2);
+        IniSettingAccess::AddToCollection(&iMinHttpResonseStatusToLog);
     }
 };
 
 int init_iMinHttpResonseStatusToLog()
 {
-    reinterpret_cast<SettingInit &>(iMinHttpResonseStatusToLog_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(iMinHttpResonseStatusToLog).SettingInit::SettingInit();
     return atexit(atexit_iMinHttpResonseStatusToLog);
 }
 }   // namespace ns_init_iMinHttpResonseStatusToLog
@@ -540,7 +540,7 @@ int init_iMinHttpResonseStatusToLog()
 namespace ns_init_sAccountsURL {
 // src: placeholder name init_sAccountsURL (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b426a0)
 
-extern SettingT<INISettingCollection> sAccountsURL_2;
+extern SettingT<INISettingCollection> sAccountsURL;
 extern void atexit_sAccountsURL();
 
 struct IniSettingAccess : SettingT<INISettingCollection> {
@@ -562,13 +562,13 @@ struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {
         ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&sAccountsURL_2);
+        IniSettingAccess::AddToCollection(&sAccountsURL);
     }
 };
 
 int init_sAccountsURL()
 {
-    reinterpret_cast<SettingInit &>(sAccountsURL_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(sAccountsURL).SettingInit::SettingInit();
     return atexit(atexit_sAccountsURL);
 }
 }   // namespace ns_init_sAccountsURL
@@ -688,7 +688,7 @@ int init_sBethesdaOAuthId()
 namespace ns_init_sModsURL {
 // src: placeholder name init_sModsURL (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42860)
 
-extern SettingT<INISettingCollection> sModsURL_2;
+extern SettingT<INISettingCollection> sModsURL;
 extern void atexit_sModsURL();
 
 struct IniSettingAccess : SettingT<INISettingCollection> {
@@ -710,13 +710,13 @@ struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {
         ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&sModsURL_2);
+        IniSettingAccess::AddToCollection(&sModsURL);
     }
 };
 
 int init_sModsURL()
 {
-    reinterpret_cast<SettingInit &>(sModsURL_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(sModsURL).SettingInit::SettingInit();
     return atexit(atexit_sModsURL);
 }
 }   // namespace ns_init_sModsURL
@@ -782,24 +782,24 @@ void atexit_iIsLiveEventLogging()
 }
 
 // @f4 0x142c04930
-extern SettingT<INISettingCollection> iMinHttpResonseStatusToLog_2;
+extern SettingT<INISettingCollection> iMinHttpResonseStatusToLog;
 
 // Atexit destructor of the INI setting iMinHttpResonseStatusToLog (BSBNetEnvironment.cpp).
 // src: PC_PDB_2019 0x142c04930
 void atexit_iMinHttpResonseStatusToLog()
 {
-    iMinHttpResonseStatusToLog_2.~SettingT();
+    iMinHttpResonseStatusToLog.~SettingT();
 }
 
 // @f4 0x142c04980
 // `dynamic atexit destructor for 'sAccountsURL'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04980
 // The object (key "sAccountsURL:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
-extern SettingT<INISettingCollection> sAccountsURL_2;
+extern SettingT<INISettingCollection> sAccountsURL;
 
 void atexit_sAccountsURL()
 {
-    sAccountsURL_2.~SettingT<INISettingCollection>();
+    sAccountsURL.~SettingT<INISettingCollection>();
 }
 
 // @f4 0x142c049d0
@@ -839,9 +839,9 @@ void atexit_sBethesdaOAuthId()
 // `dynamic atexit destructor for 'sModsURL'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04ac0
 // The object (key "sModsURL:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
-extern SettingT<INISettingCollection> sModsURL_2;
+extern SettingT<INISettingCollection> sModsURL;
 
 void atexit_sModsURL()
 {
-    sModsURL_2.~SettingT<INISettingCollection>();
+    sModsURL.~SettingT<INISettingCollection>();
 }

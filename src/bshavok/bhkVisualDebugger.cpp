@@ -163,7 +163,8 @@ struct Result
 
 extern hkProcess** LocalProcessA;
 extern int LocalProcessA_m_size;
-extern void* hkSingleton_hkProcessFactory_s_instance;
+class hkProcessFactory;
+extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
 
 int hkProcessFactory_getProcessId(void* table, const char* name);
 

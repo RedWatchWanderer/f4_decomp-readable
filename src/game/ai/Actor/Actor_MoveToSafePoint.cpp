@@ -711,8 +711,8 @@ inline Pathing* Pathing::QInstance()
 {
     return BSTSingletonSDMBase_pinstanceS_Pathing;
 }
-extern TES* tes_2;
-extern NiPointer<Actor> pPlayer_2;
+extern TES* tes;
+extern NiPointer<Actor> pPlayer;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
@@ -1195,7 +1195,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                         Pathing::QInstance()->FindClosestPointOnNavmesh(spcell, data.Location, dest);
                 }
             }
-            if (!tes_2->IsCoordInLoadedArea(dest))
+            if (!tes->IsCoordInLoadedArea(dest))
                 dest = originalPt;
             BSPathingLocation actorLoc = Pathing::QInstance()->MakePathingLocation(dest, this);
             BSPathingAvoidNodeArray avoidNodeArray;
@@ -1205,16 +1205,16 @@ bool Actor::MoveToSafePoint(bool abForceMove)
             }
             float fOtherRadius = 0.0f;
             float fmyRadius = DoGetMovementRadius();
-            if (pPlayer_2->pParentCell)
+            if (pPlayer->pParentCell)
             {
-                fOtherRadius = pPlayer_2->DoGetMovementRadius();
-                if (pPlayer_2->IsOnMount())
+                fOtherRadius = pPlayer->DoGetMovementRadius();
+                if (pPlayer->IsOnMount())
                 {
                     NiPointer<Actor> spmount;
-                    if (pPlayer_2->GetMount(spmount) && spmount)
+                    if (pPlayer->GetMount(spmount) && spmount)
                         fOtherRadius = spmount->DoGetMovementRadius();
                 }
-                BSTArray_Add_BSPathingAvoidNode_NiPoint3(&avoidNodeArray, pPlayer_2->data.Location, fmyRadius + fOtherRadius, fOtherRadius);
+                BSTArray_Add_BSPathingAvoidNode_NiPoint3(&avoidNodeArray, pPlayer->data.Location, fmyRadius + fOtherRadius, fOtherRadius);
             }
             if (!actorLoc.ResolveNavMeshInfo())
             {

@@ -32,7 +32,7 @@ struct TESFaction {
 extern "C" const int iCrimeEnemyCoolDownTimer_uValue_str;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 extern "C" float Calendar_GetDaysPassedExact(void* obj);
 extern "C" void ProcessLists_RemoveCrimeFactionCrime(void* a, void* b);
@@ -56,7 +56,7 @@ bool TESFaction::GetPCAnEnemy()
         this->pending = 0;
         AddChange(2);
         ProcessLists_RemoveCrimeFactionCrime(BSTSingletonSDMBase_pinstanceS_ProcessLists, this);
-        Actor_ClearCachedFactionFightReaction_bool(pPlayer_2, true);
+        Actor_ClearCachedFactionFightReaction_bool(pPlayer, true);
         return false;
     } while (false);
     return pending;
@@ -77,7 +77,7 @@ extern "C" float AITimer_fTimer;
 extern "C" float fResistArrestTimer_uValue_str;
 
 // The manager inspected by Actor_IsInCombatWithGuard.  src: reasoned name
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 extern "C" bool TESFaction_GetPCAnEnemy(TESFaction* self);
 extern "C" void* Actor_IsInCombatWithGuard(void* manager);
@@ -91,7 +91,7 @@ extern "C" bool TESFaction_IsPlayerResistingArrest(TESFaction* self)
         return false;
 
     if (!(TESFaction_GetPCAnEnemy(self) && (AITimer_fTimer - self->fResistArrestTimeStamp) < fResistArrestTimer_uValue_str)) {
-        if (Actor_IsInCombatWithGuard(pPlayer_2) != NULL)
+        if (Actor_IsInCombatWithGuard(pPlayer) != NULL)
             return true;
         self->fResistArrestTimeStamp = -3.4028234663852886e+38f;
         return false;

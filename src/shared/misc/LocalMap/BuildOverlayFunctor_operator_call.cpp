@@ -19,7 +19,7 @@ public:
     bool SkipOverlay() const { return ((iFormFlags >> 13) & 1) != 0; }
 };
 struct TES { char worldState[0x58]; void *interiorCell; };
-extern TES *tes_2;
+extern TES *tes;
 class BSShaderMaterial {
 public:
     char materialData[0x48];
@@ -181,7 +181,7 @@ public:
 // src: PC_PDB_2019 0x1401dfa20
 BSContainer::ForEachResult BuildOverlayFunctor::operator()(TESObjectCELL &arCell) const {
     if (!arCell.SkipOverlay()) {
-        if (!tes_2->interiorCell) {
+        if (!tes->interiorCell) {
             float y = TESObjectCELL_GetWorldY(&arCell);
             float x = TESObjectCELL_GetWorldX(&arCell);
             minExtent = NiPoint3(x, y, 0);

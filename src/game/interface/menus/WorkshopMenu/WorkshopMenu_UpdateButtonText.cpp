@@ -137,7 +137,7 @@ extern BGSKeyword *WorkShopObject_DO_pForm, *WNPC_Command_KW_pForm, *WNPC_Move_K
 extern unsigned Workshop_CurrentPowerConnectionType;
 extern unsigned short Workshop_uiCurrentRow;
 class PlayerCharacter;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 namespace Workshop {
 bool HasRecipe(const TESObjectREFR &);
 bool IsInventoryItem(const TESObjectREFR &);
@@ -223,14 +223,14 @@ void WorkshopMenu::UpdateButtonText() {
                                    powerConnection,
                                    buildable,
                                    picked && IsLivingActor(picked),
-                                   PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) && !deadActor,
+                                   PlayerCharacter_GetActorDoingPlayerCommand(pPlayer) && !deadActor,
                                    picked && !deadActor && HasKeyword(picked, WorkShopObject_DO_pForm),
                                    ItemNeedsRepair(placement) &&
                                        !nsWorkshopMenu::ItemCanBeRepaired(placement),
                                    placement && IsScrappingBlocked(*placement),
                                    picked && !deadActor && HasKeyword(picked, WNPC_Command_KW_pForm),
                                    picked && !deadActor && HasKeyword(picked, WNPC_Move_KW_pForm),
-                                   plocalLeaderPerk && Actor_GetPerkRank(pPlayer_2, plocalLeaderPerk),
+                                   plocalLeaderPerk && Actor_GetPerkRank(pPlayer, plocalLeaderPerk),
                                    picked && !deadActor && HasKeyword(picked, WNPC_Caravan_KW_pForm),
                                    ShouldShowTagForSearch() != 0,
                                    Workshop_CurrentPowerConnectionType};

@@ -5456,7 +5456,7 @@ extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
 extern unsigned InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(const ActorValueInfo &);
 extern unsigned InventoryUserUIUtils_GetNumDamagePositions();
 extern bool BGSEntryPoint_HandleEntryPoint(int, Actor *, ...);
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 
 struct EnchLambda {
   BGSObjectInstance &inst;
@@ -5507,7 +5507,7 @@ int lambda_699499244ecfb084a60abfa49fb3b0d2::operator()(TESForm *apObj) const {
         damages[idx].buffer[found].value += fdamage;
       }
     }
-    BGSEntryPoint_HandleEntryPoint(0x23, pPlayer_2, &weapInstance, 0, &generalDamageMult);
+    BGSEntryPoint_HandleEntryPoint(0x23, pPlayer, &weapInstance, 0, &generalDamageMult);
     TupleArray *damageList = data->damageTypes;
     EnchLambda forEachEnchantment = {weapInstance, generalDamageMult, fdamage,
                                      damages, idx};

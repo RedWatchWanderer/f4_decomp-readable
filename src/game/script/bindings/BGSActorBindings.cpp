@@ -574,7 +574,8 @@ namespace ns_GameScript_mem_Actor_AddPerk {
 // the script error channel.  src: string "Attempted to add invalid perk to the actor".
 
 extern "C" {
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern const char* sPerkAdded_uValue_str;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
@@ -651,7 +652,8 @@ struct BSPointerHandle_Actor
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(BSPointerHandle_Actor* object, const Actor* source);
 bool TaskQueueInterface_QueueRemoveSpell(void* global, BSPointerHandle_Actor* object, void* context);
@@ -683,7 +685,8 @@ struct BSPointerHandle_Actor
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(BSPointerHandle_Actor* object, const Actor* source);
 bool TaskQueueInterface_QueueDispelSpell(void* global, BSPointerHandle_Actor* object, void* context);
@@ -2521,14 +2524,14 @@ uint32_t BGSActorBindings_lambda_56027774_operator_call(const SearchVisitor* vis
 // @f4 0x141389710  game/script/bindings/BGSActorBindings.cpp:1560
 namespace ns_GameScript_mem_Actor_IsPlayersLastRiddenHorse {
 char* TESObjectREFR_GetHandle(char*, uint64_t*);
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_Actor_IsPlayersLastRiddenHorse(char* apVM, char* auiStackID, char* apSelf)
 {
     uint64_t out1;
     uint64_t out2;
-    char* value1 = pPlayer_2;
+    char* value1 = pPlayer;
     char* value2 = *reinterpret_cast<char**>(value1);
     char* result3 = (*reinterpret_cast<char* (***)(char*, uint64_t*)>(value1))[285](value1, &out2);
     char* result4 = TESObjectREFR_GetHandle(apSelf, &out1);
@@ -3156,19 +3159,19 @@ bool PlayIdleAction(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Ac
 namespace ns_GameScript_mem_Actor_SendAssaultAlarm {
 void Actor_AttackAlarm(layout::Actor*, char*, uint32_t);
 uint32_t AIProcess_EnterCombat(AIProcess*, layout::Actor*, char*, uint32_t);
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t GameScript_mem_Actor_SendAssaultAlarm(char* apVM, char* auiStackID, layout::Actor* apSelf)
 {
-    char* value1 = pPlayer_2;
+    char* value1 = pPlayer;
     Actor_AttackAlarm(apSelf, value1, 0);
     uint32_t value3 = apSelf->m_uFlags.Flags;
     uint32_t value4 = value3 >> 0x1e;
     if ((value4 & 1) == 0) {
         AIProcess* value5 = apSelf->pCurrentProcess;
         if (value5 != 0) {
-            char* value6 = pPlayer_2;
+            char* value6 = pPlayer;
             return AIProcess_EnterCombat(value5, apSelf, value6, 0);
         }
         return value4;
@@ -3261,7 +3264,7 @@ bool Actor_IsInActiveCombat(void* object);
 void* TESObjectREFR_GetWorldSpace(void* object);
 void* Actor_FindClosestLandingZone(void* object, void* container, bool flag, bool allowCrash);
 void Actor_InitiateLandingPackage(void* object, void* found, bool allowSearch, bool a4, bool a5, bool a6);
-extern PlayerStandIn* pPlayer_2;
+extern PlayerStandIn* pPlayer;
 
 // Papyrus native: sets whether the actor may fly.
 void GameScript_mem_Actor_SetAllowFlying(VirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, bool arg1, bool arg2, bool arg3)
@@ -3274,8 +3277,8 @@ void GameScript_mem_Actor_SetAllowFlying(VirtualMachine* apVM, unsigned int auiS
     bool hidden = ((apSelf->iFormFlags >> 11) & 1) != 0;
     if (mode != 0 && mode != 5 && !hidden && !Actor_IsInActiveCombat(apSelf)) {
         void* pworldspace = TESObjectREFR_GetWorldSpace(apSelf);
-        if (pworldspace != 0 && pworldspace == TESObjectREFR_GetWorldSpace(pPlayer_2)) {
-            void* pclosestLandingZone = Actor_FindClosestLandingZone(apSelf, &pPlayer_2->field_d0, true, arg2);
+        if (pworldspace != 0 && pworldspace == TESObjectREFR_GetWorldSpace(pPlayer)) {
+            void* pclosestLandingZone = Actor_FindClosestLandingZone(apSelf, &pPlayer->field_d0, true, arg2);
             if (pclosestLandingZone != 0 || arg3) {
                 Actor_InitiateLandingPackage(apSelf, pclosestLandingZone, arg3, false, false, false);
             }
@@ -3364,7 +3367,8 @@ struct CachedErrorMessageImpl : CachedErrorMessageBase {
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void Actor_SetCriticalStage(Actor* self, uint32_t criticalStage);
 void TaskQueueInterface_QueueActorApplyCriticalStage(void* singleton, Actor* self);
@@ -3920,7 +3924,7 @@ uint64_t AIProcess_Set3DUpdateFlag(uint64_t, uint32_t);
 uint64_t ModelLoader_QueueReference(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern uint64_t TESObjectREFR_pPlayerRefr;
-extern uint64_t tes_2;
+extern uint64_t tes;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 uint64_t GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
@@ -3935,7 +3939,7 @@ uint64_t GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64
     if (value4 == 0) {
         return callResult1;
     }
-    const uint64_t value5 = tes_2;
+    const uint64_t value5 = tes;
     const uint64_t callResult2 = TES_IsCellLoaded(value5, value4, 0);
     if (static_cast<uint8_t>(callResult2) == 0) {
         return callResult2;
@@ -4353,7 +4357,8 @@ void GameScript_mem_Actor_StopCombatAlarm(void* apVM, void* auiStackID, char* ap
 
 // @f4 0x14138bda0  game/script/bindings/BGSActorBindings.cpp:2811
 namespace ns_GameScript_A0x930aebc0_SwitchFromHelper {
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 uint8_t PowerArmor_IsExitLocationClear(void*, int);
 void PowerArmor_SwitchFromPowerArmorStart(void*);

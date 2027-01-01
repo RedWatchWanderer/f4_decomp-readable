@@ -76,11 +76,11 @@ struct RenderStateBlock {
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
-static inline RenderStateBlock& StateOf(RenderContext* current)
+static inline RenderStateBlock& GetRendererShadowState()
 {
     const size_t stateOffset = 0x1b70;
-    if (current)
-        return RenderField<RenderStateBlock>(current, stateOffset);
+    if (BSGraphics_pCurContext)
+        return RenderField<RenderStateBlock>(BSGraphics_pCurContext, stateOffset);
     return RenderField<RenderStateBlock>(BSGraphics_pDefaultContext, stateOffset);
 }
 
@@ -93,26 +93,26 @@ void BSShader_EndTechnique(BSUtilityShader* shader);
 void BSUtilityShader::RestoreTechnique(uint32_t auiCurrentPass)
 {
     {
-        RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
+        RenderStateBlock& state = GetRendererShadowState();
         if (state.StateAc() != 0 || state.StateB4() != 0xff) {
             state.Dirty() |= 4;
             state.StateAc() = 0;
             state.StateB4() = 0xff;
         }
     }
-    StateOf(BSGraphics_pCurContext).SetDepthMode(1);
+    GetRendererShadowState().SetDepthMode(1);
     if ((auiCurrentPass & 0x2000) || (auiCurrentPass & 0x4000)) {
         {
-            RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
+            RenderStateBlock& state = GetRendererShadowState();
             if (state.ModeC0() != 0) {
                 state.Dirty() |= 8;
                 state.ModeC0() = 0;
             }
         }
-        StateOf(BSGraphics_pCurContext).SetDepthMode(1);
+        GetRendererShadowState().SetDepthMode(1);
     }
     {
-        RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
+        RenderStateBlock& state = GetRendererShadowState();
         if (state.AlphaToCoverage() != 1) {
             state.Dirty() |= 0x20;
             state.AlphaToCoverage() = 1;
@@ -829,7 +829,7 @@ struct RenderPassContext {
 extern __declspec(thread) RenderPassContext* BSGraphics_pCurContext;
 extern RenderPassContext* BSGraphics_pDefaultContext;
 
-inline RenderPassState& CurrentPassState()
+inline RenderPassState& GetRendererShadowState()
 {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
@@ -845,45 +845,45 @@ void BSUtilityShader_RestoreGeometry(BSUtilityShader* property, BSRenderPass* ap
 {
     bool special = (property->uiCurrentTechniqueID & (1u << 9)) && (property->uiCurrentTechniqueID & (1u << 12));
     if (apCurrentPass->pShaderProperty && (apCurrentPass->pShaderProperty->ulFlags & (1ULL << 36)) > 0) {
-        RenderPassState& state = CurrentPassState();
+        RenderPassState& state = GetRendererShadowState();
         if (state.cullMode != 1) {
             state.dirty |= 8;
             state.cullMode = 1;
         }
     }
     if (property->uiCurrentTechniqueID & (1u << 9)) {
-        RenderPassState& state = CurrentPassState();
+        RenderPassState& state = GetRendererShadowState();
         if (state.depthMode != 3) {
             state.dirty |= 4;
             state.depthMode = 3;
         }
     }
     if (property->uiCurrentTechniqueID & (1u << 24)) {
-        RenderPassState& state = CurrentPassState();
+        RenderPassState& state = GetRendererShadowState();
         if (state.writeMode != 1) {
             state.dirty |= 16;
             state.writeMode = 1;
         }
     }
     if (property->uiCurrentTechniqueID & (1u << 20)) {
-        RenderPassState& raster = CurrentPassState();
+        RenderPassState& raster = GetRendererShadowState();
         if (raster.depthBias != 0) {
             raster.dirty |= 8;
             raster.depthBias = 0;
         }
-        RenderPassState& depth = CurrentPassState();
+        RenderPassState& depth = GetRendererShadowState();
         if (depth.depthMode != 3) {
             depth.dirty |= 4;
             depth.depthMode = 3;
         }
-        RenderPassState& blend = CurrentPassState();
+        RenderPassState& blend = GetRendererShadowState();
         if (blend.writeMode != 1) {
             blend.dirty |= 16;
             blend.writeMode = 1;
         }
     }
     if (!special && apCurrentPass->eAccumulationHint == 10) {
-        RenderPassState& state = CurrentPassState();
+        RenderPassState& state = GetRendererShadowState();
         if (state.stencilMode != 0 || state.stencilReference != 255) {
             state.dirty |= 4;
             state.stencilMode = 0;
@@ -891,12 +891,12 @@ void BSUtilityShader_RestoreGeometry(BSUtilityShader* property, BSRenderPass* ap
         }
     }
     if (property->uiCurrentTechniqueID & (1u << 22)) {
-        RenderPassState& raster = CurrentPassState();
+        RenderPassState& raster = GetRendererShadowState();
         if (raster.depthBias != 0) {
             raster.dirty |= 8;
             raster.depthBias = 0;
         }
-        RenderPassState& blend = CurrentPassState();
+        RenderPassState& blend = GetRendererShadowState();
         if (blend.blendMode != 0) {
             blend.dirty |= 16;
             blend.blendMode = 0;
@@ -1033,7 +1033,7 @@ struct BSUtilityShader {
 extern const void* const BSUtilityShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSUtilityShader@@6BBSReloadShaderI@@@
 extern const void* const BSUtilityShader_vftable_BSReloadShaderI[];
-extern void* BSUtilityShader_pInstance;
+extern BSUtilityShader* BSUtilityShader_pInstance;
 void BSShader_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the BSUtilityShader vtable)

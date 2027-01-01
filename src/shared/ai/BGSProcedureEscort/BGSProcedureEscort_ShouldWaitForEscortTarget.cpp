@@ -12,7 +12,7 @@
 #include "types/TESPackage.h"
 
 extern const float fAIEscortWaitDistanceInterior_uValue_str, fAIEscortWaitDistanceExterior_uValue_str, fAIEscortHysteresisWidth_uValue_str;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern bool Actor_IsPathing(const Actor *);
 extern float Actor_GetPathingRadius(const Actor *);
 extern bool Actor_UsesLargeActorPathing(const Actor *);
@@ -283,7 +283,7 @@ bool BGSProcedureEscort::ShouldWaitForEscortTarget(BGSProcessContext &arContext,
                             else {
                                 int follow = package->GetEscortFollowDistance();
                                 int minimum = follow <= 200 ? 200 : follow;
-                                if (apEscortedActor == pPlayer_2)
+                                if (apEscortedActor == pPlayer)
                                     limit = float(minimum);
                                 else if (apActor->pParentCell->sCellFlags & 1)
                                     limit = fAIEscortWaitDistanceInterior_uValue_str;

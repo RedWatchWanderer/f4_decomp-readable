@@ -270,10 +270,14 @@ class CombatController { public: unsigned char unknown00[72]; CombatState* pComb
 class CombatBehaviorController { public: unsigned char unknown00[104]; CombatController* pCombatController; };
 class CombatBehaviorThread { public: unsigned char unknown00[344]; CombatBehaviorController* pController; };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 class CombatBehaviorContextFindAttackLocation { public: static bool CheckTargetVisible(); };
 // src: PC_PDB_2019 0x1411079c0
 bool CombatBehaviorContextFindAttackLocation::CheckTargetVisible() {
-    CombatController* pcombatController=CombatBehaviorController_pCurrentThread->pController->pCombatController;
+    CombatController* pcombatController=CombatBehaviorAccessors::GetThread()->pController->pCombatController;
     bool visible=false;
     if(pcombatController->pCombatState->bTarget360LOS) {
         CombatAimController* pactiveAimController=pcombatController->pActiveAimController;
@@ -1436,6 +1440,10 @@ struct ThreadData
 };
 
 extern __declspec(thread) ThreadData* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static ThreadData* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 class CallResult
 {
@@ -1447,7 +1455,7 @@ typedef float (*ValueGetter)();
 
 CallResult CombatBehaviorSetBlackboardData_ctor(const uint32_t& apKey, const ValueGetter& arData)
 {
-    ValueTable* table = CombatBehaviorController_pCurrentThread->unk158->unk68->LowActorHandleArray_pBuffer;
+    ValueTable* table = CombatBehaviorAccessors::GetThread()->unk158->unk68->LowActorHandleArray_pBuffer;
     table->CombatBlackboard_Set_AITimeStamp(apKey, arData());
     return CallResult();
 }
@@ -9426,11 +9434,15 @@ struct CombatBehaviorThread {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern "C" void CombatBehaviorContext_CombatBehaviorContextFindAttackLocation_Fail(void* arg);
 
 void CombatBehaviorContext_CombatBehaviorContextFindAttackLocation_Abort(void* arg)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     if (pthread->eStatus == 2) {
         uint32_t flags = pthread->Flags;
         bool active = (flags >> 3) & 1u;

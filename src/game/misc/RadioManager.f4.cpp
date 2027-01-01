@@ -140,11 +140,11 @@ template <class Entry> struct RadioTable {
     lastFree = capacity;
   }
 };
-extern RadioTable<ObjectEntry<TransmitterData>> TransmitterMap_2;
-extern RadioTable<ObjectEntry<ReceiverData>> ReceiverMap_2;
+extern RadioTable<ObjectEntry<TransmitterData>> TransmitterMap;
+extern RadioTable<ObjectEntry<ReceiverData>> ReceiverMap;
 extern RadioTable<CountEntry> PlayerFreqsMap;
 extern RadioTable<FrequencyEntry> DiscoveredFreqs;
-extern RadioTable<ObjectEntry<RepeaterData>> RepeaterMap_2;
+extern RadioTable<ObjectEntry<RepeaterData>> RepeaterMap;
 struct MemoryContext {
   unsigned previous;
   explicit MemoryContext(unsigned n) : previous(etMemContextS) {
@@ -160,9 +160,9 @@ void Reset(bool aShuttingDown) {
   BGSMusicType *type = BGSAudio::QRadioMusicTypeOverride();
   BSMusicEvent event(type, 1);
   BSMusicEvent::ProcessEvent(event);
-  TransmitterMap_2.Clear();
+  TransmitterMap.Clear();
   {
-    RadioTable<ObjectEntry<ReceiverData>> &table = ReceiverMap_2;
+    RadioTable<ObjectEntry<ReceiverData>> &table = ReceiverMap;
     if (ObjectEntry<ReceiverData> *entry = table.entries) {
       for (unsigned remaining = table.capacity; remaining; ++entry) {
         --remaining;
@@ -178,7 +178,7 @@ void Reset(bool aShuttingDown) {
   }
   PlayerFreqsMap.Clear();
   DiscoveredFreqs.Clear();
-  RepeaterMap_2.Clear();
+  RepeaterMap.Clear();
   if (!aShuttingDown) {
     InitPipboyReceiver();
     bFirstUpdate = true;
@@ -309,8 +309,8 @@ struct FrequencyVisitor {
 };
 struct TransmitterCache;
 struct FrequencyMap;
-extern RadioMap<TransmitterData *> TransmitterMap_2;
-extern RadioMap<Station *> RepeaterMap_2;
+extern RadioMap<TransmitterData *> TransmitterMap;
+extern RadioMap<Station *> RepeaterMap;
 extern RadioMap<RadioState *> *pPipboyReceiver;
 extern TransmitterCache TransmitterDataCache;
 extern FrequencyMap ReceiverMap_at_8;
@@ -333,17 +333,17 @@ void UnregisterRadioTransmitter(TESObjectREFR &arTransmitterRef,
   {
     WriteGuard guard(RadioStateLock);
     TransmitterData *ptransData;
-    if (TransmitterMap_2.get(htransRef.value,
+    if (TransmitterMap.get(htransRef.value,
                           RadioMap<unsigned>::Hash(htransRef.value), ptransData) &&
         --ptransData->usRegCount == 0) {
       float foldTransFreq = ptransData->fFreq;
       Station *station;
-      if (RepeaterMap_2.get(htransRef.value,
+      if (RepeaterMap.get(htransRef.value,
                             RadioMap<unsigned>::Hash(htransRef.value),
                             station)) {
         ForEachChild(*station, UnregisterChild());
       } else if (ptransData->hRepeaterSource &&
-                 RepeaterMap_2.get(ptransData->hRepeaterSource,
+                 RepeaterMap.get(ptransData->hRepeaterSource,
                                    RadioMap<unsigned>::Hash(ptransData->hRepeaterSource),
                                    station)) {
         RadioMap<unsigned> &table = station->transmitters;
@@ -387,7 +387,7 @@ void UnregisterRadioTransmitter(TESObjectREFR &arTransmitterRef,
       }
       if (ptransData->bPlayerDetected)
         RemoveDetectedTransmitter(*ptransData);
-      TransmitterMap_2.erase(htransRef.value,
+      TransmitterMap.erase(htransRef.value,
                           RadioMap<unsigned>::Hash(htransRef.value));
       StaticObjectCache_TransmitterData_64_Release(&TransmitterDataCache, ptransData);
       BSTScatterTableBase_ForEachImpl_lambda_57ffba7b(&ReceiverMap_at_8, FrequencyVisitor(foldTransFreq));
@@ -899,7 +899,7 @@ void EnablePlayerRadio(bool enable, bool playMenuSound);
 extern "C" BSReadWriteLock RadioStateLock;
 extern "C" ReceiverData* pPipboyReceiver;
 extern "C" bool LastDeactivateWasAuto;
-extern "C" TESObjectREFR* pPlayer_2;
+extern "C" TESObjectREFR* pPlayer;
 extern "C" BSTEventSource<RadioManager::PipboyRadioTuningEvent> PipboyRadioTuningEventSource;
 
 // src: PC_PDB_2019 0x140cc1b90
@@ -908,7 +908,7 @@ void RadioManager::EnablePlayerRadio(bool abEnable, bool abPlayOnOffSound)
     AutoMemContext memoryContext(kRadioContext);
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(RadioStateLock);
     if (pPipboyReceiver && pPipboyReceiver->active != abEnable) {
-        SetReceiverActive(pPlayer_2->GetHandle(), abEnable);
+        SetReceiverActive(pPlayer->GetHandle(), abEnable);
         if (abPlayOnOffSound)
             UIUtils::PlayMenuSound(abEnable ? "UIPipboyRadioOn" : "UIPipboyRadioOff");
 
@@ -1151,9 +1151,9 @@ struct Receiver {
   BGSSoundOutput *output;
 };
 extern Receiver *pPipboyReceiver;
-extern RadioMap<TransmitterData *> TransmitterMap_2;
-extern RadioMap<Receiver *> ReceiverMap_2;
-extern char SceneChannelCache_2[];
+extern RadioMap<TransmitterData *> TransmitterMap;
+extern RadioMap<Receiver *> ReceiverMap;
+extern char SceneChannelCache[];
 extern SceneChannel *StaticObjectCache_SceneChannel_32_Acquire(void *);
 typedef RadioMap<SceneChannel *> ChannelMap;
 typedef ChannelMap::Entry ChannelEntry;
@@ -1281,16 +1281,16 @@ unsigned RadioSound(unsigned auiSceneID, TESObjectREFR &arTransmitterRef,
   unsigned result = ~0u;
   MemoryContext context(47);
   WriteGuard guard(RadioStateLock);
-  ReceiverArray activeReceiversA(ReceiverMap_2.storage.capacity -
-                                 ReceiverMap_2.storage.freeCount);
+  ReceiverArray activeReceiversA(ReceiverMap.storage.capacity -
+                                 ReceiverMap.storage.freeCount);
   ReferenceHandle htransRef;
   TESObjectREFR_GetHandle(&arTransmitterRef, &htransRef);
   TransmitterData *transmitter;
-  if (!TransmitterMap_2.storage.get(htransRef.iBits, transmitter))
+  if (!TransmitterMap.storage.get(htransRef.iBits, transmitter))
     return result;
   {
     CollectReceivers collect = {transmitter, activeReceiversA};
-    BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(&ReceiverMap_2.storage, collect);
+    BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(&ReceiverMap.storage, collect);
   }
   if (activeReceiversA.size > 0u) {
     SceneChannel *pchannel;
@@ -1303,7 +1303,7 @@ unsigned RadioSound(unsigned auiSceneID, TESObjectREFR &arTransmitterRef,
         pchannel = entry->value;
     }
     if (!present) {
-      pchannel = StaticObjectCache_SceneChannel_32_Acquire(SceneChannelCache_2);
+      pchannel = StaticObjectCache_SceneChannel_32_Acquire(SceneChannelCache);
       Set(channels, auiSceneID, pchannel);
     }
     BSSoundHandle hfirstOne;
@@ -1815,7 +1815,7 @@ struct SceneChannelCache {
 };
 
 extern BSReadWriteLock RadioStateLock;
-extern BSTHashMap<ObjectRefHandle, TransmitterData*, BSTDefaultScatterTable> TransmitterMap_2;
+extern BSTHashMap<ObjectRefHandle, TransmitterData*, BSTDefaultScatterTable> TransmitterMap;
 extern ActiveReceiverTable ReceiverMap_at_8;
 extern SceneChannelCache SceneChannelCache_2;
 extern ReceiverData* pPipboyReceiver;
@@ -1833,7 +1833,7 @@ void RadioFile(unsigned int auiSceneID, TESObjectREFR& arTransmitterRef, BSSound
     ObjectRefHandle htransRef = arTransmitterRef.GetHandle();
 
     TransmitterData* ptransmitter = 0;
-    TransmitterMap_2.GetAt(htransRef, ptransmitter);
+    TransmitterMap.GetAt(htransRef, ptransmitter);
     if (ptransmitter) {
         ReceiverMap_at_8.BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(CollectActiveReceivers(ptransmitter, activeReceiversA));
 
@@ -3597,7 +3597,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern float fRadioPathSearchInterval_uValue_str;
 extern float fRadioPathSearchFailTimeMult_uValue_str;
 extern ReceiverData* pPipboyReceiver;
-extern PipboyRadioManager* pPlayer_2;
+extern PipboyRadioManager* pPlayer;
 
 inline void FreeGameMemory(void* apMemory)
 {
@@ -3767,7 +3767,7 @@ bool CheckForDeferredTeleportDoorDistanceResults(const ReceiverData* const apRec
                 float telpathdistance = spRequest->Path.ComputeLength();
                 if (apReceiverDataC == pPipboyReceiver)
                 {
-                    PipboyRadioManager* pMgr = pPlayer_2;
+                    PipboyRadioManager* pMgr = pPlayer;
                     if (pMgr && pMgr->pHolder && (pMgr->pHolder->uiFlags & 1))
                     {
                         if (apCurrRange->CurrentInteriorCanReceive && telpathdistance > arRadioData.fMaxWeakSignalRange)

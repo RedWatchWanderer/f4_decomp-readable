@@ -440,14 +440,14 @@ private:
 };
 
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140dfe2c0
 bool Actor::CalculateCachedOwnerIsInCombatantFaction() const {
     bool bresult = false;
     const Actor* owner = this;
     if (IsPlayerTeammate()) {
-        owner = pPlayer_2;
+        owner = pPlayer;
     } else if (commandFlags & 1) {
         owner = GetCommandingActor().get().get();
     }

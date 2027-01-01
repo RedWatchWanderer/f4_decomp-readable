@@ -27,7 +27,7 @@ struct hkMapOperations<hkDataObject_Handle>
 
 // hkReferencedObjectClass: the SDK's `extern const hkClass hkReferencedObjectClass;` (function-local in
 // Copier::isReferencedObject); the shared map has no name at this address, so it is read through its placeholder.
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 
 // hkSerializeMultiMap.h (declarations; the shared map names the out-of-line members)
 template <typename KeyType, typename ItemType, typename IndexMapType>
@@ -83,7 +83,7 @@ struct Copier
 
     hkBool32 isReferencedObject(const hkClass& klass)
     {
-        return klass.hasVtable() && hkReferencedObjectClass_2.isSuperClass(klass);
+        return klass.hasVtable() && hkReferencedObjectClass.isSuperClass(klass);
     }
 
     void markAsDone(const hkDataObject_Handle& handle, hkVariant& v, int objectSize);

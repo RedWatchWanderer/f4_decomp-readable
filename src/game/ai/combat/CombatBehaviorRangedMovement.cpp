@@ -288,6 +288,10 @@ void CombatBehaviorThread_Ascend(ThreadContext* context);
 
 // The thread's current context object (a field of the thread-local block).
 extern __declspec(thread) ThreadContext* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static ThreadContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 class CombatPath
 {
@@ -315,7 +319,7 @@ void CombatBehaviorStrafe::Step()
 {
     spPath->Update();
     if (spPath->eState - 1 > 3 || CombatBehavior_CheckTargetChanged())
-        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(CombatBehaviorAccessors::GetThread());
 }
 }   // namespace ns_CombatBehaviorStrafe_Update
 
@@ -894,6 +898,10 @@ struct ThreadContext
 };
 
 extern __declspec(thread) ThreadContext* CombatBehaviorController_pCurrentThread;  // the thread's context
+struct CombatBehaviorAccessors
+{
+    static ThreadContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 struct CombatBehaviorAdjustRange
 {
@@ -908,7 +916,7 @@ void CombatBehaviorAdjustRange::CombatBehaviorAdjustRange_Update()
 	spPath->Update();
 	uint32_t index = spPath->eState - 1;
 	if (index > 3 || CombatBehavior_CheckTargetChanged(index))
-		CombatBehaviorController_pCurrentThread->CombatBehaviorThread_Ascend();
+		CombatBehaviorAccessors::GetThread()->CombatBehaviorThread_Ascend();
 }
 }   // namespace ns_CombatBehaviorAdjustRange_Update
 
@@ -8272,6 +8280,10 @@ struct CombatBehaviorThread
 
 // The per-thread combat behavior thread pointer.  // src: PDB 1.10.155
 extern "C" __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 extern "C" void __fastcall CombatBehaviorThread_Ascend(CombatBehaviorThread* pThread); // Ascend // src: PDB 1.10.155
 extern "C" void __fastcall CombatBehaviorCheckRangedTarget_Update(CombatBehaviorCheckRangedTarget* pCheckRangedTarget); // Update // src: PDB 1.10.155
@@ -8288,9 +8300,9 @@ void __fastcall CombatBehaviorComposite_Update_CombatBehaviorCrouch(CombatBehavi
 {
     if ((AITimer_fTimer - pComposite->fStartTime) >= pComposite->fTargetTime)
     {
-        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(CombatBehaviorAccessors::GetThread());
     }
-    if (CombatBehaviorController_pCurrentThread->eState == 1)
+    if (CombatBehaviorAccessors::GetThread()->eState == 1)
     {
         CombatBehaviorCheckRangedTarget_Update(&pComposite->CombatBehaviorCheckRangedTarget);
     }

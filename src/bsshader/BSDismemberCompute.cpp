@@ -36,7 +36,8 @@ void BSDismemberCompute_InitSDM(unsigned __int64 apStream)
 }   // namespace ns_BSDismemberCompute_InitSDM
 
 // @f4 0x14283b040  bsshader/BSDismemberCompute.cpp:40
-extern void* BSDismemberCompute_pDismemberCS;
+class BSComputeShader;
+extern BSComputeShader* BSDismemberCompute_pDismemberCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
 void BSDismemberCompute_ReloadShaders()
@@ -45,7 +46,8 @@ void BSDismemberCompute_ReloadShaders()
 }
 
 // @f4 0x14283b060  bsshader/BSDismemberCompute.cpp:68
-extern void* BSDismemberCompute_pDismemberCS;
+class BSComputeShader;
+extern BSComputeShader* BSDismemberCompute_pDismemberCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
 void BSDismemberCompute_KillSDM()

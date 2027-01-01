@@ -345,7 +345,7 @@ typedef BSSmallBlockAllocatorUtil::TLockingUserPool<0x20, BSGraphics::ResourceCa
 template class BSSmallBlockAllocatorUtil::TLockingUserPool<0x58, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>;
 template class BSSmallBlockAllocatorUtil::TLockingUserPool<0x20, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>;
 
-extern uint8_t bInitialized_5;
+extern uint8_t bInitialized;
 extern Pool58 renderPassCacheAllocInstanceBuffer;
 extern Pool20 lightArrayCacheAllocInstanceBuffer;
 extern Pool58* pRenderPassCacheAlloc;
@@ -353,10 +353,10 @@ extern Pool20* pLightArrayCacheAlloc;
 
 void BSRenderPass_InitSDM()
 {
-    if (!bInitialized_5)
+    if (!bInitialized)
     {
         uint32_t count = iRenderPassCacheSize_uValue_str;
-        bInitialized_5 = 1;
+        bInitialized = 1;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         new (&renderPassCacheAllocInstanceBuffer) Pool58(cbuffer_1072, count);
@@ -378,18 +378,18 @@ struct Object
 
 extern Object* pRenderPassCacheAlloc;
 extern Object* pLightArrayCacheAlloc;
-extern bool              bInitialized_5; // set while the two objects exist
+extern bool              bInitialized; // set while the two objects exist
 
 // Destroys the two objects in place, when they exist.
 void BSRenderPass_KillSDM()
 {
-    if (bInitialized_5)
+    if (bInitialized)
     {
         pRenderPassCacheAlloc->~Object();
         pRenderPassCacheAlloc = NULL;
         pLightArrayCacheAlloc->~Object();
         pLightArrayCacheAlloc = NULL;
-        bInitialized_5 = false;
+        bInitialized = false;
     }
 }
 }   // namespace ns_BSRenderPass_KillSDM

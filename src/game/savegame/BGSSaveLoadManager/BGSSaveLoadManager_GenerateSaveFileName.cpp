@@ -242,7 +242,7 @@ DifficultyLevel PlayerCharacter_GetDifficultyLevel(const TESObjectREFR* refr);
 unsigned short Actor_GetLevel(const TESObjectREFR* refr);
 void TranslatePlayerIDToPlayerNameSuffix(uint64_t playerID, BSFixedString& suffix);
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern const char* sDefaultPlayerName_uValue_str;
 extern char str_empty[];
@@ -304,7 +304,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
         iSaveGameCount = 0;
     }
 
-    const char* playerName = TESObjectREFR_GetBaseFullName(pPlayer_2);
+    const char* playerName = TESObjectREFR_GetBaseFullName(pPlayer);
 
     const char* baseName = "Save";
     unsigned int saveNumber = iCurrentSaveGameNumber;
@@ -359,8 +359,8 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
         ++letter;
     }
 
-    TESWorldSpace* worldSpace = TESObjectREFR_GetWorldSpace(pPlayer_2);
-    TESForm* form = worldSpace ? worldSpace : static_cast<TESForm*>(pPlayer_2->pParentCell);
+    TESWorldSpace* worldSpace = TESObjectREFR_GetWorldSpace(pPlayer);
+    TESForm* form = worldSpace ? worldSpace : static_cast<TESForm*>(pPlayer->pParentCell);
     const char* editorID = form->GetFormEditorID();
 
     char pplayTimeString[260];
@@ -383,7 +383,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
 
     char psuffix[4] = {};
     unsigned int suffixLength = 0;
-    if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) == kDifficultySurvival)
+    if (PlayerCharacter_GetDifficultyLevel(pPlayer) == kDifficultySurvival)
     {
         psuffix[suffixLength++] = 'S';
     }
@@ -399,7 +399,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
     BSsprintf(apSaveFileName, 0x104, "%s%u_%s%s%s_%s_%s_%s_%u_%u",
               baseName, saveNumber, pplayerID, psuffix,
               encodedPlayerName.GetString(),
-              editorID, pplayTimeString, pcreationTimeString, (unsigned int)Actor_GetLevel(pPlayer_2), 2);
+              editorID, pplayTimeString, pcreationTimeString, (unsigned int)Actor_GetLevel(pPlayer), 2);
 
     if (!abDisplayOnly)
     {

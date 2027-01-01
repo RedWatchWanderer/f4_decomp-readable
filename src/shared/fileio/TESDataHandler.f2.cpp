@@ -47,7 +47,7 @@ public:
     TESWorldSpace* GetWorldSpace() const throw();
     bool GetLandHeight(const NiPoint3&, float&) throw();
 };
-extern TES* tes_2;
+extern TES* tes;
 extern const NiPoint3 NiPoint3_ZERO;
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle { public: unsigned value; };
 template<class T, class Base = BSUntypedPointerHandle<21,5> > class BSPointerHandle : public Base {
@@ -123,15 +123,15 @@ ObjectRefHandle TESDataHandler::CreateReferenceInLoadedArea(TESBoundObject* apOb
                     }
                     dir = NiPoint3_ZERO;
                 }
-                if (!tes_2->pInteriorCell) {
+                if (!tes->pInteriorCell) {
                     float flandhgt = 0.0f;
-                    tes_2->GetLandHeight(loc, flandhgt);
+                    tes->GetLandHeight(loc, flandhgt);
                     if (loc.z < flandhgt) loc.z = flandhgt;
                 }
             }
         }
-        TESWorldSpace* world = tes_2->GetWorldSpace();
-        TESObjectCELL* pinterior = tes_2->pInteriorCell;
+        TESWorldSpace* world = tes->GetWorldSpace();
+        TESObjectCELL* pinterior = tes->pInteriorCell;
         if (pinterior) world = 0;
         NEW_REFR_DATA refData(loc, dir, apObject, pinterior, world, apAddPrimitive, apAdditionalData);
         result = CreateReferenceAtLocation(refData);

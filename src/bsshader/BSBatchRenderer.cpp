@@ -1131,8 +1131,10 @@ void BSBatchRenderer_RenderPassInstanceGroup(BSRenderPass* apRenderpass, uint32_
 // @f4 0x14287fae0  bsshader/BSBatchRenderer.cpp:102
 namespace ns_BSBatchRenderer_InitSDM {
 extern int BSBatchRenderer_uiLastPass;
-extern void* BSBatchRenderer_pLastShader;
-extern void* BSBatchRenderer_pLastMaterial;
+class BSShader;
+extern BSShader* BSBatchRenderer_pLastShader;
+class BSShaderMaterial;
+extern BSShaderMaterial* BSBatchRenderer_pLastMaterial;
 
 int BSBatchRenderer_InitSDM()
 {
@@ -1155,7 +1157,8 @@ struct BSShader {
 extern BSShader* BSBatchRenderer_pLastShader;
 extern uint32_t BSBatchRenderer_uiLastPass;
 extern char BSBatchRenderer_bPIXEventStarted;
-extern void* BSBatchRenderer_pLastMaterial;
+class BSShaderMaterial;
+extern BSShaderMaterial* BSBatchRenderer_pLastMaterial;
 extern char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_PopDebugMarker(void* p) throw();
 
@@ -1496,7 +1499,8 @@ public:
 extern BSShader* BSBatchRenderer_pLastShader;
 extern uint32_t BSBatchRenderer_uiLastPass;
 extern bool BSBatchRenderer_bPIXEventStarted;
-extern void* BSBatchRenderer_pLastMaterial;
+class BSShaderMaterial;
+extern BSShaderMaterial* BSBatchRenderer_pLastMaterial;
 extern uint8_t BSGraphics_gRenderer;
 void BSGraphics_Renderer_PopDebugMarker(uint8_t* event);
 
@@ -1568,7 +1572,8 @@ struct Renderer;
 extern BSShader* BSBatchRenderer_pLastShader;   // current shader
 extern uint32_t BSBatchRenderer_uiLastPass;    // current technique
 extern bool BSBatchRenderer_bPIXEventStarted;        // a debug marker is pushed for the current pass
-extern void* BSBatchRenderer_pLastMaterial;       // current pass
+class BSShaderMaterial;
+extern BSShaderMaterial* BSBatchRenderer_pLastMaterial;       // current pass
 extern Renderer BSGraphics_gRenderer;
 
 void BSGraphics_Renderer_PopDebugMarker(Renderer* renderer);                                  // Renderer::PopDebugMarker
@@ -1662,7 +1667,8 @@ struct RenderManager;
 extern BSShader *BSBatchRenderer_pLastShader;
 extern unsigned BSBatchRenderer_uiLastPass;
 extern bool BSBatchRenderer_bPIXEventStarted;
-extern void *BSBatchRenderer_pLastMaterial;
+class BSShaderMaterial;
+extern BSShaderMaterial* BSBatchRenderer_pLastMaterial;
 extern bool BSShaderManager_bUseDepthBias;
 extern RenderManager BSGraphics_gRenderer;
 extern void BSGraphics_Renderer_PopDebugMarker(RenderManager *);

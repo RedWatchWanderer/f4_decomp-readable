@@ -13,12 +13,12 @@ void* hkbPhysicsInterface_staticClass()
 }
 
 // @f4 0x142b023f0  Havok/behavior/utilities/classes/reflections/hkbPhysicsInterfaceReflection.cpp:52
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbPhysicsInterfaceClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, uint32_t, int64_t, int, int64_t, int, int64_t, int64_t, uint32_t, int);
 
 void init_hkbPhysicsInterfaceClass()
 {
-    hkClass_ctor(hkbPhysicsInterfaceClass, "hkbPhysicsInterface", hkReferencedObjectClass_2, 24, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0);
+    hkClass_ctor(hkbPhysicsInterfaceClass, "hkbPhysicsInterface", hkReferencedObjectClass, 24, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0);
 }

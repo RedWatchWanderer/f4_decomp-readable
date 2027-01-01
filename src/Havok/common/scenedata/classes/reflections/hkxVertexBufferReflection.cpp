@@ -198,7 +198,7 @@ class hkCustomAttributes;
 struct hkClassInterface;
 
 extern hkClass hkxVertexBufferClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern const hkClassMember hkxVertexBuffer_Members;
 
 hkClass* hkClass_ctor(hkClass* descriptor, const char* name, const hkClass* parent,
@@ -209,7 +209,7 @@ hkClass* hkClass_ctor(hkClass* descriptor, const char* name, const hkClass* pare
 
 void init_hkxVertexBufferClass()
 {
-    hkClass_ctor(&hkxVertexBufferClass, "hkxVertexBuffer", &hkReferencedObjectClass_2,
+    hkClass_ctor(&hkxVertexBufferClass, "hkxVertexBuffer", &hkReferencedObjectClass,
                   0x88, 0, 0, 0, 0, &hkxVertexBuffer_Members, 2, 0, 0, 0, 1);
 }
 

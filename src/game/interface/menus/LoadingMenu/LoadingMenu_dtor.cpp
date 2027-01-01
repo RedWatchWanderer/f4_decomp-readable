@@ -102,7 +102,7 @@ extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenMod
 extern bool LoadingMenu_bLoadingToMainMenu_S, LoadingMenu_bLoadingToNewGame_S, LoadingMenu_bSetToSpinnerOnly_S, LoadingMenu_bInitForegroundModel, VatsEffectControl_bAlwaysRenderMask, ImageSpaceEffectModMenu_UsePowerArmorColor;
 extern NiAVObject* LoadingMenu_spModel;
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // src: PC_PDB_2019 0x141296d40
 LoadingMenu::~LoadingMenu()
@@ -136,7 +136,7 @@ LoadingMenu::~LoadingMenu()
     ReleaseQueue* queue = &cache->releases;
     for (unsigned i = 0; i < 512; ++i)
         BSResource_EntryBucketQueue_Process_lambda_73303f84(queue, &cache);
-    ImageSpaceEffectModMenu_UsePowerArmorColor = pPlayer_2 && PowerArmor_QActorInPowerArmor(*pPlayer_2);
+    ImageSpaceEffectModMenu_UsePowerArmorColor = pPlayer && PowerArmor_QActorInPowerArmor(*pPlayer);
     BSPrecomputedVisibility_EnableCameraZShift(ImageSpaceEffectModMenu_UsePowerArmorColor);
     LoadingMenu_bSetToSpinnerOnly_S = false;
 }

@@ -229,7 +229,7 @@ namespace BSRandom {
 int Int(int aMin, int aMax);
 }
 
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern BGSStoryManager *BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
 
 class BGSStoryManagerQuestFinder : public BGSStoryManagerTreeVisitor {
@@ -247,7 +247,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitBranch
         eret = cursor->AcceptVisitor(*this);
     }
     if (eret == Continue) {
-        ConditionCheckParams paramdata(pPlayer_2, pPlayer_2, 0);
+        ConditionCheckParams paramdata(pPlayer, pPlayer, 0);
         paramdata.pScopeEvent = pEvent;
         unsigned maxQuests;
         if (aNode.QConditions()->IsTrue(paramdata) &&
@@ -511,7 +511,7 @@ public:
     bool bStillLooking;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern BGSStoryManager* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
 extern TESQuest* TESQuest_pCurrPartialQuest;
 
@@ -519,7 +519,7 @@ extern TESQuest* TESQuest_pCurrPartialQuest;
 BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuest(TESQuest& aQuest)
 {
     VisitControl result = Continue;
-    ConditionCheckParams paramdata(pPlayer_2, pPlayer_2, nullptr);
+    ConditionCheckParams paramdata(pPlayer, pPlayer, nullptr);
     paramdata.pScopeEvent = pEvent;
     if (iCurrentCursorDepth < 0 && !aQuest.StoryManagerConditions.IsTrue(paramdata)) {
         BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(::BGSStoryManager::LOG_ENTRY_FAILEDCONDITIONSONQUEST), pEvent, &aQuest, pLastQuestParent, false, 0.0f, 0.0f);

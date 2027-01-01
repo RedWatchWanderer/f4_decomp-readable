@@ -346,7 +346,7 @@ public:
 };
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-extern PickRefEventOwner* pPlayer_2;
+extern PickRefEventOwner* pPlayer;
 
 class EventSource
 {
@@ -408,7 +408,7 @@ MultiActivateManager::~MultiActivateManager()
     if (pUI)
         pUI->MenuOpenCloseSource.UnregisterSink(this);
 
-    PickRefEventOwner* pOwner = pPlayer_2;
+    PickRefEventOwner* pOwner = pPlayer;
     if (pOwner)
         pOwner->PickRefUpdateSource.UnregisterSink(this);
 }

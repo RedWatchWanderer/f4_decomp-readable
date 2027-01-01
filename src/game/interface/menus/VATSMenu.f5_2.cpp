@@ -332,7 +332,7 @@ inline bool IsConditionValue(const ActorValueInfo* apValue) {
 
 extern BGSKeyword* VATSRestrictedTarget_DO_pForm;
 extern BGSPerk* VATSWeakSpotPerk_pForm;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 namespace VATSMenuPrivate {
 struct PartInfo {
@@ -472,8 +472,8 @@ void VatsMenuObj::SelectTarget(unsigned auiTargetIndex) {
         targetInfoDisplayObject.IsDisplayObject()) {
       targetInfoArray.ClearElements();
       Scaleform::GFx::Value resistancesVisible;
-      if (ptargetActor && Actor_GetPerkRank(pPlayer_2, VATSWeakSpotPerk_pForm)) {
-        bool bHostile = Actor_GetHostileToActor(ptargetActor, pPlayer_2);
+      if (ptargetActor && Actor_GetPerkRank(pPlayer, VATSWeakSpotPerk_pForm)) {
+        bool bHostile = Actor_GetHostileToActor(ptargetActor, pPlayer);
         ResistancesInstance.SetToHUDColor(bHostile);
         ResistanceBracketsInstance.SetToHUDColor(bHostile);
         resistancesVisible.SetBoolean(true);

@@ -182,7 +182,7 @@ struct InitObject
 };
 
 // The global data handler.  src: reasoned name
-extern "C" void* tes_2;
+extern "C" void* tes;
 
 // The 16-byte default vector.  src: data in the executable
 extern "C" __m128 BSShaderManager_St_AmbientSpecular_r;
@@ -202,9 +202,9 @@ void Sky_StartSkyBlend(InitObject* self)
 {
     memcpy_s(&self->PrevSkyColorA, sizeof(self->PrevSkyColorA), &self->SkyColor, sizeof(self->SkyColor));
 
-    void* value = TES_GetCurrentCell(tes_2);
+    void* value = TES_GetCurrentCell(tes);
     if (value != NULL)
-        value = TESObjectCELL_GetImageSpace(TES_GetCurrentCell(tes_2));
+        value = TESObjectCELL_GetImageSpace(TES_GetCurrentCell(tes));
     self->pPrevImageSpace = value;
 
     BSShaderManager_GetDirectionalAmbientColors(&self->PrevDirAmbColorsA, true);

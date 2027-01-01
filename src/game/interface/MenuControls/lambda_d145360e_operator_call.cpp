@@ -48,7 +48,7 @@ struct Holder {
 extern BSFixedString blockPipboy;
 extern int32_t S20_MenuControls;
 extern uint8_t atexit_lambda_d145360e_operator_blockPipboy;
-extern Holder* pPlayer_2;
+extern Holder* pPlayer;
 
 void atexit_atonexit(void* arg);
 
@@ -62,5 +62,5 @@ bool MenuControls_lambda_d145360e_operator_call(void* unused)
         new (&blockPipboy) BSFixedString("bBlockPipboy");
         atexit_atonexit(&atexit_lambda_d145360e_operator_blockPipboy);
     }
-    return pPlayer_2->iface.GetGraphVariableImpl(&blockPipboy, &bblockPipboy) && bblockPipboy;
+    return pPlayer->iface.GetGraphVariableImpl(&blockPipboy, &bblockPipboy) && bblockPipboy;
 }

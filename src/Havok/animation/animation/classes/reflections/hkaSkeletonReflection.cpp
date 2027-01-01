@@ -167,14 +167,14 @@ void* hkaSkeleton_Partition_ctor_hkFinishLoadedObjectFlag(void* apArg1)
 // @f4 0x142ae4be0  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:176
 namespace ns_init_hkaSkeletonClass {
 extern unsigned char hkaSkeletonClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkaSkeletonClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkaSkeletonClass()
 {
-    hkClass_ctor(hkaSkeletonClass, "hkaSkeleton", hkReferencedObjectClass_2, 136, 0, 0, 0, 0, hkaSkeletonClass_Members, 8, 0, 0, 0, 5);
+    hkClass_ctor(hkaSkeletonClass, "hkaSkeleton", hkReferencedObjectClass, 136, 0, 0, 0, 0, hkaSkeletonClass_Members, 8, 0, 0, 0, 5);
 }
 }   // namespace ns_init_hkaSkeletonClass
 

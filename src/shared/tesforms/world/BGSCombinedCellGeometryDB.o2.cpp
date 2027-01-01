@@ -576,7 +576,7 @@ public:
 };
 
 // The TES singleton.
-extern TES* tes_2;
+extern TES* tes;
 // Switch for the combined-geometry path; a task has nothing left to do while it is off.
 extern bool bUseCombinedObjects_uValue_str;
 
@@ -719,7 +719,7 @@ bool BGSCombinedCellGeometryDB::LoadTask::TryFinish()
                     }
 
                     TESObjectCELL* pcell = reinterpret_cast<TESObjectCELL*>(TESForm::GetFormByNumericID(CellID));
-                    if (pcell && tes_2->IsCellLoaded(pcell, true))
+                    if (pcell && tes->IsCellLoaded(pcell, true))
                         pcell->AttachCombinedObjectArt();
                 }
                 else

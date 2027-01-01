@@ -2107,9 +2107,9 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureWanderParamTypes(void
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureWanderParamTypes
 
 // @f4 0x140716b60  shared/ai/BGSProcedure.h:342
-extern "C" char kProcedureWanderParamTypes_2[];
+extern "C" char kProcedureWanderParamTypes[];
 
-void* BGSProcedureTyped_QExpectedParamName_kProcedureWanderParamTypes(void* self, unsigned i) { return *(void**)(kProcedureWanderParamTypes_2 + (unsigned __int64)i * 24); }
+void* BGSProcedureTyped_QExpectedParamName_kProcedureWanderParamTypes(void* self, unsigned i) { return *(void**)(kProcedureWanderParamTypes + (unsigned __int64)i * 24); }
 
 // @f4 0x140716b80  shared/ai/BGSProcedure.h:336
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureWanderParamTypes {

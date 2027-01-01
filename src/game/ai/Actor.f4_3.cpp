@@ -522,7 +522,7 @@ public:
     BGSScene* dialogueScene;
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140d72f20
 void Actor::SetCurrentScene(BGSScene* apScene)
@@ -539,9 +539,9 @@ void Actor::SetCurrentScene(BGSScene* apScene)
 
         BGSScene* previousScene = GetCurrentScene();
         if (this == TESObjectREFR_pPlayerRefr) {
-            pPlayer_2->pCurrentProcess->ClearDialogHeadTrackTarget(pPlayer_2, false);
-            if (previousScene == pPlayer_2->GetDialogueScene())
-                pPlayer_2->dialogueScene = nullptr;
+            pPlayer->pCurrentProcess->ClearDialogHeadTrackTarget(pPlayer, false);
+            if (previousScene == pPlayer->GetDialogueScene())
+                pPlayer->dialogueScene = nullptr;
         }
 
         if (pCurrentProcess) {
@@ -553,7 +553,7 @@ void Actor::SetCurrentScene(BGSScene* apScene)
                     if (!(actorValueOwner.GetActorValue(value) > 0.0f) &&
                         !(pCurrentProcess && pCurrentProcess->QBlockPackageEvalForCompanionCommand(*this)) &&
                         (this != TESObjectREFR_pPlayerRefr ||
-                         (pPlayer_2->GetUnderAIControl() &&
+                         (pPlayer->GetUnderAIControl() &&
                           (!pCurrentProcess || !HasOccupiedFurniture(pCurrentProcess))))) {
                         AIProcess* const& process = pCurrentProcess;
                         RequestPackageEvaluation(false);
@@ -660,12 +660,12 @@ public:
     bool IsEscortingPlayer();   // src: PC_PDB_2019 (map) AIProcess::IsEscortingPlayer
 };
 
-extern TESObjectREFR* pPlayer_2;   // src: reasoned (the player reference, compared against the escort target)
+extern TESObjectREFR* pPlayer;   // src: reasoned (the player reference, compared against the escort target)
 
 // src: reasoned (the player reference)
 inline TESObjectREFR* GetPlayerRef()
 {
-    return pPlayer_2;
+    return pPlayer;
 }
 
 // Private copy of Actor (Actor.h is flag-only under Q5): its bases and its members up to pCurrentProcess.
@@ -883,7 +883,7 @@ extern bool bhkPickData_IsHitTriggerVolume(bhkPickData const *self,
 extern float bhkPickData_GetHitFraction_hknpRayCastQueryResult(bhkPickData const *self,
                            hknpRayCastQueryResult const &arResult) throw();
 
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject() throw();
@@ -989,7 +989,7 @@ float Actor::GetVATSAreaFree(TESObjectREFR *apTarget, float afAngle) {
   hknpAllHitsCollector collector;
   pd.SetCollector(&collector);
   pd.CustomCollideLayers = GetVATSPickFilter();
-  TESObjectCELL *cell = pPlayer_2->pParentCell;
+  TESObjectCELL *cell = pPlayer->pParentCell;
   bhkWorld *world = TESObjectCELL_GetbhkWorld(cell);
   bhkWorld_PickObject(world, pd);
   for (int j = 0; !blocked && j < collector.m_hits.getSize(); ++j) {
@@ -1030,7 +1030,7 @@ extern void AIProcess_ClearQueueofGreetings(AIProcess *self);
 extern void AIProcess_SetGreetingTimer(AIProcess *, float);
 extern void Actor_SetPlayerTeammate(Actor *, bool, bool, bool);
 extern bool bEssentialTakeNoDamage_uValue_str;
-extern unsigned hPlayer_2;
+extern unsigned hPlayer;
 struct NiRefObject {
   virtual ~NiRefObject();
   virtual void DeleteThis();
@@ -1384,7 +1384,7 @@ void Actor::DoDeathStuff() {
     if (spkiller.ptr)
       Actor_MurderAlarm(this, spkiller.ptr);
   }
-  if (hMyKiller == hPlayer_2 && GetFlag(2) && data_pObjectReference)
+  if (hMyKiller == hPlayer && GetFlag(2) && data_pObjectReference)
     TESActorBaseData_SetPCFactionFlags(reinterpret_cast<TESActorBaseData *>(&data_pObjectReference->actorData),
                   PC_FACTIONFLAG_MURDER);
   {
@@ -1835,7 +1835,7 @@ public:
     void ResetPlayerGreetFlag();
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 inline Actor* TESObjectREFR::AsActor()
 {
@@ -1924,7 +1924,7 @@ void Actor::StopCurrentDialogue(bool abForce)
                     if (TESObjectREFR* headingReference = headingTarget.pointer)
                     {
                         Actor* other = headingReference->AsActor();
-                        if (other && other->pCurrentProcess && other != pPlayer_2)
+                        if (other && other->pCurrentProcess && other != pPlayer)
                         {
                             other->pCurrentProcess->SetLastGreeted(ObjectRefHandle());
                             other->pCurrentProcess->ClearActionHeadTrackTarget(other, true);
@@ -1936,8 +1936,8 @@ void Actor::StopCurrentDialogue(bool abForce)
                     const ObjectRefHandle target = hDialogueItemTarget;
                     const ResolvedReference& lastGreeted = target.get();
                     TESObjectREFR* lastGreetedReference = lastGreeted.pointer;
-                    if (lastGreetedReference == pPlayer_2)
-                        pPlayer_2->ResetPlayerGreetFlag();
+                    if (lastGreetedReference == pPlayer)
+                        pPlayer->ResetPlayerGreetFlag();
                     pCurrentProcess->CleanUpGreetingInfo();
                     if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hLastSpeaker == GetActorHandle())
                         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetLastSpeaker(nullptr);

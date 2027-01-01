@@ -734,7 +734,7 @@ extern Packages::Entry *BGSRefAlias_AllPackageArraysMap_pTable, *BGSRefAlias_All
 extern DisplayNames::Entry *BGSRefAlias_AllDisplayNamesMap_pTable, *BGSRefAlias_AllDisplayNamesMap_pTerminator;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern TES* tes_2;
+extern TES* tes;
 enum MEM_CONTEXT { MC_GAME_QUESTS = 108 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -772,7 +772,7 @@ void BGSRefAlias::ApplyToRef(RefHandle ahRef, bool abRecalc) const {
         if (abRecalc && actor && !actor->HasNonStartsEnabledAlias() &&
             !TestFlag<12>(actor->uiMoreFlags) && !TESForm_IsCreated(actor) &&
             (TestFlag<11>(actor->iFormFlags) || !(parentCell = actor->pParentCell) ||
-             !tes_2->IsCellLoaded(parentCell, false)) &&
+             !tes->IsCellLoaded(parentCell, false)) &&
             actor != TESObjectREFR_pPlayerRefr) {
             if (!actor->iLastSeenTime ||
                 (actor->GetRefRespawns() && actor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), true)))

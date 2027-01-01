@@ -1386,7 +1386,7 @@ public:
 	unsigned __int64 pParentCell;
 };
 
-extern unsigned __int64 tes_2;
+extern unsigned __int64 tes;
 unsigned char TES_IsCellLoaded(unsigned __int64, unsigned __int64, unsigned int);
 unsigned char TESObjectCELL_CheckRefWants3D(unsigned __int64, TESObjectREFR*);
 
@@ -1395,7 +1395,7 @@ unsigned char GameScript_IsRefLoadedOrWontLoad(TESObjectREFR* aObj)
 	unsigned __int64 r0 = aObj->Get3D();
 	if (!r0)
 	{
-	unsigned char cellLoaded = TES_IsCellLoaded(tes_2, aObj->pParentCell, 0);
+	unsigned char cellLoaded = TES_IsCellLoaded(tes, aObj->pParentCell, 0);
 	if ((unsigned char)cellLoaded)
 	{
 	unsigned char checkRefWants3D = TESObjectCELL_CheckRefWants3D(aObj->pParentCell, aObj);
@@ -8910,7 +8910,8 @@ struct DoorTeleportData
     uint8_t cFlags;
 };
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 
 DoorTeleportData* TESObjectREFR_GetTeleport(TESObjectREFR* reference);
 bool TES_IsCellLoaded(void* manager, TESObjectCELL* cell, bool flag);
@@ -8922,7 +8923,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_51(VirtualMachine* virtualM
 bool GameScript_mem_ObjectReference_IsRefInTransitionCell(VirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, PlayerCharacter* arg1)
 {
     if (TESObjectREFR_GetTeleport(apSelf) != nullptr && TESObjectREFR_GetTeleport(apSelf)->pTransitionCell != nullptr) {
-        if (TES_IsCellLoaded(tes_2, TESObjectREFR_GetTeleport(apSelf)->pTransitionCell, false)) {
+        if (TES_IsCellLoaded(tes, TESObjectREFR_GetTeleport(apSelf)->pTransitionCell, false)) {
             if (arg1 != nullptr) {
                 return TESObjectDOOR_IsRefInTransitionCell(arg1, apSelf);
             }
@@ -8947,12 +8948,12 @@ uint8_t TESObjectCELL_HasLoadedCombinedObjects(TESObjectCELL*);
 uint8_t TESObjectCELL_HasPrecomputedVisibilityData(TESObjectCELL*);
 void TESObjectCELL_QueueCombinedObjectArt(TESObjectCELL*);
 extern char* BSTSingletonSDMBase_pinstanceS_ModelLoader;
-extern char* tes_2;
+extern char* tes;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSTESObjectREFRBindings_lambda_c1995f41_operator_call(lambda_c1995f41* self, TESObjectCELL* arCell)
 {
-    char* value1 = tes_2;
+    char* value1 = tes;
     uint8_t result2 = TES_IsCellLoaded(value1, arCell, 0);
     if (result2 != 0) {
         char* value3 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
@@ -10166,7 +10167,16 @@ namespace GameScript
 
 // @f4 0x14140c6e0  game/script/bindings/BGSTESObjectREFRBindings.cpp:7563
 namespace ns_GameScript_mem_ObjectReference_PreloadExteriorCell {
-extern void* tes_2;
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+class TES;
+extern TES* tes;
 
 struct TESObjectREFR
 {
@@ -10179,21 +10189,14 @@ void* TESObjectREFR_GetWorldSpace(TESObjectREFR* ref) throw();
 void TES_PreloadWorld(void* world, void* cell, int x, int y, bool flag) throw();
 void GameScript_LogFormError_TESForm(TESObjectREFR* ref, const char* text, void* self, uint32_t id, uint32_t level) throw();
 
-static float FloorF(float v)
-{
-    float t = (float)(int)v;
-    if (!(v - t >= 0.0f))
-        t -= 1.0f;
-    return t;
-}
 
 void GameScript_mem_ObjectReference_PreloadExteriorCell(void* apVM, uint32_t auiStackID, TESObjectREFR* apSelf)
 {
     void* pworld = TESObjectREFR_GetWorldSpace(apSelf);
     if (pworld) {
-        float fy = FloorF(apSelf->data_Location_y);
-        float fx = FloorF(apSelf->data_Location_x);
-        TES_PreloadWorld(tes_2, pworld, (int)fx >> 12, (int)fy >> 12, true);
+        float fy = FloatFloor(apSelf->data_Location_y);
+        float fx = FloatFloor(apSelf->data_Location_x);
+        TES_PreloadWorld(tes, pworld, (int)fx >> 12, (int)fy >> 12, true);
     } else {
         GameScript_LogFormError_TESForm(apSelf, "PreloadExteriorCell called on non-exterior ref.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
@@ -10237,14 +10240,14 @@ namespace GameScript
     void LogFormError(TESForm const* form, char const* message, BSScript::IVirtualMachine* machine, unsigned int index, BSScript::ErrorLogger::Severity severity);
 }
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 void GameScript_mem_ObjectReference_RemoveAllItems(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, TESObjectREFR* arg1, uint8_t arg2)
 {
     if (apSelf != arg1)
     {
         apSelf->RemoveAllItems(arg1, (ITEM_REMOVE_REASON)(arg2 != 0));
-        pPlayer_2->CheckForQuestTargetUpdate(apSelf);
+        pPlayer->CheckForQuestTargetUpdate(apSelf);
         return;
     }
     GameScript::LogFormError(apSelf, "Cannot remove all items from a ref and give the items to the same ref. No items will be removed.", apVM, auiStackID, (BSScript::ErrorLogger::Severity)::BSScript::ErrorLogger::ERR_ERROR);
@@ -10433,7 +10436,8 @@ extern "C" void BGSTESObjectREFRBindings_lambda_cb557151_operator_call(BGSTESObj
 
 // @f4 0x14140d830  game/script/bindings/BGSTESObjectREFRBindings.cpp:7864
 namespace ns_GameScript_A0x4e78afc4_Reload3DHelper {
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 bool TES_IsCellLoaded(void* manager, void* target, uint32_t flags);
@@ -10606,7 +10610,7 @@ void GameScript_A0x4e78afc4_Reload3DHelper(TESObjectREFR* arRef)
     if (!initialTarget)
         return;
 
-    if (!TES_IsCellLoaded(tes_2, initialTarget, 0))
+    if (!TES_IsCellLoaded(tes, initialTarget, 0))
         return;
 
     if (arRef->Get3D())
@@ -10616,7 +10620,7 @@ void GameScript_A0x4e78afc4_Reload3DHelper(TESObjectREFR* arRef)
         return;
 
     void* manager = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-    uint32_t value = TES_GetCellPriority(tes_2, arRef->pParentCell, 0);
+    uint32_t value = TES_GetCellPriority(tes, arRef->pParentCell, 0);
     ModelLoader_QueueReference(manager, arRef, value, 0);
 }
 }   // namespace ns_GameScript_A0x4e78afc4_Reload3DHelper
@@ -10701,7 +10705,8 @@ void GameScript_mem_ObjectReference_RemoveModFromInventoryItem(unsigned __int64 
 // @f4 0x14140db90  game/script/bindings/BGSTESObjectREFRBindings.cpp:7977
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueRepairWorkshopObject(void*, void*, void*);
 
 void GameScript_mem_ObjectReference_Repair(void* apVM, void* auiStackID, void* apSelf)
@@ -11947,7 +11952,7 @@ struct Localm38
 	char pad00[0x30];
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 unsigned char Workshop_IsWorkshopActi(unsigned __int64);
 unsigned char Workshop_QEnabled();
 void Workshop_ContextData_ctor(void*, unsigned __int64);
@@ -11963,7 +11968,7 @@ void GameScript_mem_ObjectReference_StartWorkshop(unsigned __int64 apVM, unsigne
 	unsigned char enabled = Workshop_QEnabled();
 	if ((unsigned char)((unsigned char)arg1) != (unsigned char)enabled)
 	{
-	Workshop_ContextData_ctor(&workshopContext, pPlayer_2);
+	Workshop_ContextData_ctor(&workshopContext, pPlayer);
 	Workshop_ToggleWorkshopMode(&workshopContext, apSelf);
 	}
 	}
@@ -12376,7 +12381,8 @@ struct IVirtualMachine
     virtual void ReturnFromLatent(int value, LocalVariable* variable);
 };
 
-extern void* tes_2;
+class TES;
+extern TES* tes_2;
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 void* operator_new(size_t size);
@@ -17753,7 +17759,8 @@ struct TESObjectCELL {
     uint16_t usVisCalcDate;
 };
 
-extern void* tes_2;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 TESObjectCELL** GridCellArray_Get(GridCellArray* owner, uint32_t outer, uint32_t inner);
@@ -17771,7 +17778,7 @@ int GridCellArray_ForEachCell_lambda_c1995f41(GridCellArray* owner, FilterResult
             if (!pcell)
                 continue;
 
-            if (!TES_IsCellLoaded(tes_2, pcell, 0) ||
+            if (!TES_IsCellLoaded(tes, pcell, 0) ||
                 ModelLoader_IsFileQueuedForCell(BSTSingletonSDMBase_pinstanceS_ModelLoader, pcell, 0)) {
                 *arFunctor->bretval = false;
                 continue;

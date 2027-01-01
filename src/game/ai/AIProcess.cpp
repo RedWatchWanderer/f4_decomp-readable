@@ -4474,7 +4474,7 @@ class PlayerCamera {
     bool QCameraEquals(unsigned int) const;
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern "C" const float fAIInDialogueCameraPlayerDistanceEntry_uValue_str;
 extern "C" const float fFollowWalkMinPlayerinDialogueDistance_uValue_str;
@@ -4499,21 +4499,21 @@ private:
 bool AIProcess::SetCurrentPackageFromSchedule(Actor* apActor)
 {
     TESPackage* pnewPackage = apActor->GetPackage();
-    if (pPlayer_2->scheduleFlags & 4) {
+    if (pPlayer->scheduleFlags & 4) {
         if (TESPackage* scheduled = TESNPC_ComputePlayerOnElevatorOverridePackage(apActor->GetNPC(), apActor))
             pnewPackage = scheduled;
     } else if (ucProcessLevel <= 1 && !apActor->IsInSittingSleepingState(false)) {
-        if (!apActor->IsFollowing(pPlayer_2)) {
+        if (!apActor->IsFollowing(pPlayer)) {
             if (!(static_cast<uint8_t>(apActor->followerFlags) & 1))
                 goto applyPackage;
             float followDistance = fAIInDialogueCameraPlayerDistanceEntry_uValue_str;
-            const float distance = apActor->GetDistanceFromReference(pPlayer_2, false, false);
+            const float distance = apActor->GetDistanceFromReference(pPlayer, false, false);
             followDistance *= 2.0f;
             if (distance > followDistance)
                 goto applyPackage;
         }
         if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12)) {
-            PlayerCharacter* player = pPlayer_2;
+            PlayerCharacter* player = pPlayer;
             TESPackage* editorPackage = apActor->GetCurrentEditorPackage();
             pnewPackage = apActor->InitiateEscortFollowerPackage(*player, nullptr, editorPackage, fFollowWalkMinPlayerinDialogueDistance_uValue_str,
                                                           fFollowWalkMaxPlayerinDialogueDistance_uValue_str, false, false);
@@ -5051,7 +5051,7 @@ public:
   unsigned char : 4;
   unsigned char bPositioning : 1;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern float fEvaluateProcedureTimer_uValue_str;
 class Calendar;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -5148,7 +5148,7 @@ void AIProcess::ProcessCustom(Actor *apActor, bool abNewPackage,
   MemoryContextScope context(0x70);
   bool evaluate;
   if (abNewPackage || !(AIProcess_GetProcedureEvalTimer(this) > 0.0f) ||
-      pPlayer_2->bPositioning || pPlayer_2->bTransporting) {
+      pPlayer->bPositioning || pPlayer->bTransporting) {
     evaluate = true;
     SetProcedureEvalTimer(fEvaluateProcedureTimer_uValue_str);
   } else {
@@ -5571,7 +5571,7 @@ public:
 };
 
 class PlayerCharacter;
-extern PlayerCharacter* TESObjectREFR_pPlayerRefr;   // the player
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;   // the player
 
 // src: PC_PDB_2019 (RefrInteraction, intrusive count after the vtable)
 class RefrInteraction

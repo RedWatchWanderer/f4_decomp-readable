@@ -177,7 +177,7 @@ public:
 };
 extern ExtraSayToTopicInfo *ExtraDataList_GetSayToExtra(const ExtraDataList *) throw();
 extern bool DialogueItem_NextResponse(DialogueItem *) throw();
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern PlayerCharacter *TESObjectREFR_pPlayerRefr;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 class BGSSceneAction {
@@ -249,9 +249,9 @@ void BGSSceneActionDialogue::EndAction(BGSScene *apParentScene) throw() {
             if (layer && layer->DecRef() == 0)
               delete layer;
           }
-          pPlayer_2->bSceneActionActive = false;
-          pPlayer_2->pCurrentProcess->ClearScriptHeadTrackTarget(
-              pPlayer_2);
+          pPlayer->bSceneActionActive = false;
+          pPlayer->pCurrentProcess->ClearScriptHeadTrackTarget(
+              pPlayer);
           if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bDoneFOV = false;
         }

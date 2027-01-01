@@ -162,7 +162,7 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern BSFixedString GenericMenu_strAnimClose;
-extern FullObject* pPlayer_2;
+extern FullObject* pPlayer;
 void atexit_BSFixedString_QEmptyString_empty();
 
 void GenericMenu_HideGenericMenu()
@@ -179,7 +179,7 @@ void GenericMenu_HideGenericMenu()
     }
 
     if (GenericMenu_strAnimClose.pData != BSFixedString_QEmptyString_empty.pData)
-        pPlayer_2->base.Push(GenericMenu_strAnimClose);
+        pPlayer->base.Push(GenericMenu_strAnimClose);
 
     scope.Leave();
 }

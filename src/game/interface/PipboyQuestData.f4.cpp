@@ -192,7 +192,7 @@ public:
     BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> listObjectives;    // 7d8
 };
 // The player's smart pointer (pPlayer), kept as a placeholder global.
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 
 namespace PlayerCharacterQuestEvent
@@ -240,7 +240,7 @@ void PipboyQuestData::Populate(bool)
     rQuestArray.Clear();
     BSScrapArray<BSTTuple<TESQuest*, uint32_t> > questInfoArray;
     bool bHasMisc = false;  // Q14: whether any miscellaneous quest was seen, kept for the bytes (the PDB lists no such local); 472 B with it, 469 B generating the entry inside the loop
-    for (BSTArrayIterator<BGSInstancedQuestObjective> it = pPlayer_2->listObjectives.begin(); it != pPlayer_2->listObjectives.end(); ++it)  // Q14: the walk over the player's objectives, kept for the bytes (the PDB lists no such local); 472 B with the iterator, 494 B as an indexed walk
+    for (BSTArrayIterator<BGSInstancedQuestObjective> it = pPlayer->listObjectives.begin(); it != pPlayer->listObjectives.end(); ++it)  // Q14: the walk over the player's objectives, kept for the bytes (the PDB lists no such local); 472 B with the iterator, 494 B as an indexed walk
     {
         BGSInstancedQuestObjective objInst = *it;
         TESQuest* pcurrQuest = objInst.pObjective->pOwnerQuest;  // Q14: the objective's owner quest, kept for the bytes (the PDB lists no such local); 472 B with it, 476 B reading it through the objective at each use
@@ -1548,7 +1548,7 @@ extern "C" {
     extern const BSFixedString PipboyQuestData_TargetIDKeySC;
     extern const BSFixedString PipboyQuestData_FailedKeySC;
     extern const BSFixedString PipboyQuestData_ObjectiveOrKeySC;
-    extern PlayerCharacter* pPlayer_2;
+    extern PlayerCharacter* pPlayer;
 }
 
 static inline bool IsMiscObjective(const BGSInstancedQuestObjective* apObjective) {
@@ -1614,7 +1614,7 @@ void PipboyQuestData::SetObjectiveToPipboyData(
     {
         QuestTargetArray* pTargets = nullptr;
         TESQuest* pQuest = arQuestObjective.pObjective->pOwnerQuest;
-        pPlayer_2->GetQuestTargetArray(pQuest, pTargets);
+        pPlayer->GetQuestTargetArray(pQuest, pTargets);
         if (pTargets) {
             nsQuestMenuUtils::GetQuestTargetInfoFunctor functor(*pTargets);
             arQuestObjective.pObjective->VisitTargets(functor);
@@ -1750,7 +1750,7 @@ struct GetQuestTargetInfoFunctor {
 };
 } // namespace nsQuestMenuUtils
 using nsQuestMenuUtils::GetQuestTargetInfoFunctor;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BSFixedString PipboyQuestData_TextKeySC, PipboyQuestData_EnableKeySC, PipboyQuestData_FailedKeySC, PipboyQuestData_CompleteKeySC, PipboyQuestData_ActiveKeySC, PipboyQuestData_TargetIDKeySC;
 struct BSStringT_char_1 {
     char *pString;
@@ -1829,7 +1829,7 @@ void PipboyQuestData::UpdateObjective(const BGSInstancedQuestObjective &arQuestO
     if (arQuestObjective.eInstanceState < Completed || arQuestObjective.eInstanceState > FailedDisplayed) {
         QuestTargetArray *targets = 0;
         TESQuest *quest = arQuestObjective.GetQuest();
-        PlayerCharacter_GetQuestTargetArray(pPlayer_2, quest, targets);
+        PlayerCharacter_GetQuestTargetArray(pPlayer, quest, targets);
         if (targets) {
             GetQuestTargetInfoFunctor info = {*targets, false, 0};
             BGSQuestObjective_VisitTargets_nsQuestMenuUtils(arQuestObjective.pObjective, info);
@@ -2452,7 +2452,7 @@ public:
   static RefHandle GetTrackingRef(RefHandle ahTarget, const TeleportPath *apPathToRef, MARKER_SCOPE aeScope,
                                   bool abValidatePath);
 };
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
@@ -2487,7 +2487,7 @@ public:
         NiPointer<TESObjectREFR> spRef;
         RefManager::GetSmartPointer(hRef, spRef);
         MapMarker::MARKER_SCOPE eScope =
-            (spRef && pPlayer_2->GetInterior() && spRef->parentCell == pPlayer_2->parentCell)
+            (spRef && pPlayer->GetInterior() && spRef->parentCell == pPlayer->parentCell)
                 ? MapMarker::kScopeInterior
                 : MapMarker::kScopeExterior;
         RefHandle hMarker = MapMarker::GetTrackingRef(hRef, pRefData, eScope, true);
@@ -2626,7 +2626,7 @@ public:
   static RefHandle GetTrackingRef(RefHandle ahTarget, const TeleportPath *apPathToRef, MARKER_SCOPE aeScope,
                                   bool abValidatePath);
 };
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
@@ -2668,7 +2668,7 @@ BSContainer::ForEachResult nsQuestMenuUtils::GetQuestTargetInfoFunctor::operator
       NiPointer<TESObjectREFR> sptargetRef;
       RefManager::GetSmartPointer(htargetRef, sptargetRef);
       MapMarker::MARKER_SCOPE eScope =
-          (sptargetRef && pPlayer_2->GetInterior() && sptargetRef->parentCell == pPlayer_2->parentCell)
+          (sptargetRef && pPlayer->GetInterior() && sptargetRef->parentCell == pPlayer->parentCell)
               ? MapMarker::kScopeInterior
               : MapMarker::kScopeExterior;
       RefHandle htrackingRef = MapMarker::GetTrackingRef(htargetRef, pdata, eScope, true);

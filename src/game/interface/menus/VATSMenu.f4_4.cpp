@@ -178,10 +178,10 @@ struct PlayerCoverData {
   bool bGunBlocked;
 };
 class PlayerCharacter;
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 class PlayerCharacter : public Actor {
 public:
-  static PlayerCharacter* GetSingleton() { return pPlayer_2; }
+  static PlayerCharacter* GetSingleton() { return pPlayer; }
   const NiPoint3& GetPosition() const { return data.Location; }
   unsigned GetGunState() const { return nGunState; }
   TESAmmo* GetCurrentAmmo(BGSEquipIndex index) const { return Actor_GetCurrentAmmo(this, index); }

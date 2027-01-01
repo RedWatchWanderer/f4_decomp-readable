@@ -189,7 +189,7 @@ struct PackageVirtuals {
     bool (*IsActorAtLocation)(TESPackage*, Actor*, bool, float, bool);   // 0x250
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern TESBoundObject* pXMarker;
 extern const float fAIEscortWaitDistanceInterior_uValue_str;
 extern const float fAIEscortWaitDistanceExterior_uValue_str;
@@ -299,7 +299,7 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
         pact = AsActor(sptarget);
     if (pact && sptarget != apActor) {
         TESPackage* prun = pact->pCurrentProcess->CurrentPackage.pPackage;
-        if (pact != pPlayer_2 && (!prun || (prun->PackData_cPackType != 1 && !TESPackage_GetIsCreated(prun)))) {
+        if (pact != pPlayer && (!prun || (prun->PackData_cPackType != 1 && !TESPackage_GetIsCreated(prun)))) {
             AIProcess_SetProcedureIndexRunning(apProcess, 0);
             return false;
         }
@@ -318,7 +318,7 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
         int iRadius = PackageTarget_GetTargValue(pPack->pPackTarg);
         if (iRadius <= 0)
             iRadius = 200;
-        if (sptarget == pPlayer_2)
+        if (sptarget == pPlayer)
             fwaitdistance = static_cast<float>(iRadius);
         else if (IsInteriorCell(apActor->pParentCell))
             fwaitdistance = fAIEscortWaitDistanceInterior_uValue_str;

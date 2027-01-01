@@ -177,7 +177,7 @@ extern ScatterShaderLayout *BSShader_pCurrentPixelShader;
 extern void BSGraphics_CheckCurrentThread();
 extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(ScatterRenderContext *,
                                     ScatterShaderLayout *, int);
-static inline DrawState &drawState() {
+static inline DrawState &GetRendererShadowState() {
   return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 static inline void setConstant(ConstantGroup &group, unsigned slot,
@@ -204,12 +204,12 @@ void BSImagespaceShaderVLSSliceCoord::SetupGeometry(BSRenderPass *pass) {
     group.pData = static_cast<float *>(mapped.data);
   }
 
-  DrawState &camera = drawState();
+  DrawState &camera = GetRendererShadowState();
   BSShadowFrustumLight *light = this->pLight;
   __m128 position = _mm_sub_ps(light->position, camera.eye.simd);
   position.m128_f32[3] = 1.0f;
   DirectX_XMMATRIX transform;
-  DirectX_XMMatrixMultiply(&transform, &drawState().view, &drawState().projection);
+  DirectX_XMMatrixMultiply(&transform, &GetRendererShadowState().view, &GetRendererShadowState().projection);
   position = transform.transform(position);
   float inverseW = 1.0f / position.m128_f32[3];
   ShaderVector &coords = reinterpret_cast<ShaderVector &>(position);
@@ -231,7 +231,7 @@ void BSImagespaceShaderVLSSliceCoord::SetupGeometry(BSRenderPass *pass) {
   if (group.pBuffer)
     BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group.pBuffer, 0);
   BSGraphics_CheckCurrentThread();
-  DrawState &state = drawState();
+  DrawState &state = GetRendererShadowState();
   if (group.pBuffer != state.pixelConstants) {
     BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1,
                                                  &group.pBuffer);
@@ -314,7 +314,7 @@ extern ScatterShaderLayout *BSShader_pCurrentPixelShader;
 extern void BSGraphics_CheckCurrentThread();
 extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(ScatterRenderContext *,
                                     ScatterShaderLayout *, int);
-static inline DrawState &drawState() {
+static inline DrawState &GetRendererShadowState() {
   return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 static inline void setConstant(ConstantGroup &group, unsigned slot,
@@ -341,12 +341,12 @@ void BSImagespaceShaderVLSSliceInterp::SetupGeometry(BSRenderPass *pass) {
     group.pData = static_cast<float *>(mapped.data);
   }
 
-  DrawState &camera = drawState();
+  DrawState &camera = GetRendererShadowState();
   BSShadowFrustumLight *light = this->pLight;
   __m128 position = _mm_sub_ps(light->position, camera.eye.simd);
   position.m128_f32[3] = 1.0f;
   DirectX_XMMATRIX transform;
-  DirectX_XMMatrixMultiply(&transform, &drawState().view, &drawState().projection);
+  DirectX_XMMatrixMultiply(&transform, &GetRendererShadowState().view, &GetRendererShadowState().projection);
   position = transform.transform(position);
   float inverseW = 1.0f / position.m128_f32[3];
   ShaderVector &coords = reinterpret_cast<ShaderVector &>(position);
@@ -367,7 +367,7 @@ void BSImagespaceShaderVLSSliceInterp::SetupGeometry(BSRenderPass *pass) {
   if (group.pBuffer)
     BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group.pBuffer, 0);
   BSGraphics_CheckCurrentThread();
-  DrawState &state = drawState();
+  DrawState &state = GetRendererShadowState();
   if (group.pBuffer != state.pixelConstants) {
     BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1,
                                                  &group.pBuffer);

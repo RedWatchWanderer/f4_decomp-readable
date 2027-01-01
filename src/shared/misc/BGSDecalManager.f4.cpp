@@ -249,7 +249,7 @@ public:
     NiPoint3A kLocation;   // 0xd0
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class DECAL_CREATION_DATA {
 public:
@@ -312,11 +312,11 @@ void BGSDecalManager::AddDecal(DECAL_CREATION_DATA& arDecalData, bool abForceAdd
     MemoryContextScope kContext(0x21);
     if (!BGSDecalManager_bDecals.uValue.b && !abForceAdd)
         return;
-    NiPoint3A kDiff = arDecalData.pOrigin - pPlayer_2->kLocation;
+    NiPoint3A kDiff = arDecalData.pOrigin - pPlayer->kLocation;
     if (kDiff.Length() > fDecalLODStart.uValue.f && !arDecalData.bModelSpace && !abForceAdd)
         return;
     if (arDecalData.spAVObj && !arDecalData.bDynamic) {
-        NiAVObject* p3D = pPlayer_2->Get3D(true);
+        NiAVObject* p3D = pPlayer->Get3D(true);
         if (arDecalData.spAVObj != p3D) {
             DoAddDecal doAddDecalFunctor(arDecalData, uiSkinnedDecalsThisFrame, BGSDecalManager_bForceAllDecals.uValue.b | abForceAdd,
                                          arDecalData.uiSceneGraphIndex > 0);

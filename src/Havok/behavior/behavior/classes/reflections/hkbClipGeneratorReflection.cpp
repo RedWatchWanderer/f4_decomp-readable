@@ -283,7 +283,7 @@ namespace ns_init_hkbClipTriggerArrayClass {
 // checker binds only placeholders.
 
 extern unsigned char hkbClipTriggerArrayClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbClipTriggerArrayClass[];
 
 void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
@@ -293,7 +293,7 @@ void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize
 
 void init_hkbClipTriggerArrayClass()
 {
-    hkClass_ctor(hkbClipTriggerArrayClass, "hkbClipTriggerArray", hkReferencedObjectClass_2, 32,
+    hkClass_ctor(hkbClipTriggerArrayClass, "hkbClipTriggerArray", hkReferencedObjectClass, 32,
                   0, 0, 0, 0, hkbClipTriggerArrayClass_Members, 1, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbClipTriggerArrayClass

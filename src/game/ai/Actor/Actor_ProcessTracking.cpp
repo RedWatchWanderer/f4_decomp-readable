@@ -222,7 +222,7 @@ struct TargetManager {
     char state[0x230];
     TargetTable table;
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern TargetManager* pLoadedReferenceCollection;
 // The member receives the querying actor before the output reference.
@@ -230,11 +230,11 @@ extern TargetManager* pLoadedReferenceCollection;
 void Actor_GetBestDefaultHeadTrackTarget(Actor* self, NiPointer<TESObjectREFR>& aspCurrentBestTarget) {
     float fcurrentHighestTrackingScore = -1.0f;
     NiPointer<TESObjectREFR> spbest;
-    if (pPlayer_2 && Actor_CanHeadTrack(self, *pPlayer_2, true)) {
-        float weight = Actor_ComputeTargetDesirability(self, pPlayer_2);
+    if (pPlayer && Actor_CanHeadTrack(self, *pPlayer, true)) {
+        float weight = Actor_ComputeTargetDesirability(self, pPlayer);
         if (weight > fcurrentHighestTrackingScore) {
             fcurrentHighestTrackingScore = weight;
-            Actor* player = pPlayer_2;
+            Actor* player = pPlayer;
             spbest = player;
         }
     }
@@ -304,7 +304,7 @@ extern bool Actor_RequestRotate_NiPoint3(Actor* self, NiPoint3 aTargetPoint, flo
 extern void AIProcess_SetLookAt(AIProcess* self, Actor* apActor, const NiPoint3& arTarget);
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern ObjectRefHandle hPlayer_2;
+extern ObjectRefHandle hPlayer;
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern float appTimer_fDelta;
 extern unsigned int iHeadTrackingActorUpdateCount;
@@ -374,7 +374,7 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
 
     ObjectRefHandle htTarget = BSUntypedPointerHandle_21_5_hNull;
     BGSScene* pscene = Virtuals(self)->GetCurrentScene(self);
-    if (!(pPlayer_2->byCharGenFlag & 4) && pscene) {
+    if (!(pPlayer->byCharGenFlag & 4) && pscene) {
         const int eType = AIProcess_GetCurrentHeadTrackType(self->pCurrentProcess);
         if (eType == 4) {
             ObjectRefHandle htScript;
@@ -408,9 +408,9 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
 
     const bool bInDialogue =
         AIProcess_GetPackageThatIsRunning_2(self->pCurrentProcess) && AIProcess_GetPackageThatIsRunning_2(self->pCurrentProcess)->cPackType == PTYPE_ESCORT;
-    if (htTarget.iBits == hPlayer_2.iBits && pPlayer_2 && self->pCurrentProcess &&
+    if (htTarget.iBits == hPlayer.iBits && pPlayer && self->pCurrentProcess &&
         self->pCurrentProcess->ucProcessLevel == PROCESS_TYPE_HIGH) {
-        ActorKnowledge* pKnowledge = AIProcess_CreateActorKnowledge(self->pCurrentProcess, self, pPlayer_2);
+        ActorKnowledge* pKnowledge = AIProcess_CreateActorKnowledge(self->pCurrentProcess, self, pPlayer);
         if (pKnowledge) {
             DetectionState* pDetection = ActorKnowledge_RequestDetectionState(pKnowledge, DETECTION_PRIORITY_NORMAL);
             if (pDetection) {
@@ -434,7 +434,7 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
             Flags(self) &= ~(1 << 21);
         BSFaceGenAnimationData* pfaceAnim = AIProcess_GetFaceAnimationData(self->pCurrentProcess, *self);
         const float fDistance = GetHeadTrackDistance(self);
-        if (pfaceAnim && TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, self, false, false, true) > fDistance * fDistance) {
+        if (pfaceAnim && TESObjectREFR_GetDistanceSqFromReference(pPlayer, self, false, false, true) > fDistance * fDistance) {
             ClearLookAt(self);
         } else {
             NiPointer<TESObjectREFR> sphtTarget;

@@ -119,7 +119,8 @@ extern __declspec(thread) uint32_t etMemContextS;
 extern EventManager* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern MiscStatHandler InventoryMiscStatHandler;
 extern Stat TESTrackedEvents_strMostCapsCarried;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void TESTrackedEvents_InstallStats();
 void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(void* events, MiscStatHandler* handler);
 int MiscStatManager_ModVal(Stat* stat, int increment, bool update);
@@ -224,7 +225,7 @@ void RegisterMiscStatEventHandlers() {
     BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->events, &InventoryMiscStatHandler);
 
     const int recorded = MiscStatManager_ModVal(&TESTrackedEvents_strMostCapsCarried, 0, true);
-    const int current = TESObjectREFR_GetInventoryObjectCount(pPlayer_2, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->source);
+    const int current = TESObjectREFR_GetInventoryObjectCount(pPlayer, BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->source);
     if (current > recorded)
         MiscStatManager_ModVal(&TESTrackedEvents_strMostCapsCarried, current - recorded, true);
 
@@ -3789,7 +3790,7 @@ extern uint64_t NukaColaSpell_DO_pForm;
 extern uint64_t TESObjectREFR_pPlayerRefr;
 extern uint64_t ActorTypeCreatureDLC03_DO_pForm;
 extern uint64_t ActorTypeCreatureNukaWorld_DO_pForm;
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 extern uint8_t TESTrackedEvents_strCreaturesKilled[];
 extern uint8_t TESTrackedEvents_strCreaturesKilledDLC03[];
 extern uint8_t TESTrackedEvents_strLegendaryEnemiesKilled[];
@@ -3863,7 +3864,7 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
                     if (((uint8_t)r11 != (uint8_t)0x0)) {
                         t13 = NukaColaSpell_DO_pForm;
                         if ((t13 != (uint64_t)0)) {
-                            t14 = pPlayer_2;
+                            t14 = pPlayer;
                             spellTarget = MagicTarget_IsSpellTarget((uint8_t*)(t14 + (uint64_t)0x110), (uint8_t*)t13);
                             if (((uint8_t)spellTarget != (uint8_t)0x0)) {
                                 increment2 = MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilledNukaWorld, true);
@@ -3993,14 +3994,14 @@ uint64_t MiscStatManager_ModVal(uint64_t, uint32_t, uint8_t);
 uint64_t PlayerCharacter_GetDifficultyLevel(uint64_t);
 
 extern unsigned char TESTrackedEvents_strDaysPassed[];
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 extern unsigned char TESTrackedEvents_strDaysSurvived[];
 
 uint32_t DaysPassedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t arEvt)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvt);
     MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strDaysPassed), value1, 1);
-    const uint64_t value3 = pPlayer_2;
+    const uint64_t value3 = pPlayer;
     const uint64_t callResult2 = PlayerCharacter_GetDifficultyLevel(value3);
     if (static_cast<uint32_t>(callResult2) != 6) {
         return Continue;
@@ -4041,7 +4042,8 @@ uint32_t DisarmedToMiscStatHandler::ProcessEvent(const Event* arEvt) {
 
 // @f4 0x140d68cf0  game/misc/TESTrackedEvents.cpp:536
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
-extern "C" void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strFatmanDeaths;
 
 extern "C" int32_t FatmanDeathsToMiscStatHandler_ProcessEvent(void* self, void* arEvt)
@@ -4081,7 +4083,8 @@ int FusionCoreEjectedToMiscStatHandler_ProcessEvent()
 
 // @f4 0x140d68d60  game/misc/TESTrackedEvents.cpp:194
 namespace ns_HarvestToMiscStatHandler_ProcessEvent {
-extern "C" void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strPlantsHarvested;
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
 
@@ -4140,14 +4143,14 @@ struct InventoryKill_Event
     EventSource* pPlacer;
 };
 
-extern EventSource* pPlayer_2;
+extern EventSource* pPlayer;
 extern EventHandler TESTrackedEvents_strPantsExploded;
 
 void MiscStatManager_ModVal(EventHandler* handler, uint32_t event, bool active);
 
 uint32_t InventoryKillStatHandler_ProcessEvent(EventSink*, const InventoryKill_Event& arEvent)
 {
-    if (arEvent.pPlacer == pPlayer_2)
+    if (arEvent.pPlacer == pPlayer)
         MiscStatManager_ModVal(&TESTrackedEvents_strPantsExploded, 1, true);
     return Continue;
 }
@@ -4173,7 +4176,7 @@ struct CountChangedEvent {
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern PlayerRef* pPlayer_2;
+extern PlayerRef* pPlayer;
 extern uint8_t TESTrackedEvents_strCapsFound[];
 void* BGSInventoryInterface_GetObjectA(void* lookup, const uint32_t* source);
 CombatSingleton* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -4184,7 +4187,7 @@ void MiscStatManager_ModVal(void* counter, int32_t amount, bool notify);
 // Handles damage the player took from the current combat target: notifies and records the amount lost.
 uint32_t InventoryToMiscStatHandler_ProcessEvent(DamageSink* sink, const CountChangedEvent* arEvt) {
     void* pobj = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &arEvt->uiItemID);
-    if (arEvt->uiInventoryOwnerID == pPlayer_2->formID && pobj && pobj == BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->combatTarget) {
+    if (arEvt->uiInventoryOwnerID == pPlayer->formID && pobj && pobj == BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->combatTarget) {
         InventoryToMiscStatHandler_UpdateMaxGold(sink);
         if (arEvt->iNewCount > arEvt->iOldCount) {
             MiscStatManager_ModVal(TESTrackedEvents_strCapsFound, arEvt->iNewCount - arEvt->iOldCount, true);
@@ -4419,14 +4422,15 @@ uint32_t JunkItemFoundStatHandler_ProcessEvent(uint64_t self, uint64_t arEvent)
 
 // @f4 0x140d69070  game/misc/TESTrackedEvents.cpp:785
 extern unsigned char TESTrackedEvents_strSurvivalLevelUps[];
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void MiscStatManager_Increment(void*, bool);
 uint32_t PlayerCharacter_GetDifficultyLevel(void*);
 
 int LevelIncreaseToMiscStatHandler_ProcessEvent()
 {
-    if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) == 6) {
+    if (PlayerCharacter_GetDifficultyLevel(pPlayer) == 6) {
         MiscStatManager_Increment(TESTrackedEvents_strSurvivalLevelUps, true);
     }
     return Continue;
@@ -4730,7 +4734,8 @@ int TerminalsHackedToMiscStatHandler_ProcessEvent()
 // @f4 0x140d69320  game/misc/TESTrackedEvents.cpp:520
 namespace ns_TrespassToMiscStatHandler_ProcessEvent {
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
-extern "C" void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strTrespasses;
 
 extern "C" int32_t TrespassToMiscStatHandler_ProcessEvent(void* self, void* arEvt)
@@ -4931,13 +4936,14 @@ extern "C" int MiscStatManager_ModVal(void* self, int count, bool flag);
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 extern "C" int TESObjectREFR_GetInventoryObjectCount(void* a, void* b);
 extern "C" char TESTrackedEvents_strMostCapsCarried;
-extern "C" void* pPlayer_2;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" int InventoryToMiscStatHandler_UpdateMaxGold()
 {
     int imax = MiscStatManager_ModVal(&TESTrackedEvents_strMostCapsCarried, 0, true);
     void* rax = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    int iwholeCount = TESObjectREFR_GetInventoryObjectCount(pPlayer_2, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x38));
+    int iwholeCount = TESObjectREFR_GetInventoryObjectCount(pPlayer, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x38));
     if (iwholeCount > imax) {
         return MiscStatManager_ModVal(&TESTrackedEvents_strMostCapsCarried, iwholeCount - imax, true);
     }

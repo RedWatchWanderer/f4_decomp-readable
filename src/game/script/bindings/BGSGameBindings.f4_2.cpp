@@ -274,7 +274,7 @@ public:
 };
 } // namespace BSScript
 
-extern TES* tes_2;
+extern TES* tes;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
 namespace GameScript
@@ -298,7 +298,7 @@ TESObjectREFR* st_Game_FindClosestReferenceOfAnyTypeInList(BSScript::IVirtualMac
             center.x = arg2;
             center.y = arg3;
             center.z = arg4;
-            if (tes_2->FindClosestReferenceOfAnyBaseObjectOfSetWithinRadius(boundObjects, center, arg5, spref))
+            if (tes->FindClosestReferenceOfAnyBaseObjectOfSetWithinRadius(boundObjects, center, arg5, spref))
                 result = spref;
         }
     }
@@ -573,7 +573,7 @@ public:
 };
 } // namespace BSScript
 
-extern TES* tes_2;
+extern TES* tes;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
 namespace GameScript
@@ -597,7 +597,7 @@ TESObjectREFR* st_Game_FindRandomReferenceOfAnyTypeInList(BSScript::IVirtualMach
             center.x = arg2;
             center.y = arg3;
             center.z = arg4;
-            if (tes_2->FindRandomReferenceOfAnyBaseObjectOfSetWithinRadius(boundObjects, center, arg5, spref))
+            if (tes->FindRandomReferenceOfAnyBaseObjectOfSetWithinRadius(boundObjects, center, arg5, spref))
                 result = spref;
         }
     }

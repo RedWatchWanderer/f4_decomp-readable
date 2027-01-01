@@ -312,7 +312,7 @@ struct Requirement {
     bool DoorLock_CanActorIgnoreDoorLock_Actor(Actor* actor, void* unused, bool allowUnflagged);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern int iLockLevelMaxImpossible_uValue_str;
 
 bool Actor_IsAlarmed(Actor* actor);
@@ -323,12 +323,12 @@ bool Requirement::DoorLock_CanActorIgnoreDoorLock_Actor(Actor* actor, void* unus
     if (actor) {
         if ((LockData_cFlags & 1) == 0 && allowUnflagged)
             bretval = true;
-        else if (actor != pPlayer_2 && DoorLock_IsAnOwner(actor, true))
+        else if (actor != pPlayer && DoorLock_IsAnOwner(actor, true))
             bretval = true;
         else if (actor->IsFlag30Set() && Actor_IsAlarmed(actor) && LockData_cBaseLevel < iLockLevelMaxImpossible_uValue_str)
             bretval = true;
         else {
-            if (actor != pPlayer_2) {
+            if (actor != pPlayer) {
                 if ((pTeleportDoorCell == 0 && DoorLock_IsAnOwner(actor, true)) ||
                     ((pOwnershipForm == 0 || pTeleportDoorCell != 0) && actor->pParentCell && actor->pParentCell->TESObjectCELL_GetOwner() &&
                      actor->pParentCell->TESObjectCELL_IsActorCellOwner(actor))) {
@@ -337,7 +337,7 @@ bool Requirement::DoorLock_CanActorIgnoreDoorLock_Actor(Actor* actor, void* unus
                     return bretval;
                 }
             }
-            if (actor == pPlayer_2 && pPlayer_2->IsFlag12Set()) {
+            if (actor == pPlayer && pPlayer->IsFlag12Set()) {
                 if (pTeleportDoorCell && LockData_cBaseLevel != 100 && (!pTeleportDoorCell->IsFlag0Set() || pTeleportDoorCell->IsFlag5Set()))
                     bretval = true;
             }

@@ -1109,7 +1109,7 @@ public:
     BGSKeyword* pBenchKeyword;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 namespace Workshop {
 BGSConstructibleObject* GetRecipe(unsigned int formID);
@@ -1125,7 +1125,7 @@ bool WorkshopCanCreateRef(const TESObjectREFR* apWorkshop, const TESObjectREFR& 
             const BGSConstructibleObject* precipe = GetRecipe(arRef.GetWorkshopBase()->iFormID);
             if (precipe && !precipe->IsDeleted() && precipe->pCreatedItem &&
                 (!apWorkshop || apWorkshop->HasKeyword(precipe->pBenchKeyword, 0)) &&
-                (GetStoredItemCount(*base) || precipe->Conditions.IsTrue(pPlayer_2, pPlayer_2))) {
+                (GetStoredItemCount(*base) || precipe->Conditions.IsTrue(pPlayer, pPlayer))) {
                 const TESForm* createdItem = precipe->pCreatedItem;
                 bvalid = base == createdItem;
                 if (!bvalid && createdItem && createdItem->cFormType == kFormList) {
@@ -3061,7 +3061,7 @@ void* TESObjectREFR_HasContainer(void*);
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_36a0db9a(void*, void*);
 void TESObjectREFR_AddInventoryItem(void*, void*, void*, uint32_t, void*, void*, void*);
-extern void* pPlayer_2;
+extern void* pPlayer;
 }
 
 struct ReadLockGuard {
@@ -3149,7 +3149,7 @@ extern "C" void Workshop_FindAndRemoveHolotapeFromTerminal(RefrObj* self) {
 
     if (found) {
         SmartPtrArg extra;
-        TESObjectREFR_AddInventoryItem(pPlayer_2, found, &extra, 1, 0, 0, 0);
+        TESObjectREFR_AddInventoryItem(pPlayer, found, &extra, 1, 0, 0, 0);
     }
 }
 

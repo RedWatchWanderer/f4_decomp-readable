@@ -3823,7 +3823,8 @@ void atexit_ScriptUtil_LastCreatedReferenceArray()
 // @f4 0x142b6c7f0
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* ScriptUtil_pEnableLayer;
+class BSInputEnableLayer;
+extern BSInputEnableLayer* ScriptUtil_pEnableLayer;
 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);

@@ -69,9 +69,10 @@ extern uint8_t * JobListManager_pPlayerClothJobList;
 extern int64_t JobListManager_pJobListA;
 extern uint32_t numJobsListManagerThreadsC;
 extern uint32_t S38_JobListManager;
-extern uint8_t * appMain;
-extern uint8_t * tes_2;
-extern uint8_t * pPlayer_2;
+class Main;
+extern Main* appMain;
+extern TES* tes;
+extern PlayerCharacter* pPlayer;
 
 uint64_t JobListManager_SkyUD(...);
 uint64_t JobListManager_FinishClothStep(...);
@@ -108,17 +109,17 @@ void JobListManager_ActorAndCellUpdates(uint8_t *a1)
     if (v1) {
         ::Workshop::UpdateItemPositions();
     }
-    ((::TES *)(tes_2))->UpdateCellAnimations((::BSJobs::JobList *)(self));
+    ((::TES *)(tes))->UpdateCellAnimations((::BSJobs::JobList *)(self));
     ((::Main *)(appMain))->OnIdle_PollControls();
     ((::Main *)(appMain))->OnIdle_UpdatePlayer();
-    if ((*(uint8_t **)(pPlayer_2 + 0xb8) != (uint8_t *)0x0) && (this_01 = ((uint8_t *)(((::TESObjectCELL *)(*(uint8_t **)(pPlayer_2 + 0xb8)))->GetbhkWorld())), this_01 != (uint8_t *)0x0)) {
+    if ((*(uint8_t **)(pPlayer + 0xb8) != (uint8_t *)0x0) && (this_01 = ((uint8_t *)(((::TESObjectCELL *)(*(uint8_t **)(pPlayer + 0xb8)))->GetbhkWorld())), this_01 != (uint8_t *)0x0)) {
         if ((S38_JobListManager & 1) == 0) {
             S38_JobListManager = S38_JobListManager | 1;
             numJobsListManagerThreadsC = 6;
         }
         clothInstancesToSimCount = 0;
         timingUnused = 0.0f;
-        ((::ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateClothLOD(*(::Actor *)(pPlayer_2), 0.0f, 1.0f / (float)numJobsListManagerThreadsC, *(unsigned int *)(&clothInstancesToSimCount), *(float *)(&timingUnused));
+        ((::ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateClothLOD(*(::Actor *)(pPlayer), 0.0f, 1.0f / (float)numJobsListManagerThreadsC, *(unsigned int *)(&clothInstancesToSimCount), *(float *)(&timingUnused));
         if (clothInstancesToSimCount > 0) {
             bhkWorld_BuildClothJobsForStep(this_01,JobListManager_pPlayerClothJobList,JobListManager_PlayerClothFilter);
             ((::BSJobs::JobList *)(JobListManager_pPlayerClothJobList))->InsertSyncPoint((::BSJobs::SyncType)(1));
@@ -127,7 +128,7 @@ void JobListManager_ActorAndCellUpdates(uint8_t *a1)
         BSJobs_JobList_AddJob(JobListManager_pPlayerClothJobList,JobListManager_FinishClothStep,(uint8_t *)0x0,(char *)0x0);
         ((::BSJobs::JobList *)(JobListManager_pPlayerClothJobList))->Submit((::BSJobs::JobList *)((uint8_t *)0x0), false);
     }
-    if (((bLaunchVisibilityQueriesInPlayerUpdate_uValue_str == '\x01') && (v1 = ((::BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->GetQueryLaunched(), !v1)) && (v1 = ((::PlayerCharacter *)(pPlayer_2))->HasRequestedPositionPlayer(), !v1)) {
+    if (((bLaunchVisibilityQueriesInPlayerUpdate_uValue_str == '\x01') && (v1 = ((::BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->GetQueryLaunched(), !v1)) && (v1 = ((::PlayerCharacter *)(pPlayer))->HasRequestedPositionPlayer(), !v1)) {
         ((::Main *)(appMain))->LaunchVisibilityQueries();
     }
     return;

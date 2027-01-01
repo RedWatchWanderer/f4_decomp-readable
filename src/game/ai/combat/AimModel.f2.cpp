@@ -446,7 +446,7 @@ public:
 class PlayerCharacter : public Actor {};
 
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 template <class T> inline T Clamp(T v, T lo, T hi) { return v > hi ? hi : (v < lo ? lo : v); }
 
@@ -471,8 +471,8 @@ public:
 void AimModel::ApplyAimAdjust(NiPoint2 &arRecoilEulerRad) {
   arRecoilEulerRad = CurrentRecoilRad - PrevRecoilRad;
   if (&rActor == TESObjectREFR_pPlayerRefr) {
-    float fcurrentPitch = -pPlayer_2->GetLooking();
-    float fcurrentYaw = pPlayer_2->GetAimHeading();
+    float fcurrentPitch = -pPlayer->GetLooking();
+    float fcurrentYaw = pPlayer->GetAimHeading();
     float fcurrentRecoilSqLength = CurrentRecoilRad.SqrLength();
     float ftargetRecoilSqLength = TargetRecoilRad.SqrLength();
     if (fcurrentRecoilSqLength < 0.0001f && ftargetRecoilSqLength < 0.0001f) {

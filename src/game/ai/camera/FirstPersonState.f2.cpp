@@ -91,7 +91,7 @@ struct Furniture
     Seat* seat;          // 0x28
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern Input* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -114,7 +114,7 @@ struct FirstPersonState
 // both to the seat's limits.
 void FirstPersonState::FirstPersonState_UpdateSittingRotation()
 {
-    if (!bCameraOverride && (pPlayer_2->sitState.DoGetSitSleepState() == 3 || PlayerCharacter_GetUnderAIControl(pPlayer_2)))
+    if (!bCameraOverride && (pPlayer->sitState.DoGetSitSleepState() == 3 || PlayerCharacter_GetUnderAIControl(pPlayer)))
     {
         if (!BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2))
         {
@@ -214,7 +214,7 @@ protected:
     float GetInitialPitchOffsetMult();
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern BSFixedString strPitchOffset;
 extern const float RAD_TO_DEG_FirstPersonState;
 extern float f1stPitchOffsetTarget_G_uValue_str;
@@ -222,13 +222,13 @@ extern float f1stPitchOffsetTarget_G_uValue_str;
 // src: PC_PDB_2019 0x141244860
 float FirstPersonState::GetInitialPitchOffsetMult() {
     float fpitchOffset = 0.0f;
-    pPlayer_2->animGraphHolder.GetGraphVariableImpl(strPitchOffset, fpitchOffset);
+    pPlayer->animGraphHolder.GetGraphVariableImpl(strPitchOffset, fpitchOffset);
 
     float funused;
     float fpitch;
     p1stPersonCameraObj->m_kWorld_m_Rotate.ToEulerAnglesZXY(funused, fpitch, funused);
 
-    fpitch += pPlayer_2->GetLooking();
+    fpitch += pPlayer->GetLooking();
     float mult;
     if (((fpitch < 0.0f) ? -fpitch : fpitch) > FLT_EPSILON) {
         mult = -(fpitchOffset / (fpitch * RAD_TO_DEG_FirstPersonState));
@@ -324,7 +324,7 @@ struct PlayerCharacter {
     char animGraphHolder[8];
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float RAD_TO_DEG_FirstPersonState;
 extern char strPitchOffset[];
 void NiMatrix3_ToEulerAnglesZXY(void* rotate, float* x, float* y, float* z);
@@ -340,10 +340,10 @@ void UpdateHeading(FirstPersonState* tracker)
         float funused = 0.0f;
         float funused2 = 0.0f;
         NiMatrix3_ToEulerAnglesZXY(tracker->p1stPersonCameraObj->localRotate, &funused2, &fpitch, &funused);
-        fpitch += Actor_GetLooking(pPlayer_2);
+        fpitch += Actor_GetLooking(pPlayer);
         tracker->fTargetPitchOffset = -(fpitch * tracker->fCurrPitchOffsetMult * RAD_TO_DEG_FirstPersonState);
         FirstPersonState_CalculatePitchOffsetChaseValue(tracker);
-        IAnimationGraphManagerHolder_SetGraphVariable_float(pPlayer_2->animGraphHolder, strPitchOffset, tracker->fCurrentPitchOffset);
+        IAnimationGraphManagerHolder_SetGraphVariable_float(pPlayer->animGraphHolder, strPitchOffset, tracker->fCurrentPitchOffset);
     }
 }
 }   // namespace ns_FirstPersonState_UpdatePitchOffset

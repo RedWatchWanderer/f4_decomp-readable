@@ -365,7 +365,8 @@ extern "C" void* Scaleform_HeapMH_RootMH_ResolveAddress(void* self);
 extern "C" void Scaleform_HeapMH_AllocEngineMH_Free_PageMH(void* self, void* a, void* b, uint8_t c);
 extern "C" void Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(void* self, void* a, void* b, uint8_t c);
 extern "C" void* Scaleform_RadixTree_FindGrEq_HeapMH(void* self, void* key);
-extern "C" void* Scaleform_HeapMH_GlobalRootMH;
+namespace Scaleform { namespace HeapMH { class RootMH; } }
+extern "C" Scaleform::HeapMH::RootMH* Scaleform_HeapMH_GlobalRootMH;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

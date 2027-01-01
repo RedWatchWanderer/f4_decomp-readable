@@ -259,7 +259,8 @@ int64_t hkRemoteObjectProcess_create(void)
 // @f4 0x141a8f450  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:110
 namespace ns_hkRemoteObjectProcess_registerProcess {
 extern int hkRemoteObjectProcess_m_tag;
-extern void* hkSingleton_hkProcessFactory_s_instance;
+class hkProcessFactory;
+extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
 int hkProcessFactory_registerProcess(void*, const char*, void (*)());
 void hkRemoteObjectProcess_create();
 

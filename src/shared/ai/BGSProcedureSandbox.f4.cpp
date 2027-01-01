@@ -1557,7 +1557,7 @@ public:
 struct BGSProcessParams { Actor &rProcessingActor; };
 class BGSProcessContext { public: BGSProcessParams &rParams; };
 class TES { public: bool IsCellLoaded(TESObjectCELL *, bool); };
-extern TES *tes_2;
+extern TES *tes;
 class IAIWorldLocation {
 public:
   virtual void Slot0();
@@ -1669,7 +1669,7 @@ void BGSProcedureSandboxExecState::ProcessLow(BGSProcessContext &arContext) {
           MoveToNextLocation(ractor);
           TESObjectCELL *poldCell = ractor.parentCell;
           TESObjectCELL *pnewCell = pLocation->GetParentCell();
-          if (poldCell && poldCell == pnewCell && !tes_2->IsCellLoaded(poldCell, false)) {
+          if (poldCell && poldCell == pnewCell && !tes->IsCellLoaded(poldCell, false)) {
             float heading = pLocation->GetPathingShouldOrientAtEnd() ? pLocation->GetOrientation() : ractor.GetHeading();
             ractor.WarpTo(pLocation->GetLocationCoord(), heading, 0.0f, pnewCell, pLocation->GetWorldSpace(), false, false, false);
           } else {

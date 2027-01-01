@@ -771,7 +771,8 @@ struct ImageCreateArgs
     void* GetHeap();
 };
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* ImageCreateArgs::GetHeap()
 {

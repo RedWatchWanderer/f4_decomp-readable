@@ -877,7 +877,8 @@ extern "C" void ResetToggle(void* obj);
 extern "C" int BSPortalGraph_GetAlwaysRenderArrayCount(void* obj);
 extern "C" void* BSPortalGraph_GetAlwaysRenderAt(void* obj, uint32_t index);
 
-extern "C" void* Main_pObjectLOD;
+class NiNode;
+extern "C" NiNode* Main_pObjectLOD;
 extern "C" void* Main_pLandLOD;
 extern "C" void* BSShaderManager_St;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
@@ -2478,7 +2479,7 @@ struct IMovementState
     virtual float DoGetCurrentSpeed();
 };
 
-extern Object* pPlayer_2;
+extern Object* pPlayer;
 extern float fTextureUpgradeDisabledMinSpeed_uValue_str;
 extern bool TextureUpdateStage_bNoUpgradeS;
 
@@ -2493,7 +2494,7 @@ static __forceinline void Help_1(float result)
 
 void TextureUpdateStage_DetermineDegradeParameters()
 {
-    union { Object* textureManager; unsigned char pad_1[8]; }; textureManager = pPlayer_2;
+    union { Object* textureManager; unsigned char pad_1[8]; }; textureManager = pPlayer;
     if (((&textureManager->me00)[0] & 0x10) == 0)
     {
         auto t1 = (uint8_t*)textureManager;
@@ -2510,7 +2511,8 @@ void TextureUpdateStage_DetermineDegradeParameters()
 // @f4 0x140d6be90  game/misc/TextureManager.cpp:214
 namespace ns_TextureUpdateStage_EndBatch {
 extern uint8_t TextureUpdateStage_bBatchSubmitted;
-extern void* TextureUpdateStage_pCurTextureBatch;
+namespace BSTextureStreamer { class TextureModifyBatch; }
+extern BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pCurTextureBatch;
 
 uint8_t BSTextureStreamer_SubmitBatch(void*);
 
@@ -2850,7 +2852,8 @@ void BSTArray_RemoveFast_CacheEvent(void* storage, uint32_t aiIndex, uint32_t ai
 
 // @f4 0x140d6c4a0  game/misc/TextureManager.cpp:268
 namespace ns_TextureUpdateStage_ResetBatch {
-extern "C" void* TextureUpdateStage_pCurTextureBatch;
+namespace BSTextureStreamer { class TextureModifyBatch; }
+extern "C" BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pCurTextureBatch;
 extern "C" void BSTextureStreamer_ReleaseBatch(void* p);
 extern "C" volatile uint32_t TextureUpdateStage_uiTextureBatchTag;
 extern "C" uint32_t TextureUpdateStage_uiTextureBatchTagValue;
@@ -3021,21 +3024,22 @@ struct ProcessObjects {
     void ProcessObjects_ResetFrame();
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // Resets the state and caches both hand objects from the player.
 void ProcessObjects::ProcessObjects_ResetFrame()
 {
     uiWantState = 0;
-    pPlayer3d = pPlayer_2->GetHand(false);
-    pPlayer3d1stPerson = pPlayer_2->GetHand(true);
+    pPlayer3d = pPlayer->GetHand(false);
+    pPlayer3d1stPerson = pPlayer->GetHand(true);
 }
 }   // namespace ns_ProcessObjects_ResetFrame
 
 // @f4 0x140d6c540  game/misc/TextureManager.cpp:866
 namespace ns_ProcessObjects1_Run {
 class ProcessObjects1;
-extern void* Main_pObjectLOD;
+class NiNode;
+extern NiNode* Main_pObjectLOD;
 void ProcessObjects_UpdateRec(void*, void*);
 
 void ProcessObjects1_Run(ProcessObjects1* apArg1)
@@ -3265,7 +3269,7 @@ struct GrassSettings {
     void* override;         // 58
 };
 
-extern GrassSettings* tes_2;
+extern GrassSettings* tes;
 extern GrassSceneHolder* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 
 // src: RTTI (.?AVProcessObjectsGrass@@); fields from this function
@@ -3285,7 +3289,7 @@ void ProcessObjects_UpdateRec(ProcessObjectsGrass* process, NiAVObject* object);
 // child of the grass root node.
 uint32_t Run(ProcessObjectsGrass* process)
 {
-    process->uiWantState = tes_2->override ? 3 : 0;
+    process->uiWantState = tes->override ? 3 : 0;
     NiNode* proot = BSTSingletonSDMBase_pinstanceS_BGSGrassManager->root;
     for (uint32_t i = 0; i < proot->m_kChildren_m_usSize; ++i) {
         NiAVObject* pchild = proot->m_kChildren_m_pBase[i];
@@ -3442,7 +3446,7 @@ struct PlayerObject
     unsigned char LoadingFlags; // 0xe00
 };
 
-extern PlayerObject* pPlayer_2;      // the player object
+extern PlayerObject* pPlayer;      // the player object
 extern unsigned char TextureUpdateStage_bRoundToggleS;      // bRoundToggleS
 extern unsigned int TextureUpdateStage_uiFrameS;       // uiFrameS
 extern unsigned char TextureUpdateStage_bNoUpgradeS;      // bNoUpgradeS
@@ -3460,7 +3464,7 @@ struct PlayerSlot
 
 inline void GetPlayerSlot(PlayerSlot* apSlot)
 {
-    apSlot->Object = pPlayer_2;
+    apSlot->Object = pPlayer;
 }
 
 // The stage object: 8 bytes with a vtable; StartOver is its protected static entry point.
@@ -3520,7 +3524,8 @@ bool TextureUpdateStage::TestBatch() {
 namespace ns_TextureUpdateStage_TryAddToBatch {
 class NiTexture;
 extern unsigned char TextureUpdateStage_uiTextureBatchTag[];
-extern void* TextureUpdateStage_pCurTextureBatch;
+namespace BSTextureStreamer { class TextureModifyBatch; }
+extern BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pCurTextureBatch;
 extern unsigned char TextureUpdateStage_uiTextureBatchTagValue[];
 
 void BSTextureStreamer_TryAddToBatch(void*, void*, void*, void*, uint32_t);
@@ -3779,7 +3784,7 @@ public:
     virtual void* GetTarget(bool secondary);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern uint32_t TextureUpdateStage_uiUpdateStageS;
 extern uint32_t TextureUpdateStage_uiFuncCountS;
 
@@ -3798,8 +3803,8 @@ public:
 // Captures the player's two targets; outside state 1, advances the shared counter, wrapping it at the limit.
 bool ProcessObjects_Update(ProcessObjects* tracker) {
     tracker->uiWantState = 0;
-    tracker->pPlayer3d = pPlayer_2->GetTarget(false);
-    tracker->pPlayer3d1stPerson = pPlayer_2->GetTarget(true);
+    tracker->pPlayer3d = pPlayer->GetTarget(false);
+    tracker->pPlayer3d1stPerson = pPlayer->GetTarget(true);
     bool btimeout = tracker->Run() == 1;
     if (!btimeout) {
         uint32_t counter = ++TextureUpdateStage_uiUpdateStageS;
@@ -3813,7 +3818,8 @@ bool ProcessObjects_Update(ProcessObjects* tracker) {
 
 // @f4 0x140d6d370  game/misc/TextureManager.cpp:1135
 namespace ns_TextureUpdateDone_Update {
-extern "C" void* TextureUpdateStage_pCurTextureBatch;
+namespace BSTextureStreamer { class TextureModifyBatch; }
+extern "C" BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pCurTextureBatch;
 extern "C" uint8_t TextureUpdateStage_bBatchSubmitted;
 extern "C" uint32_t TextureUpdateStage_uiUpdateStageS;
 extern "C" uint32_t TextureUpdateStage_uiFuncCountS;

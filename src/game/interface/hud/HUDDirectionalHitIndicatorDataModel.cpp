@@ -154,7 +154,7 @@ public:
 };
 
 class TESObjectREFR : public TESForm {};
-extern "C" TESObjectREFR* pPlayer_2;
+extern "C" TESObjectREFR* pPlayer;
 
 template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {
     uint32_t value;
@@ -240,11 +240,11 @@ BSEventNotifyControl HUDDirectionalHitIndicatorDataModel::ProcessEvent(const TES
                                                                        BSTEventSource<TESHitEvent>*)
 {
     if (modes.enabled) {
-        const TESObjectREFR* player = pPlayer_2;
+        const TESObjectREFR* player = pPlayer;
         if (arEvent.GetTarget() == player && arEvent.GetCause()) {
             TESObjectREFR* cause = arEvent.GetCause();
             Actor* pactor = cause->formType == TESForm::kActorReference ? static_cast<Actor*>(cause) : 0;
-            if (pactor && pactor != pPlayer_2 && arEvent.bUsesHitData && !(arEvent.HitData_fHealthDamage <= 0.0f)) {
+            if (pactor && pactor != pPlayer && arEvent.bUsesHitData && !(arEvent.HitData_fHealthDamage <= 0.0f)) {
                 float screenX = 0.0f;
                 float screenY = 0.0f;
                 const NiPoint3& position = pactor->GetLocationOnActor();

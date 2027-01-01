@@ -114,7 +114,8 @@ struct Actor {
 struct Registry { ActorValueInfo* entries[92]; };
 extern Registry* BSTSingletonImplicit_ActorValue_QInstance();
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern float fEssentialNonCombatHealRateBonus_uValue_str, fEssentialDownCombatHealthRegenMult_uValue_str, fBleedoutRate_uValue_str, fCombatActionPointsRegenRateMult_uValue_str, fEssentialNonCombatFatigueRate_uValue_str, fEssentialNonCombatRadsRate_uValue_str, fCombatConditionRegenRateMult_uValue_str;
 bool Actor_GetEssential(Actor*, bool);
 bool Actor_IsInCombatWithActor(Actor*, void*);
@@ -145,7 +146,7 @@ float Actor_GetRestoreActorValueRate(Actor* actor, ActorValueInfo* requested)
         if (state - 7 > 1) prestoreActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[84]; else {
             if (fcombatMultiplier == 0.0f) fcombatMultiplier = fEssentialDownCombatHealthRegenMult_uValue_str;
             if ((static_cast<unsigned char>(actor->Field<unsigned>(0x43c) >> 5) & 1) ||
-                ((static_cast<unsigned char>(actor->Field<unsigned>(0x2d0) >> 26) & 1) && actor->InCombat() && !Actor_IsInCombatWithActor(actor, pPlayer_2))) {
+                ((static_cast<unsigned char>(actor->Field<unsigned>(0x2d0) >> 26) & 1) && actor->InCombat() && !Actor_IsInCombatWithActor(actor, pPlayer))) {
                 bonus = 0.0f;
             } else {
                 frestoreRate = Actor_GetBleedoutRate(actor);
@@ -544,7 +545,7 @@ public:
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;           // the player as an Actor
-extern PlayerCharacter* pPlayer_2; // PlayerCharacter singleton
+extern PlayerCharacter* pPlayer; // PlayerCharacter singleton
 
 void Actor::CarryWeightModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo, float afOriginalValue, float afDelta, Actor*)
 {
@@ -552,9 +553,9 @@ void Actor::CarryWeightModifiedCallback(Actor* apActor, const ActorValueInfo& ar
         apActor->ForceUpdateCachedMovementType();
     if (apActor == TESObjectREFR_pPlayerRefr && afDelta < 0.0f)
     {
-        unsigned int uiWeight = (unsigned int)pPlayer_2->GetWeightInContainer();
+        unsigned int uiWeight = (unsigned int)pPlayer->GetWeightInContainer();
         if (uiWeight <= (unsigned int)afOriginalValue && uiWeight > (unsigned int)(afOriginalValue + afDelta))
-            pPlayer_2->CheckOverEncumbered(true);
+            pPlayer->CheckOverEncumbered(true);
     }
     apActor->NotifyOfActorValueChanged(arInfo);
 }
@@ -777,14 +778,14 @@ public:
 };
 
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140df7e70
 void Actor::RadsModifiedCallback(Actor* apActor, const ActorValueInfo& arInfo, float afOriginalValue, float delta, Actor* apActorSource)
 {
     CheckActorValueDamaged(apActor, arInfo, afOriginalValue, delta);
     if (apActor == TESObjectREFR_pPlayerRefr) {
-        pPlayer_2->UpdatePipboyRadNeedle();
+        pPlayer->UpdatePipboyRadNeedle();
     }
 
     if (delta > 0.0f) {
@@ -1118,7 +1119,7 @@ public:
 };
 
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void SetCachedValueFlag(Actor*, const ActorValueInfo&, bool);
 
 // src: PC_PDB_2019 0x140df9500
@@ -1138,7 +1139,7 @@ void Actor::CheckActorValueDamaged(Actor* apActor, const ActorValueInfo& arInfo,
             if (damaged) {
                 SetCachedValueFlag(apActor, arInfo, true);
                 if (apActor == TESObjectREFR_pPlayerRefr && undamagedValue > 0.0f) {
-                    pPlayer_2->HandleAttributeDamaged(arInfo, fnewValue / undamagedValue);
+                    pPlayer->HandleAttributeDamaged(arInfo, fnewValue / undamagedValue);
                 }
             } else if (restored) {
                 SetCachedValueFlag(apActor, arInfo, false);

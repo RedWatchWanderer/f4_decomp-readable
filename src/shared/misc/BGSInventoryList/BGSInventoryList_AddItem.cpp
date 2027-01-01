@@ -185,7 +185,7 @@ public:
 extern unsigned int BSTArray_Add_BGSInventoryList(void *self, TESBoundObject *aP0,
                                   BGSInventoryItem::Stack aP1) throw();
 
-extern ObjectRefHandle hPlayer_2;
+extern ObjectRefHandle hPlayer;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
@@ -206,7 +206,7 @@ public:
 };
 
 __forceinline void BGSInventoryList::SetCachedWeightDirty() throw() {
-  if (hOwner == hPlayer_2) {
+  if (hOwner == hPlayer) {
     if (fCachedWeight != -1.0f) {
       BGSInventoryList_fPreviousPlayerInventoryWeight = fCachedWeight;
     }

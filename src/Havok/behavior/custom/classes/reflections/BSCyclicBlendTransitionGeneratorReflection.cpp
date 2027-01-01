@@ -51,7 +51,8 @@ void* getVtableBSCyclicBlendTransitionGenerator()
 }   // namespace ns_getVtableBSCyclicBlendTransitionGenerator
 
 // @f4 0x142b069c0  Havok/behavior/custom/classes/reflections/BSCyclicBlendTransitionGeneratorReflection.cpp:163
-extern void* hkbBlendCurveUtilsBlendCurveEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbBlendCurveUtilsBlendCurveEnum;
 extern void* BSCyclicBlendTransitionGenerator_Members_7_m_enum;
 
 void* init_BSCyclicBlendTransitionGenerator_Members()

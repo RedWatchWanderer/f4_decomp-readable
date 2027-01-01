@@ -134,7 +134,7 @@ struct PlayerObject
 extern BSFixedString UserEvents_QTogglePOV_TogglePOVStr;   // UserEvents::TogglePOVStr
 extern unsigned int UserEvents_QTogglePOV_local_static_guard;    // its local static guard
 extern PlayerControlsData* BSTSingletonSDMBase_pinstanceS_PlayerControls;  // PlayerControls::pinstanceS
-extern PlayerObject* pPlayer_2;        // pPlayer.m_pObject
+extern PlayerObject* pPlayer;        // pPlayer.m_pObject
 extern const NiPoint2 NiPoint2_ZERO;       // NiPoint2::ZERO
 extern float fTogglePOVDelay_uValue_str;                // fTogglePOVDelay
 extern float f1st3rdSwitchDelay_G_uValue_str;                // f1st3rdSwitchDelay_G
@@ -172,7 +172,7 @@ void ThirdPersonState::HandleEvent(const ButtonEvent* apEvent)
                             && this->_StartTogglePOVFreeRot.y == this->FreeRotation.y)
                         || (bReturnTo1stPersonFromVanity_uValue_str && apEvent->fHeldDownSecs > f1st3rdSwitchDelay_G_uValue_str))
                     {
-                        if ((pPlayer_2->uiKnockStateFlags & 0x1E00000) == 0
+                        if ((pPlayer->uiKnockStateFlags & 0x1E00000) == 0
                             && PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls))
                         {
                             const NiPoint2 kMaxRotation = { FLT_MAX, FLT_MAX };
@@ -214,7 +214,7 @@ void ThirdPersonState::HandleEvent(const ButtonEvent* apEvent)
                 const BSFixedString* pZoomInEvent = UserEvents_QZoomIn();
                 if (apEvent->QUserEvent()->pData != pZoomInEvent->pData
                     || fMinCurrentZoom_G_uValue_str < this->fCurrentZoomOffset
-                    || (pPlayer_2->uiKnockStateFlags & 0x1E00000) != 0)
+                    || (pPlayer->uiKnockStateFlags & 0x1E00000) != 0)
                 {
                     const BSFixedString* pZoomInCheck = UserEvents_QZoomIn();
                     this->fTargetZoomOffset += (apEvent->QUserEvent()->pData == pZoomInCheck->pData ? -1.0f : 1.0f)
@@ -342,7 +342,7 @@ public:
 extern float appTimer_fDelta;              // frame time
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float f3rdPersonAimDollySpeed_uValue_str;              // iron sights speed
 extern float fMouseWheelZoomSpeed_G_uValue_str;              // zoom speed
 extern float fShoulderDollySpeed_G_uValue_str;              // shoulder offset speed
@@ -411,12 +411,12 @@ void ThirdPersonState::UpdateOffsets()
 
     if (bZoomingInto1st && fCurrentZoomOffset <= fMinCurrentZoom_G_uValue_str) {
         if (BSTSingletonSDMBase_pinstanceS_PlayerControls->QAllowChangePOV()) {
-            AIProcess* pProcess = pPlayer_2->pCurrentProcess;
+            AIProcess* pProcess = pPlayer->pCurrentProcess;
             if (pProcess && !pProcess->GetCurrentFurniture().iBits) {
                 if (bFreeRotationEnabled)
-                    pPlayer_2->SetAngleOnReferenceZ(FreeRotation.x);
+                    pPlayer->SetAngleOnReferenceZ(FreeRotation.x);
                 else
-                    pPlayer_2->SetAngleOnReferenceZ(fCurrentYaw);
+                    pPlayer->SetAngleOnReferenceZ(fCurrentYaw);
             }
             static_cast<PlayerCamera*>(camera)->Force1stPerson();
             Set1stPersonSittingValues();

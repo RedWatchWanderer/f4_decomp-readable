@@ -37,7 +37,8 @@ int64_t hkInspectProcess_create(uint64_t contexts)
 
 // @f4 0x141a8db10  Havok/common/visualize/process/hkInspectProcess.cpp:45
 extern int hkInspectProcess_m_tag;
-extern void* hkSingleton_hkProcessFactory_s_instance;
+class hkProcessFactory;
+extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
 int hkProcessFactory_registerProcess(void*, const char*, void (*)());
 void hkInspectProcess_create();
 

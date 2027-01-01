@@ -325,7 +325,7 @@ public:
   virtual void RefSlot160();
   virtual const BipedPointer &GetBiped(bool abFirstPerson) const;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern __declspec(thread) TESObjectREFR *TESObjectREFR_pBackgroundLoadingRef;
 
 class TESModel {
@@ -433,7 +433,7 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
     bWeapon = true;
     break;
   }
-  if (apBiped.pPtr == pPlayer_2->GetBiped(true).pPtr)
+  if (apBiped.pPtr == pPlayer->GetBiped(true).pPtr)
     b1stPerson = true;
 
   NiExtraData *pExtra = FindParentExtraData(apClonedFromNode);
@@ -504,9 +504,9 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
     }
     static_cast<NiNode *>(pParent)->AttachChild(apNode, true);
     if (b1stPerson) {
-      if (aeBipedObject != TESObjectREFR_GetPipboyObject(pPlayer_2))
+      if (aeBipedObject != TESObjectREFR_GetPipboyObject(pPlayer))
         bhkWorld_KillHavok(apNode, true);
-    } else if (aeBipedObject == TESObjectREFR_GetPipboyObject(pPlayer_2))
+    } else if (aeBipedObject == TESObjectREFR_GetPipboyObject(pPlayer))
       bhkWorld_KillHavok(apNode, true);
     NiUpdateData updatedate(static_cast<float>(appTimer_uiLastTime), 0x200);
     NiAVObject_Update(apNode, updatedate);
@@ -526,7 +526,7 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
 
   NiAVObject *pbackpackObj = BSUtilities_GetObjectByName(apNode, FixedStrings_strBackpack, true, true);
   if (pbackpackObj) {
-    if (apSkeleton == pPlayer_2->Get3D(true)) {
+    if (apSkeleton == pPlayer->Get3D(true)) {
       pbackpackObj->SetAppCulled(true);
     } else {
       pbackpackObj->m_kLocal_m_fScale = fabsf(fbackpackScale);

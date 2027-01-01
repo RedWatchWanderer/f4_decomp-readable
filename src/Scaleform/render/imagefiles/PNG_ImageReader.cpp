@@ -388,7 +388,8 @@ LibPNGInput* Scaleform_Render_PNG_LibPNGInput_scalar_deleting_dtor(LibPNGInput* 
 // @f4 0x1424215b0
 namespace ns_Scaleform_Render_PNG_MemoryBufferImage_scalar_deleting_dtor {
 extern "C" void Scaleform_Render_Image_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct MemoryBufferImage {
     uint8_t unk00[0x38];
@@ -724,7 +725,7 @@ struct MemoryHeap {
 typedef void (*Callback2)(__int64);
 
 extern unsigned char Scaleform_Render_PNG_PNGFileImageSource_vftable[];
-extern __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 unsigned char Scaleform_Render_PNG_PNGFileImageSource_ReadHeader(__int64);
 void Scaleform_Render_FileImageSource_ctor(__int64, __int64, int, int);
 

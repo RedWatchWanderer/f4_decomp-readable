@@ -2009,7 +2009,8 @@ void Scaleform_ArrayDataBase_dtor_Ptr_InteractiveObject_327(Scaleform_ArrayDataB
 
 // @f4 0x1420f8b10  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_WeakPtr_InteractiveObject {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform_ArrayDataBase {
     void** Data;
@@ -2280,7 +2281,8 @@ void Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeContainer_TreeN
 namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeRoot {
 extern "C" void Scaleform_Render_StateData_destroyBag_NotEmpty(void* self);
 extern "C" void Scaleform_Render_ContextImpl_EntryData_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeRoot_Struct
 {
@@ -2501,7 +2503,8 @@ HashSetBase<SetC, SetHashF, SetAltHashF, SetAllocator, SetEntry>::~HashSetBase()
 // @f4 0x1420f9020  Scaleform/kernel/SF_RefCount.h:422
 namespace ns_Scaleform_Ptr_Scaleform_GFx_CharacterHandle_dtor {
 extern "C" void Scaleform_GFx_CharacterHandle_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_Ptr_Scaleform_GFx_CharacterHandle_dtor(layout::Ptr_CharacterHandle* self)
 {
@@ -2563,7 +2566,7 @@ public:
     virtual void Free(void* memory) = 0;
 };
 
-extern ScrapItemManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_CharacterHandle_dtor(Counted* object);
 void Scaleform_RefCountNTSImpl_Release(void* item);
 void Scaleform_Render_ContextImpl_Entry_destroyHelper(TreeShape* object);
@@ -2750,7 +2753,8 @@ extern "C" void Scaleform_GFx_Movie_dtor(void* self)
 namespace ns_Scaleform_Render_TreeContainer_NodeData_dtor {
 extern "C" void Scaleform_Render_StateData_destroyBag_NotEmpty(void* self);
 extern "C" void Scaleform_Render_ContextImpl_EntryData_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct NodeData
 {
@@ -2782,7 +2786,8 @@ extern "C" void Scaleform_Render_TreeContainer_NodeData_dtor(NodeData* self)
 namespace ns_Scaleform_Render_TreeRoot_NodeData_dtor {
 extern "C" void Scaleform_Render_StateData_destroyBag_NotEmpty(void* self);
 extern "C" void Scaleform_Render_ContextImpl_EntryData_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct NodeData
 {
@@ -15622,7 +15627,8 @@ bool Scaleform_GFx_MovieImpl_ReadBinaryData(Scaleform_ArrayPOD_unsigned_char_2* 
 // @f4 0x1421071d0  Scaleform/gfx/GFx_DisplayObject.h:774
 namespace ns_Scaleform_GFx_CharacterHandle_Release {
 extern "C" void Scaleform_GFx_CharacterHandle_dtor();
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct CharacterHandle {
     int32_t RefCount;
@@ -17332,7 +17338,8 @@ struct ManagerVtbl
     void (*unk60)(Manager* self, void* block);
 };
 
-extern MemoryManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // A counted block released through the manager.
 struct Scaleform_GFx_CharacterHandle

@@ -601,7 +601,7 @@ extern float fCellAppTime;                // src: reasoned, the global update ti
 extern unsigned int BSGraphics_gState_uiBackBufferWidth;         // src: reasoned, the screen width
 extern unsigned int BSGraphics_gState_uiBackBufferHeight;         // src: reasoned, the screen height
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;        // PlayerCamera singleton
-extern PlayerCharacter* pPlayer_2;     // player singleton
+extern PlayerCharacter* pPlayer;     // player singleton
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;      // UIMessageQueue singleton
 
 // BSTSingletonSDM<T>::pinstanceS (not bound by name in the symbol map)
@@ -727,7 +727,7 @@ UI_MESSAGE_RESULTS BookMenu::ProcessMessage(UIMessage& arMessage)
         } else {
             if (arMessage.Menu.pData == InterfaceStrings::QTopMenu().pData) {
                 PlayerCamera::GetSingleton()->Update();
-                pPlayer_2->UpdateAnimation(appTimer_fRealTimeDelta);
+                pPlayer->UpdateAnimation(appTimer_fRealTimeDelta);
                 NiUpdateData update(fCellAppTime, 1);
                 NiPointer<NiNode> pcamroot;
                 PlayerCamera::GetSingleton()->GetCameraRoot(pcamroot);
@@ -736,7 +736,7 @@ UI_MESSAGE_RESULTS BookMenu::ProcessMessage(UIMessage& arMessage)
                     if (NiIsExactKindOf(&NiCamera_ms_RTTI, pavcam))
                         update.pCamera = static_cast<NiCamera*>(pavcam);
                 }
-                pPlayer_2->Get3D(true)->Update(update);
+                pPlayer->Get3D(true)->Update(update);
             }
 
             if (bCloseMenu && BookMovement.IsFinished()) {

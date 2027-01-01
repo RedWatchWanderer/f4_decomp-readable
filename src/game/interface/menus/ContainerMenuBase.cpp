@@ -600,7 +600,7 @@ struct Visitor
 
 struct Manager;
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 Manager* TESObjectREFR_HasContainer(TESObjectREFR* ref) throw();
 void* BGSInventoryItem_GetScratchItem() throw();
@@ -610,7 +610,7 @@ bool ContainerMenuBase_GetPlayerOwnsItem(BGSInventoryItem* target)
 {
     bool found = false;
     Closure closure = { target, &found };
-    TESObjectREFR* player = pPlayer_2;
+    TESObjectREFR* player = pPlayer;
     BGSInventoryList* holder = player->pInventoryList;
     if (holder)
     {

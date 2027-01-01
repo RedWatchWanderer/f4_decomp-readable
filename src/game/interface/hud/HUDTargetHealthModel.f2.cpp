@@ -51,7 +51,7 @@ public:
 };
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 float GetAngleDelta(float afAngle1, float afAngle2);
 
@@ -68,7 +68,7 @@ float HUDTargetHealthModel::GetAngleDeltaToPlayer(const NiPointer<Actor>& arspAc
     float fAngle = 0.0f;
     bool bHasDir = false;
     {
-        NiPoint3 movedir = arspActor->location - pPlayer_2->location;
+        NiPoint3 movedir = arspActor->location - pPlayer->location;
         if (movedir.x != 0.0f || movedir.y != 0.0f)
         {
             fAngle = movedir.GetUnclampedZAngleFromVector();
@@ -135,7 +135,7 @@ struct lambda_0369d9403e711b80996fe54eab096c63 {
 };
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern Player* volatile pPlayer_2;
+extern Player* volatile pPlayer;
 extern const float RAD_TO_DEG_HUDTargetHealthModel;
 
 extern Actor* GetAsActor_TESForm(void* reference);
@@ -158,7 +158,7 @@ int lambda_0369d9403e711b80996fe54eab096c63::operator()() const
         _InterlockedIncrement(&actor->refBase.m_uiRefCount);
 
     float angle = 0.0f;
-    __m128 diff = positionDifference(&actor->position, &pPlayer_2->position);
+    __m128 diff = positionDifference(&actor->position, &pPlayer->position);
     NiPoint3A delta;
     _mm_store_ps(reinterpret_cast<float*>(&delta), diff);
     NiPoint3 direction;

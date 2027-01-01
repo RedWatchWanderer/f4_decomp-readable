@@ -20,7 +20,7 @@ public:
 };
 
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern uint8_t * tes_2;
+extern TES* tes;
 
 uint8_t * ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader(uint8_t *, uint8_t *, float, uint8_t *, bool, bool, uint8_t *, bool);
 uint8_t * ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(uint8_t *, uint8_t *, float, uint8_t *, bool, bool, uint8_t *, bool);
@@ -39,7 +39,7 @@ void GameScript_mem_VisualEffect_Play(uint8_t *apVM,uint32_t auiStackID,uint8_t 
     uint8_t s18[16];
 
     if (arg1 != (uint8_t *)0x0) {
-        v2 = ((::TES *)(tes_2))->IsCellLoaded((::TESObjectCELL *)(*(uint8_t * *)&((fields::TESObjectREFR *)arg1)->pParentCell), false);
+        v2 = ((::TES *)(tes))->IsCellLoaded((::TESObjectCELL *)(*(uint8_t * *)&((fields::TESObjectREFR *)arg1)->pParentCell), false);
         if (v2) {
             v3 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)arg1 + 0x460)))(arg1);
             if (v3 != 0) {

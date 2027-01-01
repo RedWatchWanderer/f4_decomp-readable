@@ -67,7 +67,8 @@ int64_t hkMemoryTracker_findClassDefinition_char(int64_t *self)
 }   // namespace ns_hkMemoryTracker_findClassDefinition_char
 
 // @f4 0x141ac34b0  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:33
-extern void* hkMemoryTracker_s_singleton;
+class hkMemoryTracker;
+extern hkMemoryTracker* hkMemoryTracker_s_singleton;
 extern void* dummy;
 extern uint32_t S1_hkMemoryTracker;
 extern uint8_t atexit_hkMemoryTracker_getInstance_dummy;

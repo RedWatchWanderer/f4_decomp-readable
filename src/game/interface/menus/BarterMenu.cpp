@@ -329,7 +329,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[]; // memory manager
 extern unsigned char MemoryManager_Instance_uiinitFence[]; // int memory manager init state (2 = ready)
 extern unsigned char BSUntypedPointerHandle_21_5_hNull[]; // int default message type
 extern unsigned char BSTSingletonSDMBase_pinstanceS_UIMessageQueue[]; // __int64 message queue
-extern unsigned char hPlayer_2[]; // int first message type
+extern unsigned char hPlayer[]; // int first message type
 extern unsigned char InventoryUpdateData_bSuppressInventoryUpdateMessages[]; // bool flag cleared on reset
 
 struct ItemBarterData {
@@ -437,7 +437,7 @@ void BarterMenu::ClearTradingData()
     *(unsigned char*)InventoryUpdateData_bSuppressInventoryUpdateMessages = 0;
 
     Message* first = NewMessage();
-    int firstType = *(int*)hPlayer_2;
+    int firstType = *(int*)hPlayer;
     Message* toDestroy;
     {   // Q14: address-taken locals live in a block that ends before the final call
         Message* pinvDataContainer;
@@ -622,7 +622,7 @@ extern void TESObjectREFR_PayGoldToContainer(TESObjectREFR *, TESObjectREFR *, i
 extern void BarterMenu_ClearTradingData(BarterMenu *) throw();
 extern unsigned BarterMenu_GetInvestableCaps(const BarterMenu *) throw();
 extern void UIUtils_PlayMenuSound_char(const char *) throw();
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern TESObjectREFR *TESDataHandler_spBarterContainer;
 extern bool InventoryUpdateData_bSuppressInventoryUpdateMessages;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -766,7 +766,7 @@ void BarterMenu::CompleteTrade() throw() {
   int capsOwedByPlayer = BarterMenu_GetCapsOwedByPlayer(this);
   TESForm *pgoldForm = TESForm_GetFormByNumericID(15);
   if (capsOwedByPlayer > 0) {
-    TESObjectREFR_PayGoldToContainer(pPlayer_2, spvendorContainer.ptr, capsOwedByPlayer);
+    TESObjectREFR_PayGoldToContainer(pPlayer, spvendorContainer.ptr, capsOwedByPlayer);
   } else {
     NiPointer<TESObjectREFR> container(TESDataHandler_spBarterContainer);
     container.ptr->ForEachInventoryItem(
@@ -778,9 +778,9 @@ void BarterMenu::CompleteTrade() throw() {
           }
           return BSContainer::Continue;
         });
-    TESObjectREFR_PayGoldToContainer(spvendorContainer.ptr, pPlayer_2, -capsOwedByPlayer);
+    TESObjectREFR_PayGoldToContainer(spvendorContainer.ptr, pPlayer, -capsOwedByPlayer);
   }
-  pPlayer_2->SetItemOriginalReference(ObjectHandle(BSUntypedPointerHandle_21_5_hNull), true,
+  pPlayer->SetItemOriginalReference(ObjectHandle(BSUntypedPointerHandle_21_5_hNull), true,
                                           pgoldForm);
   BarterMenu_ClearTradingData(this);
   ObjectHandle hbarterContainer =
@@ -950,7 +950,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   return spSmartPointerOut.ptr != 0;
 }
 extern char const *sInvestedInStore_uValue_str;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 struct Value;
 extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *, void *, Value *, const char *,
@@ -1023,7 +1023,7 @@ void BarterMenu::CompleteInvestment(unsigned aNumCaps) throw() {
   BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
       hVendorActor, spvendorActor);
   if (spvendorActor.ptr) {
-    BGSObjectInstance playerInstance(pPlayer_2, 0);
+    BGSObjectInstance playerInstance(pPlayer, 0);
     BGSObjectInstance vendorInstance(spvendorActor.ptr, 0);
     const ObjectHandle vendorHandle = GetVendorContainer();
     NiPointer<TESObjectREFR> spvendorContainer;
@@ -1031,7 +1031,7 @@ void BarterMenu::CompleteInvestment(unsigned aNumCaps) throw() {
         TESObjectREFR, HandleManager>::GetSmartPointer(vendorHandle,
                                                        spvendorContainer);
     SendHUDMessage::ShowHUDMessage(sInvestedInStore_uValue_str, 0, true, true);
-    pPlayer_2->PayGoldToContainer(spvendorContainer.ptr, aNumCaps);
+    pPlayer->PayGoldToContainer(spvendorContainer.ptr, aNumCaps);
     spvendorContainer->extraList->AddExtraInvestedGold(aNumCaps);
     spvendorContainer->AddChange(0x80000000);
     InvestmentMade::NotifyOfInvestmentMade();
@@ -1590,7 +1590,7 @@ public:
 
 }
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern "C" BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* TESObjectREFR_GetHandle(
     TESObjectREFR* apThis,
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* apOut) throw();
@@ -1634,7 +1634,7 @@ void BarterMenu::UpdateList(bool abInContainer) throw() {
         ContainerTentativeInv.ForEachEntry(visitor);
     } else {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hplayerRef;
-        TESObjectREFR_GetHandle(pPlayer_2, &hplayerRef);
+        TESObjectREFR_GetHandle(pPlayer, &hplayerRef);
         nsBarterMenu::ValidFunc playerValidFunc(hplayerRef, *this, spvendorActor);
         GamePlayFormulas::SetBarterSelling(true);
         MenuObj.GetMember("playerListArray", &listArray);
@@ -1754,7 +1754,7 @@ struct Stack { char pad[0x10]; Stack* spNextStack; ExtraDataList* spExtra; };
 struct PlayerBase { char pad[8]; };
 class PlayerCharacter : public PlayerBase { public: bool IsFriendAnOwner(TESForm* f, int v) const; };
 struct InvBase { void* a; void* b; };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 struct Functor { bool* bitemIsStolen; BGSInventoryItem* arItem; unsigned int* stackID; };
 int BarterMenu_lambda_d7954a8b_operator_call(Functor* f, Stack* arStack)
 {
@@ -1762,7 +1762,7 @@ int BarterMenu_lambda_d7954a8b_operator_call(Functor* f, Stack* arStack)
     unsigned int n;
     PlayerCharacter* p;
     int v;
-    *f->bitemIsStolen = powner && (n = (*f->stackID)++, p = pPlayer_2, v = f->arItem->GetInventoryValue(n, false), !p->IsFriendAnOwner(powner, v));
+    *f->bitemIsStolen = powner && (n = (*f->stackID)++, p = pPlayer, v = f->arItem->GetInventoryValue(n, false), !p->IsFriendAnOwner(powner, v));
     return *f->bitemIsStolen == false;
 }
 }   // namespace ns_BarterMenu_lambda_d7954a8b_operator_call
@@ -1930,7 +1930,7 @@ public:
   bool RemoveEntry(const BGSInventoryItem &arItem, unsigned aStackID);
 };
 
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData,
                           unsigned aInitialValue);
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectHandle &aHandle, NiPointer<TESObjectREFR> &out);
@@ -2067,7 +2067,7 @@ int BarterMenu_lambda_f3ce9742_operator_call(const lambda_f3ce97426037ea9a8f185f
       if (newCount > 0) {
         if (!ContainerMenuBase::GetPlayerOwnsItem(*self->pitem)) {
           ContainerMenuBase::ItemSorter &sorter = self->realOwnerIsPlayer ? self->__this->PlayerItemSorter : self->__this->ContainerItemSorter;
-          Add(self->__this->buyList, *self->pitem, self->realOwnerIsPlayer ? pPlayer_2->GetHandle() : self->__this->hContainerRef, self->pobj, aStackID, sorter);
+          Add(self->__this->buyList, *self->pitem, self->realOwnerIsPlayer ? pPlayer->GetHandle() : self->__this->hContainerRef, self->pobj, aStackID, sorter);
           self->updatedTentativePlayerItems = true;
         }
       } else if (self->__this->buyList.RemoveEntry(*self->pitem, aStackID)) {
@@ -2076,7 +2076,7 @@ int BarterMenu_lambda_f3ce9742_operator_call(const lambda_f3ce97426037ea9a8f185f
       if (newCount < 0) {
         if (ContainerMenuBase::GetPlayerOwnsItem(*self->pitem)) {
           ContainerMenuBase::ItemSorter &sorter = self->realOwnerIsPlayer ? self->__this->PlayerItemSorter : self->__this->ContainerItemSorter;
-          Add(self->__this->sellList, *self->pitem, self->realOwnerIsPlayer ? pPlayer_2->GetHandle() : self->__this->hContainerRef, self->pobj, aStackID, sorter);
+          Add(self->__this->sellList, *self->pitem, self->realOwnerIsPlayer ? pPlayer->GetHandle() : self->__this->hContainerRef, self->pobj, aStackID, sorter);
           self->updatedTentativeContainerItems = true;
         }
       } else if (self->__this->sellList.RemoveEntry(*self->pitem, aStackID)) {
@@ -2378,7 +2378,8 @@ struct NiPointer_TESObjectREFR
 
 bool ResolveHandle(const uint32_t* handle, NiPointer_TESObjectREFR& out);
 void TESObjectREFR_PayGoldToContainer(LocalTESObjectREFR* refr, void* global, int count);
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 template <class T, class H>
 inline void BSPointerHandle<T, H>::Get(NiPointer_TESObjectREFR& sp) const throw()
@@ -2410,7 +2411,7 @@ int Capture::BarterMenu_lambda_7bb80f83_operator_call(BGSInventoryItem_Stack* ct
     if (ctx->uiCount < count)
         count = ctx->uiCount;
     LocalTESObjectREFR* refr = sp.m_pObject;
-    TESObjectREFR_PayGoldToContainer(refr, pPlayer_2, count);
+    TESObjectREFR_PayGoldToContainer(refr, pPlayer, count);
     *capsOwedByPlayer += count;
     ++*uichestStackIndex;
     int result = *capsOwedByPlayer != 0;
@@ -5496,7 +5497,7 @@ struct InvBase { void* pObject; Stack* stack; };
 class BGSInventoryItem : public InvBase { public: int GetInventoryValue(unsigned int a, bool b) const; };
 struct PlayerBase { char pad[8]; };
 class PlayerCharacter : public PlayerBase { public: bool IsFriendAnOwner(TESForm* f, int v) const; };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 struct Functor { bool* bitemIsStolen; BGSInventoryItem* arItem; unsigned int* stackID; };
 int BGSInventoryItem_ForEachStack_lambda_d7954a8b(BGSInventoryItem* self, Functor* arFunctor)
 {
@@ -5508,7 +5509,7 @@ int BGSInventoryItem_ForEachStack_lambda_d7954a8b(BGSInventoryItem* self, Functo
         unsigned int n;
         PlayerCharacter* p;
         int v;
-        *arFunctor->bitemIsStolen = owner && (n = (*arFunctor->stackID)++, p = pPlayer_2, v = arFunctor->arItem->GetInventoryValue(n, false), !p->IsFriendAnOwner(owner, v));
+        *arFunctor->bitemIsStolen = owner && (n = (*arFunctor->stackID)++, p = pPlayer, v = arFunctor->arItem->GetInventoryValue(n, false), !p->IsFriendAnOwner(owner, v));
         pstack = pstack->spNextStack;
         eresult = (*arFunctor->bitemIsStolen == false);
     } while (eresult == 1);
@@ -6845,8 +6846,8 @@ class PlayerCharacter : public Actor {
 public:
   bool IsFriendAnOwner(TESForm *apOwner, int aiValue) const throw();
 };
-extern PlayerCharacter *pPlayer_2;
-static inline PlayerCharacter *GetPlayer() { return pPlayer_2; }
+extern PlayerCharacter *pPlayer;
+static inline PlayerCharacter *GetPlayer() { return pPlayer; }
 
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle &aHandle, NiPointer<TESObjectREFR> &spSmartPointerOut) throw();
 
@@ -6913,7 +6914,7 @@ public:
 // src: PC_PDB_2019 0x140b02dd0
 bool ValidFunc::operator()(const BGSInventoryItem &arItem, unsigned int aStackID) const {
   if (!InventoryUserUIUtils::IsValidItem(arItem, aStackID) ||
-      (hInventoryRef == pPlayer_2->GetHandle() && arItem.IsQuestObject(0)))
+      (hInventoryRef == pPlayer->GetHandle() && arItem.IsQuestObject(0)))
     return false;
   bool bitemIsStolen = false;
   unsigned int stackID = 0;
@@ -6921,7 +6922,7 @@ bool ValidFunc::operator()(const BGSInventoryItem &arItem, unsigned int aStackID
   arItem.FindValidStack(check);
   NiPointer<TESObjectREFR> spinventoryRef;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hInventoryRef, spinventoryRef);
-  return !pVendor || pVendor->CalculateSellsBuysObject(arItem.pObject, hInventoryRef == pPlayer_2->GetHandle(),
+  return !pVendor || pVendor->CalculateSellsBuysObject(arItem.pObject, hInventoryRef == pPlayer->GetHandle(),
                                                        bitemIsStolen, false, false);
 }
 } // namespace nsBarterMenu

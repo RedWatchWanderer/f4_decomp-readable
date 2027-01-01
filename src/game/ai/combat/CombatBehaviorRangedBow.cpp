@@ -1803,6 +1803,7 @@ void* CombatBehaviorContextBow_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_CombatBehaviorContext_CombatBehaviorContextBow_Abort {
 // Per-thread state with a pending mode and its parent's state.  src: reasoned name
 struct CombatBehaviorThread {
+    void ClearAborted() { Flags &= ~8u; }
     char unknown000[0x148];
     int32_t eStatus;
     char unknown14c[4];
@@ -1814,6 +1815,10 @@ struct CombatBehaviorThread {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name
 struct Worker {
@@ -1826,10 +1831,10 @@ struct Worker {
 // Drops the thread's pending mode unless its parent is in the same mode, then carries on.
 void Worker::CombatBehaviorContext_CombatBehaviorContextBow_Abort()
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     if (pthread->eStatus == 2 && pthread->IsPending() && (!pthread->pParentThread || pthread->pParentThread->eStatus != 2)) {
         pthread->eStatus = 0;
-        pthread->Flags &= ~8u;
+        pthread->ClearAborted();
     }
     CombatBehaviorContext_CombatBehaviorContextBow_Fail();
 }

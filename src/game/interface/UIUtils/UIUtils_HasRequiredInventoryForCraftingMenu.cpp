@@ -71,9 +71,9 @@ public:
                                                       float afRadius, NiPointer<TESObjectREFR>& arClosest) const;
 };
 
-extern TES* tes_2;             // the TES singleton
+extern TES* tes;             // the TES singleton
 extern float PowerArmor_fWorkbenchMaxPowerArmorDistance_uValue_str;            // the search radius (a setting's value)
-extern TESObjectREFR* pPlayer_2;   // the player
+extern TESObjectREFR* pPlayer;   // the player
 
 // Slot 1 is the keyword test.  src: PC_PDB_2019 (class name), reasoned member name
 class IKeywordFormBase
@@ -156,13 +156,13 @@ bool UIUtils::HasRequiredInventoryForCraftingMenu(TESObjectREFR* apFurniture)
                 NiPointer<TESObjectREFR> spclosestPowerArmor;
                 BSScrapArray<BGSKeyword*> keywordsA(1);
                 keywordsA.Add(PowerArmor_GetFurnitureKeyword());
-                bcanCraft = tes_2->FindClosestReferenceWithKeywordsWithinRadius(keywordsA, apFurniture->data.Location,
+                bcanCraft = tes->FindClosestReferenceWithKeywordsWithinRadius(keywordsA, apFurniture->data.Location,
                                                                                     PowerArmor_fWorkbenchMaxPowerArmorDistance_uValue_str, spclosestPowerArmor);
             }
             break;
         }
         case WORKBENCH_TYPE_ARMOR:
-            bcanCraft = ReferenceHasArmor(pPlayer_2, false, apFurniture);
+            bcanCraft = ReferenceHasArmor(pPlayer, false, apFurniture);
             break;
         case WORKBENCH_TYPE_WEAPONS:
             bcanCraft = PlayerHasWeapons(apFurniture);

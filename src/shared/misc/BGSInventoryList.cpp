@@ -777,7 +777,7 @@ namespace ns_BGSInventoryList_FindAndWriteStackDataForItem {
 // src: public symbol PC_PDB_2019 0x1401ac880
 // BGSInventoryList::FindAndWriteStackDataForItem(arCompareFunc, arWriteFunc, abAlwaysContinue)
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 class LocalBSReadWriteLock;
@@ -853,7 +853,7 @@ public:
 void BGSInventoryList::BGSInventoryList_FindAndWriteStackDataForItem(StackDataCompareFunctor& arCompareFunc, StackDataWriteFunctor& arWriteFunc, bool abAlwaysContinue) throw()
 {
     BSPointerHandle owner;
-    owner.iBits = (hOwner.iBits == hPlayer_2) ? hPlayer_2 : BSUntypedPointerHandle_21_5_hNull;
+    owner.iBits = (hOwner.iBits == hPlayer) ? hPlayer : BSUntypedPointerHandle_21_5_hNull;
     BSAutoReadLock guard(&RWLock);
     Iter it = begin();
     Iter last = end();

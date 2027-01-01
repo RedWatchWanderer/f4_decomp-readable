@@ -4682,6 +4682,7 @@ namespace BSResource
 
     struct FileID
     {
+    uint64_t QFileAndExt() const { return (static_cast<uint64_t>(uiExt) << 32) | uiFile; }
         uint32_t uiFile;
         uint32_t uiExt;
 
@@ -4773,8 +4774,8 @@ BSResource::ResourceState BSResource_REntryCache_PollStateImpl(const void* cache
         if (pentry && pentry != tombstone)
         {
             uint32_t arDir = arID.uiDir;
-            bool fileMatch = (static_cast<uint64_t>(pentry->id.uiExt) << 32 | pentry->id.uiFile) ==
-                             (static_cast<uint64_t>(arID.uiExt) << 32 | arID.uiFile);
+            bool fileMatch = pentry->id.QFileAndExt() ==
+                             arID.QFileAndExt();
             bool dirMatch = pentry->id.uiDir == arDir;
             if (fileMatch & dirMatch)
             {
@@ -5747,7 +5748,8 @@ void NiTexture_SetWantState(Object* apThis, unsigned int auiState)
 
 // @f4 0x141c9c8b0  gamebryo/corelibs/nimain/NiTexture.h:70
 namespace ns_ITextureDB_Uninstall {
-extern void* ITextureDB_pHandler;
+class ITextureDB;
+extern ITextureDB* ITextureDB_pHandler;
 
 void ITextureDB_Uninstall()
 {

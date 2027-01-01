@@ -229,7 +229,7 @@ TextPrimitiveBundle* Scaleform_Render_TextPrimitiveBundle_ctor(TextPrimitiveBund
 
 // @f4 0x142477b80  Scaleform/render/render_containers.h:1222
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_dtor {
-extern void* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct MemoryHeap {
     virtual void unk00();
@@ -458,7 +458,8 @@ SKI_TextPrimitive *Scaleform_Render_SKI_TextPrimitive_scalar_deleting_dtor(SKI_T
 }   // namespace ns_Scaleform_Render_SKI_TextPrimitive_scalar_deleting_dtor
 
 // @f4 0x142477e30
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Primitive_dtor(void* pPrimitive);
 
@@ -636,7 +637,7 @@ bool Scaleform::Render::TextLayerPrimitive::AddEntry(BundleEntry* e, Mesh* pmesh
 
 // @f4 0x142477f60  Scaleform/render/render_containers.h:1292
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_Clear {
-extern void* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct MemoryHeap {
     virtual void unk00();

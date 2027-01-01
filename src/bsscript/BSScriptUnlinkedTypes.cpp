@@ -4161,12 +4161,7 @@ namespace ns_BSTScatterTableScrapAllocator_ctor_uint {
 
 struct HeapPool
 {
-	void MemoryManager_UpdateInitState(int32_t* a_initState);
-	void* MemoryManager_GetThreadScrapHeap();
 };
-
-extern HeapPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 struct BSTScatterTableScrapAllocator
 {
@@ -4178,9 +4173,7 @@ struct BSTScatterTableScrapAllocator
 // src: reasoned name (constructor storing the heap pointer)
 BSTScatterTableScrapAllocator::BSTScatterTableScrapAllocator()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	pThreadScrapHeap = MemoryManager_Instance_cbuffer.MemoryManager_GetThreadScrapHeap();
+	pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_uint
 

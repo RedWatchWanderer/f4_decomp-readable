@@ -295,8 +295,8 @@ namespace Workshop
 
 extern bool Workshop_bEnabled;
 extern BSPointerHandle<TESObjectREFR> Workshop_hCurrentWorkshop;
-extern PlayerCharacter* pPlayer_2;
-extern TES* tes_2;
+extern PlayerCharacter* pPlayer;
+extern TES* tes;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -314,7 +314,7 @@ void Workshop::ScrapAll(unsigned int& arScrapped, unsigned int& arStored)
     bool wasActive = Workshop_bEnabled;
     if (!wasActive)
     {
-        TESObjectREFR* pworkshop = FindNearestValidWorkshop(*pPlayer_2);
+        TESObjectREFR* pworkshop = FindNearestValidWorkshop(*pPlayer);
         if (pworkshop)
         {
             if (!Workshop_bEnabled && pworkshop->IsActivationBlocked())
@@ -322,7 +322,7 @@ void Workshop::ScrapAll(unsigned int& arScrapped, unsigned int& arStored)
             Workshop_hCurrentWorkshop = pworkshop->GetHandle();
         }
     }
-    PlayerCharacter* pplayer = pPlayer_2;
+    PlayerCharacter* pplayer = pPlayer;
     ScrapContext context;
     context.LookPos.x = NiPoint3_ZERO;
     context.LookPos.y = NiPoint3_ZERO_y;
@@ -336,7 +336,7 @@ void Workshop::ScrapAll(unsigned int& arScrapped, unsigned int& arStored)
     pplayer->GetEyeVector(context.LookPos, context.LookDir, false);
     NiPointer<TESObjectREFR> spworkshop;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentWorkshop, spworkshop);
-    TES* ptes = tes_2;
+    TES* ptes = tes;
     TESObjectCELL* pinterior = ptes->pInteriorCell;
     ScrapFunctor functor;
     functor.arScrapped = &arScrapped;
@@ -692,7 +692,8 @@ extern PlayerCharacter* pPlayer_2;   // the player
 extern bool Workshop_bEnabled;               // workshop mode forced off
 extern ObjectRefHandle Workshop_hCurrentWorkshop;    // the current workshop
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;  // the invalid handle
-extern void* Main_pObjectLOD;              // the manager the loaded workshop items are walked through
+class NiNode;
+extern NiNode* Main_pObjectLOD;              // the manager the loaded workshop items are walked through
 
 
 // src: PC_PDB_2019 (class and member names)
@@ -2337,7 +2338,7 @@ public:
 };
 
 extern BSPointerHandle<TESObjectREFR> Workshop_hCurrentWorkshop;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern BGSKeyword* WorkshopAlwaysShowIcon_pForm;
 
 namespace Workshop {
@@ -2354,7 +2355,7 @@ bool WorkshopCanShowRecipe(BGSConstructibleObject* apRecipe, BGSKeyword* apFilte
     if (apRecipe) {
         pcreatedItem = apRecipe->pCreatedItem;
     }
-    ConditionCheckParams params(pPlayer_2, pPlayer_2, 0);
+    ConditionCheckParams params(pPlayer, pPlayer, 0);
     const RetainedRef<TESObjectREFR> workshop(spworkshop.get());
     if (pcreatedItem && (pcreatedItem->IsBoundObject() || pcreatedItem->cFormType == kFormList) &&
         (GetStoredItemCount(*pcreatedItem) != 0 ||
@@ -2608,7 +2609,7 @@ extern BGSKeyword* Workshop_WorkshopLocationShareResourcesKeyword_pForm;
 extern BGSKeyword* Workshop_WorkshopLocationLinkKeyword_pForm;
 extern BSTArrayHeapAllocator AllWorkshopsA;
 extern BSTArrayBase AllWorkshopsA_iSize;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 namespace Workshop {
 // src: PC_PDB_2019 0x1401f9090
@@ -2661,7 +2662,7 @@ void AddOtherContainers(BSScrapArray<NiPointer<TESObjectREFR> >& arOutContainers
         }
     }
     if (!aSkipPlayer)
-        BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator_PlayerCharacter(&arOutContainersA, NiPointer<PlayerCharacter>(pPlayer_2));
+        BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator_PlayerCharacter(&arOutContainersA, NiPointer<PlayerCharacter>(pPlayer));
 }
 }
 }   // namespace ns_Workshop_AddOtherContainers
@@ -5322,7 +5323,7 @@ struct TES
 };
 
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_hFirstPowerConnection;
-extern TES* tes_2;
+extern TES* tes;
 
 struct HighlightConnectionsFunc
 {
@@ -5345,7 +5346,7 @@ void Workshop::HighlightPowerConnections(TESObjectCELL* apCell)
     }
     else
     {
-        GridCellArray* grid = tes_2->gridCells;
+        GridCellArray* grid = tes->gridCells;
         for (uint32_t x = 0; x < grid->iDimension; ++x)
         {
             for (uint32_t y = 0; y < grid->iDimension; ++y)
@@ -6872,7 +6873,8 @@ public:
 };
 
 extern BSPointerHandle<TESObjectREFR> Workshop_hCurrentWorkshop;
-extern void* pSplineEndpointMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pSplineEndpointMarker;
 extern WorkshopRecipeForm* Workshop_WireNode_pRecipe;
 extern void* Workshop_WireNode_pForm;
 

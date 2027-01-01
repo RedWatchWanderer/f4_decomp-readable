@@ -145,14 +145,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x142afcd40  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierInternalStateReflection.cpp:57
 extern unsigned char hkbGetWorldFromModelModifierInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbGetWorldFromModelModifierInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbGetWorldFromModelModifierInternalStateClass()
 {
-    hkClass_ctor(hkbGetWorldFromModelModifierInternalStateClass, "hkbGetWorldFromModelModifierInternalState", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbGetWorldFromModelModifierInternalStateClass_Members, 2, 0, 0, 0, 0);
+    hkClass_ctor(hkbGetWorldFromModelModifierInternalStateClass, "hkbGetWorldFromModelModifierInternalState", hkReferencedObjectClass, 48, 0, 0, 0, 0, hkbGetWorldFromModelModifierInternalStateClass_Members, 2, 0, 0, 0, 0);
 }
 
 // @f4 0x142afcdb0  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierInternalStateReflection.cpp:99

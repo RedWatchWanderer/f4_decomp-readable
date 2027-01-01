@@ -595,7 +595,8 @@ void *ObjectStub::Scaleform_RefCountBase_scalar_deleting_dtor_ShapeDataInterface
 
 // @f4 0x142075b90
 extern "C" void* Scaleform_GFx_AS3_RefCountBaseGC_328_vftable;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void* Scaleform_GFx_AS3_RefCountBaseGC_328_scalar_deleting_dtor(void* self, uint32_t flags)
 {
@@ -1550,7 +1551,7 @@ namespace ns_Scaleform_GFx_ASMovieRootBase_scalar_deleting_dtor {
 struct Manager;
 
 extern void* Scaleform_GFx_ASMovieRootBase_vftable;
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_RefCountImplCore_dtor(void* object);
 
@@ -3311,7 +3312,7 @@ struct LoadQueueEntry
 };
 
 extern MemoryHeap Scaleform_GFx_LoadQueueEntry_vftable;
-extern LocalManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 LoadQueueEntry* Scaleform_GFx_LoadQueueEntry_scalar_deleting_dtor(LoadQueueEntry* object, int flags)
 {
@@ -3334,7 +3335,7 @@ namespace ns_Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_scalar_deleting_dtor {
 struct LocalManager;
 
 extern void* Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_vftable;
-extern LocalManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_RefCountImpl_Release(void* object);
 extern "C" void Scaleform_GFx_LoadQueueEntryMT_dtor(void* object);
@@ -4139,7 +4140,7 @@ struct MemoryHeap {
     virtual void Free(void* ptr);
 };
 
-extern LocalManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(void* p);
 void Scaleform_ArrayDataBase_dtor_Render_FillStyleType(void* p);
@@ -4352,7 +4353,7 @@ namespace ns_Scaleform_GFx_MovieImpl_StickyVarNode_scalar_deleting_dtor {
 struct LocalManager;
 
 extern uint8_t Scaleform_GFx_MovieImpl_StickyVarNode_vftable;
-extern LocalManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
@@ -5136,7 +5137,7 @@ namespace ns_Scaleform_GFx_MovieImpl_WideStringStorage_scalar_deleting_dtor {
 struct LocalManager;
 
 extern uint8_t Scaleform_GFx_MovieImpl_WideStringStorage_vftable;
-extern LocalManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 void Scaleform_RefCountImplCore_dtor(void* object);
@@ -7530,7 +7531,7 @@ struct MovieRoot
     void AddInvokeAlias(void* alias, void* closure);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Hash_Set_ASString_ASStringHashFunctor(void* slot, void* arg1, void* arg2);
 
@@ -9320,7 +9321,7 @@ void Scaleform_AllocatorBaseLH_331_Alloc(void* pheapAddr, void* size)
 namespace ns_Scaleform_AllocatorBaseLH_332_Alloc {
 // src: PC_PDB_2019 0x14207feb0
 
-extern void* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct AllocRequest
 {
@@ -13232,7 +13233,8 @@ struct Value
     void Clean();
 };
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* handle);
 
@@ -13671,7 +13673,8 @@ struct Table {
 };
 
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_DisplayObject(Object* obj);
 
@@ -14057,7 +14060,8 @@ struct Table {
 };
 
 class LocalHandleManager;
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_Resource_Release(Object* obj);
 
@@ -14237,7 +14241,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefCounted*);
 
 struct Slot {
@@ -14305,7 +14310,8 @@ public:
     virtual void Realloc();
     virtual void Free(void* block);
 };
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct RefCounted {
     uint64_t unk00;
@@ -14371,7 +14377,8 @@ public:
 };
 
 class LocalHandleManager;
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct RefObject {
     uint64_t unk00;
@@ -15959,7 +15966,7 @@ public:
     virtual void Free(void* handle);
 };
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_DisplayObject(Object*);
 
 void Scaleform_HashsetNodeEntry_Clear_int(Scaleform_HashsetNodeEntry* scoped)
@@ -16428,7 +16435,7 @@ struct MemoryHeap
     virtual void Free(void* memory);
 };
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct CallFrame
 {
@@ -19343,7 +19350,7 @@ struct Heap
     virtual void Free(WeakProxy* proxy);
 };
 
-extern Heap* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_GFx_AS3_Instances_fl_Array_ctor(void* result, Traits* traits);
 void Scaleform_GFx_AS3_MovieRoot_ASValue2GFxValue(MovieRoot* self, Value* value, void* pvalue);
@@ -19755,7 +19762,7 @@ struct StackObj20
     Object6* m8;
 };
 
-extern Object7* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_AS3_UserDefinedFunction_vftable[];
 extern "C" void Scaleform_GFx_AS3_MovieRoot_ASValue2GFxValue(MovieRoot*, void*, void*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);

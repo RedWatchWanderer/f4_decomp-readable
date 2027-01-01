@@ -245,7 +245,8 @@ namespace PowerArmor
 }
 
 extern unsigned char Main_bGameDataLoaded;
-extern void* pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern const float fPAEffectColorR_uValue_str;
 extern const float fPAEffectColorG_uValue_str;
 extern const float fPAEffectColorB_uValue_str;
@@ -264,7 +265,7 @@ NiColor HUDMenuUtils::GetGameplayHUDColor()
 
     if (Main_bGameDataLoaded)
     {
-        Actor* pActor = (Actor*)pPlayer_2;
+        Actor* pActor = (Actor*)pPlayer;
         if (pActor && PowerArmor::QActorInPowerArmor(*pActor))
         {
             float fScale = 255.0f;
@@ -1693,12 +1694,12 @@ struct PowerArmorGeometry
     unsigned char GetPowerArmorShouldBeVisible();
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 unsigned __int64 PowerArmor_GetPowerArmorRace();
 
 unsigned char PowerArmorGeometry::GetPowerArmorShouldBeVisible()
 {
-	unsigned __int64 r0 = pPlayer_2->GetVisualsRace();
+	unsigned __int64 r0 = pPlayer->GetVisualsRace();
 	unsigned __int64 v0 = r0;
 	unsigned __int64 powerArmorRace = PowerArmor_GetPowerArmorRace();
 	unsigned __int64 v1 = powerArmorRace;
@@ -1780,7 +1781,7 @@ struct ViewService
     }
 };
 
-extern ViewService* pPlayer_2;
+extern ViewService* pPlayer;
 void ImageSpaceModifierInstanceForm_Trigger(RenderState* state, float scale, void* options);
 void BSAnimationGraphManager_AddDependentManager(BSAnimationGraphManager* service, BSTSmartPointer_BSAnimationGraphManager* view, bool enabled);
 
@@ -1790,7 +1791,7 @@ void PowerArmorGeometry::ShowPipboyPAGeometry()
         controller->SetEnabled(false);
     ImageSpaceModifierInstanceForm_Trigger(GetState(), 1.0f, 0);
 
-    QueryObject* service = pPlayer_2->GetQuery();
+    QueryObject* service = pPlayer->GetQuery();
     BSTSmartPointer_BSAnimationGraphManager spplayerManager = {};
     BSTSmartPointer_BSAnimationGraphManager spgeometryManager = {};
     if (service->Query(&spplayerManager) && Query(&spgeometryManager))
@@ -1921,7 +1922,7 @@ public:
 	volatile long uiRefCount;
 };
 
-extern Type* pPlayer_2;
+extern Type* pPlayer;
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(unsigned __int64);
 void BSAnimationGraphManager_RemoveDependentManager(BSAnimationGraphManager*, void*);
 
@@ -1937,7 +1938,7 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 	ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(pPAPipboyEffect);
 	spplayerManager.pPtr = 0;
 	spgeometryManager.pPtr = 0;
-	unsigned char r2 = pPlayer_2->k48.GetAnimationGraphManagerImpl(&spplayerManager);
+	unsigned char r2 = pPlayer->k48.GetAnimationGraphManagerImpl(&spplayerManager);
 	if ((unsigned char)r2)
 	{
 	unsigned char r3 = GetAnimationGraphManagerImpl(&spgeometryManager);
@@ -2424,7 +2425,7 @@ extern void ProcessForwardableRequest(void *, void *);
 extern ImageSpaceModifierInstanceForm *ImageSpaceModifierInstanceForm_TriggerIfNotActive(TESImageSpaceModifier *apMod, float afStrength, NiAVObject *apTarget);
 extern void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(TESImageSpaceModifier *apMod);
 
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern unsigned __int64 appTimer_uiLastTime;
 
 static __forceinline void *GetHUDRainRenderer() {
@@ -2451,13 +2452,13 @@ void PowerArmorGeometry::UpdateHUDRain() {
     return;
   bool bSkyEnableRainHUD = Sky_IsRaining(Sky::GetInstance()) && Sky::GetInstance()->pCurrentWeather &&
                   (Sky::GetInstance()->pCurrentWeather->ucWeatherFlags & 0x80);
-  bool bUnderWater = Actor_IsPointDeepUnderWater(pPlayer_2, pPlayer_2->data.Location, pPlayer_2->pParentCell, 0) >= 1.1f;
+  bool bUnderWater = Actor_IsPointDeepUnderWater(pPlayer, pPlayer->data.Location, pPlayer->pParentCell, 0) >= 1.1f;
   if (!bHudRain) {
-    if (!TESObjectREFR_GetInterior(pPlayer_2) && bSkyEnableRainHUD && !bUnderWater)
+    if (!TESObjectREFR_GetInterior(pPlayer) && bSkyEnableRainHUD && !bUnderWater)
       bHudRain = true;
   }
   if (bHudRain) {
-    if (TESObjectREFR_GetInterior(pPlayer_2) || !bSkyEnableRainHUD || bUnderWater)
+    if (TESObjectREFR_GetInterior(pPlayer) || !bSkyEnableRainHUD || bUnderWater)
       bHudRain = false;
   }
   TESImageSpaceModifier *pMod = TESImageSpaceModifier_GetPowerArmorHudRain();
@@ -3680,7 +3681,7 @@ struct ModIndicatorEntry {
 
 extern ModIndicatorEntry PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[6];
 
-extern LampHolder* pPlayer_2;
+extern LampHolder* pPlayer;
 
 extern IAnimationGraphManagerHolder* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 
@@ -3689,7 +3690,7 @@ extern float fPowerArmorCriticalDamagePercent_uValue_str;
 void PowerArmorHUDUtils::UpdateModStatusIndicator()
 {
     for (uint32_t i = 0; i < 6; i++) {
-        float flimbHealthValue = pPlayer_2->sub.GetActorValue(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameLamp);
+        float flimbHealthValue = pPlayer->sub.GetActorValue(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameLamp);
         bool bValid = flimbHealthValue >= 0.0f && !(flimbHealthValue > 100.0f);
 
         float flamp = 0.0f;

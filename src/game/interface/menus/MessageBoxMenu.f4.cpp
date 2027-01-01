@@ -446,8 +446,8 @@ struct MenuState {
     bool IsClosing() const { return closing || closed; }
     static MenuState *GetInstance();
 };
-extern MenuState *tes_2;
-inline MenuState *MenuState::GetInstance() { return tes_2; }
+extern MenuState *tes;
+inline MenuState *MenuState::GetInstance() { return tes; }
 
 struct MemoryContext {
     unsigned previous;

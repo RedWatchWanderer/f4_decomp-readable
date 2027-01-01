@@ -169,7 +169,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 {
     return GetSmartPointer(handle, out);
 }
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const NiTransform NiTransform_IDENTITY;
 class BipedAnim;
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPointer;
@@ -313,7 +313,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
             Actor* actor = ref && ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
             const BGSObjectInstanceExtra* pmodextra =
                 AttachModsForBipedObject(aeAttachmentType, *actor, clone, argstype,
-                              PlayerCharacter_Is1stPersonBiped(pPlayer_2, apBiped), instance, pbipobj ? &pbipobj->HandleList : 0);
+                              PlayerCharacter_Is1stPersonBiped(pPlayer, apBiped), instance, pbipobj ? &pbipobj->HandleList : 0);
             if (pbipobj)
                 BIPOBJECT_SetModExtra(pbipobj, pmodextra);
         }

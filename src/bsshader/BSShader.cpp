@@ -360,7 +360,8 @@ void BSShader_SetupBoneMatrices(BSShader* unused, BSGeometry* arGeometry, void* 
 }   // namespace ns_BSShader_SetupBoneMatrices
 
 // @f4 0x1428911d0  bsshader/BSShader.cpp:303
-extern void* pCurrentSkinInstance;
+class NiSkinInstance;
+extern NiSkinInstance* pCurrentSkinInstance;
 
 void BSShader_InvalidateSkinInstance()
 {
@@ -1390,11 +1391,16 @@ bool BSShader::BeginTechniqueCS(uint32_t auiCsID)
 
 // @f4 0x142892020  bsshader/BSShader.cpp:938
 namespace ns_BSShader_EndTechnique {
-extern void* BSShader_pCurrentVertexShader;
-extern void* BSShader_pCurrentHullShader;
-extern void* BSShader_pCurrentDomainShader;
-extern void* BSShader_pCurrentPixelShader;
-extern void* BSShader_pCurrentComputeShader;
+namespace BSGraphics { class VertexShader; }
+extern BSGraphics::VertexShader* BSShader_pCurrentVertexShader;
+namespace BSGraphics { class HullShader; }
+extern BSGraphics::HullShader* BSShader_pCurrentHullShader;
+namespace BSGraphics { class DomainShader; }
+extern BSGraphics::DomainShader* BSShader_pCurrentDomainShader;
+namespace BSGraphics { class PixelShader; }
+extern BSGraphics::PixelShader* BSShader_pCurrentPixelShader;
+namespace BSGraphics { class ComputeShader; }
+extern BSGraphics::ComputeShader* BSShader_pCurrentComputeShader;
 
 int BSShader_EndTechnique()
 {

@@ -511,7 +511,7 @@ public:
 };
 
 extern PlayerCharacter* TESObjectREFR_pPlayerRefr;   // the player, as the actor lists know it
-extern PlayerCharacter* pPlayer_2;   // PlayerCharacter::pinstanceS
+extern PlayerCharacter* pPlayer;   // PlayerCharacter::pinstanceS
 extern const char* sCantUnequipGeneric_uValue_str;        // the text of the "cannot unequip" message setting
 extern bool bDisableGearedUp_uValue_str;                // set while forced unequips may not keep a weapon geared up
 
@@ -602,18 +602,18 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                     RemoveActorWornItem(hitem, uiNumber, uistackID, equipIndex, arParams.bForceEquip);
                     if (this == TESObjectREFR_pPlayerRefr)
                     {
-                        pPlayer_2->RefreshMagicForUI();
+                        pPlayer->RefreshMagicForUI();
                         if (arParams.bPlayEquipSounds)
                             PlayPickUpSound(apObject, false, false);
                     }
                     FlagRestartMagicShaderForActorFunctor flagRestartForActor(this);
                     BSTSingletonSDMBase_pinstanceS_ProcessLists->ForEachMagicTempEffect(flagRestartForActor);
                     ActorUtils::CalculateDamageTypeResistances(*this);
-                    if (this == TESObjectREFR_pPlayerRefr && pPlayer_2->IsPipboyLightOn())
+                    if (this == TESObjectREFR_pPlayerRefr && pPlayer->IsPipboyLightOn())
                     {
                         TESObjectARMO* parmo = static_cast<TESObjectARMO*>(armor.pObject);
                         if (parmo->HasKeyword(PowerArmor_GetPipboyLightOverrideKeyword(), armor.spInstanceData.pObject))
-                            pPlayer_2->TogglePipboyLight();
+                            pPlayer->TogglePipboyLight();
                     }
                     if (PowerArmor::QActorInPowerArmor(*this))
                         PowerArmor::HandleUnequipArmor(*this, *static_cast<TESObjectARMO*>(armor.pObject));
@@ -699,7 +699,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                         RemoveActorWornItem(hitem, uiNumber, uistackID, equipIndex, arParams.bForceEquip);
                         if (this == TESObjectREFR_pPlayerRefr)
                         {
-                            pPlayer_2->RefreshMagicForUI();
+                            pPlayer->RefreshMagicForUI();
                             if (arParams.bPlayEquipSounds)
                                 PlayPickUpSound(apObject, false, false);
                         }

@@ -595,7 +595,7 @@ extern "C" const char* sVATSRestrictedTarget_uValue_str;
 // The player's equip index, a global the map does not name.
 extern "C" BGSEquipIndex BGSEquipIndex_DEFAULT;
 // The player character, a global the map does not name.
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 // A HUD message string pointer stored in a global the map does not name.
 extern "C" const char* sNoAmmo_uValue_str;
 // A HUD message string pointer stored in a global the map does not name.
@@ -636,9 +636,9 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 		return;
 	}
 
-	BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+	BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
 	float ffireActionCost;
-	TESAmmo* pammo = pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT);
+	TESAmmo* pammo = pPlayer->GetCurrentAmmo(BGSEquipIndex_DEFAULT);
 
 	bool bWeaponFlag = weapon.pObject != 0 && QWeaponFlag3(weapon) != 0;
 
@@ -654,7 +654,7 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 
 	int iInventoryAmmoTotal;
 	if (pammo == 0 || QAmmoNotFlag1(pammo))
-		iInventoryAmmoTotal = TESAmmo::GetInventoryAmmoTotal(*pPlayer_2, pammo);
+		iInventoryAmmoTotal = TESAmmo::GetInventoryAmmoTotal(*pPlayer, pammo);
 	else
 		iInventoryAmmoTotal = 0x7fffffff;
 
@@ -662,7 +662,7 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 
 	float fQueuedCost = 0.0f;
 	unsigned int uiQueuedAmmoUsed = 0;
-	unsigned int uiCurrentAmmo = pPlayer_2->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT);
+	unsigned int uiCurrentAmmo = pPlayer->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT);
 	for (unsigned int uiGroup = 0; uiGroup < QueuedActions.size; ++uiGroup)
 	{
 		BSTSmallArray<ActionInfo, 3>& actionGroup = QueuedActions[uiGroup];
@@ -704,15 +704,15 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 			SendHUDMessage::ShowHUDMessage(sVATSMessageZeroChance_uValue_str, 0, true, true);
 	}
 
-	float fCurrentAP = pPlayer_2->GetActorValue(pPlayer_2->GetActionCostActorValue());
+	float fCurrentAP = pPlayer->GetActorValue(pPlayer->GetActionCostActorValue());
 	ffireActionCost = ActionPoints::GetWeaponAttackActionPoints(weapon, true, false);
 	if (weapon.pObject != 0)
 	{
 		BGSObjectInstance targetInstance(sptarget, 0);
 		if (bCanQueue)
-			BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_ATTACK_AP, pPlayer_2, &weapon, &targetInstance, &ffireActionCost);
+			BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_ATTACK_AP, pPlayer, &weapon, &targetInstance, &ffireActionCost);
 		else
-			BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_ATTACK_AP, pPlayer_2, &weapon, &targetInstance, &ffireActionCost);
+			BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_VATS_ATTACK_AP, pPlayer, &weapon, &targetInstance, &ffireActionCost);
 	}
 
 	float fCostPerRound = ffireActionCost;

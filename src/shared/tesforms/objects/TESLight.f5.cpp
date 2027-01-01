@@ -399,7 +399,7 @@ int FormatTextBuffer(char* apBuffer, size_t aSize, const char* apFormat, ...);
 // src: PDB 1.10.155 NiObjectNET::SetName
 void NiObjectNET_SetName_2(NiObjectNET* apObject, const BSFixedString& arName);
 
-extern TES* tes_2;                    // TES::Singleton
+extern TES* tes;                    // TES::Singleton
 extern BSFixedString FixedStrings_strTorchFire;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;     // TaskQueueInterface singleton
 extern NiColor NiColor_BLACK;
@@ -419,9 +419,9 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
         return 0;
 
     if (apRequester) {
-        if (!tes_2->IsCellLoaded(apRequester->pParentCell, true))
+        if (!tes->IsCellLoaded(apRequester->pParentCell, true))
             return 0;
-        if (apRequester->pParentCell && apRequester->pParentCell->GetFormFlag(13) && tes_2->pInteriorCell)
+        if (apRequester->pParentCell && apRequester->pParentCell->GetFormFlag(13) && tes->pInteriorCell)
             return 0;
 
         REFR_LIGHT lightData;

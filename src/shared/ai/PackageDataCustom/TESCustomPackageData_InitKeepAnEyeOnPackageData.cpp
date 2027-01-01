@@ -60,7 +60,7 @@ public:
 };
 
 extern const BSFixedString kPackageDataBoolTypeName;  // kPackageDataBoolTypeName (src: PDB 1.10.155)
-extern const BSFixedString kPackageDataRef2TypeName_2;  // kPackageDataRef2TypeName (src: PDB 1.10.155)
+extern const BSFixedString kPackageDataRef2TypeName;  // kPackageDataRef2TypeName (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultKVStorage: the members, QKey and QValue)
 template <class TLookupKey, class TMappedValue>
@@ -400,7 +400,7 @@ public:
 };
 
 // src: PDB 1.10.155 (base, the overrides declared, the size, 0x20)
-class BGSPackageDataRef : public BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPackageDataRef2TypeName_2>
+class BGSPackageDataRef : public BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPackageDataRef2TypeName>
 {
 public:
     virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& arContext) const;
@@ -530,7 +530,7 @@ void TESCustomPackageData::InitKeepAnEyeOnPackageData(Actor* apActorToPursue, co
     typedef BSTCreateFactoryManager<BSFixedString, IPackageData, 256> PackageDataCreator;
 
     BGSPackageDataRef* pdataActorToPursue =
-        static_cast<BGSPackageDataRef*>(PackageDataCreator::Create(kPackageDataRef2TypeName_2));
+        static_cast<BGSPackageDataRef*>(PackageDataCreator::Create(kPackageDataRef2TypeName));
     PackageTarget* ppackTarg = pdataActorToPursue->QData();
     ppackTarg->SetTargType(PTT_REFERENCE);
     ppackTarg->SetTargReference(apActorToPursue->GetHandle());

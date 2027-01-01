@@ -201,14 +201,14 @@ hknpRefWorldCinfo* hknpRefWorldCinfo_scalar_deleting_dtor(hknpRefWorldCinfo* sel
 
 // @f4 0x142b117f0  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:63
 extern unsigned char hknpPhysicsSceneData_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpPhysicsSceneDataClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hknpPhysicsSceneDataClass()
 {
-    hkClass_ctor(hknpPhysicsSceneDataClass, "hknpPhysicsSceneData", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hknpPhysicsSceneData_Members, 2, 0, 0, 0, 1);
+    hkClass_ctor(hknpPhysicsSceneDataClass, "hknpPhysicsSceneData", hkReferencedObjectClass, 40, 0, 0, 0, 0, hknpPhysicsSceneData_Members, 2, 0, 0, 0, 1);
 }
 
 // @f4 0x142b11860  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:105
@@ -237,14 +237,14 @@ void init_hknpPhysicsSceneDataTypeInfo()
 
 // @f4 0x142b118c0  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:130
 extern unsigned char hknpRefWorldCinfoClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpRefWorldCinfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hknpRefWorldCinfoClass()
 {
-    hkClass_ctor(hknpRefWorldCinfoClass, "hknpRefWorldCinfo", hkReferencedObjectClass_2, 272, 0, 0, 0, 0, hknpRefWorldCinfoClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hknpRefWorldCinfoClass, "hknpRefWorldCinfo", hkReferencedObjectClass, 272, 0, 0, 0, 0, hknpRefWorldCinfoClass_Members, 1, 0, 0, 0, 0);
 }
 
 // @f4 0x142b11930  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:172

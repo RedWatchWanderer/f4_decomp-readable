@@ -454,7 +454,8 @@ struct Object2
     uint32_t m134;
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void ActiveEffect_Dispel(void*, int);
 Object2* MagicTarget_GetTargetAsActor(void*);
 void TaskQueueInterface_QueueActorDisarm(void*, void*, void*) throw();

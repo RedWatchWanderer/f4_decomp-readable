@@ -190,7 +190,7 @@ public:
   }
 };
 class PlayerCharacter : public TESObjectREFR {};
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 class TESEffectShader;
 class TESBoundObject;
@@ -280,7 +280,7 @@ ShaderReferenceEffect::ShaderReferenceEffect(ReferenceEffectController &arContro
   NiPointer<TESObjectREFR> sptarget;
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
   NiAVObject *p3d;
-  if (sptarget.pObject == pPlayer_2 && (p3d = pPlayer_2->Get3D(false)) != 0 && !p3d->GetAppCulled())
+  if (sptarget.pObject == pPlayer && (p3d = pPlayer->Get3D(false)) != 0 && !p3d->GetAppCulled())
     uiFlags |= 1;
   else
     uiFlags &= ~1u;
@@ -980,7 +980,7 @@ void ShaderReferenceEffect::ShaderReferenceEffect_Update3D()
 // @f4 0x140c80e10  game/magic/ShaderReferenceEffect.cpp:690
 namespace ns_ShaderReferenceEffect_ClearTarget {
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern unsigned hPlayer_2;
+extern unsigned hPlayer;
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
   unsigned uiHandle;
@@ -1227,7 +1227,7 @@ public:
   TESObjectCELL *parentCell;
 };
 class PlayerCharacter : public TESObjectREFR {};
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 class BSEffectShaderData {
 public:
@@ -1338,11 +1338,11 @@ public:
 void ShaderReferenceEffect::ClearTarget() {
   if (BSSoundHandle_IsValid(&hSoundHandle))
     BSSoundHandle_Stop(&hSoundHandle);
-  if (hTarget.uiHandle == hPlayer_2) {
-    NiAVObject *pav = pPlayer_2->Get3D(true);
+  if (hTarget.uiHandle == hPlayer) {
+    NiAVObject *pav = pPlayer->Get3D(true);
     if (pav)
       pEffectData->StopEffectShader(pav, pEffectShaderData);
-    pav = pPlayer_2->Get3D(false);
+    pav = pPlayer->Get3D(false);
     if (pav)
       pEffectData->StopEffectShader(pav, pEffectShaderData);
   } else {
@@ -1870,7 +1870,7 @@ public:
   TESObjectCELL *parentCell;
 };
 class PlayerCharacter : public TESObjectREFR {};
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 class BSEffectShaderData {
 public:
@@ -1990,11 +1990,11 @@ void ShaderReferenceEffect::DetachImpl() {
     pEffectData->StopEffectShader(root, pEffectShaderData);
     if (spLastRootNode != root)
       pEffectData->StopEffectShader(spLastRootNode, pEffectShaderData);
-    if (root == pPlayer_2->Get3D(false))
-      pEffectData->StopEffectShader(pPlayer_2->Get3D(true),
+    if (root == pPlayer->Get3D(false))
+      pEffectData->StopEffectShader(pPlayer->Get3D(true),
                                     pEffectShaderData);
-    else if (root == pPlayer_2->Get3D(true))
-      pEffectData->StopEffectShader(pPlayer_2->Get3D(false),
+    else if (root == pPlayer->Get3D(true))
+      pEffectData->StopEffectShader(pPlayer->Get3D(false),
                                     pEffectShaderData);
   }
   spLastRootNode = 0;

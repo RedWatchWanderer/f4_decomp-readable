@@ -173,7 +173,7 @@ struct BSModelDB_DBTraits_ArgsType {
 };
 extern int BSModelDB_Demand(const char *, NiPointer<NiNode> &, const BSModelDB_DBTraits_ArgsType &);
 class TES;
-extern TES *tes_2;
+extern TES *tes;
 extern unsigned TES_GetUnusedCachedParticleObject(TES *, NiAVObject *, NiPointer<NiAVObject> &);
 class TaskQueueInterface;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
@@ -253,8 +253,8 @@ BSTempEffectDebris::BSTempEffectDebris(
   BSModelDB_DBTraits_ArgsType argstype;
   BSModelDB_Demand(apFilename, spmodel, argstype);
   if (bUseCache) {
-    if (tes_2)
-      TES_GetUnusedCachedParticleObject(tes_2, spmodel.m_pObject, sp3D);
+    if (tes)
+      TES_GetUnusedCachedParticleObject(tes, spmodel.m_pObject, sp3D);
     else
       sp3D.Set(0);
   } else {
@@ -392,7 +392,8 @@ struct NiUpdateData
 };
 
 extern float fDebrisFadeTime_uValue_str;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 bool BSTempEffect_Update(BSTempEffectDebris* a_this, float afTimeDelta);

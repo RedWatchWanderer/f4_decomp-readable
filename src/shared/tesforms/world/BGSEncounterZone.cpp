@@ -558,7 +558,7 @@ void BGSEncounterZone::SetZoneLevel(unsigned short aiVal)
 // @f4 0x140372d70  shared/tesforms/world/BGSEncounterZone.cpp:205
 namespace ns_BGSEncounterZone_GetCalcedZoneLevel {
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern float fLevelScalingMult_uValue_str;
 
 
@@ -583,7 +583,7 @@ public:
 
 // src: PC_PDB_2019 0x140372d70
 uint16_t BGSEncounterZone::GetCalcedZoneLevel() {
-    uint16_t slevel = pPlayer_2->GetLevel();
+    uint16_t slevel = pPlayer->GetLevel();
     const uint16_t minimum = Data.cMinLevel;
     if (slevel < minimum) {
         if (!Data.MatchesPlayerBelowMinimum())

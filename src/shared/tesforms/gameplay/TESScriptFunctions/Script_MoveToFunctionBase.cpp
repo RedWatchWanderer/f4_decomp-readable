@@ -99,8 +99,8 @@ public:
   void RequestPositionPlayer(const PLAYER_TARGET_LOC &);
   void CheckForQuestTargetUpdate(TESObjectREFR *);
 };
-extern PlayerCharacter *pPlayer_2;
-extern class TES *tes_2;
+extern PlayerCharacter *pPlayer;
+extern class TES *tes;
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -181,7 +181,7 @@ public:
 // src: PC_PDB_2019 0x1404fdd60
 void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTargetRef, float afX,
                                 float afY, float afZ) {
-  if (apMoveRef == pPlayer_2 && Dispatch(pPlayer_2)->IsDead(pPlayer_2, false))
+  if (apMoveRef == pPlayer && Dispatch(pPlayer)->IsDead(pPlayer, false))
     return;
   if (!apMoveRef || !apTargetRef)
     return;
@@ -202,7 +202,7 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
   position.x += afX;
   position.y += afY;
   position.z += afZ;
-  if (apMoveRef == pPlayer_2) {
+  if (apMoveRef == pPlayer) {
     PLAYER_TARGET_LOC loc;
     loc.Clear();
     loc.Location = position;
@@ -218,11 +218,11 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
     if (!(target->m_uiRefCount & 0x3ff)) {
       furniture.iBits = BSUntypedPointerHandle_21_5_hNull;
       loc.hFurnitureRef = furniture;
-      pPlayer_2->RequestPositionPlayer(loc);
+      pPlayer->RequestPositionPlayer(loc);
     } else {
       BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&furniture, target);
       loc.hFurnitureRef = furniture;
-      pPlayer_2->RequestPositionPlayer(loc);
+      pPlayer->RequestPositionPlayer(loc);
     }
   } else if (Actor *actor = apMoveRef->cFormType == ACHR_ID ? static_cast<Actor *>(apMoveRef) : 0) {
     Actor_WarpTo(actor, position, rotation.z, 0, pCell, pWorld, true, false, false);
@@ -231,7 +231,7 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
       TESObjectREFR_MoveHavokSaveData(apMoveRef, position, rotation);
     TESObjectREFR_SetLocationOnReference(apMoveRef, position);
     TESObjectREFR_SetAngleOnReference(apMoveRef, rotation);
-    if (pCell && tes_2->IsCellLoaded(pCell, false)) {
+    if (pCell && tes->IsCellLoaded(pCell, false)) {
       if (NiAVObject *p3D = Dispatch(apMoveRef)->Get3D(apMoveRef)) {
         p3D->m_kLocal.m_Translate = apMoveRef->data.Location;
         NiMatrix3 rot;
@@ -242,8 +242,8 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
       }
     }
     TESObjectREFR_MoveRefToNewSpace(apMoveRef, pCell, pWorld);
-    if (apMoveRef->pParentCell && tes_2->IsCellLoaded(apMoveRef->pParentCell, false))
+    if (apMoveRef->pParentCell && tes->IsCellLoaded(apMoveRef->pParentCell, false))
       Dispatch(apMoveRef)->InitHavok(apMoveRef);
   }
-  pPlayer_2->CheckForQuestTargetUpdate(apMoveRef);
+  pPlayer->CheckForQuestTargetUpdate(apMoveRef);
 }

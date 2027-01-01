@@ -15,7 +15,8 @@
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-extern void* BGSStoryEventManager_pInstance;
+class BGSStoryEventManager;
+extern BGSStoryEventManager* BGSStoryEventManager_pInstance;
 
 struct PendingArray {
     __forceinline ~PendingArray() {

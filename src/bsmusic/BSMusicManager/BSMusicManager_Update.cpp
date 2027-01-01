@@ -37,7 +37,7 @@ public:
   unsigned eTypeStatus;
   bool IsFlagSet(unsigned bit) const { return (uiFlags >> bit) & 1; }
 };
-extern BSIMusicType *pCurrent_2;
+extern BSIMusicType *pCurrent;
 extern BSIMusicType NoMusicType;
 extern BSSpinLock MusicLock;
 extern unsigned BSTBinaryHeap_MoveDown_BSIMusicType(void *, unsigned);
@@ -67,51 +67,51 @@ namespace BSMusicManager {
 void Update() {
   if (!MusicLock.TryLock())
     return;
-  if (pCurrent_2) {
+  if (pCurrent) {
     BSIMusicType *phighestPriorityMusic = 0;
     if (MusicQueue.count.size)
       phighestPriorityMusic = MusicQueue.Items()[0];
-    if (phighestPriorityMusic != pCurrent_2) {
-      bool bwasPaused = pCurrent_2->eTypeStatus == BSIMusicTrack::MS_PAUSED;
+    if (phighestPriorityMusic != pCurrent) {
+      bool bwasPaused = pCurrent->eTypeStatus == BSIMusicTrack::MS_PAUSED;
       bool duck = phighestPriorityMusic->IsFlagSet(5);
       if (duck)
-        pCurrent_2->DoApplyDuckingAttenuation(phighestPriorityMusic->usDucksOtherMusicBy);
+        pCurrent->DoApplyDuckingAttenuation(phighestPriorityMusic->usDucksOtherMusicBy);
       else {
-        if (pCurrent_2->eTypeStatus != BSIMusicTrack::MS_FINISHING && pCurrent_2->eTypeStatus != BSIMusicTrack::MS_FINISHED)
-          pCurrent_2->DoFinish(phighestPriorityMusic->IsFlagSet(1));
+        if (pCurrent->eTypeStatus != BSIMusicTrack::MS_FINISHING && pCurrent->eTypeStatus != BSIMusicTrack::MS_FINISHED)
+          pCurrent->DoFinish(phighestPriorityMusic->IsFlagSet(1));
       }
-      if (!duck && pCurrent_2->eTypeStatus != BSIMusicTrack::MS_FINISHED)
+      if (!duck && pCurrent->eTypeStatus != BSIMusicTrack::MS_FINISHED)
         goto update;
-      if (pCurrent_2->IsFlagSet(4)) {
-        pCurrent_2->uiFlags &= ~16u;
+      if (pCurrent->IsFlagSet(4)) {
+        pCurrent->uiFlags &= ~16u;
         for (unsigned i = 0; i < MusicQueue.count.size; ++i) {
-          if (MusicQueue.Items()[i] == pCurrent_2) {
+          if (MusicQueue.Items()[i] == pCurrent) {
             MusicQueue.RemoveAt(i);
             i = MusicQueue.count.size;
           }
         }
       }
-      pCurrent_2 = phighestPriorityMusic;
-      if (pCurrent_2->eTypeStatus != BSIMusicTrack::MS_PLAYING) {
-        pCurrent_2->DoPrepare();
-        pCurrent_2->DoPlay();
+      pCurrent = phighestPriorityMusic;
+      if (pCurrent->eTypeStatus != BSIMusicTrack::MS_PLAYING) {
+        pCurrent->DoPrepare();
+        pCurrent->DoPlay();
       }
-      pCurrent_2->ClearDucking();
+      pCurrent->ClearDucking();
       if (bwasPaused)
-        pCurrent_2->DoPause();
-    } else if (pCurrent_2->eTypeStatus == BSIMusicTrack::MS_FINISHED && pCurrent_2->IsFlagSet(4)) {
-      pCurrent_2->uiFlags &= ~16u;
+        pCurrent->DoPause();
+    } else if (pCurrent->eTypeStatus == BSIMusicTrack::MS_FINISHED && pCurrent->IsFlagSet(4)) {
+      pCurrent->uiFlags &= ~16u;
       for (unsigned i = 0; i < MusicQueue.count.size; ++i) {
-        if (MusicQueue.Items()[i] == pCurrent_2) {
+        if (MusicQueue.Items()[i] == pCurrent) {
           MusicQueue.RemoveAt(i);
           i = MusicQueue.count.size;
         }
       }
-      pCurrent_2 = &NoMusicType;
-    } else if (pCurrent_2->eTypeStatus == BSIMusicTrack::MS_INACTIVE)
-      pCurrent_2->DoPlay();
+      pCurrent = &NoMusicType;
+    } else if (pCurrent->eTypeStatus == BSIMusicTrack::MS_INACTIVE)
+      pCurrent->DoPlay();
   update:
-    pCurrent_2->DoUpdate();
+    pCurrent->DoUpdate();
   }
   MusicLock.Unlock();
 }

@@ -66,7 +66,7 @@ struct ConsoleBlockState {
 extern bool bUseConsoleHotkeys_uValue_str;
 extern MenuModeState *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern ConsoleBlockState *BSTSingletonSDMBase_pinstanceS_ControlMap;
-extern BSTArray<ConsoleHotkey, BSTArrayHeapAllocator> ConsoleHotkeyArray_2;
+extern BSTArray<ConsoleHotkey, BSTArrayHeapAllocator> ConsoleHotkeyArray;
 
 
 namespace {
@@ -77,7 +77,7 @@ protected:
 
 // src: PC_PDB_2019 0x141262770
 void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead) {
-    if (!bUseConsoleHotkeys_uValue_str || BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0 || BSTSingletonSDMBase_pinstanceS_ControlMap->ucBlocked > 0 || !ConsoleHotkeyArray_2.size)
+    if (!bUseConsoleHotkeys_uValue_str || BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0 || BSTSingletonSDMBase_pinstanceS_ControlMap->ucBlocked > 0 || !ConsoleHotkeyArray.size)
         return;
     unsigned uiflags = 0;
     for (const InputEvent *event = apQueueHead; event; event = event->next) {
@@ -106,15 +106,15 @@ void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead)
         if (pbuttonEvent) {
             int idCode = pbuttonEvent->iIDCode;
             unsigned index = (unsigned)-1;
-            for (unsigned i = 0; i < ConsoleHotkeyArray_2.size && index == (unsigned)-1; ++i) {
-                const ConsoleHotkey &hotkey = static_cast<const ConsoleHotkey *>(ConsoleHotkeyArray_2.data)[i];
+            for (unsigned i = 0; i < ConsoleHotkeyArray.size && index == (unsigned)-1; ++i) {
+                const ConsoleHotkey &hotkey = static_cast<const ConsoleHotkey *>(ConsoleHotkeyArray.data)[i];
                 if (hotkey.idCode == idCode && hotkey.modifiers == uiflags && hotkey.device == event->device)
                     index = i;
             }
             if (index != (unsigned)-1) {
                 if (pbuttonEvent->value != 0.0f && pbuttonEvent->heldDownSecs == 0.0f) {
                     const char *command =
-                        static_cast<const ConsoleHotkey *>(ConsoleHotkeyArray_2.data)[index].command.text;
+                        static_cast<const ConsoleHotkey *>(ConsoleHotkeyArray.data)[index].command.text;
                     Console::ExecuteCommand(command ? command : "");
                 }
                 event->eHandled = 2;

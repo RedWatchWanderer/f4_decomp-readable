@@ -84,13 +84,14 @@ struct RenderStateBlock {
 };
 
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
-extern RenderContext* BSGraphics_pDefaultContext;
+namespace BSGraphics { class Context; }
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
 
-static inline RenderStateBlock& StateOf(RenderContext* current)
+static inline RenderStateBlock& GetRendererShadowState()
 {
     const size_t stateOffset = 0x1b70;
-    if (current)
-        return RenderField<RenderStateBlock>(current, stateOffset);
+    if (BSGraphics_pCurContext)
+        return RenderField<RenderStateBlock>(BSGraphics_pCurContext, stateOffset);
     return RenderField<RenderStateBlock>(BSGraphics_pDefaultContext, stateOffset);
 }
 
@@ -103,22 +104,22 @@ void BSShader_EndTechnique(BSSkyShader* shader);
 void BSSkyShader::RestoreTechnique(uint32_t auiCurrentPass)
 {
     {
-        RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
+        RenderStateBlock& state = GetRendererShadowState();
         if (state.ModeC8() != 0) {
             state.Dirty() |= 0x10;
             state.ModeC8() = 0;
         }
     }
-    StateOf(BSGraphics_pCurContext).SetDepthMode(1);
+    GetRendererShadowState().SetDepthMode(1);
     {
-        RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
+        RenderStateBlock& state = GetRendererShadowState();
         if (state.BlendMode() != 3) {
             state.Dirty() |= 4;
             state.BlendMode() = 3;
         }
     }
     {
-        RenderStateBlock& state = StateOf(BSGraphics_pCurContext);
+        RenderStateBlock& state = GetRendererShadowState();
         if (state.ModeC0() != 0) {
             state.Dirty() |= 8;
             state.ModeC0() = 0;
@@ -784,7 +785,7 @@ extern const unsigned char BSSkyShader_vftable_NiRefObject[];
 extern const unsigned char BSSkyShader_vftable_BSReloadShaderI[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void* BSSkyShader_pInstance;
+extern BSSkyShader* BSSkyShader_pInstance;
 
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 extern void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initFence);

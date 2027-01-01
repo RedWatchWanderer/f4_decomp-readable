@@ -77,14 +77,14 @@ void * hkbPoseMatchingGeneratorInternalState::operator new(unsigned __int64, voi
 
 // @f4 0x142afe3e0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorInternalStateReflection.cpp:60
 extern unsigned char hkbPoseMatchingGeneratorInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbPoseMatchingGeneratorInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbPoseMatchingGeneratorInternalStateClass()
 {
-    hkClass_ctor(hkbPoseMatchingGeneratorInternalStateClass, "hkbPoseMatchingGeneratorInternalState", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbPoseMatchingGeneratorInternalStateClass_Members, 5, 0, 0, 0, 0);
+    hkClass_ctor(hkbPoseMatchingGeneratorInternalStateClass, "hkbPoseMatchingGeneratorInternalState", hkReferencedObjectClass, 40, 0, 0, 0, 0, hkbPoseMatchingGeneratorInternalStateClass_Members, 5, 0, 0, 0, 0);
 }
 
 // @f4 0x142afe450  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorInternalStateReflection.cpp:102

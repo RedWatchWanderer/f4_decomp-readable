@@ -34,7 +34,7 @@ class hknpBody;
 class PlayerCharacter;
 struct hknpShapeCollector;
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float fHk2BSScaleSC_utility;
 extern float fBS2HkScaleSC_utility;
 extern bool bhkNPCollisionObjectBase_bAlwaysReportTransform;
@@ -389,7 +389,7 @@ void printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, bool prt
 
 // src: PC_PDB_2019 0x14027a760
 void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, bool prtLayer, bool prtObj) {
-    NiPoint3 playerPos = pPlayer_2->LastKnownGoodPosition;
+    NiPoint3 playerPos = pPlayer->LastKnownGoodPosition;
     hkVector4f bPos;
     bPos.set(0.0f, 0.0f, 0.0f, 0.0f);
     hkTransformf trans = b.getTransform();
@@ -464,7 +464,7 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
                numPolytope, numScaled, nsphe, numOther);
     }
 
-    PlayerCharacter* player = pPlayer_2;
+    PlayerCharacter* player = pPlayer;
     if (player && player->pParentCell) {
         bhkWorld* world = player->pParentCell->GetHavokWorld();
         if (world && world->spWorldNP) {

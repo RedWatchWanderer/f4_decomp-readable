@@ -17,13 +17,16 @@ history under their own names.
 - Virtual functions called by name, in place of calls through a table.
 - Text and number constants written out, in place of compiler labels.
 - Exception handling written the way the game has it, for 21 more functions.
-- The first original small functions called again, in place of their written-out code (`NiPoint3::Dot`).
+- Original small functions called again, in place of their written-out code: about 690 calls so far, such as `NiPoint3::Dot` and
+  `MemoryManager::Instance`.
+- The game's global variables under their original names (`pPlayer`, not `pPlayer_2`), and over 1,100 pointers to them with the original class.
 
 **Where the names come from.** The debug symbols of the game's 1.10.155 build, and for most of the local variables those of a beta build. The symbol files are not
 here. Most names were placed by programs that line the builds up. Matching machine code does not prove a name, so **some names can be wrong**.
 
-**How it was checked.** All 269,826 functions matched in the last full comparison. One file was changed after that, and was compared on its own. Much of this work was done with AI tools
-(Claude, with reviews by other models).
+**How it was checked.** All 269,826 functions matched in a full comparison of this exact source. For 440 names of constants, members and virtual functions, 60 of them
+made wrong on purpose, AI reviewers judged without knowing which: they found 55 of the 60 and called none of the other 380 wrong. Names of local variables were not part of
+that test. Much of this work was done with AI tools (Claude, with reviews by other models).
 
 **What is still rough.** Most files still have their own copies of the types they use, and many functions still use raw offsets.
 

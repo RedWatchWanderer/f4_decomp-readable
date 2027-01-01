@@ -618,7 +618,8 @@ int hkArrayBase_hkSingletonInitNode_getCapacity(hkArrayBase_hkSingletonInitNode_
 }   // namespace ns_hkArrayBase_hkSingletonInitNode_getCapacity
 
 // @f4 0x1418943d0  Havok/common/base/object/hkSingleton.h:28
-extern void* hkSingleton_hkDummySingleton_s_instance;
+class hkDummySingleton;
+extern hkDummySingleton* hkSingleton_hkDummySingleton_s_instance;
 
 void* hkSingleton_hkDummySingleton_getInstance()
 {

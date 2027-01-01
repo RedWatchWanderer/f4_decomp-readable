@@ -1631,7 +1631,8 @@ namespace ns_CombatMathUtilities_Shutdown {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t uiShapeTypeCounter;
-extern void* CombatMathUtilities_pShapeDataArray;
+namespace CombatMathUtilities { class ShapeData; }
+extern CombatMathUtilities::ShapeData* CombatMathUtilities_pShapeDataArray;
 extern void* CombatMathUtilities_pCheckIntersectionFunctionArray;
 extern void* CombatMathUtilities_pCalculateDistanceFunctionArray;
 void MemoryManager_UpdateInitState(void*, void*);
@@ -11038,7 +11039,7 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5(const void* 
     if (Dot(arShape2->Translation, nx, ny, nz) > 0.0f) {
         support2 += arShape2->Translation;
     }
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5
@@ -11179,7 +11180,7 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_6(Object* arSha
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 support2;
     CombatMathUtilities_CalculateSupport_Box(&support2, arShape2, &negated);
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_6
@@ -11199,7 +11200,7 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_6(Object* a
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 support2;
     CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &negated);
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_6
@@ -11218,7 +11219,7 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_6(Object* arSh
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 offset;
     CombatMathUtilities_CalculateSupport_Cone(&offset, arShape2, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 result = base - offset;
     return result;
 }
 
@@ -11237,7 +11238,7 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_6(Object*
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 support2;
     CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &negated);
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_6
@@ -17969,7 +17970,7 @@ Vector3 CombatMathUtilities_CalculateSupport_Box_2(Object* arShape1, Object* arS
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 support2;
     CombatMathUtilities_CalculateSupport_Box(&support2, arShape2, &negated);
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_2
@@ -18618,7 +18619,7 @@ Vector3 CombatMathUtilities_CalculateSupport_Box_Capsule(Object* arShape1, Objec
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 offset;
     CombatMathUtilities_CalculateSupport_Capsule(&offset, arShape2, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 result = base - offset;
     return result;
 }
 
@@ -18637,7 +18638,7 @@ Vector3 CombatMathUtilities_CalculateSupport_Box_Cone(Object* arShape1, Object* 
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 support2;
     CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &negated);
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_Cone
@@ -18657,7 +18658,7 @@ Vector3 CombatMathUtilities_CalculateSupport_Box_HalfSpace(Object* arShape1, Obj
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 support2;
     CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &negated);
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_HalfSpace
@@ -19310,7 +19311,7 @@ Vector3 CombatMathUtilities_CalculateSupport_Capsule_Box(Object* arShape1, Objec
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 offset;
     CombatMathUtilities_CalculateSupport_Box(&offset, arShape2, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 result = base - offset;
     return result;
 }
 
@@ -19353,7 +19354,7 @@ Vector3 CombatMathUtilities_CalculateSupport_Capsule_HalfSpace(Object* arShape1,
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 support2;
     CombatMathUtilities_CalculateSupport_HalfSpace(&support2, arShape2, &negated);
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_HalfSpace
@@ -19406,7 +19407,7 @@ Vector3 CombatMathUtilities_CalculateSupport_Cone_2(Object* arShape1, Object* ar
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 support2;
     CombatMathUtilities_CalculateSupport_Cone(&support2, arShape2, &negated);
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_2
@@ -19883,7 +19884,7 @@ Vector3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_2(const void* arSha
     if (Dot(arShape2->Translation, nx, ny, nz) > 0.0f) {
         support2 += arShape2->Translation;
     }
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_2
@@ -20037,7 +20038,7 @@ Vector3 CombatMathUtilities_CalculateSupport_Cone_Box(Object* arShape1, Object* 
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 support2;
     CombatMathUtilities_CalculateSupport_Box(&support2, arShape2, &negated);
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_Box
@@ -20080,7 +20081,7 @@ Vector3 CombatMathUtilities_CalculateSupport_Cone_HalfSpace(Object* arShape1, Ob
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 offset;
     CombatMathUtilities_CalculateSupport_HalfSpace(&offset, arShape2, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 result = base - offset;
     return result;
 }
 

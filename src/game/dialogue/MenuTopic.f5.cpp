@@ -118,7 +118,7 @@ class PlayerCharacter : public DialogueMethods<Actor> {
 public:
   static PlayerCharacter *GetSingleton();
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 // The dialogue input is passed as the integer value four.
 extern void PlayerCharacter_SetLastDialogueInput(PlayerCharacter *self, int aeInput);
 extern bool Actor_Request360LOS(Actor *self, Actor *apTarget, int aePriority);
@@ -148,7 +148,7 @@ public:
   bool TestFlag(unsigned bit) const { return (m_uFlags >> bit) & 1; }
 };
 
-inline PlayerCharacter *PlayerCharacter::GetSingleton() { return pPlayer_2; }
+inline PlayerCharacter *PlayerCharacter::GetSingleton() { return pPlayer; }
 
 class RefPtr : public NiPointer<TESObjectREFR> {
 public:
@@ -279,7 +279,7 @@ void MenuTopicManager::UpdateSpeaker() {
               AIProcess_SetTalkingtoPC(ppickactor->pCurrentProcess, true);
             SetSpeaker(spcurrentpickref);
             spspeaker = spcurrentpickref;
-            PlayerCharacter_SetLastDialogueInput(pPlayer_2, SAPR_NONE);
+            PlayerCharacter_SetLastDialogueInput(pPlayer, SAPR_NONE);
             if (spcurrentpickref->GetCurrentScene() &&
                 PlayerCharacter::GetSingleton()->GetCurrentScene() != spcurrentpickref->GetCurrentScene())
               PlayerCharacter::GetSingleton()->SetCurrentScene(spcurrentpickref->GetCurrentScene());
@@ -357,7 +357,7 @@ void MenuTopicManager::UpdateSpeaker() {
       if (boveractor && !bNeedEnterDialogueAction && fButtonShowTimer <= 0.0f &&
           PlayerCharacter::GetSingleton()->GetCurrentScene() && bShowhelpbutton &&
           (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc) || !pact ||
-           Actor_Request360LOS(pPlayer_2, pact, DETECTION_PRIORITY_NORMAL))) {
+           Actor_Request360LOS(pPlayer, pact, DETECTION_PRIORITY_NORMAL))) {
         if (!bAllowInput && BGSScene_DisplayPlayerSpeechChallenge(PlayerCharacter::GetSingleton()->QScene())) {
           DialogueMenuUtils_ShowButtons();
           fMenuStart = 0.0f;
@@ -434,7 +434,7 @@ public:
 };
 
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ObjectHandle&, NiPointer<TESObjectREFR>&);
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern const void* BSInputEnableManager_DebugNameFunctor_lambda_0183a108_vftable[];
@@ -492,9 +492,9 @@ void MenuTopicManager::SetSpeaker(TESObjectREFR* apRef) {
         fNotInMenuTimer = 0.0f;
         hSpeaker = apRef->GetHandle();
         if (!bNeedEnterDialogueAction && fButtonShowTimer <= 0.0f &&
-            pPlayer_2->methods()->GetCurrentScene(pPlayer_2) && bShowhelpbutton &&
-            (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) || !pact || Actor_Request360LOS(pPlayer_2, pact, DETECTION_PRIORITY_NORMAL)) &&
-            !bAllowInput && BGSScene_DisplayPlayerSpeechChallenge(pPlayer_2->methods()->GetCurrentScene(pPlayer_2))) {
+            pPlayer->methods()->GetCurrentScene(pPlayer) && bShowhelpbutton &&
+            (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12) || !pact || Actor_Request360LOS(pPlayer, pact, DETECTION_PRIORITY_NORMAL)) &&
+            !bAllowInput && BGSScene_DisplayPlayerSpeechChallenge(pPlayer->methods()->GetCurrentScene(pPlayer))) {
             DialogueMenuUtils_ShowButtons();
             bAllowInput = true;
         }
@@ -504,8 +504,8 @@ void MenuTopicManager::SetSpeaker(TESObjectREFR* apRef) {
             BSInputEnableManager_AllocateNewLayerImpl(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, pInputLayer, &functor);
         }
         if (pInputLayer) BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, pInputLayer->uiLayerID, 3, false, UserEvents::SENDER_MENU);
-        if (pPlayer_2->methods()->Is3rdPersonVisible(pPlayer_2) && !PlayerCamera_GetDialogueCameraEnteredFrom1stP(BSTSingletonSDMBase_pinstanceS_PlayerCamera))
-            PlayerCharacter_StartDialogueRotation(pPlayer_2, 0, false);
+        if (pPlayer->methods()->Is3rdPersonVisible(pPlayer) && !PlayerCamera_GetDialogueCameraEnteredFrom1stP(BSTSingletonSDMBase_pinstanceS_PlayerCamera))
+            PlayerCharacter_StartDialogueRotation(pPlayer, 0, false);
         ComputeCenterPoint();
     } else if (fNotInMenuTimer >= 0.0f) {
         hSpeaker.iBits = BSUntypedPointerHandle_21_5_hNull;

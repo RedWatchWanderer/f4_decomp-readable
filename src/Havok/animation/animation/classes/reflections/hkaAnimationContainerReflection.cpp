@@ -2052,7 +2052,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hkaAnimationContainerClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern hkClassMember const hkaAnimationContainerClass_Members[];
 
 // Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
@@ -2066,7 +2066,7 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: string in the exe ("hkaAnimationContainer"); named like the bound hkClassInit_ siblings
 void hkClassInit_hkaAnimationContainer()
 {
-    hkClass_ctor(&hkaAnimationContainerClass, "hkaAnimationContainer", &hkReferencedObjectClass_2, 0x60, 0, 0,
+    hkClass_ctor(&hkaAnimationContainerClass, "hkaAnimationContainer", &hkReferencedObjectClass, 0x60, 0, 0,
                   0, 0, hkaAnimationContainerClass_Members, 5, 0, 0, 0, 1);
 }
 

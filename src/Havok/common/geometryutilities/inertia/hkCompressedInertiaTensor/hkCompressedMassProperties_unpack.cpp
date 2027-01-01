@@ -1,6 +1,6 @@
 #include "f4_common.h"
 
-extern const unsigned int hkPackedUnitVector_m_offset_2[4];
+extern const unsigned int hkPackedUnitVector_m_offset[4];
 
 // The packed-vector bias and the SSE refinement constants live in the game's
 // read-only data; bind them to their data symbols for this unit.
@@ -10,7 +10,6 @@ namespace hkMath
 	extern const __declspec(align(16)) int hkMath_hkSse_floatHalf[4];
 }
 
-#define hkPackedUnitVector_m_offset hkPackedUnitVector_m_offset_2
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 

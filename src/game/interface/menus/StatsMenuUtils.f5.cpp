@@ -53,7 +53,7 @@ public:
   MagicTarget magicTarget;
 };
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern float EffectItem_GetMagnitude(const EffectItem *);
 extern int EffectItem_GetDuration(const EffectItem *);
 extern bool BGSEntryPoint_HandleEntryPoint(int, Actor *, ...);
@@ -74,28 +74,28 @@ void GetEffectDisplayInfo(MagicItem *apEffectSource, EffectItem *apEffectInfo,
   if (apEffectSource && apEffectInfo) {
     arMagnitude = EffectItem_GetMagnitude(apEffectInfo);
     BGSObjectInstance spellInstance(apEffectSource, 0),
-        targetInstance(pPlayer_2, 0);
+        targetInstance(pPlayer, 0);
     EffectSetting *setting = apEffectInfo->pEffectSetting;
     float taper = !(setting->iFlags & 0x600) ? setting->fTaperDuration : 0.0f;
     arDuration = EffectItem_GetDuration(apEffectInfo) + taper;
-    MagicTarget *target = &pPlayer_2->magicTarget;
+    MagicTarget *target = &pPlayer->magicTarget;
     float fresistance = target->methods->GetEffectMultiplier(target, apEffectSource,
                                                         apEffectInfo, 0);
     bool noDuration = arDuration == 0 || apEffectInfo->pEffectSetting->Flag(9);
     if (!noDuration) {
-      BGSEntryPoint_HandleEntryPoint(ModifyDuration, pPlayer_2, &spellInstance,
+      BGSEntryPoint_HandleEntryPoint(ModifyDuration, pPlayer, &spellInstance,
                     &targetInstance, &arDuration);
-      BGSEntryPoint_HandleEntryPoint(ModifySpellDuration, pPlayer_2, &spellInstance,
+      BGSEntryPoint_HandleEntryPoint(ModifySpellDuration, pPlayer, &spellInstance,
                     &arDuration);
     }
-    BGSEntryPoint_HandleEntryPoint(ModifyMagnitude, pPlayer_2, &spellInstance,
+    BGSEntryPoint_HandleEntryPoint(ModifyMagnitude, pPlayer, &spellInstance,
                   &targetInstance, &arMagnitude);
-    BGSEntryPoint_HandleEntryPoint(ModifySpellMagnitude, pPlayer_2, &spellInstance,
+    BGSEntryPoint_HandleEntryPoint(ModifySpellMagnitude, pPlayer, &spellInstance,
                   &arMagnitude);
     if (apEffectInfo->pEffectSetting->Flag(19) ||
         apEffectInfo->pEffectSetting->Flag(20)) {
       float magnitudeMult = 1.0f, durationMult = 1.0f;
-      PlayerCharacter *player = pPlayer_2;
+      PlayerCharacter *player = pPlayer;
       GamePlayFormulas_GetDifficultyEffectMultipliers(PlayerCharacter_GetDifficultyLevel(player), EffectItem_IsHostile(apEffectInfo),
                     magnitudeMult, durationMult);
       if (apEffectInfo->pEffectSetting->Flag(19))

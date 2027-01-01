@@ -388,7 +388,7 @@ public:
 };
 
 extern const float real_40000000;   // 2.0: kept as named constants (the literals do not bind; the game reloads them)
-extern unsigned int hPlayer_2;   // a handle the followers are compared with (no name in the symbol map)
+extern unsigned int hPlayer;   // a handle the followers are compared with (no name in the symbol map)
 // A scene node whose first child gives the reference point for the face test (no name in the symbol map).
 extern NiPointer<NiNode> Main_spWorldRoot;
 extern NiPointer<PlayerCharacter> pPlayer;
@@ -463,7 +463,7 @@ void ProcessLists::RunActorUpdate(Actor* apActor, bool abOnlyPackages, float afT
                             pFollowers->RemoveNonFollowers(*apActor);
                             for (BSTArrayIterator<FollowerInfo> it = pFollowers->ActorFollowerArray.begin(), itEnd = pFollowers->ActorFollowerArray.end(); it != itEnd; ++it)
                             {
-                                if ((*it).hFollower.iBits != hPlayer_2)
+                                if ((*it).hFollower.iBits != hPlayer)
                                 {
                                     NiPointer<Actor> sptarget;
                                     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer((*it).hFollower, sptarget);

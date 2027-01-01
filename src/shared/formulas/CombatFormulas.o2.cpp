@@ -1668,7 +1668,7 @@ public:
 extern Actor* TESObjectREFR_pPlayerRefr;
 
 // PlayerCharacter pointer in uninitialized data (set at runtime).
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // Multiplier applied to the stability factor in the case below (initialized data; 1.0 in the file).
 extern float fAimStabilityCrouchedScopeMult_uValue_str;
@@ -1709,7 +1709,7 @@ float CombatFormulas::CalculateAimModelWobble(Actor& arActor)
 {
     ActorValue& rActorValue = ActorValue::QInstance();
     float factorStability = arActor.GetActorValue(*rActorValue.pUnknown020);
-    if (&arActor == TESObjectREFR_pPlayerRefr && arActor.GetFlags2Bits11() - 1 <= 3 && (pPlayer_2->ucFlagsE01 & 4)) {
+    if (&arActor == TESObjectREFR_pPlayerRefr && arActor.GetFlags2Bits11() - 1 <= 3 && (pPlayer->ucFlagsE01 & 4)) {
         factorStability *= fAimStabilityCrouchedScopeMult_uValue_str;
     }
 
@@ -2059,8 +2059,8 @@ public:
 };
 class Actor : public TESObjectREFR {};
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter *pPlayer_2;
-inline PlayerCharacter *GetPlayer() { return pPlayer_2; }
+extern PlayerCharacter *pPlayer;
+inline PlayerCharacter *GetPlayer() { return pPlayer; }
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
@@ -2132,7 +2132,7 @@ public:
 };
 
 static inline float ModExplosionDamage(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, float afDamage) {
-  BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_EXPLOSION_DAMAGE, pPlayer_2, &arWeapon, &afDamage);
+  BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_EXPLOSION_DAMAGE, pPlayer, &arWeapon, &afDamage);
   return afDamage;
 }
 // src: PC_PDB_2019 0x140661c40
@@ -2142,14 +2142,14 @@ float CombatFormulas::GetWeaponDisplayDamage(
   float fretVal = 0.0f;
   float explosionDmg = 0.0f;
   fretVal = CalcWeaponDamage(
-      pPlayer_2,
+      pPlayer,
       static_cast<const TESObjectWEAP::InstanceData *>(
           arWeapon.GetInstanceData()),
       apAmmo, aCondition, 1.0f);
   if (arWeapon.pObject) {
-    BGSObjectInstance playerInstance(pPlayer_2, 0);
+    BGSObjectInstance playerInstance(pPlayer, 0);
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_WEAPON_DAMAGE,
-                                    pPlayer_2, &arWeapon, 0, &fretVal);
+                                    pPlayer, &arWeapon, 0, &fretVal);
   }
   fretVal *= GetPlayer()->actorValues.GetValue(*ActorValue::QInstance().pDamageValue);
   BGSProjectile *pprojectile = arWeapon.pObject ? static_cast<TESObjectWEAP *>(arWeapon.pObject)->GetProjectile(apAmmo, static_cast<const TESObjectWEAP::InstanceData *>(arWeapon.pInstanceData)) : 0;
@@ -2293,7 +2293,7 @@ public:
 };
 
 // Actor pointer in uninitialized data (set at runtime), passed as HandleEntryPoint's Actor argument.
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern SettingT<GameSettingCollection> fDispRangeMinRangeMult;
 extern SettingT<GameSettingCollection> fDispRangeMaxRangeMult;
 
@@ -2304,8 +2304,8 @@ float CombatFormulas::GetWeaponDisplayRange(const BGSObjectInstanceT<TESObjectWE
     fminRange = fmaxRange = 0.0f;
     if (arWeapon.pObject) {
         float fRangeMult = 1.0f;
-        if (pPlayer_2) {
-            BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(0x8D), pPlayer_2, &arWeapon, &fRangeMult);
+        if (pPlayer) {
+            BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(0x8D), pPlayer, &arWeapon, &fRangeMult);
         }
         fminRange = TESObjectWEAP::GetMinRange(arWeapon) * fRangeMult;
         fmaxRange = TESObjectWEAP::GetMaxRange(arWeapon) * fRangeMult;

@@ -59,25 +59,25 @@ struct WaterRenderContext {
 extern __declspec(thread) WaterRenderContext *BSGraphics_pCurContext;
 extern WaterRenderContext *BSGraphics_pDefaultContext;
 
-static inline WaterRenderState &currentState() {
+static inline WaterRenderState &GetRendererShadowState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 static inline void clearTexture(unsigned slot) {
-    WaterRenderState &state = currentState();
+    WaterRenderState &state = GetRendererShadowState();
     if (state.vertexViews[slot]) {
         state.vertexViewsDirty |= 1u << slot;
         state.vertexViews[slot] = 0;
     }
 }
 static inline void resetBlend() {
-    WaterRenderState &state = currentState();
+    WaterRenderState &state = GetRendererShadowState();
     if (state.blendMode != 0) {
         state.dirty |= 16;
         state.blendMode = 0;
     }
 }
 static inline void resetWriteMode() {
-    WaterRenderState &state = currentState();
+    WaterRenderState &state = GetRendererShadowState();
     if (state.writeMode != 1) {
         state.dirty |= 16;
         state.writeMode = 1;
@@ -101,12 +101,12 @@ extern void BSShader_EndTechnique(BSWaterShader *);
 // src: RTTI BSWaterShader, slot 3 of BSShader
 void BSWaterShader::RestoreTechnique(unsigned auiCurrentPass) {
     unsigned uniqueFeature = (auiCurrentPass >> 13) & 15;
-    WaterRenderState &raster = currentState();
+    WaterRenderState &raster = GetRendererShadowState();
     if (raster.cullMode != 1) {
         raster.dirty |= 8;
         raster.cullMode = 1;
     }
-    WaterRenderState &stencil = currentState();
+    WaterRenderState &stencil = GetRendererShadowState();
     if (stencil.stencilMode != 0 || stencil.stencilReference != 255) {
         stencil.dirty |= 4;
         stencil.stencilMode = 0;
@@ -119,7 +119,7 @@ void BSWaterShader::RestoreTechnique(unsigned auiCurrentPass) {
         resetWriteMode();
         resetBlend();
     } else if (uniqueFeature == 9 || uniqueFeature == 10) {
-        WaterRenderState &depth = currentState();
+        WaterRenderState &depth = GetRendererShadowState();
         if (depth.depthMode != 3) {
             depth.dirty |= 4;
             depth.depthMode = 3;
@@ -752,11 +752,11 @@ struct RenderStateBlock {
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
-static inline RenderStateBlock& StateOf(RenderContext* current)
+static inline RenderStateBlock& GetRendererShadowState()
 {
     const size_t stateOffset = 0x1b70;
-    if (current)
-        return RenderField<RenderStateBlock>(current, stateOffset);
+    if (BSGraphics_pCurContext)
+        return RenderField<RenderStateBlock>(BSGraphics_pCurContext, stateOffset);
     return RenderField<RenderStateBlock>(BSGraphics_pDefaultContext, stateOffset);
 }
 
@@ -775,11 +775,11 @@ void BSWaterShader::RestoreGeometry(BSRenderPass* apCurrentPass)
     uint32_t uitechniqueID = Options();
     uint32_t uiuniqueFeature = (flags >> 13) & 0xf;
     if ((flags & 0x40) && uiuniqueFeature == 9)
-        StateOf(BSGraphics_pCurContext).SetBlendMode(3);
+        GetRendererShadowState().SetBlendMode(3);
     if ((uitechniqueID & 0x90) || (uiuniqueFeature - 9) <= 1)
-        StateOf(BSGraphics_pCurContext).ClearViewAndSlot(7);
+        GetRendererShadowState().ClearViewAndSlot(7);
     if ((uitechniqueID >> 9) & 1)
-        StateOf(BSGraphics_pCurContext).ClearViewAndSlot(8);
+        GetRendererShadowState().ClearViewAndSlot(8);
 }
 }   // namespace ns_BSWaterShader_RestoreGeometry
 
@@ -893,7 +893,7 @@ extern DirectX::XMMATRIX BSGraphics_Renderer_GetShaderConstantPointer_tmp;
 extern GraphicsContext* BSGraphics_pDefaultContext;
 extern __declspec(thread) GraphicsContext* BSGraphics_pCurContext;
 
-inline RenderState& GetRenderState() {
+inline RenderState& GetRendererShadowState() {
     GraphicsContext* pCtx = BSGraphics_pCurContext;
     return pCtx ? pCtx->state : BSGraphics_pDefaultContext->state;
 }
@@ -914,7 +914,7 @@ void BSWaterShader::GeometrySetupConstantWorldViewProj(BSGraphics::ConstantGroup
     }
 
     __m128 transAndScale = aWorld.m_TranslateAndScale;
-    const __m128& camPos = GetRenderState().cameraPos;
+    const __m128& camPos = GetRendererShadowState().cameraPos;
     __m128 scale = _mm_shuffle_ps(transAndScale, transAndScale, 0xFF);
     __m128 relPos = _mm_sub_ps(transAndScale, camPos);
     __m128 one = _mm_set1_ps(1.0f);
@@ -928,7 +928,7 @@ void BSWaterShader::GeometrySetupConstantWorldViewProj(BSGraphics::ConstantGroup
     world.r[3] = relPos;
     world.r[2] = _mm_mul_ps(aWorld.m_Rotate[2], scale);
 
-    *mat = DirectX::XMMatrixMultiplyTranspose(world, GetRenderState().viewProj);
+    *mat = DirectX::XMMatrixMultiplyTranspose(world, GetRendererShadowState().viewProj);
 }
 }   // namespace ns_BSWaterShader_GeometrySetupConstantWorldViewProj
 
@@ -1008,7 +1008,7 @@ protected:
     void GeometrySetupConstantTextureProj(BSGraphics::ConstantGroup* constants, const NiTransform& world);
 };
 
-static inline BSGraphics::RendererShadowState& GetShadowState()
+static inline BSGraphics::RendererShadowState& GetRendererShadowState()
 {
     BSGraphics::RendererContext* context = BSGraphics_pCurContext;
     return context ? context->shadowState : BSGraphics_pDefaultContext->shadowState;
@@ -1023,7 +1023,7 @@ void BSWaterShader::GeometrySetupConstantTextureProj(BSGraphics::ConstantGroup* 
         ? reinterpret_cast<DirectX::XMMATRIX*>(apPerGeometryPS->GetConstant(offset)) : &BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
 
     const __m128 translation = aWorld.translationAndScale;
-    const __m128& positionAdjust = GetShadowState().positionAdjust;
+    const __m128& positionAdjust = GetRendererShadowState().positionAdjust;
     const __m128 scale = _mm_shuffle_ps(translation, translation, _MM_SHUFFLE(3, 3, 3, 3));
     __m128 relativeTranslation = _mm_sub_ps(translation, positionAdjust);
     relativeTranslation = _mm_shuffle_ps(relativeTranslation, relativeTranslation, _MM_SHUFFLE(0, 2, 1, 3));
@@ -1034,7 +1034,7 @@ void BSWaterShader::GeometrySetupConstantTextureProj(BSGraphics::ConstantGroup* 
     world.r[0] = _mm_mul_ps(aWorld.m_Rotate[0], scale);
     world.r[3] = relativeTranslation;
     world.r[2] = _mm_mul_ps(aWorld.m_Rotate[2], scale);
-    *mat = DirectX::XMMatrixMultiplyTranspose(world, GetShadowState().textureProjection);
+    *mat = DirectX::XMMatrixMultiplyTranspose(world, GetRendererShadowState().textureProjection);
 }
 }   // namespace ns_BSWaterShader_GeometrySetupConstantTextureProj
 
@@ -1226,7 +1226,7 @@ struct BSWaterShader {
 extern const void* const BSWaterShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSWaterShader@@6BBSReloadShaderI@@@
 extern const void* const BSWaterShader_vftable_BSReloadShaderI[];
-extern void* BSWaterShader_pInstance;
+extern BSWaterShader* BSWaterShader_pInstance;
 void BSShader_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the BSWaterShader vtable)

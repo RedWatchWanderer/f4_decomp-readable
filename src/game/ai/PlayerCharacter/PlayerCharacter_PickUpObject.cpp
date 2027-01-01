@@ -181,7 +181,7 @@ extern class BGSDynamicPersistenceManager *BSTSingletonExplicit_pInstanceS_BGSDy
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned BGSAddToPlayerInventoryEvent_uiIndex;
 extern BGSKeyword *FeaturedItem_DO_pForm;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern NiPointer<Actor> spContainerOwner;
 struct ScopedPickup {
     ScopedPickup() { ++PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter; }
@@ -289,11 +289,11 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
         bool bfeatureditem = apObjREFR->HasKeyword(FeaturedItem_DO_pForm, 0);
         bool flagged =
             bfeatureditem && ExtraDataList_GetExtraFlag(apObjREFR->spExtraList.pPtr, EXTRA_FLAG_PLAYER_HAS_TAKEN);
-        if (bfeatureditem && !flagged && TESObjectREFR_GetOwner(apObjREFR) != Actor_GetNPC(pPlayer_2)) {
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(pCurrentProcess, pPlayer_2, DT_MISCELLANEOUS,
+        if (bfeatureditem && !flagged && TESObjectREFR_GetOwner(apObjREFR) != Actor_GetNPC(pPlayer)) {
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(pCurrentProcess, pPlayer, DT_MISCELLANEOUS,
                           DST_MISC_PLAYER_AQUIRE_FEATURED_ITEM, apObjREFR, 0, false, false, false, false);
             ExtraDataList *extra = apObjREFR->spExtraList.pPtr;
-            ExtraDataList_SetOwnership(extra, Actor_GetNPC(pPlayer_2), false);
+            ExtraDataList_SetOwnership(extra, Actor_GetNPC(pPlayer), false);
         }
         bool remove = false;
         if (!(apObjREFR->iFormFlags & 1) && !pfile && !TESObjectREFR_GetRefPersists(apObjREFR) &&

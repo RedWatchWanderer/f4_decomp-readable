@@ -44,6 +44,7 @@
 #include "types/hknpWorld.h"
 #include "layout/NiAVObject.h"
 #include "layout/NiPointer_NiCollisionObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141d8bbc0  Havok/common/base/config/hkProductFeatures.cxx:50
 namespace ns_hkProductFeatures_initialize {
@@ -5200,18 +5201,10 @@ Entry* BSTScatterTableBase_ctor_MaterialData(Entry* entry)
 }   // namespace ns_BSTScatterTableBase_ctor_MaterialData
 
 // @f4 0x141d93420  bscore/bstscraphashmap.h:32
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTScatterTableScrapAllocator_ctor_MaterialData(void* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* result = MemoryManager::Instance().GetThreadScrapHeap();
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }

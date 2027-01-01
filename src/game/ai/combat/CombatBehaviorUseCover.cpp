@@ -2038,6 +2038,10 @@ struct CombatBehaviorThread
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern float fCombatCoverFlankRestrictionTime_uValue_str;
 extern CombatBlackboardKey<AITimer> CoverFlankRestrictionTimerKey;
 
@@ -2045,7 +2049,7 @@ namespace CombatBehaviorTreeUtils
 {
     inline CombatController* GetCombatController()
     {
-        return CombatBehaviorController_pCurrentThread->pData->pCombatController;
+        return CombatBehaviorAccessors::GetThread()->pData->pCombatController;
     }
 
     inline CombatBlackboard* GetCombatBlackboard()
@@ -10425,6 +10429,10 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;  // the running combat behavior thread
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 class CombatPtr
 {
@@ -10473,7 +10481,7 @@ class CombatBehaviorAttackFromCover : public CombatBehavior, public CombatBehavi
 template <class Behavior, class Event>
 CombatBehaviorEventSink<Behavior, Event>::CombatBehaviorEventSink()
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate<Event> delegate;
     delegate.Ptr.CombatPtr_ctor_CombatBehaviorThread(pthread, static_cast<Behavior*>(this));
     delegate.pFunction = &EvalBehaviorFunction;
@@ -10504,6 +10512,10 @@ struct CombatDelegate_void_CombatSuppressiveFireRequest {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatSuppressiveFireRequest_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegate_void_CombatSuppressiveFireRequest* request, CombatBehaviorThread* context, char* item);
@@ -10513,7 +10525,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegate_void_Comb
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate_void_CombatSuppressiveFireRequest delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttackFromCover;
@@ -10543,6 +10555,10 @@ struct CombatDelegate_void_CombatSuppressiveFireRequest {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatSuppressiveFireRequest_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegate_void_CombatSuppressiveFireRequest* request, CombatBehaviorThread* context, char* item);
@@ -10552,7 +10568,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegate_void_Comb
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorWaitBehindCover(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate_void_CombatSuppressiveFireRequest delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitBehindCover;
@@ -12564,6 +12580,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorAttackFromCover_CombatSu
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -12594,7 +12614,7 @@ extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject1* object = static_cast<EventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
@@ -12608,6 +12628,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorWaitBehindCover {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -12638,7 +12662,7 @@ extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorWaitBehindCover(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject1* object = static_cast<EventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;

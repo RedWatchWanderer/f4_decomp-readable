@@ -2921,6 +2921,10 @@ namespace ns_CombatBehaviorFallbackSelector_NextChildSelector_Update {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object this test reads (+0x148).
 struct ThreadStateMode {
@@ -2936,7 +2940,7 @@ void CombatBehaviorFallbackSelector_NextChildSelector_Enter(void* object);  // t
 // 0x14086ed10; otherwise runs the second step on the state.
 void CombatBehaviorFallbackSelector_NextChildSelector_Update(void* object)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* state = CombatBehaviorAccessors::GetThread();
     if (reinterpret_cast<ThreadStateMode*>(state)->mode != 1) {
         CombatBehaviorThread_Ascend(state);
     } else {

@@ -156,7 +156,7 @@ public:
 extern MainInstance* appMain;
 extern void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
-extern void* pIOManager_2;
+extern void* pIOManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern uint32_t BSPathManager_QInstance_local_static_guard;
 extern uint8_t BSPathManager_QInstance_instance;
@@ -172,7 +172,7 @@ extern ArraySingleton* BSTSingletonSDMBase_pinstanceS_Hazard;
 extern VBase* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern NiRefObject* Main_spMenuRoot;
 extern NiRefObject* Main_sp3DMenuRoot;
-extern TES* tes_2;
+extern TES* tes;
 extern VBase* Sky_pInstance;
 extern VBase* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern NiRefObject* BSParticleSystemManager_spInstance;
@@ -357,12 +357,12 @@ void Main::Shutdown() {
     BSPlatform_BSBethesdaPlatform_KillSDM();
     DeferredDeleter_EnableDeferredDeleter(false);
     DeferredDeleter_DeleteAll();
-    if (pIOManager_2)
-        IOManager_Pause(pIOManager_2);
+    if (pIOManager)
+        IOManager_Pause(pIOManager);
     if (BSTSingletonSDMBase_pinstanceS_ModelLoader)
         ModelLoader_Shutdown(BSTSingletonSDMBase_pinstanceS_ModelLoader);
-    if (pIOManager_2)
-        IOManager_Shutdown(pIOManager_2);
+    if (pIOManager)
+        IOManager_Shutdown(pIOManager);
     VatsEffectControl_Disable(true);
     Main_ShutdownTextureUpdate();
     if ((BSPathManager_QInstance_local_static_guard & 1) == 0) {
@@ -432,7 +432,7 @@ void Main::Shutdown() {
     ProcessLists_DetachTempEffects(BSTSingletonSDMBase_pinstanceS_ProcessLists, true);
     ReleaseNiRef(Main_spMenuRoot);
     ReleaseNiRef(Main_sp3DMenuRoot);
-    if (tes_2->pSky) {
+    if (tes->pSky) {
         delete Sky_pInstance;
         Sky_pInstance = 0;
     }
@@ -457,8 +457,8 @@ void Main::Shutdown() {
     BSMTAManager_KillSDM();
     BSDynamicObjectQueryManager_KillSDM();
     LoadedAreaBound_KillSDM();
-    delete tes_2;
-    tes_2 = 0;
+    delete tes;
+    tes = 0;
     BGSTerrainManager_DeallocateStaticNodes();
     if (BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster) {
         BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster->~ArraySingleton();
@@ -1068,7 +1068,7 @@ struct SceneGraphRoot {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern SceneGraphRoot* Main_spWorldRoot;
-    extern TES* tes_2;
+    extern TES* tes;
     extern bool Main_bGameSystemsShouldUpdate;
     extern ShadowSceneNode* BSShaderManager_St;
     extern bool BSCompoundFrustum_bAllocateFromCache;
@@ -1095,13 +1095,13 @@ void Main::OnIdle_MultiBoundCulling() {
     ScopedContextGuard guard(30);
     NiCamera* camera = Main_spWorldRoot->pCamera;
     BSCullingProcess* culler = DrawWorld_QGeometryListCullingProcess();
-    tes_2->ResetAllMultiBoundNodes(culler, true, true);
+    tes->ResetAllMultiBoundNodes(culler, true, true);
     if (Main_bGameSystemsShouldUpdate) {
         BSShaderManager_St->UpdateOcclusionPlaneVisibility(camera);
         culler->pCamera = camera;
         culler->SetFrustum(camera->m_kViewFrustum);
         BSCompoundFrustum_bAllocateFromCache = true;
-        tes_2->UpdateMultiBoundVisibility(culler);
+        tes->UpdateMultiBoundVisibility(culler);
         BSCompoundFrustum_bAllocateFromCache = false;
     }
 }
@@ -1307,7 +1307,7 @@ public:
 };
 
 extern bool Main_bGameDataLoaded;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern VegetationCollisionSlot BSShaderManager_actorVegetationCollisionsS[4];
 extern float fMaxActorVegetationCollisionDistance_uValue_str;
 extern float fVegetationCollisionActorBaseInfluence_uValue_str;
@@ -1316,7 +1316,7 @@ extern float fVegetationCollisionPAMultiplier_uValue_str;
 
 // src: PC_PDB_2019 0x140d3a5a0
 void Main::OnIdle_UpdateVegetationCollisions() {
-    if (!Main_bGameDataLoaded || bInMenuMode || pPlayer_2->GetInterior()) {
+    if (!Main_bGameDataLoaded || bInMenuMode || pPlayer->GetInterior()) {
         for (unsigned i = 0; i < 4; ++i) {
             BSShaderManager_actorVegetationCollisionsS[i].fRadius = 1.0f;
             BSShaderManager_actorVegetationCollisionsS[i].fHeight = -1.0f;
@@ -1324,7 +1324,7 @@ void Main::OnIdle_UpdateVegetationCollisions() {
         return;
     }
     ActorArena<ActorHandle> actorsA;
-    actorsA.Push(pPlayer_2->GetActorHandle());
+    actorsA.Push(pPlayer->GetActorHandle());
     float fMaxDistSq = fMaxActorVegetationCollisionDistance_uValue_str * fMaxActorVegetationCollisionDistance_uValue_str;
     unsigned uiSize = sortedVisibleHighActorsABase.size;
     if (uiSize) {
@@ -1921,10 +1921,10 @@ namespace
 }
 
 extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-extern TES* tes_2;
-extern IOManager* pIOManager_2;
+extern TES* tes;
+extern IOManager* pIOManager;
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -1970,57 +1970,57 @@ void Main::PerformGameReset()
 	bOnIdle = false;
 	SendHUDMessage::CloseHUD();
 	BSTSingletonSDMBase_pinstanceS_PipboyDataManager->Clear();
-	tes_2->ShowLoadingMenu(0, false, bFullReset);
+	tes->ShowLoadingMenu(0, false, bFullReset);
 	if (bFullReset) {
-		pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_5);
+		pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_5);
 	}
-	tes_2->CancelMasterFileLoads();
+	tes->CancelMasterFileLoads();
 	BSTSingletonSDMBase_pinstanceS_GameVM->StartSaveLoad();
 	TESAudio::StopPlayerHeartbeatSound();
-	pPlayer_2->StopLowHealthIMod();
+	pPlayer->StopLowHealthIMod();
 	bool bChangesAllowed = pSaveLoadGame->GetChangesAllowed();
 	pSaveLoadGame->SetChangesBlocked(true);
 	BSAudioManager_QInstance()->KillAll(false, 1000);
 	BSTSingletonSDMBase_pinstanceS_VATS->SetMode(VATS::VATS_MODE_NONE);
 	BSPathManager::QInstance().CancelCurrentPathsAndPause();
-	if (pPlayer_2->pParentCell) {
-		pPlayer_2->pParentCell->RemoveReference(pPlayer_2);
+	if (pPlayer->pParentCell) {
+		pPlayer->pParentCell->RemoveReference(pPlayer);
 	}
-	DetachPlayer3D(pPlayer_2->Get3D(true));
-	DetachPlayer3D(pPlayer_2->Get3D(false));
-	bhkCharacterController* pcharConPlayer = pPlayer_2->GetCharController();
+	DetachPlayer3D(pPlayer->Get3D(true));
+	DetachPlayer3D(pPlayer->Get3D(false));
+	bhkCharacterController* pcharConPlayer = pPlayer->GetCharController();
 	if (pcharConPlayer && pcharConPlayer->GetWorldImpl()) {
 		pcharConPlayer->GetWorldImpl()->UnregisterCharacterForNextUpdate(*pcharConPlayer);
 	}
-	tes_2->ClearAllCells(false, false);
-	tes_2->ClearTransitionCells();
+	tes->ClearAllCells(false, false);
+	tes->ClearTransitionCells();
 	BSTSingletonSDMBase_pinstanceS_ProcessLists->ChangeProcessLevelTempList();
-	tes_2->iCurrentGridX = 0x7FFFFFFF;
-	tes_2->iCurrentGridY = 0x7FFFFFFF;
+	tes->iCurrentGridX = 0x7FFFFFFF;
+	tes->iCurrentGridY = 0x7FFFFFFF;
 	unsigned int uiOldContext = etMemContextS;
 	etMemContextS = 0x4B;
 	BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->ClearAllObstacles();
 	etMemContextS = uiOldContext;
 	DeferredDeleter::DeleteAll();
 	NiObjectGarbage::ClearAll(false);
-	pPlayer_2->Show1stPerson(true);
-	pPlayer_2->Set3D(0, true);
+	pPlayer->Show1stPerson(true);
+	pPlayer->Set3D(0, true);
 	if (!bFullReset) {
 		pSaveLoadGame->RevertAllChanges();
 		BSTSingletonSDMBase_pinstanceS_ProcessLists->ChangeProcessLevelTempList();
 		BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitPackageLocationsQueue();
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->UpdateAutoCalcNPCs();
 	}
-	tes_2->CleanupTemporaryParticleCache();
+	tes->CleanupTemporaryParticleCache();
 	if (BGSTerrainManager_pActiveManager) {
 		BGSTerrainManager_pActiveManager->UnloadAll(true, false);
 	}
-	tes_2->PurgeBufferedCells();
+	tes->PurgeBufferedCells();
 	pSaveLoadGame->SetChangesBlocked(!bChangesAllowed);
 	appMain->ClearResetRequest();
 	appMain->bOnIdle = bWasOnIdle;
 	BSTSingletonSDMBase_pinstanceS_GameVM->EndSaveLoad();
-	tes_2->ResumeMasterFileLoads();
+	tes->ResumeMasterFileLoads();
 	if (bFullReset) {
 		TaskQueueInterface_pInstance->FlushQueues();
 		pSaveLoadGame->SetChangesBlocked(true);
@@ -2083,7 +2083,7 @@ void Main::PerformGameReset()
 		if (Main_spWorldRoot->GetArrayCount() > 0)
 			pChild = Main_spWorldRoot->GetAt(0);
 		pCamera->SetCameraRoot(pChild);
-		pPlayer_2->InitScripts();
+		pPlayer->InitScripts();
 		BSTextureStreamer::RefreshFromSources();
 		BSTSingletonImplicit<StageEventSource>::QInstance().Notify(MainStatus::StageEvent(2));
 		if (!BSTSingletonSDMBase_pinstanceS_DynamicNavmesh) {
@@ -2095,7 +2095,7 @@ void Main::PerformGameReset()
 		bFullReset = false;
 	}
 	MainMenu::OpenMainMenu(false);
-	tes_2->HideLoadingMenu(0, false, -1.0f, false);
+	tes->HideLoadingMenu(0, false, -1.0f, false);
 	BSPathManager::QInstance().Resume();
 	CleanUpWorld();
 	Main_bDoneNewOrLoad = false;
@@ -2939,8 +2939,8 @@ public:
 
 class UnkManager;
 
-extern NiPointer<PlayerCharacter> pPlayer_2;
-extern ObjectRefHandle hPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
+extern ObjectRefHandle hPlayer;
 extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
@@ -2955,18 +2955,18 @@ bool TESDataHandler_CheckModsLoaded(void* object, uint32_t arg);
 void Main_CreatePlayerCharacter()
 {
     AllocatorContext context(0x66);
-    pPlayer_2 = new PlayerCharacter();
-    TESForm_SetInGameFormFlags(pPlayer_2, 0x40, true);
-    hPlayer_2 = BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(pPlayer_2);
-    pPlayer_2->SetFormID(0x14, true);
+    pPlayer = new PlayerCharacter();
+    TESForm_SetInGameFormFlags(pPlayer, 0x40, true);
+    hPlayer = BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(pPlayer);
+    pPlayer->SetFormID(0x14, true);
     if (BSTSingletonSDMBase_pinstanceS_PlayerRegionState) {
         BSTSingletonSDMBase_pinstanceS_PlayerRegionState->Unk00(0);
         BSTSingletonSDMBase_pinstanceS_PlayerRegionState = 0;
     }
-    BSTSingletonSDM_InitSDM_PlayerRegionState(pPlayer_2.ptr);
-    BGSPlayerMusicChanger_SetPlayer(BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance(), pPlayer_2);
-    TESAudio_InitSDM(pPlayer_2);
-    PlayerCharacter* player = pPlayer_2;
+    BSTSingletonSDM_InitSDM_PlayerRegionState(pPlayer.ptr);
+    BGSPlayerMusicChanger_SetPlayer(BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance(), pPlayer);
+    TESAudio_InitSDM(pPlayer);
+    PlayerCharacter* player = pPlayer;
     player->unkE02_6 = TESDataHandler_CheckModsLoaded(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0);
 }
 }   // namespace ns_Main_CreatePlayerCharacter
@@ -3279,7 +3279,7 @@ extern "C" {
 extern uint8_t bUsePlayerFlyMountSpeedScale_uValue_str;
 extern float fPlayerFlyMountMinSpeed_uValue_str;
 extern int32_t iPlayerFlyMountHighQueuedRefCount_uValue_str;
-extern void* tes_2;
+extern void* tes;
 float Actor_GetNormalizedSpeedFromMoveMode(void* provider, uint32_t first, uint32_t second);
 void TES_ForEachBufferedCell_lambda_d5ea5ca5(void* manager, CountRef* out);
 }
@@ -3299,7 +3299,7 @@ void ApplyPlayerFlyMountSpeedScaling(Source* aspMount, Holder* aspRequest)
     uint32_t queuedRefCount = 0;
     CountRef countRef;
     countRef.queuedRefCount = &queuedRefCount;
-    TES_ForEachBufferedCell_lambda_d5ea5ca5(tes_2, &countRef);
+    TES_ForEachBufferedCell_lambda_d5ea5ca5(tes, &countRef);
 
     int32_t maxCount = iPlayerFlyMountHighQueuedRefCount_uValue_str;
     queuedRefCount = queuedRefCount < static_cast<uint32_t>(maxCount) ? queuedRefCount : static_cast<uint32_t>(maxCount);

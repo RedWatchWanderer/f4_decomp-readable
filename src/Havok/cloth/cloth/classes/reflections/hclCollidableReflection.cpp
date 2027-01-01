@@ -75,14 +75,14 @@ void** hclCollidable_ctor_hkFinishLoadedObjectFlag(void** apThis)
 
 // @f4 0x142b0bf60  Havok/cloth/cloth/classes/reflections/hclCollidableReflection.cpp:67
 extern unsigned char hclCollidableClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hclCollidableClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hclCollidableClass()
 {
-    hkClass_ctor(hclCollidableClass, "hclCollidable", hkReferencedObjectClass_2, 144, 0, 0, 0, 0, hclCollidableClass_Members, 8, 0, 0, 0, 3);
+    hkClass_ctor(hclCollidableClass, "hclCollidable", hkReferencedObjectClass, 144, 0, 0, 0, 0, hclCollidableClass_Members, 8, 0, 0, 0, 3);
 }
 
 // @f4 0x142b0bfd0  Havok/cloth/cloth/classes/reflections/hclCollidableReflection.cpp:109

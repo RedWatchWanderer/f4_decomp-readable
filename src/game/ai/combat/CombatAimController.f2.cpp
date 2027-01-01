@@ -623,7 +623,7 @@ public:
 };
 
 extern float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(TESObjectREFR const *, TESObjectREFR const *);
-extern ActorHandle hPlayer_2;
+extern ActorHandle hPlayer;
 extern float fCombatAimMeleeHighPriorityPlayerUpdateTime_uValue_str, fCombatAimMeleeHighPriorityUpdateTime_uValue_str, fCombatAimMeleeUpdateTime_uValue_str, AITimer_fTimer;
 class CombatTrackTargetAimController : public CombatAimController {
 public:
@@ -670,7 +670,7 @@ void CombatMeleeAimController::Update() {
                                   ? ActorHandle(pCombatController->hTarget)
                                   : ActorHandle(BSUntypedPointerHandle_21_5_hNull));
     duration =
-        target.value == hPlayer_2.value ? fCombatAimMeleeHighPriorityPlayerUpdateTime_uValue_str : fCombatAimMeleeHighPriorityUpdateTime_uValue_str;
+        target.value == hPlayer.value ? fCombatAimMeleeHighPriorityPlayerUpdateTime_uValue_str : fCombatAimMeleeHighPriorityUpdateTime_uValue_str;
   } else
     duration = fCombatAimMeleeUpdateTime_uValue_str;
   UpdateTimer.Start(duration);

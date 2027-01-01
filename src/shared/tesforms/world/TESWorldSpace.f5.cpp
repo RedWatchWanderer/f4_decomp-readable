@@ -544,7 +544,7 @@ public:
 };
 
 // The game's TES singleton.
-extern TES* tes_2;     // src: reasoned name (the TES singleton)
+extern TES* tes;     // src: reasoned name (the TES singleton)
 
 // The clearance added to each actor's radius around a landing marker.
 extern float fDragonLandingZoneClearRadius_uValue_str;    // src: reasoned name (landing clearance padding)
@@ -570,7 +570,7 @@ bool FindClosestLandingZoneFunctor::IsLandingAreaClear(TESObjectREFR* apLandingM
     // cell test lays out the exits and the saved registers differently.
     bool bClear = true;
     // Only a marker in a loaded cell can have actors around it.
-    if (tes_2->IsCellLoaded(apLandingMarker->pParentCell, true)) {
+    if (tes->IsCellLoaded(apLandingMarker->pParentCell, true)) {
         ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         for (uint32_t i = 0; i < pLists->HighActorHandleArray.size; ++i) {
             // Look each actor up; the holder drops the reference at the end of the pass.

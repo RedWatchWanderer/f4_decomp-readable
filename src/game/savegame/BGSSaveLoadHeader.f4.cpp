@@ -155,7 +155,7 @@ protected:
 
 extern const char *pSaveGameHeaderString;
 extern BGSSaveLoadManager *pSaveLoadManager;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern unsigned BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO, BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO_y;
 extern unsigned __int64 BGSSaveLoadFile_Write(BGSSaveLoadFile *self, void const *apBuffer, unsigned __int64 aiBytes);
 extern int BGSSaveLoadManager_GetMajorVersion(BGSSaveLoadManager *self);
@@ -185,8 +185,8 @@ void BGSSaveLoadHeader::SaveHeader(BGSSaveLoadFile *apFile, NiPointer<NiTexture>
   saveBuffer.SaveData(&iversion, sizeof(iversion));
   int isaveGameNumber = pSaveLoadManager->iCurrentSaveGameNumber;
   saveBuffer.SaveData(&isaveGameNumber, sizeof(isaveGameNumber));
-  saveBuffer.SaveString(TESObjectREFR_GetBaseFullName(pPlayer_2), 0);
-  unsigned iplayerLevel = Actor_GetLevel(pPlayer_2);
+  saveBuffer.SaveString(TESObjectREFR_GetBaseFullName(pPlayer), 0);
+  unsigned iplayerLevel = Actor_GetLevel(pPlayer);
   saveBuffer.SaveData(&iplayerLevel, sizeof(iplayerLevel));
   char pplayTime[260];
   char plocation[260];
@@ -194,12 +194,12 @@ void BGSSaveLoadHeader::SaveHeader(BGSSaveLoadFile *apFile, NiPointer<NiTexture>
   saveBuffer.SaveString(plocation, 0);
   BGSSaveLoadManager_GetPlayTimeString(pSaveLoadManager, pplayTime, true);
   saveBuffer.SaveString(pplayTime, 0);
-  TESNPC *pplayerRef = reinterpret_cast<TESNPC *>(pPlayer_2->data.pObjectReference);
+  TESNPC *pplayerRef = reinterpret_cast<TESNPC *>(pPlayer->data.pObjectReference);
   saveBuffer.SaveString(pplayerRef->pFormRace->GetName(), 0);
   unsigned short isex = static_cast<unsigned short>(TESActorBase_GetSex(pplayerRef));
   saveBuffer.SaveData(&isex, sizeof(isex));
-  float fprogress = PlayerCharacter_GetLevelProgress(pPlayer_2);
-  float fthreshold = PlayerCharacter_GetLevelThreshold(pPlayer_2);
+  float fprogress = PlayerCharacter_GetLevelProgress(pPlayer);
+  float fthreshold = PlayerCharacter_GetLevelThreshold(pPlayer);
   saveBuffer.SaveData(&fprogress, sizeof(fprogress));
   saveBuffer.SaveData(&fthreshold, sizeof(fthreshold));
   SYSTEMTIME localTime;

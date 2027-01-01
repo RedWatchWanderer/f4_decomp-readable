@@ -70,7 +70,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hkbBindableClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern hkClassMember const hkbBindable_Members[];
 
 // Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
@@ -84,5 +84,5 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: string in the exe ("hkbBindable"); named like the bound hkClassInit_ siblings
 void hkClassInit_hkbBindable()
 {
-    hkClass_ctor(&hkbBindableClass, "hkbBindable", &hkReferencedObjectClass_2, 0x30, 0, 0, 0, 0, hkbBindable_Members, 4, 0, 0, 0, 0);
+    hkClass_ctor(&hkbBindableClass, "hkbBindable", &hkReferencedObjectClass, 0x30, 0, 0, 0, 0, hkbBindable_Members, 4, 0, 0, 0, 0);
 }

@@ -1071,7 +1071,7 @@ public:
 	virtual void AttachChild(unsigned __int64, unsigned char);
 };
 
-extern unsigned __int64 tes_2;
+extern unsigned __int64 tes;
 extern NiNode* BGSTerrainManager_spLODRoot;
 unsigned __int64 TES_GetWorldSpace(unsigned __int64);
 unsigned __int64 TESWorldSpace_GetTerrainManager(unsigned __int64, unsigned int);
@@ -1081,10 +1081,10 @@ void Explosion::AttachDistant()
 	unsigned __int64 r0 = V140();
 	if (r0)
 	{
-	unsigned __int64 worldSpace = TES_GetWorldSpace(tes_2);
+	unsigned __int64 worldSpace = TES_GetWorldSpace(tes);
 	if (worldSpace)
 	{
-	unsigned __int64 worldSpace2 = TES_GetWorldSpace(tes_2);
+	unsigned __int64 worldSpace2 = TES_GetWorldSpace(tes);
 	unsigned __int64 terrainManager = TESWorldSpace_GetTerrainManager(worldSpace2, 0);
 	if (terrainManager)
 	{

@@ -57,7 +57,7 @@ public:
     TESObjectCELL* pInteriorCell;   // 58
 };
 
-extern "C" TES* tes_2;
+extern "C" TES* tes;
 
 namespace BSPrecomputedVisibility
 {
@@ -215,7 +215,7 @@ private:
 void BGSTerrainNode::UpdateWaterVisibility(NiNode* apWaterNode)
 {
     const bool& bwater = (uiNodeState >> 14) & 1;
-    bool bcullWater = bwater && !tes_2->pInteriorCell;
+    bool bcullWater = bwater && !tes->pInteriorCell;
     uint32_t uiChildCount = apWaterNode->m_kChildren.GetSize();
     if (!bcullWater) {
         for (uint32_t i = 0; i < uiChildCount; ++i)
@@ -229,7 +229,7 @@ void BGSTerrainNode::UpdateWaterVisibility(NiNode* apWaterNode)
             for (uint32_t segment = 0; segment < uiNumSegments; ++segment) {
                 TESObjectCELL* pcellC = cellCache[segment];
                 bool benabled = psegmentData->GetSegmentEnabled(segment, 0xff);
-                if (!psegmentData->GetSegmentEmpty(segment, 0xff) && tes_2->IsCellLoaded(pcellC, true)
+                if (!psegmentData->GetSegmentEmpty(segment, 0xff) && tes->IsCellLoaded(pcellC, true)
                     && BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->IsCellVisibilityActive(pcellC->iFormID)) {
                     if (benabled)
                         psegmentData->DisableSegment(segment, 0xff, false);
@@ -249,7 +249,7 @@ class TES;
 class TESWorldSpace;
 
 
-extern TES* tes_2;
+extern TES* tes;
 
 extern TESWorldSpace* TES_GetWorldSpace(const TES* self);
 extern TESObjectCELL* TESWorldSpace_GetCellFromKey(const TESWorldSpace* self, unsigned int auiKey);
@@ -337,7 +337,7 @@ public:
 void BGSTerrainNode::BuildCellCache(BSScrapArray<TESObjectCELL*>& arCellCache) const
 {
     unsigned int level = (uiNodeState >> 21) & 0x3fc;
-    TESWorldSpace* worldSpace = TES_GetWorldSpace(tes_2);
+    TESWorldSpace* worldSpace = TES_GetWorldSpace(tes);
     short baseYC = sBaseCellY;
     short baseXC = sBaseCellX;
     BSScrapArray<TESObjectCELL*> cellCache;

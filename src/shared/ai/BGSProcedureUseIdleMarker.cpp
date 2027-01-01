@@ -2358,12 +2358,12 @@ void ResetAndReserveScrapArrayFor8ByteEntries(uint8_t* fields, uint32_t aiReserv
 
 // @f4 0x14070b790  shared/ai/BGSProcedure.h:342
 extern "C" {
-    extern void* kProcedureUseIdleMarkerParamTypes_2[];
+    extern void* kProcedureUseIdleMarkerParamTypes[];
 }
 
 extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureUseIdleMarkerParamTypes(void* unused_rcx, uint32_t edx) {
     uint64_t index = (uint64_t)edx * 3;
-    return kProcedureUseIdleMarkerParamTypes_2[index];
+    return kProcedureUseIdleMarkerParamTypes[index];
 }
 
 // @f4 0x14070b7b0  shared/ai/BGSProcedure.h:336

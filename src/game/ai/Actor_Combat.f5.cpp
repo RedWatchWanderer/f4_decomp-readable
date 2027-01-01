@@ -1333,7 +1333,7 @@ public:
     T* m_pObject;
 };
 
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 template <class T> inline T Clamp(T aValue, T aMin, T aMax)
 {
@@ -1385,7 +1385,7 @@ bool Actor::GetFireLocationOffset(BGSEquipIndex aEquipIndex, ActorStance const& 
                 NiPoint3 kLow = Lerp(kP00, kP10, fFracX);
                 NiPoint3 kHigh = Lerp(kP01, kP11, fFracX);
                 arFireLocationOffset = Lerp(kLow, kHigh, fFracY);
-            } else if (this == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsInThirdPersonView()) {
+            } else if (this == TESObjectREFR_pPlayerRefr && !pPlayer->IsInThirdPersonView()) {
                 float fHeight = GetStanceLocationHeight(ACTOR_STANCE_LOCATION_DEFAULT, GetFullStance());
                 arFireLocationOffset = NiPoint3(pData->FireLocation.x, pData->FireLocation.y, pData->FireLocation.z - fHeight);
                 ActorUtils::ApplyActorRotation(NiPoint3(arAimAngles.y, 0.0f, arAimAngles.x), arFireLocationOffset);

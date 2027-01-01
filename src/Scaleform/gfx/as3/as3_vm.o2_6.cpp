@@ -3631,7 +3631,7 @@ struct MemoryHeap {
     virtual void Free(__int64);
 };
 
-extern __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 __int64 Scaleform_GFx_AS3_Value_ReleaseInternal(__int64);
 
 __int64 Scaleform_GFx_AS3_VSBase_PopBack(__int64 obj)
@@ -13009,7 +13009,7 @@ struct MemoryHeap
     virtual void Free(void* owner) = 0;
 };
 
-extern MemoryManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* holder);
 
 void Value::Release()
@@ -14882,7 +14882,7 @@ struct MemoryHeap {
     virtual void Free(__int64);
 };
 
-extern __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 __int64 Scaleform_GFx_AS3_EventChains_FindObjectIndexInChain(__int64, __int64, __int64, __int64);
 
 void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int evtId, __int64 value2)

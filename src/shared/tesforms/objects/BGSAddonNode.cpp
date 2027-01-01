@@ -264,7 +264,8 @@ extern "C" void InitAddonLoopingSound(BGSAddonNodeSoundHandleExtra* self, void* 
 
 // The derived vtable and the base-class argument.  src: reasoned name
 extern "C" char BGSAddonNodeSoundHandleExtra_vftable[];
-extern "C" void* BGSAddonNodeSoundHandleExtra_pTag;
+class BSFixedString;
+extern "C" BSFixedString* BGSAddonNodeSoundHandleExtra_pTag;
 
 // Constructs the object and initialises it from the two arguments.
 // src: reasoned name
@@ -325,7 +326,8 @@ void BGSAddonNodeSoundHandleExtra_InitSDM()
 namespace ns_BGSAddonNodeSoundHandleExtra_KillSDM {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* BGSAddonNodeSoundHandleExtra_pTag;
+class BSFixedString;
+extern BSFixedString* BGSAddonNodeSoundHandleExtra_pTag;
 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
@@ -2663,7 +2665,8 @@ uint16_t Object1402e4050::BGSAddonNode_GetMasterParticleCap()
 
 // @f4 0x1402e4060  bsmain/BSParticleSystemManager.h:90
 // A global singleton pointer.
-extern void* BSParticleSystemManager_spInstance;
+class BSParticleSystemManager;
+extern BSParticleSystemManager* BSParticleSystemManager_spInstance;
 
 // Returns the singleton stored at BSParticleSystemManager_spInstance.
 void* BSParticleSystemManager_GetMasterParticleSystemManager()

@@ -4008,7 +4008,7 @@ class Projectile : public TESObjectREFR {
 public:
   virtual bool RunTargetPick();
 };
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern const __m128 DirectX_g_XMInfinity;
 extern bhkWorld *TESObjectCELL_GetbhkWorld(const TESObjectCELL *);
 extern void Projectile_ComputeCastInfo(const Projectile *, const bhkWorld &, NiPoint3A &, NiPoint3A &, CFilter &);
@@ -4054,7 +4054,7 @@ bool Projectile::RunTargetPick() {
       hknpAllHitsCollector collector;
       pd.pnpCollector = &collector;
       pd.eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
-      bhit = bhkWorld_PickObject(TESObjectCELL_GetbhkWorld(pPlayer_2->GetParentCell()), pd);
+      bhit = bhkWorld_PickObject(TESObjectCELL_GetbhkWorld(pPlayer->GetParentCell()), pd);
       if (bhit)
         bhit = Projectile_ProcessTargetPick(pd, this);
       if (pd.bPickFailed)
@@ -4943,7 +4943,7 @@ private:
 
 // src: modding-community layout (the player as a reference, the player character)
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140fd0f10
 bool Projectile::GetFireNodePos(NiPoint3& arPos) const
@@ -4961,7 +4961,7 @@ bool Projectile::GetFireNodePos(NiPoint3& arPos) const
     // Q14: the looked-up pointer is copied into a second holder that owns the release; a single holder with a
     // destructor compiles to different code. The handle is handed over as a copy from the getter.
     BSScopedHandleRef<TESObjectREFR> spshooter(LookupRefByHandle(GetShooterHandle()));
-    if (spshooter && spshooter == TESObjectREFR_pPlayerRefr && !pPlayer_2->Virtual8e())
+    if (spshooter && spshooter == TESObjectREFR_pPlayerRefr && !pPlayer->Virtual8e())
         arPos += spshooter->location;
 
     return spfirenode != 0;
@@ -5740,8 +5740,8 @@ public:
   Methods *methods;
 };
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter *pPlayer_2;
-extern unsigned hPlayer_2;
+extern PlayerCharacter *pPlayer;
+extern unsigned hPlayer;
 struct Camera {
   char state[64];
   int mode;
@@ -5787,12 +5787,12 @@ void Projectile::AimProjectile() {
     return;
   NiAVObject *pfireObj = Projectile_GetFireNode(this);
   if (pfireObj) {
-    if (flag(21) && hShooter == hPlayer_2) {
-      float flooking = Actor_GetLooking(pPlayer_2);
-      float heading = Actor_IsOnMount(pPlayer_2)
-                          ? Actor_GetAimHeading(pPlayer_2)
-                          : pPlayer_2->methods->heading(pPlayer_2);
-      PlayerCharacter_ApplyAutoAimActor(pPlayer_2, this, pfireObj, angle.z, angle.x, &position,
+    if (flag(21) && hShooter == hPlayer) {
+      float flooking = Actor_GetLooking(pPlayer);
+      float heading = Actor_IsOnMount(pPlayer)
+                          ? Actor_GetAimHeading(pPlayer)
+                          : pPlayer->methods->heading(pPlayer);
+      PlayerCharacter_ApplyAutoAimActor(pPlayer, this, pfireObj, angle.z, angle.x, &position,
                     heading, flooking);
     }
     if (!flag(17)) {
@@ -6177,7 +6177,7 @@ struct ProcessLists {
     TESObjectREFR* pAmmoContainer;
 };
 
-extern ProcessLists* pPlayer_2;
+extern ProcessLists* pPlayer;
 extern TESAmmo* AmmoJunkJet_DO_pForm;
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle& arHandle, NiPointer<TESObjectREFR>& arSmartPointer);
@@ -6239,7 +6239,7 @@ public:
 TESBoundObject* Projectile::HandleAmmoRefLaunch(const ProjectileLaunchData& arData)
 {
     TESBoundObject* pAmmoObject = 0;
-    TESObjectREFR* pammoRef = pPlayer_2->pAmmoContainer;
+    TESObjectREFR* pammoRef = pPlayer->pAmmoContainer;
     if (pammoRef && arData.pFromAmmo) {
         BSScrapArray<uint32_t> miscItemIndices(pammoRef->GetInventoryItemCount());
         BGSInventoryList* pList = pammoRef->pInventoryList;

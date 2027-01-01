@@ -30,7 +30,7 @@ public:
 };
 class hknpSphereShape : public hkReferencedObject {public:static hknpSphereShape* createSphereShape(const hkVector4f&,float);};
 class TES {public:TESObjectCELL* GetSkyCell() const;};
-extern "C" TES* tes_2;   // the TES singleton
+extern "C" TES* tes;   // the TES singleton
 extern const float fHk2BSScaleSC_HeightFieldCaster;                         // fHk2BSScaleSC (this file's copy)
 static const float fBS2HkScaleSC_HeightFieldCaster = 1.0f / fHk2BSScaleSC_HeightFieldCaster;  // fBS2HkScaleSC (this file's copy, dynamically initialized)
 extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;   // the zero vector (sphere centre)
@@ -55,5 +55,5 @@ HeightFieldCaster::HeightFieldCaster(TESObjectCELL* apCell,hknpBSMaterialPropert
     fRadius=afRadius;
     fMaxHeight=scale*afMaxHeight;
     spShape.setAndDontIncrementRefCount(hknpSphereShape::createSphereShape(g_vectorfConstants_2_m128_f32_0,radius));
-    pSkyCell=tes_2->GetSkyCell();
+    pSkyCell=tes->GetSkyCell();
 }

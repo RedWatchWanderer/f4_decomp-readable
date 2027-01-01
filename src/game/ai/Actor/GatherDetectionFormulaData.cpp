@@ -253,7 +253,7 @@ class ActorVirtuals : public Actor
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern BGSKeyword* DetectWhileSleepingKeywordDO_SC_pForm;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const char IMovementQueryDeltas_TypeString;
 extern const float DEG_1_Actor;
 extern float DEG_90_Actor, DEG_180_Actor, DEG_360_Actor;
@@ -438,7 +438,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
         arDetectionData.bTargetInCover =
             ((target.nStance >= 2 && target.nStance <= 5) ||
              (&target == TESObjectREFR_pPlayerRefr &&
-              (pPlayer_2->CoverData.ePeekState || pPlayer_2->CoverData.fPeekTimer >= 0))) &&
+              (pPlayer->CoverData.ePeekState || pPlayer->CoverData.fPeekTimer >= 0))) &&
             InCoverArc(target, actor);
         arDetectionData.fTargetSneakSkill = GetValue(target, ActorValue::QInstance().pSNEAK);
         arDetectionData.fTargetAgility = GetValue(target, ActorValue::QInstance().pAGILITY);

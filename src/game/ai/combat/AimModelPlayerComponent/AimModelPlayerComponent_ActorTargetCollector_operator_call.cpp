@@ -101,7 +101,7 @@ public:
 template<class T, class Compare, class Allocator, class V>
 unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>&, const V&, Compare&);
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern SettingT<INISettingCollection> fAimModelPlayerSnapMaxDist;
 extern SettingT<INISettingCollection> fAimModelPlayerSnapCapsuleRadius;
 
@@ -167,7 +167,7 @@ bool AimModelPlayerComponent::ActorTargetCollector::operator()(const ActorHandle
         float worst = Actors.size >= 4 ?
             ((Actors.uiUnknown00 & 0x80000000u) ? Actors.ExtendedBuffer :
              Actors.pUnknown08)[Actors.size - 1].fAimDeviation : FLT_MAX;
-        if (aimDeviation < worst && actor.m_pObject->GetHostileToActor(pPlayer_2)) {
+        if (aimDeviation < worst && actor.m_pObject->GetHostileToActor(pPlayer)) {
             if (Actors.size >= 4)
                 Actors.RemoveLast();
             ActorTarget target;

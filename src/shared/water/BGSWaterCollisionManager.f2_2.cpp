@@ -106,7 +106,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x145aa4288
-extern TES* tes_2;
+extern TES* tes;
 
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -165,7 +165,7 @@ namespace BGSWaterCollisionManager
         location.z = bhkUtilFunctions::HkToBS(pos.getComponent(2).getReal());
 
         float flandHeight = afWaterHeight;
-        if (!tes_2->pInteriorCell && tes_2->GetLandHeight(location, flandHeight) && flandHeight > afWaterHeight)
+        if (!tes->pInteriorCell && tes->GetLandHeight(location, flandHeight) && flandHeight > afWaterHeight)
         {
             return;
         }

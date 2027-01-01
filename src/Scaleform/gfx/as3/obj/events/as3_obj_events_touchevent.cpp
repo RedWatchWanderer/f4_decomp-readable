@@ -15824,7 +15824,7 @@ struct MemoryHeap
     virtual void Free(AppLifecycleEvent* object);
 };
 
-extern LocalManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(uint32_t* flags);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(uint32_t* flags);
@@ -15999,7 +15999,7 @@ struct AsyncErrorEvent
 };
 
 extern void* Scaleform_GFx_AS3_Instances_fl_events_AsyncErrorEvent_vftable;
-extern LocalManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefCounted*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCountedCopy*);
 void Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(Holder*);
@@ -17609,7 +17609,7 @@ struct MemoryHeap
     virtual void Free(IOErrorEvent* object);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 void Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(Holder*);
 

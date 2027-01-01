@@ -24,7 +24,7 @@ public:
 extern int iAIVoicefileFadeOut_uValue_str;
 extern int64_t BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern uint8_t * TESObjectREFR_pPlayerRefr;
-extern int64_t pPlayer_2;
+extern int64_t pPlayer;
 
 int64_t BSAudioManager_QInstance();
 
@@ -69,7 +69,7 @@ void Actor::FadeCurrentDialogue()
                 if (v3 != 0) {
                     *(uint32_t *)(v3 + 0xb8) = *(uint32_t *)(v3 + 0xb8) & 0xfffffbff;
                 }
-                *(uint8_t *)(pPlayer_2 + 0xe00) = *(uint8_t *)(pPlayer_2 + 0xe00) & 0xdf;
+                *(uint8_t *)(pPlayer + 0xe00) = *(uint8_t *)(pPlayer + 0xe00) & 0xdf;
                 *(uint8_t *)(BSTSingletonSDMBase_pinstanceS_MenuTopicManager + 0x53) = 1;
             }
             ((::TESObjectREFR *)(self))->SetSceneDialogueActionsComplete();

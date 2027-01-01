@@ -167,7 +167,7 @@ extern unsigned ArrayPartitionRecursive_lambda_566394d5(InventoryItems *, const 
 extern void ArrayQuickSortRecursive_lambda_566394d5(InventoryItems *, const InventoryComparator &, unsigned, unsigned);
 extern BGSKeyword *LinkedWorkbenchContainer_DO_pForm;
 extern BGSKeyword *Workshop_WorkshopLocationLinkKeyword_pForm;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 class WorkbenchMenuBase {
     char menu[0xe0];
     RefPtr spSharedContainerRef, spWorkbenchContainerRef;
@@ -193,7 +193,7 @@ void WorkbenchMenuBase::BuildSharedContainer() {
     else {
         TESObjectREFR *base = spWorkbenchRef.m_pObject && TESObjectREFR_HasContainer(spWorkbenchRef.m_pObject)
                                   ? spWorkbenchRef.m_pObject
-                                  : pPlayer_2;
+                                  : pPlayer;
         SetObjectReference(spSharedContainerRef.m_pObject, base->data.pObjectReference);
     }
     TESObjectREFR_RemoveAllItems(spSharedContainerRef.m_pObject, 0, ITEM_REMOVE_REASON(0));
@@ -234,8 +234,8 @@ void WorkbenchMenuBase::BuildSharedContainer() {
             TESObjectREFR_CopyInventoryList(plinkedContainer, spSharedContainerRef.m_pObject, false, true);
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR(&SharedContainersA, plinkedContainer);
         }
-        TESObjectREFR_CopyInventoryList(pPlayer_2, spSharedContainerRef.m_pObject, false, true);
-        BSTArray_Add_NiPointer_TESObjectREFR_PlayerCharacter(&SharedContainersA, NiPointer<PlayerCharacter>(pPlayer_2));
+        TESObjectREFR_CopyInventoryList(pPlayer, spSharedContainerRef.m_pObject, false, true);
+        BSTArray_Add_NiPointer_TESObjectREFR_PlayerCharacter(&SharedContainersA, NiPointer<PlayerCharacter>(pPlayer));
     }
     InventoryItems &items = spSharedContainerRef.m_pObject->pInventoryList->items;
     InventoryComparator sortInvList;

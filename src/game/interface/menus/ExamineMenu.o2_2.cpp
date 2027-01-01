@@ -145,7 +145,7 @@ public:
                         BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>, unsigned,
                         TESObjectREFR *, const INSTANCE_FILTER *, const TESObjectREFR *);
 };
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 struct InventoryUserUIInterfaceEntry {
   unsigned hInvHandle;
   struct StackIndices {
@@ -258,7 +258,7 @@ inline void VisitInventoryStacks(SelectStack &visitStack) {
 // src: PC_PDB_2019 0x140b19080
 void ExamineMenu::ScrapCurrentItem(unsigned aItemIndex) throw() {
   for (ScrapComponent &scrap : ScrappingArrayA)
-    pPlayer_2->AddInventoryItem(scrap.item,
+    pPlayer->AddInventoryItem(scrap.item,
                                     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>(),
                                     scrap.count, 0, 0, 0);
   InventoryUserUIInterfaceEntry &entry = InvInterface.GetEntry(aItemIndex);
@@ -267,7 +267,7 @@ void ExamineMenu::ScrapCurrentItem(unsigned aItemIndex) throw() {
   SelectStack visitStack(entry, uistackToUse);
   VisitInventoryStacks(visitStack);
   RemoveItemData remdata(item->pObject, 1, 0, uistackToUse, 0, 0, 0);
-  pPlayer_2->RemoveItem(remdata);
+  pPlayer->RemoveItem(remdata);
   UpdateOptimizedAutoBuildInv();
   methods->UpdateItemList(this, false);
   Workshop::SendItemScrappedEvent();

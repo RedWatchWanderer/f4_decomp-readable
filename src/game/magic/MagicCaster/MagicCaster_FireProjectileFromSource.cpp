@@ -258,7 +258,7 @@ public:
 };
 
 class MagicItem : public TESForm {};
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern Actor *TESObjectREFR_pPlayerRefr;
 
 class MagicCaster {
@@ -370,7 +370,7 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
         if (sptargetObject)
           angle = CombatUtilities_GetAngleToProjectedTarget(origin, sptargetObject, presult->Data.fSpeed, 0.0f, ACTOR_LOS_LOCATION_HEAD);
       }
-      if (pcasterActor != pPlayer_2 && pcasterActor && Actor_IsInActiveCombat(pcasterActor)) {
+      if (pcasterActor != pPlayer && pcasterActor && Actor_IsInActiveCombat(pcasterActor)) {
         CombatController *pController = pcasterActor->pCombatController;
         NiPoint3 aimLocation(NiPoint3_ZERO);
         MagicItem *pOwnerSpell = pCurrentSpell;

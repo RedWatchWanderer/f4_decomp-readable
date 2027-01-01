@@ -201,7 +201,7 @@ public:
     OBJ_REFR data;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 class HUDMarkerData {
 public:
@@ -264,7 +264,7 @@ HUDMarkerData::HUDMarkerData(
     SetMarkerLocation(tMarkerLocation, arTargetREFR.GetDisplayLocation(), zCorrection);
 
     NiPoint3 TargetDisplacementToPlayer =
-        arTargetREFR.data.Location - pPlayer_2->data.Location;
+        arTargetREFR.data.Location - pPlayer->data.Location;
 
     fDistanceToPlayerSqr = (eMarkerIconType == MIT_MARKER_PLAYERSET)
         ? (TargetDisplacementToPlayer.x * TargetDisplacementToPlayer.x
@@ -276,8 +276,8 @@ HUDMarkerData::HUDMarkerData(
 
     if (TargetDisplacementToPlayer.x != 0.0f || TargetDisplacementToPlayer.y != 0.0f) {
         fHeading = TargetDisplacementToPlayer.GetUnclampedZAngleFromVector();
-        if (pPlayer_2->pParentCell) {
-            fHeading += pPlayer_2->pParentCell->GetNorthRotation();
+        if (pPlayer->pParentCell) {
+            fHeading += pPlayer->pParentCell->GetNorthRotation();
         }
     }
 

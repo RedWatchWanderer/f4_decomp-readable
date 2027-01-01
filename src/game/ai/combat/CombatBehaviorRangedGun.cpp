@@ -1003,6 +1003,10 @@ public:
 };
 
 extern "C" __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 
 class CombatProjectileAimController {
@@ -1038,7 +1042,7 @@ private:
 bool CombatBehaviorContextGun::ShouldStartSuppression() const
 {
     return spSuppressionAimController && pCurrentAimController == spAimController &&
-           !CombatBehaviorController_pCurrentThread->behaviorController->combatController->state->targetDetected &&
+           !CombatBehaviorAccessors::GetThread()->behaviorController->combatController->state->targetDetected &&
            CalcSuppressiveFireTime() > 0.0f && spSuppressionAimController->CheckRange() &&
            spSuppressionAimController->CheckAim(45.0f);
 }
@@ -4941,6 +4945,10 @@ struct CombatBehaviorThread {
 
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatAnimationEvent_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegateBase* request, CombatBehaviorThread* context, char* item);
@@ -4950,7 +4958,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegateBase* requ
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorGunReload(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegateBase delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload;
@@ -5720,6 +5728,10 @@ namespace ns_CombatBehaviorGunReload_dtor {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -5756,7 +5768,7 @@ extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;  // the event's id
 void CombatBehaviorGunReload_dtor(CombatBehaviorGunReload* whole)
 {
     EventObjectHeldPart* part = whole->Part();
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* state = CombatBehaviorAccessors::GetThread();
     CombatBehaviorGunReload* object = static_cast<CombatBehaviorGunReload*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
     EventObjectHandle handle;
@@ -6493,11 +6505,15 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 const CombatPtr& CombatPtr_ctor_CombatBehaviorThread(CombatPtr* listener, CombatBehaviorThread* thread, CombatBehaviorGunReload* behavior);
 
 inline GunReloadListener::~GunReloadListener()
 {
-    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* thread = CombatBehaviorAccessors::GetThread();
     CombatBehaviorGunReload* behavior = static_cast<CombatBehaviorGunReload*>(this);
     CombatEventSource* source = thread->events->pCombatController;
     CombatPtr listener;
@@ -6566,11 +6582,15 @@ struct CombatBehaviorThread
 
 // Cancels the thread's queued task, then forwards the argument to the task routine.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern "C" void CombatBehaviorContext_CombatBehaviorContextGun_Fail(void* arg);
 
 void CombatBehaviorContext_CombatBehaviorContextGun_Abort(void* arg)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     if (pthread->eStatus == 2) {
         uint32_t flags = pthread->Flags;
         bool active = (flags >> 3) & 1u;
@@ -9677,6 +9697,10 @@ namespace ns_CombatBehaviorLoopFallbackSelector_NextChildSelector_Update {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object this test reads (+0x148).
 struct ThreadStateMode {
@@ -9692,7 +9716,7 @@ void CombatBehaviorFallbackSelector_NextChildSelector_Enter(void* object);  // t
 // 0x14086ed10; otherwise runs the second step on the state.
 void CombatBehaviorLoopFallbackSelector_NextChildSelector_Update(void* object)
 {
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* state = CombatBehaviorAccessors::GetThread();
     if (reinterpret_cast<ThreadStateMode*>(state)->mode != 1) {
         CombatBehaviorThread_Restart(state);
     } else {

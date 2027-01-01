@@ -84,7 +84,8 @@ struct UpdateData { float fTime; void* pCamera; void* context; unsigned FadeNode
 struct CameraSettings { char settings[0x168]; float fov; };
 
 extern CameraSettings* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern void* Main_spWorldRoot;
+class SceneGraph;
+extern SceneGraph* Main_spWorldRoot;
 void VATSCamera_BaseState_Update(BaseState*, StateOutput*);
 void NiMatrix3_FromEulerAnglesZXY(NiMatrix3*, float heading, float pitch, float roll);
 void NiAVObject_Update(NiNode*, UpdateData*);

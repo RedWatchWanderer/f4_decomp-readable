@@ -31,7 +31,8 @@ void BSAnimationGraphVariableCacheNS_InitSDM(void* aAnimationVariableIDNames, un
 
 // @f4 0x141721240  bsanimation/BSAnimationGraphVariableCache.cpp:32
 namespace ns_BSAnimationGraphVariableCacheNS_KillSDM {
-extern "C" unsigned __int64 AnimationVariableIDNames;
+class BSFixedString;
+extern "C" BSFixedString* AnimationVariableIDNames;
 extern "C" unsigned NumVarIds;
 
 namespace BSAnimationGraphVariableCacheNS
