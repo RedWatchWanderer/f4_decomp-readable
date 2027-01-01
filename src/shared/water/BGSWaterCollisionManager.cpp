@@ -210,8 +210,7 @@ extern Node* BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
 
 void BGSWaterCollisionManager_SetAllEnabled(bool abEnabled)
 {
-    Node* node = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
-    while (node)
+    for (Node* node = BGSWaterCollisionManager_BGSWaterUpdateI_pHead; node; node = node->next)
     {
         if (!abEnabled)
         {
@@ -220,7 +219,6 @@ void BGSWaterCollisionManager_SetAllEnabled(bool abEnabled)
         }
         else
             node->unknown00c &= 0xfffffffe;
-        node = node->next;
     }
 }
 }   // namespace ns_BGSWaterCollisionManager_SetAllEnabled
@@ -801,11 +799,9 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float afDeltaTime)
         piter = piter->pNext;
     }
 
-    piter = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
-    while (piter != 0) {
+    for (piter = BGSWaterCollisionManager_BGSWaterUpdateI_pHead; piter != 0; piter = piter->pNext) {
         if (piter->IsEnabled())
             piter->Update(afDeltaTime);
-        piter = piter->pNext;
     }
 }
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_UpdateAll

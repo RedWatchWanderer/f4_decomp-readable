@@ -2006,11 +2006,9 @@ void* BGSLocation_GetUnreportedCrimeFactionForRef(TESObjectREFR* apRef)
     void* pretfac = nullptr;
     if (apRef != nullptr)
     {
-        BGSLocation* ploc = TESObjectREFR_GetCurrentLocation(apRef);
-        while (ploc != nullptr && pretfac == nullptr)
+        for (BGSLocation* ploc = TESObjectREFR_GetCurrentLocation(apRef); ploc != nullptr && pretfac == nullptr; ploc = ploc->pParentLoc)
         {
             pretfac = ploc->pUnreportedCrimeFaction;
-            ploc = ploc->pParentLoc;
         }
     }
     return pretfac;

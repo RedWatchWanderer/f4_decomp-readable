@@ -5725,16 +5725,12 @@ struct BGSTypedKeywordValueArray_2 {
 extern "C" uint32_t BGSTypedKeywordValueArray_2_FindKeyword(BGSTypedKeywordValueArray_2* self, void* apKeyword)
 {
     uint32_t uiindex = 0xFFFFFFFF;
-    uint32_t i = 0;
-    if (self->uiSize > i) {
-        do {
-            uint16_t id = self->pArray[i];
-            if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, id) == apKeyword) {
-                uiindex = i;
-                i = self->uiSize;
-            }
-            ++i;
-        } while (i < self->uiSize);
+    for (uint32_t i = 0; i < self->uiSize; ++i) {
+        uint16_t id = self->pArray[i];
+        if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, id) == apKeyword) {
+            uiindex = i;
+            i = self->uiSize;
+        }
     }
     return uiindex;
 }
@@ -5752,17 +5748,13 @@ struct BGSTypedKeywordValueArray_4 {
 extern "C" uint32_t BGSTypedKeywordValueArray_4_FindKeyword(BGSTypedKeywordValueArray_4* self, void* apKeyword)
 {
     uint32_t uiindex = 0xFFFFFFFFU;
-    uint32_t i = 0;
-    if (self->uiSize > 0) {
-        do {
-            uint16_t v = self->pArray[i];
-            void* r = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::InstantiationFilter, v);
-            if (r == apKeyword) {
-                uiindex = i;
-                i = self->uiSize;
-            }
-            ++i;
-        } while (i < self->uiSize);
+    for (uint32_t i = 0; i < self->uiSize; ++i) {
+        uint16_t v = self->pArray[i];
+        void* r = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::InstantiationFilter, v);
+        if (r == apKeyword) {
+            uiindex = i;
+            i = self->uiSize;
+        }
     }
     return uiindex;
 }
@@ -6154,16 +6146,12 @@ struct BGSTypedKeywordValueArray_2 {
 extern "C" bool BGSTypedKeywordValueArray_2_HasKeyword(BGSTypedKeywordValueArray_2* self, void* apKeyword)
 {
     uint32_t idx = 0xFFFFFFFF;
-    uint32_t i = 0;
-    if (self->uiSize > i) {
-        do {
-            uint16_t value = self->pArray[i];
-            if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, value) == apKeyword) {
-                idx = i;
-                i = self->uiSize;
-            }
-            ++i;
-        } while (i < self->uiSize);
+    for (uint32_t i = 0; i < self->uiSize; ++i) {
+        uint16_t value = self->pArray[i];
+        if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, value) == apKeyword) {
+            idx = i;
+            i = self->uiSize;
+        }
     }
     return idx != 0xFFFFFFFF;
 }

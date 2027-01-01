@@ -5710,11 +5710,9 @@ extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool(void*
     if (abFullQueue) {
         uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x100;
         uint8_t* p = base + 0x22600;
-        uint64_t count = 0x40;
-        do {
+        for (uint64_t count = 0x40; count != 0; --count) {
             BSResource_EntryBucketQueue_Process_lambda_f0b46634(p, &base);
-            --count;
-        } while (count != 0);
+        }
     } else {
         uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x100;
         BSResource_EntryBucketQueue_Process_lambda_f0b46634(base + 0x22600, &base);

@@ -12213,8 +12213,7 @@ static bool HasNext(void* node, uint32_t index)
 
 int NiNode_ForEachChild_lambda_d3abe230(void* node)
 {
-    uint32_t uicurChild = 0;
-    while (HasNext(node, uicurChild))
+    for (uint32_t uicurChild = 0; HasNext(node, uicurChild); ++uicurChild)
     {
         void** children = *(void** *)&((fields::NiNode *)node)->m_kChildren_m_pBase;
         void* pchild = children[uicurChild];
@@ -12230,7 +12229,6 @@ int NiNode_ForEachChild_lambda_d3abe230(void* node)
                 }
             }
         }
-        ++uicurChild;
     }
     return BSContainer::Continue;
 }
@@ -17605,10 +17603,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_e49b2a42<FindRefStackE49b2a42>(FindRefStackE49b2a42& functor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (eresult == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         eresult = functor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return eresult;
 }
@@ -17711,10 +17707,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<CountInventoryFunctor>(CountInventoryFunctor& functor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (result == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         result = functor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return result;
 }

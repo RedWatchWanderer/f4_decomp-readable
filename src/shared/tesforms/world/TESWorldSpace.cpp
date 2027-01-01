@@ -4533,13 +4533,11 @@ public:
 	virtual bool IsKeysEqual(T_Key k0, T_Key k1) const { return k0 == k1; }
 
 	bool GetAt(T_Key key, T_Data& data) {
-		Item* item = m_ppkHashTable[KeyToHashIndex(key)];
-		while (item) {
+		for (Item* item = m_ppkHashTable[KeyToHashIndex(key)]; item; item = item->m_pkNext) {
 			if (IsKeysEqual(key, item->m_key)) {
 				data = item->m_val;
 				return true;
 			}
-			item = item->m_pkNext;
 		}
 		return false;
 	}

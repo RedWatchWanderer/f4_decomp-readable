@@ -5629,16 +5629,12 @@ struct NiControllerManager {
 
 extern "C" void NiControllerManager_DeactivateAll(NiControllerManager* self, float fEaseOutTime)
 {
-    uint32_t ui = 0;
-    if (self->m_kActiveSequences_m_uiUsed > 0) {
-        do {
-            void* pkSequence = self->m_kActiveSequences_m_pBase[ui];
-            void** vtable = *reinterpret_cast<void***>(pkSequence);
-            typedef void (*Fn)(void*, float, uint32_t);
-            Fn fn = reinterpret_cast<Fn>(vtable[0x140 / 8]);
-            fn(pkSequence, fEaseOutTime, 0);
-            ++ui;
-        } while (ui < self->m_kActiveSequences_m_uiUsed);
+    for (uint32_t ui = 0; ui < self->m_kActiveSequences_m_uiUsed; ++ui) {
+        void* pkSequence = self->m_kActiveSequences_m_pBase[ui];
+        void** vtable = *reinterpret_cast<void***>(pkSequence);
+        typedef void (*Fn)(void*, float, uint32_t);
+        Fn fn = reinterpret_cast<Fn>(vtable[0x140 / 8]);
+        fn(pkSequence, fEaseOutTime, 0);
     }
 }
 }   // namespace ns_NiControllerManager_DeactivateAll
@@ -9194,10 +9190,8 @@ struct ExtraInitActions {
 
 void ExtraInitActions::OnInit(void* arRef)
 {
-    InitActionI* node = upHead;
-    while (node != 0) {
+    for (InitActionI* node = upHead; node != 0; node = node->upNext) {
         node->OnInit(arRef);
-        node = node->upNext;
     }
 }
 }   // namespace ns_ExtraInitActions_OnInit

@@ -10849,8 +10849,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
             pcurrent = pcurrent->GetNext();
             continue;
         }
-        pcurrentRPL = pcurrent->GetItem()->GetBoundaries();
-        while (pcurrentRPL && pcurrentRPL->GetItem())
+        for (pcurrentRPL = pcurrent->GetItem()->GetBoundaries(); pcurrentRPL && pcurrentRPL->GetItem(); pcurrentRPL = pcurrentRPL->GetNext())
         {
             if (fscaleRegion > 0.0)
                 break;
@@ -10858,7 +10857,6 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
             if (ftemp > 1.0)
                 ftemp = 1.0f;
             fscaleRegion = MaximumWeight(fscaleRegion, ftemp);
-            pcurrentRPL = pcurrentRPL->GetNext();
         }
         if (!(fscaleRegion > 0.0f))
         {

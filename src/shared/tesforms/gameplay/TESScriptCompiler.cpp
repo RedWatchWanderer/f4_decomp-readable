@@ -3470,11 +3470,9 @@ int axtoi(char* hexStg)
 	}
 	count = n;
 	m = n - 1;
-	n = 0;
-	while (n < count) {
+	for (n = 0; n < count; ++n) {
 		intValue = intValue | (digit[n] << (m << 2));
 		m--;
-		n++;
 	}
 	return intValue;
 }
