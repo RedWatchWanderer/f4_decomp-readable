@@ -149,15 +149,13 @@ struct Base
 };
 
 // An owner that holds the base object by pointer.
-namespace BSJobs {
-struct JobList
+struct Owner
 {
     Base* pJob;
 };
-}
 
 // src: reasoned name (single-pointer field read).
-int BSJobs_JobList_GetNumPendingJobsInList(BSJobs::JobList* self)
+int BSJobs_JobList_GetNumPendingJobsInList(Owner* self)
 {
     return self->pJob->JobA_iSize;
 }

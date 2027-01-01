@@ -773,23 +773,19 @@ struct SortKeyInterface {
     virtual void AddRef(void* data);  // src: reasoned
 };
 
-namespace Scaleform {
-namespace Render {
-struct PrimitiveFill;
-}
-}
+struct LocalPrimitiveFill;
 
 // src: PC_PDB_2019 0x142398680 (Scaleform::Render::SortKey)
 struct SortKey {
     SortKeyInterface* pImpl;
-    Scaleform::Render::PrimitiveFill* Data;
+    LocalPrimitiveFill* Data;
 };
 
 extern SortKeyInterface Scaleform_Render_SKI_Primitive_Instance;
 extern SortKeyInterface Scaleform_Render_SKI_Primitive_Instance3D;
 
 // src: PC_PDB_2019 0x142398680 (SortKey::SortKey(PrimitiveFill* fill, bool is3D))
-SortKey* Scaleform_Render_SortKey_ctor_PrimitiveFill(SortKey* self, Scaleform::Render::PrimitiveFill* fill, bool is3D) {
+SortKey* Scaleform_Render_SortKey_ctor_PrimitiveFill(SortKey* self, LocalPrimitiveFill* fill, bool is3D) {
     self->Data = fill;
     if (!is3D) {
         self->pImpl = &Scaleform_Render_SKI_Primitive_Instance;
@@ -3804,28 +3800,20 @@ void Scaleform_Render_SKI_BlendMode_DrawBundleEntry(void* unused1, void* unused2
 // @f4 0x14239a680  Scaleform/render/Render_PrimitiveBundle.cpp:356
 void Scaleform_Render_ComplexPrimitiveBundle_Draw(void* target, void* value);
 
-namespace Scaleform {
-namespace Render {
-struct BundleEntry
+struct Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_A
 {
     uint8_t unk00[0x28];
     void*   pBundle; // 0x28
 };
-}
-}
 
-namespace Scaleform {
-namespace Render {
-struct Renderer2DImpl
+struct Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_B
 {
     uint8_t unk00[0x50];
     void*   pHal; // 0x50
 };
-}
-}
 
 // Reasoned: a callback: hands B's value to A's target when there is one (the first arguments are not used).
-void Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry(void*, void*, Scaleform::Render::BundleEntry* a, Scaleform::Render::Renderer2DImpl* b)
+void Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry(void*, void*, Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_A* a, Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_B* b)
 {
     if (a->pBundle)
         Scaleform_Render_ComplexPrimitiveBundle_Draw(a->pBundle, b->pHal);
@@ -4191,7 +4179,7 @@ struct ListenerOwner {
     ListenerEntry entry;
 };
 
-struct Scaleform_Render_BundleEntry {
+struct HandlerHolder {
     uint8_t unk00[0x28];
     ListenerOwner* pBundle;
 };
@@ -4241,13 +4229,13 @@ public:
     virtual void Draw(const HandlerMessage& message);
 };
 
-struct Scaleform_Render_Renderer2DImpl {
+struct SinkHolder {
     uint8_t unk00[0x50];
     MessageSink* pHal;
 };
 
 // Posts the owner's entry payload to the sink.
-void Scaleform_Render_SKI_ProjectionMatrix3D_DrawBundleEntry(void* unused0, void* unused1, Scaleform_Render_BundleEntry* holder, Scaleform_Render_Renderer2DImpl* sinks) {
+void Scaleform_Render_SKI_ProjectionMatrix3D_DrawBundleEntry(void* unused0, void* unused1, HandlerHolder* holder, SinkHolder* sinks) {
     ListenerOwner* owner = holder->pBundle;
     if (owner) {
         MessageSink* sink = sinks->pHal;

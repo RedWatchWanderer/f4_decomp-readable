@@ -4117,9 +4117,7 @@ float Rasterizer::GetGamma2() { return Gamma2; }
 }   // namespace ns_Scaleform_Render_Rasterizer_GetGamma2
 
 // @f4 0x142434f00  Scaleform/render/Render_TextMeshProvider.h:94
-namespace Scaleform {
-namespace Render {
-struct VectorGlyphKey
+struct HashKey
 {
     uint64_t pFont;
     uint16_t GlyphIndex;
@@ -4128,10 +4126,8 @@ struct VectorGlyphKey
     uint16_t Flags;
     uint16_t Outline;
 };
-}
-}
 
-uint64_t Scaleform_Render_VectorGlyphKey_GetHashValue(const Scaleform::Render::VectorGlyphKey* key)
+uint64_t Scaleform_Render_VectorGlyphKey_GetHashValue(const HashKey* key)
 {
     uint64_t value = key->pFont;
     uint64_t hash = key->HintedRaster;
@@ -4718,18 +4714,14 @@ int Scaleform_Render_ImgBlurWrapperX_GetWidth(const Record_142435270* record)
 }
 
 // @f4 0x142435280  Scaleform/render/Render_GlyphCache.cpp:1279
-namespace Scaleform {
-namespace Render {
-struct ImgBlurWrapperY
+struct Object_142435280
 {
     uint8_t unk00[0x18];
     uint32_t H; // 0x18
 };
-}
-}
 
 // Returns the 32-bit field at offset 0x18.
-uint32_t Scaleform_Render_ImgBlurWrapperY_GetWidth(const Scaleform::Render::ImgBlurWrapperY* object)
+uint32_t Scaleform_Render_ImgBlurWrapperY_GetWidth(const Object_142435280* object)
 {
     return object->H;
 }

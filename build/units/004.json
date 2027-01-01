@@ -70289,7 +70289,7 @@
 },
 {
 "address":"0x1410c2170",
-"symbol":"?NiPointer_CombatBehaviorResource_operator_assign@@YAPEAURefCell42a@@PEAU1@PEAUCombatBehaviorResource@@@Z",
+"symbol":"?NiPointer_CombatBehaviorResource_operator_assign@@YAPEAURefCell42a@@PEAU1@PEAURefCounted42a@@@Z",
 "size":55
 },
 {

@@ -171,16 +171,16 @@ uint32_t ScrapArrayOwnerAppend(void** owner, const void* arEquippedWeapon)
 // @f4 0x1413fb700  game/script/bindings/BGSTESObjectREFRBindings.cpp:144
 namespace ns_GameScript_GetItemCount {
 struct Inventory;
-struct BSScript_IVirtualMachine;
+struct ScriptVM;
 
 struct ObjectReference : Form {};
 
 Inventory* TESObjectREFR_HasContainer(ObjectReference* reference);
 bool TESObjectREFR_GetItemCount(ObjectReference* reference, int32_t* count, Form* item, bool countOptions);
-void GameScript_LogFormError_TESForm(Form* form, const char* message, BSScript_IVirtualMachine* vm, uint32_t stackId, uint32_t severity);
+void GameScript_LogFormError_TESForm(Form* form, const char* message, ScriptVM* vm, uint32_t stackId, uint32_t severity);
 
 int32_t GameScript_GetItemCount(ObjectReference* apContainer, Form* apItem, bool abCountComponents,
-                    BSScript_IVirtualMachine* apVM, uint32_t auiStackID)
+                    ScriptVM* apVM, uint32_t auiStackID)
 {
     int32_t uiretVal = 0;
     if (!TESObjectREFR_HasContainer(apContainer))
@@ -6814,14 +6814,14 @@ struct ValueOwner
     IAnimationGraphManagerHolder provider;  // 0x48
 };
 
-struct BSScript_IVirtualMachine;
+struct ErrorSource;
 
 
 const char* BSFixedString_QString(TESForm* form);
-void GameScript_LogFormError_TESForm(ValueOwner* owner, const char* message, BSScript_IVirtualMachine* source, uint32_t line, int severity);
+void GameScript_LogFormError_TESForm(ValueOwner* owner, const char* message, ErrorSource* source, uint32_t line, int severity);
 
 // Reads a form's value from the owner, reporting an error naming the form when it has none.
-float GameScript_mem_ObjectReference_GetAnimationVariableFloat(BSScript_IVirtualMachine* apVM, uint32_t auiStackID, ValueOwner* owner, TESForm* arg1)
+float GameScript_mem_ObjectReference_GetAnimationVariableFloat(ErrorSource* apVM, uint32_t auiStackID, ValueOwner* owner, TESForm* arg1)
 {
     float fret = 0.0f;
     if (!owner->provider.GetGraphVariableImpl(arg1, &fret))
@@ -7470,7 +7470,7 @@ float GameScript_mem_ObjectReference_GetPositionZ(void*, void*, const TESObjectR
 
 // @f4 0x141407330  game/script/bindings/BGSTESObjectREFRBindings.cpp:5501
 namespace ns_GameScript_mem_ObjectReference_GetRadioFrequency {
-struct BSScript_IVirtualMachine;
+struct ScriptVM;
 struct ObjectReference;
 struct RadioStation;
 
@@ -7485,10 +7485,10 @@ struct TESObjectACTIDefs_RadioReceiverData
 
 float RadioManager_QInvalidStation();
 bool TESObjectREFR_GetCurrentReceiverData(ObjectReference* receiver, TESObjectACTIDefs_RadioReceiverData* settings);
-void GameScript_LogFormError_TESForm(ObjectReference* receiver, const char* error, BSScript_IVirtualMachine* vm,
+void GameScript_LogFormError_TESForm(ObjectReference* receiver, const char* error, ScriptVM* vm,
                    uint32_t stackId, uint32_t severity);
 
-float GameScript_mem_ObjectReference_GetRadioFrequency(BSScript_IVirtualMachine* apVM, uint32_t auiStackID, ObjectReference* apSelf)
+float GameScript_mem_ObjectReference_GetRadioFrequency(ScriptVM* apVM, uint32_t auiStackID, ObjectReference* apSelf)
 {
     const float fretVal = RadioManager_QInvalidStation();
     TESObjectACTIDefs_RadioReceiverData receiverData;
@@ -10500,10 +10500,10 @@ void mem_ObjectReference_Say(BSScript::IVirtualMachine* apVM, unsigned int auiSt
 
 // @f4 0x14140e360  game/script/bindings/BGSTESObjectREFRBindings.cpp:8144
 namespace ns_GameScript_mem_ObjectReference_SayCustom {
-struct BSScript_IVirtualMachine;
+struct ScriptLog;
 struct ObjectReference;
-struct BGSKeyword;
-struct TESTopic;
+struct Keyword;
+struct Package;
 struct PackageManager;
 
 struct TESTopicInfo {
@@ -10511,19 +10511,19 @@ struct TESTopicInfo {
     uintptr_t reserved08;
     uintptr_t reserved10;
     uintptr_t reserved18;
-    TESTopic* pParentTopic;
+    Package* pParentTopic;
 };
 
 extern PackageManager* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-extern TESTopicInfo* BGSStoryTeller_GetRunningQuestTopicInfo(PackageManager*, uint32_t, uint32_t, ObjectReference*, ObjectReference*, const void*, const void*, BGSKeyword*);
-extern void GameScript_SayTopic(ObjectReference*, TESTopic*, TESTopicInfo*, ObjectReference*, ObjectReference*, bool);
-extern void GameScript_LogFormError_TESForm(ObjectReference*, const char*, BSScript_IVirtualMachine*, uint32_t, uint32_t);
+extern TESTopicInfo* BGSStoryTeller_GetRunningQuestTopicInfo(PackageManager*, uint32_t, uint32_t, ObjectReference*, ObjectReference*, const void*, const void*, Keyword*);
+extern void GameScript_SayTopic(ObjectReference*, Package*, TESTopicInfo*, ObjectReference*, ObjectReference*, bool);
+extern void GameScript_LogFormError_TESForm(ObjectReference*, const char*, ScriptLog*, uint32_t, uint32_t);
 
-void GameScript_mem_ObjectReference_SayCustom(BSScript_IVirtualMachine* apVM, uint32_t auiStackID, ObjectReference* apSelf, BGSKeyword* arg1,
+void GameScript_mem_ObjectReference_SayCustom(ScriptLog* apVM, uint32_t auiStackID, ObjectReference* apSelf, Keyword* arg1,
                    ObjectReference* arg2, bool arg3, ObjectReference* arg4)
 {
     if (arg1) {
-        TESTopic* ptopic = 0;
+        Package* ptopic = 0;
         TESTopicInfo* pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, DST_PLAYERDIALOGUE_CUSTOM, apSelf, arg4, 0, 0, arg1);
         if (pinfo) {
             ptopic = pinfo->pParentTopic;
@@ -10749,7 +10749,7 @@ void GameScript_mem_ObjectReference_SetActorCause(void* apVM, void* auiStackID, 
 
 // @f4 0x14140eb30  game/script/bindings/BGSTESObjectREFRBindings.cpp:8296
 namespace ns_GameScript_mem_ObjectReference_SetAnimationVariableBool {
-struct BSScript_IVirtualMachine;
+struct ScriptSource;
 struct ScriptVariableName;
 
 
@@ -10769,11 +10769,11 @@ struct ScriptVariableContext {
 bool IAnimationGraphManagerHolder_SetGraphVariable_bool(IAnimationGraphManagerHolder* variables, const ScriptVariableName* name, bool lookupFlag);
 const char* BSFixedString_QString(const ScriptVariableName* name);
 int FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
-void GameScript_LogFormError_TESForm(ScriptVariableContext* context, const char* message, const BSScript_IVirtualMachine* source,
+void GameScript_LogFormError_TESForm(ScriptVariableContext* context, const char* message, const ScriptSource* source,
                    unsigned int line, int severity);
 
 // src: reasoned name for the lookup that reports a missing variable.
-void FindScriptVariableOrReport(const BSScript_IVirtualMachine* apVM, unsigned int auiStackID, ScriptVariableContext* apSelf,
+void FindScriptVariableOrReport(const ScriptSource* apVM, unsigned int auiStackID, ScriptVariableContext* apSelf,
                                 const ScriptVariableName* arg1, bool arg2) {
     if (!IAnimationGraphManagerHolder_SetGraphVariable_bool(&apSelf->variables, arg1, arg2)) {
         char smessageBuffer[1024];
@@ -10803,7 +10803,7 @@ void GameScript_mem_ObjectReference_SetAnimationVariableFloat(void* apVM, uint32
 
 // @f4 0x14140ec70  game/script/bindings/BGSTESObjectREFRBindings.cpp:8330
 namespace ns_GameScript_mem_ObjectReference_SetAnimationVariableInt {
-struct BSScript_IVirtualMachine;
+struct ScriptVM;
 
 struct Reference
 {
@@ -10821,10 +10821,10 @@ struct Reference
 bool IAnimationGraphManagerHolder_SetGraphVariable_int(IAnimationGraphManagerHolder* variables, const FixedString& name, uint32_t value);
 const char* BSFixedString_QString(const FixedString* name);
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
-void GameScript_LogFormError_TESForm(Reference* reference, const char* message, BSScript_IVirtualMachine* vm,
+void GameScript_LogFormError_TESForm(Reference* reference, const char* message, ScriptVM* vm,
                    uint32_t stackId, uint32_t severity);
 
-void GameScript_mem_ObjectReference_SetAnimationVariableInt(BSScript_IVirtualMachine* apVM, uint32_t auiStackID, Reference* apSelf,
+void GameScript_mem_ObjectReference_SetAnimationVariableInt(ScriptVM* apVM, uint32_t auiStackID, Reference* apSelf,
                    const FixedString& arg1, uint32_t arg2)
 {
     if (!IAnimationGraphManagerHolder_SetGraphVariable_int(&apSelf->variables, arg1, arg2))
@@ -11567,15 +11567,15 @@ void mem_ObjectReference_SetOpen(BSScript::IVirtualMachine* apVM, unsigned int a
 namespace ns_GameScript_mem_ObjectReference_SetPersistLoc {
 struct Script;
 struct Target;
-struct BGSLocation;
+struct Reference;
 
 
 bool TESForm_IsCreated(Target* target);
-void BGSLocation_AddNewUnloadedRef(BGSLocation* reference, Target* target);
+void BGSLocation_AddNewUnloadedRef(Reference* reference, Target* target);
 void BSScript_IVirtualMachine_PostErrorToLogger_char_37_uint(Script* script, const char* message, uint32_t stackId, uint32_t severity);
 void GameScript_LogFormError_TESForm(Target* target, const char* message, Script* script, uint32_t stackId, uint32_t severity);
 
-void GameScript_mem_ObjectReference_SetPersistLoc(Script* apVM, uint32_t auiStackID, Target* apSelf, BGSLocation* arg1)
+void GameScript_mem_ObjectReference_SetPersistLoc(Script* apVM, uint32_t auiStackID, Target* apSelf, Reference* arg1)
 {
     if (TESForm_IsCreated(apSelf))
     {
@@ -13431,9 +13431,9 @@ uint32_t BGSTESObjectREFRBindings_lambda_0b74b3ce_operator_call(const FormTypeFi
 // @f4 0x141418790  game/ai/AIProcess.h:1453
 namespace ns_BGSTESObjectREFRBindings_lambda_61dbd2bb_operator_call {
 struct EntryArray;
-struct EquippedItem;
+struct ArrayEntry;
 
-uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(EntryArray* array, const EquippedItem& entry);
+uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(EntryArray* array, const ArrayEntry& entry);
 
 struct EntryDestination
 {
@@ -13444,10 +13444,10 @@ struct AppendEntryVisitor
 {
     EntryDestination* destination;
 
-    int32_t BGSTESObjectREFRBindings_lambda_61dbd2bb_operator_call(const EquippedItem& entry);
+    int32_t BGSTESObjectREFRBindings_lambda_61dbd2bb_operator_call(const ArrayEntry& entry);
 };
 
-int32_t AppendEntryVisitor::BGSTESObjectREFRBindings_lambda_61dbd2bb_operator_call(const EquippedItem& arEquippedItem)
+int32_t AppendEntryVisitor::BGSTESObjectREFRBindings_lambda_61dbd2bb_operator_call(const ArrayEntry& arEquippedItem)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(destination->array, arEquippedItem);
     return BSContainer::Continue;
@@ -19469,17 +19469,13 @@ struct CachedErrorMessage {
     void* message;
 };
 
-namespace BSScript {
-struct IVirtualMachine;
-}
-typedef void (*ReportErrorFn)(BSScript::IVirtualMachine* sink, CachedErrorMessage* error,
+struct ScriptErrorSink;
+typedef void (*ReportErrorFn)(ScriptErrorSink* sink, CachedErrorMessage* error,
                                        uint32_t severity, uint32_t stackId);
 
-namespace BSScript {
-struct IVirtualMachine {
+struct ScriptErrorSink {
     void** vtable;
 };
-}
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* error);
@@ -19554,7 +19550,7 @@ struct IVirtualMachine {
 }
 
 // src: reasoned name (wraps a plain-text message in a cached script error and reports it through virtual slot 60)
-void ReportScriptErrorText(BSScript::IVirtualMachine* sink, const char* aFunctorOrString, uint32_t aStackID,
+void ReportScriptErrorText(ScriptErrorSink* sink, const char* aFunctorOrString, uint32_t aStackID,
                                     uint32_t aSeverity)
 {
     CachedErrorMessage error;
@@ -19846,13 +19842,11 @@ struct TESObjectREFR {
     void* pInventoryList;
 };
 
-namespace GameScript {
-struct RefrOrInventoryObj {
+struct Obj {
     ObjA* pRef;
     TESObjectREFR* pContainer;
     uint16_t usUniqueID;
 };
-}
 
 struct Out {
     uint8_t* bretVal;
@@ -19889,7 +19883,7 @@ struct AutoLock {
     }
 };
 
-void GameScript_ReadExtraData_lambda_ea0ff11a(GameScript::RefrOrInventoryObj* obj, Out* aFunctor)
+void GameScript_ReadExtraData_lambda_ea0ff11a(Obj* obj, Out* aFunctor)
 {
     if (obj->pRef) {
         *aFunctor->bretVal = ExtraDataList_HasOwnerRef(obj->pRef->spExtraList);

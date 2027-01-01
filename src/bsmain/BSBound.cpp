@@ -20,7 +20,7 @@ BSBound* BSBound_CreateClone(BSBound* self)
 
 // @f4 0x141cd76f0  bsmain/BSBound.cpp:48
 struct Object;
-struct BSBound;
+struct Arg1;
 
 struct Object
 {
@@ -33,7 +33,7 @@ struct Object
 	unsigned int u2c;
 };
 
-struct BSBound
+struct Arg1
 {
 	char pad00[0x18];
 	unsigned int Center_x;
@@ -46,7 +46,7 @@ struct BSBound
 
 void NiExtraData_CopyMembers(Object*, Arg1*, NiCloningProcess&);
 
-void BSBound_CopyMembers(Object* apThis, BSBound* pDest, NiCloningProcess& arCloneData)
+void BSBound_CopyMembers(Object* apThis, Arg1* pDest, NiCloningProcess& arCloneData)
 {
 	NiExtraData_CopyMembers(apThis, pDest, arCloneData);
 	pDest->Center_x = apThis->Center_x;

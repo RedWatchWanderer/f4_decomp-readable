@@ -54403,7 +54403,7 @@
 },
 {
 "address":"0x14235ea20",
-"symbol":"?Scaleform_DelegatedFile_Close@@YAXPEAUDelegatedFile@Scaleform@@@Z",
+"symbol":"?Scaleform_DelegatedFile_Close@@YA_NPEAUForwardHolder@@@Z",
 "size":14
 },
 {
@@ -96478,7 +96478,7 @@
 },
 {
 "address":"0x142433c90",
-"symbol":"?Scaleform_Render_ImgBlurWrapperX_CopySpanTo@@YAXPEAUImgBlurWrapperX@Render@Scaleform@@IIIPEBX@Z",
+"symbol":"?Scaleform_Render_ImgBlurWrapperX_CopySpanTo@@YAXPEAUPixelCopyRegion@@IIIPEBX@Z",
 "size":45
 },
 {
@@ -96583,7 +96583,7 @@
 },
 {
 "address":"0x142434f00",
-"symbol":"?Scaleform_Render_VectorGlyphKey_GetHashValue@@YA_KPEBUVectorGlyphKey@Render@Scaleform@@@Z",
+"symbol":"?Scaleform_Render_VectorGlyphKey_GetHashValue@@YA_KPEBUHashKey@@@Z",
 "size":50
 },
 {
@@ -96768,7 +96768,7 @@
 },
 {
 "address":"0x142435280",
-"symbol":"?Scaleform_Render_ImgBlurWrapperY_GetWidth@@YAIPEBUImgBlurWrapperY@Render@Scaleform@@@Z",
+"symbol":"?Scaleform_Render_ImgBlurWrapperY_GetWidth@@YAIPEBUObject_142435280@@@Z",
 "size":4
 },
 {
@@ -108328,7 +108328,7 @@
 },
 {
 "address":"0x142398680",
-"symbol":"?Scaleform_Render_SortKey_ctor_PrimitiveFill@ns_Scaleform_Render_SortKey_ctor_PrimitiveFill@@YAPEAUSortKey@1@PEAU21@PEAUPrimitiveFill@Render@Scaleform@1@_N@Z",
+"symbol":"?Scaleform_Render_SortKey_ctor_PrimitiveFill@ns_Scaleform_Render_SortKey_ctor_PrimitiveFill@@YAPEAUSortKey@1@PEAU21@PEAULocalPrimitiveFill@1@_N@Z",
 "size":76
 },
 {
@@ -108718,7 +108718,7 @@
 },
 {
 "address":"0x14239a680",
-"symbol":"?Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry@@YAXPEAX0PEAUBundleEntry@Render@Scaleform@@PEAURenderer2DImpl@23@@Z",
+"symbol":"?Scaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry@@YAXPEAX0PEAUScaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_A@@PEAUScaleform_Render_SKI_ComplexPrimitive_DrawBundleEntry_B@@@Z",
 "size":20
 },
 {
@@ -108743,7 +108743,7 @@
 },
 {
 "address":"0x14239a7c0",
-"symbol":"?Scaleform_Render_SKI_ProjectionMatrix3D_DrawBundleEntry@@YAXPEAX0PEAUScaleform_Render_BundleEntry@@PEAUScaleform_Render_Renderer2DImpl@@@Z",
+"symbol":"?Scaleform_Render_SKI_ProjectionMatrix3D_DrawBundleEntry@@YAXPEAX0PEAUHandlerHolder@@PEAUSinkHolder@@@Z",
 "size":70
 },
 {
@@ -135948,7 +135948,7 @@
 },
 {
 "address":"0x14069ac50",
-"symbol":"?ActorCause_GetRefCount@@YAHPEAUActorCause@@@Z",
+"symbol":"?ActorCause_GetRefCount@@YAHPEAUOwner@@@Z",
 "size":4
 },
 {
@@ -137643,12 +137643,12 @@
 },
 {
 "address":"0x14069f720",
-"symbol":"?ActorValueInfo_HasImplicitBaseValue@@YA_NPEAUActorValueInfo@@PEAM@Z",
+"symbol":"?ActorValueInfo_HasImplicitBaseValue@@YA_NPEAUActorFlags@@PEAM@Z",
 "size":91
 },
 {
 "address":"0x14069f790",
-"symbol":"?ActorValueInfo_GetDerivedActorValue@@YA_NPEAUActorValueInfo@@PEAVActorValueOwner@@PEAM@Z",
+"symbol":"?ActorValueInfo_GetDerivedActorValue@@YA_NPEAVCallbackQueryContext@@PEAVCallbackQueryArgument@@PEAM@Z",
 "size":81
 },
 {
@@ -137768,7 +137768,7 @@
 },
 {
 "address":"0x1406a0600",
-"symbol":"?Find_ActorValueInfo@@YAHPEAUBSTPointerArray@@PEBQEAXIAEBU?$ArrayEqualFunctor@PEAUActorValueInfo@@PEAU1@@@@Z",
+"symbol":"?Find_ActorValueInfo@@YAHPEAUBSTPointerArray@@PEBQEAXIAEBU?$ArrayEqualFunctor@PEAVActorValueInfo@@PEAV1@@@@Z",
 "size":71
 },
 {
@@ -148617,7 +148617,7 @@
 },
 {
 "address":"0x1406a5b40",
-"symbol":"?NiPointer_BGSAttackData_operator_assign_2@@YAPEAURefCell42a@@PEAU1@PEAUBGSAttackData@@@Z",
+"symbol":"?NiPointer_BGSAttackData_operator_assign_2@@YAPEAURefCell42a@@PEAU1@PEAURefCounted42a@@@Z",
 "size":55
 },
 {
@@ -148702,7 +148702,7 @@
 },
 {
 "address":"0x1406a64d0",
-"symbol":"?AnimationClipDataSingleton_AnimationClipData_QClipData@@YA_KPEAUAnimationClipData@AnimationClipDataSingleton@@@Z",
+"symbol":"?AnimationClipDataSingleton_AnimationClipData_QClipData@@YA_KPEAUOwner@@@Z",
 "size":4
 },
 {
@@ -202891,7 +202891,7 @@
 },
 {
 "address":"0x1406f00a0",
-"symbol":"?GetWaitTimeForPatrolPoint@BGSProcedurePatrol@ns_BGSProcedurePatrol_GetWaitTimeForPatrolPoint@@QEAAMPEAUBGSPackageDataList@2@PEAUCheckedActor@2@@Z",
+"symbol":"?GetWaitTimeForPatrolPoint@BGSProcedurePatrol@ns_BGSProcedurePatrol_GetWaitTimeForPatrolPoint@@QEAAMPEAUValueKey@2@PEAUCheckedActor@2@@Z",
 "size":159
 },
 {
@@ -202911,7 +202911,7 @@
 },
 {
 "address":"0x1406f04d0",
-"symbol":"?BGSProcedurePatrolExecState_SaveGame@@YAXPEBUBGSProcedurePatrolExecState@@PEAVBGSSaveFormBuffer@@PEAX@Z",
+"symbol":"?BGSProcedurePatrolExecState_SaveGame@@YAXPEBUProcedureState@@PEAVBGSSaveFormBuffer@@PEAX@Z",
 "size":626
 },
 {
@@ -203141,7 +203141,7 @@
 },
 {
 "address":"0x1406f20c0",
-"symbol":"?QType@?$BGSTypedItem@UBGSProcedurePatrolExecState@@VIProcedureTreeExecState@@@@UEBAAEBVBSFixedString@@XZ",
+"symbol":"?QType@?$BGSTypedItem@VBGSProcedurePatrolExecState@@VIProcedureTreeExecState@@@@UEBAAEBVBSFixedString@@XZ",
 "size":8
 },
 {
@@ -203161,7 +203161,7 @@
 },
 {
 "address":"0x1406f2100",
-"symbol":"?BGSProcessContext_SetProcedureControlsSpeedAtPathEnd@@YAPEADPEAUBGSProcessContext@@@Z",
+"symbol":"?BGSProcessContext_SetProcedureControlsSpeedAtPathEnd@@YAXPEAUPointerAtStart@@@Z",
 "size":8
 },
 {
@@ -203634,7 +203634,7 @@
 "?BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation@ns_init_kProcedureUnlockParamTypes@@3PAPEBXA":"0x142cf2de8",
 "?BGSPackageDataTypeCheck_vftable_BGSPackageDataRef@ns_init_pTypeCheckLocation@@3PAEA":"0x142cf5050",
 "?BGSPackageDataTypeCheck_vftable_BGSPackageDataTargetSelector@ns_init_kProcedureSandboxParamTypes@@3QBQEBXB":"0x142c4a2e0",
-"?BGSProcedureBase_ParameterArray_GetParam@ns_BGSProcedurePatrol_GetWaitTimeForPatrolPoint@@YAPEAUValueEntry@1@PEAUValueTable@1@IPEAUBGSPackageDataList@1@@Z":"0x1406c09b0",
+"?BGSProcedureBase_ParameterArray_GetParam@ns_BGSProcedurePatrol_GetWaitTimeForPatrolPoint@@YAPEAUValueEntry@1@PEAUValueTable@1@IPEAUValueKey@1@@Z":"0x1406c09b0",
 "?BGSProcedureBase_ParameterArray_GetParam_2@ns_BGSProcedurePatrol_InitActorAnimPose@@YAPEAUIPackageData@1@PEBVParameterArray@BGSProcedureBase@1@IAEAVBGSPackageDataList@1@@Z":"0x1406c09e0",
 "?BGSProcedureBase_ParameterArray_GetParam_2@ns_BGSProcedurePatrol_InitActorAnimPose@@YAPEAUIPackageData@1@PEBVParameterArray@BGSProcedureBase@1@IAEAVBGSPackageDataList@@@Z":"0x1406c09e0",
 "?BGSProcedureBase_dtor@ns_BGSProcedureOrbit_scalar_deleting_dtor@@YAXPEAX@Z":"0x140010cf0",

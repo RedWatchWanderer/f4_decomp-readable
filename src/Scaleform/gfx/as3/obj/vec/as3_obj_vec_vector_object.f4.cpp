@@ -108,9 +108,6 @@ public:
 
     ArrayData Data;
 };
-}
-}
-}
 
 template <class T, int SID, class Policy>
 class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, Policy> > {

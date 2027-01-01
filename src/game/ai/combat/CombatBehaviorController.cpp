@@ -2391,21 +2391,21 @@ template BSTDefaultScatterTable<BSFixedString, CombatBehaviorResource*>::TableBa
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct CombatBehaviorResource {
+struct RefCounted42a {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    CombatBehaviorResource* m_pObject;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatBehaviorResource_operator_assign(RefCell42a* self, CombatBehaviorResource* apObject)
+RefCell42a* NiPointer_CombatBehaviorResource_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    CombatBehaviorResource* ptmp = self->m_pObject;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

@@ -1886,9 +1886,6 @@ struct ThunkInfo {};
 struct ThunkFunc3 {
     static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
-}
-}
-}
 
 // src: PC_PDB_2019 0x1423c1660
 void ThunkFunc3::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {

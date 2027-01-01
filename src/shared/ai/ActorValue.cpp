@@ -1774,7 +1774,7 @@ const char* ActorValueInfo::ActorValueInfo_GetActorValueName() {
 }   // namespace ns_ActorValueInfo_GetActorValueName
 
 // @f4 0x14069f720  shared/ai/ActorValue.cpp:353
-struct ActorValueInfo
+struct ActorFlags
 {
     uint8_t unk000[0x16C];
     uint32_t uFlags;
@@ -1782,7 +1782,7 @@ struct ActorValueInfo
     uint32_t fDefaultValue;
 };
 
-bool ActorValueInfo_HasImplicitBaseValue(ActorValueInfo* actor, float* out)
+bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* out)
 {
     *out = 0.0f;
 
@@ -1813,18 +1813,18 @@ bool ActorValueInfo_HasImplicitBaseValue(ActorValueInfo* actor, float* out)
 
 // @f4 0x14069f790  shared/ai/ActorValue.cpp:387
 // src: PDB 1.10.155 name ActorValueInfo::GetDerivedActorValue.
-class ActorValueOwner;
-class ActorValueInfo;
+class CallbackQueryArgument;
+class CallbackQueryContext;
 
 // description (ours): from evaluating the optional callback and writing its float result.
-bool ActorValueInfo_GetDerivedActorValue(ActorValueInfo* context, ActorValueOwner* argument, float* output)
+bool ActorValueInfo_GetDerivedActorValue(CallbackQueryContext* context, CallbackQueryArgument* argument, float* output)
 {
     bool evaluated = false;
     *output = 0.0f;
     const void* const* target = reinterpret_cast<void* const*>(
         reinterpret_cast<const unsigned char*>(context) + 0x108);
     if (*target) {
-        typedef std::function<float(ActorValueOwner*, ActorValueInfo&)> Callback;
+        typedef std::function<float(CallbackQueryArgument*, CallbackQueryContext&)> Callback;
         const Callback& callback = *reinterpret_cast<const Callback*>(
             reinterpret_cast<const unsigned char*>(context) + 0xf0);
         *output = callback(argument, *context);

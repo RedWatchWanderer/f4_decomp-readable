@@ -927,7 +927,7 @@ void FunctionBase::Construct(Value& result, unsigned int argc, const Value* argv
 // @f4 0x142183310  Scaleform/gfx/as3/obj/as3_obj_global.cpp:118
 namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObject_Construct {
 
-struct Scaleform_GFx_ASStringNode
+struct RefCounted
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -938,7 +938,7 @@ struct Scaleform_GFx_ASStringNode
 struct TempResult
 {
     void* unk00;
-    Scaleform_GFx_ASStringNode* unk08;
+    RefCounted* unk08;
 };
 
 struct Traits
@@ -982,7 +982,7 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObject_Construct(GlobalObject* self)
     TempResult temp;
     void* result = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&temp, Scaleform::GFx::AS3::VM_ErrorID::eConstructOfNonFunctionError, obj);
     Scaleform_GFx_AS3_VM_ThrowTypeError(obj, result);
-    Scaleform_GFx_ASStringNode* ref = temp.unk08;
+    RefCounted* ref = temp.unk08;
     if (--ref->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObj*)ref);
 }
@@ -991,7 +991,7 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObject_Construct(GlobalObject* self)
 // @f4 0x142183360  Scaleform/gfx/as3/obj/as3_obj_math.cpp:240
 namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_Construct {
 
-struct Scaleform_GFx_ASStringNode {
+struct RefCounted {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1000,7 +1000,7 @@ struct Scaleform_GFx_ASStringNode {
 
 struct ObjectHandle {
     void* unk00;
-    Scaleform_GFx_ASStringNode* refObj;
+    RefCounted* refObj;
 };
 
 struct Traits {
@@ -1044,7 +1044,7 @@ void Scaleform_GFx_AS3_Classes_fl_Math_Construct(Math* object)
     void* result = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&local, Scaleform::GFx::AS3::VM_ErrorID::eMathNotConstructorError, unk80);
     Scaleform_GFx_AS3_VM_ThrowTypeError(unk80, result);
 
-    Scaleform_GFx_ASStringNode* refObj = local.refObj;
+    RefCounted* refObj = local.refObj;
     if (--refObj->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObj*)refObj);
 }
@@ -9919,21 +9919,13 @@ int BGSActionData::Scaleform_GFx_AS3_Instances_FunctionBase_GetMaxParamNum() {
 }   // namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_GetMaxParamNum
 
 // @f4 0x142192cd0  Scaleform/gfx/as3/abc/AS3_Abc.h:1618
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Abc {
-struct MethodInfo {
+struct IndexedTable {
     uint32_t unk00;
     uint32_t RetTypeInd;
     int32_t MethodBodyInfoInd;
 };
-}
-}
-}
-}
 
-void* Scaleform_GFx_AS3_Abc_MethodInfo_GetMethodBodyInfo(Scaleform::GFx::AS3::Abc::MethodInfo* table, void*** arrayHolder)
+void* Scaleform_GFx_AS3_Abc_MethodInfo_GetMethodBodyInfo(IndexedTable* table, void*** arrayHolder)
 {
     int64_t index = table->MethodBodyInfoInd;
     void** array = *arrayHolder;
@@ -11986,17 +11978,11 @@ CheckResult Array::GetProperty(const Multiname& prop_name, Value& value)
 
 // @f4 0x1421937c0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4584
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_GetProperty_Value {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct Value {
+struct Variant {
     int32_t bits;
     uint64_t value;
     uint64_t extra;
 };
-}
-}
-}
 
 struct Result {
     uint8_t ok;
@@ -12004,10 +11990,10 @@ struct Result {
 
 bool* Scaleform_GFx_AS3_GetVectorInd_Multiname(bool* out, void* key, uint32_t* index);
 void Scaleform_GFx_AS3_Value_Assign_Object(void* target, void* source);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform::GFx::AS3::Value* variant);
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
 
-Result* Scaleform_GFx_AS3_Instances_fl_XML_GetProperty_Value(void* source, Result* result, void* prop_name, Scaleform::GFx::AS3::Value* value)
+Result* Scaleform_GFx_AS3_Instances_fl_XML_GetProperty_Value(void* source, Result* result, void* prop_name, Variant* value)
 {
     uint32_t ind;
     bool found;
@@ -17624,15 +17610,11 @@ struct StringResult {
     uint32_t Size;
 };
 
-namespace Scaleform {
-namespace GFx {
-struct ASString {
+struct StringHolder {
     StringResult* pNode;
 };
-}
-}
 
-bool Scaleform_GFx_AS3_Instances_fl_IsWhiteSpaceString(Scaleform::GFx::ASString* holder)
+bool Scaleform_GFx_AS3_Instances_fl_IsWhiteSpaceString(StringHolder* holder)
 {
     uint32_t index = 0;
     uint32_t length = holder->pNode->Size;
@@ -21858,24 +21840,14 @@ struct Outer {
     Middle* middle;
 };
 
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Instances {
-namespace fl {
-struct XML {
+struct Root {
     uint8_t ForEachChild_GC[0x28];
     Outer* outer;
 };
-}
-}
-}
-}
-}
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_Traits(void* target, void* arg2, void* arg3, void* arg4, void* arg5, void* arg6);
 
-void* Scaleform_GFx_AS3_Instances_fl_XML_MakeXMLListInstance(Scaleform::GFx::AS3::Instances::fl::XML* root, void* arg2, void* target_obj, void* target_prop, void* target_ns, void* arg6)
+void* Scaleform_GFx_AS3_Instances_fl_XML_MakeXMLListInstance(Root* root, void* arg2, void* target_obj, void* target_prop, void* target_ns, void* arg6)
 {
     XMLSupport* inner = root->outer->middle->inner;
     void* result = inner->GetClassTraitsXMLList();

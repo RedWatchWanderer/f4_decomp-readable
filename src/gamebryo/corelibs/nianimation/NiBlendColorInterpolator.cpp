@@ -10,11 +10,11 @@
 class NiCloningProcess;
 
 // src: reasoned - Gamebryo-style CopyMembers: base members first, then this class's five fields.
-class NiBlendColorInterpolator
+class ClonedObject
 {
 public:
-	void NiBlendInterpolator_CopyMembers(NiBlendColorInterpolator* a_dest, NiCloningProcess& a_cloning);  // base CopyMembers
-	void NiBlendColorInterpolator_CopyMembers(NiBlendColorInterpolator* pkDest, NiCloningProcess& kCloning);
+	void NiBlendInterpolator_CopyMembers(ClonedObject* a_dest, NiCloningProcess& a_cloning);  // base CopyMembers
+	void NiBlendColorInterpolator_CopyMembers(ClonedObject* pkDest, NiCloningProcess& kCloning);
 
 	uint8_t  unk00[0x48];
 	float    m_kColorValue_r;  // 48
@@ -24,7 +24,7 @@ public:
 	bool     m_bValidValue;   // 58
 };
 
-void NiBlendColorInterpolator::NiBlendColorInterpolator_CopyMembers(NiBlendColorInterpolator* pkDest, NiCloningProcess& kCloning)
+void ClonedObject::NiBlendColorInterpolator_CopyMembers(ClonedObject* pkDest, NiCloningProcess& kCloning)
 {
 	NiBlendInterpolator_CopyMembers(pkDest, kCloning);
 	pkDest->m_kColorValue_r = m_kColorValue_r;
@@ -225,7 +225,7 @@ extern "C" NiBlendColorInterpolator* NiBlendColorInterpolator_ctor(NiBlendColorI
 // @f4 0x141c31e60  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:43
 // NiBlendColorInterpolator_InterpolatorIsCorrectType: calls IsColorAValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
-class NiInterpolator {
+class Inner_141c31e60 {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -283,10 +283,10 @@ public:
 struct Object_141c31e60 {
     uint64_t unk00;  // 00
 
-    bool NiBlendColorInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_141c31e60* a_object);
 };
 
-bool Object_141c31e60::NiBlendColorInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object)
+bool Object_141c31e60::NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_141c31e60* a_object)
 {
     return a_object->IsColorAValueSupported();
 }

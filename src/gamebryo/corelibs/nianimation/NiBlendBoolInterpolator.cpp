@@ -319,7 +319,7 @@ NiBlendBoolInterpolator* NiBlendBoolInterpolator_ctor(NiBlendBoolInterpolator* a
 // @f4 0x141c316a0  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:43
 // NiBlendBoolInterpolator_InterpolatorIsCorrectType: calls IsBoolValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
-class NiInterpolator {
+class Inner_141c316a0 {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -373,10 +373,10 @@ public:
 struct Object_141c316a0 {
     uint64_t unk00;  // 00
 
-    bool NiBlendBoolInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object);
 };
 
-bool Object_141c316a0::NiBlendBoolInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object)
+bool Object_141c316a0::NiBlendBoolInterpolator_InterpolatorIsCorrectType(Inner_141c316a0* a_object)
 {
     return a_object->IsBoolValueSupported();
 }

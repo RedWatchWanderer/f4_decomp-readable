@@ -15999,7 +15999,7 @@
 "functions":[
 {
 "address":"0x141bd0e80",
-"symbol":"?NiColorExtraData_CopyMembers@@YAXPEAUObject@@PEAUNiColorExtraData@@@Z",
+"symbol":"?NiColorExtraData_CopyMembers@@YAXPEAUObject@@PEAUArg1@@AEAVNiCloningProcess@@@Z",
 "size":56
 },
 {
@@ -16019,7 +16019,7 @@
 },
 {
 "address":"0x141bd0f20",
-"symbol":"?NiColorExtraData_SaveBinary@Owner@@QEAAXPEAVNiStream@@@Z",
+"symbol":"?NiColorExtraData_SaveBinary@Owner@@QEAAXPEAUArg@@@Z",
 "size":43
 },
 {
@@ -16225,7 +16225,7 @@
 "?NiColorA_BLACK_b@ns_NiColorExtraData_ctor@@3IA":"0x143848cb8",
 "?NiColorA_BLACK_g@@3IA":"0x143848cb4",
 "?NiColorA_BLACK_g@ns_NiColorExtraData_ctor@@3IA":"0x143848cb4",
-"?NiColorA_SaveBinary@@YAXPEAUMember@@PEAVNiStream@@@Z":"0x141ba9c70",
+"?NiColorA_SaveBinary@@YAXPEAUMember@@PEAUArg@@@Z":"0x141ba9c70",
 "?NiColorA_SaveBinary@ns_NiColorExtraData_SaveBinary@@YAXPEAUMember@1@PEAUArg@1@@Z":"0x141ba9c70",
 "?NiColorExtraData_CreateObject@@YAXXZ":"0x141bd0fa0",
 "?NiColorExtraData_CreateObject@ns_CreateNS_NiColorExtraData_Create@@YAXXZ":"0x141bd0fa0",
@@ -16254,7 +16254,7 @@
 "?NiExtraData_RegisterStreamables@ns_NiColorExtraData_RegisterStreamables@@YAXXZ":"0x141b96450",
 "?NiExtraData_RegisterStreamables@ns_NiFloatExtraData_RegisterStreamables@@YAXXZ":"0x141b96450",
 "?NiExtraData_RegisterStreamables@ns_NiFloatsExtraData_RegisterStreamables@@YAXXZ":"0x141b96450",
-"?NiExtraData_SaveBinary@@YAXPEAUOwner@@PEAVNiStream@@@Z":"0x141b964a0",
+"?NiExtraData_SaveBinary@@YAXPEAUOwner@@PEAUArg@@@Z":"0x141b964a0",
 "?NiExtraData_SaveBinary@ns_NiColorExtraData_SaveBinary@@YAXPEAUOwner@1@PEAUArg@1@@Z":"0x141b964a0",
 "?NiExtraData_SaveBinary@ns_NiFloatsExtraData_SaveBinary@@YAXPEAUNiFloatsExtraDataArrayView@1@AEAUPairStream@1@@Z":"0x141b964a0",
 "?NiExtraData_ctor@@YA_KXZ":"0x141b965e0",

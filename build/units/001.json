@@ -78609,7 +78609,7 @@
 },
 {
 "address":"0x141cd76f0",
-"symbol":"?BSBound_CopyMembers@@YAXPEAUObject@@PEAUBSBound@@@Z",
+"symbol":"?BSBound_CopyMembers@@YAXPEAUObject@@PEAUArg1@@AEAVNiCloningProcess@@@Z",
 "size":68
 },
 {
@@ -78664,7 +78664,7 @@
 },
 {
 "address":"0x141cd7ad0",
-"symbol":"?BSBound_KeepForExport@@YA_NPEBUBSBound@@@Z",
+"symbol":"?BSBound_KeepForExport@@YA_NPEBVBSBound@@@Z",
 "size":3
 },
 {

@@ -21026,7 +21026,7 @@
 },
 {
 "address":"0x141451030",
-"symbol":"?BSScript_NativeFunction2_StubHandler_CallStub_TESWeather@ns_BSScript_NativeFunction2_StubHandler_CallStub_TESWeather@@YA_NPEAVBSScript_Variable@1@P6AXPEAXIPEAVItem@1@_N3@Z331IPEAVVariable@1@@Z",
+"symbol":"?BSScript_NativeFunction2_StubHandler_CallStub_TESWeather@ns_BSScript_NativeFunction2_StubHandler_CallStub_TESWeather@@YA_NPEAVItemSource@1@P6AXPEAXIPEAVItem@1@_N3@Z331IPEAVVariable@1@@Z",
 "size":249
 },
 {
@@ -21545,7 +21545,7 @@
 "?BSScript_ObjectBindPolicy_BindObject@ns_BSScript_Internal_BindCObject_TESWeather@@YAXPEAXPEAPEAUPayloadLink@1@0@Z":"0x1426e3bc0",
 "?BSScript_Object_DecRef@ns_BSScript_Internal_CreateVarFromValue_TESWeather@@YAIPEAUObject@1@@Z":"0x1426ed210",
 "?BSScript_Object_GetHandle@@YA_KPEAX@Z":"0x1426ec110",
-"?BSScript_Object_GetHandle@BSScript_Object@ns_BSScript_TypeTraits_TESWeather_TypeMatches@@QEBA_KXZ":"0x1426ec110",
+"?BSScript_Object_GetHandle@ScriptObject@ns_BSScript_TypeTraits_TESWeather_TypeMatches@@QEBA_KXZ":"0x1426ec110",
 "?BSScript_Object_GetHandle@ns_BSScript_TypeTraits_TESTopicInfo_ExtractFromVariable@@YA_KPEAX@Z":"0x1426ec110",
 "?BSScript_Object_GetHandle@ns_BSScript_TypeTraits_TESTopicInfo_TypeMatches@@YA_KPEAUBSScriptObject@1@@Z":"0x1426ec110",
 "?BSScript_Object_GetHandle@ns_BSScript_TypeTraits_TESWeather_ExtractFromVariable@@YA_KPEAX@Z":"0x1426ec110",
@@ -21578,7 +21578,6 @@
 "?BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo@ns_BSScript_TypeTraits_TESWeather_QTypeInfo_BGSTESWeatherBindings@@YAPEATScriptType@1@PEAT21@PEBQEAUTypeInfo@1@_N@Z":"0x1426fcb40",
 "?BSScript_TypeInfo_ctor_ObjectTypeInfo@ns_BSScript_Internal_CreateVarFromValue_TESWeather@@YAPEAUTypeInfo@1@PEAU21@PEAUObjectTypeInfo@1@_N@Z":"0x1426fcb80",
 "?BSScript_TypeTraits_TESTopicInfo_ExtractFromVariable@ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_bool@@YAPEAVActor@1@AEBULocalVariable@1@AEAUIVirtualMachine@1@@Z":"0x14144f6b0",
-"?BSScript_TypeTraits_TESWeather_ExtractFromVariable@ns_BSScript_NativeFunction2_StubHandler_CallStub_TESWeather@@YAPEAVItem@1@PEAVBSScript_Variable@1@PEAX@Z":"0x141451150",
 "?BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable@ns_BSScript_NativeFunction2_StubHandler_CallStub_TESWeather@@YAPEAVItem@1@PEAVItemSource@1@PEAX@Z":"0x141451150",
 "?BSScript_Variable_AsObjectReference@@YAPEAUScriptObjectRef@@PEBX@Z":"0x1426ef0f0",
 "?BSScript_Variable_AsObjectReference@ScriptVariable@ns_BSScript_TypeTraits_TESWeather_TypeMatches@@QEBAAEBUScriptObjectPtr@2@XZ":"0x1426ef0f0",
@@ -24187,7 +24186,7 @@
 },
 {
 "address":"0x141454670",
-"symbol":"?ReportScriptErrorText@ns_BSScript_IVirtualMachine_PostErrorToLogger_char_78@@YAXPEAUIVirtualMachine@BSScript@1@PEBDII@Z",
+"symbol":"?ReportScriptErrorText@ns_BSScript_IVirtualMachine_PostErrorToLogger_char_78@@YAXPEAUScriptErrorSink@1@PEBDII@Z",
 "size":135
 },
 {
@@ -87744,7 +87743,7 @@
 },
 {
 "address":"0x141c316a0",
-"symbol":"?NiBlendBoolInterpolator_InterpolatorIsCorrectType@Object_141c316a0@@QEAAXPEAVNiInterpolator@@@Z",
+"symbol":"?NiBlendBoolInterpolator_InterpolatorIsCorrectType@Object_141c316a0@@QEAA_NPEAVInner_141c316a0@@@Z",
 "size":13
 },
 {
@@ -88231,7 +88230,7 @@
 "functions":[
 {
 "address":"0x141c31ab0",
-"symbol":"?NiBlendColorInterpolator_CopyMembers@NiBlendColorInterpolator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+"symbol":"?NiBlendColorInterpolator_CopyMembers@ClonedObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "size":63
 },
 {
@@ -88271,7 +88270,7 @@
 },
 {
 "address":"0x141c31e60",
-"symbol":"?NiBlendColorInterpolator_InterpolatorIsCorrectType@Object_141c31e60@@QEAAXPEAVNiInterpolator@@@Z",
+"symbol":"?NiBlendColorInterpolator_InterpolatorIsCorrectType@Object_141c31e60@@QEAA_NPEAVInner_141c31e60@@@Z",
 "size":13
 },
 {
@@ -88452,8 +88451,8 @@
 "?NiBlendInterpolator_ComputeNormalizedWeights@ns_NiBlendColorInterpolator_Update_NiColorA@@YAXPEAUNiBlendColorInterpolatorUpdateView@1@@Z":"0x141c2a4c0",
 "?NiBlendInterpolator_ComputeNormalizedWeights@ns_NiBlendPoint3Interpolator_Update_NiPoint3@@YAXPEAUNiBlendPoint3InterpolatorUpdateView@1@@Z":"0x141c2a4c0",
 "?NiBlendInterpolator_ComputeNormalizedWeights@ns_NiBlendQuaternionInterpolator_Update_NiQuaternion@@YAXPEAUNiBlendQuaternionInterpolatorUpdateView@1@@Z":"0x141c2a4c0",
+"?NiBlendInterpolator_CopyMembers@ClonedObject@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z":"0x141c298c0",
 "?NiBlendInterpolator_CopyMembers@ClonedObject@ns_NiBlendColorInterpolator_CopyMembers@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z":"0x141c298c0",
-"?NiBlendInterpolator_CopyMembers@NiBlendColorInterpolator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z":"0x141c298c0",
 "?NiBlendInterpolator_CopyMembers@ns_NiBlendBoolInterpolator_CopyMembers@@YAXXZ":"0x141c298c0",
 "?NiBlendInterpolator_CopyMembers@ns_NiBlendPoint3Interpolator_CopyMembers@@YAXXZ":"0x141c298c0",
 "?NiBlendInterpolator_IsEqual@NiBlendInterpolator@ns_NiBlendBoolInterpolator_IsEqual@@QEAA_NPEAVNiObject@2@@Z":"0x141c29f70",

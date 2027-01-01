@@ -328,9 +328,6 @@ struct UnboxArgR3 : UnboxArgR2<R, A0, A1>
 
     A2 a2;
 };
-}
-}
-}
 
 namespace Instances { namespace fl_utils {
 class ByteArray : public AS3::Object
@@ -8656,13 +8653,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty {
 // src: PC_PDB_2019 0x1422a3600 (declaration types; members are read and written at byte offsets)
 // Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::GetProperty(const Multiname& prop_name, Value& value) (symbols file)
 
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct Multiname;
-}
-}
-}
+struct LocalMultiname;
 
 // Scaleform::GFx::AS3::CheckResult
 class Scaleform_GFx_AS3_CheckResult
@@ -8685,7 +8676,7 @@ struct Value
 };
 
 // Scaleform::GFx::AS3::GetArrayInd
-Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_GetArrayInd_Multiname(const Scaleform::GFx::AS3::Multiname& prop_name, uint32_t& ind);
+Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_GetArrayInd_Multiname(const LocalMultiname& prop_name, uint32_t& ind);
 
 class LocalVM;
 
@@ -8725,7 +8716,7 @@ public:
     LocalVM& GetVM() const { return GetTraits().GetVM(); }
 
     // Object::GetProperty
-    Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_Object_GetProperty(const Scaleform::GFx::AS3::Multiname& prop_name, Value& value);
+    Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_Object_GetProperty(const LocalMultiname& prop_name, Value& value);
 
     uint8_t pad00[0x28];
     Traits* pTraits;
@@ -8736,7 +8727,7 @@ public:
 class ByteArray : public LocalObject
 {
 public:
-    Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const Scaleform::GFx::AS3::Multiname& prop_name, Value& value);
+    Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const LocalMultiname& prop_name, Value& value);
 
     uint32_t GetLength() const { return Length; }
 
@@ -8753,7 +8744,7 @@ public:
     uint8_t* Data;          // 0x50
 };
 
-Scaleform_GFx_AS3_CheckResult ByteArray::Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const Scaleform::GFx::AS3::Multiname& prop_name, Value& value)
+Scaleform_GFx_AS3_CheckResult ByteArray::Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const LocalMultiname& prop_name, Value& value)
 {
     uint32_t ind;
     if (Scaleform_GFx_AS3_GetArrayInd_Multiname(prop_name, ind))

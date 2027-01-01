@@ -2145,13 +2145,13 @@ struct AttachmentArray {
     }
 };
 
-struct TESQuest {
+struct AttachmentOwner {
     uint8_t unk00[0x290];
     AttachmentArray ScenesA;
 };
 
 // Detaches attachment and removes it from the owner's list.
-void TESQuest_RemoveScene(TESQuest* owner, Attachment* attachment) {
+void TESQuest_RemoveScene(AttachmentOwner* owner, Attachment* attachment) {
     AttachmentArray& attachments = owner->ScenesA;
     attachment->pParentQuest = 0;
     uint32_t index = 0xffffffff;
@@ -3466,16 +3466,14 @@ struct Settings
     uint32_t count;             // 0x1e0
 };
 
-struct TESQuest {
-struct RunActiveSceneFunctor;
-};
+struct Owner;
 
 extern Settings* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-bool TESAudio_QRadioCategoryPaused(TESQuest::RunActiveSceneFunctor* self, BGSScene* form);
+bool TESAudio_QRadioCategoryPaused(Owner* self, BGSScene* form);
 void BGSScene_RunScene(BGSScene* form);
 
-int TESQuest_RunActiveSceneFunctor_operator_call(TESQuest::RunActiveSceneFunctor* self, BGSScene* apScene)
+int TESQuest_RunActiveSceneFunctor_operator_call(Owner* self, BGSScene* apScene)
 {
     if (apScene && (apScene->m_uFlags & 1))
     {
@@ -5219,7 +5217,7 @@ struct HandleList {
 struct HandleListArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-struct BGSRefCollectionAlias;
+struct ListKey;
 
 // Map from keys to handle lists, guarded by the lock at +0xD0.
 class TESFileArray;
@@ -5250,12 +5248,12 @@ struct TESQuest {
     HandleListArray hAliasedHandlesA; // +0xB8
     BSReadWriteLock AliasAccessLock;  // +0xD0
 
-    uint32_t TESQuest_GetAliasIndex_BGSBaseAlias(BGSRefCollectionAlias* key);
-    uint32_t TESQuest_FindRefInCollectionAlias(BGSRefCollectionAlias* key, HandleSource* source);
+    uint32_t TESQuest_GetAliasIndex_BGSBaseAlias(ListKey* key);
+    uint32_t TESQuest_FindRefInCollectionAlias(ListKey* key, HandleSource* source);
 };
 
 // Returns the position of source's handle in the list stored for key, or 0xFFFFFFFF when either is missing.
-uint32_t TESQuest::TESQuest_FindRefInCollectionAlias(BGSRefCollectionAlias* arAlias, HandleSource* arRef)
+uint32_t TESQuest::TESQuest_FindRefInCollectionAlias(ListKey* arAlias, HandleSource* arRef)
 {
     WriteLockScope scope = { &AliasAccessLock };
     scope.lock->BSReadWriteLock_LockForWrite();
@@ -6487,16 +6485,16 @@ struct DD850Text {
 };
 
 
-class TESQuest;
+class DD850Owner;
 
-void* TESQuest_GetStage(TESQuest* owner, uint16_t index);               // the owner's item at an index
+void* TESQuest_GetStage(DD850Owner* owner, uint16_t index);               // the owner's item at an index
 TESQuestStageItem* TESQuestStage_GetStageItem(void* item, uint8_t index);                 // the item's entry
-const char* TESQuestStageItem_GetLogEntry(TESQuestStageItem* entry, TESQuest* owner);      // the entry's text
+const char* TESQuestStageItem_GetLogEntry(TESQuestStageItem* entry, DD850Owner* owner);      // the entry's text
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(DD850Text* text, const char* source, uint32_t length);  // sets the text
 
 // src: reasoned name (reads an entry's text; the real name is not known yet).
 // Empties the text, then copies in the text of the owner's item entry when it has one.
-void TESQuest_GetJournalTextForStageItem(TESQuest* owner, DD850Text* arOutString, uint16_t ausStage, uint8_t aucStageItem)
+void TESQuest_GetJournalTextForStageItem(DD850Owner* owner, DD850Text* arOutString, uint16_t ausStage, uint8_t aucStageItem)
 {
     arOutString->Clear();
     void* pstage = TESQuest_GetStage(owner, ausStage);
@@ -8192,7 +8190,7 @@ namespace ns_TESQuest_GetContainsKeywordDialogue {
 class BGSDialogueBranch;
 class BGSKeyword;
 struct FoundItem;
-struct TESQuest;
+struct ItemContainer;
 
 // What the search visitor fills in.
 struct FindContext {
@@ -8206,10 +8204,10 @@ struct FindVisitor {
     FindContext* rFunctor;
 };
 
-void TESQuest_ForEachTopicArray_ContainsKeywordDialogueFunctor(TESQuest* container, FindVisitor& visitor);
+void TESQuest_ForEachTopicArray_ContainsKeywordDialogueFunctor(ItemContainer* container, FindVisitor& visitor);
 
 // Walks container for the item matching key and filter; null when none does.
-FoundItem* TESQuest_GetContainsKeywordDialogue(TESQuest* container, BGSKeyword* apKeyword, BGSDialogueBranch* apBranch) {
+FoundItem* TESQuest_GetContainsKeywordDialogue(ItemContainer* container, BGSKeyword* apKeyword, BGSDialogueBranch* apBranch) {
     FindContext ckdf;
     ckdf.pResult = 0;
     ckdf.pKeyword = apKeyword;

@@ -10271,9 +10271,7 @@ void ExtraDataList::ForEachPowerLink(void* arFunc)
 // @f4 0x1402275d0  shared/extradata/ExtraDataList.h:1251
 namespace ns_ExtraDataList_ForEachPowerLink_Workshop_UpdateAllSplinesFunc {
 struct ObjectReference;
-namespace Workshop {
-struct UpdateAllSplinesFunc;
-}
+struct ChangeVisitor;
 
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -10336,7 +10334,7 @@ struct ExtraDataList
         uint64_t pFlags;
     } ExtraData;
     BSReadWriteLock ExtraRWLock;
-    void ForEachPowerLink(Workshop::UpdateAllSplinesFunc* visitor);
+    void ForEachPowerLink(ChangeVisitor* visitor);
 };
 
 extern const ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
@@ -10344,9 +10342,9 @@ extern const ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
 ChangeList* BaseExtraList_GetExtraData(ExtraDataList::ExtraList* extra, uint8_t type);
 ObjectReference* TESForm_GetFormByNumericID(uint32_t formId);
 ReferenceHandle* TESObjectREFR_GetHandle(ObjectReference* object, ReferenceHandle* handle);
-int Workshop_UpdateAllSplinesFunc_operator_call(Workshop::UpdateAllSplinesFunc* visitor, ReferenceHandle* handle, uint32_t flags);
+int Workshop_UpdateAllSplinesFunc_operator_call(ChangeVisitor* visitor, ReferenceHandle* handle, uint32_t flags);
 
-void ExtraDataList::ForEachPowerLink(Workshop::UpdateAllSplinesFunc* arFunc)
+void ExtraDataList::ForEachPowerLink(ChangeVisitor* arFunc)
 {
     ReadAccess access(ExtraRWLock);
     ChangeList* list = BaseExtraList_GetExtraData(&ExtraData, EXTRA_POWER_LINKS);
@@ -13952,9 +13950,7 @@ int InsertSortedEntry(SortedEntries& arArray, SortedEntry* const& arValue, void*
 
 // @f4 0x14022ae40  shared/misc/Workshop.cpp:3096
 namespace ns_PowerUtils_PowerGrid_TraverseConnections_lambda_7cd65340 {
-namespace PowerUtils {
-struct PowerGrid;
-}
+struct Registry;
 struct VisitContext;
 
 class TESFileArray;
@@ -13987,10 +13983,10 @@ void BSTArrayBase_ctor(uint32_t* state);
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* state, ScratchAllocator* allocator, uint32_t size, uint32_t elementSize);
 void BSTArrayBase_dtor(uint32_t* state);
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* array);
-bool PowerUtils_PowerGrid_ContainsNode(PowerUtils::PowerGrid* registry, TESObjectREFR* entry);
-void PowerUtils_PowerGrid_TraverseConnectionsRecursive_lambda_7cd65340(PowerUtils::PowerGrid* registry, uint32_t id, const TraverseConnectionsOptions& handle, BSScrapArray_unsigned_int* handles, VisitContext* context);
+bool PowerUtils_PowerGrid_ContainsNode(Registry* registry, TESObjectREFR* entry);
+void PowerUtils_PowerGrid_TraverseConnectionsRecursive_lambda_7cd65340(Registry* registry, uint32_t id, const TraverseConnectionsOptions& handle, BSScrapArray_unsigned_int* handles, VisitContext* context);
 
-bool PowerUtils_PowerGrid_TraverseConnections_lambda_7cd65340(PowerUtils::PowerGrid* registry, TESObjectREFR* arNode, const TraverseConnectionsOptions& arOptions, VisitContext* arFunc)
+bool PowerUtils_PowerGrid_TraverseConnections_lambda_7cd65340(Registry* registry, TESObjectREFR* arNode, const TraverseConnectionsOptions& arOptions, VisitContext* arFunc)
 {
     if (PowerUtils_PowerGrid_ContainsNode(registry, arNode))
     {
@@ -15141,25 +15137,23 @@ extern "C" int32_t std_Callable_obj_ApplyX_GridAdjacencyMapNode(void* self, layo
 // @f4 0x14022d1f0  VC/xrefwrap:431
 struct LinkTable;
 
-namespace PowerUtils {
-struct GridConnection
+struct LinkEntry
 {
     uint32_t uiConnection;
     uint32_t uiConnector;
 };
-}
 
 struct LinkVisitor
 {
     const uint32_t& _Object_arNode;
     LinkTable* const& _Object___this;
 
-    int32_t std_Callable_obj_ApplyX_GridConnection(const PowerUtils::GridConnection& entry) const;
+    int32_t std_Callable_obj_ApplyX_GridConnection(const LinkEntry& entry) const;
 };
 
 void PowerUtils_PowerGrid_AddEdgeToNode(LinkTable* table, uint32_t source, uint32_t destination, uint32_t weight);
 
-int32_t LinkVisitor::std_Callable_obj_ApplyX_GridConnection(const PowerUtils::GridConnection& entry) const
+int32_t LinkVisitor::std_Callable_obj_ApplyX_GridConnection(const LinkEntry& entry) const
 {
     const uint32_t source = _Object_arNode;
     const uint32_t destination = entry.uiConnection;
@@ -15660,20 +15654,20 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(hknpClosestPo
 }   // namespace ns_isCollisionEnabled_4_hknpClosestPointsQuery_Workshop
 
 // @f4 0x14022e1e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
-struct hknpCollisionQueryContext;
+struct CollisionContext;
 struct CollisionBody;
-struct hknpShapeCastQuery;
+struct CollisionInput;
 struct ShapeKeyPath;
 struct ShapeTagCodec;
 struct HitCollector;
 struct ContactCollector;
 
-void hknpCompressedMeshShape_castShapeImpl(const hknpCollisionQueryContext* context, const hknpShapeCastQuery* input,
+void hknpCompressedMeshShape_castShapeImpl(const CollisionContext* context, const CollisionInput* input,
                   const CollisionBody* queryBody, const CollisionBody* targetBody,
                   const ShapeKeyPath* queryPath, const ShapeKeyPath* targetPath,
                   bool swapped, HitCollector* hits, ContactCollector* contacts);
 
-void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop(const hknpCollisionQueryContext* context, const hknpShapeCastQuery* input,
+void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop(const CollisionContext* context, const CollisionInput* input,
                   const CollisionBody* queryBody, const CollisionBody* targetBody,
                   const ShapeKeyPath* queryPath, const ShapeKeyPath* targetPath,
                   const ShapeTagCodec* tagCodec, bool swapped, HitCollector* hits,

@@ -7484,7 +7484,7 @@ struct Element
 };
 
 // The element container.  src: reasoned name
-struct MovementMessageWarpToMultiple
+struct ElementContainer
 {
     char pad000[0x10];
     Element* LocationsA_pBuffer;    // 0x10
@@ -7494,7 +7494,7 @@ struct MovementMessageWarpToMultiple
 
 // Processes the container's elements until one reports it is done.
 // src: reasoned name
-void Actor_OnWarpActorMultiple(void* self, MovementMessageWarpToMultiple* container)
+void Actor_OnWarpActorMultiple(void* self, ElementContainer* container)
 {
     int result = 1;
     for (unsigned int i = 0; i < container->LocationsA_iSize; ++i)
@@ -10848,7 +10848,7 @@ void Actor::GetAimVector(NiPoint3& arAimVector) const
 
 // @f4 0x140db7530  game/ai/Actor.cpp:34671
 namespace ns_Actor_GetActualAimHeading {
-struct AIProcess;
+struct SubObject_140db7530;
 
 struct ResultObject_140db7530
 {
@@ -10902,12 +10902,12 @@ struct Actor
     virtual void* unk510();
 
     uint8_t unk08[0x2f8];
-    AIProcess* pCurrentProcess;
+    SubObject_140db7530* pCurrentProcess;
     float GetActualAimHeading();
 };
 
 void Actor_GetRangedWeaponEquipIndex(Actor* object, uint32_t* index);
-ResultObject_140db7530* AIProcess_GetWeaponBone(AIProcess* sub, Actor* object, void* context, uint32_t index);
+ResultObject_140db7530* AIProcess_GetWeaponBone(SubObject_140db7530* sub, Actor* object, void* context, uint32_t index);
 void NiMatrix3_ToEulerAnglesZXY(void* target, float* out, float* inOutA, float* inOutB);
 float Actor_GetAimHeading(Actor* object);
 
@@ -10919,7 +10919,7 @@ float Actor::GetActualAimHeading()
 
     Actor_GetRangedWeaponEquipIndex(this, &rangedEquipIndex);
     if (rangedEquipIndex != UINT32_MAX) {
-        AIProcess* sub = pCurrentProcess;
+        SubObject_140db7530* sub = pCurrentProcess;
         void* context = unk510();
         ResultObject_140db7530* pweaponBone = AIProcess_GetWeaponBone(sub, this, context, rangedEquipIndex);
         if (pweaponBone) {
@@ -16658,20 +16658,20 @@ void CopyDwordMinus58To0AndMinus54To4AndMinus50To8(const uint32_t* src, uint32_t
 
 // @f4 0x140dc3110  game/ai/Actor.cpp:6995
 namespace ns_Actor_DoGetMovementRotation {
-struct AIProcess;
+struct ActorProcess;
 
 struct Actor
 {
     uint8_t referenceState[0x1d8];
-    AIProcess* process;
+    ActorProcess* process;
 };
 
 extern const Point3 NiPoint3_ZERO;
-const Point3* AIProcess_GetMovementRotation(AIProcess*);
+const Point3* AIProcess_GetMovementRotation(ActorProcess*);
 
 void Actor_DoGetMovementRotation(const Actor* actor, Point3& arRetMovementRotation)
 {
-    AIProcess* process = actor->process;
+    ActorProcess* process = actor->process;
     arRetMovementRotation = process ? *AIProcess_GetMovementRotation(process) : NiPoint3_ZERO;
 }
 }   // namespace ns_Actor_DoGetMovementRotation
@@ -17320,11 +17320,11 @@ bool Actor::Actor_DoGetUseVelocityObstacles() const
 namespace ns_Actor_DoGetCollisionFilter {
 struct ProcessData;
 
-struct bhkCharacterController {
+struct HighProcess {
     uint32_t* bhkNPCollisionObject_GetCollisionFilterInfo(uint32_t* handle);
 };
 
-bhkCharacterController* AIProcess_GetCharController(ProcessData* data);
+HighProcess* AIProcess_GetCharController(ProcessData* data);
 
 struct Actor {
     uint32_t Actor_DoGetCollisionFilter();
@@ -17337,7 +17337,7 @@ struct Actor {
 uint32_t Actor::Actor_DoGetCollisionFilter() {
     uint32_t handle;
     const uint32_t* result;
-    bhkCharacterController* process;
+    HighProcess* process;
     if (data && (process = AIProcess_GetCharController(data)) != 0) {
         result = process->bhkNPCollisionObject_GetCollisionFilterInfo(&handle);
     } else {
@@ -17743,10 +17743,10 @@ int Actor_GetGraphVariableCacheSize(void)
 // @f4 0x140dc4220  game/ai/Actor.cpp:7894
 namespace ns_Actor_GetGraphVariableImpl_BSFixedString_bool {
 struct ActorProcess;
-struct BSAnimationGraphVariableCache;
+struct ProcessData;
 
-BSAnimationGraphVariableCache* AIProcess_GetVariableCache(ActorProcess* process);
-bool BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool(BSAnimationGraphVariableCache* data, void* first, void* second);
+ProcessData* AIProcess_GetVariableCache(ActorProcess* process);
+bool BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool(ProcessData* data, void* first, void* second);
 
 // The parts of Actor this function needs.
 struct Actor
@@ -17762,7 +17762,7 @@ bool Actor::GetGraphVariableImpl(void* arVariable, void* arbOut)
 {
     if (currentProcess)
     {
-        BSAnimationGraphVariableCache* pvariableCache = AIProcess_GetVariableCache(currentProcess);
+        ProcessData* pvariableCache = AIProcess_GetVariableCache(currentProcess);
         if (pvariableCache && BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool(pvariableCache, arVariable, arbOut))
             return true;
     }
@@ -17773,7 +17773,7 @@ bool Actor::GetGraphVariableImpl(void* arVariable, void* arbOut)
 // @f4 0x140dc4280  game/ai/Actor.cpp:7903
 namespace ns_Actor_GetGraphVariableImpl_BSFixedString_int {
 struct ProcessState;
-struct BSAnimationGraphVariableCache;
+struct ProcessData;
 struct QueryInput;
 struct QueryResult;
 
@@ -17785,14 +17785,14 @@ struct Actor
     bool GetGraphVariableImpl(const QueryInput* input, QueryResult* result);
 };
 
-BSAnimationGraphVariableCache* AIProcess_GetVariableCache(ProcessState* process);
-bool BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int(BSAnimationGraphVariableCache* data, const QueryInput* input, QueryResult* result);
+ProcessData* AIProcess_GetVariableCache(ProcessState* process);
+bool BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int(ProcessData* data, const QueryInput* input, QueryResult* result);
 
 bool Actor::GetGraphVariableImpl(const QueryInput* arVariable, QueryResult* ariOut)
 {
     if (process)
     {
-        BSAnimationGraphVariableCache* pvariableCache = AIProcess_GetVariableCache(process);
+        ProcessData* pvariableCache = AIProcess_GetVariableCache(process);
         if (pvariableCache && BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int(pvariableCache, arVariable, ariOut))
             return true;
     }
@@ -18665,7 +18665,7 @@ int Actor_lambda_0e9ff3fb_operator_call(void* self, BGSBaseAlias* apAlias)
 
 // @f4 0x140dc5ac0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct BGSBaseAlias {
+struct Closable221 {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -18676,7 +18676,7 @@ struct BGSBaseAlias {
 };
 
 // Closes the object when it exists; always reports success.
-int Actor_lambda_0e9ff3fb_helper_func_cdecl(BGSBaseAlias* apAlias)
+int Actor_lambda_0e9ff3fb_helper_func_cdecl(Closable221* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -20866,7 +20866,7 @@ uint32_t Actor_lambda_c1df2447_operator_call(const ActorReference* reference, Tr
 // @f4 0x140dc7900  game/ai/Actor.cpp:13222
 namespace ns_Actor_lambda_4e2f16ef_operator_call {
 // The object the first lookup resolves.  src: reasoned name
-struct TESWorldSpace;
+struct LookupSource;
 
 // The node the second lookup resolves; the kind byte is at +0x44.
 // src: PDB 1.10.155 (name)
@@ -20877,10 +20877,10 @@ struct TESObjectCELL {
 
 
 // Resolves the lookup source for the object.  src: reasoned name
-extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void* pObject);
+extern "C" LookupSource* TESObjectREFR_GetWorldSpace(void* pObject);
 
 // Looks the position up in the source's grid.  src: reasoned name
-extern "C" TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(TESWorldSpace* pSource, float* pPosition);
+extern "C" TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(LookupSource* pSource, float* pPosition);
 
 // Reports whether the object's grid node is of kind 8.  src: reasoned name
 bool Actor_lambda_4e2f16ef_operator_call(void* unused, Actor* apRider)
@@ -20888,7 +20888,7 @@ bool Actor_lambda_4e2f16ef_operator_call(void* unused, Actor* apRider)
     if (apRider == NULL)
         return false;
 
-    TESWorldSpace* pworld = TESObjectREFR_GetWorldSpace(apRider);
+    LookupSource* pworld = TESObjectREFR_GetWorldSpace(apRider);
     if (pworld == NULL)
         return false;
 
@@ -20908,16 +20908,16 @@ struct TESObjectCELL {
 };
 
 // Lookup source returned by TESObjectREFR_GetWorldSpace.
-struct TESWorldSpace;
+struct LookupSource;
 
 
-TESWorldSpace* TESObjectREFR_GetWorldSpace(Actor* owner);
-TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(TESWorldSpace* source, float* position);
+LookupSource* TESObjectREFR_GetWorldSpace(Actor* owner);
+TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(LookupSource* source, float* position);
 
 bool Actor_lambda_4e2f16ef_helper_func_cdecl(Actor* apRider)
 {
     if (apRider != 0) {
-        TESWorldSpace* source = TESObjectREFR_GetWorldSpace(apRider);
+        LookupSource* source = TESObjectREFR_GetWorldSpace(apRider);
         if (source != 0) {
             TESObjectCELL* record = TESWorldSpace_GetCellFromWorldCoord(source, &apRider->data.Location.x);
             if (record != 0 && record->cCellState == 8)
@@ -21010,7 +21010,7 @@ int RefSlotOwner_StoreReference(RefSlotOwner* owner, NiRefObjectPtr object) thro
 // @f4 0x140dc7a90  game/ai/Actor.cpp:13249
 namespace ns_Actor_lambda_32101041_operator_call {
 struct ActorProcess;
-struct TESWorldSpace;
+struct LookupSource;
 struct LocationData;
 
 // Result of the lookup; its kind byte selects the follow-up.
@@ -21029,8 +21029,8 @@ struct Actor
     ActorProcess* pCurrentProcess;  // 0x300
 };
 
-TESWorldSpace* TESObjectREFR_GetWorldSpace(Actor* actor);
-TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(TESWorldSpace* source, LocationData** location);
+LookupSource* TESObjectREFR_GetWorldSpace(Actor* actor);
+TESObjectCELL* TESWorldSpace_GetCellFromWorldCoord(LookupSource* source, LocationData** location);
 void AIProcess_KnockExplosion(ActorProcess* process, Actor* actor, LocationData** location, float delay);
 void Actor_StopInteractingQuick(Actor* actor, bool first, bool second, bool third);
 void Actor_Kill(Actor* actor, bool first, float delay, bool second, bool third);
@@ -21044,7 +21044,7 @@ int Actor_lambda_32101041_operator_call(void* context, Actor** arRider)
     Actor* actor = *arRider;
     if (actor)
     {
-        TESWorldSpace* source = TESObjectREFR_GetWorldSpace(actor);
+        LookupSource* source = TESObjectREFR_GetWorldSpace(actor);
         if (source)
         {
             TESObjectCELL* result = TESWorldSpace_GetCellFromWorldCoord(source, &actor->location);

@@ -5981,24 +5981,14 @@ struct UnkLevel1
     UnkLevel2* pVM;  // 80
 };
 
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-namespace Instances {
-namespace fl_text {
-struct TextFormat
+struct UnkArgument
 {
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(UnkValueB& out, const UnkValueA& value);
 };
-}
-}
-}
-}
-}
 
 struct UnkOwner
 {
-    void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* unused, Scaleform::GFx::AS3::Instances::fl_text::TextFormat* argument);
+    void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* unused, UnkArgument* argument);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -6015,7 +6005,7 @@ struct UnkOwner
     UnkNode* pDispObj;  // 60
 };
 
-void UnkOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* unused, Scaleform::GFx::AS3::Instances::fl_text::TextFormat* argument)
+void UnkOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* unused, UnkArgument* argument)
 {
     UnkNode* node = this->pDispObj;
     if (node->Scaleform_GFx_TextField_HasStyleSheet())

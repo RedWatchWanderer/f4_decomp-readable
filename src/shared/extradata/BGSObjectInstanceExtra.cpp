@@ -1224,11 +1224,11 @@ struct BGSLoadFormBuffer
     SavedFormReference owner;
 };
 
-struct BGSObjectInstanceExtra;
+struct ActorImport;
 TESObjectREFR* BGSLoadFormData_GetForm(SavedFormReference* reference);
-void BGSObjectInstanceExtra_RecreateSubsegmentDamage(BGSObjectInstanceExtra* importer, TESObjectREFR* form, bool update);
+void BGSObjectInstanceExtra_RecreateSubsegmentDamage(ActorImport* importer, TESObjectREFR* form, bool update);
 
-void BGSObjectInstanceExtra_InitLoadGame(BGSObjectInstanceExtra* importer, BGSLoadFormBuffer* apLoadGameBuffer)
+void BGSObjectInstanceExtra_InitLoadGame(ActorImport* importer, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESObjectREFR* ploadform = BGSLoadFormData_GetForm(&apLoadGameBuffer->owner);
     if (ploadform && ploadform->dispatch->getData(ploadform))
@@ -1667,14 +1667,10 @@ uint32_t BGSObjectInstanceExtra_lambda_c05dacfe_operator_call(ItemCountVisitor* 
 // @f4 0x14003e040  shared/extradata/BGSObjectInstanceExtra.cpp:376
 namespace ns_BGSObjectInstanceExtra_lambda_b66542e9_operator_call {
 struct VT { char pad[0x38]; void* (*GetModel)(void*); };
-namespace BGSMod {
-namespace Attachment {
-struct Mod { char pad[0x48]; VT* vt; };
-}
-}
+struct Obj { char pad[0x48]; VT* vt; };
 struct Self { int* counter; };
 
-int BGSObjectInstanceExtra_lambda_b66542e9_operator_call(Self* self, BGSMod::Attachment::Mod* arMod)
+int BGSObjectInstanceExtra_lambda_b66542e9_operator_call(Self* self, Obj* arMod)
 {
     void* r = arMod->vt->GetModel(&arMod->vt);
     if (r && *(char*)r)
@@ -1686,16 +1682,12 @@ int BGSObjectInstanceExtra_lambda_b66542e9_operator_call(Self* self, BGSMod::Att
 // @f4 0x14003e0a0  shared/extradata/BGSObjectInstanceExtra.cpp:400
 namespace ns_BGSObjectInstanceExtra_lambda_c56f24c2_operator_call {
 struct VT { char pad[0x38]; void* (*GetModel)(void*); };
-namespace BGSMod {
-namespace Attachment {
-struct Mod { char pad[0x48]; VT* vt; };
-}
-}
+struct Obj { char pad[0x48]; VT* vt; };
 struct Self { uint8_t* a; uint8_t* b; uint8_t* c; };
 
 extern "C" void BGSMod_Attachment_Mod_Demand3D(void* p, void* q, uint8_t x, uint8_t y);
 
-int BGSObjectInstanceExtra_lambda_c56f24c2_operator_call(Self* self, BGSMod::Attachment::Mod* arMod)
+int BGSObjectInstanceExtra_lambda_c56f24c2_operator_call(Self* self, Obj* arMod)
 {
     void* r = arMod->vt->GetModel(&arMod->vt);
     if (r && *(char*)r)
@@ -4542,11 +4534,11 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_124de6a3 {
 // Stores a 64-bit value through the object's setter path.
 // src: reasoned name (thin forwarder)
 
-struct BGSObjectInstanceExtra;
+struct Holder;
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(BGSObjectInstanceExtra* holder, uint64_t* value);
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(Holder* holder, uint64_t* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_124de6a3(BGSObjectInstanceExtra* holder, uint64_t arFunctor)
+void BGSObjectInstanceExtra_ForEachMod_lambda_124de6a3(Holder* holder, uint64_t arFunctor)
 {
     uint64_t stored = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(holder, &stored);
