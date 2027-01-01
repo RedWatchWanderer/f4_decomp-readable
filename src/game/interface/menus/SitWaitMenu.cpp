@@ -117,7 +117,7 @@ void SitWaitMenu_dtor(SitWaitMenu* apArg1)
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -646,7 +646,7 @@ void *SitWaitMenu::SitWaitMenu_scalar_deleting_dtor(unsigned int flag)
 // @f4 0x1412b09b0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu {
 struct SitWaitMenu;
-struct MenuCreationContext;
+struct UIMessage;
 struct ScaleformHeap;
 
 struct HeapDispatch
@@ -663,7 +663,7 @@ struct ScaleformHeap
 extern __declspec(thread) int32_t etMemContextS;
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 
-SitWaitMenu* SitWaitMenu_ctor(void* storage, const MenuCreationContext* context);
+SitWaitMenu* SitWaitMenu_ctor(void* storage, const UIMessage* context);
 
 struct AllocationContextScope
 {
@@ -681,7 +681,7 @@ struct AllocationContextScope
     }
 };
 
-SitWaitMenu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(const MenuCreationContext* arMessage)
+SitWaitMenu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(const UIMessage* arMessage)
 {
     AllocationContextScope scope;
     scope.Enter(0x42);

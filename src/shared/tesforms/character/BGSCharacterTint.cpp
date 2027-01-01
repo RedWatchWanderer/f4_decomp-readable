@@ -343,7 +343,11 @@ public:
     EntrySlot eSlot;     // +0x18
 };
 
-class TemplateGroups;
+namespace BGSCharacterTint {
+namespace Template {
+class Groups;
+}
+}
 
 class Entry {
 public:
@@ -371,12 +375,12 @@ struct FindWrapper {
 
 class Entries {
 public:
-    Entry* BGSCharacterTint_Entries_GetFirstEntryForSlot(const TemplateGroups* apTemplate, EntrySlot aeSlot) const;
+    Entry* BGSCharacterTint_Entries_GetFirstEntryForSlot(const BGSCharacterTint::Template::Groups* apTemplate, EntrySlot aeSlot) const;
 
     LocalBSTArray<Entry*> EntriesA; // +0x00
 };
 
-Entry* Entries::BGSCharacterTint_Entries_GetFirstEntryForSlot(const TemplateGroups* apTemplate, EntrySlot aeSlot) const
+Entry* Entries::BGSCharacterTint_Entries_GetFirstEntryForSlot(const BGSCharacterTint::Template::Groups* apTemplate, EntrySlot aeSlot) const
 {
     Entry* pResult = nullptr;
     Entry** pCur = EntriesA.begin();
@@ -393,7 +397,7 @@ Entry* Entries::BGSCharacterTint_Entries_GetFirstEntryForSlot(const TemplateGrou
             TemplateEntry* pTemplateEntry = nullptr;
             context.ausID = &usIDLink;
             context.pret = &pTemplateEntry;
-            BSTArray_ForEach_lambda_e19177ee(const_cast<TemplateGroups*>(apTemplate), &wrapper);
+            BSTArray_ForEach_lambda_e19177ee(const_cast<BGSCharacterTint::Template::Groups*>(apTemplate), &wrapper);
 
             if (pTemplateEntry != nullptr && pTemplateEntry->eSlot == aeSlot)
             {
@@ -1129,7 +1133,6 @@ class Entry;
 
 class BGSCharacterTint_Entry
 {
-
 public:
 	virtual void V0();
 	virtual void GetIsIdentical();
@@ -1143,7 +1146,6 @@ public:
 
 class Entry
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -1160,7 +1162,7 @@ void BGSCharacterTint_Entry_CopyData(Entry* apThis, BGSCharacterTint_Entry* arCo
 	arCopy->GetType();
 	apThis->GetType();
 	unsigned char u122 = arCopy->cTintingValue;
-	apThis->cTintingValue = (unsigned char)u122;
+	apThis->cTintingValue = u122;
 }
 }   // namespace ns_BGSCharacterTint_Entry_CopyData
 
@@ -1488,7 +1490,7 @@ void BGSCharacterTint_PaletteEntry_SetFromTemplateDefault(PaletteEntry* self, Te
 // addr: 0x1402a5b60
 // src: reasoned
 
-struct Cursor_1402a5b60
+struct BSStreamer_ScrapStreamer
 {
     uint8_t pad[0x10];
     uint8_t* pLoc;
@@ -1500,14 +1502,14 @@ struct SubPayload_1402a5b60
     uint8_t second;
 };
 
-struct Payload_1402a5b60
+struct BGSCharacterTint_PaletteEntry
 {
     uint8_t pad[0x18];
     uint8_t uiTintingColor[4];
     SubPayload_1402a5b60 usSwatchID;
 };
 
-void BGSCharacterTint_PaletteEntry_LoadFromImpl(Payload_1402a5b60* payload, Cursor_1402a5b60* cursor)
+void BGSCharacterTint_PaletteEntry_LoadFromImpl(BGSCharacterTint_PaletteEntry* payload, BSStreamer_ScrapStreamer* cursor)
 {
     for (int i = 0; i < 4; ++i)
         payload->uiTintingColor[i] = *cursor->pLoc++;
@@ -2078,7 +2080,9 @@ struct StateTable
     uint32_t count;
 };
 
-struct StateController
+namespace BGSCharacterTint {
+namespace Template {
+struct Palette
 {
     const StateTable& States() const
     {
@@ -2087,8 +2091,10 @@ struct StateController
             this + stateTableOffset);
     }
 };
+}
+}
 
-uint16_t BGSCharacterTint_Template_Palette_GetDefaultSwatchID(const StateController* controller)
+uint16_t BGSCharacterTint_Template_Palette_GetDefaultSwatchID(const BGSCharacterTint::Template::Palette* controller)
 {
     const StateTable& states = controller->States();
     uint16_t id = 0xffff;
@@ -2556,7 +2562,7 @@ void BGSCharacterTint::TextureSet::CopyFrom(const Template& base)
 
 // @f4 0x1402a6ae0  shared/tesforms/character/BGSCharacterTint.cpp:1119
 namespace ns_BGSCharacterTint_Template_TextureSet_LoadImpl {
-struct PluginReader;
+struct TESFile;
 struct StringEntry;
 
 
@@ -2577,23 +2583,23 @@ struct TextureSet
         return *reinterpret_cast<TextureSetData*>(reinterpret_cast<char*>(this) + textureDataOffset);
     }
 
-    void BGSCharacterTint_Template_TextureSet_LoadImpl(PluginReader* reader);
+    void BGSCharacterTint_Template_TextureSet_LoadImpl(TESFile* reader);
 };
 
 FixedString* BSFixedString_operator_shl(FixedString* destination, const char* source);
-void TESFile_GetChunkData_char(PluginReader* reader, char* destination);
-uint32_t TESFile_GetTESChunk(PluginReader* reader);
-bool TESFile_NextChunk(PluginReader* reader);
-void TESFile_GetChunkData_uint(PluginReader* reader, void* destination, uint32_t size);
+void TESFile_GetChunkData_char(TESFile* reader, char* destination);
+uint32_t TESFile_GetTESChunk(TESFile* reader);
+bool TESFile_NextChunk(TESFile* reader);
+void TESFile_GetChunkData_uint(TESFile* reader, void* destination, uint32_t size);
 
-inline void ReadTexturePath(PluginReader* reader, char* path, FixedString& destination)
+inline void ReadTexturePath(TESFile* reader, char* path, FixedString& destination)
 {
     TESFile_GetChunkData_char(reader, path);
     BSFixedString_operator_shl(&destination, path);
     TESFile_NextChunk(reader);
 }
 
-void TextureSet::BGSCharacterTint_Template_TextureSet_LoadImpl(PluginReader* apFile)
+void TextureSet::BGSCharacterTint_Template_TextureSet_LoadImpl(TESFile* apFile)
 {
     char ctexture[260];
     ReadTexturePath(apFile, ctexture, Data().primaryTexture);
@@ -3090,13 +3096,13 @@ BSContainer::ForEachResult SaveToBufferFunctor::operator()(Entry* apEntry)
         if (apEntry->GetType() == Type_Palette)
             arStreamer->Write(static_cast<PaletteEntry*>(apEntry)->uiTintingColor);
         else
-            arStreamer->Write((uint32_t)0xFFFFFFFF);
+            arStreamer->Write(0xFFFFFFFF);
         arStreamer->Write((float)apEntry->cTintingValue * 0.01f);
     }
     else
     {
         arStreamer->Write((uint16_t)0xFFFF);
-        arStreamer->Write((uint32_t)0xFFFFFFFF);
+        arStreamer->Write(0xFFFFFFFF);
         arStreamer->Write(3.402823466e38f);
     }
     return BSContainer::Continue;
@@ -3546,7 +3552,6 @@ void ClearArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator(RecordArra
 
 // @f4 0x1402a8140  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_7848109b {
-
 class TESFile;
 
 // One entry of the color list: a form ID while loading, the resolved form afterwards.
@@ -3629,7 +3634,7 @@ void BSTArray_ConditionalRemove_Template(ColorArray* list, ResolveContext* aFunc
                 goto next;
         }
         if (*aFunctor->uiindex < aFunctor->__this->uiDefaultIndex)
-            aFunctor->__this->uiDefaultIndex = aFunctor->__this->uiDefaultIndex - 1;
+            --aFunctor->__this->uiDefaultIndex;
         failed = true;
 next:
         ++*aFunctor->uiindex;
@@ -5077,8 +5082,8 @@ Mask* BGSCharacterTint_Template_Mask_ctor(Mask* apThis, unsigned int aeSlot, uns
 	BGSLocalizedString_ctor(&apThis->Name);
 	TESCondition_ctor(&apThis->ChargenConditions);
 	apThis->pVtable = BGSCharacterTint_Template_Mask_vftable;
-	apThis->eSlot = (unsigned int)aeSlot;
-	apThis->usUniqueID = (unsigned short)((unsigned short)ausID);
+	apThis->eSlot = aeSlot;
+	apThis->usUniqueID = ausID;
 	apThis->cFlags = 0;
 	BSFixedString_ctor(&apThis->cMaskTextureName);
 	apThis->eBlendOp = BGSCharacterTint::Op_Default;
@@ -5873,22 +5878,20 @@ struct BSTArray_BGSCharacterTint_Template_Palette_ColorValue { void* pBuffer; };
 void BSTArray_ConstructDefaultItems_BGSCharacterTint(BSTArray_BGSCharacterTint_Template_Palette_ColorValue* self, uint32_t aiStartIndex,uint32_t aiCount)
 {
     struct { uint64_t v; } w_v1;
-    uint64_t *v2;
 
-    v2 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 0x18);
+    uint64_t *v2 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 0x18);
     if (aiCount != 0) {
         w_v1.v = (uint64_t)aiCount;
         do {
-            if (v2 != (uint64_t *)0x0) {
+            if (v2 != nullptr) {
                 *v2 = 0;
                 v2[1] = 0;
                 *(uint16_t *)(v2 + 2) = 0;
             }
-            v2 = v2 + 3;
-            w_v1.v = w_v1.v - 1;
+            v2 += 3;
+            --w_v1.v;
         } while (w_v1.v != 0);
     }
-    return;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSCharacterTint
 
@@ -5980,13 +5983,17 @@ struct Owner {
 int BSTArray_QAllocSize_BGSCharacterTint(Owner* p) { return p->iAllocSize; }
 
 // @f4 0x1402aaec0  shared/tesforms/character/BGSCharacterTint.h:253
-struct ObjectWithField10 {
+namespace BGSCharacterTint {
+namespace Template {
+struct Entry {
   void *unk00;
   void *Name;
   void *ChargenConditions;
 };
+}
+}
 
-void *BGSCharacterTint_Template_Entry_QChargenConditions(ObjectWithField10 *object) { return &object->ChargenConditions; }
+void *BGSCharacterTint_Template_Entry_QChargenConditions(BGSCharacterTint::Template::Entry *object) { return &object->ChargenConditions; }
 
 // @f4 0x1402aaed0  shared/tesforms/gameplay/BGSColorForm.h:49
 namespace ns_BGSColorForm_QColor {
@@ -6248,7 +6255,7 @@ public:
 
 Iter NodeArray::BSTArray_RemoveAt_BGSCharacterTint(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
     if (size == 1) {
         if (data) size = 0;
     } else {

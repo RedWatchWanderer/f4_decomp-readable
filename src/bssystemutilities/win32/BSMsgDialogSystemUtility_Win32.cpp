@@ -20,7 +20,7 @@ void* BSMsgDialogSystemUtility_QInstance()
 {
     if ((S1_BSMsgDialogSystemUtility_Win32 & 1) == 0)
     {
-        S1_BSMsgDialogSystemUtility_Win32 = S1_BSMsgDialogSystemUtility_Win32 | 1;
+        S1_BSMsgDialogSystemUtility_Win32 |= 1;
         BSMsgDialogSystemUtility_ctor(stmsgDialogSystemUtility);
         atexit_atonexit(atexit_BSMsgDialogSystemUtility_QInstance_stmsgDialogSystemUtility);
     }

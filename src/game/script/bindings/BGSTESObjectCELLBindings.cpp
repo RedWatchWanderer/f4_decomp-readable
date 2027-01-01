@@ -1923,7 +1923,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_bool(LocalVaria
 // @f4 0x1413fa200  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable {
 // The component handed between the validation calls.  src: reasoned name
-struct ValidationComponent {
+struct BSScript_Object {
     uint64_t unknown;
 };
 
@@ -1951,8 +1951,8 @@ struct IObjectHandlePolicy {
 };
 
 extern "C" int32_t BSScript_TypeInfo_GetRawType(ValidationTarget* target);
-extern "C" ValidationComponent** BSScript_Variable_AsObjectReference(ValidationTarget* target);
-extern "C" uint64_t BSScript_Object_GetHandle(ValidationComponent* component);
+extern "C" BSScript_Object** BSScript_Variable_AsObjectReference(ValidationTarget* target);
+extern "C" uint64_t BSScript_Object_GetHandle(BSScript_Object* component);
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Runs the target through the manager's validation steps.  src: reasoned name
@@ -1961,7 +1961,7 @@ void* ValidationTarget_Validate(ValidationTarget* akVar)
     bool valid = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
     if (valid)
     {
-        ValidationComponent* component = *BSScript_Variable_AsObjectReference(akVar);
+        BSScript_Object* component = *BSScript_Variable_AsObjectReference(akVar);
         if (component != 0)
         {
             if (!BSScript_Object_pHandlePolicy->HandleIsType(0x3f, BSScript_Object_GetHandle(component)))
@@ -2405,7 +2405,9 @@ template bool NativeFunction0<TESObjectCELL, void>::MarshallAndDispatch(
 
 // @f4 0x1413fa4d0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_MarshallAndDispatch {
-struct CallContext;
+namespace BSScript {
+struct Variable;
+}
 struct VirtualMachine;
 struct ScriptObject;
 struct ScriptValue;
@@ -2424,10 +2426,10 @@ struct StackFrame {
 
 extern "C" {
     uint32_t BSScript_Stack_GetPageForFrame(ScriptStack*, StackFrame*);
-    bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_bool(CallContext*, NativeCallback, VirtualMachine*, uint32_t, ScriptValue*);
+    bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_bool(BSScript::Variable*, NativeCallback, VirtualMachine*, uint32_t, ScriptValue*);
 }
 
-bool BSScript_NativeFunction0_TESObjectCELL_bool_MarshallAndDispatch(const BSScript_NativeFunction0_TESObjectCELL_bool* target, CallContext* arSelf, VirtualMachine* arVM,
+bool BSScript_NativeFunction0_TESObjectCELL_bool_MarshallAndDispatch(const BSScript_NativeFunction0_TESObjectCELL_bool* target, BSScript::Variable* arSelf, VirtualMachine* arVM,
                    uint32_t auiStackID, ScriptValue* arRetVal, StackFrame* arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
@@ -2527,7 +2529,9 @@ namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL {
 struct VirtualMachine;
 struct ScriptValue;
 struct ScriptObject;
-struct CallContext;
+namespace BSScript {
+struct Variable;
+}
 struct BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ptr
 {
     virtual ~BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ptr();
@@ -2560,10 +2564,10 @@ uint32_t BSScript_Stack_GetPageForFrame(void* storage, StackFrame* arguments);
 ScriptValue* BSScript_Stack_GetStackFrameVariable(void* storage, StackFrame* arguments, uint32_t index, uint32_t cursor);
 inline ScriptValue& StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 ScriptObject* BSScript_TypeTraits_TESFaction_ExtractFromVariable(ScriptValue* value, VirtualMachine* machine);
-bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction(CallContext* context, void* binding, ScriptObject* object,
+bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction(BSScript::Variable* context, void* binding, ScriptObject* object,
     VirtualMachine* machine, uint32_t stackId, ScriptValue* result);
 
-bool BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL(BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ptr* target, CallContext* arSelf, VirtualMachine* arVM,
+bool BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL(BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ptr* target, BSScript::Variable* arSelf, VirtualMachine* arVM,
     uint32_t auiStackID, ScriptValue* arRetVal, StackFrame* arStackFrame)
 {
     const uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);

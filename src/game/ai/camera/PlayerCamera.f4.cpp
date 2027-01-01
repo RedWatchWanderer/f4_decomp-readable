@@ -3052,7 +3052,7 @@ class PlayerCamera : public TESCamera
 public:
     void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
     static void RestoreReferenceCollisionGroup(TESObjectREFR& arRef, unsigned int auiGroup);
-    void SetAllowAutoVanityMode(bool ab) { if (ab) bAllowAutoVanityMode = bDisableAutoVanityMode_G.uValue.b == false; else bAllowAutoVanityMode = false; }
+    void SetAllowAutoVanityMode(bool ab) { if (ab) bAllowAutoVanityMode = !bDisableAutoVanityMode_G.uValue.b; else bAllowAutoVanityMode = false; }
 
     unsigned char pad_0038[0x64 - 0x38];
     BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > hCameraTarget;   // 0x64

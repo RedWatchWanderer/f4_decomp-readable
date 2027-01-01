@@ -76,7 +76,7 @@ void hkMonitorStream::setStaticBuffer(char* buffer, int bufferSize, bool clearBu
 
     char* last = buffer + bufferSize;
     m_capacity = last;
-    m_capacityMinus16 = last + -0x20;
+    m_capacityMinus16 = last - 0x20;
     m_start = buffer;
     m_end = buffer;
 }
@@ -98,9 +98,9 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 void hkMonitorStream_clear(uint64_t self)
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value101 == 0)) {
+    if (value101 != 0) {
         const uint8_t value211 = *reinterpret_cast<const uint8_t*>(self + 0x20);
-        if (!(value211 == 0)) {
+        if (value211 != 0) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x10);
             const uint32_t value361 = hkMemoryRouter_s_memoryRouter;
             const uint64_t callResult421 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value361)));
@@ -270,12 +270,11 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 uint64_t hkMemDebugBufAlloc_char(uint64_t reqInOut)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x60);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reqInOut);
-    outputValue1 = value4;
+    uint32_t outputValue1 = value4;
     const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->bufAlloc(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value8 = outputValue1;
     *reinterpret_cast<uint32_t*>(reqInOut) = value8;

@@ -14,7 +14,6 @@ void hkbStringEventPayload_staticClass();
 void hkbStringEventPayload_getClassType(void)
 {
     hkbStringEventPayload_staticClass();
-    return;
 }
 
 // @f4 0x1418721e0  Havok/common/base/container/array/hkarray.inl:533

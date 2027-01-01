@@ -235,11 +235,11 @@ extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 uint8_t hkbModifierGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
   if (*(int64_t *)&((fields::hkbModifierGenerator *)self)->m_generator_m_pntr == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a child generator."));
+    hkStringPtr_operator_assign_char(errorString, (uint64_t)("You must specify a child generator."));
     return 0;
   }
   if (*(int64_t *)&((fields::hkbModifierGenerator *)self)->m_modifier_m_pntr == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a child modifier."));
+    hkStringPtr_operator_assign_char(errorString, (uint64_t)("You must specify a child modifier."));
     return 0;
   }
   return 1;
@@ -253,15 +253,12 @@ extern void hkbModifierGenerator_ctor(uint64_t, uint64_t);
 
 void hkbModifierGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x98);
   if (value1 == 0) {
     return;
   }
-  hkbModifierGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbModifierGenerator_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbModifierGenerator_cloneNode
 
@@ -475,15 +472,10 @@ void* hkbGeneratorSyncInfo_ctor(void*);
 void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* context)
 {
     __int64 tmp;
-    void* value;
     Object4* result;
     void* result2;
     void* value5;
     void* result3;
-    hkbGeneratorSyncInfo* value6;
-    Object6* result4;
-    void* result5;
-    void* value16;
     void* value9;
     Object6* result6;
     void* result7;
@@ -492,7 +484,7 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
     void* result9;
     void* result10;
 
-    value = context->m_rootBehavior;
+    void* value = context->m_rootBehavior;
     if (context->m_rootBehavior == 0)
     {
         value = context->m_character->m_behaviorGraph;
@@ -509,11 +501,11 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
         }
         apArg1->m_syncInfo = (hkbGeneratorSyncInfo*)value5;
     }
-    value6 = apArg1->m_syncInfo;
-    result4 = (Object6*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m_generator));
-    result5 = hkString_memCpy(value6, result4->m78, 0xa8);
+    hkbGeneratorSyncInfo* value6 = apArg1->m_syncInfo;
+    Object6* result4 = hkbBehaviorGraph_getNodeClone(value, apArg1->m_generator);
+    void* result5 = hkString_memCpy(value6, result4->m78, 0xa8);
     value6->m_isMirrored = 0;
-    value16 = apArg1;
+    void* value16 = apArg1;
     if (apArg1->m_modifier != 0)
     {
         value9 = context->m_rootBehavior;
@@ -521,7 +513,7 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
         {
             value9 = context->m_character->m_behaviorGraph;
         }
-        result6 = (Object6*)(hkbBehaviorGraph_getNodeClone(value9, apArg1->m_modifier));
+        result6 = hkbBehaviorGraph_getNodeClone(value9, apArg1->m_modifier);
         if (result6->m_enable_m_bool != 0)
         {
             result7 = hkStringPtr_ctor(&tmp);
@@ -662,8 +654,6 @@ void* hkStringPtr_dtor(void*);
 void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, hkArray_hkbNodeChildInfo* activeChildren, hkbContext* context)
 {
     __int64 tmp;
-    Object5* sub;
-    Object4* value2;
     void* value9;
     hkbModifier* value3;
     void* result;
@@ -671,8 +661,8 @@ void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, hkA
     unsigned char result2;
     void* result3;
     void* result4;
-    sub = (Object5*)&apArg1->m50;
-    value2 = activeChildren->m_data->m8;
+    Object5* sub = (Object5*)&apArg1->m50;
+    Object4* value2 = activeChildren->m_data->m8;
     sub->m0 = activeChildren->m_data->m8->m50;
     sub->m4 = value2->m54;
     sub->m8 = value2->m58;

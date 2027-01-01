@@ -113,7 +113,6 @@ void NiObject_LinkObject();
 void NiUVData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c47290  gamebryo/corelibs/nianimation/NiUVData.cpp:371
@@ -122,7 +121,6 @@ void NiObject_RegisterStreamables();
 void NiUVData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c472a0  gamebryo/corelibs/nianimation/NiUVData.cpp:376
@@ -715,7 +713,7 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
 {
     uint64_t pkKeys;
     const uint32_t value61 = typed1->m_uiNumUOffsetKeys;
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         const uint64_t value351 = typed1->m_pkUOffsetKeys;
         const uint32_t value391 = typed1->m_eUOffsetType;
         pkKeys = value351;
@@ -724,7 +722,7 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
         typed1->m_pkUOffsetKeys = value711;
     }
     const uint32_t value801 = typed1->m_uiNumVOffsetKeys;
-    if (!(value801 == 0)) {
+    if (value801 != 0) {
         const uint64_t value901 = typed1->m_pkVOffsetKeys;
         const uint32_t value941 = typed1->m_eVOffsetType;
         pkKeys = value901;
@@ -733,7 +731,7 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
         typed1->m_pkVOffsetKeys = value1261;
     }
     const uint32_t value1351 = typed1->m_uiNumUTilingKeys;
-    if (!(value1351 == 0)) {
+    if (value1351 != 0) {
         const uint64_t value1451 = typed1->m_pkUTilingKeys;
         const uint32_t value1491 = typed1->m_eUTilingType;
         pkKeys = value1451;
@@ -742,7 +740,7 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
         typed1->m_pkUTilingKeys = value1811;
     }
     const uint32_t value1901 = typed1->m_uiNumVTilingKeys;
-    if (!(value1901 == 0)) {
+    if (value1901 != 0) {
         const uint64_t value2001 = typed1->m_pkVTilingKeys;
         const uint32_t value2041 = typed1->m_eVTilingType;
         pkKeys = value2001;
@@ -759,7 +757,6 @@ void NiUVData_CreateObject();
 void CreateNS_NiUVData_Create(void)
 {
     NiUVData_CreateObject();
-    return;
 }
 
 // @f4 0x141c47c10

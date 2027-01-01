@@ -474,14 +474,14 @@ void BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy(void*, BSIMusi
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
 // @f4 0x1404b8da0  shared/tesforms/gameplay/BGSMusicSilenceTrack.h:69
-struct C {
+struct BGSMusicSilenceTrack {
     long long unk00;
     long long unk08;
     long long pConditions;
     float fDuration;
 };
 
-float BGSMusicSilenceTrack_GetDurationImpl(C* self)
+float BGSMusicSilenceTrack_GetDurationImpl(BGSMusicSilenceTrack* self)
 {
     return self->fDuration;
 }

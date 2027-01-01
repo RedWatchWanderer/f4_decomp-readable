@@ -54,7 +54,6 @@ void BSAnimNote_LinkObject();
 void BSLookIKNote_LinkObject(void)
 {
     BSAnimNote_LinkObject();
-    return;
 }
 
 // @f4 0x141c48c80  gamebryo/corelibs/nianimation/BSLookIKNote.cpp:111
@@ -249,7 +248,7 @@ BSLookIKNote* BSLookIKNote_ctor(BSLookIKNote* apThis, float afTime, float afGain
 	apThis->pVtable = BSLookIKNote_vftable;
 	apThis->fGain = afGain;
 	apThis->eType = BSAnimNote::BS_ANT_LOOKIK;
-	apThis->eState = (unsigned int)aeState;
+	apThis->eState = aeState;
 	return apThis;
 }
 }   // namespace ns_BSLookIKNote_ctor_LOOKIK_STATE
@@ -339,7 +338,6 @@ void BSLookIKNote_CreateObject();
 void CreateNS_BSLookIKNote_Create(void)
 {
     BSLookIKNote_CreateObject();
-    return;
 }
 
 // @f4 0x141c49160  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36

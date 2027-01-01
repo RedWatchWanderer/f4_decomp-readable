@@ -3823,7 +3823,6 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
     uint64_t v9;
     uint64_t v10;
     uint64_t v11;
-    uint64_t t0;
     uint64_t t1;
     uint64_t t2;
     uint64_t t3;
@@ -3843,39 +3842,39 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
     uint64_t t17;
     bool legendaryNPC;
     int32_t increment3;
-    t0 = *(uint64_t*)(arEvt + 0x8);
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(arEvt + 0x8);
+    if (t0 != (uint64_t)0) {
         t1 = *(uint64_t*)(arEvt);
-        if ((t1 != (uint64_t)0)) {
-            if ((t1 == TESObjectREFR_pPlayerRefr)) {
+        if (t1 != (uint64_t)0) {
+            if (t1 == TESObjectREFR_pPlayerRefr) {
                 t2 = ((Actor*)t0)->pRace;
-                if ((t2 != (uint64_t)0)) {
-                    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x8) = (uint8_t)0x0;
+                if (t2 != (uint64_t)0) {
+                    *((uint8_t*)self + 0x8) = (uint8_t)0x0;
                     BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler((t2 + (uint64_t)0x78), self);
-                    if ((*(uint8_t*)((uint8_t*)(uint8_t*)self + 0x8) == (uint8_t)0x0)) {
+                    if (*((uint8_t*)self + 0x8) == (uint8_t)0x0) {
                         MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilled, true);
                     }
                     t3 = *(uint64_t*)(arEvt + 0x8);
                     t4 = ActorTypeCreatureDLC03_DO_pForm;
                     t5 = ActorTypeCreatureNukaWorld_DO_pForm;
-                    t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x50);
+                    t6 = *(uint64_t*)((uint8_t*)t3 + 0x50);
                     r7 = reinterpret_cast<IKeywordFormBase*>((t3 + (uint64_t)0x50))->HasKeyword(reinterpret_cast<const BGSKeyword *>(t4), 0);
-                    if (((uint8_t)r7 != (uint8_t)0x0)) {
+                    if ((uint8_t)r7 != (uint8_t)0x0) {
                         increment = MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilledDLC03, true);
                         v0 = (uint64_t)increment;
                     } else {
                         v0 = (uint64_t)0;
                     }
                     t9 = *(uint64_t*)(arEvt + 0x8);
-                    t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x50);
+                    t10 = *(uint64_t*)((uint8_t*)t9 + 0x50);
                     r11 = reinterpret_cast<IKeywordFormBase*>((t9 + (uint64_t)0x50))->HasKeyword(reinterpret_cast<const BGSKeyword *>(t5), 0);
-                    t12 = *(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0x8);
-                    if (((uint8_t)r11 != (uint8_t)0x0)) {
+                    t12 = *(uint8_t**)((uint8_t*)t10 + 0x8);
+                    if ((uint8_t)r11 != (uint8_t)0x0) {
                         t13 = NukaColaSpell_DO_pForm;
-                        if ((t13 != (uint64_t)0)) {
+                        if (t13 != (uint64_t)0) {
                             t14 = pPlayer;
                             spellTarget = MagicTarget_IsSpellTarget((uint8_t*)(t14 + (uint64_t)0x110), (uint8_t*)t13);
-                            if (((uint8_t)spellTarget != (uint8_t)0x0)) {
+                            if ((uint8_t)spellTarget != (uint8_t)0x0) {
                                 increment2 = MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilledNukaWorld, true);
                                 v1 = (uint32_t)increment2;
                             } else {
@@ -3897,7 +3896,7 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
                 }
                 t17 = *(uint64_t*)(arEvt + 0x8);
                 legendaryNPC = ActorUtils_IsLegendaryNPC((uint8_t*)t17);
-                if (((uint8_t)legendaryNPC != (uint8_t)0x0)) {
+                if ((uint8_t)legendaryNPC != (uint8_t)0x0) {
                     increment3 = MiscStatManager_Increment(TESTrackedEvents_strLegendaryEnemiesKilled, true);
                     v6 = (uint32_t)increment3;
                 } else {
@@ -4369,13 +4368,13 @@ extern unsigned char TESTrackedEvents_strPocketsPicked[];
 uint32_t ItemsPickpocketedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t arEvt)
 {
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arEvt + 0x8);
-    if (!(value41 == 0)) {
+    if (value41 != 0) {
         const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvt);
-        if (!(value111 == 0)) {
+        if (value111 != 0) {
             const uint64_t value191 = TESObjectREFR_pPlayerRefr;
-            if (!(value111 != value191)) {
+            if (value111 == value191) {
                 const uint8_t value281 = *reinterpret_cast<const uint8_t*>(arEvt + 0x10);
-                if (!(value281 == 0)) {
+                if (value281 != 0) {
                     MiscStatManager_Increment(reinterpret_cast<uintptr_t>(TESTrackedEvents_strPocketsPicked), 1);
                 }
                 MiscStatManager_Increment(reinterpret_cast<uintptr_t>(TESTrackedEvents_strItemsStolen), 1);
@@ -4495,8 +4494,7 @@ void* MiscStatManager_Increment(void*, unsigned char);
 
 int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
 {
-    Object* tmp;
-    tmp = 0;
+    Object* tmp = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(apArg2, &tmp);
     Object2* value2;
     if (tmp != 0)
@@ -4553,7 +4551,9 @@ int MineDisarmedToMiscStatHandler_ProcessEvent()
 // @f4 0x140d69170  game/misc/TESTrackedEvents.cpp:772
 namespace ns_MysteriousStrangerToMiscStatHandler_ProcessEvent {
 struct MiscStat;
-struct MysteriousStrangerEvent;
+namespace MysteriousStrangerVisits {
+struct Event;
+}
 struct MysteriousStrangerEventSource;
 struct MysteriousStrangerToMiscStatHandler;
 
@@ -4566,7 +4566,7 @@ enum EventResult
 };
 
 EventResult MysteriousStrangerToMiscStatHandler_ProcessEvent(MysteriousStrangerToMiscStatHandler* handler,
-                         const MysteriousStrangerEvent& event,
+                         const MysteriousStrangerVisits::Event& event,
                          MysteriousStrangerEventSource* source)
 {
     MiscStatManager_Increment(&TESTrackedEvents_strMysteriousStrangerVisits, 1);

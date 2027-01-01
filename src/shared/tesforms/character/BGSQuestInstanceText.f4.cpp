@@ -447,15 +447,15 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(uint8_t *self,u
     uint8_t *this_00;
     uint64_t v2;
 
-    if ((apAlias != (uint8_t *)0x0) && (bit_8(*(uint32_t *)(apAlias + 0x1c)))) {
+    if ((apAlias != nullptr) && (bit_8(*(uint32_t *)(apAlias + 0x1c)))) {
         MemoryContextScope ctx0(0x6c);
         if (*(int64_t *)(self + 0x10) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x40, 0, false)));
+            this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x40, 0, false)));
             v2 = 0;
-            *(uint64_t *)(self + 0x10) = (this_00 != (uint8_t *)0x0 ? BGSQuestInstanceText_ctor(this_00,*(uint32_t *)(self + 8)) : v2);
+            *(uint64_t *)(self + 0x10) = (this_00 != nullptr ? BGSQuestInstanceText_ctor(this_00,*(uint32_t *)(self + 8)) : v2);
         }
         ((BGSQuestInstanceText *)(*(uint8_t **)(self + 0x10)))->AddAlias((BGSBaseAlias const *)(apAlias), (TESQuest const *)(*(uint8_t **)self));
     }
@@ -497,15 +497,15 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_TESGlobal(uint8_t *self,uint
     uint8_t *this_00;
     uint64_t v2;
 
-    if (apGlobal != (uint8_t *)0x0) {
+    if (apGlobal != nullptr) {
         MemoryContextScope ctx0(0x6c);
         if (*(int64_t *)(self + 0x10) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x40, 0, false)));
+            this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x40, 0, false)));
             v2 = 0;
-            *(uint64_t *)(self + 0x10) = (this_00 != (uint8_t *)0x0 ? BGSQuestInstanceText_ctor(this_00,*(uint32_t *)(self + 8)) : v2);
+            *(uint64_t *)(self + 0x10) = (this_00 != nullptr ? BGSQuestInstanceText_ctor(this_00,*(uint32_t *)(self + 8)) : v2);
         }
         ((BGSQuestInstanceText *)(*(uint8_t **)(self + 0x10)))->AddGlobal((TESGlobal const *)(apGlobal));
     }

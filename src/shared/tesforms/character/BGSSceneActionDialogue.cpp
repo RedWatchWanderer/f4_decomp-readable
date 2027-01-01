@@ -526,9 +526,8 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 uint64_t BGSSceneActionDialogue_LoadGame(uint64_t self, uint64_t apParentScene, uint64_t apLoadGameBuffer)
 {
-    uint32_t uiinputLayer;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
-    uiinputLayer = 0xffffffffu;
+    uint32_t uiinputLayer = 0xffffffffu;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&uiinputLayer), 4, 4);
     const uint32_t value4 = uiinputLayer;
     if (value4 == 0xffffffffu) {
@@ -704,7 +703,7 @@ void BGSSceneActionDialogue::Reset(void* apLoadGameBuffer)
 
 // @f4 0x14059a580  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -715,7 +714,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionDialogue_lambda_48cb9cd1_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneActionDialogue_lambda_48cb9cd1_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

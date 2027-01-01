@@ -94,7 +94,7 @@ void* BSAnimationGraphEventUtils_QStateEnterPayload()
 {
     if ((S2_BShkbAnimationGraph & 1) == 0)
     {
-        S2_BShkbAnimationGraph = S2_BShkbAnimationGraph | 1;
+        S2_BShkbAnimationGraph |= 1;
         BSFixedString_ctor_char(StateEnterPayloadNameSC, "Enter");
         atexit_atonexit(atexit_BSAnimationGraphEventUtils_QStateEnterPayload_StateEnterPayloadNameSC);
     }
@@ -355,7 +355,7 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
             const uint32_t& q = value26->m22a00 + 0x1f;
             uint64_t slot = q % 32;
             uint64_t offset = slot * 3;
-            offset = offset + 0x44e0;
+            offset += 0x44e0;
             BSResource_EntryQueue_Push_BSAnimationDBData((uint8_t*)value26 + offset * 8, handle);
         }
     }
@@ -1038,7 +1038,7 @@ uint64_t BShkbAnimationGraph_SyncNonTransControllers(uint64_t, uint64_t);
 
 void BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
 {
-    if (!(apResults == 0)) {
+    if (apResults != 0) {
         const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x390);
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(value141);
         *reinterpret_cast<uint32_t*>(value211 + 0x38) = 0x3f800000;
@@ -1200,7 +1200,7 @@ void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
         HkAddReference((void *)l3);
     }
     int64_t *pskel = *(int64_t **)(characterInstance_m_setup_m_pntr + 0x20);
-    if (pskel != (int64_t *)0x0) {
+    if (pskel != nullptr) {
         uint64_t u5 = *(uint64_t *)&((fields::BShkbAnimationGraph *)self)->spSkeletonRoot_m_pObject;
         HkAddReference(pskel);
         int64_t *h8 = pskel;
@@ -1208,7 +1208,7 @@ void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
         NonTransControllerTargetFinder_ctor((int64_t *)tfinder, (int64_t *)&h8, u5);
         BSTArray_ForEach_BShkNonTransformController((int64_t *)(self + 0x2b8), (int64_t *)tfinder);
         *(uint8_t *)&((fields::BShkbAnimationGraph *)self)->bDirtyNonTransTargets = 0;
-        if (tfinder[0] != (int64_t *)0x0) {
+        if (tfinder[0] != nullptr) {
             HkReferencedObject* o = (HkReferencedObject*)tfinder[0];
             if (((o->m8 >> 16) & 0xffff) != 0)
             {
@@ -1405,7 +1405,7 @@ namespace ns_BShkbAnimationGraph_GetProjectNameImpl {
     struct BShkbAnimationGraph { char m_pad[1];
     BShkbAnimationGraph* GetProjectNameImpl();
 };
-BShkbAnimationGraph* BShkbAnimationGraph::GetProjectNameImpl() { return (BShkbAnimationGraph*)(this + 0x360); }
+BShkbAnimationGraph* BShkbAnimationGraph::GetProjectNameImpl() { return this + 0x360; }
 }   // namespace ns_BShkbAnimationGraph_GetProjectNameImpl
 
 // @f4 0x141621380  bsanimation/BShkbAnimationGraph.cpp:1134
@@ -2376,7 +2376,7 @@ void BShkbAnimationGraph::PublishChannelsImpl(ChannelArena& arChannelsA)
     while (arChannelsA.Size != 0) {
         BSFixedString_dtor(arChannelsA.pCurrHeadPos);
         ArenaPage* page = arChannelsA.pHead;
-        arChannelsA.pCurrHeadPos = arChannelsA.pCurrHeadPos + 8;
+        arChannelsA.pCurrHeadPos += 8;
         if (arChannelsA.pCurrHeadPos >= reinterpret_cast<char*>(&arChannelsA.pHead->pNext)) {
             ArenaPage* next = page->pNext;
             if (page == arChannelsA.pCurr) {
@@ -2734,7 +2734,6 @@ void BShkbAnimationGraph_SetWordVariableImplHelper_bool();
 void BShkbAnimationGraph_SetVariableImpl_bool(void)
 {
     BShkbAnimationGraph_SetWordVariableImplHelper_bool();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_SetVariableImpl_bool
 
@@ -2745,7 +2744,6 @@ void BShkbAnimationGraph_SetWordVariableImplHelper_float();
 void BShkbAnimationGraph_SetVariableImpl_float(void)
 {
     BShkbAnimationGraph_SetWordVariableImplHelper_float();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_SetVariableImpl_float
 
@@ -2756,7 +2754,6 @@ void BShkbAnimationGraph_SetWordVariableImplHelper_int();
 void BShkbAnimationGraph_SetVariableImpl_int(void)
 {
     BShkbAnimationGraph_SetWordVariableImplHelper_int();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_SetVariableImpl_int
 
@@ -2772,11 +2769,11 @@ struct Vector4
     float w;
 };
 
-struct VectorTarget;
-void BShkbAnimationGraph_SetQuadVariableImplHelper_hkVector4f(VectorTarget* target, void* key, const Vector4& value);
+struct BShkbAnimationGraph;
+void BShkbAnimationGraph_SetQuadVariableImplHelper_hkVector4f(BShkbAnimationGraph* target, void* key, const Vector4& value);
 
 // Forwards a point as a four-component vector with w = 0.
-void BShkbAnimationGraph_SetVariableImpl_NiPoint3(VectorTarget* target, void* arVarName, const NiPoint3& arVal)
+void BShkbAnimationGraph_SetVariableImpl_NiPoint3(BShkbAnimationGraph* target, void* arVarName, const NiPoint3& arVal)
 {
     BShkbAnimationGraph_SetQuadVariableImplHelper_hkVector4f(target, arVarName, Vector4(arVal));
 }
@@ -2784,7 +2781,7 @@ void BShkbAnimationGraph_SetVariableImpl_NiPoint3(VectorTarget* target, void* ar
 
 // @f4 0x141626a80  bsanimation/BShkbAnimationGraph.cpp:3126
 namespace ns_BShkbAnimationGraph_SetVariableImpl_NiQuaternion {
-struct PhysicsPose;
+struct BShkbAnimationGraph;
 struct BoneName;
 
 struct NiQuaternion
@@ -2797,10 +2794,10 @@ struct __declspec(align(16)) PhysicsQuaternion
     float x, y, z, w;
 };
 
-bool BShkbAnimationGraph_SetQuadVariableImplHelper_hkQuaternionf(PhysicsPose* pose, const BoneName& bone,
+bool BShkbAnimationGraph_SetQuadVariableImplHelper_hkQuaternionf(BShkbAnimationGraph* pose, const BoneName& bone,
                   const PhysicsQuaternion& rotation);
 
-bool BShkbAnimationGraph_SetVariableImpl_NiQuaternion(PhysicsPose* pose, const BoneName& arVarName,
+bool BShkbAnimationGraph_SetVariableImpl_NiQuaternion(BShkbAnimationGraph* pose, const BoneName& arVarName,
                   const NiQuaternion& arVal)
 {
     PhysicsQuaternion quat;
@@ -2819,7 +2816,6 @@ void BShkbAnimationGraph_GetWordVariableImplHelper_bool();
 void BShkbAnimationGraph_GetVariableImpl_bool(void)
 {
     BShkbAnimationGraph_GetWordVariableImplHelper_bool();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_GetVariableImpl_bool
 
@@ -2830,7 +2826,6 @@ void BShkbAnimationGraph_GetWordVariableImplHelper_float();
 void BShkbAnimationGraph_GetVariableImpl_float(void)
 {
     BShkbAnimationGraph_GetWordVariableImplHelper_float();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_GetVariableImpl_float
 
@@ -2841,7 +2836,6 @@ void BShkbAnimationGraph_GetWordVariableImplHelper_int();
 void BShkbAnimationGraph_GetVariableImpl_int(void)
 {
     BShkbAnimationGraph_GetWordVariableImplHelper_int();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_GetVariableImpl_int
 
@@ -2910,7 +2904,6 @@ void BShkbAnimationGraph_GetQuadVariableImplHelper_hkQuaternionf();
 void BShkbAnimationGraph_GetVariableImpl_hkQuaternionf(void)
 {
     BShkbAnimationGraph_GetQuadVariableImplHelper_hkQuaternionf();
-    return;
 }
 }   // namespace ns_BShkbAnimationGraph_GetVariableImpl_hkQuaternionf
 
@@ -9051,7 +9044,9 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 // @f4 0x14162e3d0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_7 {
 struct MapEntry;
-struct MapValue;
+namespace BShkbUtils {
+struct SavedStateMachineData;
+}
 
 // Hash map keyed by a 64-bit key (BSTHashMap-style); only the entry table pointer is named.
 struct BSTScatterTableBase
@@ -9061,7 +9056,7 @@ struct BSTScatterTableBase
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, int seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_6(BSTScatterTableBase* map, MapEntry* entries, uint32_t hash, const uint64_t* key, MapValue* value, MapEntry** inserted);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_6(BSTScatterTableBase* map, MapEntry* entries, uint32_t hash, const uint64_t* key, BShkbUtils::SavedStateMachineData* value, MapEntry** inserted);
 void BSTScatterTableBase_Rehash_SavedStateMachineData(BSTScatterTableBase* map);
 
 // CRC32 of a 64-bit key.
@@ -9073,7 +9068,7 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // Inserts value under key, growing the table until the insert finds room; the new entry goes to inserted.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_7(BSTScatterTableBase* map, const uint64_t* aKey, MapValue* aValue, MapEntry** arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_7(BSTScatterTableBase* map, const uint64_t* aKey, BShkbUtils::SavedStateMachineData* aValue, MapEntry** arPreviousValue)
 {
     uint32_t hash = HashKey(*aKey);
     while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_6(map, map->pTable, hash, aKey, aValue, arPreviousValue))
@@ -9101,7 +9096,9 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 
 // @f4 0x14162e4f0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_9 {
-struct EntryValue;
+namespace BShkbUtils {
+struct SavedTweenerModifierData;
+}
 struct InsertPolicy;
 
 struct ScatterTable
@@ -9117,10 +9114,10 @@ struct ScatterTable
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_8(ScatterTable* table, HashEntry* entries, uint32_t hash, const uint64_t& key,
-                   const EntryValue& value, const InsertPolicy& policy);
+                   const BShkbUtils::SavedTweenerModifierData& value, const InsertPolicy& policy);
 void BSTScatterTableBase_Rehash_SavedTweenerModifierData(ScatterTable* table);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_9(ScatterTable* table, const uint64_t& aKey, const EntryValue& aValue, const InsertPolicy& arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_9(ScatterTable* table, const uint64_t& aKey, const BShkbUtils::SavedTweenerModifierData& aValue, const InsertPolicy& arPreviousValue)
 {
     uint32_t computedHash;
     BSCRC32_GenerateCRC_uint64(&computedHash, aKey, 0);
@@ -9646,12 +9643,14 @@ int32_t SortedInsert_BShkbAnimationGraph(SortedPointerArray* arArray, ArrayEntry
 
 // @f4 0x14162eaf0  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor {
-struct TraversalVisitor;
+namespace BShkbUtils {
+struct RemoveControllersFunctor;
+}
 
-int BShkbUtils_RemoveControllersFunctor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BShkbUtils_RemoveControllersFunctor_operator_call(BShkbUtils::RemoveControllersFunctor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor(TraversalNode* apAVObject, BShkbUtils::RemoveControllersFunctor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -14742,11 +14741,11 @@ void BSTArray_ctor_BShkbAnimationGraph(void*, void*);
 
 SavedLookAtModifierData* BShkbUtils_SavedLookAtModifierData_ctor_BShkbAnimationGraph(SavedLookAtModifierData* apThis, BShkbUtils_SavedLookAtModifierData* apArg1)
 {
-	apThis->bPrevLookAtTarget = (unsigned char)apArg1->bPrevLookAtTarget;
-	apThis->bTargetOutsideLimitsPrev = (unsigned char)apArg1->bTargetOutsideLimitsPrev;
-	apThis->bUseCustomRefPose = (unsigned char)apArg1->bUseCustomRefPose;
+	apThis->bPrevLookAtTarget = apArg1->bPrevLookAtTarget;
+	apThis->bTargetOutsideLimitsPrev = apArg1->bTargetOutsideLimitsPrev;
+	apThis->bUseCustomRefPose = apArg1->bUseCustomRefPose;
 	apThis->fRefPoseGain = apArg1->fRefPoseGain;
-	apThis->bSnapToTarget = (unsigned char)apArg1->bSnapToTarget;
+	apThis->bSnapToTarget = apArg1->bSnapToTarget;
 	BSTArray_ctor_BShkbAnimationGraph(&apThis->k10, &apArg1->k10);
 	BSTArray_ctor_BShkbAnimationGraph(&apThis->k30, &apArg1->k30);
 	return apThis;

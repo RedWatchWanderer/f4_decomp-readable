@@ -166,7 +166,7 @@ void* MovementHandlerAgentStandard_GetAgentType()
 {
     if ((S7_MovementHandlerAgentStandard & 1) == 0)
     {
-        S7_MovementHandlerAgentStandard = S7_MovementHandlerAgentStandard | 1;
+        S7_MovementHandlerAgentStandard |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStandard, "Standard Handler Agent");
         atexit_atonexit(atexit_MovementHandlerAgentStandard_QClassAgentType_typeString);
     }
@@ -184,7 +184,7 @@ void* MovementHandlerAgentStandard_QClassAgentType()
 {
     if ((S7_MovementHandlerAgentStandard & 1) == 0)
     {
-        S7_MovementHandlerAgentStandard = S7_MovementHandlerAgentStandard | 1;
+        S7_MovementHandlerAgentStandard |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStandard, "Standard Handler Agent");
         atexit_atonexit(atexit_MovementHandlerAgentStandard_QClassAgentType_typeString);
     }

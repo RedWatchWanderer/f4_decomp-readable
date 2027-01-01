@@ -293,16 +293,16 @@ void hknpBackfaceCollisionModifier_manifoldProcessCallback(uint8_t *self,uint8_t
     __m128 v5;
     __m128 v6;
 
-    if (((*(int64_t *)(cdBodyA + 0x20) == 0) || (*(char *)(*(int64_t *)(cdBodyA + 0x20) + 0x10) == '\0')) && ((*(int64_t *)(cdBodyB + 0x20) == 0 || (*(char *)(*(int64_t *)(cdBodyB + 0x20) + 0x10) == '\0')))) {
-        v3 = hknpBackfaceCollisionModifier_CheckBackface(cdBodyA,(uint8_t *)(manifold + 0x10),true);
-        if ((v3 == 0) && (v3 = hknpBackfaceCollisionModifier_CheckBackface(cdBodyB,(uint8_t *)(manifold + 0x10),false), v3 == 0)) {
-            *(uint32_t *)(*(int64_t *)&((fields::hknpManifold *)manifold)->m_collisionCache + 0x24) = *(uint32_t *)(*(int64_t *)&((fields::hknpManifold *)manifold)->m_collisionCache + 0x24) & 0xfffffdff;
+    if (((*(int64_t *)(cdBodyA + 0x20) == 0) || (*(char *)(*(int64_t *)(cdBodyA + 0x20) + 0x10) == '\0')) && (*(int64_t *)(cdBodyB + 0x20) == 0 || (*(char *)(*(int64_t *)(cdBodyB + 0x20) + 0x10) == '\0'))) {
+        v3 = hknpBackfaceCollisionModifier_CheckBackface(cdBodyA,manifold + 0x10,true);
+        if ((v3 == 0) && (v3 = hknpBackfaceCollisionModifier_CheckBackface(cdBodyB,manifold + 0x10,false), v3 == 0)) {
+            *(uint32_t *)(*(int64_t *)&((fields::hknpManifold *)manifold)->m_collisionCache + 0x24) &= 0xfffffdff;
         }
         else {
             collisionCache = *(int64_t *)&((fields::hknpManifold *)manifold)->m_collisionCache;
             v6 = _mm_shuffle_ps(_mm_load_ss((float *)(manifold + 4)), _mm_load_ss((float *)(manifold + 4)), 0);
             v1 = (uint32_t *)(collisionCache + 0x24);
-            *v1 = *v1 | 0x200;
+            *v1 |= 0x200;
             v5 = _mm_cmplt_ps(_mm_setzero_ps(), v6);
             v4 = _mm_movemask_ps(v5);
             if (v4 != 0) {
@@ -314,5 +314,4 @@ void hknpBackfaceCollisionModifier_manifoldProcessCallback(uint8_t *self,uint8_t
             }
         }
     }
-    return;
 }

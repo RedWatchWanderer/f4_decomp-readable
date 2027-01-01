@@ -227,7 +227,6 @@ void NiKeyBasedInterpolator_LinkObject();
 void NiTransformInterpolator_LinkObject(void)
 {
     NiKeyBasedInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c1fea0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:563
@@ -840,7 +839,6 @@ void NiTransformInterpolator_CreateObject();
 void CreateNS_NiTransformInterpolator_Create(void)
 {
     NiTransformInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c20c50
@@ -1016,7 +1014,7 @@ unsigned __int64 NiTransformData::GetScaleAnim(Arg1* uiNumKeys, Arg2* eType, Arg
 {
 	uiNumKeys->u0 = m_usNumScaleKeys;
 	eType->u0 = m_eScaleType;
-	ucSize->u0 = (unsigned char)m_ucScaleSize;
+	ucSize->u0 = m_ucScaleSize;
 	return m_pkScaleKeys;
 }
 }   // namespace ns_NiTransformData_GetScaleAnim
@@ -1025,7 +1023,7 @@ unsigned __int64 NiTransformData::GetScaleAnim(Arg1* uiNumKeys, Arg2* eType, Arg
 uint64_t NiTransformInterpolator_GetScaleData(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x14);
         *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value2);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
@@ -1113,7 +1111,6 @@ void NiInterpolator_Update();
 void NiTransformInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c21030  gamebryo/corelibs/nianimation/NiTransformInterpolator.h:106
@@ -1122,7 +1119,6 @@ void NiInterpolator_Update_NiColorA();
 void NiTransformInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c21040  gamebryo/corelibs/nianimation/NiTransformInterpolator.h:105
@@ -1131,7 +1127,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiTransformInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c21050  gamebryo/corelibs/nianimation/NiTransformInterpolator.h:107
@@ -1140,7 +1135,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiTransformInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c21060  gamebryo/corelibs/nianimation/NiTransformInterpolator.h:103
@@ -1149,7 +1143,6 @@ void NiInterpolator_Update_bool();
 void NiTransformInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af0ac0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:21

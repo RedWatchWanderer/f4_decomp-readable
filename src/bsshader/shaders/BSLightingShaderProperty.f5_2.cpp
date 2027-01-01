@@ -1017,7 +1017,7 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
     if (auiRenderMode == 0x17)
         return;
     unsigned __int64 ulLocalFlags = ulFlags;
-    if ((ulLocalFlags & (FlagMask(BSSP_FLAG_TEMP_REFRACTION) | FlagMask(BSSP_FLAG_REFRACTION))))
+    if (ulLocalFlags & (FlagMask(BSSP_FLAG_TEMP_REFRACTION) | FlagMask(BSSP_FLAG_REFRACTION)))
         return;
 
     unsigned int uiLODChanged = 0;
@@ -1034,7 +1034,7 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
         if ((ulLocalFlags & FlagMask(BSSP_SPECULAR)) &&
             !ProcessFadingLODFeature(fCurrentLOD, fPreviousLOD, BSLightingShaderProperty_fSpecularLODFadeStart, BSLightingShaderProperty_fSpecularLODFadeEnd, fSpecularLODFade, iLastRenderPassState))
             ulLocalFlags &= ~FlagMask(BSSP_SPECULAR);
-        if (((ulLocalFlags & (FlagMask(BSSP_FLAG_DECAL) | FlagMask(BSSP_FLAG_DYNAMIC_DECAL)))) && !(ulLocalFlags & FlagMask(BSSP_FLAG_NOFADE))) {
+        if ((ulLocalFlags & (FlagMask(BSSP_FLAG_DECAL) | FlagMask(BSSP_FLAG_DYNAMIC_DECAL))) && !(ulLocalFlags & FlagMask(BSSP_FLAG_NOFADE))) {
             if (pFadeNode == BSFadeNode_spNullFadeNode) {
                 float fDistance = (apGeom->m_kWorldBound.m_kCenter - apAccumulator->m_pkCamera->m_kWorld.m_Translate).Length() -
                                   apGeom->m_kWorldBound.m_fRadius;
@@ -1077,7 +1077,7 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
 
         NiAlphaProperty* pAlpha = apGeom->GetAlphaProperty();
         bool bOneBlend = pAlpha && (pAlpha->GetSrcBlendMode() == 0 || pAlpha->GetDestBlendMode() == 0);
-        if (((ulLocalFlags & (FlagMask(BSSP_FLAG_DECAL) | FlagMask(BSSP_FLAG_DYNAMIC_DECAL)))) &&
+        if ((ulLocalFlags & (FlagMask(BSSP_FLAG_DECAL) | FlagMask(BSSP_FLAG_DYNAMIC_DECAL))) &&
             (!bOneBlend || (ulLocalFlags & FlagMask(BSSP_FLAG_WEAPON_BLOOD))) && ((pAlpha && pAlpha->GetAlphaBlending()) || fNewAlpha < 1.0f)) {
             pForwardPasses->Clear();
             return;
@@ -1100,64 +1100,64 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
         if (bAlpha) {
             pPass->eAccumulationHint = 1;
             if (fFade < 1.0f) {
-                if ((ulLocalFlags & FlagMask(BSSP_FLAG_SCREENDOOR_ALPHA_FADE))) {
+                if (ulLocalFlags & FlagMask(BSSP_FLAG_SCREENDOOR_ALPHA_FADE)) {
                     pPass->eAccumulationHint = 10;
                 } else {
                     pPass->eAccumulationHint = 9;
                     bDepthPass = !(pAlpha && pAlpha->GetAlphaBlending());
                 }
             }
-        } else if ((ulLocalFlags & (FlagMask(BSSP_FLAG_LOD_LANDSCAPE) | FlagMask(BSSP_FLAG_LOD_OBJECTS)))) {
+        } else if (ulLocalFlags & (FlagMask(BSSP_FLAG_LOD_LANDSCAPE) | FlagMask(BSSP_FLAG_LOD_OBJECTS))) {
             pPass->eAccumulationHint = (ulLocalFlags & FlagMask(BSSP_FLAG_LOD_LANDSCAPE)) ? 7 : 8;
         } else {
             pPass->eAccumulationHint = (ulLocalFlags & FlagMask(BSSP_FLAG_TREE_ANIM)) ? 11 : 17;
         }
 
         unsigned int uiworkingPassEnum = 0;
-        if ((ulLocalFlags & FlagMask(BSSP_FLAG_VERTEXCOLORS)))
+        if (ulLocalFlags & FlagMask(BSSP_FLAG_VERTEXCOLORS))
             uiworkingPassEnum = 1;
-        if ((ulLocalFlags & FlagMask(BSSP_SKINNED)))
+        if (ulLocalFlags & FlagMask(BSSP_SKINNED))
             uiworkingPassEnum |= 2;
-        if ((ulLocalFlags & FlagMask(BSSP_FLAG_MODELSPACENORMALS)))
+        if (ulLocalFlags & FlagMask(BSSP_FLAG_MODELSPACENORMALS))
             uiworkingPassEnum |= 4;
-        if ((ulLocalFlags & FlagMask(BSSP_FLAG_PROJECTED_UV)))
+        if (ulLocalFlags & FlagMask(BSSP_FLAG_PROJECTED_UV))
             uiworkingPassEnum |= 8;
-        if ((ulLocalFlags & FlagMask(BSSP_FLAG_ANISOTROPIC_LIGHTING)))
+        if (ulLocalFlags & FlagMask(BSSP_FLAG_ANISOTROPIC_LIGHTING))
             uiworkingPassEnum |= 0x10;
-        if ((ulLocalFlags & FlagMask(BSSP_FLAG_PIPBOY_SCREEN)))
+        if (ulLocalFlags & FlagMask(BSSP_FLAG_PIPBOY_SCREEN))
             uiworkingPassEnum |= 0x20;
-        if ((ulLocalFlags & FlagMask(BSSP_FLAG_MENU_SCREEN)))
+        if (ulLocalFlags & FlagMask(BSSP_FLAG_MENU_SCREEN))
             uiworkingPassEnum |= 0x80;
         if ((ulLocalFlags & FlagMask(BSSP_GRAYSCALE_TO_PALETTE_COLOR)) && !(ulLocalFlags & FlagMask(BSSP_FLAG_FACE)) &&
             !(ulLocalFlags & FlagMask(BSSP_FLAG_SKIN_TINT)))
             uiworkingPassEnum |= 0x40;
         unsigned int uiuniqueFeature = 0;
         if (!bSimpleLightingMode_uValue_str) {
-            if ((ulLocalFlags & FlagMask(BSSP_ENVMAP)))
+            if (ulLocalFlags & FlagMask(BSSP_ENVMAP))
                 uiuniqueFeature = 1;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_GLOWMAP)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_GLOWMAP))
                 uiuniqueFeature = 2;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_FACE)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_FACE))
                 uiuniqueFeature = 4;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_SKIN_TINT)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_SKIN_TINT))
                 uiuniqueFeature = 5;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_HAIRTINT)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_HAIRTINT))
                 uiuniqueFeature = 6;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_MULTI_TEXTURE_LANDSCAPE)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_MULTI_TEXTURE_LANDSCAPE))
                 uiuniqueFeature = 8;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_LOD_LAND_BLEND)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_LOD_LAND_BLEND))
                 uiuniqueFeature = 19;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_LOD_LANDSCAPE)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_LOD_LANDSCAPE))
                 uiuniqueFeature = 18;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_LOD_OBJECTS)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_LOD_OBJECTS))
                 uiuniqueFeature = 13;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_MULTI_LAYER_PARALLAX)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_MULTI_LAYER_PARALLAX))
                 uiuniqueFeature = 11;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_TREE_ANIM)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_TREE_ANIM))
                 uiuniqueFeature = 12;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_PROJECTED_UV)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_PROJECTED_UV))
                 uiuniqueFeature = 14;
-            if ((ulLocalFlags & FlagMask(BSSP_FLAG_EYEREFLECT)))
+            if (ulLocalFlags & FlagMask(BSSP_FLAG_EYEREFLECT))
                 uiuniqueFeature = 16;
         }
         pPass->ucExtraParam = 0;
@@ -1202,7 +1202,7 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
                 unsigned int uimembraneTechnique = 0x204;
                 if (ulLocalFlags & FlagMask(BSSP_FLAG_VERTEXCOLORS))
                     uimembraneTechnique = 0x205;
-                if ((ulLocalFlags & FlagMask(BSSP_SKINNED)))
+                if (ulLocalFlags & FlagMask(BSSP_SKINNED))
                     uimembraneTechnique |= 2;
                 if (!(ulLocalFlags & FlagMask(BSSP_FLAG_MODELSPACENORMALS)))
                     uimembraneTechnique |= 0x800000;
@@ -1237,7 +1237,7 @@ void BSLightingShaderProperty::GetRenderPasses_Forward(BSGeometry* apGeom, unsig
                     unsigned int uiutilTechnique = 0x102082;
                     if (ulLocalFlags & FlagMask(BSSP_FLAG_VERTEXCOLORS))
                         uiutilTechnique = 0x102083;
-                    if ((ulLocalFlags & FlagMask(BSSP_SKINNED)))
+                    if (ulLocalFlags & FlagMask(BSSP_SKINNED))
                         uiutilTechnique |= 4;
                     if (!(ulLocalFlags & FlagMask(BSSP_FLAG_MODELSPACENORMALS)))
                         uiutilTechnique |= 0x18;

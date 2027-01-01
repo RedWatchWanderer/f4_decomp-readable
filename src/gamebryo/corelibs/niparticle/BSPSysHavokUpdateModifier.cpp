@@ -83,18 +83,18 @@ void BSPSysHavokUpdateModifier_CopyMembers(layout::BSPSysHavokUpdateModifier* se
 {
     NiPSysMeshUpdateModifier_CopyMembers();
     NiPSysRotationModifier* value291 = self->spRotationModifier.m_pObject;
-    if (!(value291 == 0)) {
+    if (value291 != 0) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
         const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->CreateClone(arCloning);
         NiPSysRotationModifier* value501 = apDest->spRotationModifier.m_pObject;
-        if (!(reinterpret_cast<uint64_t>(value501) == callResult441)) {
-            if (!(callResult441 == 0)) {
+        if (reinterpret_cast<uint64_t>(value501) != callResult441) {
+            if (callResult441 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
             apDest->spRotationModifier.m_pObject = reinterpret_cast<NiPSysRotationModifier*>(callResult441);
-            if (!(value501 == 0)) {
+            if (value501 != 0) {
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
-                if (!(atomicValue771 != 0)) {
+                if (atomicValue771 == 0) {
                     const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
                     reinterpret_cast<DispatchInterface_56*>(value501)->DeleteThis();
                     return;
@@ -125,19 +125,19 @@ void BSPSysHavokUpdateModifier_LoadBinary(void* apArg1, void* arStream)
 // @f4 0x141c60670  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:185
 
 
-struct LoadSource;
+struct NiStream;
 
-NiRefObject* NiStream_GetObjectFromLinkID(LoadSource* a_source);
+NiRefObject* NiStream_GetObjectFromLinkID(NiStream* a_source);
 
 class LoadedObject;
 
-void NiPSysMeshUpdateModifier_LinkObject(LoadedObject* a_object, LoadSource* a_source);
+void NiPSysMeshUpdateModifier_LinkObject(LoadedObject* a_object, NiStream* a_source);
 
 // Loads the first part through NiPSysMeshUpdateModifier_LinkObject, then the object pointer at +0x50 from the source.
 class LoadedObject
 {
 public:
-	void BSPSysHavokUpdateModifier_LinkObject(LoadSource* arStream);
+	void BSPSysHavokUpdateModifier_LinkObject(NiStream* arStream);
 
 	void*                  unk00;     // 00
 	void*                  unk08;     // 08
@@ -152,7 +152,7 @@ public:
 	NiPointer<NiRefObject> m_object;  // 50
 };
 
-void LoadedObject::BSPSysHavokUpdateModifier_LinkObject(LoadSource* arStream)
+void LoadedObject::BSPSysHavokUpdateModifier_LinkObject(NiStream* arStream)
 {
 	NiPSysMeshUpdateModifier_LinkObject(this, arStream);
 	m_object = NiStream_GetObjectFromLinkID(arStream);
@@ -370,7 +370,7 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
             const uint64_t callResult1 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value4);
             return NiPSysModifier_dtor(self);
         }
-        const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue4 != 0) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x38);
             *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
@@ -394,7 +394,7 @@ uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value7);
         return NiPSysModifier_dtor(self);
     }
-    const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue7 = reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue7 != 0) {
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x38);
         *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
@@ -420,8 +420,8 @@ public:
 void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(layout::BSPSysHavokUpdateModifier* self, uint64_t apHandler)
 {
     layout::BSPSysHavokUpdateModifier_ICollisionObjectHandler* value131 = self->pCollisionObjectHandler;
-    if (!(reinterpret_cast<uint64_t>(value131) == apHandler)) {
-        if (!(value131 == 0)) {
+    if (reinterpret_cast<uint64_t>(value131) != apHandler) {
+        if (value131 != 0) {
             const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value131);
             delete reinterpret_cast<DispatchInterface_26*>(value131);
         }
@@ -983,43 +983,43 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, NiPSysMeshUpdate
     __int64 v1084;
 
     uinumMeshes = (unsigned int)(arMeshModifier->m_kMeshes.m_usSize);
-    v1009 = (unsigned int)((unsigned int)0);
-    v1010 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256);
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1010);
-    *(__int64*)((char*)((__int64)&lframe) + 12) = (__int64)(v1009);
+    v1009 = (unsigned int)0;
+    v1010 = (__int64)BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+    *(__int64*)((char*)((__int64)&lframe) + 24) = v1010;
+    *(__int64*)((char*)((__int64)&lframe) + 12) = v1009;
     *(int*)((char*)((__int64)&lframe) + 20) = (int)((unsigned int)(v1009));
-    v1011 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_NiObject_bool_256);
+    v1011 = (__int64)BSTScatterTableKernel_deadbeef_NiObject_bool_256;
     v1012 = arMeshModifier;
-    *(__int64*)((char*)((__int64)&lframe) + 72) = (__int64)(v1011);
-    v1014 = (unsigned int)((int)(*(int*)NiObjectNET_ms_eCopyType));
-    *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1009);
+    *(__int64*)((char*)((__int64)&lframe) + 72) = v1011;
+    v1014 = (unsigned int)(*(int*)NiObjectNET_ms_eCopyType);
+    *(__int64*)((char*)((__int64)&lframe) + 40) = v1009;
     *(int*)((char*)((__int64)&lframe) + 96) = (int)(v1014);
-    v1015 = (unsigned int)((unsigned char)(*NiObjectNET_ms_cAppendCharacter));
-    *(__int64*)((char*)((__int64)&lframe) + 60) = (__int64)(v1009);
+    v1015 = (unsigned int)(*NiObjectNET_ms_cAppendCharacter);
+    *(__int64*)((char*)((__int64)&lframe) + 60) = v1009;
     *(int*)((char*)((__int64)&lframe) + 68) = (int)((unsigned int)(v1009));
-    *(__int64*)((char*)((__int64)&lframe) + 88) = (__int64)(v1009);
-    *(int*)((char*)((__int64)&lframe) + 112) = (int)((int)0x3f800000u);
-    *(unsigned char*)((char*)((__int64)&lframe) + 100) = (unsigned char)((unsigned char)(v1015));
-    *(int*)((char*)((__int64)&lframe) + 108) = (int)((int)1065353216);
-    *(int*)((char*)((__int64)&lframe) + 104) = (int)((int)1065353216);
-    i = (unsigned int)((unsigned int)(v1009));
+    *(__int64*)((char*)((__int64)&lframe) + 88) = v1009;
+    *(int*)((char*)((__int64)&lframe) + 112) = (int)0x3f800000u;
+    *(unsigned char*)((char*)((__int64)&lframe) + 100) = (unsigned char)(v1015);
+    *(int*)((char*)((__int64)&lframe) + 108) = 1065353216;
+    *(int*)((char*)((__int64)&lframe) + 104) = 1065353216;
+    i = (unsigned int)(v1009);
     if (uinumMeshes != (unsigned int)0) {
-        v1017 = (unsigned int)((unsigned int)(v1009));
+        v1017 = (unsigned int)(v1009);
         do {
             v1018 = (unsigned int)(v1012->m_kMeshes.m_usSize);
             if (i < v1018) {
                 v1019 = v1012->m_kMeshes.m_pBase;
-                v1020 = (__int64)(*(__int64*)((char*)(v1017) + reinterpret_cast<__int64>(v1019)));
+                v1020 = *(__int64*)((char*)(v1017) + reinterpret_cast<__int64>(v1019));
                 if (v1020 != (__int64)0) {
-                    v1021 = (__int64)(*(__int64*)((char*)(v1020)));
-                    v1022 = (__int64)((__int64)&lframe);
-                    v1027 = (__int64)((vc0*)(v1020))->CreateClone((__int64)(v1022));
-                    v1036 = (__int64)((__int64)&v_lh2);
-                    v1037 = (unsigned int)(i);
-                    v1038 = (__int64)(((__int64)((__int64)(self))));
-                    v1039 = (__int64)(v1027);
+                    v1021 = *(__int64*)((char*)(v1020));
+                    v1022 = (__int64)&lframe;
+                    v1027 = ((vc0*)(v1020))->CreateClone(v1022);
+                    v1036 = (__int64)&v_lh2;
+                    v1037 = i;
+                    v1038 = self;
+                    v1039 = v1027;
                     v_lh2.m_p = v1009;
-                    NiPSysMeshUpdateModifier_SetMeshAt((__int64)(v1038), (int)((unsigned int)(v1037)), (__int64)(v1039), (__int64)&v_lh2);
+                    NiPSysMeshUpdateModifier_SetMeshAt(v1038, (int)(v1037), v1039, (__int64)&v_lh2);
                     if (v_lh2) {
                         long cnt = _InterlockedDecrement((long*)((char*)v_lh2.operator->() + 8));
                         if (cnt == 0) {
@@ -1028,14 +1028,14 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, NiPSysMeshUpdate
                     }
                 }
             }
-            i = (unsigned int)(i + (unsigned int)1);
-            v1017 = (__int64)(v1017 + (__int64)8);
+            i = i + (unsigned int)1;
+            v1017 = v1017 + (__int64)8;
         } while (uinumMeshes > i);
     }
-    v1070 = (__int64)((__int64)&lframe + (__int64)56);
-    BSTScatterTableBase_dtor_NiObject_bool_256((__int64)(v1070));
-    v1084 = (__int64)((__int64)&lframe + (__int64)8);
-    BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256((__int64)(v1084));
+    v1070 = (__int64)&lframe + (__int64)56;
+    BSTScatterTableBase_dtor_NiObject_bool_256(v1070);
+    v1084 = (__int64)&lframe + (__int64)8;
+    BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(v1084);
     return;
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_CopyUpdateModifier
@@ -1047,7 +1047,6 @@ void BSPSysHavokUpdateModifier_CreateObject();
 void CreateNS_BSPSysHavokUpdateModifier_Create(void)
 {
     BSPSysHavokUpdateModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c60ea0

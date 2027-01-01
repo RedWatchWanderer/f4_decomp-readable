@@ -94,10 +94,10 @@ uint64_t hkObjectResource_getContentsPointer(int64_t self,int64_t typeName)
 
   if (typeName != 0) {
     classRegistry_m_pntr = *(int64_t * *)&((fields::hkObjectResource *)self)->m_classRegistry_m_pntr;
-    value2 = hkClass_getName((uint64_t)(*(uint64_t *)&((fields::hkObjectResource *)self)->m_topLevelObject_m_class));
+    value2 = hkClass_getName(*(uint64_t *)&((fields::hkObjectResource *)self)->m_topLevelObject_m_class);
     value2 = (uint64_t)((hkClassNameRegistry *)classRegistry_m_pntr)->getClassByName((const char *)value2);
     value3 = (uint64_t)((hkClassNameRegistry *)classRegistry_m_pntr)->getClassByName((const char *)typeName);
-    isSuperClass = (char *)hkClass_isSuperClass((uint64_t)(value3), (uint64_t)(buffer10), (uint64_t)(value2));
+    isSuperClass = (char *)hkClass_isSuperClass(value3, (uint64_t)(buffer10), value2);
     if (*isSuperClass == '\0') {
       return 0;
     }
@@ -168,8 +168,7 @@ struct HkReferencedObject
 
 static inline void HkAddReference(void* p)
 {
-    HkReferencedObject* o;
-    o = (HkReferencedObject*)p;
+    HkReferencedObject* o = (HkReferencedObject*)p;
     if (((o->m8 >> 16) & 0xffff) != 0)
     {
         long* word = (long*)&o->m8;
@@ -184,12 +183,10 @@ static inline void HkAddReference(void* p)
 
 static inline void HkRemoveReference(void* p)
 {
-    HkReferencedObject* o;
-    o = (HkReferencedObject*)p;
+    HkReferencedObject* o = (HkReferencedObject*)p;
     if (((o->m8 >> 16) & 0xffff) != 0)
     {
-        long* word;
-        word = (long*)&o->m8;
+        long* word = (long*)&o->m8;
         unsigned long oldVal, newVal;
         do
         {
@@ -240,8 +237,7 @@ struct hkReferencedObject
 
 static inline void HkAddReference(void* p)
 {
-    hkReferencedObject* o;
-    o = (hkReferencedObject*)p;
+    hkReferencedObject* o = (hkReferencedObject*)p;
     if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
         long* word = (long*)&o->m_memSizeAndRefCount;
@@ -306,11 +302,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMemHeapBlockFree_void(uint64_t t,uint32_t n)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)t, n);
-  return;
 }
 }   // namespace ns_hkMemHeapBlockFree_void
 

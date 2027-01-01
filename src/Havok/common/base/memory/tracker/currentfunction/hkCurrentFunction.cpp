@@ -10,7 +10,6 @@ void hkGetMsvcClassName();
 void hkCurrentFunctionUtil_getClassName(void)
 {
     hkGetMsvcClassName();
-    return;
 }
 
 // @f4 0x141ac78c0  Havok/common/base/memory/tracker/currentfunction/hkCurrentFunction.cpp:222

@@ -296,7 +296,7 @@ void* MovementPlannerAgentWarp_GetAgentType()
 {
     if ((S19_MovementPlannerAgentWarp & 1) == 0)
     {
-        S19_MovementPlannerAgentWarp = S19_MovementPlannerAgentWarp | 1;
+        S19_MovementPlannerAgentWarp |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentWarp, "FailSafe Warp");
         atexit_atonexit(atexit_MovementPlannerAgentWarp_QClassAgentType_typeString);
     }
@@ -316,7 +316,7 @@ void* MovementPlannerAgentWarp_QClassAgentType()
 {
     if ((S19_MovementPlannerAgentWarp & 1) == 0)
     {
-        S19_MovementPlannerAgentWarp = S19_MovementPlannerAgentWarp | 1;
+        S19_MovementPlannerAgentWarp |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentWarp, "FailSafe Warp");
         atexit_atonexit(atexit_MovementPlannerAgentWarp_QClassAgentType_typeString);
     }
@@ -486,7 +486,7 @@ void MovementPlannerAgentWarp_OnCommandModeTravel(void* self)
 
 // @f4 0x140f3db90  game/ai/movement/MovementPlannerAgentWarp.cpp:621
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, 4 and 11 a 32-bit value)
-class WarpSaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void v00();
     virtual void WriteFloat(float value);
@@ -521,11 +521,11 @@ struct MovementPlannerAgentWarpView {
     uint32_t uiPathFailureCount;         // B4
 };
 
-void BSPathingLocation_Write(void* location, WarpSaveStream* stream);  // saves a location
+void BSPathingLocation_Write(void* location, BSPathingStreamWrite* stream);  // saves a location
 
 // src: RTTI (slot 11 of MovementPlannerAgentWarp's vtable). Saves the locations at
 // +0x28 and +0x58, the float at +0x88, the target's ID (0 without one) and the values at +0xB0 and +0xB4.
-void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, WarpSaveStream* arStream)
+void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, BSPathingStreamWrite* arStream)
 {
     BSPathingLocation_Write(agent->unk28, arStream);
     BSPathingLocation_Write(agent->unk58, arStream);
@@ -942,10 +942,10 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, capacity2, 0x24);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int v1 = r0;
+	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aP0->x;
@@ -953,7 +953,7 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 	v2->u8 = aP0->z;
 	v2->f18 = aP1;
 	v2->f1c = aP2;
-	v2->u20 = (unsigned int)aP3;
+	v2->u20 = aP3;
 	}
 	}
 	return v1;

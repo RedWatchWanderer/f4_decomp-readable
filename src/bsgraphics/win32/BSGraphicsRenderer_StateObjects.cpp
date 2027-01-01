@@ -1302,10 +1302,9 @@ extern "C" Cls* BSGraphics_SamplerStateObject;
 
 extern "C" void BSGraphics_ReleaseStateObjects()
 {
-    Cls** p;
     uint32_t i, j, k;
 
-    p = &BSGraphics_AlphaBlendStateObject;
+    Cls** p = &BSGraphics_AlphaBlendStateObject;
     for (i = 0; i < 7; ++i) {
         for (j = 0; j < 2; ++j) {
             for (k = 0; k < 0xd; ++k) {

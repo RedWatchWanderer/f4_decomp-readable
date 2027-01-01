@@ -1669,9 +1669,9 @@ unsigned int TESObjectACTI_CalculateDoFavor(void*, Arg1* apArg1, bool auiArg2, u
 	}
 	}
 	unsigned char canInteract = TESObjectACTI_GetCanInteract(apArg1, auiArg3);
-	if (!(unsigned char)canInteract)
+	if (!canInteract)
 	{
-	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->pCurrentProcess, apArg1, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer, 0, (unsigned char)canInteract, (unsigned char)canInteract, 1, (unsigned char)canInteract);
+	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->pCurrentProcess, apArg1, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer, 0, canInteract, canInteract, 1, canInteract);
 	AIProcess_SetDoingCommand(apArg1->pCurrentProcess, 0);
 	return COMMAND_REFUSAL_IMPOSSIBLE;
 	}
@@ -1769,7 +1769,7 @@ void TESObjectACTI_LoadGame(TESObjectACTI* apThis, BGSLoadFormBuffer* apLoadGame
 {
 	Localm118 pfullname;
 	TESForm_LoadGame();
-	if (((unsigned char)(apLoadGameBuffer->iChangeFlags >> 2) & 1))
+	if ((unsigned char)(apLoadGameBuffer->iChangeFlags >> 2) & 1)
 	{
 	BGSLoadGameBuffer_LoadStringA_char(apLoadGameBuffer, &pfullname);
 	unsigned int v0 = etMemContextS;
@@ -1781,12 +1781,12 @@ void TESObjectACTI_LoadGame(TESObjectACTI* apThis, BGSLoadFormBuffer* apLoadGame
 }   // namespace ns_TESObjectACTI_LoadGame
 
 // @f4 0x140329390  shared/tesforms/objects/TESObjectACTI.cpp:330
-struct Obj {
+struct TESObjectACTI {
     char m_pad_0x0[0x138];
     void* pWaterForm;
 };
 
-bool TESObjectACTI_IsWater(Obj* self) { return self->pWaterForm != 0; }
+bool TESObjectACTI_IsWater(TESObjectACTI* self) { return self->pWaterForm != 0; }
 
 // @f4 0x1403293b0  shared/tesforms/objects/TESObjectACTI.cpp:374
 namespace ns_TESObjectACTI_QReceiverData {
@@ -2195,7 +2195,7 @@ unsigned char TESObjectACTI::GetRadioDoesntPlayStatic()
 	bool r0 = Get(RadioReceiverDataMap, u142, hv0);
 	if (r0)
 	{
-	return (unsigned char)hv0->u11;
+	return hv0->u11;
 	}
 	return 0;
 }
@@ -4069,17 +4069,17 @@ ConcreteFormFactory<TESObjectACTI, 27>* ConcreteObjectFormFactory_TESObjectACTI_
 
 // @f4 0x14032bcc0
 namespace ns_TESCondition_scalar_deleting_dtor {
-struct ManagedObject;
+struct TESCondition;
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void TESCondition_dtor(ManagedObject* object);
+void TESCondition_dtor(TESCondition* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-ManagedObject* TESCondition_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+TESCondition* TESCondition_scalar_deleting_dtor(TESCondition* object, uint32_t flags)
 {
     TESCondition_dtor(object);
     if (flags & 1)
@@ -4135,7 +4135,7 @@ uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
 void BSTScatterTableKernel_ConstructEntry_uint_BGSLocalizedString(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(apEntry == 0)) {
+    if (apEntry != 0) {
         const uint32_t value151 = *reinterpret_cast<const uint32_t*>(aKey);
         *reinterpret_cast<uint32_t*>(apEntry) = value151;
         BSFixedStringCS_ctor_2((apEntry + 8), aValue);

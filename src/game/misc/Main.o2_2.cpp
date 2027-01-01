@@ -226,7 +226,7 @@ int Main_lambda_99f846e7_operator_call(Target** slot)
 }   // namespace ns_Main_lambda_99f846e7_operator_call
 
 // @f4 0x140d35bb0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -237,7 +237,7 @@ struct Owner6 {
 };
 
 // Main_lambda_f5be4cdf_operator_call: notify the optional object, then report success.
-int Main_lambda_f5be4cdf_operator_call(void* self, Owner6* apAlias)
+int Main_lambda_f5be4cdf_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -403,7 +403,7 @@ void Main::InitTES(NiNode* pScene)
     GameWorld* tes;
     if (memory != 0)
         tes = TES_ctor((GameWorld*)memory, "DATA\\", scene, node,
-                            (SkyState*)Main_pSky, Main_pWaterLOD);
+                            Main_pSky, Main_pWaterLOD);
     else
         tes = 0;
     GameWorld* result = tes;
@@ -490,7 +490,7 @@ void Main::InitTES(NiNode* pScene)
     MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
 
     uint32_t value = iFPSClamp_uValue_str;
-    if ((uint32_t)(value - 1) <= 0xc6) {
+    if ((value - 1) <= 0xc6) {
         if (value)
             appTimer_fClamp = 1000.0f / (float)value;
         else
@@ -1042,7 +1042,6 @@ void BSProceduralLightningController_Flush();
 void Main_OnIdle_UpdateAnimationsAndEffects(void)
 {
     BSProceduralLightningController_Flush();
-    return;
 }
 }   // namespace ns_Main_OnIdle_UpdateAnimationsAndEffects
 
@@ -1456,11 +1455,9 @@ uint8_t BSSystemUtility_Update(uint8_t *);
 void Main::StartOfFrameUpdate()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t BVar1;
     uint8_t *this_00;
     bool v2;
     uint8_t *this_01;
-    uint8_t *v3;
     uint8_t *v4;
     uint8_t *v5;
 
@@ -1470,18 +1467,18 @@ void Main::StartOfFrameUpdate()
         point.f0 = *(float *)(pPlayer + 0xd0);
         point.f1 = *(float *)(pPlayer + 0xd4);
         point.f2 = *(float *)(pPlayer + 0xd8);
-        if ((this_00 != (uint8_t *)0x0) && (((uint8_t)this_00[0x40] & 1) == 0)) {
+        if ((this_00 != nullptr) && ((this_00[0x40] & 1) == 0)) {
             v2 = ((TESObjectCELL *)(this_00))->IsPointInCellExterior(*(NiPoint3 const *)(&point.f0));
             if (!v2) {
-                v4 = (uint8_t *)0x0;
+                v4 = nullptr;
                 v5 = v4;
-                if (((uint8_t)this_00[0x40] & 1) == 0) {
+                if ((this_00[0x40] & 1) == 0) {
                     v5 = *(uint8_t **)(this_00 + 200);
                 }
                 this_01 = ((uint8_t *)(((TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler))->GetCellFromWorldCoord(point.f0, point.f1, (TESWorldSpace *)(v5), false)));
-                if ((this_01 == (uint8_t *)0x0) || (((uint8_t)(this_01[0x44] - 4) & 0xfb) != 0)) {
+                if ((this_01 == nullptr) || (((uint8_t)(this_01[0x44] - 4) & 0xfb) != 0)) {
                     ((TES *)(tes))->UpdateCurrentGridCell(*(NiPoint3 const *)((uint8_t *)&point.f0), false, (TESObjectCELL *)((uint8_t *)0x0));
-                    if (((uint8_t)this_00[0x40] & 1) == 0) {
+                    if ((this_00[0x40] & 1) == 0) {
                         v4 = *(uint8_t **)(this_00 + 200);
                     }
                     this_01 = ((uint8_t *)(((TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler))->GetCellFromWorldCoord(point.f0, point.f1, (TESWorldSpace *)(v4), true)));
@@ -1496,16 +1493,15 @@ void Main::StartOfFrameUpdate()
             ((TES *)(tes))->HideLoadingMenu((BGSLocation *)((uint8_t *)0x0), false, -1.0f, false);
         }
     }
-    v3 = ((uint8_t *)&(BSSystemUtility::QInstance()));
+    uint8_t *v3 = ((uint8_t *)&(BSSystemUtility::QInstance()));
     BSSystemUtility_Update(v3);
     v3 = ((uint8_t *)&(BSSystemUtility::QInstance()));
-    BVar1 = v3[0xe5];
+    uint8_t BVar1 = v3[0xe5];
     v3[0xe5] = (uint8_t)0x0;
     if ((BVar1 != (uint8_t)0x0) && (MainMenu_AddonsMenuOpen == '\0')) {
-        ((MessageMenuManager *)(BSTSingletonSDMBase_pinstanceS_MessageMenuManager))->CreateOKMessage((char const *)(""), (char const *)("$ChangedDLC_WarnReset"), (IMessageBoxCallback *)((uint8_t *)0x0), (WARNING_TYPES)(0x14), true);
+        ((MessageMenuManager *)(BSTSingletonSDMBase_pinstanceS_MessageMenuManager))->CreateOKMessage("", "$ChangedDLC_WarnReset", (IMessageBoxCallback *)((uint8_t *)0x0), (WARNING_TYPES)(0x14), true);
     }
     BSResource::Update();
-    return;
 }
 }   // namespace ns_Main_StartOfFrameUpdate
 
@@ -2733,9 +2729,8 @@ public:
 
 void ShaderGarbageCollectorAdd(uint64_t apObject)
 {
-    uint64_t outputValue1;
-    outputValue1 = apObject;
-    if (!(apObject == 0)) {
+    uint64_t outputValue1 = apObject;
+    if (apObject != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apObject)->value);
     }
     NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
@@ -2811,14 +2806,14 @@ uint64_t Main_lambda_5101354c_operator_call(uint64_t self,int64_t *spref,uint8_t
 {
   int64_t value1;
 
-  if (((int64_t *)*spref == (int64_t *)0x0) ||
-      (((value1 = (uint64_t)((TESObjectREFR *)*spref)->Get3D(), value1 == 0 &&
-        (*(char *)(*spref + 0x10a) != '\x01')) || (*(int64_t *)(*spref + 0xb8) == 0)))) {
+  if (((int64_t *)*spref == nullptr) ||
+      ((value1 = (uint64_t)((TESObjectREFR *)*spref)->Get3D(), value1 == 0 &&
+        (*(char *)(*spref + 0x10a) != '\x01')) || (*(int64_t *)(*spref + 0xb8) == 0))) {
     *abRemove = 1;
     return BSContainer::Continue;
   }
   if (*(char *)(*(int64_t *)(*spref + 0xb8) + 0x44) == '\b') {
-    Main_iSceneIsComplex = Main_iSceneIsComplex + 1;
+    ++Main_iSceneIsComplex;
     return BSContainer::Continue;
   }
   return BSContainer::Continue;
@@ -3229,10 +3224,10 @@ __int64 BSFlattenedBoneTree_AdjustBonesWorldTranslate(__int64, __int64);
 
 static __forceinline void Help_1(__int64& a0, float& v1009, float& v1010, float& v1011, __int64& v1012)
 {
-    *(float*)((char*)((__int64)(a0)) + 160) = (float)(v1009);
-    *(float*)((char*)((__int64)(a0)) + 164) = (float)(v1010);
-    *(float*)((char*)((__int64)(a0)) + 168) = (float)(v1011);
-    v1012 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+    *(float*)((char*)(a0) + 160) = v1009;
+    *(float*)((char*)(a0) + 164) = v1010;
+    *(float*)((char*)(a0) + 168) = v1011;
+    v1012 = *(__int64*)((char*)(a0));
 }
 
 void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
@@ -3260,49 +3255,49 @@ void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
     unsigned int v1074;
     __int64 v1079;
     __int64 v1084;
-    if ((__int64)(apObject) != (__int64)0) {
-        v1004 = (float)(*(float*)((char*)((__int64)(apObject)) + 160));
-        v1005 = (float)(*(float*)((char*)((__int64)(arDelta)) + 4));
-        v1006 = (float)(*(float*)((char*)((__int64)(arDelta)) + 8));
+    if (apObject != (__int64)0) {
+        v1004 = *(float*)((char*)(apObject) + 160);
+        v1005 = *(float*)((char*)(arDelta) + 4);
+        v1006 = *(float*)((char*)(arDelta) + 8);
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        v1007 = (__int64)((__int64)(arDelta));
-        v1008 = (__int64)((__int64)(apObject));
-        v1009 = (float)(v1004 + (float)*(float*)((char*)((__int64)(arDelta))));
-        v1010 = (float)(v1005 + (float)*(float*)((char*)((__int64)(apObject)) + 164));
-        v1011 = (float)(v1006 + (float)*(float*)((char*)((__int64)(apObject)) + 168));
+        v1007 = arDelta;
+        v1008 = apObject;
+        v1009 = v1004 + *(float*)((char*)(arDelta));
+        v1010 = v1005 + *(float*)((char*)(apObject) + 164);
+        v1011 = v1006 + *(float*)((char*)(apObject) + 168);
         Help_1(apObject, v1009, v1010, v1011, v1012);
-        v1017 = (__int64)((__int64 (*)(float, float, float))(*(__int64*)((char*)(v1012) + 32)))((float)(v1011), (float)(v1010), (float)(v1009));
-        v1026 = (__int64)(v1017);
+        v1017 = ((__int64 (*)(float, float, float))(*(__int64*)((char*)(v1012) + 32)))(v1011, v1010, v1009);
+        v1026 = v1017;
         if (v1017 != (__int64)0) {
             *(__int64*)((char*)(v1008) + 264) |= (__int64)2048;
-            *(int*)((char*)(v1008) + 188) = (int)((int)1065353216);
+            *(int*)((char*)(v1008) + 188) = 1065353216;
             (*(__int64*)((char*)(v1017)));
-            v1028 = (__int64)(v1017);
-            v1033 = (__int64)((vc0*)(v1028))->GetRTTI();
-            v1042 = (__int64)((__int64)BSFlattenedBoneTree_ms_RTTI);
+            v1028 = v1017;
+            v1033 = ((vc0*)(v1028))->GetRTTI();
+            v1042 = (__int64)BSFlattenedBoneTree_ms_RTTI;
             if (v1033 == v1042) {
-                v1043 = (__int64)(v1007);
-                v1044 = (__int64)(v1026);
-                v1033 = (__int64)BSFlattenedBoneTree_AdjustBonesWorldTranslate((__int64)(v1044), (__int64)(v1043));
+                v1043 = v1007;
+                v1044 = v1026;
+                v1033 = BSFlattenedBoneTree_AdjustBonesWorldTranslate(v1044, v1043);
             }
-            v1057 = (unsigned int)((unsigned int)0);
-            if ((unsigned short)(v1057) < (unsigned short)*(unsigned short*)((char*)(v1026) + 306)) {
+            v1057 = (unsigned int)0;
+            if ((unsigned short)(v1057) < *(unsigned short*)((char*)(v1026) + 306)) {
                 do {
-                    v1058 = (__int64)(*(__int64*)((char*)(v1026) + 296));
-                    v1059 = (__int64)(v1007);
-                    v1060 = (__int64)(*(__int64*)((char*)(v1058) + (v1057)*8));
-                    AdjustWorldTrans((__int64)(v1060), (__int64)(v1059));
+                    v1058 = *(__int64*)((char*)(v1026) + 296);
+                    v1059 = v1007;
+                    v1060 = *(__int64*)((char*)(v1058) + (v1057)*8);
+                    AdjustWorldTrans(v1060, v1059);
                     v1074 = (unsigned int)(*(unsigned short*)((char*)(v1026) + 306));
-                    v1057 = (unsigned int)((unsigned int)(v1057) + (unsigned int)1);
+                    v1057 = (unsigned int)(v1057) + (unsigned int)1;
                 } while ((unsigned int)(v1057) < v1074);
             }
         } else {
             (*(__int64*)((char*)(v1008)));
-            v1079 = (__int64)(v1008);
-            v1084 = (__int64)((vc1*)(v1079))->IsGeometry();
+            v1079 = v1008;
+            v1084 = ((vc1*)(v1079))->IsGeometry();
             if (v1084 != (__int64)0) {
                 *(__int64*)((char*)(v1008) + 264) |= (__int64)2048;
-                *(int*)((char*)(v1008) + 188) = (int)((int)1065353216);
+                *(int*)((char*)(v1008) + 188) = 1065353216;
             }
         }
     }
@@ -7237,9 +7232,9 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_dtor(int64_t *self)
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        BSFixedString_dtor((uint64_t)(value1 + -8));
-        value1 = value1 + 0x40;
-        value2 = value2 - 1;
+        BSFixedString_dtor((uint64_t)(value1 - 8));
+        value1 += 0x40;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -7247,7 +7242,6 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_dtor(int64_t *self)
   }
   BSTArrayBase_dtor((uint64_t)(self + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_dtor
 
@@ -9355,8 +9349,7 @@ void* MovementControllerNPC_OnMoveToHigh(void*);
 
 bool PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSetControllerFunctor_operator_call(void* apArg1, void* ahActor)
 {
-    Object4* spactor;
-    spactor = 0;
+    Object4* spactor = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, &spactor);
     if (spactor != 0)
     {

@@ -257,7 +257,6 @@ void std_vector_Tidy_Job();
 void std_vector_dtor_UniquePtr(void)
 {
     std_vector_Tidy_Job();
-    return;
 }
 }   // namespace ns_std_vector_dtor_UniquePtr
 
@@ -379,7 +378,6 @@ void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn();
 void BSPlatform_BSBizIntEventManager_HandleBNetInitialize(void)
 {
     BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn();
-    return;
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetInitialize
 
@@ -497,7 +495,7 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x84);
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         *reinterpret_cast<uint8_t*>(self + 0x84) = 0;
         BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(""), 0);
         BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self + 0x38, reinterpret_cast<uintptr_t>(""), 0);
@@ -771,10 +769,10 @@ void GetPersistentUuid(void* obj)
         return GenerateUuid(obj, true);
 
     uint32_t part7 = (uint16_t)uPersistentUuidData2_uValue_str;
-    uint32_t part6 = (uint16_t)uPersistentUuidData2_at_a;
+    uint32_t part6 = uPersistentUuidData2_at_a;
     uint32_t part8 = uPersistentUuidData3_uValue_str;
     uint32_t part5 = (uint16_t)uPersistentUuidData1_uValue_str;
-    uint32_t part4 = (uint16_t)uPersistentUuidData1_at_a;
+    uint32_t part4 = uPersistentUuidData1_at_a;
     return BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(obj, "%08x-%04hx-%04hx-%04hx-%04hx%08x", formattedId, part4, part5, part6, part7, part8);
 }
 
@@ -899,7 +897,7 @@ struct BSEventLogInfo
 
 BSEventLogInfo* BSPlatform_BSEventLogInfo_ctor(BSEventLogInfo* apThis, unsigned int aeEventType, __int64 aiTimestamp)
 {
-	apThis->eEventType = (unsigned int)aeEventType;
+	apThis->eEventType = aeEventType;
 	apThis->iTimestamp = aiTimestamp;
 	apThis->sSessionId_pString = 0;
 	apThis->u18 = 0;

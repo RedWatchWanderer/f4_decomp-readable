@@ -854,7 +854,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_128_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_128_Deallocate
 
@@ -1951,14 +1950,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class InvInterfaceStateChangeEvent;
 class BSTEventSource_InvInterfaceStateChangeEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_InvInterfaceStateChangeEvent* source) = 0;
+    virtual int ProcessEvent(const InvInterfaceStateChangeEvent* event, BSTEventSource_InvInterfaceStateChangeEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1971,12 +1970,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_InvInterfaceStateChangeEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_InvInterfaceStateChangeEvent_Notify(const InvInterfaceStateChangeEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_InvInterfaceStateChangeEvent::BSTEventSource_InvInterfaceStateChangeEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_InvInterfaceStateChangeEvent::BSTEventSource_InvInterfaceStateChangeEvent_Notify(const InvInterfaceStateChangeEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2377,14 +2376,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BlockPipboyOpeningEvent;
 class BSTEventSource_BlockPipboyOpeningEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BlockPipboyOpeningEvent* source) = 0;
+    virtual int ProcessEvent(const BlockPipboyOpeningEvent* event, BSTEventSource_BlockPipboyOpeningEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2397,12 +2396,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BlockPipboyOpeningEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BlockPipboyOpeningEvent_Notify(const BlockPipboyOpeningEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BlockPipboyOpeningEvent::BSTEventSource_BlockPipboyOpeningEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BlockPipboyOpeningEvent::BSTEventSource_BlockPipboyOpeningEvent_Notify(const BlockPipboyOpeningEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2519,14 +2518,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class QuickContainerStateEvent;
 class BSTEventSource_QuickContainerStateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_QuickContainerStateEvent* source) = 0;
+    virtual int ProcessEvent(const QuickContainerStateEvent* event, BSTEventSource_QuickContainerStateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2539,12 +2538,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_QuickContainerStateEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_QuickContainerStateEvent_Notify(const QuickContainerStateEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_QuickContainerStateEvent::BSTEventSource_QuickContainerStateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_QuickContainerStateEvent::BSTEventSource_QuickContainerStateEvent_Notify(const QuickContainerStateEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2661,14 +2660,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class QuickContainerStateRequiresUpdate;
 class BSTEventSource_QuickContainerStateRequiresUpdate;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_QuickContainerStateRequiresUpdate* source) = 0;
+    virtual int ProcessEvent(const QuickContainerStateRequiresUpdate* event, BSTEventSource_QuickContainerStateRequiresUpdate* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2681,12 +2680,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_QuickContainerStateRequiresUpdate_Notify(const UnknownEvent* event);
+    void BSTEventSource_QuickContainerStateRequiresUpdate_Notify(const QuickContainerStateRequiresUpdate* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_QuickContainerStateRequiresUpdate::BSTEventSource_QuickContainerStateRequiresUpdate_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_QuickContainerStateRequiresUpdate::BSTEventSource_QuickContainerStateRequiresUpdate_Notify(const QuickContainerStateRequiresUpdate* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2803,14 +2802,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class RolloverSuppressedEvent;
 class BSTEventSource_RolloverSuppressedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_RolloverSuppressedEvent* source) = 0;
+    virtual int ProcessEvent(const RolloverSuppressedEvent* event, BSTEventSource_RolloverSuppressedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2823,12 +2822,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_RolloverSuppressedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_RolloverSuppressedEvent_Notify(const RolloverSuppressedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_RolloverSuppressedEvent::BSTEventSource_RolloverSuppressedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_RolloverSuppressedEvent::BSTEventSource_RolloverSuppressedEvent_Notify(const RolloverSuppressedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -3650,7 +3649,7 @@ void* UserEvents_QQCOpenTransferMenu()
 {
     if ((UserEvents_QQCOpenTransferMenu_local_static_guard & 1) == 0)
     {
-        UserEvents_QQCOpenTransferMenu_local_static_guard = UserEvents_QQCOpenTransferMenu_local_static_guard | 1;
+        UserEvents_QQCOpenTransferMenu_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr, "QCOpenTransferMenu");
         atexit_atonexit(atexit_UserEvents_QQCOpenTransferMenu_QCOpenTransferMenuStr);
     }
@@ -3670,7 +3669,7 @@ void* UserEvents_QQCTakeItem()
 {
     if ((UserEvents_QQCTakeItem_local_static_guard & 1) == 0)
     {
-        UserEvents_QQCTakeItem_local_static_guard = UserEvents_QQCTakeItem_local_static_guard | 1;
+        UserEvents_QQCTakeItem_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQCTakeItem_QCTakeItemStr, "QCTakeItem");
         atexit_atonexit(atexit_UserEvents_QQCTakeItem_QCTakeItemStr);
     }
@@ -3690,7 +3689,7 @@ void* UserEvents_QQuickContainerDown()
 {
     if ((UserEvents_QQuickContainerDown_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickContainerDown_local_static_guard = UserEvents_QQuickContainerDown_local_static_guard | 1;
+        UserEvents_QQuickContainerDown_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickContainerDown_QuickContainerDownStr, "QuickContainerDown");
         atexit_atonexit(atexit_UserEvents_QQuickContainerDown_QuickContainerDownStr);
     }
@@ -3710,7 +3709,7 @@ void* UserEvents_QQuickContainerPerk()
 {
     if ((UserEvents_QQuickContainerPerk_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickContainerPerk_local_static_guard = UserEvents_QQuickContainerPerk_local_static_guard | 1;
+        UserEvents_QQuickContainerPerk_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickContainerPerk_QuickContainerPerkStr, "QuickContainerPerk");
         atexit_atonexit(atexit_UserEvents_QQuickContainerPerk_QuickContainerPerkStr);
     }
@@ -3730,7 +3729,7 @@ void* UserEvents_QQuickContainerUp()
 {
     if ((UserEvents_QQuickContainerUp_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickContainerUp_local_static_guard = UserEvents_QQuickContainerUp_local_static_guard | 1;
+        UserEvents_QQuickContainerUp_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickContainerUp_QuickContainerUpStr, "QuickContainerUp");
         atexit_atonexit(atexit_UserEvents_QQuickContainerUp_QuickContainerUpStr);
     }

@@ -60,8 +60,8 @@ PlayerControlsMovementData::PlayerControlsMovementData() throw()
 }   // namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls
 
 // @f4 0x140283630  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:43
-struct Blk40 { __m128 a, b; float fMovementSpeed; uint32_t pad[3]; __m128 d; };
-Blk40* CopyVectorBlock(Blk40* dst, const Blk40* arData) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&arData->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&arData->b)); dst->fMovementSpeed = arData->fMovementSpeed; _mm_store_ps((float*)&dst->d, _mm_load_ps((const float*)&arData->d)); return dst; }
+struct PlayerControlsMovementData { __m128 a, b; float fMovementSpeed; uint32_t pad[3]; __m128 TargetAngle_WS; };
+PlayerControlsMovementData* CopyVectorBlock(PlayerControlsMovementData* dst, const PlayerControlsMovementData* arData) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&arData->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&arData->b)); dst->fMovementSpeed = arData->fMovementSpeed; _mm_store_ps((float*)&dst->TargetAngle_WS, _mm_load_ps((const float*)&arData->TargetAngle_WS)); return dst; }
 
 // @f4 0x140283660  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:48
 struct PlayerControlsMovementData_operator_assign_Struct {
@@ -403,7 +403,7 @@ void* MovementHandlerAgentPlayerControls_GetAgentType()
 {
     if ((S5_MovementHandlerAgentPlayerControls & 1) == 0)
     {
-        S5_MovementHandlerAgentPlayerControls = S5_MovementHandlerAgentPlayerControls | 1;
+        S5_MovementHandlerAgentPlayerControls |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentPlayerControls, "Player Controls");
         atexit_atonexit(atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString);
     }
@@ -423,7 +423,7 @@ void* MovementHandlerAgentPlayerControls_QClassAgentType()
 {
     if ((S5_MovementHandlerAgentPlayerControls & 1) == 0)
     {
-        S5_MovementHandlerAgentPlayerControls = S5_MovementHandlerAgentPlayerControls | 1;
+        S5_MovementHandlerAgentPlayerControls |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentPlayerControls, "Player Controls");
         atexit_atonexit(atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString);
     }
@@ -591,7 +591,6 @@ public:
 
 void MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStream)
 {
-    bool bunused;
     uint32_t outputValue2;
     reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue2));
     const uint32_t value301 = outputValue2;
@@ -601,7 +600,7 @@ void MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStrea
     if (!(static_cast<uint32_t>(callResult561) >= 9)) {
         *reinterpret_cast<uint32_t*>(self + 0x74) = 0x3f800000;
     }
-    bunused = false;
+    bool bunused = false;
     const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arStream)->GetDynamicDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult851) >= 0x21)) {
         const uint64_t value961 = *reinterpret_cast<const uint64_t*>(arStream);
@@ -705,7 +704,7 @@ void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *arOutEule
   arOutEuler->x = NiPoint3_ZERO;
   arOutEuler->y = NiPoint3_ZERO_y;
   arOutEuler->z = NiPoint3_ZERO_z;
-  reinterpret_cast<IMovementState*>(controller)->DoGetMovementRotation(*reinterpret_cast<NiPoint3*>(arOutEuler));
+  reinterpret_cast<IMovementState*>(controller)->DoGetMovementRotation(*arOutEuler);
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementAngle
 
@@ -1357,9 +1356,8 @@ struct IMovementState {
 
 void IMovementState_GetCurrentMaxSpeeds(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetCurrentMaxSpeeds();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetCurrentMaxSpeeds();
 }
 }   // namespace ns_IMovementState_GetCurrentMaxSpeeds
 
@@ -1376,9 +1374,8 @@ struct IMovementState {
 
 void IMovementState_GetEulerAngles(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetEulerAngles();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetEulerAngles();
 }
 }   // namespace ns_IMovementState_GetEulerAngles
 
@@ -1561,9 +1558,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_bool_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
-    return;
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoRead();
 }
 }   // namespace ns_BSPathingStream_Trait_bool_Read
 

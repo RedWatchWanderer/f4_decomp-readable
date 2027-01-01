@@ -105,14 +105,14 @@ extern "C" void StartMenuBase_StopRemapMode()
         return;
     }
     uint32_t eax = nsStartMenu_InputMapping_RemappingHandler_G_EntryList_Type;
-    if ((unsigned char)((unsigned int)eax >> 6) & 1) {
+    if ((unsigned char)(eax >> 6) & 1) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(nsStartMenu_InputMapping_RemappingHandler_G_EntryList_pObjectInterface, &nsStartMenu_InputMapping_RemappingHandler_G_EntryList_pObjectInterface, nsStartMenu_InputMapping_RemappingHandler_G_EntryList_mValue_IValue);
         rcx = nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject;
         nsStartMenu_InputMapping_RemappingHandler_G_EntryList_pObjectInterface = nullptr;
     }
     uint32_t eax2 = nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_Type;
     nsStartMenu_InputMapping_RemappingHandler_G_EntryList_Type = 0;
-    if ((unsigned char)((unsigned int)eax2 >> 6) & 1) {
+    if ((unsigned char)(eax2 >> 6) & 1) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_pObjectInterface, &nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_pObjectInterface, nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_mValue_IValue);
         rcx = nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject;
         nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_pObjectInterface = nullptr;
@@ -408,8 +408,8 @@ struct InputMappingCollector
 InputMappingCollector* nsStartMenu_InputMapping_InputMappingCollector_ctor(InputMappingCollector* apThis, unsigned __int64 arMovie, unsigned int aeDevice, unsigned __int64 arEntryList, bool abUsePCKey)
 {
 	apThis->rMovie = arMovie;
-	apThis->eDevice = (unsigned int)aeDevice;
-	apThis->bUsePCKey = (unsigned char)((unsigned char)abUsePCKey);
+	apThis->eDevice = aeDevice;
+	apThis->bUsePCKey = (unsigned char)abUsePCKey;
 	apThis->rEntryList = arEntryList;
 	return apThis;
 }
@@ -598,14 +598,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ControlsRemappedEvent;
 class BSTEventSource_ControlsRemappedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ControlsRemappedEvent* source) = 0;
+    virtual int ProcessEvent(const ControlsRemappedEvent* event, BSTEventSource_ControlsRemappedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -618,12 +618,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ControlsRemappedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ControlsRemappedEvent_Notify(const ControlsRemappedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ControlsRemappedEvent::BSTEventSource_ControlsRemappedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ControlsRemappedEvent::BSTEventSource_ControlsRemappedEvent_Notify(const ControlsRemappedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

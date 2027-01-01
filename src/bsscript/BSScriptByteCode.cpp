@@ -113,7 +113,7 @@ void Argument::GetVarName(void* arsVar)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
-            BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+            BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
@@ -173,7 +173,7 @@ void Argument::GetTypeName(void* arsTypeName)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
-            BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+            BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
@@ -811,7 +811,6 @@ void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions();
 void BSScript_ByteCode_PackedInstructionStream_dtor(void)
 {
     BSScript_ByteCode_PackedInstructionStream_RemoveInstructions();
-    return;
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_dtor
 
@@ -1160,11 +1159,10 @@ uint64_t BSScript_ByteCode_PackedInstructionStream_ScanInstruction(int64_t a1,in
 
 void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(PackedInstructionStream* self)
 {
-  uint64_t u1;
   char c2;
   uint64_t stream[2];
 
-  u1 = reinterpret_cast<uint64_t>(self->pkInstructions);
+  uint64_t u1 = reinterpret_cast<uint64_t>(self->pkInstructions);
   stream[1] = 0;
   stream[0] = u1;
   do {
@@ -1182,7 +1180,6 @@ void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(PackedInstruct
   self->usJumpTargetBitCount = 0;
   self->ubLocalVariableBitCount = 0;
   self->ubMemberVariableBitCount = 0;
-  return;
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_RemoveInstructions
 

@@ -296,14 +296,14 @@ struct Object
 
 void png_set_tRNS_to_alpha(Object* apThis)
 {
-	apThis->u15c = apThis->u15c | 0x2001000;
-	apThis->u158 = apThis->u158 & 0xffffffbf;
+	apThis->u15c |= 0x2001000;
+	apThis->u158 &= 0xffffffbf;
 }
 
 // @f4 0x142460e30
 void png_set_expand_16(uint64_t arg1)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         *reinterpret_cast<uint32_t*>(arg1 + 0x15c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x15c) | 0x2001200);
         *reinterpret_cast<uint32_t*>(arg1 + 0x158) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x158) & 0xffffffbfu);
         *reinterpret_cast<uint32_t*>(arg1 + 0x158) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x158) | 0x4000);

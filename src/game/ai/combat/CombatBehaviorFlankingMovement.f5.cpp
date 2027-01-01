@@ -812,7 +812,7 @@ bool CombatPathingSearchPolicyDistract::GetNodeConnections(
                                           fCombatFlankingMaxTurnAngleMin.uValue.f,
                                           fCombatFlankingMaxTurnAngleMax.uValue.f);
             }
-            maxTurn = maxTurn * DEG_1_CombatBehaviorFlankingMovement;
+            maxTurn *= DEG_1_CombatBehaviorFlankingMovement;
             if (delta > maxTurn) {
                 const float heading = maxTurn * turnSign + tangent;
                 const float x = sinf(heading);

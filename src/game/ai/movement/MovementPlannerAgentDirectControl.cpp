@@ -122,7 +122,7 @@ void* MovementPlannerAgentDirectControl_GetAgentType()
 {
     if ((S2_MovementPlannerAgentDirectControl & 1) == 0)
     {
-        S2_MovementPlannerAgentDirectControl = S2_MovementPlannerAgentDirectControl | 1;
+        S2_MovementPlannerAgentDirectControl |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentDirectControl, "Planner Direct Control");
         atexit_atonexit(atexit_MovementPlannerAgentDirectControl_QClassAgentType_typeString);
     }
@@ -142,7 +142,7 @@ void* MovementPlannerAgentDirectControl_QClassAgentType()
 {
     if ((S2_MovementPlannerAgentDirectControl & 1) == 0)
     {
-        S2_MovementPlannerAgentDirectControl = S2_MovementPlannerAgentDirectControl | 1;
+        S2_MovementPlannerAgentDirectControl |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentDirectControl, "Planner Direct Control");
         atexit_atonexit(atexit_MovementPlannerAgentDirectControl_QClassAgentType_typeString);
     }

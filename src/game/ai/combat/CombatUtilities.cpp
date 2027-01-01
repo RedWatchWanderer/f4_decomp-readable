@@ -1386,7 +1386,7 @@ struct NiPoint3 {
     float z;
 };
 
-struct MovementController;
+struct BGSProjectile;
 
 struct Projectile {
     void CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint3& target, bool immediate);
@@ -1395,13 +1395,13 @@ struct Projectile {
     NiPoint3 data_Location;
 };
 
-MovementController* Projectile_GetProjectileBase(Projectile* actor);
+BGSProjectile* Projectile_GetProjectileBase(Projectile* actor);
 float Projectile_GetSpeed(Projectile* actor);
-void CombatUtilities_ComputeProjectileTime_BGSProjectile(MovementController* controller, const NiPoint3& from, const NiPoint3& to, bool immediate, float speed);
+void CombatUtilities_ComputeProjectileTime_BGSProjectile(BGSProjectile* controller, const NiPoint3& from, const NiPoint3& to, bool immediate, float speed);
 
 // Moves the actor from its position toward target at its current speed.
 void Projectile::CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint3& aTargetedPoint, bool abHighArc) {
-    MovementController* pprojectileBase = Projectile_GetProjectileBase(this);
+    BGSProjectile* pprojectileBase = Projectile_GetProjectileBase(this);
     NiPoint3 to = aTargetedPoint;
     NiPoint3 from = data_Location;
     CombatUtilities_ComputeProjectileTime_BGSProjectile(pprojectileBase, from, to, abHighArc, Projectile_GetSpeed(this));
@@ -3197,8 +3197,8 @@ float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* apAttack
     uint8_t t6;
     uint64_t r7;
     float niPoint;
-    if (((uint64_t)apAttacker != (uint64_t)0)) {
-        if (((uint64_t)apTarget != (uint64_t)0)) {
+    if ((uint64_t)apAttacker != (uint64_t)0) {
+        if ((uint64_t)apTarget != (uint64_t)0) {
             if (!(afTime >= fCombatAnticipatedLocationMinTime_uValue_str)) {
                 t0 = ((fields::Actor *)apAttacker)->data_Location_y;
                 *(float*)(attackerAnticipatedLocation) = ((fields::Actor *)apAttacker)->data_Location_x;
@@ -3208,7 +3208,7 @@ float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* apAttack
             } else {
                 t2 = ((fields::Actor *)apAttacker)->cFormType;
                 r3 = CalculateAnticipatedPathLocation(((t2 == (uint8_t)0x41) ? (uint64_t)apAttacker : (uint64_t)0), afTime, ((uint8_t*)attackerAnticipatedLocation));
-                if (((uint8_t)r3 == (uint8_t)0x0)) {
+                if ((uint8_t)r3 == (uint8_t)0x0) {
                     CombatUtilities_CalculateAnticipatedLocationSimple(apAttacker, afTime, ((uint8_t*)attackerAnticipatedLocation));
                 }
             }
@@ -3222,7 +3222,7 @@ float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* apAttack
             } else {
                 t6 = ((fields::Actor *)apTarget)->cFormType;
                 r7 = CalculateAnticipatedPathLocation(((t6 == (uint8_t)0x41) ? (uint64_t)apTarget : (uint64_t)0), afTime, ((uint8_t*)targetAnticipatedLocation));
-                if (((uint8_t)r7 == (uint8_t)0x0)) {
+                if ((uint8_t)r7 == (uint8_t)0x0) {
                     CombatUtilities_CalculateAnticipatedLocationSimple(apTarget, afTime, ((uint8_t*)targetAnticipatedLocation));
                 }
                 v0 = ((t6 == (uint8_t)0x41) ? (uint64_t)apTarget : (uint64_t)0);
@@ -3281,7 +3281,6 @@ void BGSWorldLocation_GetDistanceSquared();
 void CombatUtilities_CalculateDistanceSquared_BGSWorldLocation(void)
 {
     BGSWorldLocation_GetDistanceSquared();
-    return;
 }
 }   // namespace ns_CombatUtilities_CalculateDistanceSquared_BGSWorldLocation
 
@@ -4545,9 +4544,9 @@ uint8_t CombatUtilities_IsSecondaryItem(layout::BGSObjectInstance* arItem)
     uint8_t result;
     TESForm* value1 = arItem->pObject;
     const uint8_t value31 = value1->cFormType;
-    if (!(value31 != 0x2b)) {
+    if (value31 == 0x2b) {
         TBO_InstanceData* value91 = arItem->spInstanceData.pPtr;
-        if (!(value91 == 0)) {
+        if (value91 != 0) {
             const uint32_t value181 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value91) + 0x110);
             result = (static_cast<uint8_t>((value181 >> 0x17)) & 1);
         } else {
@@ -4681,8 +4680,7 @@ float CalculateActorRange_lambda_275958fa_lambda_d3c7e972(void* apAttacker, void
 float CombatUtilities_CalculateItemAttackRange(void* apAttacker, void* apTarget)
 {
     char itemFunctor[1] = {};
-    void** rangeFunctor;
-    rangeFunctor = &apAttacker;
+    void** rangeFunctor = &apAttacker;
     return CalculateActorRange_lambda_275958fa_lambda_d3c7e972(apAttacker, apTarget, itemFunctor, &rangeFunctor);
 }
 
@@ -5164,7 +5162,7 @@ uint64_t CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfS
 float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(BSPathingLocation* arStartLocation, uint64_t arEndLocation, BSPathingLocation* arIntersection)
 {
     const uint64_t callResult1 = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities();
-    if (!(static_cast<uint8_t>(callResult1) != 0)) {
+    if (static_cast<uint8_t>(callResult1) == 0) {
         const float value2 = arStartLocation->Location.x;
         const float value3 = arStartLocation->Location.y;
         const float value4 = arIntersection->Location.y;
@@ -7272,7 +7270,9 @@ namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLin
 struct NavmeshInfo;
 struct Navmesh;
 struct NavmeshReference;
-struct NavmeshQueryFilter;
+namespace CombatNavmeshUtilities {
+struct CheckStraightPathLineOfSightFilter;
+}
 
 struct BSFastNavmeshEdgeLocation
 {
@@ -7285,13 +7285,13 @@ struct BSFastNavmeshEdgeLocation
 
 bool BSPathingLocation_ResolveNavMeshInfo(const BSPathingLocation* start);
 bool BSPathingLocation_HasNavMeshData(const BSPathingLocation* start);
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation(const BSPathingLocation* start, const Point3* target, BSFastNavmeshEdgeLocation* result, const NavmeshQueryFilter* filter);
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation(const BSPathingLocation* start, const Point3* target, BSFastNavmeshEdgeLocation* result, const CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter* filter);
 Navmesh* BSNavmesh_QNavmeshInfo(NavmeshInfo* meshInfo);
 BSPathingLocation* BSPathingLocation_ctor_ushort(BSPathingLocation* position, const Point3* point, Navmesh* mesh, uint16_t triangle);
 void BSPathingLocation_operator_assign(BSPathingLocation* output, const BSPathingLocation* position);
 void BSPathingLocation_dtor(BSPathingLocation* position);
 
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities(const BSPathingLocation* arStartLocation, const Point3* arEndLocation, BSPathingLocation* arIntersection, const NavmeshQueryFilter* arFilter)
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities(const BSPathingLocation* arStartLocation, const Point3* arEndLocation, BSPathingLocation* arIntersection, const CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter* arFilter)
 {
     if (BSPathingLocation_ResolveNavMeshInfo(arStartLocation) && BSPathingLocation_HasNavMeshData(arStartLocation))
     {
@@ -9480,11 +9480,11 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUt
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	BSFastNavmeshEdgeHandle* ploc = (BSFastNavmeshEdgeHandle*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	BSFastNavmeshEdgeHandle* ploc = (BSFastNavmeshEdgeHandle*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	ploc->pNavMesh = amValue->pNavMesh;
-	ploc->usTriangle = (unsigned short)amValue->usTriangle;
+	ploc->usTriangle = amValue->usTriangle;
 	ploc->iEdgeIndex = amValue->iEdgeIndex;
 	}
 	return iindex;

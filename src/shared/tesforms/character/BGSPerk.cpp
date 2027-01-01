@@ -488,13 +488,13 @@ bool BGSQuestPerkEntry::Load(TESFile* apFile)
 
 // @f4 0x14056f7b0  shared/tesforms/character/BGSPerk.cpp:321
 namespace ns_BGSQuestPerkEntry_ApplyPerkEntry {
-struct Quest;
+struct TESQuest;
 struct ObjectiveState;
 struct BGSQuestPerkEntry
 {
     void* dispatch;
     const char* text;
-    Quest* Data_pQuest;
+    TESQuest* Data_pQuest;
     uint16_t Data_uiQuestStage;
 };
 
@@ -510,14 +510,14 @@ struct Actor
     ObjectiveState* objectives;
 };
 
-bool TESQuest_EnsureQuestStarted(Quest* quest, bool* changed, bool activate);
-void TESQuest_SetStage(Quest* quest, uint16_t objectiveIndex);
+bool TESQuest_EnsureQuestStarted(TESQuest* quest, bool* changed, bool activate);
+void TESQuest_SetStage(TESQuest* quest, uint16_t objectiveIndex);
 uint32_t* Actor_GetActorHandle(Actor* actor, uint32_t* handle);
 void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(ObjectiveState** objectives, const QuestUpdate* update);
 
 void BGSQuestPerkEntry_ApplyPerkEntry(BGSQuestPerkEntry* objective, Actor* apActor)
 {
-    Quest* quest = objective->Data_pQuest;
+    TESQuest* quest = objective->Data_pQuest;
     if (quest)
     {
         bool changed = false;
@@ -1225,7 +1225,7 @@ struct Reader
     unsigned char* pLoc;
 };
 
-struct PackedResult
+struct PerkRankData
 {
     uint64_t pPerk;
     unsigned char cCurrentRank;
@@ -1237,7 +1237,7 @@ union Acc
     unsigned char bytes[4];
 };
 
-void PerkRankData_LoadFrom(PackedResult* out, Reader* reader)
+void PerkRankData_LoadFrom(PerkRankData* out, Reader* reader)
 {
     Acc acc;
     acc.value = 0;
@@ -1659,7 +1659,7 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 void BGSPerk_InitItemImpl(BGSPerk* apThis)
 {
     int tmp;
-    if ((((uint8_t)(apThis->iFormFlags >> 3) & 1)) == 0)
+    if (((uint8_t)(apThis->iFormFlags >> 3) & 1) == 0)
     {
         TESCondition_InitItem(&apThis->m60, apThis);
         void* value2;
@@ -2211,14 +2211,13 @@ char BGSPerk_GetIsPlayable(int64_t) __asm__("?BGSPerk_GetIsPlayable@ns_BGSPerk_G
 F4_RESULT BGSPerk_GetIsPlayable(int64_t self)
 
 {
-  char value1;
   uint64_t *value2;
 
-  value1 = *(char *)&((fields::BGSPerk *)self)->Data_bPlayable;
+  char value1 = *(char *)&((fields::BGSPerk *)self)->Data_bPlayable;
   if (value1 != '\0') {
     value2 = *(uint64_t * *)&((fields::BGSPerk *)self)->PerkConditions_pHead;
     do {
-      if (value2 == (uint64_t *)0x0) {
+      if (value2 == nullptr) {
         F4_RETURN(value1);
       }
       if (*(short *)(value2 + 3) == 0x46) {
@@ -2580,10 +2579,10 @@ void BGSPerk::GetSPECIALForPerk(ActorValueInfo*& arSPECIALInfo, unsigned int& aS
 // @f4 0x140571740  shared/tesforms/character/BGSPerk.cpp:121
 uint32_t BGSPerk_FindPerkInRanksVisitor_operator_call(uint64_t arg1, uint64_t apPerkRankData)
 {
-    if (!(apPerkRankData == 0)) {
+    if (apPerkRankData != 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apPerkRankData);
-        if (!(value2 != value1)) {
+        if (value2 == value1) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apPerkRankData;
             return BSContainer::Stop;
         }
@@ -2661,7 +2660,7 @@ uint32_t BGSPerk_ApplyPerksVisitor_operator_call(ApplyPerksVisitor* arg1, PerkRa
 
 // @f4 0x140571830  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -2672,7 +2671,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSPerk_lambda_750c1e7b_operator_call(void* self, Closable21e* apAlias)
+int BGSPerk_lambda_750c1e7b_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

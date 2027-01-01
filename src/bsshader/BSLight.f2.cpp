@@ -445,7 +445,6 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
 
 // @f4 0x14285c300  bsshader/BSLight.cpp:1005
 namespace ns_BSLight_GetLuminanceToBound {
-
 struct NiLight {
     char pad0[0xa0];
     NiPoint3 m_kWorld_m_Translate;
@@ -471,8 +470,8 @@ float BSLight::GetLuminanceToBound(NiBound* apBound)
     float dy = spLight->m_kWorld_m_Translate.y - apBound->m_kCenter.y;
     float dz = spLight->m_kWorld_m_Translate.z - apBound->m_kCenter.z;
     float distSq = dx * dx;
-    distSq = distSq + dy * dy;
-    distSq = distSq + dz * dz;
+    distSq += dy * dy;
+    distSq += dz * dz;
     float dist = sqrtf(distSq);
     fLuminance = (dist - apBound->m_fRadius) / spLight->m_kSpec_r;
     return fLuminance;

@@ -122,8 +122,10 @@ namespace ns_BSResource_GetInfoAndLocation {
 // referenced as data here). Runs one request through a stack LocationTree rooted at the given location and the
 // global root (BSTSingletonSDMBase_pinstanceS_GlobalPaths), using its slot-6 handler, then lets the Location part unmount if it was mounted.
 
-struct LocationData;
-extern LocationData* BSTSingletonSDMBase_pinstanceS_GlobalPaths;   // global root location
+namespace BSResource {
+struct Location;
+}
+extern BSResource::Location* BSTSingletonSDMBase_pinstanceS_GlobalPaths;   // global root location
 
 typedef uint32_t (*LocationTreeHandler)(void* tree, void* a, void* b, void* c);
 typedef void (*LocationUnmount)(void* location);
@@ -133,7 +135,7 @@ extern const void* const BSResource_Location_vftable[];   // ??_7Location@BSReso
 
 struct LocalLocationTree
 {
-    LocalLocationTree(LocationData* parent)
+    LocalLocationTree(BSResource::Location* parent)
         : vtable(BSResource_LocationTree_vftable), bMounted(false), pLhs(parent), pRhs(BSTSingletonSDMBase_pinstanceS_GlobalPaths) {}
     ~LocalLocationTree() throw()
     {
@@ -147,11 +149,11 @@ struct LocalLocationTree
 
     const void* const* vtable;       // 00
     bool bMounted;                    // 08
-    LocationData* pLhs;   // 10
-    LocationData* pRhs;     // 18
+    BSResource::Location* pLhs;   // 10
+    BSResource::Location* pRhs;     // 18
 };
 
-uint32_t BSResource_GetInfoAndLocation(void* apNameText, void* arResult, void* arpLocation, LocationData* apOptionalStart)
+uint32_t BSResource_GetInfoAndLocation(void* apNameText, void* arResult, void* arpLocation, BSResource::Location* apOptionalStart)
 {
     LocalLocationTree locs(apOptionalStart);
     return locs.Handle(apNameText, arResult, arpLocation);

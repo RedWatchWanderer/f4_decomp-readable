@@ -72,7 +72,7 @@ void* MovementHandlerAgentAngleGain_QClassAgentType()
 {
     if ((S4_MovementHandlerAgentAngleGain & 1) == 0)
     {
-        S4_MovementHandlerAgentAngleGain = S4_MovementHandlerAgentAngleGain | 1;
+        S4_MovementHandlerAgentAngleGain |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentAngleGain, "Angle Gain");
         atexit_atonexit(atexit_MovementHandlerAgentAngleGain_QClassAgentType_typeString);
     }

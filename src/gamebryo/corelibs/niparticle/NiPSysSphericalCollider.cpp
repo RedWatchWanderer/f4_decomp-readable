@@ -23,17 +23,17 @@
 #include "layout/NiBinaryStream.h"
 
 // @f4 0x141c79bc0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:182
-struct CloneContext;
+struct NiCloningProcess;
 
 struct PhysicsObject {
     uint64_t objectState[9];
     float m_fRadius;
 
-    void NiPSysCollider_CopyMembers(PhysicsObject* target, CloneContext* context) const;
-    void NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, CloneContext* kCloning) const;
+    void NiPSysCollider_CopyMembers(PhysicsObject* target, NiCloningProcess* context) const;
+    void NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, NiCloningProcess* kCloning) const;
 };
 
-void PhysicsObject::NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, CloneContext* kCloning) const
+void PhysicsObject::NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, NiCloningProcess* kCloning) const
 {
     NiPSysCollider_CopyMembers(pkDest, kCloning);
     pkDest->m_fRadius = m_fRadius;
@@ -103,7 +103,6 @@ void NiPSysCollider_RegisterStreamables();
 void NiPSysSphericalCollider_RegisterStreamables(void)
 {
     NiPSysCollider_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c79ca0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:241
@@ -118,7 +117,7 @@ struct Cls {
 extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, NiStream* kStream)
 {
     NiPSysCollider_SaveBinary(self);
-    reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(self->m_pkColliderObj));
+    kStream->SaveLinkID(reinterpret_cast<const NiObject*>(self->m_pkColliderObj));
     layout::NiBinaryStream* rbx = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     void** vtbl2 = *reinterpret_cast<void***>(rbx);
     typedef uint64_t (*Fn30)(void*, void*, uint32_t);
@@ -651,7 +650,6 @@ void NiPSysSphericalCollider_CreateObject();
 void CreateNS_NiPSysSphericalCollider_Create(void)
 {
     NiPSysSphericalCollider_CreateObject();
-    return;
 }
 
 // @f4 0x141c7ac30

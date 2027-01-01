@@ -244,16 +244,16 @@ bool BShkNonTransformController::FindTarget(char const * apName, NiAVObject * ap
     uint8_t *v3;
     uint64_t home_10;
 
-    if ((a1 != (char *)0x0) && (*a1 != '\0')) {
+    if ((a1 != nullptr) && (*a1 != '\0')) {
         v2 = (uint8_t *)BSFixedString_ctor_char((uint8_t *)(&home_10),a1);
         v3 = ((uint8_t *)(BSUtilities::GetObjectByName((NiAVObject *)(a2), *(BSFixedString const *)(v2), true, true)));
         v1 = *(uint8_t **)(self + 0x10);
         if (v1 != v3) {
-            if (v3 != (uint8_t *)0x0) {
+            if (v3 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 8));
             }
             *(uint8_t **)(self + 0x10) = v3;
-            if (v1 != (uint8_t *)0x0) {
+            if (v1 != nullptr) {
                 v3 = v1 + 8;
                 decref_16(v1, v3);
             }

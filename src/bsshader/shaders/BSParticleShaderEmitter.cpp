@@ -1259,17 +1259,17 @@ public:
 void BSFlattenedBoneSmartRef_ClearRef(BSFlattenedBoneSmartRef* self)
 {
     const uint64_t pobj = reinterpret_cast<uint64_t>(self->BaseRef.spBaseObj.m_pObject);
-    if (!(pobj == 0)) {
+    if (pobj != 0) {
         const uint32_t atomicValue171 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value));
-        if (!(atomicValue171 != 0)) {
+        if (atomicValue171 == 0) {
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(pobj);
             reinterpret_cast<DispatchInterface_1f*>(pobj)->DeleteThis();
         }
         NiAVObject* value341 = self->BaseRef.spBaseObj.m_pObject;
-        if (!(value341 == 0)) {
+        if (value341 != 0) {
             self->BaseRef.spBaseObj.m_pObject = nullptr;
             const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
-            if (!(atomicValue491 != 0)) {
+            if (atomicValue491 == 0) {
                 const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value341);
                 reinterpret_cast<DispatchInterface_3a*>(value341)->DeleteThis();
             }
@@ -1508,7 +1508,7 @@ const NiMatrix3* BSFlattenedBoneSmartRef::GetWorldRotate() const
 
 // @f4 0x14284c1d0  bsshader/shaders/BSParticleShaderProperty.h:118
 // The object this accessor reads from; the byte it returns sits at 0x70.
-struct Rec {
+struct BSParticleShaderProperty {
     uint64_t unk00;   // 0x00
     uint64_t unk08;   // 0x08
     uint64_t m_kName;   // 0x10
@@ -1526,7 +1526,7 @@ struct Rec {
     uint8_t bWorldspace;    // 0x70
 };
 
-uint8_t BSParticleShaderProperty_GetWorldSpace(Rec* self)
+uint8_t BSParticleShaderProperty_GetWorldSpace(BSParticleShaderProperty* self)
 {
     return self->bWorldspace;
 }

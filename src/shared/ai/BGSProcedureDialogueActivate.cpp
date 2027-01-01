@@ -565,7 +565,7 @@ uint64_t BGSProcedureDialogueActivateExecState_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
-    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue5 = reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue5 != 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
@@ -1650,7 +1650,7 @@ void* BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataLocation()
 }
 
 // @f4 0x1406cb910  shared/ai/BGSProcedureDialogueActivate.h:89
-struct UnkObject {
+struct BGSProcedureDialogueActivateExecState {
     uint64_t unk00;
     uint64_t pWaitLocation;
     uint64_t pTargetTriggerLocation;
@@ -1659,7 +1659,7 @@ struct UnkObject {
     unsigned char TopicSelection[0x8];
 };
 
-void* BGSProcedureDialogueActivateExecState_GetDialogueTopicSelection(UnkObject* self) {
+void* BGSProcedureDialogueActivateExecState_GetDialogueTopicSelection(BGSProcedureDialogueActivateExecState* self) {
     return self->TopicSelection;
 }
 
@@ -1703,7 +1703,7 @@ void* BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataLocation()
 {
     if ((IAIWorldLocationHandle_QTypeS_local_static_guard & 1) == 0)
     {
-        IAIWorldLocationHandle_QTypeS_local_static_guard = IAIWorldLocationHandle_QTypeS_local_static_guard | 1;
+        IAIWorldLocationHandle_QTypeS_local_static_guard |= 1;
         BSFixedString_ctor_char(IAIWorldLocationHandle_QTypeS_str, "Location");
         atexit_atonexit(atexit_IAIWorldLocationHandle_QTypeS_str);
     }
@@ -1870,7 +1870,7 @@ void* IAIWorldLocationHandle_QTypeS()
 {
     if ((IAIWorldLocationHandle_QTypeS_local_static_guard & 1) == 0)
     {
-        IAIWorldLocationHandle_QTypeS_local_static_guard = IAIWorldLocationHandle_QTypeS_local_static_guard | 1;
+        IAIWorldLocationHandle_QTypeS_local_static_guard |= 1;
         BSFixedString_ctor_char(IAIWorldLocationHandle_QTypeS_str, "Location");
         atexit_atonexit(atexit_IAIWorldLocationHandle_QTypeS_str);
     }

@@ -2979,11 +2979,11 @@ void BSTArray_CopyTo_BShkbUtils(void*, void*);
 
 BShkbUtils_SavedLookAtModifierData* BShkbUtils_SavedLookAtModifierData_operator_assign(BShkbUtils_SavedLookAtModifierData* apThis, Arg1* arSaved)
 {
-	apThis->bPrevLookAtTarget = (unsigned char)arSaved->bPrevLookAtTarget;
-	apThis->bTargetOutsideLimitsPrev = (unsigned char)arSaved->bTargetOutsideLimitsPrev;
-	apThis->bUseCustomRefPose = (unsigned char)arSaved->bUseCustomRefPose;
+	apThis->bPrevLookAtTarget = arSaved->bPrevLookAtTarget;
+	apThis->bTargetOutsideLimitsPrev = arSaved->bTargetOutsideLimitsPrev;
+	apThis->bUseCustomRefPose = arSaved->bUseCustomRefPose;
 	apThis->fRefPoseGain = arSaved->fRefPoseGain;
-	apThis->bSnapToTarget = (unsigned char)arSaved->bSnapToTarget;
+	apThis->bSnapToTarget = arSaved->bSnapToTarget;
 	BSTArray_CopyTo_BShkbUtils(&arSaved->k10, &apThis->k10);
 	BSTArray_CopyTo_BShkbUtils(&arSaved->k30, &apThis->k30);
 	return apThis;
@@ -2992,16 +2992,8 @@ BShkbUtils_SavedLookAtModifierData* BShkbUtils_SavedLookAtModifierData_operator_
 
 // @f4 0x141639ee0
 namespace ns_BShkbUtils_SavedManualSelectorGeneratorData_operator_assign {
-struct Arg1;
 struct BShkbUtils_SavedManualSelectorGeneratorData;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned short CurrentGeneratorIndex;
-	unsigned short ActiveTransitionInfoArrayIndex;
-	unsigned short NumActiveTransitions;
-};
 
 struct BShkbUtils_SavedManualSelectorGeneratorData
 {
@@ -3013,31 +3005,20 @@ struct BShkbUtils_SavedManualSelectorGeneratorData
 
 void BSFixedString_operator_assign();
 
-BShkbUtils_SavedManualSelectorGeneratorData* BShkbUtils_SavedManualSelectorGeneratorData_operator_assign(BShkbUtils_SavedManualSelectorGeneratorData* apThis, Arg1* apArg1)
+BShkbUtils_SavedManualSelectorGeneratorData* BShkbUtils_SavedManualSelectorGeneratorData_operator_assign(BShkbUtils_SavedManualSelectorGeneratorData* apThis, BShkbUtils_SavedManualSelectorGeneratorData* apArg1)
 {
 	BSFixedString_operator_assign();
-	apThis->CurrentGeneratorIndex = (unsigned short)apArg1->CurrentGeneratorIndex;
-	apThis->ActiveTransitionInfoArrayIndex = (unsigned short)apArg1->ActiveTransitionInfoArrayIndex;
-	apThis->NumActiveTransitions = (unsigned short)apArg1->NumActiveTransitions;
+	apThis->CurrentGeneratorIndex = apArg1->CurrentGeneratorIndex;
+	apThis->ActiveTransitionInfoArrayIndex = apArg1->ActiveTransitionInfoArrayIndex;
+	apThis->NumActiveTransitions = apArg1->NumActiveTransitions;
 	return apThis;
 }
 }   // namespace ns_BShkbUtils_SavedManualSelectorGeneratorData_operator_assign
 
 // @f4 0x141639f20
 namespace ns_BShkbUtils_SavedStateMachineData_operator_assign {
-struct Arg1;
 struct BShkbUtils_SavedStateMachineData;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned __int64 ActiveSubgraphIdentifier;
-	unsigned int iActiveStateID;
-	unsigned short usActiveTransitionInfoArrayIndex;
-	unsigned short usNumActiveTransitions;
-	unsigned short usIntervalTransitionInfoArrayIndex;
-	unsigned short usNumIntervalTransitions;
-};
 
 struct BShkbUtils_SavedStateMachineData
 {
@@ -3052,15 +3033,15 @@ struct BShkbUtils_SavedStateMachineData
 
 void BSFixedString_operator_assign();
 
-BShkbUtils_SavedStateMachineData* BShkbUtils_SavedStateMachineData_operator_assign(BShkbUtils_SavedStateMachineData* apThis, Arg1* apArg1)
+BShkbUtils_SavedStateMachineData* BShkbUtils_SavedStateMachineData_operator_assign(BShkbUtils_SavedStateMachineData* apThis, BShkbUtils_SavedStateMachineData* apArg1)
 {
 	BSFixedString_operator_assign();
 	apThis->ActiveSubgraphIdentifier = apArg1->ActiveSubgraphIdentifier;
 	apThis->iActiveStateID = apArg1->iActiveStateID;
-	apThis->usActiveTransitionInfoArrayIndex = (unsigned short)apArg1->usActiveTransitionInfoArrayIndex;
-	apThis->usNumActiveTransitions = (unsigned short)apArg1->usNumActiveTransitions;
-	apThis->usIntervalTransitionInfoArrayIndex = (unsigned short)apArg1->usIntervalTransitionInfoArrayIndex;
-	apThis->usNumIntervalTransitions = (unsigned short)apArg1->usNumIntervalTransitions;
+	apThis->usActiveTransitionInfoArrayIndex = apArg1->usActiveTransitionInfoArrayIndex;
+	apThis->usNumActiveTransitions = apArg1->usNumActiveTransitions;
+	apThis->usIntervalTransitionInfoArrayIndex = apArg1->usIntervalTransitionInfoArrayIndex;
+	apThis->usNumIntervalTransitions = apArg1->usNumIntervalTransitions;
 	return apThis;
 }
 }   // namespace ns_BShkbUtils_SavedStateMachineData_operator_assign
@@ -5563,7 +5544,7 @@ uint32_t BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_Add(Obj* pThis, co
     uint32_t idx = BSTArrayBase_AddUninitialized(&pThis->m_o10, &functor, pThis->m_o0 & 0x7FFFFFFF, 8);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != (uint32_t)-1) {
-        void** arr = (pThis->m_o0 & 0x80000000) ? (void**)&pThis->m_o8 : (void**)pThis->m_o8;
+        void** arr = (pThis->m_o0 & 0x80000000) ? &pThis->m_o8 : (void**)pThis->m_o8;
         void* slot = &arr[idx];
         if (slot) {
             LoadedBehavior_ctor_BSLoadedBehavior_2(slot, aValue);
@@ -5661,8 +5642,8 @@ uint32_t BSTArray_Add_SavedLookAtModifierBoneData(uint64_t self, uint64_t aValue
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xfc));
-    if (!(iindex == 0xffffffffu)) {
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, value281, static_cast<uint32_t>(0xfc));
+    if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_SavedLookAtModifierBoneData(self, iindex, 1, aValue);
     }
     return iindex;
@@ -6869,10 +6850,10 @@ void BSTArray_Clear_SavedActiveTransitionInfo(int64_t self,char abFreeMemory)
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        BSFixedString_dtor((uint64_t)(value1 + -0x10));
-        BSFixedString_dtor((uint64_t)(value1 + -0x20));
-        value1 = value1 + 0x48;
-        value2 = value2 - 1;
+        BSFixedString_dtor((uint64_t)(value1 - 0x10));
+        BSFixedString_dtor((uint64_t)(value1 - 0x20));
+        value1 += 0x48;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -6880,7 +6861,6 @@ void BSTArray_Clear_SavedActiveTransitionInfo(int64_t self,char abFreeMemory)
     }
     *(uint32_t *)(self + 0x18) = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_SavedActiveTransitionInfo
 
@@ -6892,18 +6872,17 @@ void BSScrapArrayAllocator_Deallocate(uint64_t);
 void BSTArray_Clear_SavedIntervalTransitionInfo(int64_t self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = *(int64_t *)(self + 8);
+  int64_t value1 = *(int64_t *)(self + 8);
   if (value1 != 0) {
     if (*(uint32_t *)(self + 0x18) != 0) {
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x18;
-        value2 = value2 - 1;
+        value1 += 0x18;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -6911,7 +6890,6 @@ void BSTArray_Clear_SavedIntervalTransitionInfo(int64_t self,char abFreeMemory)
     }
     *(uint32_t *)(self + 0x18) = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_SavedIntervalTransitionInfo
 
@@ -8460,7 +8438,6 @@ void BSTObjectArena_ClearFront_SavedActiveTransitionInfo(BSTObjectArena* self, u
         return;
     }
     self->Size = (self->Size - 1);
-    return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_SavedActiveTransitionInfo
 
@@ -8710,7 +8687,7 @@ uint64_t BSTScatterTableDefaultKVStorage_ctor_SavedDirectAtModifierData(uint64_t
 
 void BSTScatterTableKernel_ConstructEntry_SavedDirectAtModifierData(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(apEntry == 0)) {
+    if (apEntry != 0) {
         BSTScatterTableDefaultKVStorage_ctor_SavedDirectAtModifierData(apEntry, aKey, aValue);
         *reinterpret_cast<uint64_t*>(apEntry + 0x90) = apNext;
     }
@@ -8816,7 +8793,7 @@ uint64_t BSTScatterTableDefaultKVStorage_ctor_SavedTweenerModifierData(uint64_t,
 
 void BSTScatterTableKernel_ConstructEntry_SavedTweenerModifierData(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(apEntry == 0)) {
+    if (apEntry != 0) {
         BSTScatterTableDefaultKVStorage_ctor_SavedTweenerModifierData(apEntry, aKey, aValue);
         *reinterpret_cast<uint64_t*>(apEntry + 0x70) = apNext;
     }
@@ -10630,14 +10607,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSMovementDataChangedEvent;
 class BSTEventSource_BSMovementDataChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSMovementDataChangedEvent* source) = 0;
+    virtual int ProcessEvent(const BSMovementDataChangedEvent* event, BSTEventSource_BSMovementDataChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -10650,12 +10627,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSMovementDataChangedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSMovementDataChangedEvent_Notify(const BSMovementDataChangedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSMovementDataChangedEvent::BSTEventSource_BSMovementDataChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSMovementDataChangedEvent::BSTEventSource_BSMovementDataChangedEvent_Notify(const BSMovementDataChangedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -10772,14 +10749,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSTransformDeltaEvent;
 class BSTEventSource_BSTransformDeltaEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTransformDeltaEvent* source) = 0;
+    virtual int ProcessEvent(const BSTransformDeltaEvent* event, BSTEventSource_BSTransformDeltaEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -10792,12 +10769,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSTransformDeltaEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSTransformDeltaEvent_Notify(const BSTransformDeltaEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSTransformDeltaEvent::BSTEventSource_BSTransformDeltaEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTransformDeltaEvent::BSTEventSource_BSTransformDeltaEvent_Notify(const BSTransformDeltaEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

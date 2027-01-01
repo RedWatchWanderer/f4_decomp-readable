@@ -128,7 +128,7 @@ extern "C" uint8_t* hclUpdateAllVertexFramesOperator_spuSupported(Cls* self, uin
         int32_t edx = eax * 4 + 0x7400;
         if (self->unk8a != 0) {
             int32_t eax2 = self->unk78;
-            edx = edx + eax2 * 4;
+            edx += eax2 * 4;
             edx += 0x2800;
         }
         r10d = static_cast<uint32_t>(static_cast<int32_t>(static_cast<float>(edx) * scale));

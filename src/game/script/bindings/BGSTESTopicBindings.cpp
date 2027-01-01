@@ -11,9 +11,9 @@
 
 // @f4 0x14144e9b0  game/script/bindings/BGSTESTopicBindings.cpp:25
 struct Data { unsigned char unknown[0x20]; unsigned uiFlags; };
-struct Owner { unsigned char unknown[0x38]; Data* pOwnerBranch; };
+struct TESTopic { unsigned char unknown[0x38]; Data* pOwnerBranch; };
 
-void GameScript_mem_Topic_Add(void*, void*, Owner* self)
+void GameScript_mem_Topic_Add(void*, void*, TESTopic* self)
 {
     self->pOwnerBranch->uiFlags |= 1;
 }

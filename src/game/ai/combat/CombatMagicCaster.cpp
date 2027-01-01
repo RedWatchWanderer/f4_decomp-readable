@@ -301,12 +301,9 @@ CombatInventoryItemMagic * CombatMagicItemData::CreateMagicItem(CombatInventoryI
     uint32_t a1 = (uint32_t)aeType;
     uint8_t * a2 = (uint8_t *)apItem;
     int v1;
-    uint8_t *pitem;
-    float v3;
     float v4;
-    float v5;
 
-    pitem = (uint8_t *)(*(uint64_t (**)(uint32_t, uint8_t *, float))(*(int64_t *)(self + 0x40) + 0x18))(a1,a2,afScore);
+    uint8_t *pitem = (uint8_t *)(*(uint64_t (**)(uint32_t, uint8_t *, float))(*(int64_t *)(self + 0x40) + 0x18))(a1,a2,afScore);
     if (self[0x4d] != (uint8_t)0x0) {
         v4 = 0.0f;
     }
@@ -315,11 +312,11 @@ CombatInventoryItemMagic * CombatMagicItemData::CreateMagicItem(CombatInventoryI
         v4 = (float)v1;
     }
     *(uint64_t *)(pitem + 0x38) = *(uint64_t *)(self + 0x30);
-    v5 = 1.0f;
+    float v5 = 1.0f;
     if (v4 > 1.0f) {
         v5 = v4;
     }
-    v3 = ((EffectItem *)(*(uint8_t **)(self + 0x30)))->GetMagnitude();
+    float v3 = ((EffectItem *)(*(uint8_t **)(self + 0x30)))->GetMagnitude();
     *(float *)(pitem + 0x44) = v3 * v5;
     *(float *)(pitem + 0x40) = v4;
     return (CombatInventoryItemMagic *)(pitem);
@@ -1075,7 +1072,6 @@ void CombatMagicCaster_CheckCost();
 void CombatMagicCaster_CheckStartCast(void)
 {
     CombatMagicCaster_CheckCost();
-    return;
 }
 
 // @f4 0x1410545a0  game/ai/combat/CombatMagicCaster.cpp:121
@@ -1210,14 +1206,14 @@ void CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     CombatObjectT_LoadGame_CombatFormObject();
     const uint64_t callResult241 = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (!(value291 == callResult241)) {
-        if (!(callResult241 == 0)) {
+    if (value291 != callResult241) {
+        if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x10) = callResult241;
-        if (!(value291 == 0)) {
+        if (value291 != 0) {
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
-            if (!(atomicValue561 != 0)) {
+            if (atomicValue561 == 0) {
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
                 reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
             }
@@ -1610,7 +1606,7 @@ int CombatMagicCaster::CheckTargetValid(void* apCombatController)
 {
     unsigned char tmp[16];
     CombatHandlePtr_Actor sptarget;
-    Object2* result = (Object2*)(GetMagicTarget(tmp, apCombatController));
+    Object2* result = GetMagicTarget(tmp, apCombatController);
     sptarget.spObject = 0;
     BSPointerHandle_Actor* sub = (BSPointerHandle_Actor*)&result->m8;
     Object4* value5;
@@ -2114,7 +2110,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
+          (out.m_pObject->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -2931,7 +2927,7 @@ void CombatMagicCasterRestore_SaveGame(CombatMagicCasterRestore* caster, BGSSave
 
 // @f4 0x141056610  game/ai/combat/CombatMagicCaster.cpp:1318
 namespace ns_CombatMagicCasterRestore_LoadGame {
-class CasterRestoreLoadBuffer;
+class BGSLoadFormBuffer;
 
 class ActorValueInfo : public TESForm {
 };
@@ -2968,9 +2964,9 @@ struct NiPointer_CombatInventoryItemMagic {
     }
 };
 
-CombatInventoryItemMagic* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(CasterRestoreLoadBuffer* buffer);                                     // reads a caster
-void BGSLoadGameBuffer_LoadFormID(CasterRestoreLoadBuffer* buffer, uint32_t* formID);                                   // reads a form ID
-void BGSLoadGameBuffer_LoadDataEndian(CasterRestoreLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);    // reads raw bytes
+CombatInventoryItemMagic* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(BGSLoadFormBuffer* buffer);                                     // reads a caster
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* buffer, uint32_t* formID);                                   // reads a form ID
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);    // reads raw bytes
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                                                                 // TESForm::GetFormByID (modding-community name)
 
 // src: RTTI (.?AVCombatMagicCasterRestore@@, a CombatMagicCaster); fields from this function
@@ -2984,13 +2980,13 @@ struct CombatMagicCasterRestore {
     ActorValueInfo* pActorValue;        // 28
 };
 
-void CombatObjectT_LoadGame_CombatFormObject(CombatMagicCasterRestore* caster, CasterRestoreLoadBuffer* buffer);  // the base class's load
-void AITimeStamp_LoadGame(void* value, CasterRestoreLoadBuffer* buffer);                    // loads the member at +0x20
+void CombatObjectT_LoadGame_CombatFormObject(CombatMagicCasterRestore* caster, BGSLoadFormBuffer* buffer);  // the base class's load
+void AITimeStamp_LoadGame(void* value, BGSLoadFormBuffer* buffer);                    // loads the member at +0x20
 
 // src: RTTI (slot 4 of CombatMagicCasterRestore's vtable). Loads the base, the
 // caster at +0x10 (and the value its slot 22 gives, at +0x18), the member at +0x20, the field at +0x24 and the
 // actor value at +0x28 (read as a form ID).
-void CombatMagicCasterRestore_LoadGame(CombatMagicCasterRestore* restore, CasterRestoreLoadBuffer* apLoadGameBuffer)
+void CombatMagicCasterRestore_LoadGame(CombatMagicCasterRestore* restore, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject(restore, apLoadGameBuffer);
     restore->spMagicItem = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
@@ -3046,10 +3042,10 @@ int CombatMagicCasterSummon_GetCategory(const CombatMagicCasterSummon* apObject)
 
 // @f4 0x141056c10  game/ai/combat/CombatMagicCaster.cpp:1393
 namespace ns_CombatMagicCasterSummon_NotifyStopCast {
-struct Arg1;
+struct CombatController;
 struct AITimer;
 
-struct Arg1
+struct CombatController
 {
 	char pad00[0x58];
 	unsigned __int64 pCombatBlackboard;
@@ -3065,7 +3061,7 @@ extern float AITimer_fTimer;
 extern char MagicSummonRestrictionTimerKey[];
 void CombatBlackboard_Set_AITimer(unsigned __int64, void*, void*);
 
-void CombatMagicCasterSummon_NotifyStopCast(void*, Arg1* apArg1)
+void CombatMagicCasterSummon_NotifyStopCast(void*, CombatController* apArg1)
 {
 	AITimer kLocal10;
 	unsigned __int64 u582 = apArg1->pCombatBlackboard;
@@ -3450,7 +3446,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
+          (out.m_pObject->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else

@@ -584,9 +584,9 @@ bool PlayerCharacter_GetAnimationCanBeInterpolated(const PlayerCharacter*)
 }   // namespace ns_PlayerCharacter_GetAnimationCanBeInterpolated
 
 // @f4 0x140ec0500  game/ai/PlayerCharacter.cpp:5825
-struct Arg1;
+struct BSAnimationUpdateData;
 
-struct Arg1
+struct BSAnimationUpdateData
 {
 	char pad00[0x8];
 	unsigned __int64 pOptionalEyePosition;
@@ -594,7 +594,7 @@ struct Arg1
 
 unsigned __int64 Actor_ModifyAnimationUpdateData();
 
-void PlayerCharacter_ModifyAnimationUpdateData(void*, Arg1* arUpdateData)
+void PlayerCharacter_ModifyAnimationUpdateData(void*, BSAnimationUpdateData* arUpdateData)
 {
 	unsigned __int64 modifyAnimationUpdateData = Actor_ModifyAnimationUpdateData();
 	unsigned __int64 v0 = modifyAnimationUpdateData;
@@ -607,7 +607,6 @@ class PlayerCharacter;
 
 class PlayerCharacter
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -764,8 +763,8 @@ unsigned char PlayerCharacter_GetBehaviorRootNameOverrides(PlayerCharacter* apTh
 	if (u3002)
 	{
 	unsigned char r0 = apThis->Is3rdPersonVisible();
-	unsigned char subGraphIdleManagerRoots = AIProcess_GetSubGraphIdleManagerRoots(u3002, !(unsigned char)r0, arBehaviorRootA);
-	if ((unsigned char)subGraphIdleManagerRoots)
+	unsigned char subGraphIdleManagerRoots = AIProcess_GetSubGraphIdleManagerRoots(u3002, !r0, arBehaviorRootA);
+	if (subGraphIdleManagerRoots)
 	{
 	return 1;
 	}
@@ -1484,7 +1483,7 @@ void PlayerCharacter_EffectActiveStatusChanged(uint64_t self, uint64_t apEffect)
     LocalHelperState1 localState1;
     MagicTarget_EffectActiveStatusChanged();
     localState1.value1 = apEffect;
-    if (!(apEffect == 0)) {
+    if (apEffect != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apEffect)->value);
     }
     localState1.value2 = 2;
@@ -2480,11 +2479,11 @@ uint64_t PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(uint64_t self,
 {
     *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(aSuppressMessages);
     *reinterpret_cast<uint8_t*>(self + 0x1) = static_cast<uint8_t>(aSuppressAudio);
-    if (!(static_cast<uint8_t>(aSuppressMessages) == 0)) {
+    if (static_cast<uint8_t>(aSuppressMessages) != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter + 1);
     }
     const uint8_t value421 = *reinterpret_cast<const uint8_t*>(self + 0x1);
-    if (!(value421 == 0)) {
+    if (value421 != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter + 1);
     }
     return self;
@@ -2501,11 +2500,11 @@ extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageC
 void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(ScopedInventoryChangeMessageContext* self)
 {
     const uint8_t value1 = self->SuppressAudio;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter - 1);
     }
     const uint8_t value361 = self->SuppressMessages;
-    if (!(value361 == 0)) {
+    if (value361 != 0) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter - 1);
     }
 }
@@ -2534,7 +2533,7 @@ bool PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed()
 }   // namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_IsAudioSuppressed
 
 // @f4 0x140ec2430  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -2545,7 +2544,7 @@ struct Owner6 {
 };
 
 // PlayerCharacter_lambda_831ba88d_operator_call: notify the optional object, then report success.
-int PlayerCharacter_lambda_831ba88d_operator_call(void* self, Owner6* apAlias)
+int PlayerCharacter_lambda_831ba88d_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -2666,7 +2665,6 @@ void CriticalHitEvent_NotifyOfCriticalHitEvent(uint64_t apActor, uint64_t apWeap
     localState1.value3 = static_cast<uint8_t>(abSneakAttack);
     const uint64_t callResult1 = CriticalHitEvent_QEventSource();
     BSTEventSource_CriticalHitEvent_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&localState1));
-    return;
 }
 
 // @f4 0x140ec2600  game/ai/PlayerCharacter.cpp:676
@@ -4321,10 +4319,10 @@ void BSTEventSource_FirstThirdPersonSwitch_Event_Notify(unsigned __int64, void*)
 void FirstThirdPersonSwitch_NotifyPerspectiveChange(unsigned int eFrom, unsigned int eTo)
 {
 	FirstThirdPersonSwitch_Event e;
-	if ((unsigned int)eFrom != (unsigned int)eTo)
+	if (eFrom != eTo)
 	{
-	e.eWas = (unsigned int)eFrom;
-	e.eIs = (unsigned int)eTo;
+	e.eWas = eFrom;
+	e.eIs = eTo;
 	unsigned __int64 eventSource = FirstThirdPersonSwitch_QEventSource();
 	BSTEventSource_FirstThirdPersonSwitch_Event_Notify(eventSource, &e);
 	}
@@ -4572,8 +4570,7 @@ void* DeferredDeleter_Add_BSPointerHandle(void*);
 
 void PerkUtilities_RemoveGrenadeTrajectory()
 {
-    Object* spgrenadeTrajectory;
-    spgrenadeTrajectory = 0;
+    Object* spgrenadeTrajectory = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&PerkUtilities_hGrenadeTrajectory, &spgrenadeTrajectory);
     void* value7 = spgrenadeTrajectory;
     if (spgrenadeTrajectory != 0)
@@ -4720,30 +4717,28 @@ inline uint8_t * acc_0xb8_0(uint8_t *r) { return *(uint8_t * *)(r + 0xb8); }
 void SetZoneAttachDetachTimes(uint8_t *apNewZone)
 {
     uint32_t itime;
-    uint8_t *self;
     uint8_t *v2;
 
-    self = (uint8_t *)0x0;
-    if (*(uint8_t **)(pPlayer + 0xb8) != (uint8_t *)0x0) {
-        self = ((uint8_t *)(((TESObjectCELL *)(acc_0xb8_0((uint8_t *)(pPlayer))))->GetEncounterZone()));
+    uint8_t *self = nullptr;
+    if (*(uint8_t **)(pPlayer + 0xb8) != nullptr) {
+        self = ((uint8_t *)(((TESObjectCELL *)(acc_0xb8_0(pPlayer)))->GetEncounterZone()));
     }
     else {
         v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
             self = ((uint8_t *)(((TESWorldSpace *)(v2))->GetEncounterZone()));
         }
     }
     if (self != apNewZone) {
         itime = ((Calendar *)(BSTSingletonSDMBase_pinstanceS_Calendar))->GetHoursPassed();
-        if (self != (uint8_t *)0x0) {
+        if (self != nullptr) {
             ((BGSEncounterZone *)(self))->SetDetachTime(itime);
         }
-        if (apNewZone != (uint8_t *)0x0) {
+        if (apNewZone != nullptr) {
             ((BGSEncounterZone *)(apNewZone))->SetAttachTime(itime);
         }
     }
-    return;
 }
 }   // namespace ns_SetZoneAttachDetachTimes
 
@@ -4780,15 +4775,15 @@ uint32_t PlayerCharacter_lambda_247a5d98_operator_call(lambda_247a5d98* self, la
     uint64_t t8;
     uint8_t* effectSetting;
         v0 = (arspEffect->pPtr != (uint64_t)0) ? ((const Acc48_uint64_t*)(arspEffect->pPtr))->Get() : (uint64_t)0;
-    if ((v0 != (uint64_t)0)) {
+    if (v0 != (uint64_t)0) {
         t0 = self->__this;
         t1 = t0->spExtraList.pPtr;
         instanceData = ExtraDataList_GetInstanceData((uint8_t*)t1);
         t3 = reinterpret_cast<uint64_t>(self->premoveKeyword);
-        t4 = *(uint64_t*)((uint8_t*)(uint8_t*)(v0 + (uint64_t)0x80));
-        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-        r6 = ((uint64_t (*)(uint64_t, uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x8))((v0 + (uint64_t)0x80), t5, instanceData);
-        if (((uint8_t)r6 != (uint8_t)0x0)) {
+        t4 = *(uint64_t*)((uint8_t*)(v0 + (uint64_t)0x80));
+        t5 = *(uint64_t*)((uint8_t*)t3);
+        r6 = ((uint64_t (*)(uint64_t, uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)t4 + 0x8))((v0 + (uint64_t)0x80), t5, instanceData);
+        if ((uint8_t)r6 != (uint8_t)0x0) {
             t7 = arspEffect->pPtr;
             t8 = pPlayer;
             effectSetting = ActiveEffect_QEffectSetting((uint8_t*)t7);
@@ -5058,10 +5053,9 @@ BSAudioManager* BSAudioManager_QInstance();
 namespace {
  NiAVObject* FindAudioObject(NiAVObject* apObject)
 {
-    NiAVObject* pFound;
     if (apObject == 0)
         return 0;
-    pFound = apObject->IsNode();
+    NiAVObject* pFound = apObject->IsNode();
     if (pFound == 0 || *(unsigned short*)((char*)pFound + 0x132) <= 0)
         return 0;
     return **(NiAVObject***)((char*)pFound + 0x128);
@@ -5180,8 +5174,7 @@ uint64_t GetAddonLightHelper(uint64_t arg1, uint64_t arg2, uint64_t arg3)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint64_t localState2;
-    localState2 = static_cast<uint64_t>(0);
+    uint64_t localState2 = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
     localState1.value1 = reinterpret_cast<uintptr_t>(&localState2);
     localState1.value2 = arg1;
@@ -5787,25 +5780,25 @@ unsigned char PerkUtilities_CanHighlightObjects()
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 vATSMenu = InterfaceStrings_QVATSMenu();
 	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v0, vATSMenu);
-	if (!(unsigned char)bSFixedString)
+	if (!bSFixedString)
 	{
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 examineMenu = InterfaceStrings_QExamineMenu();
 	unsigned char bSFixedString2 = UI_GetMenuOpen_BSFixedString(v1, examineMenu);
-	if (!(unsigned char)bSFixedString2)
+	if (!bSFixedString2)
 	{
 	unsigned __int64 v2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 cookingMenu = InterfaceStrings_QCookingMenu();
 	unsigned char bSFixedString3 = UI_GetMenuOpen_BSFixedString(v2, cookingMenu);
-	if (!(unsigned char)bSFixedString3)
+	if (!bSFixedString3)
 	{
 	unsigned __int64 v3 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 powerArmorModMenu = InterfaceStrings_QPowerArmorModMenu();
 	unsigned char bSFixedString4 = UI_GetMenuOpen_BSFixedString(v3, powerArmorModMenu);
-	if (!(unsigned char)bSFixedString4)
+	if (!bSFixedString4)
 	{
 	unsigned char enabled = Workshop_QEnabled();
-	if (!(unsigned char)enabled)
+	if (!enabled)
 	{
 	return 1;
 	}
@@ -5853,9 +5846,9 @@ uint64_t PlayerCharacter_lambda_2dc2248e_operator_call(uint64_t self,uint32_t *a
   uint8_t auStackX_20 [8];
   uint32_t value1 [4];
 
-  BSCRC32_GenerateCRC_2((uint64_t)(value1),(uint32_t)(*ahRef),(uint64_t)(0));
-  BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget((uint64_t)(reinterpret_cast<uintptr_t>(PerkUtilities_HighlightedObjectMap_at_8)),(uint64_t)(PerkUtilities_HighlightedObjectMap_pTable),(uint32_t)(value1[0]),(uint64_t)(ahRef),(uint64_t)(auStackX_20));
-  VatsEffectControl_RemoveTarget((uint64_t)(arspTarget));
+  BSCRC32_GenerateCRC_2((uint64_t)(value1),*ahRef,(uint64_t)(0));
+  BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget(reinterpret_cast<uintptr_t>(PerkUtilities_HighlightedObjectMap_at_8),PerkUtilities_HighlightedObjectMap_pTable,value1[0],(uint64_t)(ahRef),(uint64_t)(auStackX_20));
+  VatsEffectControl_RemoveTarget(arspTarget);
   return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_2dc2248e_operator_call
@@ -6655,23 +6648,23 @@ uint64_t BGSInventoryItem_SumStackCounts(layout::BGSInventoryItem*);
 
 uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(lambda_1a84d0e7* self, layout::ContainerObject* apContObj)
 {
-    if (!(apContObj == 0)) {
+    if (apContObj != 0) {
         layout::BGSInventoryItem* value111 = self->ritem;
         TESBoundObject* value141 = apContObj->pObj;
         const uint32_t value181 = apContObj->i_count;
         value111->pObject = value141;
         layout::BGSInventoryItem_Stack* value241 = value111->spStackData.pPtr;
-        if (!(value241 == 0)) {
+        if (value241 != 0) {
             value241->uiCount = (value181 < 1) ? 1 : value181;
         }
         layout::BGSInventoryItem* value541 = self->ritem;
         const lambda_6dd04e6c* value571 = self->arFunctor;
         TESBoundObject* value611 = value541->pObject;
-        if (!(value611 == 0)) {
+        if (value611 != 0) {
             const uint64_t value691 = reinterpret_cast<uint64_t>(value571->evalidFormType);
             const uint8_t value721 = value611->cFormType;
             const uint32_t value771 = *reinterpret_cast<const uint32_t*>(value691);
-            if (!(static_cast<uint32_t>(value721) != value771)) {
+            if (static_cast<uint32_t>(value721) == value771) {
                 const uint64_t value821 = reinterpret_cast<uint64_t>(value571->uiammoCount);
                 const uint64_t callResult891 = BGSInventoryItem_SumStackCounts(value541);
                 *reinterpret_cast<uint32_t*>(value821) = (*reinterpret_cast<const uint32_t*>(value821) + static_cast<uint32_t>(callResult891));
@@ -7934,8 +7927,8 @@ void BSTArray<MagicItem *, BSTSmallArrayHeapAllocator<32>>::ConditionalRemove<
             it.current - (local ? reinterpret_cast<MagicItem **>(buffer)
                                 : static_cast<MagicItem **>(heap)));
         if (size == 1) {
-          if ((local ? reinterpret_cast<MagicItem **>(buffer)
-                     : heap))
+          if (local ? reinterpret_cast<MagicItem **>(buffer)
+                     : heap)
             size = 0;
         } else {
           unsigned remaining = size - index - 1;
@@ -11093,19 +11086,17 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t self,uint64_t
 
 {
   int64_t value1;
-  uint32_t iDimension2;
   int64_t *get;
   uint32_t index2;
-  uint32_t x;
 
-  iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-  x = 0;
+  uint32_t iDimension2 = ((fields::GridCellArray *)self)->iDimension;
+  uint32_t x = 0;
   if (iDimension2 != 0) {
     do {
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
           value1 = *get;
           if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
             if (apStartCell != 0) {
@@ -11116,11 +11107,11 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t self,uint64_t
             TESObjectCELL_QueueGrassData((uint64_t)(value1));
           }
 finish:
-          index2 = index2 + 1;
+          ++index2;
         } while (index2 < ((fields::GridCellArray *)self)->iDimension);
       }
       iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-      x = x + 1;
+      ++x;
     } while (x < iDimension2);
   }
   return BSContainer::Continue;
@@ -11258,17 +11249,17 @@ struct Actor;
 struct PlayerCharacter;
 extern PlayerCharacter* pPlayer;
 
-struct QuestTarget;
-bool CombatGroup_IsTarget(QuestTarget* target, void* data);
-int32_t CombatGroup_ForEachMemberT_lambda_620b808c(QuestTarget* target, void* out, uint32_t flags);
-void CombatGroup_RemoveTarget_Actor(QuestTarget* target, PlayerCharacter* player);
+struct CombatGroup;
+bool CombatGroup_IsTarget(CombatGroup* target, void* data);
+int32_t CombatGroup_ForEachMemberT_lambda_620b808c(CombatGroup* target, void* out, uint32_t flags);
+void CombatGroup_RemoveTarget_Actor(CombatGroup* target, PlayerCharacter* player);
 
 struct TargetArray {
-    QuestTarget* GetAt(uint32_t index) const { return data[index]; }
+    CombatGroup* GetAt(uint32_t index) const { return data[index]; }
     uint16_t GetSize() const { return size; }
 
     void* vtable;
-    QuestTarget** data;
+    CombatGroup** data;
     uint16_t capacity;
     uint16_t size;
 };
@@ -11283,7 +11274,7 @@ struct CombatManager {
 // Updates every target that accepts the data and has a valid location.
 uint32_t CombatManager::CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6eea3(void* arTarget) {
     for (uint32_t i = 0; i < targets.GetSize(); ++i) {
-        QuestTarget* target = targets.GetAt(i);
+        CombatGroup* target = targets.GetAt(i);
         if (target && CombatGroup_IsTarget(target, arTarget)) {
             uint8_t location[8];
             if (CombatGroup_ForEachMemberT_lambda_620b808c(target, location, 0)) {
@@ -11860,13 +11851,13 @@ struct BSTArray_EquippedItem {
 };
 
 struct Functor;
-struct LocalAIProcess;
+struct AIProcess;
 
 uint32_t PlayerCharacter_lambda_f601dcb3_operator_call(const Functor& arFunctor, EquippedItem* apItem);
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(const LocalAIProcess* apProcess);
-BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const LocalAIProcess* apProcess);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
+BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const AIProcess* apProcess);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_f601dcb3(const LocalAIProcess* apProcess, uint8_t aeFormType, const Functor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_f601dcb3(const AIProcess* apProcess, uint8_t aeFormType, const Functor& arFunctor)
 {
     BSSpinLock* pLock = AIProcess_GetEquippedItemArrayLock(apProcess);
     if (pLock)

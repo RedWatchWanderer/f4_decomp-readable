@@ -17,7 +17,6 @@ void NiPSysEmitter_CopyMembers();
 void NiPSysVolumeEmitter_CopyMembers(void)
 {
     NiPSysEmitter_CopyMembers();
-    return;
 }
 
 // @f4 0x141c7f610  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:105
@@ -65,7 +64,6 @@ void NiPSysEmitter_RegisterStreamables();
 void NiPSysVolumeEmitter_RegisterStreamables(void)
 {
     NiPSysEmitter_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c7f690  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:124
@@ -182,17 +180,17 @@ struct NiCloningProcess {
     CloneMap cloneMap;  // +0x08
 };
 
-struct Owner {
+struct NiPSysVolumeEmitter {
     char pad00[0x70];
     NiObject* m_pkEmitterObj; // +0x70
 };
 
-void NiPSysVolumeEmitter_ProcessClone(Owner* self, NiCloningProcess* cloning)
+void NiPSysVolumeEmitter_ProcessClone(NiPSysVolumeEmitter* self, NiCloningProcess* cloning)
 {
     NiPSysModifier_ProcessClone((NiObject*)self, cloning);
     NiObject* clone = 0;
     cloning->cloneMap.Lookup((NiObject*)self, clone);
-    Owner* dest = (Owner*)clone;
+    NiPSysVolumeEmitter* dest = (NiPSysVolumeEmitter*)clone;
     if (self->m_pkEmitterObj) {
         NiObject* fieldClone;
         bool cloned = cloning->cloneMap.Lookup(self->m_pkEmitterObj, fieldClone);

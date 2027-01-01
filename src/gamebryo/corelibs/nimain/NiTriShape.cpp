@@ -72,7 +72,6 @@ void NiTriBasedGeom_CopyMembers();
 void NiTriShape_CopyMembers(void)
 {
     NiTriBasedGeom_CopyMembers();
-    return;
 }
 }   // namespace ns_NiTriShape_CopyMembers
 
@@ -82,7 +81,6 @@ void NiTriBasedGeom_LoadBinary();
 void NiTriShape_LoadBinary(void)
 {
     NiTriBasedGeom_LoadBinary();
-    return;
 }
 
 // @f4 0x141bc9d90  gamebryo/corelibs/nimain/NiTriShape.cpp:146
@@ -91,7 +89,6 @@ void NiTriBasedGeom_LinkObject();
 void NiTriShape_LinkObject(void)
 {
     NiTriBasedGeom_LinkObject();
-    return;
 }
 
 // @f4 0x141bc9da0  gamebryo/corelibs/nimain/NiTriShape.cpp:151
@@ -100,7 +97,6 @@ void NiTriBasedGeom_RegisterStreamables();
 void NiTriShape_RegisterStreamables(void)
 {
     NiTriBasedGeom_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bc9db0  gamebryo/corelibs/nimain/NiTriShape.cpp:156
@@ -109,7 +105,6 @@ void NiTriBasedGeom_SaveBinary();
 void NiTriShape_SaveBinary(void)
 {
     NiTriBasedGeom_SaveBinary();
-    return;
 }
 
 // @f4 0x141bc9dc0  gamebryo/corelibs/nimain/NiTriShape.cpp:161
@@ -118,7 +113,6 @@ void NiTriBasedGeom_IsEqual();
 void NiTriShape_IsEqual(void)
 {
     NiTriBasedGeom_IsEqual();
-    return;
 }
 
 // @f4 0x141bc9dd0  gamebryo/corelibs/nimain/NiTriShape.cpp:138
@@ -413,7 +407,6 @@ void NiTriBasedGeom_CopyMembers();
 void NiTriShape_CopyTo(void)
 {
     NiTriBasedGeom_CopyMembers();
-    return;
 }
 
 // @f4 0x141bca4a0  gamebryo/corelibs/nimain/NiTriShape.cpp:104

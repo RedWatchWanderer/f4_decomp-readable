@@ -119,7 +119,6 @@ void ValueModifierEffect_Update();
 void NightEyeEffect_Update(void)
 {
     ValueModifierEffect_Update();
-    return;
 }
 
 // @f4 0x140c76f00  game/magic/NightEyeEffect.cpp:46

@@ -372,7 +372,7 @@ bool TESIdleManager::CollectIdles(TESObjectREFR& arActionRef, TESObjectREFR* apT
             CollectIdleFunctor functor = { &arActionRef, &apTargetRef, &arIdleArray };
 
             bool result = functor(pidleRoot);
-            if (result == true)
+            if (result)
             {
                 if (pidleRoot->pChildIdles)
                 {

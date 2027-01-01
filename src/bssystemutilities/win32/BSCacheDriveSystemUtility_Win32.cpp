@@ -20,7 +20,7 @@ void* BSCacheDriveSystemUtility_QInstance()
 {
     if ((S1_BSCacheDriveSystemUtility_Win32 & 1) == 0)
     {
-        S1_BSCacheDriveSystemUtility_Win32 = S1_BSCacheDriveSystemUtility_Win32 | 1;
+        S1_BSCacheDriveSystemUtility_Win32 |= 1;
         BSCacheDriveSystemUtility_ctor(stCacheDriveSystemUtility);
         atexit_atonexit(atexit_BSCacheDriveSystemUtility_QInstance_stCacheDriveSystemUtility);
     }

@@ -46,19 +46,15 @@ void BSShader_ctor(__int64, __int64);
 
 __int64 BSLightingShader_ctor(__int64 obj)
 {
-    unsigned int value;
-    unsigned int count;
-    unsigned int value2;
-    __int64 ptr;
     unsigned int count2;
     __int64 cursor;
     BSShader_ctor(obj, (__int64)"Lighting");
-    value = 1;
+    unsigned int value = 1;
     *(__int64*)obj = (__int64)BSLightingShader_vftable_NiRefObject;
-    count = 31;
+    unsigned int count = 31;
     *(__int64*)(obj + 0x10) = (__int64)BSLightingShader_vftable_BSReloadShaderI;
     again:
-    value2 = count;
+    unsigned int value2 = count;
     --count;
     if (value2 != 0) {
         value += value;
@@ -71,7 +67,7 @@ __int64 BSLightingShader_ctor(__int64 obj)
     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
     }
-    ptr = MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, (__int64)value << 4, 0, 0);
+    __int64 ptr = MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, (__int64)value << 4, 0, 0);
     *(__int64 *)&((fields::BSLightingShader *)obj)->PixelShaderPackageMap_pTable = ptr;
     if (ptr != 0) {
         count2 = *(int *)&((fields::BSLightingShader *)obj)->PixelShaderPackageMap_uiSize;
@@ -1624,7 +1620,7 @@ void BSLightingShader::GeometrySetupConstantEmit(
     color.g = source.g;
     const float scale = apProperty->fEmitColorScale;
     color.r = _mm_cvtss_f32(_mm_mul_ss(_mm_load_ss(&source.r), _mm_set_ss(scale)));
-    color.g = color.g * scale;
+    color.g *= scale;
     color.r = powf(color.r, 2.2f);
     color.g = powf(color.g, 2.2f);
     color.b = powf(source.b * scale, 2.2f);

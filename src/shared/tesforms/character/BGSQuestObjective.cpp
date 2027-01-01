@@ -800,13 +800,12 @@ void ObjectiveState_NotifyOfObjectiveState(uint64_t apObjective, uint64_t aePrev
     localState1.value3 = apObjective;
     const uint64_t callResult1 = ObjectiveState_QEventSource();
     BSTEventSource_ObjectiveState_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&localState1));
-    return;
 }
 }   // namespace ns_ObjectiveState_NotifyOfObjectiveState
 
 // @f4 0x140577c70  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -817,7 +816,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSQuestObjective_lambda_76a9ebff_operator_call(void* self, Closable21e* apAlias)
+int BGSQuestObjective_lambda_76a9ebff_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

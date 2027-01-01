@@ -83,7 +83,6 @@ void DebugText::Free()
     }
     delete reinterpret_cast<DispatchInterface_18*>(value1);
     DebugText_pInstance = 0;
-    return;
 }
 
 
@@ -1428,7 +1427,7 @@ void init_pDebugTextList()
     {
         DebugTextData_ctor(cur);
         cur = (uint8_t*)cur + 0x48;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     atexit_atonexit(atexit_pDebugTextList);
 }

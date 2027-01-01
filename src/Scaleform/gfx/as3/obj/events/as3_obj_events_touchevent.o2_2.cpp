@@ -18,7 +18,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_Event_toString();
 void Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_toString(void)
 {
     Scaleform_GFx_AS3_Instances_fl_events_Event_toString();
-    return;
 }
 
 // @f4 0x14222d090  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:324

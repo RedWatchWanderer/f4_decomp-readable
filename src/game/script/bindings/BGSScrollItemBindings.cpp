@@ -98,24 +98,21 @@ unsigned char GameScript_SaveObjectReferenceHandle(unsigned __int64, void*);
 unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __int64 arStorage)
 {
 	Type1_10* p102 = apThis->pScroll;
-	unsigned int formID;
-	formID = 0;
+	unsigned int formID = 0;
 	if (p102)
 	{
 	formID = p102->iFormID;
 	}
 	bool retVal = GameScript_WriteFormIDToSave(arStorage, formID);
-	unsigned __int64 v3;
-	v3 = retVal;
+	unsigned __int64 v3 = retVal;
 	if ((unsigned char)retVal)
 	{
 	unsigned char k182 = GameScript_SaveObjectReferenceHandle(arStorage, &apThis->k18);
-	unsigned __int64 v2;
-	v2 = k182;
-	if ((unsigned char)k182)
+	unsigned __int64 v2 = k182;
+	if (k182)
 	{
 	unsigned char k1c2 = GameScript_SaveObjectReferenceHandle(arStorage, &apThis->k1c);
-	if ((unsigned char)k1c2)
+	if (k1c2)
 	{
 	return 1;
 	}
@@ -128,7 +125,7 @@ unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __i
 
 // @f4 0x1413e5c80  game/script/bindings/BGSScrollItemBindings.cpp:136
 namespace ns_GameScript_ScrollCastFunctor_LoadImpl {
-struct SaveReader;
+struct BSStorage;
 struct LoadContext;
 
 class TESFileArray;
@@ -160,8 +157,8 @@ struct ScriptSystem
 
 extern ScriptSystem* BSTSingletonSDMBase_pinstanceS_GameVM;
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
-bool GameScript_ReadFormIDFromSave(SaveReader* reader, uint32_t* formId);
-bool GameScript_LoadObjectReferenceHandle(SaveReader* reader, uint32_t* reference, bool* resolved);
+bool GameScript_ReadFormIDFromSave(BSStorage* reader, uint32_t* formId);
+bool GameScript_LoadObjectReferenceHandle(BSStorage* reader, uint32_t* reference, bool* resolved);
 
 struct ScrollCastFunctor
 {
@@ -172,11 +169,11 @@ struct ScrollCastFunctor
     uint32_t target;
     IVirtualMachine* pVM;
 
-    bool ReadPayload(SaveReader* reader, bool* resolved);
-    bool LoadImpl(SaveReader* reader, LoadContext* context, bool& resolved);
+    bool ReadPayload(BSStorage* reader, bool* resolved);
+    bool LoadImpl(BSStorage* reader, LoadContext* context, bool& resolved);
 };
 
-__forceinline bool ScrollCastFunctor::ReadPayload(SaveReader* reader, bool* resolved)
+__forceinline bool ScrollCastFunctor::ReadPayload(BSStorage* reader, bool* resolved)
 {
     uint32_t formId = 0;
     if (!GameScript_ReadFormIDFromSave(reader, &formId))
@@ -200,7 +197,7 @@ __forceinline bool ScrollCastFunctor::ReadPayload(SaveReader* reader, bool* reso
         && GameScript_LoadObjectReferenceHandle(reader, &target, resolved);
 }
 
-bool ScrollCastFunctor::LoadImpl(SaveReader* aStorage, LoadContext*, bool& arDataValid)
+bool ScrollCastFunctor::LoadImpl(BSStorage* aStorage, LoadContext*, bool& arDataValid)
 {
     const bool loaded = ReadPayload(aStorage, &arDataValid);
     IVirtualMachine* replacement = BSTSingletonSDMBase_pinstanceS_GameVM->State();

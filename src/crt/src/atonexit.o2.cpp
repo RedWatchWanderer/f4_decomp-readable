@@ -28,11 +28,10 @@ extern "C" _PVFV* onexitend_2;   // __onexitend (encoded)
 
 extern "C" _onexit_t __cdecl _onexit(_onexit_t func)
 {
-    _PVFV* onexitbegin;
     _PVFV* onexitend;
     _onexit_t retval;
 
-    onexitbegin = (_PVFV*)DecodePointer(onexitbegin_2);
+    _PVFV* onexitbegin = (_PVFV*)DecodePointer(onexitbegin_2);
 
     if (onexitbegin == (_PVFV*)-1)
     {

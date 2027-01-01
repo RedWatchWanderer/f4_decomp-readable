@@ -140,7 +140,7 @@ void Simulation::step(float dt, bool smoothReset) {
     const float interval = real_3c23d70a;
     tickCount += simDt;
     if (tickCount > interval)
-      tickCount = tickCount - interval;
+      tickCount -= interval;
     float percent = tickCount * 100.0f;
     for (unsigned i = 0; i < rigidTranslationsPrev.size; ++i) {
       rigidTranslations[i] =

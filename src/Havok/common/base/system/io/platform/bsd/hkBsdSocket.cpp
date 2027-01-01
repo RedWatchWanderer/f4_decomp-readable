@@ -227,20 +227,17 @@ void* hkBsdSocket_connect(hkBsdSocket* self, hkResult* ret, Object* servername, 
     sockaddr_in server;
     char scratch;
     Object7* cr;
-    hkBool* rr;
     Object4* host;
     Object5* hp;
-    unsigned short port;
-    signed char first;
     int cres;
     int cerr;
 
     hkString_memSet(&server, 0, 0 + 0x10);
     server.sin_family = 2;
-    port = htons((unsigned short)portNumber);
-    first = servername->m0;
+    unsigned short port = htons((unsigned short)portNumber);
+    signed char first = servername->m0;
     (&server.sin_port)[0] = port;
-    rr = hkIsDigit(&scratch, first);
+    hkBool* rr = hkIsDigit(&scratch, first);
     if (rr->m_bool != 0)
     {
         server.sin_addr = inet_addr((const char*)servername);
@@ -374,7 +371,7 @@ hkResult hkBsdSocket::setBlocking(hkBool blocking)
 
 hkResult hkBsdSocket::createSocket()
 {
-    ((hkBsdSocket *)this)->close();
+    this->close();
 
     OSVERSIONINFOEXW osvi = { sizeof(OSVERSIONINFOEXW), 0, 0, 0, 0, {0}, 0, 0, 0, 0, 0 };
 
@@ -391,7 +388,7 @@ hkResult hkBsdSocket::createSocket()
 
     DWORD flags = modern ? WSA_FLAG_NO_HANDLE_INHERIT : 0;
     SOCKET s = WSASocketW(AF_INET, SOCK_STREAM, 0, NULL, 0, flags);
-    m_socket = (unsigned __int64)s;
+    m_socket = s;
 
     hkResult r;
     if (s == INVALID_SOCKET) { r = HK_FAILURE; }
@@ -459,7 +456,7 @@ struct hkBool {
 
 hkBool* hkIsDigit(hkBool* self, uint32_t c)
 {
-    self->m_bool = (uint32_t)(c - 0x30) <= 9;
+    self->m_bool = (c - 0x30) <= 9;
     return self;
 }
 }   // namespace ns_hkIsDigit

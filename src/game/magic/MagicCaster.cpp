@@ -1022,9 +1022,9 @@ void MagicCaster_CastWornEnchantment(MagicCaster* self, char* apSpell, char* apS
     uint32_t uitargetCount;
     if (apSpell != 0) {
         self->pCurrentSpell = reinterpret_cast<MagicItem*>(apSpell);
-        reinterpret_cast<MagicCaster*>(self)->SetCastingTimerForCharge();
+        self->SetCastingTimerForCharge();
         self->eState = 0;
-        reinterpret_cast<MagicCaster*>(self)->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
+        self->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
         uitargetCount = 0x0;
         MagicCaster_FindTargets_uint(self, 0.0f, &uitargetCount, apSource, abLoadCast, 0x0);
     }
@@ -4028,7 +4028,7 @@ extern "C" uint32_t Find_FindMatchingProjectileFunctor(Cls* self, void* key, uin
 // @f4 0x140c694d0  bscore/BSTArray.h:676
 class Item;
 
-class ItemVisitor
+class MagicCaster_FindTargetsInAreaFunctor
 {
 public:
     uint32_t MagicCaster_FindTargetsInAreaFunctor_operator_call(Item* item);
@@ -4041,7 +4041,7 @@ public:
     Item** begin() const { return empty() ? 0 : pBuffer; }
     Item** end() const { return empty() ? 0 : pBuffer + iSize; }
 
-    uint32_t BSTArray_ForEach_MagicCaster(ItemVisitor* visitor);
+    uint32_t BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* visitor);
 
     uint8_t unknown000[0x8];
     Item** pBuffer;
@@ -4049,7 +4049,7 @@ public:
     uint32_t iSize;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_MagicCaster(ItemVisitor* visitor)
+uint32_t ItemArray::BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* visitor)
 {
     uint32_t result = 1;
     for (Item* item : *this)
@@ -4210,7 +4210,7 @@ void EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
         BSSoundHandle_Stop(value191 + (static_cast<uint64_t>(eid) * 8), value191);
         eid = (eid + 1);
-        if (static_cast<int32_t>(eid) <= static_cast<int32_t>(4)) {
+        if (static_cast<int32_t>(eid) <= 4) {
             continue;
         } else {
             return;

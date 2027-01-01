@@ -310,13 +310,13 @@ struct hkMemoryAllocator {
     virtual void* blockAlloc(int size);
 };
 
-struct LocalBSBoneSwitchGenerator;
+struct BSBoneSwitchGenerator;
 
-void* BSBoneSwitchGenerator_ctor(void* memory, const LocalBSBoneSwitchGenerator* source);
+void* BSBoneSwitchGenerator_ctor(void* memory, const BSBoneSwitchGenerator* source);
 
 // src: RTTI (slot 15 of BSBoneSwitchGenerator's vtable). Clones the generator: a
 // 0xB0-byte block from the thread's heap, copy-constructed with BSBoneSwitchGenerator_ctor (null when out of memory).
-void* BSBoneSwitchGenerator_cloneNode(const LocalBSBoneSwitchGenerator* object)
+void* BSBoneSwitchGenerator_cloneNode(const BSBoneSwitchGenerator* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0xB0);

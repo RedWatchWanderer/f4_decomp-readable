@@ -1842,7 +1842,7 @@ void* UserEvents_QAccept()
 {
     if ((UserEvents_QAccept_local_static_guard & 1) == 0)
     {
-        UserEvents_QAccept_local_static_guard = UserEvents_QAccept_local_static_guard | 1;
+        UserEvents_QAccept_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QAccept_AcceptStr, "Accept");
         atexit_atonexit(atexit_UserEvents_QAccept_AcceptStr);
     }
@@ -1862,7 +1862,7 @@ void* UserEvents_QLeftStick()
 {
     if ((UserEvents_QLeftStick_local_static_guard & 1) == 0)
     {
-        UserEvents_QLeftStick_local_static_guard = UserEvents_QLeftStick_local_static_guard | 1;
+        UserEvents_QLeftStick_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QLeftStick_LeftStickStr, "LeftStick");
         atexit_atonexit(atexit_UserEvents_QLeftStick_LeftStickStr);
     }

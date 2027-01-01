@@ -178,7 +178,6 @@ void NiFloatInterpController_RegisterStreamables();
 void BSEffectShaderPropertyFloatController_RegisterStreamables(void)
 {
     NiFloatInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c5ce0  bsshader/BSEffectShaderPropertyFloatController.cpp:78

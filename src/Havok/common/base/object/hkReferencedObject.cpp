@@ -105,19 +105,15 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkReferencedObject_lockAll(void)
 {
-  int64_t value1;
-  int64_t value2;
-
-  value1 = hkSingleton_hkReferencedObjectLock_s_instance;
-  value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = hkSingleton_hkReferencedObjectLock_s_instance;
+  int64_t value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   if (*(int *)(value2 + 0x78) == 0x23df4554) {
-    *(int *)(value1 + 0x14) = *(int *)(value1 + 0x14) + 1;
+    ++*(int *)(value1 + 0x14);
     return;
   }
   EnterCriticalSection((void *)(value1 + 0x28));
   *(uint32_t *)(value1 + 0x14) = 1;
   *(uint32_t *)(value2 + 0x78) = 0x23df4554;
-  return;
 }
 }   // namespace ns_hkReferencedObject_lockAll
 
@@ -441,7 +437,6 @@ void hkReferencedObjectLock_dtor(uint64_t *self)
 {
   DeleteCriticalSection((void *)(self + 5));
   *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
-  return;
 }
 }   // namespace ns_hkReferencedObjectLock_dtor
 

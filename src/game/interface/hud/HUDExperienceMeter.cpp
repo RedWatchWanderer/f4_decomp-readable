@@ -321,16 +321,18 @@ uint32_t PointerArray::Find_BSTEventSink_ExperienceMeterDisplayEvent(void* const
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent, aArg1);
@@ -342,16 +344,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent(La
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent, aArg1);
@@ -363,16 +367,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent(LazyArgu
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent, aArg1);
@@ -384,16 +390,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEven
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_ExperienceMeterDisplayEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_ExperienceMeterDisplayEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent, aArg1);

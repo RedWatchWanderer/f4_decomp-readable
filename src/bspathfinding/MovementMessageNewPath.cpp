@@ -378,7 +378,7 @@ uint64_t * MovementMessagePathFailed_ctor(uint64_t *self,int64_t *aspRequest,uin
   *self = (uint64_t)MovementMessagePathFailed_vftable;
   self[3] = *aspPath;
   value1 = (int *)*aspPath;
-  if (value1 != (int *)0x0) {
+  if (value1 != nullptr) {
         _InterlockedIncrement((long *)(value1));
   }
   return self;
@@ -485,7 +485,7 @@ uint64_t * MovementMessagePathCleared_ctor(uint64_t *self,int64_t *aspRequest,ui
   *self = (uint64_t)MovementMessagePathCleared_vftable;
   self[3] = *aspPath;
   value1 = (int *)*aspPath;
-  if (value1 != (int *)0x0) {
+  if (value1 != nullptr) {
         _InterlockedIncrement((long *)(value1));
   }
   return self;
@@ -894,9 +894,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessageNewPath(Factory* factory, uint3
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageNewPath;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -936,9 +935,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessagePathComplete(Factory* factory, 
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessagePathComplete;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -978,9 +976,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessagePathFailed(Factory* factory, ui
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessagePathFailed;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;

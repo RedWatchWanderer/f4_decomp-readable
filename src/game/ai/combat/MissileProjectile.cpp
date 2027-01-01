@@ -578,7 +578,6 @@ void Projectile_DetachHavok();
 void MissileProjectile_DetachHavok(void)
 {
     Projectile_DetachHavok();
-    return;
 }
 
 // @f4 0x140fc43a0  game/ai/combat/MissileProjectile.cpp:133
@@ -634,11 +633,11 @@ unsigned char Projectile_GetAllowMovement();
 unsigned char MissileProjectile_GetAllowMovement(const MissileProjectile* apThis)
 {
 	unsigned char allowMovement = Projectile_GetAllowMovement();
-	if (!(unsigned char)allowMovement)
+	if (!allowMovement)
 	{
 	if (apThis->eImpactResult != IR_IMPALE)
 	{
-	return (unsigned char)allowMovement;
+	return allowMovement;
 	}
 	}
 	return 1;
@@ -715,7 +714,7 @@ void MissileProjectile_SaveGame(MissileProjectile* apArg1, BGSSaveFormBuffer* ap
 
 // @f4 0x140fc47c0  game/ai/combat/MissileProjectile.cpp:892
 namespace ns_MissileProjectile_LoadGame {
-struct SaveStream;
+struct BGSLoadFormBuffer;
 struct Projectile;
 
 struct ProjectileLoadState
@@ -726,9 +725,9 @@ struct ProjectileLoadState
     uint32_t stateFlags;
 };
 
-void Projectile_LoadGame(Projectile* projectile, SaveStream* stream);
-void BGSLoadGameBuffer_LoadData_NiMatrix3(SaveStream* stream, void* destination, uint32_t size);
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* destination, uint32_t size, uint32_t alignment);
+void Projectile_LoadGame(Projectile* projectile, BGSLoadFormBuffer* stream);
+void BGSLoadGameBuffer_LoadData_NiMatrix3(BGSLoadFormBuffer* stream, void* destination, uint32_t size);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* destination, uint32_t size, uint32_t alignment);
 
 struct Projectile
 {
@@ -738,10 +737,10 @@ struct Projectile
         return *reinterpret_cast<ProjectileLoadState*>(reinterpret_cast<char*>(this) + stateOffset);
     }
 
-    void MissileProjectile_LoadGame(SaveStream* stream);
+    void MissileProjectile_LoadGame(BGSLoadFormBuffer* stream);
 };
 
-void Projectile::MissileProjectile_LoadGame(SaveStream* apLoadGameBuffer)
+void Projectile::MissileProjectile_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Projectile_LoadGame(this, apLoadGameBuffer);
     ProjectileLoadState& state = LoadState();
@@ -757,7 +756,6 @@ void Projectile_InitLoadGame();
 void MissileProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fc4840  game/ai/combat/MissileProjectile.cpp:910
@@ -950,7 +948,6 @@ void Projectile_Revert(uint8_t*, uint8_t*);
 
 void MissileProjectile_Revert(MissileProjectile* self, uint8_t* apLoadGameBuffer)
 {
-    uint64_t r1;
     uint64_t t2;
     uint64_t r3;
     uint8_t* t4;
@@ -960,17 +957,17 @@ void MissileProjectile_Revert(MissileProjectile* self, uint8_t* apLoadGameBuffer
     uint8_t* objectByName;
     Projectile_Revert(reinterpret_cast<uint8_t*>(self), apLoadGameBuffer);
     self->eImpactResult = 0;
-    r1 = (uint64_t)((MissileProjectile *)self)->Get3D();
-    if ((r1 != (uint64_t)0)) {
+    uint64_t r1 = (uint64_t)(self)->Get3D();
+    if (r1 != (uint64_t)0) {
         t2 = *(uint64_t*)(self);
-        r3 = (uint64_t)((MissileProjectile *)self)->Get3D();
-        t4 = *(uint8_t**)((uint8_t*)(uint8_t*)t2 + 0x460);
-        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)r3);
+        r3 = (uint64_t)(self)->Get3D();
+        t4 = *(uint8_t**)((uint8_t*)t2 + 0x460);
+        t5 = *(uint64_t*)((uint8_t*)r3);
         r6 = (uint64_t)((NiAVObject *)r3)->IsNode();
-        t7 = *(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x20);
-        if ((r6 != (uint64_t)0)) {
+        t7 = *(uint8_t**)((uint8_t*)t5 + 0x20);
+        if (r6 != (uint64_t)0) {
             objectByName = BSUtilities_GetObjectByName((uint8_t*)r6, FixedStrings_strPinnedLimb, true, true);
-            if (((uint64_t)objectByName != (uint64_t)0)) {
+            if ((uint64_t)objectByName != (uint64_t)0) {
                 ((NiNode *)r6)->DetachChild((NiAVObject *)objectByName);
                 return;
             } else {

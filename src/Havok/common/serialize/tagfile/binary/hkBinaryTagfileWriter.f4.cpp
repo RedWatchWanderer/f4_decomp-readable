@@ -1925,7 +1925,7 @@ class hkDataObject
 		}
 		__forceinline bool operator!=(const hkDataObject& o)
 		{
-			return !(*this == o);
+			return *this != o;
 		}
 		void* operator new(hk_size_t)
 		{

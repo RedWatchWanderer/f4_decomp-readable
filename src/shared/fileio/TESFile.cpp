@@ -106,13 +106,15 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS;
 
-struct Cls {
+struct BSFile {
+struct PageCache {
     volatile long uiRefCount;
 };
+};
 
-extern "C" void TESPageCache_dtor(Cls** self)
+extern "C" void TESPageCache_dtor(BSFile::PageCache** self)
 {
-    Cls* obj = *self;
+    BSFile::PageCache* obj = *self;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->uiRefCount) == 0) {
             BSFile_PageCache_dtor(obj);
@@ -374,7 +376,7 @@ void TESFile_OpenTES_char(TESFile*, void*, void*, unsigned int, unsigned char);
 
 void TESFile::OpenTES(unsigned int accessmode, bool lock)
 {
-	TESFile_OpenTES_char(this, &k174, &m_Filename, (unsigned int)accessmode, (unsigned char)((unsigned char)lock));
+	TESFile_OpenTES_char(this, &k174, &m_Filename, accessmode, (unsigned char)lock);
 }
 }   // namespace ns_TESFile_OpenTES
 
@@ -1028,14 +1030,13 @@ extern void BSFile_SetPageCache(uint64_t, uint64_t, uint64_t);
 
 void TESFile_SetCompileIndex(uint64_t self,uint8_t acIndex)
 {
-  ((fields::TESFile *)self)->fileHeaderInfo_iNextFormID = ((fields::TESFile *)self)->fileHeaderInfo_iNextFormID % 0x1000000u;
+  ((fields::TESFile *)self)->fileHeaderInfo_iNextFormID %= 0x1000000u;
   ((fields::TESFile *)self)->cCompileIndex = acIndex;
-  ((fields::TESFile *)self)->fileHeaderInfo_iNextFormID = ((fields::TESFile *)self)->fileHeaderInfo_iNextFormID | (uint32_t)acIndex << 0x18;
+  ((fields::TESFile *)self)->fileHeaderInfo_iNextFormID |= (uint32_t)acIndex << 0x18;
   if (((*(uint64_t *)&((fields::TESFile *)self)->m_pFile == 0) || (BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS == 0)) || (acIndex == 0xfe)) {
     return;
   }
-  BSFile_SetPageCache((uint64_t)(*(uint64_t *)&((fields::TESFile *)self)->m_pFile), (uint64_t)(BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS), (uint64_t)(acIndex));
-  return;
+  BSFile_SetPageCache(*(uint64_t *)&((fields::TESFile *)self)->m_pFile, BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS, (uint64_t)(acIndex));
 }
 }   // namespace ns_TESFile_SetCompileIndex
 
@@ -1608,49 +1609,32 @@ unsigned int field2f8;
 unsigned int field2fc;
 bool bHasGroups;
 void TESFile_TESRewind(bool);void TESFile_NextForm(bool);void TESFile_GetNextForm();
+
 void ExitGroup(){if(m_currentform.form==formEnumString_2_iFormString){m_currentform.length-=0x18;m_currentform.form=0;TESFile_GetNextForm();}}
 bool TESFile_FindForm(TESForm*);
 };
-bool TESFile::TESFile_FindForm(TESForm* apForm) {
 
+bool TESFile::TESFile_FindForm(TESForm* apForm) {
     bool result = false;
 
     if (apForm && bHasGroups && m_pFile && m_pFile->m_bGood) {
-
         if (apForm->FindInFileFast(this)) return true;
-
         TESFile_TESRewind(true);
-
         while (m_currentform.form == formEnumString_1_iFormString) TESFile_NextForm(true);
-
         unsigned int ifileformtype = formEnumString_0_iFormString[apForm->GetSavedFormType()].formID;
-
         unsigned int ifileformid = apForm->iFormID;
-
         bool bkeeplooking = true;
-
         while (m_currentform.form != 0 && bkeeplooking) {
-
             if (m_currentform.form == formEnumString_2_iFormString) {
-
                 if (apForm->BelongsInGroup(&m_currentform, true, false)) TESFile_NextForm(true);
-
                 else ExitGroup();
-
             } else if (m_currentform.form == ifileformtype && m_currentform.iFormID == ifileformid) {
-
                 bkeeplooking = false;
-
                 result = true;
-
             } else TESFile_NextForm(true);
-
         }
-
     }
-
     return result;
-
 }
 }   // namespace ns_TESFile_FindForm
 
@@ -1673,10 +1657,9 @@ unsigned char TESFile::NextGroup()
 {
 	if (m_currentform_form == formEnumString_2_iFormString)
 	{
-	m_currentform_length = m_currentform_length + 0xffffffe8;
+	m_currentform_length += 0xffffffe8;
 	m_currentform_form = 0;
 	return TESFile_GetNextForm();
-
 	}
 	return 0;
 }
@@ -3160,13 +3143,13 @@ uint64_t TESFile_CloseForm(layout::TESFile* self)
   layout::BSFile* value1;
   uint64_t value2;
 
-  self->fileHeaderInfo.iFormCount = self->fileHeaderInfo.iFormCount + 1;
+  ++self->fileHeaderInfo.iFormCount;
   self->m_saveform.length = self->m_savechunkoffset;
   reinterpret_cast<NiFile*>(self->m_pFile)->Seek((uint64_t)(self->m_saveformoffset), NiFile_ms_iSeekSet);
-  if (reinterpret_cast<uint32_t*>(&self->m_saveform) != (uint32_t *)0x0) {
+  if (reinterpret_cast<uint32_t*>(&self->m_saveform) != nullptr) {
     value1 = self->m_pFile;
     value2 = ((NiFile *)value1)->DoWrite((const void *)(&self->m_saveform), (uint64_t)(0x18));
-    value1->m_uiAbsoluteCurrentPos = value1->m_uiAbsoluteCurrentPos + value2;
+    value1->m_uiAbsoluteCurrentPos += value2;
     if (value2 < 0x18) {
       _errno();
       self->m_lastError = 10;
@@ -3182,7 +3165,7 @@ uint64_t TESFile_CloseForm(layout::TESFile* self)
 namespace ns_TESFile_GetMaster {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt334By1(const layout::TESFile* fields) {
-    return static_cast<uint32_t>(fields->m_Flags) & 0x1;
+    return fields->m_Flags & 0x1;
 }
 }   // namespace ns_TESFile_GetMaster
 
@@ -3615,8 +3598,7 @@ float TESFile::GetPercentage()
 	{
 	return 0.0f;
 	}
-	unsigned int currentPos;
-	currentPos = p502->iAuxTrueFilePos;
+	unsigned int currentPos = p502->iAuxTrueFilePos;
 	if (p502->iAuxTrueFilePos == 0xffffffff)
 	{
 	currentPos = p502->u180;
@@ -6063,9 +6045,8 @@ struct NiTMapBase
 
 bool __thiscall NiTMapBase::Lookup(unsigned int key, TESFile*& val)
 {
-    NiTMapItem* pkItem;
     unsigned int uiIndex = GetHash(key);
-    pkItem = m_ppkHashTable[uiIndex];
+    NiTMapItem* pkItem = m_ppkHashTable[uiIndex];
     while (pkItem)
     {
         if (Matches(key, pkItem->m_key))
@@ -6211,7 +6192,7 @@ extern uint64_t FileFinder_pFinder;
 uint64_t FileFinder_Locate(uint64_t apName, uint64_t apFilePath, uint64_t aiFlags, uint64_t aiArchiveType)
 {
     const uint64_t value1 = FileFinder_pFinder;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t callResult1 = FileFinder_Exist(value1, apName, apFilePath, static_cast<uint32_t>(aiFlags), static_cast<uint32_t>(aiArchiveType));
         return callResult1;
     }
@@ -7060,69 +7041,37 @@ namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize {
 void* NiMalloc_uint64(size_t);void NiFree_NiMemoryDefines(void*);
 struct NiTArray_unsigned_int_NiTMallocInterface_unsigned_int{void* vtable;unsigned* m_pBase;unsigned short m_usMaxSize,m_usSize,m_usESize;void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(unsigned short);};
     void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int::NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(unsigned short uiMaxSize)
-
     {
-
         if (uiMaxSize == m_usMaxSize)
-
             return;
-
         unsigned short i;
-
         if (uiMaxSize < m_usSize)
-
         {
-
             for (i = uiMaxSize; i < m_usSize; i++)
-
             {
-
                 if (m_pBase[i] != 0)
-
                 {
-
                     m_pBase[i] = 0;
-
                     m_usESize--;
-
                 }
-
             }
-
-            m_usSize = (unsigned short)uiMaxSize;
-
+            m_usSize = uiMaxSize;
         }
-
         unsigned* pSaveBase = m_pBase;
-
-        m_usMaxSize = (unsigned short)uiMaxSize;
-
+        m_usMaxSize = uiMaxSize;
         if (uiMaxSize > 0)
-
         {
-
             m_pBase = (unsigned*)NiMalloc_uint64(size_t(m_usMaxSize)*sizeof(unsigned));
-
             for (i = 0; i < m_usSize; i++)
-
                 m_pBase[i] = pSaveBase[i];
-
             for (i = m_usSize; i < m_usMaxSize; i++)
-
                 m_pBase[i] = 0;
-
         }
-
         else
-
         {
-
             m_pBase = 0;
-
         }
-
         NiFree_NiMemoryDefines(pSaveBase);
-
     }
 }   // namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize
 

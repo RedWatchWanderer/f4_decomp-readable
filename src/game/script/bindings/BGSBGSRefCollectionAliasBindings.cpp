@@ -196,7 +196,7 @@ extern "C" void TESQuest_ClearRefCollectionAlias(void* p, void* alias, void* own
 extern "C" void GameScript_LogAliasError(void* alias, const char* message, void* owner, uint32_t code, int severity);
 
 // The alias object.  src: reasoned name
-struct Alias {
+struct BGSRefCollectionAlias {
     uint8_t m_pad000[0x10];
     void* pOwningQuest;     // +0x10
     uint8_t m_pad018[4];
@@ -210,7 +210,7 @@ struct AliasTarget {
 };
 
 // Clears the alias, or reports that it is not optional.  src: reasoned name
-void GameScript_mem_RefCollectionAlias_RemoveAll(void* apVM, uint32_t auiStackID, Alias* apSelf)
+void GameScript_mem_RefCollectionAlias_RemoveAll(void* apVM, uint32_t auiStackID, BGSRefCollectionAlias* apSelf)
 {
     AliasTarget pquest;
     pquest.m_pTarget = apSelf->pOwningQuest;

@@ -332,18 +332,15 @@ extern float fSystemTimeClock;
 
 void ProcessLists_SetSystemTimeClock(uint64_t self,float afvalue)
 {
-  int i1;
-
   fSystemTimeClock = afvalue;
   if (100000.0 < afvalue) {
     fSystemTimeClock = 0.0;
   }
-  i1 = _isnan((double)fSystemTimeClock);
+  int i1 = _isnan((double)fSystemTimeClock);
   if ((i1 == 0) && (i1 = _finite((double)fSystemTimeClock), i1 != 0)) {
     return;
   }
   fSystemTimeClock = 0.0;
-  return;
 }
 
 // @f4 0x140f11310  game/ai/ProcessLists.cpp:6589

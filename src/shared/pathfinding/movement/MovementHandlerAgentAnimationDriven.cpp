@@ -221,12 +221,12 @@ void MovementHandlerAgentAnimationDriven_RegisterWithController(UnkObject* self,
 }
 
 // @f4 0x140280d20  shared/pathfinding/movement/MovementHandlerAgentAnimationDriven.cpp:108
-struct Obj {
+struct MovementHandlerAgentAnimationDriven {
     char m_pad_0x0[0x58];
     void* pRegisterInterface;
 };
 
-void MovementHandlerAgentAnimationDriven_UnregisterWithController(Obj* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }
+void MovementHandlerAgentAnimationDriven_UnregisterWithController(MovementHandlerAgentAnimationDriven* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }
 
 // @f4 0x140280d40  shared/pathfinding/movement/MovementHandlerAgentAnimationDriven.cpp:120
 namespace ns_MovementHandlerAgentAnimationDriven_GetAgentType {
@@ -240,7 +240,7 @@ void* MovementHandlerAgentAnimationDriven_GetAgentType()
 {
     if ((S2_MovementHandlerAgentAnimationDriven & 1) == 0)
     {
-        S2_MovementHandlerAgentAnimationDriven = S2_MovementHandlerAgentAnimationDriven | 1;
+        S2_MovementHandlerAgentAnimationDriven |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentAnimationDriven, "Animation Driven Handler Agent");
         atexit_atonexit(atexit_MovementHandlerAgentAnimationDriven_QClassAgentType_typeString);
     }
@@ -260,7 +260,7 @@ void* MovementHandlerAgentAnimationDriven_QClassAgentType()
 {
     if ((S2_MovementHandlerAgentAnimationDriven & 1) == 0)
     {
-        S2_MovementHandlerAgentAnimationDriven = S2_MovementHandlerAgentAnimationDriven | 1;
+        S2_MovementHandlerAgentAnimationDriven |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentAnimationDriven, "Animation Driven Handler Agent");
         atexit_atonexit(atexit_MovementHandlerAgentAnimationDriven_QClassAgentType_typeString);
     }
@@ -735,12 +735,10 @@ struct EntryOwner
 unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_MovementAgent_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(self, self->pTable, index, item, arg3, arg4);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(self, self->pTable, index, item, arg3, arg4);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_MovementAgent(self);
@@ -1087,7 +1085,6 @@ void BSTScatterTableBase_dtor_MovementAgent();
 void BSTScatterTable_dtor_MovementAgent(void)
 {
     BSTScatterTableBase_dtor_MovementAgent();
-    return;
 }
 
 // @f4 0x140281de0  bscore/BSTScatterTable.h:1024
@@ -1458,7 +1455,6 @@ void MovementUtils_ComputeDirectionFromEulerAngles();
 void MovementVector_GetDirection(void)
 {
     MovementUtils_ComputeDirectionFromEulerAngles();
-    return;
 }
 }   // namespace ns_MovementVector_GetDirection
 
@@ -1860,14 +1856,14 @@ void MovementVector::SetDirectionAndSpeed(const NiPoint3& arDirectionAndSpeed) {
 }   // namespace ns_MovementVector_SetDirectionAndSpeed_MovementHandlerAgentAnimationDriven
 
 // @f4 0x140282a50  bspathfinding/bspathingstreamhelper.h:314
-class FloatWriter
+class BSPathingStreamWrite
 {
 public:
-    virtual ~FloatWriter();
+    virtual ~BSPathingStreamWrite();
     virtual bool DoWrite(float value);
 };
 
-bool BSPathingStream_Trait_NiPoint3_Write(FloatWriter* arStream, const Vector3& arVal)
+bool BSPathingStream_Trait_NiPoint3_Write(BSPathingStreamWrite* arStream, const Vector3& arVal)
 {
     arStream->DoWrite(arVal.x);
     arStream->DoWrite(arVal.y);

@@ -122,7 +122,7 @@ void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint
     uint32_t *v4;
     int index;
 
-    if (2 < (uint8_t)cacheToDestruct[9]) {
+    if (2 < cacheToDestruct[9]) {
         w_v1.v = *(uint32_t *)(cacheToDestruct + 0x24);
         v2 = *(uint32_t **)(tl + 0x30);
         if ((*v2 & w_v1.v) != 0) {
@@ -133,12 +133,11 @@ void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint
                     v3 = *(int64_t **)(v4 + 4);
                     (*(void (**)(int64_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint32_t))(*v3 + 0x20))(v3,tl,sharedData,cdBodyA,cdBodyB,cacheToDestruct,reason);
                 }
-                index = index + 1;
-                v4 = v4 + 4;
+                ++index;
+                v4 += 4;
             } while (index < (int)v2[1]);
         }
     }
-    return;
 }
 
 // @f4 0x141787380  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.inl:171
@@ -162,12 +161,11 @@ void hknpManifoldCollisionCache::_fireManifoldDestroyed(hknpSimulationThreadCont
     uint8_t * a4 = (uint8_t *)&cdBodyB;
     uint32_t a5 = (uint32_t)reason;
     struct { uint32_t v; } w_v1;
-    uint32_t *v2;
     int64_t *v3;
     uint32_t *v4;
     int index;
 
-    v2 = *(uint32_t **)(a1 + 0x30);
+    uint32_t *v2 = *(uint32_t **)(a1 + 0x30);
     w_v1.v = *(uint32_t *)(self + 0x24);
     if ((*v2 & w_v1.v) != 0) {
         index = 0;
@@ -177,10 +175,9 @@ void hknpManifoldCollisionCache::_fireManifoldDestroyed(hknpSimulationThreadCont
                 v3 = *(int64_t **)(v4 + 4);
                 (*(void (**)(int64_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint32_t))(*v3 + 0x20))(v3,a1,a2,a3,a4,self,a5);
             }
-            index = index + 1;
-            v4 = v4 + 4;
+            ++index;
+            v4 += 4;
         } while (index < (int)v2[1]);
     }
-    return;
 }
 }   // namespace ns_hknpManifoldCollisionCache_fireManifoldDestroyed_hknpConvexConvexCollisionDetector

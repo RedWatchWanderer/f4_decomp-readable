@@ -1194,14 +1194,14 @@ void CombatAimController::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 
 // @f4 0x140ff0d40  game/ai/combat/CombatAimController.cpp:498
 namespace ns_CombatAimController_LoadGame {
-struct SaveStream;
+struct BGSLoadGameBuffer;
 struct CombatAimController;
 
-void CombatObjectT_LoadGame_CombatObject(CombatAimController* component, SaveStream* stream);
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* destination, uint32_t size, uint32_t alignment);
-void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveStream* stream, void* destination);
-void CombatFlagsT_int_LoadGame(void* member, SaveStream* stream);
-void AITimer_LoadGame(void* member, SaveStream* stream);
+void CombatObjectT_LoadGame_CombatObject(CombatAimController* component, BGSLoadGameBuffer* stream);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* destination, uint32_t size, uint32_t alignment);
+void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* stream, void* destination);
+void CombatFlagsT_int_LoadGame(void* member, BGSLoadGameBuffer* stream);
+void AITimer_LoadGame(void* member, BGSLoadGameBuffer* stream);
 
 class CombatController;
 struct CombatAimController
@@ -1217,11 +1217,11 @@ struct CombatAimController
     uint32_t Flags;
     uint32_t UpdateTimer_fStartTime;
 
-    void CombatAimController_LoadGame(SaveStream* stream);
+    void CombatAimController_LoadGame(BGSLoadGameBuffer* stream);
 };
 
 // Reads the component's saved fields from the stream.
-void CombatAimController::CombatAimController_LoadGame(SaveStream* apLoadGameBuffer)
+void CombatAimController::CombatAimController_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(this, apLoadGameBuffer);
     pCombatController = 0;
@@ -2319,9 +2319,7 @@ extern uint8_t CombatProjectileAimController_CalculateFireLocationOffset(uint64_
 
 uint8_t CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex(uint64_t apActor, uint64_t aEquipIndex, uint64_t arStance, NiPoint3* arActorLocation, uint64_t arActorRotation, uint64_t arAimAngles, NiPoint3* arFireLocation)
 {
-  uint32_t calculateFireLocationOffset;
-
-  calculateFireLocationOffset = CombatProjectileAimController_CalculateFireLocationOffset(apActor, aEquipIndex, arStance, arAimAngles, (uint64_t)arFireLocation);
+  uint32_t calculateFireLocationOffset = CombatProjectileAimController_CalculateFireLocationOffset(apActor, aEquipIndex, arStance, arAimAngles, (uint64_t)arFireLocation);
   ActorUtils_ApplyActorRotation(arActorRotation, (uint64_t)arFireLocation);
   *arFireLocation += *arActorLocation;
   return calculateFireLocationOffset;
@@ -2606,93 +2604,93 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
     unsigned char t1;
     __int64 t31;
     unsigned int t33;
-    v1007 = (unsigned int)((int)(*(int*)BSFixedString_QEmptyString_local_static_guard));
-    v1008 = (__int64)((__int64)(self));
+    v1007 = (unsigned int)(*(int*)BSFixedString_QEmptyString_local_static_guard);
+    v1008 = self;
     t1 = (unsigned char)((unsigned char)(v1007) & (unsigned char)1);
     if (t1 == (unsigned char)0) {
-        v1009 = (unsigned int)(v1007 | (unsigned int)1);
-        v1010 = (__int64)((__int64)"");
-        v1011 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
+        v1009 = v1007 | (unsigned int)1;
+        v1010 = (__int64)"";
+        v1011 = (__int64)BSFixedString_QEmptyString_empty;
         *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1009);
-        BSFixedString_ctor_char((__int64)(v1011), (__int64)(v1010));
+        BSFixedString_ctor_char(v1011, v1010);
         atexit((void(*)())(uintptr_t)atexit_BSFixedString_QEmptyString_empty);
     }
-    v1039 = (__int64)((__int64)(*(__int64*)BSFixedString_QEmptyString_empty));
-    if ((__int64)*(__int64*)((char*)(v1008) + 200) != v1039) {
+    v1039 = *(__int64*)BSFixedString_QEmptyString_empty;
+    if (*(__int64*)((char*)(v1008) + 200) != v1039) {
         v1040 = *(HandleManager**)((char*)(v1008) + 16);
-        v1041 = (unsigned int)((unsigned int)0);
+        v1041 = (unsigned int)0;
         if (v1040 != (__int64)0) {
-            count2 = (unsigned int)v1040->count;
+            count2 = v1040->count;
             table2 = (__int64)v1040->table;
-            v1044 = (__int64)((__int64)BSUntypedPointerHandle_21_5_hNull);
+            v1044 = (__int64)BSUntypedPointerHandle_21_5_hNull;
             v_lh0 = (int)(count2);
-            v1045 = (__int64)((__int64)&v_lh0);
-            v1046 = (__int64)((table2 != (__int64)0) ? v1044 : v1045);
-            *(__int64*)((char*)((__int64)&spattacker) + 16) = (__int64)(table2);
+            v1045 = (__int64)&v_lh0;
+            v1046 = (table2 != (__int64)0) ? v1044 : v1045;
+            *(__int64*)((char*)((__int64)&spattacker) + 16) = table2;
             v1047 = (unsigned int)(*(int*)((char*)(v1046)));
             *(int*)((char*)((__int64)&spattacker) + 24) = (int)(v1047);
-            v1048 = (__int64)((__int64)&spattacker + (__int64)16);
+            v1048 = (__int64)&spattacker + (__int64)16;
         } else {
-            *(__int64*)((char*)((__int64)&spattacker) + 32) = (__int64)(v1041);
+            *(__int64*)((char*)((__int64)&spattacker) + 32) = v1041;
             *(int*)((char*)((__int64)&spattacker) + 40) = (int)((unsigned int)(v1041));
-            v1048 = (__int64)((__int64)&spattacker + (__int64)32);
+            v1048 = (__int64)&spattacker + (__int64)32;
         }
-        v1049 = (__int64)(*(__int64*)((char*)(v1048)));
+        v1049 = *(__int64*)((char*)(v1048));
         v1039 = (unsigned int)(*(int*)((char*)(v1048) + 8));
-        *(__int64*)((char*)((__int64)&spattacker)) = (__int64)(v1041);
-        *(__int64*)((char*)((__int64)&spattacker) + 48) = (__int64)(v1049);
+        *(__int64*)((char*)((__int64)&spattacker)) = v1041;
+        *(__int64*)((char*)((__int64)&spattacker) + 48) = v1049;
         *(int*)((char*)((__int64)&spattacker) + 56) = (int)((unsigned int)(v1039));
         if ((unsigned int)(v1039) != (unsigned int)0) {
-            v1050 = (__int64)((__int64)&spattacker);
-            v1051 = (__int64)((__int64)&spattacker + (__int64)56);
-            v1039 = (__int64)BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((__int64)(v1051), (__int64)(v1050));
-            v1041 = (__int64)(*(__int64*)((char*)((__int64)&spattacker)));
-            v1049 = (__int64)(v1041);
-            *(__int64*)((char*)((__int64)&spattacker) + 8) = (__int64)(v1041);
+            v1050 = (__int64)&spattacker;
+            v1051 = (__int64)&spattacker + (__int64)56;
+            v1039 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(v1051, v1050);
+            v1041 = *(__int64*)((char*)((__int64)&spattacker));
+            v1049 = v1041;
+            *(__int64*)((char*)((__int64)&spattacker) + 8) = v1041;
         } else {
-            *(__int64*)((char*)((__int64)&spattacker) + 8) = (__int64)(v1049);
+            *(__int64*)((char*)((__int64)&spattacker) + 8) = v1049;
         }
         if (v1049 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1049) + 768) != (__int64)0) {
-                v1065 = (__int64)(v1049);
-                v1039 = (__int64)(__int64)((Actor *)v1065)->Get3D();
+            if (*(__int64*)((char*)(v1049) + 768) != (__int64)0) {
+                v1065 = v1049;
+                v1039 = (__int64)((Actor *)v1065)->Get3D();
                 if (v1039 != (__int64)0) {
-                    v1078 = (__int64)((__int64)(*(__int64*)FixedStrings_strProjectileNode));
-                    if ((__int64)*(__int64*)((char*)(v1008) + 200) == v1078) {
+                    v1078 = *(__int64*)FixedStrings_strProjectileNode;
+                    if (*(__int64*)((char*)(v1008) + 200) == v1078) {
                         v1080 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 48));
-                        v1081 = (__int64)(v1049);
-                        v1082 = (__int64)(*(__int64*)((char*)(v1049) + 768));
-                        v1087 = (__int64)(__int64)(&((Actor *)v1081)->GetBiped());
-                        v1096 = (unsigned int)(v1080);
-                        v1097 = (__int64)(v1049);
-                        v1098 = (__int64)(v1087);
-                        v1099 = (__int64)(v1082);
-                        v1104 = (__int64)AIProcess_GetWeaponBone((__int64)(v1099), (__int64)(v1097), (__int64)(v1098), (int)((int)(v1096)));
+                        v1081 = v1049;
+                        v1082 = *(__int64*)((char*)(v1049) + 768);
+                        v1087 = (__int64)(&((Actor *)v1081)->GetBiped());
+                        v1096 = v1080;
+                        v1097 = v1049;
+                        v1098 = v1087;
+                        v1099 = v1082;
+                        v1104 = AIProcess_GetWeaponBone(v1099, v1097, v1098, (int)(v1096));
                         if (v1104 != (__int64)0) goto LocalL;
                     }
-                    v1116 = (__int64)(v1049);
-                    v1104 = (__int64)(__int64)((Actor *)v1116)->Get3D();
+                    v1116 = v1049;
+                    v1104 = (__int64)((Actor *)v1116)->Get3D();
                     LocalL:;
-                    v1128 = (unsigned char)((unsigned char)1);
-                    v1129 = (__int64)(v1008 + (__int64)200);
-                    v1130 = (__int64)(v1104);
+                    v1128 = (unsigned char)1;
+                    v1129 = v1008 + (__int64)200;
+                    v1130 = v1104;
                     v1131 = (unsigned int)(v1128);
                     objectByName = (__int64)BSUtilities_GetObjectByName((void*)(v1130), (void*)(v1129), true, true);
-                    v1145 = (__int64)(v1008 + (__int64)184);
-                    v1146 = (__int64)(objectByName);
-                    v1039 = (__int64)NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra((__int64)(v1145), (__int64)(v1146));
+                    v1145 = v1008 + (__int64)184;
+                    v1146 = objectByName;
+                    v1039 = NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra(v1145, v1146);
                 }
             }
         }
         if (v1041 != (__int64)0) {
-            v1160 = (__int64)(v1041 + (__int64)32);
-            v1161 = (unsigned int)((int)(-1));
-            t31 = (__int64)((__int64)&*(int*)((char*)(v1160) + 8));
+            v1160 = v1041 + (__int64)32;
+            v1161 = (unsigned int)(-1);
+            t31 = (__int64)&*(int*)((char*)(v1160) + 8);
             v1039 = (__int64)(uint32_t)_InterlockedDecrement((long*)(t31));
-            t33 = (unsigned int)((unsigned int)(v1039) & 1023);
+            t33 = (unsigned int)(v1039) & 1023;
             if (t33 == (unsigned int)0) {
-                v1163 = (__int64)(*(__int64*)((char*)(v1160)));
-                v1039 = (__int64)((NiRefObject*)(v1160))->DeleteThis();
+                v1163 = *(__int64*)((char*)(v1160));
+                v1039 = ((NiRefObject*)(v1160))->DeleteThis();
             }
         }
     }
@@ -2834,12 +2832,12 @@ CombatDisableAimController::CombatDisableAimController(void* apCombatController,
 
 // @f4 0x140ff4c10  game/ai/combat/CombatAimController.cpp:1516
 namespace ns_CombatDisableAimController_dtor {
-struct CombatAimState;
+struct CombatController;
 struct CombatAimController
 {
     const void* dispatch;
     uintptr_t referenceState;
-    CombatAimState* pCombatController;
+    CombatController* pCombatController;
     uint8_t controllerState[0x1c];
     uint32_t Flags;
 };
@@ -2849,7 +2847,7 @@ extern const void* CombatAimController_vftable[];
 extern const void* CombatAimControllerBase_vftable[];
 
 void CombatDisableAimController_SetAttackingDisabled(CombatAimController* controller, uint32_t state);
-void CombatController_RemoveAimController(CombatAimState* aimState, CombatAimController* controller);
+void CombatController_RemoveAimController(CombatController* aimState, CombatAimController* controller);
 void CombatObjectBase_dtor(CombatAimController* controller);
 
 void CombatDisableAimController_dtor(CombatAimController* controller)
@@ -2861,7 +2859,7 @@ void CombatDisableAimController_dtor(CombatAimController* controller)
     }
 
     controller->dispatch = CombatAimController_vftable;
-    CombatAimState* aimState = controller->pCombatController;
+    CombatController* aimState = controller->pCombatController;
     if (aimState)
     {
         CombatController_RemoveAimController(aimState, controller);
@@ -3143,7 +3141,7 @@ void CombatAimController_ctor(CombatMatchTargetAimController*, unsigned __int64,
 
 CombatMatchTargetAimController* CombatMatchTargetAimController_ctor(CombatMatchTargetAimController* apThis, unsigned __int64 apCombatController, BSPointerHandle_Actor* ahTarget, unsigned int aePriority)
 {
-	CombatAimController_ctor(apThis, apCombatController, (unsigned int)aePriority);
+	CombatAimController_ctor(apThis, apCombatController, aePriority);
 	apThis->pVtable = CombatMatchTargetAimController_vftable;
 	apThis->hTarget = ahTarget->iBits;
 	return apThis;
@@ -5068,8 +5066,6 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *self,int64_t argument2)
 
 {
-  int64_t value1;
-
   *(uint32_t *)(self + 1) = 0;
   *self = (uint64_t)NiRefObject_vftable;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
@@ -5113,7 +5109,7 @@ uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *self
   *(uint64_t *)((int64_t)self + 0xac) = *(uint64_t *)(argument2 + 0xac);
   *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fAimVariance = *(uint32_t *)(argument2 + 0xb4);
   self[0x17] = *(uint64_t *)(argument2 + 0xb8);
-  value1 = *(int64_t *)(argument2 + 0xb8);
+  int64_t value1 = *(int64_t *)(argument2 + 0xb8);
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 8)));
   }
@@ -5270,7 +5266,7 @@ uint64_t CombatProjectileAimController_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
         return CombatObjectBase_dtor(self);
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);

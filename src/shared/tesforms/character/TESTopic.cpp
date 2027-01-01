@@ -939,24 +939,24 @@ namespace ns_TESTopic_RemoveTopicInfo {
 // Clears the slot that holds the given item and, when one was found, refreshes the owner and tells every
 // remaining item its slot number.
 
-class SlotItem;
+class TESTopicInfo;
 
 class TESTopic
 {
 public:
-    void TESTopic_RemoveTopicInfo(SlotItem* item);
+    void TESTopic_RemoveTopicInfo(TESTopicInfo* item);
 
     char       unknown_00[0x50];
-    SlotItem** pTopicInfosA;               // 0x50
+    TESTopicInfo** pTopicInfosA;               // 0x50
     uint32_t   unknown_58;
     uint32_t   unknown_5c;
     uint32_t   uiNumTopicInfos;               // 0x60
 };
 
 void TESTopic_Compact(TESTopic* owner, uint32_t flags);
-void TESTopicInfo_SetInfoIndex(SlotItem* item, uint16_t slot);
+void TESTopicInfo_SetInfoIndex(TESTopicInfo* item, uint16_t slot);
 
-void TESTopic::TESTopic_RemoveTopicInfo(SlotItem* apInfo)
+void TESTopic::TESTopic_RemoveTopicInfo(TESTopicInfo* apInfo)
 {
     uint32_t zero = 0;
     bool bfound = false;
@@ -1121,8 +1121,7 @@ uint64_t TESTopic_GetMatchingInfo_TESTopicInfo(uint64_t, uint64_t, uint64_t, uin
 
 uint64_t TESTopic_GetMatchingInfo(uint64_t self, uint64_t apSpeaker, uint64_t apTarget)
 {
-    bool bInfoRefusal;
-    bInfoRefusal = false;
+    bool bInfoRefusal = false;
     const uint64_t info = TESTopic_GetMatchingInfo_TESTopicInfo(self, reinterpret_cast<uintptr_t>(&bInfoRefusal), apSpeaker, apTarget, static_cast<uint8_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0));
     const uint8_t value3 = bInfoRefusal;
     return (value3 != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : info;
@@ -1551,18 +1550,16 @@ uint64_t TESTopic_InfoTree_ctor(uint64_t, uint64_t, uint64_t);
 void TESTopic_InitInfoTree(int64_t self)
 
 {
-  uint32_t uiNumTopicInfos2;
-  int64_t value2;
   uint64_t uiNumTopicInfos3;
 
-  value2 = *(int64_t *)&((fields::TESTopic *)self)->pInfoTree;
+  int64_t value2 = *(int64_t *)&((fields::TESTopic *)self)->pInfoTree;
   if (value2 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
   }
-  uiNumTopicInfos2 = ((fields::TESTopic *)self)->uiNumTopicInfos;
+  uint32_t uiNumTopicInfos2 = ((fields::TESTopic *)self)->uiNumTopicInfos;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
@@ -1573,13 +1570,12 @@ void TESTopic_InitInfoTree(int64_t self)
     return;
   }
   *(uint64_t *)&((fields::TESTopic *)self)->pInfoTree = 0;
-  return;
 }
 }   // namespace ns_TESTopic_InitInfoTree
 
 // @f4 0x14061c4b0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1590,7 +1586,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESTopic_lambda_8de6e4b6_operator_call(void* self, Closable21e* apAlias)
+int TESTopic_lambda_8de6e4b6_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2589,7 +2585,6 @@ void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
         return;
     }
     *reinterpret_cast<uint64_t*>(value6) = apResponse;
-    return;
 }
 }   // namespace ns_DialogueItem_InsertResponse
 
@@ -2873,7 +2868,6 @@ void BSRandom_UnsignedInt_uint_2(unsigned int, unsigned int);
 void RandomUnsignedInt(unsigned int aiMin, unsigned int aiMax)
 {
     BSRandom_UnsignedInt_uint_2(aiMin, aiMax);
-    return;
 }
 
 // @f4 0x14061e670  bscore/BSTScatterTable.h:916

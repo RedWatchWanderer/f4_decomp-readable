@@ -220,7 +220,7 @@ TESDataHandler::TESDataHandler()
         BSTArrayHeapAllocator_ctor(cur);
         BSTArrayBase_ctor((uint8_t*)cur + 0x10);
         cur = (uint8_t*)cur + 0x18;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     StoreGroup0((uint8_t*)this + 0xf58, NiTPrimitiveArray_TESObjectCELL_vftable);
     StoreGroup0((uint8_t*)this + 0xf70, NiTPrimitiveArray_BGSAddonNode_vftable);
@@ -1547,7 +1547,7 @@ void TES::LoadCell(TESObjectCELL* cell)
 
         bool ballowChanges = false;
         const uint32_t threadLoadFlag = 1;
-        if ((static_cast<uint8_t>(pSaveLoadGame->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1)) {
+        if (static_cast<uint8_t>(pSaveLoadGame->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1) {
             ballowChanges = (BGSSaveLoadGame_iThreadSpecificFlags & threadLoadFlag) == 0;
             BGSSaveLoadGame_iThreadSpecificFlags |= threadLoadFlag;
         }
@@ -1587,14 +1587,13 @@ void TES::LoadCell(TESObjectCELL* cell)
             TESWorldSpace_UnLoadCell(cell->worldSpace, cell);
         }
 
-        if ((static_cast<uint8_t>(pSaveLoadGame->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1)) {
+        if (static_cast<uint8_t>(pSaveLoadGame->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1) {
             if (!ballowChanges) {
                 BGSSaveLoadGame_iThreadSpecificFlags |= threadLoadFlag;
             } else {
                 BGSSaveLoadGame_iThreadSpecificFlags &= ~threadLoadFlag;
             }
         }
-
     }
     BSTaskThread_sDoPauseSleep = false;
 }
@@ -5790,7 +5789,6 @@ private:
 };
 
 namespace BSResource {
-
 // src: PC_PDB_2019
 enum ErrorCode {
     kSuccess = 0
@@ -5862,7 +5860,6 @@ private:
 
 ErrorCode GetOrCreateStream(const char* filename, BSTSmartPointer<Stream>& stream,
                             bool writable, Location* location);
-
 }
 
 // src: PC_PDB_2019
@@ -5901,7 +5898,6 @@ private:
 extern StartsEnabledQuestTable StartsEnabledQuestsMap_at_8;
 
 namespace {
-
 // src: PC_PDB_2019 0x14011dd10
 void LoadInStartsEnabledQuestsForFile(TESFile* apFile)
 {
@@ -5923,10 +5919,9 @@ void LoadInStartsEnabledQuestsForFile(TESFile* apFile)
 
         unsigned int size = spstream->totalSize;
         if (size) {
-            uint64_t uiread;
             MemoryManager::AutoScrapBuffer buff(size, 8);
             unsigned int* pIDs = static_cast<unsigned int*>(buff.pPtr);
-            uiread = 0;
+            uint64_t uiread = 0;
             spstream->Read(pIDs, size, uiread);
             if (uiread == size) {
                 if (unsigned int count = size / sizeof(*pIDs)) {
@@ -5941,7 +5936,6 @@ void LoadInStartsEnabledQuestsForFile(TESFile* apFile)
         spstream->Close();
     }
 }
-
 }
 }   // namespace ns_LoadInStartsEnabledQuestsForFile
 
@@ -6268,7 +6262,6 @@ namespace
 
 // @f4 0x1401205e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_f1eb1234 {
-
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -6319,7 +6312,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -6533,7 +6526,7 @@ public:
         {
             uiExpected = uiCurrent;
             uiNew = uiExpected - 0x1000;
-            uiCurrent = (unsigned int)_InterlockedCompareExchange(&m_uiFlags, (long)uiNew, (long)uiExpected);
+            uiCurrent = _InterlockedCompareExchange(&m_uiFlags, (long)uiNew, (long)uiExpected);
         } while (uiCurrent != uiExpected);
         return uiNew & 0xFFFFF000;
     }

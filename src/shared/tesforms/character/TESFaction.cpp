@@ -981,7 +981,6 @@ class TESFaction;
 
 class TESFaction
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -1016,11 +1015,11 @@ void TESFaction::SetPCAnEnemy(bool abVal, bool abClearCrime)
 {
 	if ((unsigned char)abVal)
 	{
-	data = data | 8;
+	data |= 8;
 	}
 	else
 	{
-	data = data & 0xfffffff7;
+	data &= 0xfffffff7;
 	}
 	V13(2);
 	if ((unsigned char)((unsigned char)abVal))
@@ -1103,7 +1102,6 @@ class TESFaction;
 
 class TESFaction
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -1127,7 +1125,7 @@ public:
 
 void TESFaction::AddMinorCrime(int aiCount)
 {
-	iMinorCrime = iMinorCrime + (unsigned int)aiCount;
+	iMinorCrime += (unsigned int)aiCount;
 	AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_AddMinorCrime
@@ -1173,7 +1171,6 @@ class TESFaction;
 
 class TESFaction
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -1197,7 +1194,7 @@ public:
 
 void TESFaction::AddMajorCrime(int aiCount)
 {
-	iMajorCrime = iMajorCrime + (unsigned int)aiCount;
+	iMajorCrime += (unsigned int)aiCount;
 	AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_AddMajorCrime
@@ -1473,18 +1470,18 @@ void TESFaction_LoadGame(TESFaction* apThis, BGSLoadFormBuffer* apLoadGameBuffer
 {
 	TESForm_LoadGame();
 	TESReactionForm_LoadGame(&apThis->k30, apLoadGameBuffer);
-	if (((unsigned char)(apLoadGameBuffer->iChangeFlags >> 1) & 1))
+	if ((unsigned char)(apLoadGameBuffer->iChangeFlags >> 1) & 1)
 	{
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k58, 4, 4);
 	}
-	if ((apLoadGameBuffer->iChangeFlags & 0x80000000))
+	if (apLoadGameBuffer->iChangeFlags & 0x80000000)
 	{
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->iMajorCrime, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->iMinorCrime, 4, 4);
 	AITimeStamp_LoadGame(&apThis->fResistArrestTimeStamp, apLoadGameBuffer);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->kfc, 4, 4);
 	}
-	if (((unsigned char)(apLoadGameBuffer->iChangeFlags >> 0x1e) & 1))
+	if ((unsigned char)(apLoadGameBuffer->iChangeFlags >> 0x1e) & 1)
 	{
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->kd8, 4, 4);
 	}
@@ -2653,8 +2650,8 @@ bool TESForm_InitItemTT_BGSOutfit_TESForm_DefaultFormIDResolver_BGSOutfit(uint64
     bool bresult;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(apData);
     *reinterpret_cast<uint32_t*>(auiID) = value101;
-    if (!(value101 == 0)) {
-        if (!(apOwner == 0)) {
+    if (value101 != 0) {
+        if (apOwner != 0) {
             const uint64_t callResult351 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(auiID) | 0xffffffffu));
             TESForm_AddCompileIndex(auiID, callResult351);
             const uint32_t value511 = *reinterpret_cast<const uint32_t*>(auiID);

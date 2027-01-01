@@ -241,7 +241,7 @@ extern "C" void BGSEntryPointFunction_MultiplyValueFunction(TESObjectREFR* apPer
     }
     float* pvalue = *reinterpret_cast<float**>(r9);
     float xmm0 = rbx->unk18;
-    xmm0 = xmm0 * *pvalue;
+    xmm0 *= *pvalue;
     *pvalue = xmm0;
     SendPerkEntryRun(rbx, 0, apPerkOwner);
 }
@@ -1208,11 +1208,10 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void BGSEntryPointFunctionDataAVAndValue_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x18);
-    outputValue1 = value61;
-    if (!(value61 == 0)) {
-        if (!(apOwner == 0)) {
+    uint32_t outputValue1 = value61;
+    if (value61 != 0) {
+        if (apOwner != 0) {
             const uint64_t callResult341 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint32_t value521 = outputValue1;
@@ -1394,11 +1393,10 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void BGSEntryPointFunctionDataSpellItem_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x18);
-    outputValue1 = value61;
-    if (!(value61 == 0)) {
-        if (!(apOwner == 0)) {
+    uint32_t outputValue1 = value61;
+    if (value61 != 0) {
+        if (apOwner != 0) {
             const uint64_t callResult341 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint32_t value521 = outputValue1;
@@ -1746,7 +1744,7 @@ bool BGSEntryPointFunctionDataActivateChoice::LoadImpl(TESFile* apFile)
 
 // @f4 0x140562b00  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1757,7 +1755,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSEntryPointFunction_lambda_ba46875e_operator_call(void* self, Closable21e* apAlias)
+int BGSEntryPointFunction_lambda_ba46875e_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2113,7 +2111,7 @@ void BGSLocalizedString_ctor(void*);
 BGSEntryPointFunctionDataText* BGSEntryPointFunctionDataText_ctor(BGSEntryPointFunctionDataText* apThis, unsigned __int64 apParent, unsigned short ausID)
 {
 	apThis->pParent = apParent;
-	apThis->ID = (unsigned short)ausID;
+	apThis->ID = ausID;
 	apThis->pVtable = BGSEntryPointFunctionDataText_vftable;
 	BGSLocalizedString_ctor(&apThis->cText);
 	return apThis;

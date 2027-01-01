@@ -272,7 +272,6 @@ void hkDebugDisplay_clear(int64_t self)
   EnterCriticalSection((void *)(*(uint64_t *)&((fields::hkDebugDisplay *)self)->m_arrayLock));
   *(uint32_t *)&((fields::hkDebugDisplay *)self)->m_debugDisplayHandlers_m_size = 0;
                      LeaveCriticalSection((void *)(*(uint64_t *)&((fields::hkDebugDisplay *)self)->m_arrayLock));
-  return;
 }
 }   // namespace ns_hkDebugDisplay_clear
 

@@ -20,11 +20,10 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpDeformableFixedConstraintData(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpDeformableFixedConstraintData_vftable);
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthkpDeformableFixedConstraintData
 

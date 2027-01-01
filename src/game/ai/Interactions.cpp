@@ -196,7 +196,7 @@ unsigned int MountInteraction_QExpectedSitSleepState(const MountInteraction*)
 }   // namespace ns_MountInteraction_QExpectedSitSleepState
 
 // @f4 0x140e93a40  game/ai/Interactions.cpp:71
-struct Self {
+struct MountInteraction {
     void* f00;
     void* f08;
     int hActor;
@@ -204,7 +204,7 @@ struct Self {
 };
 
 // src: reasoned — copies the field at 0x14 through an out pointer
-int* MountInteraction_GetTargetActorHandle(Self* self, int* out)
+int* MountInteraction_GetTargetActorHandle(MountInteraction* self, int* out)
 {
     *out = self->hTargetRefr;
     return out;
@@ -466,7 +466,6 @@ void MountInteraction_EndMountState();
 void MountInteraction_EndInteractionFinalizeImpl(void)
 {
     MountInteraction_EndMountState();
-    return;
 }
 
 // @f4 0x140e93ea0  game/ai/Interactions.cpp:165

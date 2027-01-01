@@ -116,7 +116,7 @@ __forceinline void Help_1(__int64& v1001, __int64& v1002)
 {
     __int64 v_lh0;
     v1001 = ((__int64)&v_lh0);
-    v1002 = (__int64)((__int64)AnimSoundMap_at_8);
+    v1002 = (__int64)AnimSoundMap_at_8;
 }
 
 void BGSAnimSoundStateManager_Update(void)
@@ -124,7 +124,7 @@ void BGSAnimSoundStateManager_Update(void)
     __int64 v1001;
     __int64 v1002;
     Help_1(v1001, v1002);
-    BSTScatterTableBase_ConditionalRemoveImpl_RefAnimSounds((__int64)(v1002), (__int64)(v1001));
+    BSTScatterTableBase_ConditionalRemoveImpl_RefAnimSounds(v1002, v1001);
     return;
 }
 }   // namespace ns_BGSAnimSoundStateManager_Update

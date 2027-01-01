@@ -1020,42 +1020,41 @@ void AlarmPackage::Copy(TESForm * apCopy)
     int64_t *v1;
     uint8_t *this_00;
     uint64_t v2;
-    int64_t v3;
     uint64_t *v4;
     uint64_t *v5;
 
     ((TESForm *)(self))->TESForm::Copy((TESForm *)(a1));
-    v3 = *(int64_t *)(self + 0xd0);
+    int64_t v3 = *(int64_t *)(self + 0xd0);
     while (v3 != 0) {
         v3 = *(int64_t *)(*(int64_t *)(self + 0xd0) + 8);
         *(uint64_t *)(*(int64_t *)(self + 0xd0) + 8) = 0;
         this_00 = *(uint8_t **)(self + 0xd0);
-        if (this_00 != (uint8_t *)0x0) {
+        if (this_00 != nullptr) {
             BSSimpleList_Crime_RemoveAll(this_00,(vfunc_t *)0x0, (uint8_t *)0x0);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
         }
         *(int64_t *)(self + 0xd0) = v3;
     }
     *(uint64_t *)(self + 200) = 0;
     v3 = RTDynamicCast(a1,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&AlarmPackage_RTTI_Type_Descriptor),0);
     if (v3 != 0) {
-        for (v1 = (int64_t *)(v3 + 200); (v1 != (int64_t *)0x0 && (v3 = *v1, v3 != 0)); v1 = (int64_t *)v1[1]) {
+        for (v1 = (int64_t *)(v3 + 200); (v1 != nullptr && (v3 = *v1, v3 != 0)); v1 = (int64_t *)v1[1]) {
             if (*(int64_t *)(self + 200) != 0) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                 }
-                v4 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false))));
-                if (v4 != (uint64_t *)0x0) {
+                v4 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false))));
+                if (v4 != nullptr) {
                     v2 = *(uint64_t *)(self + 200);
                     v4[1] = 0;
                     *v4 = v2;
                     v5 = v4;
                 }
                 else {
-                    v5 = (uint64_t *)0x0;
+                    v5 = nullptr;
                 }
                 v5[1] = *(uint64_t *)(self + 0xd0);
                 *(uint64_t **)(self + 0xd0) = v5;
@@ -1064,7 +1063,6 @@ void AlarmPackage::Copy(TESForm * apCopy)
             *(int64_t *)(self + 200) = v3;
         }
     }
-    return;
 }
 }   // namespace ns_AlarmPackage_Copy
 
@@ -1107,7 +1105,7 @@ void AlarmPackage::AddCrime(unsigned __int64 apcrime)
 	{
 	unsigned __int64 uc82 = Crimes_m_item;
 	r1->u8 = 0;
-	r1->u0 = (unsigned __int64)uc82;
+	r1->u0 = uc82;
 	v1 = r1;
 	}
 	else
@@ -1386,7 +1384,6 @@ void TESForm_InitLoadGame();
 void AlarmPackage_InitLoadGame(void)
 {
     TESForm_InitLoadGame();
-    return;
 }
 
 // @f4 0x140f516e0  game/ai/AIProcess.h:1380

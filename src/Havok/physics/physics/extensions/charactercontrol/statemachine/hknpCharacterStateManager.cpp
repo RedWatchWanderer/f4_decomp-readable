@@ -15,7 +15,7 @@ uint64_t hknpCharacterStateManager_ctor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hknpCharacterStateManager_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x8) = 0xffff0001u;
-    __stosq(reinterpret_cast<unsigned __int64*>(self + 0x10), static_cast<unsigned __int64>(static_cast<uint64_t>(0)), static_cast<uint64_t>(11));
+    __stosq(reinterpret_cast<unsigned __int64*>(self + 0x10), static_cast<uint64_t>(0), static_cast<uint64_t>(11));
     return self;
 }
 
@@ -38,13 +38,13 @@ struct LocalHkRefPtr {
 };
 
 // An object with a table of reference-counted Havok objects at +0x10.  src: reasoned
-struct HavokReferenceSlots {
+struct hknpCharacterStateManager {
     uint8_t unk00[0x10];
     LocalHkRefPtr slots[1];
 };
 
 // description (ours): (stores a reference to object in slot index)
-void hknpCharacterStateManager_registerState(HavokReferenceSlots* owner, hkReferencedObject& object, int index)
+void hknpCharacterStateManager_registerState(hknpCharacterStateManager* owner, hkReferencedObject& object, int index)
 {
     object.addReference();
     LocalHkRefPtr& slot = owner->slots[index];

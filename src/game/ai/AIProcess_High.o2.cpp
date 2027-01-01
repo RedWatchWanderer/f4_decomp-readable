@@ -144,7 +144,7 @@ extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* a
 extern "C" float fWarningTimer_uValue_str;
 
 // src: reasoned name
-struct Out
+struct GuardActorPackageData
 {
     uint8_t m_auGap00[0x10];
     union
@@ -159,7 +159,7 @@ struct Out
 };
 
 // src: reasoned name
-void AIProcess_ProcessGuardInit(void* self, void* apActor, Out* apData)
+void AIProcess_ProcessGuardInit(void* self, void* apActor, GuardActorPackageData* apData)
 {
     AIProcess_ProcessGuardStartTravelToLocation(self, apActor);
     struct Zero { uint64_t m_v; };
@@ -1172,7 +1172,6 @@ void PendingHeadTrackQueue_DoLookAt(MiddleHighProcessData* apData, layout::Actor
     *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.y) = value7;
     const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arTarget + 0x8);
     *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.z) = value9;
-    return;
 }
 
 // @f4 0x140e61600  game/ai/AIProcess_High.cpp:8719
@@ -1439,9 +1438,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void LoadGame_ReanimateData(ReanimateData* arData, uint64_t apLoadGameBuffer)
 {
-    uint32_t outputValue1;
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, reinterpret_cast<uint64_t>(arData));
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value4);
@@ -1972,59 +1970,59 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
     int t25;
     __int64 t29;
     int t31;
-    v1005 = (unsigned int)((unsigned int)0);
-    v1006 = (__int64)((__int64)(arGeo));
-    v1007 = (__int64)((__int64)(apActor));
-    if ((__int64)(apActor) != (__int64)0) {
-        nPC = (__int64)Actor_GetNPC();
-        headPart = (__int64)TESNPC_GetHeadPart_2((__int64)(nPC), (unsigned int)((unsigned int)(v1005) + (unsigned int)2));
-        v1036 = (__int64)(headPart);
+    v1005 = (unsigned int)0;
+    v1006 = arGeo;
+    v1007 = apActor;
+    if (apActor != (__int64)0) {
+        nPC = Actor_GetNPC();
+        headPart = TESNPC_GetHeadPart_2(nPC, (unsigned int)(v1005) + (unsigned int)2);
+        v1036 = headPart;
         if (headPart != (__int64)0) {
-            v1037 = (__int64)((__int64)(*(__int64*)pPlayer));
+            v1037 = *(__int64*)pPlayer;
             if (v1007 == v1037) {
                 (*(__int64*)((char*)(v1037)));
-                v1043 = (__int64)((PlayerCharacter*)(v1037))->GetCurrent3D();
+                v1043 = ((PlayerCharacter*)(v1037))->GetCurrent3D();
             } else {
                 (*(__int64*)((char*)(v1007)));
-                v1053 = (__int64)(v1007);
-                v1043 = (__int64)((TESObjectREFR*)(v1053))->Get3D();
+                v1053 = v1007;
+                v1043 = ((TESObjectREFR*)(v1053))->Get3D();
             }
-            objectByName = (__int64)BSUtilities_GetObjectByName((__int64)(v1043), (__int64)(v1036 + (__int64)368), true, true);
+            objectByName = BSUtilities_GetObjectByName(v1043, v1036 + (__int64)368, true, true);
             if (objectByName != (__int64)0) {
-                t13 = (__int64)((__int64)&*(int*)((char*)(objectByName) + 8));
+                t13 = (__int64)&*(int*)((char*)(objectByName) + 8);
                 _InterlockedIncrement((long*)(t13));
                 (*(__int64*)((char*)(objectByName)));
-                v1083 = (__int64)(objectByName);
-                v1005 = (__int64)(objectByName);
-                v1088 = (__int64)((NiObject*)(v1083))->IsGeometry();
+                v1083 = objectByName;
+                v1005 = objectByName;
+                v1088 = ((NiObject*)(v1083))->IsGeometry();
                 goto LocalL;
             }
         }
     }
-    v1088 = (__int64)(v1005);
+    v1088 = v1005;
     LocalL:;
-    v1097 = (__int64)(*(__int64*)((char*)(v1006)));
+    v1097 = *(__int64*)((char*)(v1006));
     if (v1097 != v1088) {
         if (v1088 != (__int64)0) {
-            t19 = (__int64)((__int64)&*(int*)((char*)(v1088) + 8));
+            t19 = (__int64)&*(int*)((char*)(v1088) + 8);
             _InterlockedIncrement((long*)(t19));
         }
-        *(__int64*)((char*)(v1006)) = (__int64)(v1088);
+        *(__int64*)((char*)(v1006)) = v1088;
         if (v1097 != (__int64)0) {
-            t23 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
+            t23 = (__int64)&*(int*)((char*)(v1097) + 8);
             t25 = (int)_InterlockedDecrement((long*)(t23));
-            if (t25 == (int)0) {
+            if (t25 == 0) {
                 (*(__int64*)((char*)(v1097)));
                 ((NiRefObject*)(v1097))->DeleteThis();
             }
         }
     }
     if (v1005 != (__int64)0) {
-        t29 = (__int64)((__int64)&*(int*)((char*)(v1005) + 8));
+        t29 = (__int64)&*(int*)((char*)(v1005) + 8);
         t31 = (int)_InterlockedDecrement((long*)(t29));
-        if (t31 == (int)0) {
+        if (t31 == 0) {
             (*(__int64*)((char*)(v1005)));
-            v1115 = (__int64)(v1005);
+            v1115 = v1005;
             ((vc4*)(v1115))->DeleteThis();
         }
     }
@@ -2383,17 +2381,17 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
         uichannelCount = (unsigned int)(static_cast<int>((reinterpret_cast<layout::TESRace*>(arActor->pRace))->pPhonemeTargetsA.iSize));
         if (uichannelCount == (unsigned int)0) {
             v1004 = (unsigned int)(v1002->Data.iFlags);
-            v1005 = (unsigned int)(v1004 >> (int)1);
+            v1005 = v1004 >> 1;
             t3 = (unsigned char)((unsigned char)(v1005) & (unsigned char)1);
             if (t3 != (unsigned char)0) {
-                std::atomic_signal_fence(std::memory_order_seq_cst); uichannelCount = (unsigned int)((int)43);
+                std::atomic_signal_fence(std::memory_order_seq_cst); uichannelCount = (unsigned int)(43);
             }
             std::atomic_signal_fence(std::memory_order_seq_cst); if (uichannelCount == (unsigned int)0) return;
         }
-        if ((int)v1002->pPhonemeTargetsA.iSize != (int)0) {
+        if ((int)v1002->pPhonemeTargetsA.iSize != 0) {
             v1006 = (__int64)(v1002->pPhonemeTargetsA.pBuffer);
-            v1007 = (__int64)((__int64)72 + reinterpret_cast<__int64>(arActor));
-            NonMorphFaceManagement_RequestInstanceHandle((__int64)(arData), (int)((int)(uichannelCount)), (__int64)(v1006), (__int64)(v1007));
+            v1007 = (__int64)72 + reinterpret_cast<__int64>(arActor);
+            NonMorphFaceManagement_RequestInstanceHandle((__int64)(arData), (int)(uichannelCount), v1006, v1007);
             return;
         }
     }
@@ -2574,9 +2572,7 @@ public:
 // src: PC_PDB_2019 0x140e634a0
 bool AIProcessUtils::UpdateCanDoGreetingIdleChatter(HighProcessData* apHigh)
 {
-    bool result;
-
-    result = false;
+    bool result = false;
     if (apHigh)
     {
         if (apHigh->bHasGreetingIdleChatterTicket)
@@ -2711,7 +2707,7 @@ bool RequestWeaponSubGraph_AIProcess_High(const Actor* arActorC, const IO_TASK_P
 // @f4 0x140e636c0  game/ai/AIProcess_High.cpp:2993
 namespace ns_RequestDefaultSubGraph_BSAnimationGraphManager {
 struct QueryContext;
-struct QueryKey;
+struct BSAnimationGraphManager;
 struct QueryFilter;
 struct QueryVisitor;
 struct QueryOptions;
@@ -2731,7 +2727,7 @@ struct ResultArray
 void BSTArrayBase_ctor(uint32_t* count);
 void BSTArrayBase_dtor(uint32_t* count);
 void BSScrapArrayAllocator_Deallocate(ResultArray* results);
-bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BSAnimationGraphManager_SubgraphIdentifier(QueryContext* context, const QueryKey* key,
+bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BSAnimationGraphManager_SubgraphIdentifier(QueryContext* context, const BSAnimationGraphManager* key,
                    uint32_t* resultCount, ResultArray* results,
                    const QueryFilter* filter, QueryVisitor* visitor,
                    const QueryOptions* options);
@@ -2751,7 +2747,7 @@ inline void ResultArray::Release()
     BSTArrayBase_dtor(&count);
 }
 
-bool RequestDefaultSubGraph_BSAnimationGraphManager(QueryContext* arActorC, const QueryKey* arAnimationGraphManagerC,
+bool RequestDefaultSubGraph_BSAnimationGraphManager(QueryContext* arActorC, const BSAnimationGraphManager* arAnimationGraphManagerC,
                    const QueryFilter* arePriorityC, QueryVisitor* arSubGraphHandle,
                    const QueryOptions* arSubGraphID)
 {
@@ -2778,12 +2774,10 @@ inline void decref_18(int * v1, uint64_t * home_8)
 bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriorityC,uint64_t arSubGraphHandle,uint64_t arSubGraphID)
 {
     int *v1;
-    char v2;
     bool v3;
-    uint64_t *spmanager;
 
-    spmanager = (uint64_t *)0x0;
-    v2 = reinterpret_cast<IAnimationGraphManagerHolder*>(arActorC + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spmanager));
+    uint64_t *spmanager = nullptr;
+    char v2 = reinterpret_cast<IAnimationGraphManagerHolder*>(arActorC + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spmanager));
     if (v2 != '\0') {
         v2 = RequestDefaultSubGraph_BSAnimationGraphManager(arActorC,spmanager,arePriorityC,arSubGraphHandle,arSubGraphID);
         if (v2 != '\0') {
@@ -2793,7 +2787,7 @@ bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriority
     }
     v3 = 0;
 LAB:
-    if (spmanager != (uint64_t *)0x0) {
+    if (spmanager != nullptr) {
         v1 = (int *)(spmanager + 1);
         decref_18(v1, spmanager);
     }
@@ -2988,7 +2982,7 @@ public:
     BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
         BSAnimationGraphManager* p = pPtr;
-        if (p && _InterlockedDecrement((long*)&p->refCount) == 0)
+        if (p && _InterlockedDecrement(&p->refCount) == 0)
             delete p;
     }
 };
@@ -4780,7 +4774,7 @@ bool CheckShouldWarnToLeave(Actor* apOwner, Object2* apTarget)
     if (apOwner->IsInCombat() == 0 && cell == 0)
     {
         cell = apOwner->pParentCell;
-        bool binterior = (cell != 0) ? (unsigned char)(((uint8_t)cell->m40) & 1) : false;
+        bool binterior = (cell != 0) ? (unsigned char)(cell->m40 & 1) : false;
         if ((binterior) != 0) {
                 uint16_t flags16 = *(uint16_t*)&cell->m40;
                 if (((uint8_t)(flags16 >> 9) & 1) != 0)
@@ -4790,17 +4784,17 @@ bool CheckShouldWarnToLeave(Actor* apOwner, Object2* apTarget)
                         if (apTarget->IsDead(0) == 0)
                         {
                             uint32_t state = apTarget->m130;
-                            state = state & 0x1e0000;
+                            state &= 0x1e0000;
                             if (state != 0x20000)
                             {
                                 if (Actor_IsKnockedOut(apTarget) == 0)
                                 {
                                     uint32_t state2 = apTarget->m_uFlags_Flags;
-                                    state2 = state2 >> 31;
+                                    state2 >>= 31;
                                     if (((uint8_t)state2 & 1) == 0)
                                     {
                                         uint32_t state3 = apTarget->m130;
-                                        state3 = state3 & 0x1e0000;
+                                        state3 &= 0x1e0000;
                                         if (state3 != 0x60000)
                                         {
                                             if (TESObjectCELL_IsActorCellOwner(cell, apTarget) == 0)
@@ -5394,7 +5388,7 @@ bool BSTArray_AppendTo_AnimationStateAdjustment(Self const* self, Arena* arDestO
     U const* endPtr = self->end();
     for (; itr.p != endPtr; ++itr.p)
     {
-        unsigned char const* f = (unsigned char const*)&itr.p->flag0;
+        unsigned char const* f = &itr.p->flag0;
         Arena::Page* page = arDestObjectArena->pCurr;
         if (!page || arDestObjectArena->pCurrAddPos == arDestObjectArena->pCurr->cBuffer + 16)
         {
@@ -6834,13 +6828,13 @@ struct BSTArray_EquippedItem {
 };
 
 struct Functor;
-struct LocalAIProcess;
+struct AIProcess;
 
 uint32_t AIProcess_High_lambda_c5a9f73b_operator_call(const Functor& arFunctor, EquippedItem* apItem);
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(const LocalAIProcess* apProcess);
-BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const LocalAIProcess* apProcess);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
+BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const AIProcess* apProcess);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_c5a9f73b(const LocalAIProcess* apProcess, uint8_t aeFormType, const Functor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_c5a9f73b(const AIProcess* apProcess, uint8_t aeFormType, const Functor& arFunctor)
 {
     BSSpinLock* pLock = AIProcess_GetEquippedItemArrayLock(apProcess);
     if (pLock)
@@ -7112,7 +7106,7 @@ void Projectile::Manager::ForEachProjectile(
 
 // @f4 0x140e67dd0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_ce48759b {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -7120,7 +7114,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_6e130bc2(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -7841,9 +7835,8 @@ extern unsigned char AIProcess_PendingActorHeadData_vftable[];
 
 uint64_t AIProcess_PendingActorHeadData_ctor(uint64_t self, uint64_t apNPC, uint64_t ahActor, uint64_t abChargen, uint64_t abUpdateBodyTint, uint64_t ausUpdateFlags)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahActor);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     BSFaceGenPendingHeadData_ctor(self, apNPC, reinterpret_cast<uintptr_t>(&outputValue1), abChargen, 1, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abUpdateBodyTint))), IO_TASK_PRIORITY_CRITICAL, static_cast<uint64_t>(0));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(AIProcess_PendingActorHeadData_vftable);
     *reinterpret_cast<uint16_t*>(self + 0x88) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausUpdateFlags)));
@@ -9719,45 +9712,24 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
 void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Clear(int64_t self,char abFreeMemory)
-
 {
-
-  uint64_t *value1;
-
   uint64_t value2;
+  uint64_t *value1 = *(uint64_t **)(self + 8);
 
-  value1 = *(uint64_t **)(self + 8);
-
-  if (value1 != (uint64_t *)0x0) {
-
+  if (value1 != nullptr) {
     if (*(uint32_t *)(self + 0x18) != 0) {
-
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
-
       do {
-
         (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(0));
-
-        value1 = value1 + 0xd;
-
-        value2 = value2 - 1;
-
+        value1 += 0xd;
+        --value2;
       } while (value2 != 0);
-
     }
-
     if (abFreeMemory != '\0') {
-
       BSScrapArrayAllocator_Deallocate((uint64_t)(self));
-
     }
-
     *(uint32_t *)(self + 0x18) = 0;
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Clear
 
@@ -11222,7 +11194,7 @@ unsigned char Actor::ShouldAIProcessActor()
 	unsigned int v1 = iFormFlags >> 0x15;
 	if (!((unsigned char)(v1) & 1))
 	{
-	if (((unsigned char)(u2d02 >> 1) & 1))
+	if ((unsigned char)(u2d02 >> 1) & 1)
 	{
 	if (pCurrentProcess)
 	{

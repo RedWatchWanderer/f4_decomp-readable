@@ -1977,7 +1977,7 @@ public:
     void BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6d3f1e98(Pair_140dfff60& pair);
 };
 
-class Inner_140dfff60 {
+class AIProcess {
 public:
     BSSpinLock* AIProcess_GetEquippedItemArrayLock();
     Sub_140dfff60* AIProcess_GetEquippedItemArray();
@@ -1988,12 +1988,12 @@ public:
     uint32_t* Get_140dfff60(uint32_t* a_out);
 
     uint8_t m_unk00[0x300];
-    Inner_140dfff60* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 uint32_t* Actor::Get_140dfff60(uint32_t* a_out) {
     *a_out = BGSEquipIndex_INVALID;
-    Inner_140dfff60* inner = pCurrentProcess;
+    AIProcess* inner = pCurrentProcess;
     if (inner) {
         uint32_t* val = a_out;
         uint32_t** localPtr = &val;
@@ -4398,16 +4398,16 @@ private:
     BSSpinLock* lock;
 };
 
-class Owner;
+class AIProcess;
 class Container;
 
 class Visitor;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
-Container* AIProcess_GetEquippedItemArray(Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+Container* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5eaa2077(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_5eaa2077(Owner* owner, Visitor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_5eaa2077(AIProcess* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* parray = AIProcess_GetEquippedItemArray(owner);

@@ -181,23 +181,27 @@ struct Variable
 };
 
 struct ScriptObject;
-struct ScriptVm;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 struct ScriptArguments;
 
-typedef void (*NativeCallback)(ScriptVm* vm, uint32_t stackId,
+typedef void (*NativeCallback)(BSScript::Internal::VirtualMachine* vm, uint32_t stackId,
     ScriptObject* target, ScriptArguments* arguments);
 
 extern Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
-ScriptObject* BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(const Variable* receiver, ScriptVm* vm);
+ScriptObject* BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(const Variable* receiver, BSScript::Internal::VirtualMachine* vm);
 void atexit_BSScript_Variable_QNoneValue_noneVar();
 int atexit_atonexit(void (*cleanup)());
 void BSScript_Variable_Assign(Variable* destination, const Variable* source);
 void BSScript_Variable_Cleanup(Variable* value);
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSReferenceEffect(const Variable* arSelf, NativeCallback apStub,
-    ScriptArguments* p1, ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
+    ScriptArguments* p1, BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
     ScriptObject* self = BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(arSelf, apVM);

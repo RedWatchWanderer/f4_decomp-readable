@@ -63,12 +63,12 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame(void* 
 
 // @f4 0x1411b6780  game/ai/combat/CombatBehaviorTreeNode.inl:59
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorSearchInvestigateDoor_SaveGame(char* data, Arg* arg);
+void CombatBehaviorSearchInvestigateDoor_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorSearchInvestigateDoor(Context* context, Blob* blob, Arg* arg)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorSearchInvestigateDoor(Context* context, Blob* blob, BGSSaveFormBuffer* arg)
 {
     CombatBehaviorSearchInvestigateDoor_SaveGame(blob->base + blob->offset, arg);
 }
@@ -152,12 +152,12 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateFromCover>:
 // @f4 0x1411b67e0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorSearchLocation_SaveGame(char* data, Arg* arg);
+void CombatBehaviorSearchLocation_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorSearchLocation_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -166,7 +166,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_SaveGame(Cont
 // @f4 0x1411b6800  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_SaveGame {
 struct SaveContext;
-struct SaveStream;
+struct BGSSaveFormBuffer;
 struct SavedObject;
 
 struct SavedObjectRecord
@@ -196,10 +196,10 @@ struct CombatBehaviorThread
     }
 };
 
-void CombatObjectT_Save_CombatObject(SaveStream* stream, SavedObject* object);
-void AITimer_SaveGame(const float* angle, SaveStream* stream);
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* stream, SavedObject* object);
+void AITimer_SaveGame(const float* angle, BGSSaveFormBuffer* stream);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_SaveGame(SaveContext* context, const CombatBehaviorThread& apThread, SaveStream* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_SaveGame(SaveContext* context, const CombatBehaviorThread& apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     const SavedObjectRecord& record = apThread.Record();
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, record.object);
@@ -353,7 +353,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicySearchWander(Holder* hold
 
 // @f4 0x1411b6a70  game/ai/combat/CombatPath.inl:196
 namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch {
-struct SaveBuffer;
+struct BGSSaveGameBuffer;
 struct SavedRoute;
 struct SavedPathingState;
 
@@ -387,13 +387,13 @@ struct PathingStream
     typedef void (*WriteObject)(PathingStream*, PathingObjectPtr*);
     static const size_t WriteObjectSlot = 0x60 / sizeof(WriteObject);
     const WriteObject* vtable;
-    SaveBuffer* apSaveGameBuffer;
+    BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
-void PathingStreamSaveGame_ctor(PathingStream* stream, SaveBuffer* buffer);
+void PathingStreamSaveGame_ctor(PathingStream* stream, BGSSaveGameBuffer* buffer);
 void PathingStreamSaveGame_dtor(PathingStream& stream);
-void CombatPathingGoalPolicySearch_SaveGame(SavedRoute* route, SaveBuffer* buffer);
-void CombatPathingSearchPolicyStandard_SaveGame(SavedPathingState* state, SaveBuffer* buffer);
+void CombatPathingGoalPolicySearch_SaveGame(SavedRoute* route, BGSSaveGameBuffer* buffer);
+void CombatPathingSearchPolicyStandard_SaveGame(SavedPathingState* state, BGSSaveGameBuffer* buffer);
 
 struct CombatPathRequestGeneric
 {
@@ -401,10 +401,10 @@ struct CombatPathRequestGeneric
     static const size_t StateOffset = 0x58;
     CombatPathingRequest* spRequest;
 
-    void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(SaveBuffer* buffer);
+    void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(BGSSaveGameBuffer* buffer);
 };
 
-void CombatPathRequestGeneric::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(SaveBuffer* apSaveGameBuffer)
+void CombatPathRequestGeneric::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicySearch(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     {
         PathingStream stream;
@@ -2659,7 +2659,6 @@ void CombatPathingGoalPolicyInvestigateLocation_Setup(layout::CombatPathingGoalP
     self->GoalLocation.pSearch = reinterpret_cast<CombatNavmeshSearch*>(apSearch);
     CombatPathingRequest* value7 = value5->spRequest.pPtr;
     CombatPathingGoalPolicyLocation_SetupGoal(reinterpret_cast<uint64_t>(&self->GoalLocation), value7);
-    return;
 }
 
 // @f4 0x1411b8e10  game/ai/combat/CombatPath.h:269

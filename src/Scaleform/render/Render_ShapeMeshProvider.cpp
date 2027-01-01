@@ -87,7 +87,7 @@ template Rect<float> ComputeBoundsFillAndStrokes<Matrix2x4<float> >(const ShapeD
 // @f4 0x1421d1000  Scaleform/render/render_boundbox.h:314
 namespace ns_Scaleform_Render_ComputeBoundsFillAndStrokesSimplified {
 struct ShapeDataInterface;
-struct Object2;
+struct Scaleform_Render_ShapeDataInterface;
 
 struct ShapeDataInterface
 {
@@ -97,7 +97,7 @@ struct ShapeDataInterface
     unsigned int y2; // +0xc
 };
 
-struct Object2
+struct Scaleform_Render_ShapeDataInterface
 {
     virtual void vf0();
     virtual void IsEmpty();
@@ -112,7 +112,7 @@ struct Object2
 void Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(void*, void*, ShapeDataInterface*);
 void Scaleform_Render_ExpandBoundsToStrokesSimplified(void*, void*, void*);
 
-void* Scaleform_Render_ComputeBoundsFillAndStrokesSimplified(ShapeDataInterface* apArg1, Object2* shape, void* trans)
+void* Scaleform_Render_ComputeBoundsFillAndStrokesSimplified(ShapeDataInterface* apArg1, Scaleform_Render_ShapeDataInterface* shape, void* trans)
 {
     apArg1->x1 = 0x7149f2ca;
     apArg1->y1 = 0x7149f2ca;
@@ -5110,11 +5110,8 @@ namespace Scaleform { namespace Render { namespace Math2D {
 // src: PDB 1.10.155 (parameter names)
 void Scaleform::Render::Math2D::PointOnQuadCurve(float x1, float y1, float x2, float y2, float x3, float y3, float t, float* x, float* y)
 {
-    float amount;
-    float scale;
-
-    amount = (x2 - x1) * t + x1;
-    scale = (y2 - y1) * t + y1;
+    float amount = (x2 - x1) * t + x1;
+    float scale = (y2 - y1) * t + y1;
     *x = ((x3 - x2) * t + x2 - amount) * t + amount;
     *y = ((y3 - y2) * t + y2 - scale) * t + scale;
 }
@@ -7452,16 +7449,11 @@ struct TransformerWrapper { char pad00[0x8]; const layout::Render_Matrix2x4_floa
 
 void Scaleform_Render_TransformerWrapper_Transform_Matrix2x4(TransformerWrapper* self,float *x,float *y)
 {
-  float value1;
-  float value2;
-  const layout::Render_Matrix2x4_float* value3;
-
-  value3 = self->Tr;
-  value1 = *x;
-  value2 = *y;
+  const layout::Render_Matrix2x4_float* value3 = self->Tr;
+  float value1 = *x;
+  float value2 = *y;
   *x = value2 * value3->M[0][1] + value1 * value3->M[0][0] + value3->M[0][3];
   *y = value2 * value3->M[1][1] + value1 * value3->M[1][0] + value3->M[1][3];
-  return;
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_Transform_Matrix2x4
 

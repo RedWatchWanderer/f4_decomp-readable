@@ -67,18 +67,18 @@ void NiPSysColliderManager_CopyMembers(layout::NiPSysColliderManager* self, layo
 {
     NiPSysModifier_CopyMembers();
     NiPSysCollider* value291 = self->m_spColliders.m_pObject;
-    if (!(value291 == 0)) {
+    if (value291 != 0) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
         const uint64_t callResult441 = reinterpret_cast<DispatchInterface141c6d1d0_2c*>(value291)->CreateClone(kCloning);
         NiPSysCollider* value501 = pkDest->m_spColliders.m_pObject;
-        if (!(reinterpret_cast<uint64_t>(value501) == callResult441)) {
-            if (!(callResult441 == 0)) {
+        if (reinterpret_cast<uint64_t>(value501) != callResult441) {
+            if (callResult441 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
             pkDest->m_spColliders.m_pObject = reinterpret_cast<NiPSysCollider*>(callResult441);
-            if (!(value501 == 0)) {
+            if (value501 != 0) {
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
-                if (!(atomicValue771 != 0)) {
+                if (atomicValue771 == 0) {
                     const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
                     reinterpret_cast<DispatchInterface141c6d1d0_56*>(value501)->DeleteThis();
                     return;
@@ -115,19 +115,19 @@ void NiPSysColliderManager_LoadBinary(NiPSysColliderManager* self, NiStream* kSt
 // @f4 0x141c6d270  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:141
 
 
-struct LoadSource;
+struct NiStream;
 
-NiRefObject* NiStream_GetObjectFromLinkID(LoadSource* a_source);
+NiRefObject* NiStream_GetObjectFromLinkID(NiStream* a_source);
 
 class LoadedObject_141c6d270;
 
-void NiPSysModifier_LinkObject(LoadedObject_141c6d270* a_object, LoadSource* a_source);
+void NiPSysModifier_LinkObject(LoadedObject_141c6d270* a_object, NiStream* a_source);
 
 // Loads the first part through NiPSysModifier_LinkObject, then the object pointer at +0x30 from the source.
 class LoadedObject_141c6d270
 {
 public:
-	void NiPSysColliderManager_LinkObject(LoadSource* kStream);
+	void NiPSysColliderManager_LinkObject(NiStream* kStream);
 
 	void*                  unk00;     // 00
 	void*                  unk08;     // 08
@@ -138,7 +138,7 @@ public:
 	NiPointer<NiRefObject> m_spColliders;  // 30
 };
 
-void LoadedObject_141c6d270::NiPSysColliderManager_LinkObject(LoadSource* kStream)
+void LoadedObject_141c6d270::NiPSysColliderManager_LinkObject(NiStream* kStream)
 {
 	NiPSysModifier_LinkObject(this, kStream);
 	m_spColliders = NiStream_GetObjectFromLinkID(kStream);
@@ -151,15 +151,15 @@ struct InnerObject {
 };
 
 // The owner: its state up to the pointer to the inner object.  src: reasoned name
-struct OwnerObject {
+struct NiPSysColliderManager {
     unsigned char field00[0x30];  // 0x00
     InnerObject* m_spColliders;           // 0x30
 };
 
-extern "C" bool NiPSysModifier_RegisterStreamables(OwnerObject* self);
+extern "C" bool NiPSysModifier_RegisterStreamables(NiPSysColliderManager* self);
 
 // Validates the owner and forwards the argument to the inner object.  src: reasoned name
-bool NiPSysColliderManager_RegisterStreamables(OwnerObject* self, void* arg)
+bool NiPSysColliderManager_RegisterStreamables(NiPSysColliderManager* self, void* arg)
 {
     if (!NiPSysModifier_RegisterStreamables(self))
         return false;
@@ -303,11 +303,10 @@ void BSFixedString_dtor(uint64_t);
 uint64_t * NiPSysColliderManager_ctor_char(uint64_t *self,uint64_t pcName,int64_t pkColliders)
 
 {
-  uint64_t value1;
   uint8_t auStackX_8 [8];
 
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),(uint64_t)(value1),(uint64_t)(5000));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),value1,(uint64_t)(5000));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   *self = (uint64_t)NiPSysColliderManager_vftable;
   self[6] = pkColliders;
@@ -502,7 +501,6 @@ void NiPSysColliderManager_CreateObject();
 void CreateNS_NiPSysColliderManager_Create(void)
 {
     NiPSysColliderManager_CreateObject();
-    return;
 }
 
 // @f4 0x141c6d780

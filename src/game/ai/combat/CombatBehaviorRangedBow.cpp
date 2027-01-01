@@ -229,7 +229,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (out.ptr->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -342,7 +342,6 @@ public:
 
 // src: PC_PDB_2019 0x141188490
 CombatBehaviorContextBow::CombatBehaviorContextBow(const CombatInventoryItem *apEquippedItem) throw() {
-
   CombatController *combat = CombatBehaviorController_pCurrentThread->pController->pCombatController;
   CombatHandlePtr_Actor spattacker(ActorSource(combat->spCachedAttacker, ActorHandle(combat->hAttacker)));
 
@@ -697,26 +696,26 @@ void CombatBehaviorContextBow::LowerBow()
 // CombatBehaviorContextBow_SaveGame: saves the record: the base part, the member at +8, then registers the object
 // at +0 with the stream.
 
-struct SaveStream
+struct BGSSaveFormBuffer
 {
     void CombatObjectT_Save_CombatObject(void* a_object);
 };
 
 struct SavedMember
 {
-    void BGSEquipIndex_SaveGame(SaveStream* a_stream);
+    void BGSEquipIndex_SaveGame(BGSSaveFormBuffer* a_stream);
 };
 
 struct SavedRecord
 {
-    void CombatBehaviorContextBow_SaveGame(SaveStream* apSaveGameBuffer);
-    void CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(SaveStream* a_stream);
+    void CombatBehaviorContextBow_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+    void CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(BGSSaveFormBuffer* a_stream);
 
     void* spAimController;
     SavedMember member;
 };
 
-void SavedRecord::CombatBehaviorContextBow_SaveGame(SaveStream* apSaveGameBuffer)
+void SavedRecord::CombatBehaviorContextBow_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(apSaveGameBuffer);
     member.BGSEquipIndex_SaveGame(apSaveGameBuffer);
@@ -780,7 +779,7 @@ void CombatBehaviorBowAttack_LoadGame(char* apThis, BGSLoadFormBuffer* apLoadGam
 
 // @f4 0x141189250  game/ai/combat/CombatBehaviorRangedBow.cpp:41
 namespace ns_CombatBehaviorTreeBow_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeBow;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -812,7 +811,7 @@ TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranc
 TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
 TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeBow*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -844,7 +843,7 @@ extern const char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFallbackSel
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable;
 extern const char CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextBow;
 
-void CombatBehaviorTreeBow_Initialize(BehaviorTree* tree)
+void CombatBehaviorTreeBow_Initialize(CombatBehaviorTreeBow* tree)
 {
     IdleNode* idle;
     if (IdleNode* storage = AllocateNode<IdleNode>()) {
@@ -1316,7 +1315,7 @@ extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextBow(layout::
     uint32_t aligned = (size + 3) & 0xFFFFFFFC;
     uint32_t total = aligned + 0x10;
     uint32_t offset = p->uiSize - total;
-    CombatBehaviorContextBow_dtor(reinterpret_cast<uint8_t*>(p->pBuffer) + offset);
+    CombatBehaviorContextBow_dtor(p->pBuffer + offset);
     p->uiSize -= (total + 3) & 0xFFFFFFFC;
 }
 
@@ -2324,7 +2323,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBowAttack, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBowAttack);
     }
@@ -2379,7 +2378,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBowAttack |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBowAttack, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBowAttack);
     }

@@ -1307,16 +1307,16 @@ uint64_t BGSProcedureFleeExecState_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSProcedureFleeExecState_vftable);
     BGSProcedureFleeExecState_RecycleChildren();
     const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-    if (!(value281 == 0)) {
+    if (value281 != 0) {
         BSTArrayHeapAllocator_Deallocate(self + 0x40);
         *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
     }
     BSTArrayBase_dtor(self + 0x50);
     BSTArrayHeapAllocator_dtor(self + 0x40);
     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (!(value691 == 0)) {
-        const uint32_t atomicValue781 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value691 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue781 != 0)) {
+    if (value691 != 0) {
+        const uint32_t atomicValue781 = reinterpret_cast<std::atomic<uint32_t>*>(value691 + 0x8)->fetch_sub(1) - 1;
+        if (atomicValue781 == 0) {
             const uint64_t value841 = *reinterpret_cast<const uint64_t*>(value691);
             delete reinterpret_cast<BSPathingRequest*>(value691);
         }
@@ -1432,7 +1432,7 @@ void BGSProcedureFleeExecState_RecycleChildren(BGSProcedureFleeExecState* apArg1
         void* value = apArg1->pLocation;
         void* result = apArg1->pLocation->QType();
         void* result2 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-        Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IAIWorldLocation(result2, result));
+        Object3* result3 = BSTFactoryManager_GetFactory_IAIWorldLocation(result2, result);
         if (result3 != 0)
         {
             result3->Destroy(value);
@@ -1443,7 +1443,7 @@ void BGSProcedureFleeExecState_RecycleChildren(BGSProcedureFleeExecState* apArg1
         void* pTravelExecState2 = apArg1->pTravelExecState;
         void* result5 = apArg1->pTravelExecState->QType();
         void* result6 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-        Object5* result7 = (Object5*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result6, result5));
+        Object5* result7 = BSTFactoryManager_GetFactory_IProcedureTreeExecState(result6, result5);
         if (result7 != 0)
         {
             result7->Destroy(pTravelExecState2);
@@ -2093,7 +2093,7 @@ void BGSProcedureFleeExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, Cu
 
 // @f4 0x1406d5640  shared/ai/BGSProcedureFlee.cpp:1153
 namespace ns_BGSProcedureFleeExecState_InitLoadGame {
-struct Arg;
+struct BGSLoadFormBuffer;
 // Takes the forwarded argument.  src: reasoned name
 struct IAIWorldLocation {
     virtual void Unknown00();
@@ -2122,7 +2122,7 @@ struct IAIWorldLocation {
     virtual void QType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(BGSLoadFormBuffer* arg) = 0;  // vtable +0xd0
 };
 
 // src: PDB 1.10.155 (name)
@@ -2130,11 +2130,11 @@ struct BGSProcedureFleeExecState {
     char unknown000[0x8];
     IAIWorldLocation* pLocation;
 
-    void BGSProcedureFleeExecState_InitLoadGame(Arg* arg);
+    void BGSProcedureFleeExecState_InitLoadGame(BGSLoadFormBuffer* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void BGSProcedureFleeExecState::BGSProcedureFleeExecState_InitLoadGame(Arg* apLoadGameBuffer)
+void BGSProcedureFleeExecState::BGSProcedureFleeExecState_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (pLocation)
         pLocation->InitLoadGame(apLoadGameBuffer);
@@ -3671,8 +3671,8 @@ struct vc0 {
 
 float IMovementState_GetMovementRadius(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((vc0*)((__int64)(self)))->DoGetMovementRadius();
+    (*(__int64*)((char*)(self)));
+    return ((vc0*)(self))->DoGetMovementRadius();
 }
 
 // @f4 0x1406d85a0  shared/ai/BGSProcedure.h:354

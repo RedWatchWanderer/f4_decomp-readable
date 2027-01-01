@@ -1089,7 +1089,7 @@ uint32_t ElementArray::RemoveAllEqual_CombatMathUtilities(const uint16_t& arValu
         if (arFunctor(it, arValue)) {
             uint32_t index = (uint32_t)(it - (isLocal ? (Element*)local : (Element*)heap));
             if (base.size == 1) {
-                if ((isLocal ? local : heap))
+                if (isLocal ? local : heap)
                     base.size = 0;
             } else {
                 uint32_t count = base.size - index - 1;
@@ -1255,10 +1255,10 @@ void CombatMathUtilities_SaveShape_Point_2(void* apSaveGameBuffer, char* arShape
 
 // @f4 0x1409882b0  game/ai/combat/CombatMathUtilities.cpp:2240
 namespace ns_CombatMathUtilities_SaveShape_Sphere_2 {
-class RecordStream;
+class BGSSaveGameBuffer;
 
 // Reads size bytes with the given alignment into the buffer; the last argument is a flag.
-void BGSSaveGameBuffer_SaveDataEndian(RecordStream* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
 
 // src: reasoned name. A record whose 0x20-byte body follows a 4-byte header.
 struct HeaderedRecord {
@@ -1267,7 +1267,7 @@ struct HeaderedRecord {
 };
 
 // src: reasoned name. Reads the record body (0x20 bytes, 4-byte aligned) from the stream.
-void CombatMathUtilities_SaveShape_Sphere_2(RecordStream* apSaveGameBuffer, HeaderedRecord* arShape)
+void CombatMathUtilities_SaveShape_Sphere_2(BGSSaveGameBuffer* apSaveGameBuffer, HeaderedRecord* arShape)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape->body, 0x20, 4, 0);
 }
@@ -1286,10 +1286,10 @@ void ForwardFixedPayload(void* apSaveGameBuffer, void* arShape) {
 
 // @f4 0x140988310  game/ai/combat/CombatMathUtilities.cpp:2240
 namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_Box {
-class RecordStream;
+class BGSSaveGameBuffer;
 
 // Reads size bytes with the given alignment into the buffer; the last argument is a flag.
-void BGSSaveGameBuffer_SaveDataEndian(RecordStream* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
 
 // src: reasoned name. A record whose 0x5c-byte body follows a 4-byte header.
 struct HeaderedRecord {
@@ -1298,7 +1298,7 @@ struct HeaderedRecord {
 };
 
 // src: reasoned name. Reads the record body (0x5c bytes, 4-byte aligned) from the stream.
-void CombatMathUtilities_SaveShape_CombatMathUtilities_Box(RecordStream* apSaveGameBuffer, HeaderedRecord* arShape)
+void CombatMathUtilities_SaveShape_CombatMathUtilities_Box(BGSSaveGameBuffer* apSaveGameBuffer, HeaderedRecord* arShape)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape->body, 0x5c, 4, 0);
 }
@@ -1328,10 +1328,10 @@ void CombatMathUtilities_SaveShape_CombatMathUtilities_Cone(void* apSaveGameBuff
 
 // @f4 0x1409883a0  game/ai/combat/CombatMathUtilities.cpp:2240
 namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace {
-class RecordStream;
+class BGSSaveGameBuffer;
 
 // Reads size bytes with the given alignment into the buffer; the last argument is a flag.
-void BGSSaveGameBuffer_SaveDataEndian(RecordStream* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
 
 // src: reasoned name. A record whose 0x1c-byte body follows a 4-byte header.
 struct HeaderedRecord {
@@ -1340,7 +1340,7 @@ struct HeaderedRecord {
 };
 
 // src: reasoned name. Reads the record body (0x1c bytes, 4-byte aligned) from the stream.
-void CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace(RecordStream* apSaveGameBuffer, HeaderedRecord* arShape)
+void CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace(BGSSaveGameBuffer* apSaveGameBuffer, HeaderedRecord* arShape)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape->body, 0x1c, 4, 0);
 }
@@ -1348,10 +1348,10 @@ void CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace(RecordStream* a
 
 // @f4 0x1409883d0  game/ai/combat/CombatMathUtilities.cpp:2240
 namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_Point {
-class RecordStream;
+class BGSSaveGameBuffer;
 
 // Reads size bytes with the given alignment into the buffer; the last argument is a flag.
-void BGSSaveGameBuffer_SaveDataEndian(RecordStream* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream, void* buffer, uint32_t size, uint32_t alignment, uint32_t flag);
 
 // src: reasoned name. A record whose 0xc-byte body follows a 4-byte header.
 struct HeaderedRecord {
@@ -1360,7 +1360,7 @@ struct HeaderedRecord {
 };
 
 // src: reasoned name. Reads the record body (0xc bytes, 4-byte aligned) from the stream.
-void CombatMathUtilities_SaveShape_CombatMathUtilities_Point(RecordStream* apSaveGameBuffer, HeaderedRecord* arShape)
+void CombatMathUtilities_SaveShape_CombatMathUtilities_Point(BGSSaveGameBuffer* apSaveGameBuffer, HeaderedRecord* arShape)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape->body, 0xc, 4, 0);
 }
@@ -6422,7 +6422,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_3
 
@@ -6434,7 +6433,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Box_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Box_3
 
@@ -6445,7 +6443,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Capsule_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_3();
-    return;
 }
 
 // @f4 0x140991a40  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -6456,7 +6453,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Cone_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Cone_3
 
@@ -6468,7 +6464,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_HalfSpace_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_HalfSpace_3
 
@@ -6480,7 +6475,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_3
 
@@ -6491,7 +6485,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Sphere_3(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_AABB_Sphere();
-    return;
 }
 
 // @f4 0x140991a80  game/ai/combat/CombatMathUtilities.cpp:2094
@@ -8111,7 +8104,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_AABB_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_AABB_3
 
@@ -8123,7 +8115,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_3
 
@@ -8135,7 +8126,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Capsule_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Capsule_3
 
@@ -8146,7 +8136,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Cone_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_3();
-    return;
 }
 
 // @f4 0x140992d20  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -8157,7 +8146,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_HalfSpace_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_HalfSpace_3
 
@@ -8169,7 +8157,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Point_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Point_3
 
@@ -8181,7 +8168,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Sphere_3(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Box_Sphere();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Sphere_3
 
@@ -9172,7 +9158,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_AABB_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_3();
-    return;
 }
 
 // @f4 0x140993c50  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -9183,7 +9168,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Box_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Box_3
 
@@ -9195,7 +9179,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_4();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_3
 
@@ -9207,7 +9190,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Cone_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Cone_3
 
@@ -9218,7 +9200,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_HalfSpace_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_3();
-    return;
 }
 
 // @f4 0x140993c90  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -9229,7 +9210,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Point_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Point_3
 
@@ -9241,7 +9221,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Sphere_3(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Capsule_Sphere();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Sphere_3
 
@@ -10235,7 +10214,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_AABB_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_AABB_3
 
@@ -10246,7 +10224,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Box_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_3();
-    return;
 }
 
 // @f4 0x140994c90  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -10257,7 +10234,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Capsule_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Capsule_3
 
@@ -10269,7 +10245,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_3
 
@@ -10281,7 +10256,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_HalfSpace_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_HalfSpace_3
 
@@ -10292,7 +10266,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Point_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_3();
-    return;
 }
 
 // @f4 0x140994cd0  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -10303,7 +10276,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Sphere_3(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Cone_Sphere();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Sphere_3
 
@@ -11697,7 +11669,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_AABB_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_AABB_3
 
@@ -11709,7 +11680,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Box_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Box_3
 
@@ -11720,7 +11690,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Capsule_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_3();
-    return;
 }
 
 // @f4 0x140995b20  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -11731,7 +11700,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Cone_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Cone_3
 
@@ -11743,7 +11711,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_3
 
@@ -11755,7 +11722,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Point_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Point_3
 
@@ -11766,7 +11732,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Sphere_3(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_HalfSpace_Sphere();
-    return;
 }
 
 // @f4 0x140995b60  game/ai/combat/CombatMathUtilities.cpp:2094
@@ -13081,7 +13046,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_3
 
@@ -13093,7 +13057,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Box_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Box_3
 
@@ -13105,7 +13068,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_3
 
@@ -13116,7 +13078,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_3();
-    return;
 }
 
 // @f4 0x1409967e0  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -13127,7 +13088,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_3
 
@@ -13139,7 +13099,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Point_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Point_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_3
 
@@ -13151,7 +13110,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Sphere_3(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Sphere_3
 
@@ -14508,7 +14466,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_AABB_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Sphere_AABB_3();
-    return;
 }
 
 // @f4 0x140997470  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -14519,7 +14476,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Box_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_3
 
@@ -14531,7 +14487,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Capsule_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Capsule_3
 
@@ -14543,7 +14498,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Cone_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Cone_3
 
@@ -14554,7 +14508,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_HalfSpace_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Sphere_HalfSpace_3();
-    return;
 }
 
 // @f4 0x1409974b0  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -14565,7 +14518,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_3();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_3(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Sphere_Point_3();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Point_3
 
@@ -14577,7 +14529,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_3(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_3
 
@@ -15802,7 +15753,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_6
 
@@ -15813,7 +15763,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Box_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_6();
-    return;
 }
 
 // @f4 0x140998060  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -15824,7 +15773,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Capsule_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Capsule_6
 
@@ -15836,7 +15784,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Cone_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Cone_6
 
@@ -15848,7 +15795,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_HalfSpace_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_HalfSpace_6
 
@@ -15859,7 +15805,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_6();
-    return;
 }
 
 // @f4 0x1409980a0  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -15870,7 +15815,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Sphere_6(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_AABB_Sphere_2();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Sphere_6
 
@@ -17241,7 +17185,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_AABB_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_AABB_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_AABB_6
 
@@ -17253,7 +17196,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_5();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_5();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_6
 
@@ -17264,7 +17206,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Capsule_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_Capsule_6();
-    return;
 }
 
 // @f4 0x140998fc0  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -17275,7 +17216,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Cone_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_Cone_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Cone_6
 
@@ -17287,7 +17227,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_HalfSpace_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_HalfSpace_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_HalfSpace_6
 
@@ -17299,7 +17238,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Point_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Point_6
 
@@ -17310,7 +17248,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Sphere_6(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Box_Sphere_2();
-    return;
 }
 
 // @f4 0x140999000  game/ai/combat/CombatMathUtilities.cpp:2094
@@ -18667,7 +18604,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_AABB_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_AABB_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_AABB_6
 
@@ -18679,7 +18615,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Box_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Box_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Box_6
 
@@ -18691,7 +18626,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_6
 
@@ -18702,7 +18636,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Cone_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Cone_6();
-    return;
 }
 
 // @f4 0x140999d60  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -18713,7 +18646,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_HalfSpace_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_HalfSpace_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_HalfSpace_6
 
@@ -18725,7 +18657,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Point_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Point_6
 
@@ -18737,7 +18668,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Sphere_6(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Capsule_Sphere_2();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Sphere_6
 
@@ -20102,7 +20032,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_AABB_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_AABB_6();
-    return;
 }
 
 // @f4 0x14099aad0  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -20113,7 +20042,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Box_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_Box_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Box_6
 
@@ -20125,7 +20053,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Capsule_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_Capsule_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Capsule_6
 
@@ -20137,7 +20064,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_6
 
@@ -20148,7 +20074,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_HalfSpace_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_HalfSpace_6();
-    return;
 }
 
 // @f4 0x14099ab10  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -20159,7 +20084,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Point_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Point_6
 
@@ -20171,7 +20095,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Sphere_6(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Cone_Sphere_2();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Cone_Sphere_6
 
@@ -21487,7 +21410,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_AABB_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_AABB_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_AABB_6
 
@@ -21498,7 +21420,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Box_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Box_6();
-    return;
 }
 
 // @f4 0x14099b790  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -21509,7 +21430,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Capsule_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Capsule_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Capsule_6
 
@@ -21521,7 +21441,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Cone_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Cone_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Cone_6
 
@@ -21533,7 +21452,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_6();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_6
 
@@ -21544,7 +21462,6 @@ void CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_6();
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Point_6(void)
 {
     CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_6();
-    return;
 }
 
 // @f4 0x14099b7d0  game/ai/combat/CombatMathUtilities.cpp:2093
@@ -21555,7 +21472,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptSha
 void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Sphere_6(void)
 {
     CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_HalfSpace_Sphere_2();
-    return;
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_Sphere_6
 

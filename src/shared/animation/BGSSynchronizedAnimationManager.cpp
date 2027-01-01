@@ -528,23 +528,21 @@ void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t self, uin
         uint8_t value3;
     };
     LocalHelperState1 moveRegisterFunctor;
-    uint64_t localState2;
-    uint64_t hkbgraphVisitor;
     *reinterpret_cast<uint32_t*>(arActor + 0x43c) = (*reinterpret_cast<const uint32_t*>(arActor + 0x43c) | 0x800000);
     moveRegisterFunctor.value1 = self;
     moveRegisterFunctor.value2 = arActor;
-    hkbgraphVisitor = reinterpret_cast<uintptr_t>(&moveRegisterFunctor);
+    uint64_t hkbgraphVisitor = reinterpret_cast<uintptr_t>(&moveRegisterFunctor);
     moveRegisterFunctor.value3 = 1;
-    localState2 = 0;
+    uint64_t localState2 = 0;
     const uint64_t callResult651 = reinterpret_cast<IAnimationGraphManagerHolder*>(arActor + 0x48)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&localState2));
-    if (!(static_cast<uint8_t>(callResult651) == 0)) {
+    if (static_cast<uint8_t>(callResult651) != 0) {
         const uint64_t value721 = localState2;
         BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManager(value721, reinterpret_cast<uintptr_t>(&hkbgraphVisitor));
     }
     const uint64_t value871 = localState2;
-    if (!(value871 == 0)) {
-        const uint32_t atomicValue971 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value871 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue971 != 0)) {
+    if (value871 != 0) {
+        const uint32_t atomicValue971 = reinterpret_cast<std::atomic<uint32_t>*>(value871 + 0x8)->fetch_sub(1) - 1;
+        if (atomicValue971 == 0) {
             const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(value871);
             reinterpret_cast<BSAnimationGraphManager*>(value871)->Invoke(1);
         }
@@ -3536,7 +3534,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManag
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -5490,7 +5488,7 @@ int ChangeRegistrationForTransformDelta::ChangeRegistrationForTransformDelta_ope
 // @f4 0x140818150  shared/animation/BGSSynchronizedAnimationManager.cpp:1356
 namespace ns_GetAnimTimeFunctor_operator_call {
 struct Localm68;
-struct Arg1;
+struct BShkbAnimationGraph;
 struct Localm98;
 struct Object;
 
@@ -5504,7 +5502,7 @@ struct Member1c8_Arg1
 	char data[0x8];
 };
 
-struct Arg1
+struct BShkbAnimationGraph
 {
 	char pad00[0x1c8];
 	Member1c8_Arg1 k1c8;
@@ -5529,11 +5527,11 @@ struct Object
 
 extern void* ClipTimeVisitor_vftable[];
 void hkbContext_ctor_hkbCharacter(void*, void*, unsigned int, unsigned int);
-void BShkbAnimationGraph_VisitGraph(Arg1*, void*);
+void BShkbAnimationGraph_VisitGraph(BShkbAnimationGraph*, void*);
 void BSAnimGraphVisit_BShkbVisitor_dtor(void*);
 void hkbContext_dtor(void*);
 
-unsigned int GetAnimTimeFunctor_operator_call(Object* apThis, Arg1* arGraph)
+unsigned int GetAnimTimeFunctor_operator_call(Object* apThis, BShkbAnimationGraph* arGraph)
 {
 	Localm98 visitor;
 	Localm68 context;
@@ -7623,13 +7621,13 @@ template const CharacterData* BSTObjectArena<CharacterData, BSTObjectArenaScrapA
 
 // @f4 0x14081a640  bsanimation/AnimationClipDataSingleton.h:347
 // src: reasoned name. An owner with an embedded member at +0x28.
-struct MemberOwner28 {
+struct BoundAnimationData {
     char unk00[0x28];
     char member[1];  // 28
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BoundAnimationData_QAnimationFilepath(MemberOwner28* owner)
+void* BoundAnimationData_QAnimationFilepath(BoundAnimationData* owner)
 {
     return owner->member;
 }

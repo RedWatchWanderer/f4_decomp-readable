@@ -699,7 +699,6 @@ void NiPSysMeshEmitter_CreateObject();
 void CreateNS_NiPSysMeshEmitter_Create(void)
 {
     NiPSysMeshEmitter_CreateObject();
-    return;
 }
 
 // @f4 0x141c5aec0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
@@ -1690,18 +1689,17 @@ void BSRandom_Float0To1();
 void NiUnitRandom(void)
 {
     BSRandom_Float0To1();
-    return;
 }
 }   // namespace ns_NiUnitRandom
 
 // @f4 0x141c5c000  gamebryo/corelibs/nimain/BSPositionData.h:68
-struct Self {
+struct BSPositionData {
     long long unk00, unk08, m_kName;
     long long pData;
 };
 
 // src: reasoned - trivial 8-byte field getter at offset 0x18
-long long BSPositionData_QData(Self* self)
+long long BSPositionData_QData(BSPositionData* self)
 {
     return self->pData;
 }

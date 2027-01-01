@@ -460,7 +460,7 @@ BSContainer::ForEachResult BSTArray_ForEach_TESRegion(BSTArray_TESRegion_ptr* ar
                     } while (!functor->bInsideARegion);
                 }
             }
-            result = (functor->bInsideARegion == false) ? BSContainer::Continue : BSContainer::Stop;
+            result = !functor->bInsideARegion ? BSContainer::Continue : BSContainer::Stop;
             if (result != BSContainer::Continue)
                 break;
             ++it;

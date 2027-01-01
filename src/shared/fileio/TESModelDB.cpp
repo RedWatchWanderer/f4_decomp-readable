@@ -913,15 +913,11 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
 {
     NiUpdateData UpdateData;
     void* value18;
-    void* result;
     NiControllerManager* pman;
     void* value6;
     NiAVObjectPalette* ppal;
     void* result3;
     void* result4;
-    void* result5;
-    void* result6;
-    Object7* value17;
     void* result7;
     void* result8;
     Object7* result9;
@@ -932,7 +928,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
     void* result11;
     void* result12;
     void* result13;
-    result = RemoveEditorMarkers(arNode->m_pObject, arArgs, apNameText, arNode);
+    void* result = RemoveEditorMarkers(arNode->m_pObject, arArgs, apNameText, arNode);
     if (bRenameModel != 0)
     {
         pman = NiControllerManager_GetNiControllerManager(arNode->m_pObject);
@@ -948,13 +944,13 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
             value6 = ppal;
         }
     }
-    result5 = BSModelDB_BSModelProcessor_PostCreate(apThis, arArgs, apNameText, arNode, aruiFlags);
+    void* result5 = BSModelDB_BSModelProcessor_PostCreate(apThis, arArgs, apNameText, arNode, aruiFlags);
     if ((arArgs->m8 & 1) != 0)
     {
         aruiFlags->m0 = 2;
     }
-    result6 = arNode->m_pObject->IsFadeNode();
-    value17 = (Object7*)result6;
+    void* result6 = arNode->m_pObject->IsFadeNode();
+    Object7* value17 = (Object7*)result6;
     if ((arArgs->m8 & 0x10) != 0)
     {
         if (result6 != 0)
@@ -970,7 +966,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
         Object7* value13;
         if (result8 != 0)
         {
-            result9 = (Object7*)(BSFadeNode_ctor_NiNode(result8, arNode->m_pObject));
+            result9 = BSFadeNode_ctor_NiNode(result8, arNode->m_pObject);
             value13 = result9;
         }
         else

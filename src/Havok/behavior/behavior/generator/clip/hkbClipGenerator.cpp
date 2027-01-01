@@ -386,15 +386,12 @@ extern void hkbClipGenerator_ctor(uint64_t, uint64_t);
 
 void hkbClipGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x160);
   if (value1 == 0) {
     return;
   }
-  hkbClipGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbClipGenerator_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbClipGenerator_cloneNode
 
@@ -694,7 +691,7 @@ float hkbClipGenerator::getDurationLocalTime() const
         else {
             v2 = 0.01333f;
         }
-        v2 = v2 - (*(float *)(self + 0xa8) + *(float *)(self + 0xa4));
+        v2 -= (*(float *)(self + 0xa8) + *(float *)(self + 0xa4));
         if (!(0.0f <= v2)) {
             v2 = 0.0f;
         }
@@ -3483,10 +3480,9 @@ void hkbClipTrigger_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkbClipTrigger_operator_delete
 
@@ -3616,7 +3612,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 // @f4 0x1418afaf0
 namespace ns_hkbClipTrigger_operator_assign {
 struct hkbClipTrigger;
-struct Object2;
 
 struct hkbClipTrigger
 {
@@ -3630,17 +3625,6 @@ struct hkbClipTrigger
     unsigned char m_isAnnotation; // +0x1a
 };
 
-struct Object2
-{
-    float m_localTime; // +0x0
-    uint8_t pad4[0x4];
-    int m_event_m_id; // +0x8
-    uint8_t padc[0x4];
-    void* m_event_m_payload; // +0x10
-    unsigned char m_relativeToEndOfClip; // +0x18
-    unsigned char m_acyclic; // +0x19
-    unsigned char m_isAnnotation; // +0x1a
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -3676,7 +3660,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbClipTrigger_operator_assign(Object2* apArg1, hkbClipTrigger* apArg2)
+void* hkbClipTrigger_operator_assign(hkbClipTrigger* apArg1, hkbClipTrigger* apArg2)
 {
     apArg1->m_localTime = apArg2->m_localTime;
     apArg1->m_event_m_id = apArg2->m_event_m_id;

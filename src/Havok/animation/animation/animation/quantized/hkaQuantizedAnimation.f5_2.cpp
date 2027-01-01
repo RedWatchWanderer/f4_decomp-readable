@@ -357,7 +357,7 @@ void hkaQuantizedAnimation::sampleFullPose(const hkUint8* headerData, const hkUi
 		}
 	}
 
-	boneWeight = boneWeight + numBones;
+	boneWeight += numBones;
 
 	for (i = 0; i < numFloats - 4; i += 4)
 	{

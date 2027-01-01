@@ -153,14 +153,14 @@ bool XGameSetting_lambda_4a016c36_helper_func_cdecl(void** aHandle)
 
 // @f4 0x140254f80  bsmain/Setting.h:210
 namespace ns_Setting_operator_assign_float {
-struct FloatHolder {
+struct Setting {
     void* unk00;
     float value;
 };
 
-void SettingHandlerMap_SettingUpdated(FloatHolder* self);
+void SettingHandlerMap_SettingUpdated(Setting* self);
 
-FloatHolder* Setting_operator_assign_float(FloatHolder* self, float afValue)
+Setting* Setting_operator_assign_float(Setting* self, float afValue)
 {
     self->value = afValue;
     SettingHandlerMap_SettingUpdated(self);
@@ -193,7 +193,7 @@ unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 
 	if (u1282)
 	{
 	unsigned char setting = BSTBTreePolicy_Search_Setting(u1282, arID, &kLocal8);
-	return (unsigned char)setting;
+	return setting;
 	}
 	return 0;
 }

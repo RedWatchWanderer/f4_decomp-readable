@@ -803,6 +803,5 @@ void BSTaskJobber_SubmitCurrentJobListAndSwap(BSTaskJobber* self)
     self->uiWhichJoblistAdding = (self->uiWhichJoblistAdding ^ 1);
     const uint32_t value6 = self->uiWhichJoblistAdding;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value6) * 4) + 0x40) = 0;
-    return;
 }
 }   // namespace ns_BSTaskJobber_SubmitCurrentJobListAndSwap

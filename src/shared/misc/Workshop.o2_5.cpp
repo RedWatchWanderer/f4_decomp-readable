@@ -991,12 +991,11 @@ uint64_t Workshop_ForEachScrapRewardItem_lambda_36dd993d(uint64_t, uint32_t, uin
 
 void Workshop_CollectScrapRewards(uint64_t arRef, uint64_t arRewardsA)
 {
-    uint64_t outputValue1;
     const uint64_t callResult1 = Workshop_FreeBuild();
     if (static_cast<uint8_t>(callResult1) != 0) {
         return;
     }
-    outputValue1 = arRewardsA;
+    uint64_t    outputValue1 = arRewardsA;
     Workshop_ForEachScrapRewardItem_lambda_36dd993d(arRef, 0, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
@@ -3021,7 +3020,7 @@ uint32_t Workshop_lambda_1b331e43_operator_call(MatchContext* context, PackageFo
 
 // @f4 0x140212f80  shared/misc/Workshop.cpp:7852
 namespace ns_Workshop_lambda_36dd993d_operator_call {
-struct Arg;
+struct TESBoundObject;
 struct Target;
 void Workshop_AggregateItemAndCount_TESBoundObject(Target* target);
 
@@ -3030,7 +3029,7 @@ struct Holder {
 };
 
 // Handles the target when the flag is set; always continues.
-int Workshop_lambda_36dd993d_operator_call(Holder* holder, Arg* arItem, int aCount)
+int Workshop_lambda_36dd993d_operator_call(Holder* holder, TESBoundObject* arItem, int aCount)
 {
     if (aCount)
         Workshop_AggregateItemAndCount_TESBoundObject(holder->arRewardsA);
@@ -3197,17 +3196,17 @@ public:
 
 void Workshop_lambda_292d6e88_operator_call(lambda_292d6e88* self, layout::TESObjectREFR* apEndPoint)
 {
-    if (!(apEndPoint == 0)) {
+    if (apEndPoint != 0) {
         layout::TESObjectREFR* value131 = self->arConnection;
         const uint32_t value161 = value131->iFormID;
         const uint32_t value191 = apEndPoint->iFormID;
-        if (!(value191 != value161)) {
+        if (value191 == value161) {
             const uint64_t value241 = reinterpret_cast<uint64_t>(self->pwire);
             ExtraDataList* value281 = value131->spExtraList.pPtr;
             const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value241);
             const uint32_t value381 = *reinterpret_cast<const uint32_t*>(value351 + 0x14);
             const uint64_t callResult411 = ExtraDataList_IsPowerLink(value281, value381);
-            if (!(static_cast<uint8_t>(callResult411) != 0)) {
+            if (static_cast<uint8_t>(callResult411) == 0) {
                 const uint64_t value501 = reinterpret_cast<uint64_t>(self->pwire);
                 layout::TESObjectREFR* value541 = self->arConnection;
                 const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value501);

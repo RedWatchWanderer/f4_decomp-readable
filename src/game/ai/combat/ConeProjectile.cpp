@@ -353,37 +353,20 @@ namespace ns_ConeProjectile_Process3D {
 extern uint8_t NiNode_ms_RTTI[];
 
 void ConeProjectile_Process3D(int64_t *self)
-
 {
-
-  int64_t *value1;
-
   int64_t value2;
+  int64_t *value1 = (int64_t *)reinterpret_cast<ConeProjectile*>(self)->Get3D();
 
-  value1 = (int64_t *)reinterpret_cast<ConeProjectile*>(self)->Get3D();
-
-  if ((value1 != (int64_t *)0x0) && (value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(value1)->GetRTTI()), value2 != 0)) {
-
+  if ((value1 != nullptr) && (value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(value1)->GetRTTI()), value2 != 0)) {
     do {
-
       if (value2 == reinterpret_cast<uintptr_t>(NiNode_ms_RTTI)) {
-
         reinterpret_cast<NiAVObject*>(value1)->SetAppCulled(false);
-
         return;
-
       }
-
       value2 = *(int64_t *)(value2 + 8);
-
     } while (value2 != 0);
-
     return;
-
   }
-
-  return;
-
 }
 }   // namespace ns_ConeProjectile_Process3D
 
@@ -501,8 +484,8 @@ void ConeProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_ConeProjectile_SaveGame
 
 // @f4 0x140fa7e10  game/ai/combat/ConeProjectile.cpp:599
-class ConeProjectileLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(ConeProjectileLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
 
 // src: RTTI (.?AVConeProjectile@@, a Projectile); fields from this function
 struct ConeProjectileLoadView {
@@ -514,11 +497,11 @@ struct ConeProjectileLoadView {
     float Origin[3];      // 280 (three floats read as one 12-byte block of 4-byte elements)
 };
 
-void Projectile_LoadGame(ConeProjectileLoadView* projectile, ConeProjectileLoadBuffer* buffer);  // the base projectile's load
+void Projectile_LoadGame(ConeProjectileLoadView* projectile, BGSLoadFormBuffer* buffer);  // the base projectile's load
 
 // src: RTTI (slot 18 of ConeProjectile's vtable). Loads the base projectile, then
 // four 4-byte fields (+0x270, +0x278, +0x27C, +0x274) and the 12-byte block at +0x280.
-void ConeProjectile_LoadGame(ConeProjectileLoadView* projectile, ConeProjectileLoadBuffer* buffer)
+void ConeProjectile_LoadGame(ConeProjectileLoadView* projectile, BGSLoadFormBuffer* buffer)
 {
     Projectile_LoadGame(projectile, buffer);
     BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->eImpactResult, 4, 4);
@@ -534,7 +517,6 @@ void Projectile_InitLoadGame();
 void ConeProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fa7ec0  game/ai/combat/ConeProjectile.cpp:622
@@ -543,7 +525,6 @@ void Projectile_FinishLoadGame();
 void ConeProjectile_FinishLoadGame(void)
 {
     Projectile_FinishLoadGame();
-    return;
 }
 
 // @f4 0x140fa7ed0  game/ai/combat/ConeProjectile.cpp:629
@@ -706,12 +687,12 @@ unsigned int ConeProjectile_AddImpact(__int64 self, __int64 arCData)
     FlagsA* flags1;
     Flags16* flags2;
 
-    v1003 = (unsigned int)(*(int*)((char*)((__int64)(arCData)) + 44));
-    v1004 = (__int64)((__int64)(arCData));
-    v1005 = (unsigned int)(*(int*)((char*)((__int64)(arCData)) + 40));
-    v1006 = (__int64)((__int64)(self));
-    v1007 = (__int64)((__int64)(self));
-    v1008 = (__int64)(*(__int64*)((char*)(v1004) + 32));
+    v1003 = (unsigned int)(*(int*)((char*)(arCData) + 44));
+    v1004 = arCData;
+    v1005 = (unsigned int)(*(int*)((char*)(arCData) + 40));
+    v1006 = self;
+    v1007 = self;
+    v1008 = *(__int64*)((char*)(v1004) + 32);
     if (Projectile_IsValidImpact((void*)v1008, (int)v1005, (void*)v1007, (int)v1003) != 0)
     {
         uiimpactIndex = (unsigned int)Projectile_AddImpact((void*)v1006, (Object*)v1004);

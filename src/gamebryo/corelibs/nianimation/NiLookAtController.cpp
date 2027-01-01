@@ -510,7 +510,6 @@ void NiLookAtController_CreateObject();
 void CreateNS_NiLookAtController_Create(void)
 {
     NiLookAtController_CreateObject();
-    return;
 }
 
 // @f4 0x141c3dd40  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -601,8 +600,8 @@ uint64_t * NiLookAtController_ctor(uint64_t *self)
   *self = (uint64_t)NiLookAtController_vftable;
   *(uint16_t *)(self + 9) = 0;
   self[10] = 0;
-  *(uint16_t *)(self + 9) = *(uint16_t *)(self + 9) & 0xfff8;
-  *(uint16_t *)(self + 2) = *(uint16_t *)(self + 2) & 0xffbf;
+  *(uint16_t *)(self + 9) &= 0xfff8;
+  *(uint16_t *)(self + 2) &= 0xffbf;
   return self;
 }
 
@@ -748,13 +747,13 @@ void NiLookAtController::SetFlip(bool bFlip)
 }   // namespace ns_NiLookAtController_SetFlip
 
 // @f4 0x141c3df90  gamebryo/corelibs/nianimation/NiLookAtController.inl:26
-struct C {
+struct NiLookAtController {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, m_pkTarget, m_spNext, unk48;
     long long m_pkLookAt;
 };
 
 // src: reasoned - trivial 8-byte field setter at offset 0x50
-void NiLookAtController_SetLookAt(C* self, long long pkLookAt)
+void NiLookAtController_SetLookAt(NiLookAtController* self, long long pkLookAt)
 {
     self->m_pkLookAt = pkLookAt;
 }

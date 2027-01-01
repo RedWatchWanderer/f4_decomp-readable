@@ -49,13 +49,13 @@
 namespace BSResource { struct ID; }
 
 // @f4 0x1414a5c00  bsanimation/BShkbHkxDB.cpp:74
-struct Obj {
+struct BShkbGlobalTransitionData {
     void* m_value;
 };
 
 extern "C" char BShkbGlobalTransitionData_vftable;
-extern "C" void hkbBehaviorGraph_GlobalTransitionData_dtor(Obj*);
-void BShkbGlobalTransitionData_dtor(Obj* self) { self->m_value = &BShkbGlobalTransitionData_vftable; hkbBehaviorGraph_GlobalTransitionData_dtor(self); }
+extern "C" void hkbBehaviorGraph_GlobalTransitionData_dtor(BShkbGlobalTransitionData*);
+void BShkbGlobalTransitionData_dtor(BShkbGlobalTransitionData* self) { self->m_value = &BShkbGlobalTransitionData_vftable; hkbBehaviorGraph_GlobalTransitionData_dtor(self); }
 
 // @f4 0x1414a5c20  bsanimation/BShkbHkxDB.cpp:77
 namespace ns_BSAnimationDBData_dtor {
@@ -161,7 +161,7 @@ struct ResolverVTable {
 };
 
 // The object that resolves a value.  src: reasoned name
-struct Resolver {
+struct BSAnimationDBData {
     ResolverVTable* vtable;  // 0x00
 };
 
@@ -173,7 +173,7 @@ extern "C" void* ProjecthkxDBDataName;
 
 // Tells whether the resolved value is one of the two accepted ones.
 // src: reasoned name
-bool Resolver_IsAccepted(Resolver* arDBData)
+bool Resolver_IsAccepted(BSAnimationDBData* arDBData)
 {
     void* rdataType = arDBData->vtable->GetDBDataTypeImpl(arDBData);
     return *(void**)rdataType == hkxDBDataName
@@ -794,12 +794,11 @@ void AnimationSystemUtils_BSAnimationKillSDM();
 void BShkbHkxDB_KillSDM()
 {
     uint64_t pDB;
-    char* ptr;
     BSResource_UnregisterDBExtension(HkxID_uiExt, &pDB);
     BSResource_UnregisterDBExtension(HktID_uiExt, &pDB);
 
     uint64_t count = 0x20;
-    ptr = (char*)(*&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x100;
+    char* ptr = (char*)(*&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x100;
     void* object = ptr + 0x22600;
 
     for (; count != 0; --count)
@@ -2364,12 +2363,10 @@ struct EntryOwner
 unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_BSAnimationDBData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->pTable, index, item, arg3, arg4);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->pTable, index, item, arg3, arg4);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSAnimationDBData(self);
@@ -3558,7 +3555,7 @@ void BSResource_EntryDBBase_dtor_BShkbHkxDB(int64_t self)
         --count;
     } while (count >= 0);
     BSResource_REntryCache_Clear_BSAnimationDBData((uint64_t)(self + 0x80));
-    BSResource_DAP_Deallocate((uint64_t)(*(uint64_t *)(self + 0x88)));
+    BSResource_DAP_Deallocate(*(uint64_t *)(self + 0x88));
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BShkbHkxDB
 
@@ -4604,20 +4601,22 @@ void* BShkbGlobalTransitionData::BShkbGlobalTransitionData_scalar_deleting_dtor(
 
 // @f4 0x1414ac010  bsresource/BSResourceEntryDB.h:1078
 namespace ns_BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType {
-class ResourceID;
+namespace BSResource {
+class ID;
+}
 class ResourceHandle;
 class DemandArgs;
 class EntryDatabase;
 
-void BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(EntryDatabase* database, void* entry, ResourceID& id, ResourceHandle& handle, bool wait, DemandArgs& args);
+void BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(EntryDatabase* database, void* entry, BSResource::ID& id, ResourceHandle& handle, bool wait, DemandArgs& args);
 
 class EntryDatabase
 {
 public:
-    void BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(ResourceID& id, ResourceHandle& handle, bool wait, DemandArgs& args);
+    void BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(BSResource::ID& id, ResourceHandle& handle, bool wait, DemandArgs& args);
 };
 
-void EntryDatabase::BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(ResourceID& arNameID, ResourceHandle& arResult, bool abCreateIfNotExist, DemandArgs& arUserArgs)
+void EntryDatabase::BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(BSResource::ID& arNameID, ResourceHandle& arResult, bool abCreateIfNotExist, DemandArgs& arUserArgs)
 {
     BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(this, NULL, arNameID, arResult, abCreateIfNotExist, arUserArgs);
 }
@@ -6077,7 +6076,7 @@ void BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(unsigne
 
 void BSResource_EntryDBBase_Request_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned int aPriority, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, (unsigned int)aPriority, arUserArgs);
+	BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BShkbHkxDB_ID_BSAnimationDBData_ArgsType
 

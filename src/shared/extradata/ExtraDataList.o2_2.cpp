@@ -5508,10 +5508,10 @@ public:
 void ExtraAttachedArrows3D_DataItem_Clear(layout::ExtraAttachedArrows3D_DataItem* self)
 {
     NiAVObject* value131 = self->spArrow3D.m_pObject;
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         self->spArrow3D.m_pObject = nullptr;
         const uint32_t atomicValue261 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue261 != 0)) {
+        if (atomicValue261 == 0) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
@@ -6428,7 +6428,7 @@ struct InstanceData {
     unsigned int rest110 : 11;
 };
 
-bool TESObjectWEAP_GetIsPlayable(const TESObjectWEAP* s, InstanceData* apData) { bool b = apData ? apData->flag : s->flag; return b == false; }
+bool TESObjectWEAP_GetIsPlayable(const TESObjectWEAP* s, InstanceData* apData) { bool b = apData ? apData->flag : s->flag; return !b; }
 }   // namespace ns_TESObjectWEAP_GetIsPlayable
 
 // @f4 0x1400b3010  bscore/BSSimpleList.inl:80
@@ -7489,7 +7489,7 @@ void* BGSLocalizedString_QEmptyString()
 {
     if ((BGSLocalizedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BGSLocalizedString_QEmptyString_local_static_guard = BGSLocalizedString_QEmptyString_local_static_guard | 1;
+        BGSLocalizedString_QEmptyString_local_static_guard |= 1;
         BGSLocalizedString_ctor_char(BGSLocalizedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BGSLocalizedString_QEmptyString_empty);
     }
@@ -7509,7 +7509,7 @@ void* BSFixedStringCS_QEmptyString()
 {
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedStringCS_QEmptyString_local_static_guard = BSFixedStringCS_QEmptyString_local_static_guard | 1;
+        BSFixedStringCS_QEmptyString_local_static_guard |= 1;
         BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }

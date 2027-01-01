@@ -828,40 +828,40 @@ void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(ArrayBase* self, __int64 i
     __int64 t3;
     __int64 t10;
     __int64 t11;
-    v1004 = (__int64)((__int64)(num));
-    v1005 = (__int64)(static_cast<__int64>(self->Data.Size));
-    v1006 = (__int64)((__int64)(index));
+    v1004 = num;
+    v1005 = static_cast<__int64>(self->Data.Size);
+    v1006 = index;
     v1007 = self;
     if (v1005 == v1004) {
-        v1008 = (unsigned int)((unsigned int)0);
+        v1008 = (unsigned int)0;
         if (v1005 != (__int64)0) {
-            t3 = (__int64)((__int64)self->Data.Policy.Capacity & (__int64)(-2));
+            t3 = (__int64)self->Data.Policy.Capacity & (__int64)(-2);
             if ((unsigned __int64)(t3) > (unsigned __int64)0) {
                 v1009 = (__int64)(self->Data.Data);
                 if (v1009 != (__int64)0) {
-                    v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-                    v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-                    v1001 = (__int64)((MemoryHeap*)(v1010))->Free((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
-                    v1007->Data.Data = reinterpret_cast<layout::Render_BundleEntry**>((__int64)(v1008));
+                    v1010 = *(__int64*)Scaleform_Memory_pGlobalHeap;
+                    v1011 = *(__int64*)((char*)(v1010));
+                    v1001 = ((MemoryHeap*)(v1010))->Free(v1009, v1005, v1006);
+                    v1007->Data.Data = reinterpret_cast<layout::Render_BundleEntry**>(v1008);
                 }
-                v1007->Data.Policy.Capacity = (__int64)(v1008);
+                v1007->Data.Policy.Capacity = v1008;
             }
         }
         do {
-            v1007->Data.Size = (__int64)(v1008);
-            v1004 = (__int64)((__int64)0);
+            v1007->Data.Size = v1008;
+            v1004 = (__int64)0;
         } while (v1004 != (__int64)0);
         return;
     }
     v1026 = (__int64)(self->Data.Data);
-    v1027 = (__int64)(v1005 - (__int64)(index));
-    v1028 = (__int64)((__int64)(index) + v1004);
-    t10 = (__int64)(v1028 << (int)3);
-    v1029 = (__int64)(v1026 + t10);
-    v1030 = (__int64)(v1027 - v1004);
-    t11 = (__int64)(v1006 << (int)3);
-    v1031 = (__int64)(v1026 + t11);
-    v1032 = (__int64)(v1030 << (unsigned char)3);
+    v1027 = v1005 - index;
+    v1028 = index + v1004;
+    t10 = v1028 << 3;
+    v1029 = v1026 + t10;
+    v1030 = v1027 - v1004;
+    t11 = v1006 << 3;
+    v1031 = v1026 + t11;
+    v1032 = v1030 << (unsigned char)3;
     memmove((void*)v1031, (void*)v1029, v1032);
     v1007->Data.Size -= v1004;
     return;
@@ -1043,12 +1043,16 @@ struct TrackNode {
     TrackInfo* pSourceNode;        // +0x38
 };
 
-struct TrackList {
+namespace Scaleform {
+namespace Render {
+struct BundleEntryRange {
     TrackNode* pFirst;        // +0
     TrackNode* pLast;        // +8
 };
+}
+}
 
-void Scaleform_Render_BundleEntryRange_StripChainsByDepth(TrackList* list, uint32_t offset)
+void Scaleform_Render_BundleEntryRange_StripChainsByDepth(Scaleform::Render::BundleEntryRange* list, uint32_t offset)
 {
     TrackNode* node = list->pFirst;
     if (!node)
@@ -1092,11 +1096,11 @@ uint8_t Scaleform_Render_BundleEntry_UpdateBundleEntry(layout::Render_BundleEntr
     const uint64_t value241 = reinterpret_cast<uint64_t>(self->Key.Data);
     reinterpret_cast<DispatchInterface_24*>(value91)->UpdateBundleEntry(value241, reinterpret_cast<uint64_t>(self), tr, r, ibundles);
     layout::Render_Bundle* value391 = self->pBundle.pObject;
-    if (!(value391 == 0)) {
+    if (value391 != 0) {
         value391->RefCount = (value391->RefCount + 1);
         layout::Render_Bundle* value561 = self->pBundle.pObject;
         const uint8_t value601 = value561->NeedUpdate;
-        if (!(value601 == 0)) {
+        if (value601 != 0) {
             Scaleform_Render_Bundle_UpdateChain(value561, self);
         }
         Scaleform_RefCountNTSImpl_Release(reinterpret_cast<uint64_t>(value561));
@@ -1228,13 +1232,13 @@ struct Node
     Node* pChain;
 };
 
-struct Wrapper
+struct Scaleform_Render_BundleEntryRange
 {
     Node* pFirst;
     Node* pLast;
 };
 
-void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Wrapper* wrapper)
+void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Scaleform_Render_BundleEntryRange* wrapper)
 {
     Node* node = wrapper->pFirst;
     Node* end = wrapper->pLast;
@@ -1299,15 +1303,19 @@ void* Scaleform_Render_BundleEntryRangeMatcher_getLastEntry_List::Scaleform_Rend
 }
 
 // @f4 0x14239c7a0  Scaleform/render/Render_Bundle.cpp:150
-struct SlotArray {
+namespace Scaleform {
+namespace Render {
+struct BundleEntryRangeMatcher {
     uint64_t pFirst;
     uint64_t pLast;
     uint64_t unk10;
     uint64_t pLastEntries[8];
     uint64_t LastEntryCount;
 };
+}
+}
 
-void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(SlotArray* array, uint64_t index, uint64_t value)
+void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(Scaleform::Render::BundleEntryRangeMatcher* array, uint64_t index, uint64_t value)
 {
     uint64_t count = array->LastEntryCount;
 

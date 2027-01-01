@@ -480,7 +480,7 @@ void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, TESRace* apRace)
                 BSTArrayBase_ctor((uint8_t*)cur + 0x18);
             }
             cur = (Object4*)((uint8_t*)cur + 0x20);
-            cur2 = cur2 - 1;
+            --cur2;
         } while ((cur2) != 0);
         sub2->iSize = 7;
     }
@@ -883,8 +883,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreload* apThis, BSTSmartPointer_BShkbAnimationGraph* aspAnimGraph)
 {
-    void* tmp;
-    tmp = 0;
+    void* tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m148, &tmp);
     if (tmp != 0)
     {
@@ -899,9 +898,8 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
         Object3* value8 = 0;
         if (result3 != 0)
         {
-            unsigned char result4;
-            result4 = Actor_DoesFly(value4);
-            Object3* result5 = (Object3*)(BShkbAnimationGraph_ctor(result3, value4, (0 == result4)));
+            unsigned char result4 = Actor_DoesFly(value4);
+            Object3* result5 = BShkbAnimationGraph_ctor(result3, value4, (0 == result4));
             value8 = result5;
         }
         Object5* value15 = (Object5*)value4;
@@ -1154,8 +1152,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
     const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
@@ -1633,7 +1630,7 @@ int ExtraDataObjects_lambda_fc3a8d3d_operator_call(void** a) { ExtraObjectBreaka
 
 // @f4 0x1400c9d40  shared/extradata/ExtraDataObjects.cpp:6306
 namespace ns_ExtraDataObjects_lambda_75d33986_operator_call {
-struct WeightSource;
+struct bhkNPCollisionObject;
 
 // BSTArray<float>: the shared heap block followed by the element count.
 struct FloatArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -1666,11 +1663,11 @@ struct WeightVisit
 
 extern const float fDestructionMassHealthMult_uValue_str;
 
-float bhkNPCollisionObject_GetMassFromSystemData(WeightSource* source);
+float bhkNPCollisionObject_GetMassFromSystemData(bhkNPCollisionObject* source);
 
 // Records the item's scaled weight, or marks the collection invalid for a non-positive weight;
 // returns true when the walk should stop.
-bool ExtraDataObjects_lambda_75d33986_operator_call(WeightVisit* visit, WeightSource* apColObj)
+bool ExtraDataObjects_lambda_75d33986_operator_call(WeightVisit* visit, bhkNPCollisionObject* apColObj)
 {
     float weight = bhkNPCollisionObject_GetMassFromSystemData(apColObj);
     if (weight > 0.0f)
@@ -1898,16 +1895,16 @@ int ExtraDataObjects_lambda_843c60b0_helper_func_cdecl(void* apMaterialType, voi
 namespace ns_ExtraDataObjects_lambda_8c4f383c_operator_call {
 struct MemoryManager;
 struct ObjectVisitor;
-struct ManagedAttachment;
+struct BSMagicShaderParticles;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSMagicShaderParticles_Remove(ManagedAttachment* attachment);
-void BSMagicShaderParticles_dtor(ManagedAttachment* attachment);
+void BSMagicShaderParticles_Remove(BSMagicShaderParticles* attachment);
+void BSMagicShaderParticles_dtor(BSMagicShaderParticles* attachment);
 
-int ExtraDataObjects_lambda_8c4f383c_operator_call(ObjectVisitor* visitor, ManagedAttachment* apParticles)
+int ExtraDataObjects_lambda_8c4f383c_operator_call(ObjectVisitor* visitor, BSMagicShaderParticles* apParticles)
 {
     if (apParticles)
     {
@@ -1939,13 +1936,13 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-struct ListedItem;
+struct BSMagicShaderParticles;
 
-void BSMagicShaderParticles_Remove(ListedItem* item);
-void BSMagicShaderParticles_dtor(ListedItem* item);
+void BSMagicShaderParticles_Remove(BSMagicShaderParticles* item);
+void BSMagicShaderParticles_dtor(BSMagicShaderParticles* item);
 
 // Per-item callback: tears the item down and frees it; always continues (1).
-uint32_t ExtraDataObjects_lambda_8c4f383c_helper_func_cdecl(ListedItem* apParticles)
+uint32_t ExtraDataObjects_lambda_8c4f383c_helper_func_cdecl(BSMagicShaderParticles* apParticles)
 {
     if (apParticles)
     {
@@ -2185,7 +2182,7 @@ struct hknpBodyId
     uint32_t m_value;
 };
 
-struct KeySource
+struct bhkNPCollisionObject
 {
     hknpBodyId bhkNPCollisionObject_GetBodyId() const;
 };
@@ -2232,7 +2229,7 @@ struct KeyCollector
     hkLocalArray_hknpBodyId* attachedChildBodyA;
 };
 
-int32_t ExtraDataObjects_lambda_eee3c07a_operator_call(KeyCollector* collector, const KeySource* apColObj)
+int32_t ExtraDataObjects_lambda_eee3c07a_operator_call(KeyCollector* collector, const bhkNPCollisionObject* apColObj)
 {
     const hknpBodyId childBodyId = apColObj->bhkNPCollisionObject_GetBodyId();
     if (collector->attachedBodiesA->Find(childBodyId) != -1)
@@ -2323,11 +2320,11 @@ uint64_t ExtraDataObjects_lambda_a9e2bb6b_operator_call(uint64_t *self,int64_t *
 {
   char value1;
 
-  if ((apRace != (int64_t *)0x0) && (*(char *)&((fields::TESForm *)apRace)->cFormType == '\x11')) {
-    InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(0),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
+  if ((apRace != nullptr) && (*(char *)&((fields::TESForm *)apRace)->cFormType == '\x11')) {
+    InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(0),(uint64_t)(0),*self,self[1]);
     value1 = (char)(reinterpret_cast<TESForm*>(apRace)->GetPlayable(nullptr));
     if (value1 != '\0') {
-      InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(1),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
+      InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(1),(uint64_t)(0),*self,self[1]);
     }
   }
   return BSContainer::Continue;
@@ -2598,13 +2595,13 @@ unsigned int BSTArray_Add_ExtraPowerLinks_Element_int(Object* apThis, unsigned i
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)aP0;
-	v1->u4 = (unsigned int)aP1;
+	v1->u0 = aP0;
+	v1->u4 = aP1;
 	}
 	}
 	return iindex;
@@ -2711,13 +2708,13 @@ unsigned int BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add_TESFaction_char(Obj
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
-	v1->u8 = (unsigned char)((unsigned char)aP1);
+	v1->u8 = aP1;
 	}
 	}
 	return iindex;
@@ -6329,13 +6326,13 @@ int SortedInsert_BGSKeyword_bool(SortedArray16* arArray, const SortEntry16* arVa
 // @f4 0x1400d05d0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_BGSRefAliasInstanceData {
 struct SortedArray24;
-struct SortEntry24;
-typedef int (*CompareEntry24)(const SortEntry24* value, const SortEntry24* existing);
+struct BGSRefAliasInstanceData;
+typedef int (*CompareEntry24)(const BGSRefAliasInstanceData* value, const BGSRefAliasInstanceData* existing);
 
-int FindFirstGreaterEqualSorted_BGSRefAliasInstanceData(const SortedArray24* array, const SortEntry24* value, CompareEntry24 compare);
-bool BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_Insert(SortedArray24* array, unsigned int position, const SortEntry24* value);
+int FindFirstGreaterEqualSorted_BGSRefAliasInstanceData(const SortedArray24* array, const BGSRefAliasInstanceData* value, CompareEntry24 compare);
+bool BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_Insert(SortedArray24* array, unsigned int position, const BGSRefAliasInstanceData* value);
 
-int SortedInsert_BGSRefAliasInstanceData(SortedArray24* arArray, const SortEntry24* arValue, CompareEntry24 arFunctor)
+int SortedInsert_BGSRefAliasInstanceData(SortedArray24* arArray, const BGSRefAliasInstanceData* arValue, CompareEntry24 arFunctor)
 {
     const int position = FindFirstGreaterEqualSorted_BGSRefAliasInstanceData(arArray, arValue, arFunctor);
     if (position != -1) {
@@ -8217,15 +8214,14 @@ void BSScrapArray_BSStaticStringT_260_dtor(BSScrapArray* self)
         if (*value1 != 0) {
           *value1 = 0;
         }
-        value1 = value1 + 0x23;
-        value2 = value2 - 1;
+        value1 += 0x23;
+        --value2;
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     self->iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
-  return;
 }
 }   // namespace ns_BSScrapArray_BSStaticStringT_260_dtor
 
@@ -9405,7 +9401,7 @@ void ExtraInputEnableLayer_dtor(ExtraInputEnableLayer* apThis)
 	if (u182)
 	{
 	unsigned int decRef = BSInputEnableLayer_DecRef(u182);
-	if (!(unsigned int)decRef)
+	if (!decRef)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -10489,7 +10485,7 @@ DismemberedLimb* DismemberedLimb_scalar_deleting_dtor(DismemberedLimb* object, u
     if (deleteFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
     }
     return object;

@@ -480,18 +480,20 @@ void* UnpackScriptForm(const void* akVar) {
 
 // @f4 0x1413a9180  bsscript/bsscripttypetraitsobject.inl:340
 // Private stand-in for BSScript_TypeTraits_BGSLocation_GetFromStackFrame (Q5 debt until shared headers land).
-struct ElementHolder {
+namespace BSScript {
+struct StackFrame {
     void* rkParent;                // 0x00
     char pad0008[0x30];
     unsigned int uiSize;          // 0x38
 };
+}
 
 void* BSScript_Stack_GetStackFrameVariable(void* lookup, void* holder, unsigned int index, unsigned int extra);
 void* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(void* found, void* link);
 
 // Bounds-checks the index, locates the entry through the lookup side, then
 // hands it to the shared completion step along with the caller's link.
-void* BSScript_TypeTraits_BGSLocation_GetFromStackFrame(ElementHolder* akFrame, unsigned int auiIndex, unsigned int auiPageHint, void* arVM)
+void* BSScript_TypeTraits_BGSLocation_GetFromStackFrame(BSScript::StackFrame* akFrame, unsigned int auiIndex, unsigned int auiPageHint, void* arVM)
 {
     if (auiIndex < akFrame->uiSize) {
         return BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->rkParent, akFrame, auiIndex, auiPageHint), arVM);

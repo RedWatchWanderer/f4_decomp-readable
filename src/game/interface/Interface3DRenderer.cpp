@@ -721,19 +721,16 @@ void ShadowSceneNode_RemoveAllLights(void*);
 
 void Renderer::MainScreen_ClearLights()
 {
-    Object3* value11;
-    value11 = (Object3*)MainLightsA_pBuffer;
+    Object3* value11 = (Object3*)MainLightsA_pBuffer;
     if (MainLightsA_pBuffer)
     {
         Object3* value9 = (Object3*)MainLightsA_pBuffer;
         if (MainLightsA_iSize != 0)
         {
-            void* value;
-            Object3* cur;
-            value = &MainLightsA_pBuffer->spLookAtObject;
+            void* value = &MainLightsA_pBuffer->spLookAtObject;
             auto t2 = MainLightsA_iSize;
             unsigned __int64 cur2 = (unsigned int)(t2);
-            cur = (Object3*)value;
+            Object3* cur = (Object3*)value;
             do
             {
                 if (0 != cur->m8)
@@ -754,8 +751,8 @@ void Renderer::MainScreen_ClearLights()
                         value7->DeleteThis();
                     }
                 }
-                cur2 = cur2 - 1;
-                cur = (Object3*)((((uint8_t*)cur)) + 0x28);
+                --cur2;
+                cur = (Object3*)(((uint8_t*)cur) + 0x28);
             } while (0 != (cur2));
             value9 = cur;
             value11 = value9;
@@ -1140,7 +1137,7 @@ void Renderer::Offscreen_ClearLights()
                         value7->DeleteThis();
                     }
                 }
-                cur2 = cur2 - 1;
+                --cur2;
                 cur = (Object3*)(((uint8_t*)cur) + 0x28);
             } while ((cur2) != 0);
             value9 = cur;
@@ -3193,7 +3190,7 @@ void Renderer::DisableDisplays()
                     }
                 }
                 cur2 = (Object4*)((uint8_t*)cur2 + 0x8);
-                cur3 = cur3 - 1;
+                --cur3;
             } while ((cur3) != 0);
             value11 = cur3;
             value12 = cur2;
@@ -5016,10 +5013,10 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->Type;
@@ -5341,7 +5338,6 @@ struct Scaleform_GFx_Viewport
 
 class Movie
 {
-
 public:
 	virtual void V0();
 	virtual void ProcessEvent();
@@ -5368,7 +5364,7 @@ void Scaleform_GFx_Movie_SetViewport(Movie* apThis, int bufw, int bufh, int left
 	desc.Left = (unsigned int)left;
 	desc.Height = (unsigned int)h;
 	desc.AspectRatio = 0x3f800000;
-	desc.Flags = (unsigned int)flags;
+	desc.Flags = flags;
 	desc.Scale = 0x3f800000;
 	desc.u20 = 0;
 	desc.u18 = 0;

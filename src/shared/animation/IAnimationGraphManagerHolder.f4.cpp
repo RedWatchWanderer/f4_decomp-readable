@@ -51,22 +51,18 @@ void IAnimationGraphManagerHolder::GetAnimationGraphProjectName(BSFixedString & 
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&arProjectName;
     uint8_t *v1;
-    char v3;
-    uint8_t *spmanager;
-    uint8_t *getNameFunctor;
 
-    spmanager = (uint8_t *)0x0;
+    uint8_t *spmanager = nullptr;
     MemoryContextScope ctx0(0x73);
-    getNameFunctor = a1;
-    v3 = (*(char (**)(uint8_t *, uint8_t * *))(*(int64_t *)self + 0x20))(self,&spmanager);
+    uint8_t *getNameFunctor = a1;
+    char v3 = (*(char (**)(uint8_t *, uint8_t * *))(*(int64_t *)self + 0x20))(self,&spmanager);
     if (v3 != '\0') {
         BSAnimationGraphManager_VisitActiveGraph_GetNameFunctor (spmanager,(uint8_t *)&getNameFunctor);
     }
-    if (spmanager != (uint8_t *)0x0) {
+    if (spmanager != nullptr) {
         v1 = spmanager + 8;
         decref_14(v1, spmanager);
     }
-    return;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphProjectName
 

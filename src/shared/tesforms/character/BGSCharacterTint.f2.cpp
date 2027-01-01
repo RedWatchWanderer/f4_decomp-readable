@@ -194,11 +194,15 @@ void Entries::SetEntryData(const Template::Groups &arTemplate, const uint16_t au
 }   // namespace ns_BGSCharacterTint_Entries_SetEntryData
 
 // @f4 0x1402a5700  shared/tesforms/character/BGSCharacterTint.cpp:195
-struct TintValue
+namespace BGSCharacterTint {
+namespace Template {
+struct Entry
 {
     virtual void Destroy();
     virtual float GetDefaultValue() const;
 };
+}
+}
 
 struct TintEntry
 {
@@ -206,7 +210,7 @@ struct TintEntry
     uint8_t cTintingValue;
 };
 
-bool BGSCharacterTint_Entry_GetMatchesTemplateDefault(const TintEntry* entry, const TintValue* arTemplate)
+bool BGSCharacterTint_Entry_GetMatchesTemplateDefault(const TintEntry* entry, const BGSCharacterTint::Template::Entry* arTemplate)
 {
     const float opacity = static_cast<float>(entry->cTintingValue);
     if (opacity == arTemplate->GetDefaultValue() * 100.0f)

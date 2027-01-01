@@ -240,13 +240,15 @@ void BGSTerminal_MenuItem_dtor(MenuItem* apThis)
 }   // namespace ns_BGSTerminal_MenuItem_dtor
 
 // @f4 0x1403070c0  shared/tesforms/objects/BGSTerminal.cpp:675
-struct FlagsHolder
+struct BGSTerminal {
+struct MenuItem
 {
     uint8_t unk00[0x22];
     uint8_t flags;
 };
+};
 
-int BGSTerminal_MenuItem_GetResultType(const FlagsHolder* holder)
+int BGSTerminal_MenuItem_GetResultType(const BGSTerminal::MenuItem* holder)
 {
     uint8_t flags = holder->flags;
     if (flags & 4)
@@ -510,7 +512,6 @@ void TESFurniture_InitializeData();
 void BGSTerminal_InitializeData(void)
 {
     TESFurniture_InitializeData();
-    return;
 }
 }   // namespace ns_BGSTerminal_InitializeData
 
@@ -818,7 +819,7 @@ public:
 
     void DecRef()
     {
-        if ((_InterlockedDecrement((long*)&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -830,7 +831,7 @@ public:
     BSHandleRefObject handleRef;
 };
 
-class ProcessLists_AIProcess_GetOccupiedFurniture
+class AIProcess
 {
 public:
     ObjectRefHandle GetHandle_AIProcess_GetOccupiedFurniture();
@@ -888,7 +889,7 @@ class PlayerData_BGSTerminal_Activate
 {
 public:
     uint8_t pad00[0x300];
-    ProcessLists_AIProcess_GetOccupiedFurniture* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     uint8_t pad308[0xbc0 - 0x308];
     uint32_t state;
 
@@ -953,7 +954,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
         {
             pPlayer->state = 0;
             SitWaitMenu_OnExitFurniture();
-            ProcessLists_AIProcess_GetOccupiedFurniture* lists = pPlayer->pCurrentProcess;
+            AIProcess* lists = pPlayer->pCurrentProcess;
             ObjectRefHandle handle(lists ? ObjectRefHandle(lists->GetHandle_AIProcess_GetOccupiedFurniture()) : ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull));
             TESObjectREFR* spoccupiedFurniture = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, spoccupiedFurniture);
@@ -1076,7 +1077,6 @@ void TESObjectACTI_LoadGame();
 void BGSTerminal_LoadGame(void)
 {
     TESObjectACTI_LoadGame();
-    return;
 }
 
 // @f4 0x140308620  shared/tesforms/objects/BGSTerminal.cpp:602
@@ -1085,7 +1085,6 @@ void TESForm_Revert();
 void BGSTerminal_Revert(void)
 {
     TESForm_Revert();
-    return;
 }
 
 // @f4 0x140308630  game/ai/AIProcess.h:1380
@@ -1182,7 +1181,7 @@ uint64_t BGSTerminal_lambda_9ea1470d_operator_call(lambda_9ea1470d* self,MenuIte
   }
 finish:
   TESCondition_InitItem((uint64_t)(&arItem->Conditions),(uint64_t)(self->__this));
-  *(int *)self->iindex = *(int *)self->iindex + 1;
+  ++*(int *)self->iindex;
   return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerminal_lambda_9ea1470d_operator_call
@@ -1607,18 +1606,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(BSTArray_BGSTerminal_BodyTextItem* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         TESCondition_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1626,7 +1624,6 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(BSTArray_BGSTe
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor
 
@@ -2095,18 +2092,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTerminal_BodyTextItem* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         TESCondition_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2114,7 +2110,6 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(BSTArray_BGST
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear
 
@@ -2130,10 +2125,9 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTerminal_MenuItem* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
@@ -2142,8 +2136,8 @@ void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTermi
         TESCondition_dtor((uint64_t)(value1 + 0x18));
         BSFixedStringCS_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x28;
-        value2 = value2 - 1;
+        value1 += 0x28;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2151,7 +2145,6 @@ void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTermi
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear
 
@@ -2502,14 +2495,14 @@ bool BGSTerminal_MenuItem_IsFlagSet_Object::BGSTerminal_MenuItem_IsFlagSet(uint3
 
 // @f4 0x140309900  shared/extradata/ExtraDataObjects.h:362
 // Object this getter reads; only the flags byte at 0x10 is known.
-struct UnkObj309900 {
+struct REFR_LOCK {
     uint64_t unk00;
     uint64_t pKey;
     char cFlags;
 };
 
 // Returns bit 0 of the flags byte.
-int REFR_LOCK_IsLocked(UnkObj309900* obj) {
+int REFR_LOCK_IsLocked(REFR_LOCK* obj) {
     return obj->cFlags & 1;
 }
 

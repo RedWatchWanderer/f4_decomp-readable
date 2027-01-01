@@ -217,13 +217,12 @@ void BGSProcedureLock_InitExecState(uint64_t self, uint64_t arContext)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arContext);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x10);
     const uint64_t callResult2 = BGSProcedureBase_ParameterArray_GetParam_2(self + 0x8, 1, value5);
-    if (!(callResult2 == 0)) {
+    if (callResult2 != 0) {
         const uint8_t value7 = *reinterpret_cast<const uint8_t*>(callResult2 + 0x8);
         *reinterpret_cast<uint8_t*>(value1 + 0x12) = ((static_cast<uint8_t>(static_cast<uint32_t>(value7)) >> 1) & 1);
         return;
     }
     *reinterpret_cast<uint8_t*>(value1 + 0x12) = 1;
-    return;
 }
 }   // namespace ns_BGSProcedureLock_InitExecState
 
@@ -1082,7 +1081,7 @@ void BGSProcedureLockUnlockExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuff
 
 // @f4 0x1406e8ea0  shared/ai/BGSProcedureLockUnlock.cpp:429
 namespace ns_BGSProcedureLockUnlockExecState_InitLoadGame {
-struct Arg;
+struct BGSLoadFormBuffer;
 // Takes the forwarded argument.  src: reasoned name
 struct IAIWorldLocation {
     virtual void Unknown00();
@@ -1111,7 +1110,7 @@ struct IAIWorldLocation {
     virtual void QType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(BGSLoadFormBuffer* arg) = 0;  // vtable +0xd0
 };
 
 // src: PDB 1.10.155 (name)
@@ -1119,11 +1118,11 @@ struct BGSProcedureLockUnlockExecState {
     char unknown000[0x8];
     IAIWorldLocation* pLocation;
 
-    void BGSProcedureLockUnlockExecState_InitLoadGame(Arg* arg);
+    void BGSProcedureLockUnlockExecState_InitLoadGame(BGSLoadFormBuffer* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState_InitLoadGame(Arg* apLoadGameBuffer)
+void BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (pLocation)
         pLocation->InitLoadGame(apLoadGameBuffer);
@@ -2947,7 +2946,7 @@ void init_kProcedureLockParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
@@ -2956,7 +2955,7 @@ void init_kProcedureLockParamTypes()
     kProcedureLockParamTypes_1_pParamName = "WarnBeforeLocking";
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }

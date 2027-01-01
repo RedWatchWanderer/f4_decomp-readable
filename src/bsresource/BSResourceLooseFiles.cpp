@@ -610,15 +610,15 @@ void BSResource_BuildLooseFilePath(Object* apDest, unsigned int auiLen, unsigned
 	apDest->u0 = 0;
 	if (apPrefix)
 	{
-	strcat_s((char*)apDest, (unsigned int)auiLen, (const char*)apPrefix);
+	strcat_s((char*)apDest, auiLen, (const char*)apPrefix);
 	}
 	if (apDirName)
 	{
-	strcat_s((char*)apDest, (unsigned __int64)((unsigned int)auiLen), (const char*)apDirName);
+	strcat_s((char*)apDest, (unsigned __int64)(auiLen), (const char*)apDirName);
 	}
 	if (apFileName)
 	{
-	strcat_s((char*)apDest, (unsigned __int64)((unsigned int)auiLen), (const char*)apFileName);
+	strcat_s((char*)apDest, (unsigned __int64)(auiLen), (const char*)apFileName);
 	}
 }
 }   // namespace ns_BSResource_BuildLooseFilePath
@@ -634,9 +634,9 @@ extern __declspec(thread) uint32_t BSResource_PrefetchedWhileDisabled;
 void BSResource_PrefetchFromSystemFile(uint64_t arFile, uint64_t arPathID, uint64_t auiBytes, uint64_t auiOffset, uint64_t auiPriority)
 {
     const uint64_t callResult211 = BSSystemFileStreamer_RequestAt(arFile, arPathID, auiBytes, auiOffset, static_cast<uint32_t>(auiPriority), 0);
-    if (!(static_cast<uint8_t>(callResult211) == 0)) {
+    if (static_cast<uint8_t>(callResult211) != 0) {
         const uint8_t value541 = BSResource_bEnableSignalOnPrefetch;
-        if (!(value541 == 0)) {
+        if (value541 != 0) {
             BSSystemFileStreamer_Signal();
         } else {
             BSResource_PrefetchedWhileDisabled = (BSResource_PrefetchedWhileDisabled + 1);
@@ -1156,8 +1156,8 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
         v1024 = v1023 | 1u;
         *(unsigned int*)S1_BSResourceLooseFiles = v1024;
         pathSeparator = (unsigned char)BSResource_QPathSeparator();
-        *(unsigned char*)cSep_1 = 0;
-        *(unsigned char*)cSep = pathSeparator;
+        *cSep_1 = 0;
+        *cSep = pathSeparator;
     }
     v1038 = (__int64)&bcompleted;
     v1039 = (__int64)&bcompleted + 16;
@@ -1168,7 +1168,7 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
         if (errorcode == 0) {
             v1054 = *(unsigned int*)((char*)&bcompleted + 288);
             v1055 = v1054;
-            v1056 = (unsigned int)(v1055 >> 4);
+            v1056 = v1055 >> 4;
             t9 = (unsigned char)(v1056 & 1u);
             if (t9 != 0) {
                 v1057 = *(unsigned char*)((char*)&bcompleted + 332);
@@ -1184,7 +1184,7 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
                 v1065 = v1062 - v1009;
                 v1067 = v1065 + 260;
                 strcpy_s((char*)v1064, (size_t)v1067, (const char*)((char*)&bcompleted + 332));
-                strcat_s((char*)v1009, (size_t)(uiappend + 1), (const char*)cSep);
+                strcat_s((char*)v1009, uiappend + 1, (const char*)cSep);
                 v1097 = arLocation;
                 v1098 = apBarePath;
                 v1099 = (__int64)uiappend + v1009;
@@ -2067,9 +2067,8 @@ struct vc0 {
 
 void BSResource_LocationTraverser_operator_call(__int64 a0)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->ProcessName();
-    return;
+    (*(__int64*)((char*)(a0)));
+    ((vc0*)(a0))->ProcessName();
 }
 
 // @f4 0x141b85970
@@ -2678,9 +2677,9 @@ extern __declspec(thread) uint32_t BSResource_PrefetchedWhileDisabled;
 uint32_t BSResource_LooseFileStream_DoPrefetchAt(uint64_t self, uint64_t auiBytes, uint64_t auiOffset, uint64_t auiPriority)
 {
     const uint64_t callResult351 = BSSystemFileStreamer_RequestAt((self + 0x28), self + 0x38, auiBytes, auiOffset, static_cast<uint32_t>(auiPriority), 0);
-    if (!(static_cast<uint8_t>(callResult351) == 0)) {
+    if (static_cast<uint8_t>(callResult351) != 0) {
         const uint8_t value681 = BSResource_bEnableSignalOnPrefetch;
-        if (!(value681 == 0)) {
+        if (value681 != 0) {
             BSSystemFileStreamer_Signal();
         } else {
             BSResource_PrefetchedWhileDisabled = (BSResource_PrefetchedWhileDisabled + 1);
@@ -3153,7 +3152,11 @@ ErrorCode LooseFileStream::DoSetEndOfStream()
 
 // @f4 0x141b867a0  bsresource/BSResourceLooseFiles.cpp:630
 namespace ns_BSResource_LooseFileAsyncStream_DoStartPacketAlignedBufferedRead {
-struct ReadRequest;
+namespace BSResource {
+struct AsyncStream {
+struct PacketAlignedBuffer;
+};
+}
 struct ReadCompletion
 {
     void* callback;
@@ -3177,13 +3180,13 @@ struct LooseFileAsyncStream
     void* FileName;
     ReadCompletion File;
     FunctorType Functor;
-    uint32_t DoStartPacketAlignedBufferedRead(ReadRequest* request, uint32_t length, uint64_t offset);
+    uint32_t DoStartPacketAlignedBufferedRead(BSResource::AsyncStream::PacketAlignedBuffer* request, uint32_t length, uint64_t offset);
 };
 
-uint32_t BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead(FunctorType* reader, ReadRequest* request, uint32_t length,
+uint32_t BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead(FunctorType* reader, BSResource::AsyncStream::PacketAlignedBuffer* request, uint32_t length,
                        uint64_t offset, ReadCompletion* completion, uint32_t alignment);
 
-uint32_t LooseFileAsyncStream::DoStartPacketAlignedBufferedRead(ReadRequest* apBuffer, uint32_t auiBytes, uint64_t auiOffset)
+uint32_t LooseFileAsyncStream::DoStartPacketAlignedBufferedRead(BSResource::AsyncStream::PacketAlignedBuffer* apBuffer, uint32_t auiBytes, uint64_t auiOffset)
 {
     return BSResource_LooseFileAsyncBase_StartPacketAlignedBufferedRead(&Functor, apBuffer, auiBytes, auiOffset,
                          &File, uiMinPacketSize);
@@ -3519,7 +3522,7 @@ BSResource::ErrorCode BSResource::StreamBuffer<BSResource::LooseFileSBTraits>::F
     if (uimoved)
     {
         uiStartPosInStream = uiPosInStream;
-        uiPosInStream = uiPosInStream + uimoved;
+        uiPosInStream += uimoved;
         uiEndPosInStream = uiPosInStream;
     }
     return eResult;
@@ -3900,13 +3903,15 @@ uint32_t BSResource_LooseFileSBTraits_MovePosition(BSSystemFile& arStream, void*
 
 // @f4 0x141b87410  bsresource/BSResourceLooseFiles.cpp:434
 namespace ns_BSResource_LooseFileAsyncBase_PrefetchAt {
-struct RequestQueue;
+namespace BSSystemFileStreamer {
+struct ID;
+}
 struct RequestContext;
 struct RequestSource;
 struct RequestTarget;
 struct RequestOptions;
 
-bool BSSystemFileStreamer_RequestAt(RequestContext* context, RequestQueue* queue, RequestSource* source,
+bool BSSystemFileStreamer_RequestAt(RequestContext* context, BSSystemFileStreamer::ID* queue, RequestSource* source,
                    RequestTarget* target, uint32_t flags, const RequestOptions* options);
 void BSSystemFileStreamer_Signal();
 
@@ -3916,7 +3921,7 @@ extern __declspec(thread) uint32_t BSResource_PrefetchedWhileDisabled;
 struct LooseFileAsyncBase
 {
     unsigned char ownerState[0x58];
-    RequestQueue* queueStorage;
+    BSSystemFileStreamer::ID* queueStorage;
 
     uint32_t BSResource_LooseFileAsyncBase_PrefetchAt(RequestSource* source, RequestTarget* target, uint32_t flags,
                            RequestContext* context);
@@ -3925,7 +3930,7 @@ struct LooseFileAsyncBase
 uint32_t LooseFileAsyncBase::BSResource_LooseFileAsyncBase_PrefetchAt(RequestSource* auiBytes, RequestTarget* auiOffset, uint32_t auiPriority,
                                     RequestContext* arFile)
 {
-    RequestQueue* queue = reinterpret_cast<RequestQueue*>(&queueStorage);
+    BSSystemFileStreamer::ID* queue = reinterpret_cast<BSSystemFileStreamer::ID*>(&queueStorage);
     if (BSSystemFileStreamer_RequestAt(arFile, queue, auiBytes, auiOffset, auiPriority, 0))
     {
         if (BSResource_bEnableSignalOnPrefetch)
@@ -4497,7 +4502,7 @@ uint64_t BSSystemFileAsyncFunctor_Wait(uint64_t, uint32_t);
 uint64_t BSResource_LooseFileAsyncBase_FunctorType_Wait(uint64_t self, uint64_t auiTransferred, uint64_t abBlock)
 {
     const uint64_t callResult1 = BSSystemFileAsyncFunctor_Wait(self, static_cast<uint32_t>(static_cast<uint8_t>(abBlock)));
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x30);
         *reinterpret_cast<uint64_t*>(auiTransferred) = value2;
         return callResult1;

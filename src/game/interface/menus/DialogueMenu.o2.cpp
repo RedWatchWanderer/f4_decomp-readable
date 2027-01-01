@@ -937,7 +937,7 @@ void* UserEvents_QMultiActivateA()
 {
     if ((UserEvents_QMultiActivateA_local_static_guard & 1) == 0)
     {
-        UserEvents_QMultiActivateA_local_static_guard = UserEvents_QMultiActivateA_local_static_guard | 1;
+        UserEvents_QMultiActivateA_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMultiActivateA_MultiActivateAStr, "MultiActivateA");
         atexit_atonexit(atexit_UserEvents_QMultiActivateA_MultiActivateAStr);
     }
@@ -956,7 +956,7 @@ void* UserEvents_QMultiActivateB()
 {
     if ((UserEvents_QMultiActivateB_local_static_guard & 1) == 0)
     {
-        UserEvents_QMultiActivateB_local_static_guard = UserEvents_QMultiActivateB_local_static_guard | 1;
+        UserEvents_QMultiActivateB_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMultiActivateB_MultiActivateBStr, "MultiActivateB");
         atexit_atonexit(atexit_UserEvents_QMultiActivateB_MultiActivateBStr);
     }
@@ -975,7 +975,7 @@ void* UserEvents_QMultiActivateX()
 {
     if ((UserEvents_QMultiActivateX_local_static_guard & 1) == 0)
     {
-        UserEvents_QMultiActivateX_local_static_guard = UserEvents_QMultiActivateX_local_static_guard | 1;
+        UserEvents_QMultiActivateX_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMultiActivateX_MultiActivateXStr, "MultiActivateX");
         atexit_atonexit(atexit_UserEvents_QMultiActivateX_MultiActivateXStr);
     }
@@ -995,7 +995,7 @@ void* UserEvents_QMultiActivateY()
 {
     if ((UserEvents_QMultiActivateY_local_static_guard & 1) == 0)
     {
-        UserEvents_QMultiActivateY_local_static_guard = UserEvents_QMultiActivateY_local_static_guard | 1;
+        UserEvents_QMultiActivateY_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMultiActivateY_MultiActivateYStr, "MultiActivateY");
         atexit_atonexit(atexit_UserEvents_QMultiActivateY_MultiActivateYStr);
     }

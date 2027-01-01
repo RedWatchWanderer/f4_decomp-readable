@@ -2160,7 +2160,7 @@ extern uint8_t bQuitConfirmed;
 
 void NoExitSaveQuitConfirmCallBack_operator_call(uint64_t arg1, uint64_t acButtonPressed)
 {
-    if (!(static_cast<uint8_t>(acButtonPressed) != 0)) {
+    if (static_cast<uint8_t>(acButtonPressed) == 0) {
         bQuitConfirmed = 1;
         const uint64_t callResult201 = InterfaceStrings_QMainMenu();
         const uint64_t callResult281 = InterfaceStrings_QPauseMenu();
@@ -2189,7 +2189,7 @@ void NoExitSaveQuitToDesktopConfirmCallBack_operator_call(void* apArg1, unsigned
         bQuitConfirmed = 1;
         if ((QQuitToDesktop_local_static_guard & 1) == 0)
         {
-            QQuitToDesktop_local_static_guard = QQuitToDesktop_local_static_guard | 1;
+            QQuitToDesktop_local_static_guard |= 1;
             BSFixedString_ctor_char(QQuitToDesktop_QuitToDesktopStr, "QuitToDesktop");
             atexit_atonexit(atexit_QQuitToDesktop_QuitToDesktopStr);
         }
@@ -2305,7 +2305,7 @@ void nsPauseMenu_UserDisengagedCallback_operator_call()
 	unsigned __int64 v2 = pauseMenu;
 	unsigned __int64 v3 = v2;
 	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, v3);
-	if (!(unsigned char)bSFixedString)
+	if (!bSFixedString)
 	{
 	PauseMenu_TogglePauseMenu();
 	}
@@ -2533,20 +2533,20 @@ void* QQuitToDesktop()
 void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t self, uint8_t freeze)
 {
     const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
-    if (!((value101 & 0x20) != 0)) {
+    if ((value101 & 0x20) == 0) {
         const uint64_t callResult251 = GetTickCount64();
         const uint64_t value311 = *reinterpret_cast<const uint64_t*>(self + 0xc08);
         *reinterpret_cast<uint64_t*>(self + 0xc10) = (*reinterpret_cast<const uint64_t*>(self + 0xc10) + (callResult251 - value311));
     }
     const uint8_t value451 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
-    if (!((value451 & 0x20) != 0)) {
+    if ((value451 & 0x20) == 0) {
         const uint64_t callResult541 = GetTickCount64();
         *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult541;
     }
     *reinterpret_cast<uint8_t*>(self + 0xe02) = (*reinterpret_cast<const uint8_t*>(self + 0xe02) & 0xdf);
     *reinterpret_cast<uint8_t*>(self + 0xe02) = (*reinterpret_cast<const uint8_t*>(self + 0xe02) | static_cast<uint8_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(freeze)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(freeze)) & 1)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(freeze)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(freeze)) & 1))) << 5))));
     const uint8_t value891 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
-    if (!((value891 & 0x20) != 0)) {
+    if ((value891 & 0x20) == 0) {
         const uint64_t callResult981 = GetTickCount64();
         *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult981;
     }

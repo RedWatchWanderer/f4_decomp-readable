@@ -486,20 +486,20 @@ void hknpShape_castRayImpl()
 }   // namespace ns_hknpShape_castRayImpl
 
 // @f4 0x1414d9540  Havok/physics/physics/collide/shape/hknpShape.cpp:165
-class HknpShape;
-class HknpCollisionQueryContext;
-class HknpPointQuery;
-class HknpQueryFilterData;
+class hknpShape;
+class hknpCollisionQueryContext;
+class hknpPointQuery;
+class hknpQueryFilterData;
 class HknpShapeQueryInfo;
 class HknpCollisionQueryCollector;
 
-void hknpShapeUtil_queryPointUsingSphereShape(HknpCollisionQueryContext* apQueryContext, const HknpPointQuery& arQuery, const HknpShape* apShape,
-                   const HknpQueryFilterData& arTargetShapeFilterData, const HknpShapeQueryInfo& arTargetShapeInfo,
+void hknpShapeUtil_queryPointUsingSphereShape(hknpCollisionQueryContext* apQueryContext, const hknpPointQuery& arQuery, const hknpShape* apShape,
+                   const hknpQueryFilterData& arTargetShapeFilterData, const HknpShapeQueryInfo& arTargetShapeInfo,
                    HknpCollisionQueryCollector* apCollector);
 
 // src: PC_PDB_2019 0x1414d9540
-void hknpShape_queryPointImpl(const HknpShape* apShape, HknpCollisionQueryContext* apQueryContext, const HknpPointQuery& arQuery,
-                   const HknpQueryFilterData& arTargetShapeFilterData, const HknpShapeQueryInfo& arTargetShapeInfo,
+void hknpShape_queryPointImpl(const hknpShape* apShape, hknpCollisionQueryContext* apQueryContext, const hknpPointQuery& arQuery,
+                   const hknpQueryFilterData& arTargetShapeFilterData, const HknpShapeQueryInfo& arTargetShapeInfo,
                    HknpCollisionQueryCollector* apCollector)
 {
     hknpShapeUtil_queryPointUsingSphereShape(apQueryContext, arQuery, apShape, arTargetShapeFilterData, arTargetShapeInfo, apCollector);
@@ -582,8 +582,7 @@ void hknpShape_buildMassProperties(int64_t *self,uint64_t massConfig,uint64_t ma
   uint8_t aabb [32];
 
   ((hknpShape *)self)->calcAabb(*(const hkTransformf *)g_vectorfConstants_29_m128_f32_0, *(hkAabb *)aabb);
-  hknpShapeUtil_buildAabbMassProperties((uint64_t)(buffer8), (uint64_t)(massConfig), (uint64_t)(aabb), (uint64_t)(massPropertiesOut));
-  return;
+  hknpShapeUtil_buildAabbMassProperties((uint64_t)(buffer8), massConfig, (uint64_t)(aabb), massPropertiesOut);
 }
 }   // namespace ns_hknpShape_buildMassProperties
 
@@ -797,8 +796,7 @@ struct hknpShape
 hknpShapeKeyIterator_256* hknpShapeKeyIterator_256_ctor(hknpShapeKeyIterator_256* apArg1, void* shape, GetShapeKeysConfig* config)
 {
     apArg1->m_shape = (hknpShape*)shape;
-    Object3* sub;
-    sub = (Object3*)&apArg1->m8;
+    Object3* sub = (Object3*)&apArg1->m8;
     sub->m_parentShapeKeyPath = config->m_parentShapeKeyPath;
     sub->m_mask = config->m_mask;
     Object4* sub2 = (Object4*)&apArg1->m20;

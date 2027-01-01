@@ -931,9 +931,9 @@ void BGSObjectInstanceExtra_RecreateSubsegmentDamage(Thing* self, Thing* arRef, 
     if (!pactor) return;
     if (!testFlag(pactor->holder418->Data_uiFlags2, 12)) return;
     Thing* ppreventSubsegmentDamage = ActorPreventSubsegmentDamage_DO_pForm;
-    if (!ppreventSubsegmentDamage || ppreventSubsegmentDamage->type != 4) ppreventSubsegmentDamage = (Thing*)0;
+    if (!ppreventSubsegmentDamage || ppreventSubsegmentDamage->type != 4) ppreventSubsegmentDamage = nullptr;
     Thing* pallowSubsegmentDamage = ActorAllowSubsegmentDamage_DO_pForm;
-    if (!pallowSubsegmentDamage || pallowSubsegmentDamage->type != 4) pallowSubsegmentDamage = (Thing*)0;
+    if (!pallowSubsegmentDamage || pallowSubsegmentDamage->type != 4) pallowSubsegmentDamage = nullptr;
     bool early = pactor->sub.HasKeyword(pallowSubsegmentDamage, nullptr);
     if (!early) {
         if (testFlag(pactor->flags2d0, 26)) return;
@@ -2171,14 +2171,14 @@ uint32_t BGSObjectInstanceExtra_lambda_400aa30d_operator_call(lambda_400aa30d* s
 {
     const uint32_t value1 = arData->uiObjectID;
     TESForm* callResult1 = TESForm_GetFormByNumericID(value1);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint8_t value3 = callResult1->cFormType;
-        if (!(value3 != 0x90)) {
+        if (value3 == 0x90) {
             const uint64_t value4 = reinterpret_cast<uint64_t>(self->abIgnoreCollections);
             const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
-            if (!(value5 == 0)) {
+            if (value5 != 0) {
                 const uint32_t value6 = callResult1->iFormFlags;
-                if (!((static_cast<uint8_t>((value6 >> 7)) & 1) != 0)) {
+                if ((static_cast<uint8_t>((value6 >> 7)) & 1) == 0) {
                     const uint64_t value7 = reinterpret_cast<uint64_t>(self->uiresult);
                     *reinterpret_cast<uint32_t*>(value7) = (*reinterpret_cast<const uint32_t*>(value7) + 1);
                     return 1;
@@ -4443,75 +4443,75 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(layout::BGSTyped
     unsigned char bGSObjectInstanceExtra2;
     unsigned char v_lh0;
     __int64 t10;
-    i = (unsigned int)((unsigned int)0);
+    i = (unsigned int)0;
     ;
     ;
-    if ((unsigned int)self->uiSize > (unsigned int)(i)) {
-        v1013 = (__int64)((__int64)BSTArrayBase_IAllocatorFunctor_vftable);
-        v1014 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
+    if (self->uiSize > i) {
+        v1013 = (__int64)BSTArrayBase_IAllocatorFunctor_vftable;
+        v1014 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         do {
             v1015 = self->pArray;
-            v1016 = (unsigned int)((int)2);
+            v1016 = (unsigned int)(2);
             v1017 = (unsigned int)(*(unsigned short*)((char*)(v1015) + (unsigned __int64)(i)*2));
-            typedKeywordByIndex = (__int64)BGSKeyword_GetTypedKeywordByIndex((int)((int)(v1016)), (int)((int)(v1017)));
-            v1031 = (__int64)(typedKeywordByIndex);
-            v_lh3 = (__int64)(typedKeywordByIndex);
+            typedKeywordByIndex = BGSKeyword_GetTypedKeywordByIndex((int)(v1016), (int)(v1017));
+            v1031 = typedKeywordByIndex;
+            v_lh3 = typedKeywordByIndex;
             if (typedKeywordByIndex != (__int64)0) {
                 v1032 = aFunc->parentA;
-                v1033 = (__int64)((__int64)&lframe);
-                v1034 = (unsigned int)((int)8);
+                v1033 = (__int64)&lframe;
+                v1034 = (unsigned int)(8);
                 v1035 = (unsigned int)(static_cast<int>(v1032->uiAllocSize));
-                v1036 = (__int64)(reinterpret_cast<__int64>(v1032) + (__int64)24);
-                lframe[0] = (__int64)(v1014);
+                v1036 = reinterpret_cast<__int64>(v1032) + (__int64)24;
+                lframe[0] = v1014;
                 lframe[1] = (__int64)(v1032);
-                addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1036), (__int64)(v1033), (int)((int)(v1035)), (int)((int)(v1034)));
-                lframe[0] = (__int64)(v1013);
+                addUninitialized = BSTArrayBase_AddUninitialized(v1036, v1033, (int)(v1035), (int)(v1034));
+                lframe[0] = v1013;
                 if (addUninitialized != (unsigned int)(-1)) {
-                    v1050 = (unsigned int)(addUninitialized);
+                    v1050 = addUninitialized;
                     v1051 = (__int64)(v1032->pBuffer);
-                    t10 = (__int64)(v1050 << (int)3);
-                    v1052 = (__int64)(v1051 + t10);
+                    t10 = v1050 << 3;
+                    v1052 = v1051 + t10;
                     if (v1052 != (__int64)0) {
-                        *(__int64*)((char*)(v1052)) = (__int64)(v1031);
+                        *(__int64*)((char*)(v1052)) = v1031;
                     }
                 }
                 v1053 = (__int64)(aFunc->pcurrarray);
-                v1054 = (__int64)(*(__int64*)((char*)(v1053)));
+                v1054 = *(__int64*)((char*)(v1053));
                 if (v1054 != (__int64)0) {
-                    v1055 = (__int64)(v1031);
-                    parentGroupNumber = (int)BGSAttachParentArray_GetParentGroupNumber((__int64)(v1054), (__int64)(v1055));
+                    v1055 = v1031;
+                    parentGroupNumber = (int)BGSAttachParentArray_GetParentGroupNumber(v1054, v1055);
                     if (parentGroupNumber != (unsigned int)0) {
                         v1069 = aFunc->ownermap;
                         v1070 = (__int64)(aFunc->pcurrarray);
-                        v1071 = (__int64)((__int64)&v_lh2);
-                        v1072 = (unsigned int)((unsigned int)0);
-                        v1073 = (__int64)(v1031);
-                        v1074 = (__int64)(reinterpret_cast<__int64>(v1069) + (__int64)8);
-                        BSCRC32_GenerateCRC_uint64((__int64)(v1071), (__int64)(v1073), (int)((int)(v1072)));
+                        v1071 = (__int64)&v_lh2;
+                        v1072 = (unsigned int)0;
+                        v1073 = v1031;
+                        v1074 = reinterpret_cast<__int64>(v1069) + (__int64)8;
+                        BSCRC32_GenerateCRC_uint64(v1071, v1073, (int)(v1072));
                         v1088 = (unsigned int)(v_lh2);
-                        v1089 = (__int64)(((__int64*)(v1074))[4]);
-                        v1090 = (__int64)((__int64)&v_lh0);
-                        v1091 = (__int64)((__int64)&v_lh3);
-                        v1092 = (unsigned int)(v1088);
-                        v1093 = (__int64)(v1074);
-                        bGSObjectInstanceExtra = (__int64)BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra((__int64)(v1093), (__int64)(v1089), (int)((int)(v1092)), (__int64)(v1091), (__int64)(v1070), (__int64)(v1090));
+                        v1089 = ((__int64*)(v1074))[4];
+                        v1090 = (__int64)&v_lh0;
+                        v1091 = (__int64)&v_lh3;
+                        v1092 = v1088;
+                        v1093 = v1074;
+                        bGSObjectInstanceExtra = BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(v1093, v1089, (int)(v1092), v1091, v1070, v1090);
                         if ((unsigned char)(bGSObjectInstanceExtra) == (unsigned char)0) {
                             do {
-                                v1107 = (__int64)(v1074);
-                                BSTScatterTableBase_Rehash_BGSKeyword_BGSAttachParentArray((__int64)(v1107));
-                                v1121 = (__int64)(((__int64*)(v1074))[4]);
-                                v1122 = (__int64)((__int64)&v_lh0);
-                                v1123 = (__int64)((__int64)&v_lh3);
-                                v1124 = (unsigned int)(v1088);
-                                v1125 = (__int64)(v1074);
-                                bGSObjectInstanceExtra2 = (unsigned char)BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra((__int64)(v1125), (__int64)(v1121), (int)((int)(v1124)), (__int64)(v1123), (__int64)(v1070), (__int64)(v1122));
+                                v1107 = v1074;
+                                BSTScatterTableBase_Rehash_BGSKeyword_BGSAttachParentArray(v1107);
+                                v1121 = ((__int64*)(v1074))[4];
+                                v1122 = (__int64)&v_lh0;
+                                v1123 = (__int64)&v_lh3;
+                                v1124 = v1088;
+                                v1125 = v1074;
+                                bGSObjectInstanceExtra2 = (unsigned char)BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(v1125, v1121, (int)(v1124), v1123, v1070, v1122);
                             } while (bGSObjectInstanceExtra2 == (unsigned char)0);
                         }
                     }
                 }
             }
             i++;
-        } while ((unsigned int)(i) < (unsigned int)self->uiSize);
+        } while (i < self->uiSize);
     }
     return;
 }
@@ -8807,7 +8807,7 @@ namespace ns_BGSMod_Attachment_Mod_QAttachPoint {
     struct Mod { char m_pad[1];
     Mod* QAttachPoint();
 };
-Mod* Mod::QAttachPoint() { return (Mod*)(this + 0xc0); }
+Mod* Mod::QAttachPoint() { return this + 0xc0; }
 }   // namespace ns_BGSMod_Attachment_Mod_QAttachPoint
 
 // @f4 0x140043b20  shared/formcomponents/BGSMod_Template.h:401
@@ -9226,7 +9226,7 @@ void* ExtraDataList::QReadWriteLock() {
 namespace ns_BSTDataBuffer_Block_QSize_1 {
 unsigned int BSTDataBuffer_Block_QSize_1(const unsigned int* value)
 {
-    return static_cast<unsigned int>(*value) & 0xffffffu;
+    return *value & 0xffffffu;
 }
 }   // namespace ns_BSTDataBuffer_Block_QSize_1
 
@@ -9234,7 +9234,7 @@ unsigned int BSTDataBuffer_Block_QSize_1(const unsigned int* value)
 namespace ns_BSTDataBuffer_Block_QSize_2 {
 unsigned int BSTDataBuffer_Block_QSize_2(const unsigned int* value)
 {
-    return static_cast<unsigned int>(*value) & 0xffffffu;
+    return *value & 0xffffffu;
 }
 }   // namespace ns_BSTDataBuffer_Block_QSize_2
 

@@ -245,20 +245,17 @@ void* Scaleform_GFx_Value_ObjectInterface_RemoveElements(void*, void*, int, int)
 void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* arObjectiveArray, Value* arSelectedQuest, Scaleform_GFx_Value* arQuestMenu)
 {
     uint32_t questFlags = arSelectedQuest->Type & 0x8f;
-    if ((uint32_t)(questFlags - 8) <= 3)
+    if ((questFlags - 8) <= 3)
     {
-        uint32_t equestType;
-        uint32_t tempData2;
-        uint32_t tempData3;
         Locals loc;
 
         loc.tempValue = 0;
         loc.tempFlags = 0;
-        equestType = QTYPE_NONE;
+        uint32_t equestType = QTYPE_NONE;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "formID", &loc.tempValue, (unsigned char)(questFlags == 0xau));
-        tempData2 = (uint32_t)loc.tempData;
+        uint32_t tempData2 = (uint32_t)loc.tempData;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "instance", &loc.tempValue, (unsigned char)((arSelectedQuest->Type & 0x8f) == 0xau));
-        tempData3 = (uint32_t)loc.tempData;
+        uint32_t tempData3 = (uint32_t)loc.tempData;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "type", &loc.tempValue, (unsigned char)((arSelectedQuest->Type & 0x8f) == 0xau));
         equestType = (uint32_t)loc.tempData;
         loc.objectiveData = arObjectiveArray->pObjectInterface->pMovieRoot;
@@ -351,7 +348,7 @@ void PipboyQuestMenu::ToggleQuestActiveStatus(Scaleform::GFx::Value& arSelectedQ
 }   // namespace ns_PipboyQuestMenu_ToggleQuestActiveStatus
 
 // @f4 0x140b99990  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -362,7 +359,7 @@ struct Owner6 {
 };
 
 // PipboyQuestMenu_lambda_cbe13d4c_operator_call: notify the optional object, then report success.
-int PipboyQuestMenu_lambda_cbe13d4c_operator_call(void* self, Owner6* apAlias)
+int PipboyQuestMenu_lambda_cbe13d4c_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;

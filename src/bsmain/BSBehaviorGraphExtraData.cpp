@@ -62,7 +62,6 @@ void NiExtraData_LinkObject();
 void BSBehaviorGraphExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141ccb5d0  bsmain/BSBehaviorGraphExtraData.cpp:78
@@ -240,7 +239,6 @@ void BSBehaviorGraphExtraData_CreateObject();
 void CreateNS_BSBehaviorGraphExtraData_Create(void)
 {
     BSBehaviorGraphExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141ccb790  bsmain/BSBehaviorGraphExtraData.h:62

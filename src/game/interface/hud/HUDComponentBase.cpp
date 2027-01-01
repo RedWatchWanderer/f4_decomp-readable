@@ -216,7 +216,6 @@ void HUDComponentBase_SetWidgetDisplayEnabled(int64_t self,char aEnabled)
   }
   *(uint8_t *)&((fields::HUDComponentBase *)self)->FadeOutTimer_IsActive = 0;
   *(uint8_t *)&((fields::HUDComponentBase *)self)->bWidgetDisplayEnabled = 0;
-  return;
 }
 
 // @f4 0x140a22d70  game/interface/hud/HUDComponentBase.cpp:160

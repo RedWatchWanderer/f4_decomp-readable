@@ -115,7 +115,6 @@ struct PromptMenu
 
 class Arg1
 {
-
 public:
 	virtual void V0();
 	virtual bool HasIDCode();
@@ -136,7 +135,7 @@ unsigned char PromptMenu_ShouldHandleEvent(PromptMenu* apThis, Arg1* apArg1)
 	if (apThis->pf0)
 	{
 	unsigned char r0 = apArg1->HasIDCode();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	Type2_f0* pf02 = apThis->pf0;
 	if (apArg1->u28 == apThis->pf0->u10)

@@ -264,7 +264,7 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_DialogueResponse_LoadGame
 
 // @f4 0x140ca2190  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -275,7 +275,7 @@ struct Owner6 {
 };
 
 // DialogueResponse_lambda_d57affb0_operator_call: notify the optional object, then report success.
-int DialogueResponse_lambda_d57affb0_operator_call(void* self, Owner6* apAlias)
+int DialogueResponse_lambda_d57affb0_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;

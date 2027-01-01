@@ -42626,7 +42626,11 @@ struct Self_1414334f0;
 struct Return_1414334f0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1414334f0;
-struct VirtualMachine_1414334f0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -42671,7 +42675,7 @@ void* BSScript_Internal_CreateVarFromValue_BGSEncounterZone(void* apResult, void
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSEncounterZone(BSScript_Variable& arSelf,
-	Return_1414334f0* (*apStub)(IVirtualMachine_1414334f0*, unsigned int, Self_1414334f0*), VirtualMachine_1414334f0* apVM,
+	Return_1414334f0* (*apStub)(IVirtualMachine_1414334f0*, unsigned int, Self_1414334f0*), BSScript::Internal::VirtualMachine* apVM,
 	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1414334f0* self = reinterpret_cast<Self_1414334f0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
@@ -42694,7 +42698,11 @@ struct Self_141433590;
 struct Return_141433590;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_141433590;
-struct VirtualMachine_141433590;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -42739,7 +42747,7 @@ void* BSScript_Internal_CreateVarFromValue_BGSLocation_BGSTESObjectREFRBindings(
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSLocation(BSScript_Variable& arSelf,
-	Return_141433590* (*apStub)(IVirtualMachine_141433590*, unsigned int, Self_141433590*), VirtualMachine_141433590* apVM,
+	Return_141433590* (*apStub)(IVirtualMachine_141433590*, unsigned int, Self_141433590*), BSScript::Internal::VirtualMachine* apVM,
 	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_141433590* self = reinterpret_cast<Self_141433590*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
@@ -42762,7 +42770,11 @@ struct Self_141433630;
 struct Return_141433630;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_141433630;
-struct VirtualMachine_141433630;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -42807,7 +42819,7 @@ void* BSScript_Internal_CreateVarFromValue_BGSScene(void* apResult, void* apValu
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSScene(BSScript_Variable& arSelf,
-	Return_141433630* (*apStub)(IVirtualMachine_141433630*, unsigned int, Self_141433630*), VirtualMachine_141433630* apVM,
+	Return_141433630* (*apStub)(IVirtualMachine_141433630*, unsigned int, Self_141433630*), BSScript::Internal::VirtualMachine* apVM,
 	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_141433630* self = reinterpret_cast<Self_141433630*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
@@ -42830,7 +42842,11 @@ struct Self_1414336d0;
 struct Return_1414336d0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1414336d0;
-struct VirtualMachine_1414336d0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -42875,7 +42891,7 @@ void* BSScript_Internal_CreateVarFromValue_BGSVoiceType(void* apResult, void* ap
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_BGSVoiceType(BSScript_Variable& arSelf,
-	Return_1414336d0* (*apStub)(IVirtualMachine_1414336d0*, unsigned int, Self_1414336d0*), VirtualMachine_1414336d0* apVM,
+	Return_1414336d0* (*apStub)(IVirtualMachine_1414336d0*, unsigned int, Self_1414336d0*), BSScript::Internal::VirtualMachine* apVM,
 	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1414336d0* self = reinterpret_cast<Self_1414336d0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
@@ -43799,7 +43815,11 @@ struct Self_141433a10;
 struct Return_141433a10;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_141433a10;
-struct VirtualMachine_141433a10;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -43844,7 +43864,7 @@ void* BSScript_Internal_CreateVarFromValue_TESKey(void* apResult, void* apValue,
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESKey(BSScript_Variable& arSelf,
-	Return_141433a10* (*apStub)(IVirtualMachine_141433a10*, unsigned int, Self_141433a10*), VirtualMachine_141433a10* apVM,
+	Return_141433a10* (*apStub)(IVirtualMachine_141433a10*, unsigned int, Self_141433a10*), BSScript::Internal::VirtualMachine* apVM,
 	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_141433a10* self = reinterpret_cast<Self_141433a10*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
@@ -44317,7 +44337,11 @@ struct Self_141433c00;
 struct Return_141433c00;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_141433c00;
-struct VirtualMachine_141433c00;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -44362,7 +44386,7 @@ void* BSScript_Internal_CreateVarFromValue_TESObjectCELL(void* apResult, void* a
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_TESObjectCELL(BSScript_Variable& arSelf,
-	Return_141433c00* (*apStub)(IVirtualMachine_141433c00*, unsigned int, Self_141433c00*), VirtualMachine_141433c00* apVM,
+	Return_141433c00* (*apStub)(IVirtualMachine_141433c00*, unsigned int, Self_141433c00*), BSScript::Internal::VirtualMachine* apVM,
 	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_141433c00* self = reinterpret_cast<Self_141433c00*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
@@ -46629,7 +46653,11 @@ struct Self_1414341b0;
 struct Return_1414341b0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1414341b0;
-struct VirtualMachine_1414341b0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -46674,7 +46702,7 @@ void* BSScript_Internal_CreateVarFromValue_TESWorldSpace(void* apResult, void* a
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESWorldSpace(BSScript_Variable& arSelf,
-	Return_1414341b0* (*apStub)(IVirtualMachine_1414341b0*, unsigned int, Self_1414341b0*), VirtualMachine_1414341b0* apVM,
+	Return_1414341b0* (*apStub)(IVirtualMachine_1414341b0*, unsigned int, Self_1414341b0*), BSScript::Internal::VirtualMachine* apVM,
 	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1414341b0* self = reinterpret_cast<Self_1414341b0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));

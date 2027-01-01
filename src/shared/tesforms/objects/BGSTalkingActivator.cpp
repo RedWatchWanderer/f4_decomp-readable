@@ -371,7 +371,6 @@ void BGSTalkingActivator_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x148);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value3, 0);
-    return;
 }
 
 // @f4 0x1403063e0  shared/tesforms/objects/BGSTalkingActivator.cpp:227
@@ -388,19 +387,17 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void BGSTalkingActivator_LoadGame(layout::BGSTalkingActivator* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint32_t outputValue1;
     TESObjectACTI_LoadGame();
     const uint32_t value2 = apLoadGameBuffer->iChangeFlags.iFlags;
     if ((static_cast<uint8_t>((value2 >> 0x17)) & 1) == 0) {
         return;
     }
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(reinterpret_cast<uint64_t>(apLoadGameBuffer), reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value5 = outputValue1;
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), 0);
     self->pTempRef = reinterpret_cast<TESObjectREFR*>(callResult4);
-    return;
 }
 }   // namespace ns_BGSTalkingActivator_LoadGame
 
@@ -422,7 +419,7 @@ extern "C" void BGSTalkingActivator_Revert(BGSTalkingActivator* self, BGSLoadFor
 {
     TESForm_Revert(self);
     uint32_t v = apLoadGameBuffer->iOldChangeFlags;
-    v = v >> 0x17;
+    v >>= 0x17;
     if ((uint8_t)v & 1) {
         self->pTempRef = 0;
     }
@@ -431,7 +428,7 @@ extern "C" void BGSTalkingActivator_Revert(BGSTalkingActivator* self, BGSLoadFor
 
 // @f4 0x1403064a0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -442,7 +439,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSTalkingActivator_lambda_f1fb2522_operator_call(void* self, Closable21e* apAlias)
+int BGSTalkingActivator_lambda_f1fb2522_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1070,13 +1067,13 @@ void BGSTalkingActivator::SetObjectVoiceType(BGSVoiceType* apVoiceType)
 
 // @f4 0x140306cb0  game/dialogue/MenuTopic.h:137
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct MenuTopicManager {
     uint8_t unknown0[86];
     bool b3rdPersonCameraReady;
 };
 
 // Stores the incoming value into the object's field.
-void MenuTopicManager_SetReady3rdPersonCamera(Owner* p, bool abReady) { p->b3rdPersonCameraReady = abReady; }
+void MenuTopicManager_SetReady3rdPersonCamera(MenuTopicManager* p, bool abReady) { p->b3rdPersonCameraReady = abReady; }
 
 // @f4 0x140306cc0  game/ai/PlayerCharacter.h:1315
 extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t edx)

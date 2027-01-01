@@ -248,18 +248,18 @@ void CombatBehaviorContextMovementRequest::SetRequest(CombatMovementRequest* apR
 
 // @f4 0x140882570  game/ai/combat/CombatBehaviorMovementRequest.cpp:85
 namespace ns_CombatBehaviorContextMovementRequest_SaveGame {
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 struct CombatState
 {
     Actor* owner;
 
-    void CombatBehaviorContextMovementRequest_SaveGame(SaveBuffer* buffer);
+    void CombatBehaviorContextMovementRequest_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
-void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(CombatState* state, SaveBuffer* buffer);
-void CombatObjectT_Save_CombatSharedObject(SaveBuffer* buffer, Actor* actor);
+void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(CombatState* state, BGSSaveFormBuffer* buffer);
+void CombatObjectT_Save_CombatSharedObject(BGSSaveFormBuffer* buffer, Actor* actor);
 
-void CombatState::CombatBehaviorContextMovementRequest_SaveGame(SaveBuffer* apSaveGameBuffer)
+void CombatState::CombatBehaviorContextMovementRequest_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextMovementRequest(this, apSaveGameBuffer);
     return CombatObjectT_Save_CombatSharedObject(apSaveGameBuffer, owner);
@@ -753,23 +753,23 @@ void CombatBehaviorMovementRequest::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 
 // @f4 0x1408829a0  game/ai/combat/CombatBehaviorMovementRequest.cpp:190
 namespace ns_CombatMovementRequest_SaveGame {
-class SharedArgument;
+class BGSSaveGameBuffer;
 class InnerPart;
 
 // src: reasoned name. An object whose base part and inner part at +0x10 both receive the same argument.
 class CombatMovementRequest {
 public:
-    void CombatObjectT_SaveGame_CombatSharedObject(SharedArgument* argument);  // hands the argument to the base part
-    void CombatMovementRequest_SaveGame(SharedArgument* argument);
+    void CombatObjectT_SaveGame_CombatSharedObject(BGSSaveGameBuffer* argument);  // hands the argument to the base part
+    void CombatMovementRequest_SaveGame(BGSSaveGameBuffer* argument);
 
     char unk00[0x10];
     char inner[1];  // 10
 };
 
-void CombatFlagsT_int_SaveGame(void* inner, SharedArgument* argument);  // hands the argument to the inner part
+void CombatFlagsT_int_SaveGame(void* inner, BGSSaveGameBuffer* argument);  // hands the argument to the inner part
 
 // Gives the argument to the base part, then to the inner part at +0x10.
-void CombatMovementRequest::CombatMovementRequest_SaveGame(SharedArgument* apSaveGameBuffer)
+void CombatMovementRequest::CombatMovementRequest_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatSharedObject(apSaveGameBuffer);
     CombatFlagsT_int_SaveGame(inner, apSaveGameBuffer);
@@ -781,12 +781,12 @@ namespace ns_CombatMovementRequest_LoadGame {
 // CombatMovementRequest_LoadGame: hands the argument to the object itself, then to its member at +0x10.
 // src: reasoned (name unknown)
 
-struct Arg;
+struct BGSLoadGameBuffer;
 
 struct Member {
     uint64_t unk00;  // 00
 
-    void CombatFlagsT_int_LoadGame(Arg* a_arg);
+    void CombatFlagsT_int_LoadGame(BGSLoadGameBuffer* a_arg);
 };
 
 struct CombatMovementRequest {
@@ -794,11 +794,11 @@ struct CombatMovementRequest {
     uint64_t         unk08;   // 08
     Member member;  // 10
 
-    void CombatObjectT_LoadGame_CombatSharedObject(Arg* a_arg);
-    void CombatMovementRequest_LoadGame(Arg* a_arg);
+    void CombatObjectT_LoadGame_CombatSharedObject(BGSLoadGameBuffer* a_arg);
+    void CombatMovementRequest_LoadGame(BGSLoadGameBuffer* a_arg);
 };
 
-void CombatMovementRequest::CombatMovementRequest_LoadGame(Arg* apLoadGameBuffer)
+void CombatMovementRequest::CombatMovementRequest_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatSharedObject(apLoadGameBuffer);
     member.CombatFlagsT_int_LoadGame(apLoadGameBuffer);
@@ -1225,7 +1225,7 @@ uint32_t CombatBehaviorMovementRequest_lambda_845e2f59_operator_call(CollisionPa
 
 // @f4 0x140883110  game/ai/combat/CombatBehaviorMovementRequest.cpp:38
 namespace ns_CombatBehaviorTreeMovementRequest_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeMovementRequest;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -1257,7 +1257,7 @@ TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranc
 TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
 TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeMovementRequest*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -1291,7 +1291,7 @@ struct EvaluateNode : TreeNode { bool (*evaluate)(MovementContext*); };
 struct Expression { bool (*test)(const Blackboard*,const Flag*); const Flag* flag; };
 struct ConditionNode : TreeNode { Expression predicate; bool inverted; };
 
-void CombatBehaviorTreeMovementRequest_Initialize(BehaviorTree* tree) {
+void CombatBehaviorTreeMovementRequest_Initialize(CombatBehaviorTreeMovementRequest* tree) {
     TreeNode* movement;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
         CombatBehaviorTreeNode_ctor(storage);
@@ -1861,13 +1861,11 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t * CombatBehaviorTree_CreateObject_CombatBehaviorMovementRequest(uint64_t arData1,uint32_t *arData2)
 {
-  uint64_t *value1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)&MemoryManager_Instance_uiinitFence));
   }
-  value1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint32_t)(0x38), (uint64_t)(0), (uint64_t)(0));
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint32_t)(0x38), (uint64_t)(0), (uint64_t)(0));
+  if (value1 != nullptr) {
     CombatBehaviorTreeNode_ctor((uint64_t)(value1));
     *value1 = (uint64_t)CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorAcquireResource;
     BSFixedString_ctor_2((uint64_t)(value1 + 5), (uint64_t)(arData1));
@@ -4058,25 +4056,23 @@ struct Vol_10_uint32_t
 bool CombatBehaviorContextMovementRequest_ClearRequest(uint8_t* self)
 {
     uint32_t v0;
-    uint64_t t0;
-    uint64_t t1;
     int32_t interlockedExchangeAdd;
-    t0 = *(uint64_t*)(self);
-    if ((t0 != (uint64_t)0)) {
-        if (((((uint32_t)((int32_t)((Vol_10_uint32_t*)((uint8_t*)(uint8_t*)t0))->f >> (int8_t)0x1d) & 7) - 2) <= 1)) {
-            v0 = ((uint32_t)((int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) >> (int8_t)0x1d) & 7);
+    uint64_t t0 = *(uint64_t*)(self);
+    if (t0 != (uint64_t)0) {
+        if ((((uint32_t)((int32_t)((Vol_10_uint32_t*)((uint8_t*)t0))->f >> (int8_t)0x1d) & 7) - 2) <= 1) {
+            v0 = ((uint32_t)((int32_t)*(uint32_t*)((uint8_t*)t0 + 0x10) >> (int8_t)0x1d) & 7);
         } else {
             v0 = 3;
         }
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) & 0x1fffffff);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) | (v0 << (uint8_t)0x1d));
+        *(uint32_t*)((uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)t0 + 0x10) & 0x1fffffff);
+        *(uint32_t*)((uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)t0 + 0x10) | (v0 << (uint8_t)0x1d));
         ((CombatMovementRequest *)(*(uint64_t*)(self)))->Clear();
     }
-    t1 = *(uint64_t*)(self);
-    if ((t1 != (uint64_t)0)) {
+    uint64_t t1 = *(uint64_t*)(self);
+    if (t1 != (uint64_t)0) {
         *(uint64_t*)(self) = (uint64_t)0;
-        interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)(uint8_t*)t1 + 0x8), -1);
-        if ((((uint32_t)interlockedExchangeAdd - 1) == 0)) {
+        interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)t1 + 0x8), -1);
+        if (((uint32_t)interlockedExchangeAdd - 1) == 0) {
             ((CombatMovementRequest *)t1)->DeleteThis();
         }
     }
@@ -4302,7 +4298,7 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorAcquireResource(CombatBeh
 	unsigned int v1 = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
 	unsigned __int64 v2 = (unsigned __int64)v1 + apThread->Stack_pBuffer;
-	if ((v2))
+	if (v2)
 	{
 	CombatBehaviorAcquireResource_ctor_BSFixedString(v2, &apThis->k28, apThis->u30, 0);
 	}
@@ -4844,7 +4840,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBlackboard()
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBlackboard & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBlackboard = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBlackboard | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBlackboard |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBlackboard, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBlackboard);
     }
@@ -4864,7 +4860,7 @@ void* CombatBehaviorTreeNodeEvaluateFunction_GetClassType_CombatBehaviorContextM
 {
     if ((CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorContextMovementRequest & 1) == 0)
     {
-        CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorContextMovementRequest = CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorContextMovementRequest | 1;
+        CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorContextMovementRequest |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextMovementRequest, "CombatBehaviorTreeNodeEvaluateFunction");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextMovementRequest);
     }
@@ -4883,7 +4879,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorAcquireResourc
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireResource & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireResource = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireResource | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireResource |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource);
     }
@@ -4902,7 +4898,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorMovementReques
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMovementRequest & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMovementRequest = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMovementRequest | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMovementRequest |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementRequest, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementRequest);
     }
@@ -4922,7 +4918,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorWaitForMovemen
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForMovementRequest & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForMovementRequest = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForMovementRequest | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForMovementRequest |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForMovementRequest, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForMovementRequest);
     }
@@ -5041,7 +5037,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBlackboard()
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBlackboard & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBlackboard = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBlackboard | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBlackboard |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBlackboard, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBlackboard);
     }
@@ -5061,7 +5057,7 @@ void* CombatBehaviorTreeNodeEvaluateFunction_GetType_CombatBehaviorContextMoveme
 {
     if ((CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorContextMovementRequest & 1) == 0)
     {
-        CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorContextMovementRequest = CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorContextMovementRequest | 1;
+        CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorContextMovementRequest |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextMovementRequest, "CombatBehaviorTreeNodeEvaluateFunction");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorContextMovementRequest);
     }
@@ -5081,7 +5077,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireResource & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireResource = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireResource | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireResource |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireResource);
     }
@@ -5101,7 +5097,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMovementRequest & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMovementRequest = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMovementRequest | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMovementRequest |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementRequest, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMovementRequest);
     }
@@ -5120,7 +5116,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorWaitForMovementRequ
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForMovementRequest & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForMovementRequest = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForMovementRequest | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForMovementRequest |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForMovementRequest, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForMovementRequest);
     }

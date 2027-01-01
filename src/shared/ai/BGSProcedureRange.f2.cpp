@@ -754,7 +754,7 @@ float CalculateRangingSpeed(RangeActor *arActor, RangeActor *arLeader, float aDe
   result = bounded;
   if (arLeader != TESObjectREFR_pPlayerRefr) {
     result = smaller(result, profile.maximum);
-  } else if ((arActor->flags & 1)) {
+  } else if (arActor->flags & 1) {
     if (!aActorWasVisible) {
       result = ftargetSpeed;
     } else {

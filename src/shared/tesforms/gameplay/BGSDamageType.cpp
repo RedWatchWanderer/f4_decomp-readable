@@ -91,11 +91,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -178,7 +182,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -247,7 +251,7 @@ bool BGSDamageType::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -386,7 +390,7 @@ bool BGSDamageType_lambda_4c6833d9_helper_func_cdecl(ManagedObject* const& aHand
 
 // @f4 0x1402d1510  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_BGSDamageType_Data {
-struct PluginFile;
+struct TESFile;
 
 struct BSStreamer_ScrapStreamer
 {
@@ -436,9 +440,9 @@ struct BufferedSubrecord
 
 void BSStreamer_ScrapAllocator_Allocate(BufferedSubrecord* buffer);
 void BSStreamer_ScrapAllocator_Free(BufferedSubrecord* buffer);
-bool TESFile_GetChunkData_uint(PluginFile* file, void* buffer, uint32_t size);
+bool TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 
-bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, Data* aStruct)
+bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(TESFile* file, Data* aStruct)
 {
     const SubrecordHeader& subrecord = *reinterpret_cast<const SubrecordHeader*>(
         reinterpret_cast<const uint8_t*>(file) + 0x2b0);

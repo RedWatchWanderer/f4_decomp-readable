@@ -878,12 +878,11 @@ unsigned char ActionPoints_IsAttackAction(int);
 
 unsigned char VATS_IsValidForCritical(VATSCommand* apArg1)
 {
-    TESObjectREFR* tmp;
     void* value2;
     void* value;
     NiRefObject* sub;
     long result;
-    tmp = 0;
+    TESObjectREFR* tmp = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&apArg1->m8, &tmp);
     Object3* value3;
     unsigned char value4;
@@ -1370,7 +1369,7 @@ uint32_t VATS::GetFrontRequestId()
 // VATS_SetForce1stPerson: set a byte on the sub-object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then byte store (Q4).
 void VATS_SetForce1stPerson(void* self, unsigned char abForce1st) {
-    void* inner = *(void* *)&((fields::VATS *)self)->rCameraContext;
+    void* inner = *&((fields::VATS *)self)->rCameraContext;
     *(unsigned char*)((char*)inner + 0x6d) = abForce1st;
 }
 
@@ -1900,7 +1899,7 @@ void VATS::UpdateFollowCameraLocation(Projectile* apProjectile) {
 // VATS_SetForceCameraPath: set qword at the object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then qword store (Q4).
 void VATS_SetForceCameraPath(void* self, long long apPath) {
-    void* inner = *(void* *)&((fields::VATS *)self)->rCameraContext;
+    void* inner = *&((fields::VATS *)self)->rCameraContext;
     *(long long*)inner = apPath;
 }
 
@@ -2321,7 +2320,7 @@ void VATS::CreateVATSLight()
         {
             value5 = 0;
         }
-        Object2* result4 = (Object2*)(ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, value5, 1));
+        Object2* result4 = ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, value5, 1);
         if (spVATSLight != (void*)result4)
         {
             BSLight* value8 = spVATSLight;
@@ -2371,7 +2370,7 @@ extern uint64_t BSShaderManager_St;
 void VATS_DestroyVATSLight(VATS* self)
 {
     BSLight* value61 = self->spVATSLight.m_pObject;
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         NiLight* value181 = value61->spLight.m_pObject;
         const uint64_t value251 = BSShaderManager_St;
         ShadowSceneNode_RemoveLight_NiLight(value251, value181);
@@ -2381,10 +2380,10 @@ void VATS_DestroyVATSLight(VATS* self)
         NiLight* value511 = value441->spLight.m_pObject;
         (*reinterpret_cast<const MemberCallback_3a*>(value481 + 0x1e8))(value371, reinterpret_cast<uint64_t>(value511));
         BSLight* value641 = self->spVATSLight.m_pObject;
-        if (!(value641 == 0)) {
+        if (value641 != 0) {
             self->spVATSLight.m_pObject = nullptr;
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
-            if (!(atomicValue811 != 0)) {
+            if (atomicValue811 == 0) {
                 const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value641);
                 reinterpret_cast<NiRefObject*>(value641)->DeleteThis();
             }
@@ -2670,13 +2669,13 @@ void VATS::VATS_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }   // namespace ns_VATS_SaveGame
 
 // @f4 0x140fe5ce0  game/ai/combat/VATS.cpp:3076
-struct LoadStream;
+struct BGSLoadGameBuffer;
 struct Component;
 
-void BGSLoadGameBuffer_LoadDataEndian(LoadStream* stream, void* destination, uint32_t size, uint32_t elementSize);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* destination, uint32_t size, uint32_t elementSize);
 void VATS_SetMagicTimeSlowdown(Component* component, float value, float scale);
 
-void VATS_LoadGame(Component* component, LoadStream* apLoadGameBuffer)
+void VATS_LoadGame(Component* component, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     float scale = 1.0f;
     float value;
@@ -3055,19 +3054,19 @@ void VATS_EvaluateCommand(VATS* self, BSTSmartPointer_VATSCommand* aspCommand)
 {
     uint64_t spattackData;
     VATSCommand* value101 = aspCommand->pPtr;
-    if (!(value101 == 0)) {
+    if (value101 != 0) {
         const uint32_t value281 = value101->eAction;
         const uint64_t callResult311 = ActionPoints_IsAttackAction(value281);
-        if (!(static_cast<uint8_t>(callResult311) == 0)) {
+        if (static_cast<uint8_t>(callResult311) != 0) {
             VATSCommand* value441 = aspCommand->pPtr;
             HitData_ClearData((reinterpret_cast<uint64_t>(&value441->hitData)));
             VATSCommand* value561 = aspCommand->pPtr;
             const uint32_t value591 = value561->eAction;
             const uint64_t callResult621 = ActionPoints_IsMeleeAttackAction(value591);
-            if (!(static_cast<uint8_t>(callResult621) == 0)) {
+            if (static_cast<uint8_t>(callResult621) != 0) {
                 VATSCommand* value711 = aspCommand->pPtr;
                 const uint8_t value741 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value711) + 0x122);
-                if (!((value741 & 2) == 0)) {
+                if ((value741 & 2) != 0) {
                     const uint64_t value831 = pPlayer;
                     spattackData = 0;
                     const uint64_t callResult991 = Actor_GetAttackDataMap(value831);
@@ -3076,9 +3075,9 @@ void VATS_EvaluateCommand(VATS* self, BSTSmartPointer_VATSCommand* aspCommand)
                     VATSCommand* value1171 = aspCommand->pPtr;
                     HitData_SetAttackData((reinterpret_cast<uint64_t>(&value1171->hitData)), reinterpret_cast<uintptr_t>(&spattackData));
                     const uint64_t value1341 = spattackData;
-                    if (!(value1341 == 0)) {
+                    if (value1341 != 0) {
                         const uint32_t atomicValue1441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1341)->value));
-                        if (!(atomicValue1441 != 0)) {
+                        if (atomicValue1441 == 0) {
                             const uint64_t value1501 = *reinterpret_cast<const uint64_t*>(value1341);
                             reinterpret_cast<NiRefObject*>(value1341)->DeleteThis();
                         }
@@ -3089,7 +3088,7 @@ void VATS_EvaluateCommand(VATS* self, BSTSmartPointer_VATSCommand* aspCommand)
             HitData_InitializeHitData_BSTSmartPointer((reinterpret_cast<uint64_t>(&value1561->hitData)), aspCommand);
             VATSCommand* value1711 = aspCommand->pPtr;
             const uint8_t value1741 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value1711) + 0x121);
-            if (!((value1741 & 1) == 0)) {
+            if ((value1741 & 1) != 0) {
                 value1711->hitData.uiFlags = (value1711->hitData.uiFlags | 0x20);
             }
             self->fFakeShotCounter = 0.0f;
@@ -3111,17 +3110,17 @@ bool VATS_CanPlayerStartVATS(layout::VATS* self)
 {
     bool result;
     const uint32_t value61 = self->eMode;
-    if (!(value61 != 0)) {
+    if (value61 == 0) {
         const uint8_t value151 = bVATSDisable_uValue_str;
-        if (!(value151 != 0)) {
+        if (value151 == 0) {
             const uint64_t value241 = pPlayer;
             const uint64_t callResult311 = Actor_IsOnMount(value241);
-            if (!(static_cast<uint8_t>(callResult311) != 0)) {
+            if (static_cast<uint8_t>(callResult311) == 0) {
                 const uint64_t value401 = pPlayer;
                 bhkCharacterController* pcon = Actor_GetCharController(value401);
-                if (!(pcon == 0)) {
+                if (pcon != 0) {
                     const uint32_t value571 = pcon->iFlags;
-                    if (!((static_cast<uint8_t>((value571 >> 8)) & 1) == 0)) {
+                    if ((static_cast<uint8_t>((value571 >> 8)) & 1) != 0) {
                         Projectile* value701 = self->spPredictionProjectile.m_pObject;
                         result = value701 == 0;
                     } else {
@@ -3899,7 +3898,6 @@ struct NiPointer_Actor
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -4123,7 +4121,7 @@ void VATSUtils_ApplyPathStraightLine(NiPointer_Actor* aspVATSAttacker, NiPointer
 {
 	Localm18 newPos;
 	unsigned char tESObjectREFR = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, aspVATSAttacker->m_pObject, aspTargetRef->m_pObject, afRadius, &newPos);
-	if (!(unsigned char)tESObjectREFR)
+	if (!tESObjectREFR)
 	{
 	TESObjectREFR* v0 = aspTargetRef->m_pObject;
 	newPos.f0 = aspTargetRef->m_pObject->data_Location_x;
@@ -5339,7 +5337,6 @@ int BSTArray_ForEach_lambda_373211b8(BSTArray* apArg1, Object3* functor)
 {
     int ret_p2;
     int value3;
-    BSTSmartPointer_VATSCommand* value6;
     BSTSmartPointer_VATSCommand* cur;
     void* value5;
     void* value;
@@ -5357,7 +5354,7 @@ int BSTArray_ForEach_lambda_373211b8(BSTArray* apArg1, Object3* functor)
     {
         value2 = (uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)apArg1->iSize) * 8;
     }
-    value6 = (BSTSmartPointer_VATSCommand*)value;
+    BSTSmartPointer_VATSCommand* value6 = (BSTSmartPointer_VATSCommand*)value;
     if (value != value2)
     {
         value3 = apArg1->iSize;
@@ -5376,7 +5373,7 @@ int BSTArray_ForEach_lambda_373211b8(BSTArray* apArg1, Object3* functor)
     }
     { ret_p2 = 1; goto exit_p2; }
     L_89: ;
-    ret_p2 = (int)(0);
+    ret_p2 = 0;
     exit_p2:
     return ret_p2;
 }
@@ -6254,15 +6251,15 @@ void BSTEventSource_VATSCommand::BSTEventSource_VATSCommand_dtor()
 
 // @f4 0x140feb080  game/ai/combat/VATS.cpp:442
 namespace ns_VATSCameraContext_dtor {
-struct CameraNode;
-void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(CameraNode* node);
+struct VATSCommand;
+void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSCommand* node);
 void UIUtils_PlayMenuSound_char(const char* eventName);
 
 struct VATSCameraContext
 {
     char cameraState[0x38];
-    CameraNode* spCameraCommand;
-    CameraNode* spPreviousCommand;
+    VATSCommand* spCameraCommand;
+    VATSCommand* spPreviousCommand;
     char trackingState[0x24];
     bool bCalculateHitFrame;
     char transitionState[0x1c];
@@ -6273,9 +6270,9 @@ struct VATSCameraContext
 
 void VATSCameraContext_ClearContext(VATSCameraContext* camera);
 
-inline void ClearCameraNode(CameraNode*& node)
+inline void ClearCameraNode(VATSCommand*& node)
 {
-    if (CameraNode* previous = node)
+    if (VATSCommand* previous = node)
     {
         node = 0;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(previous);

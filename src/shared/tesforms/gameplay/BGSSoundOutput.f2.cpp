@@ -220,7 +220,9 @@ float DynamicAttenuationCharacteristics::BGSSoundOutput_DynamicAttenuationCharac
 // @f4 0x1404c0ac0  shared/tesforms/gameplay/BGSSoundOutput.cpp:89
 
 namespace {
-struct DynamicAttenuationCharacteristicsDataType {
+struct BGSSoundOutput {
+struct DynamicAttenuationCharacteristics {
+struct DataType {
     float fFadeInStart;
     float fFadeInEnd;
     float fFadeOutStart;
@@ -228,9 +230,11 @@ struct DynamicAttenuationCharacteristicsDataType {
     uint8_t ucFadeInCurveA[4];
     uint8_t ucFadeOutCurveA[4];
 };
+};
+};
 
 // src: PC_PDB_2019 0x1404c0ac0
-void SetupDoubleFade(DynamicAttenuationCharacteristicsDataType& arNewData, float afMin, float afMax,
+void SetupDoubleFade(BGSSoundOutput::DynamicAttenuationCharacteristics::DataType& arNewData, float afMin, float afMax,
                      unsigned char aucFadeIn, unsigned char aucFadeOut)
 {
     float threshold = 2.0f;
@@ -239,7 +243,7 @@ void SetupDoubleFade(DynamicAttenuationCharacteristicsDataType& arNewData, float
         value = threshold;
     value *= 0.5f;
 
-    DynamicAttenuationCharacteristicsDataType* data = &arNewData;
+    BGSSoundOutput::DynamicAttenuationCharacteristics::DataType* data = &arNewData;
     data->fFadeInStart = afMin;
     data->fFadeInEnd = value + afMin;
     data->fFadeOutStart = value + afMin;
@@ -264,7 +268,7 @@ void SetupDoubleFade(DynamicAttenuationCharacteristicsDataType& arNewData, float
 uint8_t BGSSoundOutput_DynamicAttenuationCharacteristics_QUsesFadeInCurve(uint64_t self)
 {
     const float value31 = *reinterpret_cast<const float*>(self + 0xc);
-    if (!(_mm_cvtss_f32(_mm_setzero_ps()) == value31)) {
+    if (_mm_cvtss_f32(_mm_setzero_ps()) != value31) {
         return 1;
     } else {
         return 0;

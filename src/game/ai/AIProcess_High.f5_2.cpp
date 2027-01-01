@@ -1806,7 +1806,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) !=
+          (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) !=
               index) {
         aHandle.value = 0;
         spSmartPointerOut.Set(0);
@@ -1914,7 +1914,6 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
                     next->m_pkNext = 0;
                     BSSimpleList_Crime_dtor(next);
                     RE::free(next);
-
                   } else
                     list->m_item = 0;
                 } else {

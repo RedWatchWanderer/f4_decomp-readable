@@ -162,7 +162,6 @@ namespace ns_Scaleform_Render_SIF_SIFFileImageSource_Decode {
 // src: PC_PDB_2019 0x142422990
 
 namespace Scaleform {
-
 typedef unsigned int       UInt32;
 typedef unsigned short     UInt16;
 typedef unsigned char      UByte;
@@ -180,7 +179,6 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;           // Memory::pGlobalHeap
 
 namespace Render {
-
 enum ImageFormat { Image_None = 0 };
 
 struct Color
@@ -258,7 +256,7 @@ public:
     virtual void Pad9();
     virtual int Read(UByte* pbuffer, int numBytes);
 
-    UByte   PRead8()  { UByte  v = 0; Read((UByte*)&v, 1); return v; }
+    UByte   PRead8()  { UByte  v = 0; Read(&v, 1); return v; }
     UInt16  PRead16() { UInt16 v = 0; Read((UByte*)&v, 2); return v; }
     UInt32  PRead32() { UInt32 v = 0; Read((UByte*)&v, 4); return v; }
     UByte   ReadUByte()   { return PRead8(); }
@@ -288,7 +286,6 @@ protected:
 };
 
 namespace SIF {
-
 struct SIFHeaderInfo
 {
     ImageFormat Format;
@@ -356,7 +353,6 @@ bool SIFFileImageSource::Decode(ImageData* pdest, CopyScanlineFunc copyScanline,
     }
     return true;
 }
-
 }}}
 }   // namespace ns_Scaleform_Render_SIF_SIFFileImageSource_Decode
 
@@ -433,7 +429,6 @@ extern "C" int strncmp_2(const char*, const char*, unsigned __int64);
 namespace Scaleform {
 namespace Render {
 namespace SIF {
-
 typedef unsigned char UByte;
 typedef unsigned short UInt16;
 typedef unsigned int UInt32;
@@ -451,7 +446,7 @@ public:
 
     UInt32  PRead32() { UInt32 v = 0; Read((UByte*)&v, 4); return v; }
     UInt16  PRead16() { UInt16 v = 0; Read((UByte*)&v, 2); return v; }
-    unsigned char PRead8() { unsigned char v = 0; Read((UByte*)&v, 1); return v; }
+    unsigned char PRead8() { unsigned char v = 0; Read(&v, 1); return v; }
     inline UByte   ReadUByte()  { return (UByte)PRead8(); }
     inline UInt16  ReadUInt16() { return (UInt16)PRead16(); }
     inline UInt32  ReadUInt32() { return (UInt32)PRead32(); }
@@ -507,7 +502,7 @@ bool SIFFileImageSource::ReadHeader()
     UByte hsize = pFile->ReadUByte();
     if (hsize != 4 + 1 + 4 + 4 + 1 + 1 + 2)
         return false;
-    HeaderInfo.Format = Format = static_cast<SInt32>(pFile->ReadSInt32());
+    HeaderInfo.Format = Format = pFile->ReadSInt32();
     Use = pFile->ReadUInt32();
     HeaderInfo.Flags = (pFile->ReadUByte() & (~Flag_AllocPlanes));
     HeaderInfo.LevelCount = pFile->ReadUByte();
@@ -521,7 +516,6 @@ bool SIFFileImageSource::ReadHeader()
     FilePos = pFile->LTell();
     return true;
 }
-
 }}}
 }   // namespace ns_Scaleform_Render_SIF_SIFFileImageSource_ReadHeader
 

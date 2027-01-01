@@ -34,7 +34,6 @@ void NiExtraData_LoadBinary();
 void BSBoneMap_LoadBinary(void)
 {
     NiExtraData_LoadBinary();
-    return;
 }
 
 // @f4 0x141cdd500  bsmain/BSBoneMap.cpp:192
@@ -43,7 +42,6 @@ void NiExtraData_LinkObject();
 void BSBoneMap_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cdd510  bsmain/BSBoneMap.cpp:205
@@ -52,7 +50,6 @@ void NiExtraData_RegisterStreamables();
 void BSBoneMap_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cdd520  bsmain/BSBoneMap.cpp:215
@@ -61,7 +58,6 @@ void NiExtraData_SaveBinary();
 void BSBoneMap_SaveBinary(void)
 {
     NiExtraData_SaveBinary();
-    return;
 }
 
 // @f4 0x141cdd530  bsmain/BSBoneMap.cpp:257
@@ -806,52 +802,52 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
     unsigned char noOpPreviousValueFunctor2;
     unsigned int v1110;
     __int64 v_lh2;
-    v1004 = (__int64)((__int64)(apObject));
+    v1004 = apObject;
     v1005 = a0;
-    if ((__int64)(apObject) != (__int64)0) {
-        v1007 = (__int64)((__int64)(apObject));
-        v1012 = (__int64)(__int64)((NiAVObject *)v1007)->IsGeometry();
+    if (apObject != (__int64)0) {
+        v1007 = apObject;
+        v1012 = (__int64)((NiAVObject *)v1007)->IsGeometry();
         if (v1012 == (__int64)0) {
             if ((unsigned char)v1005->bTest != (unsigned char)(v1012)) {
                 v1021 = v1005->rBoneMap;
-                v1022 = (__int64)(v1004 + (__int64)16);
-                v1023 = (__int64)(reinterpret_cast<__int64>(v1021) + (__int64)8);
-                niAVObject = (unsigned char)BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject((__int64)(v1023), (__int64)(v1022));
+                v1022 = v1004 + (__int64)16;
+                v1023 = reinterpret_cast<__int64>(v1021) + (__int64)8;
+                niAVObject = BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(v1023, v1022);
                 if (niAVObject != (unsigned char)0) goto LocalL;
             }
-            v1037 = (__int64)(*(__int64*)((char*)(v1004) + 16));
-            v1038 = (__int64)(v1004 + (__int64)16);
+            v1037 = *(__int64*)((char*)(v1004) + 16);
+            v1038 = v1004 + (__int64)16;
             v1039 = v1005->rBoneMap;
-            v1040 = (__int64)((__int64)((char*)&v_lh3 + 0x18));
-            v1041 = (unsigned int)((unsigned int)0);
-            v1042 = (__int64)(reinterpret_cast<__int64>(v1039) + (__int64)8);
-            BSCRC32_GenerateCRC_uint64((__int64)(v1040), (__int64)(v1037), (int)((int)(v1041)));
+            v1040 = (__int64)((char*)&v_lh3 + 0x18);
+            v1041 = (unsigned int)0;
+            v1042 = reinterpret_cast<__int64>(v1039) + (__int64)8;
+            BSCRC32_GenerateCRC_uint64(v1040, v1037, (int)(v1041));
             v1056 = *(unsigned int*)((char*)&v_lh3 + 0x18);
-            v1057 = (__int64)(*(__int64*)((char*)(v1042) + 32));
-            v1058 = (__int64)((__int64)&v_lh2);
-            v1059 = (__int64)(v1038);
-            v1060 = (__int64)((__int64)&apObject);
-            v1061 = (unsigned int)(v1056);
-            v1062 = (__int64)(v1042);
-            noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor((__int64)(v1062), (__int64)(v1057), (int)((int)(v1061)), (__int64)(v1059), (__int64)(v1060), (__int64)(v1058));
+            v1057 = *(__int64*)((char*)(v1042) + 32);
+            v1058 = (__int64)&v_lh2;
+            v1059 = v1038;
+            v1060 = (__int64)&apObject;
+            v1061 = v1056;
+            v1062 = v1042;
+            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(v1062, v1057, (int)(v1061), v1059, v1060, v1058);
             if (noOpPreviousValueFunctor == (unsigned char)0) {
                 do {
-                    v1076 = (__int64)(v1042);
-                    BSTScatterTableBase_Rehash_BSFixedString_NiAVObject((__int64)(v1076));
-                    v1090 = (__int64)(*(__int64*)((char*)(v1042) + 32));
-                    v1091 = (__int64)((__int64)&v_lh2);
-                    v1092 = (__int64)((__int64)&apObject);
-                    v1093 = (__int64)(v1038);
-                    v1094 = (unsigned int)(v1056);
-                    v1095 = (__int64)(v1042);
-                    noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor((__int64)(v1095), (__int64)(v1090), (int)((int)(v1094)), (__int64)(v1093), (__int64)(v1092), (__int64)(v1091));
+                    v1076 = v1042;
+                    BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(v1076);
+                    v1090 = *(__int64*)((char*)(v1042) + 32);
+                    v1091 = (__int64)&v_lh2;
+                    v1092 = (__int64)&apObject;
+                    v1093 = v1038;
+                    v1094 = v1056;
+                    v1095 = v1042;
+                    noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(v1095, v1090, (int)(v1094), v1093, v1092, v1091);
                 } while (noOpPreviousValueFunctor2 == (unsigned char)0);
             }
         }
     }
     LocalL:;
-    v1110 = (unsigned int)((unsigned int)0);
-    return (int)((int)(v1110));
+    v1110 = (unsigned int)0;
+    return (int)(v1110);
 }
 }   // namespace ns_FillBoneMapFunctor_operator_call
 

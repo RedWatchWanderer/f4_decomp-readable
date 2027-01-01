@@ -518,13 +518,13 @@ struct EntryPointInfo
 extern EntryPointInfo BGSEntryPoint_EntryPoints[];  // the perk entry point table
 
 // A short list of up to five forms (cleared by ConditionCheckParams_ClearExtraForms, added to without duplicates by ConditionCheckParams_AddExtraForm).
-struct EntryPointFormList;
+struct ConditionCheckParams;
 
-void ConditionCheckParams_ClearExtraForms(EntryPointFormList* list);                  // clears the list
-void ConditionCheckParams_AddExtraForm(EntryPointFormList* list, TESForm* form);   // adds a form unless already there
+void ConditionCheckParams_ClearExtraForms(ConditionCheckParams* list);                  // clears the list
+void ConditionCheckParams_AddExtraForm(ConditionCheckParams* list, TESForm* form);   // adds a form unless already there
 
 // reasoned name: gathers the form arguments of an entry point's condition tabs
-void CollectEntryPointArgumentForms(int aeEntryPoint, EntryPointFormList* arParams, TESForm** const* apFilterForms)
+void CollectEntryPointArgumentForms(int aeEntryPoint, ConditionCheckParams* arParams, TESForm** const* apFilterForms)
 {
     ConditionCheckParams_ClearExtraForms(arParams);
     for (uint32_t i = 0; i < BGSEntryPoint_EntryPoints[aeEntryPoint].numTabs; ++i)
@@ -648,15 +648,15 @@ uint64_t HandleEntryPointVisitor_operator_call(int64_t argument1,int64_t *apPerk
   uint64_t value3;
   uint8_t params [112];
 
-  if (apPerkEntry != (int64_t *)0x0) {
+  if (apPerkEntry != nullptr) {
     ConditionCheckParams_ctor_TESCondition((uint64_t)(params));
     reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->SetConditionParams(*reinterpret_cast<ConditionCheckParams*>(params), reinterpret_cast<BGSObjectInstance**>(*(uint64_t *)(argument1 + 0x18)));
     value1 = (char)(reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->CheckConditionFilters(*(uint8_t *)(argument1 + 0x28), reinterpret_cast<BGSObjectInstance**>(*(uint64_t *)(argument1 + 0x18)), *reinterpret_cast<ConditionCheckParams*>(params)));
     if (value1 != '\0') {
       value3 = reinterpret_cast<uint64_t>(reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->GetFunctionData());
-      value2 = (uint8_t)(reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->GetFunction());
-      BGSEntryPointFunction_ExecuteFunction((uint64_t)(value2),(uint64_t)(*(uint64_t *)(argument1 + 8)),(uint64_t)(*(uint32_t *)(argument1 + 0x10)),(uint64_t)(
-                    *(uint8_t *)(argument1 + 0x29)),(uint64_t)(*(uint64_t *)(argument1 + 0x20)),(uint64_t)(value3));
+      value2 = reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->GetFunction();
+      BGSEntryPointFunction_ExecuteFunction((uint64_t)(value2),*(uint64_t *)(argument1 + 8),(uint64_t)(*(uint32_t *)(argument1 + 0x10)),(uint64_t)(
+                    *(uint8_t *)(argument1 + 0x29)),*(uint64_t *)(argument1 + 0x20),value3);
     }
   }
   return BSContainer::Continue;

@@ -267,7 +267,6 @@ void NiExtraData_RegisterStreamables();
 void BSConnectPoint_Children_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 }   // namespace ns_BSConnectPoint_Children_RegisterStreamables
 
@@ -485,7 +484,6 @@ void NiExtraData_IsEqual();
 void BSConnectPoint_Children_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141d66970  bshavok/BSConnectPoint.cpp:342
@@ -958,7 +956,7 @@ void Parents::BSConnectPoint_Parents_LinkObject(NiStream& arStream)
     Parent** end = pParentA.end();
     while (current != end)
     {
-        if ((unsigned int)(arStream.m_BSStreamHeader_uiVersion - 0x6a) <= 8)
+        if ((arStream.m_BSStreamHeader_uiVersion - 0x6a) <= 8)
         {
             NiStream_GetObjectFromLinkID(&arStream);
         }
@@ -974,7 +972,6 @@ void NiExtraData_RegisterStreamables();
 void BSConnectPoint_Parents_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 }   // namespace ns_BSConnectPoint_Parents_RegisterStreamables
 
@@ -1054,7 +1051,6 @@ void NiExtraData_IsEqual();
 void BSConnectPoint_Parents_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141d67870  bshavok/BSConnectPoint.cpp:945
@@ -1274,7 +1270,7 @@ unsigned int BSConnectPoint_lambda_aef4d95e_operator_call(Object* apThis, NiAVOb
 {
 	unsigned __int64 v0 = apThis->newName;
 	unsigned char newName = BSConnectPoint_GetNewName(&apObject->m_kName, apThis->apSuffix->u0, v0);
-	if ((unsigned char)newName)
+	if (newName)
 	{
 	unsigned __int64 v1 = newName;
 	NiObjectNET_SetName(apObject, apThis->newName);
@@ -1326,7 +1322,7 @@ extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, NiAVObjec
         }
         NiNode* pparent = obj->m_pkParent;
         if (pparent != nullptr) {
-            pparent->DetachChild(reinterpret_cast<NiAVObject*>(obj));
+            pparent->DetachChild(obj);
         }
     }
     return BSContainer::Continue;
@@ -2278,7 +2274,6 @@ struct Object
 
 class NiObject
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -2316,7 +2311,7 @@ unsigned int BSConnectPoint_lambda_a7b8fb39_operator_call(Object* apThis, NiObje
 	if (apThis->newData->pParent)
 	{
 	unsigned char u102 = BSConnectPoint_ConnectToParent(v1, apThis->arChildren);
-	apThis->bres->u0 = (unsigned char)u102;
+	apThis->bres->u0 = u102;
 	}
 	return !apThis->bres->u0;
 }
@@ -3402,9 +3397,9 @@ extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_439febf3(__int64, _
 
 static inline void Help_1(__int64& v1097, __int64& v1081)
 {
-    v1097 = (__int64)(v1081);
-    BSTArrayBase_dtor((__int64)(v1097));
-    v1081 = (__int64)(v1081 + (__int64)0x28);
+    v1097 = v1081;
+    BSTArrayBase_dtor(v1097);
+    v1081 = v1081 + (__int64)0x28;
 }
 
 bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 arArray)
@@ -3446,76 +3441,76 @@ bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 arArra
     __int64 v1142;
     __int64 v_l24;
     __int64 v_w_rsp;
-    v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (__int64)((__int64)(arArray));
-    v1009 = (__int64)((__int64)&lframe + (__int64)40);
+    v1007 = (unsigned int)0;
+    v1008 = arArray;
+    v1009 = (__int64)&lframe + (__int64)40;
     bsuccess = false;
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1007);
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1007);
+    *(__int64*)((char*)((__int64)&lframe) + 16) = v1007;
+    *(__int64*)((char*)((__int64)&lframe) + 24) = v1007;
     *(int*)((signed char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1007));
-    BSTArrayBase_ctor((__int64)(v1009));
-    v1023 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1023);
-    v1024 = (__int64)((__int64)&lframe + (__int64)16);
-    v1025 = (unsigned int)((unsigned int)(v1007) + (unsigned int)40);
-    v1026 = (unsigned int)((unsigned int)(v1007) + (unsigned int)8);
-    v1027 = (__int64)((__int64)&lframe);
-    v1028 = (__int64)((__int64)&lframe + (__int64)40);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1024);
-    BSTArrayBase_InitialReserve((__int64)(v1028), (__int64)(v1027), (int)((int)(v1026)), (int)((int)(v1025)));
+    BSTArrayBase_ctor(v1009);
+    v1023 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    *(__int64*)((char*)((__int64)&lframe)) = v1023;
+    v1024 = (__int64)&lframe + (__int64)16;
+    v1025 = (unsigned int)(v1007) + (unsigned int)40;
+    v1026 = (unsigned int)(v1007) + (unsigned int)8;
+    v1027 = (__int64)&lframe;
+    v1028 = (__int64)&lframe + (__int64)40;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1024;
+    BSTArrayBase_InitialReserve(v1028, v1027, (int)(v1026), (int)(v1025));
     ScrapArrayView* view = (ScrapArrayView*)(v1008);
-    v1042 = (unsigned int)(view->size);
-    v1043 = (unsigned int)((unsigned int)(v1007));
+    v1042 = view->size;
+    v1043 = (unsigned int)(v1007);
     v1043 = (__int64)(view->begin());
     v1044 = (unsigned int)(v1042);
     v1045 = (__int64)(view->end());
-    v1042 = (__int64)(v1043);
+    v1042 = v1043;
     while (v1043 != v1045)
     {
-            v1046 = (__int64)(*(__int64*)((char*)(v1043)));
-            v1047 = (__int64)((__int64)&lframe + (__int64)16);
-            v1048 = (__int64)((__int64)&v_lh1);
-            v_lh1 = (__int64)(v1047);
-            BSVisit_TraverseScenegraphNPCollision_lambda_439febf3((__int64)(v1046), (__int64)(v1048));
-            v1043 = (__int64)(v1043 + (__int64)8);
+            v1046 = *(__int64*)((char*)(v1043));
+            v1047 = (__int64)&lframe + (__int64)16;
+            v1048 = (__int64)&v_lh1;
+            v_lh1 = v1047;
+            BSVisit_TraverseScenegraphNPCollision_lambda_439febf3(v1046, v1048);
+            v1043 = v1043 + (__int64)8;
         }
     v1062 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 40));
     if (v1062 != (unsigned int)0) {
-        v1063 = (__int64)((__int64)&bsuccess);
-        v1064 = (__int64)((__int64)&lframe);
-        v1065 = (__int64)((__int64)&lframe + (__int64)16);
-        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1063);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1008);
-        BSTArray_ForEach_lambda_67436ce3((__int64)(v1065), (__int64)(v1064));
+        v1063 = (__int64)&bsuccess;
+        v1064 = (__int64)&lframe;
+        v1065 = (__int64)&lframe + (__int64)16;
+        *(__int64*)((char*)((__int64)&lframe)) = v1063;
+        *(__int64*)((char*)((__int64)&lframe) + 8) = v1008;
+        BSTArray_ForEach_lambda_67436ce3(v1065, v1064);
         v1062 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 40));
     }
-    v1079 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
+    v1079 = *(__int64*)((char*)((__int64)&lframe) + 24);
     v1080 = bsuccess;
     if (v1079 != (__int64)0) {
         if (v1062 != (unsigned int)0) {
-            v1081 = (__int64)(v1079 + (__int64)32);
+            v1081 = v1079 + (__int64)32;
             v1082 = (unsigned int)(v1062);
             do {
-                if ((__int64)*(__int64*)((char*)(v1081) - 16) != v1007) {
-                    v1083 = (__int64)(v1081 + (__int64)(-24));
-                    BSScrapArrayAllocator_Deallocate((__int64)(v1083));
+                if (*(__int64*)((char*)(v1081) - 16) != v1007) {
+                    v1083 = v1081 + (__int64)(-24);
+                    BSScrapArrayAllocator_Deallocate(v1083);
                     *(int*)((char*)(v1081)) = (int)((unsigned int)(v1007));
                 }
                 Help_1(v1097, v1081);
-                v1082 = (__int64)(v1082 - (__int64)1);
+                v1082 = v1082 - (__int64)1;
             } while (v1082 != (__int64)0);
         }
-        v1111 = (__int64)((__int64)&lframe + (__int64)16);
-        BSScrapArrayAllocator_Deallocate((__int64)(v1111));
+        v1111 = (__int64)&lframe + (__int64)16;
+        BSScrapArrayAllocator_Deallocate(v1111);
         *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1007));
     }
-    v1125 = (__int64)((__int64)&lframe + (__int64)40);
-    BSTArrayBase_dtor((__int64)(v1125));
-    v1139 = (__int64)((__int64)&v_l24);
+    v1125 = (__int64)&lframe + (__int64)40;
+    BSTArrayBase_dtor(v1125);
+    v1139 = (__int64)&v_l24;
     v1140 = v1080;
-    v1141 = (__int64)(*(__int64*)((char*)(v1139) + 48));
-    v1142 = (__int64)(*(__int64*)((char*)(v1139) + 56));
-    v_w_rsp = (__int64)(v1139);
+    v1141 = *(__int64*)((char*)(v1139) + 48);
+    v1142 = *(__int64*)((char*)(v1139) + 56);
+    v_w_rsp = v1139;
     return v1140;
 }
 }   // namespace ns_bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject
@@ -5399,7 +5394,7 @@ uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
     if (value1 == 0) {
         return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue2 != 0) {
         return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
     }
@@ -5411,21 +5406,23 @@ uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace BSConnectPoint {
+struct ChildOrigin {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSConnectPoint::ChildOrigin* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* self, BSConnectPoint::ChildOrigin* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSConnectPoint::ChildOrigin* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -5443,13 +5440,15 @@ RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* sel
 }
 
 // @f4 0x141d6b1c0  bshavok/BSConnectPoint.cpp:147
-struct Rec
+namespace BSConnectPoint {
+struct ConnectPointName
 {
     char BaseNameA[0x80];
     char key[1];
 };
+}
 
-bool BSConnectPoint_ConnectPointName_operator_eq(const Rec* a, const Rec* arSrc)
+bool BSConnectPoint_ConnectPointName_operator_eq(const BSConnectPoint::ConnectPointName* a, const BSConnectPoint::ConnectPointName* arSrc)
 {
     bool same = true;
     if (a->key[0] && arSrc->key[0])
@@ -5599,7 +5598,7 @@ void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(int64_t *apEntry,in
 {
   int64_t value1;
 
-  if (apEntry != (int64_t *)0x0) {
+  if (apEntry != nullptr) {
     *apEntry = *aKey;
     value1 = *aKey;
     if (value1 != 0) {
@@ -5615,7 +5614,6 @@ void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(int64_t *apEntry,in
     *(int *)(apEntry + 2) = (int)aValue[1];
     apEntry[3] = apNext;
   }
-  return;
 }
 
 // @f4 0x141d6b590  bscore/bststatichashmap.h:59
@@ -5994,9 +5992,8 @@ bool BSTScatterTableKernel::QContainsKey(const BSTScatterTableEntry* apTable, ui
     BSTScatterTableEntry* found = 0;
     if (apTable != 0)
     {
-        BSTScatterTableEntry* entry;
         auto t1 = (uint8_t*)apTable;
-        entry = (BSTScatterTableEntry*)((t1) + ((uint64_t)(uiSize - 1) & (uint64_t)auiHashValue) * 32);
+        BSTScatterTableEntry* entry = (BSTScatterTableEntry*)((t1) + ((uint64_t)(uiSize - 1) & (uint64_t)auiHashValue) * 32);
         if (entry)
         {
             if (entry->pNext)
@@ -7472,15 +7469,17 @@ template void BSTScatterTableDefaultKVStorage<NiPointer<NiAVObject>, BSFlattened
 template void BSTScatterTableEntry<NiPointer<NiAVObject>, BSFlattenedBoneRef, BSTScatterTableDefaultKVStorage>::SetValue(const BSFlattenedBoneRef&);
 
 // @f4 0x141d6c480  bshavok/BSConnectPoint.cpp:131
-struct NamedObject;
+namespace BSConnectPoint {
+struct ConnectPointName;
+}
 
 // Returns the name stored inside object.
-inline const char* GetName(const NamedObject* object) {
+inline const char* GetName(const BSConnectPoint::ConnectPointName* object) {
     return reinterpret_cast<const char*>(object) + 0x80;
 }
 
 // True when either name is empty or both name the same thing, ignoring case.
-bool BSConnectPoint_ConnectPointName_SuffixEqual(const NamedObject* first, const NamedObject* arSrc) {
+bool BSConnectPoint_ConnectPointName_SuffixEqual(const BSConnectPoint::ConnectPointName* first, const BSConnectPoint::ConnectPointName* arSrc) {
     const char* firstName = GetName(first);
     if (*firstName) {
         const char* secondName = GetName(arSrc);

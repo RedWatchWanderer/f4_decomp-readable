@@ -2674,7 +2674,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_text(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2793,11 +2793,17 @@ struct Scaleform_GFx_AS3_SPtr {
     }
 };
 
-struct GCHolder;
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(GCHolder* holder, GCObject* object) throw();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* holder, GCObject* object) throw();
 
 // src: reasoned name (holds a reference to the object across the call)
-void GCHolder_Set(GCHolder* to, const Scaleform_GFx_AS3_SPtr& from)
+void GCHolder_Set(Scaleform::GFx::AS3::Value* to, const Scaleform_GFx_AS3_SPtr& from)
 {
     Scaleform_GFx_AS3_SPtr held(from);
     Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, held.pObject);
@@ -2843,11 +2849,17 @@ struct Scaleform_GFx_AS3_SPtr {
     }
 };
 
-struct GCHolder;
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(GCHolder* holder, GCObject* object) throw();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* holder, GCObject* object) throw();
 
 // src: reasoned name (holds a reference to the object across the call)
-void GCHolder_Set(GCHolder* to, const Scaleform_GFx_AS3_SPtr& from)
+void GCHolder_Set(Scaleform::GFx::AS3::Value* to, const Scaleform_GFx_AS3_SPtr& from)
 {
     Scaleform_GFx_AS3_SPtr held(from);
     Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, held.pObject);
@@ -2893,11 +2905,17 @@ struct Scaleform_GFx_AS3_SPtr {
     }
 };
 
-struct GCHolder;
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(GCHolder* holder, GCObject* object) throw();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* holder, GCObject* object) throw();
 
 // src: reasoned name (holds a reference to the object across the call)
-void GCHolder_Set(GCHolder* to, const Scaleform_GFx_AS3_SPtr& from)
+void GCHolder_Set(Scaleform::GFx::AS3::Value* to, const Scaleform_GFx_AS3_SPtr& from)
 {
     Scaleform_GFx_AS3_SPtr held(from);
     Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, held.pObject);
@@ -3796,11 +3814,17 @@ struct ObjectReference
     }
 };
 
-struct ScriptValue;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
 struct NativeCall;
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(ScriptValue* result, ObjectReference object);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* result, ObjectReference object);
 
-NativeCall* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_TextFormat(NativeCall* call, ScriptValue* to, ObjectReference* from)
+NativeCall* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_TextFormat(NativeCall* call, Scaleform::GFx::AS3::Value* to, ObjectReference* from)
 {
     Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, *from);
     from->Release();
@@ -5601,7 +5625,6 @@ namespace Scaleform
 			{
 			public:
 				bool IsException() const { return HandleException; }
-
 				uint8_t unk00[0xA8];
 				bool    HandleException;  // A8
 			};
@@ -5610,7 +5633,6 @@ namespace Scaleform
 			{
 			public:
 				CheckResult Convert2Number(double& a_result) const;
-
 				uint8_t raw[0x20];
 			};
 
@@ -5632,7 +5654,6 @@ namespace Scaleform
 			{
 			public:
 				UnboxArgV2(VM& a_vm, Value& a_result, unsigned a_argc, const Value* a_argv, const DefArgs2<T1, T2>& a_defaults);
-
 				VM*    vm;      // 00
 				Value* result;  // 08
 				R      r;       // 10
@@ -5645,7 +5666,6 @@ namespace Scaleform
 			{
 			public:
 				UnboxArgV3(VM& a_vm, Value& a_result, unsigned a_argc, const Value* a_argv, const DefArgs3<T1, T2, T3>& a_defaults);
-
 				T3 _3;  // 28
 			};
 		}
@@ -5653,7 +5673,6 @@ namespace Scaleform
 }
 
 using namespace Scaleform::GFx::AS3;
-
 template <>
 UnboxArgV3<double, double, double, double>::UnboxArgV3(VM& a_vm, Value& a_result, unsigned a_argc, const Value* a_argv, const DefArgs3<double, double, double>& a_defaults) :
 	UnboxArgV2<double, double, double>(a_vm, a_result, a_argc, a_argv, a_defaults),
@@ -8213,14 +8232,14 @@ extern unsigned char Scaleform_GFx_TextField_CSSHolderBase_vftable[];
 uint64_t Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value1 == 0)) {
-        if (!((static_cast<uint8_t>(value1) & 1) == 0)) {
+    if (value1 != 0) {
+        if ((static_cast<uint8_t>(value1) & 1) != 0) {
             *reinterpret_cast<uint64_t*>(self + 0x28) = value1 - 0x1;
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
         }
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        if (!((value2 & 0x3fffff) == 0)) {
+        if ((value2 & 0x3fffff) != 0) {
             *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
@@ -9444,7 +9463,6 @@ struct Object
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -9469,7 +9487,7 @@ Object* Scaleform_GFx_TextField_CSSHolderBase_scalar_deleting_dtor(Object* apThi
 {
 	apThis->p0 = Scaleform_GFx_TextField_CSSHolderBase_vftable;
 	Scaleform_ArrayDataBase_dtor_TextField(&apThis->k8);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -10198,7 +10216,6 @@ struct Scaleform_GFx_AS3_Instances_fl_text_StyleSheet
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -10223,7 +10240,7 @@ Scaleform_GFx_AS3_Instances_fl_text_StyleSheet* Scaleform_GFx_AS3_Instances_fl_t
 {
 	Scaleform_GFx_Text_StyleManager_dtor(&apThis->k58);
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -11385,55 +11402,55 @@ void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*);
 void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_AS3Constructor(TextFormat* apThis, unsigned int argc, Arg2* argv)
 {
 	Scaleform_GFx_AS3_Object_AS3Constructor();
-	if ((unsigned int)argc >= 1)
+	if (argc >= 1)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mFont, argv);
 	}
-	if ((unsigned int)argc >= 2)
+	if (argc >= 2)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->k1e0, &argv->k20);
 	}
-	if ((unsigned int)argc >= 3)
+	if (argc >= 3)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mColor, &argv->k40);
 	}
-	if ((unsigned int)argc >= 4)
+	if (argc >= 4)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mBold, &argv->k60);
 	}
-	if ((unsigned int)argc >= 5)
+	if (argc >= 5)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mItalic, &argv->k80);
 	}
-	if ((unsigned int)argc >= 6)
+	if (argc >= 6)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mUnderline, &argv->ka0);
 	}
-	if ((unsigned int)argc >= 7)
+	if (argc >= 7)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->k248, &argv->kc0);
 	}
-	if ((unsigned int)argc >= 8)
+	if (argc >= 8)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mTarget, &argv->ke0);
 	}
-	if ((unsigned int)argc >= 9)
+	if (argc >= 9)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->k40, &argv->k100);
 	}
-	if ((unsigned int)argc >= 0xa)
+	if (argc >= 0xa)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mLeftMargin, &argv->k120);
 	}
-	if ((unsigned int)argc >= 0xb)
+	if (argc >= 0xb)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->k1a0, &argv->k140);
 	}
-	if ((unsigned int)argc >= 0xc)
+	if (argc >= 0xc)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->k120, &argv->k160);
 	}
-	if ((unsigned int)argc >= 0xd)
+	if (argc >= 0xd)
 	{
 	Scaleform_GFx_AS3_Value_Assign_AS3_All(&apThis->mLeading, &argv->k180);
 	}
@@ -11497,7 +11514,7 @@ void TextField::AppendText(const char* putf8Str, unsigned __int64 utf8Len)
 {
 	unsigned __int64 ue02 = Scaleform_Render_Text_DocView_AppendText(ue0, putf8Str, utf8Len);
 	unsigned __int64 v0 = ue02;
-	ufc = ufc | 0x10000;
+	ufc |= 0x10000;
 }
 }   // namespace ns_Scaleform_GFx_TextField_AppendText
 
@@ -11819,7 +11836,6 @@ GFx::DisplayObject* TextField::CreateStageObject()
 // @f4 0x1423af8c0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:402
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_ForEachChild_GC {
 // src: PC_PDB_2019 0x1423af8c0
-
 namespace Scaleform
 {
     namespace GFx
@@ -11828,7 +11844,6 @@ namespace Scaleform
         {
             template <int Stat>
             class RefCountCollector;
-
             template <int Stat>
             class RefCountBaseGC;
 
@@ -11843,20 +11858,17 @@ namespace Scaleform
                 {
                     return (int)(Flags & 0x1f) > 10 && ((unsigned char)(Flags >> 9) & 1) == 0;
                 }
-
                 unsigned int Flags;     // +0x00
                 char         m_payload[0x1c];
             };
 
             void ForEachChild_GC_Internal(RefCountCollector<328>* prcc, const Value& value,
                 void (*pfnForEach)(RefCountCollector<328>*, const RefCountBaseGC<328>**));
-
             class Object
             {
             public:
                 virtual void ForEachChild_GC(RefCountCollector<328>* prcc,
                     void (*pfnForEach)(RefCountCollector<328>*, const RefCountBaseGC<328>**)) const;
-
             private:
                 char m_padObject[0x38];     // +0x08
             };
@@ -11870,7 +11882,6 @@ namespace Scaleform
                     public:
                         virtual void ForEachChild_GC(RefCountCollector<328>* prcc,
                             void (*pfnForEach)(RefCountCollector<328>*, const RefCountBaseGC<328>**)) const;
-
                     private:
                         Value                      mAlign;          // +0x40
                         Value                      mBlockIndent;    // +0x60
@@ -11905,58 +11916,40 @@ void Scaleform::GFx::AS3::Instances::fl_text::TextFormat::ForEachChild_GC(
         const Scaleform::GFx::AS3::RefCountBaseGC<328>**)) const
 {
     Object::ForEachChild_GC(prcc, op);
-
     if (mAlign.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mAlign, op);
-
     if (mBlockIndent.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mBlockIndent, op);
-
     if (mBullet.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mBullet, op);
-
     if (mBold.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mBold, op);
-
     if (mColor.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mColor, op);
-
     if (mFont.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mFont, op);
-
     if (mItalic.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mItalic, op);
-
     if (mIndent.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mIndent, op);
-
     if (mKerning.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mKerning, op);
-
     if (mLeading.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mLeading, op);
-
     if (mLeftMargin.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mLeftMargin, op);
-
     if (mRightMargin.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mRightMargin, op);
-
     if (mLetterSpacing.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mLetterSpacing, op);
-
     if (mSize.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mSize, op);
-
     if (mTabStops)
         op(prcc, (const Scaleform::GFx::AS3::RefCountBaseGC<328>**)&mTabStops);
-
     if (mTarget.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mTarget, op);
-
     if (mUnderline.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mUnderline, op);
-
     if (mUrl.IsCollectible())
         Scaleform::GFx::AS3::ForEachChild_GC_Internal(prcc, mUrl, op);
 }
@@ -11988,8 +11981,8 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 void Scaleform_HashsetNodeEntry_Free_StyleKey(HashsetNodeEntry* self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10);
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value1 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-    if (!(atomicValue2 != 0)) {
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>((value1 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
+    if (atomicValue2 == 0) {
         const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
         reinterpret_cast<MemoryHeap*>(value3)->Free((value1 & 0xfffffffffffffffcULL));
@@ -11997,7 +11990,6 @@ void Scaleform_HashsetNodeEntry_Free_StyleKey(HashsetNodeEntry* self)
         return;
     }
     self->NextInChain = 0xfffffffffffffffeULL;
-    return;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_Free_StyleKey
 
@@ -13161,9 +13153,8 @@ void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(uint8_t*, uint8_
 void Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_MakeObject(uint8_t* self, uint8_t* result, uint8_t* t)
 {
     uint8_t* v0;
-    uint8_t* alloc;
-    alloc = Scaleform_GFx_AS3_Traits_Alloc(t);
-    if (((uint64_t)alloc != (uint64_t)0)) {
+    uint8_t* alloc = Scaleform_GFx_AS3_Traits_Alloc(t);
+    if ((uint64_t)alloc != (uint64_t)0) {
         Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(alloc, t);
         *(uint64_t*)(alloc) = (uint64_t)Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_vftable;
         *(uint64_t*)(alloc + 0x58) = (uint64_t)Scaleform_GFx_Text_StyleManager_vftable;
@@ -13205,16 +13196,22 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeObject(void* object,
 
 // @f4 0x1423b0ea0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:800
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject {
-struct Owner;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
 struct Target;
 struct Node;
 
 Node* Scaleform_GFx_AS3_Traits_Alloc(Target* target);
 Node* Scaleform_GFx_AS3_Instances_fl_text_TextFormat_ctor(Node* node, Target* target);
-void* Scaleform_GFx_AS3_Value_Pick_Object(Owner* owner, Node* node);
+void* Scaleform_GFx_AS3_Value_Pick_Object(Scaleform::GFx::AS3::Value* owner, Node* node);
 
 // Finds the target's node, resolves it against the target, and hands the result to the owner.
-void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject(void* context, Owner* result, Target* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject(void* context, Scaleform::GFx::AS3::Value* result, Target* t)
 {
     Node* node = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (node)
@@ -13387,7 +13384,7 @@ Scaleform_GFx_AS3_SPtr* Scaleform_GFx_AS3_SPtr_SetPtr_fl_text(Scaleform_GFx_AS3_
             if ((reinterpret_cast<uint64_t>(value1) & 1) != 0) {
                 self->pObject = reinterpret_cast<StyleSheet*>(reinterpret_cast<uint64_t>(value1) - 1);
             } else if ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) != 0) {
-                value1->RefCount = value1->RefCount - 1;
+                --value1->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
@@ -13414,7 +13411,7 @@ void ParagraphFormat::SetTabStopsNum()
 {
 	unsigned __int64 allocTabStops = Scaleform_Render_Text_ParagraphFormat_AllocTabStops();
 	unsigned __int64 v0 = allocTabStops;
-	PresentMask = PresentMask | 0x40;
+	PresentMask |= 0x40;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStopsNum
 
@@ -13429,7 +13426,7 @@ uint64_t Scaleform_GFx_AS3_ToAvmTextField(uint64_t po)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(po + 0x6d);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(po + (static_cast<uint64_t>(static_cast<uint32_t>(value1)) * 4))->Invoke();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         return (callResult1 + 0xffffffffffffffc8ULL);
     }
     return callResult1;
@@ -13510,7 +13507,7 @@ struct KindSourceVtable
 };
 
 // The owner whose field is forwarded.  src: reasoned name
-struct KindOwner
+struct Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts___l2_FontsVisitor
 {
     char pad0[8];
     void* m_pField8;  // +0x08
@@ -13520,7 +13517,7 @@ void Scaleform_HashSetBase_Set_GFx_PlayerImpl(void* aTarget, void* aTarget2, uns
 
 // Forwards the value when the source reports the expected kind.
 // src: reasoned name
-void Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts_FontsVisitor_Visit(KindOwner* aOwner, void* aArg2, KindSource* aSource)
+void Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts_FontsVisitor_Visit(Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts___l2_FontsVisitor* aOwner, void* aArg2, KindSource* aSource)
 {
     if ((aSource->m_pVtable->m_pGetKind(aSource) & 0xFF00) != 0x200)
         return;

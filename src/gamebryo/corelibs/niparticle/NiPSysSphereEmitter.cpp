@@ -89,7 +89,6 @@ void NiPSysVolumeEmitter_LinkObject();
 void NiPSysSphereEmitter_LinkObject(void)
 {
     NiPSysVolumeEmitter_LinkObject();
-    return;
 }
 
 // @f4 0x141c79580  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:106
@@ -98,7 +97,6 @@ void NiPSysVolumeEmitter_RegisterStreamables();
 void NiPSysSphereEmitter_RegisterStreamables(void)
 {
     NiPSysVolumeEmitter_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c79590  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:111
@@ -174,7 +172,6 @@ void NiPSysVolumeEmitter_ProcessClone();
 void NiPSysSphereEmitter_ProcessClone(void)
 {
     NiPSysVolumeEmitter_ProcessClone();
-    return;
 }
 
 // @f4 0x141c797e0  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:38
@@ -228,7 +225,6 @@ void NiPSysSphereEmitter_CreateObject();
 void CreateNS_NiPSysSphereEmitter_Create(void)
 {
     NiPSysSphereEmitter_CreateObject();
-    return;
 }
 
 // @f4 0x141c79a60

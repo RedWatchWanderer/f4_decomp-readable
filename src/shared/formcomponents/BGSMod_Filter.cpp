@@ -153,15 +153,19 @@ BSTStaticPrimitiveArray_char* CreateSizedBuffer(uint32_t auiSize, const void* ap
 // @f4 0x14004f1e0  shared/formcomponents/BGSMod_Filter.cpp:792
 // An optional count together with the bound it is measured against. The count is held by
 // reference and may be absent, in which case there is nothing to measure.
-struct BoundedCount {
+namespace BGSMod {
+namespace Filter {
+struct Reader {
     uint32_t* pData;   // +0x00  the counted value, or nothing
     uint32_t uiDataPos;    // +0x08  what the value is measured against
 };
+}
+}
 
 // Whether the held count exceeds the bound. Counts are unsigned, so a count above the bound is
 // "over" and one at or below it is not. Without a count there is nothing to exceed the bound,
 // so the answer is no rather than a read of a value that is not there.
-bool BGSMod_Filter_Reader_HasData(BoundedCount* self)
+bool BGSMod_Filter_Reader_HasData(BGSMod::Filter::Reader* self)
 {
     return self->pData != 0 ? self->uiDataPos < *self->pData : false;
 }
@@ -358,7 +362,7 @@ struct BGSMod_Filter_Compiler_2048 {
 
 bool BGSMod_Filter_Compiler_2048_Push_int(BGSMod_Filter_Compiler_2048* self, uint32_t aiValue) {
     bool ok = true;
-    if ((uint32_t)(aiValue + 0xffff) > 0x1fffe)
+    if ((aiValue + 0xffff) > 0x1fffe)
         ok = false;
     if (self->uiLength < 0x800) {
         *(uint16_t*)(self->pBuffer + self->uiLength) = 1;

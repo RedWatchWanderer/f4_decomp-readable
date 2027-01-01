@@ -1614,7 +1614,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
-                || ((unsigned int)aspObject->m_uiRefCount >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
                 aspObject = 0;
         } else {
             aspObject = 0;
@@ -2282,8 +2282,8 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
     int isubtitle = 0;
     int iDoNotForceTargetHeadTrack = 0;
     bool bSubtitle = false;
-    if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
-                         &ptarget, &ptopic, &isubtitle, &iDoNotForceTargetHeadTrack) == false)
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
+                         &ptarget, &ptopic, &isubtitle, &iDoNotForceTargetHeadTrack))
         return false;
 
     if (isubtitle > 0)
@@ -3359,12 +3359,9 @@ bool Script::PlaceLeveledActorAtMeFunction(const SCRIPT_PARAMETER* apParameters,
                                            ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     afReturnValue = 0.0f;
-    int ilevmod;
-    TESForm* pItem;
-    BGSEncounterZone* pforcezone;
-    pItem = 0;
-    ilevmod = 4;
-    pforcezone = 0;
+    TESForm* pItem = 0;
+    int ilevmod = 4;
+    BGSEncounterZone* pforcezone = 0;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
                          &pItem, &ilevmod, &pforcezone))
         return false;

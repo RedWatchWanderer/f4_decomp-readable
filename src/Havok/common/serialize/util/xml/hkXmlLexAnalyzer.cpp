@@ -837,9 +837,7 @@ extern void hkParserBuffer_read(uint64_t, uint64_t);
 
 char hkParserBuffer_getChar(int64_t self)
 {
-  char pos;
-
-  pos = **(char * *)&((fields::hkParserBuffer *)self)->m_pos;
+  char pos = **(char * *)&((fields::hkParserBuffer *)self)->m_pos;
   if (pos == '\0') {
     hkParserBuffer_read((uint64_t)(self), (uint64_t)(0x100));
     pos = **(char * *)&((fields::hkParserBuffer *)self)->m_pos;

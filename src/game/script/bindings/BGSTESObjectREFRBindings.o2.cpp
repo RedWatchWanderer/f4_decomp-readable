@@ -5222,7 +5222,7 @@ GameScript_EnableFunctor_ctor(uint64_t *self,int64_t arRef,char abWaitToFade,cha
     *(uint8_t *)((int64_t)self + 0x24) = 5;
   }
   if (abLatent != '\0') {
-    *(uint8_t *)((int64_t)self + 0x24) = *(uint8_t *)((int64_t)self + 0x24) | 2;
+    *(uint8_t *)((int64_t)self + 0x24) |= 2;
   }
   self[3] = appTimer_uiLastTime;
   GameScript_SetFadeStatus((uint64_t)(*(uint32_t *)(arRef + 0x14)),(uint64_t)(1));
@@ -12474,7 +12474,7 @@ namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BSFixed
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
 class Item;
-class ItemSource;
+class BSScript_Variable;
 
 class TypeInfo
 {
@@ -12536,9 +12536,9 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void* extra, void* secondExtra);
 
-Item* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Variable* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BSFixedString(ItemSource* arSelf, ItemCallback apStub, void* p1, void* p2, void* apVM, uint32_t auiStackID,
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BSFixedString(BSScript_Variable* arSelf, ItemCallback apStub, void* p1, void* p2, void* apVM, uint32_t auiStackID,
                    Variable* arRetValue)
 {
     bool found = true;
@@ -13357,7 +13357,7 @@ bool BSScript_NativeFunction9_StubHandler_CallStub_TESObjectREFR(
         BSScript_Variable_QNoneValue_noneVar = 0;
         *(unsigned*)&BSScript_Variable_QNoneValue_noneVar = 0;
         noneVar_uiValue = 0;
-        BSScript_Variable_QNoneValue_local_static_guard = BSScript_Variable_QNoneValue_local_static_guard | 1;
+        BSScript_Variable_QNoneValue_local_static_guard |= 1;
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
 

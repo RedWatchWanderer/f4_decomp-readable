@@ -36,13 +36,13 @@ hclBSClothParameterizedWindAction* hclBSClothParameterizedWindAction_ctor(hclBSC
 }   // namespace ns_hclBSClothParameterizedWindAction_ctor
 
 // @f4 0x141dd6eb0  bshavok/hclBSClothParameterizedWindAction.cpp:46
-struct LocalHclBSClothParameterizedWindAction;
+struct hclBSClothParameterizedWindAction;
 
-void hclBSClothParameterizedWindAction_updateAirVelocity(LocalHclBSClothParameterizedWindAction* action, float time);
+void hclBSClothParameterizedWindAction_updateAirVelocity(hclBSClothParameterizedWindAction* action, float time);
 
 // src: RTTI (slot 7 of hclBSClothParameterizedWindAction's vtable). Advances the
 // action's time (+0x40) by the step; while it is active (+0x58) continues in hclBSClothParameterizedWindAction_updateAirVelocity with the new time.
-void hclBSClothParameterizedWindAction_step(LocalHclBSClothParameterizedWindAction* action, float timestep)
+void hclBSClothParameterizedWindAction_step(hclBSClothParameterizedWindAction* action, float timestep)
 {
     char* bytes = reinterpret_cast<char*>(action);
     bool active = bytes[0x58] != 0;
@@ -165,6 +165,6 @@ struct Arg1
 
 Arg1* hclBSClothParameterizedWindAction_isActive(Object* apThis, Arg1* apArg1)
 {
-	apArg1->m_bool = (unsigned char)apThis->bActive;
+	apArg1->m_bool = apThis->bActive;
 	return apArg1;
 }

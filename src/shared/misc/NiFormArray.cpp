@@ -324,7 +324,7 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
                     ((void**)uiMaxSize->m_pBase)[(unsigned int)cur] = 0;
                     --uiMaxSize->m_uiESize;
                 }
-                cur = cur + 1;
+                ++cur;
             } while (((unsigned int)(cur)) < uiMaxSize->m_uiSize);
             uiMaxSize->m_uiSize = apArg1;
         }
@@ -344,7 +344,7 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
                 do
                 {
                     ((void**)uiMaxSize->m_pBase)[(unsigned int)cur3] = 0;
-                    cur3 = cur3 + 1;
+                    ++cur3;
                 } while (((unsigned int)(cur3)) < uiMaxSize->m_uiMaxSize);
             }
         }

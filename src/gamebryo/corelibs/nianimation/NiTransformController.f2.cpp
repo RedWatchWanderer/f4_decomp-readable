@@ -186,10 +186,9 @@ extern void NiTransformData_ReplaceScaleAnim(uint64_t, uint64_t, uint64_t, uint6
 
 void NiTransformInterpolator_SetPoseValue(int64_t self,float *kPoseValue)
 {
-  float value1;
   float value2;
 
-  value1 = -FLT_MAX;
+  float value1 = -FLT_MAX;
   if (-FLT_MAX != kPoseValue[4]) {
     ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fW = kPoseValue[3];
     ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fX = kPoseValue[4];
@@ -215,7 +214,6 @@ void NiTransformInterpolator_SetPoseValue(int64_t self,float *kPoseValue)
       NiTransformData_ReplacePosAnim((uint64_t)(*(int64_t *)&((fields::NiTransformInterpolator *)self)->m_spData_m_pObject), (uint64_t)(0), (uint64_t)(0), (uint64_t)(0));
     }
   }
-  return;
 }
 
 // @f4 0x142af0ce0  gamebryo/corelibs/nimain/NiQuaternion.inl:220

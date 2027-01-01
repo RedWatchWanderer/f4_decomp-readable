@@ -35,7 +35,7 @@ uint64_t BSDFCompositeShader_dtor(uint64_t self)
     if (value4 == 0) {
         return BSShader_dtor(self);
     }
-    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue5 = reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue5 != 0) {
         return BSShader_dtor(self);
     }

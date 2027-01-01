@@ -131,7 +131,7 @@ public:
 private:
   __forceinline void clearOldHandle() {
     m_oldHandle.m_frame = 0;
-    m_oldHandle.m_rigidBody = (hkReferencedObject *)0;
+    m_oldHandle.m_rigidBody = nullptr;
     m_oldHandle.m_character = 0;
     m_oldHandle.m_animationBoneIndex = -1;
   }

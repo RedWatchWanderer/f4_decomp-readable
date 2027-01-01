@@ -664,7 +664,6 @@ namespace ns_Scaleform_Render_TreeText_SetFontSize {
 
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef unsigned short UInt16;
 
@@ -676,16 +675,13 @@ public:
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
     virtual MemoryHeap* GetAllocHeap(const void* p);
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
 namespace Render {
-
 namespace ContextImpl {
-
 class EntryData
 {
 public:
@@ -699,11 +695,9 @@ protected:
     EntryData* getWritableData(unsigned int mask);
     void addToPropagateImpl();
 };
-
 }
 
 namespace Text {
-
 class TextFormat
 {
     void* pad0;
@@ -761,7 +755,6 @@ public:
     void SetDefaultTextFormat(const TextFormat& fmt) { pDocument->SetDefaultTextFormat(fmt); }
     void SetTextFormat(const TextFormat& fmt, UPInt startPos, UPInt endPos);
 };
-
 }
 
 struct NodeRecord
@@ -799,7 +792,7 @@ public:
 void TreeText::SetFontSize(float fontSize, UPInt startPos, UPInt endPos)
 {
     NodePage* page = reinterpret_cast<NodePage*>(
-        reinterpret_cast<uintptr_t>(this) & static_cast<uintptr_t>(0xfffffffffffff000ULL));
+        reinterpret_cast<uintptr_t>(this) & 0xfffffffffffff000ULL);
     intptr_t offset = reinterpret_cast<char*>(this) - reinterpret_cast<char*>(page) - 0x38;
     unsigned int index = static_cast<unsigned int>(offset / 0x38);
     NodeRecord* record = page->table->records[index];
@@ -817,7 +810,6 @@ void TreeText::SetFontSize(float fontSize, UPInt startPos, UPInt endPos)
     if (!propagationLink)
         addToPropagateImpl();
 }
-
 }
 }
 }   // namespace ns_Scaleform_Render_TreeText_SetFontSize

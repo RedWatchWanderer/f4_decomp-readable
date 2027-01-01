@@ -39,20 +39,18 @@ void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *arkFunctio
     uint32_t v3;
     uint64_t *v4;
     struct { uint64_t v; } w_v5;
-    uint64_t *v6;
     bool v8;
 
-    v6 = *(uint64_t **)(self + 0x20);
-    if (v6 != (uint64_t *)0x0) {
+    uint64_t *v6 = *(uint64_t **)(self + 0x20);
+    if (v6 != nullptr) {
         v4 = *(uint64_t **)arkFunction;
         if (v6 != v4) {
             _InterlockedIncrement((long *)&*(int *)(v6 + 1));
             *(uint64_t **)arkFunction = v6;
-            if (v4 != (uint64_t *)0x0) {
+            if (v4 != nullptr) {
                 v1 = (int *)(v4 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
-
-                    (*(vfunc_t *)(*(vfunc_t **)*v4))(v4,1);
+                    (**(vfunc_t **)*v4)(v4,1);
                     return;
                 }
             }
@@ -63,29 +61,29 @@ void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *arkFunctio
             v8 = MemoryManager_Instance_uiinitFence != 2;
             MemoryContextScope ctx0(0x12);
             if (v8) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            v6 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x30, 0, false))));
-            if (v6 != (uint64_t *)0x0) {
+            v6 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x30, 0, false))));
+            if (v6 != nullptr) {
                 w_v5.v = *(uint64_t *)(self + 0x10);
                 v3 = *(uint32_t *)(self + 0x30);
                 *(uint32_t *)(v6 + 1) = 0;
                 *v6 = (uint64_t)(&BSScript_Internal_AutoPropGetFunction_vftable);
                 BSFixedString_ctor_2((uint8_t *)(v6 + 2),self);
-                BSFixedString_ctor_2((uint8_t *)(v6 + 3),(uint8_t *)(self + 8));
+                BSFixedString_ctor_2((uint8_t *)(v6 + 3),self + 8);
                 v6[4] = w_v5.v;
                 *(uint32_t *)(v6 + 5) = v3;
             }
             else {
-                v6 = (uint64_t *)0x0;
+                v6 = nullptr;
             }
             v4 = *(uint64_t **)arkFunction;
             if (v6 != v4) {
-                if (v6 != (uint64_t *)0x0) {
+                if (v6 != nullptr) {
                     _InterlockedIncrement((long *)&*(int *)(v6 + 1));
                 }
                 *(uint64_t **)arkFunction = v6;
-                if (v4 != (uint64_t *)0x0) {
+                if (v4 != nullptr) {
                     v1 = (int *)(v4 + 1);
                     if (_InterlockedDecrement((long *)&*v1) == 0) {
                         (*(void (**)(uint64_t *, uint64_t))*v4)(v4,1);
@@ -94,7 +92,6 @@ void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *arkFunctio
             }
         }
     }
-    return;
 }
 }   // namespace ns_BSScript_PropertyTypeInfo_GetGetFunction
 
@@ -131,20 +128,18 @@ void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *arkFunctio
     uint32_t v3;
     uint64_t *v4;
     struct { uint64_t v; } w_v5;
-    uint64_t *v6;
     bool v8;
 
-    v6 = *(uint64_t **)(self + 0x28);
-    if (v6 != (uint64_t *)0x0) {
+    uint64_t *v6 = *(uint64_t **)(self + 0x28);
+    if (v6 != nullptr) {
         v4 = *(uint64_t **)arkFunction;
         if (v6 != v4) {
             _InterlockedIncrement((long *)&*(int *)(v6 + 1));
             *(uint64_t **)arkFunction = v6;
-            if (v4 != (uint64_t *)0x0) {
+            if (v4 != nullptr) {
                 v1 = (int *)(v4 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
-
-                    (*(vfunc_t *)(*(vfunc_t **)*v4))(v4,1);
+                    (**(vfunc_t **)*v4)(v4,1);
                     return;
                 }
             }
@@ -155,29 +150,29 @@ void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *arkFunctio
             v8 = MemoryManager_Instance_uiinitFence != 2;
             MemoryContextScope ctx0(0x12);
             if (v8) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            v6 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x30, 0, false))));
-            if (v6 != (uint64_t *)0x0) {
+            v6 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x30, 0, false))));
+            if (v6 != nullptr) {
                 w_v5.v = *(uint64_t *)(self + 0x10);
                 v3 = *(uint32_t *)(self + 0x30);
                 *(uint32_t *)(v6 + 1) = 0;
                 *v6 = (uint64_t)(&BSScript_Internal_AutoPropSetFunction_vftable);
                 BSFixedString_ctor_2((uint8_t *)(v6 + 2),self);
-                BSFixedString_ctor_2((uint8_t *)(v6 + 3),(uint8_t *)(self + 8));
+                BSFixedString_ctor_2((uint8_t *)(v6 + 3),self + 8);
                 v6[4] = w_v5.v;
                 *(uint32_t *)(v6 + 5) = v3;
             }
             else {
-                v6 = (uint64_t *)0x0;
+                v6 = nullptr;
             }
             v4 = *(uint64_t **)arkFunction;
             if (v6 != v4) {
-                if (v6 != (uint64_t *)0x0) {
+                if (v6 != nullptr) {
                     _InterlockedIncrement((long *)&*(int *)(v6 + 1));
                 }
                 *(uint64_t **)arkFunction = v6;
-                if (v4 != (uint64_t *)0x0) {
+                if (v4 != nullptr) {
                     v1 = (int *)(v4 + 1);
                     if (_InterlockedDecrement((long *)&*v1) == 0) {
                         (*(void (**)(uint64_t *, uint64_t))*v4)(v4,1);
@@ -186,7 +181,6 @@ void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *arkFunctio
             }
         }
     }
-    return;
 }
 }   // namespace ns_BSScript_PropertyTypeInfo_GetSetFunction
 
@@ -812,7 +806,7 @@ namespace BSScript
 
         bool IsArray() const
         {
-            return (static_cast<unsigned int>(kData.eRawType - 11) <= 6) || ((kData.eRawType & 1) != 0);
+            return ((kData.eRawType - 11) <= 6) || ((kData.eRawType & 1) != 0);
         }
 
         IComplexType* GetComplexType() const

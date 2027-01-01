@@ -3007,15 +3007,12 @@ void ConvertLabToRGB(const NiColor& cielch, RGBColor& aOut) {
 namespace ns_ColorRGBtoCIELab {
 extern "C" float powf(float, float);
 
-struct ColorRGB {
-    float r, g, b;
-};
 
 struct NiColor {
     float r, g, b;
 };
 
-void ColorRGBtoCIELab(const ColorRGB& rgb, NiColor& aOut) {
+void ColorRGBtoCIELab(const NiColor& rgb, NiColor& aOut) {
     float r = rgb.r;
     float g = rgb.g;
     float b = rgb.b;

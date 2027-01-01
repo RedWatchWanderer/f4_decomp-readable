@@ -202,7 +202,7 @@ void BSDynamicObjectQueryManager_AddFadeNodeToLight(uint64_t apLight, uint64_t a
 {
     const uint64_t value411 = BSDynamicObjectQueryManager_pJobDataTLS;
     const uint64_t callResult451 = BSTObjectArena_Reserve_AddFadeNodeToLightTask(value411);
-    if (!(callResult451 == 0)) {
+    if (callResult451 != 0) {
         *reinterpret_cast<uint64_t*>(callResult451) = apLight;
         *reinterpret_cast<uint64_t*>(callResult451 + 0x8) = apFadeNode;
     }

@@ -164,16 +164,16 @@ TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,u
   *self = (uint64_t)TrespassPackage_vftable;
   self[0x1a] = apOwner;
   TESPackage_SetPackType((uint64_t)(self),(uint64_t)(0x17));
-  *(uint32_t *)(self + 4) = *(uint32_t *)(self + 4) | 6;
+  *(uint32_t *)(self + 4) |= 6;
   PackageLocation_ctor((uint64_t)(loc));
-  PackageLocation_SetLocReference((uint64_t)(loc),(uint64_t)(apCriminal));
+  PackageLocation_SetLocReference((uint64_t)(loc),apCriminal);
   TESPackage_SetPackageLocation((uint64_t)(self),(uint64_t)(loc));
   PackageTarget_ctor((uint64_t)(newtarget));
   TESPackage_SetPackageTarget((uint64_t)(self),(uint64_t)(newtarget));
   *(uint32_t *)(self + 0x18) = 0x12;
-  PackageTarget_SetTargType((uint64_t)(self[8]),(uint64_t)(0));
-  PackageTarget_SetTargReference((uint64_t)(self[8]),(uint64_t)(apCriminal));
-  PackageTarget_SetTargValue((uint64_t)(self[8]),(uint32_t)(400));
+  PackageTarget_SetTargType(self[8],(uint64_t)(0));
+  PackageTarget_SetTargReference(self[8],apCriminal);
+  PackageTarget_SetTargValue(self[8],(uint32_t)(400));
   *(uint32_t *)(self + 0x1b) = 0xffffffff;
   *(uint32_t *)&((fields::TrespassPackage *)self)->iwarninglevel = aiwarninglevel;
   *(uint32_t *)(self + 0x1c) = 0;
@@ -332,13 +332,13 @@ extern "C" void TrespassPackage_SaveGame(Src* src, Dst* dst)
 }
 
 // @f4 0x140f5bf70  game/ai/custompackages/TrespassPackage.cpp:111
-class TrespassPackageLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(TrespassPackageLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
-void BGSLoadGameBuffer_LoadFormID(TrespassPackageLoadBuffer* buffer, uint32_t* formID);                                  // reads a form ID
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* buffer, uint32_t* formID);                                  // reads a form ID
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                                     // TESForm::GetFormByID (modding-community name)
 
 // src: RTTI (.?AVTrespassPackage@@, a TESPackage); fields from this function
-struct TrespassPackageLoadView {
+struct TrespassPackage {
     uint8_t unk00[0xc8];
     float fwarningtimer;   // C8
     uint32_t iwarning;   // CC
@@ -348,11 +348,11 @@ struct TrespassPackageLoadView {
     uint32_t iNumberActors;   // E0
 };
 
-void TESPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageLoadBuffer* buffer);  // TESPackage's load
+void TESPackage_LoadGame(TrespassPackage* package, BGSLoadFormBuffer* buffer);  // TESPackage's load
 
 // src: RTTI (slot 18 of TrespassPackage's vtable). Loads the base package, the
 // 4-byte fields at +0xC8, +0xCC, +0xD8, +0xDC and +0xE0, then the form at +0xD0 (read as a form ID).
-void TrespassPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageLoadBuffer* buffer)
+void TrespassPackage_LoadGame(TrespassPackage* package, BGSLoadFormBuffer* buffer)
 {
     TESPackage_LoadGame(package, buffer);
     BGSLoadGameBuffer_LoadDataEndian(buffer, &package->fwarningtimer, 4, 4);

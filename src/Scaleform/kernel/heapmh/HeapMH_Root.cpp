@@ -569,7 +569,9 @@ extern "C" void Scaleform_HeapMH_RootMH_FreeTables(RootMH* self)
 
 // @f4 0x14211e890  Scaleform/kernel/heapmh/HeapMH_Root.cpp:35
 // The regions of a page-sized block.
-struct PageLayout {
+namespace Scaleform {
+namespace HeapMH {
+struct MagicHeadersInfo {
     uint64_t Header1;
     uint64_t Header2;
     uint64_t BitSet;
@@ -578,9 +580,11 @@ struct PageLayout {
     uint64_t Bound;
     uint64_t unused;
 };
+}
+}
 
 // Splits the 4 KB region at base into an aligned page with head/tail guards and a header placement.
-void Scaleform_HeapMH_GetMagicHeaders(uint64_t base, PageLayout* layout) {
+void Scaleform_HeapMH_GetMagicHeaders(uint64_t base, Scaleform::HeapMH::MagicHeadersInfo* layout) {
     uint64_t page = (base + 0xfff) & ~static_cast<uint64_t>(0xfff);
     uint64_t start = (base + 0xf) & ~static_cast<uint64_t>(0xf);
     uint64_t end = (base + 0x1000) & ~static_cast<uint64_t>(0xf);

@@ -746,12 +746,14 @@ UnkObject* BSTScatterTableEntry_QKey_ushort_char(UnkObject* self)
 }
 
 // @f4 0x140b97d10  game/interface/Interface3DRenderer.h:205
-struct Obj {
+namespace Interface3D {
+struct Renderer {
     char m_pad_0x0[0x1b0];
     void* spCamera_NativeAspect;
 };
+}
 
-void* Interface3D_Renderer_QNativeAspectCamera(Obj* self) { return self->spCamera_NativeAspect; }
+void* Interface3D_Renderer_QNativeAspectCamera(Interface3D::Renderer* self) { return self->spCamera_NativeAspect; }
 
 // @f4 0x140b97d20  game/interface/PipboyManager.h:90
 // movzx eax, byte ptr [rcx + 0x1c4]. // src: reasoned name
@@ -839,7 +841,7 @@ void* UserEvents_QQuickData()
 {
     if ((UserEvents_QQuickData_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickData_local_static_guard = UserEvents_QQuickData_local_static_guard | 1;
+        UserEvents_QQuickData_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickData_QuickDataStr, "QuickData");
         atexit_atonexit(atexit_UserEvents_QQuickData_QuickDataStr);
     }
@@ -858,7 +860,7 @@ void* UserEvents_QQuickInventory()
 {
     if ((UserEvents_QQuickInventory_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickInventory_local_static_guard = UserEvents_QQuickInventory_local_static_guard | 1;
+        UserEvents_QQuickInventory_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickInventory_QuickInventoryStr, "QuickInventory");
         atexit_atonexit(atexit_UserEvents_QQuickInventory_QuickInventoryStr);
     }
@@ -878,7 +880,7 @@ void* UserEvents_QQuickMap()
 {
     if ((UserEvents_QQuickMap_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickMap_local_static_guard = UserEvents_QQuickMap_local_static_guard | 1;
+        UserEvents_QQuickMap_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickMap_QuickMapStr, "QuickMap");
         atexit_atonexit(atexit_UserEvents_QQuickMap_QuickMapStr);
     }
@@ -898,7 +900,7 @@ void* UserEvents_QQuickRadio()
 {
     if ((UserEvents_QQuickRadio_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickRadio_local_static_guard = UserEvents_QQuickRadio_local_static_guard | 1;
+        UserEvents_QQuickRadio_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickRadio_QuickRadioStr, "QuickRadio");
         atexit_atonexit(atexit_UserEvents_QQuickRadio_QuickRadioStr);
     }
@@ -918,7 +920,7 @@ void* UserEvents_QQuickStats()
 {
     if ((UserEvents_QQuickStats_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickStats_local_static_guard = UserEvents_QQuickStats_local_static_guard | 1;
+        UserEvents_QQuickStats_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickStats_QuickStatsStr, "QuickStats");
         atexit_atonexit(atexit_UserEvents_QQuickStats_QuickStatsStr);
     }
@@ -938,7 +940,7 @@ void* UserEvents_QSelect()
 {
     if ((UserEvents_QSelect_local_static_guard & 1) == 0)
     {
-        UserEvents_QSelect_local_static_guard = UserEvents_QSelect_local_static_guard | 1;
+        UserEvents_QSelect_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QSelect_SelectStr, "Select");
         atexit_atonexit(atexit_UserEvents_QSelect_SelectStr);
     }

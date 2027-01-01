@@ -11,21 +11,13 @@
 class TESFile;
 // @f4 0x14018b4c0  shared/misc/BGSDirectionalAmbientLightingColors.cpp:17
 uint64_t * BGSDirectionalAmbientLightingColors_ctor(uint64_t *self)
-
 {
-
   *self = 0xffffff00ffffff;
-
   self[1] = 0xffffff00ffffff;
-
   self[2] = 0xffffff00ffffff;
-
   *(uint32_t *)(self + 3) = 0;
-
   *(uint32_t *)&((fields::BGSDirectionalAmbientLightingColors *)self)->fFresnelPower = 0x3f800000;
-
   return self;
-
 }
 
 // @f4 0x14018b4f0  shared/misc/BGSDirectionalAmbientLightingColors.cpp:28

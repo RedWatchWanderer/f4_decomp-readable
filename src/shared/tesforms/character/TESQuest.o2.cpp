@@ -1380,17 +1380,17 @@ int BSContainer_ArrayElementDeleter_BGSQuestObjective_operator_call(void* apArg1
 
 // @f4 0x1405efd30  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_TESQuestStage_operator_call {
-class OwnedEntry;
+class TESQuestStage;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
-void TESQuestStage_dtor(OwnedEntry* entry);
+void TESQuestStage_dtor(TESQuestStage* entry);
 
 // src: reasoned name (destroys the entry and returns its memory to the heap; always returns 1)
-uint32_t BSContainer_ArrayElementDeleter_TESQuestStage_operator_call(void* owner, OwnedEntry* apThing)
+uint32_t BSContainer_ArrayElementDeleter_TESQuestStage_operator_call(void* owner, TESQuestStage* apThing)
 {
     if (apThing) {
         TESQuestStage_dtor(apThing);
@@ -2039,10 +2039,10 @@ uint64_t BGSBaseAlias_QForceToAlias(uint64_t);
 
 bool FindForceIntoFunc_operator_call(FindForceIntoFunc* arg1, uint64_t arg2)
 {
-    if (!(arg2 == 0)) {
+    if (arg2 != 0) {
         const uint64_t callResult171 = BGSBaseAlias_QForceToAlias(arg2);
         const uint32_t value221 = arg1->uiSearchID;
-        if (!(static_cast<uint32_t>(callResult171) != value221)) {
+        if (static_cast<uint32_t>(callResult171) == value221) {
             arg1->bFound = true;
         }
     }
@@ -2134,11 +2134,11 @@ int FindUnloadedUniqueActorForAliasVisitor_operator_call(FindUnloadedUniqueActor
     }
     if (aData->pNPC == value)
     {
-        if ((((uint8_t)(apThis->pAlias->uiFlags >> 4) & 1)) != 0 || (TES_GetDeadCount(tes, aData->pNPC)) == 0)
+        if (((uint8_t)(apThis->pAlias->uiFlags >> 4) & 1) != 0 || (TES_GetDeadCount(tes, aData->pNPC)) == 0)
         {
-            if ((((uint8_t)(apThis->pAlias->uiFlags >> 7) & 1)) != 0 || BGSLocation_IsRefDisabled(aData->iRefID) == 0)
+            if (((uint8_t)(apThis->pAlias->uiFlags >> 7) & 1) != 0 || BGSLocation_IsRefDisabled(aData->iRefID) == 0)
             {
-                if ((((uint8_t)(apThis->pAlias->uiFlags >> 9) & 1)) != 0 || TESQuest_IsFormReserved(aData->iRefID) == 0)
+                if (((uint8_t)(apThis->pAlias->uiFlags >> 9) & 1) != 0 || TESQuest_IsFormReserved(aData->iRefID) == 0)
                 {
                     apThis->pOutData->uiRefFormID = aData->iRefID;
                     apThis->pOutData->pEditorLoc = aData->pEditorLoc;
@@ -3238,15 +3238,14 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t)
 
 uint32_t BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add(BSTArray_BGSLocationReferenceIDArray* self, BGSLocationReferenceIDArray* aValue)
 {
-    uint32_t iindex;
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     m_s18.f1 = reinterpret_cast<uint8_t*>(self);
-    iindex = BSTArrayBase_AddUninitialized((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x10),(uint8_t *)&m_s18.f0, self->iAllocSize,0x20);
+    uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x10),(uint8_t *)&m_s18.f0, self->iAllocSize,0x20);
     m_s18.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x20 + reinterpret_cast<int64_t>(self->pBuffer)), v2 != (uint64_t *)0x0)) {
+    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x20 + reinterpret_cast<int64_t>(self->pBuffer)), v2 != nullptr)) {
         *v2 = reinterpret_cast<uint64_t>(aValue->pLocation);
         BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB((uint8_t *)(v2 + 1),(uint8_t *)(&aValue->ReferenceIDArray));
     }
@@ -4142,8 +4141,8 @@ void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear(BSTArray_B
         }
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
-        value1 = value1 + 4;
-        value2 = value2 - 1;
+        value1 += 4;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -4151,7 +4150,6 @@ void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear(BSTArray_B
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear
 
@@ -5998,14 +5996,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace QuestStatus {
+class Event;
+}
 class BSTEventSource_QuestStatus_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_QuestStatus_Event* source) = 0;
+    virtual int ProcessEvent(const QuestStatus::Event* event, BSTEventSource_QuestStatus_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6018,12 +6018,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_QuestStatus_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_QuestStatus_Event_Notify(const QuestStatus::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_QuestStatus_Event::BSTEventSource_QuestStatus_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_QuestStatus_Event::BSTEventSource_QuestStatus_Event_Notify(const QuestStatus::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6140,14 +6140,16 @@ public:
     }
 };
 
-class UnknownEvent1405f5110;
+namespace TESQuestEvent {
+class Event;
+}
 class BSTEventSource_TESQuestEvent_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink1405f5110 {
 public:
     virtual ~UnknownSink1405f5110();
-    virtual int ProcessEvent(const UnknownEvent1405f5110* event, BSTEventSource_TESQuestEvent_Event* source) = 0;
+    virtual int ProcessEvent(const TESQuestEvent::Event* event, BSTEventSource_TESQuestEvent_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6160,12 +6162,12 @@ public:
     BSTArray<UnknownSink1405f5110*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_TESQuestEvent_Event_Notify(const UnknownEvent1405f5110* event);
+    void BSTEventSource_TESQuestEvent_Event_Notify(const TESQuestEvent::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_TESQuestEvent_Event::BSTEventSource_TESQuestEvent_Event_Notify(const UnknownEvent1405f5110* arEvent)
+void BSTEventSource_TESQuestEvent_Event::BSTEventSource_TESQuestEvent_Event_Notify(const TESQuestEvent::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6259,7 +6261,6 @@ void TESQuest::OnLocAliasRemoved(BGSLocation* apLoc,
         uint32_t formID = apLoc->iFormID;
         uint32_t crcFirst;
         uint32_t count = 0;
-        uint32_t uicount;
         uint32_t key[1];
         uint32_t crcSecond[1];
 
@@ -6288,7 +6289,7 @@ void TESQuest::OnLocAliasRemoved(BGSLocation* apLoc,
             }
         }
         --count;
-        uicount = count;
+        uint32_t uicount = count;
 
         if (count == 0)
         {
@@ -6726,13 +6727,13 @@ template bool BSTObjectArena<BGSRefAlias*, BSTObjectArenaScrapAlloc, 128>::QEmpt
 
 // @f4 0x1405f5930  shared/events/BGSStoryEvent.h:62
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1405f5930 {
+struct BGSStoryEvent {
     uint8_t unknown0[4];
     int uiIndex;
 };
 
 // Reads the value through argument 1.
-int BGSStoryEvent_QEventIndex(Owner_1405f5930* p) { return p->uiIndex; }
+int BGSStoryEvent_QEventIndex(BGSStoryEvent* p) { return p->uiIndex; }
 
 // @f4 0x1405f5940  shared/tesforms/character/BGSBaseAlias.h:102
 namespace ns_BGSBaseAlias_QExternallyLinked {

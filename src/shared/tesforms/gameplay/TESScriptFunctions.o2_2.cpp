@@ -419,7 +419,7 @@ public:
     BSReadWriteLock* lock;
 };
 
-class EntryVisitor;
+class DisplayInventoryFunctor;
 class EntryKeyVisitor;  // compares each entry's first field with the key it holds
 
 // A BSTArray of 16-byte entries.
@@ -427,7 +427,7 @@ class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     // Calls the visitor on each entry until it asks to stop. The game keeps no unwind state across this call,
     // so it is declared as not throwing.
-    void BSTArray_ForEach_DisplayInventoryFunctor(EntryVisitor& visitor) throw();
+    void BSTArray_ForEach_DisplayInventoryFunctor(DisplayInventoryFunctor& visitor) throw();
     void BSTArray_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor) throw();  // the same walk with a key-matching visitor
 };
 
@@ -435,7 +435,7 @@ public:
 // through a pointer at +0xf8 of their owner.
 class BGSInventoryList {
 public:
-    void BGSInventoryList_ForEach_DisplayInventoryFunctor(EntryVisitor& visitor);
+    void BGSInventoryList_ForEach_DisplayInventoryFunctor(DisplayInventoryFunctor& visitor);
     void BGSInventoryList_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor);
 
     char unk00[0x58];
@@ -445,7 +445,7 @@ public:
 };
 
 // Visits every entry while holding the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_DisplayInventoryFunctor(EntryVisitor& arFunctor)
+void BGSInventoryList::BGSInventoryList_ForEach_DisplayInventoryFunctor(DisplayInventoryFunctor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
     DataA.BSTArray_ForEach_DisplayInventoryFunctor(arFunctor);
@@ -560,7 +560,7 @@ public:
 };
 
 class EntryVisitor;
-class EntryKeyVisitor;  // compares each entry's first field with the key it holds
+class GatherDataFunctor;  // compares each entry's first field with the key it holds
 
 // A BSTArray of 16-byte entries.
 class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -568,7 +568,7 @@ public:
     // Calls the visitor on each entry until it asks to stop. The game keeps no unwind state across this call,
     // so it is declared as not throwing.
     void BSTArray_ForEach_DisplayInventoryFunctor(EntryVisitor& visitor) throw();
-    void BSTArray_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor) throw();  // the same walk with a key-matching visitor
+    void BSTArray_ForEach_GatherDataFunctor(GatherDataFunctor& visitor) throw();  // the same walk with a key-matching visitor
 };
 
 // src: PDB 1.10.155 (name). An object that keeps an entry array behind a reader/writer lock; its callers reach it
@@ -576,7 +576,7 @@ public:
 class BGSInventoryList {
 public:
     void BGSInventoryList_ForEach_DisplayInventoryFunctor(EntryVisitor& visitor);
-    void BGSInventoryList_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor);
+    void BGSInventoryList_ForEach_GatherDataFunctor(GatherDataFunctor& visitor);
 
     char unk00[0x58];
     EntryArray DataA;    // 58
@@ -585,7 +585,7 @@ public:
 };
 
 // Visits the entries with a key-matching visitor while holding the read lock.
-void BGSInventoryList::BGSInventoryList_ForEach_GatherDataFunctor(EntryKeyVisitor& arFunctor)
+void BGSInventoryList::BGSInventoryList_ForEach_GatherDataFunctor(GatherDataFunctor& arFunctor)
 {
     BSAutoReadLock locker(&RWLock);
     DataA.BSTArray_ForEach_GatherDataFunctor(arFunctor);
@@ -644,7 +644,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(B
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -1183,10 +1183,7 @@ void* ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(void* apRefObje
     void* result5;
     void* result6;
     void* result7;
-    void* result8;
-    void* value15;
     void* result9;
-    void* result10;
     void* value11;
     if (abAttachToCamera != 0)
     {
@@ -1231,14 +1228,14 @@ void* ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(void* apRefObje
     {
         result7 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    result8 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xd8, 0, 0);
-    value15 = 0;
+    void* result8 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xd8, 0, 0);
+    void* value15 = 0;
     if (result8 != 0)
     {
         result9 = ModelReferenceEffect_ctor_ReferenceEffectController(result8, value11);
         value15 = result9;
     }
-    result10 = ReferenceEffect_InitializeTransientHitEffect(value15, afTime, abInterfaceEffect);
+    void* result10 = ReferenceEffect_InitializeTransientHitEffect(value15, afTime, abInterfaceEffect);
     return value15;
 }
 }   // namespace ns_ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject
@@ -1297,13 +1294,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(Node* apAVObject, Cont
 // @f4 0x1405150c0  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor {
 struct SelectedObject;
-struct ObjectHandle;
+struct RequestIdleFunctor;
 struct SpinLock;
 
 extern __declspec(thread) int32_t etMemContextS;
 
 void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
-void RequestIdleFunctor_operator_call(ObjectHandle* output, SelectedObject* const* object);
+void RequestIdleFunctor_operator_call(RequestIdleFunctor* output, SelectedObject* const* object);
 
 struct SpinLock
 {
@@ -1396,10 +1393,10 @@ struct BSAnimationGraphManager
         return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(this) + selectedIndexOffset);
     }
 
-    void BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(ObjectHandle* output);
+    void BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(RequestIdleFunctor* output);
 };
 
-void BSAnimationGraphManager::BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(ObjectHandle* arFunctorC)
+void BSAnimationGraphManager::BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(RequestIdleFunctor* arFunctorC)
 {
     AllocationContextScope allocation;
     allocation.Enter(0x73);

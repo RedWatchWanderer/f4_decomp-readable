@@ -127,12 +127,12 @@ void* hclObjectSpaceMeshMeshDeformPNTOperator_spuSupported(void* apArg1, void* a
 }
 
 // @f4 0x141eb9720  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTOperatorCpu.cpp:98
-struct UsageCollector;
+struct hclBufferUsageTracker;
 // Register the read usage of a buffer, and its usage by component.
-void hclBufferUsageTracker_flagTrianglesRead(UsageCollector* collector, uint32_t buffer);
-void hclBufferUsageTracker_flagAllVerticesRead(UsageCollector* collector, uint32_t buffer, uint32_t component);
+void hclBufferUsageTracker_flagTrianglesRead(hclBufferUsageTracker* collector, uint32_t buffer);
+void hclBufferUsageTracker_flagAllVerticesRead(hclBufferUsageTracker* collector, uint32_t buffer, uint32_t component);
 // Register one output component of the deform.
-void hclObjectSpaceDeformer_flagVerticesWritten(void* deformer, UsageCollector* collector, uint32_t buffer, uint32_t component);
+void hclObjectSpaceDeformer_flagVerticesWritten(void* deformer, hclBufferUsageTracker* collector, uint32_t buffer, uint32_t component);
 
 // Stand-in for hclObjectSpaceMeshMeshDeformPNTOperator.
 struct MeshDeformOperator {
@@ -142,12 +142,12 @@ struct MeshDeformOperator {
     char pad28[0x28];
     char m_objectSpaceDeformer_m_fourBlendEntries[0x10];    // 50
 
-    void hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(UsageCollector* collector);
+    void hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(hclBufferUsageTracker* collector);
 };
 
 // src: RTTI - hclObjectSpaceMeshMeshDeformPNTOperator, virtual function slot 7: register buffer usage
 // (input buffer, then position, normal and tangent of the output buffer).
-void MeshDeformOperator::hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(UsageCollector* collector)
+void MeshDeformOperator::hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(hclBufferUsageTracker* collector)
 {
     hclBufferUsageTracker_flagTrianglesRead(collector, m_inputBufferIdx);
     hclBufferUsageTracker_flagAllVerticesRead(collector, m_inputBufferIdx, hclBufferUsage::COMPONENT_POSITION);

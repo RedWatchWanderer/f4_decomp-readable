@@ -97,5 +97,4 @@ void bnet_FreeLessHeap_Deallocate(uint64_t arg1, uint64_t arg2)
         return;
     }
     bnet_impl_detail_ToValue_ctor_helper(arg2, arg2, value1);
-    return;
 }

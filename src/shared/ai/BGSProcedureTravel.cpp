@@ -332,7 +332,7 @@ extern "C" void BGSProcedureTravel_InitExecState(BGSProcedureTravel* self, layou
     void* p = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<uint8_t*>(self) + 8, 2, v2);
     uint8_t b;
     if (p != nullptr) {
-        b = static_cast<uint8_t>((static_cast<uint8_t>(reinterpret_cast<Inner*>(p)->unk08) >> 1) & 1);
+        b = static_cast<uint8_t>((reinterpret_cast<Inner*>(p)->unk08 >> 1) & 1);
     } else {
         b = 1;
     }
@@ -782,7 +782,7 @@ struct SourceVtbl {
 };
 
 // The source object.  src: reasoned name
-struct SourceObject {
+struct IAIWorldLocation {
     SourceVtbl* m_pVTable;   // +0x00
 };
 
@@ -802,7 +802,7 @@ struct Self {
 // The two adjacent bools merge into the game's word store at +0x28, and their
 // byte width is what keeps the two qword zero/one stores as immediates instead
 // of a shared zero register.
-void BGSProcedureTravelExecState_Init(Self* self, SourceObject* apDestination)
+void BGSProcedureTravelExecState_Init(Self* self, IAIWorldLocation* apDestination)
 {
     void* pResult = apDestination->m_pVTable->Clone(apDestination);
 
@@ -814,11 +814,11 @@ void BGSProcedureTravelExecState_Init(Self* self, SourceObject* apDestination)
 }
 
 // @f4 0x140702790  shared/ai/BGSProcedureTravel.cpp:288
-struct Arg1;
+struct BGSProcessContext;
 struct Type1_0;
 struct Type2_0;
 
-struct Arg1
+struct BGSProcessContext
 {
 	Type1_0* rParams;
 };
@@ -835,33 +835,30 @@ struct Type2_0
 };
 
 unsigned int Actor_GetProcessLevel(Type2_0*);
-unsigned __int64 BGSProcedureTravelExecState_ProcessLow(unsigned __int64, Arg1*, unsigned int);
-unsigned __int64 BGSProcedureTravelExecState_ProcessMiddleHigh(unsigned __int64, Arg1*, unsigned int);
-unsigned __int64 BGSProcedureTravelExecState_ProcessHigh(unsigned __int64, Arg1*, unsigned int);
+unsigned __int64 BGSProcedureTravelExecState_ProcessLow(unsigned __int64, BGSProcessContext*, unsigned int);
+unsigned __int64 BGSProcedureTravelExecState_ProcessMiddleHigh(unsigned __int64, BGSProcessContext*, unsigned int);
+unsigned __int64 BGSProcedureTravelExecState_ProcessHigh(unsigned __int64, BGSProcessContext*, unsigned int);
 
-unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, Arg1* apArg1, unsigned char auiArg2)
+unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, BGSProcessContext* apArg1, unsigned char auiArg2)
 {
 	Type2_0* ractor = apArg1->rParams->rProcessingActor;
-	unsigned __int64 v1;
-	v1 = (unsigned __int64)apArg1->rParams;
+	unsigned __int64 v1 = (unsigned __int64)apArg1->rParams;
 	if (apArg1->rParams->rProcessingActor->pCurrentProcess)
 	{
 	unsigned int processLevel = Actor_GetProcessLevel(ractor);
-	if ((unsigned int)processLevel)
+	if (processLevel)
 	{
-	if ((unsigned int)processLevel != 1)
+	if (processLevel != 1)
 	{
-	if (((unsigned int)processLevel + 0xfffffffe) > 1)
+	if ((processLevel + 0xfffffffe) > 1)
 	{
-	return (unsigned int)processLevel + 0xfffffffe;
+	return processLevel + 0xfffffffe;
 	}
-	return BGSProcedureTravelExecState_ProcessLow(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
-
+	return BGSProcedureTravelExecState_ProcessLow(auiArg0, apArg1, auiArg2);
 	}
-	return BGSProcedureTravelExecState_ProcessMiddleHigh(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
-
+	return BGSProcedureTravelExecState_ProcessMiddleHigh(auiArg0, apArg1, auiArg2);
 	}
-	unsigned __int64 processHigh = BGSProcedureTravelExecState_ProcessHigh(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
+	unsigned __int64 processHigh = BGSProcedureTravelExecState_ProcessHigh(auiArg0, apArg1, auiArg2);
 	v1 = processHigh;
 	}
 	return v1;
@@ -1317,7 +1314,7 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
 }   // namespace ns_BGSProcedureTravelExecState_LoadGame
 
 // @f4 0x140702c50  shared/ai/BGSProcedureTravel.cpp:1127
-struct Arg;
+struct BGSLoadFormBuffer;
 // Takes the forwarded argument.  src: reasoned name
 struct Part {
     virtual void Unknown00();
@@ -1346,7 +1343,7 @@ struct Part {
     virtual void Unknown23();
     virtual void Unknown24();
     virtual void Unknown25();
-    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(BGSLoadFormBuffer* arg) = 0;  // vtable +0xd0
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -1354,11 +1351,11 @@ struct Owner {
     char unknown000[0x8];
     Part* pDestination;
 
-    void BGSProcedureTravelExecState_InitLoadGame(Arg* apLoadGameBuffer);
+    void BGSProcedureTravelExecState_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BGSProcedureTravelExecState_InitLoadGame(Arg* apLoadGameBuffer)
+void Owner::BGSProcedureTravelExecState_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (pDestination)
         pDestination->InitLoadGame(apLoadGameBuffer);
@@ -2366,7 +2363,7 @@ void BSTDerivedCreator_BGSProcedureTravel_IProcedure_Destroy(void*, IProcedure* 
 
 // @f4 0x140705600  shared/ai/Package.h:137
 // Stand-in for the object whose flags word sits at +0x20.
-struct Unk705600 {
+struct TESPackage {
     void* unk00;
     void* SourceFiles;
     void* unk10;
@@ -2375,7 +2372,7 @@ struct Unk705600 {
 };
 
 // src: reasoned name - returns bit 1 of the flags word at +0x20.
-bool TESPackage_GetMustReachLocation(Unk705600* obj)
+bool TESPackage_GetMustReachLocation(TESPackage* obj)
 {
     return ((obj->PackData_iPackFlags >> 1) & 1) ? true : false;
 }
@@ -2516,7 +2513,7 @@ void PathingRequestFly_SetHeightOffsetMin(void* self, float value)
 
 // @f4 0x1407056e0  shared/ai/BGSProcessContext.h:106
 // Stand-in for the object whose byte field at 0x1d is written.
-struct UnkObject {
+struct BGSVisitProceduresInitActorLocation {
     uint64_t unk00;
     uint64_t pInitialLocation;
     uint64_t pInitialTarget;
@@ -2525,7 +2522,7 @@ struct UnkObject {
     uint8_t bRandomizeLocationAtPerimeter;
 };
 
-void BGSVisitProceduresInitActorLocation_SetRandomizeLocationAtPerimeter(UnkObject* self, char abRandomize) {
+void BGSVisitProceduresInitActorLocation_SetRandomizeLocationAtPerimeter(BGSVisitProceduresInitActorLocation* self, char abRandomize) {
     self->bRandomizeLocationAtPerimeter = abRandomize;
 }
 

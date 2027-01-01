@@ -376,10 +376,9 @@ extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 layout::hkIstream* hkIstream_operator_shr_short(layout::hkIstream* argument1,short *argument2)
 {
-  short value1;
   char buffer8 [8];
 
-  value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
+  short value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
@@ -392,10 +391,9 @@ extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 layout::hkIstream* hkIstream_operator_shr_ushort(layout::hkIstream* argument1,short *argument2)
 {
-  short value1;
   char buffer8 [8];
 
-  value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
+  short value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
@@ -521,10 +519,9 @@ extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 layout::hkIstream* hkIstream_operator_shr_uint64(layout::hkIstream* argument1,int64_t *argument2)
 {
-  int64_t value1;
   char buffer8 [8];
 
-  value1 = readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
+  int64_t value1 = readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }

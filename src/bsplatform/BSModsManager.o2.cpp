@@ -3603,7 +3603,7 @@ struct bnet__impl_FixedVector {
 
 void bnet__impl_FixedVector::MigrateToDynamic(size_t newSize) {
     if (static_cast<size_t>(_Myend - _Myfirst) < newSize) {
-        if (newSize > static_cast<size_t>(0x2aaaaaaaaaaaaaaULL)) {
+        if (newSize > 0x2aaaaaaaaaaaaaaULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_FixedString_64(this, newSize);
@@ -8180,7 +8180,7 @@ void std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform::ReserveCapa
         if (0x3fffffffffffffffULL - (cap >> 1) < cap) {
             cap = 0;
         } else {
-            cap = cap + (cap >> 1);
+            cap += (cap >> 1);
         }
         if (cap < needed) {
             cap = needed;
@@ -10275,7 +10275,6 @@ int deflateEnd_2(z_stream* strm);                                               
 int compress2(Bytef* dest, uLongf* destLen, const Bytef* source, uLong sourceLen, int level)
 {
     z_stream stream;
-    int err;
 
     stream.next_in = source;
     stream.avail_in = (uInt)sourceLen;
@@ -10287,7 +10286,7 @@ int compress2(Bytef* dest, uLongf* destLen, const Bytef* source, uLong sourceLen
     stream.zfree = (free_func)0;
     stream.opaque = (voidpf)0;
 
-    err = deflateInit_2(&stream, level, "1.2.7", (int)sizeof(z_stream));
+    int err = deflateInit_2(&stream, level, "1.2.7", (int)sizeof(z_stream));
     if (err != Z_OK) return err;
 
     err = deflate_2(&stream, Z_FINISH);

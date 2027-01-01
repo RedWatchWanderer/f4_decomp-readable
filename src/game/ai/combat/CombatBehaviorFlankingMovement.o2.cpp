@@ -860,30 +860,28 @@ void CombatPathingRequest_CopyTo(uint8_t*, uint8_t*);
 void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyDistract(layout::CombatPathingRequestGeneric_CombatPathingGoalPolicyDistract* self, uint8_t* apRequest)
 {
     layout::CombatFlankingSearchData* v0;
-    uint64_t t0;
-    layout::CombatFlankingSearchData* t1;
     int32_t interlockedDecrement;
     CombatPathingRequest_CopyTo(reinterpret_cast<uint8_t*>(self), apRequest);
     *(uint64_t*)(apRequest + 0x168) = reinterpret_cast<uint64_t>(self->GoalData.pSearch);
     *(uint64_t*)(apRequest + 0x170) = reinterpret_cast<uint64_t>(self->GoalData.Goal.pNavMesh);
-    *(uint16_t*)(apRequest + 0x178) = (uint16_t)self->GoalData.Goal.usTriangle;
+    *(uint16_t*)(apRequest + 0x178) = self->GoalData.Goal.usTriangle;
     *(uint32_t*)(apRequest + 0x180) = *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x);
     *(uint32_t*)(apRequest + 0x184) = *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y);
     *(uint32_t*)(apRequest + 0x188) = *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z);
-    t0 = ((uint64_t*)(apRequest + 0x190))[0];
-    t1 = self->GoalData.spSearchData.m_pObject;
-    if ((t0 != reinterpret_cast<uint64_t>(t1))) {
-        if ((t1 != (uint64_t)0)) {
+    uint64_t t0 = ((uint64_t*)(apRequest + 0x190))[0];
+    layout::CombatFlankingSearchData* t1 = self->GoalData.spSearchData.m_pObject;
+    if (t0 != reinterpret_cast<uint64_t>(t1)) {
+        if (t1 != (uint64_t)0) {
             _InterlockedIncrement((long*)(&t1->m_uiRefCount));
             v0 = t1;
         } else {
             v0 = nullptr;
         }
         *(uint64_t*)(apRequest + 0x190) = reinterpret_cast<uint64_t>(v0);
-        if ((t0 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
+        if (t0 != (uint64_t)0) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t0 + 0x8));
+            if (interlockedDecrement == 0) {
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t0) + 0x8))();
             }
         }
     }
@@ -1428,13 +1426,11 @@ void CombatPathingRequest_ctor(uint64_t);
 uint64_t * BSTDerivedCreator_Create_CombatPathingGoalPolicyFlankDistant(void)
 
 {
-  uint64_t *destination1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0x1a8),(uint64_t)(0),(uint64_t)(0));
-  if (destination1 != (uint64_t *)0x0) {
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0x1a8),(uint64_t)(0),(uint64_t)(0));
+  if (destination1 != nullptr) {
     CombatPathingRequest_ctor((uint64_t)(destination1));
     *destination1 = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFlankDistant;
     destination1[0x2d] = 0;
@@ -2385,18 +2381,13 @@ void CombatBehaviorThread_Descend_uint(int64_t a1,uint32_t a2);
 
 void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextFlankingMovement(int64_t self,int64_t apThread)
 {
-  int64_t l1;
-  int64_t *pl2;
-  char c3;
-  int64_t *pl4;
-
-  l1 = *(int64_t *) ((int64_t)&CombatBehaviorController_pCurrentThread);
-  pl2 = *(int64_t **)(l1 + 0x128);
-  pl4 = pl2 + 3;
+  int64_t l1 = *(int64_t *) ((int64_t)&CombatBehaviorController_pCurrentThread);
+  int64_t *pl2 = *(int64_t **)(l1 + 0x128);
+  int64_t *pl4 = pl2 + 3;
   if ((*(uint32_t *)(pl2 + 2) & 0x80000000) == 0) {
     pl4 = (int64_t *)(*(int64_t **)(l1 + 0x128))[3];
   }
-  c3 = (char)((**(code_t **)(self + 0x28)) ((uint64_t)*(uint32_t *)(pl4 + (uint64_t)*(uint32_t *)(l1 + 0x130) * 2 + 1) + *(*(int64_t **)(l1 + 0x128))));
+  char c3 = (char)((**(code_t **)(self + 0x28)) ((uint64_t)*(uint32_t *)(pl4 + (uint64_t)*(uint32_t *)(l1 + 0x130) * 2 + 1) + *(*(int64_t **)(l1 + 0x128))));
   if (c3 != '\0') {
     CombatBehaviorThread_Descend_uint(apThread,0);
     return;
@@ -2405,7 +2396,6 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextFlankingMoveme
     *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 1;
   }
   CombatBehaviorThread_Ascend(apThread);
-  return;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextFlankingMovement
 
@@ -2929,7 +2919,7 @@ void CombatBehaviorChase_dtor(void* element);   // destroys a 32-byte element
 // and shrinks the size.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    CombatBehaviorChase_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x20));
+    CombatBehaviorChase_dtor(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x20));
     apThread->Stack_uiSize -= 0x20;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Exit
@@ -2957,7 +2947,7 @@ void CombatBehaviorFlank_dtor(void* element);   // destroys a 32-byte element
 // and shrinks the size.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    CombatBehaviorFlank_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x20));
+    CombatBehaviorFlank_dtor(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x20));
     apThread->Stack_uiSize -= 0x20;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Exit
@@ -3484,7 +3474,6 @@ void CombatPathingRequest_FinishedBuilding();
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyDistract(void)
 {
     CombatPathingRequest_FinishedBuilding();
-    return;
 }
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyDistract
 
@@ -3495,7 +3484,6 @@ void CombatPathingRequest_FinishedBuilding();
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFlank(void)
 {
     CombatPathingRequest_FinishedBuilding();
-    return;
 }
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFlank
 
@@ -3506,7 +3494,6 @@ void CombatPathingRequest_FinishedBuilding();
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFlankDistant(void)
 {
     CombatPathingRequest_FinishedBuilding();
-    return;
 }
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFlankDistant
 
@@ -3535,25 +3522,25 @@ uint32_t CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyDistr
     uint32_t home_10;
     uint32_t home_18;
 
-    if ((!bit_1(static_cast<uint32_t>(self->Flags.Flags))) || (((uint8_t)*reinterpret_cast<uint8_t*>(&self->Flags.Flags) & 1) == 0)) {
-        if ((!bit_1(static_cast<uint32_t>(self->Flags.Flags))) || (((uint8_t)*reinterpret_cast<uint8_t*>(&self->Flags.Flags) & 1) != 0)) {
+    if ((!bit_1(static_cast<uint32_t>(self->Flags.Flags))) || ((*reinterpret_cast<uint8_t*>(&self->Flags.Flags) & 1) == 0)) {
+        if ((!bit_1(static_cast<uint32_t>(self->Flags.Flags))) || ((*reinterpret_cast<uint8_t*>(&self->Flags.Flags) & 1) != 0)) {
             if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
-                CombatPathBuilderOpen_GetClassType_local_static_guard = CombatPathBuilderOpen_GetClassType_local_static_guard | 1;
-                BSCRC32::GenerateCRC(*(unsigned int *)(&home_18), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+                CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
+                BSCRC32::GenerateCRC(*&home_18, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
                 CombatPathBuilderOpen_GetClassType_uiclassType = home_18;
                 return home_18;
             }
         }
         else if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
-            CombatPathBuilderOpen_GetClassType_local_static_guard = CombatPathBuilderOpen_GetClassType_local_static_guard | 1;
-            BSCRC32::GenerateCRC(*(unsigned int *)(&home_10), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+            CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
+            BSCRC32::GenerateCRC(*&home_10, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
             CombatPathBuilderOpen_GetClassType_uiclassType = home_10;
             return home_10;
         }
     }
     else if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
-        CombatPathBuilderOpen_GetClassType_local_static_guard = CombatPathBuilderOpen_GetClassType_local_static_guard | 1;
-        BSCRC32::GenerateCRC(*(unsigned int *)(&home_8), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+        CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
+        BSCRC32::GenerateCRC(*&home_8, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = home_8;
         return home_8;
     }
@@ -3648,25 +3635,25 @@ uint32_t CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFlank
     uint32_t home_10;
     uint32_t home_18;
 
-    if ((!bit_1(*(uint32_t *)(self + 0x144))) || (((uint8_t)self[0x144] & 1) == 0)) {
-        if ((!bit_1(*(uint32_t *)(self + 0x144))) || (((uint8_t)self[0x144] & 1) != 0)) {
+    if ((!bit_1(*(uint32_t *)(self + 0x144))) || ((self[0x144] & 1) == 0)) {
+        if ((!bit_1(*(uint32_t *)(self + 0x144))) || ((self[0x144] & 1) != 0)) {
             if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
-                CombatPathBuilderOpen_GetClassType_local_static_guard = CombatPathBuilderOpen_GetClassType_local_static_guard | 1;
-                BSCRC32::GenerateCRC(*(unsigned int *)(&home_18), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+                CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
+                BSCRC32::GenerateCRC(*&home_18, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
                 CombatPathBuilderOpen_GetClassType_uiclassType = home_18;
                 return home_18;
             }
         }
         else if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
-            CombatPathBuilderOpen_GetClassType_local_static_guard = CombatPathBuilderOpen_GetClassType_local_static_guard | 1;
-            BSCRC32::GenerateCRC(*(unsigned int *)(&home_10), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+            CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
+            BSCRC32::GenerateCRC(*&home_10, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
             CombatPathBuilderOpen_GetClassType_uiclassType = home_10;
             return home_10;
         }
     }
     else if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
-        CombatPathBuilderOpen_GetClassType_local_static_guard = CombatPathBuilderOpen_GetClassType_local_static_guard | 1;
-        BSCRC32::GenerateCRC(*(unsigned int *)(&home_8), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+        CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
+        BSCRC32::GenerateCRC(*&home_8, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = home_8;
         return home_8;
     }
@@ -3686,7 +3673,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextFlanki
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlankingMovement & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlankingMovement = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlankingMovement | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlankingMovement |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextFlankingMovement, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextFlankingMovement);
     }
@@ -3706,7 +3693,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChase & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChase = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChase | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChase |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChase);
     }
@@ -3726,7 +3713,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDistract & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDistract = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDistract | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDistract |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDistract, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDistract);
     }
@@ -3746,7 +3733,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlank & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlank = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlank | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlank |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlank);
     }
@@ -3766,7 +3753,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlankDistant & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlankDistant = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlankDistant | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlankDistant |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlankDistant, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlankDistant);
     }
@@ -3786,7 +3773,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStalk & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStalk = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStalk | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStalk |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorStalk);
     }
@@ -3806,7 +3793,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWatchTarget & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWatchTarget = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWatchTarget | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWatchTarget |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWatchTarget, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWatchTarget);
     }
@@ -4869,7 +4856,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -4880,7 +4866,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -4891,7 +4876,6 @@ void CombatPathT_GetClassType_CombatBehaviorFlankingMovement();
 void CombatPathT_GetObjectType_CombatBehaviorFlankingMovement(void)
 {
     CombatPathT_GetClassType_CombatBehaviorFlankingMovement();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatBehaviorFlankingMovement
 
@@ -4902,7 +4886,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGene
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -4913,7 +4896,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGene
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -4924,7 +4906,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGene
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
@@ -4935,7 +4916,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -4946,7 +4926,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -4957,7 +4936,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
@@ -4968,7 +4946,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingG
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -4979,7 +4956,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingG
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -4990,7 +4966,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingG
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
@@ -5026,7 +5001,7 @@ void* CombatPathT_GetPathDestination_CombatBehaviorFlankingMovement(void* self, 
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -5049,7 +5024,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -5095,7 +5070,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -5118,7 +5093,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -5164,7 +5139,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -5186,7 +5161,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -5231,7 +5206,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatP
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -5254,7 +5229,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatP
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -5531,7 +5506,6 @@ void CombatSharedPathT_CombatCoveredPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void)
 {
     CombatSharedPathT_CombatCoveredPath_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -5542,7 +5516,6 @@ void CombatSharedPathT_CombatCoveredPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void)
 {
     CombatSharedPathT_CombatCoveredPath_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -5553,7 +5526,6 @@ void CombatSharedPathT_CombatCoveredPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(void)
 {
     CombatSharedPathT_CombatCoveredPath_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
@@ -5564,7 +5536,6 @@ void CombatSharedPathT_CombatPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void)
 {
     CombatSharedPathT_CombatPath_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -5575,7 +5546,6 @@ void CombatSharedPathT_CombatPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void)
 {
     CombatSharedPathT_CombatPath_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -5586,7 +5556,6 @@ void CombatSharedPathT_CombatPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(void)
 {
     CombatSharedPathT_CombatPath_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
@@ -6016,7 +5985,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -6027,7 +5995,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank();
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -6038,7 +6005,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant()
 void CombatPathT_GetRequestType_CombatBehaviorFlankingMovement(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatBehaviorFlankingMovement
 
@@ -6048,7 +6014,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
-    return;
 }
 
 // @f4 0x141133e80  game/ai/combat/CombatPath.h:263
@@ -6058,7 +6023,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank();
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -6069,7 +6033,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant()
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
@@ -6080,7 +6043,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
 void CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -6091,7 +6053,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank();
 void CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -6102,7 +6063,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant()
 void CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
@@ -6113,7 +6073,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
 void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
@@ -6124,7 +6083,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank();
 void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank
 
@@ -6135,7 +6093,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant()
 void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
@@ -6316,7 +6273,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextFlankingMov
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlankingMovement & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlankingMovement = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlankingMovement | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlankingMovement |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextFlankingMovement, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextFlankingMovement);
     }
@@ -6336,7 +6293,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChase & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChase = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChase | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChase |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChase);
     }
@@ -6356,7 +6313,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDistract & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDistract = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDistract | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorDistract |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDistract, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorDistract);
     }
@@ -6376,7 +6333,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlank & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlank = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlank | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlank |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlank);
     }
@@ -6396,7 +6353,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlankDistant & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlankDistant = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlankDistant | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlankDistant |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlankDistant, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlankDistant);
     }
@@ -6416,7 +6373,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStalk & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStalk = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStalk | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStalk |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorStalk);
     }
@@ -6436,7 +6393,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWatchTarget & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWatchTarget = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWatchTarget | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWatchTarget |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWatchTarget, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWatchTarget);
     }
@@ -6450,7 +6407,6 @@ void CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
 void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyDistract(void)
 {
     CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract();
-    return;
 }
 
 // @f4 0x1411344b0  game/ai/combat/combatpathingrequestgeneric.h:71
@@ -6459,7 +6415,6 @@ void CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank();
 void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFlank(void)
 {
     CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank();
-    return;
 }
 
 // @f4 0x1411344c0  game/ai/combat/combatpathingrequestgeneric.h:71
@@ -6468,7 +6423,6 @@ void CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistan
 void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFlankDistant(void)
 {
     CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant();
-    return;
 }
 
 // @f4 0x141134530  game/ai/combat/CombatBehaviorFlankingMovement.cpp:348
@@ -7033,7 +6987,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_LoadGame(void* s
 // @f4 0x141134f40  game/ai/combat/CombatPath.inl:207
 
 
-struct LoadSource;
+struct BGSLoadGameBuffer;
 
 
 struct SubRecord38
@@ -7041,18 +6995,18 @@ struct SubRecord38
 	void* pSearch;  // 00
 };
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
-void CombatPathingSearchPolicyFlank_LoadGame(SubRecord38* a_record, LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* a_source);
+void CombatPathingSearchPolicyFlank_LoadGame(SubRecord38* a_record, BGSLoadGameBuffer* a_source);
 
 class LoadedObject;
 
-void CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract(LoadedObject* a_object, LoadSource* a_source);
+void CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract(LoadedObject* a_object, BGSLoadGameBuffer* a_source);
 
 // Loads the first part through CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract, then the object pointer at +0x30 and the record at +0x38 from the source.
 class LoadedObject
 {
 public:
-	void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyDistract(LoadSource* apLoadGameBuffer);
+	void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyDistract(BGSLoadGameBuffer* apLoadGameBuffer);
 
 	void*                  spRequest;     // 00
 	void*                  GoalData_pSearch;     // 08
@@ -7064,7 +7018,7 @@ public:
 	SubRecord38            m_record;  // 38
 };
 
-void LoadedObject::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyDistract(LoadSource* apLoadGameBuffer)
+void LoadedObject::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyDistract(BGSLoadGameBuffer* apLoadGameBuffer)
 {
 	CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract(this, apLoadGameBuffer);
 	GoalData_spSearchData = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -9660,7 +9614,7 @@ struct Cls {
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_SaveGame(Cls* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint8_t* base = apThread->Stack.pBuffer;
     uint8_t* p = base + apThread->uiStackPosition;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p + 8));
@@ -9680,7 +9634,7 @@ struct Cls {
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_SaveGame(Cls* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint8_t* base = apThread->Stack.pBuffer;
     uint8_t* p = base + apThread->uiStackPosition;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p + 8));
@@ -9704,12 +9658,12 @@ struct FrameSaveEntry {
     void* second;   // 08
 };
 
-class FrameSaveStream;
-void CombatObjectT_Save_CombatObject(FrameSaveStream* stream, void* first);    // saves the frame's first value
-void CombatObjectT_Save_CombatObject(FrameSaveStream* stream, void* second);   // saves the frame's second value
+class BGSSaveFormBuffer;
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* stream, void* first);    // saves the frame's first value
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* stream, void* second);   // saves the frame's second value
 
 // src: the function's name is not known. Saves the current frame's two values to the stream in its third argument.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_SaveGame(void* owner, CombatBehaviorThread* apThread, FrameSaveStream* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_SaveGame(void* owner, CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     FrameSaveEntry* entry = reinterpret_cast<FrameSaveEntry*>(apThread->Stack_pBuffer + apThread->uiStackPosition);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, entry->first);
@@ -9725,7 +9679,7 @@ extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_SaveGame(void* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
     uint32_t offset = apThread->uiStackPosition;
-    uint8_t* obj = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer) + offset;
+    uint8_t* obj = apThread->Stack.pBuffer + offset;
     AITimer_SaveGame(obj + 8, apSaveGameBuffer);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(obj));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(obj + 0x10));
@@ -11691,16 +11645,13 @@ void CombatPathingSearchPolicyFlank_Setup(uint8_t*, uint8_t*);
 
 void CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyDistract_Setup(CombatPathingSearchPolicyTunnel* self, uint8_t* apSearch)
 {
-    layout::CombatNavmeshSearch* t0;
-    CombatPathingRequest* t1;
-    float calculateTunnelCost;
     CombatPathingSearchPolicyFlank_Setup(reinterpret_cast<uint8_t*>(self), apSearch);
     CombatFlankingSearchData_Setup((uint8_t*)self->spSearchData.m_pObject, (uint8_t*)(reinterpret_cast<uint64_t>(self->pSearch->pBuilder) + (uint64_t)0x18), (uint8_t*)(reinterpret_cast<uint64_t>(self->pSearch->spRequest.pPtr) + (uint64_t)0x58));
     CombatPathingSearchPolicyFlank_Setup(reinterpret_cast<uint8_t*>(self), apSearch);
     self->spSearchData.m_pObject->fGoalAngle = fCombatFlankingGoalAngleNear_uValue_str;
-    t0 = self->pSearch;
-    t1 = t0->spRequest.pPtr;
-    calculateTunnelCost = CombatTunnelPathController_CalculateTunnelCost((uint8_t*)t1);
+    layout::CombatNavmeshSearch* t0 = self->pSearch;
+    CombatPathingRequest* t1 = t0->spRequest.pPtr;
+    float calculateTunnelCost = CombatTunnelPathController_CalculateTunnelCost((uint8_t*)t1);
     self->bTunneled = false;
     self->fTunnelCost = calculateTunnelCost;
 }

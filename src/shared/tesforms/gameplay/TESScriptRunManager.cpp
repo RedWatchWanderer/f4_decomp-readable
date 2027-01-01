@@ -535,8 +535,7 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
     if (aeNextExp == FLOW_REFERENCE_FUNCTION) {
         unsigned int uiRefIndex = *(const int16_t*)(apScript->m_data + auiDataOffset);
         auiDataOffset += 2;
-        SCRIPT_REFERENCED_OBJECT* pScriptRefObj;
-        pScriptRefObj = Script_GetReferencedObject(apScript, uiRefIndex, m_currentVars);
+        SCRIPT_REFERENCED_OBJECT* pScriptRefObj = Script_GetReferencedObject(apScript, uiRefIndex, m_currentVars);
         if (pScriptRefObj != 0)
             if (pScriptRefObj->pForm != 0)
                 *appRefObject = dynamic_cast<TESObjectREFR*>(pScriptRefObj->pForm);
@@ -636,7 +635,7 @@ void* ScriptRunManager_Instance()
 {
     if ((S20_TESScriptRunManager & 1) == 0)
     {
-        S20_TESScriptRunManager = S20_TESScriptRunManager | 1;
+        S20_TESScriptRunManager |= 1;
         instance_TESScriptRunManager = 0;
         instance_pCurrentRunner = 0;
         atexit_atonexit(atexit_ScriptRunManager_Instance_instance);
@@ -872,7 +871,7 @@ void ScriptRunManager_Endian(ScriptRunner** runnerPtr, Script* apScript) {
 
 // @f4 0x140557b60  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -883,7 +882,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESScriptRunManager_lambda_5d2862b5_operator_call(void* self, Closable21e* apAlias)
+int TESScriptRunManager_lambda_5d2862b5_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

@@ -239,7 +239,7 @@ void MenuTopicManager_dtor(MenuTopicManager* apThis)
 	if (u202)
 	{
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
-	if (!(unsigned int)decRef)
+	if (!decRef)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -390,12 +390,11 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
 {
     MenuTopicTarget* pspeaker = nullptr;
     MenuTopicTarget* temp = nullptr;
-    bool isTarget;
 
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&manager->hSpeaker_iBits, &temp);
     if (temp != nullptr && temp->unk1a == 0x41)
         pspeaker = temp;
-    isTarget = pspeaker != nullptr;
+    bool isTarget = pspeaker != nullptr;
     if (temp != nullptr)
     {
         MenuTopicRefCounted* ref = &temp->ref;
@@ -833,34 +832,34 @@ unsigned char MenuTopicManager_IsCraftingMenuOpen()
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 workshopMenu = InterfaceStrings_QWorkshopMenu();
 	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v0, workshopMenu);
-	if (!(unsigned char)bSFixedString)
+	if (!bSFixedString)
 	{
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 cookingMenu = InterfaceStrings_QCookingMenu();
 	unsigned char bSFixedString2 = UI_GetMenuOpen_BSFixedString(v1, cookingMenu);
-	if (!(unsigned char)bSFixedString2)
+	if (!bSFixedString2)
 	{
 	unsigned __int64 v2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 craftingMenu = InterfaceStrings_QCraftingMenu();
 	unsigned char bSFixedString3 = UI_GetMenuOpen_BSFixedString(v2, craftingMenu);
-	if (!(unsigned char)bSFixedString3)
+	if (!bSFixedString3)
 	{
 	unsigned __int64 v3 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 examineMenu = InterfaceStrings_QExamineMenu();
 	unsigned char bSFixedString4 = UI_GetMenuOpen_BSFixedString(v3, examineMenu);
-	if (!(unsigned char)bSFixedString4)
+	if (!bSFixedString4)
 	{
 	unsigned __int64 v4 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 powerArmorModMenu = InterfaceStrings_QPowerArmorModMenu();
 	unsigned char bSFixedString5 = UI_GetMenuOpen_BSFixedString(v4, powerArmorModMenu);
-	if (!(unsigned char)bSFixedString5)
+	if (!bSFixedString5)
 	{
 	unsigned __int64 v5 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 caravanMenu = InterfaceStrings_QWorkshop_CaravanMenu();
 	unsigned char bSFixedString6 = UI_GetMenuOpen_BSFixedString(v5, caravanMenu);
-	if (!(unsigned char)bSFixedString6)
+	if (!bSFixedString6)
 	{
-	return (unsigned char)bSFixedString6;
+	return bSFixedString6;
 	}
 	}
 	}
@@ -1366,7 +1365,7 @@ void MenuTopicManager_ResetInputLayer(MenuTopicManager* self)
 }   // namespace ns_MenuTopicManager_ResetInputLayer
 
 // @f4 0x140ca4810  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -1377,7 +1376,7 @@ struct Owner6 {
 };
 
 // MenuTopic_lambda_8d1841b5_operator_call: notify the optional object, then report success.
-int MenuTopic_lambda_8d1841b5_operator_call(void* self, Owner6* apAlias)
+int MenuTopic_lambda_8d1841b5_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;

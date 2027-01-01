@@ -205,7 +205,7 @@ class hkDataArray_Value
 		__forceinline void operator=(const hkDataObject& obj) { m_impl->setObject(m_index, const_cast<hkDataObjectImpl*>(obj.getImplementation()) ); }
 		__forceinline void operator=(const char* s) { m_impl->setString(m_index, s); }
 
-		__forceinline int asInt() const { return (int)m_impl->asInt(m_index); }
+		__forceinline int asInt() const { return m_impl->asInt(m_index); }
 		__forceinline hkReal asReal() const { return m_impl->asReal(m_index); }
 		__forceinline hkDataObject asObject() const { return hkDataObject( m_impl->asObject(m_index) ); }
 		__forceinline hkDataArray asArray() const;
@@ -634,7 +634,7 @@ class hkDataArray_Value
 		__forceinline void operator=(const hkDataObject& obj) { m_impl->setObject(m_index, const_cast<hkDataObjectImpl*>(obj.getImplementation()) ); }
 		__forceinline void operator=(const char* s) { m_impl->setString(m_index, s); }
 
-		__forceinline int asInt() const { return (int)m_impl->asInt(m_index); }
+		__forceinline int asInt() const { return m_impl->asInt(m_index); }
 		__forceinline hkReal asReal() const { return m_impl->asReal(m_index); }
 		__forceinline hkDataObject asObject() const { return hkDataObject( m_impl->asObject(m_index) ); }
 		__forceinline hkDataArray asArray() const;

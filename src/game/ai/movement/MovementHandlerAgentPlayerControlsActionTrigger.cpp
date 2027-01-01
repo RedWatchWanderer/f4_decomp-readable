@@ -160,7 +160,7 @@ void* MovementHandlerAgentPlayerControlsActionTrigger_QClassAgentType()
 {
     if ((S2_MovementHandlerAgentPlayerControlsAction & 1) == 0)
     {
-        S2_MovementHandlerAgentPlayerControlsAction = S2_MovementHandlerAgentPlayerControlsAction | 1;
+        S2_MovementHandlerAgentPlayerControlsAction |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentPlayerControlsAction, "Player Controls Actions Trigger");
         atexit_atonexit(atexit_MovementHandlerAgentPlayerControlsActionTrigger_QClassAgentType_typeString);
     }

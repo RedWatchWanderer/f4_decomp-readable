@@ -858,7 +858,7 @@ uint32_t bnet_Network_IsSslCertificateIgnored(const void* self)
 
 // @f4 0x14267f4d0
 struct Obj { char m_pad[1]; };
-Obj* bnet_Network_GetDelayDistribution(Obj* self) { return (Obj*)(self + 0x1a810); }
+Obj* bnet_Network_GetDelayDistribution(Obj* self) { return self + 0x1a810; }
 
 // @f4 0x14267f860
 uint32_t bnet_Network_IsSimulatedNetworkFailuresEnabled(const void* self)

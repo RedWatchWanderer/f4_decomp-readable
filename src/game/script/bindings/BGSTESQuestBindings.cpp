@@ -61,7 +61,7 @@ bool BGSTESQuestBindings_lambda_4b841932_operator_call(void* context, ManagedObj
 
 // @f4 0x141448d50  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -72,7 +72,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSTESQuestBindings_lambda_3aa5d32d_operator_call(void* self, Closable21e* apAlias)
+int BGSTESQuestBindings_lambda_3aa5d32d_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -120,9 +120,9 @@ void GameScript_mem_Quest_CompleteQuest(unsigned __int64 apVM, unsigned int auiS
 	TESQuest_SetCompleted(apSelf, 1);
 	unsigned int u142 = apSelf->iFormID;
 	unsigned int questFormIDToTrack = GameScript_GetQuestFormIDToTrack(apVM);
-	if ((unsigned int)questFormIDToTrack == u142)
+	if (questFormIDToTrack == u142)
 	{
-	GameScript_LogFormError_TESForm(apSelf, "Quest completed", apVM, (unsigned int)auiStackID, BSScript::ErrorLogger::ERR_INFO);
+	GameScript_LogFormError_TESForm(apSelf, "Quest completed", apVM, auiStackID, BSScript::ErrorLogger::ERR_INFO);
 	}
 }
 }   // namespace ns_GameScript_mem_Quest_CompleteQuest
@@ -528,9 +528,8 @@ void GameScript_mem_Quest_SetObjectiveFailed(IVirtualMachine* apVM, uint32_t aui
             uint8_t state = pobjective->cState;
             if (!((uint8_t)(state - 2) <= 3)) {
             bool one = (1 == state);
-            if (one == false) one = (bool)(0);
+            if (!one) one = (bool)(0);
             BGSQuestObjective_SetState(pobjective, one ? QOS_FAILED_DISPLAYED : QOS_FAILED);
-
             }
         } else {
             BGSQuestObjective_SetState(pobjective, QOS_DORMANT);
@@ -2943,7 +2942,11 @@ struct Self_14144c600;
 struct Param_14144c600;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14144c600;
-struct VirtualMachine_14144c600;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -3013,7 +3016,7 @@ Actor* BSScript_TypeTraits_TESQuest_ExtractFromVariable(const Variable_14139e0e0
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_TESGlobal(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_14144c600*, unsigned int, Self_14144c600*, const Param_14144c600&), const Param_14144c600& p1,
-	VirtualMachine_14144c600* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14144c600* self = reinterpret_cast<Self_14144c600*>(BSScript_TypeTraits_TESQuest_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;

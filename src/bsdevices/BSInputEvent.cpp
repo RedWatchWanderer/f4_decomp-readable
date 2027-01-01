@@ -67,7 +67,7 @@ ButtonEvent* ButtonEvent_ctor_BSInputEvent(ButtonEvent* apThis, Arg1* arCopyEven
 	apThis->fValue = arCopyEvent->fValue;
 	apThis->fHeldDownSecs = arCopyEvent->fHeldDownSecs;
 	BSFixedString_operator_assign(&apThis->strUserEvent, &arCopyEvent->strUserEvent);
-	apThis->bDisabled = (unsigned char)arCopyEvent->bDisabled;
+	apThis->bDisabled = arCopyEvent->bDisabled;
 	return apThis;
 }
 }   // namespace ns_ButtonEvent_ctor_BSInputEvent
@@ -110,7 +110,7 @@ void ButtonEvent::Init(int aeDevice, int aDeviceID, int aiButtonID, float afValu
     fHeldDownSecs = afHeldDownSecs;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "", aDeviceID, aiButtonID);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -334,15 +334,15 @@ void BSInputEventQueue::RestartTimeCount(BSInputEventReceiver& arReceiver)
 
 // @f4 0x141b2d3f0  bsdevices/BSInputEvent.cpp:146
 namespace ns_BSInputEventQueue_AddButtonEvent {
-struct Cmd { void ButtonEvent_Init(unsigned int, unsigned int, unsigned int, float, float); };
+struct ButtonEvent { void ButtonEvent_Init(unsigned int, unsigned int, unsigned int, float, float); };
 struct BSInputEventQueue {
     void* vt; char pool[8];
-    Cmd* BSInputEventQueue_GetCachedEvent_ButtonEvent(unsigned int, void*, unsigned char);
-    void BSInputEventQueue_PushOntoInputQueue(Cmd*);
+    ButtonEvent* BSInputEventQueue_GetCachedEvent_ButtonEvent(unsigned int, void*, unsigned char);
+    void BSInputEventQueue_PushOntoInputQueue(ButtonEvent*);
     void BSInputEventQueue_AddButtonEvent(unsigned int a, int b, int c, float d, float e);
 };
 void BSInputEventQueue::BSInputEventQueue_AddButtonEvent(unsigned int aeDevice, int aDeviceID, int aiButtonID, float afValue, float afHeldDownSecs) {
-    Cmd* pevent = BSInputEventQueue_GetCachedEvent_ButtonEvent(IET_BUTTON, pool, 0x1e);
+    ButtonEvent* pevent = BSInputEventQueue_GetCachedEvent_ButtonEvent(IET_BUTTON, pool, 0x1e);
     if (pevent) {
         pevent->ButtonEvent_Init(aeDevice, aDeviceID, aiButtonID, afValue, afHeldDownSecs);
         BSInputEventQueue_PushOntoInputQueue(pevent);

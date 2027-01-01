@@ -1031,79 +1031,41 @@ uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
 
 void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
-
 {
-
-  int64_t *value1;
-
   uint64_t value2;
-
   uint64_t value3;
-
   int64_t *value4;
+  int64_t *value1 = *(int64_t * *)&((fields::BGSProcedureUseWeaponExecState *)self)->pLocation;
 
-  value1 = *(int64_t * *)&((fields::BGSProcedureUseWeaponExecState *)self)->pLocation;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
-
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
-
-    if (value4 != (int64_t *)0x0) {
-
+    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(value3,value2);
+    if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
-
     }
-
   }
-
   value1 = *(int64_t * *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTargetLocation;
-
   *(uint64_t *)&((fields::BGSProcedureUseWeaponExecState *)self)->pLocation = 0;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
-
     value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
-
-    if (value4 != (int64_t *)0x0) {
-
+    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(value3,value2);
+    if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
-
     }
-
   }
-
   value1 = *(int64_t * *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTravelExecState;
-
   *(uint64_t *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTargetLocation = 0;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<BGSProcedureTravelExecState*>(value1)->QType());
-
     value3 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(value3),(uint64_t)(value2));
-
-    if (value4 != (int64_t *)0x0) {
-
+    value4 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState(value3,value2);
+    if (value4 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(value4)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value1));
-
     }
-
   }
-
   *(uint64_t *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTravelExecState = 0;
-
-  return;
-
 }
 }   // namespace ns_BGSProcedureUseWeaponExecState_RecycleChildren
 
@@ -1698,7 +1660,7 @@ int32_t BGSProcedureUseWeapon_lambda_d1af22c5_operator_call(void** owner)
 
 // @f4 0x140712280  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1709,7 +1671,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSProcedureUseWeapon_lambda_44e31d93_operator_call(void* self, Closable21e* apAlias)
+int BGSProcedureUseWeapon_lambda_44e31d93_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1855,7 +1817,7 @@ bool BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Object* apArg1, Equippe
     StackObj20 tmp;
     StackObj30 tmp2;
     apArg1->weaponEquipIndex->uiIndex = arEquippedWeapon->EquipIndex;
-    BGSObjectInstance* result = (BGSObjectInstance*)(Actor_GetEquippedItem(apArg1->ractor, &tmp, apArg1->weaponEquipIndex->uiIndex));
+    BGSObjectInstance* result = Actor_GetEquippedItem(apArg1->ractor, &tmp, apArg1->weaponEquipIndex->uiIndex);
     apArg1->pequipppedItem->m0 = result->pObject;
     TBO_InstanceData* value = tmp.spInstanceData;
     if (value != 0)
@@ -2392,7 +2354,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -2416,15 +2378,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_3d582481(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -2475,7 +2437,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_c90f35d1(void* process, const void* c
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c90f35d1
 
 // @f4 0x140713100  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -2483,7 +2445,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_4a9527d0(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t key)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t key)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -2890,17 +2852,17 @@ public:
 void EquippedWeapon_dtor(layout::EquippedWeapon* self)
 {
     EquippedItemData* value131 = self->spData.m_pObject;
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue221 != 0)) {
+        if (atomicValue221 == 0) {
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_1f*>(value131)->DeleteThis();
         }
     }
     TBO_InstanceData* value341 = self->Item.spInstanceData.pPtr;
-    if (!(value341 == 0)) {
+    if (value341 != 0) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
-        if (!(atomicValue431 != 0)) {
+        if (atomicValue431 == 0) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value341);
             delete reinterpret_cast<DispatchInterface_39*>(value341);
         }

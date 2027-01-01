@@ -78,7 +78,6 @@ void* hkbReferencePoseGenerator_ctor_hkaSkeleton(hkbReferencePoseGenerator* apAr
 // @f4 0x1418a5140  Havok/behavior/behavior/generator/referencepose/hkbReferencePoseGenerator.cpp:32
 namespace ns_hkbReferencePoseGenerator_ctor_2 {
 struct hkbReferencePoseGenerator;
-struct Object2;
 
 class hkbGeneratorSyncInfo;
 class hkaSkeleton;
@@ -93,18 +92,13 @@ struct hkbReferencePoseGenerator
     void* m_skeleton; // +0x88
 };
 
-struct Object2
-{
-    uint8_t pad0[0x88];
-    void* m_skeleton; // +0x88
-};
 
 extern unsigned char hkbGenerator_vftable[];
 extern unsigned char hkbReferencePoseGenerator_vftable[];
 void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor(void*, void*);
 
-void* hkbReferencePoseGenerator_ctor_2(hkbReferencePoseGenerator* apArg1, Object2* that)
+void* hkbReferencePoseGenerator_ctor_2(hkbReferencePoseGenerator* apArg1, hkbReferencePoseGenerator* that)
 {
     hkbNode_ctor(apArg1, that);
     apArg1->m0 = hkbGenerator_vftable;
@@ -124,15 +118,12 @@ extern void hkbReferencePoseGenerator_ctor_2(uint64_t, uint64_t);
 
 void hkbReferencePoseGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x90);
   if (value1 == 0) {
     return;
   }
-  hkbReferencePoseGenerator_ctor_2((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbReferencePoseGenerator_ctor_2((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbReferencePoseGenerator_cloneNode
 
@@ -165,14 +156,14 @@ struct Holder {
     BranchNode* branch;
 };
 
-struct FirstArg {
+struct hkbReferencePoseGenerator {
     char unk00[0x88];
     Chain* chain;
 };
 
 void hkbReferencePoseGeneratorUtils_generateInternal(const char* data, void* value, uint32_t flags);
 
-void hkbReferencePoseGenerator_generate(FirstArg* first, Holder** second)
+void hkbReferencePoseGenerator_generate(hkbReferencePoseGenerator* first, Holder** second)
 {
     Chain* chain = first->chain;
     if (!chain)

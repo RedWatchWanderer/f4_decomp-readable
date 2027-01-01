@@ -123,8 +123,7 @@ void InitActionI_Prepend(Object2* apArg1, std_unique_ptr_InitActionI* aAction)
     apArg1->_Myptr = aAction->_Myptr;
     aAction->_Myptr = 0;
     {
-        void* tmp;
-        tmp = value;
+        void* tmp = value;
         InitActionI_Append(apArg1, &tmp, value);
     }
     if (aAction->_Myptr != 0)

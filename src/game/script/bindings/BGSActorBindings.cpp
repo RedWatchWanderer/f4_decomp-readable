@@ -1098,7 +1098,6 @@ void GameScript_mem_Actor_ClearArrested(uint64_t apVM, uint64_t auiStackID, Acto
     Actor_EvaluatePackage(apSelf, 0, 0);
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     ProcessLists_StopCombatandAlarmonActor(value5, apSelf, 1);
-    return;
 }
 }   // namespace ns_GameScript_mem_Actor_ClearArrested
 
@@ -1507,10 +1506,9 @@ extern uint64_t Actor_GetPackageSetAsPcurrent(uint64_t);
 int64_t GameScript_mem_Actor_GetCurrentPackage(uint64_t apVM,uint64_t auiStackID,int64_t apSelf)
 {
   char spExtraList_pPtr2;
-  int64_t packageSetAsPcurrent;
   int64_t value3;
 
-  packageSetAsPcurrent = Actor_GetPackageSetAsPcurrent((uint64_t)(apSelf));
+  int64_t packageSetAsPcurrent = Actor_GetPackageSetAsPcurrent((uint64_t)(apSelf));
   int64_t result = packageSetAsPcurrent;
   if (!(((packageSetAsPcurrent == 0) || (spExtraList_pPtr2 = (char)TESPackage_GetIsCreated((uint64_t)(packageSetAsPcurrent)), spExtraList_pPtr2 == '\0')) ||
       (value3 = ExtraDataList_GetPackageExtra((uint64_t)(*(uint64_t *)&((fields::Actor *)apSelf)->spExtraList_pPtr)), value3 == 0))) {
@@ -1906,7 +1904,7 @@ uint64_t GameScript_mem_Actor_GetLowestRelationshipRank(uint64_t apVM, uint64_t 
 {
     const uint64_t pnpc = Actor_GetActorBase(apSelf);
     const uint64_t pworst = TESNPC_GetWorstRelationship(pnpc);
-    if (!(pworst == 0)) {
+    if (pworst != 0) {
         const uint64_t callResult3 = BGSRelationship_GetRelationshipLevel(pworst);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BGSRelationship_iNumericValueForRelationShip) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult3)))) * 4));
         return static_cast<uint64_t>(value4);
@@ -4245,7 +4243,7 @@ uint64_t AIProcess_SetAvoidPlayer(AIProcess*, uint8_t);
 void GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, Actor* apSelf, uint64_t arg1)
 {
     AIProcess* pproc = apSelf->pCurrentProcess;
-    if (!(pproc == 0)) {
+    if (pproc != 0) {
         AIProcess_SetAvoidPlayer(pproc, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
         return;
     } else {
@@ -4270,10 +4268,9 @@ void Actor_SetCommandState(void* item, uint8_t flag, void* context);
 
 void GameScript_mem_Actor_SetCommandState(void* apVM, void* auiStackID, void* apSelf, uint8_t arg1)
 {
-    BSPointerHandle_TESObjectREFR* first;
     void* holder = BSTSingletonSDMBase_pinstanceS_ViewCaster;
     uint32_t firstId;
-    first = TESObjectREFR_GetHandle(apSelf, &firstId);
+    BSPointerHandle_TESObjectREFR* first = TESObjectREFR_GetHandle(apSelf, &firstId);
     uint32_t secondId;
     BSPointerHandle_TESObjectREFR* second = ViewCasterBase_QActivatePickRef(holder, &secondId);
     if (second->iBits == first->iBits)
@@ -4504,9 +4501,9 @@ void GameScript_mem_Actor_StartCannibal(uint8_t *apVM,uint32_t auiStackID,uint8_
     struct { uint8_t **f0; char *f1; } m_s28;
     uint8_t s18[16];
 
-    if (arg1 != (uint8_t *)0x0) {
+    if (arg1 != nullptr) {
         v2 = arg1[0x1a] == 0x41 ? arg1 : (uint8_t *)0x0;
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)arg1 + 0x600)))(arg1,0));
             if ((v1 != '\0') && (*(int64_t *)&((fields::Actor *)arg1)->pCurrentProcess != 0)) {
                 reinterpret_cast<Actor*>(apSelf)->InitiateCannibalPackage(reinterpret_cast<Actor *>(arg1));
@@ -4531,7 +4528,6 @@ void GameScript_mem_Actor_StartCannibal(uint8_t *apVM,uint32_t auiStackID,uint8_
     (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)apVM + 0x1e0)))(apVM,&m_s28.f0,auiStackID,2);
     BSFixedString_dtor(s18);
     BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s28.f0);
-    return;
 }
 }   // namespace ns_GameScript_mem_Actor_StartCannibal
 

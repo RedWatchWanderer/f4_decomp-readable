@@ -1148,11 +1148,10 @@ bool BSPathing::CheckArc(BSNavmesh* apMesh, unsigned short ausTriangle, int aiEd
             radius = aSphere.fRadius;
             float sinEnd = arc.End.fSin;
             NiPoint3 arcEnd;
-            float fzheight;
             arcEnd.x = end.fCos * radius;
             arcEnd.y = sinEnd * radius;
             arcEnd.x += aSphere.Center.x;
-            fzheight = arcEnd.z = aSphere.Center.z;
+            float fzheight = arcEnd.z = aSphere.Center.z;
             arcEnd.y += aSphere.Center.y;
             apMesh->ComputeTriangleZForLocation(ausTriangle, arcEnd, fzheight);
             apReturnLocation->Location.x = arcEnd.x;
@@ -1191,11 +1190,10 @@ bool BSPathing::CheckArc(BSNavmesh* apMesh, unsigned short ausTriangle, int aiEd
                 apReturnIntersection->iEdgeIndex = currentEdge.iEdgeIndex;
                 radius = aSphere.fRadius;
                 NiPoint3 arcEnd;
-                float fzheight;
                 arcEnd.x = end.fCos * radius;
                 arcEnd.y = sinEnd * radius;
                 arcEnd.x += aSphere.Center.x;
-                fzheight = arcEnd.z = aSphere.Center.z;
+                float fzheight = arcEnd.z = aSphere.Center.z;
                 arcEnd.y += aSphere.Center.y;
                 currentEdge.pNavMesh->ComputeTriangleZForLocation(currentEdge.usTriangle, arcEnd, fzheight);
                 apReturnIntersection->Location.x = arcEnd.x;
@@ -1234,11 +1232,10 @@ bool BSPathing::CheckArc(BSNavmesh* apMesh, unsigned short ausTriangle, int aiEd
         radius = aSphere.fRadius;
         float sinEnd = arc.End.fSin;
         NiPoint3 arcEnd;
-        float fzheight;
         arcEnd.x = end.fCos * radius;
         arcEnd.y = sinEnd * radius;
         arcEnd.x += aSphere.Center.x;
-        fzheight = arcEnd.z = aSphere.Center.z;
+        float fzheight = arcEnd.z = aSphere.Center.z;
         arcEnd.y += aSphere.Center.y;
         currentEdge.pNavMesh->ComputeTriangleZForLocation(currentEdge.usTriangle, arcEnd, fzheight);
         apReturnLocation->Location.x = arcEnd.x;

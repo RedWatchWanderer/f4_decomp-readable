@@ -128,7 +128,6 @@ void NiFloatController_LoadBinary();
 void NiRollController_LoadBinary(void)
 {
     NiFloatController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c44160  gamebryo/corelibs/nianimation/NiRollController.cpp:69
@@ -137,7 +136,6 @@ void NiFloatController_LinkObject();
 void NiRollController_LinkObject(void)
 {
     NiFloatController_LinkObject();
-    return;
 }
 
 // @f4 0x141c44170  gamebryo/corelibs/nianimation/NiRollController.cpp:74
@@ -146,7 +144,6 @@ void NiFloatController_RegisterStreamables();
 void NiRollController_RegisterStreamables(void)
 {
     NiFloatController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c44180  gamebryo/corelibs/nianimation/NiRollController.cpp:79
@@ -155,7 +152,6 @@ void NiFloatController_SaveBinary();
 void NiRollController_SaveBinary(void)
 {
     NiFloatController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c44190  gamebryo/corelibs/nianimation/NiRollController.cpp:84
@@ -164,7 +160,6 @@ void NiFloatController_IsEqual();
 void NiRollController_IsEqual(void)
 {
     NiFloatController_IsEqual();
-    return;
 }
 
 // @f4 0x141c441a0  gamebryo/corelibs/nianimation/NiRollController.cpp:61
@@ -344,7 +339,6 @@ void NiRollController_CreateObject();
 void CreateNS_NiRollController_Create(void)
 {
     NiRollController_CreateObject();
-    return;
 }
 
 // @f4 0x141c44420  gamebryo/corelibs/nianimation/NiFloatController.inl:19

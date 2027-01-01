@@ -362,7 +362,7 @@ void BSCompanionAutodiscover::RespondToRequest(const sockaddr_in& clientAddr) co
     void* writerThis = Json_StyledWriter_ctor(&writer);
     void* vtable = *reinterpret_cast<void**>(writerThis);
     typedef void (__fastcall *WriteFn)(void*, char*, const void*);
-    WriteFn writeFn = (reinterpret_cast<WriteFn*>(vtable))[1];
+    WriteFn writeFn = reinterpret_cast<WriteFn*>(vtable)[1];
     writeFn(writerThis, reply.buffer, &jsonReply);
     Json_StyledWriter_dtor(&writer);
 

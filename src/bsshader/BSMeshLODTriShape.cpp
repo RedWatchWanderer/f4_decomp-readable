@@ -56,7 +56,6 @@ void BSTriShape_LinkObject();
 void BSMeshLODTriShape_LinkObject(void)
 {
     BSTriShape_LinkObject();
-    return;
 }
 
 // @f4 0x1428bcfc0  bsshader/BSMeshLODTriShape.cpp:63
@@ -65,7 +64,6 @@ void BSTriShape_RegisterStreamables();
 void BSMeshLODTriShape_RegisterStreamables(void)
 {
     BSTriShape_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428bcfd0  bsshader/BSMeshLODTriShape.cpp:68
@@ -98,15 +96,15 @@ struct Position
     float x, y, z;
 };
 
-struct SpatialRecord
+struct BSMeshLODTriShape
 {
     uint8_t baseRecord[0x170];
     Position uiNumPrimitivesA;
 };
 
-void BSTriShape_SaveBinary(SpatialRecord* record, SaveContext* context);
+void BSTriShape_SaveBinary(BSMeshLODTriShape* record, SaveContext* context);
 
-void BSMeshLODTriShape_SaveBinary(SpatialRecord* record, SaveContext* kStream)
+void BSMeshLODTriShape_SaveBinary(BSMeshLODTriShape* record, SaveContext* kStream)
 {
     BSTriShape_SaveBinary(record, kStream);
     kStream->m_pkOstr->WriteField(&record->uiNumPrimitivesA, sizeof(record->uiNumPrimitivesA));
@@ -118,7 +116,6 @@ void BSTriShape_IsEqual();
 void BSMeshLODTriShape_IsEqual(void)
 {
     BSTriShape_IsEqual();
-    return;
 }
 
 // @f4 0x1428bd030  bsshader/BSMeshLODTriShape.cpp:48
@@ -286,7 +283,6 @@ void BSMeshLODTriShape_GetNumPrimitivesAtLodMode();
 void BSMeshLODTriShape_GetRenderableTris(void)
 {
     BSMeshLODTriShape_GetNumPrimitivesAtLodMode();
-    return;
 }
 
 // @f4 0x1428bd200  bsshader/BSMeshLODTriShape.cpp:244
@@ -338,7 +334,6 @@ void BSMeshLODTriShape_CreateObject();
 void CreateNS_BSMeshLODTriShape_Create(void)
 {
     BSMeshLODTriShape_CreateObject();
-    return;
 }
 
 // @f4 0x1428bd3f0

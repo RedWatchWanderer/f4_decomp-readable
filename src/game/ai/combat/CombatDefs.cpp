@@ -240,13 +240,13 @@ void CombatFlagsT_short_LoadGame(void* apArg1, void* apLoadGameBuffer)
 }   // namespace ns_CombatFlagsT_short_LoadGame
 
 // @f4 0x1408ab020  game/ai/combat/CombatDefs.cpp:35
-class DataStream;
+class BGSLoadGameBuffer;
 
 // Reads size bytes with the given alignment from the stream into the buffer.
-void BGSLoadGameBuffer_LoadDataEndian(DataStream* stream, void* buffer, uint32_t size, uint32_t alignment);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* buffer, uint32_t size, uint32_t alignment);
 
 // src: reasoned name (one instance of a typed read). Reads a 4-byte value from the stream.
-void CombatFlagsT_int_LoadGame(uint32_t* value, DataStream* apLoadGameBuffer)
+void CombatFlagsT_int_LoadGame(uint32_t* value, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, value, 4, 4);
 }

@@ -202,7 +202,7 @@ namespace Scaleform
                 UPInt HeapTypeBits;
             } word;
             word.pData = pData;
-            word.HeapTypeBits = word.HeapTypeBits & ~(UPInt)3;
+            word.HeapTypeBits &= ~(UPInt)3;
             return word.pData;
         }
         UPInt GetSize() const { return GetData()->GetSize(); }
@@ -449,14 +449,11 @@ extern uint64_t Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint(uint6
 
 uint64_t Scaleform_HashSetBase_findIndexAlt_StringLH_HashNode_uint(int64_t *self,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS;
-  uint64_t uint;
-
   if (*self == 0) {
     return 0xffffffffffffffff;
   }
-  bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  uint = Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint((uint64_t)(self), (uint64_t)(key), (uint64_t)(*(uint64_t *)(*self + 8) & bernsteinHashFunctionCIS));
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  uint64_t uint = Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint((uint64_t)(self), (uint64_t)(key), *(uint64_t *)(*self + 8) & bernsteinHashFunctionCIS);
   return uint;
 }
 
@@ -601,7 +598,10 @@ PlaceObjectTag* Scaleform_GFx_PlaceObjectTag_ctor(PlaceObjectTag* apThis)
 
 // @f4 0x142314620  Scaleform/gfx/GFx_SpriteDef.h:262
 // The initialised object.  src: reasoned name
-struct InitialisedObject {
+namespace Scaleform {
+namespace GFx {
+struct TimelineSnapshot {
+struct SnapshotElement {
     uint8_t m_pad000[0x10];
     int32_t CreateFrame;    // +0x10
     uint64_t Tags_pMainTag;   // +0x18
@@ -617,9 +617,12 @@ struct InitialisedObject {
     uint8_t PlaceType;   // +0x68
     uint8_t Flags;   // +0x69
 };
+};
+}
+}
 
 // Initialises the object's counters and pointers.  src: reasoned name
-InitialisedObject* Scaleform_GFx_TimelineSnapshot_SnapshotElement_ctor(InitialisedObject* self)
+Scaleform::GFx::TimelineSnapshot::SnapshotElement* Scaleform_GFx_TimelineSnapshot_SnapshotElement_ctor(Scaleform::GFx::TimelineSnapshot::SnapshotElement* self)
 {
     self->CreateFrame = -1;
     self->Tags_pMainTag = 0;
@@ -692,8 +695,7 @@ SpriteDef* Scaleform_GFx_SpriteDef_ctor(SpriteDef* object, void* pmd)
 
     CounterView_142314690* view = (CounterView_142314690*)object;
     uint32_t first = view->counter.lockCount;
-    uint32_t second;
-    second = view->counter.lockCount;
+    uint32_t second = view->counter.lockCount;
     view->counter.lockCount = 1;
 
     object->pLib = 0;
@@ -3014,9 +3016,8 @@ uint64_t Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(uint64_t, uin
 
 void Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t self, uint64_t m)
 {
-    uint32_t outputValue1;
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x8);
-    outputValue1 = 0x40000;
+    uint32_t outputValue1 = 0x40000;
     Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, static_cast<uint32_t>(value1), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
@@ -3409,12 +3410,16 @@ CharPosInfoFlags PlaceObject3Tag::GetFlags() const
 }   // namespace ns_Scaleform_GFx_PlaceObject3Tag_GetFlags
 
 // @f4 0x142316580  Scaleform/gfx/GFx_SpriteDef.cpp:578
-struct Settings {
+namespace Scaleform {
+namespace GFx {
+struct PlaceObjectTag {
     uint8_t pad0[0x8];
     uint8_t HasCxForm;
 };
+}
+}
 
-uint16_t* Scaleform_GFx_PlaceObjectTag_GetFlags(Settings* settings, uint16_t* result)
+uint16_t* Scaleform_GFx_PlaceObjectTag_GetFlags(Scaleform::GFx::PlaceObjectTag* settings, uint16_t* result)
 {
     uint8_t mask = settings->HasCxForm != 0 ? 0xFF : 0x00;
     *result = (uint16_t)((mask & 8) | 7);
@@ -3844,7 +3849,9 @@ unsigned int Scaleform_GFx_CharPosInfoFlags_HasDepth(const unsigned short* value
 }
 
 // @f4 0x1423168c0  Scaleform/gfx/GFx_SpriteDef.cpp:831
-struct ByteStreamReader {
+namespace Scaleform {
+namespace GFx {
+struct Stream {
     char pad0[0x29];
     bool UnusedBits;
     char pad2a[0x22];
@@ -3854,13 +3861,15 @@ struct ByteStreamReader {
     char pad58[8];
     uint8_t* pBuffer;
 };
+}
+}
 
-void Scaleform_GFx_Stream_PopulateBuffer1(ByteStreamReader* reader);
-void Scaleform_GFx_Stream_SetPosition(ByteStreamReader* reader, uint32_t offset);
+void Scaleform_GFx_Stream_PopulateBuffer1(Scaleform::GFx::Stream* reader);
+void Scaleform_GFx_Stream_SetPosition(Scaleform::GFx::Stream* reader, uint32_t offset);
 
 // Reads one byte and returns its top bit
 // src: reasoned name
-uint32_t Scaleform_GFx_PlaceObject2Tag_HasEventHandlers(ByteStreamReader* reader)
+uint32_t Scaleform_GFx_PlaceObject2Tag_HasEventHandlers(Scaleform::GFx::Stream* reader)
 {
     reader->UnusedBits = false;
     if (static_cast<int>(reader->DataSize - reader->Pos) < 1) {
@@ -4126,7 +4135,9 @@ struct ColorOperation
 
 // The object the operation is applied to. It owns a trace stream at +0x20, an embedded
 // change sink at +0x50 and, at +0x418, the sink actually in use when there is one.
-struct StateOwner
+namespace Scaleform {
+namespace GFx {
+struct LoadProcess
 {
     uint64_t field00;     // +0x00
     uint64_t field08;     // +0x08
@@ -4138,6 +4149,8 @@ struct StateOwner
     uint8_t gap58[0x3c0]; // +0x58
     uint64_t* pAltStream;       // +0x418
 };
+}
+}
 
 void Scaleform_GFx_Stream_ReadRgb(uint64_t* sink, const ColorBgr* color);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(void* stream, const char* format, int first, int second, int third);
@@ -4145,7 +4158,7 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(void* stream, cons
 // Hands the operation's colour to the owner's change sink and notes it on the owner's
 // trace stream.
 // src: STRING "  SetBackgroundColor: (%d %d %d)\n"
-void Scaleform_GFx_SetBackgroundColorTag_Read(ColorOperation* operation, StateOwner* owner)
+void Scaleform_GFx_SetBackgroundColorTag_Read(ColorOperation* operation, Scaleform::GFx::LoadProcess* owner)
 {
     uint64_t* sink = owner->pAltStream;
     if (sink == 0) {
@@ -4579,7 +4592,6 @@ void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(uint64_t self, uint64_t newSi
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
-    return;
 }
 
 // @f4 0x142317440  Scaleform/kernel/sf_array.h:176
@@ -4693,9 +4705,8 @@ public:
 
 void Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, uint64_t color)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     reinterpret_cast<DispatchInterface_17*>(self)->SetBackgroundColor(reinterpret_cast<uintptr_t>(&outputValue1));
     self->Flags = (self->Flags | 0x20000);
 }

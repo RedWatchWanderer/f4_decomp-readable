@@ -47,7 +47,7 @@ bool BGSRetargetOnDeleteExtraData_IsCloneable()
 }
 
 // @f4 0x140037290  shared/animation/BGSRetargetOnDeleteExtraData.cpp:44
-struct UnkObject {
+struct BGSRetargetOnDeleteExtraData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_kName;
@@ -55,7 +55,7 @@ struct UnkObject {
     uint8_t bShouldRetarget;
 };
 
-void BGSRetargetOnDeleteExtraData_SkipRetarget(UnkObject* self) {
+void BGSRetargetOnDeleteExtraData_SkipRetarget(BGSRetargetOnDeleteExtraData* self) {
     self->bShouldRetarget = 0;
 }
 

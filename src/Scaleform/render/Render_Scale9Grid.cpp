@@ -1264,7 +1264,6 @@ void Scaleform_Render_Scale9GridTess_cmpSlopes();
 }
 
 namespace Scaleform {
-
 template<class T, int StaticSize, int SID>
 struct ArrayStaticBuffPOD
 {
@@ -1288,7 +1287,6 @@ private:
 };
 
 namespace Render {
-
 struct Image9GridVertex
 {
     float x;
@@ -1298,12 +1296,11 @@ struct Image9GridVertex
 };
 
 namespace Math2D {
-
 inline float SlopeRatio(float x1, float y1, float x2, float y2)
 {
     float bx = x2 - x1;
     float by = y2 - y1;
-    float den = ((float)(bx*bx + by*by) * 2);
+    float den = ((bx*bx + by*by) * 2);
     if (den == 0)
     {
         return 0;
@@ -1313,7 +1310,6 @@ inline float SlopeRatio(float x1, float y1, float x2, float y2)
     if (by > 0) a = 1-a;
     return a - 0.5f;
 }
-
 }
 
 struct Scale9GridTess
@@ -1373,7 +1369,6 @@ void Scaleform_Render_Scale9GridTess_tessellateArea(Scale9GridTess *self, Scale9
         }
     }
 }
-
 }}
 }   // namespace ns_Scaleform_Render_Scale9GridTess_tessellateArea
 

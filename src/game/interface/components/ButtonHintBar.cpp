@@ -589,13 +589,13 @@ uint32_t Value::Scaleform_GFx_Value_IsManagedValue() const
 
 // @f4 0x140a01cc0  game/interface/components/ButtonHintBar.h:38
 // src: reasoned name. An object with a uint8_t field at +0xd1.
-struct FieldHolder_u8_d1 {
+struct ButtonHintBar {
     char unk00[0xd1];
     uint8_t bIsTopButtonBar;  // d1
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t ButtonHintBar_QIsTopButtonBar(const FieldHolder_u8_d1* holder)
+uint8_t ButtonHintBar_QIsTopButtonBar(const ButtonHintBar* holder)
 {
     return holder->bIsTopButtonBar;
 }

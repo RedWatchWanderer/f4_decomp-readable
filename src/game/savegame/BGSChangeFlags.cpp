@@ -237,14 +237,14 @@ struct TESForm {
     uint8_t cFormType; // +0x1A
 };
 
-struct ChangeFlags {
+struct BGSChangeFlags {
     volatile uint32_t iFlags;
     bool HasBit(uint32_t shift) const {
         return (iFlags >> shift) & 1;
     }
 };
 
-bool BGSChangeFlags_ReduceToForcedChanges(ChangeFlags* flagsPtr, TESForm* form) {
+bool BGSChangeFlags_ReduceToForcedChanges(BGSChangeFlags* flagsPtr, TESForm* form) {
     int32_t eformType = form->cFormType;
     uint32_t newFlags = 0;
     bool bcreated = false;

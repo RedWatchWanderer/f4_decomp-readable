@@ -257,9 +257,8 @@ void* BSPreCulledObjects_UpdateIDto3DMap(int, int);
 
 void DeferredDeleter_Add_BSPointerHandle(void* ahRef)
 {
-    Object* spref;
     int tmp2;
-    spref = 0;
+    Object* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ahRef, &spref);
     void* value22 = 0;
     void* value23 = spref;
@@ -274,7 +273,7 @@ void DeferredDeleter_Add_BSPointerHandle(void* ahRef)
             TESObjectREFR_CleanUpNewSpecialRef(value2);
             if (value2->pLoadedData != 0)
             {
-                if ((((uint8_t)(value2->iFormFlags >> 14) & 1)) == 0)
+                if (((uint8_t)(value2->iFormFlags >> 14) & 1) == 0)
                 {
                     BSPreCulledObjects_UpdateIDto3DMap(value2->iFormID, 0);
                 }
@@ -290,7 +289,7 @@ void DeferredDeleter_Add_BSPointerHandle(void* ahRef)
                 }
                 value9 = pactor;
             }
-            if ((((uint8_t)(value2->iFormFlags >> 14) & 1)) == 0 && (value2->m18 & 1) != 0)
+            if (((uint8_t)(value2->iFormFlags >> 14) & 1) == 0 && (value2->m18 & 1) != 0)
             {
                 TESObjectREFR_Events_SendFormDeleteEvent(value2->iFormID);
             }
@@ -298,7 +297,7 @@ void DeferredDeleter_Add_BSPointerHandle(void* ahRef)
             TESForm_RemoveFromDataStructures(value2);
             value2->SetFormID(0, 1);
             Object4* value14 = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
-            BSPointerHandle_TESObjectREFR* result11 = (BSPointerHandle_TESObjectREFR*)(TESObjectREFR_GetHandle(value2, &tmp2));
+            BSPointerHandle_TESObjectREFR* result11 = TESObjectREFR_GetHandle(value2, &tmp2);
             if (result11->iBits != 0)
             {
                 IDDQueueCollection_AddToQueue_BSPointerHandle(&value14->m8, result11, BSTSingletonSDMBase_pinstanceS_ReferenceQueuePolicy);
@@ -453,15 +452,15 @@ void DeferredDeleter_Add_BSCloneReserver(layout::NiPointer_BSCloneReserver* aspC
 
 // @f4 0x140d24430  game/misc/DeferredDeleter.cpp:827
 namespace ns_DeferredDeleter_Add_MuzzleFlash {
-struct DeferredDeleter_Add_MuzzleFlash_Target;
+struct MuzzleFlash;
 struct DeferredDeleter_Add_MuzzleFlash_Manager;
 
-void DDQueueCollection_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Manager* manager, DeferredDeleter_Add_MuzzleFlash_Target* target);
+void DDQueueCollection_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Manager* manager, MuzzleFlash* target);
 
 extern DeferredDeleter_Add_MuzzleFlash_Manager* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
 
 // Forwards the target to the global manager.
-void DeferredDeleter_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Target* apFlash)
+void DeferredDeleter_Add_MuzzleFlash(MuzzleFlash* apFlash)
 {
     DDQueueCollection_Add_MuzzleFlash(BSTSingletonSDMBase_pinstanceS_DDQueueCollection, apFlash);
 }
@@ -853,7 +852,7 @@ unsigned char TESObjectREFR_GetRefPersists();
 unsigned char ReferenceIsPersistent()
 {
 	unsigned char refPersists = TESObjectREFR_GetRefPersists();
-	if ((unsigned char)refPersists)
+	if (refPersists)
 	{
 	Type* v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	if (v0)
@@ -4945,19 +4944,14 @@ void IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
 {
-    __int64 zero;
     union {
         NiRefObject* item;
         unsigned char pad_1[4];
     };
     long refs;
-    NiRefObject** p;
-    int i;
     unsigned char popped;
-    __int64 coll;
-    __int64 vt;
 
-    zero = 0;
+    __int64 zero = 0;
     *(__int64*)self = (__int64)CleanupQueue_vftable_Actor3DQueuePolicy;
 
     do {
@@ -4970,14 +4964,14 @@ __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
         }
     } while (popped != 0);
 
-    coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
+    __int64 coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
     if (coll != 0)
         IDDQueueCollection_UnregisterQueue(coll, self);
 
     BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_dtor(self + 0xe88);
 
-    p = (NiRefObject**)(self + 0x280);
-    i = 63;
+    NiRefObject** p = (NiRefObject**)(self + 0x280);
+    int i = 63;
     do {
         NiRefObject* obj = *--p;
         if (obj != 0) {
@@ -4987,7 +4981,7 @@ __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
         }
     } while (--i >= 0);
 
-    vt = (__int64)IGCQueue_vftable;
+    __int64 vt = (__int64)IGCQueue_vftable;
     *(__int64*)BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy = zero;
     *(__int64*)self = vt;
     return vt;
@@ -5093,19 +5087,14 @@ void IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
 {
-    __int64 zero;
     union {
         NiRefObject* item;
         unsigned char pad_1[4];
     };
     long refs;
-    NiRefObject** p;
-    int i;
     unsigned char popped;
-    __int64 coll;
-    __int64 vt;
 
-    zero = 0;
+    __int64 zero = 0;
     *(__int64*)self = (__int64)CleanupQueue_vftable_CloneReserverQueuePolicy;
 
     do {
@@ -5118,14 +5107,14 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
         }
     } while (popped != 0);
 
-    coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
+    __int64 coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
     if (coll != 0)
         IDDQueueCollection_UnregisterQueue(coll, self);
 
     BSTObjectArena_dtor_BSCloneReserver(self + 0xe88);
 
-    p = (NiRefObject**)(self + 0x280);
-    i = 63;
+    NiRefObject** p = (NiRefObject**)(self + 0x280);
+    int i = 63;
     do {
         NiRefObject* obj = *--p;
         if (obj != 0) {
@@ -5135,7 +5124,7 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
         }
     } while (--i >= 0);
 
-    vt = (__int64)IGCQueue_vftable;
+    __int64 vt = (__int64)IGCQueue_vftable;
     *(__int64*)BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy = zero;
     *(__int64*)self = vt;
     return vt;
@@ -5159,17 +5148,14 @@ void IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
 {
-    __int64 zero;
     union {
     IOTask* item;
     unsigned char pad_1[4]; };
     long refs;
 
-    IOTask** p;
-    int i;
 
 
-    zero = 0;
+    __int64 zero = 0;
     *(__int64*)((self)) = (__int64)CleanupQueue_vftable_QueuedFileQueuePolicy;
 
     unsigned char popped;
@@ -5183,16 +5169,15 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
                 item->DeleteThis(1);
         }
     } while (popped != 0);
-    __int64 coll;
 
-    coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
+    __int64 coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
     if (coll != 0)
         IDDQueueCollection_UnregisterQueue(coll, self);
 
     BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_dtor(self + 0xe88);
 
-    p = (IOTask**)(self + 0x280);
-    i = 63;
+    IOTask** p = (IOTask**)(self + 0x280);
+    int i = 63;
     do {
         IOTask* obj = *--p;
         if (obj != 0) {
@@ -5201,9 +5186,8 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
                 obj->DeleteThis(1);
         }
     } while (--i >= 0);
-    __int64 vt;
 
-    vt = (__int64)IGCQueue_vftable;
+    __int64 vt = (__int64)IGCQueue_vftable;
     *(__int64*)BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy = zero;
     *(__int64*)(self) = vt;
     return vt;
@@ -8276,9 +8260,7 @@ void** BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next(uint8_t*);  // Ri
 
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_MuzzleFlash(Object* object, void** apObj)
 {
-    void** node;
-
-    node = BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next(object->unknown500);
+    void** node = BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next(object->unknown500);
     if (node == NULL)
     {
         return false;
@@ -8409,13 +8391,11 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(uint64_t, uint64_t);
 uint8_t BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BipedAnim(int64_t self,uint64_t apObj)
 
 {
-  int64_t bipedAnim;
-
-  bipedAnim = BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim((uint64_t)(self + 0x800));
+  int64_t bipedAnim = BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim((uint64_t)(self + 0x800));
   if (bipedAnim == 0) {
     return 0;
   }
-  BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList((uint64_t)(bipedAnim),(uint64_t)(apObj));
+  BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList((uint64_t)(bipedAnim),apObj);
   BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim((uint64_t)(self + 0x200),(uint64_t)(bipedAnim));
   return 1;
 }
@@ -8677,7 +8657,7 @@ NiPointer_QueuedFile* BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128
 
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(BSTLocklessQueue_ObjQueueBase* apArg1, Object3* apObj)
 {
-    NiPointer_QueuedFile* pallocedObj = (NiPointer_QueuedFile*)(BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next(apArg1->Free));
+    NiPointer_QueuedFile* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next(apArg1->Free);
     if (pallocedObj == 0)
     {
         return 0;
@@ -9955,7 +9935,7 @@ extern "C" void BSTObjectArena_ClearFront_BSAnimationGraphManager(BSTObjectArena
             delete reinterpret_cast<BSAnimationGraphManager*>(p);
         }
     }
-    self->pCurrHeadPos = self->pCurrHeadPos + 1;
+    ++self->pCurrHeadPos;
     if (self->pCurrHeadPos >= reinterpret_cast<RefCounted**>(self->pHead) + 0x100) {
         BSTObjectArena_RemoveHeadPage_BSAnimationGraphManager(self, abFreeMemory);
     }

@@ -1419,17 +1419,10 @@ static __forceinline void Help_1(int64_t *& saved)
 
 uint64_t Actor_lambda_9a100de1_helper_func_cdecl(BSTSmartPointer_RefrInteraction* aspInteraction)
 {
-
   {
-
     {
-
-
-      RefrInteraction* saved;
-      RefrInteraction* first;
-      RefrInteraction* second;
-      first = aspInteraction->pPtr;
-      saved = aspInteraction->pPtr;
+      RefrInteraction* first = aspInteraction->pPtr;
+      RefrInteraction* saved = aspInteraction->pPtr;
       if (first != 0)
       {
         _InterlockedIncrement((long *)(&first->uiRefCount));
@@ -1444,11 +1437,10 @@ uint64_t Actor_lambda_9a100de1_helper_func_cdecl(BSTSmartPointer_RefrInteraction
           }
       }
 
-      second = aspInteraction->pPtr;
+      RefrInteraction* second = aspInteraction->pPtr;
       if (second != 0)
       {
-        int *secondCountAddr;
-        secondCountAddr = (int *)(reinterpret_cast<uint64_t*>(second) + 1);
+        int *secondCountAddr = (int *)(reinterpret_cast<uint64_t*>(second) + 1);
         if (_InterlockedDecrement((long *)secondCountAddr) == 0)
         {
           (**(code_t **)*reinterpret_cast<uint64_t*>(second))(reinterpret_cast<uint64_t*>(second), 1);
@@ -1661,7 +1653,7 @@ int Actor_lambda_547add61_operator_call(Object* apArg1, bhkNPCollisionObject* ap
         }
     }
     void* result7 = BSFixedString_QString(&apArg2->m_pkSceneObject->m_kName);
-    hknpBodyId* result8 = (hknpBodyId*)(bhkNPCollisionObject_GetBodyId(apArg2, &bodyId));
+    hknpBodyId* result8 = bhkNPCollisionObject_GetBodyId(apArg2, &bodyId);
     hknpBodyManager_setBodyName(apArg1->bodyManager, result8->m_value, result7);
     return BSVisit::Continue;
 }
@@ -2080,7 +2072,6 @@ struct CreatureSounds;
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2288,7 +2279,7 @@ struct CreatureSounds
 unsigned char GetLifeStateStopsAwakeSound(Actor* arActor, CreatureSounds* arCreatureSounds)
 {
 	unsigned char r0 = arActor->IsDead(0);
-	if (!(unsigned char)r0)
+	if (!r0)
 	{
 	unsigned int v0 = arActor->u130 & 0x1e0000;
 	if ((v0) != 0x60000 || !arCreatureSounds->StopLoopWhenUnconscious)
@@ -2923,10 +2914,8 @@ int Object2::Actor_lambda_e166874b_operator_call(EquippedItem* arEquippedItem)
         TaskQueueInterface_QueueReparentWeapon(TaskQueueInterface_pInstance, this->arFunctor->arActor, arEquippedItem->Item_pObject, arEquippedItem->EquipIndex, 0);
         value2 = (Object3*)value;
     }
-    int value3;
-    value3 = arEquippedItem->EquipIndex;
-    Object4* value4;
-    value4 = value2->pprocess;
+    int value3 = arEquippedItem->EquipIndex;
+    Object4* value4 = value2->pprocess;
     tmp.eEvent = 2;
     tmp.EquipIndex = value3;
     AIProcess_NotifyInventoryEvent(value4->m0, &tmp);
@@ -3348,8 +3337,8 @@ static __forceinline void Help_2(unsigned int& v1044, unsigned int& v1004)
 
 __forceinline void Help_3(__int64& v1005, __int64& a0, __int64& v1006, __int64& a1)
 {
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(a1)) + 8));
+    v1005 = *(__int64*)((char*)(a0));
+    v1006 = *(__int64*)((char*)(a1) + 8);
 }
 
 static __forceinline bool Cond_1(__int64 v1008)
@@ -3373,36 +3362,36 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
     unsigned char v1032;
     __int64 v1041;
     unsigned int v1044;
-    v1004 = (unsigned int)((int)1);
-    if ((__int64)(apContObj) == (__int64)0) goto LType;
+    v1004 = (unsigned int)(1);
+    if (apContObj == (__int64)0) goto LType;
     Help_3(v1005, self, v1006, apContObj);
     unsigned int v1007;
-    v1007 = (unsigned int)(*(int*)((char*)((__int64)(apContObj))));
-    *(__int64*)((char*)(v1005)) = (__int64)(v1006);
-    v1008 = (__int64)(*(__int64*)((char*)(v1005) + 8));
+    v1007 = (unsigned int)(*(int*)((char*)(apContObj)));
+    *(__int64*)((char*)(v1005)) = v1006;
+    v1008 = *(__int64*)((char*)(v1005) + 8);
     if (v1008 != (__int64)0) {
-        v1007 = (unsigned int)((v1007 < v1004) ? v1004 : v1007);
+        v1007 = (v1007 < v1004) ? v1004 : v1007;
         *(int*)((char*)(v1008) + 32) = (int)(v1007);
     }
-    v1009 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-    v1010 = (__int64)((*(__int64*)((char*)((__int64)(self)) + 8)));
-    v1011 = (__int64)(*(__int64*)((char*)(v1009)));
+    v1009 = *(__int64*)((char*)(self));
+    v1010 = (*(__int64*)((char*)(self) + 8));
+    v1011 = *(__int64*)((char*)(v1009));
     if (v1011 == (__int64)0) goto LCopy;
     (*(__int64*)((char*)(v1011)));
-    v1017 = (unsigned char)((TESForm*)(v1011))->s48((__int64)((__int64)(apContObj)), (__int64)(v1005), (int)((int)(v1007)));
+    v1017 = ((TESForm*)(v1011))->s48(apContObj, v1005, (int)(v1007));
     if (v1017 == (unsigned char)0) goto LCopy;
-    v1026 = (__int64)(*(__int64*)((char*)(v1009)));
+    v1026 = *(__int64*)((char*)(v1009));
     (*(__int64*)((char*)(v1026)));
-    v1032 = (unsigned char)((MagicItem*)(v1026))->s113();
+    v1032 = ((MagicItem*)(v1026))->s113();
     if (v1032 != (unsigned char)0) {
-        v1041 = (__int64)(*(__int64*)((char*)(v1009)));
-        *(__int64*)((char*)(v1010)) = (__int64)(v1041);
-        v1004 = (unsigned int)((unsigned int)0);
+        v1041 = *(__int64*)((char*)(v1009));
+        *(__int64*)((char*)(v1010)) = v1041;
+        v1004 = (unsigned int)0;
     }
     LCopy:;
     LType:;
-    v1044 = (unsigned int)(v1004);
-    return (int)((int)(v1044));
+    v1044 = v1004;
+    return (int)(v1044);
 }
 }   // namespace ns_Actor_lambda_36dd7852_operator_call
 
@@ -3492,7 +3481,6 @@ struct Type5_8
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -3669,7 +3657,7 @@ unsigned int Actor_lambda_89d643fa_operator_call(Object* apThis, EquippedItem* a
 	{
 	unsigned int v2 = p202->u18 < v1->uiinventoryCount->u0 ? p202->u18 : v1->uiinventoryCount->u0;
 	p202->u18 = v2;
-	v1->uiinventoryCount->u0 = v1->uiinventoryCount->u0 - v2;
+	v1->uiinventoryCount->u0 -= v2;
 	unsigned int u182 = arEquippedItem->EquipIndex;
 	unsigned __int64 r0 = v1->__this->V162(arEquippedItem, v2, p202);
 	Actor_AdjustArrowsInQuiver(v1->__this, r0, u182, 0);
@@ -4123,7 +4111,7 @@ int Actor_lambda_299ca26b_operator_call(Source* source, Actor* arEquippedWeapon)
         VATS* vats = BSTSingletonSDMBase_pinstanceS_VATS;
         float delta = appTimer_fDelta;
         if (vats->eMode == ::VATS::VATS_PLAYBACK && referenceHolder->__this == vats->spVATSTarget)
-            delta = delta * vats->GetUpdateMult(referenceHolder->__this);
+            delta *= vats->GetUpdateMult(referenceHolder->__this);
         flash->Update(delta, referenceHolder->__this);
     }
     return BSContainer::Continue;
@@ -4278,7 +4266,7 @@ uint32_t Actor_lambda_6c638dbb_operator_call(char* self, char* arEquippedItem)
 namespace ns_Actor_lambda_80a476fc_operator_call {
 struct Actor;
 struct ItemInstance;
-struct EquippedObject;
+struct BGSEquipSlot;
 struct InventoryManager;
 
 struct UnequipObjectFunctor
@@ -4288,9 +4276,9 @@ struct UnequipObjectFunctor
 
 extern InventoryManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
-EquippedObject* BGSEquipType_GetEquipSlot_uint(ItemInstance* instance, uint32_t slot);
+BGSEquipSlot* BGSEquipType_GetEquipSlot_uint(ItemInstance* instance, uint32_t slot);
 void ActorEquipManager_UnequipObject(InventoryManager* manager, Actor* actor, ItemInstance* instance, uint32_t count,
-                  EquippedObject* equipped, int32_t slot, bool silent, bool force,
+                  BGSEquipSlot* equipped, int32_t slot, bool silent, bool force,
                   bool playSound, bool defer, void* request);
 
 struct EquipVisitor
@@ -4303,7 +4291,7 @@ struct EquipVisitor
 
 uint32_t EquipVisitor::Actor_lambda_80a476fc_operator_call(uint32_t aSlotIndex)
 {
-    EquippedObject* equipped = BGSEquipType_GetEquipSlot_uint(object, aSlotIndex);
+    BGSEquipSlot* equipped = BGSEquipType_GetEquipSlot_uint(object, aSlotIndex);
     ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, arPostProcessFunc->pActor, object, 1, equipped, -1,
                   false, false, true, false, nullptr);
     return BSContainer::Continue;
@@ -4478,7 +4466,7 @@ void TaskQueueInterface_QueueReparentWeapon(unsigned __int64, unsigned __int64, 
 unsigned int Actor_lambda_db719a40_operator_call(Object* apThis, EquippedItem* arEquippedItem)
 {
 	Type3_0* v0 = arEquippedItem->Item_pObject;
-	if (arEquippedItem->Item_pObject->cFormType == (unsigned char)apThis->aeFormType->u0)
+	if (arEquippedItem->Item_pObject->cFormType == apThis->aeFormType->u0)
 	{
 	if (v0)
 	{
@@ -5313,7 +5301,6 @@ void AllocateSufficient_SpellItem_BSTSmallArrayHeapAllocator_8(uint64_t arArray,
     localState1.value2 = arArray;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable);
     BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), (value2 & ~(1u << 31)), (value1 + static_cast<uint32_t>(auiNumToAdd)), 8);
-    return;
 }
 
 // @f4 0x140dd0810  bscore/BSTScatterTable.h:606
@@ -8485,12 +8472,12 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     unsigned int v1062;
 
 
-    v1006 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 16));
+    v1006 = (unsigned int)(*(int*)((char*)(self) + 16));
     ;
-    v1008 = (__int64)((__int64)(functor));
-    v1009 = (__int64)((__int64)(self));
+    v1008 = functor;
+    v1009 = self;
     ;
-    v1010.rz_v = (__int64)(((BA_167e*)((__int64)(self)))->begin()); v1007 = (__int64)(((BA_167e*)((__int64)(self)))->end());
+    v1010.rz_v = (__int64)(((BA_167e*)(self))->begin()); v1007 = (__int64)(((BA_167e*)(self))->end());
     ;
     ;
     ;
@@ -8500,38 +8487,38 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     ;
     if (v1010.rz_v != v1007) {
         do {
-            v1013 = (__int64)(*(__int64*)((char*)(v1008)));
-            rz_v2 = (__int64)(*(__int64*)((char*)(v1010.rz_v)));
+            v1013 = *(__int64*)((char*)(v1008));
+            rz_v2 = *(__int64*)((char*)(v1010.rz_v));
             v1015 = (unsigned int)(*(unsigned char*)((char*)(v1013)));
-            if ((unsigned char)*(unsigned char*)((char*)(rz_v2) + 26) == (unsigned char)(v1015)) {
-                v1016 = (__int64)(*(__int64*)((char*)(v1008) + 8));
-                v1017 = (__int64)(*(__int64*)((char*)(v1010.rz_v) + 32));
-                v1018 = (__int64)(*(__int64*)((char*)(v1016)));
-                v1019 = (__int64)(*(__int64*)((char*)(v1018)));
-                v1020 = (__int64)(*(__int64*)((char*)(v1019)));
-                if ((__int64)*(__int64*)((char*)(v1017) + 16) == v1020) {
-                    v1021 = (__int64)(*(__int64*)((char*)(v1018) + 8));
+            if (*(unsigned char*)((char*)(rz_v2) + 26) == (unsigned char)(v1015)) {
+                v1016 = *(__int64*)((char*)(v1008) + 8);
+                v1017 = *(__int64*)((char*)(v1010.rz_v) + 32);
+                v1018 = *(__int64*)((char*)(v1016));
+                v1019 = *(__int64*)((char*)(v1018));
+                v1020 = *(__int64*)((char*)(v1019));
+                if (*(__int64*)((char*)(v1017) + 16) == v1020) {
+                    v1021 = *(__int64*)((char*)(v1018) + 8);
                     v1022 = (unsigned int)(*(int*)((char*)(v1021)));
-                    v1023 = (unsigned int)(((unsigned int)*(int*)((char*)(v1017) + 24) < v1022) ? (unsigned int)*(int*)((char*)(v1017) + 24) : v1022);
+                    v1023 = ((unsigned int)*(int*)((char*)(v1017) + 24) < v1022) ? (unsigned int)*(int*)((char*)(v1017) + 24) : v1022;
                     *(int*)((char*)(v1017) + 24) = (int)(v1023);
-                    v1024 = (__int64)(*(__int64*)((char*)(v1018) + 8));
+                    v1024 = *(__int64*)((char*)(v1018) + 8);
                     *(int*)((char*)(v1024)) -= (int)(v1023);
-                    v1025 = (__int64)(*(__int64*)((char*)(v1018) + 16));
+                    v1025 = *(__int64*)((char*)(v1018) + 16);
                     v1026.rz_v = (unsigned int)(*(int*)((char*)(v1010.rz_v) + 24));
-                    v1027 = (__int64)(*(__int64*)((char*)(v1025)));
-                    v1032 = (__int64)((Actor*)(v1025))->GetBiped((int)((int)(v1023)), (__int64)(v1017));
-                    v1041 = (__int64)(*(__int64*)((char*)(v1018) + 16));
+                    v1027 = *(__int64*)((char*)(v1025));
+                    v1032 = ((Actor*)(v1025))->GetBiped((int)(v1023), v1017);
+                    v1041 = *(__int64*)((char*)(v1018) + 16);
 
-                    v1043 = (__int64)(v1032);
-                    rz_v3 = (unsigned int)(v1026.rz_v);
-                    Actor_AdjustArrowsInQuiver((__int64)(v1041), (__int64)(v1043), (int)((int)(rz_v3)), (int)((int)(((unsigned int)((unsigned int)0)))));
+                    v1043 = v1032;
+                    rz_v3 = v1026.rz_v;
+                    Actor_AdjustArrowsInQuiver(v1041, v1043, (int)(rz_v3), (int)(((unsigned int)0)));
                 }
             }
-            v1010.rz_v = (__int64)(v1010.rz_v + (__int64)40);
+            v1010.rz_v = v1010.rz_v + (__int64)40;
         } while (v1010.rz_v != v1007);
     }
-    v1062 = (unsigned int)((int)1);
-    return (int)((int)(v1062));
+    v1062 = (unsigned int)(1);
+    return (int)(v1062);
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6952106a
 
@@ -9956,7 +9943,7 @@ int32_t BSTArray_ForEach_FindObjRefIDFunctor(BSTArray_BGSInventoryItem* self, Fi
                 else
                     functor->bFound = true;
             }
-            keep = functor->bFound == false;
+            keep = !functor->bFound;
             if (keep != 1)
                 break;
         }
@@ -11124,7 +11111,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_GetAnimCharacterFunctor(BSAni
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -11549,32 +11536,29 @@ uint32_t Actor_ForEachAttackState_lambda_86b9eb0a(uint8_t* self, uint64_t arFunc
     uint64_t l28[2];
     uint64_t l18[2];
     uint8_t h8;
-    uint64_t h10;
-    uint64_t t0;
-    uint32_t result;
     uint64_t t2;
     uint64_t t3;
     uint64_t r4;
     uint64_t t5;
-    t0 = *(uint64_t *)&((fields::Actor *)self)->pCurrentProcess;
-    *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h8;
+    uint64_t t0 = *(uint64_t *)&((fields::Actor *)self)->pCurrentProcess;
+    *l28 = (uint64_t)&h8;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = arFunctor;
-    h10 = (uint64_t)(l28);
+    uint64_t h10 = (uint64_t)(l28);
     h8 = (uint8_t)0x0;
-    result = (uint32_t)AIProcess_ForEachEquippedItem_lambda_b8a506a9(t0, (uint8_t)0x2b, (uint8_t*)&h10);
+    uint32_t result = (uint32_t)AIProcess_ForEachEquippedItem_lambda_b8a506a9(t0, (uint8_t)0x2b, (uint8_t*)&h10);
     if (result == 1 && h8 == 0 && (*(uint32_t*)(self + 0x130) & 0xe000000) != 0) {
         BGSObjectInstance_ctor_TESForm(((uint8_t*)l18), 0, 0);
         uint32_t state = (*(uint32_t*)(self + 0x130) >> 25) & 7;
         if (state >= 9 && state <= 11) {
-            t2 = *(uint64_t*)((uint8_t*)(uint8_t*)arFunctor);
-            t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
+            t2 = *(uint64_t*)((uint8_t*)arFunctor);
+            t3 = *(uint64_t*)((uint8_t*)t2);
             r4 = (uint64_t)(&((Actor *)t2)->GetBiped());
-            ((void (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x768))(*(uint64_t*)((uint8_t*)(uint8_t*)arFunctor), r4, BGSEquipIndex_DEFAULT);
+            ((void (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)t3 + 0x768))(*(uint64_t*)((uint8_t*)arFunctor), r4, BGSEquipIndex_DEFAULT);
         }
         t5 = *(uint64_t*)((uint8_t*)l18 + 0x8);
-        if ((t5 != (uint64_t)0)) {
-            if ((_InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8)) == 0)) {
-                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5)))(t5, 1);
+        if (t5 != (uint64_t)0) {
+            if (_InterlockedDecrement((long*)((uint8_t*)t5 + 0x8)) == 0) {
+                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t5)))(t5, 1);
             }
         }
         return BSContainer::Continue;
@@ -12962,7 +12946,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -12986,15 +12970,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall Actor_lambda_05b5fd17_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_345806c1(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -13408,15 +13392,15 @@ struct FormEntryArray
 };
 
 struct Object;
-struct FormCollection;
+struct AIProcess;
 struct FormRegistry;
 
 extern FormRegistry* TaskQueueInterface_pInstance;
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(FormCollection* collection);
-FormEntryArray* AIProcess_GetEquippedItemArray(FormCollection* collection);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* collection);
+FormEntryArray* AIProcess_GetEquippedItemArray(AIProcess* collection);
 void TaskQueueInterface_QueueAttachTorch(FormRegistry* registry, Object* target, Form* form, uint32_t flags);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_67fe10fa(FormCollection* collection, uint8_t aeFormType, Object* const& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_67fe10fa(AIProcess* collection, uint8_t aeFormType, Object* const& arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(collection);
     if (lock)
@@ -13505,11 +13489,11 @@ struct BSTArray_EquippedItem
 	EquippedItem* end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
-struct Owner;
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* self) throw();
-BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(Owner* self) throw();
+struct AIProcess;
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* self) throw();
+BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(AIProcess* self) throw();
 
-int AIProcess_ForEachEquippedItem_lambda_6c638dbb(Owner* self, uint8_t aeFormType)
+int AIProcess_ForEachEquippedItem_lambda_6c638dbb(AIProcess* self, uint8_t aeFormType)
 {
 	BSAutoLock guard(AIProcess_GetEquippedItemArrayLock(self));
 	BSTArray_EquippedItem* list = AIProcess_GetEquippedItemArray(self);
@@ -13693,7 +13677,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -13717,15 +13701,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall Actor_lambda_8d7d4a04_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_b8a506a9(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -13840,7 +13824,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -13864,15 +13848,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall Actor_lambda_f6f6bef4_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_d7252f00(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -14219,13 +14203,13 @@ struct TESObjectREFR {
     BGSInventoryList* pInventoryList;
 };
 
-struct EntryVisitor;
+struct CalcEquippedWeightFunctor;
 
 bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
-uint32_t CalcEquippedWeightFunctor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
+uint32_t CalcEquippedWeightFunctor_operator_call(CalcEquippedWeightFunctor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
+void EntryOwner_VisitEntries(TESObjectREFR* owner, CalcEquippedWeightFunctor* arFunctor)
 {
     BGSInventoryList* list = owner->pInventoryList;
     if (!list)
@@ -14667,7 +14651,7 @@ struct OptionalSpinLockGuard
     BSSpinLock* lock;
 };
 
-struct EntryOwner;
+struct AIProcess;
 struct EntryContainer;
 struct EntryKey;
 
@@ -14678,12 +14662,12 @@ struct EntryMatcher
     EntryKey* const* arFunctor;
 };
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(EntryOwner* owner) throw();
-EntryContainer* AIProcess_GetEquippedItemArray(EntryOwner* owner) throw();
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner) throw();
+EntryContainer* AIProcess_GetEquippedItemArray(AIProcess* owner) throw();
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dee7d91d(EntryContainer* container, EntryMatcher* matcher) throw();
 
 // Under the owner's lock, visits its entries with type 0x2b and the given key; 1 when there are none.
-uint32_t AIProcess_ForEachEquippedWeapon_lambda_8c509d59(EntryOwner* owner, EntryKey* key)
+uint32_t AIProcess_ForEachEquippedWeapon_lambda_8c509d59(AIProcess* owner, EntryKey* key)
 {
     EntryKey* target = key;
     uint8_t type = 0x2b;
@@ -14873,9 +14857,9 @@ int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_FindObjRefIDFunctor(Find
 // @f4 0x140dd8be0  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_FindNPCActorInFactionFunctor {
 struct Form;
-struct ReferenceVisitor;
+struct FindNPCActorInFactionFunctor;
 
-uint32_t FindNPCActorInFactionFunctor_operator_call(ReferenceVisitor* visitor, Form* entry);
+uint32_t FindNPCActorInFactionFunctor_operator_call(FindNPCActorInFactionFunctor* visitor, Form* entry);
 
 struct FormArray
 {
@@ -14898,10 +14882,10 @@ struct TESDataHandler
 {
     uint8_t cellState[0x68];
     FormArray lists[1];
-    void ForEachFormOfType(int32_t category, ReferenceVisitor* visitor) const;
+    void ForEachFormOfType(int32_t category, FindNPCActorInFactionFunctor* visitor) const;
 };
 
-void TESDataHandler::ForEachFormOfType(int32_t aeType, ReferenceVisitor* arFunc) const
+void TESDataHandler::ForEachFormOfType(int32_t aeType, FindNPCActorInFactionFunctor* arFunc) const
 {
     const FormArray& list = lists[aeType];
     Form** current = list.GetIterator(0);
@@ -15641,13 +15625,13 @@ void BGSBodyPartData_ForEachPart_lambda_af75cfe1(uint64_t self, uint64_t arFunct
     uint64_t loopValue2 = static_cast<uint64_t>(0x1a);
     for (;;) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value321 == 0)) {
+        if (value321 != 0) {
             const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arFunctor);
             BGSBodyPart_RemoveOnCrippleArtObject(value321, value401);
         }
         loopValue1 = (loopValue1 + 8);
         loopValue2 = (loopValue2 - 1);
-        if (!(loopValue2 != 0)) {
+        if (loopValue2 == 0) {
             break;
         }
     }
@@ -19818,12 +19802,10 @@ struct BSTScatterTableBase
 unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_2(&slot, *(unsigned int*)aKey, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_Actor(self, self->pTable, index, aKey, aValue, arPreviousValue);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_Actor(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSTFreeListElem(self);

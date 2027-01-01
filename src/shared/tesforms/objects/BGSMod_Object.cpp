@@ -432,7 +432,7 @@ BGSMod::Attachment::Mod::Mod() throw()
 
 // @f4 0x1402f1920  shared/tesforms/objects/BGSMod_Object.cpp:205
 namespace ns_BGSMod_Attachment_Mod_ctor_Data {
-struct AttachmentConfig;
+struct BGSMod_Attachment_Mod_Data;
 class TESFileArray;
 struct TESForm
 {
@@ -510,7 +510,7 @@ void BGSLocalizedString_ctor(const char** name);
 void TESDescription_ctor(TESDescription* description);
 void BGSModelMaterialSwap_ctor(Model* model);
 void BGSAttachParentArray_ctor(BGSAttachParentArray* parents);
-void BGSMod_Attachment_Mod_Set(Mod* mod, const AttachmentConfig* config);
+void BGSMod_Attachment_Mod_Set(Mod* mod, const BGSMod_Attachment_Mod_Data* config);
 
 inline void InitializeModel(Model* model)
 {
@@ -519,14 +519,14 @@ inline void InitializeModel(Model* model)
     model->uiSize = 0;
 }
 
-inline void ApplyConfig(Mod* mod, const AttachmentConfig* config)
+inline void ApplyConfig(Mod* mod, const BGSMod_Attachment_Mod_Data* config)
 {
     mod->data.rank = 0;
     mod->form.cFormType = OMOD_ID;
     BGSMod_Attachment_Mod_Set(mod, config);
 }
 
-Mod* BGSMod_Attachment_Mod_ctor_Data(Mod* mod, const AttachmentConfig* arData)
+Mod* BGSMod_Attachment_Mod_ctor_Data(Mod* mod, const BGSMod_Attachment_Mod_Data* arData)
 {
     TESForm_ctor(&mod->form);
     mod->fullName.vtable = TESFullName_vftable;
@@ -1465,7 +1465,7 @@ struct Mod
 
 void BGSMod_Attachment_Mod_InitializeData(Mod* apThis)
 {
-	apThis->uc6 = apThis->uc6 & 0xfc;
+	apThis->uc6 &= 0xfc;
 	apThis->uc2 = 0;
 }
 }   // namespace ns_BGSMod_Attachment_Mod_InitializeData
@@ -2209,7 +2209,6 @@ void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arM
     const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     localState1.value2 = arModA;
     TESDataHandler_ForEachFormOfType_lambda_6a926313(value4, OMOD_ID, reinterpret_cast<uintptr_t>(&localState1));
-    return;
 }
 
 // @f4 0x1402f2b10  shared/tesforms/objects/BGSMod_Object.cpp:1073
@@ -3023,9 +3022,8 @@ uint64_t BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(NiAVObject*, uint64
 
 uint64_t BGSMod_DetachParentsAddedByNode(layout::NiPointer_NiAVObject* arspNode, uint64_t arRoot)
 {
-    uint64_t outputValue1;
     NiAVObject* value1 = arspNode->m_pObject;
-    outputValue1 = arRoot;
+    uint64_t outputValue1 = arRoot;
     const uint64_t callResult1 = BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
@@ -3040,7 +3038,7 @@ bool BGSMod_Object_lambda_1f42233b_operator_call(uint64_t *self,int64_t *apObjec
   uint32_t niNode;
   int64_t ppotParent;
 
-  if (apObject != (int64_t *)0x0) {
+  if (apObject != nullptr) {
     ppotParent = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(apObject)->IsNode());
     if ((ppotParent != 0) && (ppotParent != *(int64_t *)*self)) {
       niNode = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(ppotParent),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
@@ -5403,8 +5401,7 @@ uint64_t BGSTypedKeywordValue_2_Load_uint(uint64_t, uint32_t, uint64_t);
 
 void BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uint64_t apOwner)
 {
-    uint32_t uitempint;
-    uitempint = 0;
+    uint32_t uitempint = 0;
     TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&uitempint), 4);
     const uint32_t value3 = uitempint;
     BGSTypedKeywordValue_2_Load_uint(self, value3, apOwner);
@@ -5470,31 +5467,31 @@ void BGSTypedKeywordValue_5_Load(BGSTypedKeywordValue* self, int auiID, __int64 
     __int64 v1051;
     unsigned int v1064;
     __int64 v1065;
-    v1002 = (unsigned int)((unsigned int)(auiID));
+    v1002 = (unsigned int)(auiID);
     v1003 = self;
     v_lh1 = (int)((unsigned int)(v1002));
     if ((unsigned int)(auiID) != (unsigned int)0) {
-        if ((__int64)(apOwner) != (__int64)0) {
-            v1004 = (unsigned int)((int)(-1));
-            v1005 = (__int64)((__int64)(apOwner));
-            file = (__int64)TESForm_GetFile((__int64)(v1005), (int)((int)(v1004)));
-            v1019 = (__int64)((__int64)&v_lh1);
-            v1020 = (__int64)(file);
-            TESForm_AddCompileIndex((__int64)(v1019), (__int64)(v1020));
+        if (apOwner != (__int64)0) {
+            v1004 = (unsigned int)(-1);
+            v1005 = apOwner;
+            file = TESForm_GetFile(v1005, (int)(v1004));
+            v1019 = (__int64)&v_lh1;
+            v1020 = file;
+            TESForm_AddCompileIndex(v1019, v1020);
             v1034 = (unsigned int)(v_lh1);
-            formByNumericID = (__int64)TESForm_GetFormByNumericID((int)((int)(v1034)));
-            v1048 = (__int64)((__int64)BGSKeyword_RTTI_Type_Descriptor);
-            v1049 = (__int64)((__int64)TESForm_RTTI_Type_Descriptor);
-            v1050 = (unsigned int)((unsigned int)0);
-            v1051 = (__int64)(formByNumericID);
-            v1002 = (__int64)RTDynamicCast((__int64)(v1051), (int)((int)(v1050)), (__int64)(v1049), (__int64)(v1048), (int)((int)0));
+            formByNumericID = TESForm_GetFormByNumericID((int)(v1034));
+            v1048 = (__int64)BGSKeyword_RTTI_Type_Descriptor;
+            v1049 = (__int64)TESForm_RTTI_Type_Descriptor;
+            v1050 = (unsigned int)0;
+            v1051 = formByNumericID;
+            v1002 = RTDynamicCast(v1051, (int)(v1050), v1049, v1048, 0);
         }
     }
     if (v1002 != (__int64)0) {
-        v1064 = (unsigned int)((int)5);
-        v1065 = (__int64)(v1002);
-        v1002 = (__int64)BGSKeyword_GetIndexForTypedKeyword((__int64)(v1065), (int)((int)(v1064)));
-        v1003->KeywordIndex = (unsigned short)((unsigned short)(v1002));
+        v1064 = (unsigned int)(5);
+        v1065 = v1002;
+        v1002 = BGSKeyword_GetIndexForTypedKeyword(v1065, (int)(v1064));
+        v1003->KeywordIndex = (unsigned short)(v1002);
     }
 }
 }   // namespace ns_BGSTypedKeywordValue_5_Load

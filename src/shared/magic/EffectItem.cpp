@@ -284,22 +284,22 @@ struct ObjectBufferRange {
     void* data;
     uint32_t size;
 };
-struct OwnedObjectNodes {
+struct TESCondition {
     void* pHead;
 };
 struct EffectItem {
     ObjectBufferRange primary;
     ObjectBufferRange secondary;
-    OwnedObjectNodes Conditions;
+    TESCondition Conditions;
 };
 
-extern void TESCondition_ClearAllConditionItems(OwnedObjectNodes* nodes);
-extern void TESCondition_dtor(OwnedObjectNodes* nodes);
+extern void TESCondition_ClearAllConditionItems(TESCondition* nodes);
+extern void TESCondition_dtor(TESCondition* nodes);
 
 // src: reasoned name; clears the owned nodes before destroying their list storage.
 void DestroyDualBufferContext(EffectItem* context)
 {
-    OwnedObjectNodes* nodes = &context->Conditions;
+    TESCondition* nodes = &context->Conditions;
     TESCondition_ClearAllConditionItems(nodes);
     TESCondition_dtor(nodes);
 }

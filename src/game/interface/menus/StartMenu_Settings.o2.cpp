@@ -156,14 +156,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int nsStartMenu_Settings_MarkAsShownFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_nsStartMenu_Settings_MarkAsShownFunctor(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_nsStartMenu_Settings_MarkAsShownFunctor(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* pform : list) {
         if (pform != nullptr && nsStartMenu_Settings_MarkAsShownFunctor_operator_call(context, pform) == BSContainer::Stop) {

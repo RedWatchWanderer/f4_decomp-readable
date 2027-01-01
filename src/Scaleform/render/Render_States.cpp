@@ -188,7 +188,7 @@ void** Scaleform_Render_StateData_Interface_Value_scalar_deleting_dtor(void** ap
 // @f4 0x142326490  Scaleform/render/Render_States.cpp:87
 void Scaleform_Render_MaskNodeState_Interface_AddRef(uint64_t self, uint64_t data, uint64_t b)
 {
-    if (!(static_cast<uint32_t>(b) == 1)) {
+    if (static_cast<uint32_t>(b) != 1) {
         *reinterpret_cast<uint64_t*>(data + 0x8) = (*reinterpret_cast<const uint64_t*>(data + 0x8) + 1);
     }
 }
@@ -196,7 +196,7 @@ void Scaleform_Render_MaskNodeState_Interface_AddRef(uint64_t self, uint64_t dat
 // @f4 0x1423264a0  Scaleform/render/Render_States.cpp:71
 void Scaleform_Render_OrigScale9ParentState_Interface_AddRef(uint64_t self, uint64_t data, uint64_t b)
 {
-    if (!(static_cast<uint32_t>(b) == 1)) {
+    if (static_cast<uint32_t>(b) != 1) {
         *reinterpret_cast<uint64_t*>(data + 0x8) = (*reinterpret_cast<const uint64_t*>(data + 0x8) + 1);
     }
 }
@@ -253,13 +253,17 @@ uint64_t Scaleform_Render_FilterState_GetFilterCount_Owner::Scaleform_Render_Fil
 
 // @f4 0x142326500  Scaleform/render/Render_States.cpp:113
 // Stand-in for the object whose pointer field at offset 8 this accessor returns.
-struct Unk {
+namespace Scaleform {
+namespace Render {
+struct FilterState {
     void* unk00;
     void* unk08;
 };
+}
+}
 
 // Returns the pointer stored at offset 8 of the object.
-void* Scaleform_Render_FilterState_GetFilters(Unk* obj) {
+void* Scaleform_Render_FilterState_GetFilters(Scaleform::Render::FilterState* obj) {
     return obj->unk08;
 }
 

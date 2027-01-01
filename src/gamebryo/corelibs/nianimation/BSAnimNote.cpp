@@ -60,7 +60,6 @@ void NiObject_LinkObject();
 void BSAnimNote_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c47d00  gamebryo/corelibs/nianimation/BSAnimNote.cpp:90
@@ -424,7 +423,6 @@ void NiObject_IsEqual();
 void BSAnimNotes_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141c480d0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:165
@@ -598,7 +596,6 @@ void BSAnimNotes_CreateObject();
 void CreateNS_BSAnimNotes_Create(void)
 {
     BSAnimNotes_CreateObject();
-    return;
 }
 
 // @f4 0x141c482d0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36

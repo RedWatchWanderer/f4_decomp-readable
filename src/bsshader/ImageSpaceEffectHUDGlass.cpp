@@ -175,7 +175,7 @@ void ImageSpaceEffectHUDGlass_dtor(ImageSpaceEffectHUDGlass* apArg1)
             }
             (*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)i) * 8))) = 0;
         }
-        i = i + 1;
+        ++i;
     } while ((i) < 8);
     ImageSpaceEffect_dtor(apArg1);
 }
@@ -791,13 +791,15 @@ struct BSImagespaceShaderHUDGlassCopy {
     void SetupGeometry(uint32_t technique);
 };
 
-struct ShaderBufferLayout {
+namespace BSGraphics {
+struct PixelShader {
     uint8_t GetParameterIndex(uint32_t parameter) const
     {
         const size_t parameterOffset = 0x58;
         return *(reinterpret_cast<const uint8_t*>(this) + parameterOffset + parameter);
     }
 };
+}
 
 struct ShaderBufferSlot {
     GpuBuffer* pBuffer;
@@ -853,7 +855,7 @@ struct GraphicsDevice {
 };
 
 extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
-extern ShaderBufferLayout* BSShader_pCurrentPixelShader;
+extern BSGraphics::PixelShader* BSShader_pCurrentPixelShader;
 extern Float4 BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
 struct ShaderPassState;
 extern ShaderPassState BSGraphics_gRenderTargetManager;
@@ -863,12 +865,12 @@ extern uint32_t BSShaderManager_St_uiPipboyScreenTarget;
 void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(ShaderPassState* state, uint32_t a, uint32_t b, uint32_t c, bool d);
 void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(ShaderPassState* state, uint32_t a, uint32_t b, uint32_t c);
 
-ShaderBufferSlot* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
+ShaderBufferSlot* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const BSGraphics::PixelShader* layout, int32_t bank);
 void BSGraphics_CheckCurrentThread();
 
 void BSImagespaceShaderHUDGlassCopy::SetupGeometry(uint32_t)
 {
-    ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
+    BSGraphics::PixelShader* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
     ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (slot->pBuffer) {

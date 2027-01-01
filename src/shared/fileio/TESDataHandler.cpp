@@ -1211,13 +1211,13 @@ inline float FloatFloor(float afVal)
 }
 inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
 inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
-struct Obj;
+struct TESDataHandler;
 
 
-void TESDataHandler_GetCellFromCellCoord(Obj* self, int a, int b, uint64_t c, uint8_t flag);
+void TESDataHandler_GetCellFromCellCoord(TESDataHandler* self, int a, int b, uint64_t c, uint8_t flag);
 
 
-void TESDataHandler_GetCellFromWorldCoord(Obj* self, float afX, float afY, uint64_t apWorldSpace, bool abCreateCell)
+void TESDataHandler_GetCellFromWorldCoord(TESDataHandler* self, float afX, float afY, uint64_t apWorldSpace, bool abCreateCell)
 {
     int iCellX = WorldToCellCoord(afX);
     int iCellY = WorldToCellCoord(afY);
@@ -1240,8 +1240,8 @@ int64_t TESDataHandler_GetCellFromCellCoord(uint64_t self,int aiX,int aiY,int64_
     if (value1 != 0) {
       return value1;
     }
-    if ((TESDataHandler_bSaveLoad == '\0') && (abCreateCell != '\0')) {
-      value1 = TESDataHandler_NewCell((uint64_t)(self),(uint64_t)(""),(uint32_t)(aiX),(uint32_t)(aiY),(uint64_t)(apWorldSpace));
+    if ((TESDataHandler_bSaveLoad == '\0') && abCreateCell) {
+      value1 = TESDataHandler_NewCell(self,(uint64_t)(""),(uint32_t)(aiX),(uint32_t)(aiY),(uint64_t)(apWorldSpace));
       return value1;
     }
   }
@@ -1824,37 +1824,21 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateHazardAtLocation(TESBoundOb
 // @f4 0x140115390  shared/fileio/TESDataHandler.cpp:3533
 namespace ns_TESDataHandler_GetListFile {
 int64_t TESDataHandler_GetListFile(int64_t self,int64_t pname)
-
 {
-
-  int64_t *value1;
-
   int64_t value2;
-
   int value3;
-
-  value1 = (int64_t *)(self + 0xfb0);
+  int64_t *value1 = (int64_t *)(self + 0xfb0);
 
   if (pname != 0) {
-
-    for (; (value1 != (int64_t *)0x0 && (value2 = *value1, value2 != 0));
-
+    for (; (value1 != nullptr && (value2 = *value1, value2 != 0));
         value1 = (int64_t *)value1[1]) {
-
       value3 = _stricmp((const char*)(pname), (const char*)(value2 + 0x70));
-
       if (value3 == 0) {
-
         return value2;
-
       }
-
     }
-
   }
-
   return 0;
-
 }
 }   // namespace ns_TESDataHandler_GetListFile
 
@@ -2786,7 +2770,6 @@ extern "C" void TESDataHandler_CloseAllTES(TESDataHandler* self, bool abForceClo
 
 // @f4 0x140118750  shared/fileio/TESDataHandler.cpp:6904
 namespace ns_TESDataHandler_ConstructObjectList {
-
 struct TESFile {
     char pad_0000[0x29C];
     FORM m_currentform;             // 29C  src: CommonLibF4
@@ -2900,7 +2883,6 @@ extern void TESFile_CloseTES(TESFile* pFile, bool abForceClose);
 // TESDataHandler::ConstructObjectList  src: PDB 1.10.155
 unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExistingForms)
 {
-    unsigned __int8 ucOk;        // 1 when every record was handled  src: PDB 1.10.155
     bool abAdvanceForm;          // skip this record's payload and step on  src: PDB 1.10.155
     bool bcontinue;             // false ends the loop  src: PDB 1.10.155
     unsigned int ioffset;        // current record's form ID  src: PDB 1.10.155
@@ -2912,7 +2894,7 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
 
     TESFile_OpenTES(pFile, NiFile::READ_ONLY, false);
     LoadInStartsEnabledQuestsForFile(pFile);
-    ucOk = 1;
+    unsigned __int8 ucOk = 1;
     pLastLoadedCell = nullptr;
     pLastLoadedWorld = nullptr;
     if ( TESFile_QDelocalized(pFile) )
@@ -3202,9 +3184,9 @@ struct TESFile {
     char header[0x2bc];
     unsigned m_filesize;
 };
-struct PluginList;
-extern TESFile *TESDataHandler_GetListFile(PluginList *, const char *);
-unsigned __int64 TESDataHandler_GetModFileSize(PluginList *plugins, const char *apPluginName) {
+struct TESDataHandler;
+extern TESFile *TESDataHandler_GetListFile(TESDataHandler *, const char *);
+unsigned __int64 TESDataHandler_GetModFileSize(TESDataHandler *plugins, const char *apPluginName) {
     BSStaticStringT_260 pluginBaseName, pluginExt;
     FilePathUtilities_SplitExt(apPluginName, &pluginBaseName, &pluginExt);
     BSStaticStringT_260 archiveFile;
@@ -4585,16 +4567,16 @@ unsigned char TESForm_IsUnloadedFormID(unsigned int);
 
 unsigned char TESDataHandler_IsFormIDInUse(void*, unsigned int aiFormID)
 {
-	unsigned __int64 formByNumericID = TESForm_GetFormByNumericID((unsigned int)aiFormID);
+	unsigned __int64 formByNumericID = TESForm_GetFormByNumericID(aiFormID);
 	if (!formByNumericID)
 	{
-	unsigned char formIDInUse = BGSSaveLoadGame_IsFormIDInUse(pSaveLoadGame, (unsigned int)aiFormID);
-	if (!(unsigned char)formIDInUse)
+	unsigned char formIDInUse = BGSSaveLoadGame_IsFormIDInUse(pSaveLoadGame, aiFormID);
+	if (!formIDInUse)
 	{
-	unsigned char unloadedFormID = TESForm_IsUnloadedFormID((unsigned int)aiFormID);
-	if (!(unsigned char)unloadedFormID)
+	unsigned char unloadedFormID = TESForm_IsUnloadedFormID(aiFormID);
+	if (!unloadedFormID)
 	{
-	return (unsigned char)unloadedFormID;
+	return unloadedFormID;
 	}
 	}
 	}
@@ -4604,7 +4586,7 @@ unsigned char TESDataHandler_IsFormIDInUse(void*, unsigned int aiFormID)
 
 // @f4 0x14011da20  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -4615,7 +4597,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESDataHandler_lambda_936d0afb_operator_call(void* self, Closable21e* apAlias)
+int TESDataHandler_lambda_936d0afb_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -4700,12 +4682,12 @@ namespace ns_TESDataHandler_lambda_ea7eb199_operator_call {
 // in order, and reports success either way. The object type is not
 // in the shared headers yet, so it is only declared.
 
-struct GuardedObject;
+struct TESFile;
 
-void TESFile_RemoveFromOwnedIDMap(GuardedObject* object);
-void TESFile_ClearCompileIndex(GuardedObject* object);
+void TESFile_RemoveFromOwnedIDMap(TESFile* object);
+void TESFile_ClearCompileIndex(TESFile* object);
 
-int TESDataHandler_lambda_ea7eb199_operator_call(void* context, GuardedObject* apFile)
+int TESDataHandler_lambda_ea7eb199_operator_call(void* context, TESFile* apFile)
 {
     if (apFile != nullptr)
     {
@@ -6996,34 +6978,32 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_48af346b(int64_t self,uint64_t
 
 {
   int64_t value1;
-  uint32_t iDimension2;
   int64_t *get;
   uint32_t index2;
-  uint32_t x;
 
-  iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-  x = 0;
+  uint32_t iDimension2 = ((fields::GridCellArray *)self)->iDimension;
+  uint32_t x = 0;
   if (iDimension2 != 0) {
     do {
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
           value1 = *get;
           if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
             if (apStartCell != 0) {
               if (apStartCell != value1) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_AttachToWorld((uint64_t)(value1),(uint64_t)(*(uint64_t *)(tes + 0x20)));
+            TESObjectCELL_AttachToWorld((uint64_t)(value1),*(uint64_t *)(tes + 0x20));
             TESObjectCELL_AttachModels((uint64_t)(value1),(uint8_t)(1));
           }
 finish:
-          index2 = index2 + 1;
+          ++index2;
         } while (index2 < ((fields::GridCellArray *)self)->iDimension);
       }
       iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-      x = x + 1;
+      ++x;
     } while (x < iDimension2);
   }
   return BSContainer::Continue;
@@ -7042,19 +7022,17 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_75764778(int64_t self,uint64_t
 
 {
   int64_t value1;
-  uint32_t iDimension2;
   int64_t *get;
   uint32_t index2;
-  uint32_t x;
 
-  iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-  x = 0;
+  uint32_t iDimension2 = ((fields::GridCellArray *)self)->iDimension;
+  uint32_t x = 0;
   if (iDimension2 != 0) {
     do {
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
           value1 = *get;
           if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
             if (apStartCell != 0) {
@@ -7067,11 +7045,11 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_75764778(int64_t self,uint64_t
             TESObjectCELL_Clear3D((uint64_t)(value1));
           }
 finish:
-          index2 = index2 + 1;
+          ++index2;
         } while (index2 < ((fields::GridCellArray *)self)->iDimension);
       }
       iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-      x = x + 1;
+      ++x;
     } while (x < iDimension2);
   }
   return BSContainer::Continue;
@@ -7090,19 +7068,17 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_dbd4a933(int64_t self,uint64_t
 
 {
   int64_t value1;
-  uint32_t iDimension2;
   int64_t *get;
   uint32_t index2;
-  uint32_t x;
 
-  iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-  x = 0;
+  uint32_t iDimension2 = ((fields::GridCellArray *)self)->iDimension;
+  uint32_t x = 0;
   if (iDimension2 != 0) {
     do {
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
           value1 = *get;
           if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
             if (apStartCell != 0) {
@@ -7115,11 +7091,11 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_dbd4a933(int64_t self,uint64_t
             TESObjectCELL_Clear3D((uint64_t)(value1));
           }
 finish:
-          index2 = index2 + 1;
+          ++index2;
         } while (index2 < ((fields::GridCellArray *)self)->iDimension);
       }
       iDimension2 = ((fields::GridCellArray *)self)->iDimension;
-      x = x + 1;
+      ++x;
     } while (x < iDimension2);
   }
   return BSContainer::Continue;
@@ -8199,18 +8175,18 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_dbd4a933(const Load
 
 // @f4 0x1401215b0  shared/fileio/TESFile.h:822
 namespace ns_TESFileCollection_ForEachNormalFile_lambda_ea7eb199 {
-struct RegisteredObject;
+struct TESFile;
 
 struct TESFileCollection
 {
-    RegisteredObject** FileA_pBuffer;
+    TESFile** FileA_pBuffer;
     uint32_t FileA_iAllocSize;
     uint32_t allocatorFlags;
     uint32_t FileA_iSize;
 
-    RegisteredObject** GetIterator(uint32_t index) const
+    TESFile** GetIterator(uint32_t index) const
     {
-        RegisteredObject** entry = 0;
+        TESFile** entry = 0;
         if (FileA_iSize)
         {
             entry = FileA_pBuffer + index;
@@ -8220,16 +8196,16 @@ struct TESFileCollection
     uint32_t ForEachNormalFile() const;
 };
 
-void TESFile_RemoveFromOwnedIDMap(RegisteredObject* object);
-void TESFile_ClearCompileIndex(RegisteredObject* object);
+void TESFile_RemoveFromOwnedIDMap(TESFile* object);
+void TESFile_ClearCompileIndex(TESFile* object);
 
 uint32_t TESFileCollection::ForEachNormalFile() const
 {
-    RegisteredObject** current = GetIterator(0);
-    RegisteredObject** end = GetIterator(FileA_iSize);
+    TESFile** current = GetIterator(0);
+    TESFile** end = GetIterator(FileA_iSize);
     for (; current != end; ++current)
     {
-        if (RegisteredObject* object = *current)
+        if (TESFile* object = *current)
         {
             TESFile_RemoveFromOwnedIDMap(object);
             TESFile_ClearCompileIndex(object);
@@ -8404,7 +8380,7 @@ struct DoorLambda
                 rbFound = pTeleport->DoorTeleportData_GetTeleportCell() && pTeleport->DoorTeleportData_GetTeleportCell()->IsAttached();
             }
         }
-        return rbFound == false ? BSContainer::Continue : BSContainer::Stop;
+        return !rbFound ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -10094,7 +10070,7 @@ LocalProjectileLaunchData::LocalProjectileLaunchData()
     pShooterCombatController = 0;
     BGSObjectInstance_ctor_TESForm(&FromWeapon, 0, 0);
     pFromAmmo = 0;
-    EquipIndex.unk00 = (uint32_t)0xffffffff;
+    EquipIndex.unk00 = 0xffffffff;
     fZAngle = 0.0f;
     fXAngle = 0.0f;
     fYAngle = 0.0f;
@@ -10107,7 +10083,7 @@ LocalProjectileLaunchData::LocalProjectileLaunchData()
     fPower = 1.0f;
     fScale = 1.0f;
     fConeOfFireRadiusMult = 1.0f;
-    eTargetLimb.unk00 = (uint32_t)0xffffffff;
+    eTargetLimb.unk00 = 0xffffffff;
     bAlwaysHit = false;
     bNoDamageOutsideCombat = false;
     bAutoAim = false;
@@ -13603,7 +13579,7 @@ void InitJL_DoCopyPhasesAndActions(void*)
     BGSScene** end = nullptr;
     if (list->count) {
         end = list->items;
-        end = end + list->count;
+        end += list->count;
     }
     for (; cur != end; cur++) {
         if (*cur != nullptr) {
@@ -13731,7 +13707,6 @@ void ActorValue_InitializeActorValues();
 void InitJL_DoInitAV(void)
 {
     ActorValue_InitializeActorValues();
-    return;
 }
 }   // namespace ns_InitJL_DoInitAV
 
@@ -13894,8 +13869,8 @@ void InitJL_DoIntInit(void*)
             {
                 TESObjectCELL_InitItem((*(void**)((uint8_t*)value4->mf60 + cur)), &lfb);
             }
-            cur = cur + 8;
-            cur2 = cur2 - 1;
+            cur += 8;
+            --cur2;
         } while ((cur2) != 0);
     }
     ScrapHeap_Deallocate(lfb.Buffer_pScrapHeap, lfb.Buffer_pBuffer);

@@ -293,7 +293,7 @@ struct BSPointerHandleSmartPointer {
 };
 
 struct Alias;
-struct AliasContext;
+struct AITargetContext;
 
 struct BGSPackageDataRef {
     void* conditionType;
@@ -302,10 +302,10 @@ struct BGSPackageDataRef {
     Alias* Pointer;
 };
 
-const Handle* PackageTarget_GetRef(const Alias*, Handle*, const AliasContext*);
+const Handle* PackageTarget_GetRef(const Alias*, Handle*, const AITargetContext*);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const Handle*, BSPointerHandleSmartPointer*);
 
-bool BGSPackageDataRef_IsValidTarget(const BGSPackageDataRef* condition, const AliasContext* arContext, const TESObjectREFR* apRef)
+bool BGSPackageDataRef_IsValidTarget(const BGSPackageDataRef* condition, const AITargetContext* arContext, const TESObjectREFR* apRef)
 {
     Handle handleStorage;
     const Handle* handle = PackageTarget_GetRef(condition->Pointer, &handleStorage, arContext);
@@ -497,10 +497,10 @@ void BGSPackageDataRef_RemapInterruptData(Object* apThis, unsigned int aeTargetD
 {
 	Local8 kLocal8;
 	unsigned int u102 = PackageTarget_GetTargType(apThis->u10);
-	if ((unsigned int)u102 == 5)
+	if (u102 == 5)
 	{
 	unsigned int u103 = PackageTarget_GetTargInterruptData(apThis->u10);
-	if ((unsigned int)u103 == (unsigned int)aeTargetData)
+	if (u103 == aeTargetData)
 	{
 	PackageTarget_SetTargType(apThis->u10, PTT_REFERENCE);
 	unsigned __int64 u104 = apThis->u10;
@@ -605,7 +605,7 @@ void BGSPackageDataRef::BGSPackageDataRef_InitLoadGame()
 
 // @f4 0x1406b1770  shared/ai/BGSPackageDataRef.cpp:58
 namespace ns_BGSPackageDataRef_InternalLoad {
-struct SaveRecord;
+struct TESFile;
 
 
 
@@ -613,19 +613,19 @@ struct SaveRecord;
 struct BGSPackageDataRef
 {
     void* dispatch;
-    SaveRecord* record;
+    TESFile* record;
     void* NameAndFlags;
     PackageTarget* Pointer;
 };
 
-uint32_t TESFile_GetTESChunk(SaveRecord* record);
-void TESFile_NextChunk(SaveRecord* record);
-bool TESFile_GetChunkData_uint(SaveRecord* record, void* data, uint32_t size);
+uint32_t TESFile_GetTESChunk(TESFile* record);
+void TESFile_NextChunk(TESFile* record);
+bool TESFile_GetChunkData_uint(TESFile* record, void* data, uint32_t size);
 PackageTarget* PackageTarget_ctor_PACK_TARG_FILE_ALT(PackageTarget* value, const PACK_TARG_FILE_ALT* packed);
 PackageTarget* PackageTarget_ctor_PACK_TARG_FILE(PackageTarget* value, const PACK_TARG_FILE* packed);
 void PackageTarget_dtor(PackageTarget* value);
 
-void BGSPackageDataRef_InternalLoad(BGSPackageDataRef* reader, SaveRecord* apFile)
+void BGSPackageDataRef_InternalLoad(BGSPackageDataRef* reader, TESFile* apFile)
 {
     PackageTarget temporary;
 
@@ -887,25 +887,22 @@ void BSFixedString_dtor(uint64_t);
 void BGSPackageDataPointerTemplate_dtor_IAITarget(uint64_t *self)
 
 {
-  int64_t value1;
-
-  value1 = self[3];
+  int64_t value1 = self[3];
   *self = (uint64_t)BGSPackageDataPointerTemplate_vftable_IAITarget_kPackageDataRef2TypeName_IAIWorldLocationHandle;
   self[1] = (uint64_t)BGSPackageDataPointerTemplate_vftable_IAITarget_PackageTarget_kPackageDataRef2TypeName;
   if (value1 != 0) {
     PackageTarget_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
-  self[2] = self[2] & 0xfffffffffffffffc;
+  self[2] &= 0xfffffffffffffffc;
   *self = (uint64_t)BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle;
   self[1] = (uint64_t)BGSNamedPackageData_IAITarget_vftable_IPackageData;
   BSFixedString_dtor((uint64_t)(self + 2));
   self[1] = (uint64_t)IPackageData_vftable;
   *self = (uint64_t)IAIWorldLocationHandle_vftable;
-  return;
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_dtor_IAITarget
 

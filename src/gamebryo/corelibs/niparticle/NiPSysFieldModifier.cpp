@@ -46,7 +46,7 @@ void NiPSysFieldModifier::CopyMembers(Arg1* pkDest)
 	pkDest->m_pkFieldObj = u30;
 	pkDest->m_fMagnitude = u38;
 	pkDest->m_fAttenuation = u3c;
-	pkDest->m_bUseMaxDistance = (unsigned char)u40;
+	pkDest->m_bUseMaxDistance = u40;
 	pkDest->m_fMaxDistance = u44;
 	unsigned int u482 = m_fMaxDistanceSqr;
 	pkDest->m_fMaxDistanceSqr = u482;
@@ -131,7 +131,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysFieldModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c80460  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:115

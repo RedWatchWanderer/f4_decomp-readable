@@ -1014,13 +1014,12 @@ void ProcessLists_UpdateLowList(uint64_t self, uint64_t arg2)
     }
     _InterlockedIncrement(&LowListIndex_Active);
     const uint64_t value3 = LowListIndex_StartEvent;
-    static_cast<uint32_t>(WaitForSingleObjectEx(reinterpret_cast<void*>(value3), static_cast<DWORD>((static_cast<uint32_t>(arg2) | 0xffffffffu)), static_cast<BOOL>(0)));
+    static_cast<uint32_t>(WaitForSingleObjectEx(reinterpret_cast<void*>(value3), static_cast<DWORD>((static_cast<uint32_t>(arg2) | 0xffffffffu)), 0));
     ProcessLists_UpdateMiddleLowList(self, 0);
     ProcessLists_DoUpdateLowList(self, 0);
     _InterlockedDecrement(&LowListIndex_Active);
     const uint64_t value8 = LowListIndex_EndEvent;
     static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value8)));
-    return;
 }
 }   // namespace ns_ProcessLists_UpdateLowList
 
@@ -2565,28 +2564,28 @@ extern uint64_t pPlayer;
 
 void ProcessLists_StopCombatandAlarmonActor(uint64_t self, Actor* apActor, bool bNotAlarm)
 {
-    if (!(apActor == 0)) {
+    if (apActor != 0) {
         const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_CombatManager;
         CombatManager_StopCombatWithActor(value271);
         const uint64_t value461 = TESObjectREFR_pPlayerRefr;
-        if (!(reinterpret_cast<uint64_t>(apActor) != value461)) {
+        if (reinterpret_cast<uint64_t>(apActor) == value461) {
             ProcessLists_StopCombatandAlarmonPlayerTeammates(self);
         }
         AIProcess* pprocess = apActor->pCurrentProcess;
-        if (!(pprocess == 0)) {
+        if (pprocess != 0) {
             AIProcess_SetNumberGuardsArresting(pprocess, 0);
         }
         const uint64_t value821 = pPlayer;
-        if (!(reinterpret_cast<uint64_t>(apActor) != value821)) {
+        if (reinterpret_cast<uint64_t>(apActor) == value821) {
             *reinterpret_cast<uint64_t*>(value821 + 0xcf8) = 0;
             const uint64_t value1051 = pPlayer;
             *reinterpret_cast<uint8_t*>(value1051 + 0xdff) = (*reinterpret_cast<const uint8_t*>(value1051 + 0xdff) & 0xfb);
             const uint64_t value1221 = pPlayer;
             PlayerCharacter_SetEscaping(value1221, 0, 0);
         }
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(bNotAlarm)) != 0)) {
+        if (static_cast<uint8_t>(static_cast<uint32_t>(bNotAlarm)) == 0) {
             AIProcess* value1411 = apActor->pCurrentProcess;
-            if (!(value1411 == 0)) {
+            if (value1411 != 0) {
                 AIProcess_SetEndAlarm(value1411, 1);
             }
         }
@@ -3367,8 +3366,8 @@ void ProcessLists_ResetJobs(void)
                         value = ((NiRefObject*)ptr2)->DeleteThis();
                     }
                 }
-                cursor = cursor + 16;
-                count = count - 1;
+                cursor += 16;
+                --count;
             } while (count != 0);
         }
         *(int*)ProcessListJobs_ActorProcessDataA_iSize = 0;
@@ -3388,8 +3387,8 @@ void ProcessLists_ResetJobs(void)
                         ((VObject2*)ptr3)->DeleteThis();
                     }
                 }
-                cursor2 = cursor2 + 8;
-                count2 = count2 - 1;
+                cursor2 += 8;
+                --count2;
             } while (count2 != 0);
         }
         *(int*)ProcessListJobs_RagdollVelUpdateDataA_iSize = 0;
@@ -5066,7 +5065,6 @@ void ProcessLists_CalculateAliveActorList();
 void ProcessLists_InitLoadGame(void)
 {
     ProcessLists_CalculateAliveActorList();
-    return;
 }
 
 // @f4 0x140f0faa0  game/ai/ProcessLists.cpp:4981
@@ -5434,7 +5432,7 @@ struct ReferenceArray
     }
 };
 
-struct ReferenceSearch;
+struct ProcessLists;
 struct Point3;
 struct ReferenceFilter;
 struct CollectReferences
@@ -5443,10 +5441,10 @@ struct CollectReferences
     ReferenceFilter* rFilter;
 };
 
-void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter(ReferenceSearch* search, const Point3& center, float radius,
+void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter(ProcessLists* search, const Point3& center, float radius,
                   const CollectReferences& visitor);
 
-void ProcessLists_GetActorsWithinRangeOfPointFilter_TESObjectREFR(ReferenceSearch* search, const Point3& arCenter, float afRadius,
+void ProcessLists_GetActorsWithinRangeOfPointFilter_TESObjectREFR(ProcessLists* search, const Point3& arCenter, float afRadius,
                   ReferenceArray* aRetArray, ReferenceFilter* arFilter)
 {
     aRetArray->Clear();
@@ -5603,7 +5601,7 @@ BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(Actor*);
 
 void ProcessLists_ForOneMovementController(const ProcessLists* apArg1, unsigned int aID, IMovementControllerFunctor& arFunctor)
 {
-    Actor* result = (Actor*)(TESForm_GetFormByNumericID(aID, aID, &arFunctor));
+    Actor* result = TESForm_GetFormByNumericID(aID, aID, &arFunctor);
     if (result != 0 && result->cFormType == 0x41)
     {
         _InterlockedIncrement((long*)&result->m_uiRefCount);
@@ -6432,8 +6430,8 @@ void ProcessListJobs::Clear(bool abTF)
                 if (v4 != 0) {
                     DecRefCount((uint8_t *)(v4 + 0x20));
                 }
-                v6 = v6 + 2;
-                v7 = v7 - 1;
+                v6 += 2;
+                --v7;
             } while (v7 != 0);
         }
         if (abTF) {
@@ -6453,12 +6451,12 @@ void ProcessListJobs::Clear(bool abTF)
             v6 = (int64_t *)(ProcessListJobs_RagdollVelUpdateDataA);
             do {
                 v5 = (int64_t *)*v6;
-                if (v5 != (int64_t *)0x0) {
+                if (v5 != nullptr) {
                     v2 = v5 + 1;
                     decref_38(v2, v5);
                 }
-                v6 = v6 + 1;
-                v7 = v7 - 1;
+                ++v6;
+                --v7;
             } while (v7 != 0);
         }
         if (abTF) {
@@ -6466,7 +6464,6 @@ void ProcessListJobs::Clear(bool abTF)
         }
         ProcessListJobs_RagdollVelUpdateDataA_iSize = 0;
     }
-    return;
 }
 }   // namespace ns_ProcessListJobs_Clear
 
@@ -6980,9 +6977,9 @@ uint64_t BSClothExtraData_HasWorld(uint64_t);
 
 bool ProcessLists_lambda_6a25d20a_operator_call(lambda_6a25d20a* self, uint64_t apClothExtra)
 {
-    if (!(apClothExtra == 0)) {
+    if (apClothExtra != 0) {
         const uint64_t callResult171 = BSClothExtraData_HasWorld(apClothExtra);
-        if (!(static_cast<uint8_t>(callResult171) == 0)) {
+        if (static_cast<uint8_t>(callResult171) != 0) {
             const uint64_t value261 = reinterpret_cast<uint64_t>(self->addUpdateJob);
             *reinterpret_cast<uint8_t*>(value261) = 1;
         }
@@ -7327,28 +7324,26 @@ uint32_t ProcessLists_lambda_298eee52_operator_call(uint64_t self, uint8_t* peff
     uint64_t h20;
     uint64_t v0;
     uint8_t* v1;
-    uint64_t t0;
-    uint64_t r2;
     uint64_t t3;
     uint64_t t4;
-    t0 = *(uint64_t*)(peffect);
-    r2 = ((BSTempEffect *)t0)->GetType();
-    if (((uint32_t)r2 == 4)) {
+    uint64_t t0 = *(uint64_t*)(peffect);
+    uint64_t r2 = ((BSTempEffect *)t0)->GetType();
+    if ((uint32_t)r2 == 4) {
         t3 = *(uint64_t*)(peffect);
-        if ((t3 != (uint64_t)0)) {
-            if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x98) == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self)))) {
-                if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) != (uint64_t)0)) {
-                    ((void (*)(uint64_t, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30)) + 0x168))(*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30), (uint8_t)0x1);
+        if (t3 != (uint64_t)0) {
+            if (*(uint64_t*)((uint8_t*)t3 + 0x98) == *(uint64_t*)((uint8_t*)*(uint64_t*)((uint8_t*)self))) {
+                if (*(uint64_t*)((uint8_t*)t3 + 0x30) != (uint64_t)0) {
+                    ((void (*)(uint64_t, uint8_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t*)((uint8_t*)t3 + 0x30)) + 0x168))(*(uint64_t*)((uint8_t*)t3 + 0x30), (uint8_t)0x1);
                 }
-                *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x18) = (uint64_t)0;
+                *(uint64_t*)((uint8_t*)t3 + 0x18) = (uint64_t)0;
                 h20 = t3;
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+                _InterlockedIncrement((long*)((uint8_t*)t3 + 0x8));
                 DeferredDeleter_Add_BSTempEffect((uint8_t*)&h20);
                 t4 = h20;
-                if ((t4 != (uint64_t)0)) {
+                if (t4 != (uint64_t)0) {
                     ((NiRefObject *)t4)->DecRefCount();
                 }
-                *(uint8_t*)((uint8_t*)(uint8_t*)abRemove) = (uint8_t)0x1;
+                *(uint8_t*)abRemove = (uint8_t)0x1;
             }
             v0 = t3;
         } else {
@@ -7372,13 +7367,13 @@ uint64_t BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(BSTA
 uint32_t ProcessLists_lambda_3d53259c_operator_call(lambda_3d53259c* self, layout::NiPointer_BSTempEffect* aspTempEffect)
 {
     BSTempEffect* value131 = aspTempEffect->m_pObject;
-    const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetType();
-    if (!(static_cast<uint32_t>(callResult221) != 5)) {
+    const uint64_t callResult221 = value131->GetType();
+    if (static_cast<uint32_t>(callResult221) == 5) {
         BSTempEffect* value331 = aspTempEffect->m_pObject;
         const uint8_t value361 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value331) + 0x42);
-        if (!(value361 == 0)) {
-            const uint64_t callResult451 = reinterpret_cast<uint64_t>(reinterpret_cast<BSTempEffect*>(value331)->Get3D());
-            if (!(callResult451 == 0)) {
+        if (value361 != 0) {
+            const uint64_t callResult451 = reinterpret_cast<uint64_t>(value331->Get3D());
+            if (callResult451 != 0) {
                 BSTArray* value561 = self->ar1stPersonObjects;
                 BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(value561, callResult451);
             }
@@ -8929,7 +8924,6 @@ void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::Conditional
 
 // @f4 0x140f155f0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_c12dc436 {
-
 // src: PC_PDB_2019 0x140f155f0
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -8975,7 +8969,6 @@ public:
 
     // src: PC_PDB_2019 0x140188550
     void Remove(uint32_t index, uint32_t count);
-
 };
 
 typedef BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> EffectArray;
@@ -9002,7 +8995,7 @@ void BSTArray_ConditionalRemove_lambda_c12dc436(EffectArray* effects, const Effe
     {
         if (aFunctor(*curr))
         {
-            if ((*curr))
+            if (*curr)
                 DeferredDeleter_Add_BSTempEffect(*curr);
 
             if (abRemoveFast)
@@ -10767,7 +10760,7 @@ void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_8375d86d(EntryVisi
 
 // @f4 0x140f16cb0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_918b3694 {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10775,7 +10768,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_d8eb4181(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -11481,9 +11474,9 @@ ChangeProcessLevelFunctor* ChangeProcessLevelFunctor_ctor(ChangeProcessLevelFunc
 	apThis->ActorForTempchange_pBuffer = 0;
 	apThis->ActorForTempchange_uiAllocSize = 0;
 	BSTArrayBase_ctor(&apThis->k18);
-	apThis->bForceLastTimeSeen = (unsigned char)((unsigned char)abForceLastSeenTime);
+	apThis->bForceLastTimeSeen = (unsigned char)abForceLastSeenTime;
 	apThis->bStartOver = 0;
-	apThis->bChangeLevel = (unsigned char)((unsigned char)abChangeLevel);
+	apThis->bChangeLevel = (unsigned char)abChangeLevel;
 	return apThis;
 }
 }   // namespace ns_ChangeProcessLevelFunctor_ctor
@@ -11519,7 +11512,7 @@ char* LowListIndex_ctor_float(char* thisPtr, float aTimeout, float aHour, bool a
     LowListIndex_Timer_uiUpdateCount = 0;
     LowListIndex_Timer_bStopped = 0;
     LowListIndex_Timer = BSPrecisionTimer_GetTimer();
-    LowListIndex_Timer_iTargetTime = (__int64)(float)(BSPrecisionTimer_fFrequencyMS * aTimeout);
+    LowListIndex_Timer_iTargetTime = (__int64)(BSPrecisionTimer_fFrequencyMS * aTimeout);
     _InterlockedIncrement(&LowListIndex_Active);
 
     unsigned int start = LowListIndex_Wrapper_Start;
@@ -12016,7 +12009,7 @@ uint64_t GetActorsAsREFRsbyPtrFunctorFilter_BSScrapArrayAllocator_operator_call(
         return callResult261;
     } else {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(aspActor);
-        if (!(value331 == 0)) {
+        if (value331 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value331)->value);
         }
         const uint64_t value451 = *reinterpret_cast<const uint64_t*>(self);
@@ -12178,7 +12171,6 @@ struct NiPointer_BSTempEffect
 
 class BSTempEffect
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -12236,7 +12228,7 @@ struct Object
 unsigned int CountSavedTempEffectsVisitor_operator_call(Object* apThis, NiPointer_BSTempEffect* arItem)
 {
 	unsigned char r0 = arItem->m_pObject->GetManagerHandlesSaveLoad();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	++apThis->uiCount;
 	}
@@ -12276,23 +12268,22 @@ extern "C" int DetachTempEffectFunctor_operator_call(DetachTempEffectFunctor* se
 
 // @f4 0x140f192f0  game/ai/ProcessLists.cpp:363
 namespace ns_FindTempEffectFunctor_operator_call {
-
 uint64_t FindTempEffectFunctor_operator_call(uint64_t arg1, uint64_t apEffect)
 {
-    if (!(apEffect == 0)) {
+    if (apEffect != 0) {
         const uint32_t value211 = *reinterpret_cast<const uint32_t*>(arg1);
         const uint32_t value231 = *reinterpret_cast<const uint32_t*>(apEffect + 0x28);
-        if (!(value231 != value211)) {
+        if (value231 == value211) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apEffect;
         } else {
             const uint64_t callResult401 = reinterpret_cast<BSTempEffect*>(apEffect)->GetType();
-            if (!(static_cast<uint32_t>(callResult401) != 9)) {
+            if (static_cast<uint32_t>(callResult401) == 9) {
                 const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
                 const uint32_t value541 = *reinterpret_cast<const uint32_t*>(apEffect + 0x38);
-                if (!(value541 != value511)) {
+                if (value541 == value511) {
                     const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
                     const uint64_t value631 = *reinterpret_cast<const uint64_t*>(apEffect + 0xb8);
-                    if (!(value631 != value591)) {
+                    if (value631 == value591) {
                         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apEffect;
                     }
                 }
@@ -12371,12 +12362,12 @@ struct PushMatchingEffectsFunctor { BSTempEffect* pEffect; };   // the members u
 
 uint32_t PushMatchingEffectsFunctor_operator_call(PushMatchingEffectsFunctor* arg1, uint64_t apEffect)
 {
-    if (!(apEffect == 0)) {
+    if (apEffect != 0) {
         const uint64_t callResult271 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackable();
-        if (!(static_cast<uint8_t>(callResult271) == 0)) {
+        if (static_cast<uint8_t>(callResult271) != 0) {
             BSTempEffect* value401 = arg1->pEffect;
-            const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(reinterpret_cast<BSTempEffect*>(value401));
-            if (!(static_cast<uint8_t>(callResult461) == 0)) {
+            const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(value401);
+            if (static_cast<uint8_t>(callResult461) != 0) {
                 reinterpret_cast<BSTempEffect*>(apEffect)->Push();
             }
         }
@@ -12398,8 +12389,8 @@ uint32_t SaveTempEffectVisitor_operator_call(SaveTempEffectVisitor* arg1, layout
 {
     uint32_t outputValue1;
     BSTempEffect* value131 = arg2->m_pObject;
-    const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetManagerHandlesSaveLoad();
-    if (!(static_cast<uint8_t>(callResult221) == 0)) {
+    const uint64_t callResult221 = value131->GetManagerHandlesSaveLoad();
+    if (static_cast<uint8_t>(callResult221) != 0) {
         BSTempEffect* value321 = arg2->m_pObject;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value321);
         const uint64_t callResult381 = (*reinterpret_cast<const MemberCallback_26*>(value351 + 0x178))(reinterpret_cast<uint64_t>(value321));
@@ -13968,7 +13959,6 @@ struct ActorProcessData
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -14151,7 +14141,7 @@ void ActorProcessData::Process(unsigned int auiArg1)
 	{
 	if (bRunMovement)
 	{
-	AIProcess_SetBumped(u3002, (unsigned int)auiArg1 | 0xffffffff);
+	AIProcess_SetBumped(u3002, auiArg1 | 0xffffffff);
 	Actor_UpdateMovement(spActor, fDelta);
 	}
 	spActor->UpdateAnimation(fDelta);
@@ -14159,7 +14149,6 @@ void ActorProcessData::Process(unsigned int auiArg1)
 	ProcessLists_RunActorUpdate(BSTSingletonSDMBase_pinstanceS_ProcessLists, spActor, 0, 0.0f);
 	Actor_UpdateMagic(spActor, 0.0f);
 	return;
-
 	}
 	}
 }
@@ -14180,8 +14169,8 @@ __int64 DeferredDeleter_Add_MuzzleFlash(__int64);
 __int64 MuzzleFlash_Update(__int64, float, __int64);
 static __forceinline void Help_1(unsigned int& v1052, __int64& t9, __int64& v1051, __int64& v1029)
 {
-    v1052 = (unsigned int)((int)(-1));
-    t9 = (__int64)((__int64)&*(int*)((char*)(v1051) + 8));
+    v1052 = (unsigned int)(-1);
+    t9 = (__int64)&*(int*)((char*)(v1051) + 8);
     v1029 = (unsigned int)_InterlockedDecrement((long*)(t9));
 }
 
@@ -14208,36 +14197,36 @@ __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
     v1003 = self->pFlash;
     MFJobData* v1004;
     v1004 = self;
-    v1005 = (__int64)((__int64)&v_lh0);
+    v1005 = (__int64)&v_lh0;
     v1006 = (unsigned int)(static_cast<int>(v1003->hParentReference.iBits));
     {
       __int64 pparentref;
-    pparentref = (__int64)((__int64)0);
+    pparentref = (__int64)0;
     v_lh0 = (int)(v1006);
-    v1007 = (__int64)((__int64)&pparentref);
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1005), (__int64)(v1007));
-    v1021 = (__int64)(pparentref);
+    v1007 = (__int64)&pparentref;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1005, v1007);
+    v1021 = pparentref;
     }
     v1022 = v1004->pFlash;
     float v1023;
-    v1023 = (float)(v1004->fDeltaTime);
-    v1024 = (__int64)(v1021);
-    v1029 = (__int64)MuzzleFlash_Update((__int64)(v1022), (float)(v1023), (__int64)(v1024));
+    v1023 = v1004->fDeltaTime;
+    v1024 = v1021;
+    v1029 = MuzzleFlash_Update((__int64)(v1022), v1023, v1024);
     if ((unsigned char)v1004->bRemoved != (unsigned char)0) {
         v1038 = v1004->pFlash;
-        v1029 = (__int64)DeferredDeleter_Add_MuzzleFlash((__int64)(v1038));
+        v1029 = DeferredDeleter_Add_MuzzleFlash((__int64)(v1038));
     }
     if (v1021 != (__int64)0) {
         __int64 t9;
-        v1051 = (__int64)(v1021 + (__int64)32);
+        v1051 = v1021 + (__int64)32;
         Help_1(v1052, t9, v1051, v1029);
-        t11 = (unsigned int)((int)(v1029) & (unsigned int)1023);
+        t11 = (int)(v1029) & (unsigned int)1023;
         if (t11 == (unsigned int)0) {
-            v1054 = (__int64)(*(__int64*)((char*)(v1051)));
-            v1029 = (__int64)((NiRefObject*)(v1051))->DeleteThis();
+            v1054 = *(__int64*)((char*)(v1051));
+            v1029 = ((NiRefObject*)(v1051))->DeleteThis();
         }
     }
-    return (__int64)(v1029);
+    return v1029;
 }
 }   // namespace ns_ProcessListJobs_MFJobData_Process
 
@@ -15665,7 +15654,7 @@ void atexit_ProcessListJobs_RagdollVelUpdateDataA()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

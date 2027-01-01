@@ -416,15 +416,15 @@ void BGSProcedureRange_Process(BGSProcedureRange* self, BGSProcessContext* arCon
 
 // @f4 0x140014d10  shared/ai/BGSProcedureRange.cpp:724
 namespace ns_BGSProcedureRange_ProcessHigh {
-struct FormProcessor;
-struct FormContext;
+struct BGSProcedureRange;
+struct BGSProcessContext;
 
-void BGSProcedureRange_UpdateLeader(FormProcessor* processor, FormContext* context);
-void BGSProcedureRange_UpdateStartIdlingCooldown(FormProcessor* processor, FormContext* context);
-bool BGSProcedureRange_DoGuidedRanging(FormProcessor* processor, FormContext* context);
-void BGSProcedureRange_DoDynamicRanging(FormProcessor* processor, FormContext* context);
+void BGSProcedureRange_UpdateLeader(BGSProcedureRange* processor, BGSProcessContext* context);
+void BGSProcedureRange_UpdateStartIdlingCooldown(BGSProcedureRange* processor, BGSProcessContext* context);
+bool BGSProcedureRange_DoGuidedRanging(BGSProcedureRange* processor, BGSProcessContext* context);
+void BGSProcedureRange_DoDynamicRanging(BGSProcedureRange* processor, BGSProcessContext* context);
 
-void BGSProcedureRange_ProcessHigh(FormProcessor* processor, FormContext* arContext)
+void BGSProcedureRange_ProcessHigh(BGSProcedureRange* processor, BGSProcessContext* arContext)
 {
     BGSProcedureRange_UpdateLeader(processor, arContext);
     BGSProcedureRange_UpdateStartIdlingCooldown(processor, arContext);
@@ -2294,43 +2294,43 @@ void BGSRangeFormationsSingleton_Revert(__int64 self)
     unsigned int v1049;
     {
         __int64 v_lh0;
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 56));
-    v1008 = (__int64)((__int64)(self));
+    v1007 = *(__int64*)((char*)(self) + 56);
+    v1008 = self;
     if (v1007 != (__int64)0) {
-        v1009 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 28));
+        v1009 = (unsigned int)(*(int*)((char*)(self) + 28));
         if (v1009 != (unsigned int)0) {
-            v1010 = (__int64)(v1007 + (__int64)16);
-            v1011 = (unsigned int)((unsigned int)0);
+            v1010 = v1007 + (__int64)16;
+            v1011 = (unsigned int)0;
             do {
-                v1009 = (unsigned int)(v1009 - (unsigned int)1);
-                if ((__int64)*(__int64*)((char*)(v1010)) != v1011) {
-                    v1012 = (__int64)(*(__int64*)((char*)(v1010) - 8));
-                    if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                        v1013 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                        v1014 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                        MemoryManager_UpdateInitState((__int64)(v1014), (__int64)(v1013));
+                v1009 = v1009 - (unsigned int)1;
+                if (*(__int64*)((char*)(v1010)) != v1011) {
+                    v1012 = *(__int64*)((char*)(v1010) - 8);
+                    if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                        v1013 = (__int64)MemoryManager_Instance_uiinitFence;
+                        v1014 = (__int64)MemoryManager_Instance_cbuffer;
+                        MemoryManager_UpdateInitState(v1014, v1013);
                     }
-                    v1028 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                    v1029 = (unsigned int)((unsigned int)0);
-                    v1030 = (__int64)(v1012);
-                    MemoryManager_Deallocate((__int64)(v1028), (__int64)(v1030), (int)((int)(v1029)));
-                    *(__int64*)((char*)(v1010)) = (__int64)(v1011);
+                    v1028 = (__int64)MemoryManager_Instance_cbuffer;
+                    v1029 = (unsigned int)0;
+                    v1030 = v1012;
+                    MemoryManager_Deallocate(v1028, v1030, (int)(v1029));
+                    *(__int64*)((char*)(v1010)) = v1011;
                 }
-                v1010 = (__int64)(v1010 + (__int64)24);
+                v1010 = v1010 + (__int64)24;
             } while (v1009 != (unsigned int)0);
         }
     } else {
-        v1045 = (unsigned int)((unsigned int)0);
-        *(int*)((char*)((__int64)(self)) + 28) = (int)(v1045);
+        v1045 = (unsigned int)0;
+        *(int*)((char*)(self) + 28) = (int)(v1045);
     }
     v1046 = (unsigned int)(*(int*)((char*)(v1008) + 28));
-    v1047 = (__int64)(v1008 + (__int64)72);
-    v1048 = (__int64)((__int64)&v_lh0);
-    v1049 = (unsigned int)((unsigned int)0);
+    v1047 = v1008 + (__int64)72;
+    v1048 = (__int64)&v_lh0;
+    v1049 = (unsigned int)0;
     *(int*)((char*)(v1008) + 32) = (int)(v1046);
     *(int*)((char*)(v1008) + 36) = (int)(v1046);
     }
-    BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2((__int64)(v1047), (__int64)(v1048), (int)((int)(v1049)));
+    BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(v1047, v1048, (int)(v1049));
     return;
 }
 }   // namespace ns_BGSRangeFormationsSingleton_Revert
@@ -2433,8 +2433,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 
 int BGSProcedureRange_lambda_544a6126_operator_call(void* self, layout::BSPointerHandle_Actor* a, layout::BSPointerHandle_Actor* ahActorRight)
 {
-    int v;
-    v = a->iBits;
+    int v = a->iBits;
     RangeFollowerInfo* pleft = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
     v = ahActorRight->iBits;
     RangeFollowerInfo* pright = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
@@ -3884,12 +3883,12 @@ struct LocalHazard {
     NiRefObject handleRefObject; // 0x20
 };
 
-struct LocalBGSSaveGameBuffer;
+struct BGSSaveGameBuffer;
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* handle, LocalHazard** smartPointer) throw();
-void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(BGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
 {
     LocalHazard* spForm = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahHandle, &spForm);
@@ -5382,7 +5381,7 @@ void BSTBTreePolicy_dtor_Setting(BSTBTreePolicy* owner)  // src: reasoned name (
             do {
                 BSTBTreePolicy_ClearNode_Setting(owner, child, &context, true);
                 BSFixedString_dtor(value);
-                value = value + 1;
+                ++value;
                 ++child;
             } while (--count);
             BSTBTreePolicy_ClearNode_Setting(owner, child, &context, true);
@@ -6909,7 +6908,7 @@ uint64_t * hknpClosestHitCollector_scalar_deleting_dtor(uint64_t *argument1,uint
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x90);
   }
   return argument1;
@@ -6928,7 +6927,7 @@ uint64_t * hknpCollisionQueryCollector_scalar_deleting_dtor(uint64_t *argument1,
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x20);
   }
   return argument1;
@@ -7935,8 +7934,8 @@ struct IMovementState {
 
 float IMovementState_GetMovementSpeed(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((IMovementState*)((__int64)(self)))->DoGetMovementSpeed();
+    (*(__int64*)((char*)(self)));
+    return ((IMovementState*)(self))->DoGetMovementSpeed();
 }
 }   // namespace ns_IMovementState_GetMovementSpeed
 
@@ -7982,9 +7981,8 @@ struct IMovementState {
 
 void IMovementState_GetPathingLocation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetPathingLocation();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetPathingLocation();
 }
 }   // namespace ns_IMovementState_GetPathingLocation
 
@@ -8650,9 +8648,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // BSSpinLock::Lock
 void BSSpinLock::Lock(const char* formal)
 {
-    unsigned long currentThread;
-
-    currentThread = GetCurrentThreadId();
+    unsigned long currentThread = GetCurrentThreadId();
     if (owningThread == currentThread) {
         _InterlockedIncrement((long*)&lockCount);
     } else {
@@ -9203,9 +9199,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_float_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
-    return;
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoRead();
 }
 }   // namespace ns_BSPathingStream_Trait_float_Read
 
@@ -9231,9 +9226,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_Read_BSPathingRequest(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoReadPathingRequest();
-    return;
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoReadPathingRequest();
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingRequest
 

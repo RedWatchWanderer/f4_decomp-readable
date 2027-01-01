@@ -219,8 +219,8 @@ struct IAIWorldLocation {
 
 float BGSAIWorldLocation_GetOuterBoundRadius(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
+    (*(__int64*)((char*)(self)));
+    return ((IAIWorldLocation*)(self))->GetRadius();
 }
 }   // namespace ns_BGSAIWorldLocation_GetOuterBoundRadius
 
@@ -251,8 +251,8 @@ struct IAIWorldLocation {
 
 float BGSAIWorldLocation_GetHeight(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
+    (*(__int64*)((char*)(self)));
+    return ((IAIWorldLocation*)(self))->GetRadius();
 }
 }   // namespace ns_BGSAIWorldLocation_GetHeight
 
@@ -2633,16 +2633,18 @@ int BSIntrusiveRefCounted_DecRef(std::atomic<int> *pReferenceCount)
 
 // @f4 0x140003ee0  bsresource/bsresourcestreambase.h:69
 // Block whose word at offset 0x0C holds a reference count in its upper 20 bits.
-struct RefCountedHandle
+namespace BSResource {
+struct StreamBase
 {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t uiTotalSize;
     volatile long uiFlags;  // 0C
 };
+}
 
 // Drops one reference and returns the remaining reference count.
-int BSResource_StreamBase_DecRef(RefCountedHandle* handle)
+int BSResource_StreamBase_DecRef(BSResource::StreamBase* handle)
 {
     unsigned int uiwitness = handle->uiFlags;
     long expected;
@@ -2788,7 +2790,7 @@ uint32_t BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(uint8_t* arena, Pe
         uint8_t* handleArena = arena + 0x100;
 
         LookupScratch scratch;
-        BSFixedString_ctor((LookupText*)&scratch.text, (const char*)arHandle);
+        BSFixedString_ctor(&scratch.text, (const char*)arHandle);
 
         if (BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(handleArena + 0x100, pentry, &scratch.found) != nullptr)
             BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(handleArena, pentry, &scratch.found, false);
@@ -4005,11 +4007,9 @@ struct IdxBits {
 // src: reasoned update of the previous occupied slot in a pointer ring.
 void BSResource_RHandleType_Release_BSStaticTriShapeDB(const void *apEntry) {
   if (!apEntry) return;
-  uint8_t *data;
-  data = BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+  uint8_t *data = BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
   if (!BSResource_EntryDBBaseUtil_ReleaseEntryAction(apEntry)) return;
-  unsigned int cur;
-  cur = *(const uint32_t*)(0x243700 + data);
+  unsigned int cur = *(const uint32_t*)(0x243700 + data);
   uint64_t t = cur + 0x1ff;
   uint64_t idx;
   IdxBits *b = (IdxBits*)&t;

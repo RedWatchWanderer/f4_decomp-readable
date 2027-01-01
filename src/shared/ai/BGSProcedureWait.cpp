@@ -316,12 +316,12 @@ void BGSProcedureWaitExecState::RecycleChildren()
 }   // namespace ns_BGSProcedureWaitExecState_RecycleChildren
 
 // @f4 0x140714280  shared/ai/BGSProcedureWait.cpp:148
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 
-void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t size);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t size);
 
 // Growable byte buffer that values are appended to.
-struct SaveBuffer
+struct BGSSaveFormBuffer
 {
     void* header;
     uint8_t* Buffer;      // 0x08
@@ -345,11 +345,11 @@ struct WaitExecState
     void* vtable;
     float remainingTime;  // 0x08
 
-    void BGSProcedureWaitExecState_SaveGame(SaveBuffer* apSaveGameBuffer);
+    void BGSProcedureWaitExecState_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
 // Saves the remaining wait time.
-void WaitExecState::BGSProcedureWaitExecState_SaveGame(SaveBuffer* apSaveGameBuffer)
+void WaitExecState::BGSProcedureWaitExecState_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->Write(remainingTime);
 }
@@ -1523,7 +1523,7 @@ void init_kProcedureWaitParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat = BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
@@ -1532,7 +1532,7 @@ void init_kProcedureWaitParamTypes()
     kProcedureWaitParamTypes_1_pParamName = "StopMovement";
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }

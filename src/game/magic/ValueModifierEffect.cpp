@@ -557,7 +557,7 @@ void ValueModifierEffect_OnAdd(ValueModifierEffect* apThis, unsigned __int64 apO
 	unsigned __int64 u982 = apThis->pWhichActorValue;
 	unsigned __int64 effectSetting = ActiveEffect_QEffectSetting();
 	unsigned char shouldNegateMagnitude = EffectSetting_ShouldNegateMagnitude(effectSetting, u982);
-	if ((unsigned char)shouldNegateMagnitude)
+	if (shouldNegateMagnitude)
 	{
 	float magnitude = ActiveEffect_GetMagnitude(apThis);
 	apThis->fMagnitude = -magnitude;

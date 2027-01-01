@@ -601,7 +601,7 @@ void TESQuestTarget::UpdateTargetRef(TESObjectREFR* apUpdateRef)
 
 // @f4 0x1405fb440  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -612,7 +612,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESQuestTarget_lambda_e9195cdc_operator_call(void* self, Closable21e* apAlias)
+int TESQuestTarget_lambda_e9195cdc_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1303,7 +1303,7 @@ uint64_t TESQuestTarget_REF_DATA_dtor(uint64_t self)
     if (value1 == 0) {
         return TeleportPath_dtor(self);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>(value1)->fetch_sub(1) - 1;
     if (atomicValue2 != 0) {
         return TeleportPath_dtor(self);
     }
@@ -1575,7 +1575,7 @@ void BSPathingRequest::SetDestination()
 	unsigned char u832 = Goal_Location_uiClientData;
 	unsigned __int64 k582 = BSPathingLocation_operator_assign(&Goal_Location);
 	unsigned __int64 v1 = k582;
-	Goal_Location_uiClientData = (unsigned char)u832;
+	Goal_Location_uiClientData = u832;
 }
 
 // @f4 0x1405fcf50  bspathfinding/BSPathingGoal.h:129
@@ -1602,7 +1602,7 @@ void BSPathingGoal::SetLocation()
 	unsigned char byte = Location_uiClientData;
 	unsigned __int64 k102 = BSPathingLocation_operator_assign(&Location);
 	unsigned __int64 v1 = k102;
-	Location_uiClientData = (unsigned char)byte;
+	Location_uiClientData = byte;
 }
 }   // namespace ns_BSPathingGoal_SetLocation
 

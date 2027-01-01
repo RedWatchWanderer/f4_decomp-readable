@@ -189,8 +189,8 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_Render_PNG_MemoryBufferImage_dtor(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    const uint32_t atomicValue171 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-    if (!(atomicValue171 != 0)) {
+    const uint32_t atomicValue171 = reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
+    if (atomicValue171 == 0) {
         const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value231);
         reinterpret_cast<MemoryHeap*>(value231)->Free((value61 & 0xfffffffffffffffcULL));
@@ -341,7 +341,6 @@ struct LibPNGInput
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -377,7 +376,7 @@ LibPNGInput* Scaleform_Render_PNG_LibPNGInput_scalar_deleting_dtor(LibPNGInput* 
 	Scaleform_RefCountImpl_Release(u1982);
 	}
 	apThis->p0 = Scaleform_Render_PNG_Input_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -537,7 +536,6 @@ struct PNGFileImageSource
 
 class Input
 {
-
 public:
 	virtual void V0();
 	virtual void ReadData();
@@ -551,7 +549,7 @@ unsigned char Scaleform_Render_PNG_PNGFileImageSource_Decode(PNGFileImageSource*
 	if (p402)
 	{
 	unsigned char r0 = p402->Decode(apThis->Format, pdest, copyScanline, arg);
-	return (unsigned char)r0;
+	return r0;
 	}
 	return 0;
 }
@@ -693,13 +691,19 @@ bool Scaleform_Render_ImageFileWriter_IsWriter()
 // The callee operates on a stored object at offset +8 of the receiver.
 extern "C" void png_read_image(void* object);
 
-struct OwnerHolder {
+namespace Scaleform {
+namespace Render {
+namespace PNG {
+struct LibPNGInput {
     void* reserved; // +0x00
     void* object;   // +0x08
 };
+}
+}
+}
 
 // src: reasoned name — passes the held object to png_read_image and reports success.
-int Scaleform_Render_PNG_LibPNGInput_ReadData(OwnerHolder* self)
+int Scaleform_Render_PNG_LibPNGInput_ReadData(Scaleform::Render::PNG::LibPNGInput* self)
 {
     png_read_image(self->object);
     return true;

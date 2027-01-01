@@ -188,9 +188,9 @@ extern float fTweeningMaxPercentSpeedDeltaSC_uValue_str;
 
 bool MovementUtils_ComputeSpeedForDistanceAndTargetSpeed(float distance, float speed, float speedFactor, float targetSpeed, float adjustment, float& outA, float& outB, bool flag);
 
-struct ObjectA;
-struct ObjectB;
-struct ObjectC;
+struct IMovementState;
+struct IMovementQueryPathFollowing;
+struct IdleSelectionMovementData;
 
 struct IMovementSelectIdle
 {
@@ -215,9 +215,9 @@ namespace MovementSelectIdleUtils
         virtual void unk00();
         virtual bool SelectIdle();
 
-        ObjectC* rIdleSelectionMovementDataC;
-        ObjectA* rStateC;
-        ObjectB* pPathFollowingInterfaceC;
+        IdleSelectionMovementData* rIdleSelectionMovementDataC;
+        IMovementState* rStateC;
+        IMovementQueryPathFollowing* pPathFollowingInterfaceC;
         float fDistanceToGoalC;
         bool bCheckFinalHeadingC;
         bool bCheckFinalMovementRotationC;
@@ -243,10 +243,10 @@ static inline float ScaledLength(const float* values, __m128 mask)
 }
 
 bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
-    ObjectA* arStateC,
+    IMovementState* arStateC,
     IMovementSelectIdle& arSelectIdleInterface,
-    ObjectB* arPathFollowingInterfaceC,
-    ObjectC* arMovementDataC,
+    IMovementQueryPathFollowing* arPathFollowingInterfaceC,
+    IdleSelectionMovementData* arMovementDataC,
     float afDeceleration,
     float afDistanceToGoal,
     float afSpeedAtGoal,
@@ -1016,7 +1016,8 @@ bool ISelectIdleFilter_QTweenabilityRequired(const ISelectIdleFilter*)
 }
 
 // @f4 0x1424f5e40  bspathfinding/MovementSelectIdleUtils.cpp:362
-struct UnkObject {
+namespace MovementSelectIdleUtils {
+struct SelectClosestIdleToPath {
     uint64_t unk00;
     uint64_t rState;
     uint64_t rPathFollowingInterface;
@@ -1025,8 +1026,9 @@ struct UnkObject {
     uint8_t bIdleRequired;
     uint8_t bTweenabilityRequired;
 };
+}
 
-unsigned int MovementSelectIdleUtils_SelectClosestIdleToPath_QTweenabilityRequired(UnkObject* self) {
+unsigned int MovementSelectIdleUtils_SelectClosestIdleToPath_QTweenabilityRequired(MovementSelectIdleUtils::SelectClosestIdleToPath* self) {
     return self->bTweenabilityRequired;
 }
 

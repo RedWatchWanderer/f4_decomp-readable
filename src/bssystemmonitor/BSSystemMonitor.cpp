@@ -363,15 +363,12 @@ extern uint64_t BSFixedString_QString(uint64_t);
 
 void BSSystemMonitor_CreateThreads(int64_t self)
 {
-  uint64_t string;
-
-  string = BSFixedString_QString((uint64_t)(SocketThreadNameC));
-  BSThread_Initialize((uint64_t)(self + 0x18), (uint64_t)(0x10000), (uint64_t)(string));
-  BSThread_SetThreadPriority((uint64_t)(self + 0x18), (uint32_t)(0xffffffff));
+  uint64_t string = BSFixedString_QString((uint64_t)(SocketThreadNameC));
+  BSThread_Initialize((uint64_t)(self + 0x18), (uint64_t)(0x10000), string);
+  BSThread_SetThreadPriority((uint64_t)(self + 0x18), 0xffffffff);
   string = BSFixedString_QString((uint64_t)(MemOpsThreadNameC));
-  BSThread_Initialize((uint64_t)(self + 0x98), (uint64_t)(0x10000), (uint64_t)(string));
-  BSThread_SetThreadPriority((uint64_t)(self + 0x98), (uint32_t)(0xffffffff));
-  return;
+  BSThread_Initialize((uint64_t)(self + 0x98), (uint64_t)(0x10000), string);
+  BSThread_SetThreadPriority((uint64_t)(self + 0x98), 0xffffffff);
 }
 }   // namespace ns_BSSystemMonitor_CreateThreads
 
@@ -615,7 +612,7 @@ public:
 uint32_t BSSystemMonitor_lambda_1e10ab1c_operator_call(uint64_t self, uint64_t apGeometry)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apGeometry)->IsTriShape();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint16_t value3 = *reinterpret_cast<const uint16_t*>(callResult1 + 0x164);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint64_t*>(value4 + 0x110) = (*reinterpret_cast<const uint64_t*>(value4 + 0x110) + static_cast<uint64_t>(static_cast<uint32_t>(value3)));
@@ -2046,7 +2043,8 @@ void AppendRecord(RecordList* self)
 // @f4 0x142929320  bssystemmonitor/BSSystemMonitorMessage.h:1502
 // A record stored in the table below: a 256-character name, an 8-character extension and the
 // per-record data that follows them.
-struct TableEntry {
+struct BSSystemMonitorMessageTextureInfoSendPacket {
+struct TextureInfo {
     char Name[0x100];
     char Format[8];
     uint32_t ResourceId_uiFile;
@@ -2064,22 +2062,23 @@ struct TableEntry {
     uint32_t unk13c;
     uint64_t RefCount;
 };
+};
 
 // Copies one record over another.  Defined elsewhere.
-void BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign(TableEntry* dest, const TableEntry* source);
+void BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign(BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo* dest, const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo* source);
 
 // A table whose records live directly behind a small header.
 struct EntryTable {
     void* vtable;
     uint32_t eType;
     uint32_t NumInfo;
-    TableEntry entries[1];
+    BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo entries[1];
 };
 
 // Appends a copy of the given record to the table and returns nothing.
-void BSSystemMonitorMessageTextureInfoSendPacket_AddInfo(EntryTable* table, const TableEntry* entry)
+void BSSystemMonitorMessageTextureInfoSendPacket_AddInfo(EntryTable* table, const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo* entry)
 {
-    TableEntry* slot = &table->entries[table->NumInfo];
+    BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo* slot = &table->entries[table->NumInfo];
     BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign(slot, entry);
     table->NumInfo++;
 }

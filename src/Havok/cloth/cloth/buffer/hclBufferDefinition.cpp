@@ -214,7 +214,7 @@ struct hkBool
 
 hkBool* hclBufferUsage_areTrianglesRead(hclBufferUsage* apThis, hkBool* apArg1)
 {
-	apArg1->m_bool = (unsigned char)apThis->m_trianglesRead;
+	apArg1->m_bool = apThis->m_trianglesRead;
 	return apArg1;
 }
 }   // namespace ns_hclBufferUsage_areTrianglesRead

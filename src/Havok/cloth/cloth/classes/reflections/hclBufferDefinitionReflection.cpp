@@ -18,7 +18,7 @@ extern unsigned char hclBufferDefinition_vftable[];
 
 void finishLoadedObjecthclBufferDefinition(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hclBufferDefinition_vftable);
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
@@ -146,7 +146,6 @@ struct Result1
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -162,14 +161,13 @@ hclBufferDefinition* hclBufferDefinition_scalar_deleting_dtor(hclBufferDefinitio
 {
 	hkStringPtr_dtor(&apThis->m_name);
 	apThis->pVtable = hkBaseObject_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	unsigned short v0 = apThis->ua;
-	unsigned int v1;
-	v1 = 0x48;
-	if ((unsigned short)v0 != 0xffff)
+	unsigned int v1 = 0x48;
+	if (v0 != 0xffff)
 	{
-	v1 = (unsigned short)v0;
+	v1 = v0;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v1);

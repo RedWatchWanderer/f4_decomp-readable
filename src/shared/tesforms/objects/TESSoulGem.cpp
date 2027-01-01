@@ -508,7 +508,7 @@ struct Record {
 };
 
 // The object the chunk data is stored on.
-struct ChunkTarget {
+struct TESSoulGem {
     uint8_t m_pad00[0x168];
     uint64_t pLinkedSoulGem;  // +0x168
     uint8_t cCurrentSoul;   // +0x170
@@ -521,7 +521,7 @@ extern "C" int TESFile_GetTESForm(Record* record);
 extern "C" void TESFile_GetChunkData_uint(Record* record, void* buffer, int size);
 
 // Handles the sound chunks of a record.
-void TESSoulGem_LoadImpl(ChunkTarget* self, Record* record, uint32_t chunkType)
+void TESSoulGem_LoadImpl(TESSoulGem* self, Record* record, uint32_t chunkType)
 {
     if (record == 0)
         return;
@@ -561,9 +561,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESSoulGem_InitItemImpl(uint64_t self, uint64_t arg2)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x168);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     if (value1 == 0) {
         return;
     }
@@ -573,7 +572,6 @@ void TESSoulGem_InitItemImpl(uint64_t self, uint64_t arg2)
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESSoulGem_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x168) = callResult4;
-    return;
 }
 }   // namespace ns_TESSoulGem_InitItemImpl
 

@@ -108,7 +108,7 @@ struct ScopedTag {
     ~ScopedTag() { etMemContextS = saved; }
 };
 
-struct ChunkHandler {
+struct BGSPackIn {
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
@@ -180,19 +180,19 @@ struct ChunkHandler {
     virtual void* GetObjectTemplate();
 };
 
-void TESForm_LoadForm(ChunkHandler* object, TESFile* file);
-void TESForm_SetInitialized(ChunkHandler* object, uint32_t flags);
+void TESForm_LoadForm(BGSPackIn* object, TESFile* file);
+void TESForm_SetInitialized(BGSPackIn* object, uint32_t flags);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool TESFile_NextChunk(TESFile* file);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBufferHolder* holder, uint32_t size, uint32_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(ScrapBufferHolder* holder);
 void TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
-void TESForm_LoadVMData(ChunkHandler* object, TESFile* file);
-void TESForm_LoadSoundTagComponent(ChunkHandler* object, TESFile* file);
+void TESForm_LoadVMData(BGSPackIn* object, TESFile* file);
+void TESForm_LoadSoundTagComponent(BGSPackIn* object, TESFile* file);
 void BGSMod_Template_Items_Load(void* result, TESFile* file);
 
 // Walks the chunks of a record and dispatches each one to its handler.
-bool BGSPackIn_Load(ChunkHandler* object, TESFile* file)
+bool BGSPackIn_Load(BGSPackIn* object, TESFile* file)
 {
     TESForm_LoadForm(object, file);
     TESForm_SetInitialized(object, 0);

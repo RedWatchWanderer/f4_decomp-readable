@@ -123,7 +123,7 @@ void ClearSmallContainer(hclCompressibleLinkConstraintSet* self)
 
     if ((int32_t)self->m_links_m_capacityAndFlags >= 0)
         hkContainerHeapAllocator_s_alloc.m_vtbl->Free(&hkContainerHeapAllocator_s_alloc, self->m_links_m_data,
-                                   (uint32_t)(self->m_links_m_capacityAndFlags & 0x3FFFFFFF) * 16);
+                                   (self->m_links_m_capacityAndFlags & 0x3FFFFFFF) * 16);
 
     self->m_links_m_data = NULL;
     self->m_links_m_capacityAndFlags = 0x80000000;

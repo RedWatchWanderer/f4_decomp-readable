@@ -4,7 +4,6 @@
 // @f4 0x14226f220  Scaleform/render/text/Text_Core.cpp:389
 namespace ns_Scaleform_Render_Text_TextFormat_HashFunctor_CalcHash {
 namespace Scaleform {
-
 class String {
 public:
     struct DataDesc {
@@ -24,7 +23,7 @@ public:
     }
 
     size_t GetSize() const {
-        return GetData()->Size & static_cast<size_t>(0x7FFFFFFFFFFFFFFFULL);
+        return GetData()->Size & 0x7FFFFFFFFFFFFFFFULL;
     }
 
     size_t GetLength() const;
@@ -33,7 +32,6 @@ public:
 
 namespace Render {
 namespace Text {
-
 class HTMLImageTagDesc {
 public:
     size_t GetHash() const;
@@ -110,7 +108,6 @@ size_t TextFormat::HashFunctor::CalcHash(const TextFormat& data) {
 
     return hash;
 }
-
 } // namespace Text
 } // namespace Render
 } // namespace Scaleform

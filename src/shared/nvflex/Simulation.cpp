@@ -480,7 +480,6 @@ void NVFlex_Simulation_updateInstances();
 void NVFlex_Simulation_finalize(void)
 {
     NVFlex_Simulation_updateInstances();
-    return;
 }
 
 // @f4 0x14026d0e0  shared/nvflex/simulation.cpp:478
@@ -1873,21 +1872,23 @@ void NiPoint4Array::BSTArray_NiPoint4_BSTArrayHeapAllocator_dtor()
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace NVFlex {
+struct DebrisRenderer {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NVFlex::DebrisRenderer* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisRenderer_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NVFlex_DebrisRenderer_operator_assign(RefCell42a* self, NVFlex::DebrisRenderer* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NVFlex::DebrisRenderer* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1957,14 +1958,14 @@ Instance* NVFlex_Simulation_Instance_operator_assign(Instance* arg1, Instance* a
     *reinterpret_cast<uint32_t*>(&arg1->lifetime) = value741;
     NiAVObject* value801 = arg1->node.m_pObject;
     NiAVObject* value841 = arg2->node.m_pObject;
-    if (!(value801 == value841)) {
-        if (!(value841 == 0)) {
+    if (value801 != value841) {
+        if (value841 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value841)->value);
         }
         arg1->node.m_pObject = value841;
-        if (!(value801 == 0)) {
+        if (value801 != 0) {
             const uint32_t atomicValue1111 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value801)->value));
-            if (!(atomicValue1111 != 0)) {
+            if (atomicValue1111 == 0) {
                 const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(value801);
                 reinterpret_cast<DispatchInterface_78*>(value801)->DeleteThis();
             }
@@ -2146,8 +2147,8 @@ uint32_t BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add(uint64_t 
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
-    if (!(iindex == 0xffffffffu)) {
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, value281, static_cast<uint32_t>(0x40));
+    if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_Simulation(self, iindex, 1, aValue);
     }
     return iindex;

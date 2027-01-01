@@ -418,7 +418,7 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
     v1006 = (__int64)(simClothInstance->m_simClothData);
     v1007 = (__int64)(simClothInstance->m_particlePositions.m_size);
     v1008 = simClothInstance->m_particlePositions.m_data;
-    v1009 = (float)(*(float*)((char*)(v1006) + 308));
+    v1009 = *(float*)((char*)(v1006) + 308);
     t5001 = _mm_set1_ps(v1009);
     v1010 = (__m128)(t5001);
     if (v1007 > (__int64)0) {
@@ -427,12 +427,12 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
             __int64& v1012_in1 = v1012;
             __int64& v1008_in1 = *reinterpret_cast<__int64*>(&v1008);
             __int64& a1_in1 = contactPlanes;
-            v1012_in1 = (__int64)(v1008_in1 - (__int64)(a1_in1));
+            v1012_in1 = v1008_in1 - a1_in1;
         }
         v1013 = hkMath_hkSse_floatHalf;
         v1014 = hkMath_hkSse_floatThree;
         do {
-            v1015 = (__m128)(*(__m128*)((char*)((__int64)(contactPlanes))));
+            v1015 = (__m128)(*(__m128*)((char*)(contactPlanes)));
             v1016 = (__m128)(v1011);
             v1017 = (__m128)(v1015);
             v1018 = _mm_mul_ps(v1015, v1017);
@@ -463,7 +463,7 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
             v1042 = _mm_and_ps(v1041, v1031);
             v1043 = _mm_or_ps(v1042, v1039);
             if ((unsigned int)(v1006) != (unsigned int)0) {
-                v1044 = (__m128)(*(__m128*)((char*)(v1012) + (__int64)(contactPlanes)));
+                v1044 = (__m128)(*(__m128*)((char*)(v1012) + contactPlanes));
                 v1045 = _mm_mul_ps(v1044, v1043);
                 v1046 = (__m128)(v1045);
                 v1047 = _mm_unpackhi_ps(v1046, v1043);
@@ -480,12 +480,12 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
                 v1058 = (__m128)(v1043);
                 v1059 = _mm_unpackhi_ps(v1058, v1057);
                 v1060 = _mm_shuffle_ps(v1043, v1059, (int)196);
-                *(__m128*)((char*)((__int64)(contactPlanes))) = (__m128)(v1060);
+                *(__m128*)((char*)(contactPlanes)) = (__m128)(v1060);
             }
-            contactPlanes = (__int64)((__int64)(contactPlanes) + (__int64)16);
-            v1007 = (__int64)(v1007 - (__int64)1);
+            contactPlanes = contactPlanes + (__int64)16;
+            v1007 = v1007 - (__int64)1;
         } while (v1007 != (__int64)0);
-        (__int64)(v1006);
+        v1006;
     }
 }
 
@@ -1413,12 +1413,12 @@ void IteratorAB_next(__int64 self)
     unsigned int v1020;
     unsigned int v1021;
     unsigned int t2;
-    *(__int64*)((char*)((__int64)(self)) + 16) += (__int64)16;
-    v1003 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 8));
-    v1004 = (unsigned int)(*(int*)((char*)((__int64)(self))));
+    *(__int64*)((char*)(self) + 16) += (__int64)16;
+    v1003 = *(__int64*)((char*)(self) + 8);
+    v1004 = (unsigned int)(*(int*)((char*)(self)));
     __int64 v1005;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
-    v1006 = (__int64)((__int64)(self));
+    v1005 = *(__int64*)((char*)(self) + 16);
+    v1006 = self;
     do {
         v1007 = (unsigned int)(*(unsigned short*)((char*)(v1003) + 8));
         v1008 = (unsigned int)(*(unsigned short*)((char*)(v1005)));
@@ -1427,44 +1427,44 @@ void IteratorAB_next(__int64 self)
             v1010 = (unsigned int)(*(int*)((char*)(v1003) + 10));
             do {
                 v1011 = (unsigned int)(*(int*)((char*)(v1005) + 10));
-                v1012 = (unsigned int)(v1010);
-                v1013 = (unsigned int)(v1012 - (unsigned int)*(int*)((char*)(v1005) + 2));
-                v1014 = (unsigned int)(v1011 - v1009);
-                v1015 = (unsigned int)(v1013 | v1014);
-                t2 = (unsigned int)(v1015 & (unsigned int)(-2147450880));
+                v1012 = v1010;
+                v1013 = v1012 - (unsigned int)*(int*)((char*)(v1005) + 2);
+                v1014 = v1011 - v1009;
+                v1015 = v1013 | v1014;
+                t2 = v1015 & (unsigned int)(-2147450880);
                 if (t2 == (unsigned int)0) {
-                    *(__int64*)((char*)(v1006) + 16) = (__int64)(v1005);
-                    *(__int64*)((char*)(v1006) + 8) = (__int64)(v1003);
+                    *(__int64*)((char*)(v1006) + 16) = v1005;
+                    *(__int64*)((char*)(v1006) + 8) = v1003;
                     *(int*)((char*)(v1006)) = (int)(v1004);
                     return;
                 }
-                v1005 = (__int64)(v1005 + (__int64)16);
+                v1005 = v1005 + (__int64)16;
                 v1016 = (unsigned int)(*(unsigned short*)((char*)(v1005) + 0));
             } while ((int)(v1016) < (int)(v1007));
         }
-        v1017 = (__int64)(v1006 + (__int64)32);
+        v1017 = v1006 + (__int64)32;
         if (v1004 == (unsigned int)0) {
-            v1017 = (__int64)(v1006 + (__int64)24);
+            v1017 = v1006 + (__int64)24;
         }
         *(__int64*)((char*)(v1017)) += (__int64)16;
-        v1018 = (__int64)(v1006 + (__int64)44);
+        v1018 = v1006 + (__int64)44;
         if (v1004 == (unsigned int)0) {
-            v1018 = (__int64)(v1006 + (__int64)40);
+            v1018 = v1006 + (__int64)40;
         }
-        *(int*)((char*)(v1018)) -= (int)1;
-        v1019 = (__int64)(*(__int64*)((char*)(v1006) + 32));
-        v1005 = (__int64)(*(__int64*)((char*)(v1006) + 24));
+        *(int*)((char*)(v1018)) -= 1;
+        v1019 = *(__int64*)((char*)(v1006) + 32);
+        v1005 = *(__int64*)((char*)(v1006) + 24);
         v1020 = (unsigned int)(*(unsigned short*)((char*)(v1019)));
-        v1021 = (unsigned int)((unsigned int)0);
-        v1004 = (unsigned char)((unsigned short)*(unsigned short*)((char*)(v1005)) > (unsigned short)(v1020));
+        v1021 = (unsigned int)0;
+        v1004 = (unsigned char)(*(unsigned short*)((char*)(v1005)) > (unsigned short)(v1020));
         if (v1004 != (unsigned int)0) {
-            v1003 = (__int64)(v1019);
+            v1003 = v1019;
         } else {
-            v1003 = (__int64)(v1005);
-            v1005 = (__int64)(v1019);
+            v1003 = v1005;
+            v1005 = v1019;
         }
-        if ((int)*(int*)((char*)(v1006) + 40) <= (int)0) break;
-    } while ((int)*(int*)((char*)(v1006) + 44) > (int)0);
+        if (*(int*)((char*)(v1006) + 40) <= 0) break;
+    } while (*(int*)((char*)(v1006) + 44) > 0);
 }
 
 // @f4 0x141fbd8b0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:316

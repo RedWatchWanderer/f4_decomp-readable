@@ -171,27 +171,23 @@ void BGSProcedureHoldPosition::Process(BGSProcessContext & arContext) const
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&arContext;
-    int64_t v1;
-    int64_t *v2;
-    int64_t v3;
     uint64_t v4;
 
-    v1 = *(int64_t *)(a1 + 8);
-    v2 = *(int64_t **)(v1 + 8);
-    v3 = **(int64_t **)a1;
-    if ((((v2 == (int64_t *)0x0) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x10), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) {
+    int64_t v1 = *(int64_t *)(a1 + 8);
+    int64_t *v2 = *(int64_t **)(v1 + 8);
+    int64_t v3 = **(int64_t **)a1;
+    if ((((v2 == nullptr) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x10), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))) {
         ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 0, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 8)));
         ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 1, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 0x10)));
         ((BGSProcedureBase *)(self))->AllocateLocation(*(BGSProcessContext *)(a1), 2, *(IAIWorldLocation const * *)((uint8_t **)(v1 + 0x18)));
         v2 = *(int64_t **)(v1 + 8);
-        if (((v2 == (int64_t *)0x0) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && (((v2 = *(int64_t **)(v1 + 0x10), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == (int64_t *)0x0 || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')))))) {
+        if (((v2 == nullptr) || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x10), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0')) && ((v2 = *(int64_t **)(v1 + 0x18), v2 == nullptr || (v4 = (*(uint64_t (**)(int64_t *))(*v2 + 0x98))(v2), (char)v4 == '\0'))))) {
             ((BGSProcessContext *)(a1))->SetNodeFailed();
         }
-        else if (*(uint8_t **)(v3 + 0x328) != (uint8_t *)0x0) {
+        else if (*(uint8_t **)(v3 + 0x328) != nullptr) {
             ((CombatController *)(*(uint8_t **)(v3 + 0x328)))->StartHoldPosition((TESPackage *)(*(uint8_t **)(*(int64_t *)(*(int64_t *)a1 + 0x18) + 8)), (IAIWorldLocation const *)(*(uint8_t **)(v1 + 8)), (IAIWorldLocation const *)(*(uint8_t **)(v1 + 0x10)), (IAIWorldLocation const *)(*(uint8_t **)(v1 + 0x18)));
         }
     }
-    return;
 }
 }   // namespace ns_BGSProcedureHoldPosition_Process
 
@@ -335,79 +331,41 @@ uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
 uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 
 void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t self)
-
 {
-
-  int64_t *value1;
-
   uint64_t value2;
-
   uint64_t iAIWorldLocation;
-
   int64_t *iAIWorldLocation2;
+  int64_t *value1 = *(int64_t * *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldLocation;
 
-  value1 = *(int64_t * *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldLocation;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
-
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-
-    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
-
-    if (iAIWorldLocation2 != (int64_t *)0x0) {
-
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(iAIWorldLocation,value2);
+    if (iAIWorldLocation2 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
-
     }
-
   }
-
   value1 = *(int64_t * *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldPreferredLocation;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
-
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-
-    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
-
-    if (iAIWorldLocation2 != (int64_t *)0x0) {
-
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(iAIWorldLocation,value2);
+    if (iAIWorldLocation2 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
-
     }
-
   }
-
   value1 = *(int64_t * *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldUntilEngagedLocation;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
-
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-
-    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
-
-    if (iAIWorldLocation2 != (int64_t *)0x0) {
-
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(iAIWorldLocation,value2);
+    if (iAIWorldLocation2 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
-
     }
-
   }
-
   *(uint64_t *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldLocation = 0;
-
   *(uint64_t *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldPreferredLocation = 0;
-
   *(uint64_t *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldUntilEngagedLocation = 0;
-
-  return;
-
 }
 }   // namespace ns_BGSProcedureHoldPositionExecState_RecycleChildren
 
@@ -1494,12 +1452,12 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes(cons
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes
 
 // @f4 0x1406e4fd0  shared/ai/BGSProcessContext.h:373
-struct UnkObject {
+struct BGSProcedureCleanUpContext {
     uint64_t rActor;
     void* rActorPackage;
 };
 
-void* BGSProcedureCleanUpContext_QActorPackage(UnkObject* self) {
+void* BGSProcedureCleanUpContext_QActorPackage(BGSProcedureCleanUpContext* self) {
     return self->rActorPackage;
 }
 
@@ -1949,7 +1907,7 @@ void init_kProcedureHoldPositionParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
     kProcedureHoldPositionParamTypes_0_bRequired = 0;
@@ -1958,7 +1916,7 @@ void init_kProcedureHoldPositionParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
     kProcedureHoldPositionParamTypes_1_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;
@@ -1967,7 +1925,7 @@ void init_kProcedureHoldPositionParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
     kProcedureHoldPositionParamTypes_2_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;

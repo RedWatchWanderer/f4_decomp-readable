@@ -1651,11 +1651,10 @@ void hkgpMesh_setVerticesTag(int64_t self,uint32_t tag)
 {
   uint64_t *value1;
 
-  for (value1 = *(uint64_t * *)&((fields::hkgpMesh *)self)->m_vertices_m_used; value1 != (uint64_t *)0x0;
+  for (value1 = *(uint64_t * *)&((fields::hkgpMesh *)self)->m_vertices_m_used; value1 != nullptr;
       value1 = (uint64_t *)*value1) {
     *(uint32_t *)((int64_t)value1 + 0x54) = tag;
   }
-  return;
 }
 
 // @f4 0x14194d8b0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1518
@@ -3164,16 +3163,14 @@ void hkgpMesh::removePlaneTriangles(int32_t id)
 void hkgpMesh_remapPlaneIndex(int64_t self,int from_id,uint32_t to_id)
 {
   uint64_t *value1;
-  uint64_t *triangles_m_used;
 
-  triangles_m_used = *(uint64_t * *)&((fields::hkgpMesh *)self)->m_triangles_m_used;
-  while (value1 = triangles_m_used, value1 != (uint64_t *)0x0) {
+  uint64_t *triangles_m_used = *(uint64_t * *)&((fields::hkgpMesh *)self)->m_triangles_m_used;
+  while (value1 = triangles_m_used, value1 != nullptr) {
     triangles_m_used = (uint64_t *)*value1;
     if (*(int *)((int64_t)value1 + 0x54) == from_id) {
       *(uint32_t *)((int64_t)value1 + 0x54) = to_id;
     }
   }
-  return;
 }
 
 // @f4 0x141953fb0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:2923
@@ -3874,13 +3871,10 @@ extern void hkgpJobQueue_push(uint64_t, uint64_t);
 
 void hkgpJobQueue_appendJob_hkgpMeshInternals_ConcaveEdgeJob_Handle(uint64_t self,uint64_t *job,uint32_t multiplicity)
 {
-  int64_t value1;
-  uint64_t *value2;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value2 = (uint64_t *)
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  uint64_t *value2 = (uint64_t *)
            (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x48);
-  if (value2 != (uint64_t *)0x0) {
+  if (value2 != nullptr) {
     *(uint32_t *)(value2 + 1) = 0xffffffff;
     *(uint32_t *)((int64_t)value2 + 0xc) = multiplicity;
     *(uint32_t *)(value2 + 3) = 0;
@@ -3890,7 +3884,6 @@ void hkgpJobQueue_appendJob_hkgpMeshInternals_ConcaveEdgeJob_Handle(uint64_t sel
     value2[8] = *job;
   }
   hkgpJobQueue_push((uint64_t)(self), (uint64_t)(value2));
-  return;
 }
 }   // namespace ns_hkgpJobQueue_appendJob_hkgpMeshInternals_ConcaveEdgeJob_Handle
 
@@ -6007,18 +6000,14 @@ extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
 void hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdDynamicTree(uint64_t self,uint64_t treeA,uint64_t treeB,uint64_t argument4,hkcdTreeQueries_AllPairsWrapper* query,layout::Tree_NodeContext* contextA,layout::Tree_NodeContext* contextB)
 {
-  hkArray_hkgpMesh_TrianglePair* value1;
-  uint64_t *value2;
-
-  value1 = query->m_query->m_pairs;
+  hkArray_hkgpMesh_TrianglePair* value1 = query->m_query->m_pairs;
   if (static_cast<uint32_t>(value1->m_size) == (static_cast<uint32_t>(value1->m_capacityAndFlags) & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(value1), (uint64_t)(0x10));
   }
-  value2 = (uint64_t *)((int64_t)(int)reinterpret_cast<int64_t*>(value1)[1] * 0x10 + reinterpret_cast<int64_t>(value1->m_data));
+  uint64_t *value2 = (uint64_t *)((int64_t)(int)reinterpret_cast<int64_t*>(value1)[1] * 0x10 + reinterpret_cast<int64_t>(value1->m_data));
   value1->m_size = (int)reinterpret_cast<int64_t*>(value1)[1] + 1;
   *value2 = contextA->m_node->m_children[1];
   value2[1] = contextB->m_node->m_children[1];
-  return;
 }
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdDynamicTree
 
@@ -6034,18 +6023,14 @@ extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
 void hkcdTreeQueries_AllPairsWrapper_processLeaves_TrianglePairCollector(hkcdTreeQueries_AllPairsWrapper* self,layout::Tree_NodeContext* leafA,layout::Tree_NodeContext* leafB)
 {
-  hkArray_hkgpMesh_TrianglePair* value1;
-  uint64_t *value2;
-
-  value1 = self->m_query->m_pairs;
+  hkArray_hkgpMesh_TrianglePair* value1 = self->m_query->m_pairs;
   if (static_cast<uint32_t>(value1->m_size) == (static_cast<uint32_t>(value1->m_capacityAndFlags) & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(value1), (uint64_t)(0x10));
   }
-  value2 = (uint64_t *)((int64_t)(int)reinterpret_cast<int64_t*>(value1)[1] * 0x10 + reinterpret_cast<int64_t>(value1->m_data));
+  uint64_t *value2 = (uint64_t *)((int64_t)(int)reinterpret_cast<int64_t*>(value1)[1] * 0x10 + reinterpret_cast<int64_t>(value1->m_data));
   value1->m_size = (int)reinterpret_cast<int64_t*>(value1)[1] + 1;
   *value2 = leafA->m_node->m_children[1];
   value2[1] = leafB->m_node->m_children[1];
-  return;
 }
 }   // namespace ns_hkcdTreeQueries_AllPairsWrapper_processLeaves_TrianglePairCollector
 
@@ -8517,7 +8502,6 @@ void hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor(SparseEdgeDataPolicy* self)
     self->m_edgeData = nullptr;
   }
   hkGeometryProcessing_PoolAllocator_dtor_hkgpTriangulatorBase_DefaultEdgeData((uint64_t)(&self->m_edgeDataAllocator));
-  return;
 }
 }   // namespace ns_hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor
 
@@ -9505,11 +9489,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x48);
-  return;
 }
 }   // namespace ns_hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_new
 
@@ -9520,11 +9501,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
-  return;
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_operator_new
 
@@ -9575,11 +9553,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkgpMeshInternals_ConcaveEdgeJob_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
-  return;
 }
 }   // namespace ns_hkgpMeshInternals_ConcaveEdgeJob_operator_new
 
@@ -9646,7 +9621,6 @@ void hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_delete(in
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x48);
   }
-  return;
 }
 }   // namespace ns_hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_delete
 
@@ -9663,7 +9637,6 @@ void hkgpTriangulatorBase_DefaultEdgeData_operator_delete(int64_t p)
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkgpTriangulatorBase_DefaultEdgeData_operator_delete
 
@@ -12046,7 +12019,7 @@ int* hkArrayBase_unsigned_int64_2_reserve(hkArray* array, int* result, void* all
 
 // @f4 0x141964e30  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpMeshBase_Vertex_reserve {
-struct HavokAllocator;
+struct hkMemoryAllocator;
 
 struct hkResult
 {
@@ -12060,12 +12033,12 @@ struct hkArrayBase_hkgpMeshBase_Vertex_ptr
     int32_t m_size;
     int32_t m_capacityAndFlags;
 
-    hkResult* hkArrayBase_hkgpMeshBase_Vertex_reserve(hkResult* result, HavokAllocator* allocator, int32_t required);
+    hkResult* hkArrayBase_hkgpMeshBase_Vertex_reserve(hkResult* result, hkMemoryAllocator* allocator, int32_t required);
 };
 
-void hkArrayUtil_reserve(hkResult* result, HavokAllocator* allocator, hkArrayBase_hkgpMeshBase_Vertex_ptr* array, int32_t capacity, int32_t elementSize);
+void hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator* allocator, hkArrayBase_hkgpMeshBase_Vertex_ptr* array, int32_t capacity, int32_t elementSize);
 
-hkResult* hkArrayBase_hkgpMeshBase_Vertex_ptr::hkArrayBase_hkgpMeshBase_Vertex_reserve(hkResult* result, HavokAllocator* alloc, int32_t n)
+hkResult* hkArrayBase_hkgpMeshBase_Vertex_ptr::hkArrayBase_hkgpMeshBase_Vertex_reserve(hkResult* result, hkMemoryAllocator* alloc, int32_t n)
 {
     const int32_t capacity = m_capacityAndFlags & 0x3fffffff;
     if (capacity < n)
@@ -12083,7 +12056,7 @@ hkResult* hkArrayBase_hkgpMeshBase_Vertex_ptr::hkArrayBase_hkgpMeshBase_Vertex_r
 
 // @f4 0x141964e80  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_reserve {
-struct ArrayAllocator;
+struct hkMemoryAllocator;
 struct hkArrayBase
 {
     void** m_data;
@@ -12096,11 +12069,11 @@ struct hkResult
     int32_t m_enum;
 };
 
-void hkArrayUtil_reserve(hkResult* result, ArrayAllocator* allocator,
+void hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator* allocator,
     hkArrayBase* array, int32_t capacity, int32_t elementSize);
 
 hkResult* hkArrayBase_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_reserve(hkArrayBase* array, hkResult* result,
-    ArrayAllocator* alloc, int32_t n)
+    hkMemoryAllocator* alloc, int32_t n)
 {
     const int32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
     if (capacity < n)
@@ -12283,7 +12256,7 @@ void hkArrayUtil_reserve(uint32_t* result, void* allocator, hkArrayBase_hkArray_
 uint32_t* hkArrayBase_hkArray_hkgpMesh_SingleEdge_hkContainerHeapAllocator_reserve(hkArrayBase_hkArray_hkgpMesh_SingleEdge_hkContainerHeapAllocator* storage, uint32_t* result, void* alloc, int32_t n) {
     int32_t capacity = storage->m_capacityAndFlags & 0x3fffffff;
     if (capacity < n) {
-        capacity = capacity + capacity;
+        capacity += capacity;
         if (n < capacity) {
             n = capacity;
         }
@@ -12363,7 +12336,7 @@ void ResizeHavokPointerArray(hkArrayBase_hkgpMeshBase_Vertex_ptr* array, hkMemor
 
 // @f4 0x141965200  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkgpMeshBase_Vertex_setSize_2 {
-struct ArrayAllocator;
+struct hkMemoryAllocator;
 
 struct hkArrayBase_hkgpMeshBase_Vertex_ptr
 {
@@ -12377,10 +12350,10 @@ struct ReserveResult
     int32_t m_enum;
 };
 
-void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator, hkArrayBase_hkgpMeshBase_Vertex_ptr* array,
+void hkArrayUtil_reserve(ReserveResult* result, hkMemoryAllocator* allocator, hkArrayBase_hkgpMeshBase_Vertex_ptr* array,
                    int32_t capacity, int32_t elementSize);
 
-void hkArrayBase_hkgpMeshBase_Vertex_setSize(hkArrayBase_hkgpMeshBase_Vertex_ptr* array, ArrayAllocator* alloc, int32_t size, void* const& fill)
+void hkArrayBase_hkgpMeshBase_Vertex_setSize(hkArrayBase_hkgpMeshBase_Vertex_ptr* array, hkMemoryAllocator* alloc, int32_t size, void* const& fill)
 {
     const int32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
     if (capacity < size)
@@ -13202,28 +13175,22 @@ Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpTriangulatorBase_De
 int64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData(PoolAllocator* self)
 
 {
-
   Item* destination1;
 
-  Pool* value2;
-
-  value2 = self->m_firstPool;
+  Pool* value2 = self->m_firstPool;
 
   if ((value2 == 0) || (value2->m_free == 0)) {
-
     value2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpTriangulatorBase_DefaultEdgeData();
-
   }
 
   if (value2 != 0) {
-
     destination1 = value2->m_free;
 
     value2->m_free = reinterpret_cast<Item*>(*reinterpret_cast<int64_t*>(destination1));
 
     destination1->m_pool = value2;
 
-    value2->m_used = value2->m_used + 1;
+    ++value2->m_used;
 
     destination1->m_data[8] = 0;
     destination1->m_data[9] = 0;
@@ -13238,11 +13205,9 @@ int64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_Defau
     *reinterpret_cast<int64_t*>(destination1) = (int64_t)(reinterpret_cast<int64_t*>(destination1) + 2);
 
     return reinterpret_cast<int64_t*>(destination1);
-
   }
 
   return (int64_t *)0x0;
-
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData
 
@@ -13569,28 +13534,22 @@ Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex();
 uint64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpMesh_2(hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Vertex_32* self)
 
 {
-
   Item* value1;
 
-  Pool* value2;
-
-  value2 = self->m_firstPool;
+  Pool* value2 = self->m_firstPool;
 
   if ((value2 == 0) || (value2->m_free == 0)) {
-
     value2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex();
-
   }
 
   if (value2 != 0) {
-
     value1 = value2->m_free;
 
     value2->m_free = reinterpret_cast<Item*>(*reinterpret_cast<uint64_t*>(value1));
 
     value1->m_pool = value2;
 
-    value2->m_used = value2->m_used + 1;
+    ++value2->m_used;
 
     value1->m_data[80] = 0xff;
     value1->m_data[81] = 0xff;
@@ -13602,11 +13561,9 @@ uint64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpM
     value1->m_data[87] = 0xff;
 
     return reinterpret_cast<uint64_t*>(value1);
-
   }
 
   return (uint64_t *)0x0;
-
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpMesh_2
 
@@ -13798,37 +13755,21 @@ namespace ns_hkGeometryProcessing_PoolAllocator_allocateItem_hkgpMeshBase_Vertex
 uint64_t hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex();
 
 uint64_t * hkGeometryProcessing_PoolAllocator_allocateItem_hkgpMeshBase_Vertex(int64_t *self)
-
 {
-
   uint64_t *value1;
-
-  int64_t value2;
-
-  value2 = *self;
+  int64_t value2 = *self;
 
   if ((value2 == 0) || (*(int64_t *)(value2 + 0xe00) == 0)) {
-
     value2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex();
-
   }
-
   if (value2 != 0) {
-
     value1 = *(uint64_t **)(value2 + 0xe00);
-
     *(uint64_t *)(value2 + 0xe00) = *value1;
-
     value1[0xc] = value2;
-
-    *(int *)(value2 + 0xe18) = *(int *)(value2 + 0xe18) + 1;
-
+    ++*(int *)(value2 + 0xe18);
     return value1;
-
   }
-
   return (uint64_t *)0x0;
-
 }
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_allocateItem_hkgpMeshBase_Vertex
 
@@ -16952,10 +16893,12 @@ void FanEdgeCollector::incVerticesTag(int id)
 // @f4 0x14196f200  Havok/common/base/container/array/hkarray.inl:236
 // Source-level names for the lookup structures.
 
-struct LookupKey
+struct hkgpMesh {
+struct SingleEdge
 {
     uint64_t m_a;
     uint64_t m_b;
+};
 };
 
 struct LookupEntry
@@ -16975,7 +16918,7 @@ struct LookupList
 
 // hkArrayBase_hkgpMesh_SingleEdge_indexOf: linear search for a key that matches an entry's two
 // quadwords in either order, starting at the given index.
-int hkArrayBase_hkgpMesh_SingleEdge_indexOf(LookupList* list, const LookupKey* key, int start, int end)
+int hkArrayBase_hkgpMesh_SingleEdge_indexOf(LookupList* list, const hkgpMesh::SingleEdge* key, int start, int end)
 {
     if (end < 0)
         end = list->m_size;
@@ -17138,7 +17081,7 @@ SingleEdge* hkGeometryProcessing_HashTable_insert_hkgpMesh(hkGeometryProcessing_
         *(uint32_t*)((uint8_t*)newEntry + 0x20) = 0;
     }
     SingleEdge* dst = (SingleEdge*)((uint8_t*)bucket->data + (uint64_t)(int64_t)bucket->size * 40);
-    bucket->size = bucket->size + 1;
+    ++bucket->size;
     dst->m0 = value->m0;
     dst->m8 = value->m8;
     dst->m10 = value->m10;
@@ -17715,29 +17658,17 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
 uint32_t TrianglePairCollector_processLeaves(int64_t *self,layout::Tree_NodeContext* a,layout::Tree_NodeContext* b)
-
 {
-
-  uint64_t *destination1;
-
   self = (int64_t *)*self;
 
   if (*(uint32_t *)(self + 1) == (*(uint32_t *)((int64_t)self + 0xc) & 0x3fffffff)) {
-
     hkArrayUtil_reserveMore((uint64_t)(reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc)),(uint64_t)(self),(uint64_t)(0x10));
-
   }
-
-  destination1 = (uint64_t *)((int64_t)(int)self[1] * 0x10 + *self);
-
+  uint64_t *destination1 = (uint64_t *)((int64_t)(int)self[1] * 0x10 + *self);
   *(int *)(self + 1) = (int)self[1] + 1;
-
   *destination1 = a->m_node->m_children[1];
-
   destination1[1] = b->m_node->m_children[1];
-
   return static_cast<uint32_t>(1);
-
 }
 }   // namespace ns_TrianglePairCollector_processLeaves
 

@@ -137,7 +137,7 @@ bool BGSGameScriptBasicEventHandler_lambda_4b841932_operator_call(void* context,
 
 // @f4 0x141457330  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -148,7 +148,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptBasicEventHandler_lambda_80556829_operator_call(void* self, Closable21e* apAlias)
+int BGSGameScriptBasicEventHandler_lambda_80556829_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

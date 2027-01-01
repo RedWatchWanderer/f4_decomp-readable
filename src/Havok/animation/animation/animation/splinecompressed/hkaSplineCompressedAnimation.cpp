@@ -145,7 +145,7 @@ struct ValidationRecord {
     char bytes[0x1c];
 };
 
-struct ValidationArray {
+struct hkaSplineCompressedAnimation_PerTrackCompressionParams {
     ValidationRecord* m_parameterPalette_m_data;
     int m_parameterPalette_m_size;
 };
@@ -153,7 +153,7 @@ struct ValidationArray {
 // The callee writes its result through the second argument and returns that pointer.
 bool* hkaSplineCompressedAnimation_TrackCompressionParams_isOk(ValidationRecord* record, bool* result);
 
-bool* hkaSplineCompressedAnimation_PerTrackCompressionParams_isOk(ValidationArray* array, bool* out)
+bool* hkaSplineCompressedAnimation_PerTrackCompressionParams_isOk(hkaSplineCompressedAnimation_PerTrackCompressionParams* array, bool* out)
 {
     for (int i = 0; i < array->m_parameterPalette_m_size; ++i) {
         bool valid;
@@ -2216,14 +2216,14 @@ void hkaSplineCompressedAnimation_sampleTranslation_1(hkaSplineCompressedAnimati
 {
     __m128 l18;
     float t0;
-    if ((mask == (uint8_t)0x0)) {
-        *(__m128*)((uint8_t*)(uint8_t*)out) = _mm_setzero_ps();
+    if (mask == (uint8_t)0x0) {
+        *(__m128*)(out) = _mm_setzero_ps();
     } else {
         t0 = self->m_frameDuration;
         l18 = _mm_setzero_ps();
-        hkaSplineCompressedAnimation_readNURBSCurve_1(self, dataInOut, quantizedTime, t0, time, mask, (uint8_t*)(uint8_t*)&l18, out);
+        hkaSplineCompressedAnimation_readNURBSCurve_1(self, dataInOut, quantizedTime, t0, time, mask, (uint8_t*)&l18, out);
     }
-    *(uint64_t*)((uint8_t*)(uint8_t*)dataInOut) = ((*(uint64_t*)((uint8_t*)(uint8_t*)dataInOut) + (uint64_t)3) & 0xfffffffffffffffcull);
+    *(uint64_t*)(dataInOut) = ((*(uint64_t*)(dataInOut) + (uint64_t)3) & 0xfffffffffffffffcull);
 }
 
 // @f4 0x141ec78e0  Havok/animation/animation/animation/hkaAnimation.inl:23

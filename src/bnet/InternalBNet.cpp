@@ -49,7 +49,7 @@ int bnet_InternalBNet_GetPlatform(Obj* self) { return self->m_value; }
 // @f4 0x1425df950
 namespace ns_bnet_InternalBNet_GetProduct {
 struct Obj { char m_pad[1]; };
-Obj* bnet_InternalBNet_GetProduct(Obj* self) { return (Obj*)(self + 0x1aae8); }
+Obj* bnet_InternalBNet_GetProduct(Obj* self) { return self + 0x1aae8; }
 }   // namespace ns_bnet_InternalBNet_GetProduct
 
 // @f4 0x1425f5b90
@@ -247,7 +247,6 @@ void bnet_Network_Pump();
 void bnet_InternalBNet_State_Running(void)
 {
     bnet_Network_Pump();
-    return;
 }
 
 // @f4 0x1425fb4d0
@@ -463,7 +462,7 @@ void bnet_InternalBNet_GetFingerprint(Object* apArg1)
 // @f4 0x14264bc30
 namespace ns_bnet_InternalBNet_GetPlatformOptions {
 struct Obj { char m_pad[1]; };
-Obj* bnet_InternalBNet_GetPlatformOptions(Obj* self) { return (Obj*)(self + 0x1c5ec); }
+Obj* bnet_InternalBNet_GetPlatformOptions(Obj* self) { return self + 0x1c5ec; }
 }   // namespace ns_bnet_InternalBNet_GetPlatformOptions
 
 // @f4 0x14264bc80
@@ -492,7 +491,7 @@ Arg1* bnet_InternalBNet_GetSuspendTimePoint(Object* apThis, Arg1* apArg1)
 // @f4 0x14264bca0
 namespace ns_bnet_InternalBNet_GetUserQueue {
 struct Obj { char m_pad[1]; };
-Obj* bnet_InternalBNet_GetUserQueue(Obj* self) { return (Obj*)(self + 0x1a950); }
+Obj* bnet_InternalBNet_GetUserQueue(Obj* self) { return self + 0x1a950; }
 }   // namespace ns_bnet_InternalBNet_GetUserQueue
 
 // @f4 0x14264bd40

@@ -1200,14 +1200,12 @@ void BSFixedString_ctor_char(uint64_t, uint64_t);
 uint64_t BSScriptLinkerProcessor_lambda_193429bc_operator_call(lambda_193429bc* argument1,uint64_t argument2)
 
 {
-  uint64_t string;
-  uint64_t string2;
   uint8_t serrorString [1024];
 
-  string = BSFixedString_QString((uint64_t)(&argument1->aUnlinkedClass->sName));
-  string2 = BSFixedString_QString((uint64_t)(argument1->asName));
-  BSsprintf_char_uint64((uint64_t)(serrorString),(uint64_t)(0x400),(uint64_t)("\"%s\" on object \"%s\""),(uint64_t)(string2),(uint64_t)(string));
-  BSFixedString_ctor_char((uint64_t)(argument2),(uint64_t)(serrorString));
+  uint64_t string = BSFixedString_QString((uint64_t)(&argument1->aUnlinkedClass->sName));
+  uint64_t string2 = BSFixedString_QString((uint64_t)(argument1->asName));
+  BSsprintf_char_uint64((uint64_t)(serrorString),(uint64_t)(0x400),(uint64_t)("\"%s\" on object \"%s\""),string2,string);
+  BSFixedString_ctor_char(argument2,(uint64_t)(serrorString));
   return argument2;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_193429bc_operator_call
@@ -1280,17 +1278,13 @@ void BSFixedString_operator_shl(uint64_t, uint64_t);
 void BSScriptLinkerProcessor_lambda_aff48f6c_operator_call(uint64_t *self,uint64_t arsError)
 
 {
-  uint64_t string;
-  uint64_t string2;
-  uint64_t string3;
   uint8_t serrorText [1024];
 
-  string = BSFixedString_QString((uint64_t)(*(int64_t *)self[2] + 0x20));
-  string2 = BSFixedString_QString((uint64_t)(self[1] + 0xc0));
-  string3 = BSFixedString_QString((uint64_t)(*self));
-  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)("Error: Auto Property \"%s\" on object \"%s\" uses variable \"%s\" whose type does not match the property."),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
-  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(serrorText));
-  return;
+  uint64_t string = BSFixedString_QString((uint64_t)(*(int64_t *)self[2] + 0x20));
+  uint64_t string2 = BSFixedString_QString(self[1] + 0xc0);
+  uint64_t string3 = BSFixedString_QString(*self);
+  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)("Error: Auto Property \"%s\" on object \"%s\" uses variable \"%s\" whose type does not match the property."),string3,string2,string);
+  BSFixedString_operator_shl(arsError,(uint64_t)(serrorText));
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_aff48f6c_operator_call
 
@@ -1303,17 +1297,13 @@ void BSFixedString_operator_shl(uint64_t, uint64_t);
 void BSScriptLinkerProcessor_lambda_22821478_operator_call(uint64_t *self,uint64_t arsError)
 
 {
-  uint64_t string;
-  uint64_t string2;
-  uint64_t string3;
   uint8_t serrorText [1024];
 
-  string = BSFixedString_QString((uint64_t)(*(int64_t *)self[2] + 0x20));
-  string2 = BSFixedString_QString((uint64_t)(self[1] + 0xc0));
-  string3 = BSFixedString_QString((uint64_t)(*self));
-  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)("Error: Auto Property \"%s\" on object \"%s\" uses variable \"%s\" which does not exist."),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
-  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(serrorText));
-  return;
+  uint64_t string = BSFixedString_QString((uint64_t)(*(int64_t *)self[2] + 0x20));
+  uint64_t string2 = BSFixedString_QString(self[1] + 0xc0);
+  uint64_t string3 = BSFixedString_QString(*self);
+  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)("Error: Auto Property \"%s\" on object \"%s\" uses variable \"%s\" which does not exist."),string3,string2,string);
+  BSFixedString_operator_shl(arsError,(uint64_t)(serrorText));
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_22821478_operator_call
 
@@ -1594,17 +1584,13 @@ void BSFixedString_operator_shl(uint64_t, uint64_t);
 void BSScriptLinkerProcessor_lambda_86f5c463_operator_call(uint64_t *self,uint64_t arsError)
 
 {
-  uint64_t string;
-  uint64_t string2;
-  uint64_t string3;
   uint8_t serrorText [1024];
 
-  string = BSFixedString_QString((uint64_t)(self[2] + 0xc0));
-  string2 = BSFixedString_QString((uint64_t)(self[1]));
-  string3 = BSFixedString_QString((uint64_t)(*self));
-  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)("Error: Unable to link types associated with function \"%s\" in state \"%s\" on object \"%s\"."),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
-  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(serrorText));
-  return;
+  uint64_t string = BSFixedString_QString(self[2] + 0xc0);
+  uint64_t string2 = BSFixedString_QString(self[1]);
+  uint64_t string3 = BSFixedString_QString(*self);
+  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)("Error: Unable to link types associated with function \"%s\" in state \"%s\" on object \"%s\"."),string3,string2,string);
+  BSFixedString_operator_shl(arsError,(uint64_t)(serrorText));
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_86f5c463_operator_call
 
@@ -1840,15 +1826,12 @@ void BSFixedString_operator_shl(uint64_t, uint64_t);
 void BSScriptLinkerProcessor_lambda_4d412be8_operator_call(lambda_4d412be8* self,uint64_t arsWarning)
 
 {
-  uint64_t string;
-  uint64_t string2;
   uint8_t swarningText [1024];
 
-  string = BSFixedString_QString((uint64_t)(&self->aUnlinkedClass->sName));
-  string2 = BSFixedString_QString((uint64_t)(*(int64_t *)self->apCurInfo + 8));
-  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property group \"%s\" in object \"%s\" is empty."),(uint64_t)(string2),(uint64_t)(string));
-  BSFixedString_operator_shl((uint64_t)(arsWarning),(uint64_t)(swarningText));
-  return;
+  uint64_t string = BSFixedString_QString((uint64_t)(&self->aUnlinkedClass->sName));
+  uint64_t string2 = BSFixedString_QString((uint64_t)(*(int64_t *)self->apCurInfo + 8));
+  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property group \"%s\" in object \"%s\" is empty."),string2,string);
+  BSFixedString_operator_shl(arsWarning,(uint64_t)(swarningText));
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_4d412be8_operator_call
 
@@ -1884,17 +1867,13 @@ void BSFixedString_operator_shl(uint64_t, uint64_t);
 void BSScriptLinkerProcessor_lambda_af63e1f7_operator_call(uint64_t *self,uint64_t arsWarning)
 
 {
-  uint64_t string;
-  uint64_t string2;
-  uint64_t string3;
   uint8_t swarningText [1024];
 
-  string = BSFixedString_QString((uint64_t)(self[2] + 0xc0));
-  string2 = BSFixedString_QString((uint64_t)(*(int64_t *)self[1] + 8));
-  string3 = BSFixedString_QString((uint64_t)(*self));
-  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property \"%s\" in group \"%s\" does not exist in object \"%s\"."),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
-  BSFixedString_operator_shl((uint64_t)(arsWarning),(uint64_t)(swarningText));
-  return;
+  uint64_t string = BSFixedString_QString(self[2] + 0xc0);
+  uint64_t string2 = BSFixedString_QString((uint64_t)(*(int64_t *)self[1] + 8));
+  uint64_t string3 = BSFixedString_QString(*self);
+  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property \"%s\" in group \"%s\" does not exist in object \"%s\"."),string3,string2,string);
+  BSFixedString_operator_shl(arsWarning,(uint64_t)(swarningText));
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_af63e1f7_operator_call
 
@@ -5037,7 +5016,9 @@ void BSScript_ErrorLogger_PostError_lambda_4c8747d9(void* logger, void* aFunctor
 
 // @f4 0x1427a2730  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_4d412be8 {
-struct ScriptErrorLogger;
+namespace BSScript {
+struct ErrorLogger;
+}
 struct ErrorDetails;
 
 
@@ -5052,11 +5033,11 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_4d412be
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage*);
 void BSFixedString_ctor(FixedString*);
-void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ScriptErrorLogger*, CachedErrorMessage*, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger*, CachedErrorMessage*, uint32_t severity);
 void BSFixedString_dtor(FixedString*);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage*);
 
-void BSScript_ErrorLogger_PostError_lambda_4d412be8(ScriptErrorLogger* logger, const ErrorDetails* aFunctorOrString, uint32_t aSeverity)
+void BSScript_ErrorLogger_PostError_lambda_4d412be8(BSScript::ErrorLogger* logger, const ErrorDetails* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessage error;
     BSScript_ICachedErrorMessage_ctor(&error);
@@ -5597,7 +5578,9 @@ void BSScript_ErrorLogger_PostError_lambda_e8d4e30e(void* self, const AddFunctio
 
 // @f4 0x1427a3030  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_edce4f99 {
-struct ScriptLogger;
+namespace BSScript {
+struct ErrorLogger;
+}
 
 struct CachedErrorMessage
 {
@@ -5609,11 +5592,11 @@ struct CachedErrorMessage
 extern const void* BSScript_Internal_CachedErrorMessageImpl_lambda_edce4f99_vftable[];
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* message);
 void BSFixedString_ctor(FixedString* string);
-void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ScriptLogger* logger, CachedErrorMessage* message, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger* logger, CachedErrorMessage* message, uint32_t severity);
 void BSFixedString_dtor(FixedString* string);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
 
-void BSScript_ErrorLogger_PostError_lambda_edce4f99(ScriptLogger* logger, const char* aFunctorOrString, uint32_t aSeverity)
+void BSScript_ErrorLogger_PostError_lambda_edce4f99(BSScript::ErrorLogger* logger, const char* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessage message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -9270,8 +9253,8 @@ void* BSScript_UnlinkedTypes_ObjVariable_operator_assign(void* apArg1, void* apA
     BSFixedString_operator_assign(apArg1, apArg2);
     int value = *(int*)((uint8_t*)apArg2 + 8);
     *(int*)((uint8_t*)apArg1 + 8) = value;
-    uint8_t flag = *(uint8_t*)((uint8_t*)apArg2 + 0xc);
-    *(uint8_t*)((uint8_t*)apArg1 + 0xc) = flag;
+    uint8_t flag = *((uint8_t*)apArg2 + 0xc);
+    *((uint8_t*)apArg1 + 0xc) = flag;
     return apArg1;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_ObjVariable_operator_assign
@@ -11219,7 +11202,7 @@ uint64_t BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo(uint64_t, uint64_
 
 void BSTScatterTableKernel_ConstructEntry_PropertyTypeInfo(layout::BSTScatterTableEntry_BSFixedString_PropertyTypeInfo* apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(apEntry == 0)) {
+    if (apEntry != 0) {
         BSFixedString_ctor_2(reinterpret_cast<uint64_t>(apEntry), aKey);
         BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo(reinterpret_cast<uint64_t>(&apEntry->Value), aValue);
         apEntry->pNext = reinterpret_cast<layout::BSTScatterTableEntry_BSFixedString_PropertyTypeInfo*>(apNext);
@@ -11240,13 +11223,12 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 void BSTScatterTableKernel_ConstructEntry_TypeInfo(int64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t* aValue)
 {
     if (apEntry != 0) {
-        BSFixedString_ctor_2((uint64_t)(apEntry), (uint64_t)(aKey));
+        BSFixedString_ctor_2((uint64_t)(apEntry), aKey);
         Pair tmp;
         tmp.first = *aValue;
         tmp.second = apNext;
         *(Pair*)(apEntry + 8) = tmp;
     }
-    return;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_TypeInfo
 

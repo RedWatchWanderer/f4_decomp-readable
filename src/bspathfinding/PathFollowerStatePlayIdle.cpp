@@ -248,23 +248,15 @@ typedef void (*StoredCallback3)(uint64_t, uint64_t);
 void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
 
 {
-
-  bool bhasIdleData;
-
-  bhasIdleData = *(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr != 0;
+  bool bhasIdleData = *(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr != 0;
 
   reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(bhasIdleData);
 
   if (bhasIdleData) {
-
     reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWriteNumericID(*(uint32_t *)(*(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr + 0x178));
-
   }
 
   reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(*(uint32_t *)&((fields::PathFollowerStatePlayIdle *)self)->eState);
-
-  return;
-
 }
 
 // @f4 0x142567f20  bspathfinding/PathFollowerStatePlayIdle.cpp:193

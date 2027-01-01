@@ -19,12 +19,12 @@ extern "C" {
     void NiExtraDataController_CopyMembers(void* param_rcx, void* param_rdx);
 }
 
-struct UnkObject {
+struct NiFloatsExtraDataController {
     uint8_t unk00[0x60];
     uint32_t m_iFloatsExtraDataIndex;
 };
 
-void NiFloatsExtraDataController_CopyMembers(UnkObject* self, UnkObject* pkDest) {
+void NiFloatsExtraDataController_CopyMembers(NiFloatsExtraDataController* self, NiFloatsExtraDataController* pkDest) {
     NiExtraDataController_CopyMembers(self, pkDest);
     uint32_t val = self->m_iFloatsExtraDataIndex;
     pkDest->m_iFloatsExtraDataIndex = val;
@@ -63,7 +63,6 @@ void NiExtraDataController_LinkObject();
 void NiFloatsExtraDataController_LinkObject(void)
 {
     NiExtraDataController_LinkObject();
-    return;
 }
 
 // @f4 0x141c3a400  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:166
@@ -72,7 +71,6 @@ void NiExtraDataController_RegisterStreamables();
 void NiFloatsExtraDataController_RegisterStreamables(void)
 {
     NiExtraDataController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c3a410  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:171
@@ -503,7 +501,6 @@ void NiFloatsExtraDataController_CreateObject();
 void CreateNS_NiFloatsExtraDataController_Create(void)
 {
     NiFloatsExtraDataController_CreateObject();
-    return;
 }
 
 // @f4 0x141c3a950

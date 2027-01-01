@@ -189,8 +189,8 @@ void EscortActorPackageData::EscortActorPackageData_dtor()
 
 // @f4 0x140f53480  game/ai/custompackages/EscortPackage.cpp:104
 namespace ns_EscortActorPackageData_Init {
-struct SourceForm;
-void* TESPackage_GetEscortPackageData(SourceForm* source);
+struct TESPackage;
+void* TESPackage_GetEscortPackageData(TESPackage* source);
 
 struct BSPointerHandle_Actor {
     __forceinline BSPointerHandle_Actor(const uint32_t& value) : iBits(value) {}
@@ -199,15 +199,15 @@ struct BSPointerHandle_Actor {
 };
 
 struct LinkData {
-    __forceinline LinkData(const uint32_t& id, SourceForm* source) : hActor(id), pPackage(source) {}
+    __forceinline LinkData(const uint32_t& id, TESPackage* source) : hActor(id), pPackage(source) {}
 
     BSPointerHandle_Actor hActor;
-    SourceForm* pPackage;
+    TESPackage* pPackage;
 };
 
 class TESEscortPackageData;
 struct EscortActorPackageData {
-    void EscortActorPackageData_Init(const uint32_t& id, SourceForm* source);
+    void EscortActorPackageData_Init(const uint32_t& id, TESPackage* source);
 
     uint64_t unk00;
     LinkData data;
@@ -215,7 +215,7 @@ struct EscortActorPackageData {
 };
 
 // Initialises the link and resolves its source.
-void EscortActorPackageData::EscortActorPackageData_Init(const uint32_t& ahActor, SourceForm* apPackage) {
+void EscortActorPackageData::EscortActorPackageData_Init(const uint32_t& ahActor, TESPackage* apPackage) {
     data.LinkData::LinkData(ahActor, apPackage);
     pPackageData = TESPackage_GetEscortPackageData(apPackage);
 }
@@ -331,7 +331,7 @@ void EscortActorPackageData_SaveGame(Object* apThis, unsigned __int64 apSaveGame
 
 // @f4 0x140f535a0  game/ai/custompackages/EscortPackage.cpp:146
 namespace ns_EscortActorPackageData_LoadGame {
-class EscortPackageBuffer;
+class BGSLoadFormBuffer;
 
 
 
@@ -342,10 +342,10 @@ struct BSPointerHandle_Actor {
 
 // src: reasoned layout from this function: the load context, the buffer first; the buffer's +0x28 holds the reference
 struct ActorPackageLoadFormBuffer {
-    EscortPackageBuffer* pBuffer;
+    BGSLoadFormBuffer* pBuffer;
 };
 
-void BGSLoadGameBuffer_LoadFormID(EscortPackageBuffer* buffer, uint32_t* formID);                       // reads a form ID
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* buffer, uint32_t* formID);                       // reads a form ID
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                    // TESForm::GetFormByID (modding-community name)
 void* TESPackage_GetEscortPackageData(TESPackage* package);                                                // the package's value kept at +0x18
 Actor* BGSLoadFormData_GetActor(void* value);                                             // the reference the buffer holds
@@ -366,7 +366,7 @@ struct EscortActorPackageData {
 // the buffer holds at +0x08 (the null handle when it has none).
 void EscortActorPackageData_LoadGame(EscortActorPackageData* data, ActorPackageLoadFormBuffer* apCustomLoadGameBuffer)
 {
-    EscortPackageBuffer* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
+    BGSLoadFormBuffer* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
     {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);

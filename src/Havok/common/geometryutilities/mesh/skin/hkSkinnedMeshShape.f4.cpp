@@ -522,7 +522,7 @@ public:
 
 struct hkArray_short
 {
-    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -531,7 +531,7 @@ struct hkArray_short
 
 struct hkArray_hkSkinnedMeshShape_BoneSet
 {
-    hkArray_hkSkinnedMeshShape_BoneSet() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkSkinnedMeshShape_BoneSet() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -540,7 +540,7 @@ struct hkArray_hkSkinnedMeshShape_BoneSet
 
 struct hkArray_hkSkinnedMeshShape_BoneSection
 {
-    hkArray_hkSkinnedMeshShape_BoneSection() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkSkinnedMeshShape_BoneSection() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -549,7 +549,7 @@ struct hkArray_hkSkinnedMeshShape_BoneSection
 
 struct hkArray_hkSkinnedMeshShape_Part
 {
-    hkArray_hkSkinnedMeshShape_Part() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkSkinnedMeshShape_Part() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08

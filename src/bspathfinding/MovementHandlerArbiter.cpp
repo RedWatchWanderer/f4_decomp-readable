@@ -165,7 +165,7 @@ void* MovementHandlerArbiter_GetArbiterType()
 {
     if ((S4_MovementHandlerArbiter & 1) == 0)
     {
-        S4_MovementHandlerArbiter = S4_MovementHandlerArbiter | 1;
+        S4_MovementHandlerArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerArbiter, "Handler Arbiter");
         atexit_atonexit(atexit_MovementHandlerArbiter_QClassArbiterType_typeString);
     }
@@ -185,7 +185,7 @@ void* MovementHandlerArbiter_QClassArbiterType()
 {
     if ((S4_MovementHandlerArbiter & 1) == 0)
     {
-        S4_MovementHandlerArbiter = S4_MovementHandlerArbiter | 1;
+        S4_MovementHandlerArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerArbiter, "Handler Arbiter");
         atexit_atonexit(atexit_MovementHandlerArbiter_QClassArbiterType_typeString);
     }
@@ -1065,12 +1065,10 @@ struct BSTScatterTableBase
 unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, BSFixedString* aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, aKey->pData, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->pTable, index, aKey, aValue, arPreviousValue);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_MovementArbiter(self);

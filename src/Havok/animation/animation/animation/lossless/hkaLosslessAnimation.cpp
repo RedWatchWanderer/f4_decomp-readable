@@ -883,7 +883,7 @@ void hkArrayBase_hkQuaternionf_pushBack(Object* apArg1, void* apArg2, __m128 aAr
     }
     void* value2 = (uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 16);
     _mm_store_ps((float*)value2, aArg3);
-    apArg1->m_size = apArg1->m_size + 1;
+    ++apArg1->m_size;
 }
 
 // @f4 0x141fa39e0  Havok/common/base/container/array/hkarray.h:345

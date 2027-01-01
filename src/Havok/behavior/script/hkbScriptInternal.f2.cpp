@@ -486,7 +486,7 @@ double hks_calculateFrequency() {
   unsigned __int64 startTicks = counterTicks();
   unsigned __int64 cycles = __rdtsc();
   QueryPerformanceCounter(&now);
-  while (static_cast<unsigned __int64>(now.QuadPart - startTicks) < 10) {
+  while ((now.QuadPart - startTicks) < 10) {
     for (int j = 0; j < 1000000; ++j)
       sum += tmp[((j + 10) * sum) % 255];
     QueryPerformanceCounter(&now);
@@ -2415,7 +2415,7 @@ namespace hkbInternal { namespace hks {
         callBinaryHandler(s, &left, &right, (Metamethod)::hkbInternal::hks::M_MOD, hkbInternal_hks_OpcodeMod_name, PC);
         {
             HksObject r = s->m_apistack.top[-1];
-            s->m_apistack.top = s->m_apistack.top - 1;
+            --s->m_apistack.top;
             return r;
         }
     }

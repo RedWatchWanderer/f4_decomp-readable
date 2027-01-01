@@ -1798,18 +1798,15 @@ extern uint64_t security_cookie;
 
 int Scaleform_Render_ShapeDataInterface_CountPathEdges(int64_t *self,uint64_t pos)
 {
-  int value1;
-  int index;
   uint8_t buffer48 [32];
   uint8_t buffer28 [24];
-  uint64_t frame10;
 
-  frame10 = security_cookie ^ (uint64_t)buffer48;
-  index = 0;
-  value1 = (int32_t)(((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)buffer28));
+  uint64_t frame10 = security_cookie ^ (uint64_t)buffer48;
+  int index = 0;
+  int value1 = ((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)buffer28);
   while (value1 != 0) {
-    index = index + 1;
-    value1 = (int32_t)(((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)buffer28));
+    ++index;
+    value1 = ((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)buffer28);
   }
   return index;
 }

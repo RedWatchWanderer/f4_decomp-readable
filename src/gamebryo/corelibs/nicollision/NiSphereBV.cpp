@@ -180,9 +180,6 @@ struct SphereBV {
 NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & kStream)
 {
     uint8_t * a1 = (uint8_t *)&kStream;
-    int64_t *v1;
-    int64_t v2;
-    SphereBV *v3;
     float fRadius;
     uint64_t fExtent0;
     uint64_t fExtent1;
@@ -193,19 +190,19 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
     ((NiPoint3 *)(kCenter))->LoadBinary(*(NiStream *)(a1));
     ((NiPoint3 *)(kAxis0))->LoadBinary(*(NiStream *)(a1));
     ((NiPoint3 *)(kAxis1))->LoadBinary(*(NiStream *)(a1));
-    v1 = *(int64_t **)(a1 + 0x398);
-    v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fExtent0, 4));
-    v1[1] = v1[1] + v2;
+    int64_t *v1 = *(int64_t **)(a1 + 0x398);
+    int64_t v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fExtent0, 4));
+    v1[1] += v2;
     v1 = *(int64_t **)(a1 + 0x398);
     v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fExtent1, 4));
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     v1 = *(int64_t **)(a1 + 0x398);
     v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fRadius, 4));
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    v3 = (SphereBV *)((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+    SphereBV *v3 = (SphereBV *)((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
     if (v3) {
         float r = fRadius;
         v3->vt = &NiSphereBV_vftable;
@@ -386,7 +383,7 @@ bool BoundingVolume::NiSphereBV_operator_eq(BoundingVolume* kABV)
 }
 
 // @f4 0x141bf0ca0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:58
-struct VirtualObject {
+struct NiSphereBV {
   virtual void Unknown00();
   virtual void Unknown08();
   virtual void Unknown10();
@@ -399,7 +396,7 @@ struct VirtualObject {
   virtual bool Check();
 };
 
-bool NiSphereBV_operator_ne(VirtualObject *object) { return !object->Check(); }
+bool NiSphereBV_operator_ne(NiSphereBV *object) { return !object->Check(); }
 
 // @f4 0x141bf0cc0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:77
 namespace ns_NiSphereBV_SphereSphereTestIntersect {

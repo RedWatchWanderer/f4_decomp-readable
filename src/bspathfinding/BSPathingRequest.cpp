@@ -277,7 +277,7 @@ BSPathingRequest::~BSPathingRequest()
             {
                 BSPathingLocation_dtor(cur);
                 cur = (uint8_t*)cur + 0x38;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -882,7 +882,7 @@ void BSPathingRequest::BSPathingRequest_SetActorLockData(const NiPointer<NiRefOb
 
 // @f4 0x1424c28a0  bspathfinding/BSPathingRequest.cpp:294
 struct Obj { char m_pad[1]; };
-Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return (Obj*)(self + 0xe0); }
+Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return self + 0xe0; }
 
 // @f4 0x1424c28b0  bspathfinding/BSPathingRequest.cpp:301
 int MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, unsigned int value);
@@ -940,7 +940,6 @@ void BSPathingRequest_PrintDebugText(int64_t self,int64_t *apDebugText)
   reinterpret_cast<IDebugText*>(apDebugText)->PrintLine((uint64_t)(0), (uint64_t)(1), (uint64_t)("Origin: %s"), (uint64_t)(buffer));
   BSPathingLocation_PrintDebugText((uint64_t)(self + 0x58),(uint64_t)(buffer),(uint64_t)(0x104));
   reinterpret_cast<IDebugText*>(apDebugText)->PrintLine((uint64_t)(0), (uint64_t)(1), (uint64_t)("Destination: %s"), (uint64_t)(buffer));
-  return;
 }
 
 // @f4 0x1424c29d0  bspathfinding/BSPathingRequest.cpp:361
@@ -1479,9 +1478,8 @@ Factory* AutoRegisterPathing_ctor_BSPathingRequest(Factory* factory, uint32_t ai
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_BSPathingRequest_BSTSmartPointerPathingFactoryManager;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -2503,7 +2501,7 @@ public:
 
 Iter NodeArray::BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveAt(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(Node));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(Node));
     if (size == 1) {
         if (data) size = 0;
     } else {

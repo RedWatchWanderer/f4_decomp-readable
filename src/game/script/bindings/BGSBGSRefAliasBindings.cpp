@@ -55,7 +55,7 @@ bool BGSBGSRefAliasBindings_lambda_3763db3e_operator_call(void*** self, void** o
 
 // @f4 0x1413b1930  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -66,7 +66,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSBGSRefAliasBindings_lambda_c7d8e5cc_operator_call(void* self, Closable21e* apAlias)
+int BGSBGSRefAliasBindings_lambda_c7d8e5cc_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -115,8 +115,8 @@ void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t apVM, uint32_t auiStackID
     uint64_t l18[2];
     uint64_t h20[1];
     uint64_t handle;
-    if ((arg1 != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(((fields::BGSRefAlias *)apSelf)->uiFlags >> (uint8_t)0x16) & (uint8_t)0x1) != (uint8_t)0x0)) {
+    if (arg1 != (uint64_t)0) {
+        if ((uint8_t)((uint8_t)(((fields::BGSRefAlias *)apSelf)->uiFlags >> (uint8_t)0x16) & (uint8_t)0x1) != (uint8_t)0x0) {
             handle = TESObjectREFR_GetHandle(arg1, ((uint8_t*)h20));
             BGSRefAlias_ApplyToRef(apSelf, handle, 0);
             return;
@@ -126,7 +126,7 @@ void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t apVM, uint32_t auiStackID
         }
     } else {
         BSScript_ICachedErrorMessage_ctor(((uint8_t*)l28));
-        *(uint64_t*)(l28) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+        *l28 = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)"Cannot apply alias to None reference";
         BSFixedString_ctor(((uint8_t*)l18));
         ((BSScript::IVirtualMachine *)apVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)l28, auiStackID, (BSScript::ErrorLogger::Severity)2);
@@ -241,11 +241,11 @@ uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 
 uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x10);
-        if (!(value1 == 0)) {
+        if (value1 != 0) {
             const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xf4);
-            if (!((value2 & 1) == 0)) {
+            if ((value2 & 1) != 0) {
                 const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSelf + 0x18);
                 return TESQuest_ForceRefIntoAlias(value1, value3, arg1);
             }

@@ -1815,7 +1815,7 @@ public:
             uint32_t uiEntryMeta = pEntry->m_uiNextFreeEntry;
             if (((uiEntryMeta >> 26) & 1) == 0 ||
                 (uiEntryMeta & 0x3e00000) != uiAge ||
-                (static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) != uiIndex)
+                (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
             {
                 arSmartPointer = 0;
             }
@@ -2861,7 +2861,7 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBe
 // src: public symbol name, PC_PDB_2019 0x140898a90
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReloadBehindCover>::LoadGame
 
-class LocalBGSLoadGameBuffer;
+class BGSLoadFormBuffer;
 class CombatBehaviorStack;
 
 class CombatObject
@@ -2886,9 +2886,9 @@ void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* apStack, uint32_t auiS
 // CombatBehaviorEventSink<CombatBehaviorGunReload,CombatAnimationEvent>::CombatBehaviorEventSink
 void CombatBehaviorEventSink_ctor_CombatBehaviorGunReload(void* apSink);
 // CombatObjectT<CombatObject,...>::Load
-CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LocalBGSLoadGameBuffer* apBuffer);
+CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* apBuffer);
 // BGSLoadGameBuffer::LoadDataEndian
-void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* apData, uint32_t auiSize, uint32_t auiElementSize);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* apBuffer, void* apData, uint32_t auiSize, uint32_t auiElementSize);
 
 class CombatObjectPointer
 {
@@ -2970,11 +2970,11 @@ public:
 class LocalCombatBehaviorTreeNodeObjectBase
 {
 public:
-    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBehindCover(CombatBehaviorThread* apThread, LocalBGSLoadGameBuffer* apLoadGameBuffer);
+    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBehindCover(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // Pushes a fresh node object onto the thread stack, then restores its target and position from the save.
-void LocalCombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBehindCover(CombatBehaviorThread* apThread, LocalBGSLoadGameBuffer* apLoadGameBuffer)
+void LocalCombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBehindCover(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     new (apThread->Stack.Allocate(sizeof(LocalCombatBehaviorGunReloadBehindCover))) LocalCombatBehaviorGunReloadBehindCover;
     LocalCombatBehaviorGunReloadBehindCover* pData = reinterpret_cast<LocalCombatBehaviorGunReloadBehindCover*>(apThread->Stack.pBuffer + apThread->uiStackPosition);

@@ -217,10 +217,9 @@ unsigned char TESObjectREFR_IsSpline(void*);
 
 int Workshop_lambda_e4fa9703_operator_call(Object* apArg1, void* arhItem)
 {
-    void* spchild;
     int tmp2;
     StackObj20 tmp3;
-    spchild = 0;
+    void* spchild = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spchild);
     void* value11 = spchild;
     if (spchild != 0)
@@ -766,10 +765,9 @@ unsigned char TESObjectREFR_IsSpline(void*);
 
 int Workshop_lambda_2babbac5_operator_call(Object* apArg1, void* arhItem)
 {
-    void* spchild;
     int tmp2;
     StackObj20 tmp3;
-    spchild = 0;
+    void* spchild = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spchild);
     void* value11 = spchild;
     if (spchild != 0)
@@ -934,10 +932,10 @@ uint64_t Workshop_lambda_b620b0be_operator_call(lambda_b620b0be*, BGSConstructib
 uint32_t Workshop_lambda_1e44b046_operator_call(lambda_1e44b046* self, layout::Attachment_Mod* arMod, layout::BGSMod_ObjectIndexData* arData)
 {
     const uint8_t value41 = arData->bDisabled;
-    if (!(value41 != 0)) {
+    if (value41 == 0) {
         const uint64_t value111 = reinterpret_cast<uint64_t>(self->abIgnoreCollections);
         const uint8_t value141 = *reinterpret_cast<const uint8_t*>(value111);
-        if ((value141 == 0) || !((static_cast<uint8_t>(((arMod->iFormFlags) >> 7)) & 1) != 0)) {
+        if ((value141 == 0) || (static_cast<uint8_t>(((arMod->iFormFlags) >> 7)) & 1) == 0) {
             const lambda_aabeb3da* value341 = self->arFunctor;
             BGSConstructibleObject* callResult411 = BGSConstructibleObject_FindRecipe(reinterpret_cast<uint64_t>(arMod));
             if (!((callResult411 == 0) || ((static_cast<uint8_t>(((callResult411->iFormFlags) >> 5)) & 1) != 0))) {
@@ -1661,9 +1659,9 @@ uint64_t BSTObjectArena_Reserve_PowerUtils(uint64_t);
 uint64_t AddUnique_PowerUtils(uint64_t arObjectArena, uint64_t arValue, uint64_t arFunctor, uint64_t arg4)
 {
     const uint64_t callResult1 = Find_GridSaveLoadData(arObjectArena, arValue, arFunctor, arg4);
-    if (!(static_cast<uint32_t>(callResult1) != 0xffffffffu)) {
+    if (static_cast<uint32_t>(callResult1) == 0xffffffffu) {
         const uint64_t callResult2 = BSTObjectArena_Reserve_PowerUtils(arObjectArena);
-        if (!(callResult2 == 0)) {
+        if (callResult2 != 0) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arValue);
             *reinterpret_cast<uint32_t*>(callResult2) = value3;
             const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arValue + 0x4);
@@ -9564,7 +9562,6 @@ loop_check:
             }
         }
     }
-    return;
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f
 
@@ -15611,7 +15608,6 @@ struct Arg4
 
 class hknpCollisionFilter
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -15627,7 +15623,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(hknpClosestPo
 	hknpCollisionFilter* v0 = query->m_filter;
 	if (v0)
 	{
-	shapeFilterInputB.u38 = (unsigned short)query->m_filterData_m_materialId;
+	shapeFilterInputB.u38 = query->m_filterData_m_materialId;
 	shapeFilterInputB.u3c = query->m_filterData_m_collisionFilterInfo;
 	shapeFilterInputB.u40 = query->m_filterData_m_userData;
 	shapeFilterInputB.u48 = queryShapeInfo->m_body;
@@ -15635,7 +15631,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(hknpClosestPo
 	shapeFilterInputB.u58 = queryShapeInfo->m_parentShape;
 	shapeFilterInputB.u60 = queryShapeInfo->m_shapeKeyPath_m_key;
 	shapeFilterInputB.u68 = query->m_shape;
-	shapeFilterInputB.u0 = (unsigned short)targetShapeFilterData->m_materialId;
+	shapeFilterInputB.u0 = targetShapeFilterData->m_materialId;
 	shapeFilterInputB.u4 = targetShapeFilterData->m_collisionFilterInfo;
 	shapeFilterInputB.u8 = targetShapeFilterData->m_userData;
 	shapeFilterInputB.u10 = targetShapeInfo->m_body;
@@ -15643,10 +15639,10 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_Workshop(hknpClosestPo
 	shapeFilterInputB.u20 = targetShapeInfo->m_parentShape;
 	shapeFilterInputB.u28 = targetShapeInfo->m_shapeKeyPath_m_key;
 	shapeFilterInputB.u30 = targetShape;
-	unsigned char r0 = v0->isCollisionEnabled(4, !(unsigned char)queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
-	if (!(unsigned char)r0)
+	unsigned char r0 = v0->isCollisionEnabled(4, !queryAndTargetSwapped, &shapeFilterInputB.u38, &shapeFilterInputB);
+	if (!r0)
 	{
-	return (unsigned char)r0;
+	return r0;
 	}
 	}
 	return 1;
@@ -15714,33 +15710,19 @@ void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop(void* obj
 void hknpBodyCinfo_ctor(uint64_t);
 
 void hkArrayUtil_construct_hknpBodyCinfo(int64_t t,uint32_t n)
-
 {
-
   uint64_t value1;
 
   if (0 < (int)n) {
-
     value1 = (uint64_t)n;
-
     do {
-
       if (t != 0) {
-
         hknpBodyCinfo_ctor((uint64_t)(t));
-
       }
-
-      t = t + 0x60;
-
-      value1 = value1 - 1;
-
+      t += 0x60;
+      --value1;
     } while (value1 != 0);
-
   }
-
-  return;
-
 }
 
 // @f4 0x14022e550  Havok/common/base/container/array/hkArrayUtil.inl:66

@@ -520,7 +520,6 @@ void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop();
 void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Pop(void)
 {
     BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop();
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Pop
 
@@ -637,7 +636,6 @@ void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush();
 void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Push(void)
 {
     BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush();
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Push
 
@@ -815,20 +813,20 @@ template bool BSTDefaultScatterTable<BSPathingRequest*, BSTSmartPointer<PathingT
 
 // @f4 0x1424ac020  bspathfinding/BSPathManager.cpp:232
 // A reference-counted object released with a one-shot flag.  src: reasoned name
-struct RefObject {
-    virtual ~RefObject();
+struct IPathBuilder {
+    virtual ~IPathBuilder();
 };
 
 // The owner of one such object.  src: reasoned name
 struct RefOwner {
     char pad00[0x18];
-    RefObject* pPathBuilder;  // +0x18
+    IPathBuilder* pPathBuilder;  // +0x18
 };
 
 // Replaces the owner's object, releasing the old one.  src: reasoned name
-void PathingTaskData_SetPathBuilder(RefOwner* self, RefObject* apPathBuilder)
+void PathingTaskData_SetPathBuilder(RefOwner* self, IPathBuilder* apPathBuilder)
 {
-    RefObject* old = self->pPathBuilder;
+    IPathBuilder* old = self->pPathBuilder;
     if (old != NULL)
         delete old;
 

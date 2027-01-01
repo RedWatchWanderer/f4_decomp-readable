@@ -98,10 +98,10 @@ namespace ns_GameScript_CastHelper {
 // src: strings "Cannot cast a spell from a None source", "Ref does not have capacity to cast spells."
 
 struct IVirtualMachine;
-struct CastSpell;
+struct SpellItem;
 struct TESObjectREFR;
 struct MagicCaster;
-struct CastCell;
+struct TESObjectCELL;
 
 struct CachedErrorMessage
 {
@@ -124,10 +124,10 @@ struct IVirtualMachine
 struct CastSpellVtbl
 {
     void* pad[0x67];
-    uint32_t (*GetSpellType)(CastSpell* spell);
+    uint32_t (*GetSpellType)(SpellItem* spell);
 };
 
-struct CastSpell
+struct SpellItem
 {
     CastSpellVtbl* vt;
 };
@@ -142,13 +142,13 @@ struct TESObjectREFR
 {
     CastRefVtbl* vt;
     char pad08[0xb8 - 0x08];
-    CastCell* pParentCell;
+    TESObjectCELL* pParentCell;
 };
 
 struct CastCasterVtbl
 {
     void* pad[2];
-    void (*CastSpellImmediate)(MagicCaster* caster, CastSpell* spell, bool noHitEffectArt, TESObjectREFR* target,
+    void (*CastSpellImmediate)(MagicCaster* caster, SpellItem* spell, bool noHitEffectArt, TESObjectREFR* target,
         float effectiveness, bool hostileOnly, float magnitude, void* blame);
 };
 
@@ -166,10 +166,10 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
 void BSFixedString_ctor(void** cached);
 void BSFixedString_dtor(void** cached);
 void GameScript_LogFormError_TESForm(void* object, const char* text, IVirtualMachine* vm, uint32_t stackId, int severity);
-bool TES_IsCellLoaded(void* manager, CastCell* cell, bool flag);
+bool TES_IsCellLoaded(void* manager, TESObjectCELL* cell, bool flag);
 void MagicCaster_InterruptCast(MagicCaster* caster, int value);
 
-void GameScript_CastHelper(CastSpell* apSpell, TESObjectREFR* apCaster, TESObjectREFR* apTarget, void* apBlameActor, IVirtualMachine* apVM, uint32_t auiStackID)
+void GameScript_CastHelper(SpellItem* apSpell, TESObjectREFR* apCaster, TESObjectREFR* apTarget, void* apBlameActor, IVirtualMachine* apVM, uint32_t auiStackID)
 {
     if (apCaster)
     {
@@ -182,7 +182,7 @@ void GameScript_CastHelper(CastSpell* apSpell, TESObjectREFR* apCaster, TESObjec
         MagicCaster* pcaster = apCaster->vt->GetMagicCaster(apCaster, 3);
         if (pcaster)
         {
-            CastCell* pparentCell = apCaster->pParentCell;
+            TESObjectCELL* pparentCell = apCaster->pParentCell;
             if (pparentCell && TES_IsCellLoaded(tes, pparentCell, true) && TES_IsCellLoaded(tes, pparentCell, false))
             {
                 MagicCaster_InterruptCast(pcaster, 0);

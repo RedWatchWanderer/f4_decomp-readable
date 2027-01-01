@@ -62,7 +62,7 @@ void BGShkPhonemeController::Sync(const hkbGeneratorOutput& arOutput)
             float value = GetRawValue(arOutput);
             if (value != 3.40282e+38f)
             {
-                value = value * 0.01f;
+                value *= 0.01f;
                 if (value >= 1.0f)
                     value = 1.0f;
                 PhonemeMorphTarget* pdata = ((PhonemeRoot*)root)->morph;

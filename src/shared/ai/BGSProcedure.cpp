@@ -761,7 +761,7 @@ void BGSProcedureBase::ParameterArray::Load(TESFile* apFile, unsigned int aiNumP
 
 // @f4 0x1406c0af0  shared/ai/BGSProcedure.cpp:286
 namespace ns_BGSProcedureBase_ParameterArray_SetPointerMode {
-struct Resolver;
+struct BGSPackageDataList;
 struct Target;
 
 // Each entry holds an index until it is resolved into a pointer.
@@ -771,11 +771,11 @@ union Entry
     Target* target;
 };
 
-Target* BGSPackageDataList_GetByUID(Resolver* resolver, uint8_t index);
+Target* BGSPackageDataList_GetByUID(BGSPackageDataList* resolver, uint8_t index);
 
 struct ParameterArray
 {
-    void BGSProcedureBase_ParameterArray_SetPointerMode(Resolver* resolver);
+    void BGSProcedureBase_ParameterArray_SetPointerMode(BGSPackageDataList* resolver);
 
     Entry* begin() { return ParametersA_iSize == 0 ? NULL : ParametersA_pBuffer; }
     Entry* end() { return ParametersA_iSize == 0 ? NULL : ParametersA_pBuffer + ParametersA_iSize; }
@@ -788,7 +788,7 @@ struct ParameterArray
 };
 
 // Resolves every entry's index into its target, once.
-void ParameterArray::BGSProcedureBase_ParameterArray_SetPointerMode(Resolver* aPackageDataList)
+void ParameterArray::BGSProcedureBase_ParameterArray_SetPointerMode(BGSPackageDataList* aPackageDataList)
 {
     if (!bPointerMode)
     {
@@ -803,7 +803,7 @@ void ParameterArray::BGSProcedureBase_ParameterArray_SetPointerMode(Resolver* aP
 
 // @f4 0x1406c0b60  shared/ai/BGSProcedure.cpp:300
 namespace ns_BGSProcedureBase_ParameterArray_SetIndexMode {
-struct KeyLookup;
+struct BGSPackageDataList;
 
 union CachedKey
 {
@@ -831,12 +831,12 @@ struct ParameterArray
 {
     CachedKeyArray ParametersA;
     bool bPointerMode;
-    void SetIndexMode(KeyLookup* lookup);
+    void SetIndexMode(BGSPackageDataList* lookup);
 };
 
-uint8_t BGSPackageDataList_GetUIDForData(KeyLookup* lookup, uint64_t key);
+uint8_t BGSPackageDataList_GetUIDForData(BGSPackageDataList* lookup, uint64_t key);
 
-void ParameterArray::SetIndexMode(KeyLookup* aPackageDataList)
+void ParameterArray::SetIndexMode(BGSPackageDataList* aPackageDataList)
 {
     if (bPointerMode)
     {
@@ -943,7 +943,7 @@ extern "C" bool Actor_InitiateDismountPackage(void* self);
 
 extern "C" bool BGSProcedureBase_MountOrDismountHorse(layout::BGSProcessContext* arContext, bool abMount)
 {
-    void* ractor = (reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams))->rProcessingActor;
+    void* ractor = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams)->rProcessingActor;
     if (abMount) {
         if (Actor_CanUseMount(ractor)) {
             return Actor_InitiateMountPackage(ractor, false);
@@ -964,10 +964,10 @@ int BGSProcedureDone_GetNumParamsExpected(const BGSProcedureDone*)
 }   // namespace ns_BGSProcedureDone_GetNumParamsExpected
 
 // @f4 0x1406c0d60  shared/ai/BGSProcedure.cpp:534
-struct Arg1;
+struct BGSProcessContext;
 struct Type1_0;
 
-struct Arg1
+struct BGSProcessContext
 {
 	Type1_0* rParams;
 };
@@ -978,9 +978,9 @@ struct Type1_0
 	unsigned char bPackageDone;
 };
 
-void BGSProcessContext_SetNodeSucceeded(Arg1*);
+void BGSProcessContext_SetNodeSucceeded(BGSProcessContext*);
 
-void BGSProcedureDone_Process(void*, Arg1* arContext)
+void BGSProcedureDone_Process(void*, BGSProcessContext* arContext)
 {
 	BGSProcessContext_SetNodeSucceeded(arContext);
 	Type1_0* v0 = arContext->rParams;

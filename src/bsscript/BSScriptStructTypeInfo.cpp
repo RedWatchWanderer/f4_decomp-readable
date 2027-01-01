@@ -1628,8 +1628,7 @@ struct TypeConversionCursor
 
 int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* __restrict a_cursor, BSScript::TypeInfo* aVar)
 {
-	unsigned int raw;
-	raw = aVar->GetRawType();
+	unsigned int raw = aVar->GetRawType();
 
 	uint32_t type = aVar->VarType.m_parts.m_type;
 	if (raw == BSScript::TypeInfo::NONE ||
@@ -1642,8 +1641,7 @@ int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* _
 		  (raw <= BSScript::TypeInfo::STRUCT && raw >= BSScript::TypeInfo::VAR)) &&
 		 aVar->uiValue == 0))
 	{
-		BSScript::Variable* dst;
-		dst = *a_cursor->apVars;
+		BSScript::Variable* dst = *a_cursor->apVars;
 		if (dst)
 		{
 			dst->VarType.uData = aVar->m_unk10;
@@ -2227,7 +2225,7 @@ uint32_t BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add(Ar
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     auto t1 = a->capacity;
     uint32_t iindex = BSTArrayBase_AddUninitialized(&a->size, &functor, t1, 0x28);
-    Functor* dead = (Functor*)&functor;
+    Functor* dead = &functor;
     dead->vftable = BSTArrayBase_IAllocatorFunctor_vftable;
     StructVar* __restrict ploc = (StructVar*)((uint8_t*)a->data + (uint64_t)iindex * 40);
     if (ploc)

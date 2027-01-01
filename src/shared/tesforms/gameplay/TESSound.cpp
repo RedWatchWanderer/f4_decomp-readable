@@ -373,11 +373,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -459,7 +463,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -559,7 +563,7 @@ bool TESSound::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
+            BGSMod::Template::Items* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
                 objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -603,10 +607,10 @@ void TESSound_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
+    if ((static_cast<uint8_t>((value61 >> 3)) & 1) == 0) {
         const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x68);
         outputValue1 = value191;
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             const uint64_t callResult331 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult331);
             const uint32_t value511 = outputValue1;
@@ -760,7 +764,6 @@ void TESObject_ClearRequesterHandle();
 void TESSound_UnClone3D(void)
 {
     TESObject_ClearRequesterHandle();
-    return;
 }
 
 // @f4 0x140559f90  bsmain/BSQueuedResourceCollection.h:216

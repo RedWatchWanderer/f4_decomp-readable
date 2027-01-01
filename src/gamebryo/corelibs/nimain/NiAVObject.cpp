@@ -54,39 +54,29 @@ void NiObjectNET_CopyMembers(uint8_t*, uint8_t*, uint8_t*);
 void NiAVObject_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
 {
     uint64_t v0;
-    float t0;
-    float t1;
-    float t2;
-    float t3;
-    float t4;
-    float t5;
-    float t6;
-    float t7;
-    float t8;
-    uint64_t t9;
     uint64_t t10;
     uint64_t r11;
     uint8_t* t12;
     uint64_t t13;
     NiObjectNET_CopyMembers(self, pkDest, kCloning);
-    *(uint64_t *)&((fields::NiAVObject *)pkDest)->m_uFlags_Flags = *(uint64_t *)&((fields::NiAVObject *)self)->m_uFlags_Flags;
-    t0 = *(float*)(self + 0x3c);
-    t1 = *(float*)(self + 0x38);
-    t2 = *(float*)(self + 0x34);
+    *&((fields::NiAVObject *)pkDest)->m_uFlags_Flags = *&((fields::NiAVObject *)self)->m_uFlags_Flags;
+    float t0 = *(float*)(self + 0x3c);
+    float t1 = *(float*)(self + 0x38);
+    float t2 = *(float*)(self + 0x34);
     *(uint32_t*)(pkDest + 0x30) = *(uint32_t*)(self + 0x30);
     *(float*)(pkDest + 0x34) = t2;
     *(float*)(pkDest + 0x38) = t1;
     *(float*)(pkDest + 0x3c) = t0;
-    t3 = *(float*)(self + 0x44);
-    t4 = *(float*)(self + 0x48);
-    t5 = *(float*)(self + 0x4c);
+    float t3 = *(float*)(self + 0x44);
+    float t4 = *(float*)(self + 0x48);
+    float t5 = *(float*)(self + 0x4c);
     *(uint32_t*)(pkDest + 0x40) = *(uint32_t*)(self + 0x40);
     *(float*)(pkDest + 0x44) = t3;
     *(float*)(pkDest + 0x48) = t4;
     *(float*)(pkDest + 0x4c) = t5;
-    t6 = *(float*)(self + 0x54);
-    t7 = *(float*)(self + 0x58);
-    t8 = *(float*)(self + 0x5c);
+    float t6 = *(float*)(self + 0x54);
+    float t7 = *(float*)(self + 0x58);
+    float t8 = *(float*)(self + 0x5c);
     *(uint32_t*)(pkDest + 0x50) = *(uint32_t*)(self + 0x50);
     *(float*)(pkDest + 0x54) = t6;
     *(float*)(pkDest + 0x58) = t7;
@@ -95,26 +85,26 @@ void NiAVObject_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     *(uint32_t *)&((fields::NiAVObject *)pkDest)->m_kLocal_m_Translate_y = *(uint32_t *)&((fields::NiAVObject *)self)->m_kLocal_m_Translate_y;
     *(uint32_t *)&((fields::NiAVObject *)pkDest)->m_kLocal_m_Translate_z = *(uint32_t *)&((fields::NiAVObject *)self)->m_kLocal_m_Translate_z;
     *(uint32_t *)&((fields::NiAVObject *)pkDest)->m_kLocal_m_fScale = *(uint32_t *)&((fields::NiAVObject *)self)->m_kLocal_m_fScale;
-    t9 = *(uint64_t *)&((fields::NiAVObject *)self)->m_spCollisionObject_m_pObject;
-    if ((t9 != (uint64_t)0)) {
-        t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t9);
+    uint64_t t9 = *(uint64_t *)&((fields::NiAVObject *)self)->m_spCollisionObject_m_pObject;
+    if (t9 != (uint64_t)0) {
+        t10 = *(uint64_t*)((uint8_t*)t9);
         r11 = (uint64_t)((NiCollisionObject *)t9)->CreateClone(*(NiCloningProcess *)kCloning);
-        t12 = *(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0xd0);
+        t12 = *(uint8_t**)((uint8_t*)t10 + 0xd0);
         t13 = *(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject;
-        if ((t13 != r11)) {
-            if ((r11 != (uint64_t)0)) {
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)r11 + 0x8));
+        if (t13 != r11) {
+            if (r11 != (uint64_t)0) {
+                _InterlockedIncrement((long*)((uint8_t*)r11 + 0x8));
                 v0 = r11;
             } else {
                 v0 = (uint64_t)0;
             }
             *(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject = v0;
-            if ((t13 != (uint64_t)0)) {
+            if (t13 != (uint64_t)0) {
                 ((NiRefObject *)t13)->DecRefCount();
             }
         }
-        if ((*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject != (uint64_t)0)) {
-            if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject + 0x10) != (uint64_t)pkDest)) {
+        if (*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject != (uint64_t)0) {
+            if (*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject + 0x10) != (uint64_t)pkDest) {
                 ((NiCollisionObject *)(*(uint64_t *)&((fields::NiAVObject *)pkDest)->m_spCollisionObject_m_pObject))->SetSceneGraphObject((NiAVObject *)pkDest);
             }
         }
@@ -598,12 +588,12 @@ void NiAVObject_SetAppCulled(NiAVObject* apArg1, bool bAppCulled)
             unsigned __int64 value6;
             do
             {
-                if ((((uint8_t)(cur->m108 >> 29) & 1)) != 0)
+                if (((uint8_t)(cur->m108 >> 29) & 1) != 0)
                 {
                     return;
                 }
                 value6 = cur->m108 >> 0x1d;
-                cur->m108 = ((unsigned __int64)cur->m108) | 0x20000000;
+                cur->m108 |= 0x20000000;
                 cur = (Object2*)cur->m28;
             } while (cur != 0);
         }
@@ -1757,7 +1747,7 @@ void NiAVObject_DetachFromScenegraph(Object_141ba4720* object)
 }
 
 // @f4 0x141ba4740  gamebryo/corelibs/nimain/NiAVObject.cpp:414
-class NiAVObject_Cull_Listener
+class NiCullingProcess
 {
 public:
     virtual void Unk000();
@@ -1790,13 +1780,13 @@ public:
 // Reasoned: notifies the listener unless flag bit 0 (0x108) is set.
 struct NiAVObject_Cull_Object
 {
-    void NiAVObject_Cull(NiAVObject_Cull_Listener* kCuller);
+    void NiAVObject_Cull(NiCullingProcess* kCuller);
 
     uint8_t unk00[0x108];
     uint8_t flags; // 0x108
 };
 
-void NiAVObject_Cull_Object::NiAVObject_Cull(NiAVObject_Cull_Listener* kCuller)
+void NiAVObject_Cull_Object::NiAVObject_Cull(NiCullingProcess* kCuller)
 {
     if ((flags & 1) == 0)
         kCuller->Process(this);
@@ -1811,7 +1801,7 @@ void NiAVObject_OnVisible(NiAVObject*)
 
 // @f4 0x141ba4780  gamebryo/corelibs/nimain/NiAVObject.cpp:464
 namespace ns_NiAVObject_ProcessClone {
-struct CloningProcess;
+struct NiCloningProcess;
 
 class NiCollisionObject {
 public:
@@ -1847,7 +1837,7 @@ public:
     virtual void UnusedSlot29();
     virtual void UnusedSlot30();
     virtual void UnusedSlot31();
-    virtual void ProcessClone(CloningProcess* cloning);
+    virtual void ProcessClone(NiCloningProcess* cloning);
 };
 
 struct NiAVObject {
@@ -1855,9 +1845,9 @@ struct NiAVObject {
     NiCollisionObject* m_spCollisionObject;
 };
 
-void NiObjectNET_ProcessClone(NiAVObject* object, CloningProcess* cloning);
+void NiObjectNET_ProcessClone(NiAVObject* object, NiCloningProcess* cloning);
 
-void NiAVObject_ProcessClone(NiAVObject* object, CloningProcess* kCloning) {
+void NiAVObject_ProcessClone(NiAVObject* object, NiCloningProcess* kCloning) {
     NiObjectNET_ProcessClone(object, kCloning);
     if (object->m_spCollisionObject) {
         object->m_spCollisionObject->ProcessClone(kCloning);

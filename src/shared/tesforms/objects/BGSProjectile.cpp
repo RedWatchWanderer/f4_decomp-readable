@@ -1144,7 +1144,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
     if (arsp3d->m_pObject != 0)
     {
         L_e0: ;
-        if ((((uint8_t)(((unsigned __int64)arsp3d->m_pObject->m108) >> 14) & 1)) != 0)
+        if (((uint8_t)(((unsigned __int64)arsp3d->m_pObject->m108) >> 14) & 1) != 0)
         {
             pfn = arsp3d->m_pObject->IsFadeNode();
             if (pfn != 0)
@@ -1318,13 +1318,13 @@ int BGSProjectile::GetProjectileRefFormType()
 // @f4 0x1402face0  shared/tesforms/objects/BGSProjectile.cpp:318
 unsigned char BGSProjectile_UsesCollisionRadius(unsigned int aeMotionFlag)
 {
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_MISSILE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_MISSILE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_GRENADE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_GRENADE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_CONE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_CONE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_ARROW)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_ARROW)
 	{
 	return 0;
 	}
@@ -2452,7 +2452,7 @@ int BGSProjectile::GetSoundLevel() { return eSoundLevel; }
 // Projectile_IsFlagSet: true when any of the given flag bits is set in the 64-bit flags at offset 0x260.  src: reasoned name (placeholder kept)
 bool Projectile_IsFlagSet(char* self, uint64_t mask)
 {
-    return (*(uint64_t *)&((fields::Projectile *)self)->uiFlags & mask) != 0;
+    return (*&((fields::Projectile *)self)->uiFlags & mask) != 0;
 }
 
 // @f4 0x1402fbbe0  game/ai/combat/Projectile.h:543

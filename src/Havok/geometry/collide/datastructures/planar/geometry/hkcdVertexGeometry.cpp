@@ -265,13 +265,15 @@ unsigned int hkcdVertexGeometryImpl_vecLess_XYZ(const hkIntVectorData& left, con
 }
 
 // @f4 0x141fe20f0  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:89
-struct WeldVertex
+struct hkcdVertexGeometry {
+struct Vertex
 {
     __m128i m_planes;     // three integer coordinates
 };
+};
 
 // Sort order of hkcdVertexGeometry::weldIdenticalVertices: by the third coordinate, then the second, then the first.
-unsigned int hkcdVertexGeometryImpl_vertexLess(const WeldVertex& left, const WeldVertex& right)
+unsigned int hkcdVertexGeometryImpl_vertexLess(const hkcdVertexGeometry::Vertex& left, const hkcdVertexGeometry::Vertex& right)
 {
     const __m128i leftValues = left.m_planes;
     const __m128i rightValues = right.m_planes;
@@ -562,25 +564,26 @@ void hkAlgorithm_quickSort_hkcdVertexGeometryImpl(uint64_t pArr,int iSize,uint64
     frame28[0] = *cmpLess;
     frame28[1] = cmpLess[1];
     frame28[2] = cmpLess[2];
-    hkAlgorithm_quickSortRecursive_hkcdVertexGeometryImpl((uint64_t)(pArr), (uint64_t)(0), (uint32_t)(iSize + -1), (uint64_t)(frame28));
+    hkAlgorithm_quickSortRecursive_hkcdVertexGeometryImpl(pArr, (uint64_t)(0), (uint32_t)(iSize - 1), (uint64_t)(frame28));
   }
-  return;
 }
 
 // @f4 0x141fe51f0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_Edge {
 // src: PDB 1.10.155
 
-struct __declspec(align(16)) Geom { __m128i m_data; };
+struct hkcdVertexGeometry {
+struct __declspec(align(16)) Edge { __m128i m_data; };
+};
 
 void quickSortRecursive(
-    Geom* pArr,
+    hkcdVertexGeometry::Edge* pArr,
     int d,
     int h,
-    uint32_t (*cmpLess)(const Geom&, const Geom&))
+    uint32_t (*cmpLess)(const hkcdVertexGeometry::Edge&, const hkcdVertexGeometry::Edge&))
 {
     int i, j;
-    __declspec(align(16)) Geom str;
+    __declspec(align(16)) hkcdVertexGeometry::Edge str;
 
     for (;;) {
         i = h;
@@ -593,7 +596,7 @@ void quickSortRecursive(
 
             if (i >= j) {
                 if (i != j) {
-                    Geom zal = pArr[i];
+                    hkcdVertexGeometry::Edge zal = pArr[i];
                     pArr[i] = pArr[j];
                     pArr[j] = zal;
                 }
@@ -615,16 +618,18 @@ void quickSortRecursive(
 namespace ns_hkAlgorithm_quickSortRecursive_Line {
 // src: PDB 1.10.155
 
-struct __declspec(align(16)) Geom { __m128i m_data; };
+struct hkcdVertexGeometry {
+struct __declspec(align(16)) Line { __m128i m_data; };
+};
 
 void quickSortRecursive(
-    Geom* pArr,
+    hkcdVertexGeometry::Line* pArr,
     int d,
     int h,
-    uint32_t (*cmpLess)(const Geom&, const Geom&))
+    uint32_t (*cmpLess)(const hkcdVertexGeometry::Line&, const hkcdVertexGeometry::Line&))
 {
     int i, j;
-    __declspec(align(16)) Geom str;
+    __declspec(align(16)) hkcdVertexGeometry::Line str;
 
     for (;;) {
         i = h;
@@ -637,7 +642,7 @@ void quickSortRecursive(
 
             if (i >= j) {
                 if (i != j) {
-                    Geom zal = pArr[i];
+                    hkcdVertexGeometry::Line zal = pArr[i];
                     pArr[i] = pArr[j];
                     pArr[j] = zal;
                 }
@@ -659,7 +664,9 @@ void quickSortRecursive(
 namespace ns_hkAlgorithm_quickSortRecursive_hkcdVertexGeometry_Vertex {
 // src: PDB 1.10.155
 
-struct __declspec(align(16)) Vert { __m128 a; __m128 b; };
+struct hkcdVertexGeometry {
+struct __declspec(align(16)) Vertex { __m128 a; __m128 b; };
+};
 
 template <class T>
 static __forceinline void hkSwapB(T& a, T& b) {
@@ -669,13 +676,13 @@ static __forceinline void hkSwapB(T& a, T& b) {
 }
 
 void quickSortRecursive(
-    Vert* pArr,
+    hkcdVertexGeometry::Vertex* pArr,
     int d,
     int h,
-    uint32_t (*cmpLess)(const Vert&, const Vert&))
+    uint32_t (*cmpLess)(const hkcdVertexGeometry::Vertex&, const hkcdVertexGeometry::Vertex&))
 {
     int i, j;
-    __declspec(align(16)) Vert str;
+    __declspec(align(16)) hkcdVertexGeometry::Vertex str;
 
     for (;;) {
         i = h;
@@ -688,9 +695,9 @@ void quickSortRecursive(
 
             if (i >= j) {
                 if (i != j) {
-                    Vert& a = pArr[i];
-                    Vert& b = pArr[j];
-                    __declspec(align(16)) Vert t = a;
+                    hkcdVertexGeometry::Vertex& a = pArr[i];
+                    hkcdVertexGeometry::Vertex& b = pArr[j];
+                    __declspec(align(16)) hkcdVertexGeometry::Vertex t = a;
                     a = b;
                     b = t;
                 }

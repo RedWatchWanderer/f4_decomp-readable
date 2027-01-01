@@ -687,7 +687,7 @@ template BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableBase::~BSTSc
 // @f4 0x140cd9450  game/savegame/BGSSaveLoadChangesMap.cpp:25
 namespace ns_DeleteFormChangesBufferFunctor_operator_call {
 struct MemoryManager;
-struct ReleaseContext;
+struct DeleteFormChangesBufferFunctor;
 struct ReleaseEvent;
 
 struct BGSFormChanges
@@ -711,7 +711,7 @@ inline void ReleaseAllocation(void* allocation)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, 0);
 }
 
-void DeleteFormChangesBufferFunctor_operator_call(ReleaseContext* context, const ReleaseEvent* event, BGSFormChanges* arChanges)
+void DeleteFormChangesBufferFunctor_operator_call(DeleteFormChangesBufferFunctor* context, const ReleaseEvent* event, BGSFormChanges* arChanges)
 {
     ReleaseAllocation(arChanges->UnloadedFormBuffer);
     arChanges->UnloadedFormBuffer = 0;

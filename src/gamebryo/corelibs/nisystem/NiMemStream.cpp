@@ -102,7 +102,7 @@ bool NiMemStream_operator_cast_bool(const NiMemStream*)
 
 // @f4 0x141b40360  gamebryo/corelibs/nisystem/NiMemStream.cpp:140
 struct Object;
-struct Arg1;
+struct NiBinaryStream_BufferInfo;
 
 struct Object
 {
@@ -112,7 +112,7 @@ struct Object
 	unsigned __int64 m_uiEnd;
 };
 
-struct Arg1
+struct NiBinaryStream_BufferInfo
 {
 	unsigned __int64 pvBuffer;
 	unsigned __int64 uiTotalSize;
@@ -122,7 +122,7 @@ struct Arg1
 	unsigned __int64 uiStreamPos;
 };
 
-void NiMemStream_GetBufferInfo(Object* apThis, Arg1* aInfo)
+void NiMemStream_GetBufferInfo(Object* apThis, NiBinaryStream_BufferInfo* aInfo)
 {
 	aInfo->pvBuffer = apThis->m_pBuffer;
 	aInfo->uiTotalSize = apThis->m_uiEnd;

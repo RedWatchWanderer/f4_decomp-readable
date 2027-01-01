@@ -398,7 +398,9 @@ bool BSScript_SelfTraits_AlchemyItem_IsValid(void* arSelf)
 
 // @f4 0x1413a5530  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch {
-struct VMValue;
+namespace BSScript {
+struct Variable;
+}
 struct VMStack;
 struct VirtualMachine;
 
@@ -411,7 +413,7 @@ struct StackFrame
 typedef bool (*AlchemyItemCallback)();
 
 uint32_t BSScript_Stack_GetPageForFrame(VMStack* stack, StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(VMValue* result, AlchemyItemCallback callback, VirtualMachine* vm, uint32_t stackID, void* baseValue);
+bool BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(BSScript::Variable* result, AlchemyItemCallback callback, VirtualMachine* vm, uint32_t stackID, void* baseValue);
 
 // Papyrus native function binding on an AlchemyItem taking no arguments and returning a bool.
 struct BSScript_NativeFunction0_AlchemyItem_bool
@@ -419,11 +421,11 @@ struct BSScript_NativeFunction0_AlchemyItem_bool
     uint8_t pad00[0x50];
     AlchemyItemCallback pStub;  // 0x50
 
-    bool BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(VMValue* result, VirtualMachine* vm, uint32_t stackID, void* baseValue, StackFrame* frame);
+    bool BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(BSScript::Variable* result, VirtualMachine* vm, uint32_t stackID, void* baseValue, StackFrame* frame);
 };
 
 // Sets up the frame's arguments (there are none) and invokes the bound callback.
-bool BSScript_NativeFunction0_AlchemyItem_bool::BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(VMValue* arSelf, VirtualMachine* arVM, uint32_t auiStackID, void* arRetVal,
+bool BSScript_NativeFunction0_AlchemyItem_bool::BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch(BSScript::Variable* arSelf, VirtualMachine* arVM, uint32_t auiStackID, void* arRetVal,
                                               StackFrame* arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);

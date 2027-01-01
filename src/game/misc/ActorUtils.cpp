@@ -196,10 +196,9 @@ uint8_t ActorUtils_PlayerCanStimpak(layout::TESObjectREFR* arActor)
 
 {
   uint64_t instanceData;
-  int64_t value2;
   char value3;
 
-  value2 = KeywordPlayerCanStimpak_pForm;
+  int64_t value2 = KeywordPlayerCanStimpak_pForm;
   if (KeywordPlayerCanStimpak_pForm != 0) {
     instanceData = ExtraDataList_GetInstanceData((uint64_t)(arActor->spExtraList.pPtr));
     value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value2), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
@@ -222,11 +221,10 @@ uint64_t ExtraDataList_GetInstanceData(uint64_t);
 uint8_t ActorUtils_IsRobot(layout::TESObjectREFR* arActor)
 
 {
-  int64_t value1;
   uint64_t instanceData;
   char value3;
 
-  value1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+  int64_t value1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
   value1 = *(int64_t *)(value1 + 0x850);
   if (value1 != 0) {
     instanceData = ExtraDataList_GetInstanceData((uint64_t)(arActor->spExtraList.pPtr));
@@ -374,14 +372,13 @@ inline uint8_t * acc_0x300_1(uint8_t *r) { return *(uint8_t * *)(r + 0x300); }
 bool ActorUtils::PlayerCanCommandHealTarget(Actor const & arActor)
 {
     uint8_t * a1 = (uint8_t *)&arActor;
-    bool v1;
     uint32_t CVar2;
 
-    v1 = ActorUtils::PlayerHasHealObjectForTargetActor(*(Actor const *)(a1));
+    bool v1 = ActorUtils::PlayerHasHealObjectForTargetActor(*(Actor const *)(a1));
     if ((v1) && ((*(uint32_t *)(a1 + 0x130) >> 0x11 & 0xf) - 7 <= 1)) {
         v1 = ((Actor *)(a1))->GetCanDoFavor(true);
         if ((v1) || (bit_26(*(uint32_t *)(a1 + 0x2d0)))) {
-            v1 = ((PlayerCharacter *)(pPlayer))->CloseEnoughForPlayerToActivate((TESObjectREFR const *)(a1));
+            v1 = pPlayer->CloseEnoughForPlayerToActivate((TESObjectREFR const *)(a1));
             if (v1) {
                 CVar2 = ((uint32_t)(((AIProcess *)(acc_0x300_1((uint8_t *)(pPlayer))))->QCommandType()));
                 if (CVar2 == 0) {
@@ -2262,19 +2259,19 @@ uint64_t BGSTypedFormValuePair_ForEachPair_ResistanceCollection(uint64_t, uint64
 uint32_t ActorUtils_lambda_b7a29f16_operator_call(uint64_t self, uint64_t arItem)
 {
     const uint64_t callResult211 = BGSInventoryItem_IsEquipped(arItem, 0);
-    if (!(static_cast<uint8_t>(callResult211) == 0)) {
+    if (static_cast<uint8_t>(callResult211) != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(arItem);
-        if (!(value381 == 0)) {
+        if (value381 != 0) {
             const uint8_t value461 = *reinterpret_cast<const uint8_t*>(value381 + 0x1a);
-            if (!(value461 != 0x1d)) {
+            if (value461 == 0x1d) {
                 const uint64_t callResult571 = BGSInventoryItem_GetInstanceData(arItem, 0);
                 if (callResult571 != 0) {
                     const uint64_t value841 = *reinterpret_cast<const uint64_t*>(callResult571 + 0x30);
                     const uint64_t callResult911 = BGSTypedFormValuePair_ForEachPair_ResistanceCollection(value301, value841);
                 } else {
                     const uint64_t callResult731 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(value381)->GetBaseInstanceData());
-                    if (!(callResult731 == 0)) {
+                    if (callResult731 != 0) {
                         const uint64_t value841 = *reinterpret_cast<const uint64_t*>(callResult731 + 0x30);
                         const uint64_t callResult911 = BGSTypedFormValuePair_ForEachPair_ResistanceCollection(value301, value841);
                     }
@@ -3478,7 +3475,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(Lambda const& arFunc, BST
                 float scaled = (float)value * factor;
                 ((ActorValueOwner *)((char*)obj + 0x58))->ModActorValue((ACTOR_VALUE_MODIFIER)1, *(const ActorValueInfo *)form, scaled);
             }
-            it = it + 1;
+            ++it;
         } while (it != end);
     }
 }
@@ -3974,7 +3971,7 @@ extern "C" int DamageResistanceCollector_operator_call(Cls* self, BGSInventoryIt
                 v = pobj->unk2a4;
             }
             float f = static_cast<float>(static_cast<int>(v));
-            f = f + self->fTotalResistance;
+            f += self->fTotalResistance;
             self->fTotalResistance = f;
             if (inner != nullptr) {
                 TESObjectARMO_InstanceData_ForEachDamageType_DamageResistanceCollector(inner, self);
@@ -4426,16 +4423,16 @@ bool BSTScatterTableBase_GetAtImpl_BGSDamageType(uint8_t* self, const uint64_t* 
 
 // @f4 0x140caa2a0  game/ai/AIProcess.h:1372
 namespace ns_AIProcess_GetEquippedItems_ActorUtils {
-struct AIProcess_GetEquippedItems_ActorUtils_Owner;
+struct AIProcess;
 struct AIProcess_GetEquippedItems_ActorUtils_Target;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess_GetEquippedItems_ActorUtils_Owner* owner);
-AIProcess_GetEquippedItems_ActorUtils_Target* AIProcess_GetEquippedItemArray(AIProcess_GetEquippedItems_ActorUtils_Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+AIProcess_GetEquippedItems_ActorUtils_Target* AIProcess_GetEquippedItemArray(AIProcess* owner);
 void BSSpinLock_Lock(BSSpinLock* lock, int spins);
 void BSTArray_CopyTo_EquippedItem(AIProcess_GetEquippedItems_ActorUtils_Target* target, void* argument);
 
 // Forwards the argument to the owner's target while holding the owner's lock, when it has one.
-void AIProcess_GetEquippedItems_ActorUtils(AIProcess_GetEquippedItems_ActorUtils_Owner* owner, void* arEquippedItemArray)
+void AIProcess_GetEquippedItems_ActorUtils(AIProcess* owner, void* arEquippedItemArray)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(owner);
     if (lock) {

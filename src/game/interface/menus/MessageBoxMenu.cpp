@@ -592,15 +592,13 @@ void* GetMenuModeMenuNames()
         atexit_atonexit(atexit_anonymous_namespace_GetMenuModeMenuNames_UseMenuModeIfOpenA_S);
     }
     if (*(uint32_t*)&UseMenuModeIfOpenA_S_iSize == 0) {
-        void* name;
-        uint32_t index;
         void* functor[2];
         void* base;
 
-        name = InterfaceStrings_QBarterMenu();
+        void* name = InterfaceStrings_QBarterMenu();
         functor[0] = vftable;
         functor[1] = &UseMenuModeIfOpenA_S;
-        index = BSTArrayBase_AddUninitialized(&UseMenuModeIfOpenA_S_iSize, functor, UseMenuModeIfOpenA_S_iAllocSize, 8);
+        uint32_t index = BSTArrayBase_AddUninitialized(&UseMenuModeIfOpenA_S_iSize, functor, UseMenuModeIfOpenA_S_iAllocSize, 8);
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;

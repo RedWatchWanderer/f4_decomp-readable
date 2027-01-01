@@ -195,7 +195,7 @@ void IFormFactory_VisitFormFactories(uint64_t arVisitor)
                 return;
             } else {
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(loopValue3);
-                if (!(value531 == 0)) {
+                if (value531 != 0) {
                     const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arVisitor);
                     loopValue1 = value611;
                     const uint64_t callResult671 = reinterpret_cast<IFactoryVisitor*>(arVisitor)->VisitFactory(value531);
@@ -338,13 +338,12 @@ void TESForm_dtor(uint8_t *self)
     w_v1.v = etMemContextS;
     etMemContextS = 0x62;
     ((TESForm *)(self))->RemoveFromDataStructures();
-    TESForm_iTotalFormCount = TESForm_iTotalFormCount + -1;
+    --TESForm_iTotalFormCount;
     if (TESForm_iTotalFormCount == 0) {
         TESForm::ReleaseFormDataStructures();
     }
     etMemContextS = w_v1.v;
     *(uint8_t ***)self = (uint8_t **)(&BaseFormComponent_vftable);
-    return;
 }
 
 // @f4 0x1401520b0  shared/formcomponents/TESForm.cpp:652
@@ -363,13 +362,13 @@ extern unsigned char pFormFactoriesA[];
 uint64_t TESForm_GetFormTypeName(uint8_t acFormID)
 {
     const uint8_t value101 = bFormFactoriesInitialized;
-    if (!(value101 != 0)) {
+    if (value101 == 0) {
         memset_2(reinterpret_cast<uintptr_t>(pFormFactoriesA), 0, 0x4f8);
         bFormFactoriesInitialized = 1;
     }
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(acFormID)) >= 0x9f)) {
         const uint64_t value601 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pFormFactoriesA) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(acFormID)))) * 8));
-        if (!(value601 == 0)) {
+        if (value601 != 0) {
             const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value601);
             return reinterpret_cast<IFormFactory*>(value601)->GetFormName();
         } else {
@@ -3315,12 +3314,11 @@ void TESForm_CopyAllComponents(uint64_t self,uint64_t apCopy)
 
   FormComponentCollection_ctor((uint64_t)(components));
   FormComponentCollection_ctor((uint64_t)(copyComponents));
-  FormComponentCollection_InitFormComponentArray((uint64_t)(components),(uint64_t)(self));
-  FormComponentCollection_InitFormComponentArray((uint64_t)(copyComponents),(uint64_t)(apCopy));
+  FormComponentCollection_InitFormComponentArray((uint64_t)(components),self);
+  FormComponentCollection_InitFormComponentArray((uint64_t)(copyComponents),apCopy);
   FormComponentCollection_CopyAllComponents((uint64_t)(components),(uint64_t)(copyComponents));
   FormComponentCollection_dtor((uint64_t)(copyComponents));
   FormComponentCollection_dtor((uint64_t)(components));
-  return;
 }
 }   // namespace ns_TESForm_CopyAllComponents
 
@@ -3749,20 +3747,17 @@ void TESForm::FreeFormBuffer()
 {
     uint8_t *self = (uint8_t *)this;
     struct { uint32_t v; } w_v1;
-    uint8_t *v2;
-    bool v4;
 
-    v2 = TESForm_pFormBuffer;
-    v4 = MemoryManager_Instance_uiinitFence != 2;
+    uint8_t *v2 = TESForm_pFormBuffer;
+    bool v4 = MemoryManager_Instance_uiinitFence != 2;
     w_v1.v = etMemContextS;
     etMemContextS = 0x62;
     if (v4) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
+    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
     etMemContextS = w_v1.v;
-    TESForm_pFormBuffer = (uint8_t *)0x0;
-    return;
+    TESForm_pFormBuffer = nullptr;
 }
 }   // namespace ns_TESForm_FreeFormBuffer
 
@@ -4159,10 +4154,8 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
 
 {
-  int64_t *value1;
-
-  value1 = (int64_t *)*arpPairs;
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)*arpPairs;
+  if (value1 != nullptr) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
       *(uint32_t *)(value1 + 2) = 0;
@@ -4170,14 +4163,13 @@ void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
     BSTArrayBase_dtor((uint64_t)(value1 + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     *arpPairs = 0;
     return;
   }
   *arpPairs = 0;
-  return;
 }
 }   // namespace ns_BGSTypedFormValuePair_Clear
 
@@ -4259,7 +4251,7 @@ void* GetArrayRecordIfInRange(const RecordArray* apPairs, uint32_t auiIndex)
 // @f4 0x140155580  shared/formcomponents/TESForm.cpp:6651
 namespace ns_BGSTypedFormValuePair_ModValues {
 struct Form;
-struct ModifierContext;
+struct TESBoundObject;
 struct ValueEntries;
 
 struct ValueTable
@@ -4291,7 +4283,7 @@ Form* BGSMod_Property_Mod_GetPairForm(const Mod* value);
 uint32_t BGSTypedFormValuePair_GetFormValue(const ValueEntries* entries, const Form* form);
 void BGSTypedFormValuePair_SetFormValue(ValueTable* values, const Form* form, uint32_t value);
 
-void BGSTypedFormValuePair_ModValues(ValueTable* arpPairs, const Mod* arMod, const ModifierContext* apObj,
+void BGSTypedFormValuePair_ModValues(ValueTable* arpPairs, const Mod* arMod, const TESBoundObject* apObj,
     const ValueEntries* apOrigPairs, uint8_t acRank)
 {
     Form* pform = BGSMod_Property_Mod_GetPairForm(arMod);
@@ -5254,9 +5246,9 @@ struct LoadTask { void* vtable; char pad[0x58]; };
 LoadTask* BSVMLoadTask_ctor(LoadTask* self, void* apBuffer, unsigned int auiBufferSize, void* akObjHandle, void* apDestFile, char abReference)
 {
     IOTask_ctor(self, abReference != 0, true);
-    *(void* *)&((fields::BSVMLoadTask *)self)->pBuffer = apBuffer;
+    *&((fields::BSVMLoadTask *)self)->pBuffer = apBuffer;
     self->vtable = BSVMLoadTask_vftable;
-    *(void* *)&((fields::BSVMLoadTask *)self)->pDestFile = apDestFile;
+    *&((fields::BSVMLoadTask *)self)->pDestFile = apDestFile;
     *(void* *)&((fields::BSVMLoadTask *)self)->uiBufferSize = (void*)(uint64_t)auiBufferSize;
     *(void* *)&((fields::BSVMLoadTask *)self)->kObjHandle = akObjHandle;
     return self;
@@ -5946,7 +5938,7 @@ uint64_t TESFileArray_Add(uint64_t);
 void TESFileContainer_Add(uint64_t self, uint64_t apFile)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t callResult1 = TESFileArray_Add(value1);
         *reinterpret_cast<uint64_t*>(self) = callResult1;
         return;
@@ -6128,7 +6120,6 @@ void InitializeFactories_TESForm()
     }
     memset_2(reinterpret_cast<uintptr_t>(pFormFactoriesA), 0, 0x4f8);
     bFormFactoriesInitialized = 1;
-    return;
 }
 }   // namespace ns_InitializeFactories_TESForm
 
@@ -6190,7 +6181,7 @@ void* BSFixedString_QEmptyString()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -6402,7 +6393,6 @@ void TESFileContainer_RemoveLast(uint64_t self)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((value2 - 1)) * 8));
     const uint64_t callResult1 = TESFileArray_Remove(value1, value4);
     *reinterpret_cast<uint64_t*>(self) = callResult1;
-    return;
 }
 
 // @f4 0x140158f50  shared/formcomponents/TESFileContainer.h:143
@@ -6442,7 +6432,6 @@ void BSScript_IHandleReaderWriter_dtor(uint8_t *);
 void BSVMLoadTask::Run()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *this_00;
     uint8_t s58[24];
     struct { uint8_t **f0; uint32_t f1; uint64_t f2; uint8_t f3; uint64_t f4; uint64_t f5; uint64_t f6; } m_s40;
 
@@ -6452,13 +6441,12 @@ void BSVMLoadTask::Run()
     m_s40.f0 = (uint8_t **)(&BSMemStorage_vftable);
     m_s40.f5 = 0;
     m_s40.f4 = (uint64_t)*(uint32_t *)(self + 0x50);
-    this_00 = (uint8_t *)(BSTSingletonSDMBase_pinstanceS_GameVM + 0x288);
+    uint8_t *this_00 = (uint8_t *)(BSTSingletonSDMBase_pinstanceS_GameVM + 0x288);
     m_s40.f6 = *(uint64_t *)(self + 0x40);
     GameScript_DataFileHandleReaderWriter_ctor (s58,*(uint8_t **)(self + 0x48),(uint8_t *)(BSTSingletonSDMBase_pinstanceS_GameVM + 0x1e0));
     ((BSScript::ObjectBindPolicy *)(this_00))->LoadFromBoundInfoBuffer(*(uint64_t *)(self + 0x58), *(BSScript::IHandleReaderWriter const *)(s58), *(BSStorage const *)((uint8_t *)&m_s40.f0));
     BSScript_IHandleReaderWriter_dtor(s58);
     BSMemStorage_dtor((uint8_t *)&m_s40.f0);
-    return;
 }
 
 // @f4 0x140159080  bscore/BSTArray.inl:451
@@ -6583,7 +6571,7 @@ uint32_t ObjectTypeFinder_VisitFactory(uint64_t self, uint64_t arFactory)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arFactory)->GetObjectType();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    if (!(static_cast<uint32_t>(callResult1) != value3)) {
+    if (static_cast<uint32_t>(callResult1) == value3) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = arFactory;
         return BSContainer::Stop;
     }

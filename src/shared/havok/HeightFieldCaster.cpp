@@ -2922,14 +2922,12 @@ extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
 int64_t BSTBTree_ctor_TESObjectREFR_BSTScrapSet(layout::BSTBTree_TESObjectREFR* self)
 {
-  int64_t allocate;
-
   BSTObjectArenaScrapAllocBase_ctor();
   self->uiAllocatedSize = 6;
   self->uiActiveEntry = 0;
   self->pRoot = nullptr;
   self->pAvailNodes = nullptr;
-  allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
+  int64_t allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
   *(uint32_t *)(allocate + 0x68) = 0;
   *(uint64_t *)(allocate + 0x30) = 0;
   self->pRoot = reinterpret_cast<Node*>(allocate);
@@ -2946,14 +2944,12 @@ extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
 int64_t BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet(layout::BSTBTreePolicy_TESObjectREFR* self)
 {
-  int64_t allocate;
-
   BSTObjectArenaScrapAllocBase_ctor();
   self->uiAllocatedSize = 6;
   self->uiActiveEntry = 0;
   self->pRoot = nullptr;
   self->pAvailNodes = nullptr;
-  allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
+  int64_t allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
   *(uint32_t *)(allocate + 0x68) = 0;
   *(uint64_t *)(allocate + 0x30) = 0;
   self->pRoot = reinterpret_cast<Node*>(allocate);
@@ -2968,14 +2964,12 @@ extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
 int64_t BSTHashMapBase_ctor_TESObjectREFR_BSTScrapSet(int64_t self)
 {
-  int64_t allocate;
-
   BSTObjectArenaScrapAllocBase_ctor();
   *(uint32_t *)(self + 0xc) = 6;
   *(uint32_t *)(self + 8) = 0;
   *(uint64_t *)(self + 0x10) = 0;
   *(uint64_t *)(self + 0x18) = 0;
-  allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
+  int64_t allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
   *(uint32_t *)(allocate + 0x68) = 0;
   *(uint64_t *)(allocate + 0x30) = 0;
   *(int64_t *)(self + 0x10) = allocate;
@@ -2992,14 +2986,12 @@ extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
 int64_t BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster(layout::BSTScrapSet_TESObjectREFR* self)
 {
-  int64_t allocate;
-
   BSTObjectArenaScrapAllocBase_ctor();
   self->Map.uiAllocatedSize = 6;
   self->Map.uiActiveEntry = 0;
   self->Map.pRoot = nullptr;
   self->Map.pAvailNodes = nullptr;
-  allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
+  int64_t allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
   *(uint32_t *)(allocate + 0x68) = 0;
   *(uint64_t *)(allocate + 0x30) = 0;
   self->Map.pRoot = reinterpret_cast<Node*>(allocate);
@@ -3785,7 +3777,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet(int64_t 
 {
   memcpy_s((void *)(self), (size_t)(8), (const void *)(apNode + (uint64_t)auiIndex * 8), (size_t)(8));
   *(uint64_t *)(self + 8) = *(uint64_t *)(apNode + 0x30 + (uint64_t)(auiIndex + 1) * 8);
-  return;
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet
 
@@ -4055,7 +4046,6 @@ void BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet(int64_t apDestNode,uint
     memcpy_s((void *)(apDestNode + (uint64_t)auiDestIndex * 8), (size_t)(value1), (const void *)(apSourceNode + (auiSourceIndex & 0xffffffff) * 8), (size_t)(value1));
     memcpy_s((void *)(apDestNode + ((uint64_t)auiDestIndex + 7) * 8), (size_t)(value1), (const void *)(apSourceNode + ((auiSourceIndex & 0xffffffff) + 7) * 8), (size_t)(value1));
   }
-  return;
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet
 
@@ -4536,11 +4526,10 @@ bool BSTBTreePolicy::SetAtImpl(TESObjectREFR* const& arKey,
     EntryAccum arAccum;
     PreviousValueInvokedDetect arPreviousValue;
     NoOpFunctor functor;
-    unsigned int aruiHeightModified;
 
     arPreviousValue.rHandler = &functor;
     arAccum.pNode = nullptr;
-    aruiHeightModified = 0;
+    unsigned int aruiHeightModified = 0;
     arPreviousValue.uiUniqueKey = 1;
 
     bool inserted = BSTBTreePolicy_InsertEntry_TESObjectREFR_PreviousValueInvokedDetect(this, pRoot, &aruiHeightModified, &arAccum,
@@ -5651,13 +5640,13 @@ void* hkFreeListArray_Iterator_getValue(Container* container)
 
 // @f4 0x1400690d0  Havok/physics/physics/collide/shape/convex/hknpConvexShape.h:154
 // A record whose payload begins after the leading descriptor fields.
-struct RecordData {
+struct hknpConvexShape {
     uint8_t descriptor[0x30];
     uint32_t m_vertices;
 };
 
 // Return the address of the payload held in the record.
-uint32_t* hknpConvexShape_getVertices(RecordData* self) {
+uint32_t* hknpConvexShape_getVertices(hknpConvexShape* self) {
     return &self->m_vertices;
 }
 

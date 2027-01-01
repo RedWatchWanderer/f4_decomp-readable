@@ -203,7 +203,7 @@ extern "C" void std_Destroy_range_Json_OurReader(uint8_t* _First, uint8_t* _Last
         }
         *reinterpret_cast<uint64_t*>(p) = 0xF;
         *reinterpret_cast<uint64_t*>(p - 8) = 0;
-        *reinterpret_cast<uint8_t*>(p - 0x18) = 0;
+        *(p - 0x18) = 0;
         p += 0x30;
     } while (p - 0x28 != _Last);
 }
@@ -314,7 +314,7 @@ extern "C" void std_Destroy_range_Json_Reader_StructuredError_Nonscalar_ptr_iter
         }
         *reinterpret_cast<uint64_t*>(p) = 0xF;
         *reinterpret_cast<uint64_t*>(p - 8) = 0;
-        *reinterpret_cast<uint8_t*>(p - 0x18) = 0;
+        *(p - 0x18) = 0;
         p += 0x30;
     } while (p - 0x28 != _Last);
 }
@@ -932,15 +932,15 @@ uint64_t * std_Move_Reader(uint64_t *_First,int64_t _Last,int64_t _Dest,int64_t 
                 std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string((uint8_t *)(v2 + 3), (uint8_t *)(v1 + 3),0,0xffffffffffffffff);
             }
             v2[7] = v1[7];
-            a4[2] = a4[2] + 1;
-            *(int64_t *)(_Last + 0x10) = *(int64_t *)(_Last + 0x10) + 1;
+            ++a4[2];
+            ++*(int64_t *)(_Last + 0x10);
         } while (*(int64_t *)(_Last + 0x10) != *(int64_t *)(_Dest + 0x10));
     }
     *_First = 0;
     _First[1] = 0;
-    if ((int64_t *)*a4 != (int64_t *)0x0) {
+    if ((int64_t *)*a4 != nullptr) {
         v1 = *(uint64_t **)*a4;
-        if (v1 == (uint64_t *)0x0) {
+        if (v1 == nullptr) {
             {
                 std::_Lockit lock(3);
             }
@@ -966,7 +966,6 @@ namespace ns_std_Move_backward_Reader_Nonscalar_ptr_iterator_tag {
 
 
 namespace Json {
-
 class Reader {
 public:
     enum TokenType {
@@ -1006,7 +1005,6 @@ public:
         Location extra_;
     };
 };
-
 } // namespace Json
 
 typedef std::deque<Json::Reader::ErrorInfo> ErrorInfoDeque;
@@ -1016,7 +1014,7 @@ typedef ErrorInfoDeque::iterator ErrorInfoIterator;
 extern Json::Reader::ErrorInfo& std_Deque_iterator_operator_mul_Reader(const ErrorInfoIterator& _Iter);
 
 ErrorInfoIterator std_Move_backward_Deque_iterator(ErrorInfoIterator _First, ErrorInfoIterator _Last, ErrorInfoIterator _Dest) {
-    while (!(_First == _Last)) {
+    while (_First != _Last) {
         --_Last;
         Json::Reader::ErrorInfo& source = std_Deque_iterator_operator_mul_Reader(_Last);
         --_Dest;
@@ -2540,7 +2538,7 @@ uint64_t std_Deque_alloc_ctor_OurReader(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     const uint64_t callResult1 = operator_new(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
-    if (!(callResult1 != 0)) {
+    if (callResult1 == 0) {
         std::_Xbad_alloc();
     }
     *reinterpret_cast<uint64_t*>(self) = callResult1;
@@ -2563,7 +2561,7 @@ uint64_t std_Deque_alloc_ctor_Reader(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     const uint64_t callResult1 = operator_new(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
-    if (!(callResult1 != 0)) {
+    if (callResult1 == 0) {
         std::_Xbad_alloc();
     }
     *reinterpret_cast<uint64_t*>(self) = callResult1;
@@ -3259,7 +3257,7 @@ uint64_t std_deque_Json_Value_std_allocator_Json_Value_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     const uint64_t callResult1 = operator_new(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
-    if (!(callResult1 != 0)) {
+    if (callResult1 == 0) {
         std::_Xbad_alloc();
     }
     *reinterpret_cast<uint64_t*>(self) = callResult1;
@@ -3282,7 +3280,7 @@ uint64_t std_deque_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     const uint64_t callResult1 = operator_new(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
-    if (!(callResult1 != 0)) {
+    if (callResult1 == 0) {
         std::_Xbad_alloc();
     }
     *reinterpret_cast<uint64_t*>(self) = callResult1;
@@ -3305,7 +3303,7 @@ uint64_t std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_cto
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     const uint64_t callResult1 = operator_new(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
-    if (!(callResult1 != 0)) {
+    if (callResult1 == 0) {
         std::_Xbad_alloc();
     }
     *reinterpret_cast<uint64_t*>(self) = callResult1;
@@ -5774,7 +5772,6 @@ void std_vector_Tidy_OurReader();
 void std_vector_dtor_OurReader(void)
 {
     std_vector_Tidy_OurReader();
-    return;
 }
 
 // @f4 0x14148a340  VC/vector:899
@@ -5783,7 +5780,6 @@ void std_vector_Tidy_Reader();
 void std_vector_dtor_Reader(void)
 {
     std_vector_Tidy_Reader();
-    return;
 }
 
 // @f4 0x14148a350  VC/vector:899
@@ -5792,7 +5788,6 @@ void std_vector_Tidy_basic_string();
 void std_vector_dtor_basic_string(void)
 {
     std_vector_Tidy_basic_string();
-    return;
 }
 
 // @f4 0x14148a360  VC/vector:899
@@ -5802,7 +5797,6 @@ void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Tidy_jsoncpp_2
 void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_dtor_jsoncpp_2(void)
 {
     std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Tidy_jsoncpp_2();
-    return;
 }
 }   // namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_dtor_jsoncpp_2
 
@@ -6400,12 +6394,16 @@ void operator_delete_jsoncpp()
 }
 
 // @f4 0x14148a9d0  jsoncpp/src/lib_json/jsoncpp.cpp:2653
-struct CZStringSwap {
+namespace Json {
+struct Value {
+struct CZString {
     char* cstr_;
     unsigned int storage_;
 };
+};
+}
 
-CZStringSwap* Json_Value_CZString_operator_assign(CZStringSwap* self, CZStringSwap* other)
+Json::Value::CZString* Json_Value_CZString_operator_assign(Json::Value::CZString* self, Json::Value::CZString* other)
 {
     std::swap(self->cstr_, other->cstr_);
     std::swap(self->storage_, other->storage_);
@@ -6554,15 +6552,15 @@ std::_Iterator_base12& std_Iterator_base12_operator_assign(std::_Iterator_base12
 // Json_Value_CZString_operator_eq: compares two packed buffers: without data only the packed lengths are
 // compared; otherwise the lengths (low 2 bits ignored) must agree and the bytes must match.
 
-struct PackedBuffer
+struct Json_Value_CZString
 {
-    bool Json_Value_CZString_operator_eq(const PackedBuffer& a_other) const;
+    bool Json_Value_CZString_operator_eq(const Json_Value_CZString& a_other) const;
 
     const void* data;
     unsigned int packedLength;
 };
 
-bool PackedBuffer::Json_Value_CZString_operator_eq(const PackedBuffer& a_other) const
+bool Json_Value_CZString::Json_Value_CZString_operator_eq(const Json_Value_CZString& a_other) const
 {
     if (!data) {
         return packedLength == a_other.packedLength;
@@ -8204,28 +8202,18 @@ extern "C" std_basic_string_char* std_basic_string_scalar_deleting_dtor_char(std
 namespace ns_std_map_scalar_deleting_dtor {
 struct _Tree_node { _Tree_node* _Left; };   // the members used here
 struct std_map { _Tree_node* _Myhead; };   // the members used here
-
 void std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(uint64_t, uint64_t, uint64_t, uint64_t);
 void operator_delete_BGSAIWorldLocation(uint64_t);
 
 void* std_map_scalar_deleting_dtor(std_map* argument1,uint32_t argument2)
-
 {
-
   uint8_t auStackX_8 [8];
-
   std_Tree_erase_Tmap_traits_Json_Value_jsoncpp((uint64_t)(argument1),(uint64_t)(auStackX_8),(uint64_t)(argument1->_Myhead->_Left),(uint64_t)((uint64_t *)argument1->_Myhead));
-
   operator_delete_BGSAIWorldLocation((uint64_t)(argument1->_Myhead));
-
   if ((argument2 & 1) != 0) {
-
     operator_delete_BGSAIWorldLocation((uint64_t)(argument1));
-
   }
-
   return argument1;
-
 }
 }   // namespace ns_std_map_scalar_deleting_dtor
 
@@ -9400,7 +9388,7 @@ void std_vector::ReserveCapacity(uint64_t _Count) {
         if (0x7ffffffffffffffULL - (cap >> 1) < cap) {
             cap = 0;
         } else {
-            cap = cap + (cap >> 1);
+            cap += (cap >> 1);
         }
         if (cap < needed) {
             cap = needed;
@@ -10654,7 +10642,7 @@ namespace Json
 
 	const char* Value::asCString() const
 	{
-		if (!(type_ == stringValue)) {
+		if (type_ != stringValue) {
 			std::ostringstream oss;
 			oss << "in Json::Value::asCString(): requires stringValue";
 			_wassert(L"false && oss.str().c_str()", L"src\\lib_json\\jsoncpp.cpp", 2987);
@@ -11692,7 +11680,6 @@ namespace ns_Json_Value_clear {
 extern "C" void std_Tree_Erase_Json(void* tree, void* root);
 
 namespace Json {
-
 enum ValueType {
   nullValue = 0,
   intValue,
@@ -11746,7 +11733,7 @@ public:
 
 // src: PC_PDB_2019 0x141491770
 void Value::clear() {
-  char t = (char)type_;
+  char t = type_;
   if (!(t == nullValue || t == arrayValue || t == objectValue)) {
     std::ostringstream oss;
     oss << "in Json::Value::clear(): requires complex value";
@@ -11772,7 +11759,6 @@ void Value::clear() {
     break;
   }
 }
-
 } // namespace Json
 }   // namespace ns_Json_Value_clear
 #pragma pop_macro("_ITERATOR_DEBUG_LEVEL")

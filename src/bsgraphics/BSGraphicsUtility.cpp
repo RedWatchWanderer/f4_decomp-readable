@@ -830,15 +830,11 @@ void DirectX_PackedVector_XMConvertHalfToFloatStream(uint64_t, uint64_t, uint64_
 void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(int64_t apSrc,int64_t apDest,uint32_t auiCount,uint32_t auiStride)
 
 {
-
   DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(apDest),(uint64_t)(0xc),(uint64_t)(apSrc),(uint64_t)(auiStride),(uint64_t)(auiCount));
 
   DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(apDest + 4),(uint64_t)(0xc),(uint64_t)(apSrc + 2),(uint64_t)(auiStride),(uint64_t)(auiCount));
 
   DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(apDest + 8),(uint64_t)(0xc),(uint64_t)(apSrc + 4),(uint64_t)(auiStride),(uint64_t)(auiCount));
-
-  return;
-
 }
 
 // @f4 0x141d279c0  bsgraphics/BSGraphicsUtility.cpp:1015
@@ -1997,7 +1993,7 @@ extern unsigned char CustomizationRemapExtraDataKey[];
 uint64_t BSGraphics_Utility_GetCustomizationRemapExtraData(uint64_t apSrcTriShape)
 {
     const uint64_t callResult1 = NiObjectNET_GetExtraData(apSrcTriShape, reinterpret_cast<uintptr_t>(CustomizationRemapExtraDataKey));
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x18);
         return value2;
     }
@@ -3923,7 +3919,7 @@ void BSGraphics_Utility_PackVertexData_ProcessAttribute(const void* owner, uint3
         *bits = (*bits & keep) | ((uint64_t)current << (index * 4 + 2));
     }
 
-    *bits |= (uint64_t)0x100000000000ull << (index + uistream * 10);
+    *bits |= 0x100000000000ull << (index + uistream * 10);
     *slot += value;
 }
 
@@ -5725,7 +5721,7 @@ void NiExtraData_ctor();
 NiBinaryExtraData* NiBinaryExtraData_ctor_uint(NiBinaryExtraData* apThis, unsigned int uiSize, unsigned __int64 pcBinaryData)
 {
 	NiExtraData_ctor();
-	apThis->m_uiSize = (unsigned int)uiSize;
+	apThis->m_uiSize = uiSize;
 	apThis->pVtable = NiBinaryExtraData_vftable;
 	apThis->m_pcBinaryData = pcBinaryData;
 	return apThis;
@@ -6222,7 +6218,7 @@ struct Instance
 void Instance::SetBoneMatrixCache(unsigned __int64 apvMatrices, unsigned int auiAllocatedSize)
 {
 	pvBoneMatrices = apvMatrices;
-	uiAllocatedSize = (unsigned int)auiAllocatedSize;
+	uiAllocatedSize = auiAllocatedSize;
 }
 }   // namespace ns_BSSkin_Instance_SetBoneMatrixCache
 
@@ -6240,8 +6236,8 @@ struct Instance
 
 void Instance::SetBoneMatrixInfo(unsigned int auiNumMatrices, unsigned int auiNumRegisters)
 {
-	uiNumMatrices = (unsigned int)auiNumMatrices;
-	uiNumRegisters = (unsigned int)auiNumRegisters;
+	uiNumMatrices = auiNumMatrices;
+	uiNumRegisters = auiNumRegisters;
 }
 }   // namespace ns_BSSkin_Instance_SetBoneMatrixInfo
 

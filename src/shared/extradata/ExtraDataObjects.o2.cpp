@@ -939,9 +939,8 @@ struct IAnimationGraphManagerHolder {
 
 void IAnimationGraphManagerHolder_GetAnimationGraphManager(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IAnimationGraphManagerHolder*)((__int64)(self)))->GetAnimationGraphManagerImpl();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((IAnimationGraphManagerHolder*)(self))->GetAnimationGraphManagerImpl();
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphManager
 
@@ -2221,7 +2220,7 @@ public:
 
 Iter NodeArray::BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_RemoveAt(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
     if (size == 1) {
         if (data) size = 0;
     } else {

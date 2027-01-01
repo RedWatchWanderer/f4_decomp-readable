@@ -2387,9 +2387,8 @@ uint64_t TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(u
 void TESWorldSpace_UpdateLargeRefData(uint64_t self)
 {
     uint64_t outputValue1;
-    uint64_t outputValue2;
     BGSLargeRefData_ClearAllOverlapData(self + 0x258);
-    outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
+    uint64_t outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     outputValue1 = self + 0x258;
     TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(self, reinterpret_cast<uintptr_t>(&outputValue2), 0);
 }
@@ -2940,7 +2939,7 @@ bool TESWorldSpace_IsFixedRef(TESObjectREFR* apRef)
 namespace ns_TESWorldSpace_FindClosestLandingZone {
 
 struct Reference;
-struct ReferenceSearch;
+struct TESWorldSpace;
 
 struct FindClosestLandingZoneFunctor {
     Point3 StartLocation;
@@ -2950,9 +2949,9 @@ struct FindClosestLandingZoneFunctor {
     Reference* pClosestCrashMarker;
 };
 
-void TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(ReferenceSearch*, FindClosestLandingZoneFunctor*);
+void TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(TESWorldSpace*, FindClosestLandingZoneFunctor*);
 
-Reference* TESWorldSpace_FindClosestLandingZone(ReferenceSearch* search, const Point3& arLocation,
+Reference* TESWorldSpace_FindClosestLandingZone(TESWorldSpace* search, const Point3& arLocation,
                         bool abLand, bool abCrash)
 {
     const float initialDistance = 3.402823466e+38f;
@@ -3902,12 +3901,12 @@ struct TESObjectREFR
     NiRefObject counted;  // 0x20 (refCount lands at 0x28)
 };
 
-struct Obj;
-struct Self;
+struct TESObjectCELL;
+struct TESWorldSpace;
 
-Obj* TESWorldSpace_GetSkyCell(Self* self) throw();
-void TESObjectCELL_RemoveReference(Obj* obj, TESObjectREFR* form) throw();
-void TESObjectREFR_MoveRefToNewSpace(TESObjectREFR* form, int flags, Self* self) throw();
+TESObjectCELL* TESWorldSpace_GetSkyCell(TESWorldSpace* self) throw();
+void TESObjectCELL_RemoveReference(TESObjectCELL* obj, TESObjectREFR* form) throw();
+void TESObjectREFR_MoveRefToNewSpace(TESObjectREFR* form, int flags, TESWorldSpace* self) throw();
 void* TESObjectREFR_GetCurrentLocation(TESObjectREFR* form) throw();
 void Actor_RemoveFarSkinObject(TESObjectREFR* form) throw();
 
@@ -3934,11 +3933,11 @@ struct NiPointer_TESObjectREFR
 
 void TESObjectREFR_Events_SendActorLocationChange(NiPointer_TESObjectREFR* ptr, void* from, void* to) throw();
 
-void TESWorldSpace_RemoveFromSky(Self* self, TESObjectREFR* form)
+void TESWorldSpace_RemoveFromSky(TESWorldSpace* self, TESObjectREFR* form)
 {
     if (!form)
         return;
-    Obj* pcell = TESWorldSpace_GetSkyCell(self);
+    TESObjectCELL* pcell = TESWorldSpace_GetSkyCell(self);
     if (!pcell)
         return;
     TESObjectREFR* typed = 0;
@@ -4680,18 +4679,18 @@ uint64_t TESWorldSpace_lambda_93906626_operator_call(uint64_t self,uint64_t para
       if (value2 != 0) {
         BSSimpleList_TESObjectREFR_dtor((uint64_t)(value2));
         if (MemoryManager_Instance_uiinitFence != 2) {
-          MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+          MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
-        MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
+        MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value2),(uint64_t)(0));
       }
       apList->m_pkNext = value1;
     }
     apList->m_item = nullptr;
     BSSimpleList_TESObjectREFR_dtor((uint64_t)(apList));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(apList),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(apList),(uint64_t)(0));
   }
   return BSContainer::Continue;
 }
@@ -5368,12 +5367,10 @@ public:
 
 void TESDataHandler::Process(int32_t aeType, Ctx* arFunc)
 {
-    RealForm** it;
     BSTFormArray& forms = pFormArrayA[aeType];
     auto t1 = 0 == forms.size ? 0 : (RealForm**)forms.data;
-    it = t1;
-    RealForm** e;
-    e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
+    RealForm** it = t1;
+    RealForm** e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
     for (; it != e; ++it) {
         RealForm* pform = *it;
         if (pform) {
@@ -5437,12 +5434,10 @@ public:
 
 void TESDataHandler::ForEachFormOfType(int32_t aeType, AddMapMarkersScrapFunctor* arFunc)
 {
-    RealForm** it;
     BSTFormArray& forms = pFormArrayA[aeType];
     auto t1 = 0 == forms.size ? 0 : (RealForm**)forms.data;
-    it = t1;
-    RealForm** e;
-    e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
+    RealForm** it = t1;
+    RealForm** e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
     for (; it != e; ++it) {
         RealForm* pform = *it;
         if (pform) {

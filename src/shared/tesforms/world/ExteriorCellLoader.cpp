@@ -577,7 +577,7 @@ void CellLoaderTask_Cancel(CellLoaderTask* apThis)
 	return;
 	}
 	ExteriorCellLoader_RemoveCell_uint(apThis->pLoader, pcell->iFormID);
-	if (((unsigned char)(pcell->iFormFlags >> 4) & 1))
+	if ((unsigned char)(pcell->iFormFlags >> 4) & 1)
 	{
 	ExtraDataList_RemoveExtra_uchar(pcell->spExtraList, EXTRA_CELL_TRANSCOUNT);
 	}
@@ -589,7 +589,7 @@ void CellLoaderTask_Cancel(CellLoaderTask* apThis)
 	if (pcell)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes, pcell, 0);
-	if ((unsigned char)cellLoaded)
+	if (cellLoaded)
 	{
 	TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pcell);
 	return;
@@ -988,7 +988,6 @@ void ExteriorCellLoader_ClearData();
 void ExteriorCellLoader_CancelAllCellLoads(void)
 {
     ExteriorCellLoader_ClearData();
-    return;
 }
 
 // @f4 0x140392ed0  shared/tesforms/world/ExteriorCellLoader.cpp:601
@@ -2734,7 +2733,6 @@ BSTObjectArena::~BSTObjectArena() {
 
 // @f4 0x140394a80  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CellLoaderTask {
-
 struct CellLoaderTask
 {
     virtual void unk00(int flags) = 0;
@@ -2791,8 +2789,8 @@ void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
         }
         void* block = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)block, false);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)block, false);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
@@ -3282,9 +3280,9 @@ void BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t abFr
 {
     const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
-    if (!(value201 == 0)) {
+    if (value201 != 0) {
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value201)->value));
-        if (!(atomicValue281 != 0)) {
+        if (atomicValue281 == 0) {
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value201);
             reinterpret_cast<IOTask*>(value201)->Invoke(1);
         }

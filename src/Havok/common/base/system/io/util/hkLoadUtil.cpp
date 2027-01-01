@@ -142,11 +142,8 @@ extern void hkLoadUtil_toArray_hkArrayBase(uint64_t, uint64_t, uint64_t);
 
 void hkLoadUtil_toArray_hkContainerTempAllocator(uint64_t self,uint64_t out)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkLoadUtil_toArray_hkArrayBase((uint64_t)(self), (uint64_t)(out), (uint64_t)(*(uint64_t *)(value1 + 0x50)));
-  return;
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkLoadUtil_toArray_hkArrayBase(self, out, *(uint64_t *)(value1 + 0x50));
 }
 }   // namespace ns_hkLoadUtil_toArray_hkContainerTempAllocator
 
@@ -158,11 +155,8 @@ extern void hkLoadUtil_toArray_hkArrayBase(uint64_t, uint64_t, uint64_t);
 
 void hkLoadUtil_toArray_hkContainerHeapAllocator(uint64_t self,uint64_t out)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkLoadUtil_toArray_hkArrayBase((uint64_t)(self), (uint64_t)(out), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
-  return;
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkLoadUtil_toArray_hkArrayBase(self, out, *(uint64_t *)(value1 + 0x58));
 }
 }   // namespace ns_hkLoadUtil_toArray_hkContainerHeapAllocator
 
@@ -247,7 +241,7 @@ bool hkLoadUtil::toString(hkStringPtr& buf)
     temp.m_size = 0;
     temp.m_capacityAndFlags = 0x80000000;
 
-    bool result = hkLoadUtil_toArray_hkContainerTempAllocator(this, &temp) != false;
+    bool result = hkLoadUtil_toArray_hkContainerTempAllocator(this, &temp);
     if (result)
     {
         buf.set(temp.m_data, temp.m_size);

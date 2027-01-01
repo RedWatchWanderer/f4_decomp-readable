@@ -75,7 +75,7 @@ uint64_t ImageSpaceEffectVLSLight_dtor(ImageSpaceEffectVLSLight* typed1)
     typed1->field0 = reinterpret_cast<uintptr_t>(ImageSpaceEffectVLSLight_vftable);
     const uint64_t value191 = typed1->pEffectParamList_m_pBase;
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value191 + 0x38);
-    if (!(value231 == 0)) {
+    if (value231 != 0) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
         reinterpret_cast<ImageSpaceEffectParam*>(value231)->Invoke(1);
         const uint16_t value471 = typed1->pEffectParamList_m_usSize;
@@ -84,7 +84,7 @@ uint64_t ImageSpaceEffectVLSLight_dtor(ImageSpaceEffectVLSLight* typed1)
         } else {
             const uint64_t value641 = typed1->pEffectParamList_m_pBase;
             const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value641 + 0x38);
-            if (!(value681 == 0)) {
+            if (value681 != 0) {
                 typed1->pEffectParamList_m_usESize = (typed1->pEffectParamList_m_usESize + static_cast<uint16_t>(0xffff));
             }
         }
@@ -92,9 +92,9 @@ uint64_t ImageSpaceEffectVLSLight_dtor(ImageSpaceEffectVLSLight* typed1)
         *reinterpret_cast<uint64_t*>(value841 + 0x38) = 0;
     }
     const uint64_t value961 = typed1->spNoiseLUT;
-    if (!(value961 == 0)) {
+    if (value961 != 0) {
         const uint32_t atomicValue1081 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value961)->value));
-        if (!(atomicValue1081 != 0)) {
+        if (atomicValue1081 == 0) {
             const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(value961);
             reinterpret_cast<NiRefObject*>(value961)->DeleteThis();
         }
@@ -264,13 +264,13 @@ struct LightShape {
     float m_fDimmer;
 };
 
-struct LightVolume;
+struct BSShadowFrustumLight;
 struct LightMethods {
     void *baseMethods[4];
-    void (*GetProjection)(LightVolume *, unsigned, StoredMatrix *);
+    void (*GetProjection)(BSShadowFrustumLight *, unsigned, StoredMatrix *);
 };
 
-struct LightVolume {
+struct BSShadowFrustumLight {
     const LightMethods *methods;
     char sceneData[0x88];
     __m128 position;
@@ -314,7 +314,7 @@ struct ClipVolume {
     ScatterPlane m_akCullingPlanes[6];
     unsigned m_uiActivePlanes, m_uiBasePlaneStates;
 };
-extern void BSShadowLight_QClipPlanes(LightVolume *, unsigned, ClipVolume *);
+extern void BSShadowLight_QClipPlanes(BSShadowFrustumLight *, unsigned, ClipVolume *);
 
 static inline DrawState &drawState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
@@ -328,7 +328,7 @@ struct LightParameters {
     ShaderVector projected[4], VLSAttenuationScale, transform[4], LightColor;
 };
 
-void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, LightVolume *light) {
+void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, BSShadowFrustumLight *light) {
     StoredMatrix storage;
     light->methods->GetProjection(light, 0, &storage);
     StoredMatrix projected;

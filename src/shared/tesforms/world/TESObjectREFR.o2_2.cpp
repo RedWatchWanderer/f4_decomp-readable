@@ -1609,7 +1609,6 @@ void BGSInventoryList_InventoryWeightFunctor_operator_call();
 void CalcContainerWeight_operator_call(void)
 {
     BGSInventoryList_InventoryWeightFunctor_operator_call();
-    return;
 }
 }   // namespace ns_CalcContainerWeight_operator_call_TESObjectREFR
 
@@ -1648,13 +1647,11 @@ void BSCRC32_GenerateCRC_2(void*, int, int);
 
 int CollectUsedUniqueIDsVisitor_operator_call_ExtraDataList(CollectUsedUniqueIDsVisitor* apThis, void* arExtra)
 {
-    unsigned int uiignore;
-    unsigned short usuniqueID;
     int tmp3;
     unsigned char tmp4;
     char tmp5;
-    uiignore = 0;
-    usuniqueID = 0;
+    unsigned int uiignore = 0;
+    unsigned short usuniqueID = 0;
     ExtraDataList_GetUniqueID(arExtra, &usuniqueID, &uiignore);
     if (usuniqueID != 0)
     {
@@ -2120,7 +2117,7 @@ uint32_t FindTextDataFunctor_operator_call_ExtraDataList(FindTextDataFunctor* ap
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&scratch, (apArg1->rExtraRef));
         handle = Handle(scratch);
     }
-    BSPointerHandle_TESObjectREFR* result = (BSPointerHandle_TESObjectREFR*)(ExtraDataList_GetOriginalReferenceHandle(arExtra, &tmp2));
+    BSPointerHandle_TESObjectREFR* result = ExtraDataList_GetOriginalReferenceHandle(arExtra, &tmp2);
     if (result->iBits == handle.m0)
     {
         void* __restrict data = ExtraDataList_GetTextData(arExtra);
@@ -2187,7 +2184,7 @@ BSContainer::ForEachResult GetKeywordItemCountFunctor::operator()(const BGSInven
     pCurrentForm = arItem.pObject;
     BGSInventoryItem::Stack* pStack = arItem.spStackData;
     for (;;) {
-        if (pStack && ((!bSkipUnowned || (pStack->uiFlags & 7))) && pStack->HasKeyword(pKeyword, pKeywordForm)) {
+        if (pStack && (!bSkipUnowned || (pStack->uiFlags & 7)) && pStack->HasKeyword(pKeyword, pKeywordForm)) {
             uiCount += pStack->uiCount;
             if (pFormsSeen)
                 AddUnique(*pFormsSeen, pCurrentForm);
@@ -2397,10 +2394,8 @@ unsigned char ExtraDataList_HasQuestObjectAlias(void*);
 int HasQuestObjectFunctor_operator_call_BGSInventoryItem(HasQuestObjectFunctor* apThis, BGSInventoryItem* arItem)
 {
     unsigned int result = 0;
-    void* value;
-    Object2* cur;
-    value = arItem->spStackData;
-    cur = (Object2*)value;
+    void* value = arItem->spStackData;
+    Object2* cur = (Object2*)value;
     int value3;
     do
     {
@@ -2428,7 +2423,7 @@ uint64_t ExtraDataList_HasQuestObjectAlias(uint64_t);
 uint32_t HasQuestObjectFunctor_operator_call_ExtraDataList(HasQuestObjectFunctor* arg1, uint64_t arExtra)
 {
     const uint64_t callResult1 = ExtraDataList_HasQuestObjectAlias(arExtra);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         arg1->bFound = true;
         return BSContainer::Stop;
     }
@@ -2628,8 +2623,6 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
     StackObj60 tmp4;
     int tmp5;
     BGSObjectInstanceT_TESObjectARMO armor;
-    void* result;
-    void* result2;
     int value3;
     void* result3;
     int value5;
@@ -2641,9 +2634,8 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
     void* result8;
     void* result9;
     TBO_InstanceData* value11;
-    TBO_InstanceData* value12;
-    result = ExtraDataList_GetInstanceData(arStack->spExtra);
-    result2 = BGSObjectInstance_ctor_TESForm(&currentObject, apThis->pCurrentObj, result);
+    void* result = ExtraDataList_GetInstanceData(arStack->spExtra);
+    void* result2 = BGSObjectInstance_ctor_TESForm(&currentObject, apThis->pCurrentObj, result);
     if (apThis->eCurrentFormType != ARMO_ID)
     {
         if (apThis->eCurrentFormType != LIGH_ID)
@@ -2689,7 +2681,7 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
             result8 = value11->vf0(1);
         }
     }
-    value12 = currentObject.spInstanceData;
+    TBO_InstanceData* value12 = currentObject.spInstanceData;
     if (value12 != 0 && _InterlockedDecrement((long*)&value12->uiRefCount) == 0)
     {
         result9 = value12->vf0(1);
@@ -2738,7 +2730,7 @@ public:
         BSTArrayAllocatorFunctor<Allocator> functor(&allocator);
         uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(T));
         if (index != 0xFFFFFFFFu) {
-            T* items = allocator.isInline != 0 ? reinterpret_cast<T*>(allocator.inlineItems) : static_cast<T*>(allocator.data);
+            T* items = allocator.isInline != 0 ? allocator.inlineItems : static_cast<T*>(allocator.data);
             T* slot = items + index;
             if (slot != 0) {
                 *slot = arValue;
@@ -3657,8 +3649,8 @@ unsigned int BSTArray_Add_bhkNPCollisionObjectBase(Object* apThis, Arg1* amValue
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int* ploc = (BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int*)&((BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	unsigned int v2 = (unsigned int)r0;
+	BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int* ploc = &((BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int*)apThis->k0.data)[(unsigned __int64)(r0)];
+	unsigned int v2 = r0;
 	if (ploc)
 	{
 	ploc->First = amValue->First;
@@ -5145,19 +5137,18 @@ extern uint64_t InventoryScoringFunctor_EvaluateObject(uint64_t, uint64_t, uint6
 uint64_t GetBestArmorFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64_t arObject)
 {
   char value1;
-  uint64_t evaluateObject;
 
   if (*(char *)&((fields::GetBestArmorFunctor *)self)->bUseCannotWear != '\0') {
-    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(arItem), (uint64_t)(3)));
+    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged(arItem, (uint64_t)(3)));
     if (value1 != '\0') {
-      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(arItem), (uint64_t)(*(uint32_t *)&((fields::GetBestArmorFunctor *)self)->eBipedObject)));
+      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT(arItem, (uint64_t)(*(uint32_t *)&((fields::GetBestArmorFunctor *)self)->eBipedObject)));
       if (value1 != '\0') {
-        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), (uint64_t)(arObject));
+        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), arObject);
         return BSContainer::Stop;
       }
     }
   }
-  evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
+  uint64_t evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), arItem, arObject);
   return evaluateObject;
 }
 }   // namespace ns_GetBestArmorFunctor_EvaluateObject
@@ -5172,19 +5163,18 @@ extern uint64_t InventoryScoringFunctor_EvaluateObject(uint64_t, uint64_t, uint6
 uint64_t GetBestWeaponFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64_t arObject)
 {
   char value1;
-  uint64_t evaluateObject;
 
   if (((fields::GetBestWeaponFunctor *)self)->eBipedObject != -1) {
-    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(arItem), (uint64_t)(3)));
+    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged(arItem, (uint64_t)(3)));
     if (value1 != '\0') {
-      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(arItem), (uint64_t)(*(uint32_t *)&((fields::GetBestWeaponFunctor *)self)->eBipedObject)));
+      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT(arItem, (uint64_t)(*(uint32_t *)&((fields::GetBestWeaponFunctor *)self)->eBipedObject)));
       if (value1 != '\0') {
-        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), (uint64_t)(arObject));
+        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), arObject);
         return BSContainer::Stop;
       }
     }
   }
-  evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
+  uint64_t evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), arItem, arObject);
   return evaluateObject;
 }
 }   // namespace ns_GetBestWeaponFunctor_EvaluateObject
@@ -7197,7 +7187,7 @@ struct TargetStruct
 
 extern "C" bool GetBestAmmoFunctor_ItemQualifies(const GetBestAmmoFunctor* unused, TargetStruct** arObject)
 {
-    TargetStruct* target = (TargetStruct*)*arObject;
+    TargetStruct* target = *arObject;
     if (target != nullptr)
     {
         if (target->cFormType == 0x2c)
@@ -7480,14 +7470,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ActorValueEvents {
+class ActorValueChangedEvent;
+}
 class BSTEventSource_ActorValueEvents_ActorValueChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ActorValueEvents_ActorValueChangedEvent* source) = 0;
+    virtual int ProcessEvent(const ActorValueEvents::ActorValueChangedEvent* event, BSTEventSource_ActorValueEvents_ActorValueChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7500,12 +7492,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(const ActorValueEvents::ActorValueChangedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ActorValueEvents_ActorValueChangedEvent::BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ActorValueEvents_ActorValueChangedEvent::BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(const ActorValueEvents::ActorValueChangedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7622,14 +7614,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSAnimationGraphEvent;
 class BSTEventSource_BSAnimationGraphEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSAnimationGraphEvent* source) = 0;
+    virtual int ProcessEvent(const BSAnimationGraphEvent* event, BSTEventSource_BSAnimationGraphEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7642,12 +7634,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSAnimationGraphEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSAnimationGraphEvent_Notify(const BSAnimationGraphEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSAnimationGraphEvent::BSTEventSource_BSAnimationGraphEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSAnimationGraphEvent::BSTEventSource_BSAnimationGraphEvent_Notify(const BSAnimationGraphEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7764,14 +7756,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace InventoryInterface {
+class CountChangedEvent;
+}
 class BSTEventSource_InventoryInterface_CountChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_InventoryInterface_CountChangedEvent* source) = 0;
+    virtual int ProcessEvent(const InventoryInterface::CountChangedEvent* event, BSTEventSource_InventoryInterface_CountChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7784,12 +7778,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_InventoryInterface_CountChangedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_InventoryInterface_CountChangedEvent_Notify(const InventoryInterface::CountChangedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_InventoryInterface_CountChangedEvent::BSTEventSource_InventoryInterface_CountChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_InventoryInterface_CountChangedEvent::BSTEventSource_InventoryInterface_CountChangedEvent_Notify(const InventoryInterface::CountChangedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7906,14 +7900,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace Activation {
+class Event;
+}
 class BSTEventSource_Activation_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_Activation_Event* source) = 0;
+    virtual int ProcessEvent(const Activation::Event* event, BSTEventSource_Activation_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7926,12 +7922,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_Activation_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_Activation_Event_Notify(const Activation::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_Activation_Event::BSTEventSource_Activation_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_Activation_Event::BSTEventSource_Activation_Event_Notify(const Activation::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9080,24 +9076,22 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void HandleDetail_AsKeyStorage_Set(uint8_t* self, uint8_t* aRhs)
 {
     uint64_t v0;
-    uint64_t t0;
-    uint64_t t1;
     int32_t interlockedDecrement;
     *(uint32_t*)(self) = *(uint32_t*)(aRhs);
-    t0 = *(uint64_t*)(aRhs + 0x8);
-    t1 = ((uint64_t*)(self + 0x8))[0];
-    if ((t0 != t1)) {
-        if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(aRhs + 0x8);
+    uint64_t t1 = ((uint64_t*)(self + 0x8))[0];
+    if (t0 != t1) {
+        if (t0 != (uint64_t)0) {
             _InterlockedIncrement((long*)(uint8_t*)t0);
             v0 = t0;
         } else {
             v0 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x8) = v0;
-        if ((t1 != (uint64_t)0)) {
+        if (t1 != (uint64_t)0) {
             interlockedDecrement = _InterlockedDecrement((long*)(uint8_t*)t1);
-            if ((interlockedDecrement == 0)) {
-                if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+            if (interlockedDecrement == 0) {
+                if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
                 }
                 MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t1, false);
@@ -9563,12 +9557,16 @@ extern "C" void TESObjectREFR_SetRunsInLow(TESObjectREFR*, bool)
 // @f4 0x14042efa0  shared/tesforms/world/TESObjectREFR.h:1236
 namespace ns_TESObjectREFR_HandleOutfitItemsFunctor_SetSecondDataAsStackIndex {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct TESObjectREFR {
+struct HandleOutfitItemsFunctor {
+struct SecondData {
     int value;
+};
+};
 };
 
 // Stores the incoming value into the object's field.
-void TESObjectREFR_HandleOutfitItemsFunctor_SetSecondDataAsStackIndex(void*, unsigned int auiStackIndex, Owner* arSecond) { arSecond->value = auiStackIndex; }
+void TESObjectREFR_HandleOutfitItemsFunctor_SetSecondDataAsStackIndex(void*, unsigned int auiStackIndex, TESObjectREFR::HandleOutfitItemsFunctor::SecondData* arSecond) { arSecond->value = auiStackIndex; }
 }   // namespace ns_TESObjectREFR_HandleOutfitItemsFunctor_SetSecondDataAsStackIndex
 
 // @f4 0x14042efb0  gamebryo/corelibs/nimain/NiAVObject.inl:39
@@ -9998,10 +9996,9 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void ClearOriginalReferenceFunctor_WriteDataImpl(uint64_t self, uint64_t arg2, layout::BGSInventoryItem_Stack* arStack)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
     ExtraDataList* value2 = arStack->spExtra.pPtr;
-    outputValue1 = value1;
+    uint32_t    outputValue1 = value1;
     ExtraDataList_SetOriginalReferenceHandle(value2, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_ClearOriginalReferenceFunctor_WriteDataImpl
@@ -10129,7 +10126,7 @@ struct BSTArray_CALCED_OBJECT_BSScrapArrayAllocator { char pad00[0x8]; void* pBu
 uint64_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_end(BSTArray_CALCED_OBJECT_BSScrapArrayAllocator* arg1, uint64_t arg2)
 {
     const uint32_t value1 = arg1->iSize;
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
@@ -10176,7 +10173,7 @@ struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int 
 uint64_t BSTArray_end_BipedAnim(BSTArray* arg1, uint64_t arg2)
 {
     const uint32_t value1 = arg1->iSize;
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }

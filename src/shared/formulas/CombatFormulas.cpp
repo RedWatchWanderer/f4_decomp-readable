@@ -362,7 +362,7 @@ struct BGSObjectInstance
         InstanceData* value = spInstanceData;
         if (value)
         {
-            long remaining = _InterlockedDecrement((long*)&value->uiRefCount);
+            long remaining = _InterlockedDecrement(&value->uiRefCount);
             if (remaining == 0)
                 value->unk00(1);
         }
@@ -392,7 +392,7 @@ struct AttackDataRef
     {
         AttackData* value = other.ptr;
         if (value)
-            _InterlockedIncrement((long*)&value->refCount);
+            _InterlockedIncrement(&value->refCount);
         ptr = value;
     }
     AttackDataRef() : ptr(0) {}
@@ -400,7 +400,7 @@ struct AttackDataRef
     {
         AttackData* value = other.ptr;
         if (value)
-            _InterlockedIncrement((long*)&value->refCount);
+            _InterlockedIncrement(&value->refCount);
         ptr = value;
     }
     ~AttackDataRef()
@@ -408,7 +408,7 @@ struct AttackDataRef
         AttackData* value = ptr;
         if (value)
         {
-            long remaining = _InterlockedDecrement((long*)&value->refCount);
+            long remaining = _InterlockedDecrement(&value->refCount);
             if (remaining == 0)
                 value->unk08();
         }

@@ -2626,7 +2626,7 @@ void atexit_Workshop_CreatedPhysicsA()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

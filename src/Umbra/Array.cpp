@@ -3311,7 +3311,7 @@ template <class T> bool Array<T>::update(int newSize, bool keepContents, bool al
         void* memory = m_allocator->allocate(capacity * sizeof(T) + 16, 0);
         if (!memory)
             throw OutOfMemoryException();
-        T* data = (T*)((char*)memory + 16);
+        T* data = (char*)memory + 16;
         *(int*)memory = capacity;
         m_capacity = capacity;
         if (data)
@@ -3427,7 +3427,7 @@ template <class T> bool Array<T>::update(int newSize, bool keepContents, bool al
         void* memory = m_allocator->allocate(capacity * sizeof(T) + 16, 0);
         if (!memory)
             throw OutOfMemoryException();
-        T* data = (T*)((char*)memory + 16);
+        T* data = (char*)memory + 16;
         *(int*)memory = capacity;
         m_capacity = capacity;
         if (data)

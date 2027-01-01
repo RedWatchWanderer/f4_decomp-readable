@@ -190,7 +190,7 @@ uint32_t MovementMessageJump_GetClassType()
 
 // @f4 0x142538b60  bspathfinding/MovementMessageJump.cpp:79
 // Virtual interface so Slot1 sits at vtable+8 and Slot10 at +0x50 (Q5 flagged).
-class LocalV {
+class BSPathingStreamWrite {
 public:
     virtual void Slot0();
     virtual void DoWrite(float);
@@ -214,10 +214,10 @@ public:
     float fJumpHeight;
     uint8_t ClampJumpDistance;
 
-    void MovementMessageJump_Write(LocalV* p2);
+    void MovementMessageJump_Write(BSPathingStreamWrite* p2);
 };
 
-void Cls::MovementMessageJump_Write(LocalV* arStream)
+void Cls::MovementMessageJump_Write(BSPathingStreamWrite* arStream)
 {
     arStream->DoWrite(fJumpHeight);
     arStream->Slot10((uint32_t)ClampJumpDistance);
@@ -269,7 +269,7 @@ void MovementMessageJump_Read(Owner* self, Target* arStream)
 struct Obj {
     char m_pad[1];
 };
-Obj* MovementMessageJump_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)(self + 0x10) : 0; }
+Obj* MovementMessageJump_GetPathFollowerActionInterface(Obj* self) { return self ? (self + 0x10) : 0; }
 
 // @f4 0x142538c10  bspathfinding/MovementMessageJump.cpp:107
 // The object reached through the message's path data; its second virtual
@@ -418,9 +418,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessageJump(Factory* factory, uint32_t
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageJump;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;

@@ -100,13 +100,9 @@ struct SpinLockGuard {
 
 void BaseCallbackAdapter_StartMultiDispatch(BaseCallbackAdapter* self)
 {
-  uint32_t *value1;
-
-  value1 = (uint32_t *)(&self->DataLock);
+  uint32_t *value1 = (uint32_t *)(&self->DataLock);
   SpinLockGuard guard((BSSpinLock *)(value1));
-  self->WaitingCalls = self->WaitingCalls + 1;
-
-  return;
+  ++self->WaitingCalls;
 }
 }   // namespace ns_BaseCallbackAdapter_StartMultiDispatch
 

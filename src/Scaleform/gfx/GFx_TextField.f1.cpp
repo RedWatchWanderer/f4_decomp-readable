@@ -2632,8 +2632,8 @@ namespace Scaleform { namespace Render {
     inline Matrix3x4<T> Matrix3x4<T>::RotationX(T angle)
     {
         Matrix3x4<T> mat;
-        T c = cosf((float)angle);
-        T s = sinf((float)angle);
+        T c = cosf(angle);
+        T s = sinf(angle);
         mat.M[0][0] = 1.0f;
         mat.M[1][0] = 0.0f;
         mat.M[2][0] = 0.0f;
@@ -2649,8 +2649,8 @@ namespace Scaleform { namespace Render {
     inline Matrix3x4<T> Matrix3x4<T>::RotationY(T angle)
     {
         Matrix3x4<T> mat;
-        T c = cosf((float)angle);
-        T s = sinf((float)angle);
+        T c = cosf(angle);
+        T s = sinf(angle);
         mat.M[0][0] = c;
         mat.M[1][0] = 0.0f;
         mat.M[2][0] = -s;
@@ -2666,8 +2666,8 @@ namespace Scaleform { namespace Render {
     inline Matrix3x4<T> Matrix3x4<T>::RotationZ(T angle)
     {
         Matrix3x4<T> mat;
-        T c = cosf((float)angle);
-        T s = sinf((float)angle);
+        T c = cosf(angle);
+        T s = sinf(angle);
         mat.M[0][0] = c;
         mat.M[1][0] = s;
         mat.M[2][0] = 0.0f;

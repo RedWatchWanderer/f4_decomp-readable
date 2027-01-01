@@ -436,7 +436,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            Object6* result2 = (Object6*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
+            Object6* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
             void* value4;
             if (result2 != 0)
             {
@@ -467,7 +467,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            Object6* result7 = (Object6*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
+            Object6* result7 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
             Object6* value12;
             if (result7 != 0)
             {
@@ -515,7 +515,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            Object6* result17 = (Object6*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
+            Object6* result17 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
             Object6* value27;
             if (result17 != 0)
             {
@@ -564,7 +564,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            Object6* result27 = (Object6*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
+            Object6* result27 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
             void* value40 = 0;
             if (result27 != 0)
             {
@@ -1412,9 +1412,9 @@ uint64_t TESObjectARMO_CopyHelper(layout::TESObjectARMO*, uint64_t);
 
 void TESObjectARMO_Copy(layout::TESObjectARMO* self, TESForm* apCopy)
 {
-    if (!(apCopy == 0)) {
+    if (apCopy != 0) {
         const uint8_t value151 = apCopy->cFormType;
-        if (!(value151 != 0x1d)) {
+        if (value151 == 0x1d) {
             TESForm_CopyAllComponents();
             TESObjectARMO_CopyHelper(self, reinterpret_cast<uint64_t>(apCopy));
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apCopy) + 0x2c0);
@@ -2573,7 +2573,6 @@ void BGSKeywordForm_ModKeywords();
 void ModKeywords_TESObjectARMO(void)
 {
     BGSKeywordForm_ModKeywords();
-    return;
 }
 
 // @f4 0x140332fc0  shared/tesforms/objects/tesobjectarmobridge.cxx:54
@@ -2625,7 +2624,6 @@ struct Result0;
 
 class TESObjectARMO
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2734,7 +2732,7 @@ void BGSTypedFormValuePair_ModValues(void*, unsigned __int64, TESObjectARMO*, un
 void ModActorValues(TESObjectARMO_InstanceData* arData, unsigned __int64 arMod, TESObjectARMO* apObj, unsigned char acRank)
 {
 	Result0* r0 = apObj->GetBaseInstanceData();
-	BGSTypedFormValuePair_ModValues(&arData->pActorValuesA, arMod, apObj, r0->u38, (unsigned char)((unsigned char)acRank));
+	BGSTypedFormValuePair_ModValues(&arData->pActorValuesA, arMod, apObj, r0->u38, acRank);
 }
 }   // namespace ns_ModActorValues
 
@@ -2770,7 +2768,6 @@ void EnchantmentItem_ModEnchantments();
 void ModEnchantments_TESObjectARMO(void)
 {
     EnchantmentItem_ModEnchantments();
-    return;
 }
 }   // namespace ns_ModEnchantments_TESObjectARMO
 
@@ -2780,7 +2777,6 @@ void BGSMaterialSwap_ModMaterialSwaps();
 void ModMaterialSwaps_TESObjectARMO(void)
 {
     BGSMaterialSwap_ModMaterialSwaps();
-    return;
 }
 
 // @f4 0x1403330e0  shared/tesforms/objects/tesobjectarmobridge.cxx:111
@@ -2789,7 +2785,6 @@ void BGSBlockBashData_ModBlockBashImpactData();
 void ModBlockBashImpactData(void)
 {
     BGSBlockBashData_ModBlockBashImpactData();
-    return;
 }
 
 // @f4 0x1403330f0  shared/tesforms/objects/tesobjectarmobridge.cxx:121
@@ -2798,7 +2793,6 @@ void BGSBlockBashData_ModBlockBashMaterial();
 void ModBlockBashMaterial(void)
 {
     BGSBlockBashData_ModBlockBashMaterial();
-    return;
 }
 
 // @f4 0x140333100  shared/tesforms/objects/tesobjectarmobridge.cxx:136
@@ -3018,11 +3012,15 @@ struct TESBoundObject
     InstanceData* GetValueData() { return virtualFunctions[87](this); }
 };
 
-struct ValueModifier;
-int32_t BGSMod_Property_Mod_StepValue_int(const ValueModifier* modifier, int32_t value, int32_t sourceValue,
+namespace BGSMod {
+namespace Property {
+struct Mod;
+}
+}
+int32_t BGSMod_Property_Mod_StepValue_int(const BGSMod::Property::Mod* modifier, int32_t value, int32_t sourceValue,
     uint8_t rank);
 
-void ModuiHealth(InstanceData* arData, const ValueModifier* arMod, TESBoundObject* apObj,
+void ModuiHealth(InstanceData* arData, const BGSMod::Property::Mod* arMod, TESBoundObject* apObj,
     uint8_t acRank)
 {
     int32_t ibasedata = apObj && apObj->GetValueData() ? apObj->GetValueData()->uiHealth : 0;
@@ -3213,7 +3211,7 @@ void ModusIndex(layout::TESObjectARMO_InstanceData* arData,uint64_t arMod,int64_
   uint16_t value1;
   int64_t value2;
 
-  if (apObj != (int64_t *)0x0) {
+  if (apObj != nullptr) {
     value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
     if (value2 != 0) {
       value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
@@ -3223,9 +3221,8 @@ void ModusIndex(layout::TESObjectARMO_InstanceData* arData,uint64_t arMod,int64_
   }
   value1 = 0;
 finish:
-  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(arData->usIndex),(uint64_t)(value1),(uint64_t)(acRank)));
+  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int(arMod,(uint64_t)(arData->usIndex),(uint64_t)(value1),(uint64_t)(acRank)));
   arData->usIndex = value1;
-  return;
 }
 }   // namespace ns_ModusIndex
 
@@ -4429,7 +4426,6 @@ int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void
     uint32_t count = 0;
     TableEntry* entries = 0;
     uint32_t i = 0;
-    int result;
 
     uint8_t* payload = table->payload;
     if (payload != 0)
@@ -4460,7 +4456,7 @@ int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void
     count = 0;
 
 scanLoop:
-    result = 1;
+    int result = 1;
     do
     {
         if (i >= count)
@@ -5142,22 +5138,24 @@ TESObjectARMO* TESObjectARMO_GetBaseInstanceData(const TESObjectARMO* self) { re
 }   // namespace ns_TESObjectARMO_GetBaseInstanceData
 
 // @f4 0x140335580  shared/tesforms/objects/TESObjectARMO.h:278
-struct TESObjectARMO_GetCalculatedArmorRating_Item
+struct TESObjectARMO {
+struct InstanceData
 {
     uint8_t unk00[0x54];
     uint16_t    usRating; // 0x54
+};
 };
 
 // Reasoned: the item's value, or this object's default (0x2a4) without an item.
 struct TESObjectARMO_GetCalculatedArmorRating_Owner
 {
-    uint16_t TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO_GetCalculatedArmorRating_Item* item) const;
+    uint16_t TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* item) const;
 
     uint8_t unk000[0x2a4];
     uint16_t    data_usRating; // 0x2a4
 };
 
-uint16_t TESObjectARMO_GetCalculatedArmorRating_Owner::TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO_GetCalculatedArmorRating_Item* item) const
+uint16_t TESObjectARMO_GetCalculatedArmorRating_Owner::TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* item) const
 {
     if (item)
         return item->usRating;
@@ -5421,41 +5419,22 @@ uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyHigherIsBad
 extern uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName[];
 
 uint32_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
-
 {
-
   int stricmp;
-
-  uint32_t index;
-
-  int64_t *value3;
-
-  index = 0;
-
-  value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName);
+  uint32_t index = 0;
+  int64_t *value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName);
 
   do {
-
     if ((*value3 != 0) && (apProperty != 0)) {
-
       stricmp = _stricmp((const char*)(*value3), (const char*)(apProperty));
-
       if (stricmp == 0) {
-
         return index;
-
       }
-
     }
-
-    index = index + 1;
-
-    value3 = value3 + 6;
-
+    ++index;
+    value3 += 6;
   } while (index < 0xe);
-
   return 0xffffffff;
-
 }
 
 // @f4 0x140335760  shared/tesforms/objects/BGSMod_Bridge.h:167

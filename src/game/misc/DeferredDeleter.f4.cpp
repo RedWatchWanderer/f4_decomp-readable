@@ -2059,18 +2059,16 @@ public:
 void CleanupQueue_CleanupNow_AnimationQueuePolicy(uint64_t self,int64_t *aItem)
 {
     int *v1;
-    uint64_t *v3;
 
     MemoryContextScope ctx0(0x73);
-    v3 = (uint64_t *)*aItem;
-    if (v3 != (uint64_t *)0x0) {
+    uint64_t *v3 = (uint64_t *)*aItem;
+    if (v3 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 1));
         v1 = (int *)(v3 + 1);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
-            (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+            (**(vfunc_t **)*v3)(v3,1);
         }
     }
-    return;
 }
 }   // namespace ns_CleanupQueue_CleanupNow_AnimationQueuePolicy
 
@@ -2117,18 +2115,16 @@ public:
 void CleanupQueue_CleanupNow_QueuedFileQueuePolicy(uint64_t self,int64_t *aItem)
 {
     int *v1;
-    uint64_t *v3;
 
     MemoryContextScope ctx0(0x56);
-    v3 = (uint64_t *)*aItem;
-    if (v3 != (uint64_t *)0x0) {
+    uint64_t *v3 = (uint64_t *)*aItem;
+    if (v3 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 6));
         v1 = (int *)(v3 + 6);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
-            (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+            (**(vfunc_t **)*v3)(v3,1);
         }
     }
-    return;
 }
 }   // namespace ns_CleanupQueue_CleanupNow_QueuedFileQueuePolicy
 
@@ -2149,19 +2145,17 @@ public:
 };
 void CleanupQueue_CleanupNow_ReferenceQueuePolicy(int64_t self,uint64_t aItem)
 {
-    char v2;
     uint32_t home_8 [2];
 
     home_8[0] = 0;
     MemoryContextScope ctx0(0x56);
-    v2 = (char)((*(vfunc_t *)**(uint64_t **)(self + 0xe80)) ((uint64_t *)(self + 0xe80),aItem,home_8));
+    char v2 = (char)((*(vfunc_t *)**(uint64_t **)(self + 0xe80)) ((uint64_t *)(self + 0xe80),aItem,home_8));
     if (v2 != '\0') {
         v2 = ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem(self + 0xe00,home_8);
         if (v2 == '\0') {
             QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR((uint8_t *)(self + 0x80), (uint8_t *)home_8);
         }
     }
-    return;
 }
 }   // namespace ns_CleanupQueue_CleanupNow_ReferenceQueuePolicy
 

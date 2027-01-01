@@ -863,12 +863,12 @@ unsigned int BGSSoundKeywordMapping_lambda_e2569c66_operator_call(Object* apThis
 	unsigned int soundKeywordPriority = BGSAudio_GetSoundKeywordPriority(apKeyword);
 	Type1_0* v0 = apThis->rankedKeywordA;
 	unsigned int capacity2 = v0->k0.capacity;
-	unsigned int v2 = (unsigned int)soundKeywordPriority;
+	unsigned int v2 = soundKeywordPriority;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->rankedKeywordA->k0);
 	unsigned int r1 = v0->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r1 != 0xffffffff)
+	if (r1 != 0xffffffff)
 	{
-	Elem2_8* v3 = (Elem2_8*)&((Elem2_8*)v0->k0.data)[(unsigned __int64)((unsigned int)r1)];
+	Elem2_8* v3 = &((Elem2_8*)v0->k0.data)[(unsigned __int64)(r1)];
 	if (v3)
 	{
 	v3->u0 = v2;

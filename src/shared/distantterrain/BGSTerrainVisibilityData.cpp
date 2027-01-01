@@ -475,6 +475,5 @@ void BSBitField_BSBitFieldHeapAllocator_InitArray(uint64_t self, uint64_t auiSiz
     BSBitFieldHeapAllocator_Allocate(self, ((static_cast<uint32_t>(auiSize) + 0x1f) >> 5));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
-    return;
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_InitArray

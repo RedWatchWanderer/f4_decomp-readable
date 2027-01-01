@@ -563,7 +563,7 @@ void Clouds::Update(Sky* apSky, float afSecondsPassed)
                     pDB->QueueForRelease(pEntry, bRelease); // Q14: match EntryDBBase delayed-release ring index
             }
 
-            spTransTexture[i] = (NiTexture*)0;
+            spTransTexture[i] = nullptr;
             pProp->SetBlendTexture(0);
             pProp->fBlendValue = 0.0f;
             pProp->iLastRenderPassState = 0x7fffffff;

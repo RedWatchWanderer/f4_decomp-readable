@@ -2890,18 +2890,24 @@ void Scaleform_GFx_AS3_ThunkFunc6_Func_GraphicsPath(
 
 // @f4 0x142237c50  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Graphics_5 {
-struct AS3Value {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t ValLo;
     uint64_t ValHi;
 };
+}
+}
+}
 
 
 extern "C" {
 double Scaleform_GFx_NumberUtil_NaN();
-CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const AS3Value* self, CheckResult* out, double& v);
+CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Scaleform::GFx::AS3::Value* self, CheckResult* out, double& v);
 }
 
 struct Scaleform_GFx_AS3_VM {
@@ -2910,7 +2916,7 @@ struct Scaleform_GFx_AS3_VM {
 };
 
 struct MemberFnPtr {
-    void (*fn)(void*, AS3Value&, double, double, double);
+    void (*fn)(void*, Scaleform::GFx::AS3::Value&, double, double, double);
     int32_t adj;
 };
 
@@ -2918,15 +2924,15 @@ extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Graphics_5;
 
 struct UnboxArgV0 {
     Scaleform_GFx_AS3_VM* vm;
-    AS3Value* result;
+    Scaleform::GFx::AS3::Value* result;
 
-    UnboxArgV0(Scaleform_GFx_AS3_VM& v, AS3Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(Scaleform_GFx_AS3_VM& v, Scaleform::GFx::AS3::Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
     double v1;
 
-    UnboxArgV1(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
+    UnboxArgV1(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             CheckResult cr;
@@ -2938,7 +2944,7 @@ struct UnboxArgV1 : public UnboxArgV0 {
 struct UnboxArgV2 : public UnboxArgV1 {
     double v2;
 
-    UnboxArgV2(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
+    UnboxArgV2(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def1, double def2)
         : UnboxArgV1(vm, r, argc, argv, def1), v2(def2) {
         if (!vm.HandleException && argc > 1) {
             CheckResult cr;
@@ -2950,7 +2956,7 @@ struct UnboxArgV2 : public UnboxArgV1 {
 struct UnboxArgV3 : public UnboxArgV2 {
     double v3;
 
-    UnboxArgV3(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
+    UnboxArgV3(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def1, double def2, double def3)
         : UnboxArgV2(vm, r, argc, argv, def1, def2), v3(def3) {
         if (!vm.HandleException && argc > 2) {
             CheckResult cr;
@@ -2964,9 +2970,9 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_display(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Scaleform::GFx::AS3::Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
     double d3 = Scaleform_GFx_NumberUtil_NaN();
@@ -3218,7 +3224,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_4)(Value& result, double first, double second);
 
@@ -3254,7 +3266,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_4(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_4(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -3488,7 +3500,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_5)(Value& result, double first, double second);
 
@@ -3524,7 +3542,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_5(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_5(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -3581,7 +3599,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_6)(Value& result, double first, double second);
 
@@ -3617,7 +3641,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_6(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_6(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -3764,7 +3788,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_7)(Value& result, double first, double second);
 
@@ -3800,7 +3830,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_7(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_7(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -5212,7 +5242,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_15)(Value& result, double first, double second);
 
@@ -5248,7 +5284,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_15(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_15(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -5504,7 +5540,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_16)(Value& result, double first, double second);
 
@@ -5540,7 +5582,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_16(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_16(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -6756,19 +6798,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_fl_accessibility(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  AccessibilityProperties* value1;
-
-  value1 = from->pObject;
+  AccessibilityProperties* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_accessibility
 
@@ -6782,19 +6821,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_ApplicationDomain(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  ApplicationDomain* value1;
-
-  value1 = from->pObject;
+  ApplicationDomain* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_ApplicationDomain
 
@@ -6808,19 +6844,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_BitmapData(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  BitmapData* value1;
-
-  value1 = from->pObject;
+  BitmapData* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_BitmapData
 
@@ -6834,19 +6867,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_fl_utils(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  ByteArray* value1;
-
-  value1 = from->pObject;
+  ByteArray* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_utils
 
@@ -6856,19 +6886,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_DisplayObject(uint64_t to,layout::AS3_SPtr_DisplayObject* from)
 {
-  layout::fl_display_DisplayObject* value1;
-
-  value1 = from->pObject;
+  layout::fl_display_DisplayObject* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 
 // @f4 0x14223da30  Scaleform/gfx/as3/as3_marshalling.h:1201
@@ -6881,19 +6908,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_DisplayObjectContainer(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  DisplayObjectContainer* value1;
-
-  value1 = from->pObject;
+  DisplayObjectContainer* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_DisplayObjectContainer
 
@@ -6907,19 +6931,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_EventDispatcher(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  EventDispatcher* value1;
-
-  value1 = from->pObject;
+  EventDispatcher* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_EventDispatcher
 
@@ -6933,19 +6954,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_Graphics(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  Graphics* value1;
-
-  value1 = from->pObject;
+  Graphics* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Graphics
 
@@ -6955,19 +6973,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_Loader(uint64_t to,layout::AS3_SPtr_Loader* from)
 {
-  layout::fl_display_Loader* value1;
-
-  value1 = from->pObject;
+  layout::fl_display_Loader* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 
 // @f4 0x14223db70  Scaleform/gfx/as3/as3_marshalling.h:1201
@@ -6976,19 +6991,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_LoaderInfo(uint64_t to,layout::AS3_SPtr_LoaderInfo* from)
 {
-  layout::fl_display_LoaderInfo* value1;
-
-  value1 = from->pObject;
+  layout::fl_display_LoaderInfo* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 
 // @f4 0x14223dbc0  Scaleform/gfx/as3/as3_marshalling.h:1201
@@ -7001,19 +7013,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_Point(uint64_t to,Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point* from)
 {
-  Point* value1;
-
-  value1 = from->pObject;
+  Point* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Point
 
@@ -7027,19 +7036,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_Rectangle(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  Rectangle* value1;
-
-  value1 = from->pObject;
+  Rectangle* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Rectangle
 
@@ -7053,19 +7059,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_Scene(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  Scene* value1;
-
-  value1 = from->pObject;
+  Scene* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Scene
 
@@ -7075,19 +7078,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_fl_media(uint64_t to,uint64_t *from)
 {
-  uint64_t value1;
-
-  value1 = *from;
+  uint64_t value1 = *from;
   if (value1 != 0) {
     *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, value1);
   if (((value1 == 0) || ((value1 & 1) != 0)) || ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) == 0)) {
     return;
   }
-  *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(value1 + 0x20) - 1;
-  Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
+  --*(uint32_t *)(value1 + 0x20);
+  Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
 }
 
 // @f4 0x14223dd00  Scaleform/gfx/as3/as3_marshalling.h:1201
@@ -7099,19 +7099,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_Sprite(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  layout::fl_display_Sprite* value1;
-
-  value1 = from->pObject;
+  layout::fl_display_Sprite* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Sprite
 
@@ -7125,19 +7122,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_Stage(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  Stage* value1;
-
-  value1 = from->pObject;
+  Stage* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Stage
 
@@ -7147,19 +7141,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_fl_text(uint64_t to,uint64_t *from)
 {
-  uint64_t value1;
-
-  value1 = *from;
+  uint64_t value1 = *from;
   if (value1 != 0) {
     *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, value1);
   if (((value1 == 0) || ((value1 & 1) != 0)) || ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) == 0)) {
     return;
   }
-  *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(value1 + 0x20) - 1;
-  Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
+  --*(uint32_t *)(value1 + 0x20);
+  Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
 }
 
 // @f4 0x14223ddf0  Scaleform/gfx/as3/as3_marshalling.h:1201
@@ -7172,19 +7163,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_Transform(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  Transform* value1;
-
-  value1 = from->pObject;
+  Transform* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Transform
 
@@ -7197,19 +7185,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_Vector3D(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  layout::fl_geom_Vector3D* value1;
-
-  value1 = from->pObject;
+  layout::fl_geom_Vector3D* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Vector3D
 
@@ -7223,19 +7208,16 @@ extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 void Scaleform_GFx_AS3_ConvertUnsafe_Vector_uint(uint64_t to,Scaleform_GFx_AS3_SPtr* from)
 {
-  Vector_uint* value1;
-
-  value1 = from->pObject;
+  Vector_uint* value1 = from->pObject;
   if (value1 != 0) {
     value1->RefCount = value1->RefCount + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, (uint64_t)(value1));
   if (((value1 == 0) || ((reinterpret_cast<uint64_t>(value1) & 1) != 0)) || ((static_cast<uint32_t>(value1->RefCount) & 0x3fffff) == 0)) {
     return;
   }
-  value1->RefCount = value1->RefCount - 1;
+  --value1->RefCount;
   Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Vector_uint
 
@@ -10488,14 +10470,12 @@ namespace GFx
 {
 namespace AS3
 {
-
 class Value;
 
 namespace Instances
 {
 namespace fl_display
 {
-
 // The AS3 object the smart pointer owns. Only the reference count of its base
 // is touched by the release path of this function; the words ahead of it
 // belong to the bases (vtable and GC bookkeeping).
@@ -10510,7 +10490,6 @@ public:
 
     void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal() const;
 };
-
 } // namespace fl_display
 } // namespace Instances
 
@@ -10535,7 +10514,7 @@ public:
                 pObject = (T*)((uintptr_t)pObj - 1);
             else if (pObj->RefCount & 0x3fffffu)
             {
-                pObj->RefCount = pObj->RefCount - 1;
+                --pObj->RefCount;
                 pObj->Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
             }
         }
@@ -10544,7 +10523,6 @@ public:
 
 namespace Impl
 {
-
 template<class T, class U>
 class ConvertUnsafe
 {
@@ -10555,11 +10533,9 @@ public:
         from.Release();
     }
 };
-
 } // namespace Impl
 
 template class Impl::ConvertUnsafe<SPtr<Instances::fl_display::Graphics>, Value>;
-
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
@@ -10570,7 +10546,6 @@ namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Point {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
 template <int N>
 class RefCountBaseGC
 {
@@ -10605,7 +10580,7 @@ public:
             }
             else if (object->RefCount & 0x3FFFFF)
             {
-                object->RefCount = object->RefCount - 1;
+                --object->RefCount;
                 object->ReleaseInternal();
             }
         }
@@ -10625,7 +10600,6 @@ public:
 };
 
 namespace Impl {
-
 class ConvertUnsafe
 {
 public:
@@ -10638,7 +10612,6 @@ ConvertUnsafe* ConvertUnsafe::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Point(Va
     to.Scaleform_GFx_AS3_Value_AssignUnsafe_Object(from.pObject);
     return this;
 }
-
 }
 }
 }

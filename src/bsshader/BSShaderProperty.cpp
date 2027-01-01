@@ -114,7 +114,6 @@ void NiShadeProperty_LinkObject();
 void BSShaderProperty_LinkObject(void)
 {
     NiShadeProperty_LinkObject();
-    return;
 }
 
 // @f4 0x1427bb7d0  bsshader/BSShaderProperty.cpp:123
@@ -123,7 +122,6 @@ void NiShadeProperty_RegisterStreamables();
 void BSShaderProperty_RegisterStreamables(void)
 {
     NiShadeProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1427bb7e0  bsshader/BSShaderProperty.cpp:128
@@ -305,7 +303,6 @@ void NiObjectNET_PostLinkObject();
 void BSShaderProperty_PostLinkObject(void)
 {
     NiObjectNET_PostLinkObject();
-    return;
 }
 
 // @f4 0x1427bb9d0  bsshader/BSShaderProperty.cpp:169
@@ -722,7 +719,7 @@ void* BSShaderProperty_GetRootName()
 {
     if ((S4_BSShaderProperty & 1) == 0)
     {
-        S4_BSShaderProperty = S4_BSShaderProperty | 1;
+        S4_BSShaderProperty |= 1;
         BSFixedString_ctor(sNullRootName);
         atexit_atonexit(atexit_BSShaderProperty_GetRootName_sNullRootName);
     }
@@ -1514,7 +1511,7 @@ uint32_t BSLight_QAffectLand(const BSLight* self)
 
 // @f4 0x1427bccc0  bsshader/BSFadeNode.h:315
 struct Obj { char m_pad[1]; };
-Obj* BSFadeNode_QLightData(Obj* self) { return (Obj*)(self + 0x140); }
+Obj* BSFadeNode_QLightData(Obj* self) { return self + 0x140; }
 
 // @f4 0x1427bccd0  bsshader/BSShaderProperty.h:458
 // src: reasoned name

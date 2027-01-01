@@ -83,7 +83,7 @@ extern "C" int hknpProcessFlyingColors(hkBool& flyingColors) {
         return 1;
     }
 
-    bool isEval = (static_cast<uint32_t>(rawVal) >> 31) & 1;
+    bool isEval = (rawVal >> 31) & 1;
 
     const char* dot = findChar(keycode, '.');
     if (!dot) {
@@ -98,7 +98,7 @@ extern "C" int hknpProcessFlyingColors(hkBool& flyingColors) {
     }
 
     const char* clientID = dot + 1;
-    int expiryVal = static_cast<int>((static_cast<uint32_t>(rawVal) ^ 0xe57db6cau) & 0x7fffffffu);
+    int expiryVal = static_cast<int>((rawVal ^ 0xe57db6cau) & 0x7fffffffu);
 
     if (isEval) {
         int64_t ltime = hkGetSystemTime() >> 8;
@@ -155,7 +155,7 @@ extern "C" int hknpProcessFlyingColors(hkBool& flyingColors) {
         }
         total ^= 0xe57db6cau;
         total &= 0x7fffffffu;
-        if (static_cast<uint32_t>(clientHash) != total) {
+        if (clientHash != total) {
             hkErrorMessage("Product:hknp Key Code is invalid or is for a different product version.\nPlease contact Havok.com\nNo simulation possible.");
             return 1;
         }
@@ -287,7 +287,7 @@ extern "C" int hkaProcessFlyingColors(hkBool& flyingColors) {
         return 1;
     }
 
-    bool isEval = (static_cast<uint32_t>(rawVal) >> 31) & 1;
+    bool isEval = (rawVal >> 31) & 1;
 
     const char* dot = findChar(keycode, '.');
     if (!dot) {
@@ -302,7 +302,7 @@ extern "C" int hkaProcessFlyingColors(hkBool& flyingColors) {
     }
 
     const char* clientID = dot + 1;
-    int expiryVal = static_cast<int>((static_cast<uint32_t>(rawVal) ^ 0x25c5cf86u) & 0x7fffffffu);
+    int expiryVal = static_cast<int>((rawVal ^ 0x25c5cf86u) & 0x7fffffffu);
 
     if (isEval) {
         int64_t currentTime = hkGetSystemTime() >> 8;
@@ -359,7 +359,7 @@ extern "C" int hkaProcessFlyingColors(hkBool& flyingColors) {
         }
         total ^= 0x25c5cf86u;
         total &= 0x7fffffffu;
-        if (static_cast<uint32_t>(clientHash) != total) {
+        if (clientHash != total) {
             hkErrorMessage("Product:hka Key Code is invalid or is for a different product version.\nPlease contact Havok.com\nNo simulation possible.");
             return 1;
         }

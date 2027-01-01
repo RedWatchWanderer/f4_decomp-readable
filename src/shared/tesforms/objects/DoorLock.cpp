@@ -399,7 +399,7 @@ bool DoorLock::CanActorUnlockDoorLock(const ActorLockData &arActorLockData, TESO
                         bFound = 1;
                         i = count;
                     }
-                    i = i + 1;
+                    ++i;
                 } while (i < count);
 
                 if (bFound != 0)

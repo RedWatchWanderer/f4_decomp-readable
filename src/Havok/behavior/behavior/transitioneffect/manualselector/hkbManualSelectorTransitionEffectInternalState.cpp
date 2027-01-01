@@ -41,13 +41,13 @@ struct Source
     uint8_t value;
 };
 
-struct Dest
+struct hkbManualSelectorTransitionEffect
 {
     uint8_t unk00[0xc8];
     uint8_t m_currentTransitionEffectIndex;
 };
 
-void hkbManualSelectorTransitionEffect_setInternalState(Dest* dest, Source* source)
+void hkbManualSelectorTransitionEffect_setInternalState(hkbManualSelectorTransitionEffect* dest, Source* source)
 {
     dest->m_currentTransitionEffectIndex = source->value;
 }

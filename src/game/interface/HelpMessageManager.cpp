@@ -603,7 +603,7 @@ void Data::HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*apLoadGameBuffer){
 
 // @f4 0x1412778c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -614,7 +614,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int HelpMessageManager_lambda_987a7f71_operator_call(void* self, Closable21e* apAlias)
+int HelpMessageManager_lambda_987a7f71_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -789,17 +789,13 @@ struct SpinLockGuard {
 
 uint32_t HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(int64_t self,int64_t *aTargetValue)
 {
-  uint32_t *value1;
-  uint32_t activeArray_iSize;
   int64_t index2;
-  uint32_t value4;
-  uint32_t index;
 
-  value1 = (uint32_t *)(self + 0x40);
+  uint32_t *value1 = (uint32_t *)(self + 0x40);
   SpinLockGuard guard((BSSpinLock *)(value1));
-  activeArray_iSize = ((fields::HelpMessageManager *)self)->ActiveArray_iSize;
-  value4 = 0xffffffff;
-  index = 0;
+  uint32_t activeArray_iSize = ((fields::HelpMessageManager *)self)->ActiveArray_iSize;
+  uint32_t value4 = 0xffffffff;
+  uint32_t index = 0;
   if (activeArray_iSize != 0) {
     index2 = 0;
     do {
@@ -807,8 +803,8 @@ uint32_t HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(int64_t
       if (*(int64_t *)(index2 + *(int64_t *)&((fields::HelpMessageManager *)self)->ActiveArray_pBuffer) == *aTargetValue) {
         value4 = index;
       }
-      index = index + 1;
-      index2 = index2 + 0x40;
+      ++index;
+      index2 += 0x40;
     } while (index < activeArray_iSize);
   }
   if (value4 < activeArray_iSize) {

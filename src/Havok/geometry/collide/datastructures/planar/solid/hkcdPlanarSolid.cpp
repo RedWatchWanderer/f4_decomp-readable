@@ -1091,7 +1091,6 @@ template void hkAlgorithm::quickSort<hkHandle<unsigned int, 0, hkcdPlanarGeometr
 
 // @f4 0x141f31b30  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkcdPlanarGeometryPolygonCollection {
-
 class hkcdPlanarGeometryPolygonCollection
 {
 public:
@@ -1120,12 +1119,10 @@ namespace hkAlgorithm
     template<typename T, typename L>
     void quickSortRecursive(T* pArr, int d, int h, L cmpLess)
     {
-        int i;
-        int j;
         T str;
     begin:
-        i = d;
-        j = h;
+        int i = d;
+        int j = h;
         str = pArr[(d + h) >> 1];
         do
         {
@@ -3158,7 +3155,8 @@ struct Node {
 template void hkArray<ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity::Node, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 
 // @f4 0x141f33f20  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:314
-struct Out {
+namespace hkcdBspImpl {
+struct StackEntry {
     hkUint32* m_planeIds;
     hkUint32* m_polygonIds;
     int m_numPlaneIds;
@@ -3166,8 +3164,9 @@ struct Out {
     hkUint32 m_isLeftChild;
     hkUint32 m_parentNodeId;
 };
+}
 
-void hkcdBspImpl_Stack_pop(hkArray<hkUint32>* arr, Out* out) {
+void hkcdBspImpl_Stack_pop(hkArray<hkUint32>* arr, hkcdBspImpl::StackEntry* out) {
     int sz = arr->getSize();
     out->m_isLeftChild = (*arr)[sz - 2] & 0x80000000u;
     out->m_parentNodeId = (*arr)[sz - 1];
@@ -3474,19 +3473,15 @@ struct hkArray { hkHandle_unsigned_int* m_data; int m_size; int m_capacityAndFla
 
 void hkArray_swap_uint(hkArray* self,hkArray* a)
 {
-  uint32_t value1;
-  hkHandle_unsigned_int* value2;
-
-  value2 = self->m_data;
+  hkHandle_unsigned_int* value2 = self->m_data;
   self->m_data = a->m_data;
   a->m_data = value2;
-  value1 = self->m_size;
+  uint32_t value1 = self->m_size;
   self->m_size = a->m_size;
   a->m_size = value1;
   value1 = self->m_capacityAndFlags;
   self->m_capacityAndFlags = a->m_capacityAndFlags;
   a->m_capacityAndFlags = value1;
-  return;
 }
 }   // namespace ns_hkArray_swap_uint
 

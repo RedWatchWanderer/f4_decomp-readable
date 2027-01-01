@@ -373,7 +373,7 @@ Object* ReanimateEffect_ctor(Object* apThis, void*, void*, void*, bool abPermane
 	CommandEffect_ctor();
 	apThis->pVtable = ReanimateEffect_vftable;
 	apThis->bGettingUp = 1;
-	apThis->bPermanent = (unsigned char)((unsigned char)abPermanent);
+	apThis->bPermanent = (unsigned char)abPermanent;
 	return apThis;
 }
 
@@ -424,11 +424,11 @@ unsigned char ReanimateEffect_CheckTarget(CheckTargetArgs* arArgs)
 	if (ptargetActor)
 	{
 	unsigned char canBeReanimated = MagicUtilities_CanBeReanimated(ptargetActor);
-	if ((unsigned char)canBeReanimated)
+	if (canBeReanimated)
 	{
 	unsigned short level = Actor_GetLevel(ptargetActor);
-	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
-	if ((unsigned char)checkTargetLevelMagnitude)
+	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude(level, arArgs);
+	if (checkTargetLevelMagnitude)
 	{
 	return 1;
 	}

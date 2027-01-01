@@ -33,7 +33,7 @@ void* MovementHandlerAgentSpeedPassThrough_GetAgentType()
 {
     if ((S4_MovementHandlerAgentSpeedPassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentSpeedPassThrough = S4_MovementHandlerAgentSpeedPassThrough | 1;
+        S4_MovementHandlerAgentSpeedPassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentSpeedPassThrough, "Speed Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentSpeedPassThrough_QClassAgentType_typeString);
     }
@@ -52,7 +52,7 @@ void* MovementHandlerAgentSpeedPassThrough_QClassAgentType()
 {
     if ((S4_MovementHandlerAgentSpeedPassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentSpeedPassThrough = S4_MovementHandlerAgentSpeedPassThrough | 1;
+        S4_MovementHandlerAgentSpeedPassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentSpeedPassThrough, "Speed Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentSpeedPassThrough_QClassAgentType_typeString);
     }

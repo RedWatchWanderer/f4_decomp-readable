@@ -1265,7 +1265,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -1456,9 +1455,7 @@ inline void tr_static_init()
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -1471,7 +1468,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -1482,7 +1479,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -1541,7 +1538,6 @@ inline void pqdownheap(deflate_state *s, ct_data *tree, int k)
     int v = s->heap[k];
     int j = k << 1;
     while (j <= s->heap_len) {
-
         if (j < s->heap_len &&
             smaller(tree, s->heap[j+1], s->heap[j], s->depth)) {
             j++;
@@ -1671,7 +1667,6 @@ inline void build_tree(deflate_state *s, tree_desc *desc)
         tree[node].Freq = 1;
         s->depth[node] = 0;
         s->opt_len--; if (stree) s->static_len -= stree[node].Len;
-
     }
     desc->max_code = max_code;
 
@@ -1698,7 +1693,6 @@ inline void build_tree(deflate_state *s, tree_desc *desc)
 
         s->heap[SMALLEST] = node++;
         pqdownheap(s, tree, SMALLEST);
-
     } while (s->heap_len >= 2);
 
     s->heap[--(s->heap_max)] = s->heap[SMALLEST];
@@ -1764,17 +1758,14 @@ inline void send_tree(deflate_state *s, ct_data *tree, int max_code)
             continue;
         } else if (count < min_count) {
             do { send_code(s, curlen, s->bl_tree); } while (--count != 0);
-
         } else if (curlen != 0) {
             if (curlen != prevlen) {
                 send_code(s, curlen, s->bl_tree); count--;
             }
             Assert(count >= 3 && count <= 6, " 3_6?");
             send_code(s, REP_3_6, s->bl_tree); send_bits(s, count-3, 2);
-
         } else if (count <= 10) {
             send_code(s, REPZ_3_10, s->bl_tree); send_bits(s, count-3, 3);
-
         } else {
             send_code(s, REPZ_11_138, s->bl_tree); send_bits(s, count-11, 7);
         }
@@ -1856,7 +1847,6 @@ inline void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
             send_code(s, lc, ltree);
             Tracecv(isgraph(lc), (stderr," '%c' ", lc));
         } else {
-
             code = length_code[lc];
             send_code(s, code+LITERALS+1, ltree);
             extra = extra_lbits[code];
@@ -1878,7 +1868,6 @@ inline void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
 
         Assert((uInt)(s->pending) < s->lit_bufsize + 2*lx,
                "pendingBuf overflow");
-
     } while (lx < s->last_lit);
 
     send_code(s, END_BLOCK, ltree);
@@ -1886,7 +1875,6 @@ inline void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
 
 inline int detect_data_type(deflate_state *s)
 {
-
     unsigned long black_mask = 0xf3ffc07fUL;
     int n;
 
@@ -2109,7 +2097,6 @@ void bi_flush_2();
 void tr_flush_bits(void)
 {
     bi_flush_2();
-    return;
 }
 
 // @f4 0x141b69f90
@@ -2322,7 +2309,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -2348,13 +2334,12 @@ void _tr_flush_block(deflate_state *s, charf *buf, ulg stored_len, int last)
     int max_blindex = 0;
 
     if (s->level > 0) {
-
         if (s->strm->data_type == Z_UNKNOWN)
             s->strm->data_type = detect_data_type(s);
 
-        build_tree(s, (tree_desc *)(&(s->l_desc)));
+        build_tree(s, &(s->l_desc));
 
-        build_tree(s, (tree_desc *)(&(s->d_desc)));
+        build_tree(s, &(s->d_desc));
 
         max_blindex = build_bl_tree(s);
 
@@ -2362,14 +2347,12 @@ void _tr_flush_block(deflate_state *s, charf *buf, ulg stored_len, int last)
         static_lenb = (s->static_len+3+7)>>3;
 
         if (static_lenb <= opt_lenb) opt_lenb = static_lenb;
-
     } else {
         opt_lenb = static_lenb = stored_len + 5;
     }
 
-    if (stored_len+4 <= opt_lenb && buf != (char*)0) {
+    if (stored_len+4 <= opt_lenb && buf != nullptr) {
         tr_stored_block(s, buf, stored_len, last);
-
     } else if (s->strategy == Z_FIXED || static_lenb == opt_lenb) {
         send_bits(s, (STATIC_TREES<<1)+last, 3);
         compress_block(s, static_ltree_2, static_dtree);
@@ -4496,7 +4479,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -4628,9 +4610,7 @@ local void tr_static_init(void)
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -4643,7 +4623,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -4654,7 +4634,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -4729,7 +4709,7 @@ int build_bl_tree(deflate_state *s)
     scan_tree_2(s, s->dyn_ltree, s->l_desc.max_code);
     scan_tree_2(s, s->dyn_dtree, s->d_desc.max_code);
 
-    build_tree_2(s, (tree_desc *)(&(s->bl_desc)));
+    build_tree_2(s, &(s->bl_desc));
 
     for (max_blindex = BL_CODES-1; max_blindex >= 3; max_blindex--) {
         if (s->bl_tree[bl_order[max_blindex]].Len != 0) break;
@@ -6046,7 +6026,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -6178,9 +6157,7 @@ inline void tr_static_init()
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -6193,7 +6170,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -6204,7 +6181,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -6310,7 +6287,6 @@ void build_tree(deflate_state *s, tree_desc *desc)
         tree[node].Freq = 1;
         s->depth[node] = 0;
         s->opt_len--; if (stree) s->static_len -= stree[node].Len;
-
     }
     desc->max_code = max_code;
 
@@ -6337,7 +6313,6 @@ void build_tree(deflate_state *s, tree_desc *desc)
 
         s->heap[SMALLEST] = node++;
         pqdownheap_2(s, tree, SMALLEST);
-
     } while (s->heap_len >= 2);
 
     s->heap[--(s->heap_max)] = s->heap[SMALLEST];
@@ -6403,17 +6378,14 @@ inline void send_tree(deflate_state *s, ct_data *tree, int max_code)
             continue;
         } else if (count < min_count) {
             do { send_code(s, curlen, s->bl_tree); } while (--count != 0);
-
         } else if (curlen != 0) {
             if (curlen != prevlen) {
                 send_code(s, curlen, s->bl_tree); count--;
             }
             Assert(count >= 3 && count <= 6, " 3_6?");
             send_code(s, REP_3_6, s->bl_tree); send_bits(s, count-3, 2);
-
         } else if (count <= 10) {
             send_code(s, REPZ_3_10, s->bl_tree); send_bits(s, count-3, 3);
-
         } else {
             send_code(s, REPZ_11_138, s->bl_tree); send_bits(s, count-11, 7);
         }
@@ -6487,7 +6459,6 @@ inline void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
             send_code(s, lc, ltree);
             Tracecv(isgraph(lc), (stderr," '%c' ", lc));
         } else {
-
             code = length_code[lc];
             send_code(s, code+LITERALS+1, ltree);
             extra = extra_lbits[code];
@@ -6509,7 +6480,6 @@ inline void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
 
         Assert((uInt)(s->pending) < s->lit_bufsize + 2*lx,
                "pendingBuf overflow");
-
     } while (lx < s->last_lit);
 
     send_code(s, END_BLOCK, ltree);
@@ -6517,7 +6487,6 @@ inline void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
 
 inline int detect_data_type(deflate_state *s)
 {
-
     unsigned long black_mask = 0xf3ffc07fUL;
     int n;
 
@@ -7865,7 +7834,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -7997,9 +7965,7 @@ inline void tr_static_init()
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -8012,7 +7978,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -8023,7 +7989,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -8082,7 +8048,6 @@ inline void pqdownheap(deflate_state *s, ct_data *tree, int k)
     int v = s->heap[k];
     int j = k << 1;
     while (j <= s->heap_len) {
-
         if (j < s->heap_len &&
             smaller(tree, s->heap[j+1], s->heap[j], s->depth)) {
             j++;
@@ -8212,7 +8177,6 @@ inline void build_tree(deflate_state *s, tree_desc *desc)
         tree[node].Freq = 1;
         s->depth[node] = 0;
         s->opt_len--; if (stree) s->static_len -= stree[node].Len;
-
     }
     desc->max_code = max_code;
 
@@ -8239,7 +8203,6 @@ inline void build_tree(deflate_state *s, tree_desc *desc)
 
         s->heap[SMALLEST] = node++;
         pqdownheap(s, tree, SMALLEST);
-
     } while (s->heap_len >= 2);
 
     s->heap[--(s->heap_max)] = s->heap[SMALLEST];
@@ -8305,17 +8268,14 @@ inline void send_tree(deflate_state *s, ct_data *tree, int max_code)
             continue;
         } else if (count < min_count) {
             do { send_code(s, curlen, s->bl_tree); } while (--count != 0);
-
         } else if (curlen != 0) {
             if (curlen != prevlen) {
                 send_code(s, curlen, s->bl_tree); count--;
             }
             Assert(count >= 3 && count <= 6, " 3_6?");
             send_code(s, REP_3_6, s->bl_tree); send_bits(s, count-3, 2);
-
         } else if (count <= 10) {
             send_code(s, REPZ_3_10, s->bl_tree); send_bits(s, count-3, 3);
-
         } else {
             send_code(s, REPZ_11_138, s->bl_tree); send_bits(s, count-11, 7);
         }
@@ -8390,7 +8350,6 @@ void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
             send_code(s, lc, ltree);
             Tracecv(isgraph(lc), (stderr," '%c' ", lc));
         } else {
-
             code = length_code[lc];
             send_code(s, code+LITERALS+1, ltree);
             extra = extra_lbits[code];
@@ -8412,7 +8371,6 @@ void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
 
         Assert((uInt)(s->pending) < s->lit_bufsize + 2*lx,
                "pendingBuf overflow");
-
     } while (lx < s->last_lit);
 
     send_code(s, END_BLOCK, ltree);
@@ -8420,7 +8378,6 @@ void compress_block(deflate_state *s, ct_data *ltree, ct_data *dtree)
 
 inline int detect_data_type(deflate_state *s)
 {
-
     unsigned long black_mask = 0xf3ffc07fUL;
     int n;
 

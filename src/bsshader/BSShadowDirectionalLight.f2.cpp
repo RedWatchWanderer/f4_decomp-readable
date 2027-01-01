@@ -28,7 +28,7 @@ struct ClipPlane {
     return *this;
   }
 };
-struct ClipVolume {
+struct NiFrustumPlanes {
   ClipPlane m_akCullingPlanes[6];
   unsigned m_uiActivePlanes;
 };
@@ -47,7 +47,7 @@ static inline float edgeLength(__m128 difference) {
       _mm_and_ps(_mm_cmp_ps(DirectX_g_XMInfinity, length, _CMP_NEQ_UQ), length));
 }
 
-void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &aPlanes, const ClipVector *apFrustumCorners,
+void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, NiFrustumPlanes &aPlanes, const ClipVector *apFrustumCorners,
                    const unsigned *pHullSegmentIndices, unsigned auiHullIndexCount,
                    const ClipVector &arProjectionDir, const ClipVector &arCameraPosition,
                    unsigned auiMaxDepthIndex) {

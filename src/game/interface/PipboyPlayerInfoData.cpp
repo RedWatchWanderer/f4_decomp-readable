@@ -1333,23 +1333,22 @@ extern uint64_t pPlayer;
 
 uint32_t PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent(uint64_t self, uint64_t arEvent)
 {
-    uint32_t result;
     const uint64_t value41 = pPlayer;
     const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvent + 0x10);
-    if (!(value111 != value41)) {
+    if (value111 == value41) {
         const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arEvent + 0x8);
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(value171);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value211 + 0x1a);
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(value241)) != 0x2b)) {
+        if (static_cast<uint8_t>(static_cast<uint32_t>(value241)) == 0x2b) {
             PipboyPlayerInfoData_FillWeaponData((self + 0xffffffffffffff58ULL), value211);
         } else {
-            if (!(static_cast<uint8_t>(static_cast<uint32_t>(value241)) != 0x1d)) {
+            if (static_cast<uint8_t>(static_cast<uint32_t>(value241)) == 0x1d) {
                 PipboyPlayerInfoData_FillArmorData(self - 0xa8, value211);
                 PipboyPlayerInfoData_UpdateCarryWeightData(self - 0xa8);
             }
         }
     }
-    result = 0;
+    uint32_t result = 0;
     return result;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent
@@ -1368,7 +1367,7 @@ uint32_t PipboyPlayerInfoData_ProcessEvent_PerkValueEvents(uint64_t self, uint64
 {
     const uint32_t value41 = hPlayer;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arEvent);
-    if (!(value101 != value41)) {
+    if (value101 == value41) {
         PipboyDataGroup_LockDataGroup(self - 0xc0);
         PipboyPlayerInfoData_UpdateCarryWeightData(self - 0xc0);
         PipboyPlayerInfoData_FillArmorData(self - 0xc0);
@@ -2019,7 +2018,7 @@ Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int
 	{
 	unsigned char v0 = aValue->u0;
 	PipboyValue_ctor(r1, auiArg0);
-	r1->u18 = (unsigned char)v0;
+	r1->u18 = v0;
 	r1->pVtable = PipboyPrimitiveValue_char_vftable;
 	v1 = r1;
 	}
@@ -3391,7 +3390,6 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_char_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 
 // @f4 0x140c3ecd0  bscore/BSTGlobalEvent.h:123

@@ -43,7 +43,6 @@ void NiExtraData_LinkObject();
 void BSClothExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141da6050  bshavok/BSClothExtraData.cpp:116
@@ -52,7 +51,6 @@ void NiExtraData_RegisterStreamables();
 void BSClothExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141da6230  bshavok/BSClothExtraData.cpp:123
@@ -61,7 +59,6 @@ void NiObject_IsEqual();
 void BSClothExtraData_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141da6240  bshavok/BSClothExtraData.cpp:101
@@ -729,7 +726,7 @@ public:
             oldValue = refWord;
             RefCountWord word;
             word.raw = oldValue;
-            word.bits.count = word.bits.count + 1;
+            ++word.bits.count;
             newValue = word.raw;
         } while (_InterlockedCompareExchange(&refWord, newValue, oldValue) != oldValue);
     }
@@ -740,7 +737,7 @@ public:
             oldValue = refWord;
             RefCountWord word;
             word.raw = oldValue;
-            word.bits.count = word.bits.count - 1;
+            --word.bits.count;
             newValue = word.raw;
         } while (_InterlockedCompareExchange(&refWord, newValue, oldValue) != oldValue);
         return static_cast<uint16_t>(newValue);
@@ -804,7 +801,6 @@ void BSClothExtraData_CreateObject();
 void CreateNS_BSClothExtraData_Create(void)
 {
     BSClothExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141da7ed0  bscore/BSTArray.inl:629
@@ -1019,7 +1015,7 @@ void CopyTo(const SetBase* this_, SetBase& rhs)
                 e->pNext = (BSTScatterTableEntry*)z;
                 e->Item = (HkRefObj*)z;
             }
-            e = e + 1;
+            ++e;
         }
     }
     else

@@ -109,9 +109,9 @@ uint8_t BSNullImplGameSound_Update(uint64_t self)
 {
     BSGameSound_Update();
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x94);
-    if (!((value2 & (1u << 11)) != 0)) {
-        if (!((value2 & (1u << 13)) != 0)) {
-            if (!((value2 & (1u << 12)) != 0)) {
+    if ((value2 & (1u << 11)) == 0) {
+        if ((value2 & (1u << 13)) == 0) {
+            if ((value2 & (1u << 12)) == 0) {
                 *reinterpret_cast<uint32_t*>(self + 0x98) = (*reinterpret_cast<const uint32_t*>(self + 0x98) & 0xffffff7fu);
                 return 1;
             }
@@ -168,15 +168,15 @@ struct Cls {
 extern "C" void BSNullImplGameSound_PlayImpl(Cls* self)
 {
     uint32_t v = self->uiStateFlags;
-    v = v | 0x80U;
+    v |= 0x80U;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    v = v & ~0x200U;
+    v &= ~0x200U;
     self->uiStateFlags = v;
 }
 
 // @f4 0x141af53a0  bsaudio/BSNullImplGameSound.cpp:37
 // src: PDB 1.10.155 name BSNullImplGameSound::PauseImpl.
-struct StateBits
+struct BSNullImplGameSound
 {
     char reserved[0x98];
     unsigned int bits0to6 : 7;
@@ -186,7 +186,7 @@ struct StateBits
 };
 
 // description (ours): (bit 7 = 0, bit 9 = 1 in the flags dword at +0x98)
-void BSNullImplGameSound_PauseImpl(StateBits* state)
+void BSNullImplGameSound_PauseImpl(BSNullImplGameSound* state)
 {
     state->bit9 = 1;
     state->bit7 = 0;
@@ -340,7 +340,6 @@ void BSGameSound_dtor();
 void BSNullImplGameSound_dtor(void)
 {
     BSGameSound_dtor();
-    return;
 }
 
 // @f4 0x141af54b0

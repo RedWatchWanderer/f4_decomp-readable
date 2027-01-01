@@ -626,7 +626,7 @@ void BGSConstructFormsInFileMap::BGSConstructFormsInFileMap_AddCellForm_TESObjec
 // @f4 0x140177d80  shared/misc/BGSConstructFormsInAllFilesMap.cpp:540
 namespace ns_BGSConstructFormsInFileMap_AddCellForm_TESWorldSpace {
 struct Entry;
-struct EntrySource;
+struct TESWorldSpace;
 struct EntryContext;
 struct MemoryManager;
 
@@ -662,12 +662,12 @@ struct BGSConstructFormsInFileMap
     uint64_t pInteriorCells;
     BGSConstructWorldSpacesMap* pWorldSpaces;
     uint32_t iCount;
-    void AddCellForm(EntrySource* source, int first, int last, EntryContext* context, uint32_t flags, uint32_t mode);
+    void AddCellForm(TESWorldSpace* source, int first, int last, EntryContext* context, uint32_t flags, uint32_t mode);
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void BGSConstructWorldSpacesMap_AddCellForm_TESWorldSpace(BGSConstructWorldSpacesMap* index, EntrySource* source, uint32_t first, uint32_t last,
+void BGSConstructWorldSpacesMap_AddCellForm_TESWorldSpace(BGSConstructWorldSpacesMap* index, TESWorldSpace* source, uint32_t first, uint32_t last,
     EntryContext* context, uint32_t flags, uint32_t mode);
 
 inline void* AllocateIndex(size_t size)
@@ -679,7 +679,7 @@ inline void* AllocateIndex(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-void BGSConstructFormsInFileMap::AddCellForm(EntrySource* apWorldSpace, int aiCellX, int aiCellY,
+void BGSConstructFormsInFileMap::AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY,
     EntryContext* apForm, uint32_t aiFormID, uint32_t aiFlags)
 {
     if (!pWorldSpaces)
@@ -3080,7 +3080,7 @@ void BGSConstructedForms_dtor(uint64_t self)
     for (;;) {
         loopValue1 = (loopValue1 - 0x18);
         const uint64_t value361 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value361 == static_cast<uint64_t>(0))) {
+        if (value361 != static_cast<uint64_t>(0)) {
             BSTArrayHeapAllocator_Deallocate(loopValue1);
             *reinterpret_cast<uint32_t*>(loopValue1 + 0x10) = 0;
         }
@@ -3233,12 +3233,12 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-struct PooledEntry
+struct BGSConstructFormsMap
 {
     void BGSConstructFormsMap_dtor();
 };
 
-unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap(void* a_context, void* a_key, PooledEntry* apItem)
+unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap(void* a_context, void* a_key, BGSConstructFormsMap* apItem)
 {
     if (apItem) {
         apItem->BGSConstructFormsMap_dtor();
@@ -3298,11 +3298,11 @@ unsigned int ConstructFormsFunctor_operator_call(Object* apThis, unsigned __int6
 namespace ns_InitReconstructedFormFunctor_operator_call {
 struct InitReconstructedFormFunctor { bool bStillLoading; };   // the members used here
 
-struct Arg;
-void BGSConstructFormsInAllFilesMap_InitConstructedForm(Arg* arg, uint8_t key);
+struct ConstructFormData;
+void BGSConstructFormsInAllFilesMap_InitConstructedForm(ConstructFormData* arg, uint8_t key);
 
 // Hands the argument the captured key; always continues.
-int InitReconstructedFormFunctor_operator_call(const InitReconstructedFormFunctor* key, Arg* arFormData)
+int InitReconstructedFormFunctor_operator_call(const InitReconstructedFormFunctor* key, ConstructFormData* arFormData)
 {
     BGSConstructFormsInAllFilesMap_InitConstructedForm(arFormData, key->bStillLoading);
     return BSContainer::Continue;
@@ -4005,7 +4005,7 @@ namespace ns_TESDataHandler_QCompiledFiles {
     struct TESDataHandler { char m_pad[1];
     TESDataHandler* QCompiledFiles();
 };
-TESDataHandler* TESDataHandler::QCompiledFiles() { return (TESDataHandler*)(this + 0xfc0); }
+TESDataHandler* TESDataHandler::QCompiledFiles() { return this + 0xfc0; }
 }   // namespace ns_TESDataHandler_QCompiledFiles
 
 // @f4 0x14017ee20  shared/tesforms/world/TESObjectREFR.h:2095

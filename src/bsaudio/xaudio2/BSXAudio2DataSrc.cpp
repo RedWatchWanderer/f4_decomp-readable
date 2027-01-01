@@ -752,7 +752,7 @@ unsigned int BSXAudio2DataSrc::GetSampleIndexForDataOffset(unsigned int auiDataO
         unsigned int block = auiDataOffset / (unsigned int)XA2Format.nBlockAlign;
         if (block != 0)
             result = pDPDSArray[block - 1];
-        result = result / bytesPerBlock;
+        result /= bytesPerBlock;
         break;
     }
     }
@@ -991,7 +991,6 @@ struct BSXAudio2DataSrc
 
 class AsyncStream
 {
-
 public:
 	virtual void V0();
 	virtual void DoOpen();
@@ -1016,7 +1015,7 @@ unsigned char BSXAudio2DataSrc::TestReadFromStream()
 	etMemContextS = 0x30;
 	unsigned int r0 = spAsyncStream->DoWait(&uidummy, 0);
 	etMemContextS = v0;
-	return !(unsigned int)r0;
+	return !r0;
 }
 }   // namespace ns_BSXAudio2DataSrc_TestReadFromStream
 
@@ -1115,7 +1114,7 @@ struct AudioQueue {
 
 enum WaveEncoding { Pcm = 1, Wma = 0x161, Xma2 = 0x166 };
 
-struct WaveData {
+struct BSXAudio2DataSrc {
   char resource[0x20];
   unsigned short format, channels;
   unsigned sampleRate, bytesPerSecond;
@@ -1187,14 +1186,14 @@ struct BSXAudio2StreamState {
   unsigned uiRefCount;
   StreamEvents events;
   SoundBuffer *pStreamPacketA[3];
-  WaveData *rDataSrc;
+  BSXAudio2DataSrc *rDataSrc;
   unsigned uiCurrentDataOffset, iDesiredDataOffset, uiLoopStartDataOffset, uiLoopEndDataOffset, uiSubmitOrdinal;
   unsigned char LoopState, cActivePacketIndex, bResetQueued, bStopped;
 
-  BSXAudio2StreamState(WaveData *source, bool useLoop);
+  BSXAudio2StreamState(BSXAudio2DataSrc *source, bool useLoop);
 };
 
-BSXAudio2StreamState::BSXAudio2StreamState(WaveData *arDataSrc, bool abIsLooping)
+BSXAudio2StreamState::BSXAudio2StreamState(BSXAudio2DataSrc *arDataSrc, bool abIsLooping)
     : uiRefCount(0), rDataSrc(arDataSrc), uiCurrentDataOffset(0), iDesiredDataOffset(-1), uiLoopStartDataOffset(-1),
       uiLoopEndDataOffset(-1), uiSubmitOrdinal(0), LoopState(0), cActivePacketIndex(255), bResetQueued(0),
       bStopped(1) {
@@ -1338,7 +1337,7 @@ extern "C" uint32_t BSXAudio2StreamState_GetActivePacketCount(BSXAudio2StreamSta
         do {
             Elem* elem = *reinterpret_cast<Elem**>(begin);
             uint32_t v = elem->flags;
-            v = v >> 1;
+            v >>= 1;
             if (static_cast<uint8_t>(v) & 1) {
                 ++uiactivePackets;
             }
@@ -3457,14 +3456,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSXAudio2StreamEvent;
 class BSTEventSource_BSXAudio2StreamEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSXAudio2StreamEvent* source) = 0;
+    virtual int ProcessEvent(const BSXAudio2StreamEvent* event, BSTEventSource_BSXAudio2StreamEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3477,12 +3476,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSXAudio2StreamEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSXAudio2StreamEvent_Notify(const BSXAudio2StreamEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSXAudio2StreamEvent::BSTEventSource_BSXAudio2StreamEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSXAudio2StreamEvent::BSTEventSource_BSXAudio2StreamEvent_Notify(const BSXAudio2StreamEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

@@ -180,7 +180,6 @@ void NiFloatInterpController_RegisterStreamables();
 void BSLightingShaderPropertyUShortController_RegisterStreamables(void)
 {
     NiFloatInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c50b0  bsshader/BSLightingShaderPropertyUShortController.cpp:78
@@ -216,7 +215,6 @@ void NiFloatInterpController_IsEqual();
 void BSLightingShaderPropertyUShortController_IsEqual(void)
 {
     NiFloatInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x1428c5110  bsshader/BSLightingShaderPropertyUShortController.cpp:24
@@ -368,7 +366,6 @@ void BSLightingShaderPropertyUShortController_CreateObject();
 void CreateNS_BSLightingShaderPropertyUShortController_Create(void)
 {
     BSLightingShaderPropertyUShortController_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSLightingShaderPropertyUShortController_Create
 

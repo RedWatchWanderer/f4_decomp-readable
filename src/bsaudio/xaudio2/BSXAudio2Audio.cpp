@@ -249,15 +249,15 @@ void BSXAudio2Audio_SetMonitorSendOnVoice(BSXAudio2Audio* a, IXAudio2SourceVoice
 // @f4 0x141af1820  bsaudio/xaudio2/BSXAudio2Audio.cpp:969
 namespace ns_BSXAudio2Audio_ApplyReverbType {
 struct EffectDispatcher;
-struct TimedEffect;
+struct BSIReverbType;
 struct EffectManager;
 
 extern EffectDispatcher* spMainGraph;
 extern EffectDispatcher* spProtectedGraph;
 
-void BSXAudio2Graph_ApplyReverbType(EffectDispatcher* dispatcher, uint8_t channel, const TimedEffect* effect, uint64_t duration);
+void BSXAudio2Graph_ApplyReverbType(EffectDispatcher* dispatcher, uint8_t channel, const BSIReverbType* effect, uint64_t duration);
 
-void BSXAudio2Audio_ApplyReverbType(EffectManager*, uint8_t aucReverbIndex, const TimedEffect* apReverb, uint64_t auiTransitionMS)
+void BSXAudio2Audio_ApplyReverbType(EffectManager*, uint8_t aucReverbIndex, const BSIReverbType* apReverb, uint64_t auiTransitionMS)
 {
     if (spMainGraph)
         BSXAudio2Graph_ApplyReverbType(spMainGraph, aucReverbIndex, apReverb, auiTransitionMS);
@@ -713,12 +713,10 @@ struct EntryOwner
 unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_BSAudio_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->pTable, index, item, arg3, arg4);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->pTable, index, item, arg3, arg4);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSAudio(self);
@@ -2588,7 +2586,7 @@ void* QMonitorVoice(uint32_t auiID)
         {
             if (Cond_1(sign))
                 table = (void**)monitor;
-            { ret_p2 = ((table))[index + index + 1]; goto exit_p2;
+            { ret_p2 = (table)[index + index + 1]; goto exit_p2;
         }
     }
     return 0;

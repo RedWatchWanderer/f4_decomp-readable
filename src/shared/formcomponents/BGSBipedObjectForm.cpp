@@ -121,21 +121,20 @@ void BGSBipedObjectForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pCopy + 0x8);
     *reinterpret_cast<uint32_t*>(self + 0x8) = value2;
-    return;
 }
 
 // @f4 0x140138a90  shared/formcomponents/BGSBipedObjectForm.cpp:123
 // An object with a 32-bit mask at +0x8.
-struct MaskHolder
+struct BGSBipedObjectForm
 {
 	void* unk00;          // 00
 	unsigned int bipedModelData;  // 08
 
-	bool BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder& apOtherBiped) const;
+	bool BGSBipedObjectForm_FillsMatchingBipedSlots(const BGSBipedObjectForm& apOtherBiped) const;
 };
 
 // True when the two masks share a bit.
-bool MaskHolder::BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder& apOtherBiped) const
+bool BGSBipedObjectForm::BGSBipedObjectForm_FillsMatchingBipedSlots(const BGSBipedObjectForm& apOtherBiped) const
 {
 	return (bipedModelData & apOtherBiped.bipedModelData) != 0;
 }
@@ -543,7 +542,7 @@ extern Slot BSTSingletonSDMBase_pinstanceS_Pathing;
 // whose reference count's low ten bits just reached zero.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBipedObjectForm() {
     int i = 0x1fffff;
-    Slot* it = (Slot*)&BSTSingletonSDMBase_pinstanceS_Pathing;
+    Slot* it = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         NiRefObject* node = (--it)->node;
         if (node != 0) {

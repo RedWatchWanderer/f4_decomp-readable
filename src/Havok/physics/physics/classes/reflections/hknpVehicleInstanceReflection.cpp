@@ -17,11 +17,10 @@ extern uint8_t hknpVehicleInstance_vftable[];
 
 void finishLoadedObjecthknpVehicleInstance(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     p[4] = 0;
     *p = reinterpret_cast<uint64_t>(hknpVehicleInstance_vftable);
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthknpVehicleInstance
 

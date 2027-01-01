@@ -530,7 +530,7 @@ void* BSFaceGenAnimationData_Tag()
 {
     if ((S2_BSFaceGenAnimationData & 1) == 0)
     {
-        S2_BSFaceGenAnimationData = S2_BSFaceGenAnimationData | 1;
+        S2_BSFaceGenAnimationData |= 1;
         BSFixedString_ctor_char(tag_BSFaceGenAnimationData, "FAD");
         atexit_atonexit(atexit_BSFaceGenAnimationData_Tag_tag);
     }
@@ -1051,10 +1051,10 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
 // @f4 0x140669be0  game/ai/AIProcess.h:1453
 namespace ns_BSFaceGenAnimationData_lambda_0aceac51_operator_call {
 // The item appended by the shared array-append routine.
-struct AppendedItem;
+struct EquippedItem;
 
 // Appends an item to a dynamic array; the second argument is the source item.
-extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* array, const AppendedItem* item);
+extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* array, const EquippedItem* item);
 
 struct OwnerHolder {
     void* array;          // +0x00
@@ -1065,7 +1065,7 @@ struct OwnerRoot {
 };
 
 // src: reasoned name -- forwards an item to the array held by a nested owner.
-int AppendViaOwner(OwnerRoot* root, const AppendedItem* arEquippedItem) {
+int AppendViaOwner(OwnerRoot* root, const EquippedItem* arEquippedItem) {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(root->holder->array, arEquippedItem);
     return BSContainer::Continue;
 }

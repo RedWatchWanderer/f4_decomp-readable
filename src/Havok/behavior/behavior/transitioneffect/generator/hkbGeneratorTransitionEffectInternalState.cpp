@@ -61,7 +61,6 @@ void hkbGeneratorTransitionEffect_getInternalState(int64_t self,int64_t internal
   *(uint8_t *)(internalStateOut + 0x23) = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_justActivated_m_bool;
   *(uint8_t *)(internalStateOut + 0x24) = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_updateActiveNodes_m_bool;
   *(uint8_t *)(internalStateOut + 0x25) = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_stage_m_storage;
-  return;
 }
 
 // @f4 0x1419be980  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectInternalState.cpp:37
@@ -77,7 +76,6 @@ void hkbGeneratorTransitionEffect_setInternalState(int64_t self,int64_t internal
   *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_justActivated_m_bool = *(uint8_t *)(internalStateIn + 0x23);
   *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_updateActiveNodes_m_bool = *(uint8_t *)(internalStateIn + 0x24);
   *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_stage_m_storage = *(uint8_t *)(internalStateIn + 0x25);
-  return;
 }
 
 // @f4 0x1419be9f0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectInternalState.h:26

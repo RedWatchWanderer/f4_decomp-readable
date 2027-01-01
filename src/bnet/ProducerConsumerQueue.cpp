@@ -203,7 +203,7 @@ void bnet_ProducerConsumerQueue_EnqueueInternal_BaseCallback(Object* apArg1, voi
 {
     bnet_impl_Mutex_lock(&apArg1->m10);
     bnet_impl_Mutex_lock(&apArg1->m50);
-    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_BaseCallback((uint8_t*)&apArg1->m10 + ((__int64)apArg1->m8 << 6), apArg2);
+    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_BaseCallback(&apArg1->m10 + ((__int64)apArg1->m8 << 6), apArg2);
     bnet_impl_Mutex_unlock(&apArg1->m50);
     bnet_impl_Mutex_unlock(&apArg1->m10);
 }
@@ -233,7 +233,7 @@ void bnet_ProducerConsumerQueue_EnqueueInternal_Job_ThreadSafe(Object* apArg1, v
 {
     bnet_impl_Mutex_lock(&apArg1->m10);
     bnet_impl_Mutex_lock(&apArg1->m50);
-    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_Job((uint8_t*)&apArg1->m10 + ((__int64)apArg1->m8 << 6), apArg2);
+    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_Enqueue_Job(&apArg1->m10 + ((__int64)apArg1->m8 << 6), apArg2);
     bnet_impl_Mutex_unlock(&apArg1->m50);
     bnet_impl_Mutex_unlock(&apArg1->m10);
 }
@@ -715,7 +715,6 @@ struct Member50_Object
 
 class Object
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -734,7 +733,7 @@ void bnet_ProducerConsumerQueue_Swap_BaseCallback(Object* apThis)
 	bnet_impl_Mutex_lock(&apThis->k10);
 	bnet_impl_Mutex_lock(&apThis->k50);
 	apThis->V2();
-	apThis->u8 = apThis->u8 ^ 1;
+	apThis->u8 ^= 1;
 	bnet_impl_Mutex_unlock(&apThis->k50);
 	bnet_impl_Mutex_unlock(&apThis->k10);
 }
@@ -756,7 +755,6 @@ struct Member50_Object
 
 class Object
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -775,7 +773,7 @@ void bnet_ProducerConsumerQueue_Swap_Job_ThreadSafe(Object* apThis)
 	bnet_impl_Mutex_lock(&apThis->k10);
 	bnet_impl_Mutex_lock(&apThis->k50);
 	apThis->V2();
-	apThis->u8 = apThis->u8 ^ 1;
+	apThis->u8 ^= 1;
 	bnet_impl_Mutex_unlock(&apThis->k50);
 	bnet_impl_Mutex_unlock(&apThis->k10);
 }
@@ -947,7 +945,7 @@ extern "C" uint64_t bnet_ProducerConsumerQueue_GetConsumerQueue_Job_NonThreadSaf
     uint64_t rax = static_cast<uint64_t>(val ^ 1);
 
 
-    rax = rax * 3;
+    rax *= 3;
 
 
     rax += 2;
@@ -971,7 +969,7 @@ extern "C" uint64_t bnet_ProducerConsumerQueue_GetConsumerQueue_Job_NonThreadSaf
     uint64_t rax = static_cast<uint64_t>(val ^ 1);
 
 
-    rax = rax * 3;
+    rax *= 3;
 
 
     rax += 2;
@@ -995,7 +993,7 @@ extern "C" uint64_t bnet_ProducerConsumerQueue_GetConsumerQueueIndex_Job_NonThre
     uint64_t rax = static_cast<uint64_t>(val ^ 1);
 
 
-    rax = rax * 3;
+    rax *= 3;
 
 
     rax += 2;
@@ -1019,7 +1017,7 @@ extern "C" uint64_t bnet_ProducerConsumerQueue_GetConsumerQueueIndex_Job_NonThre
     uint64_t rax = static_cast<uint64_t>(val ^ 1);
 
 
-    rax = rax * 3;
+    rax *= 3;
 
 
     rax += 2;

@@ -843,7 +843,6 @@ namespace ns_ExtraDataList_SetWaterCurrentLinearVelocity {
 extern const NiPoint3 NiPoint3_ZERO;
 
 namespace BSCurrent {
-
     // src: PC_PDB_2019 (BSCurrent::Velocities)
     class Velocities
     {
@@ -884,7 +883,7 @@ public:
 
 void ExtraDataList::SetWaterCurrentLinearVelocity(const NiPoint3& arVelocity)
 {
-    BSCurrent::ActionArray* parray = GetWaterCurrentActionArray(!(NiPoint3_ZERO == arVelocity), 0x400);
+    BSCurrent::ActionArray* parray = GetWaterCurrentActionArray(NiPoint3_ZERO != arVelocity, 0x400);
     if (parray)
     {
         BSCurrent::Action* pglobalAction = parray->GetFirstActionOfType(BSCurrent::Action::NONE, 0);

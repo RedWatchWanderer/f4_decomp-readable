@@ -55,7 +55,6 @@ void hclSimClothData_CollidableTransformMap_dtor();
 void cleanupLoadedObjecthclSimClothDataCollidableTransformMap(void)
 {
     hclSimClothData_CollidableTransformMap_dtor();
-    return;
 }
 
 // @f4 0x141e00130  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:321
@@ -83,7 +82,7 @@ extern unsigned char hclSimClothData_vftable[];
 
 void finishLoadedObjecthclSimClothData(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 0x30) - 0x30) = reinterpret_cast<uintptr_t>(hclSimClothData_vftable);
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 0x30));
     }

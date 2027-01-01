@@ -565,8 +565,7 @@ Vector4 Matrix4x4::transform(const Vector4& arVector) const
 // src: reasoned name (Umbra visibility library): transposes a row-major 4x4 float matrix in place.
 void UmbraMatrix4x4Transpose(float (*rows)[4])
 {
-    float t;
-    t = rows[0][1]; rows[0][1] = rows[1][0]; rows[1][0] = t;
+    float t = rows[0][1]; rows[0][1] = rows[1][0]; rows[1][0] = t;
     t = rows[0][2]; rows[0][2] = rows[2][0]; rows[2][0] = t;
     t = rows[0][3]; rows[0][3] = rows[3][0]; rows[3][0] = t;
     t = rows[1][2]; rows[1][2] = rows[2][1]; rows[2][1] = t;

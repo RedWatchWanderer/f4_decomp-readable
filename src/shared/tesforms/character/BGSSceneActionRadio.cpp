@@ -355,7 +355,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index)
+          (out.m_pObject->m_uiRefCount >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);
@@ -671,7 +671,7 @@ void Tracker::BGSSceneActionRadio_Revert()
 
 // @f4 0x1402c7d70  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -682,7 +682,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionRadio_lambda_cd7182c1_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneActionRadio_lambda_cd7182c1_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

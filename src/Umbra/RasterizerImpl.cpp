@@ -299,11 +299,9 @@ unsigned int Umbra::RasterizerImpl::processRasterBlocks(BlockIterator& iterator,
     unsigned int changed = 0;
     unsigned int mask = 0;
     unsigned short* previous = iterator.pFirst; // the previous block's first buffer pointer, carried across the loop (the PDB lists no such local)
-    int nearMask;
-    int farMask;
 
-    nearMask = _mm_movemask_ps(_mm_add_ps(iterator.position, firstOffset));
-    farMask = _mm_movemask_ps(_mm_add_ps(iterator.position, secondOffset));
+    int nearMask = _mm_movemask_ps(_mm_add_ps(iterator.position, firstOffset));
+    int farMask = _mm_movemask_ps(_mm_add_ps(iterator.position, secondOffset));
 
     while (iterator.blocksRemaining--)
     {
@@ -885,7 +883,6 @@ namespace ns_Umbra_RasterizerImpl_processTileBlocks {
 
 namespace Umbra
 {
-
 typedef int32_t INT32;
 typedef uint32_t UINT32;
 typedef uint16_t UINT16;
@@ -1312,7 +1309,7 @@ private:
 
             if (isFullyInside)
             {
-                x0 = x0 >> 1;
+                x0 >>= 1;
                 x1 = (x1 + 1) >> 1;
                 int rowLen = x1 - x0;
                 int numRows = y1 - y0;
@@ -1381,7 +1378,7 @@ UINT32 RasterizerImpl::Umbra_RasterizerImpl_processTileBlocks(int blockXMin, int
 
         if (isFullyInside)
         {
-            x0 = x0 >> 1;
+            x0 >>= 1;
             x1 = (x1 + 1) >> 1;
             int rowLen = x1 - x0;
             int numRows = y1 - y0;
@@ -1412,7 +1409,6 @@ UINT32 RasterizerImpl::Umbra_RasterizerImpl_processTileBlocks(int blockXMin, int
 
     return changedMask;
 }
-
 } // namespace Umbra
 }   // namespace ns_Umbra_RasterizerImpl_processTileBlocks
 #pragma pop_macro("COMPUTE_PLANE_MASKS")

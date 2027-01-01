@@ -395,7 +395,7 @@ void ImageSpaceTexture::AcquireTarget()
 	if ((int)u102 >= 0)
 	{
 	unsigned char isAcquiredRenderTarget = BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(BSGraphics_gRenderTargetManager, u102);
-	unsigned char v1 = !(unsigned char)isAcquiredRenderTarget;
+	unsigned char v1 = !isAcquiredRenderTarget;
 	AcquiredTarget = v1;
 	if (!v1)
 	{
@@ -408,7 +408,7 @@ void ImageSpaceTexture::AcquireTarget()
 	if ((int)u142 >= 0)
 	{
 	unsigned char isAcquiredDepthStencil = BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(BSGraphics_gRenderTargetManager, u142);
-	unsigned char v3 = !(unsigned char)isAcquiredDepthStencil;
+	unsigned char v3 = !isAcquiredDepthStencil;
 	AcquiredTarget = v3;
 	if (!v3)
 	{
@@ -421,7 +421,7 @@ void ImageSpaceTexture::AcquireTarget()
 	if ((int)u182 >= 0)
 	{
 	unsigned char isAcquiredDepthStencil2 = BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(BSGraphics_gRenderTargetManager, u182);
-	unsigned char v5 = !(unsigned char)isAcquiredDepthStencil2;
+	unsigned char v5 = !isAcquiredDepthStencil2;
 	AcquiredTarget = v5;
 	if (v5)
 	{

@@ -812,7 +812,7 @@ uint64_t Scaleform_AllocAddr_Alloc(uint64_t, uint64_t);
 uint8_t Scaleform_Render_D3D1x_MeshBufferSet_Alloc(uint64_t self, uint64_t size, uint64_t pbuffer, uint64_t poffset)
 {
     const uint64_t callResult1 = Scaleform_AllocAddr_Alloc((self + 0x20), ((size + 15) >> 4));
-    if (!(callResult1 != 0xffffffffffffffffULL)) {
+    if (callResult1 == 0xffffffffffffffffULL) {
         return 0;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -1578,7 +1578,7 @@ namespace Scaleform
 // @f4 0x142337f70  Scaleform/render/d3d1x/D3D1x_MeshCache.h:68
 namespace ns_Scaleform_Render_D3D1x_MeshCacheItem_Create {
 struct Context;
-struct ChildList;
+struct Scaleform_Render_MeshCacheItem_MeshBaseContent;
 
 struct MeshCacheItem
 {
@@ -1604,10 +1604,10 @@ struct MeshCacheItem
 };
 
 MeshCacheItem* Scaleform_Render_MeshCacheItem_Create(uint32_t kind, Context* context, size_t headerSize,
-                            const ChildList* children, size_t storageSize,
+                            const Scaleform_Render_MeshCacheItem_MeshBaseContent* children, size_t storageSize,
                             uint32_t storageFlags, uint32_t storageGroup);
 
-MeshCacheItem* Scaleform_Render_D3D1x_MeshCacheItem_Create(uint32_t type, Context* pcacheList, const ChildList* mc,
+MeshCacheItem* Scaleform_Render_D3D1x_MeshCacheItem_Create(uint32_t type, Context* pcacheList, const Scaleform_Render_MeshCacheItem_MeshBaseContent* mc,
                             void* pvb, void* pib, void* vertexOffset,
                             size_t vertexAllocSize, uint32_t vertexCount, void* indexOffset,
                             size_t indexAllocSize, uint32_t indexCount)
@@ -1662,12 +1662,11 @@ void Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer(uint64_t self, uint64_t 
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(pbuffer + 0x30);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(value7 + (value6 * 8)) = 0;
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(deleteBuffer)) == 0)) {
+    if (static_cast<uint8_t>(static_cast<uint32_t>(deleteBuffer)) != 0) {
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(pbuffer);
         delete reinterpret_cast<MeshBuffer*>(pbuffer);
         return;
     }
-    return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer
 
@@ -1772,7 +1771,6 @@ struct Object;
 
 class ID3D11DeviceContext
 {
-
 public:
 	virtual void QueryInterface();
 	virtual void AddRef();
@@ -1808,7 +1806,7 @@ struct Object
 unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_IndexBuffer(Object* apThis, ID3D11DeviceContext* pcontext)
 {
 	unsigned int k482 = pcontext->Map(apThis->pBuffer, 0, 5, 0, &apThis->k48);
-	if ((int)((unsigned int)k482) >= 0)
+	if ((int)(k482) >= 0)
 	{
 	unsigned __int64 k483 = *(unsigned __int64*)&apThis->k48;
 	apThis->pData = k483;
@@ -1825,7 +1823,6 @@ struct Object;
 
 class ID3D11DeviceContext
 {
-
 public:
 	virtual void QueryInterface();
 	virtual void AddRef();
@@ -1861,7 +1858,7 @@ struct Object
 unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_VertexBuffer(Object* apThis, ID3D11DeviceContext* pcontext)
 {
 	unsigned int k482 = pcontext->Map(apThis->pBuffer, 0, 5, 0, &apThis->k48);
-	if ((int)((unsigned int)k482) >= 0)
+	if ((int)(k482) >= 0)
 	{
 	unsigned __int64 k483 = *(unsigned __int64*)&apThis->k48;
 	apThis->pData = k483;
@@ -3321,35 +3318,19 @@ void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_VertexBuffer(void *holder, Vir
 
 // @f4 0x142339430  Scaleform/render/d3d1x/D3D1x_MeshCache.h:133
 namespace ns_Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll {
-
 void Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll(int64_t *self,uint64_t pcontext)
-
 {
+  int64_t *value1 = (int64_t *)*self;
 
-  int64_t *value1;
-
-  value1 = (int64_t *)*self;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     do {
-
       reinterpret_cast<Scaleform::Render::D3D1x::MeshBuffer*>(value1)->Unlock(reinterpret_cast<ID3D11DeviceContext*>(pcontext));
-
       value1 = (int64_t *)value1[7];
-
-    } while (value1 != (int64_t *)0x0);
-
+    } while (value1 != nullptr);
     *self = 0;
-
     return;
-
   }
-
   *self = 0;
-
-  return;
-
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll
 

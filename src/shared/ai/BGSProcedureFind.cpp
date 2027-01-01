@@ -357,7 +357,7 @@ void RegisterProcedureFindFactory() // src: RTTI
 
 // @f4 0x1406d2820  shared/ai/BGSProcedureFind.cpp:797
 // The execution state of a procedure tree node.  src: RTTI
-struct ProcedureExecState {
+struct BGSProcedureFindExecState {
     void* vtbl;  // 0x00
 };
 
@@ -366,7 +366,7 @@ extern "C" void* IProcedureTreeExecState_vftable;  // ??_7IProcedureTreeExecStat
 extern "C" void BGSProcedureFindExecState_RecycleChildren(void* state);
 
 // Releases the derived state and restores the base vtable.  src: RTTI
-void BGSProcedureFindExecState_dtor(ProcedureExecState* state)
+void BGSProcedureFindExecState_dtor(BGSProcedureFindExecState* state)
 {
     state->vtbl = &BGSProcedureFindExecState_vftable;
     BGSProcedureFindExecState_RecycleChildren(state);
@@ -686,7 +686,7 @@ void BGSProcedureFindExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, Cu
 }   // namespace ns_BGSProcedureFindExecState_LoadGame
 
 // @f4 0x1406d2ad0  shared/ai/BGSProcedureFind.cpp:787
-struct Arg;
+struct BGSLoadFormBuffer;
 // Takes the forwarded argument.  src: reasoned name
 struct Part {
     virtual void Unknown00();
@@ -715,7 +715,7 @@ struct Part {
     virtual void Unknown23();
     virtual void Unknown24();
     virtual void Unknown25();
-    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(BGSLoadFormBuffer* arg) = 0;  // vtable +0xd0
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -723,11 +723,11 @@ struct Owner {
     char unknown000[0x8];
     Part* pLocation;
 
-    void BGSProcedureFindExecState_InitLoadGame(Arg* apLoadGameBuffer);
+    void BGSProcedureFindExecState_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BGSProcedureFindExecState_InitLoadGame(Arg* apLoadGameBuffer)
+void Owner::BGSProcedureFindExecState_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (pLocation)
         pLocation->InitLoadGame(apLoadGameBuffer);
@@ -764,7 +764,7 @@ int BGSProcedureFind_lambda_f52d1584_operator_call(Target** slot)
 
 // @f4 0x1406d2b50  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -775,7 +775,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSProcedureFind_lambda_86440b62_operator_call(void* self, Closable21e* apAlias)
+int BGSProcedureFind_lambda_86440b62_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1841,7 +1841,7 @@ void* BGSPackageDataTypeCheck_QInstanceS_BGSPackageDataObjectList()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataObjectList = BGSPackageDataTypeCheck_vftable_BGSPackageDataObjectList;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataObjectList);
     }
@@ -1918,7 +1918,7 @@ void BGSProcessParams_SetContinueProcessing(SetterTarget* target, uint8_t abCont
 
 // @f4 0x1406d3c00  shared/ai/BGSProcedureFind.cpp:254
 // An object with a byte field at 0x20; the words below it are not read here.
-struct ByteFieldObject
+struct ValidateAndAddToObjectListFunctor
 {
     uint64_t rActor;
     uint64_t pCandidateRef;
@@ -1928,7 +1928,7 @@ struct ByteFieldObject
 };
 
 // Stores a byte into the object's field at 0x20.
-void ValidateAndAddToObjectListFunctor_SetStopAfterFirstFind(ByteFieldObject* target, uint8_t abSetting)
+void ValidateAndAddToObjectListFunctor_SetStopAfterFirstFind(ValidateAndAddToObjectListFunctor* target, uint8_t abSetting)
 {
     target->bStopAfterFirstFind = abSetting;
 }
@@ -2359,7 +2359,7 @@ void init_kProcedureFindParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
@@ -2368,7 +2368,7 @@ void init_kProcedureFindParamTypes()
     kProcedureFindParamTypes_1_pParamName = "TargetSelector";
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector = BGSPackageDataTypeCheck_vftable_BGSPackageDataTargetSelector;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector);
     }
@@ -2377,7 +2377,7 @@ void init_kProcedureFindParamTypes()
     kProcedureFindParamTypes_2_pParamName = "ObjectList";
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataObjectList |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataObjectList = BGSPackageDataTypeCheck_vftable_BGSPackageDataObjectList;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataObjectList);
     }
@@ -2387,7 +2387,7 @@ void init_kProcedureFindParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     kProcedureFindParamTypes_3_bRequired = 0;
@@ -2396,7 +2396,7 @@ void init_kProcedureFindParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     kProcedureFindParamTypes_4_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
@@ -2405,7 +2405,7 @@ void init_kProcedureFindParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     kProcedureFindParamTypes_5_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;

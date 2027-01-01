@@ -26,10 +26,10 @@ namespace ns_BGSQueuedTerrainUpgrade_ctor {
 // addr: 0x1407c8530
 // src: reasoned name, PC_PDB_2019 0x1407c8530, terrain upgrade request constructor
 
-struct TerrainNode
+struct BGSTerrainNode
 {
     uint8_t pad00[0x30];
-    TerrainNode* pChildren;
+    BGSTerrainNode* pChildren;
     uint8_t pad38[8];
     uint32_t uiNodeState;
     uint8_t pad44[4];
@@ -45,20 +45,20 @@ struct BSResource_RHandleType
 
 extern void* BGSQueuedTerrainUpgrade_vftable[];
 
-int BGSBtrDB_Request(BSResource_RHandleType* apHandle, TerrainNode* apNode, int aiFlags, int16_t asX, int16_t asY);
+int BGSBtrDB_Request(BSResource_RHandleType* apHandle, BGSTerrainNode* apNode, int aiFlags, int16_t asX, int16_t asY);
 
 struct QueuedTerrainUpgrade
 {
     void** pVTable;
-    TerrainNode* pNode;
+    BGSTerrainNode* pNode;
     uint32_t eContentType;
     uint8_t bCancelled;
     BSResource_RHandleType NewChunks[4];
 
-    QueuedTerrainUpgrade(TerrainNode* apNode);
+    QueuedTerrainUpgrade(BGSTerrainNode* apNode);
 };
 
-QueuedTerrainUpgrade::QueuedTerrainUpgrade(TerrainNode* apNode)
+QueuedTerrainUpgrade::QueuedTerrainUpgrade(BGSTerrainNode* apNode)
 {
     BSResource_RHandleType* pHandle = NewChunks;
     bCancelled = 0;
@@ -71,7 +71,7 @@ QueuedTerrainUpgrade::QueuedTerrainUpgrade(TerrainNode* apNode)
     pNode = apNode;
     for (unsigned int i = 0; i < 4; i++)
     {
-        TerrainNode* pchild = apNode->pChildren ? &apNode->pChildren[i] : 0;
+        BGSTerrainNode* pchild = apNode->pChildren ? &apNode->pChildren[i] : 0;
         BGSBtrDB_Request(&NewChunks[i], pchild, (pchild->uiNodeState >> 21) & 0x3fc, pchild->sBaseCellX, pchild->sBaseCellY);
     }
 }
@@ -330,7 +330,7 @@ uint64_t * BGSQueuedTerrainDowngrade_ctor(uint64_t *self, int64_t apNode)
   self[3] = 0;
   *(uint32_t *)(self + 2) = 1;
   self[1] = apNode;
-  BGSBtrDB_Request((uint64_t)(self + 3), (uint64_t)(apNode), (uint32_t)(((fields::BGSTerrainNode *)apNode)->uiNodeState >> 0x15 & 0x3fc), (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellX), (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellY));
+  BGSBtrDB_Request((uint64_t)(self + 3), (uint64_t)(apNode), ((fields::BGSTerrainNode *)apNode)->uiNodeState >> 0x15 & 0x3fc, (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellX), (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellY));
   return self;
 }
 }   // namespace ns_BGSQueuedTerrainDowngrade_ctor
@@ -2422,7 +2422,7 @@ struct BGSQueuedObjectDowngrade
 unsigned char BGSQueuedObjectDowngrade_CheckValid(BGSQueuedObjectDowngrade* apThis)
 {
 	BGSTerrainNode* v0 = apThis->pNode;
-	if (((unsigned char)(apThis->pNode->uiNodeState >> 6) & 1))
+	if ((unsigned char)(apThis->pNode->uiNodeState >> 6) & 1)
 	{
 	if (!apThis->bCancelled)
 	{
@@ -2593,7 +2593,7 @@ struct BGSQueuedTerrainDowngrade
 unsigned char BGSQueuedTerrainDowngrade_CheckValid(BGSQueuedTerrainDowngrade* apThis)
 {
 	BGSTerrainNode* v0 = apThis->pNode;
-	if (((unsigned char)(apThis->pNode->uiNodeState >> 3) & 1))
+	if ((unsigned char)(apThis->pNode->uiNodeState >> 3) & 1)
 	{
 	if (!apThis->bCancelled)
 	{

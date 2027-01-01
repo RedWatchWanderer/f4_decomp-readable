@@ -102,7 +102,6 @@ void NiParticles_CopyMembers(NiParticles* self, NiParticles* pDest)
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value15)->IncRefParticleShape(value14);
     const uint64_t value18 = reinterpret_cast<uint64_t>(self->pRendererData);
     BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), value18);
-    return;
 }
 }   // namespace ns_NiParticles_CopyMembers
 
@@ -553,7 +552,6 @@ void BSGeometry_IsEqual();
 void NiParticles_IsEqual(void)
 {
     BSGeometry_IsEqual();
-    return;
 }
 
 // @f4 0x141bb6e60  gamebryo/corelibs/nimain/NiParticles.cpp:86
@@ -997,7 +995,7 @@ void* NiAVObject::QFlags() { return m_uFlags; }
 // NiPointer_NiParticlesData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner_141bb73f0 {
+class NiParticlesData {
 public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
@@ -1008,10 +1006,10 @@ public:
 struct Object_141bb73f0 {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiParticlesData_Release(Inner_141bb73f0* apObject);
+    void NiPointer_NiParticlesData_Release(NiParticlesData* apObject);
 };
 
-void Object_141bb73f0::NiPointer_NiParticlesData_Release(Inner_141bb73f0* apObject)
+void Object_141bb73f0::NiPointer_NiParticlesData_Release(NiParticlesData* apObject)
 {
     if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
@@ -1032,7 +1030,7 @@ void NiAVObject::SetFlags(void* auiFlags) { m_uFlags = auiFlags; }
 // @f4 0x141bb7420  gamebryo/corelibs/nimain/BSGeometry.h:104
 void BSGeometry_SetNeedsCustomRender(layout::BSGeometry* self, uint64_t abTF)
 {
-    if (!(static_cast<uint8_t>(abTF) == 0)) {
+    if (static_cast<uint8_t>(abTF) != 0) {
         self->m_uFlags.Flags = (self->m_uFlags.Flags | 0x400000000ULL);
         return;
     }

@@ -323,7 +323,6 @@ void Umbra_Hash_unsigned_int_int_get();
 void Umbra_Hash_unsigned_int_int_get_2(void)
 {
     Umbra_Hash_unsigned_int_int_get();
-    return;
 }
 
 // @f4 0x1428ec1b0

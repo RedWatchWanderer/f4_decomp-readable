@@ -81,7 +81,7 @@ hknpBodyQualityLibrary* hknpBodyQualityLibrary_ctor(hknpBodyQualityLibrary* apAr
     {
         hknpBodyQuality_ctor(cur);
         cur = (uint8_t*)cur + 0x10;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     return apArg1;
 }

@@ -266,13 +266,13 @@ unsigned char TargetValueModifierEffect_CheckTarget(CheckTargetArgs* arArgs)
 	if (ptargetActor)
 	{
 	unsigned char checkTarget = ValueModifierEffect_CheckTarget(arArgs);
-	if ((unsigned char)checkTarget)
+	if (checkTarget)
 	{
 	if ((ptargetActor->u130 & 0x1e0000) != 0x20000)
 	{
 	unsigned short level = Actor_GetLevel(ptargetActor);
-	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
-	if ((unsigned char)checkTargetLevelMagnitude)
+	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude(level, arArgs);
+	if (checkTargetLevelMagnitude)
 	{
 	return 1;
 	}
@@ -524,7 +524,7 @@ extern "C" void FrenzyEffect_Start(FrenzyEffect* self)
     if (p != nullptr) {
         Actor* ptargetActor = MagicTarget_GetTargetAsActor(p);
         if (ptargetActor != nullptr && ptargetActor->pCombatController != nullptr) {
-            reinterpret_cast<Actor*>(ptargetActor)->StopCombat();
+            ptargetActor->StopCombat();
         }
     }
     TargetValueModifierEffect_Start(self);
@@ -1272,8 +1272,7 @@ void* Actor_RemoveFleeTarget(void*, void*);
 
 bool FinishFrenzyFunctor_operator_call(Object* apArg1, void* apArg2)
 {
-    void* tmp;
-    tmp = 0;
+    void* tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(apArg2, &tmp);
     void* value8 = tmp;
     if (tmp != 0)

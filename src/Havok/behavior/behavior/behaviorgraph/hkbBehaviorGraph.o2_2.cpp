@@ -215,11 +215,8 @@ extern void hkMemoryRouter_easyFree(uint64_t, uint64_t);
 
 void hkDeallocate_float(uint64_t ptr)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
-  return;
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_easyFree(*(uint64_t *)(value1 + 0x58), ptr);
 }
 }   // namespace ns_hkDeallocate_float
 
@@ -567,15 +564,14 @@ inline bool bit_1(uint32_t f) { return (f >> 1) & 1; }
 
 void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0(uint8_t *self,uint8_t *context)
 {
-    int v1;
     int64_t v2;
     int64_t *v3;
     int64_t v4;
     uint64_t home_8;
 
     hkStringPtr_ctor((uint8_t *)(&home_8));
-    v1 = *(int *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + 8);
-    for (v4 = 0; v4 < v1; v4 = v4 + 1) {
+    int v1 = *(int *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + 8);
+    for (v4 = 0; v4 < v1; ++v4) {
         v2 = *(int64_t *)(**(int64_t * *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + v4 * 8);
         if (bit_1((uint32_t)(int)*(char *)(v2 + 0x3c))) {
             v3 = *(int64_t **)(v2 + 8);
@@ -584,6 +580,5 @@ void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0(uint8_t *self,uint
         }
     }
     hkStringPtr_dtor((uint8_t *)(&home_8));
-    return;
 }
 }   // namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0

@@ -116,7 +116,6 @@ void BSBehaviorGraphSwapSingleton::KillSDM()
     }
     reinterpret_cast<DispatchInterface_41*>(value7)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = static_cast<uint64_t>(0);
-    return;
 }
 
 
@@ -242,7 +241,7 @@ struct SpinLockScope
 };
 
 struct QueryKey;
-struct QueryResult;
+struct SubgraphIdentifier;
 
 struct BehaviorGraphSwapData
 {
@@ -250,7 +249,7 @@ struct BehaviorGraphSwapData
 };
 
 bool BehaviorGraphSwapDataRootGraphComparisonFunctor(const BehaviorGraphSwapData* entry, const QueryKey* key);
-bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const BehaviorGraphSwapData* entry, QueryResult* result);
+bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const BehaviorGraphSwapData* entry, SubgraphIdentifier* result);
 
 class hkbStateMachine;
 class hkbBehaviorGraph;
@@ -279,11 +278,11 @@ struct BShkbAnimationGraph
 
 struct BSBehaviorGraphSwapSingleton
 {
-    bool BSBehaviorGraphSwapSingleton_GetSubGraphID(const BShkbAnimationGraph& owner, const QueryKey* key, QueryResult* result);
+    bool BSBehaviorGraphSwapSingleton_GetSubGraphID(const BShkbAnimationGraph& owner, const QueryKey* key, SubgraphIdentifier* result);
 };
 
 bool BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_GetSubGraphID(const BShkbAnimationGraph& arAnimationGraph, const QueryKey* auiRootSubGraph,
-    QueryResult* arIdentifier)
+    SubgraphIdentifier* arIdentifier)
 {
     BShkbAnimationGraphSwapData* pswapData = arAnimationGraph.pSwapData;
     bool breturnVal = false;
@@ -1046,7 +1045,6 @@ unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGr
         if (pState == 0 || *(int32_t*)((uint8_t*)pState + 0x14) == 0)
         {
             void* prootBehavior = *(void**)((uint8_t*)&arAnimationGraph + 0x248);
-            bool bfreeToRemove;
             Object4* pclone;
 
             if (prootBehavior != 0 && arSwapData.SubBehaviorA[auiIndex].m8 != 0 && arSwapData.SubBehaviorA[auiIndex].m8->mC0 != 0)
@@ -1058,7 +1056,7 @@ unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGr
                 pclone = 0;
             }
 
-            bfreeToRemove = pclone == 0;
+            bool bfreeToRemove = pclone == 0;
             if (bfreeToRemove)
             {
                 if (arSwapData.spSwapStateMachineClone != 0 &&
@@ -1315,8 +1313,8 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
                     }
                     value6 = value4;
                 }
-                cur2 = cur2 + 8;
-                i = i + 1;
+                cur2 += 8;
+                ++i;
             } while ((i) < apStateMachineCloneC->m_states_m_size);
         }
     }
@@ -1327,8 +1325,8 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
         {
             do
             {
-                Object5* sub2 = (Object5*)(((void**)arSubA->m0)[((unsigned __int64)(unsigned int)cur3) * 9 + 1]);
-                if ((((void**)arSubA->m0)[((unsigned __int64)(unsigned int)cur3) * 9 + 1]) != 0 && sub2->mc0)
+                Object5* sub2 = (Object5*)(((void**)arSubA->m0)[((unsigned __int64)cur3) * 9 + 1]);
+                if ((((void**)arSubA->m0)[((unsigned __int64)cur3) * 9 + 1]) != 0 && sub2->mc0)
                 {
                     Object3* result2 = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(arIndexLookupA);
                     if (result2 != 0)
@@ -1336,8 +1334,8 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
                         result2->m0 = cur3;
                     }
                 }
-                cur3 = cur3 + 1;
-            } while (((unsigned int)(cur3)) < arSubA->iSize);
+                ++cur3;
+            } while (cur3 < arSubA->iSize);
         }
     }
 }
@@ -1578,7 +1576,7 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned int, unsigned __i
 
 unsigned int BSBehaviorGraphSwapSingleton_lambda_30b19b2a_operator_call(Object* apThis, unsigned short aStateMachineIndex, unsigned __int64 apStateMachine)
 {
-	hkMapBase_insert_uint64(apThis->arIdToStateMachineTemplateMap, hkContainerHeapAllocator_s_alloc, (unsigned short)aStateMachineIndex, apStateMachine);
+	hkMapBase_insert_uint64(apThis->arIdToStateMachineTemplateMap, hkContainerHeapAllocator_s_alloc, aStateMachineIndex, apStateMachine);
 	return BSContainer::Continue;
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_lambda_30b19b2a_operator_call
@@ -1744,7 +1742,6 @@ struct Arg2;
 
 class IDDQueueCollection
 {
-
 public:
 	virtual unsigned char IsDeletingDefferred();
 public:
@@ -1769,7 +1766,7 @@ void CleanupQueue_CleanupNow_GlobalTransitionDataQueuePolicy(Arg2*, unsigned __i
 void IDDQueueCollection::AddToQueue(unsigned __int64 aObject, Arg2* aQueue)
 {
 	unsigned char r0 = IsDeletingDefferred();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x73;
@@ -3622,7 +3619,7 @@ uint64_t BehaviorGraphSwapData_dtor(uint64_t self)
         const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, self);
     } else {
         const uint8_t value151 = *reinterpret_cast<const uint8_t*>(self + 0x41);
-        if (!(value151 == 0)) {
+        if (value151 != 0) {
             const uint64_t value241 = BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
             const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, self);
         }
@@ -4665,7 +4662,7 @@ static inline void HkRemoveReference(void* p)
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,128,0>,hkRefPtr<hkbBehaviorGraph::GlobalTrans in the 2019 PC symbols; placeholder name kept (template: BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionD)
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_hkRefPtr(BSTLocklessQueue_ObjQueueBase* apArg1, Object2* apObj)
 {
-    hkRefPtr_hkbBehaviorGraph_GlobalTransitionData* pallocedObj = (hkRefPtr_hkbBehaviorGraph_GlobalTransitionData*)(BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr(apArg1->Free, apObj));
+    hkRefPtr_hkbBehaviorGraph_GlobalTransitionData* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_Next_hkRefPtr(apArg1->Free, apObj);
     if (pallocedObj == 0)
     {
         return 0;
@@ -5949,14 +5946,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSSubGraphActivationUpdate;
 class BSTEventSource_BSSubGraphActivationUpdate;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSSubGraphActivationUpdate* source) = 0;
+    virtual int ProcessEvent(const BSSubGraphActivationUpdate* event, BSTEventSource_BSSubGraphActivationUpdate* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5969,12 +5966,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSSubGraphActivationUpdate_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSSubGraphActivationUpdate_Notify(const BSSubGraphActivationUpdate* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSSubGraphActivationUpdate::BSTEventSource_BSSubGraphActivationUpdate_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSSubGraphActivationUpdate::BSTEventSource_BSSubGraphActivationUpdate_Notify(const BSSubGraphActivationUpdate* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6150,18 +6147,15 @@ void BSTArrayBase_MoveItems(int*, void*, uint32_t, uint32_t, uint32_t, uint32_t)
 
 void BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_RemoveFast(Object* object, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t index;
-    uint32_t flags;
-
-    index = object->iSize - aiIndex - aiHowMany;
-    flags = aiHowMany;
+    uint32_t index = object->iSize - aiIndex - aiHowMany;
+    uint32_t flags = aiHowMany;
     if (index < aiHowMany)
     {
         flags = index;
     }
     BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_DestructItems(object, aiIndex, aiHowMany);
     BSTArrayBase_MoveItems(&object->iSize, object->pBuffer, aiIndex, object->iSize - flags, flags, 0x48);
-    object->iSize = object->iSize - aiHowMany;
+    object->iSize -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_RemoveFast
 
@@ -6603,7 +6597,7 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned int, unsigned __i
 
 void hkPointerMap_insert_ushort(unsigned __int64 auiArg0, unsigned short key, unsigned __int64 val)
 {
-	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (unsigned short)key, val);
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, key, val);
 }
 }   // namespace ns_hkPointerMap_insert_ushort
 
@@ -6614,7 +6608,7 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned
 
 void hkPointerMap_int_short_hkContainerHeapAllocator_insert(unsigned __int64 auiArg0, unsigned int key, unsigned short val)
 {
-	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (int)((unsigned int)key), (short)((unsigned short)val));
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (int)(key), (short)(val));
 }
 }   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_insert
 
@@ -6625,7 +6619,7 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned
 
 void hkPointerMap_insert_int(unsigned __int64 auiArg0, unsigned int key, unsigned __int64 val)
 {
-	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (int)((unsigned int)key), val);
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, (int)(key), val);
 }
 }   // namespace ns_hkPointerMap_insert_int
 
@@ -6635,7 +6629,7 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned
 
 void hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_insert(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, auiArg1, (int)((unsigned int)auiArg2));
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, auiArg1, (int)(auiArg2));
 }
 
 // @f4 0x1416fc850  Havok/behavior/behavior/statemachine/hkbStateMachine.inl:266

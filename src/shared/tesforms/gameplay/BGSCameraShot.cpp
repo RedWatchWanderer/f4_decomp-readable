@@ -295,11 +295,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -381,7 +385,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -495,7 +499,7 @@ bool BGSCameraShot::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -542,11 +546,11 @@ bool BGSCameraShot_IsInitialized(layout::BGSCameraShot* self)
 {
     bool result;
     const uint32_t value41 = self->Data.eCameraAction;
-    if (!(value41 != 3)) {
+    if (value41 == 3) {
         result = static_cast<bool>(0);
     } else {
         const uint64_t callResult211 = BSFixedString_QLength((reinterpret_cast<uint64_t>(&self->cModel)));
-        if (!(static_cast<uint32_t>(callResult211) != 0)) {
+        if (static_cast<uint32_t>(callResult211) == 0) {
             result = static_cast<bool>(1);
         } else {
             const uint64_t value371 = BGSCameraShot_rContext;
@@ -1862,7 +1866,7 @@ void* Entry::NiTransformData_GetRotAnim(uint32_t* uiNumKeys, uint32_t* eType, ui
 uint64_t NiTransformInterpolator_GetRotData(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x10);
         *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value2);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x18);

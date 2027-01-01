@@ -534,10 +534,8 @@ unsigned char BSPathBuilder_BuildDetailedPath(void*, int);
 
 int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
 {
-    int inewLastLoadedNodeIndex;
-    int inewFirstLoadedNodeIndex;
-    inewFirstLoadedNodeIndex = -1;
-    inewLastLoadedNodeIndex = -1;
+    int inewFirstLoadedNodeIndex = -1;
+    int inewLastLoadedNodeIndex = -1;
     if ((BSPathBuilder_FindLoadedNodeIndices(this, aiCurrentVirtualNodeIndex, &inewFirstLoadedNodeIndex, &inewLastLoadedNodeIndex)) == 0)
     {
         return BSPathing_UPDATE_DETAILED_PATH_RESULT::NO_CHANGE;
@@ -560,7 +558,7 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
             }
             BSPathingLocation_ClearTriangleData((uint8_t*)value4 + (((unsigned __int64)(unsigned int)cur2) * 0x38));
             value = spSolution;
-            cur2 = cur2 + 1;
+            ++cur2;
         } while ((unsigned int)cur2 < value->VirtualPathingNodes_iSize);
     }
     int value10 = inewFirstLoadedNodeIndex;
@@ -582,7 +580,7 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
                 value9 = spSolution->VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
             }
             BSVirtualPathingNode_UpdateNode((uint8_t*)value9 + (((unsigned __int64)(unsigned int)i) * 0x38));
-            i = i + 1;
+            ++i;
         } while ((i) <= value7);
         value10 = i;
         value11 = value7;
@@ -594,7 +592,7 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
 // @f4 0x142522140  bspathfinding/BSPathBuilder.cpp:349
 namespace ns_BSPathBuilder_BuildHighLevelPath {
 
-struct NavmeshInfo { uint32_t NavMeshID; };
+struct BSNavmeshInfo { uint32_t NavMeshID; };
 struct PathingLog;
 struct PathingRequest {
     uint8_t requestState[0x58];
@@ -634,12 +632,12 @@ struct BSPathBuilder {
     PathingLog* Log() const {
         return spRequest ? BSPathingRequest_GetPathBuilderTracker(spRequest) : BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
     }
-    bool FindPath(const NavmeshInfo* startMesh, const NavmeshInfo* goalMesh);
+    bool FindPath(const BSNavmeshInfo* startMesh, const BSNavmeshInfo* goalMesh);
 };
-bool BSPathBuilder_BuildNavMeshInfoPath(BSPathBuilder*, const NavmeshInfo*, const NavmeshInfo*);
+bool BSPathBuilder_BuildNavMeshInfoPath(BSPathBuilder*, const BSNavmeshInfo*, const BSNavmeshInfo*);
 
-// src: the NavmeshInfo Search diagnostics and the direct path for two locations on one mesh.
-bool BSPathBuilder::FindPath(const NavmeshInfo* apStartMesh, const NavmeshInfo* apGoalMesh)
+// src: the BSNavmeshInfo Search diagnostics and the direct path for two locations on one mesh.
+bool BSPathBuilder::FindPath(const BSNavmeshInfo* apStartMesh, const BSNavmeshInfo* apGoalMesh)
 {
     if (apStartMesh && apGoalMesh) {
         if (apStartMesh == apGoalMesh) {
@@ -1155,10 +1153,8 @@ bool BSPathBuilder::TryBuildStraightPath(BSPathingLocation& aStartLocation, BSPa
 {
     CheckLineOfSightTriangleFlagFiltersAdapter triangleFlagsAdapter;
     BSNavmeshFlagFilters flagFilters;
-    BSTSmallArrayHeapAllocatorCore* pCore;
-    bool result;
 
-    pCore = &flagFilters.FlagCostsA.ExtendedBuffer.Core;
+    BSTSmallArrayHeapAllocatorCore* pCore = &flagFilters.FlagCostsA.ExtendedBuffer.Core;
     pCore->uiAllocSize = 0;
     pCore->uiUsingInternalBuffer = 1;
     BSTArrayBase_ctor(&flagFilters.FlagCostsA);
@@ -1167,7 +1163,7 @@ bool BSPathBuilder::TryBuildStraightPath(BSPathingLocation& aStartLocation, BSPa
     CreateFilters(&this->spRequest, &flagFilters);
     triangleFlagsAdapter.__vftable = (CheckLineOfSightFilter_vtbl*)CheckLineOfSightTriangleFlagFiltersAdapter_vftable;
     triangleFlagsAdapter.rFlagFilters = &flagFilters;
-    result = BSPathing_BuildStraightPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &aStartLocation, &aGoalLocation, this->spRequest.pPtr,
+    bool result = BSPathing_BuildStraightPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &aStartLocation, &aGoalLocation, this->spRequest.pPtr,
                            &triangleFlagsAdapter, this->spSolution.pPtr);
     triangleFlagsAdapter.__vftable = (CheckLineOfSightFilter_vtbl*)BSPathing_CheckLineOfSightFilter_vftable;
     if (pCore->uiUsingInternalBuffer != 0 || pCore->Buffer.pExternal != nullptr)
@@ -1562,80 +1558,80 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
     __int64 t18;
     __int64 t19;
     __int64 t25;
-    v1008 = (unsigned int)(*(unsigned short*)((char*)((__int64)(arOriginInfo)) + 58));
-    if ((unsigned short)*(unsigned short*)((char*)((__int64)(arOriginInfo)) + 88) < (unsigned short)(v1008)) {
-        v1013 = (unsigned int)((unsigned int)0);
-        v1014 = (__int64)((__int64)&lframe + (__int64)40);
-        *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1013);
-        *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1013);
+    v1008 = (unsigned int)(*(unsigned short*)((char*)(arOriginInfo) + 58));
+    if (*(unsigned short*)((char*)(arOriginInfo) + 88) < (unsigned short)(v1008)) {
+        v1013 = (unsigned int)0;
+        v1014 = (__int64)&lframe + (__int64)40;
+        *(__int64*)((char*)((__int64)&lframe) + 16) = v1013;
+        *(__int64*)((char*)((__int64)&lframe) + 24) = v1013;
         *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1013));
-        BSTArrayBase_ctor((__int64)(v1014));
-        v1028 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1028);
-        v1029 = (__int64)((__int64)&lframe + (__int64)16);
-        v1030 = (unsigned int)((unsigned int)(v1013) + (unsigned int)8);
-        v1031 = (unsigned int)((unsigned int)(v1013) + (unsigned int)32);
-        v1032 = (__int64)((__int64)&lframe);
-        v1033 = (__int64)((__int64)&lframe + (__int64)40);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1029);
-        BSTArrayBase_InitialReserve((__int64)(v1033), (__int64)(v1032), (int)((int)(v1031)), (int)((int)(v1030)));
-        v1047 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS));
+        BSTArrayBase_ctor(v1014);
+        v1028 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        *(__int64*)((char*)((__int64)&lframe)) = v1028;
+        v1029 = (__int64)&lframe + (__int64)16;
+        v1030 = (unsigned int)(v1013) + (unsigned int)8;
+        v1031 = (unsigned int)(v1013) + (unsigned int)32;
+        v1032 = (__int64)&lframe;
+        v1033 = (__int64)&lframe + (__int64)40;
+        *(__int64*)((char*)((__int64)&lframe) + 8) = v1029;
+        BSTArrayBase_InitialReserve(v1033, v1032, (int)(v1031), (int)(v1030));
+        v1047 = *(__int64*)BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
         (*(__int64*)((char*)(v1047)));
-        v1049 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS));
-        v1057 = (float)((BSPathingCellManager*)(v1047))->s0();
-        v1063 = (__int64)((__int64)&lframe + (__int64)16);
-        v1064 = (__int64)(arOrigin);
-        v1065 = (__int64)(arOriginInfo);
-        v1066 = (__int64)(v1049);
-        v1067 = (float)(v1057);
-        BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint((__int64)(v1066), (__int64)(v1065), (__int64)(v1064), (float)(v1067), (__int64)(v1063));
-        v1081 = (unsigned int)((unsigned int)(v1013));
+        v1049 = *(__int64*)BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+        v1057 = ((BSPathingCellManager*)(v1047))->s0();
+        v1063 = (__int64)&lframe + (__int64)16;
+        v1064 = arOrigin;
+        v1065 = arOriginInfo;
+        v1066 = v1049;
+        v1067 = v1057;
+        BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(v1066, v1065, v1064, v1067, v1063);
+        v1081 = (unsigned int)(v1013);
         if ((unsigned int)*(int*)((char*)((__int64)&lframe) + 40) > (unsigned int)(v1013)) {
             do {
-                v1082 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-                v1083 = (unsigned int)(v1081);
-                v1084 = (unsigned int)((unsigned int)0);
-                v1085 = (__int64)(*(__int64*)((char*)(v1082) + (v1083)*8));
+                v1082 = *(__int64*)((char*)((__int64)&lframe) + 24);
+                v1083 = v1081;
+                v1084 = (unsigned int)0;
+                v1085 = *(__int64*)((char*)(v1082) + (v1083)*8);
                 v1086 = (unsigned int)(*(int*)((char*)(v1085)));
-                v1087 = (__int64)((__int64)&v_lh1);
-                v1088 = (unsigned int)(v1086);
-                BSCRC32_GenerateCRC_2((__int64)(v1087), (int)((int)(v1088)), (int)((int)(v1084)));
-                v1102 = (__int64)(*(__int64*)((char*)(aspLoadedNavmeshes) + 40));
+                v1087 = (__int64)&v_lh1;
+                v1088 = v1086;
+                BSCRC32_GenerateCRC_2(v1087, (int)(v1088), (int)(v1084));
+                v1102 = *(__int64*)((char*)(aspLoadedNavmeshes) + 40);
                 if (v1102 != (__int64)0) {
                     v1103 = (unsigned int)(*(int*)((char*)(aspLoadedNavmeshes) + 12));
                     v1104 = (unsigned int)(v_lh1);
-                    v1105 = (unsigned int)(v1103 - (unsigned int)1);
-                    v1106 = (__int64)(v1105 & v1104);
-                    t18 = (__int64)(v1106 << (int)1);
-                    v1107 = (__int64)(v1106 + t18);
-                    t19 = (__int64)(v1107 << (int)3);
-                    v1108 = (__int64)(v1102 + t19);
-                    if (v1108 != (__int64)0 && (__int64)*(__int64*)((char*)(v1108) + 16) != v1013) {
+                    v1105 = v1103 - (unsigned int)1;
+                    v1106 = v1105 & v1104;
+                    t18 = v1106 << 1;
+                    v1107 = v1106 + t18;
+                    t19 = v1107 << 3;
+                    v1108 = v1102 + t19;
+                    if (v1108 != (__int64)0 && *(__int64*)((char*)(v1108) + 16) != v1013) {
                         for (;;) {
-                            if ((int)*(int*)((char*)(v1108)) != (int)(v1086)) {
-                                v1108 = (__int64)(*(__int64*)((char*)(v1108) + 16));
-                                if (v1108 != (__int64)0 && v1108 != (__int64)*(__int64*)((char*)(aspLoadedNavmeshes) + 24)) continue;
+                            if (*(int*)((char*)(v1108)) != (int)(v1086)) {
+                                v1108 = *(__int64*)((char*)(v1108) + 16);
+                                if (v1108 != (__int64)0 && v1108 != *(__int64*)((char*)(aspLoadedNavmeshes) + 24)) continue;
                             } else {
-                                v1109 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-                                v1110 = (__int64)(arOutAllowedMeshesA);
-                                t25 = (__int64)(v1083 << (int)3);
-                                v1111 = (__int64)(v1109 + t25);
-                                AddUnique_BSNavmeshInfo_BSScrapArrayAllocator((__int64)(v1110), (__int64)(v1111));
+                                v1109 = *(__int64*)((char*)((__int64)&lframe) + 24);
+                                v1110 = arOutAllowedMeshesA;
+                                t25 = v1083 << 3;
+                                v1111 = v1109 + t25;
+                                AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(v1110, v1111);
                             }
                             break;
                         }
                     }
                 }
-                v1081 = (unsigned int)(v1081 + (unsigned int)1);
+                v1081 = v1081 + (unsigned int)1;
             } while (v1081 < (unsigned int)*(int*)((char*)((__int64)&lframe) + 40));
         }
-        if ((__int64)*(__int64*)((char*)((__int64)&lframe) + 24) != v1013) {
-            v1126 = (__int64)((__int64)&lframe + (__int64)16);
-            BSScrapArrayAllocator_Deallocate((__int64)(v1126));
+        if (*(__int64*)((char*)((__int64)&lframe) + 24) != v1013) {
+            v1126 = (__int64)&lframe + (__int64)16;
+            BSScrapArrayAllocator_Deallocate(v1126);
             *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1013));
         }
-        v1140 = (__int64)((__int64)&lframe + (__int64)40);
-        v1008 = (__int64)BSTArrayBase_dtor((__int64)(v1140));
+        v1140 = (__int64)&lframe + (__int64)40;
+        v1008 = BSTArrayBase_dtor(v1140);
     }
 }
 }   // namespace ns_AddConnectedPreferredMeshes
@@ -1654,26 +1650,25 @@ void SetAllowedNavmeshArray(short aiPass,int64_t arOutAllowedMeshesA,uint64_t ar
   int64_t value3;
 
   if (aiPass == 0) {
-    AddLoadedPathMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(arPathSoFar), (uint32_t)(auiFirstLoadedVirtualNode), (uint32_t)(auiLastLoadedVirtualNode), (uint64_t)(aspLoadedNavmeshes));
+    AddLoadedPathMeshes((uint64_t)(arOutAllowedMeshesA), arPathSoFar, auiFirstLoadedVirtualNode, auiLastLoadedVirtualNode, aspLoadedNavmeshes);
     value1 = *(uint32_t *)(arOutAllowedMeshesA + 0x18);
     if (value1 == 0) {
-      UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(aspLoadedNavmeshes));
+      UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), aspLoadedNavmeshes);
       return;
     }
     if (value1 <= uSmallNavmeshInfoPathSC_uValue_str) {
       value2 = **(int64_t **)(arOutAllowedMeshesA + 8);
       value3 = (*(int64_t **)(arOutAllowedMeshesA + 8))[value1 - 1];
       if ((value2 != 0) && (value3 != 0)) {
-        AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value2), (uint64_t)(arStartLocation), (uint64_t)(aspLoadedNavmeshes));
-        AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value3), (uint64_t)(arEndLocation), (uint64_t)(aspLoadedNavmeshes));
+        AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value2), arStartLocation, aspLoadedNavmeshes);
+        AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value3), arEndLocation, aspLoadedNavmeshes);
       }
     }
   }
   else if (aiPass == 1) {
-    UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(aspLoadedNavmeshes));
+    UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), aspLoadedNavmeshes);
     return;
   }
-  return;
 }
 }   // namespace ns_SetAllowedNavmeshArray
 
@@ -1839,22 +1834,20 @@ extern void BSPathingNode_ctor_BSPathingLocation_NiPoint3(uint64_t, uint64_t, ui
 
 void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation(layout::BSTArray_BSPathingNode_BSScrapArrayAllocator* self,uint64_t aiStartIndex,uint32_t aiCount,uint64_t aP0)
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0x48;
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0x48;
   if (aiCount != 0) {
     value2 = (uint64_t)aiCount;
     do {
       if (value1 != 0) {
-        BSPathingNode_ctor_BSPathingLocation_NiPoint3((uint64_t)(value1), (uint64_t)(aP0), (uint64_t)(NiPoint3_ZERO));
+        BSPathingNode_ctor_BSPathingLocation_NiPoint3((uint64_t)(value1), aP0, (uint64_t)(NiPoint3_ZERO));
       }
-      value1 = value1 + 0x48;
-      value2 = value2 - 1;
+      value1 += 0x48;
+      --value2;
     } while (value2 != 0);
   }
-  BSPathingLocation_dtor((uint64_t)(aP0));
-  return;
+  BSPathingLocation_dtor(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation
 
@@ -3418,7 +3411,7 @@ template void BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSNavmes
 
 // @f4 0x142529d70  bspathfinding/BSPathingRequest.h:268
 struct Obj { char m_pad[1]; };
-Obj* BSPathingRequest_QActorAttributes(Obj* self) { return (Obj*)(self + 0xc0); }
+Obj* BSPathingRequest_QActorAttributes(Obj* self) { return self + 0xc0; }
 
 // @f4 0x142529d80  bspathfinding/BSPathingRequest.h:116
 namespace ns_BSPathingRequest_QAllowUnattachedCell {

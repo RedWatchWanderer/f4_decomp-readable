@@ -596,12 +596,12 @@ extern "C" BGSDiscoverDeadBodyEvent* BGSDiscoverDeadBodyEvent_ctor(BGSDiscoverDe
 }   // namespace ns_BGSDiscoverDeadBodyEvent_ctor
 
 // @f4 0x1407e7830  shared/events/BGSMiscEvents.cpp:233
-struct Self {
+struct BGSIncreaseLevelEvent {
     int iLevel;
 };
 
 // src: reasoned — stores a dword and returns the object
-Self* BGSIncreaseLevelEvent_ctor(Self* self, int aiLevel)
+BGSIncreaseLevelEvent* BGSIncreaseLevelEvent_ctor(BGSIncreaseLevelEvent* self, int aiLevel)
 {
     self->iLevel = aiLevel;
     return self;
@@ -872,22 +872,22 @@ struct BGSServedTime
 
 BGSServedTime* BGSServedTime_ctor(BGSServedTime* apThis, unsigned int aiCrimegold, unsigned __int64 apCrimeGroup, unsigned __int64 apLocation, unsigned int aiDaysinJail)
 {
-	apThis->iCrimeGold = (unsigned int)aiCrimegold;
+	apThis->iCrimeGold = aiCrimegold;
 	apThis->pCrimeGroup = apCrimeGroup;
-	apThis->iDaysInJail = (unsigned int)aiDaysinJail;
+	apThis->iDaysInJail = aiDaysinJail;
 	apThis->pLocation = apLocation;
 	return apThis;
 }
 
 // @f4 0x1407e7b60  shared/events/BGSMiscEvents.cpp:350
 // Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
+struct BGSEscapeJailEvent {
     void* pLocation;
     void* pCrimeGroup;
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSEscapeJailEvent_ctor(PairB220* self, void* apLocation, void* apCrimeGroup)
+BGSEscapeJailEvent* BGSEscapeJailEvent_ctor(BGSEscapeJailEvent* self, void* apLocation, void* apCrimeGroup)
 {
     self->pLocation = apLocation;
     self->pCrimeGroup = apCrimeGroup;

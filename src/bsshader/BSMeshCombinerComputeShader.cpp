@@ -89,7 +89,6 @@ void BSMeshCombinerComputeShader_ClearShaders();
 void BSMeshCombinerComputeShader_ReloadShaders(void)
 {
     BSMeshCombinerComputeShader_ClearShaders();
-    return;
 }
 
 // @f4 0x14286e100  bsshader/BSMeshCombinerComputeShader.cpp:184
@@ -98,7 +97,6 @@ void BSMeshCombinerComputeShader_ClearShaders();
 void BSMeshCombinerComputeShader_KillSDM(void)
 {
     BSMeshCombinerComputeShader_ClearShaders();
-    return;
 }
 
 // @f4 0x14286e110  bsshader/BSMeshCombinerComputeShader.cpp:123

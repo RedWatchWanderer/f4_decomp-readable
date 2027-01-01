@@ -7033,7 +7033,7 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType
 // src: reasoned name, uses the stored goal when it has a position.
 inline bool CombatGoalSource::GetEndpoint(NiPoint3& endpoint)
 {
-    if (activeGoal && !(NiPoint3_ZERO == goal->position))
+    if (activeGoal && NiPoint3_ZERO != goal->position)
     {
         endpoint = goal->position;
         return true;

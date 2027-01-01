@@ -315,17 +315,13 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
 void hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterRigidBodyController* apArg1, hkVector4f& linearVelocityOut)
 {
-    hknpWorld* value2;
-    value2 = apArg1->m_characterRigidBody->m_world;
-    hknpCharacterRigidBody* value;
-    value = (&apArg1->m_characterRigidBody)[0];
+    hknpWorld* value2 = apArg1->m_characterRigidBody->m_world;
+    hknpCharacterRigidBody* value = (&apArg1->m_characterRigidBody)[0];
     auto t2 = apArg1->m_characterRigidBody->m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(apArg1->m_characterRigidBody->m_world->m_threadSafetyCheck);
-    __int64 value3;
-    value3 = (__int64)t2;
-    Object4* value4;
+    __int64 value3 = (__int64)t2;
     auto t3 = (uint8_t*)value2->m_bodyManager_m_bodies_m_data;
-    value4 = (Object4*)(t3 + (144 * value3));
+    Object4* value4 = (Object4*)(t3 + (144 * value3));
     hknpThreadSafetyCheck_releaseReadAccess(value2->m_threadSafetyCheck);
     hknpWorld* value5 = (&value->m_world)[0];
     auto t1 = value4->m68;

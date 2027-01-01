@@ -62,7 +62,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysInitialRotSpeedCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c74790  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:81
@@ -71,7 +70,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysInitialRotSpeedCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c747a0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:86
@@ -80,7 +78,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysInitialRotSpeedCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c747b0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:91
@@ -89,7 +86,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysInitialRotSpeedCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c747c0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:96
@@ -325,7 +321,6 @@ void NiPSysInitialRotSpeedCtlr_CreateObject();
 void CreateNS_NiPSysInitialRotSpeedCtlr_Create(void)
 {
     NiPSysInitialRotSpeedCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c749b0
@@ -334,7 +329,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysInitialRotSpeedCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c749c0

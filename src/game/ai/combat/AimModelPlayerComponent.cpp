@@ -157,7 +157,7 @@ struct AimModelPlayerComponent
 
 void AimModelPlayerComponent_ApplyAimAdjust(AimModelPlayerComponent* state, Point3* arRecoilEulerRad)
 {
-    arRecoilEulerRad->x = arRecoilEulerRad->x + state->SnapAimAdjustRad_x;
+    arRecoilEulerRad->x += state->SnapAimAdjustRad_x;
     arRecoilEulerRad->y = state->SnapAimAdjustRad_y + arRecoilEulerRad->y;
     *(uint64_t*)&state->SnapAimAdjustRad_x = NiPoint2_ZERO;
 }
@@ -680,13 +680,15 @@ void ProcessLists::ForHighProcessArray(void* destination)
 // @f4 0x1408455e0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_AimModelPlayerComponent {
 class SortedArray;
-struct ArrayEntry;
-typedef int (*EntryCompare)(const ArrayEntry& left, const ArrayEntry& right);
+struct AimModelPlayerComponent {
+struct ActorTarget;
+};
+typedef int (*EntryCompare)(const AimModelPlayerComponent::ActorTarget& left, const AimModelPlayerComponent::ActorTarget& right);
 
-extern int32_t FindFirstGreaterEqualSorted_AimModelPlayerComponent(const SortedArray* entries, const ArrayEntry& entry, EntryCompare compare);
-extern void BSTArray_Insert_AimModelPlayerComponent(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_AimModelPlayerComponent(const SortedArray* entries, const AimModelPlayerComponent::ActorTarget& entry, EntryCompare compare);
+extern void BSTArray_Insert_AimModelPlayerComponent(SortedArray* entries, uint32_t index, const AimModelPlayerComponent::ActorTarget& entry);
 
-int32_t SortedInsert_AimModelPlayerComponent(SortedArray* arArray, const ArrayEntry& arValue, EntryCompare arFunctor)
+int32_t SortedInsert_AimModelPlayerComponent(SortedArray* arArray, const AimModelPlayerComponent::ActorTarget& arValue, EntryCompare arFunctor)
 {
     const int32_t index = FindFirstGreaterEqualSorted_AimModelPlayerComponent(arArray, arValue, arFunctor);
     if (index != -1)
@@ -1101,7 +1103,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_96_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_96_Deallocate
 

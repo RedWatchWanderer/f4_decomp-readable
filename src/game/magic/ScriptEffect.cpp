@@ -71,8 +71,8 @@ extern "C" void* ScriptEffect_ctor(ScriptEffect* self, Actor* apCaster, MagicIte
     ActiveEffect_ctor(self);
     *(void**)self = &ScriptEffect_vftable;
     void* result = EffectItem_GetScript(apEffect);
-    *(void* *)&((fields::ScriptEffect *)self)->pScript = result;
-    *(void* *)&((fields::ScriptEffect *)self)->pEffectLocals = nullptr;
+    *&((fields::ScriptEffect *)self)->pScript = result;
+    *&((fields::ScriptEffect *)self)->pEffectLocals = nullptr;
     return self;
 }
 }   // namespace ns_ScriptEffect_ctor
@@ -167,7 +167,7 @@ void ScriptEffect_Finish(ScriptEffect* self)
         MagicTarget* value2 = self->pTarget;
         if (value2 != 0) {
             ScriptLocals* value4 = self->pEffectLocals;
-            char* result5 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value2)->GetTargetStatsObject());
+            char* result5 = reinterpret_cast<char*>(value2->GetTargetStatsObject());
             Script* value6 = self->pScript;
             Script_RunScriptEffectFinish(value6, result5, value4);
         }

@@ -22,7 +22,7 @@ BGSWorldLocation* BGSWorldLocation_ctor_BSPathingLocation(BGSWorldLocation* self
     *reinterpret_cast<uint32_t*>(&self->Point.z) = value5;
     const uint64_t callResult1 = BSPathingLocation_GetCell(arPathingLocation);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1);
-    if (!(value8 == 0)) {
+    if (value8 != 0) {
         const uint64_t callResult2 = BSPathingLocation_GetCell(arPathingLocation);
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(callResult2);
         const uint64_t callResult3 = PathingCell_GetParentSpace(value10);
@@ -134,7 +134,7 @@ extern uint64_t tes;
 uint64_t BGSWorldLocation_IsLocationLoaded()
 {
     const uint64_t pcell = BGSWorldLocation_GetCell();
-    if (!(pcell != 0)) {
+    if (pcell == 0) {
         return pcell;
     }
     const uint64_t value2 = tes;
@@ -151,7 +151,7 @@ extern uint64_t tes;
 uint64_t BGSWorldLocation_IsLocationAttached()
 {
     const uint64_t pcell = BGSWorldLocation_GetCell();
-    if (!(pcell != 0)) {
+    if (pcell == 0) {
         return pcell;
     }
     const uint64_t value2 = tes;
@@ -255,7 +255,7 @@ struct SavedForm
     unsigned char flags;
 };
 
-struct SaveBuffer
+struct BGSLoadGameBuffer
 {
     void BGSLoadGameBuffer_LoadDataEndian(void* a_data, unsigned int a_size, unsigned int a_elementSize);
     void BGSLoadGameBuffer_LoadFormID(unsigned int* a_formID);
@@ -265,13 +265,13 @@ SavedForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 
 struct SavedFormRecord
 {
-    void BGSWorldLocation_LoadGame(SaveBuffer* a_buffer);
+    void BGSWorldLocation_LoadGame(BGSLoadGameBuffer* a_buffer);
 
     unsigned char data[0x10];
     SavedForm* pSpace;
 };
 
-void SavedFormRecord::BGSWorldLocation_LoadGame(SaveBuffer* a_buffer)
+void SavedFormRecord::BGSWorldLocation_LoadGame(BGSLoadGameBuffer* a_buffer)
 {
     a_buffer->BGSLoadGameBuffer_LoadDataEndian(this, 12, 4);
     unsigned int formID = 0;

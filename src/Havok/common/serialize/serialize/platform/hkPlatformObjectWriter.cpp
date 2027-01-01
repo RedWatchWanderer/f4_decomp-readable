@@ -21,7 +21,7 @@ namespace ns_hkPlatformObjectWriter_Cache_ctor {
 
 struct hkPointerMap_void_ptr_void_ptr
 {
-    hkPointerMap_void_ptr_void_ptr() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod((uint32_t)0xffffffff) {}
+    hkPointerMap_void_ptr_void_ptr() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod(0xffffffff) {}
 
     uint64_t m_map_m_elem;   // 00
     uint32_t m_map_m_numElems;   // 08
@@ -30,7 +30,7 @@ struct hkPointerMap_void_ptr_void_ptr
 
 struct hkPointerMap_hkClass_ptr_int
 {
-    hkPointerMap_hkClass_ptr_int() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod((uint32_t)0xffffffff) {}
+    hkPointerMap_hkClass_ptr_int() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod(0xffffffff) {}
 
     uint64_t m_map_m_elem;   // 00
     uint32_t m_map_m_numElems;   // 08
@@ -39,7 +39,7 @@ struct hkPointerMap_hkClass_ptr_int
 
 struct hkArray_void_ptr
 {
-    hkArray_void_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_void_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08

@@ -252,7 +252,7 @@ void* BSScript_Internal_AutoPropGetFunction_GetDocString()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -558,7 +558,7 @@ void* BSScript_Internal_AutoPropSetFunction_GetDocString()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -708,7 +708,7 @@ BSScript::Internal::AutoPropGetFunction::AutoPropGetFunction(BSFixedString const
     BSFixedString_ctor_2(&sObjName, asObjName);
     BSFixedString_ctor_2(&sPropName, asPropName);
     kRetType.unk00 = *(const uint64_t*)((const uint8_t*)&akType + 0x0);
-    uiVarIndex = (unsigned int)auiVarIndex;
+    uiVarIndex = auiVarIndex;
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_ctor
 
@@ -750,7 +750,7 @@ BSScript::Internal::AutoPropSetFunction::AutoPropSetFunction(BSFixedString const
     BSFixedString_ctor_2(&sObjName, asObjName);
     BSFixedString_ctor_2(&sPropName, asPropName);
     kParamType.unk00 = *(const uint64_t*)((const uint8_t*)&akType + 0x0);
-    uiVarIndex = (unsigned int)auiVarIndex;
+    uiVarIndex = auiVarIndex;
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_ctor
 

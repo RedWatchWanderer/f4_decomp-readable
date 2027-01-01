@@ -157,7 +157,7 @@ uint64_t GameScript_WaitEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_WaitEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
     }
-    const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue7 = reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue7 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
@@ -326,13 +326,12 @@ void GameScript_WaitEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_
     uint64_t l78[2];
     uint64_t l68[2];
     uint64_t indentedPrefix[10];
-    uint64_t h8;
     *(uint64_t*)((uint8_t*)indentedPrefix + 0x40) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)indentedPrefix + 0x48) = 0;
     BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(((uint8_t*)indentedPrefix), str_s_7, apLinePrefix);
-    h8 = (uint64_t)apLinePrefix;
+    uint64_t h8 = (uint64_t)apLinePrefix;
     BSScript_ICachedErrorMessage_ctor(((uint8_t*)l78));
-    *(uint64_t*)(l78) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_vftable;
+    *l78 = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_vftable;
     *(uint64_t*)((uint8_t*)l78 + 0x8) = (uint64_t)(uint8_t*)&h8;
     BSFixedString_ctor(((uint8_t*)l68));
     BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, ((uint8_t*)l78), BSScript::ErrorLogger::ERR_INFO);

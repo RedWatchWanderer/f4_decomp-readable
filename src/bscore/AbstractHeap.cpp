@@ -405,17 +405,16 @@ void AbstractHeap::BaseFree(void * apPointer)
     uint8_t * a1 = (uint8_t *)apPointer;
     struct { uint8_t * v; } w_lpCriticalSection;
 
-    if (a1 != (uint8_t *)0x0) {
-        w_lpCriticalSection.v = (uint8_t *)(self + 8);
+    if (a1 != nullptr) {
+        w_lpCriticalSection.v = self + 8;
         EnterCriticalSection(w_lpCriticalSection.v);
-        *(uint64_t *)(self + 0x78) = *(int64_t *)(self + 0x78) + (-0x20 - ((*(uint64_t *)((int64_t)a1 + -0x20) & 0x1fffffffffffffff) + 0xf & 0xfffffffffffffff0));
-        ((AbstractHeap *)(self))->AddBlockToFreeList((HeapBlock *)((uint8_t *)((int64_t)a1 + -0x20)));
-        ((AbstractHeap *)(self))->TryAndDefragment((HeapBlock *)((uint8_t *)((int64_t)a1 + -0x20)));
-        if (w_lpCriticalSection.v != (uint8_t *)0x0) {
+        *(uint64_t *)(self + 0x78) = *(int64_t *)(self + 0x78) + (-0x20 - ((*(uint64_t *)((int64_t)a1 - 0x20) & 0x1fffffffffffffff) + 0xf & 0xfffffffffffffff0));
+        ((AbstractHeap *)(self))->AddBlockToFreeList((HeapBlock *)((uint8_t *)((int64_t)a1 - 0x20)));
+        ((AbstractHeap *)(self))->TryAndDefragment((HeapBlock *)((uint8_t *)((int64_t)a1 - 0x20)));
+        if (w_lpCriticalSection.v != nullptr) {
             LeaveCriticalSection(w_lpCriticalSection.v);
         }
     }
-    return;
 }
 }   // namespace ns_AbstractHeap_BaseFree
 
@@ -507,13 +506,12 @@ void AbstractHeap_RemoveBlockFromFreeList(__int64, __int64);
 
 void AbstractHeap_TryAndDefragment(__int64 obj, __int64 obj2)
 {
-    __int64 ptr;
     __int64 ptr2;
     __int64 value;
     __int64 value2;
     __int64 ptr3;
     __int64 value3;
-    ptr = obj2;
+    __int64 ptr = obj2;
     if (obj2 != 0) {
         ptr2 = *(__int64 *)&((fields::HeapBlock *)obj2)->pPrevious;
         if (ptr2 != 0) {

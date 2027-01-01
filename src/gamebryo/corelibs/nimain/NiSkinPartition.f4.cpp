@@ -220,7 +220,6 @@ NiObject* NiSkinPartition::CreateObject()
 
 // @f4 0x141bcad50  gamebryo/corelibs/nimain/NiSkinPartition.cpp:816
 namespace ns_NiSkinPartition_Partition_LoadBinary {
-
 class NiStream {
 public:
     char streamHeader[8];
@@ -373,7 +372,7 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         unsigned short* pusIndices = static_cast<unsigned short*>(
             ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)),
-                          (int)(m_usTriangles * 3) * sizeof(unsigned short), 8));
+                          (m_usTriangles * 3) * sizeof(unsigned short), 8));
         unsigned uiNumTriIndices = m_usTriangles * 3;
         kStream.Read(pusIndices, uiNumTriIndices * sizeof(unsigned short));
         pRendererData = IRendererResourceManager_pInstance->methods->createGeometry(IRendererResourceManager_pInstance, apVB, uiVertexDesc, pusIndices,

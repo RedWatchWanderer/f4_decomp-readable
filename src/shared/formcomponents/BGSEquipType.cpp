@@ -257,13 +257,11 @@ extern uint64_t BGSEquipSlot_GetBaseSlotIndex(uint64_t, uint64_t);
 
 uint64_t BGSEquipType_GetEquipSlotIndex(layout::BGSObjectInstance* arObject,int64_t apEquipSlot)
 {
-  int64_t *formAsEquipType;
   int64_t value2;
-  uint64_t value3;
 
-  value3 = reinterpret_cast<uint64_t>(arObject->spInstanceData.pPtr);
-  formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(arObject->pObject));
-  if (formAsEquipType != (int64_t *)0x0) {
+  uint64_t value3 = reinterpret_cast<uint64_t>(arObject->spInstanceData.pPtr);
+  int64_t *formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(arObject->pObject));
+  if (formAsEquipType != nullptr) {
     value2 = (uint64_t)((BGSEquipType *)formAsEquipType)->GetEquipSlot((const TBO_InstanceData *)value3);
     if ((value2 != 0) && (value2 != apEquipSlot)) {
       value3 = BGSEquipSlot_GetBaseSlotIndex((uint64_t)(value2), (uint64_t)(apEquipSlot));

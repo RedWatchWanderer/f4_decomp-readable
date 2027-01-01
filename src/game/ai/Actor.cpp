@@ -1103,19 +1103,16 @@ void BSSoundHandle_Pause(uint8_t*);
 void ActorSounds_PauseAwakeSound(uint8_t* arActor)
 {
     uint64_t l28[4];
-    float t0;
-    uint64_t t1;
-    bool bhasData;
-    t0 = 1.0f;
-    t1 = *(uint64_t*)(arActor + 0x100);
+    float t0 = 1.0f;
+    uint64_t t1 = *(uint64_t*)(arActor + 0x100);
     *(uint32_t*)(l28) = 0xffffffffu;
     *(float*)((uint8_t*)l28 + 0xc) = t0;
-    *(uint8_t*)((uint8_t*)l28 + 0x4) = (uint8_t)0x0; *(uint8_t*)(((uint8_t*)l28 + 0x4) + 1) = (uint8_t)0x0;
+    *((uint8_t*)l28 + 0x4) = (uint8_t)0x0; *(((uint8_t*)l28 + 0x4) + 1) = (uint8_t)0x0;
     *(uint32_t*)((uint8_t*)l28 + 0x8) = 0;
     *(uint32_t*)((uint8_t*)l28 + 0x10) = 0;
-    bhasData = ExtraDataList_GetCreatureAwakeSound((uint8_t*)t1, ((uint8_t*)l28));
-    if (((uint8_t)bhasData != (uint8_t)0x0)) {
-        if ((*(uint32_t*)((uint8_t*)l28 + 0x10) == 0)) {
+    bool bhasData = ExtraDataList_GetCreatureAwakeSound((uint8_t*)t1, ((uint8_t*)l28));
+    if ((uint8_t)bhasData != (uint8_t)0x0) {
+        if (*(uint32_t*)((uint8_t*)l28 + 0x10) == 0) {
             BSSoundHandle_Pause(((uint8_t*)l28));
         }
     }
@@ -1183,19 +1180,16 @@ void ActorSounds_UpdateAwakeSound(layout::Actor*);
 void ActorSounds_ResumeAwakeSound(layout::Actor* arActor)
 {
     uint64_t localData[4];
-    float t0;
-    ExtraDataList* t1;
-    bool bhasData;
     ExtraDataList* t3;
-    t0 = 1.0f;
-    t1 = arActor->spExtraList.pPtr;
+    float t0 = 1.0f;
+    ExtraDataList* t1 = arActor->spExtraList.pPtr;
     *(uint32_t*)(localData) = 0xffffffffu;
-    *(uint8_t*)((uint8_t*)localData + 0x4) = (uint8_t)0x0; *(uint8_t*)(((uint8_t*)localData + 0x4) + 1) = (uint8_t)0x0;
+    *((uint8_t*)localData + 0x4) = (uint8_t)0x0; *(((uint8_t*)localData + 0x4) + 1) = (uint8_t)0x0;
     *(float*)((uint8_t*)localData + 0xc) = t0;
     *(uint32_t*)((uint8_t*)localData + 0x8) = 0;
     *(uint32_t*)((uint8_t*)localData + 0x10) = 0;
-    bhasData = ExtraDataList_GetCreatureAwakeSound((uint8_t*)t1, ((uint8_t*)localData));
-    if (((uint8_t)bhasData != (uint8_t)0x0)) {
+    bool bhasData = ExtraDataList_GetCreatureAwakeSound((uint8_t*)t1, ((uint8_t*)localData));
+    if ((uint8_t)bhasData != (uint8_t)0x0) {
         t3 = arActor->spExtraList.pPtr;
         *(uint32_t*)((uint8_t*)localData + 0x10) = 0;
         ExtraDataList_SetCreatureAwakeSound((uint8_t*)t3, ((uint8_t*)localData));
@@ -4572,7 +4566,6 @@ struct TESTopicInfo;
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -4696,11 +4689,11 @@ void Actor::ForceGreetPlayer(TESTopicInfo* apinfo)
 	{
 	StopCurrentDialogue(0);
 	unsigned __int64 u202 = apinfo->pParentTopic;
-	AIProcess_ProcessGreet_TESTopic(pCurrentProcess, this, u202, apinfo, 0, 0, (unsigned char)bBackgroundLoadLipFiles_uValue_str, 0);
+	AIProcess_ProcessGreet_TESTopic(pCurrentProcess, this, u202, apinfo, 0, 0, bBackgroundLoadLipFiles_uValue_str, 0);
 	}
 	unsigned __int64 r2 = AIProcess_SetGreetingTimer(pCurrentProcess, 3.0f);
 	unsigned __int64 v1 = r2;
-	m_uFlags = m_uFlags | 0x1000;
+	m_uFlags |= 0x1000;
 }
 }   // namespace ns_Actor_ForceGreetPlayer
 
@@ -4737,34 +4730,33 @@ TESTopicInfo * Actor::GetForceGreetTopic()
     int64_t *v3;
     uint8_t *this_00;
     uint8_t *v4;
-    uint8_t *v5;
     int64_t v6;
     uint8_t *this_01;
     uint8_t *v7;
     bool home_8;
 
-    if (*(uint8_t **)(self + 0x300) != (uint8_t *)0x0) {
+    if (*(uint8_t **)(self + 0x300) != nullptr) {
         v1 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetActorPackageThatIsRunning()));
-        if (v1 != (uint8_t *)0x0) {
+        if (v1 != nullptr) {
             v7 = *(uint8_t **)(v1 + 0x10);
         }
         else {
-            v7 = (uint8_t *)0x0;
+            v7 = nullptr;
         }
         v2 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(self + 0x100)))->GetActorPackageData()));
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             v7 = v2;
         }
-        if (((v7 != (uint8_t *)0x0) && (v3 = (int64_t *)reinterpret_cast<ActorPackageData*>(v7)->GetProcedureExecState(), v3 != (int64_t *)0x0)) && (this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*v3 + 0x18)))(v3), this_00 != (uint8_t *)0x0)) {
+        if (((v7 != nullptr) && (v3 = (int64_t *)reinterpret_cast<ActorPackageData*>(v7)->GetProcedureExecState(), v3 != nullptr)) && (this_00 = (uint8_t *)(**(vfunc_t **)(*v3 + 0x18))(v3), this_00 != nullptr)) {
             home_8 = false;
-            v4 = ((uint8_t *)(((BGSTopicSubtypeUnion *)(this_00))->GetTopicInfo((TESObjectREFR *)((uint8_t *)self), (TESObjectREFR *)(pPlayer), *(bool *)(&home_8))));
-            if (v4 != (uint8_t *)0x0) {
+            v4 = ((uint8_t *)(((BGSTopicSubtypeUnion *)(this_00))->GetTopicInfo((TESObjectREFR *)(self), (TESObjectREFR *)(pPlayer), *&home_8)));
+            if (v4 != nullptr) {
                 return (TESTopicInfo *)(v4);
             }
         }
     }
-    v5 = ((uint8_t *)(((Actor *)(self))->GetCurrentEditorPackage()));
-    if ((v5 != (uint8_t *)0x0) && (v6 = TESPackage_GetDialogueTopic(v5), v6 != 0)) {
+    uint8_t *v5 = ((uint8_t *)(((Actor *)(self))->GetCurrentEditorPackage()));
+    if ((v5 != nullptr) && (v6 = TESPackage_GetDialogueTopic(v5), v6 != 0)) {
         home_8 = false;
         this_01 = (uint8_t *)TESPackage_GetDialogueTopic(v5);
         v4 = TESTopic_GetMatchingInfo_TESTopicInfo(this_01,&home_8,self,pPlayer,false, (uint8_t *)0x0,(uint8_t *)0x0, (uint8_t *)0x0);
@@ -5276,7 +5268,7 @@ unsigned char Actor::BreathesAboveWater()
 	unsigned int u1a02 = pRace->Data_iFlags;
 	if (!((unsigned char)(u1a02 >> 8) & 1))
 	{
-	if (((unsigned char)(u1a02 >> 6) & 1))
+	if ((unsigned char)(u1a02 >> 6) & 1)
 	{
 	if (!((unsigned char)(u1a02 >> 7) & 1))
 	{
@@ -5370,7 +5362,7 @@ unsigned char Actor::SwimsOnly()
 	unsigned int u1a02 = pRace->Data_iFlags;
 	if (!((unsigned char)(u1a02 >> 8) & 1))
 	{
-	if (((unsigned char)(u1a02 >> 6) & 1))
+	if ((unsigned char)(u1a02 >> 6) & 1)
 	{
 	if (!((unsigned char)(u1a02 >> 7) & 1))
 	{
@@ -5751,7 +5743,7 @@ extern "C" bool Actor_IsQuadruped(Actor* self)
     if (p != nullptr) {
         void* pcon = AIProcess_GetCharController(p);
         if (pcon != nullptr) {
-            if ((*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(pcon) + 0x300) & 1) != 0) {
+            if ((*(reinterpret_cast<uint8_t*>(pcon) + 0x300) & 1) != 0) {
                 return true;
             }
         }
@@ -6192,7 +6184,7 @@ bool Actor::GetHeadingFixed()
 {
     IMovementMotionDrivenControl* result;
     unsigned char result2;
-    if ((((uint8_t)(m_uFlags >> 4) & 1)) == 0)
+    if (((uint8_t)(m_uFlags >> 4) & 1) == 0)
     {
         if (!((((unsigned int)m130 >> 0x15) & 0xf) != 0 && (((unsigned int)m130 >> 0x15) & 0xf) != 7))
         {
@@ -6201,7 +6193,7 @@ bool Actor::GetHeadingFixed()
     }
     if (spMovementController != 0)
     {
-        result = (IMovementMotionDrivenControl*)spMovementController->GetInterface(IMovementMotionDrivenControl_TypeString);
+        result = spMovementController->GetInterface(IMovementMotionDrivenControl_TypeString);
         if (result != 0)
         {
             result2 = result->GetMotionDriven();
@@ -6908,11 +6900,8 @@ uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 uint8_t Actor_ShouldSwimAtSurface(int64_t self)
 
 {
-  char value1;
-  int64_t instance;
-
-  instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  value1 = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x660)), nullptr));
+  int64_t instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+  char value1 = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x660)), nullptr));
   if (value1 == '\0') {
     value1 = (char)(reinterpret_cast<IKeywordFormBase*>(self + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(KeywordActorTypeDogDO_SC_pForm), nullptr));
     if (value1 == '\0') {
@@ -7318,9 +7307,9 @@ uint64_t AIProcess_GetPackedDate();
 uint8_t Actor_GetIntimidatedbyPlayer(Actor* self)
 {
     const uint32_t value1 = self->iIntimidateBribeDayStamp;
-    if (!(value1 == 0x7fffffff)) {
+    if (value1 != 0x7fffffff) {
         const uint32_t value2 = self->uiFlags;
-        if (!((static_cast<uint8_t>((value2 >> 10)) & 1) != 0)) {
+        if ((static_cast<uint8_t>((value2 >> 10)) & 1) == 0) {
             const uint64_t callResult1 = AIProcess_GetPackedDate();
             const uint32_t value4 = self->iIntimidateBribeDayStamp;
             if (!(static_cast<uint32_t>(callResult1) > value4)) {
@@ -7365,9 +7354,9 @@ uint64_t AIProcess_GetPackedDate();
 uint8_t Actor_GetBribedbyPlayer(Actor* self)
 {
     const uint32_t value1 = self->iIntimidateBribeDayStamp;
-    if (!(value1 == 0x7fffffff)) {
+    if (value1 != 0x7fffffff) {
         const uint32_t value2 = self->uiFlags;
-        if (!((static_cast<uint8_t>((value2 >> 10)) & 1) == 0)) {
+        if ((static_cast<uint8_t>((value2 >> 10)) & 1) != 0) {
             const uint64_t callResult1 = AIProcess_GetPackedDate();
             const uint32_t value4 = self->iIntimidateBribeDayStamp;
             if (!(static_cast<uint32_t>(callResult1) > value4)) {
@@ -7893,9 +7882,9 @@ unsigned char Actor_IsTalking(const Actor* apThis)
 {
 	unsigned int u2d02 = apThis->m_uFlags;
 	unsigned int v1 = u2d02 >> 8;
-	if (((unsigned char)(v1) & 1))
+	if ((unsigned char)(v1) & 1)
 	{
-	if (((unsigned char)(u2d02 >> 7) & 1))
+	if ((unsigned char)(u2d02 >> 7) & 1)
 	{
 	if (0.0f >= apThis->fVoiceTimer)
 	{
@@ -8401,7 +8390,7 @@ unsigned char Actor::GetGhost()
     {
         ExtraDataList* pPtr = spExtraList;
         ReadGuard guard((BSSpinLock*)&pPtr->ExtraRWLock);
-        hasGhostExtra = (unsigned char)BaseExtraList_HasExtra(&pPtr->extraData, EXTRA_GHOST);
+        hasGhostExtra = BaseExtraList_HasExtra(&pPtr->extraData, EXTRA_GHOST);
     }
 
     if (hasGhostExtra)
@@ -8518,7 +8507,7 @@ bool Actor_CanDrawWeapon(Actor* actor)
 {
     __int64 stateAddress = reinterpret_cast<__int64>(actor) + 296;
     unsigned int moveBits = 1024;
-    unsigned char canMove = (unsigned char)ActorState_DoGetMoveModeBits(stateAddress, (int)moveBits);
+    unsigned char canMove = ActorState_DoGetMoveModeBits(stateAddress, (int)moveBits);
     if (canMove != 0)
     {
         TESRace* race = actor->pRace;
@@ -9556,7 +9545,6 @@ void Actor_DoMoveToHigh(void* apArg1)
 
 // @f4 0x140d74ce0  game/ai/Actor.cpp:2563
 namespace ns_Actor_SaveGameTest {
-
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
 void TESObjectREFR_SaveGameTest(void*);
@@ -9569,9 +9557,9 @@ void Actor_SaveGameTest(Actor* apArg1)
     uint8_t flag = (uint8_t)(apArg1->uiFlags >> 18) & 1;
     if ((flag & flag) == 0)
     {
-        if ((((uint8_t)(apArg1->iFormFlags >> 11) & 1)) == 0)
+        if (((uint8_t)(apArg1->iFormFlags >> 11) & 1) == 0)
         {
-            if ((((uint8_t)(apArg1->iFormFlags >> 5) & 1)) == 0)
+            if (((uint8_t)(apArg1->iFormFlags >> 5) & 1) == 0)
             {
                 if (apArg1->IsDead(0) == 0)
                 {
@@ -9591,7 +9579,6 @@ void Actor_ShouldReset();
 void Actor_ShouldActorReset(void)
 {
     Actor_ShouldReset();
-    return;
 }
 }   // namespace ns_Actor_ShouldActorReset
 
@@ -9992,11 +9979,11 @@ uint64_t Actor_GetClassFullName(layout::Actor* self)
 {
     TESBoundObject* value1 = self->data.pObjectReference;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value1) + 0x240);
-    if (!(value2 == 0)) {
-        if (!((value2 + 0x20) == 0)) {
+    if (value2 != 0) {
+        if ((value2 + 0x20) != 0) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value2 + 0x20));
             const uint64_t callResult1 = reinterpret_cast<DispatchInterface_25*>((value2 + 0x20))->Invoke();
-            if (!(static_cast<uint32_t>(callResult1) == 0)) {
+            if (static_cast<uint32_t>(callResult1) != 0) {
                 const uint64_t value5 = *reinterpret_cast<const uint64_t*>((value2 + 0x20));
                 return reinterpret_cast<DispatchInterface_37*>((value2 + 0x20))->Invoke();
             }
@@ -11450,48 +11437,44 @@ inline bool bit_21(uint32_t f) { return (f >> 21) & 1; }
 void Actor::ResetInventory(bool abLeveledOnly)
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *this_00;
     uint8_t *this_01;
-    bool v1;
     uint32_t keywordItemCount;
-    int64_t v3;
     uint8_t *v4;
     uint8_t *v5;
     uint8_t *v6;
 
-    this_00 = *(uint8_t **)(self + 0x300);
-    if (!((this_00 == (uint8_t *)0x0) || (1 < (uint8_t)this_00[0xdf]))) {
+    uint8_t *this_00 = *(uint8_t **)(self + 0x300);
+    if (!((this_00 == nullptr) || (1 < this_00[0xdf]))) {
         ((AIProcess *)(this_00))->Set3DUpdateFlag((RESET_3D_FLAGS)(1));
     }
     else {
         ((::Actor *)self)->Set3D(nullptr, true);
     }
-    if (*(uint8_t **)(self + 0x300) != (uint8_t *)0x0) {
+    if (*(uint8_t **)(self + 0x300) != nullptr) {
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearEquippedItems((Actor *)(self));
     }
-    ((TESObjectREFR *)((uint8_t *)self))->TESObjectREFR::ResetInventory(abLeveledOnly);
-    v1 = ((TESObjectREFR *)((uint8_t *)self))->GetEditorDead();
+    ((TESObjectREFR *)(self))->TESObjectREFR::ResetInventory(abLeveledOnly);
+    bool v1 = ((TESObjectREFR *)(self))->GetEditorDead();
     if (v1) {
         ((Actor *)(self))->AddDeathItems();
     }
-    v3 = (int64_t)((::Actor *)self)->Get3D();
+    int64_t v3 = (int64_t)((::Actor *)self)->Get3D();
     if (v3 != 0) {
         v4 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetActorPackageThatIsRunning()));
-        ((TESObjectREFR *)((uint8_t *)self))->InitDefaultWorn(!(v4 != 0 && bit_21(*(uint32_t *)(v4 + 0x24))), true);
+        ((TESObjectREFR *)(self))->InitDefaultWorn(!(v4 != 0 && bit_21(*(uint32_t *)(v4 + 0x24))), true);
     }
     if ((*(int64_t *)(self + 0xe0) != 0) && (*(int64_t *)(*(int64_t *)(self + 0xe0) + 0x2a8) != 0)) {
         v5 = (uint8_t *)PowerArmor_GetFrameKeyword();
-        keywordItemCount = TESObjectREFR_GetKeywordItemCount((uint8_t *)self,v5,ARMO_ID,true, (uint8_t *)0x0);
+        keywordItemCount = TESObjectREFR_GetKeywordItemCount(self,v5,ARMO_ID,true, (uint8_t *)0x0);
         if (keywordItemCount == 0) {
             this_01 = *(uint8_t **)(self + 0x100);
             v5 = (uint8_t *)PowerArmor_GetLinkedFurnitureKeyword();
             v6 = ((uint8_t *)(((ExtraDataList *)(this_01))->GetLinkedRef((BGSKeyword *)(v5), true)));
-            if (v6 == (uint8_t *)0x0) {
+            if (v6 == nullptr) {
                 PowerArmor::SwitchToPowerArmor(*(Actor *)(self), (TESObjectREFR *)((uint8_t *)0x0), false);
             }
         }
     }
-    return;
 }
 }   // namespace ns_Actor_ResetInventory
 
@@ -11507,18 +11490,18 @@ void DeferredDeleter_Add_TESBoundObject(__int64);
 unsigned char Actor_ShouldReset(__int64, int, unsigned char);
 static __forceinline void Help_1(unsigned int& v1131, unsigned char& v1136, __int64& v1130, __int64& v1145, __int64& v1022, unsigned int& v1146, __int64& v1147, __int64& v1006, unsigned int& v1099, __int64& v1160, unsigned int& v1161, unsigned int& v1162)
 {
-    v1131 = (unsigned int)((int)(-1));
-    v1136 = (unsigned char)TESActorBaseData_GetUsesLeveledTemplate((__int64)(v1130), (int)((int)(v1131)));
+    v1131 = (unsigned int)(-1);
+    v1136 = TESActorBaseData_GetUsesLeveledTemplate(v1130, (int)(v1131));
     if (v1136 != (unsigned char)0) {
-        v1145 = (__int64)(v1022 + (__int64)104);
-        v1146 = (unsigned int)((unsigned int)0);
-        v1147 = (__int64)(v1006);
-        v1136 = (unsigned char)TESActorBaseData_CalcTemplateForRef((__int64)(v1145), (__int64)(v1147), (int)((int)(v1146)));
+        v1145 = v1022 + (__int64)104;
+        v1146 = (unsigned int)0;
+        v1147 = v1006;
+        v1136 = TESActorBaseData_CalcTemplateForRef(v1145, v1147, (int)(v1146));
         if (v1099 != (unsigned int)0) {
-            v1160 = (__int64)(*(__int64*)((char*)(v1006) + 224));
-            v1161 = (unsigned int)(v1099);
+            v1160 = *(__int64*)((char*)(v1006) + 224);
+            v1161 = v1099;
             v1162 = (unsigned int)(*(int*)((char*)(v1160) + 20));
-            v1136 = (unsigned char)TESObjectREFR_Events_SendFormIDRemapEvent((int)((int)(v1161)), (int)((int)(v1162)));
+            v1136 = TESObjectREFR_Events_SendFormIDRemapEvent((int)(v1161), (int)(v1162));
         }
     }
 }
@@ -11559,48 +11542,48 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
     unsigned int v1161;
     unsigned int v1162;
     unsigned char v1175;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 224));
-    v1006 = (__int64)((__int64)(self));
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 256));
-    v1008 = (unsigned int)((unsigned int)(auiCurrentTime));
-    v1013 = (__int64)ExtraDataList_GetLevCreaOriginalBase((__int64)(v1007));
-    v1022 = (__int64)(v1013);
+    v1005 = *(__int64*)((char*)(self) + 224);
+    v1006 = self;
+    v1007 = *(__int64*)((char*)(self) + 256);
+    v1008 = (unsigned int)(auiCurrentTime);
+    v1013 = ExtraDataList_GetLevCreaOriginalBase(v1007);
+    v1022 = v1013;
     if (v1013 != (__int64)0) {
         __int64 v1084;
         if (v1013 != v1005) {
             if (v1008 != (unsigned int)(-1)) {
-                v1023 = (unsigned char)((unsigned char)1);
-                v1024 = (unsigned int)(v1008);
-                v1025 = (__int64)(v1006);
-                v1013 = (unsigned char)Actor_ShouldReset((__int64)(v1025), (int)((int)(v1024)), (unsigned char)(v1023));
+                v1023 = (unsigned char)1;
+                v1024 = v1008;
+                v1025 = v1006;
+                v1013 = Actor_ShouldReset(v1025, (int)(v1024), v1023);
                 if ((unsigned char)(v1013) == (unsigned char)0) goto LocalL;
             }
-            *(int*)((char*)(v1006) + 1088) &= (int)(-4097);
-            v1038 = (__int64)(v1006);
-            actorInPowerArmor = (unsigned char)PowerArmor_QActorInPowerArmor((__int64)(v1038));
+            *(int*)((char*)(v1006) + 1088) &= -4097;
+            v1038 = v1006;
+            actorInPowerArmor = PowerArmor_QActorInPowerArmor(v1038);
             if (actorInPowerArmor != (unsigned char)0) {
-                v1052 = (unsigned char)((unsigned char)1);
-                v1053 = (__int64)(v1006);
-                PowerArmor_ResetActorInPowerArmor((__int64)(v1053), (unsigned char)(v1052));
+                v1052 = (unsigned char)1;
+                v1053 = v1006;
+                PowerArmor_ResetActorInPowerArmor(v1053, v1052);
             }
-            v1066 = (__int64)(*(__int64*)((char*)(v1006)));
-            v1067 = (unsigned char)((unsigned char)1);
-            v1068 = (unsigned int)((unsigned int)0);
-            v1069 = (__int64)(v1006);
-            ((void (*)(__int64, int, unsigned char))(*(__int64*)((char*)(v1066) + 1088)))((__int64)(v1069), (int)((int)(v1068)), (unsigned char)(v1067));
-            v1084 = (__int64)(v1022);
-            v1085 = (__int64)(v1006);
+            v1066 = *(__int64*)((char*)(v1006));
+            v1067 = (unsigned char)1;
+            v1068 = (unsigned int)0;
+            v1069 = v1006;
+            ((void (*)(__int64, int, unsigned char))(*(__int64*)((char*)(v1066) + 1088)))(v1069, (int)(v1068), v1067);
+            v1084 = v1022;
+            v1085 = v1006;
             ((Actor *)v1085)->SetObjectReference((TESBoundObject *)v1084);
-            uistartID = (unsigned int)(((TESBoundObject*)v1005)->iFormID);
-            v1100 = (unsigned int)((unsigned int)0);
-            v1101 = (unsigned int)((unsigned int)0);
-            v1102 = (__int64)(v1006);
-            TESObjectREFR_SetLeveledCreature((__int64)(v1102), (int)((int)(v1101)), (int)((int)(v1100)));
-            v1116 = (__int64)(v1005);
-            DeferredDeleter_Add_TESBoundObject((__int64)(v1116));
+            uistartID = ((TESBoundObject*)v1005)->iFormID;
+            v1100 = (unsigned int)0;
+            v1101 = (unsigned int)0;
+            v1102 = v1006;
+            TESObjectREFR_SetLeveledCreature(v1102, (int)(v1101), (int)(v1100));
+            v1116 = v1005;
+            DeferredDeleter_Add_TESBoundObject(v1116);
             {
-            v1130 = (__int64)(v1022 + (__int64)104);
-            v1175 = (unsigned char)((unsigned char)1);
+            v1130 = v1022 + (__int64)104;
+            v1175 = (unsigned char)1;
                 Help_1(v1131, v1136, v1130, v1145, v1022, v1146, v1147, v1006, uistartID, v1160, v1161, v1162);
                 }
 
@@ -11608,9 +11591,9 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
         }
     }
     LocalL:;
-    v1175 = (unsigned char)((unsigned char)0);
+    v1175 = (unsigned char)0;
     LCopy:;
-    return (unsigned char)(v1175);
+    return v1175;
 }
 
 // @f4 0x140d79360  game/ai/Actor.cpp:9634
@@ -12046,7 +12029,7 @@ extern "C" {
 }
 
 void Actor_GetLevel(void* rcx) {
-    void* rcx_ptr = *(void* *)&((fields::Actor *)rcx)->data_pObjectReference;
+    void* rcx_ptr = *&((fields::Actor *)rcx)->data_pObjectReference;
     void* target_rcx = (void*)((uintptr_t)rcx_ptr + 0x68);
 
     TESActorBaseData_GetLevel(target_rcx);
@@ -12576,7 +12559,7 @@ unsigned char TESAIForm_GetAggression(unsigned __int64);
 unsigned int Actor::GetActorBaseAggression()
 {
 	unsigned char aggression = TESAIForm_GetAggression(data_pObjectReference + 0xf8);
-	return (unsigned char)aggression;
+	return aggression;
 }
 }   // namespace ns_Actor_GetActorBaseAggression
 
@@ -12596,7 +12579,7 @@ unsigned char TESAIForm_GetConfidence(unsigned __int64);
 unsigned int Actor::GetActorBaseConfidence()
 {
 	unsigned char confidence = TESAIForm_GetConfidence(data_pObjectReference + 0xf8);
-	return (unsigned char)confidence;
+	return confidence;
 }
 }   // namespace ns_Actor_GetActorBaseConfidence
 
@@ -12616,7 +12599,7 @@ unsigned char TESAIForm_GetEnergy(unsigned __int64);
 unsigned int Actor::GetActorBaseEnergyLevel()
 {
 	unsigned char energy = TESAIForm_GetEnergy(data_pObjectReference + 0xf8);
-	return (unsigned char)energy;
+	return energy;
 }
 }   // namespace ns_Actor_GetActorBaseEnergyLevel
 
@@ -13500,8 +13483,8 @@ extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
     }
     bool bwantAnimationSynced = false;
     if (bhasGraphManager) {
-        reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(5, *reinterpret_cast<bool*>(&bgraphDriven));
-        reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(7, *reinterpret_cast<bool*>(&bwantAnimationSynced));
+        reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(5, *&bgraphDriven);
+        reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(7, *&bwantAnimationSynced);
     }
     if (bgraphDriven || bwantAnimationSynced) {
         return true;
@@ -14211,17 +14194,16 @@ unsigned char Actor::CheckRelationshipValueforCrime(unsigned int aiCrimegold, TE
 	Type1_e0* pe02 = data_pObjectReference;
 	if (pe02)
 	{
-	if (((unsigned char)(pe02->u70 >> 5) & 1))
+	if ((unsigned char)(pe02->u70 >> 5) & 1)
 	{
-	int icrimegold;
-	icrimegold = aiCrimegold;
+	int icrimegold = aiCrimegold;
 	if (apTarget)
 	{
 	float u1002 = ExtraDataList_GetFavorCost(apTarget->spExtraList);
-	icrimegold = (unsigned int)aiCrimegold + (int)(u1002);
+	icrimegold = aiCrimegold + (int)(u1002);
 	}
 	unsigned char calculateRelationshipShouldIgnoreCrime = PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(pPlayer, this, icrimegold < 1 ? 1 : icrimegold);
-	return !(unsigned char)calculateRelationshipShouldIgnoreCrime;
+	return !calculateRelationshipShouldIgnoreCrime;
 	}
 	}
 	return 0;
@@ -14234,7 +14216,7 @@ uint64_t Actor_UpdateSceneGraph(layout::Actor*, uint8_t);
 uint8_t Actor_UpdateQueuedScenegraph(layout::Actor* self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(&self->m_uFlags);
-    if (!((value1 & 1) == 0)) {
+    if ((value1 & 1) != 0) {
         Actor_UpdateSceneGraph(self, 1);
         self->m_uFlags.Flags = (self->m_uFlags.Flags & 0xfffffffeu);
         return 1;
@@ -15501,17 +15483,16 @@ unsigned __int64 ExtraDataList_GetPackageExtra(unsigned __int64);
 
 unsigned __int64 Actor::GetPackageSetAsPcurrent()
 {
-	AIProcess* p3002 = (AIProcess*)pCurrentProcess;
+	AIProcess* p3002 = pCurrentProcess;
 	if (p3002)
 	{
 	unsigned __int64 u202 = p3002->CurrentPackage_pPackage;
 	if (u202)
 	{
 	unsigned char interruptPackage = TESPackage_IsInterruptPackage(u202);
-	if ((unsigned char)interruptPackage)
+	if (interruptPackage)
 	{
 	return ExtraDataList_GetPackageExtra(spExtraList);
-
 	}
 	}
 	return u202;
@@ -16245,7 +16226,7 @@ void Actor::InitiateSummonCreatureDefendPackage(Actor* apActor)
         if (pactorPack != NULL && node != NULL)
         {
             TESPackage_SetScriptPackage(node, true);
-            pactorPack->iModifiedInterruptFlag = pactorPack->iModifiedInterruptFlag & 0xfc80;
+            pactorPack->iModifiedInterruptFlag &= 0xfc80;
             node->pCombatStyle = 0;
         }
     }
@@ -16287,7 +16268,7 @@ extern "C" void Actor_ClearMovementBlockedPackage(Actor* self)
     if (pcurrentPackage == nullptr) {
         return;
     }
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(pcurrentPackage) + 0x24) != 0x24) {
+    if (*(reinterpret_cast<uint8_t*>(pcurrentPackage) + 0x24) != 0x24) {
         return;
     }
     TESPackage_SetIsCreated(pcurrentPackage, true);
@@ -16658,7 +16639,7 @@ void Actor_WarpActorAndFollowers_TESObjectREFR(unsigned __int64 auiArg0, TESObje
 	unsigned __int64 ub82 = apMarker->pParentCell;
 	unsigned __int64 worldSpace = TESObjectREFR_GetWorldSpace(apMarker);
 	unsigned __int64 v1 = worldSpace;
-	Actor_WarpActorAndFollowers_NiPoint3(auiArg0, &apMarker->data_Location, apMarker->data_Angle_z, 0.0f, ub82, v1, (unsigned char)((unsigned char)abUseFollowerSpacing), (unsigned char)((unsigned char)abMoveFollowersEvenIfVisible), (unsigned char)((unsigned char)abUpdateData));
+	Actor_WarpActorAndFollowers_NiPoint3(auiArg0, &apMarker->data_Location, apMarker->data_Angle_z, 0.0f, ub82, v1, (unsigned char)abUseFollowerSpacing, (unsigned char)abMoveFollowersEvenIfVisible, (unsigned char)abUpdateData);
 }
 }   // namespace ns_Actor_WarpActorAndFollowers_TESObjectREFR
 
@@ -16830,9 +16811,9 @@ float Actor_GetWidth(Actor* self)
 {
     uint64_t v0;
         v0 = (self->pCurrentProcess != (uint64_t)0) ? ((const Acc58_uint64_t*)(self->pCurrentProcess))->Get() : (uint64_t)0;
-    if ((v0 != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) >> (uint8_t)0x1)) & (uint8_t)0x1) == (uint8_t)0x0)) {
-            return *(float*)((uint8_t*)(uint8_t*)v0 + 0x4);
+    if (v0 != (uint64_t)0) {
+        if ((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)v0 + 0x2c) >> (uint8_t)0x1)) & (uint8_t)0x1) == (uint8_t)0x0) {
+            return *(float*)((uint8_t*)v0 + 0x4);
         } else {
             return Actor_CalculateCachedWidth(self);
         }
@@ -16858,9 +16839,9 @@ float Actor_GetActorWidthOrRefDiameter(Actor* self)
 {
     uint64_t v0;
         v0 = (self->pCurrentProcess != (uint64_t)0) ? ((const Acc58_uint64_t*)(self->pCurrentProcess))->Get() : (uint64_t)0;
-    if ((v0 != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) >> (uint8_t)0x1)) & (uint8_t)0x1) == (uint8_t)0x0)) {
-            return *(float*)((uint8_t*)(uint8_t*)v0 + 0x4);
+    if (v0 != (uint64_t)0) {
+        if ((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)v0 + 0x2c) >> (uint8_t)0x1)) & (uint8_t)0x1) == (uint8_t)0x0) {
+            return *(float*)((uint8_t*)v0 + 0x4);
         } else {
             return Actor_CalculateCachedWidth(self);
         }
@@ -16877,7 +16858,6 @@ void Actor_GetHeight();
 void Actor_GetActorHeightOrRefBound(void)
 {
     Actor_GetHeight();
-    return;
 }
 }   // namespace ns_Actor_GetActorHeightOrRefBound
 
@@ -18079,7 +18059,6 @@ void AIProcess_SetFurniture(uint8_t *, uint8_t *, uint32_t *);
 void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *apFurniture)
 {
     uint8_t *spExtraList_pPtr2;
-    char v2;
     bool v3;
     bool v4;
     bool v5;
@@ -18088,19 +18067,18 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
     uint8_t *v8;
     uint64_t target;
     uint32_t home_8;
-    uint8_t *home_10;
     uint8_t s78[24];
     uint8_t loc[40];
 
-    home_10 = apTarget;
-    v2 = (char)(reinterpret_cast<Actor*>(self)->IsInCombat());
+    uint8_t *home_10 = apTarget;
+    char v2 = (char)(reinterpret_cast<Actor*>(self)->IsInCombat());
     if (v2 == '\0') {
         ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetRunOncePackage((TESPackage *)((uint8_t *)0x0), (Actor *)(self));
         ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ClearActionHeadTrackTarget((Actor *)(self), false);
         if (*(int64_t *)&((fields::Actor *)self)->pCurrentProcess != 0) {
             v7 = AIProcess_GetPackageThatIsRunning_2(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess);
             if (v7 != 0) {
-                v8 = (uint8_t *)0x0;
+                v8 = nullptr;
                 if (*(int64_t *)&((fields::Actor *)self)->pCurrentProcess != 0) {
                     v8 = (uint8_t *)AIProcess_GetPackageThatIsRunning_2(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess);
                 }
@@ -18111,7 +18089,7 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
             }
         }
         v8 = ((uint8_t *)(TESPackage::CreatePackage((PTYPE)(0x25))));
-        *(uint32_t *)(v8 + 0x20) = *(uint32_t *)(v8 + 0x20) | 6;
+        *(uint32_t *)(v8 + 0x20) |= 6;
         PackageLocation_ctor(loc);
         ((PackageLocation *)(loc))->SetLocType((PACK_LOC_TYPE)(0));
         ((PackageLocation *)(loc))->SetLocReference((TESObjectREFR *)(self));
@@ -18120,7 +18098,7 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
         ((TESPackage *)(v8))->SetPackageTarget((PackageTarget *)(s78));
         *(uint32_t *)(v8 + 0xc0) = 0x1b;
         ((PackageTarget *)(*(uint8_t **)(v8 + 0x40)))->SetTargType((PACK_TARG_TYPE)(0));
-        ((PackageTarget *)(*(uint8_t **)(v8 + 0x40)))->SetTargReference((TESObjectREFR *)((uint8_t *)apTarget));
+        ((PackageTarget *)(*(uint8_t **)(v8 + 0x40)))->SetTargReference((TESObjectREFR *)(apTarget));
         ((PackageTarget *)(*(uint8_t **)(v8 + 0x40)))->SetTargValue(0);
         ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ComputeLastTimeProcessed();
         v7 = *(int64_t *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess + 0x20);
@@ -18134,7 +18112,7 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
             ExtraDataList_SetPackageExtra(spExtraList_pPtr2,(uint8_t *)(v7),v6,target,v4,v5,v3);
             apTarget = home_10;
         }
-        if (!((apFurniture == (uint8_t *)0x0) || ((((fields::TESObjectREFR *)apFurniture)->m_uiRefCount & 0x3ff) != 0))) {
+        if (!((apFurniture == nullptr) || ((((fields::TESObjectREFR *)apFurniture)->m_uiRefCount & 0x3ff) != 0))) {
             home_8 = BSUntypedPointerHandle_21_5_hNull;
         }
         else {
@@ -18146,7 +18124,6 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
         PackageTarget_dtor(s78);
         PackageLocation_dtor(loc);
     }
-    return;
 }
 }   // namespace ns_Actor_InitiateVampireFeedPackage
 
@@ -18155,11 +18132,11 @@ Actor* Actor_GetBiped(const Actor* self) { return (Actor*)((char*)self + 0x428);
 
 // @f4 0x140d88820  game/ai/Actor.cpp:36362
 namespace ns_Actor_SetBiped {
-struct ControlState;
+struct BipedAnim;
 
 struct BSTSmartPointer_BipedAnim
 {
-    ControlState* pPtr;
+    BipedAnim* pPtr;
 };
 
 struct Actor
@@ -18168,14 +18145,14 @@ struct Actor
     BSTSmartPointer_BipedAnim spBiped;
 };
 
-void BipedAnim_Revert(ControlState* state);
+void BipedAnim_Revert(BipedAnim* state);
 void DeferredDeleter_Add_BipedAnim(BSTSmartPointer_BipedAnim* state);
 BSTSmartPointer_BipedAnim* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(BSTSmartPointer_BipedAnim* target, const BSTSmartPointer_BipedAnim* source);
 
 void Actor_SetBiped(Actor* controller, const BSTSmartPointer_BipedAnim* aspBiped)
 {
     BSTSmartPointer_BipedAnim& active = controller->spBiped;
-    ControlState* previous = active.pPtr;
+    BipedAnim* previous = active.pPtr;
     if (previous && previous != aspBiped->pPtr)
     {
         BipedAnim_Revert(previous);
@@ -20774,16 +20751,15 @@ void Actor::UpdateCommandState()
     uint32_t CVar3;
     uint8_t *v4;
     uint64_t v5;
-    float v6;
 
-    if (((*(uint8_t ***)(self + 0x300) == (uint8_t **)0x0) || (v1 = AIProcess_GetCommandState((unsigned char const *const *)(*(uint8_t ***)(self + 0x300))), !v1)) && (v4 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCommandPackage())), v4 == (uint8_t *)0x0)) {
+    if (((*(uint8_t ***)(self + 0x300) == nullptr) || (v1 = AIProcess_GetCommandState((unsigned char const *const *)(*(uint8_t ***)(self + 0x300))), !v1)) && (v4 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCommandPackage())), v4 == nullptr)) {
         return;
     }
     v1 = ((Actor *)(self))->IsFollowing((Actor *)(pPlayer));
     if (v1) {
-        *(float *)(pPlayer + 0xcd8) = *(float *)(pPlayer + 0xcd8) - appTimer_fDelta;
+        *(float *)(pPlayer + 0xcd8) -= appTimer_fDelta;
     }
-    v6 = ((AIProcess *)(*(float ***)(self + 0x300)))->GetAwarePlayerTimer();
+    float v6 = ((AIProcess *)(*(float ***)(self + 0x300)))->GetAwarePlayerTimer();
     if (v6 > 0.0f) {
         v2 = ((::Actor *)self)->IsInCombat();
         if (!((v2 == '\0') || (CVar3 = ((uint32_t)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->QCommandType())), CVar3 == 0))) {
@@ -20810,7 +20786,6 @@ void Actor::UpdateCommandState()
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandType((COMMAND_TYPE)(0));
         return;
     }
-    return;
 }
 }   // namespace ns_Actor_UpdateCommandState
 
@@ -21033,33 +21008,32 @@ PROCESS_TYPE Actor::GetDesiredProcessLevel() const
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t *v1;
-    bool v2;
     uint8_t *v3;
 
-    v2 = ((PlayerCharacter *)(pPlayer))->IsSleepingorResting();
+    bool v2 = pPlayer->IsSleepingorResting();
     if (v2) {
         if (*(int64_t *)(self + 0x300) != 0) {
             return (PROCESS_TYPE)((uint32_t)*(uint8_t *)(*(int64_t *)(self + 0x300) + 0xdf));
         }
         return (PROCESS_TYPE)(0xffffffff);
     }
-    v2 = ((TESObjectREFR *)((uint8_t *)self))->GetEditorDead();
+    v2 = ((TESObjectREFR *)(self))->GetEditorDead();
     if (!v2) {
         v1 = *(uint8_t **)(self + 0xb8);
-        if (((bit_1(pSaveLoadGame->iGlobalFlags)) || (v3 = ((uint8_t *)(((TESObjectREFR *)((uint8_t *)self))->TESObjectREFR::Get3D())), v3 != (uint8_t *)0x0)) || (v2 = ((ModelLoader *)(BSTSingletonSDMBase_pinstanceS_ModelLoader))->IsReferenceQueued((TESObjectREFR const *)((uint8_t *)self)), v2)) {
-            if (((!bit_1(pSaveLoadGame->iGlobalFlags)) && (v1 != (uint8_t *)0x0)) && ((bit_13(*(uint32_t *)(v1 + 0x10)) && (v2 = ((Actor *)(self))->OutsideSkyCellRange(), v2)))) {
+        if (((bit_1(pSaveLoadGame->iGlobalFlags)) || (v3 = ((uint8_t *)(((TESObjectREFR *)(self))->TESObjectREFR::Get3D())), v3 != nullptr)) || (v2 = ((ModelLoader *)(BSTSingletonSDMBase_pinstanceS_ModelLoader))->IsReferenceQueued((TESObjectREFR const *)(self)), v2)) {
+            if (((!bit_1(pSaveLoadGame->iGlobalFlags)) && (v1 != nullptr)) && (bit_13(*(uint32_t *)(v1 + 0x10)) && (v2 = ((Actor *)(self))->OutsideSkyCellRange(), v2))) {
                 return (PROCESS_TYPE)(2);
             }
-            v2 = ((TES *)(tes))->IsCellLoaded((TESObjectCELL *)(v1), true);
+            v2 = tes->IsCellLoaded((TESObjectCELL *)(v1), true);
             if (v2) {
                 return (PROCESS_TYPE)(0);
             }
-            v2 = ((TES *)(tes))->IsCellLoaded((TESObjectCELL *)(v1), false);
+            v2 = tes->IsCellLoaded((TESObjectCELL *)(v1), false);
             if (v2) {
                 return (PROCESS_TYPE)(1);
             }
         }
-        if ((((v1 != (uint8_t *)0x0) && (v2 = ((TESObjectCELL *)(v1))->GetLowestProcessMiddleLow(), v2)) && (!bit_13(*(uint32_t *)(v1 + 0x10)))) || (v2 = ((TES *)(tes))->IsCellLoaded((TESObjectCELL *)(v1), false), v2)) {
+        if ((((v1 != nullptr) && (v2 = ((TESObjectCELL *)(v1))->GetLowestProcessMiddleLow(), v2)) && (!bit_13(*(uint32_t *)(v1 + 0x10)))) || (v2 = tes->IsCellLoaded((TESObjectCELL *)(v1), false), v2)) {
             return (PROCESS_TYPE)(2);
         }
     }
@@ -22310,206 +22284,206 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
     unsigned char t100;
     __int64 t109;
     int t111;
-    v1011 = (unsigned int)((unsigned int)0);
-    v1012 = (unsigned int)((int)(-1));
-    v1013 = (__int64)((__int64)(aspExtra));
-    v1014 = (__int64)((__int64)(self));
-    v1015 = (unsigned int)((unsigned int)(aicount));
-    if ((__int64)(self) == (__int64)(*(__int64*)TESObjectREFR_pPlayerRefr)) {
-        v1016 = (__int64)(*(__int64*)((char*)((__int64)(aspExtra))));
+    v1011 = (unsigned int)0;
+    v1012 = (unsigned int)(-1);
+    v1013 = aspExtra;
+    v1014 = self;
+    v1015 = (unsigned int)(aicount);
+    if (self == *(__int64*)TESObjectREFR_pPlayerRefr) {
+        v1016 = *(__int64*)((char*)(aspExtra));
         if (v1016 == (__int64)0) goto LType;
-        v1017 = (__int64)((__int64)(*(__int64*)pPlayer));
-        v1018 = (__int64)(*(__int64*)((char*)(v1017) + 224));
-        owner = (__int64)ExtraDataList_GetOwner((__int64)(v1016));
+        v1017 = *(__int64*)pPlayer;
+        v1018 = *(__int64*)((char*)(v1017) + 224);
+        owner = ExtraDataList_GetOwner(v1016);
         if (owner == v1018) {
-            v1032 = (__int64)(*(__int64*)((char*)(v1013)));
-            ExtraDataList_RemoveOwnership((__int64)(v1032));
+            v1032 = *(__int64*)((char*)(v1013));
+            ExtraDataList_RemoveOwnership(v1032);
         }
     }
-    v1046 = (__int64)(*(__int64*)((char*)(v1013)));
+    v1046 = *(__int64*)((char*)(v1013));
     if (v1046 != (__int64)0) {
-        v1047 = (__int64)((__int64)&lframe);
-        originalReferenceHandle = (__int64)ExtraDataList_GetOriginalReferenceHandle((__int64)(v1046), (__int64)(v1047));
-        v1061 = (__int64)((__int64)&lframe + (__int64)8);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1011);
-        v1062 = (__int64)(originalReferenceHandle);
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1062), (__int64)(v1061));
-        v1076 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 8));
+        v1047 = (__int64)&lframe;
+        originalReferenceHandle = ExtraDataList_GetOriginalReferenceHandle(v1046, v1047);
+        v1061 = (__int64)&lframe + (__int64)8;
+        *(__int64*)((char*)((__int64)&lframe) + 8) = v1011;
+        v1062 = originalReferenceHandle;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1062, v1061);
+        v1076 = *(__int64*)((char*)((__int64)&lframe) + 8);
         if (v1076 != (__int64)0) {
             v1077 = (unsigned int)(*(int*)((char*)(v1076) + 20));
             if (v1014 != (__int64)0) {
-                t13 = (int)((int)*(int*)((char*)(v1014) + 40) & (int)1023);
-                if (t13 == (int)0) {
-                    v1078 = (unsigned int)((int)(*(int*)BSUntypedPointerHandle_21_5_hNull));
+                t13 = *(int*)((char*)(v1014) + 40) & 1023;
+                if (t13 == 0) {
+                    v1078 = (unsigned int)(*(int*)BSUntypedPointerHandle_21_5_hNull);
                     v_lh0 = (int)(v1078);
                     goto LocalL;
                 }
             }
-            v1079 = (__int64)((__int64)&v_lh0);
-            v1080 = (__int64)(v1014);
-            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((__int64)(v1079), (__int64)(v1080));
+            v1079 = (__int64)&v_lh0;
+            v1080 = v1014;
+            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(v1079, v1080);
             LocalL:;
-            v1094 = (__int64)(*(__int64*)((char*)(v1076) + 256));
-            v1095 = (__int64)((__int64)&v_lh0);
-            ExtraDataList_SetContainerReferenceHandle((__int64)(v1094), (__int64)(v1095));
-            v1109 = (__int64)(*(__int64*)((char*)(v1076)));
-            v1110 = (unsigned int)((int)1024);
-            v1111 = (__int64)(v1076);
-            ((TESForm*)(v1111))->AddChange((int)((int)(v1110)));
-            v1125 = (__int64)((__int64)&lframe + (__int64)80);
-            *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1011);
-            *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(v1011);
+            v1094 = *(__int64*)((char*)(v1076) + 256);
+            v1095 = (__int64)&v_lh0;
+            ExtraDataList_SetContainerReferenceHandle(v1094, v1095);
+            v1109 = *(__int64*)((char*)(v1076));
+            v1110 = (unsigned int)(1024);
+            v1111 = v1076;
+            ((TESForm*)(v1111))->AddChange((int)(v1110));
+            v1125 = (__int64)&lframe + (__int64)80;
+            *(__int64*)((char*)((__int64)&lframe) + 56) = v1011;
+            *(__int64*)((char*)((__int64)&lframe) + 64) = v1011;
             *(int*)((char*)((__int64)&lframe) + 72) = (int)((unsigned int)(v1011));
-            BSTArrayBase_ctor((__int64)(v1125));
-            v1139 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ProcessLists));
-            v1140 = (__int64)((__int64)&lframe + (__int64)56);
-            v1141 = (__int64)(v1014);
-            v1142 = (unsigned int)(v1077);
-            ProcessLists_GetActorTargetinganObject((__int64)(v1139), (int)((int)(v1142)), (__int64)(v1141), (__int64)(v1140));
+            BSTArrayBase_ctor(v1125);
+            v1139 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ProcessLists;
+            v1140 = (__int64)&lframe + (__int64)56;
+            v1141 = v1014;
+            v1142 = v1077;
+            ProcessLists_GetActorTargetinganObject(v1139, (int)(v1142), v1141, v1140);
             v1156 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 80));
             if (v1156 != (unsigned int)0) {
-                v1157 = (__int64)(v1011);
-                v1158 = (unsigned int)(v1156);
+                v1157 = v1011;
+                v1158 = v1156;
                 do {
-                    v1159 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 64));
-                    v1160 = (__int64)((__int64)&lframe + (__int64)16);
-                    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1011);
-                    v1161 = (__int64)(v1159 + v1157);
-                    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((__int64)(v1161), (__int64)(v1160));
-                    v1175 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 16));
+                    v1159 = *(__int64*)((char*)((__int64)&lframe) + 64);
+                    v1160 = (__int64)&lframe + (__int64)16;
+                    *(__int64*)((char*)((__int64)&lframe) + 16) = v1011;
+                    v1161 = v1159 + v1157;
+                    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(v1161, v1160);
+                    v1175 = *(__int64*)((char*)((__int64)&lframe) + 16);
                     if (v1175 != (__int64)0) {
-                        v1176 = (__int64)(*(__int64*)((char*)(v1175) + 768));
-                        v1177 = (unsigned int)((int)(*(int*)BSUntypedPointerHandle_21_5_hNull));
-                        v1178 = (unsigned int)(v1177);
+                        v1176 = *(__int64*)((char*)(v1175) + 768);
+                        v1177 = (unsigned int)(*(int*)BSUntypedPointerHandle_21_5_hNull);
+                        v1178 = v1177;
                         if (v1176 != (__int64)0) {
                             v1178 = (unsigned int)(*(int*)((char*)(v1176) + 48));
                         }
-                        v1179 = (__int64)(v1011);
-                        v1180 = (__int64)((v1178 != (unsigned int)0) ? v1014 : v1179);
+                        v1179 = v1011;
+                        v1180 = (v1178 != (unsigned int)0) ? v1014 : v1179;
                         if (v1176 != (__int64)0) {
                             if (v1180 != (__int64)0) {
-                                t35 = (int)((int)*(int*)((char*)(v1180) + 40) & (int)1023);
-                                if (t35 == (int)0) {
+                                t35 = *(int*)((char*)(v1180) + 40) & 1023;
+                                if (t35 == 0) {
                                     v_lh2 = (int)(v1177);
                                     goto LCopy;
                                 }
                             }
-                            v1181 = (__int64)((__int64)&v_lh2);
-                            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((__int64)(v1181), (__int64)(v1180), (__int64)(v1176));
+                            v1181 = (__int64)&v_lh2;
+                            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(v1181, v1180, v1176);
                             LCopy:;
-                            v1195 = (__int64)(*(__int64*)((char*)(v1175) + 768));
-                            v1196 = (__int64)((__int64)&v_lh2);
-                            v1197 = (__int64)(v1175);
-                            AIProcess_SetTarget((__int64)(v1195), (__int64)(v1197), (__int64)(v1196));
+                            v1195 = *(__int64*)((char*)(v1175) + 768);
+                            v1196 = (__int64)&v_lh2;
+                            v1197 = v1175;
+                            AIProcess_SetTarget(v1195, v1197, v1196);
                         }
-                        v1211 = (__int64)(v1175 + (__int64)32);
-                        v1212 = (unsigned int)(v1012);
-                        t43 = (__int64)((__int64)&*(int*)((char*)(v1211) + 8));
+                        v1211 = v1175 + (__int64)32;
+                        v1212 = v1012;
+                        t43 = (__int64)&*(int*)((char*)(v1211) + 8);
                         interlockedDecrement = (int)_InterlockedDecrement((long*)(t43));
-                        t45 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
+                        t45 = interlockedDecrement & (unsigned int)1023;
                         if (t45 == (unsigned int)0) {
-                            v1215 = (__int64)(*(__int64*)((char*)(v1211)));
+                            v1215 = *(__int64*)((char*)(v1211));
                             ((NiRefObject*)(v1211))->DeleteThis();
                         }
                     }
-                    v1157 = (__int64)(v1157 + (__int64)4);
-                    v1158 = (__int64)(v1158 - (__int64)1);
+                    v1157 = v1157 + (__int64)4;
+                    v1158 = v1158 - (__int64)1;
                 } while (v1158 != (__int64)0);
-                v1076 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 8));
+                v1076 = *(__int64*)((char*)((__int64)&lframe) + 8);
             }
-            if ((__int64)*(__int64*)((char*)((__int64)&lframe) + 64) != v1011) {
-                v1230 = (__int64)((__int64)&lframe + (__int64)56);
-                BSScrapArrayAllocator_Deallocate((__int64)(v1230));
+            if (*(__int64*)((char*)((__int64)&lframe) + 64) != v1011) {
+                v1230 = (__int64)&lframe + (__int64)56;
+                BSScrapArrayAllocator_Deallocate(v1230);
                 *(int*)((char*)((__int64)&lframe) + 80) = (int)((unsigned int)(v1011));
             }
-            v1244 = (__int64)((__int64)&lframe + (__int64)80);
-            BSTArrayBase_dtor((__int64)(v1244));
-            v1258 = (__int64)(v1076 + (__int64)32);
-            v1259 = (unsigned int)(v1012);
-            t52 = (__int64)((__int64)&*(int*)((char*)(v1258) + 8));
+            v1244 = (__int64)&lframe + (__int64)80;
+            BSTArrayBase_dtor(v1244);
+            v1258 = v1076 + (__int64)32;
+            v1259 = v1012;
+            t52 = (__int64)&*(int*)((char*)(v1258) + 8);
             interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t52));
-            t54 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
+            t54 = interlockedDecrement2 & (unsigned int)1023;
             if (t54 == (unsigned int)0) {
-                v1262 = (__int64)(*(__int64*)((char*)(v1258)));
+                v1262 = *(__int64*)((char*)(v1258));
                 ((vc2*)(v1258))->DeleteThis();
             }
-            v1015 = (unsigned int)((int)(aicount));
+            v1015 = (unsigned int)(aicount);
         }
     }
     LType:;
-    v1276 = (__int64)(*(__int64*)((char*)(v1013)));
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1276);
+    v1276 = *(__int64*)((char*)(v1013));
+    *(__int64*)((char*)((__int64)&lframe) + 24) = v1276;
     if (v1276 != (__int64)0) {
-        t58 = (__int64)((__int64)&*(int*)((char*)(v1276)));
+        t58 = (__int64)&*(int*)((char*)(v1276));
         t60 = (int)_InterlockedIncrement((long*)(t58));
     }
-    v1277 = (__int64)((__int64)(apOldContainer));
-    v1278 = (__int64)((__int64)(apObj));
-    v1279 = (__int64)((__int64)&lframe + (__int64)24);
-    v1280 = (unsigned int)(v1015);
-    v1281 = (__int64)(v1014);
-    TESObjectREFR_AddBoundObjectItem((__int64)(v1281), (__int64)(v1278), (__int64)(v1279), (int)((int)(v1280)), (__int64)(v1277));
-    v1295 = (__int64)((__int64)(*(__int64*)TESObjectREFR_pPlayerRefr));
-    v1296 = (__int64)((__int64)(apObj));
+    v1277 = apOldContainer;
+    v1278 = apObj;
+    v1279 = (__int64)&lframe + (__int64)24;
+    v1280 = v1015;
+    v1281 = v1014;
+    TESObjectREFR_AddBoundObjectItem(v1281, v1278, v1279, (int)(v1280), v1277);
+    v1295 = *(__int64*)TESObjectREFR_pPlayerRefr;
+    v1296 = apObj;
     if (v1014 == v1295) {
-        if ((unsigned char)*(unsigned char*)((char*)(v1296) + 26) == (unsigned char)44) {
-            std::atomic_signal_fence(std::memory_order_seq_cst); v1297 = (__int64)((__int64)(*(__int64*)pPlayer));
-            v1298 = (__int64)(*(__int64*)((char*)(v1297) + 768));
+        if (*(unsigned char*)((char*)(v1296) + 26) == (unsigned char)44) {
+            std::atomic_signal_fence(std::memory_order_seq_cst); v1297 = *(__int64*)pPlayer;
+            v1298 = *(__int64*)((char*)(v1297) + 768);
             if (v1298 != (__int64)0) {
-                v1299 = (unsigned int)((int)(*(int*)BGSEquipIndex_DEFAULT));
-                v1304 = (__int64)AIProcess_GetCurrentAmmo((__int64)(v1298), (int)((int)(v1299)));
-                v1296 = (__int64)((__int64)(apObj));
-                v1297 = (__int64)((__int64)(*(__int64*)pPlayer));
-                v1295 = (__int64)((__int64)(*(__int64*)TESObjectREFR_pPlayerRefr));
+                v1299 = (unsigned int)(*(int*)BGSEquipIndex_DEFAULT);
+                v1304 = AIProcess_GetCurrentAmmo(v1298, (int)(v1299));
+                v1296 = apObj;
+                v1297 = *(__int64*)pPlayer;
+                v1295 = *(__int64*)TESObjectREFR_pPlayerRefr;
             } else {
-                v1304 = (__int64)(v1011);
+                v1304 = v1011;
             }
             if (v1304 == v1296) {
-                v1313 = (__int64)(*(__int64*)((char*)(v1014)));
-                v1314 = (unsigned int)((unsigned int)0);
-                v1315 = (__int64)(v1014);
-                v1320 = (__int64)((TESObjectREFR*)(v1315))->GetBiped((int)((int)(v1314)), (__int64)(v1295));
-                v1329 = (unsigned int)((int)(*(int*)BGSEquipIndex_DEFAULT));
-                v1330 = (unsigned int)((unsigned int)0);
-                v1331 = (__int64)(v1320);
-                v1332 = (__int64)(v1297);
-                Actor_AdjustArrowsInQuiver((__int64)(v1332), (__int64)(v1331), (int)((int)(v1329)), (int)((int)(v1330)));
-                v1296 = (__int64)((__int64)(apObj));
-                v1295 = (__int64)((__int64)(*(__int64*)TESObjectREFR_pPlayerRefr));
+                v1313 = *(__int64*)((char*)(v1014));
+                v1314 = (unsigned int)0;
+                v1315 = v1014;
+                v1320 = ((TESObjectREFR*)(v1315))->GetBiped((int)(v1314), v1295);
+                v1329 = (unsigned int)(*(int*)BGSEquipIndex_DEFAULT);
+                v1330 = (unsigned int)0;
+                v1331 = v1320;
+                v1332 = v1297;
+                Actor_AdjustArrowsInQuiver(v1332, v1331, (int)(v1329), (int)(v1330));
+                v1296 = apObj;
+                v1295 = *(__int64*)TESObjectREFR_pPlayerRefr;
             }
         }
     }
-    v1346 = (__int64)(*(__int64*)((char*)(v1014) + 768));
+    v1346 = *(__int64*)((char*)(v1014) + 768);
     if (v1346 != (__int64)0) {
-        if ((unsigned char)*(unsigned char*)((char*)(v1296) + 26) == (unsigned char)44) {
-            v1348 = (__int64)((__int64)&apObj);
-            v1349 = (__int64)((__int64)&lframe + (__int64)32);
-            v1350 = (unsigned char)((unsigned char)43);
-            *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1348);
-            v1351 = (__int64)((__int64)&lframe + (__int64)40);
-            *(__int64*)((char*)((__int64)&lframe) + 48) = (__int64)(v1014);
-            *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(v1351);
-            AIProcess_ForEachEquippedItem_lambda_407bcde5((__int64)(v1346), (unsigned char)(v1350), (__int64)(v1349));
-            v1296 = (__int64)((__int64)(apObj));
-            v1295 = (__int64)((__int64)(*(__int64*)TESObjectREFR_pPlayerRefr));
+        if (*(unsigned char*)((char*)(v1296) + 26) == (unsigned char)44) {
+            v1348 = (__int64)&apObj;
+            v1349 = (__int64)&lframe + (__int64)32;
+            v1350 = (unsigned char)43;
+            *(__int64*)((char*)((__int64)&lframe) + 40) = v1348;
+            v1351 = (__int64)&lframe + (__int64)40;
+            *(__int64*)((char*)((__int64)&lframe) + 48) = v1014;
+            *(__int64*)((char*)((__int64)&lframe) + 32) = v1351;
+            AIProcess_ForEachEquippedItem_lambda_407bcde5(v1346, v1350, v1349);
+            v1296 = apObj;
+            v1295 = *(__int64*)TESObjectREFR_pPlayerRefr;
         }
     }
     if (v1277 != (__int64)0) {
         v1365 = (unsigned int)(*(int*)((char*)(v1014) + 16));
-        v1366 = (unsigned int)(v1365 >> (unsigned char)11);
+        v1366 = v1365 >> (unsigned char)11;
         t86 = (unsigned char)((unsigned char)(v1366) & (unsigned char)1);
         if (t86 == (unsigned char)0) {
-            v1367 = (__int64)(((unsigned char)*(unsigned char*)((char*)(v1277) + 26) == (unsigned char)65) ? v1277 : v1011);
+            v1367 = (*(unsigned char*)((char*)(v1277) + 26) == (unsigned char)65) ? v1277 : v1011;
             if (v1367 != (__int64)0) {
                 v1368 = (unsigned int)(*(int*)((char*)(v1367) + 16));
-                v1369 = (unsigned int)(v1368 >> (unsigned char)11);
+                v1369 = v1368 >> (unsigned char)11;
                 t90 = (unsigned char)((unsigned char)(v1369) & (unsigned char)1);
                 if (t90 == (unsigned char)0) {
                     v1370 = (unsigned int)(*(unsigned char*)((char*)(v1296) + 26));
                     if (v1370 != (unsigned int)29) {
                         if (v1370 != (unsigned int)43) goto L140d9039d;
                         v1371 = (unsigned int)(*(int*)((char*)(v1296) + 680));
-                        v1372 = (unsigned int)(v1371 >> (unsigned char)13);
+                        v1372 = v1371 >> (unsigned char)13;
                         t94 = (unsigned char)((unsigned char)(v1372) & (unsigned char)1);
                         if (t94 != (unsigned char)0) goto L140d9039d;
                     }
@@ -22517,20 +22491,20 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
                         if (v1277 != v1295) goto L140d9039d;
                     }
                     v1373 = (unsigned int)(*(int*)((char*)(v1014) + 720));
-                    v1374 = (unsigned int)(v1373 >> (unsigned char)26);
+                    v1374 = v1373 >> (unsigned char)26;
                     t98 = (unsigned char)((unsigned char)(v1374) & (unsigned char)1);
                     if (t98 == (unsigned char)0) {
                         v1375 = (unsigned int)(*(int*)((char*)(v1367) + 720));
-                        v1376 = (unsigned int)(v1375 >> (unsigned char)26);
+                        v1376 = v1375 >> (unsigned char)26;
                         t100 = (unsigned char)((unsigned char)(v1376) & (unsigned char)1);
                         if (t100 == (unsigned char)0) goto L140d9039d;
                     }
-                    v1377 = (__int64)((v1014 != v1295) ? v1014 : v1367);
-                    v1378 = (__int64)(*(__int64*)((char*)(v1377) + 768));
+                    v1377 = (v1014 != v1295) ? v1014 : v1367;
+                    v1378 = *(__int64*)((char*)(v1377) + 768);
                     if (v1378 != (__int64)0) {
-                        if ((unsigned char)*(unsigned char*)((char*)(v1378) + 223) <= (unsigned char)1) {
-                            v1379 = (unsigned int)((int)577);
-                            AIProcess_Set3DUpdateFlag((__int64)(v1378), (int)((int)(v1379)));
+                        if (*(unsigned char*)((char*)(v1378) + 223) <= (unsigned char)1) {
+                            v1379 = (unsigned int)(577);
+                            AIProcess_Set3DUpdateFlag(v1378, (int)(v1379));
                         }
                     }
                 }
@@ -22538,22 +22512,22 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
         }
     }
     L140d9039d:;
-    v1393 = (__int64)(*(__int64*)((char*)(v1013)));
+    v1393 = *(__int64*)((char*)(v1013));
     if (v1393 != (__int64)0) {
-        t109 = (__int64)((__int64)&*(int*)((char*)(v1393)));
+        t109 = (__int64)&*(int*)((char*)(v1393));
         t111 = (int)_InterlockedDecrement((long*)(t109));
-        if (t111 == (int)0) {
-            v1397 = (__int64)(v1393);
-            ExtraDataList_dtor((__int64)(v1397));
-            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                v1411 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                v1412 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                MemoryManager_UpdateInitState((__int64)(v1412), (__int64)(v1411));
+        if (t111 == 0) {
+            v1397 = v1393;
+            ExtraDataList_dtor(v1397);
+            if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                v1411 = (__int64)MemoryManager_Instance_uiinitFence;
+                v1412 = (__int64)MemoryManager_Instance_cbuffer;
+                MemoryManager_UpdateInitState(v1412, v1411);
             }
-            v1426 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            v1427 = (unsigned int)((unsigned int)0);
-            v1428 = (__int64)(v1393);
-            MemoryManager_Deallocate((__int64)(v1426), (__int64)(v1428), (int)((int)(v1427)));
+            v1426 = (__int64)MemoryManager_Instance_cbuffer;
+            v1427 = (unsigned int)0;
+            v1428 = v1393;
+            MemoryManager_Deallocate(v1426, v1428, (int)(v1427));
         }
     }
     return;
@@ -22895,7 +22869,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
+          (out.m_pObject->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -24018,7 +23992,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned int)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) !=
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) !=
             iIndex)
       spSmartPointerOut = 0;
   } else {
@@ -24540,7 +24514,6 @@ int Actor_GetCurrentCollisionGroup(Actor* obj)
         __int64 first;
         __int64 second;
     } locals;
-    __int64 value;
     __int64 value2;
     __int64 charController;
     __int64 ptr;
@@ -24548,14 +24521,12 @@ int Actor_GetCurrentCollisionGroup(Actor* obj)
     AIProcess* pCurrentProcess2;
     __int64 charController2;
     int value7;
-    __int64 ptr2;
-    unsigned int result;
     __int64 ptr3;
     __int64 value8;
-    value = (__int64)&locals.second;
+    __int64 value = (__int64)&locals.second;
     locals.second = 0;
     if (Actor_GetMount(obj, value) != 0) {
-        value2 = *(__int64*)((char*)(__int64)locals.second + 0x300);
+        value2 = *(__int64*)((char*)locals.second + 0x300);
         if (value2 != 0) {
             charController = AIProcess_GetCharController(value2);
             if (charController != 0) {
@@ -24578,8 +24549,8 @@ int Actor_GetCurrentCollisionGroup(Actor* obj)
     value7 = 0;
     ptr = (__int64)&value7;
     done:
-    ptr2 = locals.second;
-    result = *(unsigned short*)((char*)ptr + 2);
+    __int64 ptr2 = locals.second;
+    unsigned int result = *(unsigned short*)((char*)ptr + 2);
     if (ptr2 != 0) {
         ptr3 = ptr2 + 32;
         ((BSHandleRefObject *)ptr3)->DecRefCount();
@@ -25161,19 +25132,18 @@ int64_t AIProcess_GetPackageThatIsRunning_2(int64_t);
 bool Actor::IsFleeing()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *this_00;
     bool v1;
     struct { int64_t v; } w_v2;
 
-    this_00 = *(uint8_t **)(self + 0x328);
-    if (((this_00 != (uint8_t *)0x0) && (this_00[0x18c] == (uint8_t)0x0)) && (this_00[0x18b] == (uint8_t)0x0)) {
+    uint8_t *this_00 = *(uint8_t **)(self + 0x328);
+    if (((this_00 != nullptr) && (this_00[0x18c] == (uint8_t)0x0)) && (this_00[0x18b] == (uint8_t)0x0)) {
         v1 = ((CombatController *)(this_00))->IsFleeing();
         return v1;
     }
-    if ((*(uint8_t ***)(self + 0x300) != (uint8_t **)0x0) && (v1 = ((AIProcess *)(*(uint8_t ***)(self + 0x300)))->GetFleeing(), v1)) {
+    if ((*(uint8_t ***)(self + 0x300) != nullptr) && (v1 = ((AIProcess *)(*(uint8_t ***)(self + 0x300)))->GetFleeing(), v1)) {
         return true;
     }
-    if (((*(int64_t *)(self + 0x300) != 0) && (w_v2.v = AIProcess_GetPackageThatIsRunning_2(*(int64_t *)(self + 0x300)), w_v2.v != 0)) && ((*(char *)(w_v2.v + 0x24) == '\x16' || (*(char *)(w_v2.v + 0x24) == '\n')))) {
+    if (((*(int64_t *)(self + 0x300) != 0) && (w_v2.v = AIProcess_GetPackageThatIsRunning_2(*(int64_t *)(self + 0x300)), w_v2.v != 0)) && (*(char *)(w_v2.v + 0x24) == '\x16' || (*(char *)(w_v2.v + 0x24) == '\n'))) {
         return true;
     }
     return false;
@@ -26143,7 +26113,6 @@ void Actor_SetEditorLocation();
 void Actor_SetActorStartingPosition(void)
 {
     Actor_SetEditorLocation();
-    return;
 }
 
 // @f4 0x140d98240  game/ai/Actor.cpp:28179
@@ -26498,8 +26467,7 @@ unsigned char Actor::IsCloseToGround(float afHeight)
 	if (u3002)
 	{
 	unsigned __int64 charController = AIProcess_GetCharController(u3002);
-	Result1* v2;
-	v2 = (Result1*)charController;
+	Result1* v2 = (Result1*)charController;
 	if (charController)
 	{
 	kLocal8.u0 = 0x13;
@@ -26510,7 +26478,7 @@ unsigned char Actor::IsCloseToGround(float afHeight)
 	bhkCharacterController_GetPosition_NiPoint3(charController, &charPos);
 	return afHeight >= (fa82 - charPos.z);
 	}
-	v2 = (Result1*)pbip;
+	v2 = pbip;
 	}
 	return 1;
 	}
@@ -27713,7 +27681,7 @@ void Actor_HideDismemberedLimb(__int64 obj, int aeLimbIndex, __int64 apDismember
                 NiNode_ForEachChild_lambda_b643950f(sixth2, ninth2);
                 if (value7 != 0) {
                     if (aeLimbIndex == BGSBodyPartDefs::LIMB_HEAD_1) {
-                        BGSBodyPart_HideShowMeatcap(value7, (unsigned int)*(unsigned char*)((char*)(__int64)brefreshClothExtraDataCache.seventh + 0x120), 101, 1, 0);
+                        BGSBodyPart_HideShowMeatcap(value7, (unsigned int)*(unsigned char*)((char*)brefreshClothExtraDataCache.seventh + 0x120), 101, 1, 0);
                     }
                 }
                 if (brefreshClothExtraDataCache.first != 0) {
@@ -27722,7 +27690,6 @@ void Actor_HideDismemberedLimb(__int64 obj, int aeLimbIndex, __int64 apDismember
             }
         }
     }
-    return;
 }
 }   // namespace ns_Actor_HideDismemberedLimb
 
@@ -28916,12 +28883,12 @@ static __forceinline void StoreFallback(__int64& out, __int64 actorValue, int& z
     out = actorValue;
     zero = 0;
     selfValue = self;
-    result = (__int64)Actor_CalculateFactionFightReaction((__int64)selfValue, (__int64)out, (int)((int)zero));
+    result = Actor_CalculateFactionFightReaction(selfValue, out, zero);
 }
 
 static __forceinline bool IsNotReady(__int64 state)
 {
-    return (unsigned int)(state) != (int)4;
+    return (unsigned int)(state) != 4;
 }
 
 __int64 Actor_GetFactionFightReaction(Actor* self, Actor* apActor)
@@ -28958,8 +28925,8 @@ __int64 Actor_GetFactionFightReaction(Actor* self, Actor* apActor)
                             sharedResult = (unsigned int)(pknowledge->eFactionFightReaction);
                             if (IsNotReady(sharedResult))
                                 goto fallbackLabel;
-                            __int64 tailResult = (__int64)ActorKnowledge_CalculateFightReaction((__int64)knowledgeResult);
-                            result = (__int64)(tailResult);
+                            __int64 tailResult = ActorKnowledge_CalculateFightReaction((__int64)knowledgeResult);
+                            result = tailResult;
                             return result;
                         }
                     }
@@ -28969,7 +28936,7 @@ __int64 Actor_GetFactionFightReaction(Actor* self, Actor* apActor)
         StoreFallback(out, reinterpret_cast<__int64>(actorCopy), zero, selfLocal, reinterpret_cast<__int64>(selfCopy), sharedResult);
 fallbackLabel:;
     }
-    result = (__int64)(sharedResult);
+    result = sharedResult;
     return result;
 }
 }   // namespace ns_Actor_GetFactionFightReaction
@@ -29700,18 +29667,17 @@ int Actor_GetFactionRank(int64_t self,uint64_t apFaction,bool abPC)
 
 {
   char factionRank;
-  int64_t spExtraList_pPtr2;
   int aiStackX_8 [2];
 
   aiStackX_8[0] = -1;
-  spExtraList_pPtr2 = ExtraDataList_GetFactionChangesExtra((uint64_t)(*(uint64_t *)&((fields::Actor *)self)->spExtraList_pPtr));
+  int64_t spExtraList_pPtr2 = ExtraDataList_GetFactionChangesExtra(*(uint64_t *)&((fields::Actor *)self)->spExtraList_pPtr);
   if (spExtraList_pPtr2 != 0) {
-    factionRank = (char)(ExtraFactionChanges_GetFactionRank((uint64_t)(spExtraList_pPtr2),(uint64_t)(apFaction),(uint64_t)(aiStackX_8)));
+    factionRank = (char)(ExtraFactionChanges_GetFactionRank((uint64_t)(spExtraList_pPtr2),apFaction,(uint64_t)(aiStackX_8)));
     if (factionRank != '\0') {
       return aiStackX_8[0];
     }
   }
-  factionRank = (char)(TESActorBaseData_GetFactionRank((uint64_t)(*(int64_t *)&((fields::Actor *)self)->data_pObjectReference + 0x68),(uint64_t)(apFaction),(uint64_t)(abPC)));
+  factionRank = (char)(TESActorBaseData_GetFactionRank((uint64_t)(*(int64_t *)&((fields::Actor *)self)->data_pObjectReference + 0x68),apFaction,(uint64_t)(abPC)));
   return (int)factionRank;
 }
 }   // namespace ns_Actor_GetFactionRank
@@ -29724,14 +29690,13 @@ void Actor_ModFactionRank(uint64_t self,int64_t apFaction,char acModify,uint8_t 
 {
   int iCurrRank;
 
-  if ((apFaction != 0) && (iCurrRank = Actor_GetFactionRank((uint64_t)(self), (uint64_t)(apFaction), (uint64_t)(abPC)), -1 < iCurrRank)) {
-    iCurrRank = iCurrRank + acModify;
+  if ((apFaction != 0) && (iCurrRank = Actor_GetFactionRank(self, (uint64_t)(apFaction), (uint64_t)(abPC)), -1 < iCurrRank)) {
+    iCurrRank += acModify;
     if (iCurrRank < 0) {
       iCurrRank = 0;
     }
-    Actor_SetFactionRank((uint64_t)(self), (uint64_t)(apFaction), (uint32_t)(iCurrRank));
+    Actor_SetFactionRank(self, (uint64_t)(apFaction), (uint32_t)(iCurrRank));
   }
-  return;
 }
 
 // @f4 0x140da4260  game/ai/Actor.cpp:24419
@@ -29835,7 +29800,7 @@ unsigned char Actor_IsUnique()
 	if (v0)
 	{
 	unsigned int v1 = v0->actorData_iActorBaseFlags >> 5;
-	if (((unsigned char)(v1) & 1))
+	if ((unsigned char)(v1) & 1)
 	{
 	return 1;
 	}
@@ -29909,7 +29874,7 @@ bool Actor::Actor_ShouldQueueEquipObject(TESBoundObject* apObject) const
     case PROJ_ID:
         if (pCurrentProcess == nullptr
             || pCurrentProcess->ucProcessLevel > 1
-            || *(unsigned int*)((unsigned __int64)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer + 0x1e0) > 0
+            || *(unsigned int*)(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer + 0x1e0) > 0
             || ((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1) != 0
             || (ExtraDataList_HasExtra(spExtraList, EXTRA_POWER_ARMOR)
                 && ExtraDataList_GetPowerArmorState(spExtraList) != 2))
@@ -30109,7 +30074,7 @@ void Actor::SetEquipStateLocked(TESBoundObject* apObject, bool abLock)
 namespace ns_Actor_AddFaction {
 struct ExtraDataList;
 struct ExtraInventory;
-struct InventoryItem;
+struct TESFaction;
 
 struct TESActorBaseData
 {
@@ -30153,17 +30118,17 @@ struct Actor
         return *reinterpret_cast<ExtraDataList**>(storage + ExtraListOffset);
     }
 
-    void Actor_AddFaction(InventoryItem* item, int flags);
+    void Actor_AddFaction(TESFaction* item, int flags);
 };
 
 bool TESActorBaseData_GetUsesLeveledTemplate(TESActorBaseData* inventory, int32_t index);
-void TESActorBaseData_SetFactionRank(TESActorBaseData* inventory, InventoryItem* item, uint8_t option);
+void TESActorBaseData_SetFactionRank(TESActorBaseData* inventory, TESFaction* item, uint8_t option);
 ExtraInventory* ExtraDataList_GetFactionChangesExtra(ExtraDataList* list);
 void ExtraDataList_AddFactionChangesExtra(ExtraDataList* list);
-void ExtraFactionChanges_AddToFaction(ExtraInventory* inventory, InventoryItem* item, uint32_t flags);
+void ExtraFactionChanges_AddToFaction(ExtraInventory* inventory, TESFaction* item, uint32_t flags);
 void Actor_UpdateCachedFactionData(Actor* reference);
 
-void Actor::Actor_AddFaction(InventoryItem* apFaction, int aiRank)
+void Actor::Actor_AddFaction(TESFaction* apFaction, int aiRank)
 {
     InventoryOwner* pnpc = GetOwner();
     if (pnpc->GetInventory()->UsesBaseStorage() &&
@@ -30219,12 +30184,10 @@ void* Actor_GetCrimeTrackingFaction(Actor*);  // Actor::GetCrimeTrackingFaction 
 // src: PDB 1.10.155 (function name, parameter names, class names)
 bool Actor::IsInFaction(void* apFaction)
 {
-    bool binfaction;
     bool found;
-    void* object;
 
-    object = ExtraDataList_GetFactionChangesExtra(this->spExtraList_pPtr);
-    binfaction = TESActorBaseData_IsInFaction(this->data_pObjectReference->unknown068, apFaction);
+    void* object = ExtraDataList_GetFactionChangesExtra(this->spExtraList_pPtr);
+    bool binfaction = TESActorBaseData_IsInFaction(this->data_pObjectReference->unknown068, apFaction);
     if (object != NULL)
     {
         found = ExtraFactionChanges_GetIsExpelled(object, apFaction);
@@ -30585,7 +30548,7 @@ void Actor::CreateBloodOnWeapon(float afDamage, const HitData& arHitData, Actor*
     if (bDisableAllGore_uValue_str != 0)
         return;
 
-    AIProcess* pprocess = (AIProcess*)this->pCurrentProcess;
+    AIProcess* pprocess = this->pCurrentProcess;
     BGSEquipIndex equipIndex = arHitData.EquipIndex;
     if (apTarget == nullptr)
         return;
@@ -31020,7 +30983,7 @@ uint64_t AIProcess_GetPerkRank(AIProcess*, Actor*, uint64_t);
 uint64_t Actor_GetPerkRank(Actor* self, uint64_t apPerk)
 {
     AIProcess* value1 = self->pCurrentProcess;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t callResult1 = AIProcess_GetPerkRank(value1, self, apPerk);
         return static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(callResult1)));
     }

@@ -50,7 +50,7 @@ inline void InitSpinLock(BSSpinLock& aLock)
     aLock.owningThread = 0;
     aLock.lockCount = 0;
     // Q14: the dead read of the whole lock (8 bytes at +0x38) is part of the inlined construction
-    (void)*(BSSpinLock*)&aLock;
+    (void)*&aLock;
 }
 
 // src: PC_PDB_2019 0x141b1aa10
@@ -97,13 +97,13 @@ extern "C" void ZeroOverheadHeap_dtor(ZeroOverheadHeap* self)
 }   // namespace ns_ZeroOverheadHeap_dtor
 
 // @f4 0x141b1ab00  bscore/ZeroOverheadHeap.cpp:53
-struct UnkObject {
+struct ZeroOverheadHeap {
     uint64_t unk00;
     uint64_t iSize;
     void* pName;
 };
 
-void* ZeroOverheadHeap_GetName(UnkObject* self) {
+void* ZeroOverheadHeap_GetName(ZeroOverheadHeap* self) {
     return self->pName;
 }
 

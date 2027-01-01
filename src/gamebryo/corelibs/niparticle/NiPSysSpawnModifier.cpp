@@ -8,7 +8,7 @@
 
 // @f4 0x141c78df0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:253
 struct Object;
-struct Arg1;
+struct NiPSysSpawnModifier;
 
 struct Object
 {
@@ -24,7 +24,7 @@ struct Object
 	unsigned int u48;
 };
 
-struct Arg1
+struct NiPSysSpawnModifier
 {
 	char pad00[0x30];
 	unsigned short m_usNumSpawnGenerations;
@@ -40,13 +40,13 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysSpawnModifier_CopyMembers(Object* apThis, Arg1* pkDest)
+void NiPSysSpawnModifier_CopyMembers(Object* apThis, NiPSysSpawnModifier* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->m_usNumSpawnGenerations = (unsigned short)apThis->u30;
+	pkDest->m_usNumSpawnGenerations = apThis->u30;
 	pkDest->m_fPercentageSpawned = apThis->m_fPercentageSpawned;
-	pkDest->m_usMinNumToSpawn = (unsigned short)apThis->u38;
-	pkDest->m_usMaxNumToSpawn = (unsigned short)apThis->u3a;
+	pkDest->m_usMinNumToSpawn = apThis->u38;
+	pkDest->m_usMaxNumToSpawn = apThis->u3a;
 	pkDest->m_fSpawnSpeedChaos = apThis->m_fSpawnSpeedChaos;
 	pkDest->m_fSpawnDirChaos = apThis->m_fSpawnDirChaos;
 	pkDest->m_fLifeSpan = apThis->m_fLifeSpan;
@@ -111,7 +111,6 @@ void NiPSysModifier_LinkObject();
 void NiPSysSpawnModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c78f80  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:292
@@ -120,7 +119,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysSpawnModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c78f90  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:297
@@ -301,7 +299,6 @@ void NiPSysSpawnModifier_CreateObject();
 void CreateNS_NiPSysSpawnModifier_Create(void)
 {
     NiPSysSpawnModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c793a0

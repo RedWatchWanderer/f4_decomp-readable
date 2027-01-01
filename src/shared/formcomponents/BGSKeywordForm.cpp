@@ -715,7 +715,7 @@ void BGSKeywordForm_ForEachKeyword_FindKeywordFTor(BGSKeywordForm *form, FindKey
       arFunc->uiRunningIndex = ++uiRunningIndex;
       if (notFound != 1)
         idx = form->uiNumKeywords;
-      idx = idx + 1;
+      ++idx;
     }
     while (idx < form->uiNumKeywords);
   }

@@ -18,7 +18,6 @@
 namespace ns_hkDisplayCapsule_ctor {
 struct hkDisplayCapsule;
 struct hkVector4f;
-struct Object3;
 
 struct hkDisplayCapsule
 {
@@ -45,10 +44,6 @@ struct hkVector4f
     __m128 m_quad; // +0x0
 };
 
-struct Object3
-{
-    __m128 m_quad; // +0x0
-};
 
 
 extern __m128 g_vectorfConstants_29_m128_f32_0;
@@ -57,7 +52,7 @@ extern __m128 g_vectorfConstants_31_m128_f32_0;
 extern unsigned char hkDisplayGeometry_vftable[];
 extern unsigned char hkDisplayCapsule_vftable[];
 
-hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, const hkVector4f& top, Object3* bottom, float radius, int numSides, int numHeightSegments)
+hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, const hkVector4f& top, hkVector4f* bottom, float radius, int numSides, int numHeightSegments)
 {
     apThis->m_memSizeAndRefCount = 0xffff0001;
     apThis->m_geometry = 0;
@@ -133,7 +128,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void hkDisplayCapsule_buildGeometry(hkDisplayCapsule* apArg1)
 {
     hkGeometry* __restrict value3;
-    hkGeometry* __restrict result2 = (hkGeometry*)(TlsGetValue(hkMemoryRouter_s_memoryRouter))->m58->blockAlloc(0x30);
+    hkGeometry* __restrict result2 = (TlsGetValue(hkMemoryRouter_s_memoryRouter))->m58->blockAlloc(0x30);
     if (0 != result2) {
         result2->m_memSizeAndRefCount = 0xffff0001;
         result2->m0 = hkGeometry_vftable;

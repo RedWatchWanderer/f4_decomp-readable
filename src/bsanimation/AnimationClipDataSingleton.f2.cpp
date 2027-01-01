@@ -140,7 +140,7 @@ unsigned ArrayPartitionRecursive(BSTArray<StringEntry, BSScrapArrayAllocator>& a
 
 
 // Private stand-in until include/ has the type; the field names are our own words.
-struct Float4
+struct NiQuaternion
 {
     float m_fW;
     float m_fX;
@@ -148,7 +148,7 @@ struct Float4
     float m_fZ;
 };
 
-bool NiQuaternion_operator_eq(const Float4& left, const Float4& right)
+bool NiQuaternion_operator_eq(const NiQuaternion& left, const NiQuaternion& right)
 {
     return left.m_fW == right.m_fW && left.m_fX == right.m_fX && left.m_fY == right.m_fY && left.m_fZ == right.m_fZ;
 }

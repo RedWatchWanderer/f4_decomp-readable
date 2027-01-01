@@ -980,9 +980,8 @@ struct vc0 {
 
 void BSIMusicType_Finish(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoFinish();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoFinish();
 }
 
 // @f4 0x1424881e0  bscore/BSTArray.inl:481
@@ -1201,14 +1200,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSMusicEvent;
 class BSTEventSource_BSMusicEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSMusicEvent* source) = 0;
+    virtual int ProcessEvent(const BSMusicEvent* event, BSTEventSource_BSMusicEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1221,12 +1220,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSMusicEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSMusicEvent_Notify(const BSMusicEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSMusicEvent::BSTEventSource_BSMusicEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSMusicEvent::BSTEventSource_BSMusicEvent_Notify(const BSMusicEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

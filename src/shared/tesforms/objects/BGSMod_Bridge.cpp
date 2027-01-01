@@ -81,14 +81,18 @@ bool BGSMod_Property_CompareEQ_int(const LocalS *a, const LocalS *b)
 
 // @f4 0x1402f0990  shared/tesforms/objects/BGSMod_Bridge.cpp:40
 // Item compared by the id at 0x08.
-struct IdItem
+namespace BGSMod {
+namespace Filter {
+struct Value
 {
     void* unk00;
     uint32_t id;  // 0x08
 };
+}
+}
 
 // Returns whether the two items have different ids.
-bool BGSMod_Property_CompareNE_int(const IdItem* first, const IdItem* second)
+bool BGSMod_Property_CompareNE_int(const BGSMod::Filter::Value* first, const BGSMod::Filter::Value* second)
 {
     return second->id != first->id;
 }
@@ -140,13 +144,13 @@ bool IsRecordValueLess(const Record* aValue, const Record* apTest)
 
 // @f4 0x1402f09d0  shared/tesforms/objects/BGSMod_Bridge.cpp:68
 // A comparable engine record: the value tested by this routine sits at offset 8.
-struct SortRecord {
+struct BGSMod_Filter_Value {
     void* unk00;
     int32_t value;
 };
 
 // Returns true when the second record's value is not less than the first's.
-bool BGSMod_Property_CompareGE_int(SortRecord* first, SortRecord* second) {
+bool BGSMod_Property_CompareGE_int(BGSMod_Filter_Value* first, BGSMod_Filter_Value* second) {
     return second->value >= first->value;
 }
 

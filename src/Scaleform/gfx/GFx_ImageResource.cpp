@@ -183,7 +183,6 @@ struct ImageFileInfoKeyData
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -223,7 +222,7 @@ ImageFileInfoKeyData* Scaleform_GFx_ImageFileInfoKeyData_scalar_deleting_dtor(Im
 	Scaleform_RefCountImpl_Release(u102);
 	}
 	Scaleform_RefCountImplCore_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -280,11 +279,15 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern const uint8_t ImageFileKeyInterface_Instance[];
 
 struct MovieDef;
-struct LoadContext;
+namespace Scaleform {
+namespace GFx {
+struct FileOpener;
+}
+}
 struct LoadOptions;
 
 struct MovieImpl {
-    MovieImpl* Scaleform_GFx_ImageFileInfoKeyData_ctor(MovieDef* def, LoadContext* context, LoadOptions* options, MemoryHeap* heap);
+    MovieImpl* Scaleform_GFx_ImageFileInfoKeyData_ctor(MovieDef* def, Scaleform::GFx::FileOpener* context, LoadOptions* options, MemoryHeap* heap);
     void Scaleform_RefCountImpl_Release();
 };
 
@@ -298,7 +301,7 @@ struct MoviePtr {
 };
 
 // Creates a movie instance on the given heap (or the global one).
-MoviePtr Scaleform_GFx_ImageResource_CreateImageFileKey(MovieDef* pfileInfo, LoadContext* pfileOpener, LoadOptions* pimageCreator, MemoryHeap* pimageHeap) {
+MoviePtr Scaleform_GFx_ImageResource_CreateImageFileKey(MovieDef* pfileInfo, Scaleform::GFx::FileOpener* pfileOpener, LoadOptions* pimageCreator, MemoryHeap* pimageHeap) {
     MemoryHeap* target = pimageHeap ? pimageHeap : Scaleform_Memory_pGlobalHeap;
     void* memory = target->Alloc(0x30, 0);
     MovieImpl* movie = memory ? static_cast<MovieImpl*>(memory)->Scaleform_GFx_ImageFileInfoKeyData_ctor(pfileInfo, pfileOpener, pimageCreator, pimageHeap) : 0;

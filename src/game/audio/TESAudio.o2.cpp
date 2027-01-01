@@ -1523,7 +1523,7 @@ void init_AudioVolumeSettings()
     {
         AudioPrefSetting_ctor(cur);
         cur = (uint8_t*)cur + 0x50;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     atexit_atonexit(atexit_AudioVolumeSettings);
 }
@@ -2448,7 +2448,7 @@ struct SettingObj
 static inline INIPrefSettingCollection* ConstructCollection(void* mem, void* collectionVtbl)
 {
     (*(void**)((uint8_t*)mem + 0x110)) = nullptr;
-    (*(uint8_t*)((uint8_t*)mem + 8)) = 0;
+    (*((uint8_t*)mem + 8)) = 0;
     (*(void**)((uint8_t*)mem + 0x118)) = nullptr;
     (*(void**)((uint8_t*)mem + 0x120)) = nullptr;
     (&((SettingObj*)mem)->vtbl)[0] = (VTable**)collectionVtbl;

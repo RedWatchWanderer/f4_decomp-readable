@@ -187,24 +187,19 @@ static __forceinline void DecRefCount(uint8_t *obj)
 void AbsorbEffect::ModifyOnStart()
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t v3;
     struct { int64_t v; } w_v4;
-    float v5;
-    uint32_t home_8;
-    int64_t spcaster;
 
     ((ValueModifierEffect *)(self))->ValueModifierEffect::ModifyOnStart();
-    home_8 = *(uint32_t *)(self + 0x38);
-    spcaster = 0;
+    uint32_t home_8 = *(uint32_t *)(self + 0x38);
+    int64_t spcaster = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((uint8_t *)&home_8, (uint8_t *)&spcaster);
-    v3 = *(int64_t *)self;
-    v5 = ((ActiveEffect *)(self))->GetMagnitude();
+    int64_t v3 = *(int64_t *)self;
+    float v5 = ((ActiveEffect *)(self))->GetMagnitude();
     w_v4.v = spcaster;
     (*(void (**)(uint8_t *, int64_t, float, uint64_t))(v3 + 0x108))(self,spcaster,-v5,0);
     if (w_v4.v != 0) {
         DecRefCount((uint8_t *)(w_v4.v + 0x20));
     }
-    return;
 }
 }   // namespace ns_AbsorbEffect_ModifyOnStart
 

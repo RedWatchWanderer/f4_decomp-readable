@@ -195,16 +195,13 @@ extern void CombatInventory_ForceEquipmentUpdate(uint64_t);
 
 void CombatBehaviorContextFlee_Enter(void)
 {
-  int64_t value1;
-
-  value1 = *(int64_t *)
+  int64_t value1 = *(int64_t *)
            (*(int64_t *)
              (*(int64_t *)
                &CombatBehaviorController_pCurrentThread + 0x158) + 0x68);
   *(uint8_t *)(*(int64_t *)(value1 + 0x48) + 0x6d) = 1;
   CombatController_ForceUpdateCombatArea((uint64_t)(value1));
-  CombatInventory_ForceEquipmentUpdate((uint64_t)(*(uint64_t *)(value1 + 0x50)));
-  return;
+  CombatInventory_ForceEquipmentUpdate(*(uint64_t *)(value1 + 0x50));
 }
 }   // namespace ns_CombatBehaviorContextFlee_Enter
 
@@ -621,7 +618,7 @@ int CombatBehaviorFlee_lambda_fd3956f0_operator_call(Node** a, Node* arShape) {
 
 // @f4 0x14113d1d0  game/ai/combat/CombatBehaviorFlee.cpp:79
 namespace ns_CombatBehaviorTreeFlee_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeFlee;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -629,12 +626,14 @@ struct TreeNode {
     TreeNode** children;
     uint32_t count, capacity;
 };
-struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase {
     void Release();
+};
 };
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-inline void TreeBranch::Release() {
+inline void CombatBehaviorTree::TreeBuilder::Release() {
     if (data) {
         Deallocate();
         size = 0;
@@ -648,12 +647,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
-TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
-TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(CombatBehaviorTree::TreeBuilder*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeFlee*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -705,7 +704,7 @@ bool RandomBoolChance(float);
 float GetGameSettingValue_float(GameSetting*);
 extern GameSetting fCombatFleePanicChance;
 
-void CombatBehaviorTreeFlee_Initialize(BehaviorTree* tree) {
+void CombatBehaviorTreeFlee_Initialize(CombatBehaviorTreeFlee* tree) {
     EvaluationNode* boost;
     if (EvaluationNode* storage=AllocateNode<EvaluationNode>()) {
         CombatBehaviorTreeNode_ctor(storage);
@@ -831,7 +830,7 @@ void CombatBehaviorTreeFlee_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&checkFlee->name,BSFixedString_ctor_char(&checkFleeName,checkFleeLabel));
     BSFixedString_dtor(&checkFleeName);
     CombatBehaviorTreeNode_AddChild(checkFlee,fleeSelector);
-    TreeBranch fleeSelectorBranch;
+    CombatBehaviorTree::TreeBuilder fleeSelectorBranch;
     CombatBehaviorTree_AddNode(&fleeSelectorBranch,"Flee Selector",fleeSelector);
     EvaluationNode* start;
     if (EvaluationNode* storage=AllocateNode<EvaluationNode>()) {
@@ -884,7 +883,7 @@ void CombatBehaviorTreeFlee_Initialize(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomPanic->name,BSFixedString_ctor_char(&randomPanicName,randomPanicLabel));
     BSFixedString_dtor(&randomPanicName);
     CombatBehaviorTreeNode_AddChild(randomPanic,panic);
-    TreeBranch panicBranch;
+    CombatBehaviorTree::TreeBuilder panicBranch;
     CombatBehaviorTree_AddNode(&panicBranch,"Panic",panic);
     TreeNode* panicSequence;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -902,57 +901,57 @@ void CombatBehaviorTreeFlee_Initialize(BehaviorTree* tree) {
     } else {
         context=0;
     }
-    TreeBranch boostBranch;
-    TreeBranch* boostBranchLink=CombatBehaviorTree_AddNode(&boostBranch,"Boost Confidence",boost);
-    TreeBranch hideBranch;
-    TreeBranch* hideBranchLink=CombatBehaviorTree_AddNode(&hideBranch,"Hide",hide);
-    TreeBranch* hideChildren=CombatBehaviorTree_TreeBuilder_operator_comma(hideBranchLink,boostBranchLink);
-    TreeBranch hideSelectorBranch;
-    TreeBranch* hideSelectorBranchLink=CombatBehaviorTree_AddNode(&hideSelectorBranch,"Hide Selector",hideSelector);
-    TreeBranch* hideSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(hideSelectorBranchLink,hideChildren);
-    TreeBranch turnBranch;
-    TreeBranch* turnBranchLink=CombatBehaviorTree_AddNode(&turnBranch,"Turn Around",turn);
-    TreeBranch trackBranch;
-    TreeBranch* trackBranchLink=CombatBehaviorTree_AddNode(&trackBranch,"Track Target",track);
-    TreeBranch* trackChildren=CombatBehaviorTree_TreeBuilder_operator_comma(trackBranchLink,turnBranchLink);
+    CombatBehaviorTree::TreeBuilder boostBranch;
+    CombatBehaviorTree::TreeBuilder* boostBranchLink=CombatBehaviorTree_AddNode(&boostBranch,"Boost Confidence",boost);
+    CombatBehaviorTree::TreeBuilder hideBranch;
+    CombatBehaviorTree::TreeBuilder* hideBranchLink=CombatBehaviorTree_AddNode(&hideBranch,"Hide",hide);
+    CombatBehaviorTree::TreeBuilder* hideChildren=CombatBehaviorTree_TreeBuilder_operator_comma(hideBranchLink,boostBranchLink);
+    CombatBehaviorTree::TreeBuilder hideSelectorBranch;
+    CombatBehaviorTree::TreeBuilder* hideSelectorBranchLink=CombatBehaviorTree_AddNode(&hideSelectorBranch,"Hide Selector",hideSelector);
+    CombatBehaviorTree::TreeBuilder* hideSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(hideSelectorBranchLink,hideChildren);
+    CombatBehaviorTree::TreeBuilder turnBranch;
+    CombatBehaviorTree::TreeBuilder* turnBranchLink=CombatBehaviorTree_AddNode(&turnBranch,"Turn Around",turn);
+    CombatBehaviorTree::TreeBuilder trackBranch;
+    CombatBehaviorTree::TreeBuilder* trackBranchLink=CombatBehaviorTree_AddNode(&trackBranch,"Track Target",track);
+    CombatBehaviorTree::TreeBuilder* trackChildren=CombatBehaviorTree_TreeBuilder_operator_comma(trackBranchLink,turnBranchLink);
     trackChildren=CombatBehaviorTree_TreeBuilder_operator_comma(trackChildren,hideSelectorChildren);
-    TreeBranch parallelBranch;
-    TreeBranch* parallelBranchLink=CombatBehaviorTree_AddNode(&parallelBranch,"Hide Parallel",parallel);
-    TreeBranch* parallelChildren=CombatBehaviorTree_TreeBuilder_operator_index(parallelBranchLink,trackChildren);
-    TreeBranch boostAfterHideBranch;
-    TreeBranch* boostAfterHideBranchLink=CombatBehaviorTree_AddNode(&boostAfterHideBranch,"Boost Confidence",boostAfterHide);
-    TreeBranch unrestrictedBranch;
-    TreeBranch* unrestrictedBranchLink=CombatBehaviorTree_AddNode(&unrestrictedBranch,"Unrestricted Flee",unrestricted);
-    TreeBranch fleeBranch;
-    TreeBranch* fleeBranchLink=CombatBehaviorTree_AddNode(&fleeBranch,"Flee",flee);
-    TreeBranch coverBranch;
-    TreeBranch* coverBranchLink=CombatBehaviorTree_AddNode(&coverBranch,"Flee To Cover",cover);
-    TreeBranch doorBranch;
-    TreeBranch* doorBranchLink=CombatBehaviorTree_AddNode(&doorBranch,"Flee Through Door",door);
-    TreeBranch allyBranch;
-    TreeBranch* allyBranchLink=CombatBehaviorTree_AddNode(&allyBranch,"Flee To Ally",ally);
-    TreeBranch* allyChildren=CombatBehaviorTree_TreeBuilder_operator_comma(allyBranchLink,doorBranchLink);
+    CombatBehaviorTree::TreeBuilder parallelBranch;
+    CombatBehaviorTree::TreeBuilder* parallelBranchLink=CombatBehaviorTree_AddNode(&parallelBranch,"Hide Parallel",parallel);
+    CombatBehaviorTree::TreeBuilder* parallelChildren=CombatBehaviorTree_TreeBuilder_operator_index(parallelBranchLink,trackChildren);
+    CombatBehaviorTree::TreeBuilder boostAfterHideBranch;
+    CombatBehaviorTree::TreeBuilder* boostAfterHideBranchLink=CombatBehaviorTree_AddNode(&boostAfterHideBranch,"Boost Confidence",boostAfterHide);
+    CombatBehaviorTree::TreeBuilder unrestrictedBranch;
+    CombatBehaviorTree::TreeBuilder* unrestrictedBranchLink=CombatBehaviorTree_AddNode(&unrestrictedBranch,"Unrestricted Flee",unrestricted);
+    CombatBehaviorTree::TreeBuilder fleeBranch;
+    CombatBehaviorTree::TreeBuilder* fleeBranchLink=CombatBehaviorTree_AddNode(&fleeBranch,"Flee",flee);
+    CombatBehaviorTree::TreeBuilder coverBranch;
+    CombatBehaviorTree::TreeBuilder* coverBranchLink=CombatBehaviorTree_AddNode(&coverBranch,"Flee To Cover",cover);
+    CombatBehaviorTree::TreeBuilder doorBranch;
+    CombatBehaviorTree::TreeBuilder* doorBranchLink=CombatBehaviorTree_AddNode(&doorBranch,"Flee Through Door",door);
+    CombatBehaviorTree::TreeBuilder allyBranch;
+    CombatBehaviorTree::TreeBuilder* allyBranchLink=CombatBehaviorTree_AddNode(&allyBranch,"Flee To Ally",ally);
+    CombatBehaviorTree::TreeBuilder* allyChildren=CombatBehaviorTree_TreeBuilder_operator_comma(allyBranchLink,doorBranchLink);
     allyChildren=CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree_TreeBuilder_operator_comma(allyChildren,coverBranchLink),fleeBranchLink);
     allyChildren=CombatBehaviorTree_TreeBuilder_operator_comma(allyChildren,unrestrictedBranchLink);
     allyChildren=CombatBehaviorTree_TreeBuilder_operator_comma(allyChildren,boostAfterHideBranchLink);
-    TreeBranch* fleeSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&fleeSelectorBranch,allyChildren);
-    TreeBranch startBranch;
-    TreeBranch* startBranchLink=CombatBehaviorTree_AddNode(&startBranch,"Start Flee",start);
-    TreeBranch* startChildren=CombatBehaviorTree_TreeBuilder_operator_comma(startBranchLink,fleeSelectorChildren);
+    CombatBehaviorTree::TreeBuilder* fleeSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(&fleeSelectorBranch,allyChildren);
+    CombatBehaviorTree::TreeBuilder startBranch;
+    CombatBehaviorTree::TreeBuilder* startBranchLink=CombatBehaviorTree_AddNode(&startBranch,"Start Flee",start);
+    CombatBehaviorTree::TreeBuilder* startChildren=CombatBehaviorTree_TreeBuilder_operator_comma(startBranchLink,fleeSelectorChildren);
     startChildren=CombatBehaviorTree_TreeBuilder_operator_comma(startChildren,parallelChildren);
-    TreeBranch sequenceBranch;
-    TreeBranch* sequenceBranchLink=CombatBehaviorTree_AddNode(&sequenceBranch,"Flee Sequence",sequence);
-    TreeBranch* sequenceChildren=CombatBehaviorTree_TreeBuilder_operator_index(sequenceBranchLink,startChildren);
-    TreeBranch repeatBranch;
-    TreeBranch* repeatBranchLink=CombatBehaviorTree_AddNode(&repeatBranch,"Flee Repeat",repeat);
-    TreeBranch* repeatChildren=CombatBehaviorTree_TreeBuilder_operator_index(repeatBranchLink,sequenceChildren);
-    TreeBranch* panicChildren=CombatBehaviorTree_TreeBuilder_operator_comma(&panicBranch,repeatChildren);
-    TreeBranch panicSequenceBranch;
-    TreeBranch* panicSequenceBranchLink=CombatBehaviorTree_AddNode(&panicSequenceBranch,"Panic Sequence",panicSequence);
-    TreeBranch* panicSequenceChildren=CombatBehaviorTree_TreeBuilder_operator_index(panicSequenceBranchLink,panicChildren);
-    TreeBranch contextBranch;
-    TreeBranch* contextBranchLink=CombatBehaviorTree_AddNode(&contextBranch,"Flee Context",context);
-    TreeBranch* contextChildren=CombatBehaviorTree_TreeBuilder_operator_index(contextBranchLink,panicSequenceChildren);
+    CombatBehaviorTree::TreeBuilder sequenceBranch;
+    CombatBehaviorTree::TreeBuilder* sequenceBranchLink=CombatBehaviorTree_AddNode(&sequenceBranch,"Flee Sequence",sequence);
+    CombatBehaviorTree::TreeBuilder* sequenceChildren=CombatBehaviorTree_TreeBuilder_operator_index(sequenceBranchLink,startChildren);
+    CombatBehaviorTree::TreeBuilder repeatBranch;
+    CombatBehaviorTree::TreeBuilder* repeatBranchLink=CombatBehaviorTree_AddNode(&repeatBranch,"Flee Repeat",repeat);
+    CombatBehaviorTree::TreeBuilder* repeatChildren=CombatBehaviorTree_TreeBuilder_operator_index(repeatBranchLink,sequenceChildren);
+    CombatBehaviorTree::TreeBuilder* panicChildren=CombatBehaviorTree_TreeBuilder_operator_comma(&panicBranch,repeatChildren);
+    CombatBehaviorTree::TreeBuilder panicSequenceBranch;
+    CombatBehaviorTree::TreeBuilder* panicSequenceBranchLink=CombatBehaviorTree_AddNode(&panicSequenceBranch,"Panic Sequence",panicSequence);
+    CombatBehaviorTree::TreeBuilder* panicSequenceChildren=CombatBehaviorTree_TreeBuilder_operator_index(panicSequenceBranchLink,panicChildren);
+    CombatBehaviorTree::TreeBuilder contextBranch;
+    CombatBehaviorTree::TreeBuilder* contextBranchLink=CombatBehaviorTree_AddNode(&contextBranch,"Flee Context",context);
+    CombatBehaviorTree::TreeBuilder* contextChildren=CombatBehaviorTree_TreeBuilder_operator_index(contextBranchLink,panicSequenceChildren);
     CombatBehaviorTree_CreateTree(tree,CombatBehaviorTree_TreeBuilder_GetNode(contextChildren));
     contextBranch.Release();
     panicSequenceBranch.Release();
@@ -4455,7 +4454,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8de94765_lambda_43bf79a3(BGSEquipSl
 
 // @f4 0x141141fa0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_074c1d2b {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -4463,7 +4462,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_6f261b38(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -5005,8 +5004,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void CombatBlackboardUtilities_LoadObject_TESObjectREFR(uint64_t apLoadGameBuffer, uint64_t arObject)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
     const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
@@ -5050,8 +5048,7 @@ void LoadObject<BSTTuple<TESObjectREFR*, AITimeStamp> >(BGSLoadGameBuffer* apLoa
 {
     TESForm* form;
     {
-        unsigned int formID;
-        formID = 0;
+        unsigned int formID = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
         form = TESForm_GetFormByNumericID(formID);
     }
@@ -5160,13 +5157,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorFlee(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_19;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -5196,13 +5191,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_CombatCoveredPath_CombatPathingGoalPolicyFlee_CombatPathDestinationNone;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -5232,13 +5225,11 @@ bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* 
 ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(ObjectRegistration* object)
 {
     bool inserted;
-    uint32_t key;
     uint32_t hash;
-    ObjectRegistration* owner;
 
     uint32_t id = CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee();
-    owner = object;
-    key = id;
+    ObjectRegistration* owner = object;
+    uint32_t key = id;
     object->vtable = &AutoRegisterFactory_vftable_CombatPath_CombatPathingGoalPolicyFlee_CombatPathDestinationNone;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&hash, id, 0);
@@ -6050,9 +6041,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFlee
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -6120,7 +6110,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Settin
 	apThis->Condition_Value_Function = arCondition->Value_Function;
 	apThis->Condition_Value_Data1_Value_Function = arCondition->Value_Data1_Value_Function;
 	apThis->Condition_Value_Data1_Value_Data1 = arCondition->Value_Data1_Value_Data1;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_SettingT
@@ -6154,7 +6144,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorMemberFunc_Actor;
 	apThis->Condition_Value_Function = arCondition->u0;
 	apThis->u30 = arCondition->u8;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorMemberFunc_Actor
@@ -6185,7 +6175,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextFlee;
 	apThis->Condition = arCondition->u0;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextFlee
@@ -6919,7 +6909,7 @@ uint64_t CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
     CombatPathingRequest* value261 = arRequest->spRequest.pPtr;
     self->spRequest.pPtr = value261;
     CombatPathingRequest* value361 = arRequest->spRequest.pPtr;
-    if (!(value361 == 0)) {
+    if (value361 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value361)->value);
     }
     CombatNavmeshSearch* value481 = arRequest->GoalData.pSearch;
@@ -6927,7 +6917,7 @@ uint64_t CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
     CombatCoverSearch* value591 = arRequest->GoalData.spCoverSearch.m_pObject;
     self->GoalData.spCoverSearch.m_pObject = value591;
     CombatCoverSearch* value701 = arRequest->GoalData.spCoverSearch.m_pObject;
-    if (!(value701 == 0)) {
+    if (value701 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value);
     }
     self->GoalData.spCoverSearch.m_pObject = value701;
@@ -7272,7 +7262,7 @@ uint64_t CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathi
     CombatPathingRequest* value261 = arRequest->spRequest.pPtr;
     self->spRequest.pPtr = value261;
     CombatPathingRequest* value331 = arRequest->spRequest.pPtr;
-    if (!(value331 == 0)) {
+    if (value331 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value331)->value);
     }
     CombatNavmeshSearch* value451 = arRequest->GoalData.pSearch;
@@ -7280,7 +7270,7 @@ uint64_t CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathi
     CombatCoverSearch* value561 = arRequest->GoalData.spCoverSearch.m_pObject;
     self->GoalData.spCoverSearch.m_pObject = value561;
     CombatCoverSearch* value671 = arRequest->GoalData.spCoverSearch.m_pObject;
-    if (!(value671 == 0)) {
+    if (value671 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value671)->value);
     }
     self->GoalData.spCoverSearch.m_pObject = value671;
@@ -7885,7 +7875,7 @@ void DestroyFleeCombatPath(CombatPathT* self)
 {
     self->vftable = &CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee;
     uint32_t state = self->eState;
-    if ((uint32_t)(state - 1) <= 3)
+    if ((state - 1) <= 3)
         CombatPath_Fail(self);
 
     CombatPathingRequest* shared = self->spRequest;
@@ -8197,10 +8187,9 @@ struct CombatBehaviorFleeToAlly
 
 void CombatBehaviorFleeToAlly::CombatBehaviorFleeToAlly_dtor()
 {
-  NiRefObject* object;
   long remaining;
 
-  object = spAimController;
+  NiRefObject* object = spAimController;
   if (object != nullptr)
   {
     remaining = _InterlockedDecrement(&object->m_uiRefCount);
@@ -12997,10 +12986,8 @@ extern void CombatBehaviorThread_Descend_uint(uint64_t, uint64_t);
 
 void CombatBehaviorTreeConditionalNode_Enter_SettingT(int64_t self,int64_t apThread)
 {
-  char value1;
-
-  ((Callback1V)(*(uint64_t *)(self + 0x30)))((uint64_t)(*(uint64_t *)(self + 0x38)));
-  value1 = (char)(((Callback0R)(*(uint64_t *)(self + 0x28)))());
+  ((Callback1V)(*(uint64_t *)(self + 0x30)))(*(uint64_t *)(self + 0x38));
+  char value1 = (char)(((Callback0R)(*(uint64_t *)(self + 0x28)))());
   if (value1 != '\0') {
     CombatBehaviorThread_Descend_uint((uint64_t)(apThread), (uint64_t)(0));
     return;
@@ -13009,7 +12996,6 @@ void CombatBehaviorTreeConditionalNode_Enter_SettingT(int64_t self,int64_t apThr
     *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 1;
   }
   CombatBehaviorThread_Ascend((uint64_t)(apThread));
-  return;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_SettingT
 
@@ -13022,11 +13008,8 @@ extern void CombatBehaviorThread_Descend_uint(uint64_t, uint64_t);
 
 void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorMemberFunc_Actor(int64_t self,int64_t apThread)
 {
-  int64_t currentAttacker;
-  char value2;
-
-  currentAttacker = CombatBehaviorController_GetCurrentAttacker();
-  value2 = (char)(((Callback1R)(*(uint64_t *)(self + 0x28)))((uint64_t)(*(int *)(self + 0x30) + currentAttacker)));
+  int64_t currentAttacker = CombatBehaviorController_GetCurrentAttacker();
+  char value2 = (char)(((Callback1R)(*(uint64_t *)(self + 0x28)))((uint64_t)(*(int *)(self + 0x30) + currentAttacker)));
   if (value2 != '\0') {
     CombatBehaviorThread_Descend_uint((uint64_t)(apThread), (uint64_t)(0));
     return;
@@ -13035,7 +13018,6 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorMemberFunc_Actor(int6
     *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 1;
   }
   CombatBehaviorThread_Ascend((uint64_t)(apThread));
-  return;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorMemberFunc_Actor
 
@@ -13050,18 +13032,13 @@ void CombatBehaviorThread_Descend_uint(int64_t a1,uint32_t a2);
 
 void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextFlee(int64_t self,int64_t apThread)
 {
-  int64_t l1;
-  int64_t *pl2;
-  char c3;
-  int64_t *pl4;
-
-  l1 = *(int64_t *) ((int64_t)&CombatBehaviorController_pCurrentThread);
-  pl2 = *(int64_t **)(l1 + 0x128);
-  pl4 = pl2 + 3;
+  int64_t l1 = *(int64_t *) ((int64_t)&CombatBehaviorController_pCurrentThread);
+  int64_t *pl2 = *(int64_t **)(l1 + 0x128);
+  int64_t *pl4 = pl2 + 3;
   if ((*(uint32_t *)(pl2 + 2) & 0x80000000) == 0) {
     pl4 = (int64_t *)(*(int64_t **)(l1 + 0x128))[3];
   }
-  c3 = (char)((**(code_t **)(self + 0x28)) ((uint64_t)*(uint32_t *)(pl4 + (uint64_t)*(uint32_t *)(l1 + 0x130) * 2 + 1) + *(*(int64_t **)(l1 + 0x128))));
+  char c3 = (char)((**(code_t **)(self + 0x28)) ((uint64_t)*(uint32_t *)(pl4 + (uint64_t)*(uint32_t *)(l1 + 0x130) * 2 + 1) + *(*(int64_t **)(l1 + 0x128))));
   if (c3 != '\0') {
     CombatBehaviorThread_Descend_uint(apThread,0);
     return;
@@ -13070,7 +13047,6 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextFlee(int64_t s
     *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 1;
   }
   CombatBehaviorThread_Ascend(apThread);
-  return;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextFlee
 
@@ -14605,7 +14581,6 @@ void CombatPathingRequest_FinishedBuilding();
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFlee(void)
 {
     CombatPathingRequest_FinishedBuilding();
-    return;
 }
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFlee
 
@@ -14622,7 +14597,6 @@ void CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFlee();
 void CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFlee(void)
 {
     CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFlee();
-    return;
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFlee
 
@@ -14675,7 +14649,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_SettingT()
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_SettingT & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_SettingT = CombatBehaviorTreeConditionalNode_local_static_guard_SettingT | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_SettingT |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_SettingT, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_SettingT);
     }
@@ -14695,7 +14669,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorMemberFunc_Ac
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorMemberFunc_Actor & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorMemberFunc_Actor = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorMemberFunc_Actor | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorMemberFunc_Actor |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorMemberFunc_Actor, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorMemberFunc_Actor);
     }
@@ -14715,7 +14689,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextFlee()
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlee & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlee = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlee | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextFlee |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextFlee, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextFlee);
     }
@@ -14762,7 +14736,7 @@ void* CombatBehaviorTreeNodeEvaluateFunction_GetClassType_CombatState()
 {
     if ((CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatState & 1) == 0)
     {
-        CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatState = CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatState | 1;
+        CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatState |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeEvaluateFunction_type_CombatState, "CombatBehaviorTreeNodeEvaluateFunction");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatState);
     }
@@ -14782,7 +14756,7 @@ void* CombatBehaviorTreeNodeEvaluateFunction_GetClassType_CombatBehaviorUnaryExp
 {
     if ((CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorUnaryExpression_CombatState & 1) == 0)
     {
-        CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorUnaryExpression_CombatState = CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorUnaryExpression_CombatState | 1;
+        CombatBehaviorTreeNodeEvaluateFunction_local_static_guard_CombatBehaviorUnaryExpression_CombatState |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorUnaryExpression_CombatState, "CombatBehaviorTreeNodeEvaluateFunction");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeEvaluateFunction_type_CombatBehaviorUnaryExpression_CombatState);
     }
@@ -14802,7 +14776,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorEnableBlackboa
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorEnableBlackboardFlag & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorEnableBlackboardFlag = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorEnableBlackboardFlag | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorEnableBlackboardFlag |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorEnableBlackboardFlag, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorEnableBlackboardFlag);
     }
@@ -14822,7 +14796,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFaceAngle_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFaceAngle & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFaceAngle = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFaceAngle | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFaceAngle |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFaceAngle, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFaceAngle);
     }
@@ -14842,7 +14816,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlee_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlee & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlee = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlee | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFlee |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlee_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFlee);
     }
@@ -14862,7 +14836,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorFleeThroughDoo
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFleeThroughDoor & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFleeThroughDoor = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFleeThroughDoor | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFleeThroughDoor |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFleeThroughDoor, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFleeThroughDoor);
     }
@@ -14904,7 +14878,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFleeToCover_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFleeToCover & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFleeToCover = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFleeToCover | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorFleeToCover |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFleeToCover, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorFleeToCover);
     }
@@ -14924,7 +14898,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceSuccess_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorForceSuccess & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorForceSuccess = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorForceSuccess | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorForceSuccess |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorForceSuccess, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorForceSuccess);
     }
@@ -14944,7 +14918,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorHide_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHide & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHide = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHide | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorHide |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorHide_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorHide);
     }
@@ -14964,7 +14938,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorMoveToReferenc
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMoveToReference & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMoveToReference = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMoveToReference | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMoveToReference |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMoveToReference, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMoveToReference);
     }
@@ -14984,7 +14958,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPanic_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPanic & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPanic = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPanic | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorPanic |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorPanic_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorPanic);
     }
@@ -15004,7 +14978,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorTrackTarget_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTrackTarget & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTrackTarget = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTrackTarget | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorTrackTarget |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorTrackTarget, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorTrackTarget);
     }
@@ -15371,7 +15345,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee
 
@@ -15382,7 +15355,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGene
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee
 
@@ -15393,7 +15365,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee
 
@@ -15404,6 +15375,5 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingG
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee

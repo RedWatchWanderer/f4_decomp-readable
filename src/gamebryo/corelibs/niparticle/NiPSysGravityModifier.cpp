@@ -146,7 +146,7 @@ void NiPSysGravityModifier::CopyMembers(Arg1* pkDest)
 	pkDest->m_fTurbulence = m_fTurbulence;
 	pkDest->m_fScale = m_fScale;
 	unsigned char u582 = m_bWorldAligned;
-	pkDest->m_bWorldAligned = (unsigned char)u582;
+	pkDest->m_bWorldAligned = u582;
 }
 }   // namespace ns_NiPSysGravityModifier_CopyMembers
 
@@ -270,7 +270,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysGravityModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c5f170  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:386
@@ -279,57 +278,28 @@ void NiPSysModifier_SaveBinary();
 void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
 void NiPSysGravityModifier_SaveBinary(int64_t self,int64_t *kStream)
-
 {
-
-  int64_t *value1;
-
-  int64_t value2;
-
   NiPSysModifier_SaveBinary();
-
   reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(*(uint64_t *)&((fields::NiPSysGravityModifier *)self)->m_pkGravityObj));
-
   NiPoint3_SaveBinary((uint64_t)(self + 0x38),(uint64_t)(kStream));
-
+  int64_t *value1 = (int64_t *)kStream[0x74];
+  int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x44), (uint64_t)(4));
+  value1[1] += value2;
   value1 = (int64_t *)kStream[0x74];
-
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x44), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
-  value1 = (int64_t *)kStream[0x74];
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x48), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = (int64_t *)kStream[0x74];
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x4c), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = (int64_t *)kStream[0x74];
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x50), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = (int64_t *)kStream[0x74];
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x54), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
+  value1[1] += value2;
   value1 = (int64_t *)kStream[0x74];
-
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x58), (uint64_t)(1));
-
-  value1[1] = value1[1] + value2;
-
-  return;
-
+  value1[1] += value2;
 }
 }   // namespace ns_NiPSysGravityModifier_SaveBinary
 
@@ -530,7 +500,6 @@ void NiPSysGravityModifier_CreateObject();
 void CreateNS_NiPSysGravityModifier_Create(void)
 {
     NiPSysGravityModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c60360  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
@@ -663,7 +632,6 @@ void expf_2();
 void NiExp(void)
 {
     expf_2();
-    return;
 }
 
 // @f4 0x141c604a0  gamebryo/corelibs/niparticle/NiParticleInfo.h:73

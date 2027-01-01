@@ -1185,8 +1185,7 @@ static inline void HkAddReference(void* p)
     hkReferencedObject* o = (hkReferencedObject*)p;
     if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word;
-        word = (long*)&o->m_memSizeAndRefCount;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         int oldVal, newVal;
         do
         {

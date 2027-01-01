@@ -257,7 +257,6 @@ void StartMenuBase_UpdateModManager_RenderLock();
 void StartMenuBase_PreDisplay(void)
 {
     StartMenuBase_UpdateModManager_RenderLock();
-    return;
 }
 
 // @f4 0x140bbcd10  game/interface/menus/StartMenuBase.cpp:741
@@ -437,7 +436,7 @@ bool StartMenuBase_ShouldHandleEvent(void* apArg1, InputEvent* apEvent)
     {
         if ((UserEvents_QRightStick_local_static_guard & 1) == 0)
         {
-            UserEvents_QRightStick_local_static_guard = UserEvents_QRightStick_local_static_guard | 1;
+            UserEvents_QRightStick_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QRightStick_RightStickStr, "RightStick");
             atexit_atonexit(atexit_UserEvents_QRightStick_RightStickStr);
         }
@@ -780,7 +779,7 @@ bool StartMenuBase_lambda_c80e109b_operator_call(const unsigned int* aHandle, la
     void* entry = aEntrySlot->pEntry;
     if (entry != nullptr)
     {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, (unsigned int)*aHandle);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, *aHandle);
     }
     return false;
 }

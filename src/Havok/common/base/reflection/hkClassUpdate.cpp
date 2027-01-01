@@ -44,39 +44,37 @@ extern uint64_t hkClassMember_getClass(uint64_t);
 
 void walkMembers(uint64_t klass,uint64_t updateFlagFromClass,uint32_t walkingFlag,Callback1V memberCallback)
 {
-  uint32_t uint;
   int numDeclaredMembers;
   uint64_t declaredMember;
   int64_t value4;
   int index;
 
-  uint = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(klass), (uint64_t)(0));
+  uint32_t uint = (uint32_t)hkMapBase_getWithDefault_uint64(updateFlagFromClass, klass, (uint64_t)(0));
   if ((walkingFlag & uint) == 0) {
     do {
-      hkMapBase_insert_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(klass), (uint64_t)((int64_t)(int)(uint | walkingFlag)));
+      hkMapBase_insert_uint64(updateFlagFromClass, (uint64_t)(hkContainerHeapAllocator_s_alloc), klass, (uint64_t)((int64_t)(int)(uint | walkingFlag)));
       index = 0;
-      numDeclaredMembers = (int)hkClass_getNumDeclaredMembers((uint64_t)(klass));
+      numDeclaredMembers = (int)hkClass_getNumDeclaredMembers(klass);
       if (0 < numDeclaredMembers) {
         do {
-          declaredMember = hkClass_getDeclaredMember((uint64_t)(klass), (uint32_t)(index));
-          value4 = hkClassMember_getClass((uint64_t)(declaredMember));
+          declaredMember = hkClass_getDeclaredMember(klass, (uint32_t)(index));
+          value4 = hkClassMember_getClass(declaredMember);
           if (value4 != 0) {
             walkMembers(value4,updateFlagFromClass,walkingFlag,memberCallback);
           }
-          (*memberCallback)((uint64_t)(declaredMember));
-          index = index + 1;
-          numDeclaredMembers = (int)hkClass_getNumDeclaredMembers((uint64_t)(klass));
+          (*memberCallback)(declaredMember);
+          ++index;
+          numDeclaredMembers = (int)hkClass_getNumDeclaredMembers(klass);
         } while (index < numDeclaredMembers);
       }
-      value4 = hkClass_getParent_2((uint64_t)(klass));
+      value4 = hkClass_getParent_2(klass);
       if (value4 == 0) {
         return;
       }
-      klass = hkClass_getParent_2((uint64_t)(klass));
-      uint = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(klass), (uint64_t)(0));
+      klass = hkClass_getParent_2(klass);
+      uint = (uint32_t)hkMapBase_getWithDefault_uint64(updateFlagFromClass, klass, (uint64_t)(0));
     } while ((walkingFlag & uint) == 0);
   }
-  return;
 }
 }   // namespace ns_walkMembers
 
@@ -131,7 +129,7 @@ void updateClassVersion1Inplace(const hkClass* classInOut, void* updateFlagFromC
             cur = hkClass_getParent_2(cur);
         }
 
-        if (*(const char*)((const char*)cur + offset))
+        if (*((const char*)cur + offset))
         {
             int ifaceOffset = hkClass_getMemberByName(&hkClassVersion1Class, "numImplementedInterfaces")->getOffset();
             ++*(int*)((char*)cur + ifaceOffset);
@@ -170,21 +168,19 @@ void updateConstraintInstance300(uint64_t classInOut,uint64_t updateFlagFromClas
   uint64_t name;
   int64_t declaredMember;
   int64_t member;
-  uint32_t uint;
   int strCmp;
 
-  uint = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(classInOut), (uint64_t)(0));
+  uint32_t uint = (uint32_t)hkMapBase_getWithDefault_uint64(updateFlagFromClass, classInOut, (uint64_t)(0));
   if ((uint & 4) == 0) {
-    hkMapBase_insert_uint64((uint64_t)(updateFlagFromClass), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(classInOut), (uint64_t)((int64_t)(int)uint | 4));
-    name = hkClass_getName((uint64_t)(classInOut));
-    strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)("hkpConstraintInstance"));
+    hkMapBase_insert_uint64(updateFlagFromClass, (uint64_t)(hkContainerHeapAllocator_s_alloc), classInOut, (uint64_t)((int64_t)(int)uint | 4));
+    name = hkClass_getName(classInOut);
+    strCmp = (int)hkString_strCmp(name, (uint64_t)("hkpConstraintInstance"));
     if (strCmp == 0) {
-      declaredMember = hkClass_getDeclaredMember((uint64_t)(classInOut), (uint64_t)(2));
+      declaredMember = hkClass_getDeclaredMember(classInOut, (uint64_t)(2));
       member = hkClass_getMember((uint64_t)(hkClassMemberClass_2), (uint64_t)(4));
       *(uint8_t *)((uint64_t)*(uint16_t *)(member + 0x1e) + declaredMember) = 0x19;
     }
   }
-  return;
 }
 
 // @f4 0x141943bc0  Havok/common/base/reflection/hkClassUpdate.cpp:122

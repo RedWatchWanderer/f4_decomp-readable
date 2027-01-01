@@ -116,13 +116,13 @@ struct FloatSet {
 
 extern FloatSet DiscoveredFreqs_at_8;
 
-struct LoadStream;
+struct BGSLoadGameBuffer;
 
-uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(LoadStream* stream);
-void BGSLoadGameBuffer_LoadDataEndian(LoadStream* stream, void* buffer, uint32_t size, uint32_t count);
+uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer* stream);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* buffer, uint32_t size, uint32_t count);
 
 // Reads a count and that many floats from the stream into the global float set.
-void RadioManager_LoadGame(LoadStream* apLoadGameBuffer)
+void RadioManager_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     uint32_t isaveGameCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     for (uint32_t i = 0; i < isaveGameCount; ++i) {
@@ -623,10 +623,9 @@ extern float fRadioMinSignalLevel_uValue_str;
 
 float CalcSignalLevel(float x, float aInnerRad, float aOuterRad)
 {
-    float f;
     float result;
     float f2;
-    f = (x - aOuterRad) / (aInnerRad - aOuterRad);
+    float f = (x - aOuterRad) / (aInnerRad - aOuterRad);
     if (!(f <= (float)0)) {
         result = 1.0f;
         if (f < result) goto done;

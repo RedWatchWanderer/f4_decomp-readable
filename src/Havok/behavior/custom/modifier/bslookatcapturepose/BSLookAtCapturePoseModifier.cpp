@@ -142,7 +142,6 @@ void BSLookAtCapturePoseModifier_handleEvent(BSLookAtCapturePoseModifier* object
 // @f4 0x141f6c940  Havok/behavior/custom/modifier/bslookatcapturepose/BSLookAtCapturePoseModifier.cpp:48
 namespace ns_BSLookAtCapturePoseModifier_ctor_2 {
 struct BSLookAtCapturePoseModifier;
-struct Arg1;
 
 struct BSLookAtCapturePoseModifier
 {
@@ -155,29 +154,20 @@ struct BSLookAtCapturePoseModifier
 	unsigned char m_capturePose;
 };
 
-struct Arg1
-{
-	char pad00[0x50];
-	unsigned char m_enable;
-	char pad51[0x7];
-	unsigned int m_capturePoseEventId;
-	unsigned char m_capturePoseOnActivate;
-	unsigned char m_capturePose;
-};
 
 extern void* hkbModifier_vftable[];
 extern void* BSLookAtCapturePoseModifier_vftable[];
 void hkbNode_ctor();
 
-BSLookAtCapturePoseModifier* BSLookAtCapturePoseModifier_ctor(BSLookAtCapturePoseModifier* apThis, Arg1* mod)
+BSLookAtCapturePoseModifier* BSLookAtCapturePoseModifier_ctor(BSLookAtCapturePoseModifier* apThis, BSLookAtCapturePoseModifier* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->m_enable;
+	apThis->m_enable = mod->m_enable;
 	apThis->pVtable = BSLookAtCapturePoseModifier_vftable;
 	apThis->m_capturePoseEventId = mod->m_capturePoseEventId;
-	apThis->m_capturePoseOnActivate = (unsigned char)mod->m_capturePoseOnActivate;
-	apThis->m_capturePose = (unsigned char)mod->m_capturePose;
+	apThis->m_capturePoseOnActivate = mod->m_capturePoseOnActivate;
+	apThis->m_capturePose = mod->m_capturePose;
 	return apThis;
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_ctor_2

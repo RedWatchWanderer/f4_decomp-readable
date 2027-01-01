@@ -658,17 +658,16 @@ public:
 
 uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(BSPathingLOSGrid* self, uint64_t apNavMeshInfo)
 {
-    uint64_t outputValue1;
     uint64_t result;
     self->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(apNavMeshInfo);
-    outputValue1 = 0;
+    uint64_t outputValue1 = 0;
     const uint64_t callResult331 = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(apNavMeshInfo, reinterpret_cast<uintptr_t>(&outputValue1));
-    if (!(static_cast<uint8_t>(callResult331) != 0)) {
+    if (static_cast<uint8_t>(callResult331) == 0) {
         self->pNavMeshInfo = nullptr;
         const uint64_t value651 = outputValue1;
-        if (!(value651 == 0)) {
-            const uint32_t atomicValue751 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue751 != 0)) {
+        if (value651 != 0) {
+            const uint32_t atomicValue751 = reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1;
+            if (atomicValue751 == 0) {
                 const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value651);
                 const uint64_t callResult891 = reinterpret_cast<BSNavmesh*>(value651)->Invoke(1);
                 result = callResult891;
@@ -681,9 +680,9 @@ uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(BSPathingLOSGrid* self, uint64_t a
     } else {
         const uint64_t callResult601 = BSPathingLOSGrid_Setup_BSTSmartPointer(self, reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value651 = outputValue1;
-        if (!(value651 == 0)) {
-            const uint32_t atomicValue751 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue751 != 0)) {
+        if (value651 != 0) {
+            const uint32_t atomicValue751 = reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1;
+            if (atomicValue751 == 0) {
                 const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value651);
                 const uint64_t callResult891 = reinterpret_cast<BSNavmesh*>(value651)->Invoke(1);
                 result = callResult891;
@@ -2097,9 +2096,8 @@ struct vc0 {
 
 void BSPathingStream_Trait_char_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->DoRead();
-    return;
+    (*(__int64*)((char*)(arStream)));
+    ((vc0*)(arStream))->DoRead();
 }
 
 // @f4 0x14251ed40  bspathfinding/bspathingstreamhelper.h:239

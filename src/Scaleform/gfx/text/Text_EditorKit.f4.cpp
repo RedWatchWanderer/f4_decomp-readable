@@ -1410,7 +1410,7 @@ namespace Scaleform
         {
             ValueAndRaw amount;
             amount.asValue = delta;
-            amount.asRaw = Raw::ExchangeAdd_NoSync(reinterpret_cast<InterlockTPtr>(dest), amount.asRaw);
+            amount.asRaw = Raw::ExchangeAdd_NoSync(dest, amount.asRaw);
             return amount.asValue;
         }
     };

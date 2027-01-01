@@ -10,7 +10,7 @@
 
 
 
-struct HitIndicatorData
+struct HUDDirectionalHitIndicatorData
 {
     uint64_t TimeHitOccurred;
     float AngleToPlayer;
@@ -33,7 +33,7 @@ const NiPoint3& Actor_GetLocationOnActor(const Actor* actor);
 extern uint64_t appTimer_uiLastTime;
 extern unsigned int uDirectionalHitIndicatorLifespan_uValue_str;
 
-void HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call(HitIndicatorLambda* self, HitIndicatorData* arHit, ActorPtr* arspActor)
+void HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call(HitIndicatorLambda* self, HUDDirectionalHitIndicatorData* arHit, ActorPtr* arspActor)
 {
     float ratio = (float)(appTimer_uiLastTime - arHit->TimeHitOccurred) / (float)uDirectionalHitIndicatorLifespan_uValue_str;
     float alpha;

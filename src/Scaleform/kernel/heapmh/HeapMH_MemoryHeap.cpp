@@ -275,7 +275,6 @@ extern void (*imp_EnterCriticalSection)(void);
 void Scaleform_Lock_DoLock(void)
 {
     imp_EnterCriticalSection();
-    return;
 }
 
 // @f4 0x1420399b0  Scaleform/kernel/SF_Atomic.h:1104
@@ -284,7 +283,6 @@ extern void (*imp_EnterCriticalSection)(void);
 void Scaleform_LockSafe_DoLock(void)
 {
     imp_EnterCriticalSection();
-    return;
 }
 
 // @f4 0x1420399c0  Scaleform/kernel/sf_radixtree.h:203
@@ -401,7 +399,6 @@ void Scaleform_HeapMH_AllocEngineMH_Free_PageMH(void*, Scaleform_HeapMH_PageMH*,
 
 void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
 {
-    Scaleform_HeapMH_PageMH* result;
     Scaleform_MemoryHeapMH* value2;
     Object3* value8;
     Object4* result7;
@@ -411,7 +408,7 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
     if (ptr == 0)
         return;
 
-    result = Scaleform_HeapMH_RootMH_ResolveAddress((uintptr_t)Scaleform_HeapMH_GlobalRootMH, ptr);
+    Scaleform_HeapMH_PageMH* result = Scaleform_HeapMH_RootMH_ResolveAddress((uintptr_t)Scaleform_HeapMH_GlobalRootMH, ptr);
     if (result != 0)
     {
         value2 = result->pHeap;
@@ -902,7 +899,6 @@ extern void (*imp_LeaveCriticalSection)(void);
 void Scaleform_Lock_Unlock(void)
 {
     imp_LeaveCriticalSection();
-    return;
 }
 
 // @f4 0x14203a590  Scaleform/kernel/SF_Atomic.h:1112
@@ -911,7 +907,6 @@ extern void (*imp_LeaveCriticalSection)(void);
 void Scaleform_LockSafe_Unlock(void)
 {
     imp_LeaveCriticalSection();
-    return;
 }
 
 // @f4 0x14203a5a0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:1009

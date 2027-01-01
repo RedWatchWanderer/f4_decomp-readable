@@ -67,7 +67,6 @@ void NiExtraDataController_LoadBinary();
 void NiColorExtraDataController_LoadBinary(void)
 {
     NiExtraDataController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c39e60  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:131
@@ -76,7 +75,6 @@ void NiExtraDataController_LinkObject();
 void NiColorExtraDataController_LinkObject(void)
 {
     NiExtraDataController_LinkObject();
-    return;
 }
 
 // @f4 0x141c39e70  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:136
@@ -85,7 +83,6 @@ void NiExtraDataController_RegisterStreamables();
 void NiColorExtraDataController_RegisterStreamables(void)
 {
     NiExtraDataController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c39e80  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:141
@@ -94,7 +91,6 @@ void NiExtraDataController_SaveBinary();
 void NiColorExtraDataController_SaveBinary(void)
 {
     NiExtraDataController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c39e90  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:146
@@ -103,7 +99,6 @@ void NiExtraDataController_IsEqual();
 void NiColorExtraDataController_IsEqual(void)
 {
     NiExtraDataController_IsEqual();
-    return;
 }
 
 // @f4 0x141c39ea0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:122
@@ -362,7 +357,7 @@ void NiColorExtraDataController_SynchronizePoseInterpolator(NiColorExtraDataCont
 namespace ns_NiColorExtraDataController_CreateBlendInterpolator {
 struct MemoryManager;
 struct ColorInterpolator;
-struct ColorExtraDataController;
+struct NiColorExtraDataController;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -370,7 +365,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 ColorInterpolator* NiBlendColorInterpolator_ctor_bool(void* memory, bool useDefault, float time, bool initialize);
 
-ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(ColorExtraDataController* controller, void* usIndex, bool bManagerControlled,
+ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(NiColorExtraDataController* controller, void* usIndex, bool bManagerControlled,
                                 void* bAccumulateAnimations, float fWeightThreshold, bool ucArraySize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -478,7 +473,6 @@ void NiColorExtraDataController_CreateObject();
 void CreateNS_NiColorExtraDataController_Create(void)
 {
     NiColorExtraDataController_CreateObject();
-    return;
 }
 
 // @f4 0x141c3a1f0
@@ -488,7 +482,6 @@ void NiExtraDataController_dtor();
 void NiColorExtraDataController_dtor(void)
 {
     NiExtraDataController_dtor();
-    return;
 }
 }   // namespace ns_NiColorExtraDataController_dtor
 

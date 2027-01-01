@@ -571,7 +571,7 @@ extern "C" void BGSPackageDataRefOLD_InitItem(BGSPackageDataRefOLD* self)
 {
     void* pform = TESForm_GetFormByNumericID(self->field10);
     if (pform != nullptr) {
-        TESObjectREFR* pref = reinterpret_cast<TESObjectREFR*>(reinterpret_cast<TESForm*>(pform)->IsReference());
+        TESObjectREFR* pref = reinterpret_cast<TESForm*>(pform)->IsReference();
         if (pref != nullptr) {
             if ((pref->m_uiRefCount & 0x3FF) != 0) {
                 uint32_t out;
@@ -643,8 +643,7 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void* BGSPackageDataRefOLD_GetObjectA(const BGSPackageDataRefOLD* apArg1, Tag)
 {
     int handleIndex = (&apArg1->Data)[0];
-    Object2* spRef;
-    spRef = 0;
+    Object2* spRef = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handleIndex, &spRef);
     void* object = 0;
     if (spRef != 0)
@@ -1050,12 +1049,12 @@ extern "C" {
     uint32_t PackageLocation_GetLocType(void* param);
 }
 
-struct BGSPackageDataLocation_QIsCurrLoc_Param {
+struct BGSPackageDataLocation {
     uint8_t unk00[0x10];
     void* target;
 };
 
-bool BGSPackageDataLocation_QIsCurrLoc(BGSPackageDataLocation_QIsCurrLoc_Param* self) {
+bool BGSPackageDataLocation_QIsCurrLoc(BGSPackageDataLocation* self) {
     uint32_t result = PackageLocation_GetLocType(self->target);
     return (result == 2);
 }
@@ -1234,25 +1233,23 @@ uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 void BGSPackageDataLocationWrapper_dtor(uint64_t *self)
 
 {
-  int64_t *value1;
   uint64_t value2;
   uint64_t iAIWorldLocation;
   int64_t *iAIWorldLocation2;
 
-  value1 = (int64_t *)self[2];
+  int64_t *value1 = (int64_t *)self[2];
   *self = (uint64_t)BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle;
   self[1] = (uint64_t)BGSPackageDataLocationWrapper_vftable_IPackageData;
-  if (value1 != (int64_t *)0x0) {
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
-    if (iAIWorldLocation2 != (int64_t *)0x0) {
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(iAIWorldLocation,value2);
+    if (iAIWorldLocation2 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
   }
   self[1] = (uint64_t)IPackageData_vftable;
   *self = (uint64_t)IAIWorldLocationHandle_vftable;
-  return;
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_dtor
 
@@ -2575,11 +2572,8 @@ uint8_t BSFixedString_ctor(uint8_t *);
 
 uint8_t * BGSPackageDataPointerTemplate_ctor_IPackageData(uint8_t *self)
 {
-    uint8_t *v1;
-    uint8_t *this_00;
-
     *(uint8_t ***)self = (uint8_t **)(&BGSNamedPackageData_IPackageData_vftable);
-    this_00 = (uint8_t *)(self + 8);
+    uint8_t *this_00 = self + 8;
     *(uint64_t *)this_00 = 1;
     if (this_00 > 0) {
         BSFixedString_ctor(this_00);
@@ -2587,10 +2581,10 @@ uint8_t * BGSPackageDataPointerTemplate_ctor_IPackageData(uint8_t *self)
     *(uint64_t *)(self + 0x10) = 0;
     *(uint8_t ***)self = (uint8_t **)(&BGSPackageDataPointerTemplate_vftable_kPackageDataTargetSelectorTypeName);
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    v1 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
-    if (v1 != (uint8_t *)0x0) {
+    uint8_t *v1 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+    if (v1 != nullptr) {
         v1 = InitializeFields0And8And10(v1);
         *(uint8_t **)(self + 0x10) = v1;
         return self;
@@ -2978,22 +2972,19 @@ void BSFixedString_dtor(uint64_t);
 void BGSPackageDataPointerTemplate_dtor_IPackageData(uint64_t *self)
 
 {
-  int64_t value1;
-
-  value1 = self[2];
+  int64_t value1 = self[2];
   *self = (uint64_t)BGSPackageDataPointerTemplate_vftable_kPackageDataTargetSelectorTypeName;
   if (value1 != 0) {
     PackageTarget_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
-  self[1] = self[1] & 0xfffffffffffffffc;
+  self[1] &= 0xfffffffffffffffc;
   *self = (uint64_t)BGSNamedPackageData_IPackageData_vftable;
   BSFixedString_dtor((uint64_t)(self + 1));
   *self = (uint64_t)IPackageData_vftable;
-  return;
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_dtor_IPackageData
 
@@ -5145,7 +5136,6 @@ void BGSPackageDataBasicTemplate_Copy_IAITarget(uint64_t self, uint64_t apSource
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x18);
     *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
-    return;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_IAITarget
 
@@ -5166,7 +5156,6 @@ void BGSPackageDataBasicTemplate_Copy_int(BGSPackageDataBasicTemplate* self, uin
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
     self->Data = value2;
-    return;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_int
 
@@ -5185,7 +5174,6 @@ void BGSPackageDataBasicTemplate_Copy_float(uint64_t self, uint64_t apSource)
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pvalidSource + 0x10);
     *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
-    return;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_float
 
@@ -5274,7 +5262,7 @@ BGSPackageDataPointerTemplate* RTDynamicCast(void*, int, void*, void*, int);
 
 void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object2* apArg1, void* apSource)
 {
-    BGSPackageDataPointerTemplate* pvalidSource = (BGSPackageDataPointerTemplate*)(RTDynamicCast(apSource, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle, 0));
+    BGSPackageDataPointerTemplate* pvalidSource = RTDynamicCast(apSource, 0, IPackageData_RTTI_Type_Descriptor, BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle, 0);
     void* value12 = 0;
     if (pvalidSource != 0)
     {
@@ -7091,10 +7079,9 @@ void init_autoRegBGSPackageDataLocationSelector()
 {
     {
         __int64 tmp;
-        void* tmp2;
         void* result = BSFixedString_ctor_char(&tmp, "LocationSelector");
         autoRegBGSPackageDataLocationSelector = AutoRegisterFactory_vftable_BGSPackageDataLocation;
-        tmp2 = &autoRegBGSPackageDataLocationSelector;
+        void* tmp2 = &autoRegBGSPackageDataLocationSelector;
         Object* result2 = BSTSingletonImplicit_QInstance_IPackageData();
         BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(&result2->m8, result, &tmp2);
         autoRegBGSPackageDataLocationSelector = AutoRegisterCreator_vftable_BGSPackageDataLocation;

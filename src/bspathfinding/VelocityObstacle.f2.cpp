@@ -394,7 +394,7 @@ inline float InvSqrtFast(float afValue)
     int iBits = *(int*)&afValue;    // src: reasoned
     iBits = 0x5f3759df - (iBits >> 1);
     afValue = *(float*)&iBits;
-    afValue = afValue * (1.5f - fHalf * afValue * afValue);
+    afValue *= (1.5f - fHalf * afValue * afValue);
     return afValue;
 }
 
@@ -417,7 +417,6 @@ void AngleSinCos::DivideBy2()
 
 namespace VelocityObstacle {
 namespace Utilities {
-
 // src: PC_PDB_2019 VelocityObstacle::Utilities::EdgeData
 struct EdgeData {
     NiPoint3 Edge;
@@ -480,7 +479,6 @@ void AddVerticesForCorner(const EdgeData& arPrevEdge, const NiPoint3& arCurrentv
         arOutOffsetVerts.Add(arCurrentvertLoc + prevOffset);
     }
 }
-
 }
 }
 }   // namespace ns_VelocityObstacle_Utilities_AddVerticesForCorner

@@ -89,7 +89,6 @@ void NiPSysModifier_RegisterStreamables();
 void BSPSysInheritVelocityModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c5c8a0  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:133
@@ -403,7 +402,6 @@ void BSPSysInheritVelocityModifier_CreateObject();
 void CreateNS_BSPSysInheritVelocityModifier_Create(void)
 {
     BSPSysInheritVelocityModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c5ce90

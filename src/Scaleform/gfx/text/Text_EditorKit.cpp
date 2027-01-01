@@ -148,13 +148,13 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(layout::AutoPtr_RestrictParams* self)
 {
     layout::EditorKit_RestrictParams* value101 = self->pObject;
-    if (!(value101 == 0)) {
+    if (value101 != 0) {
         const uint8_t value211 = self->Owner;
-        if (!(value211 == 0)) {
+        if (value211 != 0) {
             self->Owner = false;
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value101) + 0x18);
-            const uint32_t atomicValue391 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value311 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue391 != 0)) {
+            const uint32_t atomicValue391 = reinterpret_cast<std::atomic<uint32_t>*>((value311 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
+            if (atomicValue391 == 0) {
                 const uint64_t value451 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value451);
                 reinterpret_cast<MemoryHeap*>(value451)->Free((value311 & 0xfffffffffffffffcULL));
@@ -251,9 +251,8 @@ void Scaleform_RefCountImplCore_dtor(void*);
 void CompositionString::Scaleform_GFx_Text_CompositionString_dtor()
 {
     ((void**)this)[0] = Scaleform_GFx_Text_CompositionString_vftable;
-    void* highlighter;
     auto t2 = this->pEditorKit->pDocView;
-    highlighter = Scaleform_Render_Text_DocView_CreateHighlighterManager(t2);
+    void* highlighter = Scaleform_Render_Text_DocView_CreateHighlighterManager(t2);
     Object5* __restrict entry = (Object5*)((uint8_t*)this + 0xd0);
     for (unsigned __int64 i = 10; 0 != i; i--)
     {
@@ -486,14 +485,14 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 layout::AutoPtr_RestrictParams* Scaleform_AutoPtr_operator_assign_Text(layout::AutoPtr_RestrictParams* self, uint64_t p)
 {
     layout::EditorKit_RestrictParams* value151 = self->pObject;
-    if (!(reinterpret_cast<uint64_t>(value151) == p)) {
-        if (!(value151 == 0)) {
+    if (reinterpret_cast<uint64_t>(value151) != p) {
+        if (value151 != 0) {
             const uint8_t value341 = self->Owner;
-            if (!(value341 == 0)) {
+            if (value341 != 0) {
                 self->Owner = false;
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value151) + 0x18);
-                const uint32_t atomicValue521 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value441 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-                if (!(atomicValue521 != 0)) {
+                const uint32_t atomicValue521 = reinterpret_cast<std::atomic<uint32_t>*>((value441 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
+                if (atomicValue521 == 0) {
                     const uint64_t value581 = Scaleform_Memory_pGlobalHeap;
                     const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value581);
                     reinterpret_cast<MemoryHeap*>(value581)->Free((value441 & 0xfffffffffffffffcULL));
@@ -741,7 +740,7 @@ extern "C" RestrictParams* Scaleform_GFx_Text_EditorKit_RestrictParams_scalar_de
     if (_InterlockedDecrement(&ref->refCount) == 0) {
         reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(ref);
     }
-    reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(self->RestrictRanges_Ranges_Data_Data));
+    reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(self->RestrictRanges_Ranges_Data_Data);
     if (flags & 1) {
         reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(self);
     }
@@ -1342,13 +1341,13 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_Text_EditorKit_ClearRestrict(layout::Text_EditorKit* self)
 {
     layout::EditorKit_RestrictParams* value101 = self->pRestrict.pObject;
-    if (!(value101 == 0)) {
+    if (value101 != 0) {
         const uint8_t value221 = self->pRestrict.Owner;
-        if (!(value221 == 0)) {
+        if (value221 != 0) {
             self->pRestrict.Owner = false;
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value101) + 0x18);
-            const uint32_t atomicValue401 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value321 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue401 != 0)) {
+            const uint32_t atomicValue401 = reinterpret_cast<std::atomic<uint32_t>*>((value321 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
+            if (atomicValue401 == 0) {
                 const uint64_t value461 = Scaleform_Memory_pGlobalHeap;
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value461);
                 reinterpret_cast<MemoryHeap*>(value461)->Free((value321 & 0xfffffffffffffffcULL));
@@ -2140,16 +2139,15 @@ uint64_t Scaleform_RangeDataArray_FindRangeIndex(layout::RangeDataArray_void*, i
 uint8_t* Scaleform_RangeDataArray_GetIteratorAt(layout::RangeDataArray_void* self, uint8_t* a1, int64_t a2)
 {
     uint64_t v0;
-    uint64_t rangeIndex;
-    rangeIndex = Scaleform_RangeDataArray_FindRangeIndex(self, a2);
-    if ((rangeIndex != 0xffffffffffffffffull)) {
+    uint64_t rangeIndex = Scaleform_RangeDataArray_FindRangeIndex(self, a2);
+    if (rangeIndex != 0xffffffffffffffffull) {
         *(uint64_t*)(a1) = (uint64_t)self;
         *(uint64_t*)(a1 + 0x8) = (uint64_t)0;
-        if (((int64_t)rangeIndex < (int64_t)0)) {
+        if ((int64_t)rangeIndex < (int64_t)0) {
             *(uint64_t*)(a1 + 0x8) = (uint64_t)0;
             return a1;
         } else {
-            if ((rangeIndex >= self->Ranges.Data.Size)) {
+            if (rangeIndex >= self->Ranges.Data.Size) {
                 v0 = (self->Ranges.Data.Size + 0xffffffffffffffffull);
             } else {
                 v0 = rangeIndex;
@@ -2847,7 +2845,10 @@ uint32_t EditorKit::Scaleform_GFx_Text_EditorKit_IsWideCursor() const
 
 // @f4 0x1423eee70  Scaleform/render/text/Text_StyledText.h:145
 // Object whose running count at 0x44 this bumps.
-struct CounterObject {
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct Paragraph {
     uint64_t Text_pText;  // 0x00
     uint64_t Text_Size;  // 0x08
     uint64_t Text_Allocated;  // 0x10
@@ -2859,8 +2860,11 @@ struct CounterObject {
     uint32_t UniqueId;  // 0x40
     uint16_t ModCounter;  // 0x44
 };
+}
+}
+}
 
-void Scaleform_Render_Text_Paragraph_MarkToReformat(CounterObject* object)
+void Scaleform_Render_Text_Paragraph_MarkToReformat(Scaleform::Render::Text::Paragraph* object)
 {
     object->ModCounter++;
 }
@@ -2872,7 +2876,6 @@ namespace ns_Scaleform_GFx_Text_EditorKit_OnChar {
 // src: PC_PDB_2019 0x1423eee80
 
 namespace Scaleform {
-
 typedef size_t   UPInt;
 typedef ptrdiff_t SPInt;
 typedef unsigned int UInt32;
@@ -2894,7 +2897,6 @@ public:
 namespace Alg {
 template <typename T> inline const T PMin(const T a, const T b) { return (a < b) ? a : b; }
 template <typename T> inline const T PMax(const T a, const T b) { return (b < a) ? a : b; }
-
 }
 using Alg::PMin;
 using Alg::PMax;
@@ -2958,7 +2960,6 @@ public:
 };
 
 namespace Render { namespace Text {
-
 class EditorKitBase
 {
 public:
@@ -3044,11 +3045,9 @@ public:
     char              pad3[0x148 - 0x48];
     unsigned char     Flags;
 };
-
 }} // Render::Text
 
 namespace GFx { namespace Text {
-
 using Render::Text::DocView;
 
 template<class T>
@@ -3145,8 +3144,7 @@ bool EditorKit::OnChar(unsigned long wcharCode)
     bool needChangeNotify = false;
     if (!IsReadOnly())
     {
-        wchar_t wc;
-        wc = (wchar_t)wcharCode;
+        wchar_t wc = (wchar_t)wcharCode;
         if (wc == 13 || wc >= 32)
         {
             if (wc >= 32)
@@ -3207,7 +3205,6 @@ bool EditorKit::OnChar(unsigned long wcharCode)
 
     return rv;
 }
-
 }}}
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnChar
 #pragma pop_macro("SF_MAX_UPINT")
@@ -3647,7 +3644,6 @@ namespace ns_Scaleform_GFx_Text_EditorKit_OnKeyDown {
 // src: Scaleform GFx 4.3.28, GFx/Text/Text_EditorKit.cpp, EditorKit::OnKeyDown
 // src: PC_PDB_2019 0x1423ef1d0
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef unsigned int UInt32;
 typedef unsigned char UByte;
@@ -3664,7 +3660,6 @@ public:
 };
 
 namespace Render {
-
 template<typename T>
 class __declspec(align(16)) Rect
 {
@@ -3677,7 +3672,6 @@ public:
 typedef Rect<float> RectF;
 
 namespace Text {
-
 class EditorKitBase
 {
 public:
@@ -3772,12 +3766,10 @@ public:
         enum Alignment { Align_Left };
     };
 };
-
 } // Text
 } // Render
 
 namespace GFx {
-
 class TextKeyMap
 {
 public:
@@ -3829,7 +3821,6 @@ public:
 };
 
 namespace Text {
-
 using Render::RectF;
 using Render::Text::DocView;
 using Render::Text::EditorKitBase;
@@ -4181,7 +4172,7 @@ bool EditorKit::OnKeyDown(int keyCode, const KeyModifiers& specKeysState)
             LastHorizCursorPos = lastHorizCursorPos;
             rv = true;
         }
-        else if ((!IsShiftPressed() && beginSel != endSel))
+        else if (!IsShiftPressed() && beginSel != endSel)
         {
             SetCursorPos(newPos);
             rv = true;
@@ -4202,7 +4193,6 @@ bool EditorKit::OnKeyDown(int keyCode, const KeyModifiers& specKeysState)
         SetShiftPressed();
     return rv;
 }
-
 }}}
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnKeyDown
 
@@ -4282,7 +4272,7 @@ void EditorKit::OnKillFocus()
 {
 	Scaleform_Render_Text_DocView_SetSelectionTextColor(pDocView, InactiveSelectionTextColor);
 	Scaleform_Render_Text_DocView_SetSelectionBackgroundColor(pDocView, InactiveSelectionBkColor);
-	Flags = Flags & 0xfb9f;
+	Flags &= 0xfb9f;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnKillFocus
 
@@ -4502,7 +4492,7 @@ void EditorKit::OnSetFocus()
 {
 	Scaleform_Render_Text_DocView_SetSelectionTextColor(pDocView, ActiveSelectionTextColor);
 	Scaleform_Render_Text_DocView_SetSelectionBackgroundColor(pDocView, ActiveSelectionBkColor);
-	Flags = Flags | 0x400;
+	Flags |= 0x400;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_OnSetFocus
 
@@ -4816,7 +4806,7 @@ extern "C" void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_Re
             if (_InterlockedDecrement(&rc->refCount) == 0) {
                 reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(rc);
             }
-            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<void*>(*reinterpret_cast<void**>(old)));
+            reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<void**>(old));
             reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(old);
         }
         self->pObject = p;
@@ -5152,19 +5142,25 @@ void CompositionString::Scaleform_GFx_Text_CompositionString_SetCursorPosition(u
 
 // @f4 0x1423f0d30  Scaleform/render/text/Text_DocView.h:710
 namespace ns_Scaleform_Render_Text_DocView_SetEditorKit {
-struct RefObject;
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct EditorKitBase;
+}
+}
+}
 
-void Scaleform_RefCountImpl_AddRef(RefObject* object);
-void Scaleform_RefCountImpl_Release(RefObject* object);
+void Scaleform_RefCountImpl_AddRef(Scaleform::Render::Text::EditorKitBase* object);
+void Scaleform_RefCountImpl_Release(Scaleform::Render::Text::EditorKitBase* object);
 
 struct DocView {
     uint8_t unk00[0xd8];
-    RefObject* pEditorKit;
-    void SetEditorKit(RefObject* object);
+    Scaleform::Render::Text::EditorKitBase* pEditorKit;
+    void SetEditorKit(Scaleform::Render::Text::EditorKitBase* object);
 };
 
 // Replaces the held object, taking a reference to the new one and dropping the old one.
-void DocView::SetEditorKit(RefObject* ek)
+void DocView::SetEditorKit(Scaleform::Render::Text::EditorKitBase* ek)
 {
     if (ek)
         Scaleform_RefCountImpl_AddRef(ek);
@@ -5176,15 +5172,21 @@ void DocView::SetEditorKit(RefObject* ek)
 
 // @f4 0x1423f0df0  Scaleform/gfx/text/Text_EditorKit.cpp:1605
 namespace ns_Scaleform_GFx_Text_CompositionString_SetPosition {
-struct Owner {
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+struct CompositionString {
     char pad00[0x60];
     void* String_StartIndex;
 };
+}
+}
+}
 
-void Scaleform_GFx_Text_CompositionString_Reformat(Owner* owner, void* target);
+void Scaleform_GFx_Text_CompositionString_Reformat(Scaleform::GFx::Text::CompositionString* owner, void* target);
 
 // src: reasoned name (stores the new target, then refreshes the owner with it)
-void SetTarget(Owner* owner, void* pos)
+void SetTarget(Scaleform::GFx::Text::CompositionString* owner, void* pos)
 {
     owner->String_StartIndex = pos;
     Scaleform_GFx_Text_CompositionString_Reformat(owner, pos);
@@ -5400,7 +5402,7 @@ public:
 uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphPos(layout::Text_EditorKit* self, uint64_t textPos)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->HasCompositionString();
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         layout::Text_CompositionString* value3 = self->pComposStr.pObject;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_21*>(value3)->GetPosition();

@@ -172,7 +172,7 @@ struct ArrayHolder {
     uint8_t pad0[0x18];
     void** Elements_pBuffer;
 };
-struct Owner {
+struct PipboyRadioData {
     uint8_t pad0[0xa8];
     ArrayHolder* rRadioStations;
 };
@@ -180,7 +180,7 @@ struct Owner {
 uint32_t PipboyArray_GetSize(const ObjectWithValue28* obj);
 uint32_t PipboyValue_GetId(void* item);
 
-void* PipboyRadioData_GetRadioStation(Owner* self, uint32_t key)
+void* PipboyRadioData_GetRadioStation(PipboyRadioData* self, uint32_t key)
 {
     void* result = 0;
     for (uint32_t i = 0; i < PipboyArray_GetSize((const ObjectWithValue28*)self->rRadioStations); ++i)
@@ -650,7 +650,7 @@ PipboyRadioData* PipboyRadioData_scalar_deleting_dtor(PipboyRadioData* object, u
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
     }
     return object;
 }

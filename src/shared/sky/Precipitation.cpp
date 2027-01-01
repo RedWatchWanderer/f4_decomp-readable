@@ -614,7 +614,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     Object4* value15 = 0;
     if (result9 != 0)
     {
-        Object4* result10 = (Object4*)(BSShaderAccumulator_ctor(result9, BRCM_NORMAL));
+        Object4* result10 = BSShaderAccumulator_ctor(result9, BRCM_NORMAL);
         value15 = result10;
     }
     if ((void*)apThis->spAccumulator_m_pObject != value15)
@@ -2068,7 +2068,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
     Page* value231 = self->pCurr;
-    if (!(value131 != value231)) {
+    if (value131 == value231) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -2076,7 +2076,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
     } else {
         self->pCurrHeadPos = reinterpret_cast<char*>(pnext);
     }
-    if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
+    if (static_cast<uint8_t>(abFreeMemory) != 0) {
         const uint64_t callResult571 = BSCullingGroup_CullerArenaAlloc_Deallocate(value131);
         self->pHead = pnext;
         result = callResult571;
@@ -2482,11 +2482,13 @@ void BSCullingGroup::StartAdding(const NiCamera* apCamera)
 }   // namespace ns_BSCullingGroup_StartAdding
 
 // @f4 0x14064bb00  WindowsKits/8.0/include/um/directxmathmatrix.inl:388
-struct Matrix4 {
+namespace DirectX {
+struct XMMATRIX {
     __m128 r[4];
 };
+}
 
-static inline __m128 TransformRow(__m128 row, const Matrix4& b)
+static inline __m128 TransformRow(__m128 row, const DirectX::XMMATRIX& b)
 {
     __m128 x = _mm_shuffle_ps(row, row, 0x00);
     __m128 y = _mm_shuffle_ps(row, row, 0x55);
@@ -2495,14 +2497,14 @@ static inline __m128 TransformRow(__m128 row, const Matrix4& b)
     return _mm_add_ps(_mm_add_ps(_mm_mul_ps(w, b.r[3]), _mm_mul_ps(y, b.r[1])), _mm_add_ps(_mm_mul_ps(z, b.r[2]), _mm_mul_ps(x, b.r[0])));
 }
 
-Matrix4 DirectX_XMMatrixMultiplyTranspose(const Matrix4& M1, const Matrix4& M2)
+DirectX::XMMATRIX DirectX_XMMatrixMultiplyTranspose(const DirectX::XMMATRIX& M1, const DirectX::XMMATRIX& M2)
 {
     __m128 r0 = TransformRow(M1.r[0], M2);
     __m128 r1 = TransformRow(M1.r[1], M2);
     __m128 r2 = TransformRow(M1.r[2], M2);
     __m128 r3 = TransformRow(M1.r[3], M2);
     _MM_TRANSPOSE4_PS(r0, r1, r2, r3);
-    Matrix4 result;
+    DirectX::XMMATRIX result;
     result.r[0] = r0;
     result.r[1] = r1;
     result.r[2] = r2;

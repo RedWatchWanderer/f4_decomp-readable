@@ -964,8 +964,8 @@ void BSPathingSolution::CopyTo(Arg1* apDest)
 	etMemContextS = 0x4a;
 	apDest->iFirstLoadedVirtualNodeIndex = iFirstLoadedVirtualNodeIndex;
 	apDest->iLastLoadedVirtualNodeIndex = iLastLoadedVirtualNodeIndex;
-	apDest->bIncompletePath = (unsigned char)bIncompletePath;
-	apDest->bRequestGoalUnused = (unsigned char)bRequestGoalUnused;
+	apDest->bIncompletePath = bIncompletePath;
+	apDest->bRequestGoalUnused = bRequestGoalUnused;
 	BSTArray_CopyTo_BSVirtualPathingNode(&VirtualPathingNodes, &apDest->VirtualPathingNodes);
 	BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(&CurrentPathingNodes, &apDest->k90);
 	etMemContextS = v0;
@@ -979,9 +979,8 @@ extern float real_7f7fffff;
 
 float BSPathingSolution_FindMinimumTurnRadius(uint64_t self, float afParameter, float afMaxLookAheadDistance)
 {
-    float radiusFunctor;
     const float value1 = real_7f7fffff;
-    radiusFunctor = value1;
+    float radiusFunctor = value1;
     BSPathingSolution_IterateOverPathTangentAndAcceleration(value1, reinterpret_cast<uintptr_t>(&radiusFunctor), afParameter, afMaxLookAheadDistance);
     const float value4 = radiusFunctor;
     return value4;
@@ -1912,9 +1911,8 @@ Factory* AutoRegisterPathing_ctor_BSPathingSolution(Factory* factory, uint32_t a
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_BSPathingSolution;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingSolution()->manager;

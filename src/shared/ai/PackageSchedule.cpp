@@ -56,11 +56,11 @@ struct PackageSchedule
 
 PackageSchedule* PackageSchedule_ctor_PACK_SCHED_DATA(PackageSchedule* apThis, PACK_SCHED_DATA* apPSData)
 {
-	apThis->PSData_eMonth = (unsigned char)apPSData->eMonth;
-	apThis->PSData_eDayOfWeek = (unsigned char)apPSData->eDayOfWeek;
-	apThis->PSData_cDate = (unsigned char)apPSData->cDate;
-	apThis->PSData_cHour = (unsigned char)apPSData->cHour;
-	apThis->PSData_cMin = (unsigned char)apPSData->cMin;
+	apThis->PSData_eMonth = apPSData->eMonth;
+	apThis->PSData_eDayOfWeek = apPSData->eDayOfWeek;
+	apThis->PSData_cDate = apPSData->cDate;
+	apThis->PSData_cHour = apPSData->cHour;
+	apThis->PSData_cMin = apPSData->cMin;
 	apThis->PSData_iDuration = apPSData->iDuration;
 	return apThis;
 }
@@ -90,7 +90,7 @@ float PackageSchedule_GetPackageStartTime(PackageSchedule_GetPackageStartTime_St
 // @f4 0x140728f30  shared/ai/PackageSchedule.cpp:126
 void PackageSchedule_Copy(PackageSchedule* self, PackageSchedule* apCopy)
 {
-    if (!(apCopy == 0)) {
+    if (apCopy != 0) {
         const uint8_t value1 = apCopy->PSData.eDayOfWeek;
         self->PSData.eDayOfWeek = static_cast<uint8_t>(static_cast<uint32_t>(value1));
         const uint8_t value3 = apCopy->PSData.eMonth;

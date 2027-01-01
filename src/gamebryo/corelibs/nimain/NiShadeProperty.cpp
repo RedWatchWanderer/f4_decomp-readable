@@ -63,7 +63,6 @@ void NiProperty_CopyMembers();
 void NiShadeProperty_CopyMembers(void)
 {
     NiProperty_CopyMembers();
-    return;
 }
 
 // @f4 0x141bcf420  gamebryo/corelibs/nimain/NiShadeProperty.cpp:42
@@ -72,7 +71,6 @@ void NiProperty_LoadBinary();
 void NiShadeProperty_LoadBinary(void)
 {
     NiProperty_LoadBinary();
-    return;
 }
 
 // @f4 0x141bcf430  gamebryo/corelibs/nimain/NiShadeProperty.cpp:54
@@ -81,7 +79,6 @@ void NiProperty_LinkObject();
 void NiShadeProperty_LinkObject(void)
 {
     NiProperty_LinkObject();
-    return;
 }
 
 // @f4 0x141bcf440  gamebryo/corelibs/nimain/NiShadeProperty.cpp:59
@@ -90,7 +87,6 @@ void NiProperty_RegisterStreamables();
 void NiShadeProperty_RegisterStreamables(void)
 {
     NiProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bcf450  gamebryo/corelibs/nimain/NiShadeProperty.cpp:64
@@ -99,7 +95,6 @@ void NiProperty_SaveBinary();
 void NiShadeProperty_SaveBinary(void)
 {
     NiProperty_SaveBinary();
-    return;
 }
 
 // @f4 0x141bcf460  gamebryo/corelibs/nimain/NiShadeProperty.cpp:69
@@ -108,7 +103,6 @@ void NiProperty_IsEqual();
 void NiShadeProperty_IsEqual(void)
 {
     NiProperty_IsEqual();
-    return;
 }
 
 // @f4 0x141bcf470  gamebryo/corelibs/nimain/NiShadeProperty.cpp:39
@@ -246,7 +240,6 @@ void NiShadeProperty_CreateObject();
 void CreateNS_NiShadeProperty_Create(void)
 {
     NiShadeProperty_CreateObject();
-    return;
 }
 
 // @f4 0x141bcf610  gamebryo/corelibs/nimain/nismartpointer.h:36
@@ -271,21 +264,21 @@ DispatchObject* NiShadeProperty_ctor(DispatchObject* self)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiShadeProperty {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NiShadeProperty* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiShadeProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiShadeProperty_operator_assign(RefCell42a* self, NiShadeProperty* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NiShadeProperty* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

@@ -1187,7 +1187,7 @@ hkResult Reader::readClass() {
             shift += 7;
         }
         cinfo.version =
-            static_cast<int>(negative ? -static_cast<int>(value) : static_cast<int>(value));
+            negative ? -static_cast<int>(value) : static_cast<int>(value);
     }
     if (m_world->getType() == hkDataWorld::WORLD_NATIVE)
         return HK_FAILURE;
@@ -1204,7 +1204,7 @@ hkResult Reader::readClass() {
             shift += 7;
         }
         parentIndex =
-            static_cast<int>(negative ? -static_cast<int>(value) : static_cast<int>(value));
+            negative ? -static_cast<int>(value) : static_cast<int>(value);
     }
     cinfo.parent =
         parentIndex >= 0 && m_classes[parentIndex] ? m_classes[parentIndex]->getName() : 0;
@@ -1224,7 +1224,7 @@ hkResult Reader::readClass() {
             shift += 7;
         }
         memberCount =
-            static_cast<int>(negative ? -static_cast<int>(value) : static_cast<int>(value));
+            negative ? -static_cast<int>(value) : static_cast<int>(value);
         cinfo.members.setSize(memberCount);
     }
     for (int i = 0; i < cinfo.members.getSize(); ++i) {

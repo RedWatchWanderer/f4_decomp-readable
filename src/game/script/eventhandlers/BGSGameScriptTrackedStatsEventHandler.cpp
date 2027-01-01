@@ -202,7 +202,6 @@ void TESObjectREFR_Events_RegisterForTrackedStatsEvent();
 void GameScript_TrackedStatsEventHandler_RegisterForAllGameEvents(void)
 {
     TESObjectREFR_Events_RegisterForTrackedStatsEvent();
-    return;
 }
 
 // @f4 0x141474a20  game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler.cpp:246
@@ -211,7 +210,6 @@ void TESObjectREFR_Events_UnregisterForTrackedStatsEvent();
 void GameScript_TrackedStatsEventHandler_UnregisterForAllGameEvents(void)
 {
     TESObjectREFR_Events_UnregisterForTrackedStatsEvent();
-    return;
 }
 
 // @f4 0x141474a30  game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler.cpp:252
@@ -990,7 +988,7 @@ void StatsEventList::DumpEventInformationToLog(void* apLinePrefix, void* apEvent
         {
             if ((&cur->object)[0] != 0 && BSScript_Object_GetHandle(cur->object) == aObject)
             {
-                if (BSFixedString_QLength(aScriptName) == 0 || (BSScript_IsTypeOrParentType(aScriptName, cur->object)) != false)
+                if (BSFixedString_QLength(aScriptName) == 0 || (BSScript_IsTypeOrParentType(aScriptName, cur->object)))
                 {
                     int value3 = cur->value;
                     msg.linePrefix = apLinePrefix;
@@ -1191,20 +1189,18 @@ uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
 void BGSGameScriptTrackedStatsEventHandler_lambda_cfe91902_operator_call(uint64_t *self,uint8_t *arMessage)
 {
-    char *v1;
     struct { uint8_t f0[1024]; char *f1; uint32_t f2; } buffer;
     char objectName [1024];
 
     ((BSScript::Object *)(*(uint8_t **)self[2]))->CastToString(objectName, 0x400, false);
-    buffer.f1 = (char *)0x0;
+    buffer.f1 = nullptr;
     buffer.f2 = 0;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(buffer.f0,"%s%s registered for tracked stat \"%s\" at threshold %d",*self,objectName, self[1],*(uint32_t *)(self + 3));
-    v1 = "";
-    if (buffer.f1 != (char *)0x0) {
+    char *v1 = "";
+    if (buffer.f1 != nullptr) {
         v1 = buffer.f1;
     }
     BSFixedString_operator_shl(arMessage,v1);
-    return;
 }
 }   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_cfe91902_operator_call
 
@@ -1414,7 +1410,7 @@ uint64_t GameScript_Internal_StatsEventList_DumpEventInformationToLog(uint64_t, 
 uint32_t BGSGameScriptTrackedStatsEventHandler_lambda_0fa7dd75_operator_call(uint64_t self, uint64_t aEvent, uint64_t aspList)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspList);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t callResult1 = BSFixedString_QString(aEvent);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -3021,8 +3017,8 @@ uint64_t BSTScatterTableEntry_operator_assign_StatsEventList(uint64_t self, uint
     BSFixedString_operator_assign();
     const uint64_t value211 = *reinterpret_cast<const uint64_t*>(aRhs + 0x8);
     const uint64_t value251 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value211 == value251)) {
-        if (!(value211 == 0)) {
+    if (value211 != value251) {
+        if (value211 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value211)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x8) = value211;

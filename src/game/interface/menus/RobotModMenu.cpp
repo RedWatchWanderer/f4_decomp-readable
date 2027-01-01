@@ -1063,9 +1063,8 @@ void* WorkbenchMenuBase_UpdateMenu(void*);
 void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
 {
     int tmp;
-    TESObjectREFR* sprobot;
     void* result = BuildABot_QBuildRobot(&tmp);
-    sprobot = 0;
+    TESObjectREFR* sprobot = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &sprobot);
     Object5* value8 = (Object5*)sprobot;
     if (BuildABot_pCurrentModNode != 0)
@@ -1075,7 +1074,7 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
         if (result3 != 0)
         {
             Object3* result4 = value3->Get3D();
-            if ((((uint8_t)(result4->m108 >> 37) & 1)) != 0)
+            if (((uint8_t)(result4->m108 >> 37) & 1) != 0)
             {
                 WorkbenchMenuBase_UpdateMenu(apThis);
                 if (apThis->bBotInitialized == 0)
@@ -1607,16 +1606,13 @@ void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(__int64, TESBoundObject*
 
 int RobotModMenu_lambda_8feaaf77_operator_call(lambda_8feaaf77* obj, layout::BGSInventoryItem* obj2)
 {
-    TESBoundObject* pobj;
-    layout::BGSInventoryItem_Stack* ptr2;
-    unsigned int value;
     unsigned int modRank;
     RobotModMenu* ptr3;
     __int64 ptr4;
     RobotModMenu* ptr5;
-    pobj = obj2->pObject;
-    ptr2 = obj2->spStackData.pPtr;
-    value = 0;
+    TESBoundObject* pobj = obj2->pObject;
+    layout::BGSInventoryItem_Stack* ptr2 = obj2->spStackData.pPtr;
+    unsigned int value = 0;
     again:
     if (ptr2 != 0) {
         modRank = ExtraDataList_GetModRank(ptr2->spExtra.pPtr);
@@ -1625,12 +1621,12 @@ int RobotModMenu_lambda_8feaaf77_operator_call(lambda_8feaaf77* obj, layout::BGS
         if (modRank == 0) goto again;
     }
     if (pobj->cFormType == 35) {
-        if (((unsigned char)((unsigned int)pobj->iFormFlags >> 7) & 1) != 0) {
+        if (((unsigned char)(pobj->iFormFlags >> 7) & 1) != 0) {
             ptr3 = obj->__this;
-            ptr4 = (__int64)(unsigned int)ptr3->uiModChoiceIndex * 56 + reinterpret_cast<__int64>(ptr3->ModChoiceArray.pBuffer);
+            ptr4 = (__int64)ptr3->uiModChoiceIndex * 56 + reinterpret_cast<__int64>(ptr3->ModChoiceArray.pBuffer);
             if (*(__int64*)ptr4 == TESObjectMISC_GetDefaultMod(reinterpret_cast<__int64>(pobj))) {
                 ptr5 = obj->__this;
-                if (*(unsigned char*)((char*)((__int64)(unsigned int)ptr5->uiModChoiceIndex * 56) + reinterpret_cast<__int64>(ptr5->ModChoiceArray.pBuffer) + 48) == value) {
+                if (*(unsigned char*)((char*)((__int64)ptr5->uiModChoiceIndex * 56) + reinterpret_cast<__int64>(ptr5->ModChoiceArray.pBuffer) + 48) == value) {
                     WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<__int64>(ptr5), pobj, 1);
                     *(unsigned char*)obj->foundLooseMod = 1;
                 }
@@ -2502,94 +2498,94 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     unsigned char t12;
     unsigned char t24;
     unsigned char t38;
-    v1006 = (__int64)((__int64)(self));
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-    v1008 = (__int64)((__int64)(apForm));
-    v1009 = (__int64)(*(__int64*)((char*)(v1007) + 64));
-    v1010 = (__int64)(*(__int64*)((char*)(v1006) + 8));
-    v1011 = (unsigned int)((unsigned int)0);
-    v1012 = (unsigned int)((unsigned int)0);
-    v1013 = (unsigned int)((unsigned int)0);
-    Scaleform_GFx_Movie_CreateObject((__int64)(v1009), (__int64)(v1010), (int)((int)(v1013)), (int)((int)(v1012)), (int)((int)(v1011)));
-    v1027 = (__int64)(*(__int64*)((char*)(v1006) + 8));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
-    *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)2);
-    *(unsigned char*)((char*)((__int64)&lframe) + 16) = (unsigned char)((unsigned char)1);
+    v1006 = self;
+    v1007 = *(__int64*)((char*)(self));
+    v1008 = apForm;
+    v1009 = *(__int64*)((char*)(v1007) + 64);
+    v1010 = *(__int64*)((char*)(v1006) + 8);
+    v1011 = (unsigned int)0;
+    v1012 = (unsigned int)0;
+    v1013 = (unsigned int)0;
+    Scaleform_GFx_Movie_CreateObject(v1009, v1010, (int)(v1013), (int)(v1012), (int)(v1011));
+    v1027 = *(__int64*)((char*)(v1006) + 8);
+    *(__int64*)((char*)((__int64)&lframe)) = v1011;
+    *(int*)((char*)((__int64)&lframe) + 8) = 2;
+    *(unsigned char*)((char*)((__int64)&lframe) + 16) = (unsigned char)1;
     v1028 = (unsigned int)(*(int*)((char*)(v1027) + 8));
-    v1029 = (__int64)(*(__int64*)((char*)(v1027) + 16));
-    v1030 = (__int64)(*(__int64*)((char*)(v1027)));
-    v1031 = (unsigned int)(v1028 & (unsigned int)143);
-    v1032 = (__int64)((__int64)&lframe);
+    v1029 = *(__int64*)((char*)(v1027) + 16);
+    v1030 = *(__int64*)((char*)(v1027));
+    v1031 = v1028 & (unsigned int)143;
+    v1032 = (__int64)&lframe;
     v1033 = (__int64)(const char*)"enabled";
     v1034 = (unsigned char)(v1031 == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember((__int64)(v1030), (__int64)(v1029), (__int64)(v1033), (__int64)(v1032), (unsigned char)(v1034));
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1030, v1029, v1033, v1032, v1034);
     v1048 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
-    v1049 = (unsigned int)(v1048 >> (unsigned char)6);
+    v1049 = v1048 >> (unsigned char)6;
     t12 = (unsigned char)((unsigned char)(v1049) & (unsigned char)1);
     if (t12 != (unsigned char)0) {
-        v1050 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 16));
-        v1051 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        v1052 = (__int64)((__int64)&lframe);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((__int64)(v1051), (__int64)(v1052), (__int64)(v1050));
+        v1050 = *(__int64*)((char*)((__int64)&lframe) + 16);
+        v1051 = *(__int64*)((char*)((__int64)&lframe));
+        v1052 = (__int64)&lframe;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1051, v1052, v1050);
     }
-    v1066 = (__int64)(v1008);
-    displayName = (__int64)BGSKeyword_GetDisplayName((__int64)(v1066));
-    v1080 = (__int64)(*(__int64*)((char*)(v1006) + 8));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(displayName);
-    *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)6);
+    v1066 = v1008;
+    displayName = BGSKeyword_GetDisplayName(v1066);
+    v1080 = *(__int64*)((char*)(v1006) + 8);
+    *(__int64*)((char*)((__int64)&lframe)) = v1011;
+    *(__int64*)((char*)((__int64)&lframe) + 16) = displayName;
+    *(int*)((char*)((__int64)&lframe) + 8) = 6;
     v1081 = (unsigned int)(*(int*)((char*)(v1080) + 8));
-    v1082 = (__int64)(*(__int64*)((char*)(v1080) + 16));
-    v1083 = (__int64)(*(__int64*)((char*)(v1080)));
-    v1084 = (unsigned int)(v1081 & (unsigned int)143);
-    v1085 = (__int64)((__int64)&lframe);
+    v1082 = *(__int64*)((char*)(v1080) + 16);
+    v1083 = *(__int64*)((char*)(v1080));
+    v1084 = v1081 & (unsigned int)143;
+    v1085 = (__int64)&lframe;
     v1086 = (__int64)(const char*)"text";
     v1087 = (unsigned char)(v1084 == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember((__int64)(v1083), (__int64)(v1082), (__int64)(v1086), (__int64)(v1085), (unsigned char)(v1087));
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1083, v1082, v1086, v1085, v1087);
     v1101 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
-    v1102 = (unsigned int)(v1101 >> (unsigned char)6);
+    v1102 = v1101 >> (unsigned char)6;
     t24 = (unsigned char)((unsigned char)(v1102) & (unsigned char)1);
     if (t24 != (unsigned char)0) {
-        v1103 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 16));
-        v1104 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        v1105 = (__int64)((__int64)&lframe);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((__int64)(v1104), (__int64)(v1105), (__int64)(v1103));
+        v1103 = *(__int64*)((char*)((__int64)&lframe) + 16);
+        v1104 = *(__int64*)((char*)((__int64)&lframe));
+        v1105 = (__int64)&lframe;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1104, v1105, v1103);
     }
-    v1119 = (__int64)(*(__int64*)((char*)(v1006)));
-    v1120 = (__int64)(v1008);
-    v1121 = (__int64)(*(__int64*)((char*)(v1119)));
-    v1126 = (unsigned char)((RobotModMenu*)(v1119))->ShouldShowModSlot((__int64)(v1120));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
-    *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)3);
+    v1119 = *(__int64*)((char*)(v1006));
+    v1120 = v1008;
+    v1121 = *(__int64*)((char*)(v1119));
+    v1126 = (unsigned char)((RobotModMenu*)(v1119))->ShouldShowModSlot(v1120);
+    *(__int64*)((char*)((__int64)&lframe)) = v1011;
+    *(int*)((char*)((__int64)&lframe) + 8) = 3;
     v1135 = (unsigned char)(-v1126);
-    v1136 = (__int64)((__int64)&lframe);
+    v1136 = (__int64)&lframe;
     v1137 = (__int64)(const char*)"filterFlag";
-    v1138 = (unsigned int)((v1126 != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0);
-    v1139 = (unsigned int)(v1138 + (unsigned int)2);
+    v1138 = (v1126 != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0;
+    v1139 = v1138 + (unsigned int)2;
     *(int*)((char*)((__int64)&lframe) + 16) = (int)(v1139);
-    v1140 = (__int64)(*(__int64*)((char*)(v1006) + 8));
+    v1140 = *(__int64*)((char*)(v1006) + 8);
     v1141 = (unsigned int)(*(int*)((char*)(v1140) + 8));
-    v1142 = (__int64)(*(__int64*)((char*)(v1140) + 16));
-    v1143 = (__int64)(*(__int64*)((char*)(v1140)));
-    v1144 = (unsigned int)(v1141 & (unsigned int)143);
+    v1142 = *(__int64*)((char*)(v1140) + 16);
+    v1143 = *(__int64*)((char*)(v1140));
+    v1144 = v1141 & (unsigned int)143;
     v1145 = (unsigned char)(v1144 == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember((__int64)(v1143), (__int64)(v1142), (__int64)(v1137), (__int64)(v1136), (unsigned char)(v1145));
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1143, v1142, v1137, v1136, v1145);
     v1159 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
-    v1160 = (unsigned int)(v1159 >> (unsigned char)6);
+    v1160 = v1159 >> (unsigned char)6;
     t38 = (unsigned char)((unsigned char)(v1160) & (unsigned char)1);
     if (t38 != (unsigned char)0) {
-        v1161 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 16));
-        v1162 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        v1163 = (__int64)((__int64)&lframe);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((__int64)(v1162), (__int64)(v1163), (__int64)(v1161));
+        v1161 = *(__int64*)((char*)((__int64)&lframe) + 16);
+        v1162 = *(__int64*)((char*)((__int64)&lframe));
+        v1163 = (__int64)&lframe;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1162, v1163, v1161);
     }
-    v1177 = (__int64)(*(__int64*)((char*)(v1006) + 16));
-    v1178 = (__int64)(*(__int64*)((char*)(v1006) + 8));
-    v1179 = (__int64)(*(__int64*)((char*)(v1177) + 16));
-    v1180 = (__int64)(*(__int64*)((char*)(v1177)));
-    Scaleform_GFx_Value_ObjectInterface_PushBack((__int64)(v1180), (__int64)(v1179), (__int64)(v1178));
-    v1197 = (unsigned int)((int)1);
-    return (int)((int)(v1197));
+    v1177 = *(__int64*)((char*)(v1006) + 16);
+    v1178 = *(__int64*)((char*)(v1006) + 8);
+    v1179 = *(__int64*)((char*)(v1177) + 16);
+    v1180 = *(__int64*)((char*)(v1177));
+    Scaleform_GFx_Value_ObjectInterface_PushBack(v1180, v1179, v1178);
+    v1197 = (unsigned int)(1);
+    return (int)(v1197);
 }
 }   // namespace ns_RobotModMenu_lambda_ffce3b7b_operator_call
 
@@ -2706,7 +2702,7 @@ int RobotModMenu_lambda_8f600430_operator_call(Source* source, Target* apForm, i
 
 // @f4 0x140bb0cd0  game/interface/menus/RobotModMenu.cpp:1444
 namespace ns_RobotModMenu_lambda_d99ea263_operator_call {
-struct ItemOwner;
+struct ActorValueInfo;
 
 struct EffectSetting {
     void* unk00;
@@ -2727,7 +2723,7 @@ struct EffectSetting {
 
     bool IsSkipped() const { return (data_iFlags >> 15) & 1; }
 
-    ItemOwner* EffectSetting_GetResistanceVariable();
+    ActorValueInfo* EffectSetting_GetResistanceVariable();
 };
 
 struct EffectItem {
@@ -2740,7 +2736,7 @@ struct EffectItem {
 };
 
 void BGSEntryPoint_HandleEntryPoint(int entryPoint, void* perkOwner, ...);
-uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(ItemOwner* owner);
+uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(ActorValueInfo* owner);
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -2771,7 +2767,7 @@ int SumValuesFunctor::RobotModMenu_lambda_d99ea263_operator_call(EffectItem& ent
 {
     EffectSetting* form = entry.pEffectSetting;
     if (form && !form->IsSkipped()) {
-        ItemOwner* pinfo = form->EffectSetting_GetResistanceVariable();
+        ActorValueInfo* pinfo = form->EffectSetting_GetResistanceVariable();
         float mag = entry.EffectItem_GetMagnitude();
         BGSEntryPoint_HandleEntryPoint(0x1d, pPlayer, unk00, unk08, &mag);
         if (pinfo && mag > 0.0f) {
@@ -3211,13 +3207,17 @@ struct Obj {
     void** arFunctor;
 };
 
-struct Arg2 {
+namespace BGSMod {
+namespace Attachment {
+struct Mod {
     uint8_t unk00[0x10];
     uint32_t unk_bits : 7;
     uint32_t bit7 : 1;
 
     bool HasBit7() const { return bit7 != 0; }
 };
+}
+}
 
 struct BGSMod_ObjectIndexData {
     uint8_t unk00[0x04];
@@ -3226,11 +3226,11 @@ struct BGSMod_ObjectIndexData {
     uint8_t bDisabled;
 };
 
-extern void* BGSConstructibleObject_FindRecipe(Arg2* a2);
-extern void BSTArray_Add_ExamineMenu(void* p, void* r, Arg2* a2, uint8_t b04);
+extern void* BGSConstructibleObject_FindRecipe(BGSMod::Attachment::Mod* a2);
+extern void BSTArray_Add_ExamineMenu(void* p, void* r, BGSMod::Attachment::Mod* a2, uint8_t b04);
 
 // src: reasoned from disassembly
-int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, Arg2* arMod, BGSMod_ObjectIndexData* arData) {
+int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, BGSMod::Attachment::Mod* arMod, BGSMod_ObjectIndexData* arData) {
     if (arData->bDisabled == 0 && (*obj->abIgnoreCollections == 0 || !arMod->HasBit7())) {
         uint8_t b = arData->ucIndex;
         void** p08 = obj->arFunctor;
@@ -3248,13 +3248,17 @@ struct Obj {
     void** arFunctor;
 };
 
-struct Arg2 {
+namespace BGSMod {
+namespace Attachment {
+struct Mod {
     uint8_t unk00[0x10];
     uint32_t unk_bits : 7;
     uint32_t bit7 : 1;
 
     bool HasBit7() const { return bit7 != 0; }
 };
+}
+}
 
 struct BGSMod_ObjectIndexData {
     uint8_t unk00[0x04];
@@ -3263,11 +3267,11 @@ struct BGSMod_ObjectIndexData {
     uint8_t bDisabled;
 };
 
-extern void* BGSConstructibleObject_FindRecipe(Arg2* a2);
-extern void BSTArray_Add_ExamineMenu(void* p, void* r, Arg2* a2, uint8_t b04);
+extern void* BGSConstructibleObject_FindRecipe(BGSMod::Attachment::Mod* a2);
+extern void BSTArray_Add_ExamineMenu(void* p, void* r, BGSMod::Attachment::Mod* a2, uint8_t b04);
 
 // src: reasoned from disassembly
-int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, Arg2* arMod, BGSMod_ObjectIndexData* arData) {
+int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, BGSMod::Attachment::Mod* arMod, BGSMod_ObjectIndexData* arData) {
     if (arData->bDisabled == 0 && (*obj->abIgnoreCollections == 0 || !arMod->HasBit7())) {
         uint8_t b = arData->ucIndex;
         void** p08 = obj->arFunctor;
@@ -5398,7 +5402,7 @@ public:
 };
 
 // BGSConstructibleObject
-class LocalBGSConstructibleObject : public TESForm {
+class BGSConstructibleObject : public TESForm {
 public:
 };
 
@@ -5445,8 +5449,8 @@ public:
 };
 
 BGSMod_Attachment_Mod* BGSObjectInstanceExtra_GetModFromID(unsigned int auiModID); // BGSObjectInstanceExtra::GetModFromID
-LocalBGSConstructibleObject* BGSConstructibleObject_FindRecipe(const TESForm* apForm); // BGSConstructibleObject::FindRecipe
-unsigned int BSTArray_Add_ExamineMenu(ModChoiceArray* apArray, LocalBGSConstructibleObject* apRecipe,
+BGSConstructibleObject* BGSConstructibleObject_FindRecipe(const TESForm* apForm); // BGSConstructibleObject::FindRecipe
+unsigned int BSTArray_Add_ExamineMenu(ModChoiceArray* apArray, BGSConstructibleObject* apRecipe,
     BGSMod_Attachment_Mod* apMod, unsigned char aucIndex); // BSTArray<WorkbenchMenuBase::ModChoiceData>::Add
 
 void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6(const Functor& arFunctor) const
@@ -5482,7 +5486,7 @@ void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_3
                 if (!pData[i].bDisabled && (!*pState->abIgnoreCollections || !(bool)((pMod->iFormFlags >> 7) & 1))) {
                     const unsigned char ucIndex = pData[i].ucIndex;
                     ModChoiceArray** ppArray = pState->arFunctor;
-                    LocalBGSConstructibleObject* pRecipe = BGSConstructibleObject_FindRecipe(pMod);
+                    BGSConstructibleObject* pRecipe = BGSConstructibleObject_FindRecipe(pMod);
                     BSTArray_Add_ExamineMenu(*ppArray, pRecipe, pMod, ucIndex);
                 }
             }

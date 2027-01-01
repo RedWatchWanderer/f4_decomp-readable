@@ -9083,7 +9083,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_Co
     this_->vftable_MultiGoal = CombatPathT_vftable_57;
     this_->vftable_DestRefs = CombatPathT_vftable_58;
 
-    if ((unsigned int)(this_->eState - 1) <= 3)
+    if ((this_->eState - 1) <= 3)
         CombatPath_Fail(this_);
 
     if (this_->ReferenceArray_allocator.data != nullptr)

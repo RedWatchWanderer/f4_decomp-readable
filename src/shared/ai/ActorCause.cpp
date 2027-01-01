@@ -840,7 +840,7 @@ void ActorCause::LoadActorCausesList(BGSLoadGameBuffer* apLoadGameBuffer)
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value8->m4, 4 + 8, 4);
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value8->m10, 4, 4);
             BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, value8);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
 }

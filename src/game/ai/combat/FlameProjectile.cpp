@@ -357,7 +357,6 @@ void Projectile_InitLoadGame();
 void FlameProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fb8280  game/ai/combat/FlameProjectile.cpp:399
@@ -366,7 +365,6 @@ void Projectile_FinishLoadGame();
 void FlameProjectile_FinishLoadGame(void)
 {
     Projectile_FinishLoadGame();
-    return;
 }
 
 // @f4 0x140fb8290  game/ai/combat/FlameProjectile.cpp:406

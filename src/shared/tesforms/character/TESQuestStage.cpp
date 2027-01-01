@@ -549,24 +549,23 @@ unsigned char TESQuestStageItem::Load(unsigned __int64 apFile)
 	return 0;
 	}
 	unsigned int tESChunk = TESFile_GetTESChunk(apFile);
-	if ((unsigned int)tESChunk == 0x54445351)
+	if (tESChunk == 0x54445351)
 	{
 	TESFile_GetChunkData_uint(apFile, &k14, 1);
 	}
 	unsigned char nextChunk = TESFile_NextChunk(apFile);
-	if (!(unsigned char)nextChunk)
+	if (!nextChunk)
 	{
 	return 0;
 	}
 	unsigned int tESChunk2 = TESFile_GetTESChunk(apFile);
-	unsigned __int64 v0;
-	v0 = tESChunk2;
-	if ((unsigned int)tESChunk2 == 0x304d414e)
+	unsigned __int64 v0 = tESChunk2;
+	if (tESChunk2 == 0x304d414e)
 	{
 	TESFile_GetChunkData_uint(apFile, &kLocal10, 4);
 	m_pNextQuest = (unsigned __int64)kLocal10.u0;
 	unsigned char nextChunk2 = TESFile_NextChunk(apFile);
-	if (!(unsigned char)nextChunk2)
+	if (!nextChunk2)
 	{
 	return 0;
 	}
@@ -616,13 +615,12 @@ void TESQuestStageItem_InitItem(TESQuestStageItem* self,int64_t apOwner,uint64_t
   self->m_pOwner = reinterpret_cast<TESQuest*>(apOwner);
   self->pOwningStage = reinterpret_cast<TESQuestStage*>(apItem);
   if ((buffer8[0] != 0) && (apOwner != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
-    TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
+    value1 = TESForm_GetFile((uint64_t)(apOwner), 0xffffffff);
+    TESForm_AddCompileIndex((uint64_t)(buffer8), value1);
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
-    value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESQuest_RTTI_Type_Descriptor), (int)(0));
+    value1 = (uint64_t)__RTDynamicCast((void *)(value1), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESQuest_RTTI_Type_Descriptor), 0);
     self->m_pNextQuest = reinterpret_cast<TESQuest*>(value1);
   }
-  return;
 }
 }   // namespace ns_TESQuestStageItem_InitItem
 
@@ -818,7 +816,7 @@ done:
 
 // @f4 0x1405f9880  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -829,7 +827,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESQuestStage_lambda_e2870bf5_operator_call(void* self, Closable21e* apAlias)
+int TESQuestStage_lambda_e2870bf5_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1819,12 +1817,10 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
     BGSNumericIDIndex formIDIndex;
     unsigned short tmp2;
     int value3;
-    unsigned char result;
     int result2;
-    int result3;
     int result4;
     int result5;
-    result = REFREventCallbacks_IEventCallback_Load(this, akStorage);
+    unsigned char result = REFREventCallbacks_IEventCallback_Load(this, akStorage);
     formIDIndex.cData1 = 0x0; formIDIndex.cData2 = 0x0;
     formIDIndex.cData3 = 0;
     unsigned char value5;
@@ -1844,7 +1840,7 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
         L_46: ;
         value5 = 0;
     }
-    result3 = BGSNumericIDIndex_GetNumericID(&formIDIndex);
+    int result3 = BGSNumericIDIndex_GetNumericID(&formIDIndex);
     uiQuestFormID = result3;
     if (value5 != 0)
     {

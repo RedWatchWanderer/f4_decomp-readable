@@ -524,7 +524,6 @@ void TESActorBase_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     }
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_53*>(self + 0x120)->GetFullName();
     BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult5, 0);
-    return;
 }
 
 // @f4 0x1405a2ac0  shared/tesforms/character/TESActorBase.cpp:202
@@ -538,7 +537,7 @@ struct SourceFile
     bool HasExtraData() const { return ((iChangeFlags >> 5) & 1) != 0; }
 };
 
-struct LoadedForm
+struct TESActorBase
 {
     char base00[0x68];
     char component68[0x80];
@@ -547,7 +546,7 @@ struct LoadedForm
     char strFullName[8];
 };
 
-void TESForm_LoadGame(LoadedForm* form, SourceFile* file);
+void TESForm_LoadGame(TESActorBase* form, SourceFile* file);
 void TESActorBaseData_LoadGame(void* component, SourceFile* file);
 void TESSpellList_LoadGame(void* component, SourceFile* file);
 void TESAIForm_LoadGame(void* component, SourceFile* file);
@@ -555,7 +554,7 @@ void BGSLoadGameBuffer_LoadStringA_char(SourceFile* file, char* buffer);
 void BGSLocalizedString_SetString(void* extraData, char* buffer);
 
 // Loads the form's base data and components, then its extra data when the file has it.
-void TESActorBase_LoadGame(LoadedForm* form, SourceFile* file)
+void TESActorBase_LoadGame(TESActorBase* form, SourceFile* file)
 {
     TESForm_LoadGame(form, file);
     TESActorBaseData_LoadGame(form->component68, file);
@@ -577,7 +576,6 @@ void TESForm_Revert();
 void TESActorBase_Revert(void)
 {
     TESForm_Revert();
-    return;
 }
 
 // @f4 0x1405a2b90  shared/tesforms/character/TESActorBase.cpp:243

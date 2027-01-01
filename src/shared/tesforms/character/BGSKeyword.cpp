@@ -104,7 +104,6 @@ void TESForm_InitializeData();
 void BGSKeyword_InitializeData(void)
 {
     TESForm_InitializeData();
-    return;
 }
 }   // namespace ns_BGSKeyword_InitializeData
 
@@ -406,7 +405,6 @@ void TESFullName_GetFullName_TESForm();
 void BGSKeyword_GetDisplayName(void)
 {
     TESFullName_GetFullName_TESForm();
-    return;
 }
 
 // @f4 0x140568f70  shared/tesforms/character/BGSKeyword.cpp:277
@@ -562,11 +560,11 @@ void BGSKeyword_ClearTypedKeywordArrays()
     uint64_t loopValue1 = reinterpret_cast<uintptr_t>(BGSKeyword_pTypedKeywordsA);
     for (;;) {
         const uint64_t value161 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value161 == static_cast<uint64_t>(0))) {
+        if (value161 != static_cast<uint64_t>(0)) {
             *reinterpret_cast<uint32_t*>(loopValue1 + 0x10) = 0;
         }
         loopValue1 = (loopValue1 + 0x18);
-        if (!(loopValue1 != reinterpret_cast<uintptr_t>(BGSLocAlias_Type))) {
+        if (loopValue1 == reinterpret_cast<uintptr_t>(BGSLocAlias_Type)) {
             break;
         }
     }
@@ -1839,7 +1837,7 @@ void init_BGSKeyword_pTypedKeywordsA()
         BSTArrayHeapAllocator_ctor(cur);
         BSTArrayBase_ctor((uint8_t*)cur + 0x10);
         cur = (uint8_t*)cur + 0x18;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     atexit_atonexit(atexit_BGSKeyword_pTypedKeywordsA);
 }

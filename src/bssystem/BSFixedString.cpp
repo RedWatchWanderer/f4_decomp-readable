@@ -169,30 +169,27 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSStringPool_KillSDM(void)
 
 {
-  char *destination1;
   uint64_t *value2;
   uint64_t *value3;
-  uint64_t *destination4;
 
-  destination4 = (uint64_t *)GetBucketTable_BSFixedString();
-  destination1 = (char *)(destination4 + 0x10100);
+  uint64_t *destination4 = (uint64_t *)GetBucketTable_BSFixedString();
+  char *destination1 = (char *)(destination4 + 0x10100);
   if (*destination1 != '\0') {
     for (int64_t value5 = 0x10000; value5 != 0; --value5) {
       value3 = (uint64_t *)*destination4;
-      while (value3 != (uint64_t *)0x0) {
+      while (value3 != nullptr) {
         value2 = (uint64_t *)*value3;
         if (MemoryManager_Instance_uiinitFence != 2) {
-          MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+          MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
-        MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value3),(uint64_t)(0));
+        MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value3),(uint64_t)(0));
         value3 = value2;
       }
       *destination4 = 0;
-      destination4 = destination4 + 1;
+      ++destination4;
     }
     *destination1 = '\0';
   }
-  return;
 }
 }   // namespace ns_BSStringPool_KillSDM
 
@@ -376,7 +373,6 @@ void BSStringPool_Entry_Release();
 void BSFixedString_dtor(void)
 {
     BSStringPool_Entry_Release();
-    return;
 }
 
 // @f4 0x141b41e70  bssystem/BSFixedString.cpp:1010
@@ -522,9 +518,9 @@ uint64_t BSStringPool_Entry_GetStringC(uint64_t);
 uint64_t BSFixedString_QString(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint32_t value81 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
-        if (!((static_cast<uint8_t>((value81 >> 14)) & 1) == 0)) {
+        if ((static_cast<uint8_t>((value81 >> 14)) & 1) != 0) {
             const uint64_t value181 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
             return BSStringPool_Entry_GetStringC(value181);
         } else {
@@ -858,7 +854,7 @@ struct BSFixedStringW { Entry* entry; BSFixedStringW& operator=(const Rhs& rhs);
 BSFixedStringW& BSFixedStringW::operator=(const Rhs& rhs)
 {
     Entry* e = rhs.entry;
-    const wchar_t* s = e ? (((unsigned char)((uint32_t)e->flags >> 14) & 1)
+    const wchar_t* s = e ? (((unsigned char)(e->flags >> 14) & 1)
         ? BSStringPool_Entry_GetStringW(e->field10)
         : (const wchar_t*)((uint8_t*)e + 0x18)) : 0;
     Entry* old = this->entry;
@@ -1063,7 +1059,6 @@ void BSStringPool_Entry_Release();
 void BSFixedStringCS_dtor(void)
 {
     BSStringPool_Entry_Release();
-    return;
 }
 }   // namespace ns_BSFixedStringCS_dtor
 
@@ -1437,7 +1432,6 @@ void BSStringPool_Entry_Release();
 void BSFixedStringWCS_dtor(void)
 {
     BSStringPool_Entry_Release();
-    return;
 }
 }   // namespace ns_BSFixedStringWCS_dtor
 
@@ -2047,20 +2041,17 @@ extern uint8_t usCRCTable;
 
 int GenerateCaseInsensitiveCRC_char(uint16_t *ausCRC,char *apString)
 {
-    char c;
     int v2;
-    uint32_t v3;
-    unsigned int uilen;
 
-    c = *apString;
-    v3 = 0;
-    uilen = 0;
+    char c = *apString;
+    uint32_t v3 = 0;
+    unsigned int uilen = 0;
     if (c != '\0') {
         do {
-            apString = apString + 1;
+            ++apString;
             v2 = (int)(tolower((int)c));
             v3 = (uint32_t)*(uint16_t *)(&usCRCTable + (uint64_t)(((int)(char)v2 ^ v3) & 0xff) * 2) ^ v3 >> 8;
-            uilen = uilen + 1;
+            ++uilen;
             c = *apString;
         } while (c != '\0');
         *ausCRC = (short)v3;
@@ -3284,7 +3275,7 @@ void* BSFixedStringW_QEmptyString()
     if ((BSFixedStringW_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedStringW_QEmptyString_empty = 0;
-        BSFixedStringW_QEmptyString_local_static_guard = BSFixedStringW_QEmptyString_local_static_guard | 1;
+        BSFixedStringW_QEmptyString_local_static_guard |= 1;
         GetEntry_wchar_t(&BSFixedStringW_QEmptyString_empty, L"", 0);
         atexit_atonexit(atexit_BSFixedStringW_QEmptyString_empty);
     }
@@ -3304,7 +3295,7 @@ void* BSFixedStringWCS_QEmptyString()
     if ((BSFixedStringWCS_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedStringWCS_QEmptyString_empty = 0;
-        BSFixedStringWCS_QEmptyString_local_static_guard = BSFixedStringWCS_QEmptyString_local_static_guard | 1;
+        BSFixedStringWCS_QEmptyString_local_static_guard |= 1;
         GetEntry_wchar_t(&BSFixedStringWCS_QEmptyString_empty, L"", 1);
         atexit_atonexit(atexit_BSFixedStringWCS_QEmptyString_empty);
     }

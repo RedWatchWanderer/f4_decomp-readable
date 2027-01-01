@@ -5545,7 +5545,6 @@ void hkArrayUtil::constructWithArray<hkaSkeleton::Partition>(hkaSkeleton::Partit
 
 // @f4 0x14162f090  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkStringPtr {
-
 inline void* operator new(size_t, void* address) { return address; }
 inline void operator delete(void*, void*) {}
 
@@ -5560,11 +5559,10 @@ void hkArrayUtil_constructWithArray_hkStringPtr(int64_t t,uint32_t n,int64_t tco
       if (t != 0) {
         new ((void*)t) hkStringPtr(*(const hkStringPtr*)(delta + t));
       }
-      t = t + 8;
-      value1 = value1 - 1;
+      t += 8;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkStringPtr
 

@@ -255,10 +255,10 @@ extern "C" void hkbContext_dtor(hkbContext* self)
 uint64_t hkbContext_getPhysicsInterface(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
-        if (!(value3 == 0)) {
+        if (value3 != 0) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf8);
             return value4;
         }
@@ -305,10 +305,10 @@ void* hkbContext::getWorldUpWS() const
 uint64_t hkbContext_getAttachmentManager(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
-        if (!(value3 == 0)) {
+        if (value3 != 0) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf0);
             return value4;
         }
@@ -683,18 +683,20 @@ LocalC* hkRefPtr_hkbPhysicsInterface_ctor(LocalC* self)
 
 // @f4 0x141720a10
 // Record of a 32-bit key, three pointer-sized values and a trailing 32-bit value.
-struct KeyedRecord {
+struct hkbSharedEventQueue {
+struct QueueEntry {
     uint32_t key;
     void* first;
     void* second;
     void* third;
     uint32_t extra;
 
-    KeyedRecord& hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const KeyedRecord& other);
+    QueueEntry& hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const QueueEntry& other);
+};
 };
 
 // Copies every field from the other record and returns this one.
-KeyedRecord& KeyedRecord::hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const KeyedRecord& other)
+hkbSharedEventQueue::QueueEntry& hkbSharedEventQueue::QueueEntry::hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const hkbSharedEventQueue::QueueEntry& other)
 {
     key = other.key;
     first = other.first;

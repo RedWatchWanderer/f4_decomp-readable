@@ -470,14 +470,14 @@ LazyChildNode* LazyChildNode::GetChild(bool create)
 }
 
 // @f4 0x14037f0b0  shared/tesforms/world/BGSLocation.cpp:911
-struct MatchKey;
+struct BGSKeyword;
 
 // Embedded matcher: slot 1 tests a key.
 class Matcher
 {
 public:
     virtual ~Matcher();
-    virtual bool HasKeyword(MatchKey* key, void* context);
+    virtual bool HasKeyword(BGSKeyword* key, void* context);
 };
 
 // Node of a singly linked chain of matchers.
@@ -490,7 +490,7 @@ struct MatcherNode
 };
 
 // Returns the first node from node onwards whose matcher accepts key (the start node when there is no key).
-MatcherNode* BGSLocation_FindLocationWithKeyword(MatcherNode* node, MatchKey* key)
+MatcherNode* BGSLocation_FindLocationWithKeyword(MatcherNode* node, BGSKeyword* key)
 {
     if (key)
     {
@@ -1694,34 +1694,34 @@ bool BGSLocation_IsRefDestroyed(unsigned int auiRefID)
     unsigned char v1064;
     __int64 t6;
     __int64 t7;
-    v1003 = (unsigned int)((unsigned int)(auiRefID));
-    v1004 = (__int64)((__int64)MetaMapLock);
-    v1005 = (unsigned int)((unsigned int)0);
-    BSReadWriteLock_LockForRead((__int64)(v1004));
-    v1019 = (__int64)((__int64)&v_lh0);
-    v1020 = (unsigned int)((unsigned int)0);
-    v1021 = (unsigned int)(v1003);
-    BSCRC32_GenerateCRC_2((__int64)(v1019), (int)((int)(v1021)), (int)((int)(v1020)));
-    v1035 = (__int64)((__int64)(*(__int64*)BGSLocation_MetaDataMap_pTable));
-    v1036 = (unsigned int)((unsigned int)(v1005));
+    v1003 = auiRefID;
+    v1004 = (__int64)MetaMapLock;
+    v1005 = (unsigned int)0;
+    BSReadWriteLock_LockForRead(v1004);
+    v1019 = (__int64)&v_lh0;
+    v1020 = (unsigned int)0;
+    v1021 = v1003;
+    BSCRC32_GenerateCRC_2(v1019, (int)(v1021), (int)(v1020));
+    v1035 = *(__int64*)BGSLocation_MetaDataMap_pTable;
+    v1036 = (unsigned int)(v1005);
     if (v1035 != (__int64)0) {
         __int64 v1041;
-        v1037 = (unsigned int)((int)(*(int*)BGSLocation_MetaDataMap_uiSize));
+        v1037 = (unsigned int)(*(int*)BGSLocation_MetaDataMap_uiSize);
         v1038 = (unsigned int)(v_lh0);
-        v1039 = (unsigned int)(v1037 - (unsigned int)1);
-        v1040 = (__int64)(v1039 & v1038);
-        t6 = (__int64)(v1040 << (int)1);
-        v1041 = (__int64)(v1040 + t6);
-        t7 = (__int64)(v1041 << (int)3);
-        v1042 = (__int64)(v1035 + t7);
-        if (v1042 != (__int64)0 && (__int64)*(__int64*)((char*)(v1042) + 16) != v1005) {
-            v1043 = (__int64)((__int64)(*(__int64*)BGSLocation_MetaDataMap_pTerminator));
+        v1039 = v1037 - (unsigned int)1;
+        v1040 = v1039 & v1038;
+        t6 = v1040 << 1;
+        v1041 = v1040 + t6;
+        t7 = v1041 << 3;
+        v1042 = v1035 + t7;
+        if (v1042 != (__int64)0 && *(__int64*)((char*)(v1042) + 16) != v1005) {
+            v1043 = *(__int64*)BGSLocation_MetaDataMap_pTerminator;
             for (;;) {
-                if ((int)*(int*)((char*)(v1042)) != (int)(v1003)) {
-                    v1042 = (__int64)(*(__int64*)((char*)(v1042) + 16));
+                if (*(int*)((char*)(v1042)) != (int)(v1003)) {
+                    v1042 = *(__int64*)((char*)(v1042) + 16);
                     if (v1042 != (__int64)0 && v1042 != v1043) continue;
                 } else {
-                    v1036 = (__int64)(v1042);
+                    v1036 = v1042;
                 }
                 break;
             }
@@ -1731,15 +1731,15 @@ bool BGSLocation_IsRefDestroyed(unsigned int auiRefID)
     if (v1044 != (unsigned char)0) {
         v1005 = (unsigned int)(*(int*)((char*)(v1036) + 4));
     }
-    v1045 = (__int64)((__int64)MetaMapLock);
-    unlockRead = (unsigned char)BSReadWriteLock_UnlockRead((__int64)(v1045), (__int64)(v1036), (__int64)(v1035));
+    v1045 = (__int64)MetaMapLock;
+    unlockRead = BSReadWriteLock_UnlockRead(v1045, v1036, v1035);
     if (v1044 != (unsigned char)0) {
-        v1059 = (unsigned int)((unsigned int)(v1005) >> (unsigned char)2);
+        v1059 = (unsigned int)(v1005) >> (unsigned char)2;
         v1060 = (unsigned char)((unsigned char)(v1059) & (unsigned char)1);
         v1061 = (unsigned int)(v1060);
         return (bool)(((__int64)((int)(v1061))) != 0);
     }
-    v1064 = (unsigned char)((unsigned char)0);
+    v1064 = (unsigned char)0;
     return ((__int64)(v1064)) != 0;
 }
 }   // namespace ns_BGSLocation_IsRefDestroyed
@@ -1750,13 +1750,13 @@ void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 
 class LookupTable;
-class LookupValue;
+class SpecialRefMetaData;
 extern LookupTable BGSLocation_MetaDataMap_at_8;
 extern BSSpinLock MetaMapLock;
-bool BSTScatterTableBase_GetAtImpl_SpecialRefMetaData(LookupTable* table, const uint32_t& key, LookupValue* value);
+bool BSTScatterTableBase_GetAtImpl_SpecialRefMetaData(LookupTable* table, const uint32_t& key, SpecialRefMetaData* value);
 
 // src: locked hash lookup by a 32-bit key; the callee copies the mapped value on a hit.
-bool FindLockedMapValue(uint32_t auiRefID, LookupValue* arOutData)
+bool FindLockedMapValue(uint32_t auiRefID, SpecialRefMetaData* arOutData)
 {
     BSReadWriteLock_LockForRead(&MetaMapLock);
     bool found = BSTScatterTableBase_GetAtImpl_SpecialRefMetaData(&BGSLocation_MetaDataMap_at_8, auiRefID, arOutData);
@@ -1924,36 +1924,36 @@ void BGSLocation::SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int aui
     unsigned int v1080;
     __int64 t6;
     __int64 t7;
-    v1006 = (unsigned int)((unsigned int)(auiRefID));
-    v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (__int64)((__int64)MetaMapLock_global);
-    v1009 = (unsigned int)((unsigned int)(auiVal));
+    v1006 = auiRefID;
+    v1007 = (unsigned int)0;
+    v1008 = (__int64)MetaMapLock_global;
+    v1009 = auiVal;
     v_lh2.f0 = (int)((unsigned int)(v1007));
-    v1010 = (unsigned int)((unsigned int)(v1007));
-    BSReadWriteLock_LockForRead((__int64)(v1008));
-    v1024 = (__int64)((__int64)&v_lh0);
-    v1025 = (unsigned int)((unsigned int)0);
-    v1026 = (unsigned int)(v1006);
-    BSCRC32_GenerateCRC_2((__int64)(v1024), (int)((int)(v1026)), (int)((int)(v1025)));
-    v1040 = (__int64)((__int64)(*(__int64*)BGSLocation_MetaDataMap_pTable_global));
-    v1041 = (unsigned int)((unsigned int)(v1007));
+    v1010 = (unsigned int)(v1007);
+    BSReadWriteLock_LockForRead(v1008);
+    v1024 = (__int64)&v_lh0;
+    v1025 = (unsigned int)0;
+    v1026 = v1006;
+    BSCRC32_GenerateCRC_2(v1024, (int)(v1026), (int)(v1025));
+    v1040 = *(__int64*)BGSLocation_MetaDataMap_pTable_global;
+    v1041 = (unsigned int)(v1007);
     if (v1040 != (__int64)0) {
-        v1042 = (unsigned int)((int)(*(int*)BGSLocation_MetaDataMap_uiSize_global));
+        v1042 = (unsigned int)(*(int*)BGSLocation_MetaDataMap_uiSize_global);
         v1043 = (unsigned int)(v_lh0);
-        v1044 = (unsigned int)(v1042 - (unsigned int)1);
-        v1045 = (__int64)(v1044 & v1043);
-        t6 = (__int64)(v1045 << (int)1);
-        v1046 = (__int64)(v1045 + t6);
-        t7 = (__int64)(v1046 << (int)3);
-        v1047 = (__int64)(v1040 + t7);
-        if (v1047 != (__int64)0 && (__int64)*(__int64*)((char*)(v1047) + 16) != v1007) {
-            v1048 = (__int64)((__int64)(*(__int64*)BGSLocation_MetaDataMap_pTerminator_global));
+        v1044 = v1042 - (unsigned int)1;
+        v1045 = v1044 & v1043;
+        t6 = v1045 << 1;
+        v1046 = v1045 + t6;
+        t7 = v1046 << 3;
+        v1047 = v1040 + t7;
+        if (v1047 != (__int64)0 && *(__int64*)((char*)(v1047) + 16) != v1007) {
+            v1048 = *(__int64*)BGSLocation_MetaDataMap_pTerminator_global;
             for (;;) {
-                if ((int)*(int*)((char*)(v1047)) != (int)(v1006)) {
-                    v1047 = (__int64)(*(__int64*)((char*)(v1047) + 16));
+                if (*(int*)((char*)(v1047)) != (int)(v1006)) {
+                    v1047 = *(__int64*)((char*)(v1047) + 16);
                     if (v1047 != (__int64)0 && v1047 != v1048) continue;
                 } else {
-                    v1041 = (__int64)(v1047);
+                    v1041 = v1047;
                 }
                 break;
             }
@@ -1965,23 +1965,23 @@ void BGSLocation::SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int aui
         v1010 = (unsigned int)(*(int*)((char*)(v1041) + 8));
         v_lh2.f0 = (int)((unsigned int)(v1007));
     }
-    v1050 = (__int64)((__int64)MetaMapLock_global);
-    BSReadWriteLock_UnlockRead((__int64)(v1050), (__int64)(v1040), (__int64)(v1041));
+    v1050 = (__int64)MetaMapLock_global;
+    BSReadWriteLock_UnlockRead(v1050, v1040, v1041);
     if (v1010 != v1009) {
         v_lh2.f4 = (int)(v1009);
         if (v1049 == (unsigned char)0) {
-            v1064 = (unsigned int)(v1006);
-            refDisabled = (unsigned char)BGSLocation_IsRefDisabled((int)((int)(v1064)));
+            v1064 = v1006;
+            refDisabled = BGSLocation_IsRefDisabled((int)(v1064));
             if (refDisabled != (unsigned char)0) {
-                v1078 = (unsigned int)((unsigned int)(v1007) | (unsigned int)2);
+                v1078 = (unsigned int)(v1007) | (unsigned int)2;
             } else {
-                v1078 = (unsigned int)((unsigned int)(v1007) & (unsigned int)(-3));
+                v1078 = (unsigned int)(v1007) & (unsigned int)(-3);
             }
             v_lh2.f0 = (int)(v1078);
         }
-        v1079 = (__int64)((__int64)&v_lh2);
-        v1080 = (unsigned int)(v1006);
-        BGSLocation_SetRefMetaData((int)((int)(v1080)), (__int64)(v1079));
+        v1079 = (__int64)&v_lh2;
+        v1080 = v1006;
+        BGSLocation_SetRefMetaData((int)(v1080), v1079);
     }
     return;
 }
@@ -2762,7 +2762,6 @@ void BGSLocation_KillSDM();
 void BGSLocation_RevertStaticData(void)
 {
     BGSLocation_KillSDM();
-    return;
 }
 
 // @f4 0x140381f00  shared/tesforms/world/BGSLocation.cpp:2151
@@ -3157,7 +3156,7 @@ void BGSLocation::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1403825c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -3168,7 +3167,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSLocation_lambda_78a43bf7_operator_call(void* self, Closable21e* apAlias)
+int BGSLocation_lambda_78a43bf7_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -3415,20 +3414,17 @@ void BGSDynamicPersistenceManager_PromoteReference(uint64_t, uint64_t, uint64_t)
 uint64_t BGSLocation_lambda_6abf1cb5_operator_call(lambda_6abf1cb5* self,uint32_t auiRefID)
 
 {
-  int64_t *formByNumericID;
-  int64_t value2;
-
-  formByNumericID = (int64_t *)TESForm_GetFormByNumericID((uint64_t)(auiRefID));
-  if (formByNumericID == (int64_t *)0x0) {
+  int64_t *formByNumericID = (int64_t *)TESForm_GetFormByNumericID((uint64_t)(auiRefID));
+  if (formByNumericID == nullptr) {
     BGSSaveLoadGame_LoadCreatedReference((uint64_t)(pSaveLoadGame),(uint64_t)(auiRefID));
     formByNumericID = (int64_t *)TESForm_GetFormByNumericID((uint64_t)(auiRefID));
-    if (formByNumericID == (int64_t *)0x0) {
+    if (formByNumericID == nullptr) {
       return BSContainer::Continue;
     }
   }
-  value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESForm*>(formByNumericID)->IsReference());
+  int64_t value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESForm*>(formByNumericID)->IsReference());
   if (value2 != 0) {
-    BGSDynamicPersistenceManager_PromoteReference((uint64_t)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager),(uint64_t)(formByNumericID),(uint64_t)(self->__this->pLocation));
+    BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager,(uint64_t)(formByNumericID),(uint64_t)(self->__this->pLocation));
   }
   return BSContainer::Continue;
 }
@@ -3593,9 +3589,9 @@ uint32_t BGSLocation_lambda_6733fb5b_operator_call(lambda_6733fb5b* self, TESFor
     uint8_t localRecord3;
     uint32_t uicount;
     uint64_t localRecord5;
-    if (!(apForm == 0)) {
+    if (apForm != 0) {
         const uint8_t value161 = apForm->cFormType;
-        if (!(value161 != 5)) {
+        if (value161 == 5) {
             const BGSLocation* value221 = self->__this;
             localRecord5 = reinterpret_cast<uint64_t>(apForm);
             localRecord1 = reinterpret_cast<uintptr_t>(&uicount);
@@ -6547,7 +6543,7 @@ bool BSTScatterTableKernel_GetAt_BGSLocation_2(BSTScatterTableKernel* table, BST
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocation_2
 
 // @f4 0x140385ba0  shared/fileio/TESFile.h:665
-struct PluginFile;
+struct TESFile;
 
 struct ScratchBuffer
 {
@@ -6584,7 +6580,7 @@ struct SubrecordReader
     }
 };
 
-struct LoadedEntry
+struct SpecialRefData
 {
     uint64_t pType;
     uint8_t payload[12];
@@ -6598,9 +6594,9 @@ struct BufferedSubrecord
 
 void BSStreamer_ScrapAllocator_Allocate(BufferedSubrecord* buffer);
 void BSStreamer_ScrapAllocator_Free(BufferedSubrecord* buffer);
-bool TESFile_GetChunkData_uint(PluginFile* file, void* buffer, uint32_t size);
+bool TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 
-bool TESFile_GetChunkDataStructArrayStream_SpecialRefData(PluginFile* file, LoadedEntry* entries, uint32_t count)
+bool TESFile_GetChunkDataStructArrayStream_SpecialRefData(TESFile* file, SpecialRefData* entries, uint32_t count)
 {
     const SubrecordHeader& subrecord = *reinterpret_cast<const SubrecordHeader*>(
         reinterpret_cast<const uint8_t*>(file) + 0x2b0);
@@ -7903,7 +7899,7 @@ uint64_t OverrideData_dtor(uint64_t self)
 {
     BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((self + 0x20));
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value181 == 0)) {
+    if (value181 != 0) {
         BSTArrayHeapAllocator_Deallocate(self);
         *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     }
@@ -9540,14 +9536,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LocationCleared {
+class Event;
+}
 class BSTEventSource_LocationCleared_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocationCleared_Event* source) = 0;
+    virtual int ProcessEvent(const LocationCleared::Event* event, BSTEventSource_LocationCleared_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9560,12 +9558,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LocationCleared_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LocationCleared_Event_Notify(const LocationCleared::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LocationCleared_Event::BSTEventSource_LocationCleared_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocationCleared_Event::BSTEventSource_LocationCleared_Event_Notify(const LocationCleared::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9682,14 +9680,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LocationLinked {
+class Event;
+}
 class BSTEventSource_LocationLinked_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocationLinked_Event* source) = 0;
+    virtual int ProcessEvent(const LocationLinked::Event* event, BSTEventSource_LocationLinked_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9702,12 +9702,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LocationLinked_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LocationLinked_Event_Notify(const LocationLinked::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LocationLinked_Event::BSTEventSource_LocationLinked_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocationLinked_Event::BSTEventSource_LocationLinked_Event_Notify(const LocationLinked::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -10201,7 +10201,7 @@ public:
 
 Iter NodeArray::BSTArray_SpecialRefData_BSTArrayHeapAllocator_RemoveAt(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
     if (size == 1) {
         if (data) size = 0;
     } else {

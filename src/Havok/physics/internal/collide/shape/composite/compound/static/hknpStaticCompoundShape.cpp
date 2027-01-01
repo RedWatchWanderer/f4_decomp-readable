@@ -1497,7 +1497,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -1506,14 +1506,14 @@ struct Ray {
 struct hkcdTreeQueries_AabbCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     __m128 m_halfExtent;
     uint32_t pad50;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB cast tree query.
 // src: PC_PDB_2019 0x141545ea0
-void hkcdTreeQueries_aabbCast(const void* tree, const Ray& ray, const __m128& halfExtents, void* query) {
+void hkcdTreeQueries_aabbCast(const void* tree, const hkcdRay& ray, const __m128& halfExtents, void* query) {
     hkcdTreeQueries_AabbCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -1608,7 +1608,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -1617,14 +1617,14 @@ struct Ray {
 struct hkcdTreeQueries_AabbCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     __m128 m_halfExtent;
     uint32_t pad50;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB cast tree query.
 // src: PC_PDB_2019 0x141546000
-void hkcdTreeQueries_aabbCast(const void* tree, const Ray& ray, const __m128& halfExtents, void* query) {
+void hkcdTreeQueries_aabbCast(const void* tree, const hkcdRay& ray, const __m128& halfExtents, void* query) {
     hkcdTreeQueries_AabbCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -35817,7 +35817,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -35826,13 +35826,13 @@ struct Ray {
 struct hkcdTreeQueries_RayCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     uint32_t pad40;
 };
 
 // Allocates a LIFO-backed traversal stack and runs a ray cast tree query.
 // src: PC_PDB_2019 0x141564520
-void hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, void* query) {
+void hkcdTreeQueries_rayCast(const void* tree, const hkcdRay& ray, void* query) {
     hkcdTreeQueries_RayCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -35929,7 +35929,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -35938,13 +35938,13 @@ struct Ray {
 struct hkcdTreeQueries_RayCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     uint32_t pad40;
 };
 
 // Allocates a LIFO-backed traversal stack and runs a ray cast tree query.
 // src: PC_PDB_2019 0x141564680
-void hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, void* query) {
+void hkcdTreeQueries_rayCast(const void* tree, const hkcdRay& ray, void* query) {
     hkcdTreeQueries_RayCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -49017,7 +49017,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -49026,13 +49026,13 @@ struct Ray {
 struct hkcdTreeQueries_VisibilityWrapper {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     bool m_visible;
 };
 
 // Allocates a LIFO-backed traversal stack and tests ray visibility against the tree.
 // src: PC_PDB_2019 0x14156ed70
-bool hkcdTreeQueries_visible(const void* tree, const Ray& ray, void* query) {
+bool hkcdTreeQueries_visible(const void* tree, const hkcdRay& ray, void* query) {
     hkcdTreeQueries_VisibilityWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -49132,7 +49132,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -49141,13 +49141,13 @@ struct Ray {
 struct hkcdTreeQueries_VisibilityWrapper {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     bool m_visible;
 };
 
 // Allocates a LIFO-backed traversal stack and tests ray visibility against the tree.
 // src: PC_PDB_2019 0x14156eed0
-bool hkcdTreeQueries_visible(const void* tree, const Ray& ray, void* query) {
+bool hkcdTreeQueries_visible(const void* tree, const hkcdRay& ray, void* query) {
     hkcdTreeQueries_VisibilityWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -51311,7 +51311,7 @@ uint64_t * hknpCompoundShapeKeyMask_scalar_deleting_dtor(uint64_t *argument1,uin
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -51330,7 +51330,7 @@ uint64_t * hknpShapeKeyMask_scalar_deleting_dtor(uint64_t *argument1,uint64_t ar
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -54281,64 +54281,34 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ClosestPoints
 
 // @f4 0x141573400  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:671
 void hknpCompoundShapeInternals_RayCast_1_initialize(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
-
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
-
 {
-
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  uint64_t value1 = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
-
   self[3] = query;
-
   self[1] = value1;
-
   self[2] = queryContext;
-
   self[6] = targetShapeFilterData;
-
   self[5] = targetShapeInfo;
-
   self[7] = collector;
-
   self[4] = *(uint64_t *)&((fields::hknpCollisionQueryContext *)queryContext)->m_shapeTagCodec;
-
-  return;
-
 }
 
 // @f4 0x141573440  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:671
 void hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInternals(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
-
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
-
 {
-
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
+  uint64_t value1 = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
-
   self[3] = query;
-
   self[1] = value1;
-
   self[2] = queryContext;
-
   self[6] = targetShapeFilterData;
-
   self[5] = targetShapeInfo;
-
   self[7] = collector;
-
   self[4] = *(uint64_t *)&((fields::hknpCollisionQueryContext *)queryContext)->m_shapeTagCodec;
-
-  return;
-
 }
 
 // @f4 0x141573480  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:823
@@ -56372,7 +56342,6 @@ extern uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUlong(uint64
 int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong(DynamicStorage* self,layout::hkResult* res)
 {
   int value1;
-  unsigned __int64 newNode;
   int *codecRawUlong;
   uint8_t buffer8 [8];
 
@@ -56387,7 +56356,7 @@ int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong(DynamicStor
   else {
     res->m_enum = 0;
   }
-  newNode = self->m_firstFree;
+  unsigned __int64 newNode = self->m_firstFree;
   self->m_firstFree = *(int64_t *)((int64_t)(int)newNode * 0x40 + reinterpret_cast<int64_t>(self->m_nodes.m_data));
   return newNode;
 }

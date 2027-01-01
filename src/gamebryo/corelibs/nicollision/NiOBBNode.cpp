@@ -147,7 +147,7 @@ bool OBBNode::TestCollision(OBBNode* pTestNode, SceneData* pkObj0, SceneData* pk
         if (pTestNode->IsLeaf())
             return true;
 
-        if ((!pTestNode->m_pLeft && !pTestNode->m_pRight))
+        if (!pTestNode->m_pLeft && !pTestNode->m_pRight)
             return true;
 
         return this->TestCollision(pTestNode->m_pLeft, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1) ||
@@ -791,7 +791,7 @@ void NiOBBNode_SetChangeStamp(Obj* self, int uiChangeStamp) { self->m_uiChangeSt
 
 void NiOBBox_SetRoot(void* self, void* pRoot, void* a3, void* a4)
 {
-    *(void* *)&((fields::NiOBBox *)self)->m_pRoot = pRoot;
+    *&((fields::NiOBBox *)self)->m_pRoot = pRoot;
 }
 
 // @f4 0x141c05420  gamebryo/corelibs/nicollision/NiOBBNode.inl:49

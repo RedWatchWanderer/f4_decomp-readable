@@ -467,7 +467,7 @@ bool Umbra_QueryContext_isGateOpen_caller(void* a, IndexedTable* b, uint32_t* c,
         }
     }
 
-    if ((((uint8_t)(flags >> 27) & 1)) != 0)
+    if (((uint8_t)(flags >> 27) & 1) != 0)
     {
         if (Umbra_QueryContext_isGateOpen(a, b, d) == 0)
             return false;
@@ -532,7 +532,7 @@ bool Umbra_QueryContext_getGateCost_caller(State90bc10* actor, const FlagData90b
         if (*(void**)((uint8_t*)root + 0x20) != 0) {
             float value = Umbra_QueryContext_getGateCost();
             void* rootAgain = actor->unk00;
-            if (*(uint8_t*)((uint8_t*)rootAgain + 0x28) == 0) {
+            if (*((uint8_t*)rootAgain + 0x28) == 0) {
                 float one = 1.0f;
                 if (one > value) {
                     actor->mode = 3;

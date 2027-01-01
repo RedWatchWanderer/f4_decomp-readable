@@ -349,7 +349,6 @@ void TESAIForm_SetAggression(uint64_t self, uint64_t acAggression, uint64_t abAd
         return;
     }
     reinterpret_cast<DispatchInterface_23*>((self + 0xffffffffffffff08ULL))->Invoke(8);
-    return;
 }
 
 // @f4 0x14014cab0  shared/formcomponents/TESAIForm.cpp:121
@@ -819,8 +818,8 @@ struct TESAIForm
 
 void TESAIForm::SetNoSlowApproachAggroRadius(bool abSlow)
 {
-	u14 = u14 & 0xfffffffe;
-	u14 = u14 | ((unsigned char)abSlow & 1);
+	u14 &= 0xfffffffe;
+	u14 |= ((unsigned char)abSlow & 1);
 }
 }   // namespace ns_TESAIForm_SetNoSlowApproachAggroRadius
 
@@ -871,14 +870,14 @@ void TESAIForm::HasPackage(TESPackage* apPack)
 }   // namespace ns_TESAIForm_HasPackage
 
 // @f4 0x14014cf40  shared/formcomponents/TESAIForm.cpp:445
-class EntryList;
+class PackageList;
 
-extern void PackageList_AddPackage(EntryList* entries, void* item);
+extern void PackageList_AddPackage(PackageList* entries, void* item);
 
 void TESAIForm_AddPackage(void* record, void* apPack)
 {
     char* data = static_cast<char*>(record);
-    EntryList* entries = reinterpret_cast<EntryList*>(data + 0x18);
+    PackageList* entries = reinterpret_cast<PackageList*>(data + 0x18);
     PackageList_AddPackage(entries, apPack);
 }
 
@@ -957,10 +956,10 @@ public:
     virtual void Unk00C();    virtual void Run();
 };
 
-struct TESAIForm_AddFormChange_Inner;
+struct TESAIForm;
 
 // Reasoned: runs the record a part belongs to (both may be NULL).
-void TESAIForm_AddFormChange(TESAIForm_AddFormChange_Inner* part)
+void TESAIForm_AddFormChange(TESAIForm* part)
 {
     if (part)
     {

@@ -1301,13 +1301,13 @@ bool BGSProcedureForceGreet::IsForceGreet()
 }   // namespace ns_BGSProcedureForceGreet_IsForceGreet
 
 // @f4 0x1406e19e0  shared/ai/BGSPackageDataTopic.h:65
-struct UnkObject {
+struct BGSPackageDataTopic {
     uint64_t unk00;
     uint64_t NameAndFlags;
     unsigned char Data[0x8];
 };
 
-void* BGSPackageDataTopic_QData(UnkObject* self) {
+void* BGSPackageDataTopic_QData(BGSPackageDataTopic* self) {
     return self->Data;
 }
 

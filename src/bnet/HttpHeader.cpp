@@ -52,14 +52,14 @@ extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 void bnet_HttpHeader_bnet_NetString_48_1_1_bnet_NetString_4048_1_1_dtor(uint64_t arg1)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x80);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value131);
         *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x88) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x90) = static_cast<uint64_t>(0);
     }
     const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value541 == 0)) {
+    if (value541 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value541);
         *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);

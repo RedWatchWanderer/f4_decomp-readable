@@ -262,13 +262,12 @@ void SpellItem::InitItemImpl()
         uiID = (uint32_t)v4;
         if (uiID != 0) {
             v2 = ((uint8_t *)(((TESForm *)(self))->GetFile(-1)));
-            TESForm::AddCompileIndex(*(unsigned int *)(&uiID), (TESFile *)(v2));
+            TESForm::AddCompileIndex(*&uiID, (TESFile *)(v2));
             v3 = ((uint8_t *)(TESForm::GetFormByNumericID(uiID)));
             v4 = RTDynamicCast(v3,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&BGSPerk_RTTI_Type_Descriptor),0);
         }
         *(uint64_t *)(self + 0x128) = v4;
     }
-    return;
 }
 }   // namespace ns_SpellItem_InitItemImpl
 
@@ -2383,7 +2382,7 @@ float Data::QChargeTime()
 // @f4 0x14007e8c0  shared/magic/SpellItem.h:277
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x1c.
-struct FloatValueAt1c {
+struct SpellItem_Data {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -2392,7 +2391,7 @@ struct FloatValueAt1c {
 };
 
 // Returns the float at offset 0x1c.
-float SpellItem_Data_QRange(FloatValueAt1c* self)
+float SpellItem_Data_QRange(SpellItem_Data* self)
 {
     return self->fRange;
 }

@@ -519,8 +519,8 @@ uint64_t Umbra_QueryContext_allocWorkMem(uint64_t arg1, uint64_t arg2, uint64_t 
         result = static_cast<uint64_t>(0);
     } else {
         *reinterpret_cast<uint64_t*>(arg1 + 0x20) = ((arg2 + 0xf & 0xfffffffffffffff0ULL) + value61);
-        if (!(value61 == 0)) {
-            if (!(static_cast<uint8_t>(arg3) == 0)) {
+        if (value61 != 0) {
+            if (static_cast<uint8_t>(arg3) != 0) {
                 memset_2(value61, 0, arg2, ((arg2 + 0xf & 0xfffffffffffffff0ULL) + value61));
             }
         }

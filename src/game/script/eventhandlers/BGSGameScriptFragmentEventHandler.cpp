@@ -79,7 +79,7 @@ bool BGSGameScriptFragmentEventHandler_lambda_4b841932_operator_call(void* conte
 
 // @f4 0x141307600  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -90,7 +90,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptFragmentEventHandler_lambda_f0f42286_operator_call(void* self, Closable21e* apAlias)
+int BGSGameScriptFragmentEventHandler_lambda_f0f42286_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -5608,8 +5608,7 @@ int BSScript_TypeInfo_GetRawType(void*, int);
 
 void* BSScript_TypeTraits_unsigned_int_CreateVarFromValue(Object* apArg1, int akValue, BSScript::IVirtualMachine& arVM)
 {
-    void* tmp;
-    tmp = 0;
+    void* tmp = 0;
     (*(int*)&tmp) = 3;
     apArg1->m0 = tmp;
     (&apArg1->uiValue)[0] = 0;

@@ -21,27 +21,24 @@ uint64_t Json_Value_ctor_char_jsoncpp_2(uint64_t, uint64_t);
 void FastTravelCommandResult_Serialize(int64_t self,uint64_t serializedResult)
 
 {
-  uint64_t value1;
-  uint64_t value2;
   uint8_t *value3;
   uint8_t value4 [48];
 
   PipboyCommandResult_Serialize();
-  value1 = BSFixedStringCS_QString((uint64_t)(reinterpret_cast<uintptr_t>(FastTravelCommandResult_FastTravelAllowedKeySC)));
-  value2 = Json_Value_ctor_bool((uint64_t)(value4),(uint8_t)(*(uint8_t *)&((fields::FastTravelCommandResult *)self)->bFastTravelAllowed));
-  value1 = Json_Value_operator_index_char_jsoncpp((uint64_t)(serializedResult),(uint64_t)(value1));
-  Json_Value_operator_assign((uint64_t)(value1),(uint64_t)(value2));
+  uint64_t value1 = BSFixedStringCS_QString(reinterpret_cast<uintptr_t>(FastTravelCommandResult_FastTravelAllowedKeySC));
+  uint64_t value2 = Json_Value_ctor_bool((uint64_t)(value4),*(uint8_t *)&((fields::FastTravelCommandResult *)self)->bFastTravelAllowed);
+  value1 = Json_Value_operator_index_char_jsoncpp(serializedResult,value1);
+  Json_Value_operator_assign(value1,value2);
   if (*(char *)&((fields::FastTravelCommandResult *)self)->bFastTravelAllowed == '\0') {
     value3 = str_empty;
-    if (*(uint8_t * *)&((fields::FastTravelCommandResult *)self)->FailureMessage_pString != (uint8_t *)0x0) {
+    if (*(uint8_t * *)&((fields::FastTravelCommandResult *)self)->FailureMessage_pString != nullptr) {
       value3 = *(uint8_t * *)&((fields::FastTravelCommandResult *)self)->FailureMessage_pString;
     }
-    value1 = BSFixedStringCS_QString((uint64_t)(reinterpret_cast<uintptr_t>(FastTravelCommandResult_FailureMessageKeySC)));
+    value1 = BSFixedStringCS_QString(reinterpret_cast<uintptr_t>(FastTravelCommandResult_FailureMessageKeySC));
     value2 = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value4),(uint64_t)(value3));
-    value1 = Json_Value_operator_index_char_jsoncpp((uint64_t)(serializedResult),(uint64_t)(value1));
-    Json_Value_operator_assign((uint64_t)(value1),(uint64_t)(value2));
+    value1 = Json_Value_operator_index_char_jsoncpp(serializedResult,value1);
+    Json_Value_operator_assign(value1,value2);
   }
-  return;
 }
 }   // namespace ns_FastTravelCommandResult_Serialize
 

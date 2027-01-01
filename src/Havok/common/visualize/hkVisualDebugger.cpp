@@ -36,7 +36,7 @@ void hkVisualDebugger_createRequiredAndDefaultProcessList(uint8_t *, uint8_t *, 
 void hkVisualDebugger_createClient(uint8_t *, uint8_t *, uint8_t *, uint8_t *);
 extern "C" __declspec(dllimport) uint8_t * __stdcall TlsGetValue(uint32_t);
 
-inline bool IsOk(uint8_t *s) { uint8_t r[8]; return *(char *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)s + 0x20)))(s,r) != 0; }
+inline bool IsOk(uint8_t *s) { uint8_t r[8]; return *(char *)(**(vfunc_t **)(*(int64_t *)s + 0x20))(s,r) != 0; }
 struct hkStringBuf {
     char *m_data; int m_size; int m_capacityAndFlags;
     hkStringBuf(char *p, int size, int cap) : m_data(p), m_size(size), m_capacityAndFlags(cap | 0x80000000) {}
@@ -47,34 +47,31 @@ struct StrBuf {
 };
 void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *incommingMemory)
 {
-    uint8_t * v1;
-    uint8_t *this_00;
-    uint8_t *this_01;
     uint8_t *this_02;
     uint8_t *streamWriter;
     uint8_t *clients_m_data;
 
-    (*(vfunc_t *)(*(vfunc_t **)(*hkSingleton_hkError_s_instance + 0x50)))(hkSingleton_hkError_s_instance,0xbebefec4,"Capturing to memory stream");
-    v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    this_00 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x20);
-    if (this_00 != (uint8_t *)0x0) {
+    (**(vfunc_t **)(*hkSingleton_hkError_s_instance + 0x50))(hkSingleton_hkError_s_instance,0xbebefec4,"Capturing to memory stream");
+    uint8_t * v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    uint8_t *this_00 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x20);
+    if (this_00 != nullptr) {
         *(uint32_t *)(this_00 + 8) = 0xffff0001;
         *(uint8_t ***)this_00 = (uint8_t **)(&hkMemoryTrackStreamWriter_vftable);
         *(uint8_t **)(this_00 + 0x10) = outgoingMemory;
         *(uint32_t *)(this_00 + 0x18) = 1;
     }
     else {
-        this_00 = (uint8_t *)0x0;
+        this_00 = nullptr;
     }
     v1 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    this_01 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x28);
-    if (this_01 != (uint8_t *)0x0) {
+    uint8_t *this_01 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v1 + 0x58) + 8)) (*(int64_t **)((int64_t)v1 + 0x58),0x28);
+    if (this_01 != nullptr) {
         this_02 = (uint8_t *)hkMemoryTrackStreamReader_ctor(this_01,incommingMemory,hkMemoryTrackStreamReader::MEMORY_INPLACE,true);
     }
     else {
-        this_02 = (uint8_t *)0x0;
+        this_02 = nullptr;
     }
-    if (this_00 != (uint8_t *)0x0 && IsOk(this_00) && (this_02 != (uint8_t *)0x0) && IsOk(this_02)) {
+    if (this_00 != nullptr && IsOk(this_00) && (this_02 != nullptr) && IsOk(this_02)) {
         {
             char reportBuf [512];
             uint8_t ostr[32];
@@ -87,7 +84,7 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
         hkReferencedObject_removeReference(this_00);
         hkReferencedObject_removeReference(this_02);
         {
-        clients_m_data = (uint8_t *)((int64_t)(((fields::hkVisualDebugger *)self)->m_clients_m_size + -1) * 0x10 + *(int64_t *)&((fields::hkVisualDebugger *)self)->m_clients_m_data);
+        clients_m_data = (uint8_t *)((int64_t)(((fields::hkVisualDebugger *)self)->m_clients_m_size - 1) * 0x10 + *(int64_t *)&((fields::hkVisualDebugger *)self)->m_clients_m_data);
         StrBuf viewerNames;
         hkVisualDebugger_createRequiredAndDefaultProcessList(self,clients_m_data,(uint8_t *)&viewerNames);
         {
@@ -101,7 +98,7 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
         streamWriter = hkOArchive_getStreamWriter(*(uint8_t **)(*(int64_t *)(clients_m_data + 8) + 0x30));
         reinterpret_cast<hkStreamWriter*>(streamWriter)->flush();
         viewerNames.m_string.m_size = 0;
-        if ((int)viewerNames.m_string.m_capacityAndFlags >= 0) {
+        if (viewerNames.m_string.m_capacityAndFlags >= 0) {
             reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(viewerNames.m_string.m_data, viewerNames.m_string.m_capacityAndFlags & 0x3fffffff);
         }
         }
@@ -115,7 +112,6 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
     }
 
     (*(void (**)(int64_t *))(*hkSingleton_hkError_s_instance + 0x58))(hkSingleton_hkError_s_instance);
-    return;
 }
 }   // namespace ns_hkVisualDebugger_capture_hkMemoryTrack
 
@@ -200,7 +196,7 @@ void hkVisualDebugger::shutdown()
     {
         unsigned char reportBuf[512];
         unsigned char ostr[32];
-        if (((int)(this->m_clients_m_size - 1)) >= 0)
+        if ((this->m_clients_m_size - 1) >= 0)
         {
             int value2 = this->m_clients_m_size - 1;
             int cur = value2;
@@ -212,7 +208,7 @@ void hkVisualDebugger::shutdown()
                 hkOstream_operator_shl_char_2(ostr, "Client deleted.");
                 hkError_messageReport(-1, reportBuf, "hkVisualDebugger.cpp", 0x56);
                 hkErrStream_dtor(ostr);
-                cur = cur - 1;
+                --cur;
             } while ((cur) >= 0);
             value10 = cur;
         }
@@ -299,7 +295,7 @@ void hkVisualDebugger::addDefaultProcess(void* processName)
         hkStringPtr_ctor((uint8_t*)sub->m_data + (__int64)sub->m_size * 8);
     }
     void* value4 = (uint8_t*)sub->m_data + (__int64)sub->m_size * 8;
-    sub->m_size = sub->m_size + 1;
+    ++sub->m_size;
     hkStringPtr_operator_assign_char(value4, processName);
 }
 }   // namespace ns_hkVisualDebugger_addDefaultProcess
@@ -533,8 +529,7 @@ void hkVisualDebugger_addContext(int64_t self,int64_t *context)
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(self + 0x30), (uint64_t)(8));
   }
   *(int64_t **)(*(int64_t *)&((fields::hkVisualDebugger *)self)->m_contexts_m_data + (int64_t)((fields::hkVisualDebugger *)self)->m_contexts_m_size * 8) = context;
-  ((fields::hkVisualDebugger *)self)->m_contexts_m_size = ((fields::hkVisualDebugger *)self)->m_contexts_m_size + 1;
-  return;
+  ++((fields::hkVisualDebugger *)self)->m_contexts_m_size;
 }
 }   // namespace ns_hkVisualDebugger_addContext
 
@@ -1332,17 +1327,14 @@ extern void hkStopwatch_divide64(uint64_t, uint64_t);
 void hkStopwatch_getElapsedSeconds(int64_t *self)
 {
   int64_t tickCounter;
-  uint64_t ticksPerSecond;
-  int64_t value3;
 
-  value3 = self[1];
+  int64_t value3 = self[1];
   if ((char)self[4] != '\0') {
     tickCounter = hkStopwatch_getTickCounter();
-    value3 = value3 + (tickCounter - *self);
+    value3 += (tickCounter - *self);
   }
-  ticksPerSecond = hkStopwatch_getTicksPerSecond();
-  hkStopwatch_divide64((uint64_t)(value3), (uint64_t)(ticksPerSecond));
-  return;
+  uint64_t ticksPerSecond = hkStopwatch_getTicksPerSecond();
+  hkStopwatch_divide64((uint64_t)(value3), ticksPerSecond);
 }
 
 // @f4 0x1419c7c40  Havok/common/base/system/stopwatch/hkStopwatch.inl:84
@@ -1485,13 +1477,10 @@ extern uint64_t hkStopwatch_getTickCounter(void);
 
 void hkStopwatch_start(uint64_t *self)
 {
-  uint64_t tickCounter;
-
   *(uint8_t *)(self + 4) = 1;
-  tickCounter = hkStopwatch_getTickCounter();
+  uint64_t tickCounter = hkStopwatch_getTickCounter();
   *self = tickCounter;
   self[2] = tickCounter;
-  return;
 }
 
 // @f4 0x1419c8130  Havok/common/base/system/stopwatch/hkStopwatch.inl:34

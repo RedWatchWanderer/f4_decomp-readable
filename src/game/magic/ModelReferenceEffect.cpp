@@ -963,7 +963,7 @@ extern "C" int32_t ModelReferenceEffect_ProcessEvent(ModelReferenceEffect* self,
 // @f4 0x140c75ad0  game/magic/ModelReferenceEffect.cpp:688
 // src: PDB 1.10.155 name ModelReferenceEffect::GetAttached; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t ModelReferenceEffect_GetAttached(const ModelReferenceEffect* fields) {
-    return static_cast<uint32_t>(fields->uiFlags) & 0x1;
+    return fields->uiFlags & 0x1;
 }
 
 // @f4 0x140c75ae0  game/magic/ModelReferenceEffect.cpp:134
@@ -1706,7 +1706,7 @@ void ModelReferenceEffect_FinishArtReady(ModelReferenceEffect* self)
     }
     uint8_t value2 = *((reinterpret_cast<char*>(self) + 0xD0));
     if ((value2 & 1) == 0) {
-        reinterpret_cast<ModelReferenceEffect*>(self)->UpdatePosition();
+        self->UpdatePosition();
     }
     ModelReferenceEffect_RestoreLoadedAnimationData(self);
     SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask((reinterpret_cast<char*>(self) + 0x48));
@@ -2103,7 +2103,7 @@ bool ReferenceEffect_GetClearWhenCellIsUnloaded(ReferenceEffect* self)
 {
     ReferenceEffectController* value1 = self->pController;
     if (value1 != 0) {
-        return reinterpret_cast<ReferenceEffectController*>(value1)->GetClearWhenCellIsUnloaded();
+        return value1->GetClearWhenCellIsUnloaded();
     }
     return true;
 }
@@ -2115,7 +2115,7 @@ bool ReferenceEffect_GetManagerHandlesSaveLoad(ReferenceEffect* self)
 {
     ReferenceEffectController* value1 = self->pController;
     if (value1 != 0) {
-        return reinterpret_cast<ReferenceEffectController*>(value1)->GetManagerHandlesSaveLoad();
+        return value1->GetManagerHandlesSaveLoad();
     }
     return true;
 }

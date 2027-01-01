@@ -908,8 +908,6 @@ void BSCreationClubManager::OnSearchCreations(uint64_t aOperationId,
 // @f4 0x1425c93c0  bsplatform/BSCreationClubManager.cpp:1256
 namespace ns_BSPlatform_BSCreationClubManager_OnGetCategoriesList {
 namespace bnet {
-
-
 enum BNetError : __int64
 {
     SystemInactive = 0x1LL,
@@ -959,7 +957,6 @@ public:
         return vec.empty() ? inlineBuf : vec.data();
     }
 };
-
 }
 
 
@@ -976,8 +973,6 @@ public:
 };
 
 namespace BSPlatform {
-
-
 enum BNetResult : __int32
 {
     BNET_SUCCESS = 0x0,
@@ -1025,7 +1020,6 @@ private:
         bnet::UniquePtr<bnet::UgcListCategoriesResult>&& aupResult,
         bnet::BNetError aeErrorCode, bnet::HttpResponseInfo const& arHttpResponseInfo);
 };
-
 }
 
 extern unsigned char BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor[];
@@ -1085,7 +1079,7 @@ void BSPlatform::BSCreationClubManager::OnGetCategoriesList(unsigned __int64 aOp
             if (rcategories != nullptr)
             {
                 BSTArray_Clear_CreationClubMenu(&this->CachedCategories, true);
-                BSTArray_SetAllocSize_BSStringT(&this->CachedCategories, (unsigned int)rcategories->count);
+                BSTArray_SetAllocSize_BSStringT(&this->CachedCategories, rcategories->count);
 
                 for (bnet::UgcCategory const* it = rcategories->Begin();
                      it != bnet_impl_FixedVector_cend_64_40(rcategories); ++it)
@@ -12198,11 +12192,17 @@ struct Cursor
 
 // A large owner object: a current entry pointer at 0x3BF0, a limit at 0x3BF8,
 // a value pointer at 0x3C08 and an inline sentinel at 0x3C10.
-class CursorOwner;
+namespace bnet {
+namespace VCCS {
+namespace Catalog {
+class Item;
+}
+}
+}
 
 // Builds a cursor: the first field is the current entry, or the inline
 // sentinel when the current entry is the end marker.
-Cursor* bnet_VCCS_Catalog_Item_GetFulfillments(CursorOwner* self, Cursor* out)
+Cursor* bnet_VCCS_Catalog_Item_GetFulfillments(bnet::VCCS::Catalog::Item* self, Cursor* out)
 {
     unsigned char* base = (unsigned char*)self;
     void* current = *(void**)(base + 0x3BF0);

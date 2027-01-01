@@ -178,12 +178,11 @@ extern "C" void BSFixedString_operator_assign(void*, void*);
 
 bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, Tag)
 {
-    int value;
     Object4* value2;
     void* value3;
     unsigned int i = 0;
     Object3* cur2;
-    value = HolotapesDataA_iSize;
+    int value = HolotapesDataA_iSize;
     if (value != 0)
     {
         value2 = HolotapesDataA_pBuffer;
@@ -196,9 +195,9 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
                 BSFixedString_operator_assign(val, (uint8_t*)&value2->strValue + (((unsigned __int64)i) << 4));
                 return true;
             }
-            i = i + 1;
+            ++i;
             cur2 = (Object3*)((uint8_t*)cur2 + 0x10);
-        } while (((unsigned int)(i)) < (unsigned int)value);
+        } while (i < (unsigned int)value);
     }
     return false;
 }
@@ -850,7 +849,7 @@ uint32_t Visitor::HolotapeMenu_lambda_1992e45b_operator_call(BGSBaseAlias* apAli
 
 // @f4 0x140b83770  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -861,7 +860,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(Closable221* apAlias)
+int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1724,18 +1723,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(BSTArray_HolotapeSaveData* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1743,7 +1741,6 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(BSTArray_HolotapeSaveD
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor
 
@@ -1993,7 +1990,6 @@ struct PipboyHolotapeMenu
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -2029,7 +2025,7 @@ PipboyHolotapeMenu* PipboyHolotapeMenu_scalar_deleting_dtor(PipboyHolotapeMenu* 
 	unsigned __int64 holotape = HUDMode_QHolotape();
 	SendHUDMessage_PopHudMode(holotape);
 	HolotapeMenu_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -2053,7 +2049,6 @@ struct TerminalHolotapeMenu
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -2084,7 +2079,7 @@ TerminalHolotapeMenu* TerminalHolotapeMenu_scalar_deleting_dtor(TerminalHolotape
 	apThis->pVtablee0 = TerminalHolotapeMenu_vftable;
 	TESAudio_DisableCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
 	HolotapeMenu_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -2164,18 +2159,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(BSTArray_HolotapeSaveData* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2183,14 +2177,13 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(BSTArray_HolotapeSave
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140b848e0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu {
 struct Object;
-struct ObjectDefinition;
+struct UIMessage;
 struct Allocator;
 
 struct AllocatorDispatch
@@ -2207,7 +2200,7 @@ struct Allocator
 extern __declspec(thread) int32_t etMemContextS;
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-Object* PipboyHolotapeMenu_ctor(Object* object, const ObjectDefinition* definition);
+Object* PipboyHolotapeMenu_ctor(Object* object, const UIMessage* definition);
 
 struct AllocationContextScope
 {
@@ -2222,7 +2215,7 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(const ObjectDefinition* arMessage)
+Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(const UIMessage* arMessage)
 {
     AllocationContextScope scope;
     scope.Enter(0x42);

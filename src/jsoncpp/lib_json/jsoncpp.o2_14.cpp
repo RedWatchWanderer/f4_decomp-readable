@@ -71,16 +71,18 @@ void StyledStreamWriter::writeWithIndent(const std::string& value)
 }   // namespace ns_Json_StyledStreamWriter_writeWithIndent
 
 // @f4 0x1414a59a0  jsoncpp/src/lib_json/jsoncpp.cpp:4461
-struct Owner_1414a59a0
+namespace Json {
+struct StyledWriter
 {
     char pad00[0x20];
     char document_[0x20];    // 0x20
 };
+}
 
-void Json_StyledWriter_writeIndent(Owner_1414a59a0* owner, const char* value);
+void Json_StyledWriter_writeIndent(Json::StyledWriter* owner, const char* value);
 void std_basic_string_char_std_char_traits_char_std_allocator_char_append_basic_string(void* text, const char* value, size_t pos, size_t count);
 
-void Json_StyledWriter_writeWithIndent(Owner_1414a59a0* owner, const char* value)
+void Json_StyledWriter_writeWithIndent(Json::StyledWriter* owner, const char* value)
 {
     Json_StyledWriter_writeIndent(owner, value);
     std_basic_string_char_std_char_traits_char_std_allocator_char_append_basic_string(owner->document_, value, 0, (size_t)-1);

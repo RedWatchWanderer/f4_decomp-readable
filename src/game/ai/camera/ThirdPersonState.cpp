@@ -1028,7 +1028,7 @@ bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* ap
     int tmp;
     if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)
     {
-        UserEvents_QTogglePOV_local_static_guard = UserEvents_QTogglePOV_local_static_guard | 1;
+        UserEvents_QTogglePOV_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
         atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }
@@ -1037,7 +1037,7 @@ bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* ap
     {
         if ((UserEvents_QZoomIn_local_static_guard & 1) == 0)
         {
-            UserEvents_QZoomIn_local_static_guard = UserEvents_QZoomIn_local_static_guard | 1;
+            UserEvents_QZoomIn_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
             atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
         }
@@ -1361,7 +1361,7 @@ void ThirdPersonState_Revert(__int64 a0)
     *(uint64_t*)(a0 + 0xc0) = freeRot;
     *(uint8_t *)&((fields::ThirdPersonState *)a0)->bAnimatorMode = (uint8_t)zero;
 
-    void* bone = *(void* *)&((fields::ThirdPersonState *)a0)->spAnimatedBone_m_pObject;
+    void* bone = *&((fields::ThirdPersonState *)a0)->spAnimatedBone_m_pObject;
     if (bone)
     {
         *(uint64_t*)(self + 0xe0) = zero;

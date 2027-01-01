@@ -497,7 +497,7 @@ void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(BSTArray_BSCullingGroup
                 ((BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>*)(elem + 0xd8))->~BSTObjectArena();
                 ((BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>*)(elem + 0x98))->~BSTObjectArena();
                 ((BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>*)(elem + 0x60))->~BSTObjectArena();
-                elem = (BSCullingGroup*)(elem + 0x170);
+                elem += 0x170;
             } while (--count);
         }
         if (abFreeMemory)

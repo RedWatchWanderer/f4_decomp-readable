@@ -156,7 +156,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 void NVFlex_DebrisNode_DetachRigidBody(uint64_t self, uint64_t node)
 {
-    if (!(node == 0)) {
+    if (node != 0) {
         const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x140);
         NVFlex_DebrisInstanceManager_RemoveDebrisInstance(value101);
         const uint64_t value251 = TaskQueueInterface_pInstance;
@@ -211,13 +211,13 @@ struct Object {
 };
 
 // The argument holding the object reference.  src: reasoned name
-struct Holder {
+struct BSGeometry {
     uint8_t pad000[0x138];
     Object* object;  // 0x138
 };
 
 // Marks the referenced object when it is of the expected kind.  src: reasoned name
-int DebrisNode_lambda_16cc9d12_operator_call(void* self, Holder* geom)
+int DebrisNode_lambda_16cc9d12_operator_call(void* self, BSGeometry* geom)
 {
     Object* prop = geom->object;
     if (prop != NULL) {

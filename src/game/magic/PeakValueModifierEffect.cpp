@@ -556,13 +556,13 @@ void PeakValueModifierEffect::EvaluateActiveStatus(float afTimeDelta, bool abFor
 
 // @f4 0x140c79d90  game/magic/PeakValueModifierEffect.cpp:90
 namespace ns_PeakValueModifierEffect_GetKeyword {
-struct Arg;
+struct PeakValueModifierEffect;
 struct Result;
-Result* ActiveEffect_QEffectSetting(Arg* arg);
+Result* ActiveEffect_QEffectSetting(PeakValueModifierEffect* arg);
 void EffectSetting_GetAssociatedKeyword(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void PeakValueModifierEffect_GetKeyword(Arg* arg)
+void PeakValueModifierEffect_GetKeyword(PeakValueModifierEffect* arg)
 {
     EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(arg));
 }

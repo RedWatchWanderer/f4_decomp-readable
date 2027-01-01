@@ -727,7 +727,7 @@ bool BGSSaveLoadGame::ShouldUnloadForm(TESForm* apForm)
 // @f4 0x140cdcd40  game/savegame/BGSSaveLoadGame.cpp:1218
 namespace ns_BGSSaveLoadGame_LoadCell {
 struct SaveForm;
-struct LoadContext;
+struct BGSLoadFormBuffer;
 
 
 struct BGSReconstructFormsInAllFilesMap
@@ -740,7 +740,7 @@ struct BGSReconstructFormsInAllFilesMap
 struct LoadContinuation
 {
     SaveForm* pCell;
-    LoadContext* rBuffer;
+    BGSLoadFormBuffer* rBuffer;
 };
 
 struct BGSSaveLoadGame
@@ -748,13 +748,13 @@ struct BGSSaveLoadGame
     std::aligned_storage<0xe0, 8>::type saveState;
     std::aligned_storage<0x280, 8>::type formIndex;
     uint32_t iGlobalFlags;
-    void LoadCell(SaveForm* form, LoadContext* context);
+    void LoadCell(SaveForm* form, BGSLoadFormBuffer* context);
 };
 
 extern __declspec(thread) int32_t etMemContextS;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 
-bool BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(BGSSaveLoadGame* save, SaveForm* form, LoadContext* context);
+bool BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(BGSSaveLoadGame* save, SaveForm* form, BGSLoadFormBuffer* context);
 void BGSReconstructFormsInAllFilesMap_ctor(BGSReconstructFormsInAllFilesMap* queue);
 void BGSSaveLoadReferencesMap_LoadReferencesForCell(void* formIndex, SaveForm* form, BGSReconstructFormsInAllFilesMap* queue);
 void BGSReconstructFormsInAllFilesMap_ReconstructForms(BGSReconstructFormsInAllFilesMap* queue, bool load);
@@ -774,7 +774,7 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-void BGSSaveLoadGame::LoadCell(SaveForm* apCell, LoadContext* arBuffer)
+void BGSSaveLoadGame::LoadCell(SaveForm* apCell, BGSLoadFormBuffer* arBuffer)
 {
     AllocationContext allocation;
     allocation.Enter(0x67);
@@ -1655,7 +1655,7 @@ struct BGSSaveLoadGame
 unsigned int BGSSaveLoadGame::GetChangedFormID(unsigned int aiOldFormID)
 {
 	unsigned int hv0;
-	bool r0 = Get(ChangedFormIDMap, (unsigned int)aiOldFormID, hv0);
+	bool r0 = Get(ChangedFormIDMap, aiOldFormID, hv0);
 	if (r0)
 	{
 	return hv0;
@@ -2099,17 +2099,15 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 
 void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
 {
-    unsigned int value;
     __int64 value2;
-    __int64 value3;
     __int64 ptr;
     __int64 ptr2;
     __int64 ptr3;
     __int64 value4;
     __int64 value5;
-    value = *(int *)&((fields::Actor *)apActor)->iFormID;
+    unsigned int value = *(int *)&((fields::Actor *)apActor)->iFormID;
     BSCRC32_GenerateCRC_2((__int64)&value2, value, 0);
-    value3 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
+    __int64 value3 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
     if (value3 != 0) {
         ptr = ((((unsigned int)*(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiSize - 1) & (__int64)(unsigned int)(int)value2) << 4) + value3;
         if (*(__int64*)(ptr + 8) != 0) {
@@ -4674,13 +4672,11 @@ void MemoryManager_UpdateInitState(uint8_t*, uint32_t*);
 // src: PDB 1.10.155 (function name, class names)
 Object* BGSLoadFormData::CreateDataCopy()
 {
-    Object* object;
-
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    object = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    Object* object = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
     if (object != NULL)
     {
         object->unknown000 = this->unknown000;
@@ -5207,8 +5203,6 @@ bool BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapA
     NoOpFunctor functor;
     PreviousValueDetect previousValue;
     EntryAccum accum;
-    unsigned int uiHeightModified;
-    bool bResult;
 
     if (p->pRoot == nullptr)
     {
@@ -5232,10 +5226,10 @@ bool BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapA
     accum.Entry.iKey = 0;
     accum.Entry.iValue = 0;
     accum.pNode = nullptr;
-    uiHeightModified = 0;
+    unsigned int uiHeightModified = 0;
     previousValue.uiUniqueKey = 1;
 
-    bResult = BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvokedDetect(p, pRoot, &uiHeightModified, &accum, arKey, arValue,
+    bool bResult = BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvokedDetect(p, pRoot, &uiHeightModified, &accum, arKey, arValue,
                             &previousValue, false);
 
     if (uiHeightModified != 0)
@@ -5279,11 +5273,11 @@ extern "C" void BSTBTreePolicy_ShiftRight_int64(uint8_t* self, uint32_t edx, uin
     uint32_t r8d2 = eax;
     uint64_t rdx = static_cast<uint64_t>(count) << 4;
     uint64_t r8 = (static_cast<uint64_t>(r8d2) << 4) + reinterpret_cast<uint64_t>(self);
-    memmove_s(reinterpret_cast<void*>(r8 + 0x10), static_cast<size_t>(rdx), reinterpret_cast<const void*>(r8), static_cast<size_t>(rdx));
+    memmove_s(reinterpret_cast<void*>(r8 + 0x10), rdx, reinterpret_cast<const void*>(r8), rdx);
     uint64_t rdx2 = static_cast<uint64_t>(count) * 8;
     uint64_t r8b = reinterpret_cast<uint64_t>(self) + 0x48 + static_cast<uint64_t>(eax) * 8;
     uint64_t rbx = static_cast<uint64_t>(eax) + 0xa;
-    memmove_s(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self) + rbx * 8), static_cast<size_t>(rdx2), reinterpret_cast<const void*>(r8b), static_cast<size_t>(rdx2));
+    memmove_s(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self) + rbx * 8), rdx2, reinterpret_cast<const void*>(r8b), rdx2);
 }
 
 // @f4 0x142a9c360  bsmain/bspointerhandlemanager.h:615

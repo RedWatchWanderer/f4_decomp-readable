@@ -38,8 +38,8 @@ extern "C" __declspec(noalias) void BSTScatterTableBase_ConditionalRemoveImpl_la
 
 static __forceinline void Help_1(__int64& v1019, __int64& v1003, __int64& v1020, __int64& v_lh0)
 {
-    v1019 = (__int64)(v1003 + (__int64)8);
-    v1020 = (__int64)((__int64)&v_lh0);
+    v1019 = v1003 + (__int64)8;
+    v1020 = (__int64)&v_lh0;
 }
 
 void BSGeometrySegmentFlagData_EnableAll(__int64 self)
@@ -53,20 +53,20 @@ void BSGeometrySegmentFlagData_EnableAll(__int64 self)
     __int64 v1022;
     __int64 v1023;
     __int64 v_lh0;
-    v1002 = (__int64)((__int64)(*(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC));
-    v1003 = (__int64)((__int64)(self));
-    v1004 = (__int64)((__int64)(self) + (__int64)48);
+    v1002 = *(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC;
+    v1003 = self;
+    v1004 = self + (__int64)48;
     __int64 v1020;
-    if ((__int64)*(__int64*)((char*)(v1004)) == v1002) {
-        v1005 = (__int64)((__int64)BSGeometrySegmentFlagData_SegmentBoneDefaultC);
-        BSFixedString_operator_assign((__int64)(v1004), (__int64)(v1005));
+    if (*(__int64*)((char*)(v1004)) == v1002) {
+        v1005 = (__int64)BSGeometrySegmentFlagData_SegmentBoneDefaultC;
+        BSFixedString_operator_assign(v1004, v1005);
         Help_1(v1019, v1003, v1020, v_lh0);
-        BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226((__int64)(v1019), (__int64)(v1020));
+        BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226(v1019, v1020);
         return;
     } else {
-      v1022 = (__int64)(v1003 + (__int64)8);
-      v1023 = (__int64)((__int64)&v_lh0);
-      BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2((__int64)(v1022), (__int64)(v1023));
+      v1022 = v1003 + (__int64)8;
+      v1023 = (__int64)&v_lh0;
+      BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2(v1022, v1023);
       return;
     }
 }
@@ -476,7 +476,6 @@ void NiObject_LinkObject();
 void BSGeometrySegmentData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141b9c250  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:597
@@ -485,7 +484,6 @@ void NiObject_RegisterStreamables();
 void BSGeometrySegmentData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141b9c260  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:604
@@ -586,7 +584,6 @@ void NiObject_IsEqual();
 void BSGeometrySegmentData_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141b9c4b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:55
@@ -2230,9 +2227,8 @@ unsigned char BSGeometrySegmentData::IsSubSegmentCuttable(unsigned char auiSegme
 	unsigned __int64 u102 = spSharedData;
 	if (u102)
 	{
-	unsigned __int64 segmentBoneName = BSGeometrySegmentFlagData_GetSegmentBoneName(u102 + 0x28, (((unsigned char)auiSegmentIndex << 8) | (unsigned char)auiSubSegmentIndex) << 8);
+	unsigned __int64 segmentBoneName = BSGeometrySegmentFlagData_GetSegmentBoneName(u102 + 0x28, ((auiSegmentIndex << 8) | auiSubSegmentIndex) << 8);
 	return operator_ne_char_BSFixedString(segmentBoneName, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
-
 	}
 	return 1;
 }

@@ -233,7 +233,6 @@ void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateAll();
 void BGSWaterCollisionManager_Update(void)
 {
     BGSWaterCollisionManager_BGSWaterUpdateI_UpdateAll();
-    return;
 }
 
 // @f4 0x1407d7800  shared/water/BGSWaterCollisionManager.cpp:784
@@ -794,7 +793,7 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float afDeltaTime)
     __m128 vec = _mm_mul_ps(pState->unk0d0, vBS2HkScaleSC_BGSWaterCollisionManager);
     PlayerPosition = _mm_and_ps(vec, DirectX_g_XMMask3);
     fDistanceLODSquared = lod;
-    fSplashTimer = fSplashTimer - afDeltaTime;
+    fSplashTimer -= afDeltaTime;
 
     BGSWaterCollisionManager_BGSWaterUpdateI* piter = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
     while (piter != 0) {
@@ -838,7 +837,7 @@ void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateCameraInWater()
         for (;;) {
             const uint64_t value181 = *reinterpret_cast<const uint64_t*>(loopValue1);
             const uint64_t callResult241 = reinterpret_cast<BGSWaterUpdateI*>(loopValue1)->IsEnabled();
-            if (!(static_cast<uint8_t>(callResult241) == 0)) {
+            if (static_cast<uint8_t>(callResult241) != 0) {
                 const uint64_t value311 = *reinterpret_cast<const uint64_t*>(loopValue1);
                 reinterpret_cast<DispatchInterface_25*>(loopValue1)->RefreshCameraInWater();
             }
@@ -2035,7 +2034,9 @@ struct MemoryRouter
     hkMemoryAllocator* heap;
 };
 
-struct Waterfall;
+namespace BGSWaterCollisionManager {
+struct bhkWaterfall;
+}
 
 struct MemberCallback
 {
@@ -2063,12 +2064,12 @@ struct WaterfallSlot : SlotLink
 {
     struct Receiver
     {
-        Waterfall* target;
-        explicit Receiver(Waterfall* waterfall) : target(waterfall) {}
+        BGSWaterCollisionManager::bhkWaterfall* target;
+        explicit Receiver(BGSWaterCollisionManager::bhkWaterfall* waterfall) : target(waterfall) {}
     } receiver;
     MemberCallback callback;
 
-    WaterfallSlot(WaterfallSignal* signal, Waterfall* target, __m128 handler);
+    WaterfallSlot(WaterfallSignal* signal, BGSWaterCollisionManager::bhkWaterfall* target, __m128 handler);
 };
 
 struct WaterfallSignal
@@ -2080,7 +2081,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern const void* const hkSlot_vftable[];
 extern const void* const hkSignal2_MemberSlot_vftable_bhkWaterfall[];
 
-inline WaterfallSlot::WaterfallSlot(WaterfallSignal* signal, Waterfall* target, __m128 handler)
+inline WaterfallSlot::WaterfallSlot(WaterfallSignal* signal, BGSWaterCollisionManager::bhkWaterfall* target, __m128 handler)
     : SlotLink(signal->taggedHead), receiver(target)
 {
     signal->taggedHead = (static_cast<uint32_t>(signal->taggedHead) & 3) |
@@ -2089,7 +2090,7 @@ inline WaterfallSlot::WaterfallSlot(WaterfallSignal* signal, Waterfall* target, 
     _mm_storeu_ps(reinterpret_cast<float*>(&callback), handler);
 }
 
-WaterfallSlot* hkSignal2_subscribe_bhkWaterfall(WaterfallSignal* signal, Waterfall* object,
+WaterfallSlot* hkSignal2_subscribe_bhkWaterfall(WaterfallSignal* signal, BGSWaterCollisionManager::bhkWaterfall* object,
                             const MemberCallback& method)
 {
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -2518,7 +2519,7 @@ void BGSWaterCollisionManager_AutoWater_operator_delete(void* ptr)
 // @f4 0x1407da420  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_88d50a50_operator_call {
 struct Object;
-struct Arg1;
+struct hknpBodyId;
 struct Type2_0;
 struct Type3_8;
 
@@ -2527,7 +2528,7 @@ struct Object
 	Type2_0* p0;
 };
 
-struct Arg1
+struct hknpBodyId
 {
 	unsigned int u0;
 };
@@ -2545,7 +2546,7 @@ struct Type3_8
 
 void BGSWaterCollisionManager_BGSWaterUpdateI_Remove(unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_88d50a50_operator_call(Object* apThis, Arg1* akKey)
+unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_88d50a50_operator_call(Object* apThis, hknpBodyId* akKey)
 {
 	BGSWaterCollisionManager_BGSWaterUpdateI_Remove(apThis->p0->u0, akKey->u0, apThis->p0->p8->u0);
 	return BSContainer::Continue;
@@ -2705,8 +2706,8 @@ RefInWater* BGSWaterCollisionManager_RefInWater_scalar_deleting_dtor(RefInWater*
 
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)object, false);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
     }
 
     return object;

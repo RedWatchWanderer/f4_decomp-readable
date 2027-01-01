@@ -189,7 +189,7 @@ uint64_t * CombatTunnelPathController_ctor(uint64_t *self,uint64_t apActor)
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
   self[2] = 0;
   *self = (uint64_t)CombatTunnelPathController_vftable;
-  Actor_GetActorHandle((uint64_t)(apActor),(uint64_t)(self + 3));
+  Actor_GetActorHandle(apActor,(uint64_t)(self + 3));
   *(uint32_t *)(self + 6) = 0xff7fffff;
   *(uint32_t *)&((fields::CombatTunnelPathController *)self)->TunnelTimer_fTargetTime = 0xff7fffff;
   self[4] = 0;
@@ -223,9 +223,8 @@ void CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(void* __res
 {
     uint64_t spactorValue;
     {
-        uint32_t handle;
         CombatHandlePtr_Actor spactor;
-        handle = ((fields::CombatTunnelPathController *)ctrl)->hActor_iBits;
+        uint32_t handle = ((fields::CombatTunnelPathController *)ctrl)->hActor_iBits;
         spactor.spObject = 0;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &spactor);
         spactorValue = (uint64_t)spactor.spObject;
@@ -2156,13 +2155,13 @@ bool CombatTunnelPathController_QFlag(unsigned* flags, uint32_t aFlags)
 
 // @f4 0x1409bbc30  game/ai/combat/CombatEvents.h:114
 // src: reasoned name. An owner with an embedded member at +0x8.
-struct MemberOwner8 {
+struct CombatPathStartedEvent {
     char unk00[0x8];
     char member[1];  // 8
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatPathStartedEvent_QPath(MemberOwner8* owner)
+void* CombatPathStartedEvent_QPath(CombatPathStartedEvent* owner)
 {
     return owner->member;
 }
@@ -2182,13 +2181,13 @@ uint32_t bhkCharacterController_QSupportLayer(const FieldHolder_u32_420* holder)
 
 // @f4 0x1409bbc50  bshavok/bhkCharacterController.h:719
 // src: reasoned name. An object with a uint32_t field at +0x41c.
-struct FieldHolder_u32_41c {
+struct bhkCharacterController {
     char unk00[0x41c];
     uint32_t eSupportMaterial;  // 41c
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-uint32_t bhkCharacterController_QSupportMaterial(const FieldHolder_u32_41c* holder)
+uint32_t bhkCharacterController_QSupportMaterial(const bhkCharacterController* holder)
 {
     return holder->eSupportMaterial;
 }

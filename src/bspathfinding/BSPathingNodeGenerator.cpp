@@ -311,9 +311,9 @@ extern "C" GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator_ctor(G
 
 // @f4 0x142558190  bspathfinding/BSPathingNodeGenerator.cpp:705
 namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForArc {
-struct A;
-struct B;
-struct C;
+struct AngleSinCosArc;
+struct BSPathSmootherPOV;
+struct BSFastNavmeshEdgeLocation;
 struct D;
 struct Inner;
 
@@ -333,10 +333,10 @@ struct Pack {
     Tag* rModifyFunctor;
 };
 
-void GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(A* a, B* b, C* c, D* d, Extra* extra, Pack* pack);
+void GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(AngleSinCosArc* a, BSPathSmootherPOV* b, BSFastNavmeshEdgeLocation* c, D* d, Extra* extra, Pack* pack);
 
 // Runs the worker with the context's parts captured.
-void GroundPathPathingNodeGenerator_GenerateNodesForArc(GroundPathPathingNodeGenerator* context, A* arArc, B* arPOV, C* arEntryLocation, D* arExitLocation)
+void GroundPathPathingNodeGenerator_GenerateNodesForArc(GroundPathPathingNodeGenerator* context, AngleSinCosArc* arArc, BSPathSmootherPOV* arPOV, BSFastNavmeshEdgeLocation* arEntryLocation, D* arExitLocation)
 {
     Tag groundModifier;
     Pack nodeAndTangentFunctor = { context->rOutNodes, &groundModifier };
@@ -428,7 +428,6 @@ void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t a
     nodeAndTangentFunctor.value2 = reinterpret_cast<uintptr_t>(&waterModifier);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, value6, reinterpret_cast<uintptr_t>(&nodeAndTangentFunctor));
-    return;
 }
 
 // @f4 0x142558790  bspathfinding/BSPathingNodeGenerator.cpp:50

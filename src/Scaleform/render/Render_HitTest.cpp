@@ -554,7 +554,6 @@ bool CheckQuadIntersection(float x1, float y1, float x2, float y2,
 namespace ns_Scaleform_Render_Math2D_CheckQuadraticIntersection {
 // src: PC_PDB_2019 0x1423970d0
 namespace Scaleform { namespace Render { namespace Math2D {
-
 bool CheckQuadIntersection(float x1, float y1, float x2, float y2, float x3, float y3, float x, float y);
 
 int CheckQuadraticIntersection(int styleCount, float x1, float y1, float x2, float y2,
@@ -564,8 +563,7 @@ int CheckQuadraticIntersection(int styleCount, float x1, float y1, float x2, flo
     // test sees the curve from bottom to top.
     if (y1 > y3)
     {
-        float t;
-        t = x1; x1 = x3; x3 = t;
+        float t = x1; x1 = x3; x3 = t;
         t = y1; y1 = y3; y3 = t;
     }
 
@@ -574,7 +572,6 @@ int CheckQuadraticIntersection(int styleCount, float x1, float y1, float x2, flo
 
     return styleCount;
 }
-
 }}}
 }   // namespace ns_Scaleform_Render_Math2D_CheckQuadraticIntersection
 

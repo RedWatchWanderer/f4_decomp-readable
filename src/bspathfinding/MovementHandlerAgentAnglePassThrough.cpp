@@ -35,7 +35,7 @@ void* MovementHandlerAgentAnglePassThrough_GetAgentType()
 {
     if ((S4_MovementHandlerAgentAnglePassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentAnglePassThrough = S4_MovementHandlerAgentAnglePassThrough | 1;
+        S4_MovementHandlerAgentAnglePassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentAnglePassThrough, "Angle Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString);
     }
@@ -54,7 +54,7 @@ void* MovementHandlerAgentAnglePassThrough_QClassAgentType()
 {
     if ((S4_MovementHandlerAgentAnglePassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentAnglePassThrough = S4_MovementHandlerAgentAnglePassThrough | 1;
+        S4_MovementHandlerAgentAnglePassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentAnglePassThrough, "Angle Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentAnglePassThrough_QClassAgentType_typeString);
     }

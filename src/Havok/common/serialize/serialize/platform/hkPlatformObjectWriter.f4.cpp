@@ -129,7 +129,7 @@ public:
             && m_rules.m_reusePaddingOptimization == other.m_rules.m_reusePaddingOptimization
             && m_rules.m_emptyBaseClassOptimization == other.m_rules.m_emptyBaseClassOptimization;
     }
-    bool operator!=(hkStructureLayout const& other) const { return !(*this == other); }
+    bool operator!=(hkStructureLayout const& other) const { return *this != other; }
 
 private:
     LayoutRules m_rules;

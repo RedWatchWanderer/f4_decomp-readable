@@ -396,9 +396,8 @@ Scaleform::HeapPT::BinTNode const* Scaleform::HeapPT::TreeBin::FindExactSize(uin
 uint64_t Scaleform_HeapPT_ListBin_GetAlignedPtr(int64_t start,uint64_t alignMask)
 {
   uint64_t value1;
-  uint64_t value2;
 
-  value2 = start + alignMask & ~alignMask;
+  uint64_t value2 = start + alignMask & ~alignMask;
   for (value1 = value2 - start; (value1 != 0 && (value1 < 0x20)); value1 = value1 + alignMask + 1) {
     value2 = value2 + alignMask + 1;
   }

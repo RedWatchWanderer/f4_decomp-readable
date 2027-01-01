@@ -146,7 +146,7 @@ MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
 }   // namespace ns_MovementPathManagerAgentAvoidBox_dtor
 
 // @f4 0x14254b3c0  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:133
-struct Setter {
+struct MovementPathManagerAgentAvoidBox {
     void* f00;
     void* f08;
     void* pMovementState;
@@ -155,7 +155,7 @@ struct Setter {
     void* pRegisterInterface;
 };
 
-void MovementPathManagerAgentAvoidBox_RegisterWithController(Setter* self, void* value) {
+void MovementPathManagerAgentAvoidBox_RegisterWithController(MovementPathManagerAgentAvoidBox* self, void* value) {
     self->pRegisterInterface = value;
 }
 
@@ -252,7 +252,7 @@ void* MovementPathManagerAgentAvoidBox_GetAgentType()
 {
     if ((S4_MovementPathManagerAgentAvoidBox & 1) == 0)
     {
-        S4_MovementPathManagerAgentAvoidBox = S4_MovementPathManagerAgentAvoidBox | 1;
+        S4_MovementPathManagerAgentAvoidBox |= 1;
         BSFixedString_ctor_char(typeString_MovementPathManagerAgentAvoidBox, "Avoid Box");
         atexit_atonexit(atexit_MovementPathManagerAgentAvoidBox_QClassAgentType_typeString);
     }
@@ -271,7 +271,7 @@ void* MovementPathManagerAgentAvoidBox_QClassAgentType()
 {
     if ((S4_MovementPathManagerAgentAvoidBox & 1) == 0)
     {
-        S4_MovementPathManagerAgentAvoidBox = S4_MovementPathManagerAgentAvoidBox | 1;
+        S4_MovementPathManagerAgentAvoidBox |= 1;
         BSFixedString_ctor_char(typeString_MovementPathManagerAgentAvoidBox, "Avoid Box");
         atexit_atonexit(atexit_MovementPathManagerAgentAvoidBox_QClassAgentType_typeString);
     }
@@ -522,7 +522,7 @@ void MovementPathManagerAgentAvoidBox_SaveGame(Payload* self, Writer* writer)
 // @f4 0x14254b900  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:988
 // src: reasoned layout from this function: the load stream's virtual readers (slot 1 a float, 4 a 32-bit value,
 // 10 a bool)
-class AvoidBoxLoadStream {
+class BSPathingStreamRead {
 public:
     virtual void v00();
     virtual void ReadFloat(float* value);
@@ -557,13 +557,13 @@ struct MovementPathManagerAgentAvoidBoxLoadView {
     bool bCanOpenDoors;               // B0
 };
 
-void MovementAvoidBoxQuery_Read(void* value, AvoidBoxLoadStream* stream);   // loads the member at +0x38
-void BSTPathingFactoryManager_Read_BSPathingDoor(AvoidBoxLoadStream* stream, void* value);   // loads the member at +0x98
-void BSTPathingFactoryManager_Read_BSPathingLockData(AvoidBoxLoadStream* stream, void* value);   // loads the member at +0xA0
+void MovementAvoidBoxQuery_Read(void* value, BSPathingStreamRead* stream);   // loads the member at +0x38
+void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* stream, void* value);   // loads the member at +0x98
+void BSTPathingFactoryManager_Read_BSPathingLockData(BSPathingStreamRead* stream, void* value);   // loads the member at +0xA0
 
 // src: RTTI (slot 12 of MovementPathManagerAgentAvoidBox's vtable). Resets the
 // interface at +0x18, then loads the agent's values (a loaded 1 at +0x30 becomes 0) and members.
-void MovementPathManagerAgentAvoidBox_LoadGame(MovementPathManagerAgentAvoidBoxLoadView* agent, AvoidBoxLoadStream* stream)
+void MovementPathManagerAgentAvoidBox_LoadGame(MovementPathManagerAgentAvoidBoxLoadView* agent, BSPathingStreamRead* stream)
 {
     agent->base.ClearPath();
     {

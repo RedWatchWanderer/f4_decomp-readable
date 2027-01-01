@@ -208,7 +208,7 @@ uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
     }
-    const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue7 = reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue7 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
@@ -263,7 +263,6 @@ void GameScript_InventoryEventHandler_UnregisterForAllGameEvents(void* apArg1)
 
 // @f4 0x141327600  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:471
 namespace ns_GameScript_InventoryEventHandler_ValidInventoryFilter {
-
 extern "C" bool TESContainer_ContainerCanHoldType(uint32_t type);
 
 class GameScript
@@ -283,7 +282,7 @@ bool GameScript::InventoryEventHandler::ValidInventoryFilter(TESForm const* apFi
     if (!bvalid)
     {
         uint32_t etype = apFilter->cFormType;
-        bvalid = (etype == 0x5e || etype == 4 || etype == 8 || TESContainer_ContainerCanHoldType(etype) != false);
+        bvalid = (etype == 0x5e || etype == 4 || etype == 8 || TESContainer_ContainerCanHoldType(etype));
     }
     return bvalid;
 }
@@ -1389,29 +1388,26 @@ uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
 void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(lambda_5eb4f15b* self,uint8_t *arMessage)
 {
-    TESForm* v1;
     char *v2;
-    uint32_t v3;
     struct { uint8_t f0[1024]; char *f1; uint32_t f2; } buffer;
 
-    v1 = self->pfilterForm;
-    buffer.f1 = (char *)0x0;
-    v3 = 0;
+    TESForm* v1 = self->pfilterForm;
+    buffer.f1 = nullptr;
+    uint32_t v3 = 0;
     buffer.f2 = 0;
     if (v1 != 0) {
         v3 = v1->iFormID;
-        v2 = (char *)((TESForm *)v1)->GetFormEditorID();
+        v2 = (char *)(v1)->GetFormEditorID();
     }
     else {
         v2 = "<null form>";
     }
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(buffer.f0,"%s%s (%08X)",reinterpret_cast<uint64_t>(self->apLinePrefix),v2,v3);
     v2 = "";
-    if (buffer.f1 != (char *)0x0) {
+    if (buffer.f1 != nullptr) {
         v2 = buffer.f1;
     }
     BSFixedString_operator_shl(arMessage,v2);
-    return;
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call
 
@@ -4242,10 +4238,12 @@ namespace ns_BSTScatterTableDefaultKVStorage_dtor_InventoryFilter {
 // Releases the two references held by a small holder: a shared block at +08, then an object at +00.
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4265,7 +4263,7 @@ struct InventoryFilter
 
 struct BSTScatterTableDefaultKVStorage
 {
-    Unknown_Object* Key;
+    BSScript::Object* Key;
     InventoryFilter* Value;
 };
 
@@ -4280,7 +4278,7 @@ void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(BSTScatterTableDefault
         MemoryManager_Instance_cbuffer.Deallocate(shared, false);
     }
 
-    Unknown_Object* object = holder->Key;
+    BSScript::Object* object = holder->Key;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
         if (MemoryManager_Instance_uiinitFence != 2) {

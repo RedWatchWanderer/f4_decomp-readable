@@ -21,7 +21,7 @@ extern void* PipboyCommandResult_vftable[];
 
 PipboyCommandResult* PipboyCommandResult_ctor(PipboyCommandResult* apThis, unsigned int auiCommandId, bool abSucceeded, bool abShouldReply)
 {
-	apThis->uiCommandId = (unsigned int)auiCommandId;
+	apThis->uiCommandId = auiCommandId;
 	apThis->bSucceeded = (unsigned char)abSucceeded;
 	apThis->pVtable = PipboyCommandResult_vftable;
 	apThis->bShouldReply = (unsigned char)abShouldReply;

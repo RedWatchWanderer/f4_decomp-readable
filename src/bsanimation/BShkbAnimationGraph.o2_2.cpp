@@ -3035,8 +3035,8 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t self,uint8_t *apNode)
     if ((((*(uint32_t *)(self + 0x10) & 1) == 0) || (*(int64_t *)(self + 8) == 0)) || (v8 = *(int64_t *)(*(int64_t *)(self + 8) + 0x80), v8 == 0)) {
         BShkbUtils_GraphTraverser_ctor(traverser,*(uint32_t *)(self + 0x10),apNode);
         v6 = ((uint8_t *)(((BShkbUtils::GraphTraverser *)(traverser))->Next()));
-        while (v6 != (uint8_t *)0x0) {
-            if ((v6[0x43] == (uint8_t)0x13) && ((char *)(*(uint64_t *)(v6 + 0x38) & 0xfffffffffffffffe) != (char *)0x0)) {
+        while (v6 != nullptr) {
+            if ((v6[0x43] == (uint8_t)0x13) && ((char *)(*(uint64_t *)(v6 + 0x38) & 0xfffffffffffffffe) != nullptr)) {
                 v5 = (uint8_t *) BSFixedString_ctor_char(home_8, (char *)(*(uint64_t *)(v6 + 0x38) & 0xfffffffffffffffe));
                 BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator((uint8_t *)(*(int64_t *)(self + 0x18) + 8),v5,v5);
                 BSFixedString_dtor(home_8);
@@ -3054,13 +3054,13 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t self,uint8_t *apNode)
             v8 = 0;
             do {
                 v3 = *(int64_t **)(v8 + *v2);
-                if (((v3 != (int64_t *)0x0) && (v4 = *v3, v4 != 0)) && ((*(char *)(v4 + 0x43) == '\x13' && (v7 = (char *)(*(uint64_t *)(v4 + 0x38) & 0xfffffffffffffffe), v7 != (char *)0x0)))) {
+                if (((v3 != nullptr) && (v4 = *v3, v4 != 0)) && (*(char *)(v4 + 0x43) == '\x13' && (v7 = (char *)(*(uint64_t *)(v4 + 0x38) & 0xfffffffffffffffe), v7 != nullptr))) {
                     v5 = (uint8_t *)BSFixedString_ctor_char(home_8,v7);
                     BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator((uint8_t *)(*(int64_t *)(self + 0x18) + 8),v5,v5);
                     BSFixedString_dtor(home_8);
                 }
-                v8 = v8 + 8;
-                v9 = v9 - 1;
+                v8 += 8;
+                --v9;
             } while (v9 != 0);
         }
     }
@@ -3070,7 +3070,7 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t self,uint8_t *apNode)
 
 // @f4 0x141647e40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_float_clearAndDeallocate_BShkbAnimationGraph {
-class hkDataAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Unknown00();
@@ -3085,7 +3085,7 @@ struct hkArray
 {
     enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void hkArrayBase_float_clearAndDeallocate_BShkbAnimationGraph(hkDataAllocator& alloc)
+    void hkArrayBase_float_clearAndDeallocate_BShkbAnimationGraph(hkMemoryAllocator& alloc)
     {
         m_size = 0;
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
@@ -4567,7 +4567,6 @@ void hkbBehaviorGraph_publicUpdateActiveNodes(uint64_t self, uint64_t arContext)
     }
     hkbBehaviorGraph_updateActiveNodes(self, arContext, 0);
     hkbBehaviorGraph_updateSyncOnActiveNodes(self, arContext);
-    return;
 }
 
 // @f4 0x14164a600  Havok/common/base/container/queue/hkqueue.inl:84
@@ -5329,38 +5328,38 @@ void init_registerBShkbAnimationGraphLoadScrapper(void)
         __int64 v1073;
         unsigned char bShkbAnimationGraph2;
         char v_lh0;
-        v1003 = (__int64)((__int64)registerBShkbAnimationGraphLoadScrapper);
-        v_lh2 = (__int64)(v1003);
-        bSAnimationGraphLoadScrapper = (__int64)BSTSingletonImplicit_QInstance_BSAnimationGraphLoadScrapper();
-        v1017 = (__int64)((__int64)(*(__int64*)BShkbAnimationGraph_GraphTypeName));
-        v1018 = (__int64)((__int64)&v_lh1);
-        v1019 = (unsigned int)((unsigned int)0);
-        v1020 = (__int64)(bSAnimationGraphLoadScrapper + (__int64)8);
-        BSCRC32_GenerateCRC_uint64((__int64)(v1018), (__int64)(v1017), (int)((int)(v1019)));
+        v1003 = (__int64)registerBShkbAnimationGraphLoadScrapper;
+        v_lh2 = v1003;
+        bSAnimationGraphLoadScrapper = BSTSingletonImplicit_QInstance_BSAnimationGraphLoadScrapper();
+        v1017 = *(__int64*)BShkbAnimationGraph_GraphTypeName;
+        v1018 = (__int64)&v_lh1;
+        v1019 = (unsigned int)0;
+        v1020 = bSAnimationGraphLoadScrapper + (__int64)8;
+        BSCRC32_GenerateCRC_uint64(v1018, v1017, (int)(v1019));
         v1034 = (unsigned int)(v_lh1);
-        v1035 = (__int64)(*(__int64*)((char*)(v1020) + 216));
-        v1036 = (__int64)((__int64)&v_lh0);
-        v1037 = (__int64)((__int64)BShkbAnimationGraph_GraphTypeName);
-        v1038 = (unsigned int)(v1034);
-        v1039 = (__int64)((__int64)&v_lh2);
-        v1040 = (__int64)(v1020);
-        bShkbAnimationGraph = (unsigned char)BSTScatterTableKernel_SetAt_BShkbAnimationGraph((__int64)(v1040), (__int64)(v1035), (int)((int)(v1038)), (__int64)(v1037), (__int64)(v1039), (__int64)(v1036));
+        v1035 = *(__int64*)((char*)(v1020) + 216);
+        v1036 = (__int64)&v_lh0;
+        v1037 = (__int64)BShkbAnimationGraph_GraphTypeName;
+        v1038 = v1034;
+        v1039 = (__int64)&v_lh2;
+        v1040 = v1020;
+        bShkbAnimationGraph = BSTScatterTableKernel_SetAt_BShkbAnimationGraph(v1040, v1035, (int)(v1038), v1037, v1039, v1036);
         if (bShkbAnimationGraph == (unsigned char)0) {
             do {
-                v1054 = (__int64)(v1020);
-                BSTScatterTableBase_Rehash_BSAnimationGraphLoadScrapper((__int64)(v1054));
-                v1068 = (__int64)(*(__int64*)((char*)(v1020) + 216));
-                v1069 = (__int64)((__int64)&v_lh0);
-                v1070 = (__int64)((__int64)&v_lh2);
-                v1071 = (__int64)((__int64)BShkbAnimationGraph_GraphTypeName);
-                v1072 = (unsigned int)(v1034);
-                v1073 = (__int64)(v1020);
-                bShkbAnimationGraph2 = (unsigned char)BSTScatterTableKernel_SetAt_BShkbAnimationGraph((__int64)(v1073), (__int64)(v1068), (int)((int)(v1072)), (__int64)(v1071), (__int64)(v1070), (__int64)(v1069));
+                v1054 = v1020;
+                BSTScatterTableBase_Rehash_BSAnimationGraphLoadScrapper(v1054);
+                v1068 = *(__int64*)((char*)(v1020) + 216);
+                v1069 = (__int64)&v_lh0;
+                v1070 = (__int64)&v_lh2;
+                v1071 = (__int64)BShkbAnimationGraph_GraphTypeName;
+                v1072 = v1034;
+                v1073 = v1020;
+                bShkbAnimationGraph2 = BSTScatterTableKernel_SetAt_BShkbAnimationGraph(v1073, v1068, (int)(v1072), v1071, v1070, v1069);
             } while (bShkbAnimationGraph2 == (unsigned char)0);
         }
     }
-    __int64 v1087 = (__int64)((__int64)atexit_registerBShkbAnimationGraphLoadScrapper);
-    return atexit_atonexit((__int64)(v1087));
+    __int64 v1087 = (__int64)atexit_registerBShkbAnimationGraphLoadScrapper;
+    return atexit_atonexit(v1087);
 }
 }   // namespace ns_init_registerBShkbAnimationGraphLoadScrapper
 

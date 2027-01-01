@@ -148,7 +148,6 @@ extern "C" void VATSCamera_ModFuncLookAtObject_Execute(StateOutput& arOutput, co
 
 // @f4 0x14083e940  game/ai/camera/VATSCameraStates.cpp:168
 namespace ns_VATSCamera_ModFuncLookAtEuler_Execute {
-
 namespace VATSCamera {
     struct StateOutput {
         NiMatrix3 Rotation;
@@ -184,9 +183,9 @@ void VATSCamera::ModFuncLookAtEuler::Execute(StateOutput& arOutput, const NiPoin
         PlayerCamera_Get1stPersonCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, (NiPoint3*)((uint8_t*)output + 0x30));
         Actor* actor = pPlayer;
         NiPoint3* translation = (NiPoint3*)((uint8_t*)output + 0x30);
-        translation->x = translation->x + actor->x;
-        translation->y = translation->y + actor->y;
-        translation->z = translation->z + actor->z;
+        translation->x += actor->x;
+        translation->y += actor->y;
+        translation->z += actor->z;
     }
 }
 }   // namespace ns_VATSCamera_ModFuncLookAtEuler_Execute
@@ -491,15 +490,19 @@ struct CountedReference28 {
 };
 
 // src: reasoned name. A held reference, an empty word and an extra value.
-struct HeldReferenceEntry {
+namespace VATSCamera {
+struct LookAtCameraState {
+struct Data {
     CountedReference28* spREFRTarget;  // 00
     void* spObjectTarget;                    // 08
     void* State;                    // 10
 };
+};
+}
 
 // src: reasoned name. Fills the entry: takes a reference to the source's object, clears the middle word and stores
 // the extra value.
-HeldReferenceEntry* VATSCamera_LookAtCameraState_Data_ctor_TESObjectREFR(HeldReferenceEntry* entry, CountedReference28* const* source, void* extra)
+VATSCamera::LookAtCameraState::Data* VATSCamera_LookAtCameraState_Data_ctor_TESObjectREFR(VATSCamera::LookAtCameraState::Data* entry, CountedReference28* const* source, void* extra)
 {
     entry->spREFRTarget = *source;
     CountedReference28* reference = *source;
@@ -520,7 +523,7 @@ struct CountedObject8 {
 };
 
 // src: reasoned name. An empty word, a held object and an extra value.
-struct HeldObjectEntry {
+struct VATSCamera_LookAtCameraState_Data {
     void* spREFRTarget;              // 00
     CountedObject8* spObjectTarget;   // 08
     void* State;              // 10
@@ -528,7 +531,7 @@ struct HeldObjectEntry {
 
 // src: reasoned name. Fills the entry: clears the first word, takes a reference to the source's object and stores
 // the extra value.
-HeldObjectEntry* VATSCamera_LookAtCameraState_Data_ctor_NiAVObject(HeldObjectEntry* entry, CountedObject8* const* aspObjectTarget, void* arState)
+VATSCamera_LookAtCameraState_Data* VATSCamera_LookAtCameraState_Data_ctor_NiAVObject(VATSCamera_LookAtCameraState_Data* entry, CountedObject8* const* aspObjectTarget, void* arState)
 {
     entry->spREFRTarget = 0;
     entry->spObjectTarget = *aspObjectTarget;
@@ -652,8 +655,7 @@ void VATSCamera_LookAtCameraState_dtor(LookAtCameraState* apArg1)
     apArg1->m0 = VATSCamera_LookAtCameraState_vftable;
     if (apArg1->spLookAtPart != 0)
     {
-        NiAVObject* value;
-        value = apArg1->spLookAtPart;
+        NiAVObject* value = apArg1->spLookAtPart;
         long count0 = _InterlockedDecrement((long*)&apArg1->spLookAtPart->m_uiRefCount);
         if (count0 == 0)
         {
@@ -1076,11 +1078,13 @@ struct CallbackSource {
 };
 
 // Interface invoked through the vtable's first slot.
-struct Invokable {
+namespace VATSCamera {
+struct ModifierBase {
     virtual void Call(void* value) = 0;
 };
+}
 
-int VATSCameraStates_lambda_0a09fba7_operator_call(CallbackSource* source, Invokable* apMod)
+int VATSCameraStates_lambda_0a09fba7_operator_call(CallbackSource* source, VATSCamera::ModifierBase* apMod)
 {
     apMod->Call(source->arCurrentData);
     return true;

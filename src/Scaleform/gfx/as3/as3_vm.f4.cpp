@@ -10366,7 +10366,7 @@ namespace Scaleform
                     // objects: the same object
                     result = (l.GetObjectA() == r.GetObjectA());
 
-                    if (result == false)
+                    if (!result)
                     {
                         // two XML instances
                         if (IsXMLObject(l) && IsXMLObject(r))
@@ -11772,7 +11772,7 @@ namespace Scaleform
             {
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = nullptr;
                     SetKind(kObject);
                 }
                 else
@@ -11813,7 +11813,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = nullptr;
                     SetKind(kObject);
                 }
                 else
@@ -13239,7 +13239,6 @@ namespace Scaleform
 // @f4 0x14207ad30  Scaleform/gfx/as3/as3_tracer.cpp:8870
 namespace ns_Scaleform_GFx_AS3_Tracer_AddBlock_State {
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef unsigned char UByte;
 typedef unsigned int UInt32;
@@ -13292,7 +13291,7 @@ template <class T, class B = T>
 class List
 {
 public:
-    T* GetLast() const { return static_cast<T*>(Root.pPrev); }
+    T* GetLast() const { return Root.pPrev; }
 
     ListNode<B> Root;
 };
@@ -13356,11 +13355,9 @@ class ArrayDH_POD : public ArrayDH<T, Stat, SizePolicy>
 
 namespace GFx {
 namespace AS3 {
-
 class Tracer;
 
 namespace TR {
-
 class State : public NewOverrideBase<2>
 {
 public:
@@ -13396,7 +13393,6 @@ public:
     UPInt From;
     UPInt CurOpStackSize;
 };
-
 }
 
 class FlashUI
@@ -13479,7 +13475,6 @@ TR::Block* Tracer::AddBlock(const TR::State& st, UPInt from, TR::Block::EType ty
     }
     return result;
 }
-
 }
 }
 }
@@ -15638,9 +15633,7 @@ namespace Scaleform
             // written after the Scaleform GFx 4.3 source
             AbsoluteIndex Slots::Add(const ASString& k, const SlotInfo& v)
             {
-                unsigned __int64 count;
-
-                count = VArray.GetSize();
+                unsigned __int64 count = VArray.GetSize();
                 VArray.PushBack(Pair(v, k.GetNode()));
 
                 ASStringNode* name = k.GetNode();
@@ -26769,7 +26762,7 @@ namespace Scaleform
                 {
                     if (v.IsNull())
                     {
-                        value = static_cast<ASStringNode*>(0);
+                        value = nullptr;
                         SetKind(kObject);
                     }
                     else
@@ -27356,7 +27349,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = nullptr;
                     SetKind(kObject);
                 }
                 else
@@ -27499,7 +27492,6 @@ namespace Scaleform
 
                 return true;
             }
-
         }
     }
 }
@@ -29210,7 +29202,7 @@ struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
     typedef long T;
     typedef volatile T* InterlockTPtr;
 
-    static T ExchangeAdd_NoSync(volatile T* target, T amount) { return _InterlockedExchangeAdd(static_cast<InterlockTPtr>(target), amount); }
+    static T ExchangeAdd_NoSync(volatile T* target, T amount) { return _InterlockedExchangeAdd(target, amount); }
 };
 
 template <class Impl>
@@ -29246,7 +29238,7 @@ public:
     {
         C2T_union bits;
         bits.c = amount;
-        bits.t = Raw::ExchangeAdd_NoSync(reinterpret_cast<RawPtr>(target), bits.t);
+        bits.t = Raw::ExchangeAdd_NoSync(target, bits.t);
         return bits.c;
     }
 };
@@ -40129,7 +40121,7 @@ public:
     {
         if (v.IsNull())
         {
-            value = static_cast<ASStringNode*>(0);
+            value = nullptr;
             SetKind(kObject);
         }
         else
@@ -45664,7 +45656,7 @@ protected:
     {
         DataDescUnion bits;
         bits.pData = pData;
-        bits.HeapTypeBits = bits.HeapTypeBits & ~static_cast<unsigned __int64>(3);
+        bits.HeapTypeBits &= ~static_cast<unsigned __int64>(3);
         return bits.pData;
     }
 
@@ -46069,8 +46061,6 @@ public:
         Ptr<AbcDataBuffer> pAbcData;
     };
 };
-
-
 }
 
 // src: PDB 1.10.155 (class, base, the links of the list, the destructor)
@@ -65127,12 +65117,20 @@ struct InnerObj {
     }
 };
 
-struct OuterObj {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+struct LoaderInfo {
     char pad00[0x60];
     InnerObj* Content;
 };
+}
+}
+}
+}
 
-RefCountNTSImpl* Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(OuterObj* apThis) {
+RefCountNTSImpl* Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(GFx::AS3::Instances::fl_display::LoaderInfo* apThis) {
     return (apThis->Content ? apThis->Content->GetParent() : Ptr<RefCountNTSImpl>(0)).GetPtr();
 }
 
@@ -105812,9 +105810,9 @@ template <class T>
 class List
 {
 public:
-    T* GetLast() { return static_cast<T*>(Root.pPrev); }
+    T* GetLast() { return Root.pPrev; }
 
-    static T* GetPrev(T* p) { return static_cast<T*>(p->pPrev); }
+    static T* GetPrev(T* p) { return p->pPrev; }
 
 private:
     ListNode<T> Root;
@@ -137280,7 +137278,6 @@ namespace ns_Scaleform_GFx_AS3_VM_exec_in {
 // src: PC_PDB_2019 0x1420e7660
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef __int64          SPInt;
 typedef unsigned long    UInt32;
@@ -137342,7 +137339,6 @@ class ArrayDH
 };
 
 namespace GFx {
-
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ASString.h:51 (ASStringNode)
 struct ASStringNode
 {
@@ -137376,7 +137372,6 @@ private:
 };
 
 namespace AS3 {
-
 class Object;
 class Class;
 class VMAppDomain;
@@ -137768,14 +137763,12 @@ namespace Abc {
 }
 
 namespace Instances { namespace fl {
-
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Instance.h (fl::Namespace)
 class Namespace : public GASRefCountBase
 {
 public:
     SPInt Kind;
 };
-
 } }
 
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Object.h:97 (Multiname)
@@ -138223,10 +138216,9 @@ void FindObjProperty(PropRef& result, VM& vm, const Value& scope, const Multinam
     }
 
     const Traits& t = vm.GetValueTraits(scope);
-    const SlotInfo* si;
     UPInt slot_index = 0;
 
-    si = FindFixedSlot(vm, t, mn, slot_index, (is_object ? scope.GetObject() : NULL));
+    const SlotInfo* si = FindFixedSlot(vm, t, mn, slot_index, (is_object ? scope.GetObject() : NULL));
 
     if (si)
     {
@@ -138270,7 +138262,6 @@ void FindObjProperty(PropRef& result, VM& vm, const Value& scope, const Multinam
         }
     }
 }
-
 } } } // namespace Scaleform::GFx::AS3
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_in
 
@@ -154293,14 +154284,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -154489,7 +154478,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -154700,7 +154688,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -154760,14 +154748,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -154956,7 +154942,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -155079,7 +155064,7 @@ namespace Scaleform
                     class Namespace : public RefCountBaseGC<328>
                     {
                     public:
-                        unsigned int GetHash() const { return (unsigned int)((Uri.pNode->HashFlags & 0x00FFFFFF) << 2) ^ (unsigned int)Kind; }
+                        unsigned int GetHash() const { return ((Uri.pNode->HashFlags & 0x00FFFFFF) << 2) ^ (unsigned int)Kind; }
 
                         __int64 Kind : 4;
                         const void* pFile;
@@ -155149,7 +155134,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -155209,14 +155194,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -155405,7 +155388,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -155528,7 +155510,7 @@ namespace Scaleform
                     class Namespace : public RefCountBaseGC<328>
                     {
                     public:
-                        unsigned int GetHash() const { return (unsigned int)((Uri.pNode->HashFlags & 0x00FFFFFF) << 2) ^ (unsigned int)Kind; }
+                        unsigned int GetHash() const { return ((Uri.pNode->HashFlags & 0x00FFFFFF) << 2) ^ (unsigned int)Kind; }
 
                         __int64 Kind : 4;
                         const void* pFile;
@@ -155592,7 +155574,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -155652,14 +155634,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -155848,7 +155828,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -156046,7 +156025,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();

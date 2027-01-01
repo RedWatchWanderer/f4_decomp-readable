@@ -147,7 +147,6 @@ void BSGetTimeStepModifier::update(float a, float b)
 // @f4 0x141f67bb0  Havok/behavior/custom/modifier/bsgettimestep/BSGetTimeStepModifier.cpp:40
 namespace ns_BSGetTimeStepModifier_ctor_2 {
 struct BSGetTimeStepModifier;
-struct Arg1;
 
 struct BSGetTimeStepModifier
 {
@@ -160,26 +159,19 @@ struct BSGetTimeStepModifier
 	unsigned int m_timeStep;
 };
 
-struct Arg1
-{
-	char pad00[0x50];
-	unsigned char m_enable;
-	char pad51[0x7];
-	unsigned int m_timeStep;
-};
 
 extern void* hkbModifier_vftable[];
 extern void* BSGetTimeStepModifier_vftable[];
 void hkbNode_ctor();
 
-BSGetTimeStepModifier* BSGetTimeStepModifier_ctor_2(BSGetTimeStepModifier* apThis, Arg1* mod)
+BSGetTimeStepModifier* BSGetTimeStepModifier_ctor_2(BSGetTimeStepModifier* apThis, BSGetTimeStepModifier* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->m_enable;
+	apThis->m_enable = mod->m_enable;
 	apThis->pVtable = BSGetTimeStepModifier_vftable;
 	unsigned int u582 = mod->m_timeStep;
-	apThis->m_userData = apThis->m_userData | 2;
+	apThis->m_userData |= 2;
 	apThis->m_timeStep = u582;
 	return apThis;
 }

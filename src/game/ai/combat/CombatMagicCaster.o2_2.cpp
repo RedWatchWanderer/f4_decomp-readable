@@ -2427,7 +2427,6 @@ CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatI
 // @f4 0x1410693d0
 namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster {
 struct CombatInventoryItemMagic;
-struct Arg1;
 
 #pragma pack(push, 1)
 struct CombatInventoryItemMagic
@@ -2443,21 +2442,12 @@ struct CombatInventoryItemMagic
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned __int64 pEffect;
-	unsigned int fDuration;
-	unsigned int fMagnitude;
-	unsigned int fCost;
-	unsigned __int64 Range;
-};
 #pragma pack(pop)
 
 extern void* CombatInventoryItemMagic_vftable[];
 void CombatInventoryItem_ctor();
 
-CombatInventoryItemMagic* CombatInventoryItemMagic_ctor_CombatMagicCaster(CombatInventoryItemMagic* apThis, Arg1* apArg1)
+CombatInventoryItemMagic* CombatInventoryItemMagic_ctor_CombatMagicCaster(CombatInventoryItemMagic* apThis, CombatInventoryItemMagic* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemMagic_vftable;
@@ -5259,21 +5249,21 @@ Holder* CombatHandlePtr_Actor_operator_assign_CombatMagicCaster(Holder* self, Ho
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct CombatInventoryItemMagic {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    CombatInventoryItemMagic* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatInventoryItemMagic_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_CombatInventoryItemMagic_operator_assign(RefCell42a* self, CombatInventoryItemMagic* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    CombatInventoryItemMagic* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

@@ -334,11 +334,11 @@ namespace GamePlayFormulas { float GetRepairedCondition(int, float, float, int*)
 float GamePlayFormulas::GetRepairedCondition(int aiRepairSkill, float afCondition1, float afCondition2, int* apiMinSkillNeeded)
 {
     float fSkill = (float)aiRepairSkill;
-    afCondition2 = afCondition2 * 0.1f;
-    afCondition1 = afCondition1 * 0.1f;
+    afCondition2 *= 0.1f;
+    afCondition1 *= 0.1f;
     float fskillFactor = (fRepairMax_uValue_str - fRepairMin_uValue_str) * fSkill * 0.01f;
     float lo = !(afCondition1 >= afCondition2) ? afCondition1 : afCondition2;
-    lo = lo * fRepairScavengeMult_uValue_str;
+    lo *= fRepairScavengeMult_uValue_str;
     float range = fRepairSkillMax_uValue_str - fRepairSkillBase_uValue_str;
     float fskillCap = range * fSkill * 0.01f + fRepairSkillBase_uValue_str;
     float fbestCondition = afCondition1 > afCondition2 ? afCondition1 : afCondition2;
@@ -475,11 +475,10 @@ void BGSEntryPoint_HandleEntryPoint(void* unused, void* object, float* outValue)
 
 float GamePlayFormulas_SwimBreathTime(TESObjectREFR& form)
 {
-    float result;
     TESObjectREFR* target = 0;
     if (form.cFormType == ACHR_ID)
         target = &form;
-    result = fActorSwimBreathTime_uValue_str;
+    float result = fActorSwimBreathTime_uValue_str;
 
     if (target != 0)
         BGSEntryPoint_HandleEntryPoint(0, target, &result);
@@ -525,9 +524,9 @@ extern "C" float fLockMinChance_uValue_str;
 extern "C" float GamePlayFormulas_GetForceLockChance(float afPlayerPerception, int aiLockLevel)
 {
     float v = fLockSkillMult_uValue_str * afPlayerPerception;
-    v = v + fLockSkillBase_uValue_str;
-    v = v - static_cast<float>(aiLockLevel);
-    v = v * 0.01f;
+    v += fLockSkillBase_uValue_str;
+    v -= static_cast<float>(aiLockLevel);
+    v *= 0.01f;
     if (v >= fLockMaxChance_uValue_str) {
         v = fLockMaxChance_uValue_str;
     }

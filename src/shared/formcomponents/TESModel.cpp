@@ -384,10 +384,10 @@ extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 uint64_t TESModel_GetModelLength(uint64_t apObj)
 {
     const uint64_t callResult1 = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
-    if (!(callResult1 != 0)) {
+    if (callResult1 == 0) {
         const uint64_t callResult2 = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), static_cast<uint32_t>(callResult1));
         const uint64_t callResult3 = TESBipedModelForm_GetWorldTESModel_TESForm(apObj, callResult2);
-        if (!(callResult3 != 0)) {
+        if (callResult3 == 0) {
             return callResult3;
         }
         return BSFixedString_QLength(callResult3 + 0x8);
@@ -453,9 +453,9 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESModel_GetDistantModelName_TESForm(uint64_t apModelName, uint64_t apForm)
 {
-    if (!(apForm == 0)) {
+    if (apForm != 0) {
         const uint64_t pmodel = RTDynamicCast(apForm, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
-        if (!(pmodel == 0)) {
+        if (pmodel != 0) {
             TESModel_GetDistantModelName(pmodel, apModelName);
         }
     }

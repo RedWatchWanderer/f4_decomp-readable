@@ -157,11 +157,10 @@ extern void hkTrackerTypeTreeNode_dumpType(void);
 void hkTrackerTypeTreeNode_dumpType_2(int64_t node,uint64_t stream)
 {
   if (node == 0) {
-    hkOstream_operator_shl_char_2((uint64_t)(stream), (uint64_t)("(Unknown)"));
+    hkOstream_operator_shl_char_2(stream, (uint64_t)("(Unknown)"));
     return;
   }
   hkTrackerTypeTreeNode_dumpType();
-  return;
 }
 
 // @f4 0x141aba010  Havok/common/base/container/substring/hkSubString.h:50

@@ -13,7 +13,6 @@ void NiExtraData_LinkObject();
 void NiTextKeyExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141c46b00  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:79
@@ -28,7 +27,7 @@ struct Element {
 };
 
 // Owner of the element block.  src: reasoned name
-struct Obj {
+struct NiTextKeyExtraData {
     char pad000[0x18];
     uint32_t m_uiNumKeys;     // +0x18
     char pad01c[4];
@@ -36,7 +35,7 @@ struct Obj {
 };
 
 // Applies the argument to every element of the block.  src: reasoned name
-bool NiTextKeyExtraData_RegisterStreamables(Obj* self, void* stream)
+bool NiTextKeyExtraData_RegisterStreamables(NiTextKeyExtraData* self, void* stream)
 {
     if (!NiExtraData_RegisterStreamables(self, stream))
         return false;
@@ -122,7 +121,6 @@ void NiTextKeyExtraData_CreateObject();
 void CreateNS_NiTextKeyExtraData_Create(void)
 {
     NiTextKeyExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141c46d60  gamebryo/corelibs/nianimation/NiTextKey.inl:17

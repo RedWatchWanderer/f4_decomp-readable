@@ -261,14 +261,14 @@ bool ExtraAnimGraphManager_QAnimationGraphManager(uint64_t self, uint64_t arRetu
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arReturnedAnimGraphMgr);
-    if (!(value61 == value101)) {
-        if (!(value61 == 0)) {
+    if (value61 != value101) {
+        if (value61 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
         }
         *reinterpret_cast<uint64_t*>(arReturnedAnimGraphMgr) = value61;
-        if (!(value101 == 0)) {
+        if (value101 != 0) {
             const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value101)->value));
-            if (!(atomicValue381 != 0)) {
+            if (atomicValue381 == 0) {
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value101);
                 delete reinterpret_cast<BSAnimationGraphManager*>(value101);
             }
@@ -723,18 +723,16 @@ void BGSSaveGameBuffer_SaveVariableSizedValue(uint8_t*, uint32_t);
 
 void ExtraCulledBone_SaveGame(uint8_t* self, uint8_t* apSaveGameBuffer)
 {
-    uint32_t v0;
-    uint8_t* v1;
     uint64_t v2;
     uint64_t v3;
     uint64_t v4;
     uint64_t v5;
     uint64_t t0;
     uint8_t* string;
-    v0 = ((((uint64_t)(self + 0x18) != (uint64_t)0)) ? (((fields::ExtraCulledBone *)self)->CulledBoneA_iSize) : (0));
-    v1 = ((((uint64_t)(self + 0x18) != (uint64_t)0)) ? ((self + 0x18)) : (0));
+    uint32_t v0 = (((uint64_t)(self + 0x18) != (uint64_t)0) ? (((fields::ExtraCulledBone *)self)->CulledBoneA_iSize) : (0));
+    uint8_t* v1 = (((uint64_t)(self + 0x18) != (uint64_t)0) ? (self + 0x18) : (0));
     BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, v0);
-    if ((v0 != 0)) {
+    if (v0 != 0) {
         v2 = 0;
         v3 = (uint64_t)v0;
         do {
@@ -743,7 +741,7 @@ void ExtraCulledBone_SaveGame(uint8_t* self, uint8_t* apSaveGameBuffer)
             BGSSaveGameBuffer_SaveString(apSaveGameBuffer, string, 0);
             v2 = (v2 + (uint64_t)0x10);
             v3 = (v3 - (uint64_t)1);
-        } while ((v3 != (uint64_t)0));
+        } while (v3 != (uint64_t)0);
         v4 = v2;
         v5 = v3;
     } else {
@@ -1593,7 +1591,6 @@ ExtraStartingPosition::ExtraStartingPosition(TESObjectREFR* apRef) {
     startPosition_rot_y = apRef->data_Angle_y;
     startPosition_rot_z = apRef->data_Angle_z;
     pLocation = apRef->GetCurrentLocation();
-    return;
 }
 }   // namespace ns_ExtraStartingPosition_ctor
 
@@ -3215,14 +3212,13 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 
 __int64 ExtraRunOncePacks_dtor(__int64 obj)
 {
-    __int64 ptr;
     __int64 value;
     __int64 ptr2;
     __int64 ptr3;
     __int64 value2;
     __int64 value3;
     __int64 value4;
-    ptr = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
+    __int64 ptr = *(__int64 *)&((fields::ExtraRunOncePacks *)obj)->pPackageList;
     *(__int64*)obj = (__int64)ExtraRunOncePacks_vftable;
     if (ptr != 0) {
         again:
@@ -3335,7 +3331,7 @@ ExtraDistantData* ExtraDistantData_ctor_NiPoint3(ExtraDistantData* self, const N
 // @f4 0x1400b9af0  shared/extradata/ExtraDataObjects.cpp:1695
 namespace ns_ExtraDistantData_UpdateFromLand {
 struct NavigationQuery;
-struct NavigationMesh;
+struct TESObjectLAND;
 
 struct ExtraData
 {
@@ -3348,14 +3344,14 @@ struct ExtraData
 struct ExtraDistantData : ExtraData
 {
     NiPoint3 LandNormal;
-    void UpdateFromLand(NavigationMesh* mesh, const NavigationQuery& query);
+    void UpdateFromLand(TESObjectLAND* mesh, const NavigationQuery& query);
 };
 
-bool TESObjectLAND_IsLoaded(const NavigationMesh* mesh);
-bool TESObjectLAND_GetLandNormal_TESLand(NavigationMesh* mesh, const NavigationQuery& query, NiPoint3* position,
+bool TESObjectLAND_IsLoaded(const TESObjectLAND* mesh);
+bool TESObjectLAND_GetLandNormal_TESLand(TESObjectLAND* mesh, const NavigationQuery& query, NiPoint3* position,
                    NiPoint3* alternatePosition);
 
-void ExtraDistantData::UpdateFromLand(NavigationMesh* apLand, const NavigationQuery& aCoord)
+void ExtraDistantData::UpdateFromLand(TESObjectLAND* apLand, const NavigationQuery& aCoord)
 {
     if (apLand && TESObjectLAND_IsLoaded(apLand))
     {
@@ -5609,7 +5605,7 @@ void ExtraPoison::SetPoison(unsigned __int64 apItem)
 	if (u202)
 	{
 	unsigned char created = TESForm_IsCreated(u202);
-	if ((unsigned char)created)
+	if (created)
 	{
 	Type* v1 = pSaveLoadGame;
 	if (!v1 || !((unsigned char)(v1->u360 >> 1) & 1))
@@ -5622,7 +5618,7 @@ void ExtraPoison::SetPoison(unsigned __int64 apItem)
 	if (apItem)
 	{
 	unsigned char created2 = TESForm_IsCreated(apItem);
-	if ((unsigned char)created2)
+	if (created2)
 	{
 	Type* v2 = pSaveLoadGame;
 	if (!v2 || !((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
@@ -6476,18 +6472,17 @@ inline uint32_t decref_15(int64_t * v1, int64_t * v3)
 void ExtraEditorRef3DData_dtor(uint8_t *self)
 {
     int64_t *v1;
-    int64_t v2;
     int64_t *v3;
 
-    v2 = *(int64_t *)&((fields::ExtraEditorRef3DData *)self)->m_spData3D_m_pObject;
+    int64_t v2 = *(int64_t *)&((fields::ExtraEditorRef3DData *)self)->m_spData3D_m_pObject;
     *(uint8_t ***)self = (uint8_t **)(&ExtraEditorRef3DData_vftable);
     if (v2 != 0) {
         v3 = *(int64_t **)(v2 + 0x28);
-        if (v3 != (int64_t *)0x0) {
+        if (v3 != nullptr) {
             ((NiNode *)v3)->DetachChild((NiAVObject *)v2);
         }
         v3 = *(int64_t * *)&((fields::ExtraEditorRef3DData *)self)->m_spData3D_m_pObject;
-        if (v3 != (int64_t *)0x0) {
+        if (v3 != nullptr) {
             *(uint64_t *)&((fields::ExtraEditorRef3DData *)self)->m_spData3D_m_pObject = 0;
             v1 = v3 + 1;
             decref_15(v1, v3);
@@ -6496,11 +6491,11 @@ void ExtraEditorRef3DData_dtor(uint8_t *self)
     v2 = *(int64_t *)&((fields::ExtraEditorRef3DData *)self)->m_spDataBound_m_pObject;
     if (v2 != 0) {
         v3 = *(int64_t **)(v2 + 0x28);
-        if (v3 != (int64_t *)0x0) {
+        if (v3 != nullptr) {
             ((NiNode *)v3)->DetachChild((NiAVObject *)v2);
         }
         v3 = *(int64_t * *)&((fields::ExtraEditorRef3DData *)self)->m_spDataBound_m_pObject;
-        if (v3 != (int64_t *)0x0) {
+        if (v3 != nullptr) {
             *(uint64_t *)&((fields::ExtraEditorRef3DData *)self)->m_spDataBound_m_pObject = 0;
             v1 = v3 + 1;
             if (_InterlockedDecrement((long *)&*(int *)v1) == 0) {
@@ -6509,21 +6504,20 @@ void ExtraEditorRef3DData_dtor(uint8_t *self)
         }
     }
     v3 = *(int64_t * *)&((fields::ExtraEditorRef3DData *)self)->m_spDataBound_m_pObject;
-    if (v3 != (int64_t *)0x0) {
+    if (v3 != nullptr) {
         v1 = v3 + 1;
         if (_InterlockedDecrement((long *)&*(int *)v1) == 0) {
             (*(void (**)(int64_t *))(*v3 + 8))(v3);
         }
     }
     v3 = *(int64_t * *)&((fields::ExtraEditorRef3DData *)self)->m_spData3D_m_pObject;
-    if (v3 != (int64_t *)0x0) {
+    if (v3 != nullptr) {
         v1 = v3 + 1;
         if (_InterlockedDecrement((long *)&*(int *)v1) == 0) {
             (*(void (**)(int64_t *))(*v3 + 8))(v3);
         }
     }
     *(uint8_t ***)self = (uint8_t **)(&BSExtraData_vftable);
-    return;
 }
 }   // namespace ns_ExtraEditorRef3DData_dtor
 
@@ -6653,15 +6647,15 @@ void ConstructBSExtraData(BSExtraData* object)
 
 // @f4 0x1400bd190  shared/extradata/ExtraDataObjects.cpp:3057
 // src: PDB 1.10.155 name ExtraCreatureAwakeSound::SaveGame.
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 
 extern "C" {
-void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t requiredCapacity);
-void BGSSaveGameBuffer_SaveDataEndian(SaveBuffer* buffer, const void* data, uint32_t size,
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t requiredCapacity);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveFormBuffer* buffer, const void* data, uint32_t size,
                    uint32_t elementSize, uint32_t flags);
 }
 
-void ExtraCreatureAwakeSound_SaveGame(const ExtraCreatureAwakeSound* object, SaveBuffer* apSaveGameBuffer)
+void ExtraCreatureAwakeSound_SaveGame(const ExtraCreatureAwakeSound* object, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     const ExtraCreatureAwakeSound* fields = object;
     uint8_t* storage = reinterpret_cast<uint8_t*>(apSaveGameBuffer);
@@ -6966,7 +6960,7 @@ ExtraFactionChanges* ExtraFactionChanges_ctor_ExtraDataObjects_2(ExtraFactionCha
 	apThis->pNext = 0;
 	apThis->usFlags = 0;
 	apThis->pVtable = ExtraFactionChanges_vftable;
-	apThis->bRemoveCrimeFaction = (unsigned char)arOther->bRemoveCrimeFaction;
+	apThis->bRemoveCrimeFaction = arOther->bRemoveCrimeFaction;
 	BSTArray_FACTION_RANK_BSTArrayHeapAllocator_ctor_ExtraDataObjects(&apThis->FactionChangesA, &arOther->k20);
 	apThis->pCrimeFaction = arOther->pCrimeFaction;
 	return apThis;
@@ -8161,9 +8155,9 @@ void ExtraGuardedRefData::NotifyGuardsAboutActivation(UpdateContext* apObject, T
 
 // @f4 0x1400be490  shared/extradata/ExtraDataObjects.cpp:807
 namespace ns_ExtraGuardedRefData_GuardInfo_LoadGame {
-struct SaveReader;
-void BGSLoadGameBuffer_LoadFormID(SaveReader* reader, uint32_t* formId);
-void BGSLoadGameBuffer_LoadDataEndian(SaveReader* reader, void* destination, uint32_t bytes, uint32_t fieldSize);
+struct BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* reader, uint32_t* formId);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* reader, void* destination, uint32_t bytes, uint32_t fieldSize);
 
 struct GuardInfo
 {
@@ -8171,10 +8165,10 @@ struct GuardInfo
     uint64_t iGuardActiveTimeStamp;
     uint8_t bOldStyleGuardPackage;
 
-    void ExtraGuardedRefData_GuardInfo_LoadGame(SaveReader* reader);
+    void ExtraGuardedRefData_GuardInfo_LoadGame(BGSLoadFormBuffer* reader);
 };
 
-void GuardInfo::ExtraGuardedRefData_GuardInfo_LoadGame(SaveReader* apLoadGameBuffer)
+void GuardInfo::ExtraGuardedRefData_GuardInfo_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &GuardFormID);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iGuardActiveTimeStamp, sizeof(iGuardActiveTimeStamp), sizeof(iGuardActiveTimeStamp));
@@ -8232,12 +8226,12 @@ bool ExtraGuardedRefData_FindGuardByFormIDFunc(const unsigned int* arGuardArrayE
 // @f4 0x1400be590  shared/extradata/ExtraDataObjects.cpp:699
 namespace ns_ExtraGuardedRefData_CompareImpl {
 // src: PC_PDB_2019 0x1400be590
-
 // One guard of a guarded reference: the form it names, the form it resolves to
 // and the guard's flags.
 struct GuardInfo
 {
     uint32_t uiFormID;   // 0x00
+
     void*    pForm;      // 0x08
     uint8_t  ucFlags;    // 0x10
 };
@@ -8249,18 +8243,15 @@ class BSTArray : public BSTArrayHeapAllocator
 {
 public:
     uint32_t iSize;       // 0x10
-
     T*       GetData()       { return static_cast<T*>(data); }
     const T* GetData() const { return static_cast<const T*>(data); }
 };
-
 
 // The guards of a reference.
 class ExtraGuardedRefData : public BSExtraData
 {
 public:
     virtual bool CompareImpl(BSExtraData const& arCompare) const;
-
     BSTArray<GuardInfo> Guards;   // 0x18
 };
 
@@ -8272,28 +8263,22 @@ bool ExtraGuardedRefData::CompareImpl(BSExtraData const& arCompare) const
 
     if (compare.Guards.iSize != Guards.iSize)
         return true;
-
     const uint32_t& compareCount = compare.Guards.iSize;
-
     for (uint32_t i = 0; i < Guards.iSize; i++)
     {
         const GuardInfo* guard = Guards.GetData() + i;
         int32_t found = -1;
-
         for (uint32_t j = 0; j < compareCount && found == -1; j++)
         {
             const GuardInfo* theirs = compare.Guards.GetData() + j;
-
             if (theirs->uiFormID == guard->uiFormID &&
                 theirs->pForm == guard->pForm &&
                 theirs->ucFlags == guard->ucFlags)
                 found = static_cast<int32_t>(j);
         }
-
         if (found == -1)
             return true;
     }
-
     return false;
 }
 }   // namespace ns_ExtraGuardedRefData_CompareImpl
@@ -10201,35 +10186,35 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
     v1005 = self;
     if ((__int64)arDisplayData->pDisplayNameText == (__int64)0) {
         if ((__int64)arDisplayData->pOwnerQuest == (__int64)0) {
-            if ((int)arDisplayData->uiOwnerInstance == (int)(-2)) {
-                v1006 = (__int64)((__int64)(arDisplayData) + (__int64)24);
-                v1007 = (__int64)((__int64)(self) + (__int64)24);
-                BSFixedStringCS_operator_assign((__int64)(v1007), (__int64)(v1006));
+            if ((int)arDisplayData->uiOwnerInstance == -2) {
+                v1006 = (__int64)(arDisplayData) + (__int64)24;
+                v1007 = (__int64)(self) + (__int64)24;
+                BSFixedStringCS_operator_assign(v1007, v1006);
                 v1021 = (unsigned int)(v1004->usCustomNameLength);
-                v1005->usCustomNameLength = (unsigned short)((unsigned short)(v1021));
+                v1005->usCustomNameLength = v1021;
                 if ((__int64)v1005->pDisplayNameText == (__int64)0) {
                     if ((__int64)v1005->pOwnerQuest == (__int64)0) {
-                        if ((int)v1005->uiOwnerInstance == (int)(-2)) {
-                            v1022 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
-                            length = (int)BSFixedStringCS_QLength((__int64)(v1022));
-                            v1036 = (unsigned int)((unsigned short)(v1021));
+                        if ((int)v1005->uiOwnerInstance == -2) {
+                            v1022 = reinterpret_cast<__int64>(v1005) + (__int64)24;
+                            length = (int)BSFixedStringCS_QLength(v1022);
+                            v1036 = (unsigned int)(v1021);
                             if (length > v1036) {
-                                v1037 = (unsigned int)((int)259);
-                                if ((unsigned short)(v1021) < (unsigned short)(v1037)) {
-                                    v1037 = (unsigned int)((unsigned short)(v1021));
+                                v1037 = (unsigned int)(259);
+                                if (v1021 < (unsigned short)(v1037)) {
+                                    v1037 = (unsigned int)(v1021);
                                 }
-                                v1038 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
+                                v1038 = reinterpret_cast<__int64>(v1005) + (__int64)24;
                                 v1039 = (unsigned int)(v1037);
-                                string = (__int64)BSFixedStringCS_QString((__int64)(v1038));
-                                v1053 = (__int64)(v1039 + (__int64)1);
-                                v1054 = (__int64)((__int64)&lframe);
-                                v1055 = (__int64)(string);
-                                v1056 = (unsigned int)((unsigned int)(v1039));
-                                imp_strncpy_s((__int64)(v1054), (__int64)(v1053), (__int64)(v1055), (int)((int)(v1056)));
-                                v1070 = (__int64)((__int64)&lframe);
-                                v1071 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
-                                *(unsigned char*)((char*)((__int64)&lframe) + v1039) = (unsigned char)((unsigned char)0);
-                                BSFixedStringCS_operator_shl((__int64)(v1071), (__int64)(v1070));
+                                string = BSFixedStringCS_QString(v1038);
+                                v1053 = v1039 + (__int64)1;
+                                v1054 = (__int64)&lframe;
+                                v1055 = string;
+                                v1056 = (unsigned int)(v1039);
+                                imp_strncpy_s(v1054, v1053, v1055, (int)(v1056));
+                                v1070 = (__int64)&lframe;
+                                v1071 = reinterpret_cast<__int64>(v1005) + (__int64)24;
+                                *(unsigned char*)((char*)((__int64)&lframe) + v1039) = (unsigned char)0;
+                                BSFixedStringCS_operator_shl(v1071, v1070);
                             }
                         }
                     }
@@ -10483,23 +10468,17 @@ void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __i
         int second;
         int unused;
     } parsefunc;
-    __int64 value2;
-    __int64 value3;
     __int64 allocate;
     __int64 value5;
     __int64 value6;
-    __int64 ptr;
-    __int64 ptr2;
     __int64 value7;
     __int64 ptr3;
     __int64 first2;
     __int64 value9;
-    __int64 pOwnerQuest2;
-    __int64 result;
     __int64 value11;
     __int64 value12;
-    value2 = *(__int64*)arOutString;
-    value3 = 1;
+    __int64 value2 = *(__int64*)arOutString;
+    __int64 value3 = 1;
     if ((unsigned short)value3 > *(unsigned short*)(arOutString + 0xa)) {
         allocate = DynamicMemoryManagementPol_char_1_Allocate(arOutString, (unsigned int)value3, arOutString);
         value5 = 65535;
@@ -10507,7 +10486,7 @@ void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __i
         *(unsigned short*)(arOutString + 0xa) = (unsigned short)value6;
         value3 = (unsigned __int64)value6 < (unsigned __int64)value3 ? (unsigned int)value6 : (unsigned int)value3;
     }
-    ptr = *(__int64*)arOutString;
+    __int64 ptr = *(__int64*)arOutString;
     if (ptr != 0) {
         if (value3 != 0) {
             *(unsigned char*)ptr = 0;
@@ -10525,7 +10504,7 @@ void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __i
             }
         }
     }
-    ptr2 = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pDisplayNameText;
+    __int64 ptr2 = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pDisplayNameText;
     if (ptr2 != 0) {
         value7 = (__int64)((TESFullName *)(ptr2 + 32))->GetFullName();
         BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutString, value7, 0);
@@ -10558,11 +10537,11 @@ void ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, __i
     done:
     BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutString, value9, 0);
     done2:
-    pOwnerQuest2 = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pOwnerQuest;
+    __int64 pOwnerQuest2 = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pOwnerQuest;
     if (pOwnerQuest2 != 0) {
         BGSQuestInstanceText_ParseString(arOutString, pOwnerQuest2, (unsigned int)*(int *)&((fields::ExtraTextDisplayData *)obj)->uiOwnerInstance);
     }
-    result = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pTextPairA;
+    __int64 result = *(__int64 *)&((fields::ExtraTextDisplayData *)obj)->pTextPairA;
     if (result != 0) {
         value11 = (__int64)&value12;
         value12 = result;
@@ -10824,8 +10803,8 @@ void ExtraAttachedArrows3D::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         {
             Object2* sub = (Object2*)&m18;
             ExtraAttachedArrows3D_DataItem_SaveGame((uint8_t*)sub->pBuffer + cur, apSaveGameBuffer);
-            cur = cur + 0x18;
-            cur2 = cur2 - 1;
+            cur += 0x18;
+            --cur2;
         } while ((cur2) != 0);
         value7 = cur;
         value8 = cur2;
@@ -12190,7 +12169,7 @@ unsigned char ExtraInteraction::ShouldSave(unsigned __int64 apRef)
 	kLocal18.u0 = 1;
 	kLocalm18.breturn = &kLocal18;
 	BSTArray_ForEach_lambda_4842ca24(&k18, &kLocalm18);
-	return (unsigned char)kLocal18.u0;
+	return kLocal18.u0;
 	}
 	return 0;
 }
@@ -12292,12 +12271,14 @@ bool ExtraInteraction_CompareImpl(const uint8_t* left, const uint8_t* right)
 
 // @f4 0x1400c3e40  shared/extradata/ExtraDataObjects.cpp:5323
 namespace ns_ExtraWaterData_ctor {
-class RefTarget
+namespace BGSWaterCollisionManager {
+class BGSWaterUpdateI
 {
 public:
-    virtual ~RefTarget() throw();
+    virtual ~BGSWaterUpdateI() throw();
     volatile long refCount;
 };
+}
 
 class Block;
 
@@ -12325,14 +12306,14 @@ public:
 class ExtraWaterData : public BSExtraData
 {
 public:
-    ExtraWaterData(RefTarget* water) throw();
+    ExtraWaterData(BGSWaterCollisionManager::BGSWaterUpdateI* water) throw();
     virtual ~ExtraWaterData() throw();
 
-    NiPointer<RefTarget> ref;      // 0x18
+    NiPointer<BGSWaterCollisionManager::BGSWaterUpdateI> ref;      // 0x18
     Block* pCurrentArray;        // 0x20
 };
 
-ExtraWaterData::ExtraWaterData(RefTarget* apWater) throw()
+ExtraWaterData::ExtraWaterData(BGSWaterCollisionManager::BGSWaterUpdateI* apWater) throw()
     : BSExtraData(0xaa), ref(apWater), pCurrentArray(0)
 {
 }
@@ -13335,18 +13316,18 @@ void ExtraRaceData_dtor(ExtraRaceData* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExtraRaceData_vftable);
     QueuedFile* value231 = self->spPreloadedRaceData.m_pObject;
-    if (!(value231 == 0)) {
+    if (value231 != 0) {
         self->spPreloadedRaceData.m_pObject = nullptr;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value231)->value));
-        if (!(atomicValue401 != 0)) {
+        if (atomicValue401 == 0) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             delete reinterpret_cast<IOTask*>(value231);
         }
     }
     QueuedFile* value561 = self->spPreloadedRaceData.m_pObject;
-    if (!(value561 == 0)) {
+    if (value561 != 0) {
         const uint32_t atomicValue651 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value561)->value));
-        if (!(atomicValue651 != 0)) {
+        if (atomicValue651 == 0) {
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value561);
             delete reinterpret_cast<DispatchInterface_4f*>(value561);
         }
@@ -14226,18 +14207,18 @@ void ExtraPowerArmorPreload_dtor(ExtraPowerArmorPreload* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExtraPowerArmorPreload_vftable);
     QueuedFile* value231 = self->spPreloadedPowerArmorData.m_pObject;
-    if (!(value231 == 0)) {
+    if (value231 != 0) {
         self->spPreloadedPowerArmorData.m_pObject = nullptr;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value231)->value));
-        if (!(atomicValue401 != 0)) {
+        if (atomicValue401 == 0) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             delete reinterpret_cast<IOTask*>(value231);
         }
     }
     QueuedFile* value561 = self->spPreloadedPowerArmorData.m_pObject;
-    if (!(value561 == 0)) {
+    if (value561 != 0) {
         const uint32_t atomicValue651 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value561)->value));
-        if (!(atomicValue651 != 0)) {
+        if (atomicValue651 == 0) {
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value561);
             delete reinterpret_cast<DispatchInterface_4f*>(value561);
         }
@@ -14596,7 +14577,7 @@ void ExtraRadioReceiver::ExtraRadioReceiver_LoadGame(BGSLoadFormBuffer* apLoadGa
 
 // @f4 0x1400c6490  shared/extradata/ExtraDataObjects.cpp:6004
 namespace ns_ExtraRadioRepeater_LoadGame {
-struct SaveReader;
+struct BGSLoadFormBuffer;
 
 struct ExtraRadioRepeater
 {
@@ -14607,19 +14588,19 @@ struct ExtraRadioRepeater
     uint32_t InnerRadius;
     uint32_t OuterRadius;
     uint8_t UnlimitedRange;
-    void LoadGame(SaveReader* reader);
+    void LoadGame(BGSLoadFormBuffer* reader);
 };
 
-bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveReader* reader, uint32_t* handle);
-void BGSLoadGameBuffer_LoadDataEndian(SaveReader* reader, void* destination, uint32_t size, uint32_t capacity);
+bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* reader, uint32_t* handle);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* reader, void* destination, uint32_t size, uint32_t capacity);
 
 template <class Value>
-inline void ReadSavedValue(SaveReader* reader, Value& value)
+inline void ReadSavedValue(BGSLoadFormBuffer* reader, Value& value)
 {
     BGSLoadGameBuffer_LoadDataEndian(reader, &value, sizeof(value), sizeof(value));
 }
 
-void ExtraRadioRepeater::LoadGame(SaveReader* apLoadGameBuffer)
+void ExtraRadioRepeater::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &TransmitterToRepeat);
     ReadSavedValue(apLoadGameBuffer, InnerRadius);

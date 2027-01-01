@@ -33,9 +33,8 @@ void hknpSurfaceVelocityModifier_postContactJacobianSetup(uint64_t self,int64_t 
   uint8_t buffer28 [16];
   uint8_t buffer18 [16];
 
-  computeSurfaceVelocity((uint64_t)(tl), (uint64_t)(solverInfo), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB), (uint64_t)(manifold), (uint64_t)(buffer18), (uint64_t)(buffer28));
-  hknpContactJacobianUtil_setSurfaceVelocity((uint32_t)(*(uint32_t *)(tl + 0x40)), (uint64_t)(jac), (uint64_t)(solverInfo), (uint64_t)(buffer18), (uint64_t)(buffer28));
-  return;
+  computeSurfaceVelocity((uint64_t)(tl), solverInfo, cdBodyA, cdBodyB, manifold, (uint64_t)(buffer18), (uint64_t)(buffer28));
+  hknpContactJacobianUtil_setSurfaceVelocity(*(uint32_t *)(tl + 0x40), jac, solverInfo, (uint64_t)(buffer18), (uint64_t)(buffer28));
 }
 
 // @f4 0x14177f970  Havok/physics/physics/dynamics/modifier/surfacevelocity/hknpSurfaceVelocityModifier.cpp:125
@@ -49,10 +48,9 @@ void hknpSurfaceVelocityModifier_postContactJacobianReused(uint64_t self,uint64_
   uint8_t buffer118 [16];
   uint8_t buffer108 [256];
 
-  hknpStreamContactJacobianUtil_calculateContactPointsPosition((uint64_t)(solverInfo), (uint64_t)(jac), (uint64_t)(cdBodyA->m_motion), (uint64_t)(cdBodyB->m_motion), (uint64_t)(buffer108));
-  computeSurfaceVelocity((uint64_t)(tl), (uint64_t)(solverInfo), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB), (uint64_t)(buffer108), (uint64_t)(buffer128), (uint64_t)(buffer118));
-  hknpStreamContactJacobianUtil_setSurfaceVelocity((uint64_t)(solverInfo), (uint64_t)(jac), (uint64_t)(buffer128), (uint64_t)(buffer118));
-  return;
+  hknpStreamContactJacobianUtil_calculateContactPointsPosition(solverInfo, jac, (uint64_t)(cdBodyA->m_motion), (uint64_t)(cdBodyB->m_motion), (uint64_t)(buffer108));
+  computeSurfaceVelocity(tl, solverInfo, (uint64_t)(cdBodyA), (uint64_t)(cdBodyB), (uint64_t)(buffer108), (uint64_t)(buffer128), (uint64_t)(buffer118));
+  hknpStreamContactJacobianUtil_setSurfaceVelocity(solverInfo, jac, (uint64_t)(buffer128), (uint64_t)(buffer118));
 }
 
 // @f4 0x14177fa30  Havok/physics/physics/dynamics/modifier/surfacevelocity/hknpSurfaceVelocityModifier.cpp:77
@@ -152,10 +150,9 @@ void hknpSurfaceVelocityModifier_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hknpSurfaceVelocityModifier_operator_delete
 

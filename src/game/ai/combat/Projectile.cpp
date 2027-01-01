@@ -338,21 +338,21 @@ struct ImpactData {
 void Projectile_ImpactData_dtor(const ImpactData* typed1)
 {
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0x18));
-    if (!(value171 == 0xffffffffffffffffULL)) {
+    if (value171 != 0xffffffffffffffffULL) {
         bhkCollisionQuery_CancelQuery((reinterpret_cast<uintptr_t>(typed1) + 0x18));
     }
     const uint64_t value281 = typed1->spClosestBone;
-    if (!(value281 == 0)) {
+    if (value281 != 0) {
         const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
-        if (!(atomicValue371 != 0)) {
+        if (atomicValue371 == 0) {
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value281);
             reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
         }
     }
     const uint64_t value491 = typed1->spColObj;
-    if (!(value491 == 0)) {
+    if (value491 != 0) {
         const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
-        if (!(atomicValue581 != 0)) {
+        if (atomicValue581 == 0) {
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value491);
             reinterpret_cast<DispatchInterface_43*>(value491)->DeleteThis();
         }
@@ -411,8 +411,7 @@ void ImpactData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->mc, 4 + 8, 4);
     void* result4;
     {
-        int tmp;
-        tmp = 0;
+        int tmp = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &tmp);
         result4 = TESForm_GetFormByNumericID(tmp);
     }
@@ -1769,13 +1768,12 @@ __int64 bhkNPCollisionObject_GetBodyId(__int64, __int64);
 
 unsigned char Projectile_HavokDetached(__int64 obj)
 {
-    __int64 value;
     __int64 value2;
     __int64 spCollisionObject_m_pObject2;
     __int64 value4;
     __int64 value5;
     __int64 value6;
-    value = *(__int64 *)&((fields::Projectile *)obj)->spCollisionObject_m_pObject;
+    __int64 value = *(__int64 *)&((fields::Projectile *)obj)->spCollisionObject_m_pObject;
     if (value != 0) {
         if (*(__int64 *)&((fields::Projectile *)obj)->pParentCell != 0) {
             bhkNPCollisionObject_GetBodyId(value, (__int64)&value2);
@@ -2294,7 +2292,6 @@ void TESObjectREFR_Load();
 void Projectile_Load(void)
 {
     TESObjectREFR_Load();
-    return;
 }
 
 // @f4 0x140fcdf10  game/ai/combat/Projectile.cpp:4424
@@ -2326,7 +2323,7 @@ void Projectile_InitLoadGame(Projectile* apThis)
 	LOADED_REF_DATA* pf02 = apThis->pLoadedData;
 	if (pf02)
 	{
-	pf02->iFlags = pf02->iFlags & 0xfffe;
+	pf02->iFlags &= 0xfffe;
 	}
 	unsigned __int64 initLoadGame = TESObjectREFR_InitLoadGame(apThis);
 	unsigned __int64 u1c82 = apThis->pSpell;
@@ -3199,12 +3196,11 @@ void Projectile_DetachLight(uint64_t self)
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x198) = 0;
-    const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue6 != 0) {
         return;
     }
     reinterpret_cast<DispatchInterface_46*>(value4)->DeleteThis();
-    return;
 }
 
 // @f4 0x140fceb10  game/ai/combat/Projectile.cpp:5096
@@ -3974,7 +3970,6 @@ void Projectile_DetermineMagicCaster();
 void Projectile_GetMagicCaster(void)
 {
     Projectile_DetermineMagicCaster();
-    return;
 }
 }   // namespace ns_Projectile_GetMagicCaster
 
@@ -4010,7 +4005,6 @@ void TESObjectREFR_SetAngleOnReferenceZ();
 void Projectile_SetHeading(void)
 {
     TESObjectREFR_SetAngleOnReferenceZ();
-    return;
 }
 
 // @f4 0x140fd0c20  game/ai/combat/Projectile.cpp:4811
@@ -4179,7 +4173,7 @@ extern "C" void Projectile_CalcVelocityVector(Projectile* self)
     __m128 x8 = _mm_load_ss(&self->data_Angle_x);
     x8 = _mm_xor_ps(x8, xmm_80000000800000008000000080000000);
     float x9 = v * f6;
-    x9 = x9 * self->fSpeedMult;
+    x9 *= self->fSpeedMult;
     float c = cosf_2(_mm_cvtss_f32(x8));
     float f6b = self->data_Angle_z;
     float fhorizontalVelocity = c * x9;
@@ -5782,9 +5776,9 @@ void Projectile::AddInitialVelocity()
             velocity.z = z;
 
             float speed = Projectile_GetSpeed(this);
-            velocity.x = velocity.x * speed;
-            velocity.y = velocity.y * speed;
-            velocity.z = velocity.z * speed;
+            velocity.x *= speed;
+            velocity.y *= speed;
+            velocity.z *= speed;
 
             bhkUtilFunctions_AddVelocity_NiPoint3(p3d, velocity, true);
             ((FnAddChange)vftable[0x68 / 8])(this, 4);
@@ -6148,37 +6142,36 @@ struct Vol_c_uint32_t
 bool Projectile_GetMuzzleFlashReady(uint8_t* self)
 {
     uint8_t* v0;
-    uint64_t t0;
     uint32_t length;
     uint64_t t2;
     uint64_t t3;
     uint8_t* clone;
     uint64_t t5;
     int32_t interlockedExchangeAdd;
-    t0 = *(uint64_t *)&((fields::Projectile *)self)->data_pObjectReference;
-    if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0xc0) >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0)) {
+    uint64_t t0 = *(uint64_t *)&((fields::Projectile *)self)->data_pObjectReference;
+    if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)t0 + 0xc0) >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0) {
         length = BSFixedString_QLength((uint8_t*)(t0 + (uint64_t)0x158));
-        if ((length != 0)) {
-            if ((*(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry != (uint64_t)0)) {
-                if ((*(uint64_t *)&((fields::Projectile *)self)->spMuzzleFlashArt_m_pObject == (uint64_t)0)) {
-                    uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry))->f & 0x70000000;
+        if (length != 0) {
+            if (*(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry != (uint64_t)0) {
+                if (*(uint64_t *)&((fields::Projectile *)self)->spMuzzleFlashArt_m_pObject == (uint64_t)0) {
+                    uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)*(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry))->f & 0x70000000;
                     if (((tt - 0x30000000) & 0xefffffff) == 0) {
                         t2 = *(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry;
-                        t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x20);
+                        t3 = *(uint64_t*)((uint8_t*)t2 + 0x20);
                         clone = NiObject_Clone((uint8_t*)t3);
                         t5 = *(uint64_t *)&((fields::Projectile *)self)->spMuzzleFlashArt_m_pObject;
-                        if ((t5 != (uint64_t)clone)) {
-                            if (((uint64_t)clone != (uint64_t)0)) {
+                        if (t5 != (uint64_t)clone) {
+                            if ((uint64_t)clone != (uint64_t)0) {
                                 _InterlockedIncrement((long*)(clone + 0x8));
                                 v0 = clone;
                             } else {
                                 v0 = 0;
                             }
                             *(uint64_t *)&((fields::Projectile *)self)->spMuzzleFlashArt_m_pObject = (uint64_t)v0;
-                            if ((t5 != (uint64_t)0)) {
-                                interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)(uint8_t*)t5 + 0x8), -1);
-                                if ((((uint32_t)interlockedExchangeAdd - 1) == 0)) {
-                                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5) + 0x8))(t5);
+                            if (t5 != (uint64_t)0) {
+                                interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)t5 + 0x8), -1);
+                                if (((uint32_t)interlockedExchangeAdd - 1) == 0) {
+                                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t5) + 0x8))(t5);
                                 }
                             }
                         }
@@ -7647,7 +7640,7 @@ void InventoryKill_NotifyOfInventoryKill(uint64_t apTarget, uint64_t apPlacer, u
 
 // @f4 0x140fd99c0  game/ai/combat/Projectile.cpp:207
 namespace ns_SetupActiveSound {
-struct AudioSource;
+struct BSSoundHandle;
 struct BSISoundDescriptor {
     uint64_t unk00;
 };
@@ -7659,11 +7652,11 @@ struct AudioEmitter : public AudioEmitterBase, public BSISoundDescriptor {
 
 struct AudioManager;
 AudioManager* BSAudioManager_QInstance();
-void BSAudioManager_GetSoundHandle(AudioManager* manager, AudioSource* source, BSISoundDescriptor* listener, float volume, uint32_t flags, void* callback);
-bool BSSoundHandle_IsValid(AudioSource* source);
+void BSAudioManager_GetSoundHandle(AudioManager* manager, BSSoundHandle* source, BSISoundDescriptor* listener, float volume, uint32_t flags, void* callback);
+bool BSSoundHandle_IsValid(BSSoundHandle* source);
 
 // Plays the source for the emitter unless it is muted.
-void SetupActiveSound(AudioSource* arHandle, AudioEmitter* arSound, float afDistance) {
+void SetupActiveSound(BSSoundHandle* arHandle, AudioEmitter* arSound, float afDistance) {
     if (BSSoundHandle_IsValid(arHandle)) {
         return;
     }
@@ -8142,12 +8135,14 @@ int Projectile_lambda_8640bcf2_operator_call(LambdaCtx* self, Projectile** arPro
 
 // @f4 0x140fd9e20  game/ai/combat/Projectile.cpp:524
 namespace ns_Projectile_lambda_e7cf0c67_operator_call {
-class NegatedResultSource;
-bool Projectile_WobbleControl_Update(NegatedResultSource* source);   // the check
+struct Projectile {
+class WobbleControl;
+};
+bool Projectile_WobbleControl_Update(Projectile::WobbleControl* source);   // the check
 
 // src: the function's name is not known. Stores the inverse of Projectile_WobbleControl_Update(second argument) through the third and
 // returns 1.
-uint32_t Projectile_lambda_e7cf0c67_operator_call(void* owner, NegatedResultSource* arWobble, bool* abRemove)
+uint32_t Projectile_lambda_e7cf0c67_operator_call(void* owner, Projectile::WobbleControl* arWobble, bool* abRemove)
 {
     *abRemove = !Projectile_WobbleControl_Update(arWobble);
     return BSContainer::Continue;
@@ -8156,11 +8151,13 @@ uint32_t Projectile_lambda_e7cf0c67_operator_call(void* owner, NegatedResultSour
 
 // @f4 0x140fd9e50  game/ai/combat/Projectile.cpp:528
 namespace ns_Projectile_lambda_e7cf0c67_helper_func_cdecl {
-class NegatedResultSource;
-bool Projectile_WobbleControl_Update(NegatedResultSource* source, bool* result);   // the check
+struct Projectile {
+class WobbleControl;
+};
+bool Projectile_WobbleControl_Update(Projectile::WobbleControl* source, bool* result);   // the check
 
 // src: the function's name is not known. Stores the inverse of Projectile_WobbleControl_Update through the second argument and returns 1.
-uint32_t Projectile_lambda_e7cf0c67_helper_func_cdecl(NegatedResultSource* arWobble, bool* abRemove)
+uint32_t Projectile_lambda_e7cf0c67_helper_func_cdecl(Projectile::WobbleControl* arWobble, bool* abRemove)
 {
     *abRemove = !Projectile_WobbleControl_Update(arWobble, abRemove);
     return BSContainer::Continue;
@@ -8828,13 +8825,13 @@ int Projectile_lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNo
             if (!*self->dynamicApplied && isCurrentNodeDynamic) {
                 self->data->spAVObj = apNode;
                 self->data->bDynamic = true;
-                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->data, *self->abForceAdd, (BGSDecalGroup*)*self->apDecalGroup);
+                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->data, *self->abForceAdd, *self->apDecalGroup);
                 *self->dynamicApplied = true;
             } else if (!*self->bstaticapplied && !isCurrentNodeDynamic) {
                 *self->bstaticapplied = true;
                 self->data->spAVObj.Reset();
                 self->data->bDynamic = false;
-                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->data, *self->abForceAdd, (BGSDecalGroup*)*self->apDecalGroup);
+                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->data, *self->abForceAdd, *self->apDecalGroup);
             }
         } else {
             iResult = 2;
@@ -9892,35 +9889,31 @@ extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81b
 
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,int64_t apExtra,int64_t *apData,lambda_00d81bc3* arFunc)
 {
-  int value1;
-  int64_t rTDynamicCast;
   int64_t value3;
-  int64_t *value4;
 
-  rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), 0);
   if (rTDynamicCast == 0) {
     return;
   }
-  if (((apData != (int64_t *)0x0) ||
-      ((apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != (int64_t *)0x0)))
+  if (((apData != nullptr) ||
+      (apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != nullptr))
       ) && (value3 = (uint64_t)((TBO_InstanceData *)apData)->GetEnchantmentArray(), value3 != 0)) {
     BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3((uint64_t)(value3), (uint64_t)(arFunc));
   }
-  value4 = *(int64_t **)(rTDynamicCast + 8);
-  if (value4 == (int64_t *)0x0) {
+  int64_t *value4 = *(int64_t **)(rTDynamicCast + 8);
+  if (value4 == nullptr) {
     if (apExtra == 0) {
       return;
     }
     value4 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(apExtra));
-    if (value4 == (int64_t *)0x0) {
+    if (value4 == nullptr) {
       return;
     }
   }
-  value1 = (int32_t)(((EnchantmentItem *)value4)->GetCastingType());
-  if ((value1 == 1) && (value1 = (int32_t)((EnchantmentItem *)value4)->GetDelivery(), value1 == 1)) {
-    TESObjectREFR_QuickRelease_MagicItem((uint64_t)(arFunc->spshooter->m_pObject), (uint64_t)(value4), (uint64_t)(*(uint64_t *)arFunc->pcollideeActor), (uint64_t)(0));
+  int value1 = ((EnchantmentItem *)value4)->GetCastingType();
+  if ((value1 == 1) && (value1 = ((EnchantmentItem *)value4)->GetDelivery(), value1 == 1)) {
+    TESObjectREFR_QuickRelease_MagicItem((uint64_t)(arFunc->spshooter->m_pObject), (uint64_t)(value4), *(uint64_t *)arFunc->pcollideeActor, (uint64_t)(0));
   }
-  return;
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3
 
@@ -11707,7 +11700,6 @@ void BSClonePools_dtor();
 void BSTSingletonSDMOpStaticBuffer_BSClonePools_Destroy(void)
 {
     BSClonePools_dtor();
-    return;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BSClonePools_Destroy
 
@@ -11941,14 +11933,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace InventoryKill {
+class Event;
+}
 class BSTEventSource_InventoryKill_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_InventoryKill_Event* source) = 0;
+    virtual int ProcessEvent(const InventoryKill::Event* event, BSTEventSource_InventoryKill_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11961,12 +11955,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_InventoryKill_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_InventoryKill_Event_Notify(const InventoryKill::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_InventoryKill_Event::BSTEventSource_InventoryKill_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_InventoryKill_Event::BSTEventSource_InventoryKill_Event_Notify(const InventoryKill::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12083,14 +12077,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ProjectileBeginUpdateEvent;
 class BSTEventSource_ProjectileBeginUpdateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ProjectileBeginUpdateEvent* source) = 0;
+    virtual int ProcessEvent(const ProjectileBeginUpdateEvent* event, BSTEventSource_ProjectileBeginUpdateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12103,12 +12097,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ProjectileBeginUpdateEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ProjectileBeginUpdateEvent_Notify(const ProjectileBeginUpdateEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ProjectileBeginUpdateEvent::BSTEventSource_ProjectileBeginUpdateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ProjectileBeginUpdateEvent::BSTEventSource_ProjectileBeginUpdateEvent_Notify(const ProjectileBeginUpdateEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

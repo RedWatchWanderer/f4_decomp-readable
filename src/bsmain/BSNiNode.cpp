@@ -121,7 +121,6 @@ void NiNode_CopyMembers();
 void BSNiNode_CopyMembers(void)
 {
     NiNode_CopyMembers();
-    return;
 }
 }   // namespace ns_BSNiNode_CopyMembers
 

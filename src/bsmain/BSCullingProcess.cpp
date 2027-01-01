@@ -246,18 +246,18 @@ void BSCuller::Process(bool abUsePreviousResults)
 	if (uiSize > 0)
 	{
 	unsigned char enabled = BSPreCulledObjects_QEnabled();
-	if (!(unsigned char)enabled || bIgnorePrecull)
+	if (!enabled || bIgnorePrecull)
 	{
 	BSCompoundFrustum* p3a602 = pCompoundFrustum;
 	if (p3a602)
 	{
 	if (p3a602->iFreeOp)
 	{
-	BSCuller_ProcessCompoundFrustum(this, (unsigned char)((unsigned char)abUsePreviousResults));
+	BSCuller_ProcessCompoundFrustum(this, (unsigned char)abUsePreviousResults);
 	return;
 	}
 	}
-	BSCuller_ProcessVectorFrustum(this, (unsigned char)((unsigned char)abUsePreviousResults));
+	BSCuller_ProcessVectorFrustum(this, (unsigned char)abUsePreviousResults);
 	}
 	}
 }
@@ -1181,7 +1181,7 @@ void BSCullingGroup::Cleanup(bool abCleanP1, bool abCleanP2)
 	pCurN = 0;
 	BSTObjectArena_Clear_CullingJob(&kP1SubGroupA, 1);
 	}
-	if ((unsigned char)((unsigned char)abCleanP2))
+	if ((unsigned char)abCleanP2)
 	{
 	BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(&kP2GeomCuller, 1);
 	pCurP2 = 0;
@@ -1297,7 +1297,6 @@ void CullingJob_InitSDM();
 void BSCullingGroup_InitSDM(void)
 {
     CullingJob_InitSDM();
-    return;
 }
 
 // @f4 0x141ccda70  bsmain/BSCullingProcess.cpp:1644
@@ -1307,7 +1306,6 @@ void CullingJob_KillSDM();
 void BSCullingGroup_KillSDM(void)
 {
     CullingJob_KillSDM();
-    return;
 }
 }   // namespace ns_BSCullingGroup_KillSDM
 
@@ -1566,7 +1564,7 @@ void BSCullingProcess_dtor(BSCullingProcess* self)
 
 // @f4 0x141ccdf70  bsmain/BSCullingProcess.cpp:1686
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct NiAccumulator {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
@@ -1575,15 +1573,15 @@ struct RefObject {
 // An object holding a counted pointer at +0x190.  src: reasoned name
 struct Holder {
     char unknown000[0x190];
-    RefObject* spAccumulator;
+    NiAccumulator* spAccumulator;
 
-    void BSCullingProcess_SetAccumulator(RefObject* other);
+    void BSCullingProcess_SetAccumulator(NiAccumulator* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSCullingProcess_SetAccumulator(RefObject* other)
+void Holder::BSCullingProcess_SetAccumulator(NiAccumulator* other)
 {
-    RefObject* old = spAccumulator;
+    NiAccumulator* old = spAccumulator;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->m_uiRefCount);
@@ -1944,7 +1942,7 @@ void BSCullingProcess::ProcessNonRecurse(const NiCamera* apCamera, NiAVObject* a
 
 // @f4 0x141cce540  bsmain/BSCullingProcess.cpp:1965
 namespace ns_BSCullingProcess_AppendVirtual {
-struct Arg;
+struct BSGeometry;
 // Takes the forwarded argument.  src: reasoned name
 struct NiAccumulator {
     virtual void Unknown00();
@@ -1992,7 +1990,7 @@ struct NiAccumulator {
     virtual void RegisterObjectArray();
     virtual void StartGroupingAlphas();
     virtual void StopGroupingAlphas();
-    virtual bool RegisterObject(Arg* arg) = 0;  // vtable +0x168
+    virtual bool RegisterObject(BSGeometry* arg) = 0;  // vtable +0x168
 };
 
 // src: PDB 1.10.155 (name)
@@ -2000,11 +1998,11 @@ struct BSCullingProcess {
     char unknown000[0x190];
     NiAccumulator* spAccumulator;
 
-    void BSCullingProcess_AppendVirtual(Arg* arg);
+    void BSCullingProcess_AppendVirtual(BSGeometry* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void BSCullingProcess::BSCullingProcess_AppendVirtual(Arg* kVisible)
+void BSCullingProcess::BSCullingProcess_AppendVirtual(BSGeometry* kVisible)
 {
     if (spAccumulator)
         spAccumulator->RegisterObject(kVisible);
@@ -2272,7 +2270,7 @@ uint64_t BSCullingGroup_AddP1(uint64_t, uint64_t, uint64_t, uint8_t, uint8_t, ui
 uint8_t BSCullingProcess_lambda_b7c0f22d_operator_call(uint64_t self, uint64_t arData)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arData + 0x18);
-    if (!((value1 & 1) != 0)) {
+    if ((value1 & 1) == 0) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData + 0x18);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
@@ -2345,17 +2343,17 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 void CullingJob_KillSDM()
 {
     const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_BatchCull;
-    if (!(value41 == 0)) {
+    if (value41 != 0) {
         CullingJob_BatchCull_dtor(value41);
         BSTSingletonSDMBase_pinstanceS_BatchCull = 0;
     }
     const uint64_t value321 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
-    if (!(value321 == 0)) {
+    if (value321 != 0) {
         ScrapHeap_dtor((value321 + 8));
         BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     }
     const uint64_t value641 = BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
-    if (!(value641 == 0)) {
+    if (value641 != 0) {
         ScrapHeap_dtor((value641 + 8));
         BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
     }
@@ -3532,19 +3530,19 @@ void CullingJob_BatchCull_AddGroupToBatch(int64_t self, uint64_t apGroup, bool a
         *(pu4 + 2) = apCustomPlanes;
         pl2 = (int64_t *)pu4[3];
         if (pl2 != apAccumulator) {
-            if (apAccumulator != (int64_t *)0) {
+            if (apAccumulator != nullptr) {
                 _InterlockedIncrement((long *)((uint8_t *)apAccumulator + 8));
             }
             pu4[3] = (uint64_t)apAccumulator;
-            if (pl2 != (int64_t *)0) {
+            if (pl2 != nullptr) {
                 long refCount = _InterlockedDecrement((long *)((uint8_t *)pl2 + 8));
                 if (refCount == 0) {
                     (**(code_t **)(*pl2 + 8))();
                 }
             }
         }
-        *(uint8_t *)((uint8_t *)pu4 + 0x65) = abFirstStageOnly;
-        *(uint8_t *)((uint8_t *)pu4 + 0x64) = abUseExistingVis;
+        *((uint8_t *)pu4 + 0x65) = abFirstStageOnly;
+        *((uint8_t *)pu4 + 0x64) = abUseExistingVis;
     }
 }
 }   // namespace ns_CullingJob_BatchCull_AddGroupToBatch
@@ -5172,7 +5170,7 @@ void* BSTObjectArena_PageEnd_CullingJob(void* apPage)
 // @f4 0x141cd2b10  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd(Obj* apPage) { return apPage + 0x3a70; }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd
 
 // @f4 0x141cd2b20  bscore/BSTObjectArena.h:68
@@ -5184,13 +5182,13 @@ void* BSTObjectArena_PageEndT_CullingJob(void* apPage)
 // @f4 0x141cd2b30  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT(Obj* apPage) { return apPage + 0x3a70; }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT
 
 // @f4 0x141cd2b40  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT(Obj* apPage) { return apPage + 0x3a70; }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT
 
 // @f4 0x141cd2b50  bscore/BSTArray.inl:367
@@ -5308,7 +5306,7 @@ namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess {
     struct NiCullingProcess { char m_pad[1];
     NiCullingProcess* QCustomCullPlanes();
 };
-NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return (NiCullingProcess*)(this + 0xac); }
+NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return this + 0xac; }
 }   // namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess
 
 // @f4 0x141cd2be0  bscore/BSTObjectArena.h:157
@@ -5643,7 +5641,7 @@ namespace ns_BSCombinedTriShape_QWorldDatas {
     struct BSCombinedTriShape { char m_pad[1];
     BSCombinedTriShape* QWorldDatas();
 };
-BSCombinedTriShape* BSCombinedTriShape::QWorldDatas() { return (BSCombinedTriShape*)(this + 0x1c0); }
+BSCombinedTriShape* BSCombinedTriShape::QWorldDatas() { return this + 0x1c0; }
 }   // namespace ns_BSCombinedTriShape_QWorldDatas
 
 // @f4 0x141cd2d90  bscore/BSTScatterTable.h:916
@@ -5672,7 +5670,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
     Page* value231 = self->pCurr;
-    if (!(value131 != value231)) {
+    if (value131 == value231) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -5680,7 +5678,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
     } else {
         self->pCurrHeadPos = reinterpret_cast<char*>(pnext);
     }
-    if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
+    if (static_cast<uint8_t>(abFreeMemory) != 0) {
         const uint64_t value601 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
         const uint64_t callResult671 = CullingJob_SubGroupScrapHeap_Deallocate(value601, value131);
         self->pHead = pnext;

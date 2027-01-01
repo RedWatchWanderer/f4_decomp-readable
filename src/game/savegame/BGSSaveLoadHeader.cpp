@@ -77,16 +77,16 @@ struct AllocationContextScope {
     void Leave() { etMemContextS = previous; }
 };
 
-struct SaveLoader;
+struct BGSSaveLoadFile;
 struct RecordReader;
 struct BGSSaveLoadFileEntry;
 
-void BGSSaveLoadFile_SeekSet(SaveLoader* loader, int32_t flags);
-void BGSSaveLoadFile_Read(SaveLoader* loader, char* buffer, size_t length);
-int32_t BGSSaveLoadFile_GetFilePosition(SaveLoader* loader);
+void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* loader, int32_t flags);
+void BGSSaveLoadFile_Read(BGSSaveLoadFile* loader, char* buffer, size_t length);
+int32_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* loader);
 void BGSLoadGameBuffer_ctor(RecordReader* reader);
 void BGSLoadGameBuffer_dtor(RecordReader* reader);
-void BGSLoadGameBuffer_Load(RecordReader* reader, SaveLoader* loader);
+void BGSLoadGameBuffer_Load(RecordReader* reader, BGSSaveLoadFile* loader);
 void BGSLoadGameBuffer_LoadDataEndian(RecordReader* reader, void* destination, uint32_t size, uint32_t count);
 const char* BGSLoadGameBuffer_LoadStringA_char(RecordReader* reader, char* buffer);
 void* TESForm_GetFormByEditorID_char(const char* editorID);
@@ -157,7 +157,7 @@ struct BGSSaveLoadFileEntry {
     bool bCorrupt;       // 0x65
 };
 
-void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* apFile, BGSSaveLoadFileEntry& arFileEntry)
+void BGSSaveLoadHeader_LoadHeaderData(BGSSaveLoadFile* apFile, BGSSaveLoadFileEntry& arFileEntry)
 {
     AllocationContextScope scope;
     scope.Enter(0x58);
@@ -223,7 +223,7 @@ void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* apFile, BGSSaveLoadFileEntry& 
 namespace ns_BGSSaveLoadHeader_LoadScreenshot {
 struct HeapManager;
 struct ScrapHeap;
-struct ImageReader;
+struct BGSSaveLoadFile;
 struct RendererTextures;
 
 extern HeapManager MemoryManager_Instance_cbuffer;
@@ -268,15 +268,15 @@ void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
 ScrapHeap* MemoryManager_GetThreadScrapHeap(HeapManager* manager);
 void* ScrapHeap_Allocate(ScrapHeap* heap, uint32_t size, uint32_t alignment);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* memory);
-void BGSSaveLoadFile_SeekSet(ImageReader* reader, uint32_t level);
-void BGSSaveLoadFile_Read(ImageReader* reader, void* buffer, uint32_t size);
+void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* reader, uint32_t level);
+void BGSSaveLoadFile_Read(BGSSaveLoadFile* reader, void* buffer, uint32_t size);
 FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
 void BSFixedString_dtor(FixedString* string);
 NiTexture* NiTexture_CreateEmpty(const FixedString* name, uint32_t flags, uint32_t extra);
 void* BSGraphics_Renderer_CreateTextureFromBuffer(RendererTextures* textures, uint32_t width, uint32_t height, const void* pixels, bool a, bool b, uint32_t format, uint32_t usage, bool c);
 
 // Reads one level of an image into scrap memory and wraps it in a new renderer texture.
-void BGSSaveLoadHeader_LoadScreenshot(NiPointer_NiTexture* out, ImageReader* apFile, uint32_t aiOffset, uint32_t aiWidth, uint32_t aiHeight, int type, uint32_t aeUsage)
+void BGSSaveLoadHeader_LoadScreenshot(NiPointer_NiTexture* out, BGSSaveLoadFile* apFile, uint32_t aiOffset, uint32_t aiWidth, uint32_t aiHeight, int type, uint32_t aeUsage)
 {
     BGSSaveLoadFile_SeekSet(apFile, aiOffset);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -446,7 +446,7 @@ void BGSSaveLoadFileEntry_SetPlayTime(BGSSaveLoadFileEntry* self, char* apString
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    self->pPlayTime = reinterpret_cast<char*>(apString);
+    self->pPlayTime = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayTime
 
@@ -466,7 +466,7 @@ void BGSSaveLoadFileEntry_SetPlayerName(BGSSaveLoadFileEntry* self, char* apStri
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    self->pPlayerName = reinterpret_cast<char*>(apString);
+    self->pPlayerName = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayerName
 
@@ -486,7 +486,7 @@ void BGSSaveLoadFileEntry_SetRaceName(BGSSaveLoadFileEntry* self, char* apString
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    self->pRaceName = reinterpret_cast<char*>(apString);
+    self->pRaceName = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetRaceName
 

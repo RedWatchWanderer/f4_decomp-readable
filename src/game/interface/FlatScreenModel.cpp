@@ -82,18 +82,20 @@ FlatScreenModel::~FlatScreenModel()
 
 // @f4 0x140a01f30  game/interface/FlatScreenModel.cpp:76
 // A named render target of the interface (enabled flag at +0x4c).
-class UIRenderTarget
+namespace Interface3D {
+class Renderer
 {
 public:
     char m_pad[0x4c];
     bool bEnabled;  // +0x4c
 };
+}
 
 
-UIRenderTarget* Interface3D_Renderer_GetByName(const BSFixedString& name);
+Interface3D::Renderer* Interface3D_Renderer_GetByName(const BSFixedString& name);
 bool UI_CustomRendererHasQuads(UI* ui, const BSFixedString& menuName);
-void Interface3D_Renderer_Enable(UIRenderTarget* target, bool flag);
-void Interface3D_Renderer_Disable(UIRenderTarget* target);
+void Interface3D_Renderer_Enable(Interface3D::Renderer* target, bool flag);
+void Interface3D_Renderer_Disable(Interface3D::Renderer* target);
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
@@ -110,7 +112,7 @@ public:
 // src: PDB 1.10.155 (name) (event sink slot). Turns the menu's render target on or off to follow whether the menu is open.
 int FlatScreenModel::ProcessEvent(const void* event, void* source)
 {
-    UIRenderTarget* prenderer = Interface3D_Renderer_GetByName(CustomRendererName);
+    Interface3D::Renderer* prenderer = Interface3D_Renderer_GetByName(CustomRendererName);
     if (prenderer)
     {
         bool haveQuads = UI_CustomRendererHasQuads(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, CustomRendererName);
@@ -279,16 +281,18 @@ int32_t Find_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent(const PointerArray
 namespace ns_BSTSingletonSDM_InitSDM_UIAdvanceMenusFunctionCompleteEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_UIAdvanceMenusFunctionCompleteEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_UIAdvanceMenusFunctionCompleteEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent) {
         BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent, aArg1);
@@ -300,16 +304,18 @@ void BSTSingletonSDM_InitSDM_UIAdvanceMenusFunctionCompleteEvent(LazyArgument* a
 namespace ns_BSTSingletonSDMBase_InitSDM_UIAdvanceMenusFunctionCompleteEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_UIAdvanceMenusFunctionCompleteEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_UIAdvanceMenusFunctionCompleteEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent) {
         BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_UIAdvanceMenusFunctionCompleteEvent, aArg1);

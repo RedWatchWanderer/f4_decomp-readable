@@ -195,7 +195,6 @@ void iStateTaggingFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t a
         return;
     }
     *reinterpret_cast<uint64_t*>(value2 + 0x30) = 8;
-    return;
 }
 
 // @f4 0x1418b12b0

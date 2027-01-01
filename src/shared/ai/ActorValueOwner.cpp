@@ -20,8 +20,8 @@ bool ActorValueOwner_GetIsPlayerOwner(const ActorValueOwner*)
 }
 
 // @f4 0x1406a1f70  shared/ai/ActorValueOwner.cpp:33
-struct ActorValueOwner_GetClampedActorValue_Target;
-void ActorValueInfo_ClampActorValue(ActorValueOwner_GetClampedActorValue_Target* target, float value);
+struct ActorValueInfo;
+void ActorValueInfo_ClampActorValue(ActorValueInfo* target, float value);
 
 // Reasoned: passes this object's value (virtual at 0x08) to the target.
 class ActorValueOwner_GetClampedActorValue_Object
@@ -30,10 +30,10 @@ public:
     virtual void  Unk000();
     virtual float GetValue(); // 0x08
 
-    void ActorValueOwner_GetClampedActorValue(ActorValueOwner_GetClampedActorValue_Target* arInfo);
+    void ActorValueOwner_GetClampedActorValue(ActorValueInfo* arInfo);
 };
 
-void ActorValueOwner_GetClampedActorValue_Object::ActorValueOwner_GetClampedActorValue(ActorValueOwner_GetClampedActorValue_Target* arInfo)
+void ActorValueOwner_GetClampedActorValue_Object::ActorValueOwner_GetClampedActorValue(ActorValueInfo* arInfo)
 {
     ActorValueInfo_ClampActorValue(arInfo, GetValue());
 }

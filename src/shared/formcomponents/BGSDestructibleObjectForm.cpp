@@ -793,9 +793,9 @@ BGSDestructibleObjectForm* BGSDestructibleObjectForm_GetDestructionForm();
 uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 {
     BGSDestructibleObjectForm* pdestruct = BGSDestructibleObjectForm_GetDestructionForm();
-    if (!(pdestruct == 0)) {
+    if (pdestruct != 0) {
         DestructibleObjectData* value2 = pdestruct->pData;
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint32_t value3 = value2->iHealth;
             return value3;
         }
@@ -1222,22 +1222,17 @@ unsigned char BSRangeNode_SetCurrent(__int64, int);
 
 int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 apRoot, __int64 apDebris, int aiStageIndex, __int64 apRef, int aiNumParticles)
 {
-    __int64 ptr;
-    __int64 value5;
-    unsigned int uinumDebris;
-    __int64 ptr2;
     __int64 pParentCell2;
-    __int64 ptr3;
     __int64 value7;
     unsigned int spawnDebrisAtDebrisNodes;
     unsigned int value9;
     if (apRoot == 0) {
         return 0;
     }
-    ptr = *(__int64*)apRoot;
-    value5 = 0;
-    uinumDebris = (unsigned int)value5;
-    ptr2 = ((Callback)*(__int64*)(ptr + 0x10))(apRoot);
+    __int64 ptr = *(__int64*)apRoot;
+    __int64 value5 = 0;
+    unsigned int uinumDebris = (unsigned int)value5;
+    __int64 ptr2 = ((Callback)*(__int64*)(ptr + 0x10))(apRoot);
     if (ptr2 != 0) {
         again:
         if (ptr2 != (__int64)BSDebrisNode_ms_RTTI) {
@@ -1249,7 +1244,7 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ap
             uinumDebris = 1;
         }
     }
-    ptr3 = ((Callback)*(__int64*)((char*)*(__int64*)apRoot + 0x20))(apRoot);
+    __int64 ptr3 = ((Callback)*(__int64*)((char*)*(__int64*)apRoot + 0x20))(apRoot);
     if (ptr3 != 0 && *(__int64*)(ptr3 + 0x10) != *(__int64*)FixedStrings_strRefAttachNode) {
         if ((unsigned short)value5 < *(unsigned short*)(ptr3 + 0x132)) {
             do {
@@ -1257,7 +1252,7 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ap
                 spawnDebrisAtDebrisNodes = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, apDebris, (unsigned int)aiStageIndex, apRef, (unsigned int)aiNumParticles);
                 value9 = *(unsigned short*)(ptr3 + 0x132);
                 value5 = (unsigned int)value5 + 1;
-                uinumDebris = uinumDebris + spawnDebrisAtDebrisNodes;
+                uinumDebris += spawnDebrisAtDebrisNodes;
             } while ((unsigned int)value5 < value9);
         }
     }
@@ -1498,7 +1493,7 @@ void BGSDestructibleObjectForm::PreloadReplacementModels(TESBoundObject* apObjec
             Object3* value5 = (Object3*)result3;
             if (result3 != 0)
             {
-                Object3* result4 = (Object3*)(QueuedFile_ctor(result3, 0 + 5, 0, 1));
+                Object3* result4 = QueuedFile_ctor(result3, 0 + 5, 0, 1);
                 value5 = result4;
             }
             if ((void*)pData->spPreloadedReplacementModels != value5)
@@ -1598,7 +1593,6 @@ extern "C" void BGSDestructibleObjectForm_UnloadReplacementModels(BGSDestructibl
 
 // @f4 0x14013ccc0  shared/formcomponents/BGSDestructibleObjectForm.cpp:1364
 namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_uchar {
-
 struct BGSExplosion {
     uint8_t pad0[0x120];
     float Data_fDamage;
@@ -1639,7 +1633,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(uint8_t acCur
             if (pstage->cHealthPercentage < acCurrentHealthPercentage) {
                 BGSExplosion* item = pstage->pExplosion;
                 if (item && !(afRequiredRadius > item->Data_fOuterRadius) && !(afRequiredDamage > item->Data_fDamage)) {
-                    fdamage = (float)(int)(acCurrentHealthPercentage - pstage->cHealthPercentage) * 0.01f * (float)table->iHealth;
+                    fdamage = (float)(acCurrentHealthPercentage - pstage->cHealthPercentage) * 0.01f * (float)table->iHealth;
                     if (apOutExplosion)
                         *apOutExplosion = pstage->pExplosion;
                     break;
@@ -2465,7 +2459,6 @@ extern void (*imp_DeleteCriticalSection)(void);
 void BSCriticalSection_dtor(void)
 {
     imp_DeleteCriticalSection();
-    return;
 }
 }   // namespace ns_BSCriticalSection_dtor
 
@@ -2942,7 +2935,6 @@ extern void (*imp_EnterCriticalSection)(void);
 void BSAutoLockDefaultPolicy_BSCriticalSection_Lock(void)
 {
     imp_EnterCriticalSection();
-    return;
 }
 }   // namespace ns_BSAutoLockDefaultPolicy_BSCriticalSection_Lock
 
@@ -2953,7 +2945,6 @@ extern void (*imp_EnterCriticalSection)(void);
 void BSCriticalSection_Lock(void)
 {
     imp_EnterCriticalSection();
-    return;
 }
 }   // namespace ns_BSCriticalSection_Lock
 
@@ -3124,19 +3115,19 @@ bool NiTMapBase::NiTMapBase_RemoveAt_DFALL(const BSPointerHandle_TESObjectREFR& 
 // @f4 0x14013f040  shared/formcomponents/BGSDestructibleObjectForm.h:339
 namespace ns_BGSDestructibleObjectForm_RemoveData {
 struct MemoryManager;
-struct OwnedRecord;
+struct DestructibleObjectData;
 
 struct BGSDestructibleObjectForm
 {
     const void* dispatch;
-    OwnedRecord* pData;
+    DestructibleObjectData* pData;
     void RemoveData();
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void DestructibleObjectData_dtor(OwnedRecord* record);
+void DestructibleObjectData_dtor(DestructibleObjectData* record);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
@@ -3149,7 +3140,7 @@ inline void FreeRecordMemory(void* memory)
 
 void BGSDestructibleObjectForm::RemoveData()
 {
-    OwnedRecord* record = pData;
+    DestructibleObjectData* record = pData;
     if (record)
     {
         DestructibleObjectData_dtor(record);

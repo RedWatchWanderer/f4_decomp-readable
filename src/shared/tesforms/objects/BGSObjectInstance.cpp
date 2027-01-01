@@ -151,12 +151,12 @@ struct SharedCounted {
     uint64_t unk10;
 };
 
-struct SharedPair {
+struct BGSObjectInstance {
     uint64_t pObject;
     SharedCounted* spInstanceData;
 };
 
-SharedPair* BGSObjectInstance_operator_assign(SharedPair* dest, const SharedPair* src)
+BGSObjectInstance* BGSObjectInstance_operator_assign(BGSObjectInstance* dest, const BGSObjectInstance* src)
 {
     dest->pObject = src->pObject;
     SharedCounted* incoming = src->spInstanceData;

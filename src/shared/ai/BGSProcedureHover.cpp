@@ -381,7 +381,7 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
             return callResult2;
         }
         *reinterpret_cast<uint64_t*>(value5 + 0x10) = 0;
-        const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue9 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue9 != 0) {
             return callResult2;
         }
@@ -395,7 +395,7 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
         return callResult2;
     }
     *reinterpret_cast<uint64_t*>(value5 + 0x10) = 0;
-    const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue9 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue9 != 0) {
         return callResult2;
     }
@@ -1010,7 +1010,7 @@ int BGSProcedureHover_lambda_bf8a5578_operator_call(Target** slot)
 // @f4 0x1406e63c0  shared/ai/BGSProcedureHover.cpp:53
 namespace ns_UpdateActorSpeed {
 struct Actor;
-struct ActorProcess;
+struct AIProcess;
 struct AnimationState;
 
 struct ActorPackage
@@ -1023,22 +1023,22 @@ struct ActorPackage
     bool HasActiveSlot() const { return (static_cast<uint8_t>(iModifiedPackageFlag >> 13) & 1) != 0; }
 };
 
-ActorPackage* AIProcess_GetActorPackageThatIsRunning(ActorProcess* process);
+ActorPackage* AIProcess_GetActorPackageThatIsRunning(AIProcess* process);
 uint16_t ActorState_GetMoveModeForMaxSpeed(AnimationState* animation, uint8_t slot);
-void AIProcess_SetActorsAnimation(ActorProcess* process, Actor* actor, uint32_t state, bool refresh);
+void AIProcess_SetActorsAnimation(AIProcess* process, Actor* actor, uint32_t state, bool refresh);
 
 struct Actor
 {
     unsigned char referenceState[0x128];
     unsigned char animationState[0x1d8];
-    ActorProcess* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 
     void UpdateActorSpeed();
 };
 
 void Actor::UpdateActorSpeed()
 {
-    ActorProcess* pproc = pCurrentProcess;
+    AIProcess* pproc = pCurrentProcess;
     if (pproc)
     {
         ActorPackage* pactorPackC = AIProcess_GetActorPackageThatIsRunning(pproc);
@@ -2246,7 +2246,7 @@ void init_kProcedureHoverParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
@@ -2255,7 +2255,7 @@ void init_kProcedureHoverParamTypes()
     kProcedureHoverParamTypes_1_pParamName = "Height";
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat = BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }

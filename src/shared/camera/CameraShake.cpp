@@ -12,7 +12,7 @@
 
 // @f4 0x14082dae0  bsmain/Setting.h:704
 namespace ns_CameraShake_lambda_b4f61d57_operator_call {
-class AllTestItem;
+class Setting;
 
 // src: reasoned name. The test asked about each item (virtual slot 3).
 class AllTestTester {
@@ -20,7 +20,7 @@ public:
     virtual void Unk00();
     virtual void Add();
     virtual void Remove();
-    virtual bool Test(AllTestItem* item);  // 03 (reasoned name)
+    virtual bool Test(Setting* item);  // 03 (reasoned name)
 };
 
 // src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
@@ -31,7 +31,7 @@ struct AllTestVisitor {
 
 // src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
 // result and asks for the next item.
-uint32_t CameraShake_lambda_b4f61d57_operator_call(AllTestVisitor* visitor, void* unused, AllTestItem* apSetting)
+uint32_t CameraShake_lambda_b4f61d57_operator_call(AllTestVisitor* visitor, void* unused, Setting* apSetting)
 {
     if (apSetting) {
         *visitor->bres &= visitor->__this->Test(apSetting);
@@ -42,7 +42,7 @@ uint32_t CameraShake_lambda_b4f61d57_operator_call(AllTestVisitor* visitor, void
 
 // @f4 0x14082db40  bsmain/Setting.h:728
 namespace ns_CameraShake_lambda_8070c6ed_operator_call {
-class AllTestItem;
+class Setting;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
 class AllTestTesterS4 {
@@ -51,7 +51,7 @@ public:
     virtual void Add();
     virtual void Remove();
     virtual void WriteSetting();
-    virtual bool Test(AllTestItem* item);  // 04 (reasoned name)
+    virtual bool Test(Setting* item);  // 04 (reasoned name)
 };
 
 // src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
@@ -62,7 +62,7 @@ struct AllTestVisitorS4 {
 
 // src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
 // result and asks for the next item.
-uint32_t CameraShake_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void* unused, AllTestItem* apSetting)
+uint32_t CameraShake_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void* unused, Setting* apSetting)
 {
     if (apSetting) {
         *visitor->bres &= visitor->__this->Test(apSetting);

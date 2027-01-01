@@ -1267,7 +1267,7 @@ void* MovementAgentPathFollowerStandard_GetAgentType()
 {
     if ((S7_MovementAgentPathFollowerStandard & 1) == 0)
     {
-        S7_MovementAgentPathFollowerStandard = S7_MovementAgentPathFollowerStandard | 1;
+        S7_MovementAgentPathFollowerStandard |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerStandard, "Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerStandard_QClassAgentType_typeString);
     }
@@ -1287,7 +1287,7 @@ void* MovementAgentPathFollowerStandard_QClassAgentType()
 {
     if ((S7_MovementAgentPathFollowerStandard & 1) == 0)
     {
-        S7_MovementAgentPathFollowerStandard = S7_MovementAgentPathFollowerStandard | 1;
+        S7_MovementAgentPathFollowerStandard |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerStandard, "Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerStandard_QClassAgentType_typeString);
     }

@@ -91,7 +91,7 @@ void MovementStateFollowPath_dtor(MovementStateFollowPath* apArg1)
     {
         if ((S4_MovementStateFollowPath & 1) == 0)
         {
-            S4_MovementStateFollowPath = S4_MovementStateFollowPath | 1;
+            S4_MovementStateFollowPath |= 1;
             BSFixedString_ctor_char(typeString_MovementStateFollowPath, "Path Following Movement State");
             atexit_atonexit(atexit_MovementStateFollowPath_QClassAgentType_typeString);
         }
@@ -116,7 +116,7 @@ void* MovementStateFollowPath_GetAgentType()
 {
     if ((S4_MovementStateFollowPath & 1) == 0)
     {
-        S4_MovementStateFollowPath = S4_MovementStateFollowPath | 1;
+        S4_MovementStateFollowPath |= 1;
         BSFixedString_ctor_char(typeString_MovementStateFollowPath, "Path Following Movement State");
         atexit_atonexit(atexit_MovementStateFollowPath_QClassAgentType_typeString);
     }
@@ -135,7 +135,7 @@ void* MovementStateFollowPath_QClassAgentType()
 {
     if ((S4_MovementStateFollowPath & 1) == 0)
     {
-        S4_MovementStateFollowPath = S4_MovementStateFollowPath | 1;
+        S4_MovementStateFollowPath |= 1;
         BSFixedString_ctor_char(typeString_MovementStateFollowPath, "Path Following Movement State");
         atexit_atonexit(atexit_MovementStateFollowPath_QClassAgentType_typeString);
     }
@@ -245,7 +245,7 @@ void MovementStateFollowPath_UnregisterWithController(MovementStateFollowPath* a
     {
         if ((S4_MovementStateFollowPath & 1) == 0)
         {
-            S4_MovementStateFollowPath = S4_MovementStateFollowPath | 1;
+            S4_MovementStateFollowPath |= 1;
             BSFixedString_ctor_char(typeString_MovementStateFollowPath, "Path Following Movement State");
             atexit_atonexit(atexit_MovementStateFollowPath_QClassAgentType_typeString);
         }

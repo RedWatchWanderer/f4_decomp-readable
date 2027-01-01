@@ -335,11 +335,11 @@ struct hclBufferUsageTracker
 void hclBufferUsageTracker::flagVertexWritten(int buffer, unsigned int vertex, hclBufferUsage::Component component)
 {
     __int64 index = (__int64)component + 8;
-    index = index * 3;
+    index *= 3;
     __int64 offset = (__int64)buffer * 0x128 + index * 8;
     uint8_t* usage = (uint8_t*)m_bufferUsage + offset;
     __int64 wordIndex = (__int64)(int)vertex >> 5;
-    unsigned int bitIndex = (unsigned int)vertex & 0x1f;
+    unsigned int bitIndex = vertex & 0x1f;
     unsigned int* flags = (unsigned int*)(*(uint8_t**)usage + wordIndex * 4);
     *flags |= 1u << bitIndex;
 }
@@ -374,14 +374,14 @@ uint64_t hclBufferUsageTracker::getClothData() const
 }   // namespace ns_hclBufferUsageTracker_getClothData
 
 // @f4 0x141fb0870  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:184
-struct DisplayModeTable;
-extern "C" bool* hclBufferUsageTracker_isRead(DisplayModeTable*, bool*, int, int);
-extern "C" bool* hclBufferUsageTracker_isReadBeforeWrite(DisplayModeTable*, bool*, int, int);
-extern "C" bool* hclBufferUsageTracker_isWritten(DisplayModeTable*, bool*, int, int);
-extern "C" bool* hclBufferUsageTracker_isFullyWritten(DisplayModeTable*, bool*, int, int);
-extern "C" uint8_t* hclBufferUsageTracker_areTrianglesRead(DisplayModeTable*, bool*, int);
+struct hclBufferUsageTracker;
+extern "C" bool* hclBufferUsageTracker_isRead(hclBufferUsageTracker*, bool*, int, int);
+extern "C" bool* hclBufferUsageTracker_isReadBeforeWrite(hclBufferUsageTracker*, bool*, int, int);
+extern "C" bool* hclBufferUsageTracker_isWritten(hclBufferUsageTracker*, bool*, int, int);
+extern "C" bool* hclBufferUsageTracker_isFullyWritten(hclBufferUsageTracker*, bool*, int, int);
+extern "C" uint8_t* hclBufferUsageTracker_areTrianglesRead(hclBufferUsageTracker*, bool*, int);
 
-void hclBufferUsageTracker_getBufferUsageResult(DisplayModeTable* table, int mode, uint8_t* output)
+void hclBufferUsageTracker_getBufferUsageResult(hclBufferUsageTracker* table, int mode, uint8_t* output)
 {
     uint8_t* entry = output;
     bool first;
@@ -668,9 +668,8 @@ struct Group
 Group* hclBufferUsageTracker_BufferTracker_ctor(Group* groups)
 {
     int count = 3;
-    int index1;
     Range* range = groups[0].ranges;
-    index1 = count;
+    int index1 = count;
     do
     {
         --index1;

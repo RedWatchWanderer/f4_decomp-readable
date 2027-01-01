@@ -29,7 +29,6 @@ void NiInterpController_LoadBinary();
 void BSMultiTargetTreadTransfController_LoadBinary(void)
 {
     NiInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c1a740  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:82
@@ -38,7 +37,6 @@ void NiInterpController_LinkObject();
 void BSMultiTargetTreadTransfController_LinkObject(void)
 {
     NiInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c1a750  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:92
@@ -47,7 +45,6 @@ void NiInterpController_RegisterStreamables();
 void BSMultiTargetTreadTransfController_RegisterStreamables(void)
 {
     NiInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c1a760  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:103
@@ -56,7 +53,6 @@ void NiInterpController_SaveBinary();
 void BSMultiTargetTreadTransfController_SaveBinary(void)
 {
     NiInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c1a770  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:113
@@ -65,7 +61,6 @@ void NiInterpController_IsEqual();
 void BSMultiTargetTreadTransfController_IsEqual(void)
 {
     NiInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x141c1a840  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:124
@@ -88,7 +83,7 @@ struct ContextSave {
     uint32_t old;
 };
 
-class NiObjectCopyInfo;
+class NiCloningProcess;
 
 class NiTimeController_NiInterpController_ctor {
 public:
@@ -117,9 +112,9 @@ public:
     uint16_t usNumLinks;
 };
 
-void NiInterpController_CopyMembers(BSMultiTargetTreadTransfController* source, BSMultiTargetTreadTransfController* clone, NiObjectCopyInfo* info);
+void NiInterpController_CopyMembers(BSMultiTargetTreadTransfController* source, BSMultiTargetTreadTransfController* clone, NiCloningProcess* info);
 
-BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_CreateClone(BSMultiTargetTreadTransfController* source, NiObjectCopyInfo* kCloning)
+BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_CreateClone(BSMultiTargetTreadTransfController* source, NiCloningProcess* kCloning)
 {
     ContextSave context(0x74);
     BSMultiTargetTreadTransfController* pkObject = new BSMultiTargetTreadTransfController();
@@ -312,7 +307,6 @@ void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t self, uin
         return;
     }
     *reinterpret_cast<uint64_t*>(apTarget + 0x108) = (*reinterpret_cast<const uint64_t*>(apTarget + 0x108) | 0x80);
-    return;
 }
 
 // @f4 0x141c1ab80  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:455
@@ -825,7 +819,6 @@ void BSMultiTargetTreadTransfController_CreateObject();
 void CreateNS_BSMultiTargetTreadTransfController_Create(void)
 {
     BSMultiTargetTreadTransfController_CreateObject();
-    return;
 }
 
 // @f4 0x141c1b460  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.h:88
@@ -866,19 +859,19 @@ void * BSBlendTreadTransfInterpolator_vector_deleting_dtor(void *a1,uint32_t a2)
   void *pv2;
 
   if ((a2 & 2) != 0) {
-    i1 = *(int *)((int64_t)a1 + -8);
+    i1 = *(int *)((int64_t)a1 - 8);
     pv2 = (void *)((int64_t)i1 * 0x50 + (int64_t)a1);
-    while (i1 = i1 + -1, i1 >= 0) {
-      pv2 = (void *)((int64_t)pv2 + -0x50);
+    while (i1 = i1 - 1, i1 >= 0) {
+      pv2 = (void *)((int64_t)pv2 - 0x50);
       BSBlendTreadTransfInterpolator_dtor((uint64_t *)(pv2));
     }
     if ((a2 & 1) != 0) {
       if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
       }
-      MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer,(void *)((int64_t)a1 + -8),0);
+      MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer,(void *)((int64_t)a1 - 8),0);
     }
-    return (void *)((int64_t)a1 + -8);
+    return (void *)((int64_t)a1 - 8);
   }
   BSBlendTreadTransfInterpolator_dtor(static_cast<uint64_t *>(a1));
   if ((a2 & 1) != 0) {

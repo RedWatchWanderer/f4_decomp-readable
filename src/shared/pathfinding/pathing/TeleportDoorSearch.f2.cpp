@@ -8,7 +8,6 @@ void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearc
 
 int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(__int64 value, __int64 aiKey, float afCost, __int64 arHelper, __int64 arpRetNode)
 {
-    __int64 value3;
     __int64 ptr;
     unsigned int result;
     __int64 ptr2;
@@ -19,7 +18,7 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
     __int64 value5;
     __int64 ptr6;
     __int64 value6;
-    value3 = value + 80;
+    __int64 value3 = value + 80;
     if (BSTBTreePolicy_GetAtImpl_ParentSpaceNode(value3, (__int64)&aiKey, arpRetNode) != 0) {
         ptr = *(__int64*)arpRetNode;
         if (!(afCost < *(float*)ptr)) {

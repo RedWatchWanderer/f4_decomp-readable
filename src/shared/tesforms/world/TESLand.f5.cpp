@@ -655,7 +655,7 @@ inline unsigned short ConvertFloatToHalf(float afValue)
     unsigned uiresult;
     unsigned uivalue = reinterpret_cast<unsigned*>(&afValue)[0];
     const unsigned uisign = (uivalue & 0x80000000U) >> 16U;
-    uivalue = uivalue & 0x7FFFFFFFU;
+    uivalue &= 0x7FFFFFFFU;
     if (uivalue > 0x47FFEFFFU)
         uiresult = 0x7FFFU;
     else {

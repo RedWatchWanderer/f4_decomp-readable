@@ -270,7 +270,6 @@ void NiExtraData_LinkObject();
 void BSInvMarker_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cfca20  bsmain/BSInvMarker.cpp:100
@@ -279,12 +278,11 @@ void NiExtraData_RegisterStreamables();
 void BSInvMarker_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfca30  bsmain/BSInvMarker.cpp:109
 namespace ns_BSInvMarker_SaveBinary {
-struct Arg;
+struct NiStream;
 
 
 // src: PDB 1.10.155 (name)
@@ -292,14 +290,14 @@ struct BSInvMarker {
     char unknown000[0x18];
     InvMarkerData Mark;
 
-    void BSInvMarker_SaveBinary(Arg* arg);
+    void BSInvMarker_SaveBinary(NiStream* arg);
 };
 
-void NiExtraData_SaveBinary(BSInvMarker* owner, Arg* arg);
-void InvMarkerData_SaveBinary(InvMarkerData* member, Arg* arg);
+void NiExtraData_SaveBinary(BSInvMarker* owner, NiStream* arg);
+void InvMarkerData_SaveBinary(InvMarkerData* member, NiStream* arg);
 
 // Lets the object and then its member handle the argument.
-void BSInvMarker::BSInvMarker_SaveBinary(Arg* arStream)
+void BSInvMarker::BSInvMarker_SaveBinary(NiStream* arStream)
 {
     NiExtraData_SaveBinary(this, arStream);
     InvMarkerData_SaveBinary(&Mark, arStream);
@@ -312,7 +310,6 @@ void NiExtraData_IsEqual();
 void BSInvMarker_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141cfca80  bsmain/BSInvMarker.cpp:134
@@ -415,7 +412,6 @@ void BSInvMarker_CreateObject();
 void CreateNS_BSInvMarker_Create(void)
 {
     BSInvMarker_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSInvMarker_Create
 
@@ -490,9 +486,9 @@ struct BSInvMarker
 
 void BSInvMarker::SetMark(const InvMarkerData& arMark)
 {
-	Mark_usXRot = (unsigned short)arMark.usXRot;
-	Mark_usYRot = (unsigned short)arMark.usYRot;
-	Mark_usZRot = (unsigned short)arMark.usZRot;
+	Mark_usXRot = arMark.usXRot;
+	Mark_usYRot = arMark.usYRot;
+	Mark_usZRot = arMark.usZRot;
 	unsigned int v0 = arMark.fScale;
 	Mark_fScale = v0;
 }

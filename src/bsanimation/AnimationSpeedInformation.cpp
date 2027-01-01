@@ -482,7 +482,7 @@ void* AnimationSpeedInformation_ctor(void* rcx)
 {
     *(uint64_t*)((uint8_t*)rcx + 0x0c) = 0;
     ((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_uiLastFree = 0;
-    *(void* *)&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTerminator = (void*)&BSTScatterTableKernel_deadbeef_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount;
+    *&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTerminator = (void*)&BSTScatterTableKernel_deadbeef_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount;
     *(uint64_t *)&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTable = 0;
     return rcx;
 }
@@ -550,7 +550,6 @@ void LoadStringHelper_BSFixedString();
 void SaveLoadBinaryHelpers_LoadFixedString(void)
 {
     LoadStringHelper_BSFixedString();
-    return;
 }
 
 // @f4 0x1416ebdf0  bsanimation/AnimationSpeedInformation.cpp:448
@@ -559,7 +558,6 @@ void LoadStringHelper_BSStaticStringT_260(NiBinaryStream&, BSStaticStringT<260>&
 void SaveLoadBinaryHelpers_LoadStringA(NiBinaryStream& arStream, BSStaticStringT<260>& arString)
 {
     LoadStringHelper_BSStaticStringT_260(arStream, arString);
-    return;
 }
 
 // @f4 0x1416ec560  bscore/BSScrapArray.inl:84

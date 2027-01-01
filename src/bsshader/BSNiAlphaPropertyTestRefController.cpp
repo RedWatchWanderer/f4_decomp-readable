@@ -60,7 +60,6 @@ void NiFloatInterpController_LoadBinary();
 void BSNiAlphaPropertyTestRefController_LoadBinary(void)
 {
     NiFloatInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x1428c6800  bsshader/BSNiAlphaPropertyTestRefController.cpp:42
@@ -80,7 +79,6 @@ void NiFloatInterpController_RegisterStreamables();
 void BSNiAlphaPropertyTestRefController_RegisterStreamables(void)
 {
     NiFloatInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c6820  bsshader/BSNiAlphaPropertyTestRefController.cpp:57
@@ -89,7 +87,6 @@ void NiFloatInterpController_SaveBinary();
 void BSNiAlphaPropertyTestRefController_SaveBinary(void)
 {
     NiFloatInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x1428c6830  bsshader/BSNiAlphaPropertyTestRefController.cpp:65
@@ -98,7 +95,6 @@ void NiFloatInterpController_IsEqual();
 void BSNiAlphaPropertyTestRefController_IsEqual(void)
 {
     NiFloatInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x1428c6840  bsshader/BSNiAlphaPropertyTestRefController.cpp:22
@@ -201,7 +197,6 @@ void BSNiAlphaPropertyTestRefController_CreateObject();
 void CreateNS_BSNiAlphaPropertyTestRefController_Create(void)
 {
     BSNiAlphaPropertyTestRefController_CreateObject();
-    return;
 }
 
 // @f4 0x1428c6a30  bsshader/BSNiAlphaPropertyTestRefController.h:33

@@ -427,11 +427,10 @@ void BSTArray_Clear_BSInputEnableLayer(BSTArray* self,char abFreeMemory)
 {
   int64_t value1;
   int value2;
-  int64_t *value3;
   uint64_t value4;
 
-  value3 = (int64_t *)self->pBuffer;
-  if (value3 != (int64_t *)0x0) {
+  int64_t *value3 = (int64_t *)self->pBuffer;
+  if (value3 != nullptr) {
     if (self->iSize != 0) {
       value4 = (uint64_t)self->iSize;
       do {
@@ -442,8 +441,8 @@ void BSTArray_Clear_BSInputEnableLayer(BSTArray* self,char abFreeMemory)
           }
           MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
         }
-        value3 = value3 + 1;
-        value4 = value4 - 1;
+        ++value3;
+        --value4;
       } while (value4 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -451,7 +450,6 @@ void BSTArray_Clear_BSInputEnableLayer(BSTArray* self,char abFreeMemory)
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_BSInputEnableLayer
 
@@ -559,9 +557,9 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(BSTArray_HelpM
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        BSFixedString_dtor((uint64_t)(value1 + -8));
-        value1 = value1 + 0x40;
-        value2 = value2 - 1;
+        BSFixedString_dtor((uint64_t)(value1 - 8));
+        value1 += 0x40;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -569,7 +567,6 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(BSTArray_HelpM
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear
 
@@ -1750,7 +1747,7 @@ void* ScreenSplatter_GetCamera()
     struct BSPathingRequest { char m_pad[1];
     BSPathingRequest* GetCenter();
 };
-BSPathingRequest* BSPathingRequest::GetCenter() { return (BSPathingRequest*)(this + 0xa0); }
+BSPathingRequest* BSPathingRequest::GetCenter() { return this + 0xa0; }
 
 // @f4 0x140d4d1a0  shared/sky/Sun.h:102
 namespace ns_Sun_GetCloudSunLight {
@@ -1957,25 +1954,22 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_InitSDM(void)
 
 {
   uint32_t value1;
-  uint32_t value2;
-  uint32_t *destination3;
 
   BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead = 0;
-  memset_2((uint64_t)(reinterpret_cast<uintptr_t>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries)),(uint64_t)(0),(uint64_t)(0x2000000));
-  destination3 = (uint32_t *)reinterpret_cast<uintptr_t>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries);
-  value2 = 0;
+  memset_2(reinterpret_cast<uintptr_t>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries),(uint64_t)(0),(uint64_t)(0x2000000));
+  uint32_t *destination3 = (uint32_t *)reinterpret_cast<uintptr_t>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries);
+  uint32_t value2 = 0;
   do {
     value1 = value2 + 1;
     if (value1 < 0x200000) {
       value2 = value1;
     }
-    *destination3 = *destination3 & 0xffe00000;
-    *destination3 = *destination3 | value2 & 0x1fffff;
-    destination3 = destination3 + 4;
+    *destination3 &= 0xffe00000;
+    *destination3 |= value2 & 0x1fffff;
+    destination3 += 4;
     value2 = value1;
   } while (value1 < 0x200000);
   BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail = 0x1fffff;
-  return;
 }
 }   // namespace ns_BSPointerHandleManager_BSUntypedPointerHandle_21_5_InitSDM
 
@@ -6904,14 +6898,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class DoBeforeNewOrLoadCompletedEvent;
 class BSTEventSource_DoBeforeNewOrLoadCompletedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DoBeforeNewOrLoadCompletedEvent* source) = 0;
+    virtual int ProcessEvent(const DoBeforeNewOrLoadCompletedEvent* event, BSTEventSource_DoBeforeNewOrLoadCompletedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6924,12 +6918,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const DoBeforeNewOrLoadCompletedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_DoBeforeNewOrLoadCompletedEvent::BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DoBeforeNewOrLoadCompletedEvent::BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify(const DoBeforeNewOrLoadCompletedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7046,14 +7040,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class PlayerUpdateEvent;
 class BSTEventSource_PlayerUpdateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerUpdateEvent* source) = 0;
+    virtual int ProcessEvent(const PlayerUpdateEvent* event, BSTEventSource_PlayerUpdateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7066,12 +7060,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerUpdateEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerUpdateEvent_Notify(const PlayerUpdateEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerUpdateEvent::BSTEventSource_PlayerUpdateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerUpdateEvent::BSTEventSource_PlayerUpdateEvent_Notify(const PlayerUpdateEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7188,14 +7182,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace MainStatus {
+class StageEvent;
+}
 class BSTEventSource_MainStatus_StageEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MainStatus_StageEvent* source) = 0;
+    virtual int ProcessEvent(const MainStatus::StageEvent* event, BSTEventSource_MainStatus_StageEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7208,12 +7204,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MainStatus_StageEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_MainStatus_StageEvent_Notify(const MainStatus::StageEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MainStatus_StageEvent::BSTEventSource_MainStatus_StageEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MainStatus_StageEvent::BSTEventSource_MainStatus_StageEvent_Notify(const MainStatus::StageEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7330,14 +7326,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDSubtitleDisplayEvent;
 class BSTEventSource_HUDSubtitleDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDSubtitleDisplayEvent* source) = 0;
+    virtual int ProcessEvent(const HUDSubtitleDisplayEvent* event, BSTEventSource_HUDSubtitleDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7350,12 +7346,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDSubtitleDisplayEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDSubtitleDisplayEvent_Notify(const HUDSubtitleDisplayEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDSubtitleDisplayEvent::BSTEventSource_HUDSubtitleDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDSubtitleDisplayEvent::BSTEventSource_HUDSubtitleDisplayEvent_Notify(const HUDSubtitleDisplayEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

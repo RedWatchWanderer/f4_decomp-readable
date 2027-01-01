@@ -600,14 +600,14 @@ extern "C" bool BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator(BSP
     BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize(arRetArray, isize);
     for (uint32_t i = 0; i < isize; ++i) {
         uint32_t* elem = arRetArray->pBuffer + i;
-        reinterpret_cast< ::BSPathingStreamRead*>(self)->DoReadNumericID(*reinterpret_cast<unsigned int*>(elem));
+        reinterpret_cast< ::BSPathingStreamRead*>(self)->DoReadNumericID(*elem);
     }
     return true;
 }
 }   // namespace ns_BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator
 
 // @f4 0x14250f390  bspathfinding/bspathingstream.h:236
-struct Stream_140250f390;
+struct BSPathingStreamWrite;
 
 struct Source_140250f390 {
     uint8_t unk00[0x8];
@@ -616,7 +616,7 @@ struct Source_140250f390 {
     uint32_t iSize;
 };
 
-struct Stream_140250f390 {
+struct BSPathingStreamWrite {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -631,7 +631,7 @@ struct Stream_140250f390 {
     virtual bool DoWriteNumericID(uint32_t value);
 };
 
-bool BSPathingStreamWrite_WriteNumericIDArray_BSScrapArrayAllocator(Stream_140250f390* stream, Source_140250f390* source)
+bool BSPathingStreamWrite_WriteNumericIDArray_BSScrapArrayAllocator(BSPathingStreamWrite* stream, Source_140250f390* source)
 {
     uint32_t isize = source->iSize;
     stream->DoWrite(isize);

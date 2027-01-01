@@ -13,8 +13,8 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1401e33b0  shared/misc/RagDollData.cpp:166
-struct Rag { unsigned char iBoneCount; char pad[7]; void* pBoneArray; float Bip01Rot_x, Bip01Rot_y, Bip01Rot_z; };
-unsigned char RagDollData_Compare(const Rag* self, const Rag* apCompare) {
+struct RagDollData { unsigned char iBoneCount; char pad[7]; void* pBoneArray; float Bip01Rot_x, Bip01Rot_y, Bip01Rot_z; };
+unsigned char RagDollData_Compare(const RagDollData* self, const RagDollData* apCompare) {
 
     if (!apCompare) return 1;
     unsigned char k = self->iBoneCount;
@@ -288,7 +288,7 @@ void RagDollData::UpdateBip01NodeFromRagdollData(TESObjectREFR* apRef)
 {
     TESObjectREFR* node = nullptr;
     if (apRef) {
-        TESObjectREFR* checked = *(uint8_t*)((uint8_t*)apRef + 0x1A) == 0x41 ? apRef : nullptr;
+        TESObjectREFR* checked = *((uint8_t*)apRef + 0x1A) == 0x41 ? apRef : nullptr;
         if (checked) {
             node = apRef->vtbl->Get3D(apRef);
         }

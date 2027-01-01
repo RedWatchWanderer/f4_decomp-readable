@@ -2756,7 +2756,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -2846,11 +2845,8 @@ struct static_tree_desc_s {int dummy;};
 int ZEXPORT deflateInit2_(z_streamp strm, int level, int method, int windowBits, int memLevel, int strategy, const char *version, int stream_size)
 
 {
-    deflate_state *s;
     int wrap = 1;
     static const char my_version[] = ZLIB_VERSION;
-
-    ushf *overlay;
 
     if (version == Z_NULL || version[0] != my_version[0] ||
         stream_size != sizeof(z_stream)) {
@@ -2884,7 +2880,7 @@ int ZEXPORT deflateInit2_(z_streamp strm, int level, int method, int windowBits,
         return Z_STREAM_ERROR;
     }
     if (windowBits == 8) windowBits = 9;
-    s = (deflate_state *) ZALLOC(strm, 1, sizeof(deflate_state));
+    deflate_state *s = (deflate_state *) ZALLOC(strm, 1, sizeof(deflate_state));
     if (s == Z_NULL) return Z_MEM_ERROR;
     strm->state = (struct internal_state FAR *)s;
     s->strm = strm;
@@ -2908,7 +2904,7 @@ int ZEXPORT deflateInit2_(z_streamp strm, int level, int method, int windowBits,
 
     s->lit_bufsize = 1 << (memLevel + 6);
 
-    overlay = (ushf *) ZALLOC(strm, s->lit_bufsize, sizeof(ush)+2);
+    ushf *overlay = (ushf *) ZALLOC(strm, s->lit_bufsize, sizeof(ush)+2);
     s->pending_buf = (uchf *) overlay;
     s->pending_buf_size = (ulg)s->lit_bufsize * (sizeof(ush)+2L);
 
@@ -2943,7 +2939,6 @@ local void putShortMSB(deflate_state *s, uInt b)
 
 local block_state deflate_stored(deflate_state *s, int flush)
 {
-
     ulg max_block_size = 0xffff;
     ulg max_start;
 
@@ -2952,9 +2947,7 @@ local block_state deflate_stored(deflate_state *s, int flush)
     }
 
     for (;;) {
-
         if (s->lookahead <= 1) {
-
             Assert(s->strstart < s->w_size+MAX_DIST(s) ||
                    s->block_start >= (long)s->w_size, "slide too late");
 
@@ -2970,7 +2963,6 @@ local block_state deflate_stored(deflate_state *s, int flush)
 
         max_start = s->block_start + max_block_size;
         if (s->strstart == 0 || (ulg)s->strstart >= max_start) {
-
             s->lookahead = (uInt)(s->strstart - max_start);
             s->strstart = (uInt)max_start;
             FLUSH_BLOCK(s, 0);
@@ -2996,7 +2988,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -3011,9 +3002,7 @@ local block_state deflate_fast(deflate_state *s, int flush)
         }
 
         if (hash_head != NIL && s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
-
         }
         if (s->match_length >= MIN_MATCH) {
             check_match(s, s->strstart, s->match_start, s->match_length);
@@ -3029,7 +3018,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
                 do {
                     s->strstart++;
                     INSERT_STRING(s, s->strstart, hash_head);
-
                 } while (--s->match_length != 0);
                 s->strstart++;
             } else
@@ -3041,10 +3029,8 @@ local block_state deflate_fast(deflate_state *s, int flush)
 #if MIN_MATCH != 3
                 Call UPDATE_HASH() MIN_MATCH-3 more times
 #endif
-
             }
         } else {
-
             Tracevv((stderr,"%c", s->window[s->strstart]));
             _tr_tally_lit (s, s->window[s->strstart], bflush);
             s->lookahead--;
@@ -3068,7 +3054,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -3087,7 +3072,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
 
         if (hash_head != NIL && s->prev_length < s->max_lazy_match &&
             s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
 
             if (s->match_length <= 5 && (s->strategy == Z_FILTERED
@@ -3096,7 +3080,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
                     s->strstart - s->match_start > TOO_FAR)
 #endif
                 )) {
-
                 s->match_length = MIN_MATCH-1;
             }
         }
@@ -3121,9 +3104,7 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->strstart++;
 
             if (bflush) FLUSH_BLOCK(s, 0);
-
         } else if (s->match_available) {
-
             Tracevv((stderr,"%c", s->window[s->strstart-1]));
             _tr_tally_lit(s, s->window[s->strstart-1], bflush);
             if (bflush) {
@@ -3133,7 +3114,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->lookahead--;
             if (s->strm->avail_out == 0) return need_more;
         } else {
-
             s->match_available = 1;
             s->strstart++;
             s->lookahead--;
@@ -4506,7 +4486,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -4596,11 +4575,10 @@ struct static_tree_desc_s {int dummy;};
 int ZEXPORT deflatePrime(z_streamp strm, int bits, int value)
 
 {
-    deflate_state *s;
     int put;
 
     if (strm == Z_NULL || strm->state == Z_NULL) return Z_STREAM_ERROR;
-    s = strm->state;
+    deflate_state *s = strm->state;
     if ((Bytef *)(s->d_buf) < s->pending_out + ((Buf_size + 7) >> 3))
         return Z_BUF_ERROR;
     do {
@@ -4630,7 +4608,6 @@ local void putShortMSB(deflate_state *s, uInt b)
 
 local block_state deflate_stored(deflate_state *s, int flush)
 {
-
     ulg max_block_size = 0xffff;
     ulg max_start;
 
@@ -4639,9 +4616,7 @@ local block_state deflate_stored(deflate_state *s, int flush)
     }
 
     for (;;) {
-
         if (s->lookahead <= 1) {
-
             Assert(s->strstart < s->w_size+MAX_DIST(s) ||
                    s->block_start >= (long)s->w_size, "slide too late");
 
@@ -4657,7 +4632,6 @@ local block_state deflate_stored(deflate_state *s, int flush)
 
         max_start = s->block_start + max_block_size;
         if (s->strstart == 0 || (ulg)s->strstart >= max_start) {
-
             s->lookahead = (uInt)(s->strstart - max_start);
             s->strstart = (uInt)max_start;
             FLUSH_BLOCK(s, 0);
@@ -4683,7 +4657,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -4698,9 +4671,7 @@ local block_state deflate_fast(deflate_state *s, int flush)
         }
 
         if (hash_head != NIL && s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
-
         }
         if (s->match_length >= MIN_MATCH) {
             check_match(s, s->strstart, s->match_start, s->match_length);
@@ -4716,7 +4687,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
                 do {
                     s->strstart++;
                     INSERT_STRING(s, s->strstart, hash_head);
-
                 } while (--s->match_length != 0);
                 s->strstart++;
             } else
@@ -4728,10 +4698,8 @@ local block_state deflate_fast(deflate_state *s, int flush)
 #if MIN_MATCH != 3
                 Call UPDATE_HASH() MIN_MATCH-3 more times
 #endif
-
             }
         } else {
-
             Tracevv((stderr,"%c", s->window[s->strstart]));
             _tr_tally_lit (s, s->window[s->strstart], bflush);
             s->lookahead--;
@@ -4755,7 +4723,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -4774,7 +4741,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
 
         if (hash_head != NIL && s->prev_length < s->max_lazy_match &&
             s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
 
             if (s->match_length <= 5 && (s->strategy == Z_FILTERED
@@ -4783,7 +4749,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
                     s->strstart - s->match_start > TOO_FAR)
 #endif
                 )) {
-
                 s->match_length = MIN_MATCH-1;
             }
         }
@@ -4808,9 +4773,7 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->strstart++;
 
             if (bflush) FLUSH_BLOCK(s, 0);
-
         } else if (s->match_available) {
-
             Tracevv((stderr,"%c", s->window[s->strstart-1]));
             _tr_tally_lit(s, s->window[s->strstart-1], bflush);
             if (bflush) {
@@ -4820,7 +4783,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->lookahead--;
             if (s->strm->avail_out == 0) return need_more;
         } else {
-
             s->match_available = 1;
             s->strstart++;
             s->lookahead--;
@@ -6121,7 +6083,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -6211,9 +6172,7 @@ struct static_tree_desc_s {int dummy;};
 int ZEXPORT deflateReset(z_streamp strm)
 
 {
-    int ret;
-
-    ret = deflateResetKeep_2(strm);
+    int ret = deflateResetKeep_2(strm);
     if (ret == Z_OK)
         lm_init_2(strm->state);
     return ret;
@@ -6233,7 +6192,6 @@ local void putShortMSB(deflate_state *s, uInt b)
 
 local block_state deflate_stored(deflate_state *s, int flush)
 {
-
     ulg max_block_size = 0xffff;
     ulg max_start;
 
@@ -6242,9 +6200,7 @@ local block_state deflate_stored(deflate_state *s, int flush)
     }
 
     for (;;) {
-
         if (s->lookahead <= 1) {
-
             Assert(s->strstart < s->w_size+MAX_DIST(s) ||
                    s->block_start >= (long)s->w_size, "slide too late");
 
@@ -6260,7 +6216,6 @@ local block_state deflate_stored(deflate_state *s, int flush)
 
         max_start = s->block_start + max_block_size;
         if (s->strstart == 0 || (ulg)s->strstart >= max_start) {
-
             s->lookahead = (uInt)(s->strstart - max_start);
             s->strstart = (uInt)max_start;
             FLUSH_BLOCK(s, 0);
@@ -6286,7 +6241,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -6301,9 +6255,7 @@ local block_state deflate_fast(deflate_state *s, int flush)
         }
 
         if (hash_head != NIL && s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
-
         }
         if (s->match_length >= MIN_MATCH) {
             check_match(s, s->strstart, s->match_start, s->match_length);
@@ -6319,7 +6271,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
                 do {
                     s->strstart++;
                     INSERT_STRING(s, s->strstart, hash_head);
-
                 } while (--s->match_length != 0);
                 s->strstart++;
             } else
@@ -6331,10 +6282,8 @@ local block_state deflate_fast(deflate_state *s, int flush)
 #if MIN_MATCH != 3
                 Call UPDATE_HASH() MIN_MATCH-3 more times
 #endif
-
             }
         } else {
-
             Tracevv((stderr,"%c", s->window[s->strstart]));
             _tr_tally_lit (s, s->window[s->strstart], bflush);
             s->lookahead--;
@@ -6358,7 +6307,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -6377,7 +6325,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
 
         if (hash_head != NIL && s->prev_length < s->max_lazy_match &&
             s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
 
             if (s->match_length <= 5 && (s->strategy == Z_FILTERED
@@ -6386,7 +6333,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
                     s->strstart - s->match_start > TOO_FAR)
 #endif
                 )) {
-
                 s->match_length = MIN_MATCH-1;
             }
         }
@@ -6411,9 +6357,7 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->strstart++;
 
             if (bflush) FLUSH_BLOCK(s, 0);
-
         } else if (s->match_available) {
-
             Tracevv((stderr,"%c", s->window[s->strstart-1]));
             _tr_tally_lit(s, s->window[s->strstart-1], bflush);
             if (bflush) {
@@ -6423,7 +6367,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->lookahead--;
             if (s->strm->avail_out == 0) return need_more;
         } else {
-
             s->match_available = 1;
             s->strstart++;
             s->lookahead--;
@@ -7724,7 +7667,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -7814,8 +7756,6 @@ struct static_tree_desc_s {int dummy;};
 int ZEXPORT deflateResetKeep(z_streamp strm)
 
 {
-    deflate_state *s;
-
     if (strm == Z_NULL || strm->state == Z_NULL ||
         strm->zalloc == (alloc_func)0 || strm->zfree == (free_func)0) {
         return Z_STREAM_ERROR;
@@ -7825,7 +7765,7 @@ int ZEXPORT deflateResetKeep(z_streamp strm)
     strm->msg = Z_NULL;
     strm->data_type = Z_UNKNOWN;
 
-    s = strm->state;
+    deflate_state *s = strm->state;
     s->pending = 0;
     s->pending_out = s->pending_buf;
 
@@ -7859,7 +7799,6 @@ local void putShortMSB(deflate_state *s, uInt b)
 
 local block_state deflate_stored(deflate_state *s, int flush)
 {
-
     ulg max_block_size = 0xffff;
     ulg max_start;
 
@@ -7868,9 +7807,7 @@ local block_state deflate_stored(deflate_state *s, int flush)
     }
 
     for (;;) {
-
         if (s->lookahead <= 1) {
-
             Assert(s->strstart < s->w_size+MAX_DIST(s) ||
                    s->block_start >= (long)s->w_size, "slide too late");
 
@@ -7886,7 +7823,6 @@ local block_state deflate_stored(deflate_state *s, int flush)
 
         max_start = s->block_start + max_block_size;
         if (s->strstart == 0 || (ulg)s->strstart >= max_start) {
-
             s->lookahead = (uInt)(s->strstart - max_start);
             s->strstart = (uInt)max_start;
             FLUSH_BLOCK(s, 0);
@@ -7912,7 +7848,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -7927,9 +7862,7 @@ local block_state deflate_fast(deflate_state *s, int flush)
         }
 
         if (hash_head != NIL && s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
-
         }
         if (s->match_length >= MIN_MATCH) {
             check_match(s, s->strstart, s->match_start, s->match_length);
@@ -7945,7 +7878,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
                 do {
                     s->strstart++;
                     INSERT_STRING(s, s->strstart, hash_head);
-
                 } while (--s->match_length != 0);
                 s->strstart++;
             } else
@@ -7957,10 +7889,8 @@ local block_state deflate_fast(deflate_state *s, int flush)
 #if MIN_MATCH != 3
                 Call UPDATE_HASH() MIN_MATCH-3 more times
 #endif
-
             }
         } else {
-
             Tracevv((stderr,"%c", s->window[s->strstart]));
             _tr_tally_lit (s, s->window[s->strstart], bflush);
             s->lookahead--;
@@ -7984,7 +7914,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -8003,7 +7932,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
 
         if (hash_head != NIL && s->prev_length < s->max_lazy_match &&
             s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
 
             if (s->match_length <= 5 && (s->strategy == Z_FILTERED
@@ -8012,7 +7940,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
                     s->strstart - s->match_start > TOO_FAR)
 #endif
                 )) {
-
                 s->match_length = MIN_MATCH-1;
             }
         }
@@ -8037,9 +7964,7 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->strstart++;
 
             if (bflush) FLUSH_BLOCK(s, 0);
-
         } else if (s->match_available) {
-
             Tracevv((stderr,"%c", s->window[s->strstart-1]));
             _tr_tally_lit(s, s->window[s->strstart-1], bflush);
             if (bflush) {
@@ -8049,7 +7974,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->lookahead--;
             if (s->strm->avail_out == 0) return need_more;
         } else {
-
             s->match_available = 1;
             s->strstart++;
             s->lookahead--;
@@ -9350,7 +9274,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -9440,15 +9363,13 @@ struct static_tree_desc_s {int dummy;};
 int ZEXPORT deflateSetDictionary(z_streamp strm, const Bytef *dictionary, uInt dictLength)
 
 {
-    deflate_state *s;
     uInt str, n;
     int wrap;
     unsigned avail;
-    unsigned char *next;
 
     if (strm == Z_NULL || strm->state == Z_NULL || dictionary == Z_NULL)
         return Z_STREAM_ERROR;
-    s = strm->state;
+    deflate_state *s = strm->state;
     wrap = s->wrap;
     if (wrap == 2 || (wrap == 1 && s->status != INIT_STATE) || s->lookahead)
         return Z_STREAM_ERROR;
@@ -9469,7 +9390,7 @@ int ZEXPORT deflateSetDictionary(z_streamp strm, const Bytef *dictionary, uInt d
     }
 
     avail = strm->avail_in;
-    next = strm->next_in;
+    unsigned char *next = strm->next_in;
     strm->avail_in = dictLength;
     strm->next_in = (Bytef *)dictionary;
     fill_window_2(s);
@@ -9512,7 +9433,6 @@ local void putShortMSB(deflate_state *s, uInt b)
 
 local block_state deflate_stored(deflate_state *s, int flush)
 {
-
     ulg max_block_size = 0xffff;
     ulg max_start;
 
@@ -9521,9 +9441,7 @@ local block_state deflate_stored(deflate_state *s, int flush)
     }
 
     for (;;) {
-
         if (s->lookahead <= 1) {
-
             Assert(s->strstart < s->w_size+MAX_DIST(s) ||
                    s->block_start >= (long)s->w_size, "slide too late");
 
@@ -9539,7 +9457,6 @@ local block_state deflate_stored(deflate_state *s, int flush)
 
         max_start = s->block_start + max_block_size;
         if (s->strstart == 0 || (ulg)s->strstart >= max_start) {
-
             s->lookahead = (uInt)(s->strstart - max_start);
             s->strstart = (uInt)max_start;
             FLUSH_BLOCK(s, 0);
@@ -9565,7 +9482,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -9580,9 +9496,7 @@ local block_state deflate_fast(deflate_state *s, int flush)
         }
 
         if (hash_head != NIL && s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
-
         }
         if (s->match_length >= MIN_MATCH) {
             check_match(s, s->strstart, s->match_start, s->match_length);
@@ -9598,7 +9512,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
                 do {
                     s->strstart++;
                     INSERT_STRING(s, s->strstart, hash_head);
-
                 } while (--s->match_length != 0);
                 s->strstart++;
             } else
@@ -9610,10 +9523,8 @@ local block_state deflate_fast(deflate_state *s, int flush)
 #if MIN_MATCH != 3
                 Call UPDATE_HASH() MIN_MATCH-3 more times
 #endif
-
             }
         } else {
-
             Tracevv((stderr,"%c", s->window[s->strstart]));
             _tr_tally_lit (s, s->window[s->strstart], bflush);
             s->lookahead--;
@@ -9637,7 +9548,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -9656,7 +9566,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
 
         if (hash_head != NIL && s->prev_length < s->max_lazy_match &&
             s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
 
             if (s->match_length <= 5 && (s->strategy == Z_FILTERED
@@ -9665,7 +9574,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
                     s->strstart - s->match_start > TOO_FAR)
 #endif
                 )) {
-
                 s->match_length = MIN_MATCH-1;
             }
         }
@@ -9690,9 +9598,7 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->strstart++;
 
             if (bflush) FLUSH_BLOCK(s, 0);
-
         } else if (s->match_available) {
-
             Tracevv((stderr,"%c", s->window[s->strstart-1]));
             _tr_tally_lit(s, s->window[s->strstart-1], bflush);
             if (bflush) {
@@ -9702,7 +9608,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->lookahead--;
             if (s->strm->avail_out == 0) return need_more;
         } else {
-
             s->match_available = 1;
             s->strstart++;
             s->lookahead--;
@@ -9916,11 +9821,9 @@ namespace ns_deflateTune {
 // src: zlib 1.2.7 deflate.c, deflateTune (set the match-search parameters directly)
 int deflateTune(z_stream_s* strm, int good_length, int max_lazy, int nice_length, int max_chain)
 {
-    internal_state* s;
-
     if (strm == 0 || strm->state == 0)
         return -2;
-    s = strm->state;
+    internal_state* s = strm->state;
     s->good_match = good_length;
     s->max_lazy_match = max_lazy;
     s->nice_match = nice_length;

@@ -369,15 +369,14 @@ void* AIProcess_CheckforNewPackage(void*, Actor*, unsigned char);
 void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGSScene* apParentScene)
 {
     char tmp;
-    Object3* spref;
     apThis->m14 &= -2;
     void* result = TESQuest_GetAliasedRef(apParentScene->pParentQuest, &tmp, apThis->iActorID);
-    spref = 0;
+    Object3* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &spref);
     void* value3 = 0;
     if (apThis->PackagesA_iSize != 0)
     {
-        value3 = ((void**)apThis->PackagesA_pBuffer)[(unsigned int)apThis->iCurrentPackIndex];
+        value3 = ((void**)apThis->PackagesA_pBuffer)[apThis->iCurrentPackIndex];
     }
     Actor* value18 = 0;
     void* value19 = spref;
@@ -402,7 +401,7 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
                     if (result3 == 0)
                     {
                         pactor->uiFlags &= -2;
-                        if ((((uint8_t)(apThis->iFlags >> 7) & 1)) == 0)
+                        if (((uint8_t)(apThis->iFlags >> 7) & 1) == 0)
                         {
                             AIProcess_CheckforNewPackage(pprocess, pactor, 1);
                         }
@@ -429,14 +428,14 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
 }   // namespace ns_BGSSceneActionPackage_CleanUpActionActor
 
 // @f4 0x14059c1d0  shared/tesforms/character/BGSSceneActionPackage.cpp:305
-struct LoadContext;
-struct SaveStream;
+struct BGSScene;
+struct BGSLoadFormBuffer;
 
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* destination, uint32_t size, uint32_t count) throw();
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* destination, uint32_t size, uint32_t count) throw();
 
 // src: RTTI
 struct BGSSceneActionPackage {
-    void LoadGame(LoadContext* context, SaveStream* stream) throw();
+    void LoadGame(BGSScene* context, BGSLoadFormBuffer* stream) throw();
 
     uint64_t unk00;
     uint64_t unk08;
@@ -449,10 +448,10 @@ struct BGSSceneActionPackage {
     uint32_t PackagesA_iSize;
 };
 
-void BGSSceneAction_LoadGame(BGSSceneActionPackage* package, LoadContext* context, SaveStream* stream) throw();
+void BGSSceneAction_LoadGame(BGSSceneActionPackage* package, BGSScene* context, BGSLoadFormBuffer* stream) throw();
 
 // Reads the selected index, keeps it inside the list, then lets the base loader continue.
-void BGSSceneActionPackage::LoadGame(LoadContext* context, SaveStream* stream) throw()
+void BGSSceneActionPackage::LoadGame(BGSScene* context, BGSLoadFormBuffer* stream) throw()
 {
     BGSLoadGameBuffer_LoadDataEndian(stream, &iCurrentPackIndex, 4, 4);
     if (iCurrentPackIndex >= PackagesA_iSize) {
@@ -462,10 +461,10 @@ void BGSSceneActionPackage::LoadGame(LoadContext* context, SaveStream* stream) t
 }
 
 // @f4 0x14059c240  shared/tesforms/character/BGSSceneActionPackage.cpp:321
-struct SceneWriteBuffer;
-void BGSSaveGameBuffer_ExpandBuffer(SceneWriteBuffer* buffer, uint32_t capacity);
+struct BGSSaveFormBuffer;
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t capacity);
 
-struct SceneWriteBuffer
+struct BGSSaveFormBuffer
 {
     void* allocator;
     uint8_t* data;
@@ -488,9 +487,9 @@ struct SceneActionPackage
     uint32_t iCurrentPackIndex;
 };
 
-void BGSSceneAction_SaveGame(const SceneActionPackage* action, SceneWriteBuffer* buffer);
+void BGSSceneAction_SaveGame(const SceneActionPackage* action, BGSSaveFormBuffer* buffer);
 
-void BGSSceneActionPackage_SaveGame(const SceneActionPackage* action, SceneWriteBuffer* buffer)
+void BGSSceneActionPackage_SaveGame(const SceneActionPackage* action, BGSSaveFormBuffer* buffer)
 {
     buffer->WritePackageId(action->iCurrentPackIndex);
     BGSSceneAction_SaveGame(action, buffer);
@@ -689,15 +688,14 @@ uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call
     int64_t v1;
     uint8_t *v2;
     uint8_t *this_00;
-    bool bstop;
     bool v4;
     int v5;
 
-    bstop = false;
-    if (((apPackage != (uint8_t *)0x0) && (v2 = *(uint8_t **)(self + 8), v2 != (uint8_t *)0x0)) && (*(int64_t *)(v2 + 0x300) != 0)) {
+    bool bstop = false;
+    if (((apPackage != nullptr) && (v2 = *(uint8_t **)(self + 8), v2 != nullptr)) && (*(int64_t *)(v2 + 0x300) != 0)) {
         v4 = ((TESPackage *)(apPackage))->QualifyAsCurrentPackage((Actor *)(v2));
         if (v4) {
-            *(uint32_t *)(*(int64_t *)(self + 8) + 0x43c) = *(uint32_t *)(*(int64_t *)(self + 8) + 0x43c) | 1;
+            *(uint32_t *)(*(int64_t *)(self + 8) + 0x43c) |= 1;
             v2 = *(uint8_t **)(self + 8);
             this_00 = *(uint8_t **)(v2 + 0x300);
             if (*(uint8_t **)(this_00 + 0x20) != apPackage) {
@@ -718,13 +716,13 @@ uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call
                 bstop = true;
             }
             else {
-                ((Actor *)((uint8_t *)*(uint8_t **)(self + 8)))->RememberPackageStartLocation();
+                ((Actor *)(*(uint8_t **)(self + 8)))->RememberPackageStartLocation();
                 bstop = true;
             }
             goto LAB;
         }
     }
-    *(int *)self = *(int *)self + 1;
+    ++*(int *)self;
 LAB:
     return (uint32_t)!bstop;
 }
@@ -758,7 +756,7 @@ int BGSSceneActionPackage_lambda_d2792d0b_operator_call(Target** slot)
 
 // @f4 0x14059c5c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -769,7 +767,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionPackage_lambda_8ed7416c_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneActionPackage_lambda_8ed7416c_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

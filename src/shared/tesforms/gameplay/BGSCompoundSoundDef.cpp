@@ -380,10 +380,9 @@ uint32_t BGSCompoundSoundDef_DoAudibilityTest(uint64_t self, float afDistance)
         uint8_t value2;
     };
     LocalHelperState1 kfunctor;
-    uint64_t localState2;
     kfunctor.value1 = afDistance;
     kfunctor.value2 = 0;
-    localState2 = reinterpret_cast<uintptr_t>(&kfunctor);
+    uint64_t localState2 = reinterpret_cast<uintptr_t>(&kfunctor);
     BSTScatterTableBase_ForEachImpl_AudibilityTestFunctor((self + 0x20), reinterpret_cast<uintptr_t>(&localState2));
     const uint8_t value22 = kfunctor.value2;
     return static_cast<uint32_t>(value22);
@@ -950,14 +949,14 @@ struct Descriptor {
     Resolution* arkResolution;
 };
 
-struct Owner {
+struct BGSSoundDescriptorForm {
     unsigned char reserved[0x20];
     BSISoundDescriptor descriptor;
 };
 
 void BSTArray_CopyTo_BSAudioMonitor(BSTSmallArray_BSAudioMonitor_Request_3* source, BSTSmallArray_BSAudioMonitor_Request_3* destination);
 
-__int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor, Owner* apDescriptor)  // src: PC_PDB_2019 0x1402ce950
+__int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor, BGSSoundDescriptorForm* apDescriptor)  // src: PC_PDB_2019 0x1402ce950
 {
     if (apDescriptor != 0) {
         BSISoundDescriptor* iface = &apDescriptor->descriptor;
@@ -3082,9 +3081,8 @@ struct vc0 {
 
 void BSISoundOutputModel_GetAttenuation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoGetAttenuation();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoGetAttenuation();
 }
 
 // @f4 0x1402d0650  bscore/BSTScatterTable.h:236

@@ -6220,16 +6220,15 @@ public:
 
 uint32_t TaskQueueInterface_lambda_20997ad3_operator_call(uint64_t self, uint64_t pobj)
 {
-    uint64_t outputValue1;
-    outputValue1 = pobj;
-    if (!(pobj == 0)) {
+    uint64_t outputValue1 = pobj;
+    if (pobj != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value);
     }
     NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value281 = outputValue1;
-    if (!(value281 == 0)) {
+    if (value281 != 0) {
         const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
-        if (!(atomicValue381 != 0)) {
+        if (atomicValue381 == 0) {
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value281);
             reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
         }
@@ -6253,16 +6252,15 @@ public:
 
 uint32_t TaskQueueInterface_lambda_20997ad3_helper_func_cdecl(uint64_t pobj)
 {
-    uint64_t outputValue1;
-    outputValue1 = pobj;
-    if (!(pobj == 0)) {
+    uint64_t outputValue1 = pobj;
+    if (pobj != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value);
     }
     NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value281 = outputValue1;
-    if (!(value281 == 0)) {
+    if (value281 != 0) {
         const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
-        if (!(atomicValue381 != 0)) {
+        if (atomicValue381 == 0) {
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value281);
             reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
         }
@@ -7327,15 +7325,15 @@ uint32_t BSVisit_TraverseScenegraphAVObjects_lambda_20997ad3(uint8_t* apAVObject
     uint64_t h18;
     uint64_t t0;
     int32_t interlockedDecrement;
-    if (((uint64_t)apAVObject != (uint64_t)0)) {
+    if ((uint64_t)apAVObject != (uint64_t)0) {
         h18 = (uint64_t)apAVObject;
         _InterlockedIncrement((long*)(apAVObject + 0x8));
         NiObjectGarbage_Add((uint8_t*)&h18);
         t0 = h18;
-        if ((t0 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
+        if (t0 != (uint64_t)0) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t0 + 0x8));
+            if (interlockedDecrement == 0) {
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t0) + 0x8))();
             }
         }
     }
@@ -7829,21 +7827,21 @@ void BSTScatterTableBase_ConstIterator_dtor_NiPointer()
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSTextureSet {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSTextureSet* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a* self, BSTextureSet* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSTextureSet* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -8405,17 +8403,14 @@ extern void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(uint64_t);
 
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(BSTScatterTableBase* self,layout::NiPointer_NiNode* aKey,uint64_t aValue)
 {
-  NiNode* value1;
-  char taskQueueInterface;
   uint8_t buffer8 [8];
 
-  value1 = aKey->m_pObject;
-  taskQueueInterface = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(self), (uint64_t)(self->pTable), (uint32_t)(reinterpret_cast<uint64_t>(value1) >> 4 & 0xffffffff), (uint64_t)(aKey), (uint64_t)(aValue), (uint64_t)(buffer8));
+  NiNode* value1 = aKey->m_pObject;
+  char taskQueueInterface = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(self), (uint64_t)(self->pTable), (uint32_t)(reinterpret_cast<uint64_t>(value1) >> 4 & 0xffffffff), (uint64_t)(aKey), aValue, (uint64_t)(buffer8));
   while (taskQueueInterface == '\0') {
     BSTScatterTableBase_Rehash_NiNodeSetHashPolicy((uint64_t)(self));
-    taskQueueInterface = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(self), (uint64_t)(self->pTable), (uint32_t)(reinterpret_cast<uint64_t>(value1) >> 4 & 0xffffffff), (uint64_t)(aKey), (uint64_t)(aValue), (uint64_t)(buffer8));
+    taskQueueInterface = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(self), (uint64_t)(self->pTable), (uint32_t)(reinterpret_cast<uint64_t>(value1) >> 4 & 0xffffffff), (uint64_t)(aKey), aValue, (uint64_t)(buffer8));
   }
-  return;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2
 

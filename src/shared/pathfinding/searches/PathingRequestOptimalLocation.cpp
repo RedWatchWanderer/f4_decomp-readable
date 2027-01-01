@@ -74,14 +74,14 @@ PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor_2(PathingReque
 }   // namespace ns_PathingRequestOptimalLocation_ctor_2
 
 // @f4 0x140797a30  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:46
-struct Virtual3
+struct PathingRequestOptimalLocation
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestOptimalLocation_operator_assign(void* apOut, Virtual3* aRequest)
+void* PathingRequestOptimalLocation_operator_assign(void* apOut, PathingRequestOptimalLocation* aRequest)
 {
 	aRequest->CopyTo(apOut);
 	return apOut;
@@ -373,9 +373,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocati
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestOptimalLocation;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -542,13 +541,11 @@ void PathingRequest_ctor(uint64_t);
 uint64_t * BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Create(void)
 
 {
-  uint64_t *destination1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0x150),(uint64_t)(0),(uint64_t)(0));
-  if (destination1 != (uint64_t *)0x0) {
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0x150),(uint64_t)(0),(uint64_t)(0));
+  if (destination1 != nullptr) {
     PathingRequest_ctor((uint64_t)(destination1));
     *(uint32_t *)(destination1 + 0x28) = 0x43000000;
     *destination1 = (uint64_t)PathingRequestOptimalLocation_vftable;

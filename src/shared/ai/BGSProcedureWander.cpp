@@ -290,7 +290,7 @@ struct Request {
     Link* rExecState;
 };
 
-struct Handler {
+struct BGSProcedureWander {
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
@@ -305,7 +305,7 @@ struct Handler {
 
 void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* target, Node* node);
 
-void BGSProcedureWander_InitActorLocation(Handler* self, Request* arContext, void* arVisitor)
+void BGSProcedureWander_InitActorLocation(BGSProcedureWander* self, Request* arContext, void* arVisitor)
 {
     Link* rexecState = arContext->rExecState;
     if (!(rexecState->node && rexecState->node->IsValid()))
@@ -587,9 +587,9 @@ void BGSProcedureWanderExecState_Process(uint64_t self, uint64_t arContext, uint
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x300);
-    if (!(value3 == 0)) {
+    if (value3 != 0) {
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x2c);
-        if (!(value4 == 0)) {
+        if (value4 != 0) {
             if (!((value4 - 1) > 2)) {
                 BGSProcedureWanderExecState_ProcessLow(self, arContext, abRideHorse, value1);
                 return;
@@ -1190,7 +1190,7 @@ public:
 void BGSProcedureWanderExecState_InitLoadGame(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value91 = *reinterpret_cast<const uint64_t*>(value1);
         reinterpret_cast<DispatchInterface_c*>(value1)->InitLoadGame();
     }
@@ -2869,7 +2869,7 @@ void init_kProcedureWanderParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
@@ -2879,7 +2879,7 @@ void init_kProcedureWanderParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     kProcedureWanderParamTypes_1_bRequired = 1;
@@ -2888,7 +2888,7 @@ void init_kProcedureWanderParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
     kProcedureWanderParamTypes_2_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
@@ -2896,7 +2896,7 @@ void init_kProcedureWanderParamTypes()
     kProcedureWanderParamTypes_3_pParamName = "MinimumDistance";
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat = BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }

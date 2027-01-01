@@ -40,35 +40,21 @@ void TESRegionGrassObjectList_dtor(void* this_) {
 void TESRegionGrassObjectList_AddTailSimple();
 
 uint8_t TESRegionGrassObjectList_Add(int64_t self,int64_t apObject)
-
 {
-
   int64_t *destination1;
 
   if (apObject != 0) {
-
     destination1 = (int64_t *)(self + 8);
-
     while( true ) {
-
-      if (destination1 == (int64_t *)0x0) {
-
+      if (destination1 == nullptr) {
         TESRegionGrassObjectList_AddTailSimple();
-
         return static_cast<uint8_t>(1);
-
       }
-
       if (*destination1 == apObject) break;
-
       destination1 = (int64_t *)destination1[1];
-
     }
-
   }
-
   return static_cast<uint8_t>(0);
-
 }
 
 // @f4 0x1402915f0  shared/regions/TESRegionGrassObjectList.cpp:59

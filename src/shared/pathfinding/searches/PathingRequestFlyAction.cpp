@@ -157,20 +157,20 @@ Object* PathingRequestFlyAction_ctor_2(Object* apThis, Arg1* apArg1)
 	apThis->pFormEntry = apArg1->pFormEntry;
 	apThis->pFormAction = apArg1->pFormAction;
 	apThis->pFormActionFailed = apArg1->pFormActionFailed;
-	apThis->bDisableCollisionChecks = (unsigned char)apArg1->bDisableCollisionChecks;
+	apThis->bDisableCollisionChecks = apArg1->bDisableCollisionChecks;
 	apThis->uiTargetCollisionGroup = apArg1->uiTargetCollisionGroup;
 	return apThis;
 }
 
 // @f4 0x1407931a0  shared/pathfinding/searches/PathingRequestFlyAction.cpp:52
-struct Virtual3
+struct PathingRequestFlyAction
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestFlyAction_operator_assign(void* apOut, Virtual3* arRequest)
+void* PathingRequestFlyAction_operator_assign(void* apOut, PathingRequestFlyAction* arRequest)
 {
 	arRequest->CopyTo(apOut);
 	return apOut;
@@ -667,9 +667,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(Fac
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlyAction;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -914,7 +913,7 @@ namespace ns_PathingRequestFlyAction_QTarget {
     struct PathingRequestFlyAction { char m_pad[1];
     PathingRequestFlyAction* QTarget();
 };
-PathingRequestFlyAction* PathingRequestFlyAction::QTarget() { return (PathingRequestFlyAction*)(this + 0x164); }
+PathingRequestFlyAction* PathingRequestFlyAction::QTarget() { return this + 0x164; }
 }   // namespace ns_PathingRequestFlyAction_QTarget
 
 // @f4 0x142a66250  bsanimation/BSSubGraphDataTypes.h:71

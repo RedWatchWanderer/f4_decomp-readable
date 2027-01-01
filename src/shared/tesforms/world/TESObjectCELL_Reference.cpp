@@ -1051,7 +1051,6 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
 {
     bhkAutoWorldMark writeMark;
     StackObj30 tmp2;
-    void* value10;
     bhkWorld* result;
     bhkWorld* result2;
     void* result3;
@@ -1059,7 +1058,7 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
     void* result5;
     void* result6;
     void* result7;
-    value10 = apThis;
+    void* value10 = apThis;
     if (arRef.pLoadedData != 0)
     {
         result = TESObjectCELL_GetbhkWorld(apThis);
@@ -1301,7 +1300,7 @@ extern "C" {
 
 extern "C" void TESObjectCELL_RemoveFlightAvoidArea(void* rcx)
 {
-    void* unk_d0 = *(void* *)&((fields::TESObjectCELL *)rcx)->pLoadedData;
+    void* unk_d0 = *&((fields::TESObjectCELL *)rcx)->pLoadedData;
 
     if (unk_d0 != nullptr)
     {
@@ -1531,8 +1530,7 @@ extern unsigned char UpdateAllDecalsRefFunctor_vftable[];
 
 void TESObjectCELL_UpdateAllDecals(uint64_t self)
 {
-    uint64_t func;
-    func = reinterpret_cast<uintptr_t>(UpdateAllDecalsRefFunctor_vftable);
+    uint64_t func = reinterpret_cast<uintptr_t>(UpdateAllDecalsRefFunctor_vftable);
     TESObjectCELL_ForEachDecalRef(self, reinterpret_cast<uintptr_t>(&func));
     TESObjectCELL_IDecalRefFunctor_dtor(reinterpret_cast<uintptr_t>(&func));
 }
@@ -5334,7 +5332,7 @@ uint64_t QueuedNodeAttaches_dtor(uint64_t self)
     if (value2 == 0) {
         return callResult1;
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return callResult1;
     }
@@ -5868,12 +5866,12 @@ unsigned int BSTArray_Add_QueuedNodeAttaches(Object* apThis, Arg1* amValue)
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	unsigned __int64 v2 = amValue->_Myptr;
 	amValue->_Myptr = 0;
-	ploc->u0 = (unsigned __int64)v2;
+	ploc->u0 = v2;
 	}
 	return iindex;
 }
@@ -6313,7 +6311,7 @@ void BSTArray_Clear_QueuedNodeAttaches(Object* apArg1, unsigned char abFreeMemor
                     value11 = value5;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value12 = cur;
         }
@@ -6736,7 +6734,7 @@ unsigned char TESForm::GetReflectedByAutoWater() const
     struct Sky { char m_pad[1];
     Sky* GetSkyStaticColor();
 };
-Sky* Sky::GetSkyStaticColor() { return (Sky*)(this + 0x144); }
+Sky* Sky::GetSkyStaticColor() { return this + 0x144; }
 
 // @f4 0x1403e8ec0  bscore/BSTScatterTable.h:1634
 template unsigned int BSTScatterTableDefaultHashPolicy<BSMultiBoundNode*>::Hash(BSMultiBoundNode* const&) const;

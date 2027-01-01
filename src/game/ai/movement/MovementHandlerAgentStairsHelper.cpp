@@ -140,7 +140,7 @@ void* MovementHandlerAgentStairsHelper_GetAgentType()
 {
     if ((S2_MovementHandlerAgentStairsHelper & 1) == 0)
     {
-        S2_MovementHandlerAgentStairsHelper = S2_MovementHandlerAgentStairsHelper | 1;
+        S2_MovementHandlerAgentStairsHelper |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStairsHelper, "Stairs Helper");
         atexit_atonexit(atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString);
     }
@@ -160,7 +160,7 @@ void* MovementHandlerAgentStairsHelper_QClassAgentType()
 {
     if ((S2_MovementHandlerAgentStairsHelper & 1) == 0)
     {
-        S2_MovementHandlerAgentStairsHelper = S2_MovementHandlerAgentStairsHelper | 1;
+        S2_MovementHandlerAgentStairsHelper |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStairsHelper, "Stairs Helper");
         atexit_atonexit(atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString);
     }
@@ -181,7 +181,7 @@ uint8_t MovementHandlerAgentStairsHelper_QClassAgentSaveType()
 }
 
 // @f4 0x140f3a9d0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:83
-struct UnkObject {
+struct MovementHandlerAgentStairsHelper {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pMovementState;
@@ -190,7 +190,7 @@ struct UnkObject {
     void* pRegisterInterface;
 };
 
-void MovementHandlerAgentStairsHelper_RegisterWithController(UnkObject* self, void* arRegisterInterface) {
+void MovementHandlerAgentStairsHelper_RegisterWithController(MovementHandlerAgentStairsHelper* self, void* arRegisterInterface) {
     self->pRegisterInterface = arRegisterInterface;
 }
 

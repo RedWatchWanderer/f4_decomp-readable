@@ -98,11 +98,9 @@ HUDPerkVaultBoyModel* HUDPerkVaultBoyModel_ctor(HUDPerkVaultBoyModel* self)
 {
     uint8_t* zero = 0;
     void* vftable = HUDPerkVaultBoyModel_vftable;
-    BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32* arena;
-    void* eventSource;
 
     self->vftable = vftable;
-    arena = &self->DisplayDataA;
+    BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32* arena = &self->DisplayDataA;
     arena->pHead = zero;
     arena->ppTail = arena;
     arena->pCurr = zero;
@@ -119,7 +117,7 @@ HUDPerkVaultBoyModel* HUDPerkVaultBoyModel_ctor(HUDPerkVaultBoyModel* self)
     self->CooldownTimer.IsActive = (uint8_t)zero;
     (&self->DataLock.m0)[0] = (uint32_t)zero;
     (&self->DataLock.m4)[0] = (uint32_t)zero;
-    eventSource = (void*)self->DataLock.both;
+    void* eventSource = (void*)self->DataLock.both;
     eventSource = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
     if (!eventSource)
     {
@@ -4222,14 +4220,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDPerkVaultBoySwfDisplayEvent;
 class BSTEventSource_HUDPerkVaultBoySwfDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDPerkVaultBoySwfDisplayEvent* source) = 0;
+    virtual int ProcessEvent(const HUDPerkVaultBoySwfDisplayEvent* event, BSTEventSource_HUDPerkVaultBoySwfDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4242,12 +4240,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(const HUDPerkVaultBoySwfDisplayEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent::BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent::BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(const HUDPerkVaultBoySwfDisplayEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

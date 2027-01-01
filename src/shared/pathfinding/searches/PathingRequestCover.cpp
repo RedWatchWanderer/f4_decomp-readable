@@ -227,18 +227,17 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint64_t PathingCoverLocation_ctor_TESObjectREFR(uint64_t self, uint64_t apRef)
 {
-    uint64_t outputValue1;
     BSPathingLocation_ctor((self + 8));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
-    outputValue1 = 0;
+    uint64_t outputValue1 = 0;
     Pathing_GetPathingCell_TESObjectREFR(value3, apRef, reinterpret_cast<uintptr_t>(&outputValue1));
     BSPathingLocation_SetLocationAndCell(self + 0x8, apRef + 0xd0, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {
         return self;
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue8 != 0) {
         return self;
     }
@@ -263,18 +262,17 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint64_t PathingCoverLocation_ctor_TESObjectCELL(uint64_t self, uint64_t aLocation, uint64_t apCell)
 {
-    uint64_t outputValue1;
     BSPathingLocation_ctor((self + 8));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
-    outputValue1 = 0;
+    uint64_t outputValue1 = 0;
     Pathing_GetPathingCell_TESObjectCELL(value3, apCell, reinterpret_cast<uintptr_t>(&outputValue1));
     BSPathingLocation_SetLocationAndCell(self + 0x8, aLocation, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {
         return self;
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue8 != 0) {
         return self;
     }
@@ -299,18 +297,17 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint64_t PathingCoverLocation_ctor_TESWorldSpace(uint64_t self, uint64_t aLocation, uint64_t apWorldSpace)
 {
-    uint64_t outputValue1;
     BSPathingLocation_ctor((self + 8));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
-    outputValue1 = 0;
+    uint64_t outputValue1 = 0;
     Pathing_GetPathingCell_NiPoint3_TESWorldSpace(value3, aLocation, apWorldSpace, reinterpret_cast<uintptr_t>(&outputValue1));
     BSPathingLocation_SetLocationAndCell(self + 0x8, aLocation, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {
         return self;
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue8 != 0) {
         return self;
     }
@@ -763,9 +760,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover(Factory
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestCover;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -990,9 +986,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_unsigned_char_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
-    return;
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoRead();
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Read
 
@@ -1001,8 +996,8 @@ void BSPathingStream_Trait_unsigned_char_Read(__int64 arStream)
 
 void BSPathingActorAttributes::SetBipedShape(float afArg1, float afArg2)
 {
-	uiData = uiData & 0xfffffffd;
-	uiData = uiData | 1;
+	uiData &= 0xfffffffd;
+	uiData |= 1;
 	fRadius = afArg1;
 	fHeight = afArg2;
 }
@@ -1124,9 +1119,8 @@ struct BSPathingStreamWrite {
 
 void BSPathingStream_Trait_unsigned_char_Write(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamWrite*)((__int64)(arStream)))->DoWrite();
-    return;
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamWrite*)(arStream))->DoWrite();
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Write
 

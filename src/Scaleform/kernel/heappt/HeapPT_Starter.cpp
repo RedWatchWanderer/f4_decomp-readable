@@ -22,7 +22,6 @@ void Scaleform_HeapPT_Granulator_Alloc();
 void Scaleform_HeapPT_Starter_Alloc(void)
 {
     Scaleform_HeapPT_Granulator_Alloc();
-    return;
 }
 
 // @f4 0x14241d560  Scaleform/kernel/heappt/HeapPT_Starter.cpp:38
@@ -31,7 +30,6 @@ void Scaleform_HeapPT_Granulator_Free();
 void Scaleform_HeapPT_Starter_Free(void)
 {
     Scaleform_HeapPT_Granulator_Free();
-    return;
 }
 
 // @f4 0x14241d570  Scaleform/kernel/heappt/HeapPT_Starter.cpp:44

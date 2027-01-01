@@ -18,7 +18,7 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-struct OwnerStub {
+struct CombatController {
     char pad_head[0x30];
     BSSpinLock Lock;
     char pad_mid[0x98 - 0x38];
@@ -33,7 +33,7 @@ struct SpinLockGuard {
 };
 
 // Locks the owner, appends the controller to its array under the lock.
-void CombatController_AddAimController(OwnerStub* self, CombatAimController* item) {
+void CombatController_AddAimController(CombatController* self, CombatAimController* item) {
     SpinLockGuard guard(&self->Lock);
     PointerArray* array = &self->aimControllers;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);

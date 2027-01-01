@@ -59,7 +59,6 @@ void NiObject_LinkObject();
 void NiColorData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c1e5f0  gamebryo/corelibs/nianimation/NiColorData.cpp:137
@@ -68,7 +67,6 @@ void NiObject_RegisterStreamables();
 void NiColorData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c1e600  gamebryo/corelibs/nianimation/NiColorData.cpp:142
@@ -87,7 +85,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -95,14 +93,14 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
@@ -110,7 +108,7 @@ inline void PairSaveBinary(PairStream& stream, const T& value)
 
 // src: modding community (Gamebryo NiAnimationKey: keys of one type saved through a per-type function)
 struct NiColorDataSaveKey;
-typedef void (*NiColorDataKeySave)(PairStream& stream, NiColorDataSaveKey* keys, unsigned int count);
+typedef void (*NiColorDataKeySave)(NiStream& stream, NiColorDataSaveKey* keys, unsigned int count);
 
 extern NiColorDataKeySave NiAnimationKey_ms_saves_18[];  // the save function for each key type
 
@@ -124,11 +122,11 @@ struct NiColorDataSaveView {
     int m_eType;              // 20
 };
 
-void NiObject_SaveBinary(NiColorDataSaveView* data, PairStream& stream);  // NiObject::SaveBinary
+void NiObject_SaveBinary(NiColorDataSaveView* data, NiStream& stream);  // NiObject::SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiColorData) and RTTI. Saves the key count and,
 // when there are keys, the key type and the keys themselves.
-void SaveBinary(NiColorDataSaveView* data, PairStream& stream)
+void SaveBinary(NiColorDataSaveView* data, NiStream& stream)
 {
     NiObject_SaveBinary(data, stream);
     PairSaveBinary(stream, data->m_uiNumKeys);
@@ -208,8 +206,8 @@ void NiColorData::ReplaceAnim(NiColorKey * pkKeys, unsigned int uiNumKeys, NiAni
     if (*(int64_t *)(self + 0x18) != 0) {
         (*(void (**)(int64_t))(&NiAnimationKey_ms_deletes_18 + (int64_t)*(int *)(self + 0x20) * 8))(*(int64_t *)(self + 0x18));
     }
-    if (!((a1 == (uint8_t *)0x0) || (uiNumKeys == 0))) {
-        w_NVar1.v = *(uint8_t *)(&NiAnimationKey_ms_keysizes_18 + (int)a3);
+    if (!((a1 == nullptr) || (uiNumKeys == 0))) {
+        w_NVar1.v = *(&NiAnimationKey_ms_keysizes_18 + (int)a3);
         *(uint32_t *)(self + 0x10) = uiNumKeys;
         *(uint8_t **)(self + 0x18) = a1;
         *(uint32_t *)(self + 0x20) = a3;
@@ -221,7 +219,6 @@ void NiColorData::ReplaceAnim(NiColorKey * pkKeys, unsigned int uiNumKeys, NiAni
         *(uint32_t *)(self + 0x20) = 0;
     }
     self[0x24] = w_NVar1.v;
-    return;
 }
 
 // @f4 0x141c1e930  gamebryo/corelibs/nianimation/NiColorData.cpp:69
@@ -229,18 +226,16 @@ uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, 
 
 void NiColorData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
 {
-    uint64_t pkKeys;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if (value1 <= 0) {
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    pkKeys = value2;
+    uint64_t pkKeys = value2;
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(3, value3, reinterpret_cast<uintptr_t>(&pkKeys), self + 0x10, fStartTime, fEndTime);
     const uint64_t value6 = pkKeys;
     *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
-    return;
 }
 
 // @f4 0x141c1e980  gamebryo/corelibs/nianimation/NiColorData.cpp:80
@@ -294,10 +289,9 @@ extern "C" void NiAnimationKey_CopySequence(int, int, void*, int, float, float, 
 
 void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiColorData* apArg4)
 {
-    Object* spDeepCopy;
     unsigned int uiNewNumKeys;
     void* pkNewKeys;
-    spDeepCopy = 0;
+    Object* spDeepCopy = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
     NiRefObject* value8 = (NiRefObject*)spDeepCopy;
     if (spDeepCopy != 0)
@@ -358,7 +352,6 @@ void NiColorData_CreateObject();
 void CreateNS_NiColorData_Create(void)
 {
     NiColorData_CreateObject();
-    return;
 }
 
 // @f4 0x141c1eb00  gamebryo/corelibs/nimain/nismartpointer.h:143

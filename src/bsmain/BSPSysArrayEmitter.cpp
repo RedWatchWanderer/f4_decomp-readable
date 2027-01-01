@@ -38,7 +38,6 @@ void NiExtraData_CopyMembers();
 void PArrayPoint_CopyMembers(void)
 {
     NiExtraData_CopyMembers();
-    return;
 }
 
 // @f4 0x141cc1640  bsmain/BSPSysArrayEmitter.cpp:66
@@ -70,7 +69,7 @@ NiObject* PArrayPoint_CreateObject()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    NiObject* result2 = (NiObject*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
+    NiObject* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
     NiObject* value5;
     if (result2 != 0)
     {
@@ -84,7 +83,7 @@ NiObject* PArrayPoint_CreateObject()
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -231,7 +230,6 @@ void NiPSysVolumeEmitter_LoadBinary();
 void BSPSysArrayEmitter_LoadBinary(void)
 {
     NiPSysVolumeEmitter_LoadBinary();
-    return;
 }
 
 // @f4 0x141cc1840  bsmain/BSPSysArrayEmitter.cpp:252
@@ -240,7 +238,6 @@ void NiPSysVolumeEmitter_LinkObject();
 void BSPSysArrayEmitter_LinkObject(void)
 {
     NiPSysVolumeEmitter_LinkObject();
-    return;
 }
 
 // @f4 0x141cc1850  bsmain/BSPSysArrayEmitter.cpp:276
@@ -249,7 +246,6 @@ void NiPSysVolumeEmitter_RegisterStreamables();
 void BSPSysArrayEmitter_RegisterStreamables(void)
 {
     NiPSysVolumeEmitter_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cc1860  bsmain/BSPSysArrayEmitter.cpp:285
@@ -258,7 +254,6 @@ void NiPSysVolumeEmitter_SaveBinary();
 void BSPSysArrayEmitter_SaveBinary(void)
 {
     NiPSysVolumeEmitter_SaveBinary();
-    return;
 }
 
 // @f4 0x141cc1870  bsmain/BSPSysArrayEmitter.cpp:297
@@ -267,7 +262,6 @@ void NiPSysVolumeEmitter_IsEqual();
 void BSPSysArrayEmitter_IsEqual(void)
 {
     NiPSysVolumeEmitter_IsEqual();
-    return;
 }
 
 // @f4 0x141cc1880  bsmain/BSPSysArrayEmitter.cpp:230
@@ -721,7 +715,6 @@ void BSPSysArrayEmitter_CreateObject();
 void CreateNS_BSPSysArrayEmitter_Create(void)
 {
     BSPSysArrayEmitter_CreateObject();
-    return;
 }
 
 // @f4 0x141cc22d0  gamebryo/corelibs/nimain/NiTArray.inl:19

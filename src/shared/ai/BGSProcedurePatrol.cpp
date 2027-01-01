@@ -394,7 +394,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) !=
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) !=
             iIndex) {
       spSmartPointerOut = 0;
     }
@@ -1513,71 +1513,36 @@ uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
 
 void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
-
 {
-
-  uint64_t *pPatrolData2;
-
-  int64_t *value2;
-
   uint64_t value3;
-
   uint64_t iProcedureTreeExecState;
-
   int64_t *iProcedureTreeExecState2;
+  uint64_t *pPatrolData2 = *(uint64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pPatrolData;
 
-  pPatrolData2 = *(uint64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pPatrolData;
-
-  if (pPatrolData2 != (uint64_t *)0x0) {
-
+  if (pPatrolData2 != nullptr) {
     delete reinterpret_cast<PatrolActorPackageData*>(pPatrolData2);
-
   }
-
-  value2 = *(int64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pUseIdleMarkerExecState;
-
+  int64_t *value2 = *(int64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pUseIdleMarkerExecState;
   *(uint64_t *)&((fields::BGSProcedurePatrolExecState *)self)->pPatrolData = 0;
-
-  if (value2 != (int64_t *)0x0) {
-
+  if (value2 != nullptr) {
     value3 = reinterpret_cast<uint64_t>(&reinterpret_cast<IProcedureTreeExecState*>(value2)->QType());
-
     iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-
-    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(iProcedureTreeExecState),(uint64_t)(value3));
-
-    if (iProcedureTreeExecState2 != (int64_t *)0x0) {
-
+    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState(iProcedureTreeExecState,value3);
+    if (iProcedureTreeExecState2 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value2));
-
     }
-
   }
-
   value2 = *(int64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pSitSleepExecState;
-
   *(uint64_t *)&((fields::BGSProcedurePatrolExecState *)self)->pUseIdleMarkerExecState = 0;
-
-  if (value2 != (int64_t *)0x0) {
-
+  if (value2 != nullptr) {
     value3 = reinterpret_cast<uint64_t>(&reinterpret_cast<IProcedureTreeExecState*>(value2)->QType());
-
     iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-
-    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(iProcedureTreeExecState),(uint64_t)(value3));
-
-    if (iProcedureTreeExecState2 != (int64_t *)0x0) {
-
+    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState(iProcedureTreeExecState,value3);
+    if (iProcedureTreeExecState2 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value2));
-
     }
-
   }
-
   *(uint64_t *)&((fields::BGSProcedurePatrolExecState *)self)->pSitSleepExecState = 0;
-
-  return;
-
 }
 }   // namespace ns_BGSProcedurePatrolExecState_RecycleChildren
 
@@ -1599,18 +1564,18 @@ void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContex
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arCleanUpContext);
     const uint64_t callResult191 = Actor_DoesFly(value101);
-    if (!(static_cast<uint8_t>(callResult191) == 0)) {
+    if (static_cast<uint8_t>(callResult191) != 0) {
         const uint8_t value281 = *reinterpret_cast<const uint8_t*>(self + 0x7a);
-        if (!(value281 == 0)) {
+        if (value281 != 0) {
             const uint64_t callResult401 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(value101)->Get3D());
-            if (!(callResult401 == 0)) {
+            if (callResult401 != 0) {
                 *reinterpret_cast<uint8_t*>(self + 0x7a) = 0;
                 Actor_StartFlight(value101, FLY_STATE_CRUISING);
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-                if (!(value681 == 0)) {
+                if (value681 != 0) {
                     *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
                     const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value681)->value));
-                    if (!(atomicValue851 != 0)) {
+                    if (atomicValue851 == 0) {
                         const uint64_t value911 = *reinterpret_cast<const uint64_t*>(value681);
                         delete reinterpret_cast<PathingRequest*>(value681);
                     }
@@ -2465,11 +2430,10 @@ void* BSPathingLocation_dtor(void*);
 
 int BuildPathingLocationArrayFromRefs_operator_call(BuildPathingLocationArrayFromRefs* apThis, void* ahRef)
 {
-    void* spref;
     unsigned char loc[48];
     StackObj20 tmp3;
     unsigned char rloc[48];
-    spref = 0;
+    void* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ahRef, &spref);
     void* value15 = spref;
     if (spref != 0)

@@ -95,7 +95,7 @@ uint32_t Umbra_KDTree_getLeftChildIdx(Source* source, uint32_t index)
     packed &= (packed >> 1) & 0x55555555u;
     packed = (packed & 0x33333333u) + ((packed >> 2) & 0x33333333u);
     packed = (packed + (packed >> 4)) & 0x0f0f0f0fu;
-    packed = packed + (packed >> 8);
+    packed += (packed >> 8);
 
     uint32_t base = Umbra_KDRankLUT_lookup(&local, i);
     uint32_t sum = packed + (packed >> 16);
@@ -132,8 +132,8 @@ inline uint32_t CountFullTags(uint32_t uiValue)
     uiValue &= (uiValue >> 1) & 0x55555555u;
     uiValue = (uiValue & 0x33333333u) + ((uiValue >> 2) & 0x33333333u);
     uiValue = (uiValue + (uiValue >> 4)) & 0x0F0F0F0Fu;
-    uiValue = uiValue + (uiValue >> 8);
-    uiValue = uiValue + (uiValue >> 16);
+    uiValue += (uiValue >> 8);
+    uiValue += (uiValue >> 16);
     return uiValue;
 }
 

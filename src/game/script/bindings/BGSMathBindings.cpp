@@ -610,7 +610,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(
     local.VarType.uData = oldType;
     local.uiValue = oldValue;
     arRetValue->uiValue = packed;
-    BSScript_Variable_Cleanup((Variable*)&local);
+    BSScript_Variable_Cleanup(&local);
 
     return true;
 }

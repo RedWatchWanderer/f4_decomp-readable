@@ -388,17 +388,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor(layout::BSTArray_BSPathingNode_BSTArrayHeapAllocator* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSPathingNode_dtor((uint64_t)(value1));
-        value1 = value1 + 0x48;
-        value2 = value2 - 1;
+        value1 += 0x48;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -406,7 +405,6 @@ void BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor(layout::BSTArray_BSPathin
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor
 
@@ -1638,9 +1636,9 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
         CombatPath_Fail();
     }
     const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue461 != 0)) {
+    if (value341 != 0) {
+        const uint32_t atomicValue461 = reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1;
+        if (atomicValue461 == 0) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
             delete reinterpret_cast<CombatPathingRequest*>(value341);
         }
@@ -3144,9 +3142,9 @@ void CombatPathingSolution_dtor(RefCountedBlock** slot)
     BSPathingSolution_dtor((Request*)object);
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
 }
 }   // namespace ns_CombatPathingSolution_dtor
 
@@ -9070,13 +9068,12 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t)
 
 uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *self,uint8_t *aValue)
 {
-    uint32_t iindex;
     uint8_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable);
     m_s18.f1 = self;
-    iindex = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x38),(uint8_t *)&m_s18.f0, *(uint32_t *)self & 0x7fffffff,0x18);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self + 0x38,(uint8_t *)&m_s18.f0, *(uint32_t *)self & 0x7fffffff,0x18);
     if (iindex != 0xffffffff) {
         if ((*(uint32_t *)self & 0x80000000) != 0) {
             v2 = self + 8;
@@ -9084,8 +9081,8 @@ uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *
         else {
             v2 = *(uint8_t **)(self + 8);
         }
-        v2 = v2 + (uint64_t)iindex * 0x18;
-        if (v2 != (uint8_t *)0x0) {
+        v2 += (uint64_t)iindex * 0x18;
+        if (v2 != nullptr) {
             *(uint64_t *)v2 = *(uint64_t *)aValue;
             *(uint64_t *)(v2 + 8) = *(uint64_t *)(aValue + 8);
             *(uint64_t *)(v2 + 0x10) = *(uint64_t *)(aValue + 0x10);
@@ -9102,15 +9099,15 @@ struct HeapArrayParts {
 };
 
 // src: reasoned name. One 0x28-byte item of the array.
-struct ArrayItem28 {
+struct CombatNavmeshSearchNode {
     char unk[0x28];
 };
 
-void BSTArray_ConstructItems_CombatNavmeshSearchNode(HeapArrayParts* array, uint32_t index, uint32_t count, const ArrayItem28& value);  // constructs items
+void BSTArray_ConstructItems_CombatNavmeshSearchNode(HeapArrayParts* array, uint32_t index, uint32_t count, const CombatNavmeshSearchNode& value);  // constructs items
 
 // src: reasoned name (BSTArray<T, A>::push_back, one instance of the template). Makes room for one 0x28-byte item
 // through the allocator functor and copies the value in; returns its index, or -1.
-uint32_t BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(HeapArrayParts* array, const ArrayItem28& value)
+uint32_t BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(HeapArrayParts* array, const CombatNavmeshSearchNode& value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(allocator, array->allocator.capacity, 0x28);

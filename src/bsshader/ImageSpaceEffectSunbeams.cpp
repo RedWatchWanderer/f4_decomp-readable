@@ -58,7 +58,6 @@ struct Type1_30
 
 class ImageSpaceEffectParam
 {
-
 public:
 	virtual void V0(unsigned int);
 };
@@ -81,7 +80,7 @@ void ImageSpaceEffectSunbeams_dtor(ImageSpaceEffectSunbeams* apThis)
 	{
 	if (apThis->pEffectParamList_m_pBase->p8)
 	{
-	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
+	apThis->pEffectParamList_m_usESize += 0xffff;
 	}
 	}
 	apThis->pEffectParamList_m_pBase->p8 = 0;

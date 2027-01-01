@@ -284,23 +284,20 @@ extern uint64_t ScriptCompiler_ScriptError(uint64_t, uint64_t, uint64_t);
 uint8_t ScriptCompileData_VerifyReferencedObjectList(int64_t self)
 {
   uint64_t *value1;
-  uint64_t *value2;
-  uint64_t scriptError;
-  uint8_t *value4;
 
-  value2 = (uint64_t *)(self + 0x60);
+  uint64_t *value2 = (uint64_t *)(self + 0x60);
   do {
-    if ((value2 == (uint64_t *)0x0) ||
-       (value1 = (uint64_t *)*value2, value1 == (uint64_t *)0x0)) {
+    if ((value2 == nullptr) ||
+       (value1 = (uint64_t *)*value2, value1 == nullptr)) {
       return (1);
     }
     value2 = (uint64_t *)value2[1];
   } while ((value1[2] != 0) || (*(int *)(value1 + 3) != 0));
-  value4 = str_empty;
-  if ((uint8_t *)*value1 != (uint8_t *)0x0) {
+  uint8_t *value4 = str_empty;
+  if ((uint8_t *)*value1 != nullptr) {
     value4 = (uint8_t *)*value1;
   }
-  scriptError = ScriptCompiler_ScriptError((uint64_t)(self), (uint64_t)("Unknown referenced object \'%s\'."), (uint64_t)(value4));
+  uint64_t scriptError = ScriptCompiler_ScriptError((uint64_t)(self), (uint64_t)("Unknown referenced object \'%s\'."), (uint64_t)(value4));
   return (uint8_t)(scriptError & 0xffffffffffffff00);
 }
 }   // namespace ns_ScriptCompileData_VerifyReferencedObjectList
@@ -2113,7 +2110,7 @@ unsigned char ScriptCompiler_IsValidVariableName(Object* apVarName)
 	memset(&checkword, 0, 0x200);
 	strcpy_s((char*)&checkword, 0x200, (const char*)apVarName);
 	unsigned char function = ScriptCompiler_GetFunction(&checkword);
-	return !(unsigned char)function;
+	return !function;
 	}
 	}
 	}
@@ -2847,11 +2844,11 @@ struct ScriptCompileData
     BSSimpleList_SCRIPT_LINE_ptr listLines;
 };
 
-struct ScriptBlock;
+struct ScriptCompiler;
 
 void ScriptCompiler_ScriptError(ScriptCompileData* compiler, const char* message, ...);
 
-int32_t ScriptCompiler_CountBlockLines(ScriptBlock* block, ScriptCompileData* apCompileData, const uint32_t& apStartingLine)
+int32_t ScriptCompiler_CountBlockLines(ScriptCompiler* block, ScriptCompileData* apCompileData, const uint32_t& apStartingLine)
 {
     int32_t count = 0;
     int32_t done = 0;
@@ -3161,9 +3158,8 @@ char ScriptCompiler_GetFunction(SCRIPT_WORD *apWord) // ScriptCompiler::GetFunct
 {
     int i = 0;
     int iConsole = 0;
-    const char **pName;
 
-    pName = &flow[0].pShortName;
+    const char **pName = &flow[0].pShortName;
     do
     {
         if (_stricmp(pName[-1], apWord->pText) == 0 || _stricmp(pName[0], apWord->pText) == 0)
@@ -3411,7 +3407,7 @@ bool ScriptCompiler_CheckParentheses(const char* apExpLine, int auiLineOffset) /
 
 // @f4 0x1404eda80  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -3422,7 +3418,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESScriptCompiler_lambda_0da86e2f_operator_call(void* self, Closable21e* apAlias)
+int TESScriptCompiler_lambda_0da86e2f_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -3457,7 +3453,6 @@ int axtoi(char* hexStg)
 {
 	int n = 0;
 	int m = 0;
-	int count;
 	int intValue = 0;
 	int digit[12];
 
@@ -3474,10 +3469,10 @@ int axtoi(char* hexStg)
 			break;
 		n++;
 	}
-	count = n;
+	int count = n;
 	m = n - 1;
 	for (n = 0; n < count; ++n) {
-		intValue = intValue | (digit[n] << (m << 2));
+		intValue |= (digit[n] << (m << 2));
 		m--;
 	}
 	return intValue;
@@ -3798,7 +3793,7 @@ unsigned int FindMovementIdleEnumHelper_operator_call_CurrentState(Object* apThi
 	Localm118 stateName;
 	MovementLargeDelta_GenerateIdleSelectionString_CurrentState(arFromState, &stateName, 0x104);
 	unsigned int u182 = (unsigned int)_stricmp((const char*)&stateName, (const char*)apThis->pTextToMatch);
-	unsigned char v0 = !(unsigned int)u182;
+	unsigned char v0 = !u182;
 	apThis->bMatched = v0;
 	if (v0)
 	{
@@ -3845,7 +3840,7 @@ unsigned int FindMovementIdleEnumHelper_operator_call_DesiredState(Object* apThi
 	Localm118 stateName;
 	MovementLargeDelta_GenerateIdleSelectionString_DesiredState(arToState, &stateName, 0x104);
 	unsigned int u182 = (unsigned int)_stricmp((const char*)&stateName, (const char*)apThis->pTextToMatch);
-	unsigned char v0 = !(unsigned int)u182;
+	unsigned char v0 = !u182;
 	apThis->bMatched = v0;
 	if (v0)
 	{
@@ -4151,7 +4146,7 @@ uint32_t FindObjectTypeHelper_VisitFactory(uint64_t self, uint64_t arFactory)
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arFactory)->GetObjectName();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(value3), reinterpret_cast<const char*>(callResult1)));
-    if (!(callResult2 != 0)) {
+    if (callResult2 == 0) {
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arFactory);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(arFactory)->GetObjectType();
         *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(callResult3);

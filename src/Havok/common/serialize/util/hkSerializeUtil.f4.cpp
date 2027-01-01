@@ -553,7 +553,7 @@ void hkSerializeUtil::detectFormat(hkStreamReader* reader, hkSerializeUtil::Form
 {
     details.m_formatType = (hkSerializeUtil::FormatType)0;
     details.m_formatVersion = 0;
-    details.m_version = (const char*)0;
+    details.m_version = nullptr;
     details.m_maxPredicateId = (hkContentPredicate::PredicateIdEnum)0;
     hkMemUtil::memSet(&details.m_layoutRules, 0, sizeof(hkStructureLayout::LayoutRules));
 
@@ -659,7 +659,6 @@ void hkSerializeUtil::detectFormat(hkStreamReader* reader, hkSerializeUtil::Form
         }
     }
 }
-
 }   // namespace ns_hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 

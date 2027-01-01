@@ -344,17 +344,14 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,hkbStateMachine* arStateMachine,
     bool v2;
     uint8_t *v3;
     int64_t v4;
-    int i;
-    int backupID;
-    int v7;
     int64_t index2;
     int64_t identifierToTest;
     SubgraphIdentifier* home_18;
     uint8_t *home_20;
 
-    v7 = -1;
-    i = 1;
-    backupID = -1;
+    int v7 = -1;
+    int i = 1;
+    int backupID = -1;
     if (1 < arStateMachine->m_states.m_size) {
         index2 = 8;
         home_18 = arIdentifierC;
@@ -368,7 +365,7 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,hkbStateMachine* arStateMachine,
                 v4 = 0;
             }
             SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifierToTest);
-            if (!((((v3 == (uint8_t *)0x0) || (v4 == 0)) || (v2 = ((BSBehaviorGraphSwapSingleton *)(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton))->GetSubGraphID(*(BShkbAnimationGraph *)(v3), *(uint64_t *)(v4 + 0x30), *(SubgraphIdentifier *)((uint8_t *)&identifierToTest)), !v2)) || (identifierToTest != static_cast<int64_t>(home_18->ulIdentifier)))) {
+            if (!((((v3 == nullptr) || (v4 == 0)) || (v2 = ((BSBehaviorGraphSwapSingleton *)(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton))->GetSubGraphID(*(BShkbAnimationGraph *)(v3), *(uint64_t *)(v4 + 0x30), *(SubgraphIdentifier *)((uint8_t *)&identifierToTest)), !v2)) || (identifierToTest != static_cast<int64_t>(home_18->ulIdentifier)))) {
                 v7 = *(int *)(v1 + 0x68);
             }
             else {
@@ -376,8 +373,8 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,hkbStateMachine* arStateMachine,
                     backupID = *(int *)(v1 + 0x68);
                 }
             }
-            i = i + 1;
-            index2 = index2 + 8;
+            ++i;
+            index2 += 8;
         } while (i < arStateMachine->m_states.m_size);
     }
     return (v7 != -1 ? v7 : backupID);
@@ -1151,12 +1148,14 @@ public:
     hkArray<ActiveTransitionInfo> m_activeTransitions;
 };
 
-struct StateSnapshot {
+namespace BShkbUtils {
+struct SavedManualSelectorGeneratorData {
     hkUint8 m_pad0[8];
     hkInt16 CurrentGeneratorIndex;
     hkUint16 ActiveTransitionInfoArrayIndex;
     hkUint16 NumActiveTransitions;
 };
+}
 
 struct BShkbUtils_SavedActiveTransitionInfo {
     hkUint8 m_pad0[8];
@@ -1180,7 +1179,7 @@ extern "C" int GetManualSelectorIndexFromIndexAndName(hkbManualSelectorGenerator
 void restoreStateMachineTransitions(
     const hkbContext& arContext,
     hkbManualSelectorGenerator* arManualSelector,
-    const StateSnapshot* arManualSelectorData,
+    const BShkbUtils::SavedManualSelectorGeneratorData* arManualSelectorData,
     const BSScrapArray_BShkbUtils_SavedActiveTransitionInfo* arSavedTransitionA)
 {
     hkUint32 endIdx = (hkUint32)arManualSelectorData->ActiveTransitionInfoArrayIndex + (hkUint32)arManualSelectorData->NumActiveTransitions;
@@ -1253,7 +1252,7 @@ struct FloatBlock48
 };
 
 // The destination: the parts written by CopyToLookAtModifierBoneData at their offsets.
-struct StateTarget
+struct BSLookAtModifierBoneData
 {
 	uint64_t     unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;  // 000-03F
 	uint64_t     unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;  // 040-07F
@@ -1295,10 +1294,10 @@ struct PackedState
 	float     fCurrentOffsetFwd;  // F4
 	float     fCurrentOffsetVert;  // F8
 
-	void CopyToLookAtModifierBoneData(StateTarget* arBone);
+	void CopyToLookAtModifierBoneData(BSLookAtModifierBoneData* arBone);
 };
 
-void PackedState::CopyToLookAtModifierBoneData(StateTarget* arBone)
+void PackedState::CopyToLookAtModifierBoneData(BSLookAtModifierBoneData* arBone)
 {
 	memcpy_s(&arBone->m_currentFwdAxisLS, sizeof(FloatBlock16), &CurrentFwdAxisLS, sizeof(FloatBlock16));
 	memcpy_s(&arBone->m_currentRotMS, sizeof(FloatBlock16), &CurrentRotMS, sizeof(FloatBlock16));
@@ -1606,18 +1605,15 @@ static inline void CopyWords(uint16_t *dst, const uint16_t *src)
 
 int BSTObjectArena_Add_SavedManualSelectorGeneratorData(BSTObjectArena* self,uint64_t aP0,int64_t aP1)
 {
-  int value1;
-  uint64_t savedManualSelectorGeneratorData;
-
-  savedManualSelectorGeneratorData = BSTObjectArena_Reserve_SavedManualSelectorGeneratorData();
+  uint64_t savedManualSelectorGeneratorData = BSTObjectArena_Reserve_SavedManualSelectorGeneratorData();
   if (savedManualSelectorGeneratorData != 0) {
-    BSFixedString_ctor_2((uint64_t)(savedManualSelectorGeneratorData), (uint64_t)(aP0));
-    BSFixedString_ctor_2((uint64_t)(savedManualSelectorGeneratorData + 8), (uint64_t)(aP1));
+    BSFixedString_ctor_2(savedManualSelectorGeneratorData, aP0);
+    BSFixedString_ctor_2(savedManualSelectorGeneratorData + 8, (uint64_t)(aP1));
     CopyWords((uint16_t *)(savedManualSelectorGeneratorData + 0x10), (const uint16_t *)(aP1 + 8));
   }
-  value1 = self->Size;
+  int value1 = self->Size;
   BSFixedString_dtor((uint64_t)(aP1));
-  return value1 + -1;
+  return value1 - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedManualSelectorGeneratorData
 
@@ -2813,7 +2809,7 @@ public:
 
 
 BShkbUtils::SavedManualSelectorGeneratorData::SavedManualSelectorGeneratorData(BSFixedString const& arCurrentGeneratorName, short aCurrentGeneratorIndex, unsigned int aActiveTransitionInfoArrayIndex, unsigned int aNumActiveTransitions)
-    : CurrentGeneratorName(arCurrentGeneratorName), CurrentGeneratorIndex((short)aCurrentGeneratorIndex), ActiveTransitionInfoArrayIndex((unsigned short)aActiveTransitionInfoArrayIndex), NumActiveTransitions((unsigned short)aNumActiveTransitions)
+    : CurrentGeneratorName(arCurrentGeneratorName), CurrentGeneratorIndex(aCurrentGeneratorIndex), ActiveTransitionInfoArrayIndex((unsigned short)aActiveTransitionInfoArrayIndex), NumActiveTransitions((unsigned short)aNumActiveTransitions)
 {
 }
 }   // namespace ns_BShkbUtils_SavedManualSelectorGeneratorData_ctor_BSFixedString
@@ -2991,13 +2987,11 @@ extern uint64_t BSTObjectArena_Reserve_SavedDirectAtModifierData(void);
 
 int BSTObjectArena_Add_SavedDirectAtModifierData(BSTObjectArena* self,uint64_t arElem)
 {
-  int64_t savedDirectAtModifierData;
-
-  savedDirectAtModifierData = BSTObjectArena_Reserve_SavedDirectAtModifierData();
+  int64_t savedDirectAtModifierData = BSTObjectArena_Reserve_SavedDirectAtModifierData();
   if (savedDirectAtModifierData != 0) {
-    BSTTuple_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor((uint64_t)(savedDirectAtModifierData), (uint64_t)(arElem));
+    BSTTuple_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor((uint64_t)(savedDirectAtModifierData), arElem);
   }
-  return static_cast<int>(self->Size) + -1;
+  return static_cast<int>(self->Size) - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedDirectAtModifierData
 
@@ -3010,13 +3004,11 @@ extern uint64_t BSTObjectArena_Reserve_SavedStateMachineData(void);
 
 int BSTObjectArena_Add_SavedStateMachineData(BSTObjectArena* self,uint64_t arElem)
 {
-  int64_t savedStateMachineData;
-
-  savedStateMachineData = BSTObjectArena_Reserve_SavedStateMachineData();
+  int64_t savedStateMachineData = BSTObjectArena_Reserve_SavedStateMachineData();
   if (savedStateMachineData != 0) {
-    BSTTuple_BSFixedString_BShkbUtils_SavedStateMachineData_ctor((uint64_t)(savedStateMachineData), (uint64_t)(arElem));
+    BSTTuple_BSFixedString_BShkbUtils_SavedStateMachineData_ctor((uint64_t)(savedStateMachineData), arElem);
   }
-  return static_cast<int>(self->Size) + -1;
+  return static_cast<int>(self->Size) - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedStateMachineData
 
@@ -3029,13 +3021,11 @@ extern uint64_t BSTObjectArena_Reserve_SavedTweenerModifierData(void);
 
 int BSTObjectArena_Add_SavedTweenerModifierData(BSTObjectArena* self,uint64_t arElem)
 {
-  int64_t savedTweenerModifierData;
-
-  savedTweenerModifierData = BSTObjectArena_Reserve_SavedTweenerModifierData();
+  int64_t savedTweenerModifierData = BSTObjectArena_Reserve_SavedTweenerModifierData();
   if (savedTweenerModifierData != 0) {
-    BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_BShkbSaveLoadUtils((uint64_t)(savedTweenerModifierData), (uint64_t)(arElem));
+    BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_BShkbSaveLoadUtils((uint64_t)(savedTweenerModifierData), arElem);
   }
-  return static_cast<int>(self->Size) + -1;
+  return static_cast<int>(self->Size) - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedTweenerModifierData
 
@@ -3045,13 +3035,11 @@ extern uint64_t BSTObjectArena_Reserve_SavedActiveTransitionInfo(void);
 
 int BSTObjectArena_Add_SavedActiveTransitionInfo(layout::BSTObjectArena_SavedActiveTransitionInfo* self,uint64_t arElem)
 {
-  int64_t savedActiveTransitionInfo;
-
-  savedActiveTransitionInfo = BSTObjectArena_Reserve_SavedActiveTransitionInfo();
+  int64_t savedActiveTransitionInfo = BSTObjectArena_Reserve_SavedActiveTransitionInfo();
   if (savedActiveTransitionInfo != 0) {
-    BShkbUtils_SavedActiveTransitionInfo_ctor((uint64_t)(savedActiveTransitionInfo), (uint64_t)(arElem));
+    BShkbUtils_SavedActiveTransitionInfo_ctor((uint64_t)(savedActiveTransitionInfo), arElem);
   }
-  return static_cast<int>(self->Size) + -1;
+  return static_cast<int>(self->Size) - 1;
 }
 
 // @f4 0x141733b40  bscore/BSTObjectArena.h:176
@@ -3254,8 +3242,7 @@ void BSTScatterTableBase_GetAtImpl_SavedManualSelectorGeneratorData(BSTScatterTa
   uint32_t buffer8 [2];
 
   BSCRC32_GenerateCRC_uint64((uint64_t)(buffer8), (uint64_t)(aKey->pData), (uint64_t)(0));
-  BSTScatterTableKernel_GetAt_SavedManualSelectorGeneratorData((uint64_t)(self), (uint64_t)(self->pTable), (uint64_t)(buffer8[0]), (uint64_t)(aKey), (uint64_t)(aValue));
-  return;
+  BSTScatterTableKernel_GetAt_SavedManualSelectorGeneratorData((uint64_t)(self), (uint64_t)(self->pTable), (uint64_t)(buffer8[0]), (uint64_t)(aKey), aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SavedManualSelectorGeneratorData
 
@@ -4063,9 +4050,7 @@ extern uint64_t hkbStateMachine_getStateIndex(void);
 
 uint64_t hkbStateMachine_getStateInfoById_BShkbSaveLoadUtils(int64_t self)
 {
-  int stateIndex;
-
-  stateIndex = (int)hkbStateMachine_getStateIndex();
+  int stateIndex = (int)hkbStateMachine_getStateIndex();
   return *(uint64_t *)(*(int64_t *)&((fields::hkbStateMachine *)self)->m_states_m_data + (int64_t)stateIndex * 8);
 }
 }   // namespace ns_hkbStateMachine_getStateInfoById_BShkbSaveLoadUtils

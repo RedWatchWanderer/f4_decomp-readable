@@ -384,9 +384,8 @@ extern "C" void* imp_InitializeCriticalSection;
 
 extern "C" NiSmallObjectAllocator* NiSmallObjectAllocator_ctor(NiSmallObjectAllocator* self)
 {
-    uint8_t* rbx;
     int edi = 0xff;
-    rbx = reinterpret_cast<uint8_t*>(self) + 0x10;
+    uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0x10;
     do {
         *reinterpret_cast<void**>(rbx - 0x10) = nullptr;
         *(rbx - 8) = 0;

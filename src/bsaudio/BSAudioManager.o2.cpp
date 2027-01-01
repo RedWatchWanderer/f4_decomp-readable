@@ -243,7 +243,7 @@ void DeferMessage(BSSoundMessage* arMsgToDefer) {
                         if (type == 0x12 && node->word4 == 0x18)
                             node->flags = (node->flags & 0x80000018) | 0x18;
                         else
-                            node->flags = node->flags & 0x80000000;
+                            node->flags &= 0x80000000;
                     }
                 }
                 node = node->pNext;
@@ -1900,8 +1900,8 @@ struct vc0 {
 
 bool BSISoundOutputModel_GetUseSoSDelay(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((vc0*)((__int64)(self)))->DoGetUseSoSDelay();
+    (*(__int64*)((char*)(self)));
+    return ((vc0*)(self))->DoGetUseSoSDelay();
 }
 
 // @f4 0x141ae4bc0  bsaudio/BSSoundMessage.h:73
@@ -2110,10 +2110,10 @@ struct BSGameSound
 
 unsigned char BSGameSound::IsFinishedOneShot()
 {
-	if (((unsigned char)(uiSoundTypeFlags >> 4) & 1))
+	if ((unsigned char)(uiSoundTypeFlags >> 4) & 1)
 	{
 	unsigned int u982 = uiStateFlags;
-	if (((unsigned char)(u982 >> 8) & 1))
+	if ((unsigned char)(u982 >> 8) & 1)
 	{
 	if (!((unsigned char)(u982 >> 7) & 1))
 	{
@@ -2169,7 +2169,7 @@ uint32_t BSGameSound::BSGameSound_IsOneShot() const
 // @f4 0x141ae5510  bsaudio/BSGameSound.h:156
 // src: PDB 1.10.155 name BSGameSound::IsOpening; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t BSGameSound_IsOpening(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[38]) & 0x1;
+    return fields[38] & 0x1;
 }
 
 // @f4 0x141ae5520  bsaudio/BSGameSound.h:186
@@ -2594,14 +2594,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace BSAudioUtil {
+class MasterVolumeChangedEvent;
+}
 class BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent* source) = 0;
+    virtual int ProcessEvent(const BSAudioUtil::MasterVolumeChangedEvent* event, BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2614,12 +2616,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_Notify(const BSAudioUtil::MasterVolumeChangedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent::BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent::BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_Notify(const BSAudioUtil::MasterVolumeChangedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2663,7 +2665,7 @@ void* BSGameSound_QDebugIdentifier()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -5078,14 +5080,14 @@ uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVOb
 {
     uint64_t outputValue1;
     NiAVObject* value151 = self->spData.m_pObject;
-    if (!(value151 == 0)) {
+    if (value151 != 0) {
         outputValue1 = reinterpret_cast<uint64_t>(value151);
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
         NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value491 = outputValue1;
-        if (!(value491 == 0)) {
+        if (value491 != 0) {
             const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
-            if (!(atomicValue591 != 0)) {
+            if (atomicValue591 == 0) {
                 const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value491);
                 reinterpret_cast<DispatchInterface_44*>(value491)->DeleteThis();
             }
@@ -5096,7 +5098,7 @@ uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVOb
     if (value711 == value751) {
         return reinterpret_cast<uint64_t>(value751);
     } else {
-        if (!(value751 == 0)) {
+        if (value751 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value751)->value);
         }
         self->spData.m_pObject = value751;

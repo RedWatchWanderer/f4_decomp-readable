@@ -42,7 +42,7 @@ template <class T, class Allocator> class BSTArray;
 
 // @f4 0x1407d3150  shared/water/BGSWaterAudio.cpp:115
 namespace ns_BGSWaterAudio_ctor {
-struct TerrainManager;
+struct BGSWaterAudio;
 
 // The allocator that keeps a bounded array's first elements inside itself.  src: RTTI
 template <unsigned int InlineBytes>
@@ -55,7 +55,7 @@ typedef BSTSmallArrayHeapAllocator<108> EntryStorage;
 typedef BSTArrayAllocatorFunctor<EntryStorage> EntryAllocator;
 
 extern __declspec(thread) int32_t etMemContextS;
-extern TerrainManager* BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
+extern BGSWaterAudio* BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
 extern EntryStorage WaterPointsA;
 extern uint32_t WaterPointsA_iSize;
 extern uint32_t uiWaterAudioSamplePointsToUse_uValue_str;
@@ -82,7 +82,7 @@ struct AllocationContextScope {
 };
 
 // Opens the terrain entry table for a new manager and reports whether it was rebuilt.
-TerrainManager* BGSWaterAudio_ctor(TerrainManager* manager)
+BGSWaterAudio* BGSWaterAudio_ctor(BGSWaterAudio* manager)
 {
     BSTSingletonSDMBase_pinstanceS_BGSWaterAudio = manager;
     AllocationContextScope scope;
@@ -320,7 +320,7 @@ void BSTArray_ConditionalRemove_lambda_65388e11(SampleArray& points, SampleStats
             } else {
                 unsigned index = static_cast<unsigned>(it.pCurrent - (points.local ? points.stored : points.heap));
                 if (points.count.size == 1) {
-                    if ((points.local ? points.stored : points.heap)) points.count.size = 0;
+                    if (points.local ? points.stored : points.heap) points.count.size = 0;
                 } else {
                     unsigned remaining = points.count.size - index - 1;
                     points.count.MoveItems((points.local ? points.stored : points.heap), index, index + 1, remaining, sizeof(SamplePoint));
@@ -925,7 +925,7 @@ unsigned int UnderwaterCategoryManipulator_operator_call(Object* apThis, Arg1* a
 	{
 	if (!((unsigned char)(apArg1->iFormFlags >> 5) & 1))
 	{
-	if ((apArg1->u60 & 1))
+	if (apArg1->u60 & 1)
 	{
 	BSSoundCategoryHandle_ctor(&kLocal10, &apArg1->k30);
 	if (apThis->bMute)
@@ -1303,14 +1303,14 @@ template NiNode* const& BSTScatterTableEntry<NiNode*, BSTArray<BSSoundHandle, BS
 
 // @f4 0x1407d5e00  shared/tesforms/gameplay/BGSSoundCategory.h:87
 // Stand-in for the object whose flag word at 0x60 is tested.
-struct FlagWord
+struct BGSSoundCategory
 {
     uint8_t unk00[0x60];
     uint32_t uiAppFlags;                 // 0x60
 };
 
 // Reports whether the low flag bit is set.
-int32_t BGSSoundCategory_QMuteWhenSubmerged(const FlagWord* self)
+int32_t BGSSoundCategory_QMuteWhenSubmerged(const BGSSoundCategory* self)
 {
     return self->uiAppFlags & 1;
 }

@@ -1191,7 +1191,7 @@ struct HitData
 
 void HitData::SetAllDamageToZero()
 {
-	uiFlags = uiFlags & ~(HitData_Flag::HD_CRITICAL | HitData_Flag::HD_CRITICAL_ON_DEATH | HitData_Flag::HD_FATAL | HitData_Flag::HD_DISMEMBER_LIMB | HitData_Flag::HD_EXPLODE_LIMB | HitData_Flag::HD_CRIPPLE_LIMB);
+	uiFlags &= ~(HitData_Flag::HD_CRITICAL | HitData_Flag::HD_CRITICAL_ON_DEATH | HitData_Flag::HD_FATAL | HitData_Flag::HD_DISMEMBER_LIMB | HitData_Flag::HD_EXPLODE_LIMB | HitData_Flag::HD_CRIPPLE_LIMB);
 	u90 = 0;
 	fTargetedLimbDamage = 0;
 	ua4 = 0;
@@ -1362,35 +1362,31 @@ void HitData_Copy(uint8_t* self, uint8_t* arSource)
 {
     uint64_t v0;
     uint64_t v1;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t t3;
-    uint64_t t4;
     DamageImpactData_operator_assign(self, arSource);
     ((fields::HitData *)self)->hAggressor_iBits = *(uint32_t*)(arSource + 0x40);
     ((fields::HitData *)self)->hTarget_iBits = *(uint32_t*)(arSource + 0x44);
     ((fields::HitData *)self)->hSourceRef_iBits = *(uint32_t*)(arSource + 0x48);
-    t0 = ((uint64_t*)(self + 0x50))[0];
-    t1 = *(uint64_t*)(arSource + 0x50);
-    if ((t0 != t1)) {
-        if ((t1 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+    uint64_t t0 = ((uint64_t*)(self + 0x50))[0];
+    uint64_t t1 = *(uint64_t*)(arSource + 0x50);
+    if (t0 != t1) {
+        if (t1 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
             v0 = t1;
         } else {
             v0 = (uint64_t)0;
         }
         *(uint64_t *)&((fields::HitData *)self)->spAttackData_m_pObject = v0;
-        if ((t0 != (uint64_t)0)) {
+        if (t0 != (uint64_t)0) {
             ((NiRefObject *)t0)->DecRefCount();
         }
     }
     BGSObjectInstance_operator_assign((self + 0x58), (arSource + 0x58));
     *(uint64_t *)&((fields::HitData *)self)->pCriticalEffect = *(uint64_t*)(arSource + 0x68);
     *(uint64_t *)&((fields::HitData *)self)->pHitEffect = *(uint64_t*)(arSource + 0x70);
-    t3 = *(uint64_t*)(arSource + 0x78);
-    t4 = ((uint64_t*)(self + 0x78))[0];
-    if ((t3 != t4)) {
-        if ((t3 != (uint64_t)0)) {
+    uint64_t t3 = *(uint64_t*)(arSource + 0x78);
+    uint64_t t4 = ((uint64_t*)(self + 0x78))[0];
+    if (t3 != t4) {
+        if (t3 != (uint64_t)0) {
             _InterlockedIncrement((long*)(uint8_t*)t3);
             v1 = t3;
         } else {
@@ -1747,10 +1743,10 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint32_t HitData_lambda_591cfa57_operator_call(lambda_591cfa57* self, TESForm* apwForm, uint64_t auiValue)
 {
-    if (!(apwForm == 0)) {
-        if (!(static_cast<uint32_t>(auiValue) == 0)) {
+    if (apwForm != 0) {
+        if (static_cast<uint32_t>(auiValue) != 0) {
             const uint8_t value1 = apwForm->cFormType;
-            if (!(value1 != 12)) {
+            if (value1 == 12) {
                 const uint64_t value2 = reinterpret_cast<uint64_t>(self->afDamageMultiplier);
                 const uint64_t value3 = reinterpret_cast<uint64_t>(self->apTarget);
                 const uint64_t value4 = TaskQueueInterface_pInstance;

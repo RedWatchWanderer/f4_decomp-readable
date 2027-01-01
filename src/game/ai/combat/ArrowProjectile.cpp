@@ -550,20 +550,20 @@ class AlchemyItem : public TESForm
 {
 };
 
-struct RecordReader;
-struct AlchemyRecord;
+struct BGSLoadFormBuffer;
+struct ArrowProjectile;
 
 struct AlchemyReference
 {
     AlchemyItem* pPoison;
 };
 
-void MissileProjectile_LoadGame(AlchemyRecord* record, RecordReader* reader);
-void BGSLoadGameBuffer_LoadFormID(RecordReader* reader, uint32_t* formId);
+void MissileProjectile_LoadGame(ArrowProjectile* record, BGSLoadFormBuffer* reader);
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* reader, uint32_t* formId);
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 bool TESForm_IsCreated(AlchemyItem* item);
 
-void ArrowProjectile_LoadGame(AlchemyRecord* record, RecordReader* apLoadGameBuffer)
+void ArrowProjectile_LoadGame(ArrowProjectile* record, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     MissileProjectile_LoadGame(record, apLoadGameBuffer);
     uint32_t formId = 0;

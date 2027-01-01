@@ -276,10 +276,10 @@ uint32_t * PatrolActorPackageData_GetInitialReferenceForSetup(uint32_t *argument
   if (apPack->pPackLoc != 0) {
     ref = PackageLocation_GetLocReference(apPack->pPackLoc);
   }
-  if (ref.p == (TESObjectREFR *)0x0) {
+  if (ref.p == nullptr) {
     ref = TESObjectREFR_GetLinkedRef(apActor, (BGSKeyword *)0x0);
   }
-  if (ref.p != (TESObjectREFR *)0x0) {
+  if (ref.p != nullptr) {
     handle = (uint32_t *)TESObjectREFR_GetHandle((uint64_t)(ref.p), (uint64_t)(buffer8));
     *argument1 = *handle;
   }

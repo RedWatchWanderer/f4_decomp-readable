@@ -651,7 +651,6 @@ void BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
 void BSSystemFileStreamer_SetThreadAffinityEnabled(void)
 {
     BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
-    return;
 }
 }   // namespace ns_BSSystemFileStreamer_SetThreadAffinityEnabled
 
@@ -3606,7 +3605,6 @@ void BSTIntrusiveRBTree_Insert_PrioAccess(BSSystemFileStreamer::ControlRequest*&
     unsigned __int64 k = ((unsigned __int64)apInsertNode->uiPriority << 32) | apInsertNode->ArrivalID;
     bool found = false;
     BSSystemFileStreamer::ControlRequest* pparent;
-    BSSystemFileStreamer::ControlRequest* parent;
     while (true)
     {
         unsigned __int64 kn = ((unsigned __int64)pRight->uiPriority << 32) | pRight->ArrivalID;
@@ -3626,7 +3624,7 @@ void BSTIntrusiveRBTree_Insert_PrioAccess(BSSystemFileStreamer::ControlRequest*&
             return;
     }
 
-    parent = pparent;
+    BSSystemFileStreamer::ControlRequest* parent = pparent;
     if (!found)
     {
         BSSystemFileStreamer::ControlRequest* pcurrent = apInsertNode;
@@ -3840,18 +3838,20 @@ void BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons(Object* apArg1, BSS
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons
 
 // @f4 0x141b4c140  bssystem/BSSystemFileStreamer.h:98
-struct UnkObject {
+namespace BSSystemFileStreamer {
+struct AsyncParams {
     uint64_t pEventFlag;
     void* uiRead;
 };
+}
 
-void* BSSystemFileStreamer_AsyncParams_QBytesRead(UnkObject* self) {
+void* BSSystemFileStreamer_AsyncParams_QBytesRead(BSSystemFileStreamer::AsyncParams* self) {
     return self->uiRead;
 }
 
 // @f4 0x141b4c150  bssystem/BSSystemFileStreamer.h:96
 // src: reasoned layout: two 32-bit positions
-struct Queue {
+struct BSSystemFileStreamer_AsyncParams {
     char unk00[0x10];
     volatile unsigned int uiSignal;   // 10
     unsigned int uiPriority;  // 14
@@ -3859,7 +3859,7 @@ struct Queue {
 };
 
 // src: reasoned; true when the two positions are equal (empty). Name unknown.
-bool BSSystemFileStreamer_AsyncParams_QCompleted(const Queue* queue)
+bool BSSystemFileStreamer_AsyncParams_QCompleted(const BSSystemFileStreamer_AsyncParams* queue)
 {
     return queue->uiSignal == queue->uiSignalsToWait;
 }
@@ -3937,8 +3937,8 @@ void BSSystemFile::ReadAt(unsigned __int64 apvBuffer, unsigned __int64 auiBytes,
 {
 	unsigned __int64 doReadAt = BSSystemFile_DoReadAt(this, apvBuffer, auiBytes, auiPos, auiRead);
 	unsigned __int64 v0 = doReadAt;
-	uiFlags = uiFlags & 0x80000000;
-	uiFlags = uiFlags | (unsigned int)v0;
+	uiFlags &= 0x80000000;
+	uiFlags |= (unsigned int)v0;
 }
 }   // namespace ns_BSSystemFile_ReadAt
 
@@ -3962,9 +3962,7 @@ void BSSystemFileStreamer_Streamer_WaitOnSignalCount(void*, uint8_t*, uint32_t, 
 
 bool BSSystemFileStreamer_Streamer_ReadAt(void* object, void* apFile, void* arID, void* apBuffer, uint64_t aSize, uint64_t aOffset, AsyncParams* arParams)
 {
-    bool bresult;
-
-    bresult = BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(object, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, arParams->unknown010, &arParams->uiSignalsToWait, arParams->unknown008, arParams->bCache, arParams->pEventFlag);
+    bool bresult = BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(object, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, arParams->unknown010, &arParams->uiSignalsToWait, arParams->unknown008, arParams->bCache, arParams->pEventFlag);
     if (bresult)
     {
         BSSystemFileStreamer_Streamer_WaitOnSignalCount(object, arParams->unknown010, arParams->uiSignalsToWait, arParams->bCache, arParams->pEventFlag);
@@ -4053,7 +4051,6 @@ __int64 BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(__int64, __in
 
 __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreamer_Streamer* self, __int64 apReq)
 {
-
     __int64 v1005;
     __int64 v1006;
 
@@ -4063,33 +4060,33 @@ __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreame
     __int64 v1024;
     __int64 v1004;
     auto t1 = reinterpret_cast<__int64>(self->pControlRequestQueue);
-    v1004 = (__int64)(t1);
-    v1005 = (__int64)((__int64)(apReq));
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(apReq))));
+    v1004 = t1;
+    v1005 = apReq;
+    v1006 = *(__int64*)((char*)(apReq));
     __int64 v1007;
-    v1007 = (__int64)(*(__int64*)((char*)(v1006) + 112));
+    v1007 = *(__int64*)((char*)(v1006) + 112);
     {
       __int64 v1008;
-    v1008 = (__int64)(*(__int64*)((char*)(v1006) + 64));
-    v1009 = (__int64)(v1004 + (__int64)1376768);
-    v1014 = (__int64)BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer((__int64)(v1009), (__int64)(v1006));
+    v1008 = *(__int64*)((char*)(v1006) + 64);
+    v1009 = v1004 + (__int64)1376768;
+    v1014 = BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(v1009, v1006);
     if (v1007 != (__int64)0) {
         uival = (unsigned int)(*(int*)((char*)(v1007)));
         {
               __int64& v1014_in1 = v1014;
               unsigned int& v1023_in1 = uival;
               __int64& v1007_in1 = v1007;
-              v1014_in1 = (unsigned int)(v1023_in1 + (unsigned int)1);
+              v1014_in1 = v1023_in1 + (unsigned int)1;
               *(int*)((char*)(v1007_in1)) = (int)((unsigned int)(v1014_in1));
           }
     }
     if (v1008 != (__int64)0) {
-        v1024 = (__int64)(*(__int64*)((char*)(v1008)));
-        v1014 = (__int64)((__int64 (*)(__int64))((__int64)(*(__int64*)imp_SetEvent)))((__int64)(v1024));
+        v1024 = *(__int64*)((char*)(v1008));
+        v1014 = ((__int64 (*)(__int64))(*(__int64*)imp_SetEvent))(v1024);
     }
     }
-    *(__int64*)((char*)(v1005)) = (__int64)((__int64)0);
-    return (__int64)(v1014);
+    *(__int64*)((char*)(v1005)) = (__int64)0;
+    return v1014;
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest
 
@@ -4455,7 +4452,7 @@ void BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(unsigned __int6
 
 void BSSystemFileStreamer_Streamer_Request_AsyncParams(unsigned __int64 auiArg0, unsigned __int64 apFile, unsigned __int64 arID, unsigned __int64 apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, AsyncParams* arParams)
 {
-	BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(auiArg0, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, &arParams->uiSignal, &arParams->uiSignalsToWait, &arParams->uiRead, (unsigned char)arParams->bCache, arParams->pEventFlag);
+	BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(auiArg0, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, &arParams->uiSignal, &arParams->uiSignalsToWait, &arParams->uiRead, arParams->bCache, arParams->pEventFlag);
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_Request_AsyncParams
 
@@ -5756,7 +5753,7 @@ bool BSSystemFileStreamer::Streamer::ServiceRequestFromCache(
         char* pDest = apReq->pDest;
         if (pDest)
         {
-            memcpy_s(pDest, (size_t)uitocopy, (char*)apEntry->pBuffer + off, (size_t)uitocopy);
+            memcpy_s(pDest, uitocopy, (char*)apEntry->pBuffer + off, uitocopy);
             apReq->pDest += uitocopy;
         }
     }
@@ -5834,7 +5831,6 @@ unsigned int Streamer::ServiceRequestsFromCache(Entry* apEntry)
 {
     unsigned int result = 0;
     ControlRequest* pWaiting = apEntry->pWaiting;
-    ControlRequest* found;
     ControlRequest* preq = pWaiting;
 
     for (; pWaiting != nullptr; preq = pWaiting)
@@ -5852,7 +5848,7 @@ unsigned int Streamer::ServiceRequestsFromCache(Entry* apEntry)
     FileKey key;
     key.Offset = pageKey;
     key.FileID = fileID;
-    found = BSTIntrusiveRBTree_Search_BSSystemFileStreamer(pFileTree, &key);
+    ControlRequest* found = BSTIntrusiveRBTree_Search_BSSystemFileStreamer(pFileTree, &key);
     preq = found;
 
     while (found != nullptr)
@@ -6203,12 +6199,11 @@ void BSSystemFileStreamer_Streamer_UpdateFileVersion(layout::BSSystemFileStreame
     value1 = reinterpret_cast<int64_t>(&self->FileVersionProtect);
     BSReadWriteLock_LockForRead((uint64_t)(value1));
     value2 = (int64_t *)(reinterpret_cast<int64_t>(self->FileVersionA.pBuffer) + (uint64_t)arFileID->uiID * 8);
-_InterlockedIncrement64((__int64 *)(value2));
+_InterlockedIncrement64(value2);
     if (value1 != 0) {
       BSReadWriteLock_UnlockRead((uint64_t)(value1));
     }
   }
-  return;
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_UpdateFileVersion
 

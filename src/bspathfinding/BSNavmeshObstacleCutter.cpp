@@ -192,7 +192,7 @@ bool BSNavmeshObstacleCutter::ResetNavmesh(BSNavmesh& arNavmesh, BSNavmeshObstac
     }
     unsigned short first = static_cast<unsigned short>(arUndoData.iFirstAddedTriangleIndex);
     unsigned short count = static_cast<unsigned short>(arUndoData.iAddedTriangleCount);
-    count = count + first;
+    count += first;
     unsigned short last = count - 1;
     arNavmesh.RemovePrecutsForTriangleRange(first, last);
     arNavmesh.ClearPortalSwapsForTriangleRange(first, last);

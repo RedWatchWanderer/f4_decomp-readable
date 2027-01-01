@@ -128,14 +128,14 @@ struct Owner;
 // src: reasoned name
 struct Source;
 // src: reasoned name
-struct Settings;
+struct EffectItem;
 // The created object (0xe8 bytes).  src: reasoned name
 struct Created;
 
-Created* JetpackEffect_ctor(void* memory, Owner* owner, Source* source, Settings* settings) throw();
+Created* JetpackEffect_ctor(void* memory, Owner* owner, Source* source, EffectItem* settings) throw();
 
 // Creates the object in allocation context 0x5c.
-Created* JetpackEffect_Instantiate(Owner* apCaster, Source* apSpell, Settings* apEffect)
+Created* JetpackEffect_Instantiate(Owner* apCaster, Source* apSpell, EffectItem* apEffect)
 {
     AllocationContextScope scope(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)

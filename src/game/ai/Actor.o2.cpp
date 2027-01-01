@@ -691,9 +691,9 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void Actor_AddFollower(uint64_t self, Actor* apFollower, float afIntendedDistance)
 {
     uint32_t outputValue1;
-    if (!(reinterpret_cast<uint64_t>(apFollower) == 0)) {
+    if (reinterpret_cast<uint64_t>(apFollower) != 0) {
         const uint32_t value101 = apFollower->m_uiRefCount;
-        if (!((value101 & 0x3ff) != 0)) {
+        if ((value101 & 0x3ff) == 0) {
             const uint32_t value301 = BSUntypedPointerHandle_21_5_hNull;
             outputValue1 = value301;
         } else {
@@ -1069,7 +1069,7 @@ unsigned char Actor_IsInCombatWithActor(Actor*, unsigned __int64);
 
 unsigned char Actor::GetCanDoFavor(bool abWhileDown)
 {
-	if (((unsigned char)(uiFlags >> 7) & 1))
+	if ((unsigned char)(uiFlags >> 7) & 1)
 	{
 	unsigned char inCombatWithActor = Actor_IsInCombatWithActor(this, pPlayer);
 	if (!(unsigned char)inCombatWithActor)
@@ -1251,11 +1251,9 @@ extern "C" char Actor_IsInvulnerable(char* thisptr)
 	typedef char (*VFunc48)(void*);
 	typedef char (*VFunc3F0)(void*);
 	char* actor;
-	char* subObj;
-	void** vtbl;
 
-	subObj = *(char**)(thisptr - 0x30);
-	vtbl = *(void***)(subObj + 0x68);
+	char* subObj = *(char**)(thisptr - 0x30);
+	void** vtbl = *(void***)(subObj + 0x68);
 	if (((VFunc48)vtbl[9])(subObj + 0x68) != 0) {
 		goto ret1;
 	}
@@ -3092,24 +3090,23 @@ bool Actor::CanDetectActor(Actor * apTarget)
     uint8_t *this_00;
     bool v1;
     int v2;
-    uint8_t *this_01;
     uint8_t *this_02;
     uint8_t *v3;
     short v4;
 
-    this_01 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x790)))(self);
-    if (this_01 != (uint8_t *)0x0) {
+    uint8_t *this_01 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x790)))(self);
+    if (this_01 != nullptr) {
         v1 = ((CombatGroup *)(this_01))->IsTarget((Actor *)(a1));
         if (v1) {
             v2 = ((CombatGroup *)(this_01))->GetTargetDetectionLevel((Actor *)(a1));
             goto LAB;
         }
     }
-    if (((a1 != (uint8_t *)0x0) && (this_00 = *(uint8_t **)(self + 0x300), this_00 != (uint8_t *)0x0)) && (this_00[0xdf] == (uint8_t)0x0)) {
+    if (((a1 != nullptr) && (this_00 = *(uint8_t **)(self + 0x300), this_00 != nullptr)) && (this_00[0xdf] == (uint8_t)0x0)) {
         this_02 = ((uint8_t *)(((AIProcess *)(this_00))->CreateActorKnowledge((Actor *)(self), (Actor *)(a1))));
-        if (this_02 != (uint8_t *)0x0) {
+        if (this_02 != nullptr) {
             v3 = ((uint8_t *)(((ActorKnowledge *)(this_02))->RequestDetectionState((DETECTION_PRIORITY)(2))));
-            if (v3 != (uint8_t *)0x0) {
+            if (v3 != nullptr) {
                 v4 = *(short *)(v3 + 0x4e);
                 if (*(short *)(v3 + 0x4c) > *(short *)(v3 + 0x4e)) {
                     v4 = *(short *)(v3 + 0x4c);
@@ -4002,7 +3999,6 @@ void Actor_RequestFlight();
 void Actor_RequestStopHover(void)
 {
     Actor_RequestFlight();
-    return;
 }
 
 // @f4 0x140dad130  game/ai/Actor.cpp:30533
@@ -4011,7 +4007,6 @@ void Actor_HasRequestedFlight();
 void Actor_HasRequestedStopHover(void)
 {
     Actor_HasRequestedFlight();
-    return;
 }
 
 // @f4 0x140dad2a0  game/ai/Actor.cpp:30569
@@ -5406,8 +5401,6 @@ bool Actor_CalculatePredictedPathLocation(uint8_t* self, float afLookAheadTime, 
 {
     uint64_t newStartPos[2];
     uint64_t l48[6];
-    uint8_t* currentActorMover;
-    bool pathing;
     uint64_t t2;
     uint64_t t3;
     uint64_t r4;
@@ -5420,22 +5413,22 @@ bool Actor_CalculatePredictedPathLocation(uint8_t* self, float afLookAheadTime, 
     uint8_t* niPoint;
     float radius;
     bool validLocation;
-    currentActorMover = Actor_GetCurrentActorMover(self);
-    pathing = ActorMover_IsPathing(currentActorMover);
-    if (((uint8_t)pathing != (uint8_t)0x0)) {
+    uint8_t* currentActorMover = Actor_GetCurrentActorMover(self);
+    bool pathing = ActorMover_IsPathing(currentActorMover);
+    if ((uint8_t)pathing != (uint8_t)0x0) {
         t2 = *(uint64_t *)&((fields::Actor *)self)->spMovementController_pPtr;
-        if ((t2 != (uint64_t)0)) {
+        if (t2 != (uint64_t)0) {
             t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
             r4 = (uint64_t)((MovementControllerNPC *)t2)->GetInterface(*(const BSFixedString *)IMovementQueryPathFollowing_TypeString);
             t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x18);
-            if ((r4 != (uint64_t)0)) {
+            if (r4 != (uint64_t)0) {
                 t6 = *(uint64_t*)((uint8_t*)(uint8_t*)r4);
                 r7 = ((uint64_t (*)(uint64_t, float, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x58))(r4, afLookAheadTime, ((uint8_t*)newStartPos));
-                if (((uint8_t)r7 != (uint8_t)0x0)) {
+                if ((uint8_t)r7 != (uint8_t)0x0) {
                     t8 = *(uint64_t*)((uint8_t*)(uint8_t*)r4);
                     r9 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t8 + 0xb8))(r4);
                     t10 = *(uint8_t**)((uint8_t*)(uint8_t*)t8 + 0xb8);
-                    if ((r9 != (uint64_t)0)) {
+                    if (r9 != (uint64_t)0) {
                         niPoint = BSPathingLocation_ctor_NiPoint3(((uint8_t*)l48), ((uint8_t*)newStartPos), (uint8_t*)r9);
                         BSPathingLocation_operator_assign(arOutPredictedLocation, niPoint);
                         BSPathingLocation_dtor(((uint8_t*)l48));
@@ -5941,9 +5934,7 @@ void ActorMover_SetLookAtTarget(void*, float, float, float, float);  // ActorMov
 
 void Actor_SetLookAtTarget(Actor* object, float afAngle, float afAngleTolerance, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration)
 {
-    void* entry;
-
-    entry = Actor_GetCurrentActorMover(object);
+    void* entry = Actor_GetCurrentActorMover(object);
     ActorMover_SetLookAtTarget(entry, afAngle, afAngleTolerance, afNormalizedRotationSpeed, afNormalizedRotationAcceleration);
 }
 }   // namespace ns_Actor_SetLookAtTarget
@@ -6866,7 +6857,7 @@ float Actor::CalculateCachedWidth()
 
     float negX = -boundMin.x;
     float w = (boundMax.x > negX) ? boundMax.x : negX;
-    w = w * 2.0f;
+    w *= 2.0f;
     float fresult = 32.0f;
     if (w > 0.0f) {
         fresult = TESObjectREFR_GetScale(this) * w;
@@ -6915,7 +6906,7 @@ float Actor::Actor_CalculateCachedLength()
 
     float negX = -v2.x;
     float w = (boundMax.x > negX) ? boundMax.x : negX;
-    w = w * 2.0f;
+    w *= 2.0f;
     float fresult = 32.0f;
     if (w > 0.0f) {
         fresult = TESObjectREFR_GetScale(this) * w;
@@ -12333,8 +12324,8 @@ struct Actor
 
 void Actor::SetStance(unsigned int aeStance)
 {
-	u134 = u134 & 0xffffc7ff;
-	u134 = u134 | (((unsigned int)aeStance & 7) << 0xb);
+	u134 &= 0xffffc7ff;
+	u134 |= (((unsigned int)aeStance & 7) << 0xb);
 }
 }   // namespace ns_Actor_SetStance
 
@@ -14492,18 +14483,17 @@ void AnimationFileManagerSingleton_CancelAllLoadingIdlesForGraphManager(__int64,
 
 void Actor_PostChangeAnimationManager(__int64 obj, layout::BSTSmartPointer_BSAnimationGraphManager* arspNewAnimGraphMgr, layout::BSTSmartPointer_BSAnimationGraphManager* arspOldAnimGraphMgr)
 {
-    __int64 ptr;
     BSAnimationGraphManager* value;
     __int64 ptr2;
     __int64 value2;
     __int64 value3;
     __int64 value4;
-    ptr = obj;
+    __int64 ptr = obj;
     TESObjectREFR_PostChangeAnimationManager();
     if (arspNewAnimGraphMgr->pPtr == 0) {
         value = arspOldAnimGraphMgr->pPtr;
         if (value == 0) return;
-        ptr2 = ptr + -72;
+        ptr2 = ptr - 72;
         value2 = (__int64)&value3;
         value3 = ptr2;
         BSAnimationGraphManager_VisitActiveGraph_RemoveSinksVisitor(value, value2);
@@ -14516,7 +14506,6 @@ void Actor_PostChangeAnimationManager(__int64 obj, layout::BSTSmartPointer_BSAni
     if (arspOldAnimGraphMgr->pPtr != 0) {
         AnimationFileManagerSingleton_CancelAllLoadingIdlesForGraphManager(BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton, arspOldAnimGraphMgr);
     }
-    return;
 }
 }   // namespace ns_Actor_PostChangeAnimationManager
 
@@ -15488,7 +15477,6 @@ void TESObjectREFR_ProcessEvent_BGSInventoryListEvent();
 void Actor_ProcessEvent_BGSInventoryListEvent(void)
 {
     TESObjectREFR_ProcessEvent_BGSInventoryListEvent();
-    return;
 }
 }   // namespace ns_Actor_ProcessEvent_BGSInventoryListEvent
 
@@ -16636,13 +16624,11 @@ void BSPathingLocation_dtor(uint64_t);
 void Actor_DoGetPathingLocation(int64_t self,uint64_t arRetLocation)
 
 {
-  uint64_t actor;
   uint8_t value2 [48];
 
-  actor = Pathing_MakePathingLocation_Actor((uint64_t)(BSTSingletonSDMBase_pinstanceS_Pathing),(uint64_t)(value2),(uint64_t)(self + -0x128));
-  BSPathingLocation_operator_assign((uint64_t)(arRetLocation),(uint64_t)(actor));
+  uint64_t actor = Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing,(uint64_t)(value2),(uint64_t)(self - 0x128));
+  BSPathingLocation_operator_assign(arRetLocation,actor);
   BSPathingLocation_dtor((uint64_t)(value2));
-  return;
 }
 }   // namespace ns_Actor_DoGetPathingLocation
 
@@ -17726,7 +17712,6 @@ void IAnimationGraphManagerHolder_NotifyAnimationGraphImpl();
 void Actor_NotifyAnimationGraphImpl(void)
 {
     IAnimationGraphManagerHolder_NotifyAnimationGraphImpl();
-    return;
 }
 }   // namespace ns_Actor_NotifyAnimationGraphImpl
 
@@ -18700,8 +18685,8 @@ float CachedUtils_GetCachedDPS(Actor* arOwner)
 {
     uint64_t v0;
         v0 = (arOwner->pCurrentProcess != (uint64_t)0) ? ((const Acc58_uint64_t*)(arOwner->pCurrentProcess))->Get() : (uint64_t)0;
-    if ((v0 != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) >> (uint8_t)0x3)) & (uint8_t)0x1) == (uint8_t)0x0)) {
+    if (v0 != (uint64_t)0) {
+        if ((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) >> (uint8_t)0x3)) & (uint8_t)0x1) == (uint8_t)0x0) {
             return *(float*)((uint8_t*)(uint8_t*)v0 + 0x10);
         } else {
             return Actor_CalculateCachedDPS(arOwner);
@@ -18728,8 +18713,8 @@ float CachedUtils_GetCachedEyeLevel(Actor* arOwner)
 {
     uint64_t v0;
         v0 = (arOwner->pCurrentProcess != (uint64_t)0) ? ((const Acc58_uint64_t*)(arOwner->pCurrentProcess))->Get() : (uint64_t)0;
-    if ((v0 != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) >> (uint8_t)0x9)) & (uint8_t)0x1) == (uint8_t)0x0)) {
+    if (v0 != (uint64_t)0) {
+        if ((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) >> (uint8_t)0x9)) & (uint8_t)0x1) == (uint8_t)0x0) {
             return *(float*)((uint8_t*)(uint8_t*)v0 + 0x14);
         } else {
             return Actor_CalculateCachedEyeLevel(arOwner);
@@ -18836,7 +18821,6 @@ bool Actor::IsUndead()
 
 // @f4 0x140dc5d10  game/ai/Actor.cpp:471
 namespace ns_CachedUtils_SetCachedRadius {
-
 struct Actor;
 struct AIProcess;
 struct Type2_58;
@@ -18866,7 +18850,7 @@ void CachedUtils_SetCachedRadius(const Actor& arOwner, float afRadius)
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
-	v1->u2c = v1->u2c | 1;
+	v1->u2c |= 1;
 	v1->f0 = afRadius;
 	}
 }
@@ -18874,7 +18858,6 @@ void CachedUtils_SetCachedRadius(const Actor& arOwner, float afRadius)
 
 // @f4 0x140dc5d40  game/ai/Actor.cpp:477
 namespace ns_CachedUtils_SetCachedWidth {
-
 struct AIProcess;
 struct Type2_58;
 
@@ -18898,7 +18881,7 @@ void CachedUtils_SetCachedWidth(const Actor& arOwner, float afWidth)
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
-	v1->u2c = v1->u2c | 2;
+	v1->u2c |= 2;
 	v1->f4 = afWidth;
 	}
 }
@@ -18906,7 +18889,6 @@ void CachedUtils_SetCachedWidth(const Actor& arOwner, float afWidth)
 
 // @f4 0x140dc5d70  game/ai/Actor.cpp:483
 namespace ns_CachedUtils_SetCachedLength {
-
 struct AIProcess;
 struct Type2_58;
 
@@ -18930,7 +18912,7 @@ void CachedUtils_SetCachedLength(const Actor& arOwner, float afLength)
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
-	v1->u2c = v1->u2c | 4;
+	v1->u2c |= 4;
 	v1->f8 = afLength;
 	}
 }
@@ -18938,7 +18920,6 @@ void CachedUtils_SetCachedLength(const Actor& arOwner, float afLength)
 
 // @f4 0x140dc5da0  game/ai/Actor.cpp:489
 namespace ns_CachedUtils_SetCachedForwardLength {
-
 struct AIProcess;
 struct Type2_58;
 
@@ -18962,7 +18943,7 @@ void CachedUtils_SetCachedForwardLength(const Actor& arOwner, float afLength)
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
-	v1->u2c = v1->u2c | 0x8000;
+	v1->u2c |= 0x8000;
 	v1->fc = afLength;
 	}
 }
@@ -18970,7 +18951,6 @@ void CachedUtils_SetCachedForwardLength(const Actor& arOwner, float afLength)
 
 // @f4 0x140dc5dd0  game/ai/Actor.cpp:495
 namespace ns_CachedUtils_SetCachedEyeLevel {
-
 struct AIProcess;
 struct Type2_58;
 
@@ -18994,7 +18974,7 @@ void CachedUtils_SetCachedEyeLevel(const Actor& arOwner, float afEyeLevel)
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
-	v1->u2c = v1->u2c | 0x200;
+	v1->u2c |= 0x200;
 	v1->f14 = afEyeLevel;
 	}
 }
@@ -19047,8 +19027,8 @@ void CachedUtils_SetCachedOwnerIsUndead(Actor* arOwner, bool abVal)
 {
     uint64_t v0;
         v0 = (arOwner->pCurrentProcess != (uint64_t)0) ? ((const Acc58_uint64_t*)(arOwner->pCurrentProcess))->Get() : (uint64_t)0;
-    if ((v0 != (uint64_t)0)) {
-        if ((abVal != (uint8_t)0x0)) {
+    if (v0 != (uint64_t)0) {
+        if (abVal != (uint8_t)0x0) {
             *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x28) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x28) | 4);
             *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) | 0x4000000);
             return;
@@ -19742,7 +19722,7 @@ extern float fWaterKnockdownVelocity_uValue_str;
 
 float CalcVelocityMult(TESRace* apRace)
 {
-    if (!(apRace == 0)) {
+    if (apRace != 0) {
         const uint32_t value91 = apRace->Data.eRaceSize;
         const float callResult221 = AiFormulas_GetWaterKnockdownMult(value91);
         const float value271 = fWaterKnockdownVelocity_uValue_str;
@@ -20607,7 +20587,6 @@ struct Type4_8
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -20784,7 +20763,7 @@ unsigned int Actor_lambda_765c7404_operator_call(Object* apThis, EquippedWeapon*
 	{
 	unsigned int v2 = pweaponData->u18 < apThis->uiinventoryCount->u0 ? pweaponData->u18 : apThis->uiinventoryCount->u0;
 	pweaponData->u18 = v2;
-	apThis->uiinventoryCount->u0 = apThis->uiinventoryCount->u0 - v2;
+	apThis->uiinventoryCount->u0 -= v2;
 	unsigned int u182 = arEquippedWeapon->EquipIndex;
 	unsigned __int64 r0 = apThis->__this->V162(arEquippedWeapon, v1, v2);
 	Actor_AdjustArrowsInQuiver(apThis->__this, r0, u182, 0);

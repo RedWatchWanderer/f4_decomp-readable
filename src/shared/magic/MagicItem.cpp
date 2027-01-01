@@ -445,11 +445,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -532,7 +536,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -690,7 +694,7 @@ bool AlchemyItem::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1344,14 +1348,14 @@ void MagicItem::Preload()
 
 // @f4 0x140078300  shared/magic/MagicItem.cpp:358
 uint8_t MagicItem_IsLoaded(void* self) {
-    void* p = *(void* *)&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
+    void* p = *&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
     if (p) return *(int*)((char*)p + 0x34) == 5;
     return 0;
 }
 
 // @f4 0x140078320  shared/magic/MagicItem.cpp:365
 bool MagicItem_IsLoading(void* self) {
-    void* p = *(void* *)&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
+    void* p = *&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
     return p == nullptr ? false : *(int*)((char*)p + 0x34) != 5;
 }
 
@@ -1385,18 +1389,18 @@ void MagicItem_Unload(ObservedLayout1* typed1)
     const uint32_t value61 = typed1->fieldc0;
     if (!(value61 <= 0)) {
         const uint32_t atomicValue181 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4Atc0*>(reinterpret_cast<uintptr_t>(typed1))->value));
-        if (!(atomicValue181 != 0)) {
+        if (atomicValue181 == 0) {
             const uint64_t value321 = typed1->fieldc8;
-            if (!(value321 == 0)) {
+            if (value321 != 0) {
                 const uint64_t value441 = pIOManager;
-                if (!(value441 == 0)) {
+                if (value441 != 0) {
                     IOManager_CancelTask(value441, value321, 0);
                 }
                 const uint64_t value641 = typed1->fieldc8;
-                if (!(value641 == 0)) {
+                if (value641 != 0) {
                     typed1->fieldc8 = 0;
                     const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value641)->value));
-                    if (!(atomicValue871 != 0)) {
+                    if (atomicValue871 == 0) {
                         const uint64_t value931 = *reinterpret_cast<const uint64_t*>(value641);
                         delete reinterpret_cast<DispatchInterface_65*>(value641);
                     }
@@ -3539,24 +3543,24 @@ NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator
 extern void MagicItem_CheckItemCost(void*, uint32_t, uint8_t, void*, void*);
 int GetCostliestEffectFunctor_operator_call(uint8_t* self, void* apItem)
 {
-    MagicItem_CheckItemCost(apItem, *(uint32_t*)(self + 0x1c), *(uint8_t*)(self + 0x20), self + 0x10, self + 0x18);
+    MagicItem_CheckItemCost(apItem, *(uint32_t*)(self + 0x1c), *(self + 0x20), self + 0x10, self + 0x18);
     return true;
 }
 
 // @f4 0x14007a710  shared/magic/MagicItem.cpp:984
 namespace ns_LargestAreaFunctor_operator_call {
-class Effect;
-extern int32_t EffectItem_GetArea(const Effect* effect);
+class EffectItem;
+extern int32_t EffectItem_GetArea(const EffectItem* effect);
 
 class LargestAreaFunctor {
 public:
     virtual ~LargestAreaFunctor();
-    virtual uint32_t operator()(const Effect* effect);
+    virtual uint32_t operator()(const EffectItem* effect);
     int32_t area;
 };
 
 // src: RTTI for LargestAreaFunctor; retains the largest effect area and continues traversal.
-uint32_t LargestAreaFunctor::operator()(const Effect* apItem)
+uint32_t LargestAreaFunctor::operator()(const EffectItem* apItem)
 {
     int32_t largest = area;
     int32_t current = EffectItem_GetArea(apItem);
@@ -3569,18 +3573,18 @@ uint32_t LargestAreaFunctor::operator()(const Effect* apItem)
 
 // @f4 0x14007a740  shared/magic/MagicItem.cpp:956
 namespace ns_LongestDurationFunctor_operator_call {
-class Effect;
-extern int32_t EffectItem_GetDuration(const Effect* effect);
+class EffectItem;
+extern int32_t EffectItem_GetDuration(const EffectItem* effect);
 
 class LongestDurationFunctor {
 public:
     virtual ~LongestDurationFunctor();
-    virtual uint32_t operator()(const Effect* effect);
+    virtual uint32_t operator()(const EffectItem* effect);
     int32_t duration;
 };
 
 // src: RTTI for LongestDurationFunctor; retains the largest effect duration and continues traversal.
-uint32_t LongestDurationFunctor::operator()(const Effect* apItem)
+uint32_t LongestDurationFunctor::operator()(const EffectItem* apItem)
 {
     int32_t largest = duration;
     int32_t current = EffectItem_GetDuration(apItem);
@@ -4349,7 +4353,7 @@ bool FindEqualsFunctor::MatchCondition(__int64 apItem)
 // @f4 0x14007b410  shared/magic/MagicItem.cpp:119
 bool FindNonExcludedDeliveryFunctor_MatchCondition(void* self, void* other) {
     if (other) {
-        void* p = *(void* *)&((fields::EffectItem *)other)->pEffectSetting;
+        void* p = *&((fields::EffectItem *)other)->pEffectSetting;
         int v;
         if (p) v = *(int*)((char*)p + 0xf4);
         else v = 5;
@@ -4466,13 +4470,13 @@ int Data::QCostOverride()
 }   // namespace ns_MagicItem_Data_QCostOverride
 
 // @f4 0x14007b510  shared/magic/MagicItem.cpp:859
-struct UnkObject {
+struct GetCostliestEffectFunctor {
     uint64_t unk00;
     uint64_t result;
     void* pCostliestItem;
 };
 
-void* GetCostliestEffectFunctor_QCostliestItem(UnkObject* self) {
+void* GetCostliestEffectFunctor_QCostliestItem(GetCostliestEffectFunctor* self) {
     return self->pCostliestItem;
 }
 
@@ -4636,7 +4640,7 @@ void PreloadCountVisitor::VisitModel()
 namespace ns_PreloadModelsVisitor_VisitModel {
 struct ManagerSource;
 struct Manager;
-struct HandledObject;
+struct TESModel;
 
 // The options passed with a request: two 32-bit values and a byte of switches.
 struct BSModelDB_DBTraits_ArgsType
@@ -4654,7 +4658,7 @@ struct BSModelDB_DBTraits_ArgsType
 };
 
 Manager** BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(ManagerSource* a_source);
-void TESModelDB_TESQueuedHandles_AddRequest(Manager* a_manager, HandledObject* a_object, BSModelDB_DBTraits_ArgsType* a_options);
+void TESModelDB_TESQueuedHandles_AddRequest(Manager* a_manager, TESModel* a_object, BSModelDB_DBTraits_ArgsType* a_options);
 
 // Hands an object to the manager reached through the owner's source, with fixed options.
 struct PreloadModelsVisitor
@@ -4662,10 +4666,10 @@ struct PreloadModelsVisitor
 	void* unk00;
 	ManagerSource* pQueued;
 
-	void PreloadModelsVisitor_VisitModel(HandledObject* a_object);
+	void PreloadModelsVisitor_VisitModel(TESModel* a_object);
 };
 
-void PreloadModelsVisitor::PreloadModelsVisitor_VisitModel(HandledObject* apModel)
+void PreloadModelsVisitor::PreloadModelsVisitor_VisitModel(TESModel* apModel)
 {
 	if (apModel)
 	{

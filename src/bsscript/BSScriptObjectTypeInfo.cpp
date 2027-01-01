@@ -342,35 +342,35 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(layout::BSScript_ObjectTypeInfo*
     unsigned char v1068;
     __int64 t5; bool vret = true;
     v1004 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 64));
-    v1007 = (unsigned int)(v1004 & (unsigned int)3);
+    v1007 = v1004 & (unsigned int)3;
     v1008 = self;
     if (v1007 == (unsigned int)3 || ((unsigned char)(abCheckValid) == (unsigned char)0 && v1007 == (unsigned int)2)) {
-        v1009 = (__int64)((__int64)(asName));
-        string = (__int64)BSFixedString_QString((__int64)(v1009));
+        v1009 = asName;
+        string = BSFixedString_QString(v1009);
         v1023 = (unsigned int)(*(int*)((char*)(v1008) + 64));
-        v1024 = (unsigned int)(v1023);
-        v1025 = (__int64)(string);
+        v1024 = v1023;
+        v1025 = string;
         v1026 = (__int64)(v1008->pData);
         v1027 = (__int64)((unsigned __int64)(v1024) >> (unsigned char)3);
-        v1028 = (unsigned int)(v1023 >> (unsigned char)8);
-        v1029 = (unsigned int)((unsigned int)(v1027) & (unsigned int)31);
-        v1030 = (unsigned int)(v1028 & (unsigned int)1023);
-        t5 = (__int64)(v1029 << (int)3);
-        v1031 = (__int64)(v1026 + t5);
+        v1028 = v1023 >> (unsigned char)8;
+        v1029 = (unsigned int)(v1027) & (unsigned int)31;
+        v1030 = v1028 & (unsigned int)1023;
+        t5 = v1029 << 3;
+        v1031 = v1026 + t5;
         v1032 = v1008;
-        variableInfo = (__int64)BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(v1032), (__int64)(v1031), (int)((int)(v1030)), (__int64)(v1025));
+        variableInfo = BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(v1032), v1031, (int)(v1030), v1025);
         if (variableInfo != (__int64)0) goto LCopy;
     }
     v1046 = v1008->pParentTypeInfo.pPtr;
     if (v1046 != (__int64)0) {
-        v1048 = (__int64)((asName));
-        v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse(v1046, (__int64)(v1048), (int)((int)(((unsigned char)(abCheckValid)))))) != 0) != 0) != 0;
+        v1048 = (asName);
+        v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse(v1046, v1048, (int)(((unsigned char)(abCheckValid))))) != 0) != 0) != 0;
         if (v1053 != (unsigned char)0) goto LCopy;
     }
-    v1062 = (unsigned char)((unsigned char)0);
+    v1062 = (unsigned char)0;
     vret = false; goto L_ret;
     LCopy:;
-    v1068 = (unsigned char)((unsigned char)1);
+    v1068 = (unsigned char)1;
     L_ret:; return vret;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_HasVariableRecurse
@@ -794,9 +794,11 @@ bool ObjectTypeInfo::HasProperty(const BSFixedString& asName, bool abCheckValid)
 
 // @f4 0x1426f3970  bsscript/BSScriptObjectTypeInfo.cpp:1072
 namespace ns_BSScript_ObjectTypeInfo_GetProperty {
-struct Result_BSScript_ObjectTypeInfo_GetProperty {
+namespace BSScript {
+struct PropertyTypeInfo {
 	void* sParentObjName;
 };
+}
 
 struct BSScript_ObjectTypeInfo_PropertyInfo {
 	uint64_t name;
@@ -811,14 +813,14 @@ struct ObjectTypeInfo {
 	uint64_t* pData;
 
 	BSScript_ObjectTypeInfo_PropertyInfo* BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(uint64_t* cell, uint32_t level, void* extra);
-	Result_BSScript_ObjectTypeInfo_GetProperty* BSScript_ObjectTypeInfo_GetProperty(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* key, bool strict);
+	BSScript::PropertyTypeInfo* BSScript_ObjectTypeInfo_GetProperty(BSScript::PropertyTypeInfo* out, void* key, bool strict);
 };
 
-void BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(Result_BSScript_ObjectTypeInfo_GetProperty* out);
+void BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(BSScript::PropertyTypeInfo* out);
 void* BSFixedString_QString(void* key);
-void BSScript_PropertyTypeInfo_operator_assign(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* value);
+void BSScript_PropertyTypeInfo_operator_assign(BSScript::PropertyTypeInfo* out, void* value);
 
-Result_BSScript_ObjectTypeInfo_GetProperty* ObjectTypeInfo::BSScript_ObjectTypeInfo_GetProperty(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* asName, bool abCheckValid)
+BSScript::PropertyTypeInfo* ObjectTypeInfo::BSScript_ObjectTypeInfo_GetProperty(BSScript::PropertyTypeInfo* out, void* asName, bool abCheckValid)
 {
 	BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(out);
 	uint32_t kind = packedA & 3;
@@ -1806,7 +1808,7 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 bool BSScript_ObjectTypeInfo_GetNameForVariable(uint64_t self, uint64_t arOutName, uint64_t auiMemberIndex)
 {
     const uint64_t pvarInfo = BSScript_ObjectTypeInfo_GetVariableFromIndex(self, static_cast<uint32_t>(auiMemberIndex));
-    if (!(pvarInfo == 0)) {
+    if (pvarInfo != 0) {
         BSFixedString_operator_assign(arOutName, pvarInfo);
     }
     return pvarInfo != 0;
@@ -3514,8 +3516,10 @@ struct BSTSmartPointer_BSScript_IFunction {
     *this = std::move(saved);
   }
 };
-struct ScriptFunctionSorter;
-void BSScript_ObjectTypeInfo_QuickSortRecursive(ScriptFunctionSorter *sorter, BSTSmartPointer_BSScript_IFunction *apBase,
+namespace BSScript {
+struct ObjectTypeInfo;
+}
+void BSScript_ObjectTypeInfo_QuickSortRecursive(BSScript::ObjectTypeInfo *sorter, BSTSmartPointer_BSScript_IFunction *apBase,
                    unsigned int auiCount) {
   if (auiCount == 2) {
     const char *left = apBase[0].pPtr->name();
@@ -4013,15 +4017,19 @@ Object* BSScript_ObjectTypeInfo_NamedStateInfo_operator_assign(Object* object, c
 
 // @f4 0x1426fa430
 namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_operator_assign {
-struct LocalObject {
+namespace BSScript {
+struct ObjectTypeInfo {
+struct PropertyInfo {
     char name[8];
     char value[1];  // 08
 };
-void BSFixedString_operator_assign(LocalObject* object);
+};
+}
+void BSFixedString_operator_assign(BSScript::ObjectTypeInfo::PropertyInfo* object);
 void BSScript_PropertyTypeInfo_operator_assign(void* value, void* source);
 
 // Copy-constructs the object: its head through BSFixedString_operator_assign, its value at +8 through BSScript_PropertyTypeInfo_operator_assign.
-LocalObject* BSScript_ObjectTypeInfo_PropertyInfo_operator_assign(LocalObject* object, LocalObject* other)
+BSScript::ObjectTypeInfo::PropertyInfo* BSScript_ObjectTypeInfo_PropertyInfo_operator_assign(BSScript::ObjectTypeInfo::PropertyInfo* object, BSScript::ObjectTypeInfo::PropertyInfo* other)
 {
     BSFixedString_operator_assign(object);
     BSScript_PropertyTypeInfo_operator_assign(object->value, other->value);
@@ -4031,15 +4039,8 @@ LocalObject* BSScript_ObjectTypeInfo_PropertyInfo_operator_assign(LocalObject* o
 
 // @f4 0x1426fa460
 namespace ns_BSScript_ObjectTypeInfo_VariableInfo_operator_assign {
-struct Arg1;
 struct BSScript_ObjectTypeInfo_VariableInfo;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned __int64 type;
-	unsigned char isConst;
-};
 
 struct BSScript_ObjectTypeInfo_VariableInfo
 {
@@ -4050,11 +4051,11 @@ struct BSScript_ObjectTypeInfo_VariableInfo
 
 void BSFixedString_operator_assign();
 
-BSScript_ObjectTypeInfo_VariableInfo* BSScript_ObjectTypeInfo_VariableInfo_operator_assign(BSScript_ObjectTypeInfo_VariableInfo* apThis, Arg1* apArg1)
+BSScript_ObjectTypeInfo_VariableInfo* BSScript_ObjectTypeInfo_VariableInfo_operator_assign(BSScript_ObjectTypeInfo_VariableInfo* apThis, BSScript_ObjectTypeInfo_VariableInfo* apArg1)
 {
 	BSFixedString_operator_assign();
 	apThis->type = apArg1->type;
-	apThis->isConst = (unsigned char)apArg1->isConst;
+	apThis->isConst = apArg1->isConst;
 	return apThis;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_VariableInfo_operator_assign
@@ -4715,9 +4716,8 @@ uint64_t BSFixedString_QString(uint64_t);
 
 uint64_t BSScript_ObjectTypeInfo_GetItemName_UserFlagInfo(uint64_t self, UserFlagInfo* arItem)
 {
-    uint64_t outputValue1;
     const uint64_t value1 = arItem->uiData;
-    outputValue1 = (value1 & 0xfffffffffffffffeULL);
+    uint64_t outputValue1 = (value1 & 0xfffffffffffffffeULL);
     const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
@@ -4734,9 +4734,8 @@ uint64_t BSFixedString_QString(uint64_t);
 
 uint64_t BSScript_ObjectTypeInfo_UserFlagInfo_QName(UserFlagInfo* self)
 {
-    uint64_t uimasked;
     const uint64_t value1 = self->uiData;
-    uimasked = (value1 & 0xfffffffffffffffeULL);
+    uint64_t uimasked = (value1 & 0xfffffffffffffffeULL);
     const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&uimasked));
     return callResult1;
 }

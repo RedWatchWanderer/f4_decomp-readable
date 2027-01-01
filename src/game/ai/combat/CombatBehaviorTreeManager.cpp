@@ -1272,7 +1272,7 @@ void* CombatBehaviorParallel_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_CombatBehaviorParallel_scalar_deleting_dtor
 
 // @f4 0x1410cae10  game/ai/combat/CombatBehaviorTreeNode.inl:48
-struct BehaviorStack
+struct CombatBehaviorThread
 {
     char* Stack_pBuffer;                 // 0x000
     char pad008[0x120 - 0x8];
@@ -1282,7 +1282,7 @@ struct BehaviorStack
 void CombatBehaviorParallel_Abort(void* behavior);
 
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel> slot 5: runs CombatBehaviorParallel_Abort on the current frame's behavior.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Abort(void* node, BehaviorStack* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Abort(void* node, CombatBehaviorThread* stack)
 {
     CombatBehaviorParallel_Abort(stack->Stack_pBuffer + stack->uiStackPosition);
 }
@@ -1361,7 +1361,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParallel & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParallel = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParallel | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParallel |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorParallel, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorParallel);
     }
@@ -1384,7 +1384,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParallel & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParallel = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParallel | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParallel |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorParallel, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorParallel);
     }

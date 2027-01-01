@@ -17,73 +17,40 @@ void BSPlatform_BSAsyncRequest_operator_assign();
 void std_unique_ptr_operator_assign_uchar(uint64_t, uint64_t);
 
 int64_t BSPlatform_BSUploadRequest_operator_assign(int64_t argument1,int64_t rhs)
-
 {
-
   int64_t *destination1;
-
   int64_t *destination2;
-
   uint64_t *value3;
-
   uint64_t *value4;
 
   if (argument1 != rhs) {
-
     BSPlatform_BSAsyncRequest_operator_assign();
-
     destination1 = (int64_t *)(rhs + 0x60);
-
     destination2 = (int64_t *)(argument1 + 0x60);
-
     if (destination2 != destination1) {
-
       value3 = (uint64_t *)*destination1;
-
       *destination1 = 0;
-
       value4 = (uint64_t *)*destination2;
-
       if (value3 != value4) {
-
-        if (value4 != (uint64_t *)0x0) {
-
+        if (value4 != nullptr) {
           delete reinterpret_cast<BSStorage*>(value4);
-
         }
-
         *destination2 = (int64_t)value3;
-
       }
-
     }
-
     *(uint64_t *)(argument1 + 0x68) = *(uint64_t *)(rhs + 0x68);
-
     *(uint64_t *)(rhs + 0x68) = 0;
-
     std_unique_ptr_operator_assign_uchar((uint64_t)(argument1 + 0x70),(uint64_t)(rhs + 0x70));
-
     *(uint64_t *)(argument1 + 0x78) = *(uint64_t *)(rhs + 0x78);
-
     *(uint64_t *)(rhs + 0x78) = 0;
-
     *(uint64_t *)(argument1 + 0x80) = *(uint64_t *)(rhs + 0x80);
-
     *(uint64_t *)(rhs + 0x80) = 0;
-
     *(uint64_t *)(argument1 + 0x88) = *(uint64_t *)(rhs + 0x88);
-
     *(uint64_t *)(rhs + 0x88) = 0;
-
     *(uint64_t *)(argument1 + 0x90) = *(uint64_t *)(rhs + 0x90);
-
     *(uint64_t *)(rhs + 0x90) = 0;
-
   }
-
   return argument1;
-
 }
 }   // namespace ns_BSPlatform_BSUploadRequest_operator_assign
 

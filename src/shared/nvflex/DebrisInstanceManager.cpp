@@ -129,7 +129,7 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     __int64 ptr;
     __int64 value = obj + 16;
     if (value != 0) {
-        BSTSingletonSDMBase_pinstanceS_NVFlex = value + -16;
+        BSTSingletonSDMBase_pinstanceS_NVFlex = value - 16;
     } else {
         BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
     }
@@ -270,8 +270,7 @@ void DebrisInstanceManager::Reset()
                     cur->pNext = 0;
                     if (value7)
                     {
-                        long count0;
-                        count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
+                        long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
                         if (0 == count0)
                         {
                             value7->DeleteThis();
@@ -1188,21 +1187,23 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceMa
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace NVFlex {
+struct DebrisInstanceGroup {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NVFlex::DebrisInstanceGroup* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceManager_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceManager_2(RefCell42a* self, NVFlex::DebrisInstanceGroup* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NVFlex::DebrisInstanceGroup* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1665,12 +1666,14 @@ void* BSTScatterTableEntry_QKey_DebrisInstanceGroup(void* value)
 }
 
 // @f4 0x140265610  bsshader/DebrisInstanceNode.h:40
-struct Obj {
+namespace NVFlex {
+struct DebrisInstanceNode {
     char m_pad_0x0[0x140];
     void* m_key;
 };
+}
 
-void* NVFlex_DebrisInstanceNode_QKey(Obj* self) { return self->m_key; }
+void* NVFlex_DebrisInstanceNode_QKey(NVFlex::DebrisInstanceNode* self) { return self->m_key; }
 
 // @f4 0x140265620  bscore/BSTScatterTable.h:163
 // src: reasoned name

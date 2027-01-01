@@ -464,9 +464,9 @@ void TESObject_GetModelFileName(unsigned __int64 auiArg0, Arg1* apRef)
 {
 	if (apRef)
 	{
-	if ((apRef->cFormType == 0x41 ? apRef : 0))
+	if (apRef->cFormType == 0x41 ? apRef : 0)
 	{
-	if (((unsigned char)(apRef->u440 >> 5) & 1))
+	if ((unsigned char)(apRef->u440 >> 5) & 1)
 	{
 	unsigned __int64 nPC = Actor_GetNPC(apRef);
 	unsigned __int64 model = TESNPC_GetModel(nPC, 1);
@@ -826,7 +826,7 @@ void TESBoundObject_CopyBoundData(TESBoundObject* destination, const Source* apC
 
 // @f4 0x140324960  shared/tesforms/objects/TESObject.cpp:929
 struct SceneObject;
-struct RotationMatrix;
+struct NiMatrix3;
 
 struct BoundsProvider;
 
@@ -932,11 +932,11 @@ struct BoundsProvider
 };
 
 void TESBoundObject_CalcBoundingBoxRecursive(SceneObject* root, Point3& minimum, Point3& maximum, bool& foundGeometry,
-                 bool& skippedGeometry, const Point3& translation, const RotationMatrix& rotation,
+                 bool& skippedGeometry, const Point3& translation, const NiMatrix3& rotation,
                  float scale, bool includeNamedGeometry);
 
 bool TESBoundObject_CalcBoundingBox(BoundsProvider* provider, SceneObject* root, Point3& minimum, Point3& maximum,
-                  const Point3& translation, const RotationMatrix& rotation, const float& scale)
+                  const Point3& translation, const NiMatrix3& rotation, const float& scale)
 {
     const bool badditionalMarkersVisible = provider->operations->GetAttachedMarkersVisible(provider);
     if (badditionalMarkersVisible)
@@ -1048,9 +1048,9 @@ uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 void TESBoundObject_LoadObjectBound(uint64_t self, uint64_t apFile)
 {
-    if (!(apFile == 0)) {
+    if (apFile != 0) {
         const uint64_t callResult241 = TESFile_GetTESChunk(apFile);
-        if (!(static_cast<uint32_t>(callResult241) != 0x444e424f)) {
+        if (static_cast<uint32_t>(callResult241) == 0x444e424f) {
             TESFile_GetChunkData_uint(apFile, self + 0x20, 12);
         }
     }
@@ -1211,7 +1211,6 @@ class TESBoundObject;
 
 class TESBoundObject
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -1309,7 +1308,7 @@ void TESBoundObject_Clone3D_bool(TESBoundObject* apThis, unsigned __int64 apRequ
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x64;
 	unsigned __int64 r0 = apThis->LoadGraphics();
-	TESBoundObject_CloneLoadedGraphics(apThis, apRequester, r0, arsp3d, (unsigned char)((unsigned char)aDeepCopy));
+	TESBoundObject_CloneLoadedGraphics(apThis, apRequester, r0, arsp3d, (unsigned char)aDeepCopy);
 	etMemContextS = v0;
 }
 }   // namespace ns_TESBoundObject_Clone3D_bool

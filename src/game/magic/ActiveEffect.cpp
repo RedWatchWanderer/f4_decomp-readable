@@ -711,12 +711,12 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStati
 void ActiveEffect_Dispel(ActiveEffect *pEffect, char abForceNow) // src: PDB 1.10.155 (Dispel)
 {
     unsigned int uiFlags = pEffect->uiFlags;
-    if (((unsigned char)((unsigned int)uiFlags >> 0x12) & 1) == 0)
+    if (((unsigned char)(uiFlags >> 0x12) & 1) == 0)
     {
         uiFlags |= 0x40000;
         pEffect->uiFlags = uiFlags;
         if (abForceNow
-            || *(unsigned int *)((unsigned __int64)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer + 0x1E0) > 0
+            || *(unsigned int *)(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer + 0x1E0) > 0
             || !ActiveEffect_ShouldUpdate(pEffect))
         {
             ActiveEffect_UpdateEffect(pEffect, 0.0f);
@@ -1598,21 +1598,21 @@ class ReferenceEffect;
 class ActiveEffect
 {
 public:
-    class HitEffectVisitor
+    class ForEachHitEffectVisitor
     {
     public:
-        virtual ~HitEffectVisitor();
+        virtual ~ForEachHitEffectVisitor();
         virtual int Visit(ReferenceEffect* apEffect);
     };
 
-    void ForEachHitEffect(HitEffectVisitor& arVisitor);
+    void ForEachHitEffect(ForEachHitEffectVisitor& arVisitor);
 
     char pad0[0x68];
     BSSimpleList<ReferenceEffect*>* pHitEffects;
 };
 
 // src: PC_PDB_2019 0x140c4fe80
-void ActiveEffect::ForEachHitEffect(HitEffectVisitor& arVisitor)
+void ActiveEffect::ForEachHitEffect(ForEachHitEffectVisitor& arVisitor)
 {
     int result = 1;
     for (BSSimpleList<ReferenceEffect*>* plist = pHitEffects; plist && (plist->m_pkNext || plist->m_item) && result == 1; plist = plist->m_pkNext)
@@ -1799,7 +1799,7 @@ void ActiveEffect_ClearTarget(ActiveEffect* self)
         ActiveEffect_StopHitEffects();
         MagicTarget* value4 = self->pTarget;
         if (value4 != 0) {
-            reinterpret_cast<ActiveEffect*>(self)->ClearTargetImpl();
+            self->ClearTargetImpl();
             self->pTarget = nullptr;
         }
     }
@@ -2055,7 +2055,7 @@ extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModificatio
     }
     void** vtbl = *reinterpret_cast<void***>(self);
     reinterpret_cast<void(*)(void*, void*, void*)>(vtbl[1])(self, rdi, self->pTarget);
-    reinterpret_cast< ::ActiveEffect*>(self)->OnAdd(reinterpret_cast<MagicTarget*>(self->pTarget));
+    reinterpret_cast< ::ActiveEffect*>(self)->OnAdd(self->pTarget);
 }
 }   // namespace ns_ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification
 

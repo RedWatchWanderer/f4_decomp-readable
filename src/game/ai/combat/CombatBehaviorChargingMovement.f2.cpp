@@ -989,21 +989,18 @@ float CombatPathingSearchPolicyWithdraw::CalculateCost(CombatNavmeshSearchNode c
     uint8_t * a1 = (uint8_t *)&arStartLocation;
     uint8_t * a2 = (uint8_t *)&arEndLocation;
     uint8_t * a3 = (uint8_t *)&arConnection;
-    float fcost;
-    float v2;
-    float ftolerance;
     struct { float f0; float f1; float f2; } direction;
 
-    fcost = ((CombatPathingSearchPolicyStandard *)(self))->CalculateCost(*(CombatNavmeshSearchNode const *)(a1), *(CombatNavmeshSearchNode const *)(a2), *(BSFastNavmeshEdgeHandle const *)(a3), afDistance);
-    ftolerance = DEG_TO_RAD_CombatBehaviorChargingMovement * fCombatChargingWithdrawTurnTolerance_uValue_str;
+    float fcost = ((CombatPathingSearchPolicyStandard *)(self))->CalculateCost(*(CombatNavmeshSearchNode const *)(a1), *(CombatNavmeshSearchNode const *)(a2), *(BSFastNavmeshEdgeHandle const *)(a3), afDistance);
+    float ftolerance = DEG_TO_RAD_CombatBehaviorChargingMovement * fCombatChargingWithdrawTurnTolerance_uValue_str;
     direction.f0 = *(float *)(a2 + 0x10) - *(float *)(a1 + 0x10);
     direction.f1 = *(float *)(a2 + 0x14) - *(float *)(a1 + 0x14);
     direction.f2 = *(float *)(a2 + 0x18) - *(float *)(a1 + 0x18);
-    v2 = ((NiPoint3 *)((uint8_t *)&direction.f0))->GetZAngleFromVector();
+    float v2 = ((NiPoint3 *)((uint8_t *)&direction.f0))->GetZAngleFromVector();
     v2 = GetAngleDelta(v2, *(float *)(self + 0x18));
     v2 = fabs(v2) - ftolerance;
     if (v2 > 0.0f) {
-        fcost = fcost * ((v2 / (3.1415927f - ftolerance)) * (fCombatChargingWithdrawTurnCostMult_uValue_str - 1.0f) + 1.0f);
+        fcost *= ((v2 / (3.1415927f - ftolerance)) * (fCombatChargingWithdrawTurnCostMult_uValue_str - 1.0f) + 1.0f);
     }
     return fcost;
 }

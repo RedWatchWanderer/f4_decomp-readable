@@ -239,7 +239,7 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
             if (0 != value2)
             {
                 auto t1 = apArg1->m_EventToSend1_m_id;
-                int result = value2->vf4(((t1)));
+                int result = value2->vf4((t1));
                 tmp.m_id = result;
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
@@ -248,17 +248,16 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
         {
             tmp.m_id = apArg1->m_EventToSend2_m_id;
             tmp.m_sender = apArg1;
-            tmp.m_payload = (((apArg1->m80)));
+            tmp.m_payload = (apArg1->m80);
             if (value2 != 0)
             {
-                tmp.m_id = (value2->vf4((((&apArg1->m_EventToSend2_m_id)[0]))));
+                tmp.m_id = (value2->vf4(((&apArg1->m_EventToSend2_m_id)[0])));
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }
         if (((apArg1->m_bSlot3ActivatedLastFrame == 0 && 0 != apArg1->m_bEnableEvent3) && apArg1->m_bVariableToTest3) && apArg1->m_EventToSend3_m_id != -1)
         {
-            int value12;
-            value12 = apArg1->m_EventToSend3_m_id;
+            int value12 = apArg1->m_EventToSend3_m_id;
             tmp.m_id = (&apArg1->m_EventToSend3_m_id)[0];
             tmp.m_sender = apArg1;
             tmp.m_payload = (apArg1->m_EventToSend3_m_payload);
@@ -269,7 +268,7 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }
     }
-    apArg1->m_bSlot1ActivatedLastFrame = (((apArg1->m_bEnableEvent1)) != 0 && apArg1->m_bVariableToTest1 != 0);
+    apArg1->m_bSlot1ActivatedLastFrame = ((apArg1->m_bEnableEvent1) != 0 && apArg1->m_bVariableToTest1 != 0);
     apArg1->m_bSlot2ActivatedLastFrame = ((apArg1->m_bEnableEvent2) && apArg1->m_bVariableToTest2);
     apArg1->m_bSlot3ActivatedLastFrame = (!(apArg1->m_bEnableEvent3 != 0 && apArg1->m_bVariableToTest3 != 0) ? 0 : 1);
 }
@@ -295,9 +294,9 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSEventOnFalseToTrueModifier_cloneNode
 
 // @f4 0x141f67660  Havok/behavior/custom/modifier/bseventonfalsetotrue/BSEventOnFalseToTrueModifier.cpp:117
-struct Report;
-void hkStringPtr_operator_assign_char(Report* report, const char* message);
-int hkStringPtr_getLength(Report* report);
+struct hkStringPtr;
+void hkStringPtr_operator_assign_char(hkStringPtr* report, const char* message);
+int hkStringPtr_getLength(hkStringPtr* report);
 
 // src: RTTI (class name)
 class BSEventOnFalseToTrueModifier
@@ -316,7 +315,7 @@ public:
     virtual void deactivate();
     virtual void getMaxNumChildren();
     virtual void getChildren();
-    virtual bool isValid(void* unused, Report* report);
+    virtual bool isValid(void* unused, hkStringPtr* report);
 
     char pad08[0x60 - 0x8];
     int m_EventToSend1_m_id;             // 0x60
@@ -326,7 +325,7 @@ public:
     int m_EventToSend3_m_id;             // 0x90
 };
 
-bool BSEventOnFalseToTrueModifier::isValid(void* unused, Report* report)
+bool BSEventOnFalseToTrueModifier::isValid(void* unused, hkStringPtr* report)
 {
     if (m_EventToSend1_m_id == -1 && m_EventToSend2_m_id == -1 && m_EventToSend3_m_id == -1)
         hkStringPtr_operator_assign_char(report, "At least one event has to be valid.");

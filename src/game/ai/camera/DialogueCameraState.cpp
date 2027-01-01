@@ -96,8 +96,6 @@ uint8_t ThirdPersonState_ctor(uint8_t *, uint8_t *, uint32_t);
 
 uint8_t * DialogueCameraState_ctor(uint8_t *self,uint8_t *arCamera,uint32_t auiID)
 {
-    uint8_t DVar1;
-
     ThirdPersonState_ctor(self,arCamera,auiID);
     *(uint8_t ***)self = (uint8_t **)(&DialogueCameraState_vftable);
     *(uint64_t *)(self + 0x138) = 0;
@@ -129,7 +127,7 @@ uint8_t * DialogueCameraState_ctor(uint8_t *self,uint8_t *arCamera,uint32_t auiI
     ((fields::DialogueCameraState *)self)->PlayerStartingPos_y = NiPoint3_ZERO_y;
     ((fields::DialogueCameraState *)self)->PlayerStartingPos_z = NiPoint3_ZERO_z;
     self[0x218] = (uint8_t)0x0;
-    DVar1 = bDialgoueCameraPlayShootCameras_uValue_str;
+    uint8_t DVar1 = bDialgoueCameraPlayShootCameras_uValue_str;
     *(uint32_t *)(self + 0x21a) = 0x10000;
     self[0x219] = DVar1;
     return self;
@@ -518,7 +516,7 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
-        UserEvents_QForward_local_static_guard = UserEvents_QForward_local_static_guard | 1;
+        UserEvents_QForward_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
@@ -527,7 +525,7 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
     {
         if ((UserEvents_QBack_local_static_guard & 1) == 0)
         {
-            UserEvents_QBack_local_static_guard = UserEvents_QBack_local_static_guard | 1;
+            UserEvents_QBack_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QBack_BackStr, "Back");
             atexit_atonexit(atexit_UserEvents_QBack_BackStr);
         }
@@ -674,14 +672,14 @@ struct HandleTargetReference {
 };
 
 // src: reasoned name. An object holding a reference at +0x180.
-struct ReferenceHolder180 {
+struct DialogueCameraState {
     char unk000[0x180];
     HandleTargetReference* spDialogueTarget;  // 180
 };
 
 // src: reasoned name (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
 // stores it and drops the old one's reference.
-void DialogueCameraState_SetCameraTarget(ReferenceHolder180* holder, HandleTargetReference* const* source)
+void DialogueCameraState_SetCameraTarget(DialogueCameraState* holder, HandleTargetReference* const* source)
 {
     HandleTargetReference* object = *source;
     HandleTargetReference* old = holder->spDialogueTarget;
@@ -2454,7 +2452,7 @@ void* UserEvents_QBack()
 {
     if ((UserEvents_QBack_local_static_guard & 1) == 0)
     {
-        UserEvents_QBack_local_static_guard = UserEvents_QBack_local_static_guard | 1;
+        UserEvents_QBack_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QBack_BackStr, "Back");
         atexit_atonexit(atexit_UserEvents_QBack_BackStr);
     }
@@ -2474,7 +2472,7 @@ void* UserEvents_QForward()
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
-        UserEvents_QForward_local_static_guard = UserEvents_QForward_local_static_guard | 1;
+        UserEvents_QForward_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
@@ -2514,7 +2512,7 @@ void* UserEvents_QMove()
 {
     if ((UserEvents_QMove_local_static_guard & 1) == 0)
     {
-        UserEvents_QMove_local_static_guard = UserEvents_QMove_local_static_guard | 1;
+        UserEvents_QMove_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMove_MoveStr, "Move");
         atexit_atonexit(atexit_UserEvents_QMove_MoveStr);
     }
@@ -2534,7 +2532,7 @@ void* UserEvents_QStrafeLeft()
 {
     if ((UserEvents_QStrafeLeft_local_static_guard & 1) == 0)
     {
-        UserEvents_QStrafeLeft_local_static_guard = UserEvents_QStrafeLeft_local_static_guard | 1;
+        UserEvents_QStrafeLeft_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QStrafeLeft_StrafeLeftStr, "StrafeLeft");
         atexit_atonexit(atexit_UserEvents_QStrafeLeft_StrafeLeftStr);
     }
@@ -2554,7 +2552,7 @@ void* UserEvents_QStrafeRight()
 {
     if ((UserEvents_QStrafeRight_local_static_guard & 1) == 0)
     {
-        UserEvents_QStrafeRight_local_static_guard = UserEvents_QStrafeRight_local_static_guard | 1;
+        UserEvents_QStrafeRight_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QStrafeRight_StrafeRightStr, "StrafeRight");
         atexit_atonexit(atexit_UserEvents_QStrafeRight_StrafeRightStr);
     }
@@ -2574,7 +2572,7 @@ void* UserEvents_QTogglePOV()
 {
     if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)
     {
-        UserEvents_QTogglePOV_local_static_guard = UserEvents_QTogglePOV_local_static_guard | 1;
+        UserEvents_QTogglePOV_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
         atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }

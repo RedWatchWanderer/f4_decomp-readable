@@ -123,7 +123,7 @@ uint64_t TESRegionObject_ConstrainData();
 uint8_t TESRegionObject_SetMinimumZ(layout::TESRegionObject* self, float afMinimumZ)
 {
     const float value41 = self->Data.fMinimumZ;
-    if (!(afMinimumZ == value41)) {
+    if (afMinimumZ != value41) {
         const float value101 = self->Data.fMaximumZ;
         if (!(afMinimumZ > value101)) {
             self->Data.fMinimumZ = afMinimumZ;
@@ -143,7 +143,7 @@ uint64_t TESRegionObject_ConstrainData();
 uint8_t TESRegionObject_SetMaximumZ(layout::TESRegionObject* self, float afMaximumZ)
 {
     const float value41 = self->Data.fMaximumZ;
-    if (!(afMaximumZ == value41)) {
+    if (afMaximumZ != value41) {
         const float value101 = self->Data.fMinimumZ;
         if (!(afMaximumZ < value101)) {
             self->Data.fMaximumZ = afMaximumZ;

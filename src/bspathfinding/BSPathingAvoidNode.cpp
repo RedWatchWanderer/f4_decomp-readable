@@ -9,7 +9,7 @@
 
 // @f4 0x142519600  bspathfinding/BSPathingAvoidNode.cpp:135
 // The object the values are sent to.  src: reasoned name
-struct ValueSink
+struct BSPathingStreamWrite
 {
     virtual void m_vfunc00();
     virtual void DoWrite(float value);
@@ -26,7 +26,7 @@ struct ValueSource
 };
 
 // src: reasoned name — sends the eight values and the trailing count.
-void BSPathingAvoidNode_Write(ValueSource* self, ValueSink* arStream)
+void BSPathingAvoidNode_Write(ValueSource* self, BSPathingStreamWrite* arStream)
 {
     arStream->DoWrite(self->m_afValues[0]);
     arStream->DoWrite(self->m_afValues[1]);

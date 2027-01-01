@@ -317,14 +317,14 @@ unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm38, capacity2, 0xc);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f4 = afArg2;
 	v1->f8 = afArg3;
-	v1->u0 = (unsigned int)auiArg1;
+	v1->u0 = auiArg1;
 	}
 	}
 	return iindex;
@@ -728,16 +728,18 @@ void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_28899d4a(void* arF
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent = BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExplosiveIndicatorResultEvent, aArg1);
@@ -749,16 +751,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExplosiveIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExplosiveIndicatorResultEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExplosiveIndicatorResultEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExplosiveIndicatorResultEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent = BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExplosiveIndicatorResultEvent, aArg1);
@@ -770,16 +774,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExplosiveIndicatorResultEvent(LazyAr
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent = BSTGlobalEvent_EventSource_ctor_ExplosiveIndicatorResultEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExplosiveIndicatorResultEvent, aArg1);
@@ -791,16 +797,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExplosiveIndicatorResultEv
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ExplosiveIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExplosiveIndicatorResultEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_ExplosiveIndicatorResultEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_ExplosiveIndicatorResultEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent = BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExplosiveIndicatorResultEvent, aArg1);
@@ -1842,14 +1850,13 @@ void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(__int64 ob
         char item17;
         int item18;
     } locals;
-    __int64 ptr;
     __int64 value;
     __int64 value2;
     __int64 value3;
     __int64 value4;
     __int64 value5;
     unsigned int value6;
-    ptr = obj + 40;
+    __int64 ptr = obj + 40;
     BSSpinLock_Lock(ptr, 0);
     if (*(unsigned char*)(obj + 0x20) != 0) {
         value = obj + 8;
@@ -1890,7 +1897,7 @@ void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(__int64 ob
     done:
     if (ptr != 0) {
         value6 = *(int*)(ptr + 4);
-        if (value6 + -1 == 0) {
+        if (value6 - 1 == 0) {
             *(int*)ptr = 0;
             _mm_mfence();
             _InterlockedCompareExchange((long*)(ptr + 4), (long)0, (long)(int)value6);
@@ -2207,14 +2214,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ExplosiveIndicatorResultEvent;
 class BSTEventSource_ExplosiveIndicatorResultEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ExplosiveIndicatorResultEvent* source) = 0;
+    virtual int ProcessEvent(const ExplosiveIndicatorResultEvent* event, BSTEventSource_ExplosiveIndicatorResultEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2227,12 +2234,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ExplosiveIndicatorResultEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ExplosiveIndicatorResultEvent_Notify(const ExplosiveIndicatorResultEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ExplosiveIndicatorResultEvent::BSTEventSource_ExplosiveIndicatorResultEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ExplosiveIndicatorResultEvent::BSTEventSource_ExplosiveIndicatorResultEvent_Notify(const ExplosiveIndicatorResultEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2600,7 +2607,7 @@ void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_Swap(BSTArray_HUDE
 
 // @f4 0x140a346d0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_HUDExplosiveIndicatorData_12_Swap {
-struct Arg;
+struct HUDExplosiveIndicatorData;
 
 // The helper's scratch space.  src: reasoned name
 struct Scratch {
@@ -2608,10 +2615,10 @@ struct Scratch {
     void* extra;
 };
 
-void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
+void BSTArrayInternal_SwapElements(HUDExplosiveIndicatorData* a, HUDExplosiveIndicatorData* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_HUDExplosiveIndicatorData_12_Swap(Arg* apItem1, Arg* apItem2)
+void BSTArrayInternal_SwapItems_HUDExplosiveIndicatorData_12_Swap(HUDExplosiveIndicatorData* apItem1, HUDExplosiveIndicatorData* apItem2)
 {
     Scratch tempBuffer;
     BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 12);

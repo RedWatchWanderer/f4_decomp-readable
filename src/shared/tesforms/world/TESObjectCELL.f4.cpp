@@ -414,7 +414,7 @@ public:
       BSHandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
       spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
       if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
-          (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != uiindex) {
+          (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiindex) {
         spSmartPointerOut.Set(0);
         aHandle.uiHandle = 0;
       }
@@ -7448,20 +7448,19 @@ void TESObjectCELL::ClearPortalGraph()
 
     MemoryContextScope ctx0(0x18);
     if ((*(int64_t *)(self + 0xd0) != 0) && (v3 = *(int64_t *)(*(int64_t *)(self + 0xd0) + 0x1b8), v3 != 0)) {
-        if ((((uint8_t)self[0x40] & 1) != 0) && (*(int64_t *)(BSShaderManager_St + 0x238) == v3)) {
+        if (((self[0x40] & 1) != 0) && (*(int64_t *)(BSShaderManager_St + 0x238) == v3)) {
             ((ShadowSceneNode *)(BSShaderManager_St))->SetPortalGraph((BSPortalGraph *)((uint8_t *)0x0));
         }
         v4 = *(int64_t **)(*(int64_t *)(self + 0xd0) + 0x1b8);
-        if (v4 != (int64_t *)0x0) {
+        if (v4 != nullptr) {
             *(uint64_t *)(*(int64_t *)(self + 0xd0) + 0x1b8) = 0;
             v1 = v4 + 1;
             decref_13(v1, v4);
         }
-        if ((((uint8_t)self[0x40] & 1) == 0) && (*(uint8_t **)(self + 200) != (uint8_t *)0x0)) {
+        if (((self[0x40] & 1) == 0) && (*(uint8_t **)(self + 200) != nullptr)) {
             ((TESWorldSpace *)(*(uint8_t **)(self + 200)))->ClearPortalGraph();
         }
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_ClearPortalGraph
 
@@ -9355,11 +9354,10 @@ public:
 void TESObjectCELL::MoveExteriorWorld(NiPoint3 const & arCenter)
 {
     uint8_t * a1 = (uint8_t *)&arCenter;
-    uint64_t *v3;
 
     MemoryContextScope ctx0(0x33);
-    v3 = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
-    if ((uint8_t *)*v3 != (uint8_t *)0x0) {
+    uint64_t *v3 = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
+    if ((uint8_t *)*v3 != nullptr) {
         struct __declspec(align(16)) { float f0; float f1; float f2; float f3; } m_s18;
         m_s18.f0 = fBS2HkScaleSC_TESObjectCELL * *(float *)a1;
         m_s18.f1 = fBS2HkScaleSC_TESObjectCELL * *(float *)(a1 + 4);
@@ -9367,7 +9365,6 @@ void TESObjectCELL::MoveExteriorWorld(NiPoint3 const & arCenter)
         m_s18.f3 = 0.0f;
         bhkWorldM_CheckForMove_hkVector4f((uint8_t *)*v3,(uint8_t *)&m_s18.f0);
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_MoveExteriorWorld
 

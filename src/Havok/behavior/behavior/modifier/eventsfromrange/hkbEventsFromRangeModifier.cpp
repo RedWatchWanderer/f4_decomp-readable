@@ -509,15 +509,12 @@ extern void hkbEventsFromRangeModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbEventsFromRangeModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x78);
   if (value1 == 0) {
     return;
   }
-  hkbEventsFromRangeModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbEventsFromRangeModifier_ctor_2((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbEventsFromRangeModifier_cloneNode
 
@@ -774,7 +771,6 @@ void hkbEventsFromRangeModifier_operator_delete(GameObject* object, uint64_t ind
 // @f4 0x141ed4910
 namespace ns_hkbEventRangeData_operator_assign {
 struct hkbEventRangeData;
-struct Object2;
 
 struct hkbEventRangeData
 {
@@ -786,15 +782,6 @@ struct hkbEventRangeData
     unsigned char m_eventMode; // +0x18
 };
 
-struct Object2
-{
-    float m_upperBound; // +0x0
-    uint8_t pad4[0x4];
-    int m_event_m_id; // +0x8
-    uint8_t padc[0x4];
-    void* m_event_m_payload; // +0x10
-    unsigned char m_eventMode; // +0x18
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -830,7 +817,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbEventRangeData_operator_assign(Object2* apArg1, hkbEventRangeData* apArg2)
+void* hkbEventRangeData_operator_assign(hkbEventRangeData* apArg1, hkbEventRangeData* apArg2)
 {
     apArg1->m_upperBound = apArg2->m_upperBound;
     apArg1->m_event_m_id = apArg2->m_event_m_id;

@@ -10,14 +10,16 @@
 #include "types/hkpLinLimitConstraintAtom.h"
 
 // @f4 0x141f730b0  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.cpp:67
-struct Obj
+struct hkpLinearClearanceConstraintData {
+struct Atoms
 {
     char pad00[0x94];
     int16_t m_motor_m_initializedOffset;     // 0x94
     int16_t m_motor_m_previousTargetPositionOffset;     // 0x96
 };
+};
 
-Obj* hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(Obj* self, int flag)
+hkpLinearClearanceConstraintData::Atoms* hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(hkpLinearClearanceConstraintData::Atoms* self, int flag)
 {
     self->m_motor_m_initializedOffset = -1;
     self->m_motor_m_previousTargetPositionOffset = -1;
@@ -527,7 +529,7 @@ void hkpLinearClearanceConstraintData_getRuntimeInfo(void* apArg1, void* apArg2,
 // 0x10-byte parameter slots.  The slots are volatile: each one is published as
 // it is written and read back without further synchronisation.
 // src: reasoned name
-struct InitTarget {
+struct hkpLinearClearanceConstraintData_Atoms {
     volatile uint16_t m_transforms_m_type;                 // 0x000
     unsigned char unknown002[0x8e];
     volatile uint16_t m_motor_m_type;           // 0x090
@@ -555,7 +557,7 @@ struct InitTarget {
 };
 
 // Initialises the object's parameter table and returns it.  src: reasoned name
-InitTarget* hkpLinearClearanceConstraintData_Atoms_ctor(InitTarget* self)
+hkpLinearClearanceConstraintData_Atoms* hkpLinearClearanceConstraintData_Atoms_ctor(hkpLinearClearanceConstraintData_Atoms* self)
 {
     self->m_transforms_m_type = 2;
     self->m_motor_m_type = 0xb;

@@ -143,8 +143,8 @@ extern void Scaleform_String_ctor_uint64(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Abc_ReadString_unsigned_char(uint64_t argument1,int64_t *cp,int64_t size)
 {
-  Scaleform_String_ctor_uint64((uint64_t)(argument1), (uint64_t)(*cp));
-  *cp = *cp + size;
+  Scaleform_String_ctor_uint64(argument1, (uint64_t)(*cp));
+  *cp += size;
   return argument1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ReadString_unsigned_char
@@ -155,8 +155,8 @@ extern void Scaleform_String_ctor_uint64(uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Abc_ReadString_unsigned_char_2(uint64_t argument1,int64_t data,int64_t *cp,int64_t size)
 {
-  Scaleform_String_ctor_uint64((uint64_t)(argument1), (uint64_t)(data + *cp), (uint64_t)(size));
-  *cp = *cp + size;
+  Scaleform_String_ctor_uint64(argument1, (uint64_t)(data + *cp), (uint64_t)(size));
+  *cp += size;
   return argument1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ReadString_unsigned_char_2
@@ -195,9 +195,7 @@ StringDataPtr ReadStringPtr(const unsigned char*& cp, uint64_t size)
 // @f4 0x1421a8870  Scaleform/gfx/as3/abc/AS3_Abc.cpp:111
 int64_t * Scaleform_GFx_AS3_Abc_ReadStringPtr_unsigned_char_2(int64_t *argument1,int64_t argument2,int64_t *argument3,int64_t argument4)
 {
-  int64_t value1;
-
-  value1 = *argument3;
+  int64_t value1 = *argument3;
   argument1[1] = argument4;
   *argument1 = value1 + argument2;
   *argument3 = value1 + argument4;
@@ -409,7 +407,7 @@ public:
 
 
 Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo::ExceptionInfo(unsigned long _from, unsigned long _to, unsigned long _target, unsigned long _exc_type_ind, unsigned long _var_name_ind)
-    : from((unsigned long)_from), to((unsigned long)_to), target((unsigned long)_target), exc_type_ind((unsigned long)_exc_type_ind), var_name_ind((unsigned long)_var_name_ind)
+    : from(_from), to(_to), target(_target), exc_type_ind(_exc_type_ind), var_name_ind(_var_name_ind)
 {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor_ulong
@@ -674,7 +672,6 @@ void Scaleform_GFx_AS3_Abc_MethodBodyInfo_dtor(uint64_t *self)
   Scaleform_Memory_pGlobalHeap->Free((void *)self[8]);
   self[6] = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Abc_Code_vftable);
                      Scaleform_Memory_pGlobalHeap->Free((void *)*self);
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_dtor
 
@@ -685,13 +682,12 @@ extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(layout::Abc_MethodBodyTable* self)
 {
-  uint64_t value1;
   uint64_t *value2;
 
-  value1 = self->Info.Data.Size;
+  uint64_t value1 = self->Info.Data.Size;
   for (uint64_t index = 0; index < value1; ++index) {
     value2 = *(uint64_t **)(reinterpret_cast<int64_t>(self->Info.Data.Data) + index * 8);
-    if (value2 != (uint64_t *)0x0) {
+    if (value2 != nullptr) {
       Scaleform_Memory_pGlobalHeap->Free((void *)value2[8]);
       value2[6] = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Abc_Code_vftable);
       Scaleform_Memory_pGlobalHeap->Free((void *)*value2);
@@ -699,7 +695,6 @@ void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(layout::Abc_MethodBodyTable* sel
     }
   }
                      Scaleform_Memory_pGlobalHeap->Free((void *)self->Info.Data.Data);
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor
 
@@ -1408,7 +1403,7 @@ void* Scaleform_ArrayData_Resize_StringView(void*, int);
 // src: PC_PDB_2019 0x1421a9180
 void ConstPool::Clear()
 {
-    if (this->ConstInt_Data_Size > 0 && (unsigned __int64)(this->ConstInt_Data_Policy_Capacity & -2) > 0)
+    if (this->ConstInt_Data_Size > 0 && (this->ConstInt_Data_Policy_Capacity & -2) > 0)
     {
         if (this->ConstInt_Data_Data != 0)
         {
@@ -1418,7 +1413,7 @@ void ConstPool::Clear()
         (*(void**)&this->ConstInt_Data_Policy_Capacity) = 0;
     }
     this->ConstInt_Data_Size = 0;
-    if (this->ConstUInt_Data_Size > 0 && (unsigned __int64)(this->ConstUInt_Data_Policy_Capacity & -2) > 0)
+    if (this->ConstUInt_Data_Size > 0 && (this->ConstUInt_Data_Policy_Capacity & -2) > 0)
     {
         if (this->ConstUInt_Data_Data != 0)
         {
@@ -1430,7 +1425,7 @@ void ConstPool::Clear()
     this->ConstUInt_Data_Size = 0;
     Scaleform_ArrayData_Resize_StringView(&this->m40, 0);
     Scaleform_ArrayData_Resize_NamespaceInfo(&this->m58, 0);
-    if (this->const_ns_set_Data_Size > 0 && (unsigned __int64)(this->const_ns_set_Data_Policy_Capacity & -2) > 0)
+    if (this->const_ns_set_Data_Size > 0 && (this->const_ns_set_Data_Policy_Capacity & -2) > 0)
     {
         if (this->const_ns_set_Data_Data != 0)
         {
@@ -1440,7 +1435,7 @@ void ConstPool::Clear()
         (*(void**)&this->const_ns_set_Data_Policy_Capacity) = 0;
     }
     this->const_ns_set_Data_Size = 0;
-    if (this->const_multiname_Data_Size > 0 && (unsigned __int64)(this->const_multiname_Data_Policy_Capacity & -2) > 0)
+    if (this->const_multiname_Data_Size > 0 && (this->const_multiname_Data_Policy_Capacity & -2) > 0)
     {
         if (this->const_multiname_Data_Data != 0)
         {
@@ -1513,7 +1508,7 @@ void File::Clear()
 {
     this->m20 = 0;
     Scaleform_GFx_AS3_Abc_ConstPool_Clear(&this->m28);
-    if (this->Methods_Info_Data_Size > 0 && (unsigned __int64)(this->Methods_Info_Data_Policy & -2) > 0)
+    if (this->Methods_Info_Data_Size > 0 && (this->Methods_Info_Data_Policy & -2) > 0)
     {
         if (this->Methods_Info_Data_Data != 0)
         {
@@ -1523,7 +1518,7 @@ void File::Clear()
         (*(void**)&this->Methods_Info_Data_Policy) = 0;
     }
     this->Methods_Info_Data_Size = 0;
-    if (this->Metadata_Info_Data_Size > 0 && (unsigned __int64)(this->Metadata_Info_Data_Policy & -2) > 0)
+    if (this->Metadata_Info_Data_Size > 0 && (this->Metadata_Info_Data_Policy & -2) > 0)
     {
         if (this->Metadata_Info_Data_Data != 0)
         {
@@ -1533,7 +1528,7 @@ void File::Clear()
         (*(void**)&this->Metadata_Info_Data_Policy) = 0;
     }
     this->Metadata_Info_Data_Size = 0;
-    if (this->Traits_TraitInfos_Data_Size > 0 && (unsigned __int64)(this->Traits_TraitInfos_Data_Policy & -2) > 0)
+    if (this->Traits_TraitInfos_Data_Size > 0 && (this->Traits_TraitInfos_Data_Policy & -2) > 0)
     {
         if (this->Traits_TraitInfos_Data_Data != 0)
         {
@@ -1543,7 +1538,7 @@ void File::Clear()
         (*(void**)&this->Traits_TraitInfos_Data_Policy) = 0;
     }
     this->Traits_TraitInfos_Data_Size = 0;
-    if (this->AS3_Classes_Info_Data_Size > 0 && (unsigned __int64)(this->AS3_Classes_Info_Data_Policy & -2) > 0)
+    if (this->AS3_Classes_Info_Data_Size > 0 && (this->AS3_Classes_Info_Data_Policy & -2) > 0)
     {
         if (this->AS3_Classes_Info_Data_Data != 0)
         {
@@ -1553,7 +1548,7 @@ void File::Clear()
         (*(void**)&this->AS3_Classes_Info_Data_Policy) = 0;
     }
     this->AS3_Classes_Info_Data_Size = 0;
-    if (this->Scripts_Info_Data_Size > 0 && (unsigned __int64)(this->Scripts_Info_Data_Policy & -2) > 0)
+    if (this->Scripts_Info_Data_Size > 0 && (this->Scripts_Info_Data_Policy & -2) > 0)
     {
         if (this->Scripts_Info_Data_Data != 0)
         {
@@ -1563,7 +1558,7 @@ void File::Clear()
         (*(void**)&this->Scripts_Info_Data_Policy) = 0;
     }
     this->Scripts_Info_Data_Size = 0;
-    if (this->MethodBodies_Info_Data_Size > 0 && (unsigned __int64)(this->MethodBodies_Info_Data_Policy & -2) > 0)
+    if (this->MethodBodies_Info_Data_Size > 0 && (this->MethodBodies_Info_Data_Policy & -2) > 0)
     {
         if (this->MethodBodies_Info_Data_Data != 0)
         {
@@ -1811,7 +1806,6 @@ namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_Exception_FindExceptionInfo {
 // src: PC_PDB_2019 0x1421a9920
 // Scans the exception table for a range that contains the offset; the handler number carries
 // the scan position in and the hit position out.
-
 namespace Scaleform
 {
 	namespace GFx
@@ -1843,7 +1837,6 @@ namespace Scaleform
 						};
 
 						bool FindExceptionInfo(unsigned __int64 offset, unsigned __int64& handler_num) const;
-
 						InfoArray info;                 // 0x0
 					};
 				};
@@ -1851,15 +1844,12 @@ namespace Scaleform
 				bool MethodBodyInfo::Exception::FindExceptionInfo(unsigned __int64 offset, unsigned __int64& handler_num) const
 				{
 					const unsigned __int64 size = info.Size;
-
 					for (; handler_num < size; ++handler_num)
 					{
 						const ExceptionInfo& info = this->info.info_Data_Data[handler_num];
-
 						if (offset >= info.from && offset <= info.to)
 							return true;
 					}
-
 					return false;
 				}
 			}
@@ -1903,7 +1893,7 @@ extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_AllocatorBaseLH_339_Realloc(uint64_t p,uint64_t newSize, const char*, unsigned int)
 {
-                     return Scaleform_Memory_pGlobalHeap->Realloc((void *)p, (uint64_t)(newSize));
+                     return Scaleform_Memory_pGlobalHeap->Realloc((void *)p,newSize);
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_339_Realloc
 

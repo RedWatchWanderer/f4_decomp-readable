@@ -90,7 +90,6 @@ void NiBlendInterpolator_LinkObject();
 void NiBlendFloatInterpolator_LinkObject(void)
 {
     NiBlendInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c25240  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:170
@@ -99,7 +98,6 @@ void NiBlendInterpolator_RegisterStreamables();
 void NiBlendFloatInterpolator_RegisterStreamables(void)
 {
     NiBlendInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c25250  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:175
@@ -303,7 +301,6 @@ void NiBlendFloatInterpolator_CreateObject();
 void CreateNS_NiBlendFloatInterpolator_Create(void)
 {
     NiBlendFloatInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c256f0
@@ -350,7 +347,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBlendFloatInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c25770  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.h:42
@@ -359,7 +355,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiBlendFloatInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c25780  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.h:44
@@ -368,7 +363,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiBlendFloatInterpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c25790  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.h:41
@@ -377,7 +371,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBlendFloatInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c257a0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.h:40
@@ -386,7 +379,6 @@ void NiInterpolator_Update_bool();
 void NiBlendFloatInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af0c10  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:21

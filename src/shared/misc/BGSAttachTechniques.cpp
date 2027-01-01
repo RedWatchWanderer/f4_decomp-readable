@@ -532,13 +532,13 @@ void BGSHavokGeometryAttach_Instantiate()
 {
     if ((S20_BGSAttachTechniques & 1) == 0)
     {
-        S20_BGSAttachTechniques = S20_BGSAttachTechniques | 1;
+        S20_BGSAttachTechniques |= 1;
         technique_BGSAttachTechniques_2 = BGSHavokGeometryAttach_vftable;
         atexit_atonexit(atexit_BGSHavokGeometryAttach_Instantiate_technique);
     }
     if ((S20_BGSAttachTechniques & 2) == 0)
     {
-        S20_BGSAttachTechniques = S20_BGSAttachTechniques | 2;
+        S20_BGSAttachTechniques |= 2;
         BSFixedString_ctor_char(tag_BGSAttachTechniques_2, "HavokGeometry");
         atexit_atonexit(atexit_BGSHavokGeometryAttach_Instantiate_tag);
     }
@@ -1178,12 +1178,14 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(TraversalNode* apAVObjec
 
 // @f4 0x1401732d0  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor {
-struct TraversalVisitor;
+struct BGSParticleArrayAttach {
+struct AttachNodeVisitor;
+};
 
-int BGSParticleArrayAttach_AttachNodeVisitor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BGSParticleArrayAttach_AttachNodeVisitor_operator_call(BGSParticleArrayAttach::AttachNodeVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* apAVObject, BGSParticleArrayAttach::AttachNodeVisitor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -1207,12 +1209,14 @@ int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* apAVObj
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor
 
 // @f4 0x1401733a0  bsmain/bsnodevisitation.h:394
-struct TraversalVisitor;
+struct BGSParticleArrayAttach {
+struct EmitterVisitor;
+};
 
-int BGSParticleArrayAttach_EmitterVisitor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BGSParticleArrayAttach_EmitterVisitor_operator_call(BGSParticleArrayAttach::EmitterVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, BGSParticleArrayAttach::EmitterVisitor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -1432,10 +1436,10 @@ struct AttachTechniqueKeywordFinder { char pad00[0x100]; char* pResult; unsigned
 uint32_t BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call(AttachTechniqueKeywordFinder* arg1, uint64_t apKeyword)
 {
     const uint64_t pname = reinterpret_cast<uint64_t>(reinterpret_cast<BGSKeyword*>(apKeyword)->GetFormEditorID());
-    if (!(pname == 0)) {
+    if (pname != 0) {
         const uint32_t value331 = arg1->uiLen;
         const uint32_t callResult461 = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname), reinterpret_cast<const char*>(arg1), static_cast<size_t>(value331)));
-        if (!(callResult461 != 0)) {
+        if (callResult461 == 0) {
             arg1->pResult = reinterpret_cast<char*>(pname);
             return callResult461;
         } else {
@@ -2550,7 +2554,7 @@ void BGSMultiTechniqueAttach_Instantiate()
 {
     if ((BGSMultiTechniqueAttach_Instantiate_local_static_guard & 1) == 0)
     {
-        BGSMultiTechniqueAttach_Instantiate_local_static_guard = BGSMultiTechniqueAttach_Instantiate_local_static_guard | 1;
+        BGSMultiTechniqueAttach_Instantiate_local_static_guard |= 1;
         technique_AttachObjMap_uiSize = 0;
         BGSMultiTechniqueAttach_Instantiate_technique = BGSMultiTechniqueAttach_vftable;
         technique_AttachObjMap_uiLastFree = 0;
@@ -2687,7 +2691,7 @@ uint64_t bhkWorld_AddObjects(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, ui
 uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arData)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arData + 0x30);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData + 0x38);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
         bhkWorld_AddObjects(value1, value3, 1, 0, value2, 0, 0);
@@ -2856,7 +2860,7 @@ void BGSParticleArrayAttach_ClearEmitterPolicy_Process(void* first, BSPSysArrayE
 
 // @f4 0x1401757b0  shared/misc/BGSAttachTechniques.cpp:514
 namespace ns_BGSParticleArrayAttach_CollectEmitterPolicy_Process {
-struct ParticleEmitter;
+struct BSPSysArrayEmitter;
 
 template <class T>
 struct EmitterArray : public BSTArrayHeapAllocator
@@ -2878,10 +2882,10 @@ struct EmitterArray : public BSTArrayHeapAllocator
 struct CollectEmitterPolicy
 {
     void* vtable;                                       // 0x00
-    EmitterArray<ParticleEmitter*> EmittersA;  // 0x08
+    EmitterArray<BSPSysArrayEmitter*> EmittersA;  // 0x08
 };
 
-void BGSParticleArrayAttach_CollectEmitterPolicy_Process(CollectEmitterPolicy* policy, ParticleEmitter* apEmitter)
+void BGSParticleArrayAttach_CollectEmitterPolicy_Process(CollectEmitterPolicy* policy, BSPSysArrayEmitter* apEmitter)
 {
     policy->EmittersA.push_back(apEmitter);
 }
@@ -3049,7 +3053,7 @@ bool BGSNamedNodeAttach::DetachPolicy::Process(RefAttachTechniqueInput& arData)
     if (arData.TechniqueSuffix.QLength() != 0)
     {
         NiAVObject* node = BSUtilities::GetObjectByName((NiAVObject*)arData.pRoot, arData.TechniqueSuffix, true, true);
-        NiNode* target = node ? (NiNode*)node->IsNode() : arData.pRoot;
+        NiNode* target = node ? node->IsNode() : arData.pRoot;
         if (target)
         {
             target->DetachChild(arData.pArg);

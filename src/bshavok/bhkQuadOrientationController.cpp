@@ -39,27 +39,27 @@ struct Vec4 {
 
 // The block of vectors being updated: four results, then four offsets.
 // src: reasoned name
-struct UpdateTarget {
+struct bhkQuadOrientationController {
     unsigned char unknown00[0x10];  // 0x00
     Vec4 SupportQueryPosA_WS[4];                // 0x10
     Vec4 SupportQueryPosA_BS[4];                // 0x50
 };
 
 // The object the transform is taken from.
-struct GameObject {
+struct bhkCharacterController {
     void** vtbl;                 // 0x000
     unsigned char unknown08[0x41c];
     float fStepHeight;              // 0x424
 };
 
-extern "C" void* bhkCharacterController_GetShape(GameObject* obj);
+extern "C" void* bhkCharacterController_GetShape(bhkCharacterController* obj);
 extern "C" void hkVector4f_setTransformedPos_hkTransformf(float* out, float* matrix, float* vector);
 
-typedef void (*TransformFn)(GameObject*, Matrix*);
+typedef void (*TransformFn)(bhkCharacterController*, Matrix*);
 
 // Transforms the four offset vectors by the object's current transform and shifts
 // their third component by the object's scale.
-void bhkQuadOrientationController_UpdateSupportQueryLocationsImpl(UpdateTarget* target, GameObject* obj)
+void bhkQuadOrientationController_UpdateSupportQueryLocationsImpl(bhkQuadOrientationController* target, bhkCharacterController* obj)
 {
     if (!bhkCharacterController_GetShape(obj))
         return;
@@ -495,7 +495,7 @@ uint64_t * hknpBSQuadOrientationCollector_scalar_deleting_dtor(uint64_t *argumen
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x90);
   }
   return argument1;

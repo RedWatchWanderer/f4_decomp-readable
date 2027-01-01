@@ -114,14 +114,13 @@ void BGSTextureSet_dtor(BGSTextureSet* apArg1)
     apArg1->m_uiRefCount = 0;
     BSShaderData_dtor(&apArg1->m170);
     void* __restrict cur = &apArg1->m100;
-    int cur2;
-    cur2 = 7;
+    int cur2 = 7;
     do
     {
         auto t1 = (uint8_t*)cur;
         cur = (uint8_t*)cur - 0x10;
         TESTexture_dtor(t1 - 0x10);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     BSFixedString_dtor(&apArg1->m78);
     apArg1->m68 = NiRefObject_vftable;
@@ -134,39 +133,19 @@ void BGSTextureSet_dtor(BGSTextureSet* apArg1)
 typedef void (*StoredCallback1)(uint64_t);
 
 void BGSTextureSet_InitializeData(int64_t self)
-
 {
-
-  int64_t *value1;
-
-  int64_t value2;
-
-  int64_t *value3;
-
-  value1 = (int64_t *)(self + 0x80);
-
-  value2 = 8;
-
-  value3 = value1;
+  int64_t *value1 = (int64_t *)(self + 0x80);
+  int64_t value2 = 8;
+  int64_t *value3 = value1;
 
   do {
-
     (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x10)))((uint64_t)(value3));
-
-    value3 = value3 + 2;
-
-    value1 = value1 + 2;
-
-    value2 = value2 + -1;
-
+    value3 += 2;
+    value1 += 2;
+    --value2;
   } while (value2 != 0);
-
   *(uint64_t *)&((fields::BGSTextureSet *)self)->pDecalData = 0;
-
   ((fields::BGSTextureSet *)self)->iFlags = 0;
-
-  return;
-
 }
 
 // @f4 0x1404c30a0  shared/tesforms/gameplay/BGSTextureSet.cpp:104
@@ -212,11 +191,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -298,7 +281,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -442,7 +425,7 @@ bool BGSTextureSet::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -515,17 +498,16 @@ void BGSTextureSet_GetTexturesFromMaterial();
 void BGSTextureSet_InitItemImpl(void)
 {
     BGSTextureSet_GetTexturesFromMaterial();
-    return;
 }
 
 // @f4 0x1404c3560  shared/tesforms/gameplay/BGSTextureSet.cpp:284
 namespace ns_BGSTextureSet_UnClone3D {
-struct Form;
+struct BGSTextureSet;
 struct Reference;
 
 extern __declspec(thread) int32_t etMemContextS;
 
-void TESObject_ClearRequesterHandle(Form* form, Reference* reference);
+void TESObject_ClearRequesterHandle(BGSTextureSet* form, Reference* reference);
 
 struct AllocationContextScope
 {
@@ -543,7 +525,7 @@ struct AllocationContextScope
     }
 };
 
-void BGSTextureSet_UnClone3D(Form* form, Reference* apRequester)
+void BGSTextureSet_UnClone3D(BGSTextureSet* form, Reference* apRequester)
 {
     AllocationContextScope context;
     context.Enter(0x5c);
@@ -555,7 +537,7 @@ void BGSTextureSet_UnClone3D(Form* form, Reference* apRequester)
 // @f4 0x1404c35b0  shared/tesforms/gameplay/BGSTextureSet.cpp:294
 uint64_t BGSTextureSet_GetTESTexture(uint64_t self, uint64_t aeType)
 {
-    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeType)) >= static_cast<int32_t>(8))) {
+    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeType)) >= 8)) {
         return (((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeType)))) + 8) << 4) + self);
     }
     return static_cast<uint64_t>(0);

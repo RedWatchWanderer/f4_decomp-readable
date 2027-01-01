@@ -74,7 +74,8 @@ void BSScript_Array_dtor(Array* self)
 }   // namespace ns_BSScript_Array_dtor
 
 // @f4 0x142718290  bsscript/BSScriptArray.cpp:111
-class SaveVisitor {
+namespace BSScript {
+class IVMSaveLoadInterface {
 public:
     virtual void v00();
     virtual void v01();
@@ -98,11 +99,12 @@ public:
     virtual void v13();
     virtual void* GetWritableStringTable();
 };
+}
 
 void BSScript_Internal_WritableStringTable_AddToStringTable(void* writer, void* data);
 
 struct Child {
-    void BSScript_Variable_PreSave(SaveVisitor* visitor);
+    void BSScript_Variable_PreSave(BSScript::IVMSaveLoadInterface* visitor);
 
     uint8_t unk00[0x10];
 };
@@ -150,7 +152,7 @@ struct Node {
         return it;
     }
 
-    void BSScript_Array_PreSave(SaveVisitor* visitor);
+    void BSScript_Array_PreSave(BSScript::IVMSaveLoadInterface* visitor);
 
     uint64_t unk00;
     Header header;
@@ -161,7 +163,7 @@ struct Node {
 };
 
 // Saves the node and its children.
-void Node::BSScript_Array_PreSave(SaveVisitor* visitor) {
+void Node::BSScript_Array_PreSave(BSScript::IVMSaveLoadInterface* visitor) {
     int32_t eelementRawType = header.BSScript_TypeInfo_GetRawType();
     Item* item = 0;
     if (eelementRawType == 1) {
@@ -201,17 +203,15 @@ int BSScript_Array_SaveArray(Array* obj, __int64 arStorage, __int64 aSaveLoadInt
         __int64 seventh;
         __int64 eighth;
     } uicurElement;
-    unsigned int value3;
-    bool bretVal;
     __int64 value4;
     __int64 third2;
     __int64 sixth2;
     __int64 fifth2;
-    value3 = 0;
-    bretVal = true;
+    unsigned int value3 = 0;
+    bool bretVal = true;
     uicurElement.first = value3;
     again:
-    if (value3 < (unsigned int)obj->ElementsA.iSize) {
+    if (value3 < obj->ElementsA.iSize) {
         if (bretVal &&
                 BSScript_Variable_WriteVariable(((__int64)value3 << 4) + reinterpret_cast<__int64>(obj->ElementsA.pBuffer), arStorage, aSaveLoadInterface) != 0) {
             bretVal = true;
@@ -1177,7 +1177,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -1257,7 +1257,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

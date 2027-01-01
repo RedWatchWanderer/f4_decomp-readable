@@ -23,7 +23,7 @@ void BSTimer::Enable()
         {
             uint64_t now = BSTimer_GetHighPrecisionTime();
             uint32_t ticks = (uint32_t)(((now - iHighPrecisionInitTime) * 1000) / BSTimer_uiFrequency);
-            uiLastTime = (uint32_t)ticks - uiDisabledLastTime;
+            uiLastTime = ticks - uiDisabledLastTime;
             uiFirstTime = ticks - uiDisabledFirstTime;
         }
     }

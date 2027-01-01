@@ -15,13 +15,9 @@ extern uint64_t CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(uint
 
 unsigned int CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2(uint64_t *self)
 {
-  uint64_t actor;
-  uint64_t actor2;
-  float value3;
-
-  actor = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor((uint64_t)((int64_t)self + 9));
-  actor2 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor((uint64_t)(self + 1));
-  value3 = ((Callback2R)(*self))((uint64_t)(actor2), (uint64_t)(actor));
+  uint64_t actor = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor((uint64_t)((int64_t)self + 9));
+  uint64_t actor2 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor((uint64_t)(self + 1));
+  float value3 = ((Callback2R)(*self))(actor2, actor);
   return value3 < *(float *)(self + 2);
 }
 }   // namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2
@@ -155,7 +151,7 @@ class CombatBehaviorBinaryExpression<Left, float, Op>
     template <class T>
     operator T() const
     {
-        return static_cast<T>(Op::Apply(static_cast<float>(kLeft), fRight));
+        return Op::Apply(static_cast<float>(kLeft), fRight);
     }
 };
 

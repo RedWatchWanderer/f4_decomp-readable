@@ -370,7 +370,7 @@ struct NiPosData_141c40680
     int32_t index;
 };
 
-struct NiStream_141c40680;
+struct NiStream;
 
 struct NiPathController
 {
@@ -393,7 +393,7 @@ void NiTimeController_LinkObject(void*);
 NiRefObject* NiStream_GetObjectFromLinkID(void*);
 float NiPathController_GetTotalPathLength(const NiPathController*);
 
-void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* kStream)
+void NiPathController_LinkObject(NiPathController* object, NiStream* kStream)
 {
     NiTimeController_LinkObject(object);
 
@@ -1079,46 +1079,46 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
     __int64 t13;
     __int64 t17;
     int t19;
-    v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (unsigned int)((unsigned int)(eType));
-    v1009 = (unsigned int)((unsigned int)(uiNumKeys));
+    v1007 = (unsigned int)0;
+    v1008 = (unsigned int)(eType);
+    v1009 = uiNumKeys;
     v1010 = self;
-    v1011 = (__int64)((__int64)(pkKeys));
+    v1011 = pkKeys;
     if ((__int64)self->m_spPctData.m_pObject == v1007) {
-        if ((int)(*(int*)MemoryManager_Instance_uiinitFence_global) != (int)2) {
-            v1012 = (__int64)((__int64)MemoryManager_Instance_uiinitFence_global);
-            v1013 = (__int64)((__int64)MemoryManager_Instance_cbuffer_global);
-            MemoryManager_UpdateInitState((__int64)(v1013), (__int64)(v1012));
+        if (*(int*)MemoryManager_Instance_uiinitFence_global != 2) {
+            v1012 = (__int64)MemoryManager_Instance_uiinitFence_global;
+            v1013 = (__int64)MemoryManager_Instance_cbuffer_global;
+            MemoryManager_UpdateInitState(v1013, v1012);
         }
-        v1027 = (unsigned int)((unsigned int)0);
-        v1028 = (__int64)((__int64)MemoryManager_Instance_cbuffer_global);
-        v1029 = (unsigned int)((unsigned int)0);
-        v1030 = (unsigned int)(v1027 + (unsigned int)40);
-        allocate = (__int64)MemoryManager_Allocate((__int64)(v1028), (int)((int)(v1030)), (int)((int)(v1029)), (int)((int)(v1027)));
-        v1044 = (__int64)(allocate);
+        v1027 = (unsigned int)0;
+        v1028 = (__int64)MemoryManager_Instance_cbuffer_global;
+        v1029 = (unsigned int)0;
+        v1030 = v1027 + (unsigned int)40;
+        allocate = MemoryManager_Allocate(v1028, (int)(v1030), (int)(v1029), (int)(v1027));
+        v1044 = allocate;
         if (allocate != (__int64)0) {
-            v1045 = (__int64)(allocate);
-            NiObject_ctor((__int64)(v1045));
-            v1059 = (__int64)((__int64)NiFloatData_vftable);
+            v1045 = allocate;
+            NiObject_ctor(v1045);
+            v1059 = (__int64)NiFloatData_vftable;
             *(int*)((char*)(v1044) + 16) = (int)((unsigned int)(v1007));
-            *(__int64*)((char*)(v1044)) = (__int64)(v1059);
-            *(__int64*)((char*)(v1044) + 24) = (__int64)(v1007);
+            *(__int64*)((char*)(v1044)) = v1059;
+            *(__int64*)((char*)(v1044) + 24) = v1007;
             *(int*)((char*)(v1044) + 32) = (int)((unsigned int)(v1007));
-            *(unsigned char*)((char*)(v1044) + 36) = (unsigned char)((unsigned char)(v1007));
+            *(unsigned char*)((char*)(v1044) + 36) = (unsigned char)(v1007);
         } else {
-            v1044 = (__int64)(v1007);
+            v1044 = v1007;
         }
         v1060 = v1010->m_spPctData.m_pObject;
         if (reinterpret_cast<__int64>(v1060) != v1044) {
             if (v1044 != (__int64)0) {
-                t13 = (__int64)((__int64)&*(int*)((char*)(v1044) + 8));
+                t13 = (__int64)&*(int*)((char*)(v1044) + 8);
                 _InterlockedIncrement((long*)(t13));
             }
-            v1010->m_spPctData.m_pObject = reinterpret_cast<NiFloatData*>((__int64)(v1044));
+            v1010->m_spPctData.m_pObject = reinterpret_cast<NiFloatData*>(v1044);
             if (v1060 != (__int64)0) {
-                t17 = (__int64)((__int64)&v1060->m_uiRefCount);
+                t17 = (__int64)&v1060->m_uiRefCount;
                 t19 = (int)_InterlockedDecrement((long*)(t17));
-                if (t19 == (int)0) {
+                if (t19 == 0) {
                     (*(__int64*)((char*)(v1060)));
                     ((NiRefObject*)(v1060))->DeleteThis();
                 }
@@ -1126,10 +1126,10 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
         }
     }
     v1076 = v1010->m_spPctData.m_pObject;
-    v1077 = (unsigned int)(v1008);
-    v1078 = (unsigned int)(v1009);
-    v1079 = (__int64)(v1011);
-    NiFloatData_ReplaceAnim((__int64)(v1076), (__int64)(v1079), (int)((int)(v1078)), (int)((int)(v1077)));
+    v1077 = v1008;
+    v1078 = v1009;
+    v1079 = v1011;
+    NiFloatData_ReplaceAnim((__int64)(v1076), v1079, (int)(v1078), (int)(v1077));
     v1093 = v1010->m_spPctData.m_pObject;
     v1010->m_uiLastPctIdx = (int)((unsigned int)(v1007));
     if (v1093 != (__int64)0) {
@@ -1137,14 +1137,14 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
         ucSize = (unsigned int)(v1093->m_ucKeySize);
         v1098 = (__int64)(v1093->m_pkKeys);
     } else {
-        v1098 = (__int64)(v1007);
-        ucSize = (unsigned char)((unsigned char)0);
+        v1098 = v1007;
+        ucSize = (unsigned char)0;
     }
     v1099 = (unsigned int)(*(int*)((char*)(v1098)));
-    v1100 = (unsigned int)((unsigned int)(v1007) + (unsigned int)(-1));
+    v1100 = (unsigned int)(v1007) + (unsigned int)(-1);
     *reinterpret_cast<int*>(&v1010->m_fLoKeyTime) = (int)(v1099);
-    v1101 = (unsigned int)((unsigned char)(ucSize));
-    v1102 = (unsigned int)(v1100 * v1101);
+    v1101 = (unsigned int)(ucSize);
+    v1102 = v1100 * v1101;
     v1103 = (unsigned int)(*(int*)((char*)(v1102) + v1098));
     *reinterpret_cast<int*>(&v1010->m_fHiKeyTime) = (int)(v1103);
     return;
@@ -1396,7 +1396,6 @@ void NiPathController_CreateObject();
 void CreateNS_NiPathController_Create(void)
 {
     NiPathController_CreateObject();
-    return;
 }
 
 // @f4 0x141c42420  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36

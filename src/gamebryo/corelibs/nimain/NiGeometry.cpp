@@ -47,40 +47,38 @@ void NiGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
 {
     uint8_t* v0;
     uint8_t* v1;
-    uint64_t t0;
     uint8_t* createSharedClone;
     uint64_t t2;
     int32_t interlockedDecrement;
-    uint64_t t4;
     uint64_t t5;
     uint8_t* createSharedClone2;
     ((NiGeometry *)pkDest)->SetModelData((NiGeometryData *)(*(uint64_t *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject));
     NiAVObject_CopyMembers(self, pkDest, kCloning);
-    t0 = *(uint64_t*)(self + 0x128);
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(self + 0x128);
+    if (t0 != (uint64_t)0) {
         createSharedClone = NiObject_CreateSharedClone((uint8_t*)t0, kCloning);
         t2 = *(uint64_t*)(pkDest + 0x128);
-        if ((t2 != (uint64_t)createSharedClone)) {
-            if (((uint64_t)createSharedClone != (uint64_t)0)) {
+        if (t2 != (uint64_t)createSharedClone) {
+            if ((uint64_t)createSharedClone != (uint64_t)0) {
                 _InterlockedIncrement((long*)(createSharedClone + 0x8));
                 v0 = createSharedClone;
             } else {
                 v0 = 0;
             }
             *(uint64_t*)(pkDest + 0x128) = (uint64_t)v0;
-            if ((t2 != (uint64_t)0)) {
-                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-                if ((interlockedDecrement == 0)) {
-                    ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+            if (t2 != (uint64_t)0) {
+                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
+                if (interlockedDecrement == 0) {
+                    ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
                 }
             }
         }
     }
-    t4 = *(uint64_t*)(self + 0x120);
-    if ((t4 != (uint64_t)0)) {
+    uint64_t t4 = *(uint64_t*)(self + 0x120);
+    if (t4 != (uint64_t)0) {
         t5 = *(uint64_t*)(pkDest);
         createSharedClone2 = NiObject_CreateSharedClone((uint8_t*)t4, kCloning);
-        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x150))(pkDest, createSharedClone2);
+        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)t5 + 0x150))(pkDest, createSharedClone2);
         v1 = (uint8_t*)t5;
     } else {
         v1 = self;
@@ -102,26 +100,20 @@ void NiGeometry_LoadBinary(uint8_t* self, NiStream* kStream)
 {
     uint8_t m_uiActiveMaterial_notused[4];
     uint64_t kName[1];
-    uint8_t bDefaultMaterialDirtyFlag;
-    uint32_t uiNumMaterials;
     uint8_t uiMaterialExtraData[4];
     uint64_t v0;
     NiBinaryStream* v1;
     uint32_t i;
     NiBinaryStream* v3;
     uint32_t v4;
-    NiBinaryStream* t0;
-    uint64_t r2;
     NiBinaryStream* t4;
-    NiBinaryStream* t7;
-    NiBinaryStream* t10;
     NiAVObject_LoadBinary(self, kStream);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
-    t0 = kStream->m_pkIstr;
-    uiNumMaterials = 0;
-    r2 = t0->Read(&uiNumMaterials, 4);
-    if ((uiNumMaterials > 0)) {
+    NiBinaryStream* t0 = kStream->m_pkIstr;
+    uint32_t uiNumMaterials = 0;
+    uint64_t r2 = t0->Read(&uiNumMaterials, 4);
+    if (uiNumMaterials > 0) {
         v0 = r2;
         v1 = t0;
         i = 0;
@@ -133,17 +125,17 @@ void NiGeometry_LoadBinary(uint8_t* self, NiStream* kStream)
             BSFixedString_dtor(((uint8_t*)kName));
             v1 = t4;
             i = (i + 1);
-        } while ((i < uiNumMaterials));
+        } while (i < uiNumMaterials);
         v3 = v1;
         v4 = i;
     } else {
         v3 = t0;
         v4 = 0;
     }
-    t7 = kStream->m_pkIstr;
+    NiBinaryStream* t7 = kStream->m_pkIstr;
     t7->Read(reinterpret_cast<void*>(m_uiActiveMaterial_notused), 4);
-    t10 = kStream->m_pkIstr;
-    bDefaultMaterialDirtyFlag = (uint8_t)0x0;
+    NiBinaryStream* t10 = kStream->m_pkIstr;
+    uint8_t bDefaultMaterialDirtyFlag = (uint8_t)0x0;
     t10->Read(&bDefaultMaterialDirtyFlag, 1);
     NiStream_ReadLinkID(kStream);
     NiStream_ReadLinkID(kStream);
@@ -747,7 +739,6 @@ struct NiGeometry
 
 class NiProperty
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -797,7 +788,6 @@ public:
 
 class Type2_120
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -847,7 +837,7 @@ public:
 
 void NiGeometry::UpdatePropertyControllers(unsigned __int64 UpdateData)
 {
-	if (((unsigned char)(m_uFlags >> 0x2e) & 1))
+	if ((unsigned char)(m_uFlags >> 0x2e) & 1)
 	{
 	NiProperty* p1282 = p128;
 	if (p1282)
@@ -1465,10 +1455,10 @@ struct NiGeometry {
     NiProperty* secondaryProperty;
 };
 
-struct BinaryStream;
-extern void NiObjectNET_PostLinkObject(NiGeometry*, BinaryStream*);
+struct NiStream;
+extern void NiObjectNET_PostLinkObject(NiGeometry*, NiStream*);
 
-void NiGeometry_PostLinkObject(NiGeometry* geometry, BinaryStream* kStream)
+void NiGeometry_PostLinkObject(NiGeometry* geometry, NiStream* kStream)
 {
     NiObjectNET_PostLinkObject(geometry, kStream);
 

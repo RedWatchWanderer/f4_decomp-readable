@@ -220,10 +220,9 @@ public:
 
 void PathingRequestFlyOrbit_Read(uint64_t self, uint64_t arStream)
 {
-    uint32_t outputValue1;
     PathingRequestFly_Read();
     reinterpret_cast<DispatchInterface_22*>(arStream)->DoRead(self + 0x160);
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     reinterpret_cast<DispatchInterface_38*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value7 = outputValue1;
     *reinterpret_cast<uint32_t*>(self + 0x164) = value7;
@@ -345,9 +344,8 @@ PathingFactory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyOrb
 {
     bool inserted;
     uint32_t hash;
-    PathingFactory* owner;
 
-    owner = factory;
+    PathingFactory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlyOrbit;
     PathingFactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;

@@ -75,7 +75,7 @@ void NiIntersector::NiIntersector_Find(const Point3& kV0, const Point3& kV1)
     }
     for (int i = 1; i <= m_iMaxIterations; i++)
     {
-        fT0 = fT0 - fF0 / fFDer0;
+        fT0 -= fF0 / fFDer0;
         if (fT0 > m_fMaxTime)
         {
             m_eIntersectionType = 1;

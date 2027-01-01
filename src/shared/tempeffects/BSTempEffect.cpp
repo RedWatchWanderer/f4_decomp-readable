@@ -46,7 +46,7 @@ extern "C" void ITempEffectFactory_RegisterFactory(uint8_t aucType, ITempEffectF
         bTempEffectFactoriesInitialized = 1;
     }
     if (aucType < 0xC) {
-        reinterpret_cast<void**>(&pTempEffectFactoriesA)[aucType] = apFactory;
+        (&pTempEffectFactoriesA)[aucType] = apFactory;
     }
 }
 }   // namespace ns_ITempEffectFactory_RegisterFactory
@@ -311,13 +311,13 @@ extern unsigned char pTempEffectFactoriesA[];
 uint64_t BSTempEffect_CreateEffectForLoadGame(uint32_t aeType)
 {
     const uint8_t value101 = bTempEffectFactoriesInitialized;
-    if (!(value101 != 0)) {
+    if (value101 == 0) {
         memset_2(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x60));
         bTempEffectFactoriesInitialized = 1;
     }
     if (!(static_cast<uint8_t>(aeType) >= 12)) {
         const uint64_t value571 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(aeType))) * 8));
-        if (!(value571 == 0)) {
+        if (value571 != 0) {
             const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value571);
             return reinterpret_cast<ITempEffectFactory*>(value571)->Create();
         } else {
@@ -1060,7 +1060,6 @@ void InitializeFactories_BSTempEffect()
     }
     memset_2(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x60));
     bTempEffectFactoriesInitialized = 1;
-    return;
 }
 }   // namespace ns_InitializeFactories_BSTempEffect
 

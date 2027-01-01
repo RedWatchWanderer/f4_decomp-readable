@@ -24,7 +24,8 @@ struct Slot {
     uint64_t value;
 };
 
-struct SlotArray {
+struct hkXmlParser {
+struct StartElement {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -33,10 +34,11 @@ struct SlotArray {
     int32_t attributes_m_size;
     uint32_t attributes_m_capacityAndFlags;
 };
+};
 
 int hkString_strCmp(uint64_t key, void* context);
 
-void* hkXmlParser_StartElement_getAttribute(SlotArray* array, void* context, void* defaultValue)
+void* hkXmlParser_StartElement_getAttribute(hkXmlParser::StartElement* array, void* context, void* defaultValue)
 {
     for (int index = 0; index < array->attributes_m_size; ++index)
     {
@@ -412,11 +414,10 @@ void hkArrayUtil_constructWithCopy_hkXmlParser_Attribute(int64_t t,uint32_t n,in
         hkStringPtr_ctor_2((uint64_t)(t), (uint64_t)(tcopy));
         hkStringPtr_ctor_2((uint64_t)(t + 8), (uint64_t)(tcopy + 8));
       }
-      t = t + 0x10;
-      value1 = value1 - 1;
+      t += 0x10;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 
 // @f4 0x1419451c0  Havok/common/base/container/array/hkArrayUtil.inl:66
@@ -877,11 +878,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkTree_Node_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
-  return;
 }
 }   // namespace ns_hkTree_Node_operator_new
 
@@ -1000,10 +998,9 @@ void hkTree_Node_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkTree_Node_operator_delete
 

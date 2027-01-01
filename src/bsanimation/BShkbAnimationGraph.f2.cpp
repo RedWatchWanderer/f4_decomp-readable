@@ -205,7 +205,7 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
         } else {
             numBones = GetBoneLOD(arUpdateData.pOptionalEyePosition, arUpdateData.bVisible, blodBasedFootIKEnable, arUpdateData.usMinUpdateBones);
         }
-        usNumBones = static_cast<unsigned short>(numBones);
+        usNumBones = numBones;
         UpdateHavokState(dt);
     }
     fTimestep = arUpdateData.fDeltaTime;

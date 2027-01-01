@@ -182,8 +182,8 @@ void BSExtraData::SetExtraType(bool acType) { cEtype = acType; }
 }   // namespace ns_BSExtraData_SetExtraType
 
 // @f4 0x1400b5e30  shared/extradata/ExtraDataObjects.h:3202
-struct Flags18 { char pad[0x18]; uint32_t uiFlags; };
-void SetFlagMask(Flags18* s, uint32_t aeFlag, bool abValue) { if (abValue) s->uiFlags |= aeFlag; else s->uiFlags &= ~aeFlag; }
+struct ExtraFlags { char pad[0x18]; uint32_t uiFlags; };
+void SetFlagMask(ExtraFlags* s, uint32_t aeFlag, bool abValue) { if (abValue) s->uiFlags |= aeFlag; else s->uiFlags &= ~aeFlag; }
 
 // @f4 0x1400b5e40  shared/extradata/ExtraDataList.h:749
 void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
@@ -191,7 +191,6 @@ void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
   ((fields::BSExtraData *)self)->usFlags = abTF != '\0'
     ? (((fields::BSExtraData *)self)->usFlags | ausFlags)
     : (((fields::BSExtraData *)self)->usFlags & ~ausFlags);
-  return;
 }
 
 // @f4 0x1400b5e60  shared/extradata/MapMarkerData.h:172
@@ -245,7 +244,7 @@ void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
 
 void TESObjectREFR_SetHasAttachData(unsigned __int64 auiArg0, unsigned char abVal)
 {
-	TESForm_SetInGameFormFlags(auiArg0, 4, (unsigned char)abVal);
+	TESForm_SetInGameFormFlags(auiArg0, 4, abVal);
 }
 
 // @f4 0x1400b5eb0  shared/extradata/ExtraDataObjects.h:1157

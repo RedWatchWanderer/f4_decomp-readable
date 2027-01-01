@@ -84,14 +84,14 @@ extern "C" PathingRequestFlyLand* PathingRequestFlyLand_ctor_2(PathingRequestFly
 }   // namespace ns_PathingRequestFlyLand_ctor_2
 
 // @f4 0x140795060  shared/pathfinding/searches/PathingRequestFlyLand.cpp:50
-struct Virtual3
+struct PathingRequestFlyLand
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestFlyLand_operator_assign(void* apOut, Virtual3* arRequest)
+void* PathingRequestFlyLand_operator_assign(void* apOut, PathingRequestFlyLand* arRequest)
 {
 	arRequest->CopyTo(apOut);
 	return apOut;
@@ -137,8 +137,8 @@ void PathingRequestFlyLand_CopyTo(Object* apThis, Arg1* apArg1)
 	apArg1->u170 = apThis->eLandingType;
 	apArg1->u174 = apThis->SearchRadius;
 	apArg1->u178 = apThis->SphereRadius;
-	apArg1->MaxSearchAttempts = (unsigned short)apThis->MaxSearchAttempts;
-	apArg1->u17e = (unsigned char)apThis->bSearchOverrideGoalAngle;
+	apArg1->MaxSearchAttempts = apThis->MaxSearchAttempts;
+	apArg1->u17e = apThis->bSearchOverrideGoalAngle;
 	PathingRequestFly_CopyTo();
 }
 
@@ -173,7 +173,7 @@ int PathingRequestFlyLand_GetClassType()
 }   // namespace ns_PathingRequestFlyLand_GetClassType
 
 // @f4 0x140795180  shared/pathfinding/searches/PathingRequestFlyLand.cpp:88
-class SaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void v00();
     virtual void WriteFloat(float value);
@@ -192,8 +192,8 @@ public:
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, TESObjectREFR** result);
 
 struct PackageData {
-    void PathingRequestFlyLand_Write(SaveStream* stream);
-    void PathingRequestFly_Write(SaveStream* stream);
+    void PathingRequestFlyLand_Write(BSPathingStreamWrite* stream);
+    void PathingRequestFly_Write(BSPathingStreamWrite* stream);
 
     uint8_t unk00[0x160];
     uint32_t targetHandle;
@@ -208,7 +208,7 @@ struct PackageData {
 };
 
 // Saves the package data including the target's form ID.
-void PackageData::PathingRequestFlyLand_Write(SaveStream* stream) {
+void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* stream) {
     PathingRequestFly_Write(stream);
     stream->WriteFloat(x);
     stream->WriteFloat(y);
@@ -492,9 +492,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyLand(Facto
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlyLand;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -721,9 +720,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_unsigned_short_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
-    return;
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoRead();
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Read
 
@@ -742,9 +740,8 @@ struct BSPathingStreamWrite {
 
 void BSPathingStream_Trait_unsigned_short_Write(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamWrite*)((__int64)(arStream)))->DoWrite();
-    return;
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamWrite*)(arStream))->DoWrite();
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Write
 

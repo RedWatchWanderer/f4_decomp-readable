@@ -125,12 +125,14 @@ struct Counted {
     volatile long uiAccessFlags;  // 08
 };
 
-struct Holder {
+namespace CompactingStore {
+struct Accessor {
     Counted* pStoreBlock;  // 00
 };
+}
 
 // src: reasoned; drops one reference from the held object when there is one. Name unknown.
-void CompactingStore_Accessor_dtor(const Holder* holder)
+void CompactingStore_Accessor_dtor(const CompactingStore::Accessor* holder)
 {
     Counted* object = holder->pStoreBlock;
     if (object) {
@@ -386,7 +388,7 @@ Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecomm
         else
         {
             value7 = ((uint32_t)(uint64_t)value3 + 0xffff) & 0xffff0000;
-            value7 = value7 - 0x10000;
+            value7 -= 0x10000;
         }
     }
 
@@ -1589,15 +1591,17 @@ struct FreeNode {
     FreeNode* pRight; // here a list link: next
 };
 
-struct FreeBins {
+namespace CompactingStore {
+struct Store {
     char unk0[0x38];
     FreeNode* pSmallFreeA[0x42];
     FreeNode* pCurrentFree;
     char unk250[0x40];
     unsigned int uiNumFreeBlocks;
 };
+}
 
-void __fastcall CompactingStore_Store_InsertFreeBlock(FreeBins* self, FreeNode* node, unsigned long long size) {
+void __fastcall CompactingStore_Store_InsertFreeBlock(CompactingStore::Store* self, FreeNode* node, unsigned long long size) {
     unsigned long long idx = (size + 7) >> 3;
     unsigned int b = (unsigned int)idx - 1;
     FreeNode** plist = (b < 0x42) ? &self->pSmallFreeA[b] : &self->pCurrentFree;
@@ -2136,9 +2140,9 @@ namespace CompactingStore
                     {
                         unsigned int uiRemaining = uiFreeSize - (static_cast<unsigned int>(uiHeader) & BLOCK_SIZE_MASK);
                         if (uiRemaining <= uiFreeSize && (uiRemaining == 0 || uiRemaining >= sizeof(FreeBlock)) &&
-                            static_cast<unsigned int>(_InterlockedCompareExchange(
+                            _InterlockedCompareExchange(
                                 (&powner->uiAccessFlags),
-                                static_cast<long>(uiaccessFlags | ACCESS_LOCKED), static_cast<long>(uiaccessFlags))) == uiaccessFlags)
+                                static_cast<long>(uiaccessFlags | ACCESS_LOCKED), static_cast<long>(uiaccessFlags)) == uiaccessFlags)
                         {
                             void* pDest = pMoved + 1;
                             RemoveFreeBlock(pFree, uiFreeSize);
@@ -2351,58 +2355,58 @@ unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
     unsigned char t13;
     unsigned char t23;
     unsigned char t25;
-    v1002 = (__int64)(*(__int64*)((char*)((__int64)(apBlock))));
+    v1002 = *(__int64*)((char*)(apBlock));
     t1 = (unsigned char)((unsigned char)(v1002) & (unsigned char)1);
     if (t1 != (unsigned char)0) {
-        if ((unsigned __int64)((__int64)(apBlock)) < (unsigned __int64)*(__int64*)((char*)((__int64)(self)) + 16)) goto LocalL;
-        v1003 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
-        if ((unsigned __int64)((__int64)(apBlock)) > (unsigned __int64)(v1003)) goto LocalL;
-        v1004 = (__int64)(*(__int64*)((char*)((__int64)(apBlock)) + 8));
-        v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 600));
+        if ((unsigned __int64)(apBlock) < (unsigned __int64)*(__int64*)((char*)(self) + 16)) goto LocalL;
+        v1003 = *(__int64*)((char*)(self) + 32);
+        if ((unsigned __int64)(apBlock) > (unsigned __int64)(v1003)) goto LocalL;
+        v1004 = *(__int64*)((char*)(apBlock) + 8);
+        v1005 = *(__int64*)((char*)(self) + 600);
         v1006 = (unsigned int)((unsigned char)(v1004));
         v1007 = (unsigned char)((unsigned char)(v1006) - (unsigned char)(v1005));
         t5 = (unsigned char)(v1007 & (unsigned char)15);
         if (t5 != (unsigned char)0) goto LocalL;
         if ((unsigned __int64)(v1004) < (unsigned __int64)(v1005)) goto LocalL;
-        if ((unsigned __int64)(v1004) >= (unsigned __int64)*(__int64*)((char*)((__int64)(self)) + 40)) goto LocalL;
-        v1008 = (__int64)(*(__int64*)((char*)(v1004)));
-        v1009 = (__int64)(v1008 - (__int64)16);
-        if (v1009 != (__int64)(apBlock)) goto LocalL;
-        v1010 = (unsigned int)((int)(-4));
-        v1011 = (__int64)(v1002 & v1010);
-        v1012 = (__int64)(v1011 + (__int64)(apBlock));
+        if ((unsigned __int64)(v1004) >= (unsigned __int64)*(__int64*)((char*)(self) + 40)) goto LocalL;
+        v1008 = *(__int64*)((char*)(v1004));
+        v1009 = v1008 - (__int64)16;
+        if (v1009 != apBlock) goto LocalL;
+        v1010 = (unsigned int)(-4);
+        v1011 = v1002 & v1010;
+        v1012 = v1011 + apBlock;
         if ((unsigned __int64)(v1012) > (unsigned __int64)(v1003)) goto LocalL;
     } else {
-        v1013 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
-        if ((unsigned __int64)((__int64)(apBlock)) < (unsigned __int64)(v1013)) goto LocalL;
-        v1014 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
-        if ((unsigned __int64)((__int64)(apBlock)) > (unsigned __int64)(v1014)) goto LocalL;
+        v1013 = *(__int64*)((char*)(self) + 16);
+        if ((unsigned __int64)(apBlock) < (unsigned __int64)(v1013)) goto LocalL;
+        v1014 = *(__int64*)((char*)(self) + 32);
+        if ((unsigned __int64)(apBlock) > (unsigned __int64)(v1014)) goto LocalL;
         t13 = (unsigned char)((unsigned char)(v1002) & (unsigned char)3);
         if (t13 != (unsigned char)0) goto LocalL;
         if ((unsigned __int64)(v1002) < (unsigned __int64)24) goto LocalL;
-        if ((unsigned __int64)(v1002) > (unsigned __int64)*(__int64*)((char*)((__int64)(self)) + 648)) goto LocalL;
-        v1015 = (__int64)(*(__int64*)((char*)((__int64)(apBlock)) + 16));
+        if ((unsigned __int64)(v1002) > (unsigned __int64)*(__int64*)((char*)(self) + 648)) goto LocalL;
+        v1015 = *(__int64*)((char*)(apBlock) + 16);
         if ((unsigned __int64)(v1015) < (unsigned __int64)(v1013)) goto LocalL;
         if ((unsigned __int64)(v1015) > (unsigned __int64)(v1014)) goto LocalL;
-        v1016 = (__int64)(*(__int64*)((char*)((__int64)(apBlock)) + 8));
+        v1016 = *(__int64*)((char*)(apBlock) + 8);
         if ((unsigned __int64)(v1016) < (unsigned __int64)(v1013)) goto LocalL;
         if ((unsigned __int64)(v1016) > (unsigned __int64)(v1014)) goto LocalL;
-        if ((__int64)*(__int64*)((char*)(v1015) + 8) != (__int64)(apBlock)) goto LocalL;
-        if ((__int64)*(__int64*)((char*)(v1016) + 16) != (__int64)(apBlock)) goto LocalL;
-        t23 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1016)) & (unsigned char)1);
+        if (*(__int64*)((char*)(v1015) + 8) != apBlock) goto LocalL;
+        if (*(__int64*)((char*)(v1016) + 16) != apBlock) goto LocalL;
+        t23 = (unsigned char)(*(unsigned char*)((char*)(v1016)) & (unsigned char)1);
         if (t23 != (unsigned char)0) goto LocalL;
-        t25 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1015)) & (unsigned char)1);
+        t25 = (unsigned char)(*(unsigned char*)((char*)(v1015)) & (unsigned char)1);
         if (t25 != (unsigned char)0) goto LocalL;
-        v1017 = (unsigned int)((int)(-4));
-        v1018 = (__int64)(v1002 & v1017);
-        v1019 = (__int64)(v1018 + (__int64)(apBlock));
+        v1017 = (unsigned int)(-4);
+        v1018 = v1002 & v1017;
+        v1019 = v1018 + apBlock;
         if ((unsigned __int64)(v1019) > (unsigned __int64)(v1014)) goto LocalL;
     }
-    v1020 = (unsigned char)((unsigned char)1);
-    return (unsigned char)(v1020);
+    v1020 = (unsigned char)1;
+    return v1020;
     LocalL:;
-    v1021 = (unsigned char)((unsigned char)0);
-    return (unsigned char)(v1021);
+    v1021 = (unsigned char)0;
+    return v1021;
 }
 }   // namespace ns_CompactingStore_Store_QBlockIsValid
 
@@ -2436,8 +2440,6 @@ bool Store::CompactingStore_Store_QNextBlockIsValid(BlockHeader* apBlock)
 
 // @f4 0x141b19420  bscore/CompactingStore.cpp:1833
 namespace ns_CompactingStore_Store_ValidateBlocks {
-
-
 struct CompactingStoreBlockHeader {
     uint64_t size;
     uint64_t prev;
@@ -2478,12 +2480,10 @@ struct CompactingStoreStore {
 };
 
 namespace CompactingStore {
-
 class Store {
 public:
     void ValidateBlocks() const;
 };
-
 }
 
 
@@ -2508,7 +2508,7 @@ void CompactingStore::Store::ValidateBlocks() const
             uint64_t base;
             valid = current >= store->pAllocBase
                  && current <= store->pAllocEnd
-                 && ((owner = (uint64_t)current->prev, base = (uint64_t)store->pStoreBlockMin),
+                 && ((owner = current->prev, base = (uint64_t)store->pStoreBlockMin),
                      (((uint8_t)(owner - base)) & 0xf) == 0)
                  && owner >= base
                  && owner < (uint64_t)store->pStoreEnd
@@ -3129,7 +3129,7 @@ extern "C" void BSTObjectArena_ClearFront_CompactingStore(Cls* self)
 {
     *self->unk30 = 0;
     uint64_t limit = self->unk08 + 0x100;
-    self->unk30 = self->unk30 + 1;
+    ++self->unk30;
     if (self->unk30 >= reinterpret_cast<uint64_t*>(limit)) {
         BSTObjectArena_RemoveHeadPage_CompactingStore(self);
     }

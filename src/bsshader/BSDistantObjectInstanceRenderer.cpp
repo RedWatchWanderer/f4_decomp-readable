@@ -169,22 +169,19 @@ void BSDistantObjectInstanceRenderer::SetTextures(NiTexture * apDiffuse, NiTextu
     uint8_t * a1 = (uint8_t *)apDiffuse;
     uint8_t * a2 = (uint8_t *)apNormal;
     uint8_t * a3 = (uint8_t *)apSpecular;
-    int64_t v1;
-    uint8_t *v2;
-    uint8_t *v3;
 
-    v2 = BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
-    if (a1 != (uint8_t *)0x0) {
+    uint8_t *v2 = BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
+    if (a1 != nullptr) {
         v2 = a1;
     }
-    v1 = *(int64_t *)(self + 0x28);
-    v3 = *(uint8_t **)(v1 + 0x48);
+    int64_t v1 = *(int64_t *)(self + 0x28);
+    uint8_t *v3 = *(uint8_t **)(v1 + 0x48);
     if (v3 != v2) {
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(v2 + 8));
         }
         *(uint8_t **)(v1 + 0x48) = v2;
-        if (v3 != (uint8_t *)0x0) {
+        if (v3 != nullptr) {
             v2 = v3 + 8;
             decref_17(v1, v2, v3);
         }
@@ -192,15 +189,15 @@ void BSDistantObjectInstanceRenderer::SetTextures(NiTexture * apDiffuse, NiTextu
     v1 = *(int64_t *)(self + 0x28);
     v2 = *(uint8_t **)(v1 + 0x50);
     v3 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    if (a2 != (uint8_t *)0x0) {
+    if (a2 != nullptr) {
         v3 = a2;
     }
     if (v2 != v3) {
-        if (v3 != (uint8_t *)0x0) {
+        if (v3 != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(v3 + 8));
         }
         *(uint8_t **)(v1 + 0x50) = v3;
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             v3 = v2 + 8;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
                 (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,v1);
@@ -210,22 +207,21 @@ void BSDistantObjectInstanceRenderer::SetTextures(NiTexture * apDiffuse, NiTextu
     v1 = *(int64_t *)(self + 0x28);
     v2 = *(uint8_t **)(v1 + 0x60);
     v3 = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
-    if (a3 != (uint8_t *)0x0) {
+    if (a3 != nullptr) {
         v3 = a3;
     }
     if (v2 != v3) {
-        if (v3 != (uint8_t *)0x0) {
+        if (v3 != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(v3 + 8));
         }
         *(uint8_t **)(v1 + 0x60) = v3;
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             v3 = v2 + 8;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
                 (*(void (**)(uint8_t *, int64_t))(*(int64_t *)v2 + 8))(v2,v1);
             }
         }
     }
-    return;
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_SetTextures
 
@@ -1268,31 +1264,30 @@ void BSTArray_dtor_InstancedGeom(BSTArray_BSDistantObjectInstanceRenderer_Instan
     uint64_t v1;
     uint64_t v2;
     uint64_t v3;
-    uint64_t t0;
     uint64_t t1;
     int32_t interlockedDecrement;
-    t0 = reinterpret_cast<uint64_t>(self->pBuffer);
-    if ((t0 != (uint64_t)0)) {
-        if ((self->iSize != 0)) {
+    uint64_t t0 = reinterpret_cast<uint64_t>(self->pBuffer);
+    if (t0 != (uint64_t)0) {
+        if (self->iSize != 0) {
             v0 = (t0 + (uint64_t)0x10);
             v1 = (uint64_t)self->iSize;
             do {
-                if ((*(uint64_t*)((uint8_t*)(uint8_t*)v0) != (uint64_t)0)) {
+                if (*(uint64_t*)((uint8_t*)v0) != (uint64_t)0) {
                     BSTArrayHeapAllocator_Deallocate((uint8_t*)v0);
-                    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = 0;
+                    *(uint32_t*)((uint8_t*)v0 + 0x10) = 0;
                 }
                 BSTArrayBase_dtor((uint8_t*)(v0 + (uint64_t)0x10));
                 BSTArrayHeapAllocator_dtor((uint8_t*)v0);
-                t1 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 - 0x8);
-                if ((t1 != (uint64_t)0)) {
-                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-                    if ((interlockedDecrement == 0)) {
-                        ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
+                t1 = *(uint64_t*)((uint8_t*)v0 - 0x8);
+                if (t1 != (uint64_t)0) {
+                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t1 + 0x8));
+                    if (interlockedDecrement == 0) {
+                        ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t1) + 0x8))();
                     }
                 }
                 v0 = (v0 + (uint64_t)0x28);
                 v1 = (v1 - (uint64_t)1);
-            } while ((v1 != (uint64_t)0));
+            } while (v1 != (uint64_t)0);
             v2 = v0;
         } else {
             v2 = t0;

@@ -482,7 +482,7 @@ void atexit_HackingGame_AllWordsMap()
                         {
                             BSFixedStringCS_dtor(cur3);
                             cur3 = (uint8_t*)cur3 + 0x8;
-                            cur4 = cur4 - 1;
+                            --cur4;
                         } while ((cur4) != 0);
                         value8 = cur3;
                     }
@@ -492,7 +492,7 @@ void atexit_HackingGame_AllWordsMap()
                 }
                 BSTArrayBase_dtor((uint8_t*)cur2 + 0x10);
                 BSTArrayHeapAllocator_dtor(cur2);
-                cur = cur - 1;
+                --cur;
                 cur2 = (Object2*)((uint8_t*)cur2 + 0x20);
             } while ((cur) != 0);
             value10 = cur2;

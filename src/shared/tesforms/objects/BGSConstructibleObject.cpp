@@ -513,11 +513,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -600,7 +604,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -733,7 +737,7 @@ bool BGSConstructibleObject::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
+            BGSMod::Template::Items* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
                 objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1835,17 +1839,16 @@ uint32_t BGSTypedFormValuePair_GetFormValue(uint8_t *, uint8_t *);
 
 int BGSConstructibleObject_lambda_aa5ef523_operator_call(lambda_aa5ef523* self,layout::BSTTuple_TESBoundObject* arPair)
 {
-    TESBoundObject* v1;
     int *v2;
 
-    v1 = arPair->First;
+    TESBoundObject* v1 = arPair->First;
     if ((v1 != 0) && (static_cast<char>(v1->cFormType) == '#')) {
         v2 = (int *)self->uihas;
-        *v2 = *v2 + (BGSTypedFormValuePair_GetFormValue(*(uint8_t **)(reinterpret_cast<int64_t>(v1) + 0x158),*(uint8_t **)self->prequireditem)) * (int)reinterpret_cast<int64_t*>(arPair)[1];
-        if (*(uint32_t *)self->uihas >= *(uint32_t *)self->uiscaledcount) {
+        *v2 += (BGSTypedFormValuePair_GetFormValue(*(uint8_t **)(reinterpret_cast<int64_t>(v1) + 0x158),*(uint8_t **)self->prequireditem)) * (int)reinterpret_cast<int64_t*>(arPair)[1];
+        if (*self->uihas >= *self->uiscaledcount) {
             *(uint8_t *)self->bhasit = 1;
-            if (*(uint32_t **)self->apiOutNeedsMore != (uint32_t *)0x0) {
-                **(uint32_t **)self->apiOutNeedsMore = 0;
+            if (*self->apiOutNeedsMore != nullptr) {
+                **self->apiOutNeedsMore = 0;
             }
         }
     }

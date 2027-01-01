@@ -1071,16 +1071,16 @@ void HandleEntry::BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1()
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1
 
 // @f4 0x1402e63d0  gamebryo/corelibs/nimain/nismartpointer.h:155
-struct RefCounted
+struct BGSArtObjectCloneTask
 {
-	virtual ~RefCounted();
+	virtual ~BGSArtObjectCloneTask();
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_BGSArtObjectCloneTask_operator_assign(RefCounted** apThis, RefCounted* apObject)
+BGSArtObjectCloneTask** NiPointer_BGSArtObjectCloneTask_operator_assign(BGSArtObjectCloneTask** apThis, BGSArtObjectCloneTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	BGSArtObjectCloneTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -1599,7 +1599,7 @@ void BSQueuedResourceCollection_OnErrorImpl_BSModelDB_1_NiNode()
 
 // @f4 0x1402e6cd0  bsmain/BSQueuedResourceCollection.h:227
 struct Obj { char m_pad[1]; };
-Obj* BSQueuedResourceCollection_QRequestedHandles_BGSArtObject(Obj* self) { return (Obj*)(self + 0x88); }
+Obj* BSQueuedResourceCollection_QRequestedHandles_BGSArtObject(Obj* self) { return self + 0x88; }
 
 // @f4 0x1402e6ce0  gamebryo/corelibs/nimain/nismartpointer.h:82
 class ReferencedObject {

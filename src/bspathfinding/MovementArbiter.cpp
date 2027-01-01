@@ -176,7 +176,7 @@ void MovementArbiter_RegisterSaveType(unsigned char aucSaveType, void* asArbiter
     {
         kRegisteredTypes_uiSize_MovementArbiter = 0;
         kRegisteredTypes_uiLastFree_MovementArbiter = 0;
-        S4_MovementArbiter = S4_MovementArbiter | 1u;
+        S4_MovementArbiter |= 1u;
         kRegisteredTypes_pTerminator_MovementArbiter = BSTScatterTableKernel_deadbeef_uchar_6;
         kRegisteredTypes_pTable_MovementArbiter = 0;
         atexit_atonexit(atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes, asArbiterType);
@@ -204,7 +204,7 @@ void MovementArbiter_GetTypeFromSaveType(unsigned char aucSaveType, void* arsArb
     {
         kRegisteredTypes_uiSize_MovementArbiter = 0;
         kRegisteredTypes_uiLastFree_MovementArbiter = 0;
-        S4_MovementArbiter = S4_MovementArbiter | 1u;
+        S4_MovementArbiter |= 1u;
         kRegisteredTypes_pTerminator_MovementArbiter = BSTScatterTableKernel_deadbeef_uchar_6;
         kRegisteredTypes_pTable_MovementArbiter = 0;
         atexit_atonexit(atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes, arsArbiterType);

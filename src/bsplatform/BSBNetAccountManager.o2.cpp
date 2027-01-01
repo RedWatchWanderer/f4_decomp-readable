@@ -103,7 +103,7 @@ uint64_t bnet_impl_FixedVector_cend_LegalDocument(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value2 == value3)) {
+    if (value2 != value3) {
         return ((value1 * 0x128) + value2);
     }
     return (((value1 * 0x128) + 0x20) + self);

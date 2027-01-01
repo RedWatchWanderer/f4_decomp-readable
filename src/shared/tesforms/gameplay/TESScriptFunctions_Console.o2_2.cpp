@@ -5827,7 +5827,7 @@ uint8_t TESTopic_GetShowConversationStats()
     struct NiLight { char m_pad[1];
     NiLight* GetSpecularColor();
 };
-NiLight* NiLight::GetSpecularColor() { return (NiLight*)(this + 0x138); }
+NiLight* NiLight::GetSpecularColor() { return this + 0x138; }
 
 // @f4 0x14054f210  game/interface/menus/Console.h:65
 namespace ns_Console_GetTargetREFR {
@@ -6290,7 +6290,7 @@ namespace ns_ShadowSceneNode_QEyePosition {
     struct ShadowSceneNode { char m_pad[1];
     ShadowSceneNode* QEyePosition();
 };
-ShadowSceneNode* ShadowSceneNode::QEyePosition() { return (ShadowSceneNode*)(this + 0x30c); }
+ShadowSceneNode* ShadowSceneNode::QEyePosition() { return this + 0x30c; }
 }   // namespace ns_ShadowSceneNode_QEyePosition
 
 // @f4 0x14054fa10  shared/misc/LocalMap.h:88
@@ -6326,12 +6326,14 @@ uint8_t BSGraphics_RenderTargetManager_QGetFreezeDynamicResolution(layout::BSGra
 // @f4 0x14054fa50  bsscript/BSScriptObjectTypeInfo.h:474
 // BSScript_PropertyGroupInfo_QHasProperties: reports whether the object's count field is non-zero.
 // Target's real name is unknown (no provenance source), hence the placeholder (Q9).
-struct BSScript_PropertyGroupInfo_QHasProperties_Arg {
+namespace BSScript {
+struct PropertyGroupInfo {
     char     _pad0[0x30];   // 0x00..0x2F: preceding fields, not read here
     uint32_t kPropertyNames_iSize;         // 0x30
 };
+}
 
-bool BSScript_PropertyGroupInfo_QHasProperties(BSScript_PropertyGroupInfo_QHasProperties_Arg* obj) {
+bool BSScript_PropertyGroupInfo_QHasProperties(BSScript::PropertyGroupInfo* obj) {
     return obj->kPropertyNames_iSize > 0;
 }
 
@@ -6856,7 +6858,7 @@ namespace ns_Interface3D_Renderer_QName {
     struct Renderer { char m_pad[1];
     Renderer* QName();
 };
-Renderer* Renderer::QName() { return (Renderer*)(this + 0x208); }
+Renderer* Renderer::QName() { return this + 0x208; }
 }   // namespace ns_Interface3D_Renderer_QName
 
 // @f4 0x14054fe50  bsscript/BSScriptObjectTypeInfo.h:392
@@ -7550,13 +7552,13 @@ uint64_t BSBitReader_Read32(BitReader* reader)
 }
 
 // @f4 0x1405503a0  bsmain/bsbitstream.h:72
-struct BitCursor
+struct BSBitReader
 {
     uint64_t* pPtr;
     uint64_t uiBitOffset;
 };
 
-uint64_t BSBitReader_Read(BitCursor* cursor, uint64_t bitCount)
+uint64_t BSBitReader_Read(BSBitReader* cursor, uint64_t bitCount)
 {
     uint64_t bitPos = cursor->uiBitOffset;
     uint64_t* words = cursor->pPtr;
@@ -7967,7 +7969,6 @@ void IAnimationGraphManagerLoadingTask_SetDefaultTargets();
 void ForceReloadLoadingTask_ReportTaskFinished(void)
 {
     IAnimationGraphManagerLoadingTask_SetDefaultTargets();
-    return;
 }
 
 // @f4 0x140550a80  bsdevices/BSInputEnableManager.h:357
@@ -8452,12 +8453,11 @@ extern uint8_t bEnableWetnessMaterials_uValue_str;
 void ShadowSceneNode_SetWetnessLevel(uint64_t self, float afWetnessLevel)
 {
     const uint8_t value1 = bEnableWetnessMaterials_uValue_str;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         *reinterpret_cast<float*>(self + 0x2f8) = afWetnessLevel;
         return;
     }
     *reinterpret_cast<float*>(self + 0x2f8) = _mm_cvtss_f32(_mm_setzero_ps());
-    return;
 }
 
 // @f4 0x140551670  shared/speedtree/BSTreeManager.h:101

@@ -19,7 +19,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
 // @f4 0x1413b5900  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -30,7 +30,7 @@ struct Owner6 {
 };
 
 // BGSBGSSceneBindings_lambda_df608cef_operator_call: notify the optional object, then report success.
-int BGSBGSSceneBindings_lambda_df608cef_operator_call(void* self, Owner6* apAlias)
+int BGSBGSSceneBindings_lambda_df608cef_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -182,7 +182,7 @@ void GameScript_mem_Scene_Stop(void*, void*, BGSScene* apSelf)
 {
 	unsigned __int64 endAllSceneDialogue = BGSScene_EndAllSceneDialogue(apSelf);
 	unsigned __int64 v0 = endAllSceneDialogue;
-	apSelf->m_uFlags = apSelf->m_uFlags | 0x100000;
+	apSelf->m_uFlags |= 0x100000;
 }
 }   // namespace ns_GameScript_mem_Scene_Stop
 

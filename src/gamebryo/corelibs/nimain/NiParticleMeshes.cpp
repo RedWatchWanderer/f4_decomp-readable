@@ -83,7 +83,6 @@ void NiParticles_LoadBinary();
 void NiParticleMeshes_LoadBinary(void)
 {
     NiParticles_LoadBinary();
-    return;
 }
 
 // @f4 0x141bd41b0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:148
@@ -92,7 +91,6 @@ void NiParticles_LinkObject();
 void NiParticleMeshes_LinkObject(void)
 {
     NiParticles_LinkObject();
-    return;
 }
 
 // @f4 0x141bd41c0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:153
@@ -101,7 +99,6 @@ void NiParticles_RegisterStreamables();
 void NiParticleMeshes_RegisterStreamables(void)
 {
     NiParticles_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd41d0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:158
@@ -110,7 +107,6 @@ void NiParticles_SaveBinary();
 void NiParticleMeshes_SaveBinary(void)
 {
     NiParticles_SaveBinary();
-    return;
 }
 
 // @f4 0x141bd41e0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:163
@@ -119,7 +115,6 @@ void NiParticles_IsEqual();
 void NiParticleMeshes_IsEqual(void)
 {
     NiParticles_IsEqual();
-    return;
 }
 
 // @f4 0x141bd42b0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:24
@@ -157,7 +152,7 @@ void NiParticleMeshes_UpdateDownwardPass(void* rcx, void* rdx) {
     uint32_t val_rdx = *(uint32_t*)rdx;
     *field_170 = val_rdx;
 
-    uint8_t* field_174 = (uint8_t*)((uint8_t*)rcx + 0x174);
+    uint8_t* field_174 = (uint8_t*)rcx + 0x174;
     TargetData* data_rdx = (TargetData*)rdx;
     *field_174 = data_rdx->flag & 1;
 
@@ -456,7 +451,6 @@ struct Type1_160
 
 class Type2_90
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -524,7 +518,7 @@ void NiParticleMeshes_SetSelectiveUpdateFlags(Object* apThis, unsigned __int64 a
 	unsigned __int64 r1 = pkParticlesContainer->V47(auiArg1, 1, apArg3);
 	unsigned __int64 v1 = r1;
 	apArg3->u0 = 0;
-	pkParticlesContainer->m_uFlags = pkParticlesContainer->m_uFlags & 0xffffffffffffffef;
+	pkParticlesContainer->m_uFlags &= 0xffffffffffffffef;
 }
 
 // @f4 0x141bd4500  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:32

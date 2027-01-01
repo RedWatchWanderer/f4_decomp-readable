@@ -342,9 +342,9 @@ int VATSCameraState_lambda_05b15e94_operator_call(const EntryFilter* self, const
 // @f4 0x141257530  game/ai/AIProcess.h:1453
 namespace ns_VATSCameraState_lambda_9c27e995_operator_call {
 struct EntryArray;
-struct ArrayEntry;
+struct EquippedItem;
 
-uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(EntryArray* array, const ArrayEntry& entry);
+uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(EntryArray* array, const EquippedItem& entry);
 
 struct EntryDestination
 {
@@ -355,10 +355,10 @@ struct AppendEntryVisitor
 {
     EntryDestination* destination;
 
-    int32_t VATSCameraState_lambda_9c27e995_operator_call(const ArrayEntry& entry);
+    int32_t VATSCameraState_lambda_9c27e995_operator_call(const EquippedItem& entry);
 };
 
-int32_t AppendEntryVisitor::VATSCameraState_lambda_9c27e995_operator_call(const ArrayEntry& arEquippedItem)
+int32_t AppendEntryVisitor::VATSCameraState_lambda_9c27e995_operator_call(const EquippedItem& arEquippedItem)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(destination->array, arEquippedItem);
     return BSContainer::Continue;

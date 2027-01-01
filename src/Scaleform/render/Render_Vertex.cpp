@@ -106,13 +106,17 @@ void Scaleform_Render_InitVertexData_U8(void* a, void* b, void* c, void* d, void
 }
 
 // @f4 0x14233e780  Scaleform/render/Render_Vertex.cpp:431
-struct Obj {
+namespace Scaleform {
+namespace Render {
+struct SystemVertexFormat {
     void* m_value;
 };
+}
+}
 
 extern "C" char Scaleform_Render_SystemVertexFormat_vftable;
-extern "C" void Scaleform_RefCountImplCore_dtor(Obj*);
-void Scaleform_Render_SystemVertexFormat_dtor(Obj* self) { self->m_value = &Scaleform_Render_SystemVertexFormat_vftable; Scaleform_RefCountImplCore_dtor(self); }
+extern "C" void Scaleform_RefCountImplCore_dtor(Scaleform::Render::SystemVertexFormat*);
+void Scaleform_Render_SystemVertexFormat_dtor(Scaleform::Render::SystemVertexFormat* self) { self->m_value = &Scaleform_Render_SystemVertexFormat_vftable; Scaleform_RefCountImplCore_dtor(self); }
 
 // @f4 0x14233e790  Scaleform/kernel/sf_simd_sse.h:185
 // src: PDB 1.10.155 name Scaleform::SIMD::SSE::InstructionSet::Add16; description (ours): adds corresponding packed 16-bit integer lanes.
@@ -132,7 +136,7 @@ void Scaleform_Render_ConvertIndices(unsigned short* pdest, unsigned short* psou
 {
     if ((Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_local_static_guard & 1) == 0)
     {
-        Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_local_static_guard = Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_local_static_guard | 1;
+        Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_local_static_guard |= 1;
         Scaleform_SIMD_SSE_InstructionSet_SupportsIntegerIntrinsics_HasSSE2 = 1;
     }
 

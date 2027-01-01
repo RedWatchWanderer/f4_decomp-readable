@@ -274,7 +274,7 @@ void* MovementAgentPathFollowerVirtual_GetAgentType()
 {
     if ((S4_MovementAgentPathFollowerVirtual & 1) == 0)
     {
-        S4_MovementAgentPathFollowerVirtual = S4_MovementAgentPathFollowerVirtual | 1;
+        S4_MovementAgentPathFollowerVirtual |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerVirtual, "Virtual Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerVirtual_QClassAgentType_typeString);
     }
@@ -293,7 +293,7 @@ void* MovementAgentPathFollowerVirtual_QClassAgentType()
 {
     if ((S4_MovementAgentPathFollowerVirtual & 1) == 0)
     {
-        S4_MovementAgentPathFollowerVirtual = S4_MovementAgentPathFollowerVirtual | 1;
+        S4_MovementAgentPathFollowerVirtual |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerVirtual, "Virtual Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerVirtual_QClassAgentType_typeString);
     }
@@ -804,8 +804,8 @@ struct vc0 {
 
 bool MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((vc0*)((__int64)(self)))->IsPathing();
+    (*(__int64*)((char*)(self)));
+    return ((vc0*)(self))->IsPathing();
 }
 
 // @f4 0x142542e60  bspathfinding/MovementAgentPathFollowerVirtual.cpp:609
@@ -1355,12 +1355,12 @@ void BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy(vo
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142543b30  bspathfinding/BSPathingRequest.h:227
-struct Obj {
+struct BSPathingRequest {
     char m_pad_0x0[0xd8];
     unsigned ActorAttributes_uiData;
 };
 
-unsigned BSPathingRequest_GetWaitIfPlayerWaits(Obj* self) { return (self->ActorAttributes_uiData >> 7) & 1; }
+unsigned BSPathingRequest_GetWaitIfPlayerWaits(BSPathingRequest* self) { return (self->ActorAttributes_uiData >> 7) & 1; }
 
 // @f4 0x142543b40  bspathfinding/BSPathingActorAttributes.h:165
 struct Record

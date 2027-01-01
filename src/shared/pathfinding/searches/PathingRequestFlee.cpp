@@ -60,14 +60,14 @@ PathingRequestFlee* PathingRequestFlee_ctor_2(PathingRequestFlee* apThis, Source
 }   // namespace ns_PathingRequestFlee_ctor_2
 
 // @f4 0x140791f60  shared/pathfinding/searches/PathingRequestFlee.cpp:40
-struct Virtual3
+struct PathingRequestFlee
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestFlee_operator_assign(void* apOut, Virtual3* aRequest)
+void* PathingRequestFlee_operator_assign(void* apOut, PathingRequestFlee* aRequest)
 {
 	aRequest->CopyTo(apOut);
 	return apOut;
@@ -307,9 +307,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlee(Factory*
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlee;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;

@@ -76,12 +76,12 @@ void** TESSpellList_ctor(void** apThis)
 
 // @f4 0x1401667f0  shared/formcomponents/TESSpellList.cpp:44
 namespace ns_TESSpellList_dtor {
-struct SpellListData;
+struct TESSpellList_SpellData;
 
 struct TESSpellList
 {
     const void* dispatch;
-    SpellListData* pSpellData;
+    TESSpellList_SpellData* pSpellData;
 };
 
 
@@ -90,14 +90,14 @@ extern const char TESSpellList_vftable;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void TESSpellList_SpellData_dtor(SpellListData* data);
+void TESSpellList_SpellData_dtor(TESSpellList_SpellData* data);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void TESSpellList_dtor(TESSpellList* list)
 {
     list->dispatch = &TESSpellList_vftable;
-    SpellListData* data = list->pSpellData;
+    TESSpellList_SpellData* data = list->pSpellData;
     if (data)
     {
         TESSpellList_SpellData_dtor(data);
@@ -712,8 +712,7 @@ extern void * TESShout_RTTI_Type_Descriptor; // TESShout RTTI Type Descriptor
 // Load a TESShout form ID from the save buffer and dynamic-cast the result // src: PDB 1.10.155
 int8_t __fastcall BGSLoadGameBuffer_LoadFormID_TESShout(void *thisPtr, TESShout **arpForm) // src: PDB 1.10.155
 {
-    uint32_t iformID;
-    iformID = 0;
+    uint32_t iformID = 0;
     int8_t bresult = BGSLoadGameBuffer_LoadFormID(thisPtr, &iformID);
     TESForm *formByNumericID = TESForm_GetFormByNumericID(iformID);
     *arpForm = RTDynamicCast(formByNumericID, 0, (void *)&TESForm_RTTI_Type_Descriptor, (void *)&TESShout_RTTI_Type_Descriptor, 0);

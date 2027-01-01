@@ -707,13 +707,12 @@ void Hazard_Kill(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x148) = (value1 | 8);
     const uint64_t value3 = TaskQueueInterface_pInstance;
     TaskQueueInterface_QueueKillHazard(value3, self);
-    return;
 }
 
 // @f4 0x140fbb8d0  game/ai/combat/Hazard.cpp:669
 namespace ns_Hazard_Release3DRelatedData {
 class ProcessLists;
-class HazardCell;
+class BSPortalGraph;
 
 // src: reasoned layout from this function: the hazard's 3D node (slot 4 gives its controller)
 class NiAVObject {
@@ -880,8 +879,8 @@ bool TESObjectREFR_HasAddonFlags(void* controller);                        // wh
 void TESObjectREFR_RemoveMasterParticleAddonNodes(void* controller);                        // stops the controller
 void TaskQueueInterface_QueueDetachHazardLight(ProcessLists* lists, Hazard* hazard); // removes the hazard from the lists
 void BSSoundHandle_Stop(void* sound);                             // releases the sound handle (declared as in this unit)
-HazardCell* TESObjectCELL_GetPortalGraph(void* data);                       // the hazard's cell
-void BSPortalGraph_DetachAlwaysRenderChild(HazardCell* cell, NiAVObject* node);      // detaches the node from the cell
+BSPortalGraph* TESObjectCELL_GetPortalGraph(void* data);                       // the hazard's cell
+void BSPortalGraph_DetachAlwaysRenderChild(BSPortalGraph* cell, NiAVObject* node);      // detaches the node from the cell
 
 // src: RTTI (slot 135 of Hazard's vtable). Runs the base step; with a 3D node,
 // stops its active controller, removes the hazard from the process lists, releases its sound and detaches the node
@@ -898,7 +897,7 @@ void Hazard_Release3DRelatedData(Hazard* hazard)
         TaskQueueInterface_QueueDetachHazardLight(TaskQueueInterface_pInstance, hazard);
         BSSoundHandle_Stop(hazard->hSound);
         if (hazard->pParentCell) {
-            HazardCell* pgraph = TESObjectCELL_GetPortalGraph(hazard->pParentCell);
+            BSPortalGraph* pgraph = TESObjectCELL_GetPortalGraph(hazard->pParentCell);
             if (pgraph) {
                 BSPortalGraph_DetachAlwaysRenderChild(pgraph, p3d);
             }
@@ -1158,16 +1157,16 @@ class BGSHazard : public TESForm
 {
 };
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
-void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
-bool BGSLoadGameBuffer_LoadFormID(LoadSource* a_source, unsigned int* a_formID);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
+bool BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* a_source, unsigned int* a_formID);
 TESForm* TESForm_GetFormByNumericID(unsigned int a_formID);
-void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(LoadSource* a_source, void* a_data);
+void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* a_source, void* a_data);
 
 // Reads a form ID and looks the form up as the wanted type.
 template <class T>
-inline void LoadFormPointer(LoadSource* a_source, T** a_form)
+inline void LoadFormPointer(BGSLoadFormBuffer* a_source, T** a_form)
 {
 	unsigned int formID = 0;
 	BGSLoadGameBuffer_LoadFormID(a_source, &formID);
@@ -1176,7 +1175,7 @@ inline void LoadFormPointer(LoadSource* a_source, T** a_form)
 
 struct Hazard;
 
-void TESObjectREFR_LoadGame(Hazard* a_record, LoadSource* a_source);
+void TESObjectREFR_LoadGame(Hazard* a_record, BGSLoadFormBuffer* a_source);
 
 // The base part (loaded by TESObjectREFR_LoadGame) to +0x118, then a part loaded last, six values and the hazard form.
 struct Hazard
@@ -1197,10 +1196,10 @@ struct Hazard
 	uint64_t   hSound;      // 140
 	uint32_t   uiFlags;  // 148
 
-	void Hazard_LoadGame(LoadSource* a_source);
+	void Hazard_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void Hazard::Hazard_LoadGame(LoadSource* apLoadGameBuffer)
+void Hazard::Hazard_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	TESObjectREFR_LoadGame(this, apLoadGameBuffer);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fAge, 4, 4);

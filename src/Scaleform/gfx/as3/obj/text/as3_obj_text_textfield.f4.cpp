@@ -6064,14 +6064,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -6309,7 +6307,7 @@ public:
             else
                 return (pHash == it.pHash) && (Index == it.Index);
         }
-        bool operator!=(const ConstIterator& it) const { return !(*this == it); }
+        bool operator!=(const ConstIterator& it) const { return *this != it; }
 
         bool IsEnd() const { return (pHash == 0) || (pHash->pTable == 0) || (Index > (SPInt)pHash->pTable->SizeMask); }
 
@@ -6444,7 +6442,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 namespace Scaleform
@@ -7223,7 +7220,7 @@ namespace Scaleform
                 {
                     Release();
                     SetKind(kObject);
-                    value = (Object*)0;
+                    value = nullptr;
                 }
 
                 void Assign(const ASString& v);

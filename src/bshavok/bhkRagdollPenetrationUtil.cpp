@@ -317,7 +317,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call(void*, unsi
 {
 	Local18 kLocal18;
 	hknpBody* body = bhkNPCollisionObject_GetBody(arColObj);
-	if ((body->m_flags & 0x100))
+	if (body->m_flags & 0x100)
 	{
 	hknpBodyId* bodyId = bhkNPCollisionObject_GetBodyId(arColObj, &kLocal18);
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(arColObj);
@@ -358,7 +358,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl(unsigne
 {
 	Local10 kLocal10;
 	Result0* body = bhkNPCollisionObject_GetBody();
-	if ((body->u40 & 0x100))
+	if (body->u40 & 0x100)
 	{
 	hknpBodyId* bodyId = bhkNPCollisionObject_GetBodyId(arColObj, &kLocal10);
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(arColObj);
@@ -387,7 +387,6 @@ unsigned char bhkNPCollisionObject_IsAddedToWorld(__int64);
 
 int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int aiBoneIdx, __int64 arColObj)
 {
-    short idx;
     __int64 i;
     __int64 ptr;
     __int64 ptr2;
@@ -399,7 +398,7 @@ int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int aiB
     if (bhkNPCollisionObject_IsAddedToWorld(arColObj) != 0) {
         if (((unsigned char)((unsigned int)*(int*)bhkNPCollisionObject_GetCollisionFilterInfo(arColObj, (__int64)&value8) >> 14) & 1) == 0) return 1;
     }
-    idx = *(short*)((char*)*(__int64*)((char*)*(__int64*)*(__int64*)obj + 0x18) + (__int64)aiBoneIdx * 2);
+    short idx = *(short*)((char*)*(__int64*)((char*)*(__int64*)*(__int64*)obj + 0x18) + (__int64)aiBoneIdx * 2);
     if (idx != -1) {
         i = idx;
         ptr = hkaPose_accessUnsyncedPoseModelSpace(*(__int64*)(obj + 8));
@@ -1005,7 +1004,6 @@ extern uint64_t bhkNPCollisionObject_AccessWorld(uint64_t);
 
 void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
 {
-  int64_t spSystemInstance_m_pntr2;
   uint64_t pcolObj;
   layout::hknpBody* value3;
   uint32_t * value4;
@@ -1013,22 +1011,21 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
   int value6;
   uint8_t buffer8 [8];
 
-  spSystemInstance_m_pntr2 = *(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr;
+  int64_t spSystemInstance_m_pntr2 = *(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr;
   int64_t value1_copy = spSystemInstance_m_pntr2;
   if ((spSystemInstance_m_pntr2) && (value6 = 0, 0 < *(int *)(spSystemInstance_m_pntr2 + 0x28))) {
     do {
       uint64_t arg2 = (uint64_t)(*(int64_t *)(spSystemInstance_m_pntr2 + 0x20) + (int64_t)value6 * 4);
       uint64_t arg1 = *(uint64_t *)(*(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18);
       pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(arg1, arg2);
-      if ((0 != pcolObj) && (value3 = bhkNPCollisionObject_GetBody((uint64_t)(pcolObj)), (static_cast<uint32_t>(value3->m_flags.m_storage) & 0x100) != 0)) {
-        value4 = (uint32_t *)bhkNPCollisionObject_GetBodyId((uint64_t)(pcolObj), (uint64_t)(buffer8));
-        accessWorld = bhkNPCollisionObject_AccessWorld((uint64_t)(pcolObj));
-        hknpWorld_disableBodyFlags((uint64_t)(accessWorld), (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
+      if ((0 != pcolObj) && (value3 = bhkNPCollisionObject_GetBody(pcolObj), (static_cast<uint32_t>(value3->m_flags.m_storage) & 0x100) != 0)) {
+        value4 = (uint32_t *)bhkNPCollisionObject_GetBodyId(pcolObj, (uint64_t)(buffer8));
+        accessWorld = bhkNPCollisionObject_AccessWorld(pcolObj);
+        hknpWorld_disableBodyFlags(accessWorld, (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
       }
-      value6 = value6 + 1;
+      ++value6;
     } while (value6 < *(int *)(spSystemInstance_m_pntr2 + 0x28));
   }
-  return;
 }
 }   // namespace ns_bhkPhysicsSystem_ForEachBody_lambda_0feebe27
 
@@ -1633,21 +1630,21 @@ void hknpRagdollPenetrationHitCollector_operator_delete(void* p)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct bhkRagdollSystem {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    bhkRagdollSystem* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_bhkRagdollSystem_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_bhkRagdollSystem_operator_assign(RefCell42a* self, bhkRagdollSystem* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    bhkRagdollSystem* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1677,7 +1674,6 @@ struct Result1
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -1691,7 +1687,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 unsigned __int64 hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting_dtor(unsigned __int64 auiArg0, unsigned int auiArg1)
 {
 	hkaNpRagdollPenetrationDetector_BonePenetration_dtor();
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	if (auiArg0)
 	{
@@ -1786,7 +1782,7 @@ uint64_t * hkaNpRagdollRaycastInterface_scalar_deleting_dtor(uint64_t *argument1
 
   *argument1 = reinterpret_cast<uint64_t>(hkaNpRagdollRaycastInterface_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -1805,7 +1801,7 @@ uint64_t * hknpRagdollPenetrationHitCollector_scalar_deleting_dtor(uint64_t *arg
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0xa0);
   }
   return argument1;

@@ -141,7 +141,7 @@ int32_t BGSDebugBindings_lambda_c418db3e_operator_call(void** owner)
 }   // namespace ns_BGSDebugBindings_lambda_c418db3e_operator_call
 
 // @f4 0x1413b90d0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -152,7 +152,7 @@ struct Owner6 {
 };
 
 // BGSDebugBindings_lambda_9cd50435_operator_call: notify the optional object, then report success.
-int BGSDebugBindings_lambda_9cd50435_operator_call(void* self, Owner6* apAlias)
+int BGSDebugBindings_lambda_9cd50435_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -766,9 +766,8 @@ void GameScript_st_Debug_StartStackRootProfiling(IVirtualMachine* apVM, unsigned
     const BSFixedString** typeMessage;
     CachedErrorMessage disabledError;
     const char* disabledText;
-    Profiler* profiler;
 
-    profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+    Profiler* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
     if (profiler != nullptr)
     {
         pobjType.pPtr = nullptr;
@@ -4265,7 +4264,7 @@ uint32_t BSScript_NativeFunction2_MarshallAndDispatch_BGSDebugBindings(BSScript_
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(p1, "");
-            atexit_atonexit((uint8_t*)&atexit_BSFixedString_QEmptyString_empty_address);
+            atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
     }
 

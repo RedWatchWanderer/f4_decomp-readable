@@ -208,8 +208,7 @@ void BGSMusicTrack::LoadConditions(unsigned __int64 apFile)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(8, 0, false);
-	unsigned __int64 v1;
-	v1 = r4;
+	unsigned __int64 v1 = r4;
 	if (r4)
 	{
 	unsigned __int64 r5 = TESCondition_ctor(r4);

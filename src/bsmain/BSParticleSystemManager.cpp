@@ -201,9 +201,8 @@ public:
 
 uint64_t BSParticleSystemManager_DetachChild(uint64_t self, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -317,9 +316,8 @@ public:
 
 uint64_t BSParticleSystemManager_DetachChildAt(uint64_t self, uint64_t i)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -471,9 +469,8 @@ public:
 
 uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -1228,10 +1225,10 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, unsign
     __int64 ptr3;
     int interlockedDecrement;
     BSReadWriteLock_LockForRead((__int64)ParticleSystemManagerLock);
-    unsigned int kChildren_m_usMaxSize = *(unsigned short *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_usMaxSize;
+    unsigned int kChildren_m_usMaxSize = *&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_usMaxSize;
     __int64 value3 = 0;
-    if ((unsigned int)(__int64)(unsigned int)value < kChildren_m_usMaxSize) {
-        value3 = *(__int64*)((char*)*(__int64 *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_pBase + (__int64)(unsigned int)value * 8);
+    if ((unsigned int)(__int64)value < kChildren_m_usMaxSize) {
+        value3 = *(__int64*)((char*)*(__int64 *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_pBase + (__int64)value * 8);
     }
     BSReadWriteLock_UnlockRead((__int64)ParticleSystemManagerLock);
     if (value3 != 0) {
@@ -1314,14 +1311,12 @@ struct BSParticleSystemManager
 
 unsigned int BSParticleSystemManager::FindChildIndex(NiAVObject* apChild)
 {
-    unsigned int uichildIndex;
-    unsigned int uichildCount;
     void** child;
 
     BSReadWriteLock_LockForRead(ParticleSystemManagerLock);
 
-    uichildIndex = 0;
-    uichildCount = m_kChildren_m_usSize;
+    unsigned int uichildIndex = 0;
+    unsigned int uichildCount = m_kChildren_m_usSize;
     if (uichildCount != 0)
     {
         child = m_kChildren_m_pBase;
@@ -2416,9 +2411,8 @@ public:
 
 uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSystem(uint64_t self, uint64_t apMasterParticleSystem)
 {
-    uint64_t spAVObject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spAVObject = 0;
+    uint64_t spAVObject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, apMasterParticleSystem, reinterpret_cast<uintptr_t>(&spAVObject));
     const uint64_t value271 = spAVObject;
     if (value271 == 0) {

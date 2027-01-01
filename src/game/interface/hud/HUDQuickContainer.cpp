@@ -2591,11 +2591,11 @@ uint64_t QuickContainerStateData_operator_assign();
 
 BSTOptional_QuickContainerStateData* BSTOptional_QuickContainerStateData_operator_assign(BSTOptional_QuickContainerStateData* self, BSTOptional_QuickContainerStateData* arRHS)
 {
-    if (!(arRHS == self)) {
+    if (arRHS != self) {
         const uint8_t value1 = arRHS->hasValue;
-        if (!(value1 == 0)) {
+        if (value1 != 0) {
             const uint8_t value2 = self->hasValue;
-            if (!(value2 == 0)) {
+            if (value2 != 0) {
                 const uint64_t callResult1 = QuickContainerStateData_operator_assign();
                 return self;
             }
@@ -2604,7 +2604,7 @@ BSTOptional_QuickContainerStateData* BSTOptional_QuickContainerStateData_operato
             return self;
         }
         const uint8_t value2 = self->hasValue;
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint64_t callResult1 = BSFixedStringCS_dtor((reinterpret_cast<uint64_t>(self) + 0xa0));
             BSFixedString_dtor(reinterpret_cast<uint64_t>(self) + 0x98);
             BSFixedStringCS_dtor(reinterpret_cast<uint64_t>(self) + 0x90);
@@ -3366,7 +3366,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_280_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_280_Deallocate
 
@@ -3377,7 +3376,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_120_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_120_Deallocate
 
@@ -4373,7 +4371,7 @@ void* UserEvents_QActivate()
 {
     if ((UserEvents_QActivate_local_static_guard & 1) == 0)
     {
-        UserEvents_QActivate_local_static_guard = UserEvents_QActivate_local_static_guard | 1;
+        UserEvents_QActivate_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QActivate_ActivateStr, "Activate");
         atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
     }
@@ -4392,7 +4390,7 @@ void* UserEvents_QJump()
 {
     if ((UserEvents_QJump_local_static_guard & 1) == 0)
     {
-        UserEvents_QJump_local_static_guard = UserEvents_QJump_local_static_guard | 1;
+        UserEvents_QJump_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QJump_JumpStr, "Jump");
         atexit_atonexit(atexit_UserEvents_QJump_JumpStr);
     }
@@ -4412,7 +4410,7 @@ void* UserEvents_QReadyWeapon()
 {
     if ((UserEvents_QReadyWeapon_local_static_guard & 1) == 0)
     {
-        UserEvents_QReadyWeapon_local_static_guard = UserEvents_QReadyWeapon_local_static_guard | 1;
+        UserEvents_QReadyWeapon_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QReadyWeapon_ReadyWeaponStr, "ReadyWeapon");
         atexit_atonexit(atexit_UserEvents_QReadyWeapon_ReadyWeaponStr);
     }

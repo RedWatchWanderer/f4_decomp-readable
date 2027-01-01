@@ -119,7 +119,6 @@ void TESCamera_Update();
 void PlayerCamera_UpdateFreeCamera(void)
 {
     TESCamera_Update();
-    return;
 }
 }   // namespace ns_PlayerCamera_UpdateFreeCamera
 
@@ -2499,7 +2498,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool abFreezeTime)
 {
     unsigned char currCameraRot[16];
     NiPoint3 currCameraPos;
-    if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)mf8)
+    if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == mf8)
     {
         void* result = PlayerCamera_PopState(this);
         TESCamera_SetState(this, result);
@@ -2510,7 +2509,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool abFreezeTime)
         PlayerCamera_GetCameraPosition(this, &currCameraPos, true);
         Object3* value11;
         void* value5 = mf8;
-        if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)m110)
+        if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == m110)
         {
             BSTArray_Add_PlayerCamera(&m68, value5);
             value11 = (Object3*)value5;
@@ -4384,9 +4383,8 @@ float Actor_GetLooking(void*);
 
 void PlayerCamera::SetZeroOutPitch(bool abEnable)
 {
-    void* spcameraTarget;
     bZeroOutPitch = abEnable;
-    spcameraTarget = 0;
+    void* spcameraTarget = 0;
     if (abEnable != 0)
     {
         unsigned char result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m64, &spcameraTarget);
@@ -4682,9 +4680,9 @@ uint64_t PlayerCamera_PushState(layout::PlayerCamera* self, uint64_t aeState)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(static_cast<uint32_t>(aeState)) * 8) + 0xe0);
     TESCameraState* value2 = self->spCurrentState.pPtr;
-    if (!(value2 == 0)) {
+    if (value2 != 0) {
         TESCameraState* value3 = self->CameraStatesA[6].pPtr;
-        if (!(value2 != value3)) {
+        if (value2 == value3) {
             const uint64_t callResult1 = BSTArray_Add_PlayerCamera((reinterpret_cast<uint64_t>(&self->TempReturnStatesA)), value1);
             return value1;
         }
@@ -5626,18 +5624,18 @@ uint64_t BleedoutCameraState_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BleedoutCameraState_vftable);
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x180);
-    if (!(value231 == 0)) {
+    if (value231 != 0) {
         const uint32_t atomicValue351 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
-        if (!(atomicValue351 != 0)) {
+        if (atomicValue351 == 0) {
             const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
     const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ThirdPersonState_vftable);
-    if (!(value471 == 0)) {
+    if (value471 != 0) {
         const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value471)->value));
-        if (!(atomicValue691 != 0)) {
+        if (atomicValue691 == 0) {
             const uint64_t value751 = *reinterpret_cast<const uint64_t*>(value471);
             reinterpret_cast<DispatchInterface_4e*>(value471)->DeleteThis();
         }

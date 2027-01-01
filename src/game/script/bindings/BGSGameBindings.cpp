@@ -171,7 +171,7 @@ int32_t BGSGameBindings_lambda_55f3e88c_operator_call(void** owner)
 }   // namespace ns_BGSGameBindings_lambda_55f3e88c_operator_call
 
 // @f4 0x1413bfce0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -182,7 +182,7 @@ struct Owner6 {
 };
 
 // BGSGameBindings_lambda_04a9f9a4_operator_call: notify the optional object, then report success.
-int BGSGameBindings_lambda_04a9f9a4_operator_call(void* self, Owner6* apAlias)
+int BGSGameBindings_lambda_04a9f9a4_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -811,9 +811,8 @@ void BSScript_ICachedErrorMessage_dtor(void*);
 void GameScript_st_Game_Error(Object* apArg1, int auiStackID, void* apArg3, void* arg1)
 {
     StackObj20 tmp;
-    void* tmp2;
     unsigned char tmp3[16];
-    tmp2 = arg1;
+    void* tmp2 = arg1;
     BSScript_ICachedErrorMessage_ctor(&tmp, auiStackID, apArg3, arg1);
     tmp.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_vftable;
     tmp.m8 = &tmp2;
@@ -985,16 +984,16 @@ uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(lambda_0f6520bf* self, ui
     BSScrapArray_TESBoundObject_ptr* t2;
     uint32_t t3;
     uint32_t addUninitialized;
-    if (((uint64_t)apForm != (uint64_t)0)) {
+    if ((uint64_t)apForm != (uint64_t)0) {
         r1 = ((TESForm *)apForm)->IsBoundObject();
-        if (((uint8_t)r1 != (uint8_t)0x0)) {
+        if ((uint8_t)r1 != (uint8_t)0x0) {
             t2 = self->boundObjects;
             t3 = t2->uiAllocSize;
-            *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            *l18 = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t2);
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t2) + (uint64_t)0x18), ((uint8_t*)l18), t3, 8);
-            if (((reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)apForm;
+            if ((reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
+                *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)apForm;
                 return BSContainer::Continue;
             } else {
                 return BSContainer::Continue;
@@ -1456,7 +1455,7 @@ unsigned int GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned in
 	if (listFile)
 	{
 	unsigned char compiledFile = TESFile_IsCompiledFile(listFile);
-	if ((unsigned char)compiledFile)
+	if (compiledFile)
 	{
 	TESFile_AdjustFormIDFileIndex(listFile, &arg1);
 	return TESForm_GetFormByNumericID(arg1);
@@ -1940,20 +1939,18 @@ extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
 float GameScript_st_Game_GetRealHoursPassed(void)
 {
-    int64_t v1;
     uint64_t UVar2;
-    float v3;
 
-    v1 = pPlayer;
+    int64_t v1 = pPlayer;
     if ((*(uint8_t *)(pPlayer + 0xe02) & 0x20) == 0) {
         UVar2 = GetTickCount64();
-        *(int64_t *)(v1 + 0xc10) = *(int64_t *)(v1 + 0xc10) + (UVar2 - *(int64_t *)(v1 + 0xc08));
+        *(int64_t *)(v1 + 0xc10) += (UVar2 - *(int64_t *)(v1 + 0xc08));
         if ((*(uint8_t *)(v1 + 0xe02) & 0x20) == 0) {
             UVar2 = GetTickCount64();
             *(uint64_t *)(v1 + 0xc08) = UVar2;
         }
     }
-    v3 = (float)*(int64_t *)(v1 + 0xc10);
+    float v3 = (float)*(int64_t *)(v1 + 0xc10);
     if (*(int64_t *)(v1 + 0xc10) < 0) {
         v3 = v3 + 1.8446744e+19f;
     }
@@ -3654,7 +3651,6 @@ void RadioManager_QCurrentPlayerFreq();
 void GameScript_BindGameToScript_st_Game_GetPlayerRadioFrequency_Game_GetPlayerRadioFrequency(void)
 {
     RadioManager_QCurrentPlayerFreq();
-    return;
 }
 
 // @f4 0x1413c5870  game/script/bindings/BGSGameBindings.cpp:1243
@@ -3664,7 +3660,6 @@ void HUDMenuUtils_InitializeMarkerDistances();
 void GameScript_BindGameToScript_st_Game_InitializeMarkerDistances_Game_InitializeMarkerDistances(void)
 {
     HUDMenuUtils_InitializeMarkerDistances();
-    return;
 }
 
 // @f4 0x1413c5880  game/script/bindings/BGSGameBindings.cpp:1255
@@ -3692,7 +3687,6 @@ void RadioManager_QPlayerRadioEnabled();
 void GameScript_BindGameToScript_st_Game_IsPlayerRadioOn_Game_IsPlayerRadioOn(void)
 {
     RadioManager_QPlayerRadioEnabled();
-    return;
 }
 
 // @f4 0x1413c58b0  game/script/bindings/BGSGameBindings.cpp:1261
@@ -3711,7 +3705,6 @@ void LooksMenuUtils_PreCacheCharGenData();
 void GameScript_BindGameToScript_st_Game_PrecacheCharGen_Game_PrecacheCharGen(void)
 {
     LooksMenuUtils_PreCacheCharGenData();
-    return;
 }
 
 // @f4 0x1413c58e0  game/script/bindings/BGSGameBindings.cpp:1265
@@ -3721,7 +3714,6 @@ void LooksMenuUtils_ClearCachedCharGenData();
 void GameScript_BindGameToScript_st_Game_PrecacheCharGenClear_Game_PrecacheCharGenClear(void)
 {
     LooksMenuUtils_ClearCachedCharGenData();
-    return;
 }
 
 // @f4 0x1413c58f0  game/script/bindings/BGSGameBindings.cpp:1272
@@ -3885,7 +3877,6 @@ void SendHUDMessage_ShowFatigueWarningOnHUD();
 void GameScript_BindGameToScript_st_Game_ShowFatigueWarningOnHUD_Game_ShowFatigueWarningOnHUD(void)
 {
     SendHUDMessage_ShowFatigueWarningOnHUD();
-    return;
 }
 
 // @f4 0x1413c5a30  game/script/bindings/BGSGameBindings.cpp:1286
@@ -3895,7 +3886,6 @@ void TitleSequenceMenu_ShowTitleSequenceMenu();
 void GameScript_BindGameToScript_st_Game_ShowTitleSequenceMenu_Game_ShowTitleSequenceMenu(void)
 {
     TitleSequenceMenu_ShowTitleSequenceMenu();
-    return;
 }
 
 // @f4 0x1413c5a40  game/script/bindings/BGSGameBindings.cpp:1287
@@ -3905,7 +3895,6 @@ void TitleSequenceMenu_HideTitleSequenceMenu();
 void GameScript_BindGameToScript_st_Game_HideTitleSequenceMenu_Game_HideTitleSequenceMenu(void)
 {
     TitleSequenceMenu_HideTitleSequenceMenu();
-    return;
 }
 
 // @f4 0x1413c5a50  game/script/bindings/BGSGameBindings.cpp:1288
@@ -3931,7 +3920,6 @@ void GenericMenu_ShowPipboyPlugin();
 void GameScript_BindGameToScript_st_Game_ShowPipboyPlugin_Game_ShowPipboyPlugin(void)
 {
     GenericMenu_ShowPipboyPlugin();
-    return;
 }
 
 // @f4 0x1413c5a80  game/script/bindings/BGSGameBindings.cpp:1291
@@ -3952,7 +3940,6 @@ void nsSPECIALMenu_ShowMenu();
 void GameScript_BindGameToScript_st_Game_ShowSPECIALMenu_Game_ShowSPECIALMenu(void)
 {
     nsSPECIALMenu_ShowMenu();
-    return;
 }
 
 // @f4 0x1413c5ac0  game/script/bindings/BGSGameBindings.cpp:1293
@@ -10535,7 +10522,11 @@ template bool NativeFunction0<BSScript::StaticFunctionTag, Actor*>::MarshallAndD
 
 // @f4 0x1413cc890  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_StaticFunctionTag_TESObjectREFR {
-struct ScriptVM;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 struct ScriptStack;
 struct TESForm;
 
@@ -10550,10 +10541,10 @@ struct StackFrame
     ScriptStack* rkParent;
 };
 
-typedef TESForm* (*NativeCallback)(ScriptVM* vm, uint32_t stackId, void* staticTag);
+typedef TESForm* (*NativeCallback)(BSScript::Internal::VirtualMachine* vm, uint32_t stackId, void* staticTag);
 
 uint32_t BSScript_Stack_GetPageForFrame(ScriptStack* stack, const StackFrame* frame);
-void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(BSScript_Variable* value, TESForm* form, ScriptVM* vm);
+void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(BSScript_Variable* value, TESForm* form, BSScript::Internal::VirtualMachine* vm);
 void BSScript_Variable_Cleanup(BSScript_Variable* value);
 
 struct BSScript_NativeFunction0
@@ -10566,11 +10557,11 @@ struct BSScript_NativeFunction0
     uint64_t parameterInfo[5];
     NativeCallback pStub;
 
-    bool BSScript_NativeFunction0_MarshallAndDispatch(const BSScript_Variable* self, ScriptVM* vm, uint32_t stackId,
+    bool BSScript_NativeFunction0_MarshallAndDispatch(const BSScript_Variable* self, BSScript::Internal::VirtualMachine* vm, uint32_t stackId,
                        BSScript_Variable& result, const StackFrame& frame);
 };
 
-bool BSScript_NativeFunction0::BSScript_NativeFunction0_MarshallAndDispatch(const BSScript_Variable*, ScriptVM* arVM, uint32_t auiStackID,
+bool BSScript_NativeFunction0::BSScript_NativeFunction0_MarshallAndDispatch(const BSScript_Variable*, BSScript::Internal::VirtualMachine* arVM, uint32_t auiStackID,
                                   BSScript_Variable& arRetVal, const StackFrame& arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
@@ -10879,8 +10870,14 @@ int BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindin
 // @f4 0x1413ccbf0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_float_BSFixedString {
 struct StackFrame;
-struct VMState;
-struct VMHandle;
+namespace BSScript {
+struct Variable;
+}
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // Script stack: only the argument count is read here.
 struct StackFrame
@@ -10906,10 +10903,10 @@ FixedString* BSScript_Variable_AsStringReference(void* variable);
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
-bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BSFixedString(VMState* vm, void* callback, FixedString* argument, VMHandle* handle, uint32_t stackID, void* result);
+bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BSFixedString(BSScript::Variable* vm, void* callback, FixedString* argument, BSScript::Internal::VirtualMachine* handle, uint32_t stackID, void* result);
 
 // Call: unpacks the string argument (or an empty string when none was passed) and invokes the callback.
-bool BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_float(BSScript_NativeFunction1* function, VMState* arSelf, VMHandle* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
+bool BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_float(BSScript_NativeFunction1* function, BSScript::Variable* arSelf, BSScript::Internal::VirtualMachine* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->frame, arStackFrame);
     FixedString* argument;

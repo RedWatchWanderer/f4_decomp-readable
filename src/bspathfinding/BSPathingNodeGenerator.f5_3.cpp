@@ -204,7 +204,7 @@ bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVE
                 rayStart = edgeVert0 + kEdge * fsegmentParameter;
                 NiPoint3 kCenter;
                 hmatchingEdge.pNavMesh->GetTriangleCenter(hmatchingEdge.usTriangle, kCenter);
-                rayStart = rayStart + (kCenter - rayStart) * BSNavmeshRaycast_fEpsilonSC;
+                rayStart += (kCenter - rayStart) * BSNavmeshRaycast_fEpsilonSC;
                 const NiPoint3 kToEnd = rayEnd - rayStart;
                 if (!(kToEnd.y * kEdge.x - kToEnd.x * kEdge.y > 0.0f))
                     rayEnd = rayStart;

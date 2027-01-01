@@ -1479,13 +1479,11 @@ void init_registerPathingLockData()
 {
     {
         int tmp;
-        int tmp2;
-        void* tmp3;
         int tmp4;
         BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "PathingLockData", BSCRC32::FORCE_CASE_NONE, 0);
-        tmp2 = tmp;
+        int tmp2 = tmp;
         registerPathingLockData = AutoRegisterFactory_vftable_PathingLockData;
-        tmp3 = &registerPathingLockData;
+        void* tmp3 = &registerPathingLockData;
         Object* result2 = BSTSingletonImplicit_QInstance_BSPathingLockData();
         BSTScatterTableBase* __restrict sub = (BSTScatterTableBase*)&result2->m8;
         BSCRC32_GenerateCRC_2(&tmp4, tmp2, 0);

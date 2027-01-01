@@ -76,14 +76,14 @@ PathingRequestLOS* PathingRequestLOS::PathingRequestLOS_ctor_2(const PathingRequ
 }   // namespace ns_PathingRequestLOS_ctor_2
 
 // @f4 0x140796db0  shared/pathfinding/searches/PathingRequestLOS.cpp:44
-struct Virtual3
+struct PathingRequestLOS
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestLOS_operator_assign(void* apOut, Virtual3* aRequest)
+void* PathingRequestLOS_operator_assign(void* apOut, PathingRequestLOS* aRequest)
 {
 	aRequest->CopyTo(apOut);
 	return apOut;
@@ -494,9 +494,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestLOS(Factory* 
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestLOS;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -816,13 +815,13 @@ void BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Destroy(void*, BSPathi
 
 // @f4 0x140797730  bspathfinding/BSPathingLOSGridMap.h:193
 // src: unknown; atomically increments a reference count kept at +0x80.
-struct RefCountedAt80
+struct BSPathingLOSGridMap
 {
     uint8_t data[0x80];
     long    iRefCount;   // +0x80
 };
 
-void BSPathingLOSGridMap_IncRef(RefCountedAt80* object)
+void BSPathingLOSGridMap_IncRef(BSPathingLOSGridMap* object)
 {
     _InterlockedIncrement(&object->iRefCount);
 }

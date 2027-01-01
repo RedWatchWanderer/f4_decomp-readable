@@ -189,10 +189,9 @@ bool ShaderReferenceEffect::Update(float afTimeDelta) throw() {
     fEffectShaderAge += afTimeDelta;
     running = ReferenceEffect::Update(afTimeDelta);
     if (running) {
-      bool finished;
       fAlphaTimer += afTimeDelta;
       bFinished = (CheckAge() || !pController);
-      finished = bFinished;
+      bool finished = bFinished;
       if (Flag(5) && !finished)
         Methods()->Resume(this);
       else if (!pController && Flag(6))

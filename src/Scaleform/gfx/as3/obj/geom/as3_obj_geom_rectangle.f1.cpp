@@ -840,9 +840,8 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet(int64_t sel
 {
   uint8_t buffer58 [32];
   float frame38[8];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer58;
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer58;
   if (*(int64_t *)(self + 0x40) != 0) {
     Scaleform_Render_Cxform_ctor((uint64_t)(frame38));
     if (value != 0) {
@@ -856,10 +855,9 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet(int64_t sel
       frame38[7] = (float)*(double *)(value + 0x48);
       Scaleform_Render_Cxform_Normalize((uint64_t)(frame38));
     }
-    Scaleform_GFx_DisplayObjectBase_SetCxform((uint64_t)(*(uint64_t *)(self + 0x40)), (uint64_t)(frame38));
+    Scaleform_GFx_DisplayObjectBase_SetCxform(*(uint64_t *)(self + 0x40), (uint64_t)(frame38));
     (*(Scaleform::GFx::DisplayObject **)(self + 0x40))->SetAcceptAnimMoves(false);
   }
-  return;
 }
 
 // @f4 0x1423cf880  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:125

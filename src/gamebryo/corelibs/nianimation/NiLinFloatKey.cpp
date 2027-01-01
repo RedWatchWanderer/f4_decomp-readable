@@ -138,7 +138,6 @@ void NiFloatKey_Equal();
 void NiLinFloatKey_Equal(void)
 {
     NiFloatKey_Equal();
-    return;
 }
 
 // @f4 0x141c4efc0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:40

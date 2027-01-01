@@ -570,8 +570,7 @@ void CombatEquipment::Clear()
         NiPointer_CombatInventoryItem* value7 = (NiPointer_CombatInventoryItem*)ItemArray_pBuffer;
         if (ItemArray_iSize)
         {
-            NiPointer_CombatInventoryItem* cur;
-            cur = (NiPointer_CombatInventoryItem*)(ItemArray_pBuffer);
+            NiPointer_CombatInventoryItem* cur = (NiPointer_CombatInventoryItem*)(ItemArray_pBuffer);
             unsigned __int64 cur2 = (unsigned int)((&ItemArray_iSize)[0]);
             do
             {
@@ -585,7 +584,7 @@ void CombatEquipment::Clear()
                     }
                 }
                 cur = (NiPointer_CombatInventoryItem*)(0x8 + (uint8_t*)cur);
-                cur2 = cur2 - 1;
+                --cur2;
             } while (0 != (cur2));
             value7 = cur;
         }
@@ -1131,7 +1130,7 @@ void CombatInventory_dtor(CombatInventory* apThis)
     BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor((uint8_t*)apThis + 0x118);
     BSTScatterTableBase_dtor_BGSObjectInstance((uint8_t*)apThis + 0xf0);
     void* zero = 0;
-    if (*(void* *)&(apThis)->SecondaryItemArray_pBuffer != zero)
+    if (*&(apThis)->SecondaryItemArray_pBuffer != zero)
     {
         BSTArrayHeapAllocator_Deallocate((uint8_t*)apThis + 0xc8);
         (apThis)->SecondaryItemArray_iSize = 0;
@@ -1779,9 +1778,9 @@ float CombatInventory_CalculateCurrentMaximumRange(void* self, int32_t aeCategor
 
 // @f4 0x14103f190  game/ai/combat/CombatInventory.cpp:1545
 namespace ns_CombatInventory_CalculateCurrentMaximumRanges {
-struct TimingSource
+struct CombatInventoryItem
 {
-    typedef float (*ReadTime)(TimingSource*);
+    typedef float (*ReadTime)(CombatInventoryItem*);
     static const size_t CurrentTimeSlot = 0x30 / sizeof(ReadTime);
     const ReadTime* vtable;
 
@@ -1796,12 +1795,12 @@ struct CombatInventory
     void CombatInventory_CalculateCurrentMaximumRanges(int32_t trackIndex, float* currentTime, float* limit);
 };
 
-TimingSource* CombatInventory_FindCurrentMaximumRangeItem(CombatInventory* manager, int32_t trackIndex);
-float CombatInventory_CalculateModifiedOptimalRange(CombatInventory* manager, TimingSource* source);
+CombatInventoryItem* CombatInventory_FindCurrentMaximumRangeItem(CombatInventory* manager, int32_t trackIndex);
+float CombatInventory_CalculateModifiedOptimalRange(CombatInventory* manager, CombatInventoryItem* source);
 
 void CombatInventory::CombatInventory_CalculateCurrentMaximumRanges(int32_t aeCategory, float* arfMaximumRange, float* arfMaximumOptimalRange)
 {
-    TimingSource* pitem = CombatInventory_FindCurrentMaximumRangeItem(this, aeCategory);
+    CombatInventoryItem* pitem = CombatInventory_FindCurrentMaximumRangeItem(this, aeCategory);
     const float fallbackTime = 0.0f;
     *arfMaximumRange = pitem ? pitem->GetCurrentTime() : fallbackTime;
     *arfMaximumOptimalRange = pitem ? CombatInventory_CalculateModifiedOptimalRange(this, pitem) : fallbackTime;
@@ -1815,11 +1814,11 @@ struct FoundFloatObject {
     float fScore;   // 20
 };
 
-class FoundFloatKey;
-FoundFloatObject* CombatInventory_FindCurrentMaximumScoreItem(FoundFloatKey* key);   // finds the object
+class CombatInventory;
+FoundFloatObject* CombatInventory_FindCurrentMaximumScoreItem(CombatInventory* key);   // finds the object
 
 // src: PDB 1.10.155 (name). Returns the found object's +0x20 float, or 0 when there is none.
-float CombatInventory_GetMaximumScore(FoundFloatKey* key)
+float CombatInventory_GetMaximumScore(CombatInventory* key)
 {
     FoundFloatObject* pbestItem = CombatInventory_FindCurrentMaximumScoreItem(key);
     return pbestItem ? pbestItem->fScore : 0.0f;
@@ -1857,9 +1856,9 @@ void CombatInventory_ForceEquipmentUpdate(uint64_t self, uint64_t arg2, uint64_t
             uint64_t loopValue3 = static_cast<uint64_t>(value371);
             for (;;) {
                 const uint64_t value541 = *reinterpret_cast<const uint64_t*>(loopValue2);
-                if (!(value541 == 0)) {
+                if (value541 != 0) {
                     const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value541)->value));
-                    if (!(atomicValue621 != 0)) {
+                    if (atomicValue621 == 0) {
                         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value541);
                         loopValue1 = value681;
                         const uint64_t callResult711 = reinterpret_cast<NiRefObject*>(value541)->DeleteThis();
@@ -2556,17 +2555,17 @@ struct BGSInventoryItem
     bool BGSInventoryItem_IsQuestObject(int depth);
 };
 
-struct ItemTarget;
+struct BGSObjectInstance;
 
 struct CombatInventory
 {
-    bool CombatInventory_AddItem_BGSObjectInstance(ItemTarget* target);
-    void CombatInventory_StoreItemData(ItemTarget* target, BGSInventoryItem* item);
-    bool CombatInventory_AddInventoryItem(ItemTarget* target, BGSInventoryItem* item);
+    bool CombatInventory_AddItem_BGSObjectInstance(BGSObjectInstance* target);
+    void CombatInventory_StoreItemData(BGSObjectInstance* target, BGSInventoryItem* item);
+    bool CombatInventory_AddInventoryItem(BGSObjectInstance* target, BGSInventoryItem* item);
 };
 
 // Rejects potions that fail the instance test, then hands the item on when the target accepts it.
-bool CombatInventory::CombatInventory_AddInventoryItem(ItemTarget* arItem, BGSInventoryItem* arInventoryItem)
+bool CombatInventory::CombatInventory_AddInventoryItem(BGSObjectInstance* arItem, BGSInventoryItem* arInventoryItem)
 {
     bool result = false;
     if (arInventoryItem->pObject->cFormType != 0x30 || !arInventoryItem->BGSInventoryItem_IsQuestObject(0))
@@ -3331,11 +3330,10 @@ unsigned char CombatInventory_AddPotion(unsigned __int64 auiArg0, unsigned __int
 	Result0* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 	unsigned __int64 ua82 = instance->ua8;
 	unsigned char checkSlot = CombatInventory_CheckSlot(auiArg0, ua82);
-	if ((unsigned char)checkSlot)
+	if (checkSlot)
 	{
 	unsigned __int64 createMagicInventoryItem = CombatInventory_CreateMagicInventoryItem(auiArg0, CombatInventoryItem::POTION, apPotion, apPotion);
 	return CombatInventory_AddItem_CombatInventoryItem(auiArg0, createMagicInventoryItem, ua82);
-
 	}
 	return 0;
 }
@@ -3343,23 +3341,23 @@ unsigned char CombatInventory_AddPotion(unsigned __int64 auiArg0, unsigned __int
 
 // @f4 0x141042750  game/ai/combat/CombatInventory.cpp:973
 namespace ns_CombatInventory_AddScroll {
-struct EvaluationContext;
-struct SourceRecord;
-struct ConditionList;
-struct EvaluationEntry;
+struct CombatInventory;
+struct ScrollItem;
+struct BGSEquipSlot;
+struct CombatInventoryItemMagic;
 
-ConditionList* BGSEquipType_GetEquipSlotForForm(SourceRecord* source, const char* name);
-bool CombatInventory_CheckSlot(EvaluationContext* context, ConditionList* conditions);
-EvaluationEntry* CombatInventory_CreateMagicInventoryItem(EvaluationContext* context, uint32_t kind,
-                                SourceRecord* subject, SourceRecord* source);
-bool CombatInventory_AddItem_CombatInventoryItem(EvaluationContext* context, EvaluationEntry* entry, ConditionList* conditions);
+BGSEquipSlot* BGSEquipType_GetEquipSlotForForm(ScrollItem* source, const char* name);
+bool CombatInventory_CheckSlot(CombatInventory* context, BGSEquipSlot* conditions);
+CombatInventoryItemMagic* CombatInventory_CreateMagicInventoryItem(CombatInventory* context, uint32_t kind,
+                                ScrollItem* subject, ScrollItem* source);
+bool CombatInventory_AddItem_CombatInventoryItem(CombatInventory* context, CombatInventoryItemMagic* entry, BGSEquipSlot* conditions);
 
-bool CombatInventory_AddScroll(EvaluationContext* context, SourceRecord* apScroll)
+bool CombatInventory_AddScroll(CombatInventory* context, ScrollItem* apScroll)
 {
-    ConditionList* pslot = BGSEquipType_GetEquipSlotForForm(apScroll, 0);
+    BGSEquipSlot* pslot = BGSEquipType_GetEquipSlotForForm(apScroll, 0);
     if (CombatInventory_CheckSlot(context, pslot))
     {
-        EvaluationEntry* pitem = CombatInventory_CreateMagicInventoryItem(context, CombatInventoryItem::SCROLL, apScroll, apScroll);
+        CombatInventoryItemMagic* pitem = CombatInventory_CreateMagicInventoryItem(context, CombatInventoryItem::SCROLL, apScroll, apScroll);
         return CombatInventory_AddItem_CombatInventoryItem(context, pitem, pslot);
     }
     return false;
@@ -4446,13 +4444,13 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
     uint32_t t1;
     uint64_t t2;
     uint64_t t3;
-    if (((uint64_t)apContObj != (uint64_t)0)) {
+    if ((uint64_t)apContObj != (uint64_t)0) {
         t0 = *(uint64_t*)(self);
         t1 = *(uint32_t*)(apContObj);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t0) = *(uint64_t *)&((fields::ContainerObject *)apContObj)->pObj;
-        t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
-        if ((t2 != (uint64_t)0)) {
-            *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) = ((t1 < 1) ? 1 : t1);
+        *(uint64_t*)((uint8_t*)t0) = *(uint64_t *)&((fields::ContainerObject *)apContObj)->pObj;
+        t2 = *(uint64_t*)((uint8_t*)t0 + 0x8);
+        if (t2 != (uint64_t)0) {
+            *(uint32_t*)((uint8_t*)t2 + 0x20) = ((t1 < 1) ? 1 : t1);
             v0 = t2;
         } else {
             v0 = (uint64_t)0;
@@ -4460,7 +4458,7 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
         t3 = *(uint64_t*)(self);
         *(uint64_t*)((uint8_t*)l28 + 0x10) = *(uint64_t*)(self + 0x8);
         h10 = (uint8_t)0x0;
-        *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h10;
+        *l28 = (uint64_t)&h10;
         *(uint64_t*)((uint8_t*)l28 + 0x8) = t3;
         BGSInventoryItem_ForEachStack_lambda_26edd084(t3, ((uint8_t*)l28));
         return BSContainer::Continue;
@@ -4528,8 +4526,8 @@ int Closure::CombatInventory_lambda_53770f84_operator_call(layout::ContainerObje
     }
     else
     {
-        fallback = (int)1;
-        return (int)fallback;
+        fallback = 1;
+        return fallback;
     }
 }
 }   // namespace ns_CombatInventory_lambda_53770f84_operator_call
@@ -4664,9 +4662,9 @@ unsigned int BSTArray_Add_CombatEquippedItem(Object* apThis, CombatInventoryItem
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->p0 = aP0;
@@ -8648,7 +8646,7 @@ struct RefCounted {
 extern "C" bool FindEquippedItemFunctor2_operator_call(void* a, layout::CombatEquippedItem* arEquippedItem, layout::BGSObjectInstance* arItem)
 {
     void* out[2];
-    BGSObjectInstance_ctor(out, &(reinterpret_cast<layout::CombatInventoryItem*>(arEquippedItem->spItem.m_pObject))->Item);
+    BGSObjectInstance_ctor(out, &reinterpret_cast<layout::CombatInventoryItem*>(arEquippedItem->spItem.m_pObject)->Item);
     bool result;
     if (reinterpret_cast<void*>(arItem->pObject) == out[0] && reinterpret_cast<void*>(arItem->spInstanceData.pPtr) == out[1]) {
         result = true;

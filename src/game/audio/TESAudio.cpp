@@ -2202,12 +2202,12 @@ namespace ns_TESAudio_ScriptedMusicState_SaveGame {
 class TESForm;
 class BGSMusicType;
 
-class LocalBGSSaveGameBuffer;
+class BGSSaveGameBuffer;
 
 // BGSSaveGameBuffer::SaveVariableSizedValue
-extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(LocalBGSSaveGameBuffer* apBuffer, unsigned int auiValue);
+extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* apBuffer, unsigned int auiValue);
 // BGSSaveGameBuffer::SaveFormID
-extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* apBuffer, const TESForm* apForm, unsigned int auiFlags);
+extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* apBuffer, const TESForm* apForm, unsigned int auiFlags);
 
 template <class T, unsigned int N>
 struct BSTSmallArray
@@ -2225,7 +2225,7 @@ struct BSTSmallArray
 };
 
 template <class ARRAY>
-__forceinline void SaveFormArray(LocalBGSSaveGameBuffer* apBuffer, ARRAY* apArray, unsigned int uiCount)
+__forceinline void SaveFormArray(BGSSaveGameBuffer* apBuffer, ARRAY* apArray, unsigned int uiCount)
 {
     BGSSaveGameBuffer_SaveVariableSizedValue(apBuffer, uiCount);
     for (unsigned int i = 0; i < uiCount; ++i)
@@ -2237,11 +2237,11 @@ struct ScriptedMusicState
     char pad00[0x10];
     BSTSmallArray<BGSMusicType*, 2> CurrentTypesA;   // +0x10
 
-    void TESAudio_ScriptedMusicState_SaveGame(LocalBGSSaveGameBuffer* apSaveGameBuffer);
+    void TESAudio_ScriptedMusicState_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 };
 
 // Writes the count of current music types, then each form id.
-void ScriptedMusicState::TESAudio_ScriptedMusicState_SaveGame(LocalBGSSaveGameBuffer* apSaveGameBuffer)
+void ScriptedMusicState::TESAudio_ScriptedMusicState_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     SaveFormArray(apSaveGameBuffer, &CurrentTypesA, &CurrentTypesA ? CurrentTypesA.iSize : 0);
 }
@@ -3041,10 +3041,10 @@ uint32_t TESAudio_lambda_4d886659_helper_func_cdecl(uint64_t apForm)
 // @f4 0x140c903c0  game/audio/TESAudio.cpp:695
 namespace ns_PlayerOPMMgr_SetSoundFrequencyMult {
 struct AudioManager;
-struct AudioSource;
+struct BSISoundOutputModel;
 struct AudioSourceList
 {
-    AudioSource** entries;
+    BSISoundOutputModel** entries;
     uint32_t capacity;
     uint32_t growth;
     uint32_t count;
@@ -3052,10 +3052,10 @@ struct AudioSourceList
 
 struct AudioSourceIterator
 {
-    AudioSource** cursor;
+    BSISoundOutputModel** cursor;
 
-    explicit AudioSourceIterator(AudioSource** cursor) : cursor(cursor) {}
-    AudioSource* Get() const { return *cursor; }
+    explicit AudioSourceIterator(BSISoundOutputModel** cursor) : cursor(cursor) {}
+    BSISoundOutputModel* Get() const { return *cursor; }
     void Advance() { ++cursor; }
     bool operator!=(const AudioSourceIterator& other) const { return cursor != other.cursor; }
 };
@@ -3063,20 +3063,20 @@ struct AudioSourceIterator
 extern AudioSourceList PlayerOPMMgr_OPMArray;
 
 AudioManager* BSAudioManager_QInstance();
-void BSAudioManager_SetOPMFrequencyOverride(AudioManager* manager, AudioSource* source, float value);
+void BSAudioManager_SetOPMFrequencyOverride(AudioManager* manager, BSISoundOutputModel* source, float value);
 
 void PlayerOPMMgr_SetSoundFrequencyMult(float afMultiplier)
 {
-    AudioSource** entries = PlayerOPMMgr_OPMArray.entries;
+    BSISoundOutputModel** entries = PlayerOPMMgr_OPMArray.entries;
     const uint32_t count = PlayerOPMMgr_OPMArray.count;
-    AudioSource** end = 0;
+    BSISoundOutputModel** end = 0;
     AudioSourceIterator current(count == 0 ? end : entries);
     if (count)
         end = entries + count;
     const AudioSourceIterator finish(end);
     for (; current != finish; current.Advance())
     {
-        AudioSource* pmodel = current.Get();
+        BSISoundOutputModel* pmodel = current.Get();
         BSAudioManager_SetOPMFrequencyOverride(BSAudioManager_QInstance(), pmodel, afMultiplier);
     }
 }
@@ -3345,10 +3345,10 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // A save game buffer being read.
-class Unknown_Stream;
+class BGSLoadGameBuffer;
 
-void BGSLoadGameBuffer_LoadDataEndian(Unknown_Stream* stream, void* data, uint32_t size, uint32_t count);
-void BGSLoadGameBuffer_LoadFormID(Unknown_Stream* stream, uint32_t* formID);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* data, uint32_t size, uint32_t count);
+void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* stream, uint32_t* formID);
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -3413,7 +3413,7 @@ extern float TESAudio_SnapshotLoadGame_data;
 void TESAudio_TransitionActiveSnapshot(BGSSoundCategorySnapshot* snapshot, float fade);
 
 // Reads the active sound category snapshots from the save and applies the first one.
-void TESAudio_SnapshotLoadGame(Unknown_Stream* apLoadGameBuffer)
+void TESAudio_SnapshotLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BSSpinLock_Lock(&TESAudio_SnapshotLock, nullptr);
     TESAudio_SnapQueue.Clear();
@@ -3646,9 +3646,8 @@ void BSTScatterTableBase_ForEachImpl_lambda_5856d309(void* object, Argument** co
 
 int TESAudio_lambda_f0a1b286_helper_func_cdecl(Argument argument, Holder* holder)
 {
-    Argument* context;
     memset(&argument.unknown000, 0, 1);
-    context = &argument;
+    Argument* context = &argument;
     BSTScatterTableBase_ForEachImpl_lambda_5856d309(&holder->pPtr->unknown010, &context);
     return BSContainer::Continue;
 }
@@ -4088,19 +4087,19 @@ int TESAudio_lambda_c2931b7d_operator_call(WriterRef* ctx, FloatField* arEntry)
 
 // @f4 0x140c91830  game/audio/TESAudio.cpp:1995
 // src: RTTI
-struct Other;
+struct BGSScene;
 
 struct Thing
 {
     char unknown00[0xB0];
-    Other* pTemplateScene;
+    BGSScene* pTemplateScene;
     unsigned int uiFlags;
 };
 
-bool BGSScene_QPlayerDialogueScene(Other* other);
+bool BGSScene_QPlayerDialogueScene(BGSScene* other);
 
 // Flag 5 of the partner object, or of our own flags when there is no partner.
-static bool HasFlag5(Thing* self, Other* other)
+static bool HasFlag5(Thing* self, BGSScene* other)
 {
     if (other)
         return BGSScene_QPlayerDialogueScene(other);
@@ -4113,7 +4112,7 @@ bool TESAudio_VoiceCategoryMgmt_IsInterestingScene(Thing* self)
         goto fail;
 
     {
-        Other* other = self->pTemplateScene;
+        BGSScene* other = self->pTemplateScene;
         if (HasFlag5(self, other))
             goto pass;
 
@@ -4197,11 +4196,11 @@ unsigned short BSAudioUtil_ClampFadeTimeSeconds(float);
 void TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI(const Setting& arSetting)
 {
 	unsigned short r0 = BSAudioUtil_ClampFadeTimeSeconds(arSetting.uValue_i);
-	TESAudio_VoiceCategoryMgmt_DialogueCtrlr_CooldownMS = (unsigned short)r0;
-	unsigned int v0 = (unsigned short)r0;
+	TESAudio_VoiceCategoryMgmt_DialogueCtrlr_CooldownMS = r0;
+	unsigned int v0 = r0;
 	float v1 = arSetting.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v1);
-	unsigned int v2 = (unsigned short)clampFadeTimeSeconds;
+	unsigned int v2 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_DialogueCamCtrlr_CooldownMS = v2;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI
@@ -4223,7 +4222,7 @@ void TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI(const Setting& arSetti
 {
 	float v0 = arSetting.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
-	unsigned int v1 = (unsigned short)clampFadeTimeSeconds;
+	unsigned int v1 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_InterestingCtrlr_CooldownMS = v1;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI
@@ -4245,7 +4244,7 @@ void TESAudio_VoiceCategoryMgmt_HandleHighlightCtrlrINI(const Setting& arSetting
 {
 	float v0 = arSetting.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
-	unsigned int v1 = (unsigned short)clampFadeTimeSeconds;
+	unsigned int v1 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_HighlightCtrlr_CooldownMS = v1;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleHighlightCtrlrINI
@@ -5301,7 +5300,7 @@ void TESAudio_lambda_71af7551_operator_call(void*, unsigned short aAtten, unsign
 	if (&holotapeSoundCategory->k30)
 	{
 	BSSoundCategoryHandle_ctor(&kLocal20, &holotapeSoundCategory->k30);
-	BSSoundCategoryHandle_FadeTo(&kLocal20, 0, (unsigned short)((unsigned short)aAtten), (unsigned short)((unsigned short)aFadeMS));
+	BSSoundCategoryHandle_FadeTo(&kLocal20, 0, aAtten, aFadeMS);
 	}
 	}
 }
@@ -6923,7 +6922,6 @@ void BSTArray_ForEach_TESAudio();
 void BSTBinaryHeap_ForEachImpl(void)
 {
     BSTArray_ForEach_TESAudio();
-    return;
 }
 }   // namespace ns_BSTBinaryHeap_ForEachImpl
 
@@ -9238,7 +9236,6 @@ void TESAudio_DuckingMgmt_DuckingAttenManager_Update_lambda_71af7551(uint16_t *s
     }
     *self = aNewAtten;
   }
-  return;
 }
 }   // namespace ns_TESAudio_DuckingMgmt_DuckingAttenManager_Update_lambda_71af7551
 
@@ -11002,8 +10999,7 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_2eb0e3dc_operator_call
 	Local8 kLocal8;
 	unsigned __int64 v0 = akKey->u0;
 	Type2_0* v1 = apThis->p0;
-	unsigned __int64 v2;
-	v2 = v0;
+	unsigned __int64 v2 = v0;
 	if (v0)
 	{
 	v2 = v0 + 0x30;
@@ -11012,7 +11008,7 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_2eb0e3dc_operator_call
 	if (v2)
 	{
 	BSSoundCategoryHandle_ctor(&kLocal8, v2);
-	if ((unsigned char)v3)
+	if (v3)
 	{
 	BSSoundCategoryHandle_Pause(&kLocal8, 1, 0);
 	return BSContainer::Continue;
@@ -12341,7 +12337,7 @@ unsigned char SpeechEntry::CheckExpired()
 	unsigned __int64 r0 = GetTickCount64();
 	unsigned __int64 u102 = r0 - GraceEndTime;
 	unsigned char r1 = BSSoundHandle_IsValid(&VoiceSound);
-	if (!(unsigned char)r1)
+	if (!r1)
 	{
 	if ((__int64)u102 >= 0)
 	{
@@ -12473,7 +12469,7 @@ void BSTArray_Clear_TESAudio(BSTArray* apArg1, unsigned char abFreeMemory)
                     value6 = value5;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }

@@ -398,16 +398,12 @@ extern void hkTypeInfo_cleanupLoadedObject(uint64_t, uint64_t);
 
 void hkVariantDataUtil_deleteInstance(int64_t *infoReg,uint64_t cls,uint64_t data)
 {
-  uint64_t name;
-  int64_t value2;
-
-  value2 = *infoReg;
-  name = hkClass_getName((uint64_t)(cls));
-  value2 = ((Callback2R)(*(uint64_t *)(value2 + 0x40)))((uint64_t)(infoReg), (uint64_t)(name));
+  int64_t value2 = *infoReg;
+  uint64_t name = hkClass_getName(cls);
+  value2 = ((Callback2R)(*(uint64_t *)(value2 + 0x40)))((uint64_t)(infoReg), name);
   if ((value2 != 0) && (*(int64_t *)(value2 + 0x10) != 0)) {
-    hkTypeInfo_cleanupLoadedObject((uint64_t)(value2), (uint64_t)(data));
+    hkTypeInfo_cleanupLoadedObject((uint64_t)(value2), data);
   }
-  return;
 }
 }   // namespace ns_hkVariantDataUtil_deleteInstance
 
@@ -461,16 +457,12 @@ extern void hkTypeInfo_finishLoadedObjectWithoutTracker(uint64_t, uint64_t, uint
 
 void hkVariantDataUtil_finishObjectWithoutTracker(int64_t *infoReg,uint64_t cls,uint64_t data)
 {
-  uint64_t name;
-  int64_t value2;
-
-  value2 = *infoReg;
-  name = hkClass_getName((uint64_t)(cls));
-  value2 = ((Callback2R)(*(uint64_t *)(value2 + 0x40)))((uint64_t)(infoReg), (uint64_t)(name));
+  int64_t value2 = *infoReg;
+  uint64_t name = hkClass_getName(cls);
+  value2 = ((Callback2R)(*(uint64_t *)(value2 + 0x40)))((uint64_t)(infoReg), name);
   if ((value2 != 0) && (*(int64_t *)(value2 + 0x10) != 0)) {
-    hkTypeInfo_finishLoadedObjectWithoutTracker((uint64_t)(value2), (uint64_t)(data), (uint64_t)(1));
+    hkTypeInfo_finishLoadedObjectWithoutTracker((uint64_t)(value2), data, (uint64_t)(1));
   }
-  return;
 }
 }   // namespace ns_hkVariantDataUtil_finishObjectWithoutTracker
 
@@ -780,13 +772,12 @@ extern uint64_t hkClassMember_getClassMemberTypeProperties(void);
 uint64_t hkVariantDataUtil_calcElementSize(int type,uint64_t cls)
 {
   uint64_t objectSize;
-  int64_t classMemberTypeProperties;
 
   if (type == 0x19) {
-    objectSize = hkClass_getObjectSize((uint64_t)(cls));
+    objectSize = hkClass_getObjectSize(cls);
     return objectSize;
   }
-  classMemberTypeProperties = hkClassMember_getClassMemberTypeProperties();
+  int64_t classMemberTypeProperties = hkClassMember_getClassMemberTypeProperties();
   return (uint64_t)(uint32_t)(int)*(short *)(classMemberTypeProperties + 0x10);
 }
 
@@ -952,16 +943,14 @@ extern uint64_t hkClass_getName(uint64_t);
 void hkVariantDataUtil_findMostDerivedClass(uint64_t object,int64_t *vtable,int64_t *classReg)
 {
   int64_t value1;
-  int64_t value2;
   uint64_t name;
 
-  value2 = (uint64_t)((hkVtableClassRegistry *)vtable)->getClassFromVirtualInstance((const void *)object);
+  int64_t value2 = (uint64_t)((hkVtableClassRegistry *)vtable)->getClassFromVirtualInstance((const void *)object);
   if (value2 != 0) {
     value1 = *classReg;
     name = hkClass_getName((uint64_t)(value2));
-    ((Callback2V)(*(uint64_t *)(value1 + 0x28)))((uint64_t)(classReg), (uint64_t)(name));
+    ((Callback2V)(*(uint64_t *)(value1 + 0x28)))((uint64_t)(classReg), name);
   }
-  return;
 }
 }   // namespace ns_hkVariantDataUtil_findMostDerivedClass
 

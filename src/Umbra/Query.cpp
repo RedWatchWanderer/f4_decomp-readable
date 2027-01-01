@@ -166,7 +166,7 @@ void Umbra_Query_init_TomeCollection(void* buffer, void* collection)
 
     void* aligned;
     if (!buffer) {
-        aligned = (void*)0;
+        aligned = nullptr;
     } else {
         aligned = (void*)(((uintptr_t)buffer + 7) & ~7);
     }

@@ -58,7 +58,7 @@ bool BGSSceneActionConversationBase_lambda_4b841932_operator_call(void* context,
 
 // @f4 0x1402c0cc0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -69,7 +69,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionConversationBase_lambda_3c1ce62d_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneActionConversationBase_lambda_3c1ce62d_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1255,14 +1255,14 @@ void* Object_1402c2220::BGSSceneActionConversationBase_QResponseTopic(int32_t ae
 }
 
 // @f4 0x1402c2230  shared/tesforms/character/BGSSceneActionConversationBase.h:31
-struct Object_1402c2230
+struct BGSSceneActionConversationBase
 {
     uint8_t unk00[0x60];
     uint64_t pOutputModel; // 0x60
 };
 
 // Returns the 64-bit field at offset 0x60.
-uint64_t BGSSceneActionConversationBase_QSoundOutputModel(const Object_1402c2230* object)
+uint64_t BGSSceneActionConversationBase_QSoundOutputModel(const BGSSceneActionConversationBase* object)
 {
     return object->pOutputModel;
 }
@@ -1330,40 +1330,37 @@ static inline uint8_t SecondFlag(int64_t p, uint32_t u)
 
 void BGSScene_SetLastTarget(uint64_t self,uint64_t apRef)
 {
-  int64_t pTemplateScene2;
-  uint32_t u1;
   uint32_t *pu4;
   uint8_t b3;
   uint8_t h8 [8];
 
-  pTemplateScene2 = *(uint64_t *)&((fields::BGSScene *)self)->pTemplateScene;
+  int64_t pTemplateScene2 = *(uint64_t *)&((fields::BGSScene *)self)->pTemplateScene;
   if (pTemplateScene2 != 0) {
     b3 = BGSScene_QPlayerDialogueScene(pTemplateScene2);
   } else {
     b3 = (uint8_t)(((fields::BGSScene *)self)->uiFlags >> 5) & 1;
   }
-  u1 = ((fields::BGSScene *)self)->uiFlags;
+  uint32_t u1 = ((fields::BGSScene *)self)->uiFlags;
   if (((uint8_t)((b3 != 0) ? (!((uint8_t)((Bits*)&u1)->bit11)) : (((uint8_t)((Bits*)&u1)->bit11) != 0))) != 0 ||
       (SecondFlag(pTemplateScene2, u1) != 0)) {
     pu4 = (uint32_t *)TESObjectREFR_GetHandle(apRef,(uint64_t)(h8));
     ((fields::BGSScene *)self)->hTargetRef_iBits = *pu4;
   }
-  return;
 }
 }   // namespace ns_BGSScene_SetLastTarget
 
 // @f4 0x1402c26e0  shared/tesforms/character/TESTopic.h:403
 namespace ns_TESTopic_SetSceneforTopic {
-struct MapKey;
-struct MapValue;
+struct TESTopic;
+struct BGSScene;
 template <class T> struct PointerMap {
   struct Payload {
-    MapKey *key;
+    TESTopic *key;
     T value;
   };
   struct Entry : Payload {
     Entry *next;
-    Entry(MapKey *source, T data, Entry *link) : Payload(), next(link) {
+    Entry(TESTopic *source, T data, Entry *link) : Payload(), next(link) {
       this->key = source;
       this->value = data;
     }
@@ -1376,12 +1373,12 @@ template <class T> struct PointerMap {
   Entry *bucketFromHash(unsigned hash, unsigned mask) const {
     return entries + (static_cast<size_t>(hash) & mask);
   }
-  Entry *bucket(MapKey *key) const {
+  Entry *bucket(TESTopic *key) const {
     unsigned hash =
         static_cast<unsigned>(reinterpret_cast<uintptr_t>(key) >> 3);
     return entries + (static_cast<size_t>(hash) & (capacity - 1));
   }
-  bool updateExisting(Entry *entry, MapKey *key, T value) {
+  bool updateExisting(Entry *entry, TESTopic *key, T value) {
     do {
       if (entry->key == key) {
         entry->value = value;
@@ -1392,12 +1389,12 @@ template <class T> struct PointerMap {
     return false;
   }
 };
-extern PointerMap<MapValue *> TESTopic_AllTopicInSceneMap_at_8;
-extern void BSTScatterTableBase_Rehash_TESTopic_BGSScene(PointerMap<MapValue *> *);
+extern PointerMap<BGSScene *> TESTopic_AllTopicInSceneMap_at_8;
+extern void BSTScatterTableBase_Rehash_TESTopic_BGSScene(PointerMap<BGSScene *> *);
 
-void TESTopic_SetSceneforTopic(MapKey *key, MapValue *apScene) {
-  PointerMap<MapValue *> &table = TESTopic_AllTopicInSceneMap_at_8;
-  typedef PointerMap<MapValue *>::Entry Entry;
+void TESTopic_SetSceneforTopic(TESTopic *key, BGSScene *apScene) {
+  PointerMap<BGSScene *> &table = TESTopic_AllTopicInSceneMap_at_8;
+  typedef PointerMap<BGSScene *>::Entry Entry;
   if (!apScene) {
     if (table.entries) {
 

@@ -1207,7 +1207,7 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
         hasFaceBones = db->ExistsIn(BSResource::ID(pathText));
     }
 
-    if (hasFaceBones != false)
+    if (hasFaceBones)
     {
         if (!faceBonesFile[0])
             TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);

@@ -531,13 +531,13 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 void ExtraDataList_CopyBendableSplineInfo(ExtraDataList* apThis, const TESObjectREFR& arSource)
 {
-    Object2* result = (Object2*)(ExtraDataList_GetExtraData(arSource.spExtraList, EXTRA_BENDABLE_SPLINE_PARAMS));
+    Object2* result = ExtraDataList_GetExtraData(arSource.spExtraList, EXTRA_BENDABLE_SPLINE_PARAMS);
     if (result != 0)
     {
         unsigned char result2 = ExtraBendableSplineParams_IsDefault(result);
         if (result2 == 0)
         {
-            Object2* result3 = (Object2*)(ExtraDataList_GetExtraData(apThis, EXTRA_BENDABLE_SPLINE_PARAMS));
+            Object2* result3 = ExtraDataList_GetExtraData(apThis, EXTRA_BENDABLE_SPLINE_PARAMS);
             Object3* value10 = (Object3*)result3;
             if (result3 == 0)
             {
@@ -804,8 +804,7 @@ void ExtraDataList_SetSavedDynamicIdles(unsigned __int64 auiArg0, unsigned __int
 	if (arSavedIdleFilenameAC->Size)
 	{
 	unsigned __int64 extraData = ExtraDataList_GetExtraData(auiArg0, EXTRA_SAVED_DYNAMIC_IDLES);
-	unsigned __int64 v1;
-	v1 = extraData;
+	unsigned __int64 v1 = extraData;
 	if (!extraData)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -2156,9 +2155,9 @@ void ExtraDataList::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x1400a1b60  shared/extradata/ExtraDataList.cpp:14300
 namespace ns_ExtraDataList_RevertUnsavedExtra {
 // A list of extra data, cleared of entries by type (stand-in).
-struct ExtraDataStore;
+struct ExtraDataList;
 
-void ExtraDataList_RemoveExtra_uchar(ExtraDataStore* a_store, unsigned char a_type);
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* a_store, unsigned char a_type);
 
 // The object whose flags decide whether one more type is cleared (earlier fields not known here).
 struct BGSLoadFormBuffer
@@ -2177,7 +2176,7 @@ struct BGSLoadFormBuffer
 
 // Clears extra data of types 0x41, 0x3C and 0x40 from the store, and of type 0x12 too when the object's top flag bit
 // is set.
-void ExtraDataList_RevertUnsavedExtra(ExtraDataStore* a_store, BGSLoadFormBuffer* apLoadGameBuffer)
+void ExtraDataList_RevertUnsavedExtra(ExtraDataList* a_store, BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	ExtraDataList_RemoveExtra_uchar(a_store, EXTRA_SAVED_ANIMATION);
 	ExtraDataList_RemoveExtra_uchar(a_store, EXTRA_SAVED_HAVOK_DATA);
@@ -2256,7 +2255,7 @@ void fn_1400a1bb0(const ExtraDataList* self) {
 
 // @f4 0x1400a1f20  shared/extradata/ExtraDataList.cpp:15987
 namespace ns_ExtraDataList_AddLinkedRefChildren {
-struct ExtraDataStore;
+struct ExtraDataList;
 struct VisitedObject;
 
 // The extra data of type 0x50: a list of entries starts at +0x18.
@@ -2276,11 +2275,11 @@ struct EntryVisit
 	bool* abWarn;
 };
 
-ListExtra* ExtraDataList_GetExtraData(ExtraDataStore* a_store, unsigned char a_type);
+ListExtra* ExtraDataList_GetExtraData(ExtraDataList* a_store, unsigned char a_type);
 void BSTArray_ForEach_lambda_f18c530f(void** a_entries, EntryVisit& a_visit);
 
 // Looks the object up among the entries of the store's extra data of type 0x50.
-void ExtraDataList_AddLinkedRefChildren(ExtraDataStore* a_store, VisitedObject* apOwner)
+void ExtraDataList_AddLinkedRefChildren(ExtraDataList* a_store, VisitedObject* apOwner)
 {
 	ListExtra* extra = ExtraDataList_GetExtraData(a_store, EXTRA_LINKED_REF);
 	if (extra && apOwner)
@@ -2680,11 +2679,11 @@ extern int MemoryManager_Instance_uiinitFence;
 void* MemoryManager_Allocate(MemHeap* heap, int size, int a3, int a4);
 void MemoryManager_UpdateInitState(MemHeap* heap, int* state);
 
-struct Owner;
+struct ExtraDataList;
 struct ExtraPortalRefData;
 
-ExtraPortalRefData* ExtraDataList_GetExtraData(Owner* a1, unsigned char tag);
-void ExtraDataList_AddExtra(Owner* a1, ExtraPortalRefData* obj);
+ExtraPortalRefData* ExtraDataList_GetExtraData(ExtraDataList* a1, unsigned char tag);
+void ExtraDataList_AddExtra(ExtraDataList* a1, ExtraPortalRefData* obj);
 
 // The shared fields every extra-data entry carries, initialized by the base constructor.
 struct ExtraRefDataBase {
@@ -2711,7 +2710,7 @@ ExtraRefDataBase::ExtraRefDataBase() : field08(0), field10(0), field12(0x73) {
 // entry is allocated, constructed, and handed to the owner. Then it makes sure the entry's
 // target slot exists - an 8-byte block from the shared heap holding a null pointer, or nothing
 // when the heap is out of memory - and returns whatever the slot holds.
-void* GetOrCreatePortalLinkedRefData(Owner* arExtra) {
+void* GetOrCreatePortalLinkedRefData(ExtraDataList* arExtra) {
     ExtraPortalRefData* pextra = ExtraDataList_GetExtraData(arExtra, EXTRA_PORTAL_REF_DATA);
     if (pextra == 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3252,7 +3251,9 @@ int AddEntryToResolvedCollection(void*** context, layout::ExtraLinkedRef_LinkedR
 namespace ns_ExtraDataList_lambda_ca04d696_operator_call {
 struct Object;
 struct Type1_10;
-struct Arg1;
+struct ExtraLinkedRef {
+struct LinkedRef;
+};
 struct Type3_0;
 struct Result0;
 struct Local8;
@@ -3269,7 +3270,7 @@ struct Type1_10
 	unsigned char u0;
 };
 
-struct Arg1
+struct ExtraLinkedRef::LinkedRef
 {
 	unsigned __int64 pKeyword;
 };
@@ -3290,11 +3291,11 @@ struct Local8
 	char pad00[0x8];
 };
 
-Result0* ExtraLinkedRef_GetReferenceFromData(unsigned __int64, Arg1*, unsigned int);
+Result0* ExtraLinkedRef_GetReferenceFromData(unsigned __int64, ExtraLinkedRef::LinkedRef*, unsigned int);
 unsigned __int64 TESObjectREFR_GetHandle(unsigned __int64, void*);
 void ExtraDataList_AddLinkedRefChild(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned int ExtraDataList_lambda_ca04d696_operator_call(Object* apThis, Arg1* arData)
+unsigned int ExtraDataList_lambda_ca04d696_operator_call(Object* apThis, ExtraLinkedRef::LinkedRef* arData)
 {
 	Local8 kLocal8;
 	Result0* r0 = ExtraLinkedRef_GetReferenceFromData(apThis->__this, arData, apThis->abWarn->u0);
@@ -3314,7 +3315,9 @@ unsigned int ExtraDataList_lambda_ca04d696_operator_call(Object* apThis, Arg1* a
 namespace ns_ExtraDataList_lambda_6accfa94_operator_call {
 struct ExtraDataList;
 struct LookupContext;
-struct LookupEntry;
+struct ExtraLinkedRef {
+struct LinkedRef;
+};
 
 struct ObjectReference
 {
@@ -3333,11 +3336,11 @@ struct ReferenceVisitor
     const uint8_t* abWarn;
 };
 
-ObjectReference* ExtraLinkedRef_GetReferenceFromData(LookupContext* context, LookupEntry* entry, uint8_t type);
+ObjectReference* ExtraLinkedRef_GetReferenceFromData(LookupContext* context, ExtraLinkedRef::LinkedRef* entry, uint8_t type);
 const ReferenceHandle* TESObjectREFR_GetHandle(ObjectReference* reference, ReferenceHandle* handle);
 void ExtraDataList_RemoveLinkedRefChild(ExtraDataList* extras, const ReferenceHandle* handle, const void* matchingEntry);
 
-uint32_t ExtraDataList_lambda_6accfa94_operator_call(ReferenceVisitor* visitor, LookupEntry* arData)
+uint32_t ExtraDataList_lambda_6accfa94_operator_call(ReferenceVisitor* visitor, ExtraLinkedRef::LinkedRef* arData)
 {
     ObjectReference* target = ExtraLinkedRef_GetReferenceFromData(visitor->__this, arData, *visitor->abWarn);
     ObjectReference** selectedReference = visitor->arFunc;
@@ -3390,28 +3393,27 @@ int ExtraDataList_lambda_fd7f5e64_operator_call(lambda_fd7f5e64* self, layout::E
     v1006 = self->__this;
     v1007 = (unsigned int)(*(unsigned char*)((char*)(v1004)));
     v1008 = arData;
-    referenceFromData = ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)((__int64)(arData)), (int)((int)(v1007)));
+    referenceFromData = ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)(arData), (int)(v1007));
 
     v1023 = referenceFromData; v1024 = v1008->pKeyword; v1022 = v1005->arFunc;
     if (referenceFromData != (__int64)0) {
-
-        transientLinkedRefKeyword = (unsigned char)ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(v1024));
+        transientLinkedRefKeyword = ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(v1024));
         if (transientLinkedRefKeyword == (unsigned char)0) {
             v1038 = v1022->apOwner;
             v1039 = v1023->spExtraList.pPtr;
-            v1040 = (__int64)((__int64)&v_lh0);
+            v1040 = (__int64)&v_lh0;
             ;
-            v1054 = (unsigned int)((unsigned int)0);
+            v1054 = (unsigned int)0;
             v1055 = v1039;
             ;
-            ExtraDataList_RemoveLinkedRefChild((__int64)(v1055), (__int64)(TESObjectREFR_GetHandle((__int64)(v1038), (__int64)(v1040))), (int)((int)(v1054)));
+            ExtraDataList_RemoveLinkedRefChild((__int64)(v1055), TESObjectREFR_GetHandle((__int64)(v1038), v1040), (int)(v1054));
         }
         v1070 = v1022->apOwner;
         v1071 = v1023->spExtraList.pPtr;
         ExtraDataList_RemovePromotedRefOwner((__int64)(v1071), (__int64)(v1070));
     }
-    v1087 = (unsigned int)((int)1);
-    return (int)((int)(v1087));
+    v1087 = (unsigned int)(1);
+    return (int)(v1087);
 }
 }   // namespace ns_ExtraDataList_lambda_fd7f5e64_operator_call
 
@@ -5785,16 +5787,16 @@ void BGSObjectInstanceExtra::ForEachModIndexData(const FindModIndexFunctor& arFu
 
 // @f4 0x1400a5ff0  shared/extradata/ExtraDataObjects.h:1302
 namespace ns_ExtraLinkedRef_ForEachPair_lambda_003bac73 {
-struct TraversalOwner;
+struct ExtraLinkedRef;
 struct TraversalCollection;
 struct TraversalContext {
     void* arFunc;
-    TraversalOwner* __this;
+    ExtraLinkedRef* __this;
     bool* abWarn;
 };
 extern void BSTArray_ForEach_lambda_1b8f1074(TraversalCollection* collection, TraversalContext* context);
 
-void ExtraLinkedRef_ForEachPair_lambda_003bac73(TraversalOwner* owner, void* arFunc, bool abWarn)
+void ExtraLinkedRef_ForEachPair_lambda_003bac73(ExtraLinkedRef* owner, void* arFunc, bool abWarn)
 {
     TraversalContext context = {arFunc, owner, &abWarn};
     TraversalCollection* collection = reinterpret_cast<TraversalCollection*>(reinterpret_cast<uint8_t*>(owner) + 0x18);
@@ -5804,16 +5806,16 @@ void ExtraLinkedRef_ForEachPair_lambda_003bac73(TraversalOwner* owner, void* arF
 
 // @f4 0x1400a6020  shared/extradata/ExtraDataObjects.h:1302
 namespace ns_ExtraLinkedRef_ForEachPair_lambda_100f66eb {
-struct TraversalOwner;
+struct ExtraLinkedRef;
 struct TraversalCollection;
 struct TraversalContext {
     void* arFunc;
-    TraversalOwner* __this;
+    ExtraLinkedRef* __this;
     bool* abWarn;
 };
 extern void BSTArray_ForEach_lambda_f18c530f(TraversalCollection* collection, TraversalContext* context);
 
-void ExtraLinkedRef_ForEachPair_lambda_100f66eb(TraversalOwner* owner, void* arFunc, bool abWarn)
+void ExtraLinkedRef_ForEachPair_lambda_100f66eb(ExtraLinkedRef* owner, void* arFunc, bool abWarn)
 {
     TraversalContext context = {arFunc, owner, &abWarn};
     TraversalCollection* collection = reinterpret_cast<TraversalCollection*>(reinterpret_cast<uint8_t*>(owner) + 0x18);
@@ -5823,16 +5825,16 @@ void ExtraLinkedRef_ForEachPair_lambda_100f66eb(TraversalOwner* owner, void* arF
 
 // @f4 0x1400a6050  shared/extradata/ExtraDataObjects.h:1302
 namespace ns_ExtraLinkedRef_ForEachPair_lambda_331f88f9 {
-struct TraversalOwner;
+struct ExtraLinkedRef;
 struct TraversalCollection;
 struct TraversalContext {
     void* arFunc;
-    TraversalOwner* __this;
+    ExtraLinkedRef* __this;
     bool* abWarn;
 };
 extern void BSTArray_ForEach_lambda_348cf5da(TraversalCollection* collection, TraversalContext* context);
 
-void ExtraLinkedRef_ForEachPair_lambda_331f88f9(TraversalOwner* owner, void* arFunc, bool abWarn)
+void ExtraLinkedRef_ForEachPair_lambda_331f88f9(ExtraLinkedRef* owner, void* arFunc, bool abWarn)
 {
     TraversalContext context = {arFunc, owner, &abWarn};
     TraversalCollection* collection = reinterpret_cast<TraversalCollection*>(reinterpret_cast<uint8_t*>(owner) + 0x18);
@@ -5842,16 +5844,16 @@ void ExtraLinkedRef_ForEachPair_lambda_331f88f9(TraversalOwner* owner, void* arF
 
 // @f4 0x1400a6080  shared/extradata/ExtraDataObjects.h:1302
 namespace ns_ExtraLinkedRef_ForEachPair_lambda_89605ef7 {
-struct TraversalOwner;
+struct ExtraLinkedRef;
 struct TraversalCollection;
 struct TraversalContext {
     void* arFunc;
-    TraversalOwner* __this;
+    ExtraLinkedRef* __this;
     bool* abWarn;
 };
 extern void BSTArray_ForEach_lambda_ca04d696(TraversalCollection* collection, TraversalContext* context);
 
-void ExtraLinkedRef_ForEachPair_lambda_89605ef7(TraversalOwner* owner, void* arFunc, bool abWarn)
+void ExtraLinkedRef_ForEachPair_lambda_89605ef7(ExtraLinkedRef* owner, void* arFunc, bool abWarn)
 {
     TraversalContext context = {arFunc, owner, &abWarn};
     TraversalCollection* collection = reinterpret_cast<TraversalCollection*>(reinterpret_cast<uint8_t*>(owner) + 0x18);
@@ -5901,16 +5903,16 @@ void ExtraLinkedRef::ExtraLinkedRef_ForEachPair_lambda_92fe5861(lambda_92fe5861*
 
 // @f4 0x1400a6170  shared/extradata/ExtraDataObjects.h:1302
 namespace ns_ExtraLinkedRef_ForEachPair_lambda_b8a9239f {
-struct TraversalOwner;
+struct ExtraLinkedRef;
 struct TraversalCollection;
 struct TraversalContext {
     void* arFunc;
-    TraversalOwner* __this;
+    ExtraLinkedRef* __this;
     bool* abWarn;
 };
 extern void BSTArray_ForEach_lambda_fd7f5e64(TraversalCollection* collection, TraversalContext* context);
 
-void ExtraLinkedRef_ForEachPair_lambda_b8a9239f(TraversalOwner* owner, void* arFunc, bool abWarn)
+void ExtraLinkedRef_ForEachPair_lambda_b8a9239f(ExtraLinkedRef* owner, void* arFunc, bool abWarn)
 {
     TraversalContext context = {arFunc, owner, &abWarn};
     TraversalCollection* collection = reinterpret_cast<TraversalCollection*>(reinterpret_cast<uint8_t*>(owner) + 0x18);
@@ -5920,16 +5922,16 @@ void ExtraLinkedRef_ForEachPair_lambda_b8a9239f(TraversalOwner* owner, void* arF
 
 // @f4 0x1400a61a0  shared/extradata/ExtraDataObjects.h:1302
 namespace ns_ExtraLinkedRef_ForEachPair_lambda_edce3baf {
-struct TraversalOwner;
+struct ExtraLinkedRef;
 struct TraversalCollection;
 struct TraversalContext {
     void* arFunc;
-    TraversalOwner* __this;
+    ExtraLinkedRef* __this;
     bool* abWarn;
 };
 extern void BSTArray_ForEach_lambda_6accfa94(TraversalCollection* collection, TraversalContext* context);
 
-void ExtraLinkedRef_ForEachPair_lambda_edce3baf(TraversalOwner* owner, void* arFunc, bool abWarn)
+void ExtraLinkedRef_ForEachPair_lambda_edce3baf(ExtraLinkedRef* owner, void* arFunc, bool abWarn)
 {
     TraversalContext context = {arFunc, owner, &abWarn};
     TraversalCollection* collection = reinterpret_cast<TraversalCollection*>(reinterpret_cast<uint8_t*>(owner) + 0x18);
@@ -6532,14 +6534,14 @@ uint8_t BGSLoadGameBuffer_LoadFormID_AlchemyItem(void* self, void** arpForm)
 
 // @f4 0x1400a7050  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSDialogueBranch {
-struct LoadBuffer;
+struct BGSLoadGameBuffer;
 
 
-bool BGSLoadGameBuffer_LoadFormID(LoadBuffer* buffer, uint32_t* formID);
+bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* buffer, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form ID from the save and resolves it to a dialogue branch (null when it is not one); returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSDialogueBranch(LoadBuffer* buffer, BGSDialogueBranch** arpForm)
+bool BGSLoadGameBuffer_LoadFormID_BGSDialogueBranch(BGSLoadGameBuffer* buffer, BGSDialogueBranch** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(buffer, &iformID);
@@ -6659,11 +6661,11 @@ class TESActorBase : public TESForm
 {
 };
 
-struct FormReader;
-bool BGSLoadGameBuffer_LoadFormID(FormReader* reader, uint32_t* formId);
+struct BGSLoadGameBuffer;
+bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* reader, uint32_t* formId);
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 
-bool BGSLoadGameBuffer_LoadFormID_TESActorBase(FormReader* reader, TESActorBase** arpForm)
+bool BGSLoadGameBuffer_LoadFormID_TESActorBase(BGSLoadGameBuffer* reader, TESActorBase** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
@@ -6766,8 +6768,7 @@ extern void * TESKey_RTTI_Type_Descriptor; // TESKey RTTI Type Descriptor
 // Load a TESKey form ID from the save buffer and dynamic-cast the result // src: PDB 1.10.155
 int8_t __fastcall BGSLoadGameBuffer_LoadFormID_TESKey(void *thisPtr, TESKey **arpForm) // src: PDB 1.10.155
 {
-    uint32_t iformID;
-    iformID = 0;
+    uint32_t iformID = 0;
     int8_t bresult = BGSLoadGameBuffer_LoadFormID(thisPtr, &iformID);
     TESForm *formByNumericID = TESForm_GetFormByNumericID(iformID);
     *arpForm = RTDynamicCast(formByNumericID, 0, (void *)&TESForm_RTTI_Type_Descriptor, (void *)&TESKey_RTTI_Type_Descriptor, 0);
@@ -6778,13 +6779,13 @@ int8_t __fastcall BGSLoadGameBuffer_LoadFormID_TESKey(void *thisPtr, TESKey **ar
 // @f4 0x1400a7510  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESPackage {
 
-struct FormReader;
+struct BGSLoadGameBuffer;
 
-bool BGSLoadGameBuffer_LoadFormID(FormReader* reader, unsigned int* formId);
+bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* reader, unsigned int* formId);
 TESForm* TESForm_GetFormByNumericID(unsigned int formId);
 
 // Reads a form id and resolves it as a package, reporting whether the read succeeded.
-bool BGSLoadGameBuffer_LoadFormID_TESPackage(FormReader* reader, TESPackage** arpForm)
+bool BGSLoadGameBuffer_LoadFormID_TESPackage(BGSLoadGameBuffer* reader, TESPackage** arpForm)
 {
     unsigned int iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
@@ -6828,13 +6829,13 @@ bool BGSLoadGameBuffer_LoadFormID_TESTopic(void* stream, TESTopic*& arpForm)
 
 // @f4 0x1400a7630  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESTopicInfo_ExtraDataList {
-struct FormReader;
+struct BGSLoadGameBuffer;
 
 
-bool BGSLoadGameBuffer_LoadFormID(FormReader* reader, uint32_t* formId);
+bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* reader, uint32_t* formId);
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 
-bool BGSLoadGameBuffer_LoadFormID_TESTopicInfo_ExtraDataList(FormReader* reader, TESTopicInfo*& arpForm)
+bool BGSLoadGameBuffer_LoadFormID_TESTopicInfo_ExtraDataList(BGSLoadGameBuffer* reader, TESTopicInfo*& arpForm)
 {
     uint32_t iformID = 0;
     const bool bresult = BGSLoadGameBuffer_LoadFormID(reader, &iformID);
@@ -7682,7 +7683,7 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D_ctor(ExtraAttachedArrows3D* apThis,
 	BSTArrayHeapAllocator_ctor(&apThis->DataArray);
 	BSTArrayBase_ctor(&apThis->k28);
 	apThis->u30 = 0;
-	BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize(&apThis->DataArray, (unsigned int)auiMaxSize);
+	BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize(&apThis->DataArray, auiMaxSize);
 	return apThis;
 }
 }   // namespace ns_ExtraAttachedArrows3D_ctor_uint
@@ -7977,7 +7978,7 @@ ExtraTextDisplayData* ExtraTextDisplayData_ctor_BGSMessage(ExtraTextDisplayData*
 	BSFixedStringCS_ctor(&apThis->DisplayName);
 	apThis->pDisplayNameText = apMessage;
 	apThis->pOwnerQuest = apQuest;
-	apThis->uiOwnerInstance = (unsigned int)auiInstance;
+	apThis->uiOwnerInstance = auiInstance;
 	apThis->pTextPairA = 0;
 	apThis->usCustomNameLength = 0;
 	return apThis;
@@ -8710,18 +8711,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -8729,7 +8729,6 @@ void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(BS
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor
 
@@ -9341,9 +9340,8 @@ struct ExtraActorCause {
 
 extern "C" void ExtraActorCause_dtor(ExtraActorCause* self)
 {
-    void* ptr;
     self->vtable = &ExtraActorCause_vftable;
-    ptr = self->spActorCause_m_pObject;
+    void* ptr = self->spActorCause_m_pObject;
     if (ptr != nullptr) {
         self->spActorCause_m_pObject = nullptr;
         ActorCause_DecRefCount(ptr);
@@ -10407,16 +10405,16 @@ BSTSmartPointer_TBO_InstanceData* BSTSmartPointer_operator_assign_TBO_InstanceDa
 
 // @f4 0x1400acbe0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_ActorCause_operator_assign {
-struct IntrusiveResource;
+struct ActorCause;
 struct NiPointer_ActorCause {
-    IntrusiveResource* m_pObject;
+    ActorCause* m_pObject;
 };
-extern void ActorCause_DecRefCount(IntrusiveResource* resource);
+extern void ActorCause_DecRefCount(ActorCause* resource);
 
 // src: reasoned name; acquires the replacement before releasing the previous resource.
-NiPointer_ActorCause* AssignResourceHandle(NiPointer_ActorCause* handle, IntrusiveResource* apObject)
+NiPointer_ActorCause* AssignResourceHandle(NiPointer_ActorCause* handle, ActorCause* apObject)
 {
-    IntrusiveResource* ptmp = handle->m_pObject;
+    ActorCause* ptmp = handle->m_pObject;
     if (ptmp != apObject) {
         if (apObject)
             _InterlockedIncrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(apObject) + 0x14));
@@ -11331,24 +11329,24 @@ bool BGSLoadGameSubBuffer_operator_cast_bool(const BGSLoadGameSubBuffer* block)
 // @f4 0x1400ad4e0  bsmain/Setting.h:230
 namespace ns_Setting_operator_cast_unsigned_int {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct Setting {
     uint8_t unknown0[8];
     int value;
 };
 
 // Reads the value through argument 1.
-int Setting_operator_cast_unsigned_int(Owner* p) { return p->value; }
+int Setting_operator_cast_unsigned_int(Setting* p) { return p->value; }
 }   // namespace ns_Setting_operator_cast_unsigned_int
 
 // @f4 0x1400ad4f0  bsmain/Setting.h:234
 // Hands back the pointer held at offset 8 of the object in rcx.
-struct SecondPointerHolder
+struct Setting
 {
     void *unk00;
     void *uValue;
 };
 
-void *Setting_operator_cast_char(SecondPointerHolder *self)
+void *Setting_operator_cast_char(Setting *self)
 {
     return self->uValue;
 }

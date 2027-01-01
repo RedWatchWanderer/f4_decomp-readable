@@ -43,7 +43,7 @@ namespace std {
 
         void reserve(size_t count) {
             if (capacity() < count) {
-                if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
+                if (count > 0x1fffffffffffffffULL) {
                     _Xlength_error("vector<T> too long");
                 }
                 std_vector_Reallocate_ElementNode(this, count);
@@ -506,7 +506,7 @@ namespace std {
 
         void reserve(size_t count) {
             if (capacity() < count) {
-                if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
+                if (count > 0x1fffffffffffffffULL) {
                     _Xlength_error("vector<T> too long");
                 }
                 std_vector_Reallocate_ElementNode(this, count);
@@ -791,7 +791,7 @@ namespace std {
 
         void reserve(size_t count) {
             if (capacity() < count) {
-                if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
+                if (count > 0x1fffffffffffffffULL) {
                     _Xlength_error("vector<T> too long");
                 }
                 std_vector_Reallocate_ElementNode(this, count);
@@ -961,7 +961,7 @@ namespace std {
 
         void reserve(size_t count) {
             if (capacity() < count) {
-                if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
+                if (count > 0x1fffffffffffffffULL) {
                     _Xlength_error("vector<T> too long");
                 }
                 std_vector_Reallocate_ElementNode(this, count);
@@ -1342,7 +1342,7 @@ namespace std {
 
         void reserve(size_t count) {
             if (capacity() < count) {
-                if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
+                if (count > 0x1fffffffffffffffULL) {
                     _Xlength_error("vector<T> too long");
                 }
                 std_vector_Reallocate_ElementNode(this, count);
@@ -1500,7 +1500,7 @@ namespace std {
 
         void reserve(size_t count) {
             if (capacity() < count) {
-                if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
+                if (count > 0x1fffffffffffffffULL) {
                     _Xlength_error("vector<T> too long");
                 }
                 std_vector_Reallocate_ElementNode(this, count);
@@ -1660,7 +1660,7 @@ namespace std {
 
         void reserve(size_t count) {
             if (capacity() < count) {
-                if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
+                if (count > 0x1fffffffffffffffULL) {
                     _Xlength_error("vector<T> too long");
                 }
                 std_vector_Reallocate_ElementNode(this, count);
@@ -1820,7 +1820,7 @@ namespace std {
 
         void reserve(size_t count) {
             if (capacity() < count) {
-                if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
+                if (count > 0x1fffffffffffffffULL) {
                     _Xlength_error("vector<T> too long");
                 }
                 std_vector_Reallocate_ElementNode(this, count);
@@ -2068,7 +2068,7 @@ namespace std {
 
         void reserve(size_t count) {
             if (capacity() < count) {
-                if (count > static_cast<size_t>(0x1fffffffffffffffULL)) {
+                if (count > 0x1fffffffffffffffULL) {
                     _Xlength_error("vector<T> too long");
                 }
                 std_vector_Reallocate_ElementNode(this, count);

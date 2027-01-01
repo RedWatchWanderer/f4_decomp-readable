@@ -113,7 +113,7 @@ bool NavMeshSearchSLPoint::BuildPathToSafeStraightLine(BSFastNavmeshTriLocation&
     if (ref) {
         if (_InterlockedDecrement(&ref->uiRefCount) == 0) {
             typedef void (__fastcall* ReleaseFn)(BSPathingLockData*, int);
-            (reinterpret_cast<ReleaseFn*>(ref->vftable))[0](ref, 1);
+            reinterpret_cast<ReleaseFn*>(ref->vftable)[0](ref, 1);
         }
     }
     BSTArray_dtor_BSNavmesh_256(filters.navmeshes);

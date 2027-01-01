@@ -225,7 +225,7 @@ void* MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface(MovementPlanne
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface
 
 // @f4 0x142549230  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:95
-struct Setter {
+struct MovementPlannerAgentNavmeshBounds {
     void* f00;
     void* f08;
     void* pMovementState;
@@ -235,7 +235,7 @@ struct Setter {
     void* pRegisterInterface;
 };
 
-void MovementPlannerAgentNavmeshBounds_RegisterWithController(Setter* self, void* value) {
+void MovementPlannerAgentNavmeshBounds_RegisterWithController(MovementPlannerAgentNavmeshBounds* self, void* value) {
     self->pRegisterInterface = value;
 }
 
@@ -276,7 +276,7 @@ void* MovementPlannerAgentNavmeshBounds_GetAgentType()
 {
     if ((S4_MovementPlannerAgentNavmeshBounds & 1) == 0)
     {
-        S4_MovementPlannerAgentNavmeshBounds = S4_MovementPlannerAgentNavmeshBounds | 1;
+        S4_MovementPlannerAgentNavmeshBounds |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentNavmeshBounds, "NavMesh Bounds");
         atexit_atonexit(atexit_MovementPlannerAgentNavmeshBounds_QClassAgentType_typeString);
     }
@@ -295,7 +295,7 @@ void* MovementPlannerAgentNavmeshBounds_QClassAgentType()
 {
     if ((S4_MovementPlannerAgentNavmeshBounds & 1) == 0)
     {
-        S4_MovementPlannerAgentNavmeshBounds = S4_MovementPlannerAgentNavmeshBounds | 1;
+        S4_MovementPlannerAgentNavmeshBounds |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentNavmeshBounds, "NavMesh Bounds");
         atexit_atonexit(atexit_MovementPlannerAgentNavmeshBounds_QClassAgentType_typeString);
     }
@@ -1402,7 +1402,7 @@ NavmeshBoundsBuildObstacleOperation* NavmeshBoundsBuildObstacleOperation_ctor(Na
     BSPathingLocation_ctor(p + 0x10);
     apArg1->m2f0 = 0;
     ((&apArg1->Location_uiFlags)[0]) |= 2;
-    return (NavmeshBoundsBuildObstacleOperation*)(apArg1);
+    return apArg1;
 }
 }   // namespace ns_NavmeshBoundsBuildObstacleOperation_ctor
 

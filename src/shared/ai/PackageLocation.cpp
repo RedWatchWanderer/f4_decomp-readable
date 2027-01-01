@@ -467,9 +467,9 @@ void PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* apRef
 {
     uint32_t outputValue1;
     self->eLocType = PLT_REFERENCE;
-    if (!(reinterpret_cast<uint64_t>(apRef) == 0)) {
+    if (reinterpret_cast<uint64_t>(apRef) != 0) {
         const uint32_t value2 = apRef->m_uiRefCount;
-        if (!((value2 & 0x3ff) != 0)) {
+        if ((value2 & 0x3ff) == 0) {
             const uint32_t value3 = BSUntypedPointerHandle_21_5_hNull;
             self->eObjType = value3;
             return;
@@ -592,8 +592,8 @@ struct PackageLocation
 void PackageLocation::SetRefCollectionAlias(unsigned int auiAliasID, unsigned int auiRefCollectionIndex)
 {
 	eLocType = PLT_REF_COLLECTION;
-	eObjType = (unsigned int)auiAliasID;
-	uiRefCollectionIndex = (unsigned int)auiRefCollectionIndex;
+	eObjType = auiAliasID;
+	uiRefCollectionIndex = auiRefCollectionIndex;
 }
 }   // namespace ns_PackageLocation_SetRefCollectionAlias
 
@@ -2050,7 +2050,7 @@ int PackageLocation_lambda_7776a817_operator_call(Target** slot)
 
 // @f4 0x140728a40  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -2061,7 +2061,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int PackageLocation_lambda_00f37fc2_operator_call(void* self, Closable21e* apAlias)
+int PackageLocation_lambda_00f37fc2_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

@@ -60,7 +60,6 @@ void NiTimeController_RegisterStreamables();
 void NiKeyframeManager_RegisterStreamables(void)
 {
     NiTimeController_RegisterStreamables();
-    return;
 }
 }   // namespace ns_NiKeyframeManager_RegisterStreamables
 
@@ -70,7 +69,6 @@ void NiTimeController_SaveBinary();
 void NiKeyframeManager_SaveBinary(void)
 {
     NiTimeController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c3b440  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:152
@@ -80,7 +78,6 @@ void NiTimeController_IsEqual();
 void NiKeyframeManager_IsEqual(void)
 {
     NiTimeController_IsEqual();
-    return;
 }
 }   // namespace ns_NiKeyframeManager_IsEqual
 
@@ -193,7 +190,6 @@ void NiKeyframeManager_CreateObject();
 void CreateNS_NiKeyframeManager_Create(void)
 {
     NiKeyframeManager_CreateObject();
-    return;
 }
 
 // @f4 0x141c3b6c0  gamebryo/corelibs/nimain/nitmapbase.inl:21
@@ -769,8 +765,7 @@ const NiRTTI* NiKeyframeManager::GetRTTI() const
 namespace ns_NiTStringTemplateMap_HashChar {
 unsigned int NiTStringTemplateMap_HashChar(void*, unsigned char cKey, unsigned int uiCurrentHash)
 {
-
-	return (signed char)((unsigned char)cKey) + ((unsigned int)uiCurrentHash * 0x21);
+	return (signed char)(cKey) + (uiCurrentHash * 0x21);
 }
 }   // namespace ns_NiTStringTemplateMap_HashChar
 

@@ -61,7 +61,7 @@ int64_t hkbGeneratorPartitionInfo_scalar_deleting_dtor(int64_t argument1,uint64_
   int64_t value1;
 
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x28);
   }
   return argument1;

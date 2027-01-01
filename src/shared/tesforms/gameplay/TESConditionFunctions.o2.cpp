@@ -83,7 +83,7 @@ int TESConditionFunctions_lambda_2fbf3144_operator_call(void* self, BGSBaseAlias
 
 // @f4 0x1404da6d0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -94,7 +94,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(Closable221* apAlias)
+int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -270,21 +270,21 @@ bool CompareRefFilteredEditorLocations(TESObjectREFR* apRef, TESObjectREFR* apCo
 // @f4 0x1404db0e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:7936
 namespace ns_CompareRefFilteredCurrentLocations {
 struct ActorBase;
-struct ActorData;
+struct BGSLocation;
 struct Group;
 
-ActorData* TESObjectREFR_GetCurrentLocation(ActorBase* a_actor);           // the actor's data
-Group* BGSLocation_FindLocationWithKeyword(ActorData* a_data, void* a_key);   // the group for a key
+BGSLocation* TESObjectREFR_GetCurrentLocation(ActorBase* a_actor);           // the actor's data
+Group* BGSLocation_FindLocationWithKeyword(BGSLocation* a_data, void* a_key);   // the group for a key
 
 // src: reasoned - true when both actors resolve to the same group for a_key.
 bool CompareRefFilteredCurrentLocations(ActorBase* apRef, ActorBase* apCompRef, void* apFilter)
 {
 	if (apRef && apCompRef) {
-		ActorData* firstData = TESObjectREFR_GetCurrentLocation(apRef);
+		BGSLocation* firstData = TESObjectREFR_GetCurrentLocation(apRef);
 		if (firstData) {
 			Group* group = BGSLocation_FindLocationWithKeyword(firstData, apFilter);
 			if (group) {
-				ActorData* secondData = TESObjectREFR_GetCurrentLocation(apCompRef);
+				BGSLocation* secondData = TESObjectREFR_GetCurrentLocation(apCompRef);
 				if (secondData)
 					return group == BGSLocation_FindLocationWithKeyword(secondData, apFilter);
 			}
@@ -584,14 +584,14 @@ bool Cond_1(unsigned int v1011, unsigned int v1012)
 
 static __forceinline void Help_1(__int64& v1009, __int64& a0, unsigned int& v1011)
 {
-    v1009 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 8));
-    v1011 = (unsigned int)((int)(-1));
+    v1009 = *(__int64*)((char*)(a0) + 8);
+    v1011 = (unsigned int)(-1);
 }
 
 static __forceinline void Help_2(unsigned int& v1011, __int64& v1006, __int64& v1015, __int64& v1013, unsigned int& v1014)
 {
-    v1011 = (unsigned int)(((__int64)*(__int64*)((char*)(v1006) + v1015) == v1013) ? v1014 : v1011);
-    v1014 = (unsigned int)(v1014 + (unsigned int)1);
+    v1011 = (*(__int64*)((char*)(v1006) + v1015) == v1013) ? v1014 : v1011;
+    v1014 = v1014 + (unsigned int)1;
 }
 
 static __forceinline int Body(__int64 a0, __int64 a1)
@@ -609,36 +609,36 @@ static __forceinline int Body(__int64 a0, __int64 a1)
     __int64 v1013;
     __int64 v1015;
     unsigned int v1021;
-    v1004 = (__int64)(*(__int64*)((unsigned char*)((__int64)(a0))));
-    auto t1 = *(__int64*)((char*)((__int64)(a1)) + 8);
-    v1005 = (__int64)(t1);
-    v1006 = (unsigned int)(*(int*)((char*)((__int64)(a1))));
-    *(__int64*)((char*)(v1004)) = (__int64)(v1005);
+    v1004 = *(__int64*)((unsigned char*)(a0));
+    auto t1 = *(__int64*)((char*)(a1) + 8);
+    v1005 = t1;
+    v1006 = (unsigned int)(*(int*)((char*)(a1)));
+    *(__int64*)((char*)(v1004)) = v1005;
     {
-      v1007 = (__int64)((*(__int64*)((char*)(v1004) + 8)));
+      v1007 = (*(__int64*)((char*)(v1004) + 8));
     }
-    v1008 = (unsigned int)((int)1);
+    v1008 = (unsigned int)(1);
     if (v1007 != (__int64)0) {
-        v1006 = (unsigned int)(((unsigned int)(v1006) < v1008) ? v1008 : (unsigned int)(v1006));
+        v1006 = ((unsigned int)(v1006) < v1008) ? v1008 : (unsigned int)(v1006);
         *(int*)((char*)(v1007) + 32) = (int)((unsigned int)(v1006));
     }
-    v1010 = (__int64)(*(__int64*)((unsigned char*)((__int64)(a0))));
+    v1010 = *(__int64*)((unsigned char*)(a0));
     Help_1(v1009, a0, v1011);
     v1012 = (unsigned int)(*(int*)((char*)(v1009) + 24));
-    v1013 = (__int64)(*(__int64*)((char*)(v1010)));
-    v1014 = (unsigned int)((unsigned int)0);
+    v1013 = *(__int64*)((char*)(v1010));
+    v1014 = (unsigned int)0;
     if (v1012 != (unsigned int)0) {
-        v1006 = (unsigned int)(v1014);
+        v1006 = v1014;
         LocalL:;
         if (v1011 == (unsigned int)(-1)) {
-            v1015 = (__int64)(*(__int64*)((char*)(v1009) + 8));
+            v1015 = *(__int64*)((char*)(v1009) + 8);
             Help_2(v1011, v1006, v1015, v1013, v1014);
-            v1006 = (__int64)(v1006 + (__int64)8);
+            v1006 = v1006 + (__int64)8;
             if (v1014 < v1012) goto LocalL;
         }
     }
     if (Cond_1(v1011, v1012)) {
-        v1021 = (int)BGSInventoryItem_SumStackCounts((__int64)(v1010), (int)((int)(v1011)), (unsigned int)((int)(v1014)), (__int64)(v1006));
+        v1021 = BGSInventoryItem_SumStackCounts(v1010, (int)(v1011), (unsigned int)((int)(v1014)), v1006);
         *(int*)((char*)(v1009) + 32) += (int)(v1021);
     }
     return (int)v1008;
@@ -647,7 +647,7 @@ static __forceinline int Body(__int64 a0, __int64 a1)
 int TESConditionFunctions_lambda_e89c6a3b_operator_call(__int64 self, __int64 apContObj)
 {
     int ret_p2;
-    if ((__int64)(apContObj) != (__int64)0) {
+    if (apContObj != (__int64)0) {
         ret_p2 = Body(self, apContObj);
     } else {
         ret_p2 = 1;
@@ -744,7 +744,7 @@ int Find_TESConditionFunctions(SearchArray* object, SearchValue* target, uint32_
             break;
         void** entries;
         if (object->unknown000 & 0x80000000)
-            entries = (void**)&object->data;
+            entries = &object->data;
         else
             entries = (void**)object->data;
         if (entries[startIndex] == target->value)
@@ -1211,7 +1211,7 @@ void TESObjectREFR::TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99(void* arFu
 
 // @f4 0x1404dc7a0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b1f4adc9 {
-struct EntryOwner;
+struct AIProcess;
 struct EntryArray;
 struct ConditionContext;
 
@@ -1242,12 +1242,12 @@ struct BSSpinLock
     }
 };
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(EntryOwner* owner);
-EntryArray* AIProcess_GetEquippedItemArray(EntryOwner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+EntryArray* AIProcess_GetEquippedItemArray(AIProcess* owner);
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 int32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(EntryArray* entries, const EntryCondition& condition);
 
-int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(EntryOwner* owner, uint8_t aeFormType, ConditionContext& arFunctor)
+int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(AIProcess* owner, uint8_t aeFormType, ConditionContext& arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(owner);
     if (lock)
@@ -1744,7 +1744,7 @@ FindStatByCRC* MiscStatManager_FindStatByCRC_ctor(FindStatByCRC* apThis, unsigne
 {
 	apThis->pVtable = MiscStatManager_FindStatByCRC_vftable;
 	BSFixedString_ctor(&apThis->strResult);
-	apThis->uiTargetCRC = (unsigned int)auiTargetCRC;
+	apThis->uiTargetCRC = auiTargetCRC;
 	return apThis;
 }
 }   // namespace ns_MiscStatManager_FindStatByCRC_ctor
@@ -2137,7 +2137,6 @@ struct Object;
 
 class TESForm
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2200,7 +2199,7 @@ unsigned char TESObjectREFR_WearingObject(unsigned __int64, TESForm*, unsigned i
 unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, TESForm* apForm)
 {
 	unsigned char r0 = apForm->IsBoundObject();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	unsigned char wearingObject = TESObjectREFR_WearingObject(apThis->rRef, apForm, 0);
 	unsigned __int64 v0 = wearingObject;
@@ -2262,17 +2261,17 @@ int FindAliasWithScript_operator_call(int64_t a1,int64_t arRefAlias)
         }
         else {
             v4 = *(int64_t **)(a1 + 0x20);
-            home_8 = (uint8_t *)0x0;
+            home_8 = nullptr;
             v6 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)(a1 + 0x10) + 0x10)))->QString()));
             v2 = (*(char (**)(int64_t *, uint64_t, char *, bool, uint8_t * *, uint8_t))(*v4 + 0xf8))(v4,hcurAlias,v6,true,&home_8,0);
             self = home_8;
-            *(uint8_t *)(a1 + 0x2c) = ((v2 == '\0') || (v1 = 1, home_8 == (uint8_t *)0x0) ? 0 : v1);
-            if ((home_8 != (uint8_t *)0x0) && (v3 = ((BSScript::Object *)(home_8))->DecRef(), v3 == 0)) {
+            *(uint8_t *)(a1 + 0x2c) = ((v2 == '\0') || (v1 = 1, home_8 == nullptr) ? 0 : v1);
+            if ((home_8 != nullptr) && (v3 = ((BSScript::Object *)(home_8))->DecRef(), v3 == 0)) {
                 BSScript_Object_dtor(self);
                 if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                 }
-                ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(self), false);
+                ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(self), false);
             }
         }
     }
@@ -2770,7 +2769,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(BSTArray_EquippedItem_BSS
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -2937,8 +2936,7 @@ uint64_t AIProcess_ForEachEquippedItem_lambda_82386431(uint64_t, uint64_t, uint6
 
 uint32_t AIProcess_GetEquippedItems_uchar(uint64_t self, uint64_t aeFormType, BSScrapArray_EquippedItem* arEquippedItemArray)
 {
-    uint64_t outputValue1;
-    outputValue1 = reinterpret_cast<uint64_t>(arEquippedItemArray);
+    uint64_t outputValue1 = reinterpret_cast<uint64_t>(arEquippedItemArray);
     AIProcess_ForEachEquippedItem_lambda_82386431(self, aeFormType, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = arEquippedItemArray->iSize;
     return value3;
@@ -2988,7 +2986,7 @@ struct IComplexType {
 
 static __forceinline bool Cond_1(unsigned int v1003)
 {
-    return v1003 > (unsigned int)6u;
+    return v1003 > 6u;
 }
 
 static __forceinline void Help_1(unsigned char& v1023, int& v1008, int& v1025, unsigned int& v1014)
@@ -2999,14 +2997,14 @@ static __forceinline void Help_1(unsigned char& v1023, int& v1008, int& v1025, u
 
 static __forceinline void Help_2(unsigned int& v1026, int v1008, unsigned int& v1027, unsigned int& v1028, int v1025)
 {
-    v1026 = (unsigned int)(((unsigned char)(v1008) != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0);
-    v1027 = (unsigned int)(v1026 & (int)10);
+    v1026 = ((unsigned char)(v1008) != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0;
+    v1027 = v1026 & 10;
     v1028 = (int)(v1027 + v1025);
 }
 
 static __forceinline bool Cond_2(unsigned int v1007)
 {
-    return v1007 > (unsigned int)6u;
+    return v1007 > 6u;
 }
 
 unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
@@ -3025,48 +3023,48 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
     unsigned int v1028;
     unsigned char t6;
     unsigned int v1029;
-    unsigned int v1002 = (int)(*(int*)((char*)((__int64)(self))));
+    unsigned int v1002 = *(int*)((char*)(self));
     unsigned char t3;
     if (v1002 >= (unsigned int)18) {
         unsigned int v1027;
-        v1003 = (unsigned int)(v1002 + (int)(-11));
+        v1003 = v1002 + -11;
         if (Cond_1(v1003)) {
-            v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+            v1004 = *(__int64*)((char*)(self));
             t3 = (unsigned char)((unsigned char)(v1004) & (unsigned char)1);
             if (t3 == (unsigned char)0) {
-                pcomplexType = (__int64)(v1004);
+                pcomplexType = v1004;
                 goto LocalL;
             }
         }
-        v1004 = (*(__int64*)((char*)((__int64)(self))));
-        v1006 = (__int64)(v1004);
-        pcomplexType = (__int64)(v1006 & (__int64)(-2));
+        v1004 = (*(__int64*)((char*)(self)));
+        v1006 = v1004;
+        pcomplexType = v1006 & (__int64)(-2);
         LocalL:;
-        v1007 = (unsigned int)(*(int*)((char*)((__int64)(self))) + (int)(-11));
+        v1007 = (unsigned int)(*(int*)((char*)(self)) + -11);
         if (Cond_2(v1007)) {
             t6 = (unsigned char)((unsigned char)(v1004) & (bool)1u);
             if (t6 == (unsigned char)0) {
-                v1008 = (unsigned int)((unsigned int)0);
+                v1008 = (unsigned int)0;
                 goto LCopy;
             }
         }
-        v1008 = (unsigned int)((int)1);
+        v1008 = (unsigned int)(1);
         LCopy:;
-        v1009 = (__int64)(*(__int64*)((char*)(pcomplexType)));
-        v1014 = (int)((IComplexType*)(pcomplexType))->s1((__int64)(v1004), (int)((unsigned int)(v1002)));
+        v1009 = *(__int64*)((char*)(pcomplexType));
+        v1014 = ((IComplexType*)(pcomplexType))->s1(v1004, (int)(v1002));
         {
             unsigned char& v1023_in1 = v1023;
             int& v1008_in1 = v1008;
             int& v1025_in1 = v1025;
             unsigned int& v1014_in1 = v1014;
             v1023_in1 = (unsigned char)(-(unsigned char)(v1008_in1));
-            v1025_in1 = (unsigned int)(v1014_in1);
+            v1025_in1 = v1014_in1;
             Help_2(v1026, v1008, v1027, v1028, v1025);
         }
         return ((int)(v1028));
     } else {
-        v1029 = (unsigned int)(v1002);
-        return (int)((int)(v1029));
+        v1029 = v1002;
+        return (int)(v1029);
     }
 }
 }   // namespace ns_BSScript_TypeInfo_GetRawType
@@ -3114,7 +3112,7 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
             uint64_t offset = 0;
             do
             {
-                if (((found) != -0x1))
+                if ((found) != -0x1)
                     break;
                 uint64_t* base;
                 if ((*(uint32_t*)((uint8_t*)self + 0x68) & 0x80000000u) != 0)
@@ -3125,13 +3123,11 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
                     found = (int32_t)index;
                 ++offset;
                 ++index;
-
             } while (index < count);
         }
         if (found != -1)
             { ret_p2 = 1; goto exit_p2;
     }
-
 }
     ret_p2 = 0;
     exit_p2:
@@ -4228,12 +4224,14 @@ public:
   virtual ~NiRefObject();
   long refCount;
 };
-struct CapturedNiPointer {
+namespace BSScript {
+struct Object {
   uint64_t unknown00;
   NiRefObject *value;
 };
+}
 // src: reasoned assignment of a captured intrusive reference.
-void AssignCapturedNiPointer(const CapturedNiPointer *capture,
+void AssignCapturedNiPointer(const BSScript::Object *capture,
                              NiRefObject **arType) {
   NiRefObject *value = capture->value;
   NiRefObject *previous = *arType;
@@ -4933,7 +4931,6 @@ void PlayerCharacter_ResetLastPlayingTimeUpdate(layout::PlayerCharacter* self)
     }
     const uint64_t callResult1 = GetTickCount64();
     self->iLastPlayingTimeUpdate = callResult1;
-    return;
 }
 
 // @f4 0x1404dec20  game/ai/PlayerCharacter.h:957

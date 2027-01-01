@@ -175,14 +175,14 @@ void NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0xb0);
     const uint64_t callResult421 = reinterpret_cast<NiNode*>(value291)->CreateClone(kCloning);
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(pkDest + 0xb0);
-    if (!(value481 == callResult421)) {
-        if (!(callResult421 == 0)) {
+    if (value481 != callResult421) {
+        if (callResult421 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult421)->value);
         }
         *reinterpret_cast<uint64_t*>(pkDest + 0xb0) = callResult421;
-        if (!(value481 == 0)) {
+        if (value481 != 0) {
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
-            if (!(atomicValue811 != 0)) {
+            if (atomicValue811 == 0) {
                 const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value481);
                 reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
             }
@@ -353,7 +353,7 @@ void NiMeshPSysData_LinkObject(NiMeshPSysData* self, uint64_t kStream)
     if (reinterpret_cast<uint64_t>(value291) == callResult241) {
         return;
     } else {
-        if (!(callResult241 == 0)) {
+        if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         self->m_spParticleMeshes.m_pObject = reinterpret_cast<NiNode*>(callResult241);
@@ -375,7 +375,7 @@ void NiMeshPSysData_LinkObject(NiMeshPSysData* self, uint64_t kStream)
 
 // @f4 0x141c66540  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:266
 namespace ns_NiMeshPSysData_RegisterStreamables {
-class BinaryStream;
+class NiStream;
 class NiNode {
 public:
     virtual void Slot0();
@@ -407,7 +407,7 @@ public:
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual bool RegisterStreamables(BinaryStream* stream);
+    virtual bool RegisterStreamables(NiStream* stream);
 };
 
 struct NiMeshPSysData {
@@ -415,9 +415,9 @@ struct NiMeshPSysData {
     NiNode* m_spParticleMeshes;
 };
 
-extern bool NiPSysData_RegisterStreamables(NiMeshPSysData* particles, BinaryStream* stream);
+extern bool NiPSysData_RegisterStreamables(NiMeshPSysData* particles, NiStream* stream);
 
-bool NiMeshPSysData_RegisterStreamables(NiMeshPSysData* particles, BinaryStream* kStream)
+bool NiMeshPSysData_RegisterStreamables(NiMeshPSysData* particles, NiStream* kStream)
 {
     if (!NiPSysData_RegisterStreamables(particles, kStream))
         return false;
@@ -739,13 +739,13 @@ struct GraphManager
     virtual void ProcessClone(void* arg);  // 0x100
 };
 
-struct GraphHolder
+struct NiMeshPSysData
 {
     uint8_t m_auPad00[0xb0];
     GraphManager* m_spParticleMeshes;  // 0xb0
 };
 
-void NiMeshPSysData_ProcessClone(GraphHolder* self, void* arg)
+void NiMeshPSysData_ProcessClone(NiMeshPSysData* self, void* arg)
 {
     NiObject_ProcessClone(self, arg);
     self->m_spParticleMeshes->ProcessClone(arg);
@@ -792,7 +792,6 @@ void NiMeshPSysData_CreateObject();
 void CreateNS_NiMeshPSysData_Create(void)
 {
     NiMeshPSysData_CreateObject();
-    return;
 }
 
 // @f4 0x141c670c0  gamebryo/corelibs/nimain/NiTArray.inl:19

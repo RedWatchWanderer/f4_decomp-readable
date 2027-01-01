@@ -147,7 +147,6 @@ void hkMatrixfNm_setSize(int64_t self,int numRows,int numCols)
     return;
   }
   hkMatrixfNm_setSize_2();
-  return;
 }
 
 // @f4 0x1418c9230  Havok/common/base/math/matrix/hkMatrixfNm.cpp:817

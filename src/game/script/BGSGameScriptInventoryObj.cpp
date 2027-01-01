@@ -42,11 +42,10 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_GameVM;
 
 FormOrInventoryObj* GameScript_FormOrInventoryObj_ctor_uint64(FormOrInventoryObj* self, uint64_t ahObj)
 {
-    uint64_t outputValue1;
     self->pFormOrContainer = 0;
     self->usUniqueID = 0;
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_GameVM;
-    outputValue1 = static_cast<uint64_t>(0);
+    uint64_t outputValue1 = static_cast<uint64_t>(0);
     GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle((value3 + 0x1e0), ahObj, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uint64_t>(&self->usUniqueID), reinterpret_cast<uint64_t>(self));
     const uint64_t value6 = outputValue1;
     if (value6 == 0) {
@@ -58,12 +57,14 @@ FormOrInventoryObj* GameScript_FormOrInventoryObj_ctor_uint64(FormOrInventoryObj
 }   // namespace ns_GameScript_FormOrInventoryObj_ctor_uint64
 
 // @f4 0x1412c6520  game/script/BGSGameScriptInventoryObj.cpp:40
-struct Obj {
+namespace GameScript {
+struct FormOrInventoryObj {
     void* pFormOrContainer;
     unsigned short usUniqueID;
 };
+}
 
-void* GameScript_FormOrInventoryObj_GetForm(Obj* self) { return self->usUniqueID == 0 ? self->pFormOrContainer : 0; }
+void* GameScript_FormOrInventoryObj_GetForm(GameScript::FormOrInventoryObj* self) { return self->usUniqueID == 0 ? self->pFormOrContainer : 0; }
 
 // @f4 0x1412c6540  game/script/BGSGameScriptInventoryObj.cpp:48
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
@@ -78,12 +79,12 @@ void* GameScript_FormOrInventoryObj_GetContainer(char* self)
 }
 
 // @f4 0x1412c6560  game/script/BGSGameScriptInventoryObj.cpp:56
-struct UnkObject {
+struct GameScript_FormOrInventoryObj {
     uint64_t pFormOrContainer;
     uint16_t usUniqueID;
 };
 
-unsigned int GameScript_FormOrInventoryObj_GetUniqueID(UnkObject* self) {
+unsigned int GameScript_FormOrInventoryObj_GetUniqueID(GameScript_FormOrInventoryObj* self) {
     return self->usUniqueID;
 }
 

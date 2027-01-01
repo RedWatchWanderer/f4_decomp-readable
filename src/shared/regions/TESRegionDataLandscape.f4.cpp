@@ -34,21 +34,16 @@ public:
 };
 uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *aData)
 {
-    int64_t pCanopyShadowTexture2;
-    uint8_t *this_00;
-    uint64_t v3;
-    char *v4;
-
     TESRegionData_ctor_2(self,aData);
     *(uint8_t ***)self = (uint8_t **)(&TESRegionDataLandscape_vftable);
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false)));
-    v3 = 0;
-    *(uint64_t *)&((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture = (this_00 != (uint8_t *)0x0 ? TESTexture_ctor(this_00) : v3);
-    v4 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)(aData + 0x10) + 8)))->QString()));
-    pCanopyShadowTexture2 = *(int64_t *)&((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture;
+    uint8_t *this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false)));
+    uint64_t v3 = 0;
+    *(uint64_t *)&((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture = (this_00 != nullptr ? TESTexture_ctor(this_00) : v3);
+    char *v4 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)(aData + 0x10) + 8)))->QString()));
+    int64_t pCanopyShadowTexture2 = *(int64_t *)&((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture;
     MemoryContextScope ctx0(0x62);
     BSFixedString_operator_shl((uint8_t *)(pCanopyShadowTexture2 + 8),v4);
     return self;

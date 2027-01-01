@@ -15,7 +15,6 @@ void NiObject_LoadBinary();
 void BSMultiBoundShape_LoadBinary(void)
 {
     NiObject_LoadBinary();
-    return;
 }
 
 // @f4 0x141cc2bc0  bsmain/BSMultiBoundShape.cpp:97
@@ -24,7 +23,6 @@ void NiObject_LinkObject();
 void BSMultiBoundShape_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141cc2bd0  bsmain/BSMultiBoundShape.cpp:109
@@ -48,7 +46,6 @@ void NiObject_SaveBinary();
 void BSMultiBoundShape_SaveBinary(void)
 {
     NiObject_SaveBinary();
-    return;
 }
 
 // @f4 0x141cc2c00  bsmain/BSMultiBoundShape.cpp:133
@@ -57,7 +54,6 @@ void NiObject_IsEqual();
 void BSMultiBoundShape_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141cc2c10  bsmain/BSMultiBoundShape.cpp:63

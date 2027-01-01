@@ -177,7 +177,7 @@ struct Float2
     float y;
 };
 
-struct Self
+struct TESImageSpaceModifier
 {
     uint8_t pad00[0x20];
     uint8_t Data_bAnimatable;
@@ -195,7 +195,7 @@ struct Self
 
 // addr: 0x14039b240
 // src: reasoned; clears the state block and writes the default fields.
-void TESImageSpaceModifier_InitializeData(Self* self)
+void TESImageSpaceModifier_InitializeData(TESImageSpaceModifier* self)
 {
     memset(&self->Data_bAnimatable, 0, 0xfc);
     Float2 half;
@@ -1019,13 +1019,13 @@ const NiRTTI* NiFloatData::NiFloatData_GetRTTI() const
 }   // namespace ns_NiFloatData_GetRTTI
 
 // @f4 0x14039c2c0  gamebryo/corelibs/nianimation/NiFloatKey.inl:39
-struct Self14039c2c0 {
+struct NiFloatKey {
     float m_fTime;
     float m_fValue;
 };
 
 // src: reasoned - field accessor at offset 0x4
-float NiFloatKey_GetValue(Self14039c2c0* self)
+float NiFloatKey_GetValue(NiFloatKey* self)
 {
     return self->m_fValue;
 }

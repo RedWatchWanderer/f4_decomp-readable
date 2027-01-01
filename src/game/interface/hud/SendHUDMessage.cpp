@@ -526,10 +526,10 @@ extern "C" void SendHUDMessage_ShowDiscoveryNotification(void* arMarkerData, voi
 
 // @f4 0x140ae2570  game/interface/hud/SendHUDMessage.cpp:280
 namespace ns_SendHUDMessage_SetInsideMemoryHUDMode {
-struct HUDMode;
-HUDMode* HUDMode_QInsideMemory();
-HUDMode* HUDMode_QInvalid();
-void GenerateHUDMessage_SendHUDMessage(void* aGlobal, bool aInsideMemory, HUDMode* aMode);
+struct HUDModeType;
+HUDModeType* HUDMode_QInsideMemory();
+HUDModeType* HUDMode_QInvalid();
+void GenerateHUDMessage_SendHUDMessage(void* aGlobal, bool aInsideMemory, HUDModeType* aMode);
 
 extern unsigned char HUDCRC32_HDT_SET_MODE;
 
@@ -548,8 +548,8 @@ namespace SendHUDMessage {
 void SetInsideMemoryHUDMode(bool aInsideMemory)
 {
     pPlayer->SetInsideMemory(aInsideMemory);
-    HUDMode* mode = HUDMode_QInsideMemory();
-    HUDMode* invalid = HUDMode_QInvalid();
+    HUDModeType* mode = HUDMode_QInsideMemory();
+    HUDModeType* invalid = HUDMode_QInvalid();
     if (*reinterpret_cast<void* const*>(mode) != *reinterpret_cast<void* const*>(invalid)) {
         GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, aInsideMemory, mode);
     }
@@ -667,10 +667,10 @@ extern float HUDMarkerData_fMarkerFullAlphaDistanceSqr;
 void HUDMenuUtils_InitializeMarkerDistances()
 {
     int a = iMapMarkerFadeStartDistance_uValue_str;
-    a = a * a;
+    a *= a;
     HUDMarkerData_fMarkerRevealDistSqr = (float)a;
     int b = iMapMarkerFullAlphaDistance_uValue_str;
-    b = b * b;
+    b *= b;
     HUDMarkerData_fMarkerFullAlphaDistanceSqr = (float)b;
 }
 }   // namespace ns_HUDMenuUtils_InitializeMarkerDistances

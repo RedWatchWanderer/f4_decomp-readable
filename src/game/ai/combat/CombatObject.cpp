@@ -674,7 +674,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const throw()
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };
@@ -846,7 +846,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };
@@ -2588,10 +2588,9 @@ void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 
 void CombatObjectSaveLoadManager::SetObject(void* auiCombatObjectID, CombatObjectBase* apArg3)
 {
-    void* tmp;
     int tmp2;
     int8_t tmp3;
-    tmp = apArg3;
+    void* tmp = apArg3;
     if (0 != apArg3)
     {
         _InterlockedIncrement((long*)&apArg3->m_uiRefCount);

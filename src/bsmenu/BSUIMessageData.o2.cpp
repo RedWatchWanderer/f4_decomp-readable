@@ -33,7 +33,7 @@ void* UIMessageDataFactory_CreateT_BSUIScaleformData(std_unique_ptr_BSUIScalefor
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    BSUIScaleformData* result2 = (BSUIScaleformData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
+    BSUIScaleformData* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
     if (result2 != 0)
     {
         UIMessage_ctor(result2);

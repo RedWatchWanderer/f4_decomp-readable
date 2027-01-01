@@ -141,7 +141,6 @@ void NiFloatKey_Equal();
 void NiStepFloatKey_Equal(void)
 {
     NiFloatKey_Equal();
-    return;
 }
 }   // namespace ns_NiStepFloatKey_Equal
 

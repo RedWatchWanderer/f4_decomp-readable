@@ -103,7 +103,7 @@ uint64_t GameScript_TeleportEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
         return callResult3;
     }
-    const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value5 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(value5 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue6 != 0) {
         BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
         return callResult3;
@@ -350,13 +350,12 @@ void GameScript_TeleportEventHandler_DumpEventInformationToLog(uint8_t* self, ui
     uint64_t l78[2];
     uint64_t l68[2];
     uint64_t indentedPrefix[10];
-    uint64_t h8;
     *(uint64_t*)((uint8_t*)indentedPrefix + 0x40) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)indentedPrefix + 0x48) = 0;
     BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(((uint8_t*)indentedPrefix), str_s_7, apLinePrefix);
-    h8 = (uint64_t)apLinePrefix;
+    uint64_t h8 = (uint64_t)apLinePrefix;
     BSScript_ICachedErrorMessage_ctor(((uint8_t*)l78));
-    *(uint64_t*)(l78) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_vftable;
+    *l78 = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_vftable;
     *(uint64_t*)((uint8_t*)l78 + 0x8) = (uint64_t)(uint8_t*)&h8;
     BSFixedString_ctor(((uint8_t*)l68));
     BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, ((uint8_t*)l78), BSScript::ErrorLogger::ERR_INFO);

@@ -222,7 +222,7 @@ UI::~UI()
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value9 = cur;
         }
@@ -575,7 +575,7 @@ bool UI_QUseLargeCacheRenderMode(const UI* fields) {
 
 // @f4 0x1420437b0  bsmenu/UI.cpp:1000
 namespace ns_UI_BeginRender {
-struct Menu;
+struct UI;
 struct MenuRenderer;
 
 struct InterfaceManager
@@ -594,10 +594,10 @@ extern InterfaceManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern __declspec(thread) int32_t etMemContextS;
 
 void BSScaleformRenderer_BeginFrame(MenuRenderer* renderer);
-void UI_RemoveMoviesQueuedForRemoval(Menu* menu);
-void UI_EnumerateMenuStack_lambda_608bdc14(Menu* menu, const MenuRefreshVisitor& visitor);
+void UI_RemoveMoviesQueuedForRemoval(UI* menu);
+void UI_EnumerateMenuStack_lambda_608bdc14(UI* menu, const MenuRefreshVisitor& visitor);
 
-void UI_BeginRender(Menu* menu)
+void UI_BeginRender(UI* menu)
 {
     int32_t* context = &etMemContextS;
     const int32_t previous = etMemContextS;
@@ -799,13 +799,13 @@ void UI::ScreenSpace_SetRenderTarget()
 
 // @f4 0x142043a80  bsmenu/UI.cpp:852
 namespace ns_UI_ScreenSpace_RenderMenus {
-struct MenuManager;
+struct UI;
 struct MenuRefreshVisitor {};
 
 extern __declspec(thread) int32_t etMemContextS;
 
-void UI_ScreenSpace_SetRenderTarget(MenuManager* manager);
-void UI_EnumerateMenuStack_lambda_5be6560c(MenuManager* manager, MenuRefreshVisitor* visitor);
+void UI_ScreenSpace_SetRenderTarget(UI* manager);
+void UI_EnumerateMenuStack_lambda_5be6560c(UI* manager, MenuRefreshVisitor* visitor);
 void DebugText_ScaleformDisplayDebugText();
 
 struct AllocationContextScope
@@ -823,7 +823,7 @@ struct AllocationContextScope
     void Leave() { *slot = previous; }
 };
 
-void UI_ScreenSpace_RenderMenus(MenuManager* manager)
+void UI_ScreenSpace_RenderMenus(UI* manager)
 {
     AllocationContextScope scope;
     scope.Enter(0x42);
@@ -1518,7 +1518,6 @@ void UI::UpdateMenuMode(const BSFixedString& aMenuName, bool abFlag)
 {
     typedef BSTHashMap<BSFixedString, UIMenuEntry>::Entry Entry;
     IMenu* pMenu = nullptr;
-    Entry* pEntry;
     BSReadWriteLock_LockForRead((__int64)&MenuMapRWLock);
     unsigned int uiHash;
     BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(aMenuName.pData), 0);
@@ -1538,7 +1537,7 @@ void UI::UpdateMenuMode(const BSFixedString& aMenuName, bool abFlag)
         }
         return pFound;
     };
-    pEntry = findEntry();
+    Entry* pEntry = findEntry();
     if (pEntry) {
         if (pEntry->value.spMenu.pObject) {
             pEntry->value.spMenu.pObject->AddRef();
@@ -2256,7 +2255,7 @@ int UI_lambda_5be6560c_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2324,9 +2323,9 @@ bool UI_lambda_b5de1dde_operator_call(uint64_t self, uint64_t arMenu)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t callResult311 = reinterpret_cast<IMenu*>(arMenu)->PassesRenderConditionText(4, value131);
-    if (!(static_cast<uint8_t>(callResult311) == 0)) {
+    if (static_cast<uint8_t>(callResult311) != 0) {
         const uint64_t callResult411 = IMenu_IsMenuDisplayEnabled(arMenu);
-        if (!(static_cast<uint8_t>(callResult411) == 0)) {
+        if (static_cast<uint8_t>(callResult411) != 0) {
             const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self);
             *reinterpret_cast<uint8_t*>(value501) = 1;
         }
@@ -2449,7 +2448,7 @@ int UI_lambda_608bdc14_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2503,7 +2502,7 @@ int UI_lambda_ea11dcdf_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2545,7 +2544,7 @@ int UI_lambda_fbafdd68_operator_call(void* apArg1, IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2589,7 +2588,7 @@ int UI_lambda_fbafdd68_helper_func_cdecl(IMenu* arMenu)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2821,7 +2820,7 @@ extern "C" void UI_EnumerateMenuStack_lambda_98c18928(UI* self, RenderLambda con
     ((BSReadWriteLock *) & Scaleform_System_HasMemoryLeaks[0x10])->LockForRead();
     for (Scaleform_Ptr_IMenu& entry : self->MenuStack)
     {
-        if ((entry.pObject))
+        if (entry.pObject)
         {
             entry.pObject->AddRef();
         }
@@ -2830,7 +2829,7 @@ extern "C" void UI_EnumerateMenuStack_lambda_98c18928(UI* self, RenderLambda con
         {
             uint8_t displayEnabled;
             displayEnabled =(menu->IsMenuDisplayEnabled());
-            if (!((displayEnabled) == 0))
+            if ((displayEnabled) != 0)
             {
                 * apfRenderFunc.bFoundAtLeastOneMovieToRender = 1;
             }
@@ -2840,7 +2839,7 @@ extern "C" void UI_EnumerateMenuStack_lambda_98c18928(UI* self, RenderLambda con
         }
         menu->Release();
     }
-    ((BSReadWriteLock *) & *((((Scaleform_System_HasMemoryLeaks))) +((0x10))))->UnlockRead();
+    ((BSReadWriteLock *) & *((Scaleform_System_HasMemoryLeaks) +((0x10))))->UnlockRead();
 }
 }   // namespace ns_UI_EnumerateMenuStack_lambda_98c18928
 
@@ -5134,20 +5133,19 @@ extern void BSUIMessageData_SendUIStringMessage(uint64_t, uint64_t, uint64_t);
 uint64_t CloseAllMenusFunctor_operator_call(CloseAllMenusFunctor* argument1,BSFixedString* arMenuName,uint64_t arEntry)
 {
   char value1;
-  int64_t *value2;
   uint64_t closingAllMenus;
 
-  value2 = (int64_t *)InterfaceStrings_QHUDMenu();
+  int64_t *value2 = (int64_t *)InterfaceStrings_QHUDMenu();
   if ((((reinterpret_cast<int64_t>(arMenuName->pData) != *value2) && (value2 = (int64_t *)InterfaceStrings_QPowerArmorHUDMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2)) &&
       (value2 = (int64_t *)InterfaceStrings_QDebugTextMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2)) &&
      ((value2 = (int64_t *)InterfaceStrings_QCursorMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2 &&
       (value2 = (int64_t *)InterfaceStrings_QButtonBarMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2)))) {
-    value1 = (char)(IsInArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Scaleform_Ptr_IMenu((uint64_t)(argument1->rMenuStack), (uint64_t)(arEntry)));
-    if ((value1 == '\0') && (value1 = (char)(UIMessageQueue_HasMessage((uint64_t)(BSTSingletonSDMBase_pinstanceS_UIMessageQueue), (uint64_t)(arMenuName), (uint64_t)(1))), value1 == '\0')) {
+    value1 = (char)(IsInArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Scaleform_Ptr_IMenu((uint64_t)(argument1->rMenuStack), arEntry));
+    if ((value1 == '\0') && (value1 = (char)(UIMessageQueue_HasMessage(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, (uint64_t)(arMenuName), (uint64_t)(1))), value1 == '\0')) {
       return BSContainer::Continue;
     }
     closingAllMenus = InterfaceStrings_QClosingAllMenus();
-    BSUIMessageData_SendUIStringMessage((uint64_t)(arMenuName), (uint64_t)(3), (uint64_t)(closingAllMenus));
+    BSUIMessageData_SendUIStringMessage((uint64_t)(arMenuName), (uint64_t)(3), closingAllMenus);
   }
   return BSContainer::Continue;
 }
@@ -5317,10 +5315,10 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Add(Object* apTh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	unsigned __int64 v3 = aValue->pObject;
@@ -5364,10 +5362,10 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add(Object* apTh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	unsigned __int64 v3 = aValue->pObject;
@@ -5970,14 +5968,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BlurEvent;
 class BSTEventSource_BlurEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BlurEvent* source) = 0;
+    virtual int ProcessEvent(const BlurEvent* event, BSTEventSource_BlurEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5990,12 +5988,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BlurEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BlurEvent_Notify(const BlurEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BlurEvent::BSTEventSource_BlurEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BlurEvent::BSTEventSource_BlurEvent_Notify(const BlurEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6112,14 +6110,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class UIAdvanceMenusFunctionCompleteEvent;
 class BSTEventSource_UIAdvanceMenusFunctionCompleteEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_UIAdvanceMenusFunctionCompleteEvent* source) = 0;
+    virtual int ProcessEvent(const UIAdvanceMenusFunctionCompleteEvent* event, BSTEventSource_UIAdvanceMenusFunctionCompleteEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6132,12 +6130,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Notify(const UIAdvanceMenusFunctionCompleteEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Notify(const UIAdvanceMenusFunctionCompleteEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6254,14 +6252,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class MenuModeChangeEvent;
 class BSTEventSource_MenuModeChangeEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MenuModeChangeEvent* source) = 0;
+    virtual int ProcessEvent(const MenuModeChangeEvent* event, BSTEventSource_MenuModeChangeEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6274,12 +6272,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MenuModeChangeEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_MenuModeChangeEvent_Notify(const MenuModeChangeEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MenuModeChangeEvent::BSTEventSource_MenuModeChangeEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MenuModeChangeEvent::BSTEventSource_MenuModeChangeEvent_Notify(const MenuModeChangeEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6396,14 +6394,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class MenuModeCounterChangedEvent;
 class BSTEventSource_MenuModeCounterChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MenuModeCounterChangedEvent* source) = 0;
+    virtual int ProcessEvent(const MenuModeCounterChangedEvent* event, BSTEventSource_MenuModeCounterChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6416,12 +6414,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MenuModeCounterChangedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_MenuModeCounterChangedEvent_Notify(const MenuModeCounterChangedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MenuModeCounterChangedEvent::BSTEventSource_MenuModeCounterChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MenuModeCounterChangedEvent::BSTEventSource_MenuModeCounterChangedEvent_Notify(const MenuModeCounterChangedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6538,14 +6536,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class MenuOpenCloseEvent;
 class BSTEventSource_MenuOpenCloseEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MenuOpenCloseEvent* source) = 0;
+    virtual int ProcessEvent(const MenuOpenCloseEvent* event, BSTEventSource_MenuOpenCloseEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6558,12 +6556,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MenuOpenCloseEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_MenuOpenCloseEvent_Notify(const MenuOpenCloseEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MenuOpenCloseEvent::BSTEventSource_MenuOpenCloseEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MenuOpenCloseEvent::BSTEventSource_MenuOpenCloseEvent_Notify(const MenuOpenCloseEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

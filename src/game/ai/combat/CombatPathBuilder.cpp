@@ -2139,12 +2139,11 @@ void CombatPathBuilder::RetryPathSearch(unsigned int auiStage)
 
 // @f4 0x1411e50e0  game/ai/combat/CombatPathBuilder.cpp:643
 namespace ns_CombatPathBuilder_GetTargetRadius {
-
 float CombatPathBuilder_GetTargetRadius(layout::CombatPathBuilder* self)
 {
     layout::BSPathingSolution* value1 = self->spSolution.pPtr;
     const uint8_t value2 = value1->bRequestGoalUnused;
-    if (!(value2 == 0)) {
+    if (value2 != 0) {
         const float value3 = 10.0f;
         return value3;
     }
@@ -2190,7 +2189,7 @@ void CombatPathBuilder_AdvanceStage(layout::CombatPathBuilder* self)
 {
     const uint32_t value1 = self->eState;
     if (!(value1 <= 1)) {
-        if (!(value1 != 2)) {
+        if (value1 == 2) {
             self->eState = 0;
             return;
         }
@@ -5626,13 +5625,12 @@ extern "C" void BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_lambda_f
 
 unsigned char CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_4ec4e170(BSFastNavmeshTriLocation* arStart, Object2* arEnd, Object3* ariLastEdge, void* arFunctor)
 {
-    unsigned char tmp;
     StackObj58 traverseFunctor;
     BSFastNavmeshEdgeLocation edgeLocation;
     BSNavmeshRaycast rayCast;
     int tmp5;
     unsigned short value = arStart->usTriangle;
-    tmp = 0;
+    unsigned char tmp = 0;
     if (value == arEnd->usTriangle && arStart->pNavMesh == arEnd->pNavMesh) return true;
     float value2 = arStart->Location_x;
     float value3 = arStart->Location_y;
@@ -6104,7 +6102,7 @@ Object* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_CombatPathBu
 	BSTArrayBase_ctor(&apThis->k10);
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 	kLocalm18.p8 = apThis;
-	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, (unsigned int)aiReserveSize, 0x18);
+	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, aiReserveSize, 0x18);
 	return apThis;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_CombatPathBuilder
@@ -7348,45 +7346,24 @@ void BSPathingNode_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
 void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(layout::BSTArray_BSPathingNode_BSScrapArrayAllocator* self,char abFreeMemory)
-
 {
-
-  int64_t value1;
-
   uint64_t value2;
-
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
 
   if (value1 != 0) {
-
     if (self->iSize != 0) {
-
       value2 = (uint64_t)self->iSize;
-
       do {
-
         BSPathingNode_dtor((uint64_t)(value1));
-
-        value1 = value1 + 0x48;
-
-        value2 = value2 - 1;
-
+        value1 += 0x48;
+        --value2;
       } while (value2 != 0);
-
     }
-
     if (abFreeMemory != '\0') {
-
       BSScrapArrayAllocator_Deallocate((uint64_t)(self));
-
     }
-
     self->iSize = 0;
-
   }
-
-  return;
-
 }
 
 // @f4 0x1411eb5f0  bscore/bsthashmap.h:283
@@ -8211,7 +8188,6 @@ void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
 void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType(void)
 {
     CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType
 
@@ -8242,14 +8218,12 @@ uint64_t CombatEventSource_NotifyInternal_CombatPathTeleportEvent(uint64_t, uint
 
 void CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage(uint64_t self, uint64_t apActor)
 {
-    uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apActor + 0x328);
     if (value1 == 0) {
         return;
     }
-    outputValue1 = apActor;
+    uint64_t outputValue1 = apActor;
     CombatEventSource_NotifyInternal_CombatPathTeleportEvent(value1, reinterpret_cast<uintptr_t>(&outputValue1));
-    return;
 }
 
 // @f4 0x1411ebd10  bspathfinding/BSPathManager.h:179

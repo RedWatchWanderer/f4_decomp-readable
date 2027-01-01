@@ -91,7 +91,7 @@ void NiPSysAgeDeathModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
 	unsigned char u302 = m_bSpawnOnDeath;
-	pkDest->m_bSpawnOnDeath = (unsigned char)u302;
+	pkDest->m_bSpawnOnDeath = u302;
 }
 }   // namespace ns_NiPSysAgeDeathModifier_CopyMembers
 
@@ -139,7 +139,7 @@ void NiPSysAgeDeathModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream& k
 
 // @f4 0x141c6a060  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:155
 namespace ns_NiPSysAgeDeathModifier_LinkObject {
-struct ObjectStream;
+struct NiStream;
 struct ParticleSystem;
 
 struct ParticleModifier
@@ -158,10 +158,10 @@ struct NiPSysAgeDeathModifier : ParticleModifier
     NiPSysSpawnModifier* m_pkSpawnModifier;
 };
 
-void NiPSysModifier_LinkObject(ParticleModifier* modifier, ObjectStream* stream);
-NiPSysSpawnModifier* NiStream_GetObjectFromLinkID(ObjectStream* stream);
+void NiPSysModifier_LinkObject(ParticleModifier* modifier, NiStream* stream);
+NiPSysSpawnModifier* NiStream_GetObjectFromLinkID(NiStream* stream);
 
-void NiPSysAgeDeathModifier_LinkObject(NiPSysAgeDeathModifier* modifier, ObjectStream* kStream)
+void NiPSysAgeDeathModifier_LinkObject(NiPSysAgeDeathModifier* modifier, NiStream* kStream)
 {
     NiPSysModifier_LinkObject(modifier, kStream);
     modifier->m_pkSpawnModifier = NiStream_GetObjectFromLinkID(kStream);
@@ -174,7 +174,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysAgeDeathModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c6a0b0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:167
@@ -327,11 +326,10 @@ uint64_t *
 NiPSysAgeDeathModifier_ctor_char(uint64_t *self,uint64_t pcName,uint8_t bSpawnOnDeath,uint64_t pkSpawnModifier)
 
 {
-  uint64_t value1;
   uint8_t auStackX_8 [8];
 
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),(uint64_t)(value1),(uint64_t)(0));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),value1,(uint64_t)(0));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   *(uint8_t *)(self + 6) = bSpawnOnDeath;
   *self = (uint64_t)NiPSysAgeDeathModifier_vftable;
@@ -441,7 +439,6 @@ void NiPSysAgeDeathModifier_CreateObject();
 void CreateNS_NiPSysAgeDeathModifier_Create(void)
 {
     NiPSysAgeDeathModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6a5d0

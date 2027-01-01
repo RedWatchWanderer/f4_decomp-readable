@@ -106,7 +106,7 @@ void* MovementAgentActorState::MovementAgentActorState_ctor()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object2* result3 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0));
+    Object2* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
     Object2* value4;
     if (result3 != 0)
     {
@@ -337,7 +337,7 @@ void* MovementAgentActorState_QClassAgentType()
 {
     if ((S4_MovementAgentActorState & 1) == 0)
     {
-        S4_MovementAgentActorState = S4_MovementAgentActorState | 1;
+        S4_MovementAgentActorState |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentActorState, "Actor State");
         atexit_atonexit(atexit_MovementAgentActorState_QClassAgentType_typeString);
     }
@@ -420,7 +420,7 @@ char* MovementAgentActorState_QFaceTarget(MovementAgentActorState* object)
 
 // @f4 0x142502e00  bspathfinding/MovementAgentActorState.cpp:285
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, slot 4 a 32-bit value)
-class MovementSaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void v00();
     virtual void WriteFloat(float value);
@@ -450,11 +450,11 @@ struct MovementAgentActorStateView {
     uint32_t ePriority;            // 70
 };
 
-void BSPathingFaceTarget_Write(void* value, MovementSaveStream* stream);   // saves the member at +0x30
+void BSPathingFaceTarget_Write(void* value, BSPathingStreamWrite* stream);   // saves the member at +0x30
 
 // src: RTTI (slot 11 of MovementAgentActorState's vtable). Saves the member at
 // +0x30, the data's point and speed, then the values at +0x58 and +0x70.
-void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, MovementSaveStream* stream)
+void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, BSPathingStreamWrite* stream)
 {
     BSPathingFaceTarget_Write(state->unk30, stream);
     MovementActorData* data = state->spParameters;

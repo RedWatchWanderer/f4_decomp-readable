@@ -328,21 +328,20 @@ extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 uint64_t * hkbVariableBindingSet_findBindingByMemberPath(int64_t self,uint64_t memberPath)
 {
   int strCmp;
-  int index;
   int64_t index2;
   uint64_t *value4;
 
-  index = 0;
+  int index = 0;
   if (0 < ((fields::hkbVariableBindingSet *)self)->m_bindings_m_size) {
     index2 = 0;
     do {
       value4 = (uint64_t *)(*(int64_t *)&((fields::hkbVariableBindingSet *)self)->m_bindings_m_data + index2);
-      strCmp = (int)hkString_strCmp((uint64_t)(*value4 & 0xfffffffffffffffe), (uint64_t)(memberPath));
+      strCmp = (int)hkString_strCmp(*value4 & 0xfffffffffffffffe, memberPath);
       if (strCmp == 0) {
         return value4;
       }
-      index = index + 1;
-      index2 = index2 + 0x28;
+      ++index;
+      index2 += 0x28;
     } while (index < ((fields::hkbVariableBindingSet *)self)->m_bindings_m_size);
   }
   return (uint64_t *)0x0;
@@ -637,7 +636,7 @@ public:
 
 
 hkbVariableBindingSet::Binding::Binding(char const* memberPath, int variableIndex, hkbVariableBindingSet::Binding::BindingType bindingType, signed char bitIndex)
-    : m_memberPath(memberPath), m_memberClass(0), m_offsetInObjectPlusOne(0), m_offsetInArrayPlusOne(0), m_rootVariableIndex((int)0xffffffff), m_variableIndex((int)variableIndex), m_bitIndex((char)bitIndex), m_bindingType((uint8_t)bindingType), m_memberType(), m_variableType((char)0xff), m_flags()
+    : m_memberPath(memberPath), m_memberClass(0), m_offsetInObjectPlusOne(0), m_offsetInArrayPlusOne(0), m_rootVariableIndex((int)0xffffffff), m_variableIndex(variableIndex), m_bitIndex((char)bitIndex), m_bindingType((uint8_t)bindingType), m_memberType(), m_variableType((char)0xff), m_flags()
 {
 }
 }   // namespace ns_hkbVariableBindingSet_Binding_ctor_char

@@ -1032,13 +1032,13 @@ bool PowerArmorModMenu::GetIsValidInventoryItem(const BGSInventoryItem& arItem, 
 }   // namespace ns_PowerArmorModMenu_GetIsValidInventoryItem
 
 // @f4 0x140ba3580  game/interface/menus/PowerArmorModMenu.cpp:198
-struct Arg;
+struct PowerArmorModMenu;
 struct Result;
-Result* InterfaceStrings_QPowerArmorModMenu(Arg* arg);
+Result* InterfaceStrings_QPowerArmorModMenu(PowerArmorModMenu* arg);
 void BSFixedString_QString(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void PowerArmorModMenu_GetMenuName(Arg* arg)
+void PowerArmorModMenu_GetMenuName(PowerArmorModMenu* arg)
 {
     BSFixedString_QString(InterfaceStrings_QPowerArmorModMenu(arg));
 }
@@ -1370,7 +1370,7 @@ struct SelectionKey {
     unsigned int iBits;
 };
 
-struct SelectionContext;
+struct InventoryUserUIInterfaceEntry;
 
 class PowerArmorModMenu {
 public:
@@ -1402,12 +1402,12 @@ public:
     virtual void UnusedSlot25();
     virtual void UnusedSlot26();
     virtual void UnusedSlot27();
-    virtual unsigned int GetInventoryEntryEquipState(SelectionContext* context);
+    virtual unsigned int GetInventoryEntryEquipState(InventoryUserUIInterfaceEntry* context);
 };
 
 void ExamineMenu_PopulateInventoryItemObj(PowerArmorModMenu* menu, const SelectionKey* key) throw();
 
-void PowerArmorModMenu_PopulateInventoryItemObj(PowerArmorModMenu* menu, const SelectionKey* ahOwner, SelectionContext* arEntry,
+void PowerArmorModMenu_PopulateInventoryItemObj(PowerArmorModMenu* menu, const SelectionKey* ahOwner, InventoryUserUIInterfaceEntry* arEntry,
     Scaleform::GFx::Value* arItemObj) {
     const SelectionKey selected = *ahOwner;
     ExamineMenu_PopulateInventoryItemObj(menu, &selected);
@@ -2281,11 +2281,11 @@ struct InventoryUserUIInterfaceEntry { layout::InventoryInterface_Handle hInvHan
 // Lambda operator for each inventory handle: when the handle's item is the captured item, walks its stacks
 // with a second lambda, then advances the captured index and keeps going while no entry has been selected.
 
-struct LocalBGSInventoryItem;
+struct BGSInventoryItem;
 struct LocalBGSInventoryInterface;
 
 // BGSInventoryInterface::RequestInventoryItem
-const LocalBGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(const LocalBGSInventoryInterface* apThis, const uint32_t& auiHandleID);
+const BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(const LocalBGSInventoryInterface* apThis, const uint32_t& auiHandleID);
 
 extern LocalBGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;   // BGSInventoryInterface singleton
 
@@ -2298,7 +2298,7 @@ enum ForEachResult
 // the outer lambda's captures, all by reference
 struct ModEntryCaptures
 {
-    const LocalBGSInventoryItem** pitem;   // 00
+    const BGSInventoryItem** pitem;   // 00
     void* spextra;                              // 08
     int* newindex;                        // 10
     int* curindex;                         // 18
@@ -2322,7 +2322,7 @@ struct StackCaptures
 };
 
 // BGSInventoryItem::ForEachStack with the stack lambda (template instance)
-void BGSInventoryItem_ForEachStack_lambda_8a9ad0e5(const LocalBGSInventoryItem* apItem, StackCaptures& arFunctor);
+void BGSInventoryItem_ForEachStack_lambda_8a9ad0e5(const BGSInventoryItem* apItem, StackCaptures& arFunctor);
 
 ForEachResult PowerArmorModMenu_lambda_018e1382_operator_call(const ModEntryCaptures* apCaptures, const InventoryUserUIInterfaceEntry* apEntry)
 {
@@ -2330,7 +2330,7 @@ ForEachResult PowerArmorModMenu_lambda_018e1382_operator_call(const ModEntryCapt
     if (BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry) == *apCaptures->pitem)
     {
         ModEntryContext context = { apCaptures->spextra, apCaptures->newindex, apCaptures->curindex };
-        const LocalBGSInventoryItem* pItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry);
+        const BGSInventoryItem* pItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry);
         if (pItem)
         {
             uint32_t uiStackIndex = 0;
@@ -4334,85 +4334,85 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     unsigned int v1105;
     __int64 v1106;
     unsigned int v1107;
-    v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_BGSKeyword_BSTScatterTableScrapAllocator);
-    v1009 = (__int64)((__int64)(arFunc));
+    v1007 = (unsigned int)0;
+    v1008 = (__int64)BSTScatterTableKernel_deadbeef_BGSKeyword_BSTScatterTableScrapAllocator;
+    v1009 = arFunc;
     v1010 = self;
-    *(__int64*)((char*)((__int64)&lframe) + 44) = (__int64)(v1007);
-    *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1008);
+    *(__int64*)((char*)((__int64)&lframe) + 44) = v1007;
+    *(__int64*)((char*)((__int64)&lframe) + 56) = v1008;
     *(int*)((char*)((__int64)&lframe) + 52) = (int)((unsigned int)(v1007));
-    if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-        v1011 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-        v1012 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-        MemoryManager_UpdateInitState((__int64)(v1012), (__int64)(v1011));
+    if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+        v1011 = (__int64)MemoryManager_Instance_uiinitFence;
+        v1012 = (__int64)MemoryManager_Instance_cbuffer;
+        MemoryManager_UpdateInitState(v1012, v1011);
     }
-    v1026 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-    threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1026));
-    *(__int64*)((char*)((__int64)&lframe) + 72) = (__int64)(v1007);
-    eresult = (int)((int)1);
+    v1026 = (__int64)MemoryManager_Instance_cbuffer;
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap(v1026);
+    *(__int64*)((char*)((__int64)&lframe) + 72) = v1007;
+    eresult = 1;
     uiindex = ((unsigned int)(v1007));
-    *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(threadScrapHeap);
+    *(__int64*)((char*)((__int64)&lframe) + 64) = threadScrapHeap;
     if (v1010 == (__int64)0) goto L140ba7225;
     LocalL:;
     v1040 = (__int64)(v1010->pBuffer);
-    v1041 = (__int64)((__int64)&lframe + (__int64)32);
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1009);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1041);
+    v1041 = (__int64)&lframe + (__int64)32;
+    *(__int64*)((char*)((__int64)&lframe) + 24) = v1009;
+    *(__int64*)((char*)((__int64)&lframe)) = v1041;
     v1042 = ((__int64)&uiindex);
-    v1043 = (__int64)((__int64)&eresult);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1042);
-    v1043 = (__int64)((__int64)&eresult);
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1043);
+    v1043 = (__int64)&eresult;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1042;
+    v1043 = (__int64)&eresult;
+    *(__int64*)((char*)((__int64)&lframe) + 16) = v1043;
     if (v1040 != (__int64)0) {
         v1044 = (unsigned int)(static_cast<int>(v1010->uiSize));
-        v1045 = (__int64)(v1044 + v1040);
+        v1045 = v1044 + v1040;
         if (v1045 != (__int64)0) {
-            v1046 = (unsigned int)((unsigned int)(v1007));
-            v1047 = (unsigned int)((unsigned int)(v1007));
+            v1046 = (unsigned int)(v1007);
+            v1047 = (unsigned int)(v1007);
             LCopy:;
             v1048 = (unsigned int)(*(unsigned char*)((char*)(v1045) + 3));
             if ((unsigned char)(v1048) == (unsigned char)0) {
                 v1105 = (unsigned int)(*(int*)((char*)(v1045)));
-                v1106 = (unsigned int)(v1046);
-                v1107 = (unsigned int)(v1105 >> (unsigned char)4);
-                v1051 = (__int64)(v1106 + v1040);
-                v1052 = (unsigned int)(v1107 & (unsigned int)1048575);
+                v1106 = v1046;
+                v1107 = v1105 >> (unsigned char)4;
+                v1051 = v1106 + v1040;
+                v1052 = v1107 & (unsigned int)1048575;
                 goto LType;
             }
             if ((unsigned char)(v1048) != (unsigned char)255) {
                 v1049 = (unsigned int)(*(int*)((char*)(v1045)));
-                v1047 = (unsigned int)(v1047 + (unsigned int)1);
-                v1045 = (__int64)(v1045 + (__int64)4);
-                v1050 = (unsigned int)(v1049 & (unsigned int)16777215);
-                v1046 = (unsigned int)(v1046 + v1050);
+                v1047 = v1047 + (unsigned int)1;
+                v1045 = v1045 + (__int64)4;
+                v1050 = v1049 & (unsigned int)16777215;
+                v1046 = v1046 + v1050;
                 if (v1047 < (unsigned int)2) goto LCopy;
             }
         }
     }
-    v1051 = (__int64)(v1007);
-    v1052 = (unsigned int)((unsigned int)(v1007));
+    v1051 = v1007;
+    v1052 = (unsigned int)(v1007);
     LType:;
-    v1053 = (unsigned int)((unsigned int)(v1007));
+    v1053 = (unsigned int)(v1007);
     L140ba71d0:;
     if (v1053 < v1052) {
-        v1054 = (unsigned int)(v1053);
-        v1055 = (__int64)((__int64)&lframe);
-        v1056 = (__int64)(v1054 << (unsigned char)4);
-        v1057 = (__int64)(v1056 + v1051);
-        v1062 = (int)PowerArmorModMenu_lambda_9189089c_operator_call((__int64)(v1055), (__int64)(v1057));
-        v1053 = (unsigned int)(v1053 + (unsigned int)1);
+        v1054 = v1053;
+        v1055 = (__int64)&lframe;
+        v1056 = v1054 << (unsigned char)4;
+        v1057 = v1056 + v1051;
+        v1062 = PowerArmorModMenu_lambda_9189089c_operator_call(v1055, v1057);
+        v1053 = v1053 + (unsigned int)1;
         if (v1062 == (unsigned int)1) goto L140ba71d0;
     }
-    if (eresult == (int)1) {
-        uiindex = (uiindex + (int)1);
+    if (eresult == 1) {
+        uiindex = (uiindex + 1);
         v1071 = v1010;
         parentItem = BGSMod_Template_Item_GetParentItem((__int64)(v1071));
         v1010 = parentItem;
         if (parentItem != (__int64)0) goto LocalL;
     }
     L140ba7225:;
-    v1088 = (__int64)((__int64)&lframe + (__int64)40);
-    BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator((__int64)(v1088));
+    v1088 = (__int64)&lframe + (__int64)40;
+    BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator(v1088);
     return;
 }
 }   // namespace ns_BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac

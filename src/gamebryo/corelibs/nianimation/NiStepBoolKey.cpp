@@ -183,7 +183,6 @@ void NiBoolKey_Equal();
 void NiStepBoolKey_Equal(void)
 {
     NiBoolKey_Equal();
-    return;
 }
 }   // namespace ns_NiStepBoolKey_Equal
 

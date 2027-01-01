@@ -283,11 +283,8 @@ void* CombatDialogueManager_FindDialogue(void*, void*, void*, int, int, bool, fl
 
 bool CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void* object, void* apSpeaker, void* apTarget, int aiDialogueType, int aiDialogueTopic, bool abInterrupt, float afOverrideTimer)
 {
-    bool found;
-    void* pdialogue;
-
-    pdialogue = CombatDialogueManager_FindDialogue(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, abInterrupt, afOverrideTimer);
-    found = CombatDialogueManager_StartDialogue_TESTopicInfo(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, pdialogue, -1.0);
+    void* pdialogue = CombatDialogueManager_FindDialogue(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, abInterrupt, afOverrideTimer);
+    bool found = CombatDialogueManager_StartDialogue_TESTopicInfo(object, apSpeaker, apTarget, aiDialogueType, aiDialogueTopic, pdialogue, -1.0);
     return found;
 }
 
@@ -537,7 +534,7 @@ bool CombatDialogueManager::CheckDialogueTimer(CombatController* apCombatControl
 
 // @f4 0x141023410  game/ai/combat/CombatDialogueManager.cpp:410
 namespace ns_CombatDialogueManager_SetDialogueTimer_CombatController_int {
-struct EffectTarget;
+struct CombatController;
 
 struct EffectData
 {
@@ -550,11 +547,11 @@ extern EffectData DetectionDialogueTopicDataArray[];  // type 5 entries (ids 0x3
 class CombatDialogueManager
 {
 public:
-	void CombatDialogueManager_SetDialogueTimer_CombatDialogueTopicData(EffectTarget* a_target, EffectData* a_data, bool a_useA, float a_value);
-	void CombatDialogueManager_SetDialogueTimer_int(EffectTarget* a_target, int32_t a_type, int32_t a_id, bool a_useA, float a_value);
+	void CombatDialogueManager_SetDialogueTimer_CombatDialogueTopicData(CombatController* a_target, EffectData* a_data, bool a_useA, float a_value);
+	void CombatDialogueManager_SetDialogueTimer_int(CombatController* a_target, int32_t a_type, int32_t a_id, bool a_useA, float a_value);
 };
 
-void CombatDialogueManager::CombatDialogueManager_SetDialogueTimer_int(EffectTarget* apCombatController, int32_t aiDialogueType, int32_t aiDialogueTopic, bool abResult, float afTime)
+void CombatDialogueManager::CombatDialogueManager_SetDialogueTimer_int(CombatController* apCombatController, int32_t aiDialogueType, int32_t aiDialogueTopic, bool abResult, float afTime)
 {
 	EffectData* data = 0;
 	switch (aiDialogueType) {
@@ -620,13 +617,13 @@ void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* apCombatBlackboar
     case 5:
     {
         if ((unsigned int)(aiDialogueTopic - 0x3f) <= 0xb)
-            entry = (TimerEntry*)((char*)&DetectionDialogueTopicDataArray + (int64_t)(int)(aiDialogueTopic - 0x3f) * 0x38);
+            entry = (TimerEntry*)(&DetectionDialogueTopicDataArray + (int64_t)(aiDialogueTopic - 0x3f) * 0x38);
         break;
     }
     case 3:
     {
         if ((unsigned int)(aiDialogueTopic - 0x19) <= 0x14)
-            entry = (TimerEntry*)((char*)&CombatDialogueTopicDataArray + (int64_t)(int)(aiDialogueTopic - 0x19) * 0x38);
+            entry = (TimerEntry*)(&CombatDialogueTopicDataArray + (int64_t)(aiDialogueTopic - 0x19) * 0x38);
         break;
     }
     }

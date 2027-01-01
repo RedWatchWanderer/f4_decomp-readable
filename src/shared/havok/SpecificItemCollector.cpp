@@ -239,7 +239,7 @@ void SpecificItemCollector::addHit(const hknpCollisionResult& hit)
 
 // @f4 0x14063b420  shared/havok/SpecificItemCollector.cpp:62
 struct Object;
-struct Arg1;
+struct CFilter;
 
 struct Object
 {
@@ -248,12 +248,12 @@ struct Object
 	float fMinHitFraction;
 };
 
-struct Arg1
+struct CFilter
 {
 	unsigned int uiFilter;
 };
 
-void SpecificItemCollector_Init(Object* apThis, Arg1* arFilter)
+void SpecificItemCollector_Init(Object* apThis, CFilter* arFilter)
 {
 	apThis->fMinHitFraction = 0;
 	unsigned int v0 = arFilter->uiFilter;

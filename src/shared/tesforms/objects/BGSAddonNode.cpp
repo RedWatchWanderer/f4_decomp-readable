@@ -234,7 +234,7 @@ void BGSAddonNode_AddAttachedMasterParticleSystemsToManager(unsigned __int64 arR
 	BSXFlags* v0 = pbsx;
 	if (v0)
 	{
-	if (((unsigned char)(v0->m_iValue >> 4) & 1))
+	if ((unsigned char)(v0->m_iValue >> 4) & 1)
 	{
 	unsigned int v1 = v0->m_iValue >> 4;
 	BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(arRootNode, AddOnNodeAddingVisitor);
@@ -554,34 +554,34 @@ void KillAddonLoopingSound(__int64 arNodeExtra)
     int v_w_rax;
     __int64 t17;
     int t19;
-    v1002 = (__int64)((__int64)(arNodeExtra));
-    v1003 = (__int64)((__int64)(arNodeExtra) + (__int64)24);
-    BSSoundHandle_Stop((__int64)(v1003));
-    v1017 = (__int64)((__int64)AddonLoopLock);
-    v1018 = (unsigned int)((unsigned int)0);
-    BSSpinLock_Lock((__int64)(v1017), (int)((int)(v1018)));
-    v1032 = (__int64)((__int64)&v_lh2);
-    v1033 = (unsigned int)((unsigned int)0);
-    v1034 = (__int64)(v1002);
-    BSCRC32_GenerateCRC_uint64((__int64)(v1032), (__int64)(v1034), (int)((int)(v1033)));
+    v1002 = arNodeExtra;
+    v1003 = arNodeExtra + (__int64)24;
+    BSSoundHandle_Stop(v1003);
+    v1017 = (__int64)AddonLoopLock;
+    v1018 = (unsigned int)0;
+    BSSpinLock_Lock(v1017, (int)(v1018));
+    v1032 = (__int64)&v_lh2;
+    v1033 = (unsigned int)0;
+    v1034 = v1002;
+    BSCRC32_GenerateCRC_uint64(v1032, v1034, (int)(v1033));
     v1048 = (unsigned int)(v_lh2);
-    v1049 = (__int64)((__int64)(*(__int64*)AddonLoopingSoundMap_pTable));
-    v1050 = (__int64)((__int64)&v_lh1);
-    v1051 = (__int64)((__int64)&arNodeExtra);
-    v1052 = (__int64)((__int64)AddonLoopingSoundMap_at_8);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra((__int64)(v1052), (__int64)(v1049), (int)((int)(v1048)), (__int64)(v1051), (__int64)(v1050));
-    v1066 = (unsigned int)((int)(*(int*)AddonLoopLock_uiLockCount));
-    v1067 = (unsigned int)(v1066 + (unsigned int)(-1));
+    v1049 = *(__int64*)AddonLoopingSoundMap_pTable;
+    v1050 = (__int64)&v_lh1;
+    v1051 = (__int64)&arNodeExtra;
+    v1052 = (__int64)AddonLoopingSoundMap_at_8;
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra(v1052, v1049, (int)(v1048), v1051, v1050);
+    v1066 = (unsigned int)(*(int*)AddonLoopLock_uiLockCount);
+    v1067 = v1066 + (unsigned int)(-1);
     if (v1067 == (unsigned int)0) {
         *(int*)AddonLoopLock = (int)(v1067);
         _mm_mfence();
-        t13 = (__int64)((__int64)AddonLoopLock_uiLockCount);
+        t13 = (__int64)AddonLoopLock_uiLockCount;
         v_w_rax = (int)_InterlockedCompareExchange((long*)(t13), (long)((int)(v1067)), (long)((int)(v1066)));
-        (int)((int)(v1066)); return;
+        (int)(v1066); return;
     }
-    t17 = (__int64)((__int64)AddonLoopLock_uiLockCount);
+    t17 = (__int64)AddonLoopLock_uiLockCount;
     t19 = (int)_InterlockedDecrement((long*)(t17));
-    (int)((int)(v1066));
+    (int)(v1066);
 }
 
 // @f4 0x1402e23e0  shared/tesforms/objects/BGSAddonNode.cpp:360
@@ -1402,39 +1402,38 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
     int64_t *v3;
     uint8_t *v4;
     unsigned int uisize;
-    int64_t v6;
 
-    v6 = *(int64_t *)(self + 0x20);
+    int64_t v6 = *(int64_t *)(self + 0x20);
     if (v6 != 0) {
         uisize = *(int *)(self + 4);
         while (uisize != 0) {
-            uisize = uisize + -1;
+            --uisize;
             if (*(int64_t *)(v6 + 0x10) != 0) {
                 ((void (*)(int64_t, int64_t))(aFunctor))(v6,v6 + 8);
                 v2 = *(int **)(v6 + 8);
                 *(uint64_t *)(v6 + 0x10) = 0;
-                if (v2 != (int *)0x0) {
+                if (v2 != nullptr) {
                     if (_InterlockedDecrement((long *)&*v2) == 0) {
                         v3 = *(int64_t **)(v2 + 2);
-                        if (v3 != (int64_t *)0x0) {
+                        if (v3 != nullptr) {
                             v1 = v3 + 1;
                             decref_21(v1, v3);
                         }
                         if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                         }
-                        ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v2)), false);
+                        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v2)), false);
                     }
                 }
             }
-            v6 = v6 + 0x18;
+            v6 += 0x18;
         }
         if (abFreeMemory != '\0') {
             v4 = *(uint8_t **)(self + 0x20);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }
@@ -1444,7 +1443,6 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
     }
     *(uint32_t *)(self + 8) = *(uint32_t *)(self + 4);
     *(uint32_t *)(self + 0xc) = *(uint32_t *)(self + 4);
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra
 
@@ -3278,7 +3276,7 @@ void SwapElements16(Array16* self, uint32_t aiIndex1, uint32_t aiIndex2) {
 
 // @f4 0x1402e48c0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra {
-struct Arg;
+struct BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry;
 
 // The helper's scratch space.  src: reasoned name
 struct Scratch {
@@ -3286,10 +3284,10 @@ struct Scratch {
     void* extra;
 };
 
-void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
+void BSTArrayInternal_SwapElements(BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* a, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra(Arg* apItem1, Arg* apItem2)
+void BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra(BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* apItem1, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* apItem2)
 {
     Scratch tempBuffer;
     BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 16);

@@ -124,7 +124,6 @@ void Workshop_RequestExitWorkshop();
 void WorkshopMenu_CloseWorkshop(void)
 {
     Workshop_RequestExitWorkshop();
-    return;
 }
 
 // @f4 0x140befe40  game/interface/menus/WorkshopMenu.cpp:989
@@ -340,14 +339,14 @@ void WorkshopMenu::ResetOnInput()
 	Localm38 workshopContext;
 	Workshop_ContextData_ctor(&workshopContext, pPlayer);
 	unsigned char newItemMode = Workshop_QNewItemMode();
-	if ((unsigned char)newItemMode)
+	if (newItemMode)
 	{
 	Workshop_ToggleEditMode(&workshopContext);
 	}
 	else
 	{
 	unsigned char hasActiveEditItem = Workshop_HasActiveEditItem();
-	if ((unsigned char)hasActiveEditItem)
+	if (hasActiveEditItem)
 	{
 	Workshop_CancelActiveEdit(&workshopContext);
 	}
@@ -2968,9 +2967,8 @@ uint64_t WorkshopMenu_lambda_6041d409_operator_call(uint64_t *self,void *apForm)
   uint16_t u1;
   {
   int64_t l2;
-  char c3;
 
-  c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
+  char c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
   if ((c3 & c3) != '\0') {
     u1 = *(uint16_t *)self[4];
     *(uint16_t *)self[4] = u1 + 1;
@@ -3110,9 +3108,8 @@ uint64_t WorkshopMenu_lambda_0ff4a838_operator_call(uint64_t *self,void *apForm)
   uint16_t u1;
   {
   int64_t l2;
-  char c3;
 
-  c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
+  char c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
   if ((c3 & c3) != '\0') {
     u1 = *(uint16_t *)self[4];
     *(uint16_t *)self[4] = u1 + 1;
@@ -3963,9 +3960,9 @@ unsigned int BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_float_float_float(Objec
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm48(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm48, capacity2, 0xc);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f0 = aP0;
@@ -7597,10 +7594,10 @@ unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Obje
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int v1 = r0;
+	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->First;
@@ -8000,7 +7997,7 @@ void* UserEvents_QAlternateControlsKey()
 {
     if ((UserEvents_QAlternateControlsKey_local_static_guard & 1) == 0)
     {
-        UserEvents_QAlternateControlsKey_local_static_guard = UserEvents_QAlternateControlsKey_local_static_guard | 1;
+        UserEvents_QAlternateControlsKey_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QAlternateControlsKey_AlternateControlsKeyStr, "AlternateControlsKey");
         atexit_atonexit(atexit_UserEvents_QAlternateControlsKey_AlternateControlsKeyStr);
     }
@@ -8020,7 +8017,7 @@ void* UserEvents_QCloseMenu()
 {
     if ((UserEvents_QCloseMenu_local_static_guard & 1) == 0)
     {
-        UserEvents_QCloseMenu_local_static_guard = UserEvents_QCloseMenu_local_static_guard | 1;
+        UserEvents_QCloseMenu_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QCloseMenu_CloseMenuStr, "CloseMenu");
         atexit_atonexit(atexit_UserEvents_QCloseMenu_CloseMenuStr);
     }

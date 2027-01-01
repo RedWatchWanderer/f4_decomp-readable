@@ -871,9 +871,8 @@ struct IMovementState {
 
 void IMovementState_GetMovementRotation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetMovementRotation();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetMovementRotation();
 }
 }   // namespace ns_IMovementState_GetMovementRotation
 
@@ -894,9 +893,8 @@ struct IMovementState {
 
 void IMovementState_GetRotationSpeed(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetRotationSpeed();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetRotationSpeed();
 }
 }   // namespace ns_IMovementState_GetRotationSpeed
 

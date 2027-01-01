@@ -288,13 +288,11 @@ void hk1AxisSweep::collide(const AabbInt* pa, int numA, const AabbInt* pb, int n
 int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,layout::hkPadSpu_int* numPairsSkipped)
 {
   uint32_t *value1;
-  int *value2;
   uint32_t value3;
   int value4;
   int value5;
   int value6;
   int value7;
-  int *value8;
   int *value9;
   uint32_t value10;
   int *value11;
@@ -302,10 +300,10 @@ int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,l
   uint32_t value13;
   uint32_t value14;
 
-  numA = numA + -1;
-  value2 = pairsOut + (int64_t)maxNumPairs * 2;
+  --numA;
+  int *value2 = pairsOut + (int64_t)maxNumPairs * 2;
   numPairsSkipped->m_storage = 0;
-  value8 = pairsOut;
+  int *value8 = pairsOut;
   if (0 < numA) {
     value9 = (int *)(pa + 0x18);
     do {
@@ -330,49 +328,49 @@ int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,l
               if (value8 < value2) {
                 *value8 = value9[-3];
                 value8[1] = value11[-6];
-                value8 = value8 + 2;
+                value8 += 2;
               }
               else {
-                numPairsSkipped->m_storage = numPairsSkipped->m_storage + 1;
+                ++numPairsSkipped->m_storage;
               }
             }
             if ((value13 == 0) && ((uint32_t)value11[-1] <= value3)) {
               if (value8 < value2) {
                 *value8 = value9[-3];
                 value8[1] = value11[2];
-                value8 = value8 + 2;
+                value8 += 2;
               }
               else {
-                numPairsSkipped->m_storage = numPairsSkipped->m_storage + 1;
+                ++numPairsSkipped->m_storage;
               }
             }
             if ((value12 == 0) && ((uint32_t)value11[7] <= value3)) {
               if (value8 < value2) {
                 *value8 = value9[-3];
                 value8[1] = value11[10];
-                value8 = value8 + 2;
+                value8 += 2;
               }
               else {
-                numPairsSkipped->m_storage = numPairsSkipped->m_storage + 1;
+                ++numPairsSkipped->m_storage;
               }
             }
             if ((value14 == 0) && ((uint32_t)value11[0xf] <= value3)) {
               if (value8 < value2) {
                 *value8 = value9[-3];
                 value8[1] = value11[0x12];
-                value8 = value8 + 2;
+                value8 += 2;
               }
               else {
-                numPairsSkipped->m_storage = numPairsSkipped->m_storage + 1;
+                ++numPairsSkipped->m_storage;
               }
             }
           }
-          value11 = value11 + 0x20;
+          value11 += 0x20;
           value1 = (uint32_t *)(value11 - 9);
         } while (*value1 <= value3);
       }
-      numA = numA + -1;
-      value9 = value9 + 8;
+      --numA;
+      value9 += 8;
     } while (0 < numA);
   }
   return ((int64_t)value8 - (int64_t)pairsOut) >> 3;
@@ -536,16 +534,13 @@ extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
 void hk1AxisSweep_arrayAppendPair_1(int64_t aabb0,int64_t aabb1,hkArray_hkKeyPair* pairsOut)
 {
-  uint32_t *value1;
-
   if (static_cast<uint32_t>(pairsOut->m_size) == (static_cast<uint32_t>(pairsOut->m_capacityAndFlags) & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(pairsOut), (uint64_t)(8));
   }
-  value1 = (uint32_t *)(reinterpret_cast<int64_t>(pairsOut->m_data) + (int64_t)(int)reinterpret_cast<int64_t*>(pairsOut)[1] * 8);
+  uint32_t *value1 = (uint32_t *)(reinterpret_cast<int64_t>(pairsOut->m_data) + (int64_t)(int)reinterpret_cast<int64_t*>(pairsOut)[1] * 8);
   pairsOut->m_size = (int)reinterpret_cast<int64_t*>(pairsOut)[1] + 1;
   *value1 = *(uint32_t *)(aabb1 + 0xc);
   value1[1] = *(uint32_t *)(aabb0 + 0xc);
-  return;
 }
 }   // namespace ns_hk1AxisSweep_arrayAppendPair_1
 
@@ -558,16 +553,13 @@ extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
 void hk1AxisSweep_arrayAppendPair_0(int64_t aabb0,int64_t aabb1,hkArray_hkKeyPair* pairsOut)
 {
-  uint32_t *value1;
-
   if (static_cast<uint32_t>(pairsOut->m_size) == (static_cast<uint32_t>(pairsOut->m_capacityAndFlags) & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(pairsOut), (uint64_t)(8));
   }
-  value1 = (uint32_t *)(reinterpret_cast<int64_t>(pairsOut->m_data) + (int64_t)(int)reinterpret_cast<int64_t*>(pairsOut)[1] * 8);
+  uint32_t *value1 = (uint32_t *)(reinterpret_cast<int64_t>(pairsOut->m_data) + (int64_t)(int)reinterpret_cast<int64_t*>(pairsOut)[1] * 8);
   pairsOut->m_size = (int)reinterpret_cast<int64_t*>(pairsOut)[1] + 1;
   *value1 = *(uint32_t *)(aabb0 + 0xc);
   value1[1] = *(uint32_t *)(aabb1 + 0xc);
-  return;
 }
 }   // namespace ns_hk1AxisSweep_arrayAppendPair_0
 

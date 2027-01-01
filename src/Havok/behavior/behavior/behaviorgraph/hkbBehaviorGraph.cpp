@@ -111,7 +111,7 @@ void hkbBehaviorGraph_requestUpdateActiveNodes(int64_t self,int64_t *context,uin
   if (ifThisIsTrue != '\0') {
     value1 = context[7];
     if (value1 == 0) {
-      hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), (uint64_t)(*(uint64_t *)(*context + 0x78)));
+      hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), *(uint64_t *)(*context + 0x78));
       value2 = context[1];
       if (value2 == 0) {
         value2 = *(int64_t *)(*context + 0x80);
@@ -120,11 +120,10 @@ void hkbBehaviorGraph_requestUpdateActiveNodes(int64_t self,int64_t *context,uin
       hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(context[2]));
       context[7] = (int64_t)buffer58;
     }
-    hkbBehaviorGraph_requestUpdateActiveNodesInternal((uint64_t)(self), (uint64_t)(context), (uint64_t)(nodeClone), (uint64_t)(0));
+    hkbBehaviorGraph_requestUpdateActiveNodesInternal((uint64_t)(self), (uint64_t)(context), nodeClone, (uint64_t)(0));
     *(uint8_t *)&((fields::hkbBehaviorGraph *)self)->m_updateActiveNodes_m_bool = 1;
     context[7] = value1;
   }
-  return;
 }
 
 // @f4 0x14173e7a0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3293
@@ -1055,11 +1054,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkPseudoRandomGenerator_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(8);
-  return;
 }
 }   // namespace ns_hkPseudoRandomGenerator_operator_new
 
@@ -1130,11 +1126,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbNodeInfo_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x40);
-  return;
 }
 }   // namespace ns_hkbNodeInfo_operator_new
 
@@ -1611,10 +1604,9 @@ void hkPseudoRandomGenerator_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkPseudoRandomGenerator_operator_delete
 
@@ -1628,10 +1620,9 @@ void hkRefVariant_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkRefVariant_operator_delete
 
@@ -2046,7 +2037,7 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkbStateMachine(int64_t argument1,uint
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
@@ -2068,7 +2059,7 @@ int64_t hkPointerMap_int_short_hkContainerHeapAllocator_scalar_deleting_dtor(int
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
@@ -2090,7 +2081,7 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkbNode(int64_t argument1,uint32_t arg
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
@@ -2112,7 +2103,7 @@ int64_t hkPointerMap_scalar_deleting_dtor_hkbStateListener(int64_t argument1,uin
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
@@ -4123,7 +4114,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
 
 void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
 {
-    Object* result = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, rootBehavior));
+    Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, rootBehavior);
     void* result2 = result->m58->blockAlloc(0x1b0);
     void* value5;
     if (result2 != 0)
@@ -4241,7 +4232,7 @@ void hkbBehaviorGraph::updateSync(const hkbContext& context)
     {
         value = context.m_character->m_behaviorGraph;
     }
-    Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, this->m_rootGenerator_m_pntr));
+    Object4* result = hkbBehaviorGraph_getNodeClone(value, this->m_rootGenerator_m_pntr);
     void* value8 = result->m78;
     if (this->m_syncInfo == 0)
     {

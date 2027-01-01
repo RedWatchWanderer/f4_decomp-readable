@@ -567,7 +567,7 @@ LookupResult RaceSubGraphData_RetrieveDataFromIdentifier(Blob1*, unsigned __int6
 LookupResult BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(BGSAnimationSubGraphDataSingleton* apThis, unsigned int auiRaceFormID, unsigned __int64 arIdentifier)
 {
 	unsigned int hv0;
-	bool r0 = Get(apThis->RaceToSubGraphDataIndexMap, (unsigned int)auiRaceFormID, hv0);
+	bool r0 = Get(apThis->RaceToSubGraphDataIndexMap, auiRaceFormID, hv0);
 	if (r0)
 	{
 	if (hv0 < apThis->RaceSubGraphDataA_iSize)
@@ -3522,7 +3522,7 @@ struct Object
 
 Object* BSTArrayIterator_RaceSubGraphData_operator_inc(Object* apThis)
 {
-	apThis->pCurrent = apThis->pCurrent + 0x200;
+	apThis->pCurrent += 0x200;
 	return apThis;
 }
 }   // namespace ns_BSTArrayIterator_RaceSubGraphData_operator_inc
@@ -3559,9 +3559,8 @@ struct IRaceSubGraphDataFunctor {
 
 void IRaceSubGraphDataFunctor_operator_call(__int64 a0)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((IRaceSubGraphDataFunctor*)((__int64)(a0)))->ForEachOperator();
-    return;
+    (*(__int64*)((char*)(a0)));
+    ((IRaceSubGraphDataFunctor*)(a0))->ForEachOperator();
 }
 }   // namespace ns_IRaceSubGraphDataFunctor_operator_call
 

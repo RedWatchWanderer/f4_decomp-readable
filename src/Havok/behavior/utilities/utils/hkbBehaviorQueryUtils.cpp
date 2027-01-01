@@ -70,7 +70,7 @@ int hkbBehaviorQueryUtils_getLoadedBundles(const hkbAnimationBindingSet* apArg1,
     loadedBundlesOut->m_size = 0;
     if (apArg1 != 0)
     {
-        if (((int)(loadedBundlesOut->m_capacityAndFlags & 0x3fffffff)) < apArg1->m_assetBundles_m_size)
+        if ((loadedBundlesOut->m_capacityAndFlags & 0x3fffffff) < apArg1->m_assetBundles_m_size)
         {
             hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, loadedBundlesOut, apArg1->m_assetBundles_m_size, 8);
         }
@@ -90,8 +90,8 @@ int hkbBehaviorQueryUtils_getLoadedBundles(const hkbAnimationBindingSet* apArg1,
                     ((void**)loadedBundlesOut->m_data)[(__int64)loadedBundlesOut->m_size] = value;
                     ++loadedBundlesOut->m_size;
                 }
-                cur = cur + 1;
-                cur2 = cur2 + 8;
+                ++cur;
+                cur2 += 8;
             } while ((cur) < apArg1->m_assetBundles_m_size);
             result = loadedBundlesOut->m_size;
         }
@@ -331,7 +331,7 @@ int hkbBehaviorQueryUtils_getReferencedAnimations(hkbBehaviorGraph* behavior, hk
                         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, referencedAnimationsOut, 8);
                     }
                     ((void**)referencedAnimationsOut->m_data)[referencedAnimationsOut->m_size] = (void*)animationName;
-                    referencedAnimationsOut->m_size = referencedAnimationsOut->m_size + 1;
+                    ++referencedAnimationsOut->m_size;
                     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(animationNameMap, ((unsigned __int64)node->m90) & 0xfffffffffffffffe, (unsigned __int64)1);
                 }
             }
@@ -871,10 +871,8 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isVal
 
 uint64_t hkStringMap_bool_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  uint64_t findKey;
-
-  findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
+  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(argument1, argument3);
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(argument1, argument2, findKey);
   return argument2;
 }
 

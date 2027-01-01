@@ -235,15 +235,13 @@ void CombatCoverActorUtilities_ExitCoverLocation(int64_t);
 void CombatEnterCoverPathController_Fail(int64_t self,int64_t apPath)
 {
   uint32_t i2;
-  uint32_t h10;
-  int64_t l3;
   int64_t s18[2];
   float animValue;
 
-  h10 = ((fields::CombatPath *)apPath)->hActor_iBits;
+  uint32_t h10 = ((fields::CombatPath *)apPath)->hActor_iBits;
   s18[0] = 0;
   BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint64_t)&h10, (uint64_t)s18);
-  l3 = s18[0];
+  int64_t l3 = s18[0];
   if (s18[0] != 0) {
     if (-FLT_MAX == ((fields::CombatEnterCoverPathController *)self)->fEnterCoverDistance) {
       CombatCoverActorUtilities_ExitCoverLocation(l3);
@@ -3081,7 +3079,7 @@ struct MovementTracker {
 
 // Returns whether the position changed.
 bool MovementTracker::CombatCoverLocation_QHasAttackLocation() const {
-    return !(CoverLocation == AttackLocation);
+    return CoverLocation != AttackLocation;
 }
 
 // @f4 0x1410219a0  game/ai/combat/CombatTunnelPath.inl:103

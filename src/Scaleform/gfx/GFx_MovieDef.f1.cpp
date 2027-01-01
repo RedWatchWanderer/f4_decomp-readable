@@ -81,7 +81,7 @@ void MovieBindProcess::Scaleform_GFx_MovieBindProcess_dtor()
     (t1)[0] = (void*)&Scaleform_GFx_MovieBindProcess_vftable;
     if (pBindSync != 0)
     {
-        pBindSync = (RefCounted*)(reinterpret_cast<BindTaskData*>(pBindSync)->pBindSync);
+        pBindSync = reinterpret_cast<BindTaskData*>(pBindSync)->pBindSync;
         if (pBindSync != 0)
             Scaleform_RefCountImpl_AddRef(pBindSync);
     }

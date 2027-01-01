@@ -212,9 +212,8 @@ uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint3
 {
   uint64_t *value1;
   uint64_t value2;
-  int64_t index;
 
-  index = 0;
+  int64_t index = 0;
   self[2] = appTable;
   self[3] = apInfoA;
   *(uint32_t *)(self + 4) = auiTableSize;
@@ -225,12 +224,12 @@ uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint3
     value2 = (uint64_t)auiPageCount;
     do {
       value1 = (uint64_t *)(self[3] + index);
-      index = index + 0x18;
+      index += 0x18;
       *value1 = *self;
       *self = (uint64_t)value1;
-      value2 = value2 - 1;
+      --value2;
     } while (value2 != 0);
-    memset((void *)(self[2]), (int)(0), (size_t)((uint64_t)auiTableSize << 3));
+    memset((void *)(self[2]), 0, (uint64_t)auiTableSize << 3);
   }
   return self;
 }

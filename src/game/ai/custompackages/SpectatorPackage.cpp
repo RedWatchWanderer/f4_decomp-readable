@@ -300,8 +300,6 @@ void* SpectatorThreatInfo_Update(void*);
 void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
 {
     int tmp;
-    void* spsource;
-    void* sptarget;
     int value2;
     if (aSource != 0 && (aSource->m_uiRefCount & 0x3ff) == 0)
     {
@@ -315,9 +313,9 @@ void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
     }
     hSource_iBits = value2;
     hTarget_iBits = aSource->hCurrentCombatTarget;
-    spsource = 0;
+    void* spsource = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(this, &spsource);
-    sptarget = 0;
+    void* sptarget = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hTarget_iBits, &sptarget);
     bHasSource = (spsource != 0);
     bHasTarget = (sptarget != 0);
@@ -449,7 +447,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (out.ptr->m_uiRefCount >> 11) != index) {
         handle.value=0;
         out.Set(0);
       }
@@ -1087,7 +1085,7 @@ extern "C" bool SpectatorPackage_IsComplete(SpectatorPackage_IsComplete_Struct* 
 // @f4 0x140f59d60  game/ai/custompackages/SpectatorPackage.cpp:528
 class TESObjectREFR;
 
-struct PositionedObject
+struct SpectatorPackage
 {
     uint8_t unknown000[0xe0];
     float x;
@@ -1100,7 +1098,7 @@ float TESObjectREFR_GetDistanceSqFromPoint(TESObjectREFR* refr, const NiPoint3& 
 extern float fAISpectatorShutdownDistance_uValue_str;
 extern float real_40800000;
 
-bool SpectatorPackage_IsActorWithinThreatArea(PositionedObject* object, TESObjectREFR* refr)
+bool SpectatorPackage_IsActorWithinThreatArea(SpectatorPackage* object, TESObjectREFR* refr)
 {
     NiPoint3 point;
     point.x = object->x;

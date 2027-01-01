@@ -175,7 +175,7 @@ void* MovementHandlerAgentSprintActionTrigger_GetAgentType()
 {
     if ((S2_MovementHandlerAgentSprintActionTrigger & 1) == 0)
     {
-        S2_MovementHandlerAgentSprintActionTrigger = S2_MovementHandlerAgentSprintActionTrigger | 1;
+        S2_MovementHandlerAgentSprintActionTrigger |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentSprintActionTrigger, "Sprint Action Trigger");
         atexit_atonexit(atexit_MovementHandlerAgentSprintActionTrigger_QClassAgentType_typeString);
     }
@@ -195,7 +195,7 @@ void* MovementHandlerAgentSprintActionTrigger_QClassAgentType()
 {
     if ((S2_MovementHandlerAgentSprintActionTrigger & 1) == 0)
     {
-        S2_MovementHandlerAgentSprintActionTrigger = S2_MovementHandlerAgentSprintActionTrigger | 1;
+        S2_MovementHandlerAgentSprintActionTrigger |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentSprintActionTrigger, "Sprint Action Trigger");
         atexit_atonexit(atexit_MovementHandlerAgentSprintActionTrigger_QClassAgentType_typeString);
     }
@@ -289,7 +289,7 @@ void MovementHandlerAgentSprintActionTrigger_UnregisterWithController(MovementHa
     {
         if ((IMovementSetSprinting_QClassType_local_static_guard & 1) == 0)
         {
-            IMovementSetSprinting_QClassType_local_static_guard = IMovementSetSprinting_QClassType_local_static_guard | 1;
+            IMovementSetSprinting_QClassType_local_static_guard |= 1;
             BSFixedString_ctor_char(IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
             atexit_atonexit(atexit_IMovementSetSprinting_QClassType_typeString);
         }
@@ -341,7 +341,6 @@ struct MovementHandlerAgentSprintActionTrigger
 
 class IMovementState
 {
-
 public:
 	virtual void V0();
 	virtual unsigned int DoGetNumericID();
@@ -370,8 +369,8 @@ void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprint
 {
 	Local8 kLocal8;
 	unsigned int r0 = apThis->pMovementState->DoGetNumericID();
-	unsigned int v0 = (unsigned int)r0;
-	apThis->MyID = (unsigned int)r0;
+	unsigned int v0 = r0;
+	apThis->MyID = r0;
 	TESForm* pform = TESForm_GetFormByNumericID(v0);
 	if (pform)
 	{

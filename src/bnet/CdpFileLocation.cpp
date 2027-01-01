@@ -113,21 +113,21 @@ extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t);
 void bnet_CdpFileLocation_dtor(uint64_t arg1)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         bnet_impl_detail_ToValue_ctor_helper(value131);
         *reinterpret_cast<uint64_t*>(arg1 + 0x70) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x78) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
     }
     const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    if (!(value451 == 0)) {
+    if (value451 != 0) {
         bnet_impl_detail_ToValue_ctor_helper(value451);
         *reinterpret_cast<uint64_t*>(arg1 + 0x30) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x38) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x40) = static_cast<uint64_t>(0);
     }
     const uint64_t value721 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value721 == 0)) {
+    if (value721 != 0) {
         bnet_impl_detail_ToValue_ctor_helper(value721);
         *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);

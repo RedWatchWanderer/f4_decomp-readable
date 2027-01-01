@@ -257,7 +257,7 @@ void hkResourceContainer_tryToResolveLinks(hkResourceContainer* source, void* ma
     uint32_t capacity = handles.m_capacityAndFlags;
     handles.m_size = 0;
     if ((int)capacity >= 0) {
-        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->bufFree(handles.m_data, (capacity & 0x3fffffff) * 8);
     }
 }
@@ -607,11 +607,10 @@ void hkArrayUtil_construct_hkMemoryResourceHandle_ExternalLink(int64_t t,uint32_
         hkStringPtr_ctor((uint64_t)(t));
         hkStringPtr_ctor((uint64_t)(t + 8));
       }
-      t = t + 0x10;
-      value1 = value1 - 1;
+      t += 0x10;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 
 // @f4 0x141ef9470  Havok/common/base/container/array/hkArrayUtil.inl:66
@@ -1046,7 +1045,6 @@ void hkContainerResourceMap_dtor(uint64_t *self)
 {
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor((uint64_t)(self + 1));
   *self = reinterpret_cast<uint64_t>(hkResourceMap_vftable);
-  return;
 }
 
 // @f4 0x141ef9dd0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:318
@@ -1119,10 +1117,9 @@ void hkContainerResourceMap_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkContainerResourceMap_operator_delete
 
@@ -1211,10 +1208,9 @@ void hkResourceMap_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkResourceMap_operator_delete
 
@@ -1463,7 +1459,7 @@ uint64_t * hkResourceMap_scalar_deleting_dtor(uint64_t *argument1,uint64_t argum
 
   *argument1 = reinterpret_cast<uint64_t>(hkResourceMap_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -2038,7 +2034,6 @@ void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_getWithDefault(void)
 {
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
-    return;
 }
 
 // @f4 0x141efb020  Havok/common/base/container/array/hkarray.inl:236
@@ -2082,7 +2077,6 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert();
 void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_insert(void)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert();
-    return;
 }
 
 // @f4 0x141efb0b0  Havok/common/base/container/array/hkarray.inl:266

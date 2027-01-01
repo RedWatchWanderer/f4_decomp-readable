@@ -140,7 +140,6 @@ void NiAVObject_LinkObject();
 void NiLight_LinkObject(void)
 {
     NiAVObject_LinkObject();
-    return;
 }
 
 // @f4 0x141bb5940  gamebryo/corelibs/nimain/NiLight.cpp:99
@@ -149,7 +148,6 @@ void NiAVObject_RegisterStreamables();
 void NiLight_RegisterStreamables(void)
 {
     NiAVObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bb5950  gamebryo/corelibs/nimain/NiLight.cpp:107

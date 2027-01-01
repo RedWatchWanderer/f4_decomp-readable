@@ -328,11 +328,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -414,7 +418,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -639,7 +643,7 @@ bool BGSCameraPath::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1398,9 +1402,9 @@ uint64_t BGSCameraPath_RemoveChildAtIndex(uint64_t, uint32_t);
 
 void BGSCameraPath_RemoveChild(uint64_t self, uint64_t apChild)
 {
-    if (!(apChild == 0)) {
+    if (apChild != 0) {
         const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-        if (!(value131 == 0)) {
+        if (value131 != 0) {
             const uint64_t callResult221 = NiFormArray_GetIndexForForm(value131);
             BGSCameraPath_RemoveChildAtIndex(self, static_cast<uint32_t>(callResult221));
         }

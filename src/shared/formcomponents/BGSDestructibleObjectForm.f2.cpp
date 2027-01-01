@@ -227,7 +227,7 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
     {
         if (pData->ppStages[i]->pExplosion)
         {
-            unsigned int uitempint = (unsigned int)pData->ppStages[i]->uiExplosionID;
+            unsigned int uitempint = pData->ppStages[i]->uiExplosionID;
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
             pData->ppStages[i]->pExplosion =
                 dynamic_cast<BGSExplosion*>(TESForm::GetFormByNumericID(uitempint));
@@ -238,7 +238,7 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
         }
         if (pData->ppStages[i]->pDebris)
         {
-            unsigned int uitempint = (unsigned int)pData->ppStages[i]->uiDebrisID;
+            unsigned int uitempint = pData->ppStages[i]->uiDebrisID;
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
             pData->ppStages[i]->pDebris =
                 dynamic_cast<BGSDebris*>(TESForm::GetFormByNumericID(uitempint));
@@ -585,10 +585,9 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(TESObjectREFR
     uint32_t *v1;
     uint8_t *self;
     float fcurrentHealth;
-    float v3;
 
-    v3 = 3.402823466e+38f;
-    if ((((a1 != (uint8_t *)0x0) && (bit_24(*(uint32_t *)(a1 + 0x10)))) && (!bit_23(*(uint32_t *)(a1 + 0x10)))) && (((self = ((uint8_t *)(BGSDestructibleObjectForm::GetDestructionForm((TESForm *)(*(uint8_t **)(a1 + 0xe0))))), self != (uint8_t *)0x0 && (v1 = *(uint32_t **)(self + 8), v1 != (uint32_t *)0x0)) && ((*(uint8_t *)((int64_t)v1 + 5) & 0x80) > 0)))) {
+    float v3 = 3.402823466e+38f;
+    if ((((a1 != nullptr) && (bit_24(*(uint32_t *)(a1 + 0x10)))) && (!bit_23(*(uint32_t *)(a1 + 0x10)))) && ((self = ((uint8_t *)(BGSDestructibleObjectForm::GetDestructionForm((TESForm *)(*(uint8_t **)(a1 + 0xe0))))), self != nullptr && (v1 = *(uint32_t **)(self + 8), v1 != nullptr)) && ((*(uint8_t *)((int64_t)v1 + 5) & 0x80) > 0))) {
         fcurrentHealth = ((ExtraDataList *)(*(uint8_t **)(a1 + 0x100)))->GetObjectHealth();
         if (fcurrentHealth == -1.0f) {
             fcurrentHealth = (float)*v1;

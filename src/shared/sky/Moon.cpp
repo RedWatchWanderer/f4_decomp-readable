@@ -738,7 +738,7 @@ const NiRTTI* NiBillboardNode::GetRTTI() const
 }
 
 // @f4 0x140648a40  shared/sky/Sky.h:449
-struct UnkObject {
+struct Sky {
     uint64_t unk00;
     uint64_t spRoot;
     uint64_t spMoonsRoot;
@@ -757,7 +757,7 @@ struct UnkObject {
     void* pStars;
 };
 
-void* Sky_GetStars(UnkObject* self) {
+void* Sky_GetStars(Sky* self) {
     return self->pStars;
 }
 
@@ -893,7 +893,7 @@ uint8_t TESClimate_GetTransTime_Object::TESClimate_GetTransTime(int32_t index) c
 // @f4 0x140648bb0  shared/sky/Stars.h:53
 // The object whose float value this accessor exposes; only the fields before
 // the returned one are named here.
-struct UnkFloatSource
+struct Stars
 {
     void* vtable;      // 00
     uint64_t spRoot;    // 08
@@ -901,7 +901,7 @@ struct UnkFloatSource
     float fAlpha;       // 18
 };
 
-float Stars_GetVisibility(UnkFloatSource* self)
+float Stars_GetVisibility(Stars* self)
 {
     return self->fAlpha;
 }
@@ -1007,8 +1007,8 @@ struct NiBillboardNode
 
 void NiBillboardNode::SetMode(unsigned short eMode)
 {
-	m_uFlags = m_uFlags & 0xfff8;
-	m_uFlags = m_uFlags | (unsigned short)eMode;
+	m_uFlags &= 0xfff8;
+	m_uFlags |= eMode;
 }
 }   // namespace ns_NiBillboardNode_SetMode
 
@@ -1036,12 +1036,12 @@ void NiAlphaProperty::NiAlphaProperty_SetNoSorter(bool bNoSort)
 }
 
 // @f4 0x140648cc0  bsshader/shaders/BSSkyShaderProperty.h:79
-struct Obj {
+struct BSSkyShaderProperty {
     char m_pad[0xa8];
     int SkyObjectType;
 };
 
-void BSSkyShaderProperty_SetSkyObjectType(Obj* self, int type) { self->SkyObjectType = type; }
+void BSSkyShaderProperty_SetSkyObjectType(BSSkyShaderProperty* self, int type) { self->SkyObjectType = type; }
 
 // @f4 0x1429da370  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Moon[];

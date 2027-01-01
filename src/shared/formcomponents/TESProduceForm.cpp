@@ -233,7 +233,6 @@ void TESProduceForm_CopyComponent(TESProduceForm* self, uint64_t apCopyFC)
     }
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>((pCopy + 0x18));
     *reinterpret_cast<uint32_t*>(&self->iProduceChance) = value6;
-    return;
 }
 
 // @f4 0x140162040  shared/formcomponents/TESProduceForm.cpp:173

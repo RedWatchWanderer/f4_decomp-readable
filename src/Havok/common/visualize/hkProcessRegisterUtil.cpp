@@ -19,5 +19,4 @@ void hkProcessRegisterUtil_registerAllCommonProcesses(void)
   hkInspectProcess_registerProcess();
   hkRemoteObjectProcess_registerProcess();
   hkMemorySnapshotProcess_registerProcess();
-  return;
 }

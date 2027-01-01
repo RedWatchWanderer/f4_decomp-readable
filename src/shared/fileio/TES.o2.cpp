@@ -325,7 +325,7 @@ uint8_t IOManager_PauseIfNotInIOManagerThread(uint64_t self)
 {
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x1420);
-    if (!(callResult1 == value2)) {
+    if (callResult1 != value2) {
         IOManager_Pause(self);
         return 1;
     }
@@ -2154,12 +2154,12 @@ void SetQwordBitAt108Mask40000000(uint64_t* fields, bool abBit) {
 }   // namespace ns_NiAVObject_SetWorldBoundChange
 
 // @f4 0x14010d800  bsmain/BSPortalGraph.h:157
-struct Obj {
+struct BSPortalGraphEntry {
     char m_pad[0x140];
     int uiWorldID;
 };
 
-void BSPortalGraphEntry_SetWorldID(Obj* self, int v) { self->uiWorldID = v; }
+void BSPortalGraphEntry_SetWorldID(BSPortalGraphEntry* self, int v) { self->uiWorldID = v; }
 
 // @f4 0x14010d810  bscore/BSPerformanceTimer.h:131
 // Does nothing (an empty override or callback).

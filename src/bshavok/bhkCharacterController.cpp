@@ -517,17 +517,17 @@ public:
 
 uint64_t DamageImpactData_operator_assign(uint64_t arg1, uint64_t arSource)
 {
-    if (!(arg1 == arSource)) {
+    if (arg1 != arSource) {
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
         const uint64_t value251 = *reinterpret_cast<const uint64_t*>(arSource + 0x30);
-        if (!(value211 == value251)) {
-            if (!(value251 == 0)) {
+        if (value211 != value251) {
+            if (value251 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value251)->value);
             }
             *reinterpret_cast<uint64_t*>(arg1 + 0x30) = value251;
-            if (!(value211 == 0)) {
+            if (value211 != 0) {
                 const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
-                if (!(atomicValue521 != 0)) {
+                if (atomicValue521 == 0) {
                     const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value211);
                     reinterpret_cast<NiRefObject*>(value211)->DeleteThis();
                 }
@@ -1188,7 +1188,7 @@ void bhkCharacterController_InitSDM()
 {
     if ((S3_bhkCharacterController & 1) == 0)
     {
-        S3_bhkCharacterController = S3_bhkCharacterController | 1;
+        S3_bhkCharacterController |= 1;
         BSFixedString_ctor_char(BumperMaterialName, "CharacterBumper");
         atexit_atonexit(atexit_bhkCharacterController_InitSDM_BumperMaterialName);
     }
@@ -3352,17 +3352,17 @@ uint64_t BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(uint6
 
 void bhkCharacterController_HoldCollisionObjectResources(uint64_t self, uint64_t apDeferredReleaseColObjs)
 {
-    if (!(apDeferredReleaseColObjs == 0)) {
+    if (apDeferredReleaseColObjs != 0) {
         const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x390);
-        if (!(value281 == 0)) {
+        if (value281 != 0) {
             BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x390);
         }
         const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
-        if (!(value491 == 0)) {
+        if (value491 != 0) {
             BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x3a0);
         }
         const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self + 0x3a8);
-        if (!(value701 == 0)) {
+        if (value701 != 0) {
             BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x3a8);
         }
     }
@@ -7557,7 +7557,7 @@ uint64_t * hknpBSMoveLimitModifier_scalar_deleting_dtor(uint64_t *argument1,uint
   BSTSingletonSDMBase_pinstanceS_hknpBSMoveLimitModifier = 0;
   *argument1 = reinterpret_cast<uint64_t>(hknpModifier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;

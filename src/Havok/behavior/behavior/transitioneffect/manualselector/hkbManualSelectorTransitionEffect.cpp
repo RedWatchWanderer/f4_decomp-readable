@@ -408,7 +408,7 @@ void hkbManualSelectorTransitionEffect::getChildren(int flags, hkbNode::Children
 extern "C" void hkStringPtr_operator_assign_char(void* self, const char* str);
 
 // src: modding community
-struct Validator {
+struct hkbManualSelectorTransitionEffect {
     uint8_t pad[0xa8];
     void** m_transitionEffects_m_data;
     int count;
@@ -416,7 +416,7 @@ struct Validator {
     uint8_t m_selectedIndex;
 };
 
-bool hkbManualSelectorTransitionEffect_isValid(Validator* self, void* dummy, void* out) {
+bool hkbManualSelectorTransitionEffect_isValid(hkbManualSelectorTransitionEffect* self, void* dummy, void* out) {
     int n = self->count;
     int64_t i = 0;
     if (n > 0) {
@@ -439,15 +439,12 @@ extern void hkbManualSelectorTransitionEffect_ctor(uint64_t, uint64_t);
 
 void hkbManualSelectorTransitionEffect_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xe8);
   if (value1 == 0) {
     return;
   }
-  hkbManualSelectorTransitionEffect_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbManualSelectorTransitionEffect_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_cloneNode
 

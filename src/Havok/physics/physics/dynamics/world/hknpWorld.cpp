@@ -1131,7 +1131,7 @@ void hknpWorld::hknpWorld_disableConstraint(hkHandle_unsigned_int_2147483647_hkn
 // @f4 0x1414c06f0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:2508
 namespace ns_hknpWorld_enableConstraint {
 struct hknpWorld;
-struct WorldAccess;
+struct hknpThreadSafetyCheck;
 struct EntityListeners;
 
 struct hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant
@@ -1147,14 +1147,14 @@ struct hknpConstraint
     std::aligned_storage<0x21, 1>::type broadphaseState;
 };
 
-void hknpThreadSafetyCheck_acquireWriteAccess(WorldAccess* access);
-void hknpThreadSafetyCheck_acquireReadAccess(WorldAccess* access);
-void hknpThreadSafetyCheck_releaseReadAccess(WorldAccess* access);
-void hknpThreadSafetyCheck_releaseWriteAccess(WorldAccess* access);
+void hknpThreadSafetyCheck_acquireWriteAccess(hknpThreadSafetyCheck* access);
+void hknpThreadSafetyCheck_acquireReadAccess(hknpThreadSafetyCheck* access);
+void hknpThreadSafetyCheck_releaseReadAccess(hknpThreadSafetyCheck* access);
+void hknpThreadSafetyCheck_releaseWriteAccess(hknpThreadSafetyCheck* access);
 void hknpWorldEx_handleConstraintActivationMode(hknpWorld* world, hknpConstraint* slot, uint32_t reason);
 void hkSignal2_fire_hknpWorld_2(EntityListeners** listeners, hknpWorld* world, hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant index);
 
-inline void EnterWorldWrite(WorldAccess* access)
+inline void EnterWorldWrite(hknpThreadSafetyCheck* access)
 {
     hknpThreadSafetyCheck_acquireWriteAccess(access);
     hknpThreadSafetyCheck_acquireReadAccess(access);
@@ -1168,14 +1168,14 @@ struct hknpWorld
     std::aligned_storage<0x430, 8>::type simulationState;
     EntityListeners* m_signals_m_constraintEnabled;
     std::aligned_storage<0x128, 8>::type listenerState;
-    WorldAccess& Access()
+    hknpThreadSafetyCheck& Access()
     {
-        return *reinterpret_cast<WorldAccess*>(reinterpret_cast<uint8_t*>(this) + 0x690);
+        return *reinterpret_cast<hknpThreadSafetyCheck*>(reinterpret_cast<uint8_t*>(this) + 0x690);
     }
 
     hknpConstraint* GetSlot(hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant index)
     {
-        WorldAccess* access = &Access();
+        hknpThreadSafetyCheck* access = &Access();
         EnterWorldWrite(access);
         hknpConstraint* slot = &m_constraintManager_m_constraintBuffer[index.m_value];
         hknpThreadSafetyCheck_releaseWriteAccess(access);
@@ -1187,7 +1187,7 @@ struct hknpWorld
 
 void hknpWorld::hknpWorld_enableConstraint(hkHandle_unsigned_int_2147483647_hknpConstraintIdDiscriminant constraintId, uint32_t activationMode)
 {
-    WorldAccess* access = &Access();
+    hknpThreadSafetyCheck* access = &Access();
     EnterWorldWrite(access);
     hknpConstraint* slot = GetSlot(constraintId);
 
@@ -3052,9 +3052,9 @@ void hknpWorld_unregisterBodyAtActiveList(layout::hknpWorld* self, layout::hknpB
     hknpThreadSafetyCheck_releaseReadAccess(reinterpret_cast<uint64_t>(&self->m_threadSafetyCheck));
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(body) + 0x40);
     const int32_t value4 = body->m_id.m_value;
-    if (!((value3 & 8) == 0)) {
+    if ((value3 & 8) != 0) {
         const uint32_t value5 = body->m_nextAttachedBodyId.m_value;
-        if (!(value5 != static_cast<uint32_t>(static_cast<int64_t>(value4)))) {
+        if (value5 == static_cast<uint32_t>(static_cast<int64_t>(value4))) {
             hknpBodyManager_removeActiveBodyGroup(reinterpret_cast<uint64_t>(&self->m_bodyManager), static_cast<uint32_t>(static_cast<int64_t>(value4)));
             return;
         }
@@ -3063,7 +3063,6 @@ void hknpWorld_unregisterBodyAtActiveList(layout::hknpWorld* self, layout::hknpB
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value7) + ((static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8)) * 8) + 0x78) = 0x7fffffff;
         return;
     }
-    return;
 }
 }   // namespace ns_hknpWorld_unregisterBodyAtActiveList
 
@@ -18135,16 +18134,12 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
 // @f4 0x1414d0920  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:129
 void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_t *a4, int64_t *a5,uint16_t *a6,uint64_t *a7,uint64_t a8, char a9,uint64_t a10,uint64_t a11)
 {
-    int v1;
-    int64_t *v2;
     char v3;
-    int v4;
-    uint64_t v5;
     struct { uint16_t f0 [2]; uint32_t f1; uint64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t *f7; } m_s98;
     struct { uint16_t f0 [2]; uint32_t f1; int64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t f7; } m_s60;
 
-    v2 = (int64_t *)*a3;
-    if (v2 != (int64_t *)0x0) {
+    int64_t *v2 = (int64_t *)*a3;
+    if (v2 != nullptr) {
         m_s60.f0[0] = (uint16_t)a3[1];
         m_s60.f1 = *(uint32_t *)((int64_t)a3 + 0xc);
         m_s60.f2 = a3[2];
@@ -18166,11 +18161,10 @@ void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_
             return;
         }
     }
-    v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)a3[4] + 0x20))((int64_t *)a3[4]);
-    v1 = *(int *)(*a2 + (int64_t)(int)v5 * 4);
-    v4 = ((hknpShape *)a5)->getType();
+    uint64_t v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)a3[4] + 0x20))((int64_t *)a3[4]);
+    int v1 = *(int *)(*a2 + (int64_t)(int)v5 * 4);
+    int v4 = ((hknpShape *)a5)->getType();
     (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(a1 + ((int64_t)*(int *)(*a2 + (int64_t)v4 * 4) + (int64_t)v1 * 0xb) * 8))(a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
-    return;
 }
 
 // @f4 0x1414d0ad0  Havok/common/base/container/array/hkarray.inl:351
@@ -18216,14 +18210,14 @@ extern const __m128 g_vectorfConstants_29_m128_f32_0,g_vectorfConstants_30_m128_
 struct Vector {__m128 value;Vector(){}Vector(__m128 v):value(v){}Vector& operator=(const Vector& other){value=other.value;return *this;}};
 struct Matrix {Vector first,second,third,translation;void Reset(){first=Vector(g_vectorfConstants_29_m128_f32_0);second=Vector(g_vectorfConstants_30_m128_f32_0);third=Vector(g_vectorfConstants_31_m128_f32_0);translation=Vector(_mm_setzero_ps());}};
 struct hkMassElement {void* field0;void* field8;__m128 field10,field20,field30,field40;Matrix matrix;hkMassElement(){memset(&field0,0,sizeof(field0));__m128 zero=_mm_setzero_ps();field10=zero;field20=zero;field30=zero;field40=zero;matrix.Reset();}};
-struct Heap;struct Array;extern void hkArrayUtil_reserveMore(Heap*,Array*,int);
-struct Array {hkMassElement* data;int count,capacity;hkMassElement& hkArrayBase_hkMassElement_expandOne(Heap&);};
-hkMassElement& Array::hkArrayBase_hkMassElement_expandOne(Heap& alloc){if(count==(capacity&0x3fffffff))hkArrayUtil_reserveMore(&alloc,this,sizeof(hkMassElement));hkMassElement* p=data+count;::new(p)hkMassElement;return data[count++];}
+struct hkMemoryAllocator;struct Array;extern void hkArrayUtil_reserveMore(hkMemoryAllocator*,Array*,int);
+struct Array {hkMassElement* data;int count,capacity;hkMassElement& hkArrayBase_hkMassElement_expandOne(hkMemoryAllocator&);};
+hkMassElement& Array::hkArrayBase_hkMassElement_expandOne(hkMemoryAllocator& alloc){if(count==(capacity&0x3fffffff))hkArrayUtil_reserveMore(&alloc,this,sizeof(hkMassElement));hkMassElement* p=data+count;::new(p)hkMassElement;return data[count++];}
 }   // namespace ns_hkArrayBase_hkMassElement_expandOne
 
 // @f4 0x1414d0c40  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal1_hknpWorld_fire {
-struct VisitContext;
+struct hknpWorld;
 struct TaggedNode;
 
 struct TaggedLink {
@@ -18257,16 +18251,16 @@ struct TaggedLink {
 struct TaggedNode {
     virtual ~TaggedNode();
     virtual void Reset();
-    virtual void Visit(VisitContext* context);
+    virtual void Visit(hknpWorld* context);
     TaggedLink next;
 };
 
 struct hkSignal1_hknpWorld_ptr {
     TaggedLink head;
-    void hkSignal1_hknpWorld_fire(VisitContext* context);
+    void hkSignal1_hknpWorld_fire(hknpWorld* context);
 };
 
-void hkSignal1_hknpWorld_ptr::hkSignal1_hknpWorld_fire(VisitContext* p0) {
+void hkSignal1_hknpWorld_ptr::hkSignal1_hknpWorld_fire(hknpWorld* p0) {
     head.BeginVisit();
     TaggedLink* link = &head;
     TaggedNode* node = link->Node();
@@ -18769,7 +18763,7 @@ struct TaggedLink
     }
 };
 
-struct EventSender;
+struct hknpWorld;
 struct EventData;
 struct hknpMotionId { uint32_t m_value; };
 
@@ -18778,7 +18772,7 @@ class Observer
 public:
     virtual ~Observer();
     virtual void Reset();
-    virtual void Notify(EventSender* sender, EventData* event, hknpMotionId reason);
+    virtual void Notify(hknpWorld* sender, EventData* event, hknpMotionId reason);
     TaggedLink next;
 };
 
@@ -18786,10 +18780,10 @@ struct hkSignal3_hknpWorld_ptr_hknpMotionCinfo_ptr_hknpMotionId
 {
     TaggedLink head;
 
-    void hkSignal3_hknpWorld_hknpMotionCinfo_hknpMotionId_fire(EventSender* sender, EventData* event, hknpMotionId reason);
+    void hkSignal3_hknpWorld_hknpMotionCinfo_hknpMotionId_fire(hknpWorld* sender, EventData* event, hknpMotionId reason);
 };
 
-void hkSignal3_hknpWorld_ptr_hknpMotionCinfo_ptr_hknpMotionId::hkSignal3_hknpWorld_hknpMotionCinfo_hknpMotionId_fire(EventSender* p0, EventData* p1, hknpMotionId p2)
+void hkSignal3_hknpWorld_ptr_hknpMotionCinfo_ptr_hknpMotionId::hkSignal3_hknpWorld_hknpMotionCinfo_hknpMotionId_fire(hknpWorld* p0, EventData* p1, hknpMotionId p2)
 {
     head.m_slots &= ~uintptr_t(2);
     head.m_slots |= 1;
@@ -20097,7 +20091,7 @@ struct Constraint
 
 void hknpConstraint_scalar_deleting_dtor(Constraint*, unsigned int);
 
-struct ConstraintManager
+struct hknpConstraintManager
 {
     void* m_world;
     Constraint* m_constraintBuffer;
@@ -20111,7 +20105,7 @@ struct ConstraintManager
 };
 
 // src: PC_PDB_2019 0x1414d3240
-void hknpConstraintManager_destroyConstraint(ConstraintManager* manager, ConstraintId id)
+void hknpConstraintManager_destroyConstraint(hknpConstraintManager* manager, ConstraintId id)
 {
     Constraint* constraint = &manager->m_constraintBuffer[id.m_value];
     hknpConstraint_scalar_deleting_dtor(constraint, 0);
@@ -21589,16 +21583,14 @@ int hkSignal1_MemberSlot_matchMethod_hknpMaterialId(void* a, void* b, int c)
 // @f4 0x1414d4580  Havok/physics/physics/dynamics/constraint/hknpConstraintManager.inl:10
 void hknpConstraintManager_Iterator_next(int64_t *self)
 {
-  uint32_t value1;
-
-  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  uint32_t value1 = *(int *)((int64_t)self + 0xc) + 1;
   *(uint32_t *)((int64_t)self + 0xc) = value1;
   if (value1 < ((uint32_t *)self)[2]) {
     do {
       if (*(int *)((uint64_t)value1 * 0x38 + *self) != 0x7fffffff) {
         return;
       }
-      value1 = value1 + 1;
+      ++value1;
       *(uint32_t *)((int64_t)self + 0xc) = value1;
     } while (value1 < ((uint32_t *)self)[2]);
   }

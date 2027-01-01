@@ -189,7 +189,7 @@ void WaterShaderData::Initialize()
 }   // namespace ns_WaterShaderData_Initialize
 
 // @f4 0x1404885d0  shared/tesforms/world/TESWaterForm.cpp:726
-struct WaterVisualData {
+struct WaterShaderData {
     float MaxDepth;
     uint32_t ShallowWaterColor;
     uint32_t DeepWaterColor;
@@ -243,7 +243,8 @@ struct WaterVisualData {
     uint8_t SsrEnabled;
 };
 
-struct WaterRecordReader {
+namespace BSStreamer {
+struct ScrapStreamer {
     const uint8_t* BufferA;
     uint32_t uiSize;
     const uint8_t* pLoc;
@@ -269,8 +270,9 @@ struct WaterRecordReader {
         return static_cast<uint32_t>(pLoc - BufferA) < uiSize;
     }
 };
+}
 
-void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
+void WaterShaderData_LoadFrom(WaterShaderData* water, BSStreamer::ScrapStreamer& reader)
 {
     if (reader.usVersion < 120) {
         reader.Skip(16);
@@ -973,9 +975,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
 {
-    uint32_t uitempInt;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apSpell);
-    uitempInt = value1;
+    uint32_t uitempInt = value1;
     if (value1 == 0) {
         return;
     }
@@ -988,7 +989,6 @@ void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(SpellItem_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(apSpell) = callResult4;
-    return;
 }
 }   // namespace ns_TESWaterForm_InitSpellItem
 

@@ -85,7 +85,7 @@ int JobListManager_QNumJobListManagerThreads()
 {
     if ((S38_JobListManager & 1) == 0)
     {
-        S38_JobListManager = S38_JobListManager | 1;
+        S38_JobListManager |= 1;
         numJobsListManagerThreadsC = 6;
         return 6;
     }
@@ -416,7 +416,6 @@ void BreakableFXManager_Update();
 void JobListManager_BreakableFXManager(void*)
 {
     BreakableFXManager_Update();
-    return;
 }
 }   // namespace ns_JobListManager_BreakableFXManager
 
@@ -675,7 +674,6 @@ void BGSDestructibleObjectForm_UpdateDestructibleObjects();
 void JobListManager_Destructible(void*)
 {
     BGSDestructibleObjectForm_UpdateDestructibleObjects();
-    return;
 }
 }   // namespace ns_JobListManager_Destructible
 
@@ -792,7 +790,6 @@ void hknpBSWorld_ProcessDeferredCommands();
 void JobListManager_RunDeferredHavokPhysicsCommands(void*)
 {
     hknpBSWorld_ProcessDeferredCommands();
-    return;
 }
 }   // namespace ns_JobListManager_RunDeferredHavokPhysicsCommands
 
@@ -1346,7 +1343,6 @@ void DeferredDeleter_DeleteTempEffects();
 void JobListManager_MemCleanup_TempEffects(void*)
 {
     DeferredDeleter_DeleteTempEffects();
-    return;
 }
 }   // namespace ns_JobListManager_MemCleanup_TempEffects
 
@@ -1408,7 +1404,6 @@ void BSThreadStagesManager_SetThreadStage();
 void JobListManager_SetThreadStageJob(void)
 {
     BSThreadStagesManager_SetThreadStage();
-    return;
 }
 }   // namespace ns_JobListManager_SetThreadStageJob
 
@@ -1421,9 +1416,9 @@ extern uint64_t pPlayer;
 bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 {
     bool bplayerCloth;
-    if (!(apTransformSet == 0)) {
+    if (apTransformSet != 0) {
         const uint32_t value121 = *reinterpret_cast<const uint32_t*>(apTransformSet + 0x188);
-        if (!(value121 == 0xffffffffu)) {
+        if (value121 != 0xffffffffu) {
             const uint64_t value231 = *reinterpret_cast<const uint64_t*>(apTransformSet + 0x88);
             const uint64_t value351 = pPlayer;
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value231 + (static_cast<uint64_t>(value121) * 8));
@@ -1714,7 +1709,6 @@ void TESObjectCELL_PerformQueuedChildAttaches();
 void JobListManager_lambda_7f910135_helper_func_cdecl(void)
 {
     TESObjectCELL_PerformQueuedChildAttaches();
-    return;
 }
 }   // namespace ns_JobListManager_lambda_7f910135_helper_func_cdecl
 
@@ -1825,7 +1819,6 @@ namespace ns_JobListManager_ManagerJL_ctor {
 // src: PC_PDB_2019 0x140cbf580
 // JobListManager::ManagerJL::ManagerJL (Game/Misc/JobListManager.cpp): a job list that signals its own "jobs done"
 // event flag, with no end function yet.
-
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* lpEventAttributes, int bManualReset,
                                                               int bInitialState, const char* lpName);
 
@@ -1834,7 +1827,6 @@ class BSEventFlag
 {
 public:
     BSEventFlag() { hEvent = CreateEventA(0, 0, 0, 0); }
-
     void* hEvent;
 };
 
@@ -1846,7 +1838,6 @@ namespace BSJobs
     public:
         JobList(const BSFixedString& arName, unsigned char aPriority, unsigned int aNumThreads, unsigned int auiMaxJobs,
                 unsigned int auiMaxSyncs, bool abStatic, BSEventFlag* apDoneFlag, bool abUnk);
-
         void* pImpl;   // 00
     };
 }
@@ -1861,7 +1852,6 @@ namespace JobListManager
     public:
         ManagerJL(const BSFixedString& arName, unsigned char aPrioritiy, unsigned int aNumThreads, unsigned int auiMaxJobs,
                   unsigned int auiMaxSyncs, bool abStatic);
-
         BSEventFlag JobsDone;        // 08
         const JOBFUNC* pEndFunc;     // 10
     };
@@ -2283,9 +2273,9 @@ void BSResource_REntryCache_Destroy_BSShaderData(void* unused, void* apEntry)
     BSResource_EntryBase_dtor((LocalOwnedObject*)apEntry);
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)apEntry, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BSShaderData
 

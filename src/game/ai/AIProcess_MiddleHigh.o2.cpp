@@ -990,7 +990,7 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_dtor(BSTArray_EquippedItem* apA
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value9 = cur;
         }
@@ -1175,7 +1175,7 @@ void AIPerkData_dtor(uint64_t self)
     for (;;) {
         loopValue1 = (loopValue1 - 0x18);
         const uint64_t value361 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value361 == static_cast<uint64_t>(0))) {
+        if (value361 != static_cast<uint64_t>(0)) {
             BSTArrayHeapAllocator_Deallocate(loopValue1);
             *reinterpret_cast<uint32_t*>(loopValue1 + 0x10) = 0;
         }
@@ -2023,9 +2023,9 @@ unsigned int BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add(Object* apThi
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
 	if (v1)
 	{
 	v1->u0 = 0;
@@ -2680,14 +2680,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ActorInventoryEvent;
 class BSTEventSource_ActorInventoryEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ActorInventoryEvent* source) = 0;
+    virtual int ProcessEvent(const ActorInventoryEvent* event, BSTEventSource_ActorInventoryEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2700,12 +2700,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ActorInventoryEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ActorInventoryEvent_Notify(const ActorInventoryEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ActorInventoryEvent::BSTEventSource_ActorInventoryEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ActorInventoryEvent::BSTEventSource_ActorInventoryEvent_Notify(const ActorInventoryEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -3222,7 +3222,7 @@ extern "C" void* hkArray_hknpMotionCinfo_hkContainerHeapAllocator_expandOne(hkAr
         hknpMotionCinfo_ctor(item);
     }
     void* result = reinterpret_cast<uint8_t*>(self->m_data) + static_cast<int64_t>(self->m_size) * 0x70;
-    self->m_size = self->m_size + 1;
+    ++self->m_size;
     return result;
 }
 }   // namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_expandOne

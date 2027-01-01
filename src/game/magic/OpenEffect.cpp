@@ -117,20 +117,20 @@ public:
 };
 
 // src: RTTI (.?AVOpenEffect@@, an ActiveEffect); fields from this function
-struct OpenEffectView {
+struct OpenEffect {
     uint8_t unk00[0x58];
     OpenEffectTarget* pTarget;   // 58
 };
 
 void* TESObjectREFR_GetLock(OpenEffectReference* reference);       // the reference's lock data
-float ActiveEffect_GetMagnitude(OpenEffectView* effect);               // the effect's magnitude
+float ActiveEffect_GetMagnitude(OpenEffect* effect);               // the effect's magnitude
 int32_t REFR_LOCK_NumericValueToEnum(int32_t level);                      // the lock level's rank
 int32_t TESObjectREFR_GetLockLevel(OpenEffectReference* reference);     // the reference's lock level
 void TESObjectREFR_UnLock(OpenEffectReference* reference);        // unlocks the reference
 
 // src: RTTI (slot 22 of OpenEffect's vtable). Unlocks the target reference when it
 // is locked and the effect's magnitude ranks at least as high as the lock.
-void OpenEffect_Start(OpenEffectView* effect)
+void OpenEffect_Start(OpenEffect* effect)
 {
     OpenEffectReference* ptarget = effect->pTarget->GetTargetStatsObject();
     if (ptarget && !effect->pTarget->MagicTargetIsActor()) {

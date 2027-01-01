@@ -37,19 +37,19 @@ inline void* GameHeapAllocateAligned(size_t size, uint32_t alignment)
 }
 
 class DebrisInstanceNode;
-struct NodeSource;
+struct NiCloningProcess;
 
 DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor(void* memory);
 
 class DebrisInstanceNode
 {
 public:
-    DebrisInstanceNode* NVFlex_DebrisInstanceNode_CreateClone(NodeSource* source);
-    void NVFlex_DebrisInstanceNode_CopyMembers(DebrisInstanceNode* clone, NodeSource* source);
+    DebrisInstanceNode* NVFlex_DebrisInstanceNode_CreateClone(NiCloningProcess* source);
+    void NVFlex_DebrisInstanceNode_CopyMembers(DebrisInstanceNode* clone, NiCloningProcess* source);
 };
 
 // Creates a 16-byte aligned copy of this node and fills it from the source.
-DebrisInstanceNode* DebrisInstanceNode::NVFlex_DebrisInstanceNode_CreateClone(NodeSource* cloneData)
+DebrisInstanceNode* DebrisInstanceNode::NVFlex_DebrisInstanceNode_CreateClone(NiCloningProcess* cloneData)
 {
     void* memory = GameHeapAllocateAligned(0x1f0, 0x10);
     DebrisInstanceNode* node = memory ? NVFlex_DebrisInstanceNode_ctor(memory) : 0;
@@ -359,7 +359,6 @@ void NVFlex_DebrisInstanceNode_CacheWorldTransform(uint64_t);
 DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor_uint64(DebrisInstanceNode* self,uint64_t key,int64_t geom)
 
 {
-  uint64_t value1;
   uint8_t auStackX_8 [8];
 
   BSNiNode_ctor();
@@ -377,8 +376,8 @@ DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor_uint64(DebrisInstanceNode* se
   self->m_data.emissive.g = 0.0f;
   self->m_data.emissive.b = 0.0f;
   self->m_data.emissive.a = 0.0f;
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)((uint64_t)"FLEX"));
-  NiObjectNET_SetName_2((uint64_t)(self),(uint64_t)(value1));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)"FLEX");
+  NiObjectNET_SetName_2((uint64_t)(self),value1);
   BSFixedString_dtor((uint64_t)(auStackX_8));
   NVFlex_DebrisInstanceNode_CacheProperties((uint64_t)(self));
   NVFlex_DebrisInstanceNode_CachePreviousWorldTransform((uint64_t)(self));

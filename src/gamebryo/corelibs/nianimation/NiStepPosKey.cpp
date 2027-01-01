@@ -85,13 +85,13 @@ void NiStepPosKey_Insert();
 
 void NiStepPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_curves[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_ComputeMaxCurvature_address;
-	NiAnimationKey_ms_interps[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_Equal_address;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_FillDerivedVals_address;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiStepPosKey_Insert;
+	NiAnimationKey_ms_curves[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_ComputeMaxCurvature_address;
+	NiAnimationKey_ms_interps[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_Equal_address;
+	NiAnimationKey_ms_fillderived[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_FillDerivedVals_address;
+	NiAnimationKey_ms_inserts[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiStepPosKey_Insert;
 }
 }   // namespace ns_NiStepPosKey_RegisterSupportedFunctions
 
@@ -258,7 +258,6 @@ void NiPosKey_Equal();
 void NiStepPosKey_Equal(void)
 {
     NiPosKey_Equal();
-    return;
 }
 
 // @f4 0x141c51a40  gamebryo/corelibs/nianimation/NiStepPosKey.inl:34

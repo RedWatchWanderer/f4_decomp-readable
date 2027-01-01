@@ -359,7 +359,7 @@ void BSShadowParabolicLight::Accumulate(BSCullingGroup*) {
         kpbculler.SetBackAccumulator(spbackAccum);
         kpbculler.SetAccumulator(spaccum);
         kpbculler.bIgnorePreprocess = true;
-        kpbculler.kCullMode = (bPortalStrict != false) ? 4 : 3;
+        kpbculler.kCullMode = bPortalStrict ? 4 : 3;
         kpbculler.pCompoundFrustum = nullptr;
         kpbculler.m_bCameraRelatedUpdates = false;
         void* pCompoundFrustum = pCullingProcess ? pCullingProcess->pPortalGraphEntry : nullptr;

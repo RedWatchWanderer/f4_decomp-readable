@@ -501,33 +501,32 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
 {
     uint8_t MVar1;
     bool v2;
-    uint8_t *v3;
     uint8_t *this_00;
 
-    v3 = ((uint8_t *)&(InterfaceStrings::QConsoleNativeUIMenu()));
+    uint8_t *v3 = ((uint8_t *)&(InterfaceStrings::QConsoleNativeUIMenu()));
     if (*(int64_t *)arEvent == *(int64_t *)v3) {
-        MVar1 = *(uint8_t *)(arEvent + 8);
+        MVar1 = *(arEvent + 8);
         self[0x54] = MVar1;
         if (MVar1 == (uint8_t)0x0) {
-            ((MainMenu *)(self + -0x228))->UpdateDLCList(false);
+            ((MainMenu *)(self - 0x228))->UpdateDLCList(false);
             return Continue;
         }
     }
     else {
         v3 = ((uint8_t *)&(InterfaceStrings::QCreationClubMenu()));
         if (*(int64_t *)arEvent == *(int64_t *)v3) {
-            if ((arEvent[8] != (uint8_t)0x0) && (((MainMenu *)(self + -0x228))->EnableModManagerMusic(true), arEvent[8] != (uint8_t)0x0)) {
+            if ((arEvent[8] != (uint8_t)0x0) && (((MainMenu *)(self - 0x228))->EnableModManagerMusic(true), arEvent[8] != (uint8_t)0x0)) {
                 return Continue;
             }
             this_00 = ((uint8_t *)&(BSSystemUtility::QInstance()));
             v2 = ((BSSystemUtility *)(this_00))->GetUserSignedIn();
             if (v2) {
-                ((MainMenu *)(self + -0x228))->ShowGamerTagAndIcon(true);
-                ((Scaleform::GFx::Value::ObjectInterface *)(*(uint8_t **)(self + -0x208)))->Invoke((void *)(*(uint8_t **)(self + -0x1f8)), (Scaleform::GFx::Value *)((uint8_t *)0x0), (char const *)("ReturnToMainState"), (Scaleform::GFx::Value const *)((uint8_t *)0x0), 0, (*(uint32_t *)(self + -0x200) & 0x8f) == 10);
+                ((MainMenu *)(self - 0x228))->ShowGamerTagAndIcon(true);
+                ((Scaleform::GFx::Value::ObjectInterface *)(*(uint8_t **)(self - 0x208)))->Invoke((void *)(*(uint8_t **)(self - 0x1f8)), (Scaleform::GFx::Value *)((uint8_t *)0x0), "ReturnToMainState", (Scaleform::GFx::Value const *)((uint8_t *)0x0), 0, (*(uint32_t *)(self - 0x200) & 0x8f) == 10);
             }
-            ((BSSoundHandle *)((uint8_t *)&nsMainMenu_hMainMenuMusicHandle))->FadeOutAndRelease(uMainMenuMusicFadeTimeMS_uValue_str);
+            ((BSSoundHandle *)(&nsMainMenu_hMainMenuMusicHandle))->FadeOutAndRelease(uMainMenuMusicFadeTimeMS_uValue_str);
             nsMainMenu_MusicCategoryApplied = 0;
-            BSStringT_char_260_FixedLengthMemoryManagementPol_Set((uint8_t *)&nsMainMenu_strMainMenuMusicFilename, (char *)(sMainMenuMusic_uValue_str),0);
+            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&nsMainMenu_strMainMenuMusicFilename, (char *)(sMainMenuMusic_uValue_str),0);
             nsMainMenu_MainMusicAttenuation = uMainMenuMusicAttnmB_uValue_str;
             ((BSPlatform::BSBethesdaPlatform *)(BSTSingletonSDMBase_pinstanceS_BSPlatform))->SubmitBizIntClientTrackingEvent((BSPlatform::BizInt::ClientTrackingEventType)(0));
         }
@@ -650,7 +649,7 @@ void MainMenu::ContinueLastSavedGame()
 {
 	bChoseContinue = 1;
 	unsigned char continueLastSavedGame = UISaveLoadManager_ContinueLastSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
-	if ((unsigned char)continueLastSavedGame)
+	if (continueLastSavedGame)
 	{
 	eMainMenuExitCondition = ::MainMenu::MMEC_CONTINUE;
 	AppResourceCaching_Pause();
@@ -1051,15 +1050,14 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 bool MainMenu_CheckSaveDevice()
 {
     uint8_t* v0;
-    int32_t eresult;
     uint8_t* allocate;
-    eresult = UISaveLoadManager_CanSaveOnCurrentDevice((uint8_t*)BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
-    if (((uint32_t)eresult == 1)) {
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    int32_t eresult = UISaveLoadManager_CanSaveOnCurrentDevice((uint8_t*)BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
+    if ((uint32_t)eresult == 1) {
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x10), 0, false);
-        if (((uint64_t)allocate != (uint64_t)0)) {
+        if ((uint64_t)allocate != (uint64_t)0) {
             *(uint32_t*)(allocate + 0x8) = 0;
             *(uint64_t*)(allocate) = (uint64_t)nsMainMenu_DeviceSelectCallback_vftable;
             v0 = allocate;
@@ -1069,7 +1067,7 @@ bool MainMenu_CheckSaveDevice()
         MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameDeviceError, v0, WARN_SAVELOAD, false);
         return false;
     } else {
-        if (((uint32_t)eresult == 2)) {
+        if ((uint32_t)eresult == 2) {
             MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameOutOfDiskSpace, 0, WARN_SAVELOAD, false);
         }
         BGSSaveLoadManager_ConvertSaveGames((uint8_t*)pSaveLoadManager);
@@ -1170,7 +1168,7 @@ void MainMenu::ShowEngagementPrompt()
 
 // @f4 0x1412a2d30  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1181,7 +1179,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int MainMenu_lambda_27ab0f2e_operator_call(void* self, Closable21e* apAlias)
+int MainMenu_lambda_27ab0f2e_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2271,14 +2269,14 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(unsigned __int64, void*, 
 
 void LoginFunctions_Cleanup()
 {
-	if (((unsigned char)(LoginFunctions_ManagerObj_Type >> 6) & 1))
+	if ((unsigned char)(LoginFunctions_ManagerObj_Type >> 6) & 1)
 	{
 	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(LoginFunctions_ManagerObj, &LoginFunctions_ManagerObj, LoginFunctions_ManagerObj_mValue_IValue);
 	LoginFunctions_ManagerObj = 0;
 	}
 	unsigned int v0 = LoginFunctions_LoginObj_Type;
 	LoginFunctions_ManagerObj_Type = 1;
-	if (((unsigned char)(v0 >> 6) & 1))
+	if ((unsigned char)(v0 >> 6) & 1)
 	{
 	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(LoginFunctions_LoginObj, &LoginFunctions_LoginObj, LoginFunctions_LoginObj_mValue_IValue);
 	LoginFunctions_LoginObj = 0;

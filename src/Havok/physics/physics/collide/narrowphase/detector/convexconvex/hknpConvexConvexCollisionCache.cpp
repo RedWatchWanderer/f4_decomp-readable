@@ -323,12 +323,11 @@ void hknpManifoldCollisionCache::fireManifoldDestroyed(hknpSimulationThreadConte
     uint8_t * a4 = (uint8_t *)&cdBodyB;
     uint32_t a5 = (uint32_t)reason;
     struct { uint32_t v; } w_v1;
-    uint32_t *v2;
     int64_t *v3;
     uint32_t *v4;
     int index;
 
-    v2 = *(uint32_t **)(a1 + 0x30);
+    uint32_t *v2 = *(uint32_t **)(a1 + 0x30);
     w_v1.v = *(uint32_t *)(self + 0x24);
     if ((*v2 & w_v1.v) != 0) {
         index = 0;
@@ -338,11 +337,10 @@ void hknpManifoldCollisionCache::fireManifoldDestroyed(hknpSimulationThreadConte
                 v3 = *(int64_t **)(v4 + 4);
                 (*(void (**)(int64_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint32_t))(*v3 + 0x20))(v3,a1,a2,a3,a4,self,a5);
             }
-            index = index + 1;
-            v4 = v4 + 4;
+            ++index;
+            v4 += 4;
         } while (index < (int)v2[1]);
     }
-    return;
 }
 }   // namespace ns_hknpManifoldCollisionCache_fireManifoldDestroyed_hknpConvexConvexCollisionCache
 
@@ -465,7 +463,6 @@ void hknpConvexConvexManifoldCollisionCache::getPointIds(unsigned int * idsOut) 
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t v1;
-    int index;
     uint8_t *v3;
     uint32_t v4;
 
@@ -475,18 +472,17 @@ void hknpConvexConvexManifoldCollisionCache::getPointIds(unsigned int * idsOut) 
     else {
         v4 = *(int *)(self + 0x70) * 0x4b ^ *(int *)(self + 0x74) * 0xd;
     }
-    index = 0;
+    int index = 0;
     if (self[0x3b] > 0) {
         v3 = self + 0x58;
         do {
             v1 = *v3;
-            index = index + 1;
-            *idsOut = (uint8_t)v1 ^ v4;
-            v3 = v3 + 1;
-            idsOut = idsOut + 1;
-        } while (index < (int)(uint32_t)(uint8_t)self[0x3b]);
+            ++index;
+            *idsOut = v1 ^ v4;
+            ++v3;
+            ++idsOut;
+        } while (index < (int)(uint32_t)self[0x3b]);
     }
-    return;
 }
 }   // namespace ns_hknpConvexConvexManifoldCollisionCache_getPointIds
 

@@ -771,12 +771,12 @@ void* BSScript_BoundScript_SimpleValue_DestructValue(void*);
 
 void BSScript_BoundScript_RemoveProperty(Object* apArg1, unsigned int auiPropIndex)
 {
-    if ((unsigned int)auiPropIndex < ((unsigned int)((unsigned int)apArg1->m10 >> 3)))
+    if (auiPropIndex < ((unsigned int)apArg1->m10 >> 3))
     {
-        if (((unsigned int)(auiPropIndex + 1)) < ((unsigned int)((unsigned int)apArg1->m10 >> 3)))
+        if ((auiPropIndex + 1) < ((unsigned int)apArg1->m10 >> 3))
         {
-            Object2* sub = (Object2*)((uint8_t*)apArg1 + (((unsigned __int64)(unsigned int)(((unsigned int)apArg1->m10 >> 3) - 1)) << 5));
-            Object3* sub2 = (Object3*)((uint8_t*)apArg1 + (((unsigned __int64)(unsigned int)auiPropIndex) << 5));
+            Object2* sub = (Object2*)((uint8_t*)apArg1 + (((unsigned __int64)(((unsigned int)apArg1->m10 >> 3) - 1)) << 5));
+            Object3* sub2 = (Object3*)((uint8_t*)apArg1 + (((unsigned __int64)auiPropIndex) << 5));
             BSFixedString_operator_assign(&sub2->m18, &sub->m18, auiPropIndex);
             void* p1 = &sub->m20;
             void* p2 = &sub2->m20;
@@ -789,8 +789,8 @@ void BSScript_BoundScript_RemoveProperty(Object* apArg1, unsigned int auiPropInd
                 }
             }
             unsigned __int64 value6 = ((unsigned __int64)(((unsigned int)apArg1->m10 >> 3) - 1)) << 5;
-            BSScript_BoundScript_SimpleValue_DestructValue((uint8_t*)&apArg1->m20 + (((unsigned __int64)(((unsigned int)apArg1->m10 >> 3) - 1)) << 5));
-            BSFixedString_dtor((uint8_t*)&apArg1->m18 + value6);
+            BSScript_BoundScript_SimpleValue_DestructValue(&apArg1->m20 + (((unsigned __int64)(((unsigned int)apArg1->m10 >> 3) - 1)) << 5));
+            BSFixedString_dtor(&apArg1->m18 + value6);
         }
         apArg1->m10 = (((unsigned int)apArg1->m10 >> 3) * 8 - 8) | (apArg1->m10 & 7);
     }
@@ -836,10 +836,10 @@ void BSScript_BoundScript_SimpleValue_DestructValue(void*);
 
 unsigned char BoundScript::ReplaceProperty(unsigned int auiPropToReplaceIndex, void* asNewPropName, Object3* aNewPropValue)
 {
-    bool value10 = ((unsigned int)auiPropToReplaceIndex < ((unsigned int)((unsigned int)m10 >> 3)));
+    bool value10 = (auiPropToReplaceIndex < ((unsigned int)m10 >> 3));
     if (value10 != 0)
     {
-        Object2* rproperty = (Object2*)((uint8_t*)this + (((unsigned __int64)(unsigned int)auiPropToReplaceIndex) << 5));
+        Object2* rproperty = (Object2*)((uint8_t*)this + (((unsigned __int64)auiPropToReplaceIndex) << 5));
         BSFixedString_operator_assign(&rproperty->m18, asNewPropName, asNewPropName, aNewPropValue);
         int value3 = rproperty->m20;
         rproperty->m20 = aNewPropValue->m0;
@@ -2819,7 +2819,6 @@ void BSTHashMapBase_GetAt_BoundScript(uint64_t self, ConstIterator* aWhere, uint
         return;
     }
     BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (reinterpret_cast<uint64_t>(&value3->Value)));
-    return;
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BoundScript
 
@@ -2847,7 +2846,6 @@ void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t self, ConstIterator* aWh
         return;
     }
     BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (reinterpret_cast<uint64_t>(&value3->Value)));
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SimpleValue
 
@@ -3001,14 +2999,11 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uint32_t auiIndex,layout::BSTBTreePolicy_EntryAccum* arAccum)
 
 {
-  int64_t value1;
-
-  value1 = self + (uint64_t)auiIndex * 8;
+  int64_t value1 = self + (uint64_t)auiIndex * 8;
   if (value1 != 0) {
     BSFixedString_ctor_2((uint64_t)(value1),(uint64_t)(arAccum));
   }
   *(uint64_t *)(self + 0x30 + (uint64_t)(auiIndex + 1) * 8) = reinterpret_cast<uint64_t>(arAccum->pNode);
-  return;
 }
 
 // @f4 0x142701960  bscore/bstbtree.h:883

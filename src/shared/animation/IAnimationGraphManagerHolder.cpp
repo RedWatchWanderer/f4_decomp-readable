@@ -336,7 +336,7 @@ public:
 bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRead& arReadFrom)
 {
     Holder* self = (Holder*)this;
-    IAnimationStreamRead* arRead = (IAnimationStreamRead*)&arReadFrom;
+    IAnimationStreamRead* arRead = &arReadFrom;
     BSAnimationGraphManager* spmanager = 0;
     self->GetAnimationGraphManagerImpl(&spmanager);
     self->PreLoadAnimationGraphManager(&spmanager);
@@ -542,7 +542,6 @@ void IAnimationGraphManagerHolder_GetGraphVariableHelper_NiPoint3();
 void IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString(void)
 {
     IAnimationGraphManagerHolder_GetGraphVariableHelper_NiPoint3();
-    return;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString
 
@@ -585,7 +584,6 @@ void IAnimationGraphManagerHolder_SetGraphVariableHelper_NiPoint3();
 void IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(void)
 {
     IAnimationGraphManagerHolder_SetGraphVariableHelper_NiPoint3();
-    return;
 }
 
 // @f4 0x14081d440  shared/animation/IAnimationGraphManagerHolder.cpp:308
@@ -594,7 +592,6 @@ void IAnimationGraphManagerHolder_SetGraphVariableHelper_NiQuaternion();
 void IAnimationGraphManagerHolder_SetGraphVariable_NiQuaternion(void)
 {
     IAnimationGraphManagerHolder_SetGraphVariableHelper_NiQuaternion();
-    return;
 }
 
 // @f4 0x14081d450  shared/animation/IAnimationGraphManagerHolder.cpp:315
@@ -604,7 +601,6 @@ void IAnimationGraphManagerHolder_SetAnimationGraphTargets();
 void IAnimationGraphManagerHolder_Retarget3D(void)
 {
     IAnimationGraphManagerHolder_SetAnimationGraphTargets();
-    return;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_Retarget3D
 
@@ -1057,10 +1053,8 @@ static inline void ReleaseHandle(RefCountedHandle* handle)
 
 void IAnimationGraphManagerHolder_ClearAnimationGraphManager(DataSource* source)
 {
-    RefCountedHandle* first;
-    RefCountedHandle* second;
-    second = 0;
-    first = 0;
+    RefCountedHandle* second = 0;
+    RefCountedHandle* first = 0;
 
     source->GetAnimationGraphManagerImpl(&first);
 
@@ -1295,7 +1289,6 @@ void IAnimationGraphManagerHolder_GetGraphVariableHelper_bool();
 void IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_bool(void)
 {
     IAnimationGraphManagerHolder_GetGraphVariableHelper_bool();
-    return;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_bool
 
@@ -1306,7 +1299,6 @@ void IAnimationGraphManagerHolder_GetGraphVariableHelper_int();
 void IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_int(void)
 {
     IAnimationGraphManagerHolder_GetGraphVariableHelper_int();
-    return;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_int
 
@@ -1316,7 +1308,6 @@ void IAnimationGraphManagerHolder_GetGraphVariableHelper_float();
 void IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_float(void)
 {
     IAnimationGraphManagerHolder_GetGraphVariableHelper_float();
-    return;
 }
 
 // @f4 0x14081e1d0  shared/animation/IAnimationGraphManagerHolder.cpp:255
@@ -1788,7 +1779,7 @@ void IAnimationGraphManagerLoadingTask::SetDefaultTargets()
 }   // namespace ns_IAnimationGraphManagerLoadingTask_SetDefaultTargets
 
 // @f4 0x14081ead0  shared/animation/IAnimationGraphManagerHolder.cpp:834
-struct LockedObject
+struct IAnimationGraphManagerLoadingTask
 {
     uint8_t unk000[0x310];
     uint32_t uiState;
@@ -1796,9 +1787,9 @@ struct LockedObject
 
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
-void BackgroundProcessThread_AddTask(void* manager, LockedObject* object);
+void BackgroundProcessThread_AddTask(void* manager, IAnimationGraphManagerLoadingTask* object);
 
-void IAnimationGraphManagerLoadingTask_DoOnCollectionFinished(LockedObject* object)
+void IAnimationGraphManagerLoadingTask_DoOnCollectionFinished(IAnimationGraphManagerLoadingTask* object)
 {
     if (object->uiState == 0 &&
         _InterlockedCompareExchange((long*)&object->uiState, 1, 0) == 0)
@@ -3663,7 +3654,7 @@ void* IAnimationGraphManagerLoadingTask_scalar_deleting_dtor(Object* apArg1, int
         {
             sub->m0 = 0;
         }
-        cur = cur - 1;
+        --cur;
         cur2 = sub;
     } while ((cur) >= 0);
     BShkbHkxDB_QueuedHandles_dtor(apArg1, apArg2, cur);

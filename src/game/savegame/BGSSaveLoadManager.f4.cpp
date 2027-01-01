@@ -1432,7 +1432,7 @@ public:
         if (index != -1) {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
             if (InsertUninitialized(functor, data, capacity, index, sizeof(entry))) {
-                new (Entries() + static_cast<unsigned>(index)) BGSSaveLoadFileEntry*(entry);
+                new (Entries() + index) BGSSaveLoadFileEntry*(entry);
             }
         }
     }

@@ -178,19 +178,19 @@ struct BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch
     void* pAddress;      // 08
 };
 
-struct BSFaceGenMorphDataHead_ApplyDynamicMorph_MorphOwner;
+struct BSFaceGenMorphDataHead;
 struct BSFaceGenMorphDataHead_ApplyDynamicMorph_Morph;
 
 BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch* CompactingStore_Accessor_ctor(BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch* scratch) throw();
 void CompactingStore_Accessor_dtor(BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch* scratch) throw();
-BSFaceGenMorphDataHead_ApplyDynamicMorph_Morph* BSFaceGenMorphDataHead_GetDynamicMorph(BSFaceGenMorphDataHead_ApplyDynamicMorph_MorphOwner* owner, BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch* scratch, const void* name) throw();
+BSFaceGenMorphDataHead_ApplyDynamicMorph_Morph* BSFaceGenMorphDataHead_GetDynamicMorph(BSFaceGenMorphDataHead* owner, BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch* scratch, const void* name) throw();
 void BSFaceGenMorph_ApplyMorphsToBase(int count, BSFaceGenMorphDataHead_ApplyDynamicMorph_Morph** morphs, float* values, void* target) throw();
 void BSFaceGenMorph_ApplyMorphs(int count, BSFaceGenMorphDataHead_ApplyDynamicMorph_Morph** morphs, float* weights, float* values, void* target) throw();
 
 inline BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch::BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch() { CompactingStore_Accessor_ctor(this); }
 inline BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch::~BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch() { CompactingStore_Accessor_dtor(this); }
 
-bool BSFaceGenMorphDataHead_ApplyDynamicMorph(BSFaceGenMorphDataHead_ApplyDynamicMorph_MorphOwner* owner, const void* arMorphName, BSTriShape* apGeom, float afModifier, bool abApplyToBase)
+bool BSFaceGenMorphDataHead_ApplyDynamicMorph(BSFaceGenMorphDataHead* owner, const void* arMorphName, BSTriShape* apGeom, float afModifier, bool abApplyToBase)
 {
     bool applied = false;
     BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch maccess;
@@ -459,9 +459,11 @@ void* BSFaceGenMorphDataHead::FindRecord(void* arAccessor, uint8_t aeMatchingInd
 namespace ns_BSFaceGenMorphDataHead_GetDynamicMorph {
 
 class ModelDatabase;
-class ModelOwner;
-BSFixedString* FffTriFileDataS_GetDiffMorph(ModelDatabase* database, ModelOwner* owner, uint32_t index);
-BSFixedString* FffTriFileDataS_GetStatMorph(ModelDatabase* database, ModelOwner* owner, uint32_t index);
+namespace CompactingStore {
+class Accessor;
+}
+BSFixedString* FffTriFileDataS_GetDiffMorph(ModelDatabase* database, CompactingStore::Accessor* owner, uint32_t index);
+BSFixedString* FffTriFileDataS_GetStatMorph(ModelDatabase* database, CompactingStore::Accessor* owner, uint32_t index);
 
 struct BSFaceGenMorphDataHead {
     uint8_t unk00[0x10];
@@ -475,11 +477,11 @@ struct BSFaceGenMorphDataHead {
     };
     uint32_t DynamicMorphA_iSize;
 
-    BSFixedString* GetDynamicMorph(ModelOwner* owner, const BSFixedString* key) const;
+    BSFixedString* GetDynamicMorph(CompactingStore::Accessor* owner, const BSFixedString* key) const;
 };
 
 // Finds the listed model whose key equals key; indices below 0xb0 are primary, 0xb0 to 0xfe secondary.
-BSFixedString*BSFaceGenMorphDataHead::GetDynamicMorph(ModelOwner* arAccessor, const BSFixedString* arMorphName) const {
+BSFixedString*BSFaceGenMorphDataHead::GetDynamicMorph(CompactingStore::Accessor* arAccessor, const BSFixedString* arMorphName) const {
     for (uint32_t I = 0; I < DynamicMorphA_iSize; ++I) {
         const uint8_t* bytes = (flags & 0x80000000) ? localBytes : DynamicMorphA_ExtendedBuffer_Core_Buffer;
         uint32_t index = bytes[I];

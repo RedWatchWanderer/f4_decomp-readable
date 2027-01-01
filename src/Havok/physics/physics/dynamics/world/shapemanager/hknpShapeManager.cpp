@@ -1764,7 +1764,7 @@ Info* hkSignal1_unsubscribe_uchar(Signal* self, Info* object,
 
 // @f4 0x141750550  Havok/common/base/types/hkSignalSlots.hxx:110
 namespace ns_hkSignal0_unsubscribe {
-class Signal {
+class hkSignal0 {
 };
 
 class Info {
@@ -1774,11 +1774,11 @@ struct BoolResult {
     unsigned char value;
 };
 
-extern "C" void hkSignal_unsubscribeInternal(Signal* self, Info* object,
+extern "C" void hkSignal_unsubscribeInternal(hkSignal0* self, Info* object,
                               void* method, BoolResult* out, int flags);
 
 // src: PC_PDB_2019 0x141750550 (hkSignal0::unsubscribe; name template-bound)
-Info* hkSignal0_unsubscribe(Signal* self, Info* object,
+Info* hkSignal0_unsubscribe(hkSignal0* self, Info* object,
                               void* method, unsigned __int64 extra)
 {
     hkSignal_unsubscribeInternal(self, object, method, (BoolResult*)&extra, 8);
@@ -1807,11 +1807,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSignal1_MemberSlot_operator_new_uchar(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
-  return;
 }
 }   // namespace ns_hkSignal1_MemberSlot_operator_new_uchar
 
@@ -1822,11 +1819,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSignal0_MemberSlot_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
-  return;
 }
 }   // namespace ns_hkSignal0_MemberSlot_operator_new
 
@@ -1837,11 +1831,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpShapeManager_MutableShapeInfo_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
-  return;
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_operator_new
 
@@ -1855,10 +1846,9 @@ void hkSignal1_MemberSlot_operator_delete_uchar(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkSignal1_MemberSlot_operator_delete_uchar
 
@@ -1872,10 +1862,9 @@ void hkSignal0_MemberSlot_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkSignal0_MemberSlot_operator_delete
 
@@ -1948,7 +1937,7 @@ uint64_t * hkSignal1_MemberSlot_scalar_deleting_dtor_uchar(uint64_t *argument1,u
 
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x20);
   }
   return argument1;
@@ -1967,7 +1956,7 @@ uint64_t * hkSignal0_MemberSlot_scalar_deleting_dtor(uint64_t *argument1,uint64_
 
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x20);
   }
   return argument1;
@@ -2028,7 +2017,7 @@ uint64_t * hkSignal0_Slot_scalar_deleting_dtor(uint64_t *argument1,uint64_t argu
 
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;

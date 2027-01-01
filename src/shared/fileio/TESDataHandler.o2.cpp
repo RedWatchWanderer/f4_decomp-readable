@@ -208,7 +208,7 @@ namespace ns_TESFile_GetFileData {
     struct TESFile { char m_pad[1];
     TESFile* GetFileData();
 };
-TESFile* TESFile::GetFileData() { return (TESFile*)(this + 0x308); }
+TESFile* TESFile::GetFileData() { return this + 0x308; }
 }   // namespace ns_TESFile_GetFileData
 
 // @f4 0x140128bb0  shared/fileio/TESFile.h:802
@@ -243,7 +243,7 @@ namespace ns_TESDataHandler_GetFileList {
     struct TESDataHandler { char m_pad[1];
     TESDataHandler* GetFileList();
 };
-TESDataHandler* TESDataHandler::GetFileList() { return (TESDataHandler*)(this + 0xfb0); }
+TESDataHandler* TESDataHandler::GetFileList() { return this + 0xfb0; }
 }   // namespace ns_TESDataHandler_GetFileList
 
 // @f4 0x140128c00  shared/fileio/TESFile.h:216
@@ -352,14 +352,14 @@ unsigned int TESFile::GetFileSize()
 
 // @f4 0x140128c10  shared/formcomponents/TESActorBaseData.h:203
 // Stand-in for the object whose flags word sits at offset 8.
-struct LocalS {
+struct TESActorBaseData {
     int unk00;
     int unk04;
     int actorData_iActorBaseFlags;
 };
 
 // Returns true when any of the given mask bits is set in the flags word.
-bool TESActorBaseData_GetFlagBit(LocalS* self, int aiFlag) { return (self->actorData_iActorBaseFlags & aiFlag) != 0; }
+bool TESActorBaseData_GetFlagBit(TESActorBaseData* self, int aiFlag) { return (self->actorData_iActorBaseFlags & aiFlag) != 0; }
 
 // @f4 0x140128c20  shared/fileio/TESFile.h:198
 namespace ns_TESFile_GetFormCount {
@@ -484,7 +484,7 @@ namespace ns_TESFile_GetFormData {
     struct TESFile { char m_pad[1];
     TESFile* GetFormData();
 };
-TESFile* TESFile::GetFormData() { return (TESFile*)(this + 0x29c); }
+TESFile* TESFile::GetFormData() { return this + 0x29c; }
 }   // namespace ns_TESFile_GetFormData
 
 // @f4 0x140128c40  gamebryo/corelibs/nimain/nitlistbase.inl:48
@@ -729,10 +729,9 @@ uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_
 {
     int v1;
     uint8_t *originalReference;
-    layout::BGSInventoryItem_Stack* v3;
     uint64_t home_8;
 
-    v3 = a2->spStackData.pPtr;
+    layout::BGSInventoryItem_Stack* v3 = a2->spStackData.pPtr;
     do {
         if (v3 == 0) break;
         originalReference = ExtraDataList_GetOriginalReference(acc_0x18_0((uint8_t *)(v3)),(uint8_t *)(&home_8));
@@ -789,7 +788,7 @@ unsigned int BSSystemFile_GetSizeOfFile(unsigned __int64 apcPath, Arg1* auiSize)
 	if (!(File.uiFlags & 0x3fffffff))
 	{
 	unsigned int doGetSize = BSSystemFile_DoGetSize(&File, auiSize);
-	unsigned int v0 = (unsigned int)doGetSize;
+	unsigned int v0 = doGetSize;
 	unsigned int v1 = (File.uiFlags & 0x80000000) | v0;
 	File.uiFlags = v1;
 	v3 = v0;
@@ -1312,14 +1311,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class AnimationDataCleanupEvent;
 class BSTEventSource_AnimationDataCleanupEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_AnimationDataCleanupEvent* source) = 0;
+    virtual int ProcessEvent(const AnimationDataCleanupEvent* event, BSTEventSource_AnimationDataCleanupEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1332,12 +1331,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_AnimationDataCleanupEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_AnimationDataCleanupEvent_Notify(const AnimationDataCleanupEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_AnimationDataCleanupEvent::BSTEventSource_AnimationDataCleanupEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_AnimationDataCleanupEvent::BSTEventSource_AnimationDataCleanupEvent_Notify(const AnimationDataCleanupEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1454,14 +1453,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class AnimationDataSetupEvent;
 class BSTEventSource_AnimationDataSetupEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_AnimationDataSetupEvent* source) = 0;
+    virtual int ProcessEvent(const AnimationDataSetupEvent* event, BSTEventSource_AnimationDataSetupEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1474,12 +1473,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_AnimationDataSetupEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_AnimationDataSetupEvent_Notify(const AnimationDataSetupEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_AnimationDataSetupEvent::BSTEventSource_AnimationDataSetupEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_AnimationDataSetupEvent::BSTEventSource_AnimationDataSetupEvent_Notify(const AnimationDataSetupEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1596,14 +1595,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BGSHotloadCompletedEvent;
 class BSTEventSource_BGSHotloadCompletedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BGSHotloadCompletedEvent* source) = 0;
+    virtual int ProcessEvent(const BGSHotloadCompletedEvent* event, BSTEventSource_BGSHotloadCompletedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1616,12 +1615,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BGSHotloadCompletedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BGSHotloadCompletedEvent_Notify(const BGSHotloadCompletedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BGSHotloadCompletedEvent::BSTEventSource_BGSHotloadCompletedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BGSHotloadCompletedEvent::BSTEventSource_BGSHotloadCompletedEvent_Notify(const BGSHotloadCompletedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1738,14 +1737,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class TESDataHandlerPostBuildFileListEvent;
 class BSTEventSource_TESDataHandlerPostBuildFileListEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_TESDataHandlerPostBuildFileListEvent* source) = 0;
+    virtual int ProcessEvent(const TESDataHandlerPostBuildFileListEvent* event, BSTEventSource_TESDataHandlerPostBuildFileListEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1758,12 +1757,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_TESDataHandlerPostBuildFileListEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_TESDataHandlerPostBuildFileListEvent_Notify(const TESDataHandlerPostBuildFileListEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_TESDataHandlerPostBuildFileListEvent::BSTEventSource_TESDataHandlerPostBuildFileListEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_TESDataHandlerPostBuildFileListEvent::BSTEventSource_TESDataHandlerPostBuildFileListEvent_Notify(const TESDataHandlerPostBuildFileListEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2231,13 +2230,13 @@ struct RefObject
     long uiRefCount;
 };
 
-struct SourceObject
+struct GameVM
 {
     uint8_t unk00[0xB0];
     RefObject* pImpl;
 };
 
-void GameVM_QVM(SourceObject* source, RefObject** slot)
+void GameVM_QVM(GameVM* source, RefObject** slot)
 {
     RefObject* incoming = source->pImpl;
     RefObject* previous = *slot;

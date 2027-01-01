@@ -233,14 +233,14 @@ void hkMatrix3f::setMul(const __m128* scale, const hkMatrix3f& a)
 
 // @f4 0x14169cd60  Havok/common/base/math/matrix/hkMatrix3f.cpp:129
 namespace ns_hkMatrix3f_addMul {
-struct PackedVector3 {
+struct hkMatrix3f {
     __m128 m_col0;
     __m128 m_col1;
     __m128 m_col2;
 };
 
 // src: reasoned name from accumulating three packed components after scaling them lane by lane.
-void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, const PackedVector3* a)
+void AccumulateScaledPackedVector3(hkMatrix3f* sum, const __m128* scale, const hkMatrix3f* a)
 {
     sum->m_col0 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col0), sum->m_col0);
     sum->m_col1 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col1), sum->m_col1);
@@ -420,7 +420,6 @@ void hkMatrix3f_invertSymmetric_2();
 void hkMatrix3f_invertSymmetric_3(void)
 {
     hkMatrix3f_invertSymmetric_2();
-    return;
 }
 
 // @f4 0x14169dd70  Havok/common/base/math/matrix/hkMatrix3f.cpp:281
@@ -432,7 +431,6 @@ struct SchurMatrix
     uint32_t p;
     uint32_t q;
     double s;
-
 };
 
 void constructSchurMatrixUnchecked_hkMatrix3f(const hkMatrix3f& M, int p, int q, SchurMatrix& S)
@@ -447,14 +445,13 @@ void constructSchurMatrixUnchecked_hkMatrix3f(const hkMatrix3f& M, int p, int q,
     float ratio =
         (matrix[(int64_t)q + (int64_t)q * 4] -
          matrix[(int64_t)p + (uint64_t)p * 4]) /
-        (*(matrix + (int64_t)p + (int)q * 4) * 2.0f);
+        (*(matrix + (int64_t)p + q * 4) * 2.0f);
 
     float temp = ratio * ratio + one;
     __m128 rootVector = _mm_sqrt_ss(_mm_load_ss(&temp));
     float root = _mm_cvtss_f32(rootVector);
 
-    float tangent;
-    tangent = (ratio >= 0.0f) ? one / (root + ratio) : one / (ratio - root);
+    float tangent = (ratio >= 0.0f) ? one / (root + ratio) : one / (ratio - root);
     float normTemp = tangent * tangent + one;
     __m128 normRootVector = _mm_sqrt_ss(_mm_load_ss(&normTemp));
     __m128 scaleVector = _mm_div_ss(hkMath_hkSse_floatOne, normRootVector);
@@ -766,14 +763,14 @@ bool IsLowComponentLessOrEqual(const __m128* left, const __m128* right)
 
 // @f4 0x14169e0d0  Havok/common/base/math/matrix/hkMatrix3f.inl:351
 namespace ns_hkMatrix3f_addMul_2 {
-struct PackedVector3 {
+struct hkMatrix3f {
     __m128 m_col0;
     __m128 m_col1;
     __m128 m_col2;
 };
 
 // src: reasoned name from accumulating three packed components after scaling them lane by lane.
-void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, const PackedVector3* a)
+void AccumulateScaledPackedVector3(hkMatrix3f* sum, const __m128* scale, const hkMatrix3f* a)
 {
     sum->m_col0 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col0), sum->m_col0);
     sum->m_col1 = _mm_add_ps(_mm_mul_ps(*scale, a->m_col1), sum->m_col1);

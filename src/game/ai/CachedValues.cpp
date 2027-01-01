@@ -55,20 +55,20 @@ void CachedValueData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 
 // @f4 0x140e91d30  game/ai/CachedValues.cpp:89
 namespace ns_CachedValueData_LoadGame {
-struct SaveStream;
+struct BGSLoadFormBuffer;
 
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* data, uint32_t size, uint32_t count);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* data, uint32_t size, uint32_t count);
 
 struct CachedValueData
 {
     uint32_t fValue;
     uint8_t bDirty;
 
-    void CachedValueData_LoadGame(SaveStream* stream);
+    void CachedValueData_LoadGame(BGSLoadFormBuffer* stream);
 };
 
 // Writes the count and the flag byte to the stream.
-void CachedValueData::CachedValueData_LoadGame(SaveStream* apLoadGameBuffer)
+void CachedValueData::CachedValueData_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fValue, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bDirty, 1, 1);
@@ -326,7 +326,7 @@ struct CachedValues_SetActorValueDirty_Slot
     bool     bDirty; // 0x04
 };
 
-struct CachedValues_SetActorValueDirty_Item
+struct ActorValueInfo
 {
     uint8_t unk000[0x17c];
     int32_t iFullCacheIndex; // 0x17c
@@ -335,13 +335,13 @@ struct CachedValues_SetActorValueDirty_Item
 // Reasoned: marks the item's slot dirty (slots at 0x30) when it has one.
 struct CachedValues_SetActorValueDirty_Table
 {
-    void CachedValues_SetActorValueDirty(const CachedValues_SetActorValueDirty_Item* item);
+    void CachedValues_SetActorValueDirty(const ActorValueInfo* item);
 
     uint8_t        unk00[0x30];
     CachedValues_SetActorValueDirty_Slot* pActorValueCache_pBuffer; // 0x30
 };
 
-void CachedValues_SetActorValueDirty_Table::CachedValues_SetActorValueDirty(const CachedValues_SetActorValueDirty_Item* item)
+void CachedValues_SetActorValueDirty_Table::CachedValues_SetActorValueDirty(const ActorValueInfo* item)
 {
     int32_t slot = item->iFullCacheIndex;
     if (slot >= 0)
@@ -554,17 +554,14 @@ struct CachedValue
 
 void CachedValues_SetCachedPermanentActorValue(int64_t self,int64_t arInfo,float afValue)
 {
-  uint32_t value1;
-  CachedValue* slot;
   uint8_t* flag;
 
-  value1 = *(uint32_t *)(arInfo + 0x180);
+  uint32_t value1 = *(uint32_t *)(arInfo + 0x180);
   if ((int)value1 < 0) return;
-  slot = *(CachedValue * *)&((fields::CachedValues *)self)->pPermanentActorValueCache_pBuffer + value1;
+  CachedValue* slot = *(CachedValue * *)&((fields::CachedValues *)self)->pPermanentActorValueCache_pBuffer + value1;
   flag = &slot->flag;
   slot->value = afValue;
   *flag = 0;
-  return;
 }
 }   // namespace ns_CachedValues_SetCachedPermanentActorValue
 

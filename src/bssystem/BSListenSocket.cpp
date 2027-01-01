@@ -37,7 +37,7 @@ BSListenSocket* BSListenSocket_ctor(BSListenSocket* apThis, unsigned short aPort
 	BSSocket_ctor();
 	apThis->pVtable = BSListenSocket_vftable;
 	BSFixedString_ctor(&apThis->Name);
-	apThis->Port = (unsigned short)((unsigned short)aPort);
+	apThis->Port = aPort;
 	apThis->AcceptTimeoutMs = (unsigned int)aAcceptTimeout;
 	apThis->SendTimeoutMs = (unsigned int)aSendTimeout;
 	apThis->ReceiveTimeoutMs = (unsigned int)aReceiveTimeout;

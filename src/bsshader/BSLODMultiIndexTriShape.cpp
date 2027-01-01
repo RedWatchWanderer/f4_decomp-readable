@@ -147,7 +147,7 @@ int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int aLodLevel, int auiMat
         i = value3;
         value8 = value3;
         if ((int)uiactiveindex >= 2) {
-            value9 = uiactiveindex + -2;
+            value9 = uiactiveindex - 2;
             value10 = (__int64)(unsigned int)auiMaterial + 126;
             value11 = value9 >> 1;
             cursor = obj + (value10 << 2);

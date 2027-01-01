@@ -290,21 +290,21 @@ __int64 Scaleform_Render_MeshKeyManager_ctor(__int64 selfAddr, __int64 renderHea
     void* derivedVtable = Scaleform_Render_MeshKeyManager_vftable;
     (&self->vtable)[0] = derivedVtable;
     (&self->refCount)[0] = 1;
-    __int64 lockAddr = (__int64)(selfAddr + (__int64)16);
-    unsigned int noFlags = (unsigned int)((unsigned int)0);
-    Scaleform_Lock_ctor((__int64)(lockAddr), (int)((int)(noFlags)));
-    __int64 node = (__int64)(selfAddr + (__int64)56);
-    __int64 nullNode = (unsigned int)((unsigned int)0);
+    __int64 lockAddr = selfAddr + (__int64)16;
+    unsigned int noFlags = (unsigned int)0;
+    Scaleform_Lock_ctor(lockAddr, (int)(noFlags));
+    __int64 node = selfAddr + (__int64)56;
+    __int64 nullNode = (unsigned int)0;
     __int64 adjustedNode = nullcast_down8(node);
-    *(__int64*)((char*)(node) + 8) = (__int64)(adjustedNode);
-    *(__int64*)((char*)(node)) = (__int64)(adjustedNode);
-    __int64 nextNode = (__int64)(node + (__int64)16);
-    __int64 prevNode = (__int64)(node + (__int64)8);
-    __int64 resultNode = (__int64)((nextNode != (__int64)0) ? prevNode : nullNode);
-    *(__int64*)((char*)(nextNode)) = (__int64)(resultNode);
-    *(__int64*)((char*)(node) + 24) = (__int64)(resultNode);
-    ((Scaleform::Render::MeshKeyManager*)selfAddr)->pRenderHeap = (__int64)(renderHeap);
-    return (__int64)(selfAddr);
+    *(__int64*)((char*)(node) + 8) = adjustedNode;
+    *(__int64*)((char*)(node)) = adjustedNode;
+    __int64 nextNode = node + (__int64)16;
+    __int64 prevNode = node + (__int64)8;
+    __int64 resultNode = (nextNode != (__int64)0) ? prevNode : nullNode;
+    *(__int64*)((char*)(nextNode)) = resultNode;
+    *(__int64*)((char*)(node) + 24) = resultNode;
+    ((Scaleform::Render::MeshKeyManager*)selfAddr)->pRenderHeap = renderHeap;
+    return selfAddr;
 }
 }   // namespace ns_Scaleform_Render_MeshKeyManager_ctor
 
@@ -1323,7 +1323,7 @@ void** Scaleform_Render_VertexPath_scalar_deleting_dtor(void** apThis, unsigned 
 void Scaleform_Render_Renderer2DImpl_AddComplexMeshToUpdateList(uint64_t self, uint64_t meshNode)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(meshNode);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>((self + 0xe18));
         *reinterpret_cast<uint64_t*>(meshNode + 0x8) = (self + 0xe18);
         *reinterpret_cast<uint64_t*>(meshNode) = value2;
@@ -1501,7 +1501,6 @@ void Scaleform_Render_Renderer2DImpl_EntryDestroy(uint64_t self, uint64_t p)
     }
     delete reinterpret_cast<DispatchInterface_1a*>(value1);
     *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
-    return;
 }
 
 // @f4 0x142324ec0  Scaleform/render/Renderer2DImpl.cpp:231

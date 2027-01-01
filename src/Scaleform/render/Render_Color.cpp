@@ -4,41 +4,23 @@
 #include <math.h>
 
 // @f4 0x142365b10  Scaleform/render/Render_Color.cpp:48
-
 uint8_t * Scaleform_Render_Color_Blend(uint8_t *argument1,uint8_t *argument2,uint8_t *argument3,float argument4)
-
 {
-
-  double value1;
-
-  value1 = 0.5;
+  double value1 = 0.5;
 
   argument1[2] = (char)(int64_t)
-
                      ((double)(((float)argument3[2] - (float)argument2[2]) * argument4 + (float)argument2[2]
-
                               ) + 0.5);
-
   argument1[1] = (char)(int64_t)
-
                      ((double)(((float)argument3[1] - (float)argument2[1]) * argument4 + (float)argument2[1]
-
                               ) + value1);
-
   *argument1 = (char)(int64_t)
-
                    ((double)(((float)*argument3 - (float)*argument2) * argument4 + (float)*argument2) +
-
                    value1);
-
   argument1[3] = (char)(int64_t)
-
                      ((double)(((float)argument3[3] - (float)argument2[3]) * argument4 + (float)argument2[3]
-
                               ) + value1);
-
   return argument1;
-
 }
 
 // @f4 0x142365bf0  Scaleform/render/Render_Color.cpp:620
@@ -581,7 +563,7 @@ namespace Scaleform
                 unsigned int low = (unsigned int)(2 * v * (255 - s) + 255) / 510;
                 if (h & 1)
                 {
-                    unsigned int falling = (unsigned int)(2 * v * (15300 - s * within) + 15300) / 30600;
+                    unsigned int falling = (2 * v * (15300 - s * within) + 15300) / 30600;
                     switch (h)
                     {
                     case 1:
@@ -603,7 +585,7 @@ namespace Scaleform
                 }
                 else
                 {
-                    unsigned int rising = (unsigned int)(2 * v * (15300 - s * (60 - within)) + 15300) / 30600;
+                    unsigned int rising = (2 * v * (15300 - s * (60 - within)) + 15300) / 30600;
                     switch (h)
                     {
                     case 0:

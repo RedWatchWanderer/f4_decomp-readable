@@ -164,7 +164,6 @@ void Scaleform_Render_Rasterizer_LineTo();
 void Scaleform_Render_Rasterizer_AddVertex(void)
 {
     Scaleform_Render_Rasterizer_LineTo();
-    return;
 }
 
 // @f4 0x1424521c0  Scaleform/render/Render_Rasterizer.cpp:59
@@ -1440,7 +1439,6 @@ void Rasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, int32_
     if (ey2 > MaxY) MaxY = ey2;
 
     if ((CurrCell.x - (ex1)) | (CurrCell.y - ey1)) {
-
         if (CurrCell.Cover | CurrCell.Area)
 
             Scaleform_Render_ArrayPaged_PushBack_Rasterizer(&storage, &CurrCell);
@@ -1452,7 +1450,6 @@ void Rasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, int32_
         CurrCell.Cover = 0;
 
         CurrCell.Area = 0;
-
     }
 
     if (ey1 == ey2) {
@@ -1464,7 +1461,6 @@ void Rasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, int32_
     if (dx == 0) {
         int32_t ex = x1 >> 8;
         int32_t two_fx = (x1 - (ex << 8)) << 1;
-        int32_t area;
 
         first = 0x100;
         if (dy < 0) {
@@ -1487,7 +1483,7 @@ void Rasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, int32_
         }
 
         delta = first + first - 0x100;
-        area = two_fx * delta;
+        int32_t area = two_fx * delta;
         while (ey1 != ey2) {
             CurrCell.Cover = delta;
             CurrCell.Area = area;

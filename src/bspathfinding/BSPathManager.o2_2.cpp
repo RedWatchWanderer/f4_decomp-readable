@@ -455,10 +455,10 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->spTaskData;
@@ -978,7 +978,7 @@ void BSTObjectArena_ClearFront_PathingTaskData(BSTObjectArena* self, uint8_t abF
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
         }
     }
-    self->pCurrHeadPos = self->pCurrHeadPos + 1;
+    ++self->pCurrHeadPos;
     if ((uint64_t)self->pCurrHeadPos >= self->pHead + 0x100)
     {
         BSTObjectArena_RemoveHeadPage_PathingTaskData(self, abFreeMemory);

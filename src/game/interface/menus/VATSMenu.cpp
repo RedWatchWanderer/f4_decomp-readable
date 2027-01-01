@@ -856,7 +856,6 @@ struct BSPointerHandleSmartPointer
 
 class Projectile
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -1081,12 +1080,12 @@ unsigned int VATSMenu_lambda_e70009a0_operator_call(Object* apThis, BSPointerHan
 	if (v0)
 	{
 	unsigned char r0 = v0->IsGrenadeProjectile();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	Type4_0* v1 = apThis->abOnlyAccumulated;
 	unsigned __int64 handle = TESObjectREFR_GetHandle(apArg1->m_pObject, &kLocal10);
 	unsigned char r2 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, v1->u0);
-	if ((unsigned char)r2)
+	if (r2)
 	{
 	VATSMenu_lambda_4aff7326_operator_call(apThis->addPotentialTarget, apArg1->m_pObject);
 	}
@@ -2133,7 +2132,6 @@ namespace ns_VATSMenuPrivate_VatsMenuObj_CycleTarget {
 
 namespace VATSMenuPrivate
 {
-
 class VatsMenuObj
 {
 public:
@@ -2144,7 +2142,6 @@ public:
     uint8_t unknown234[0xFFC];
     int32_t uiHeadingTargetIndex;
 };
-
 }
 
 void VATSMenuPrivate_VatsMenuObj_SetMenuState(void* object, int state);
@@ -2159,7 +2156,7 @@ void VATSMenuPrivate::VatsMenuObj::CycleTarget(bool abDirection)
         if (index < 0)
             index = count - ((-1 - index) % count) - 1;
         else if (index >= count)
-            index = index % count;
+            index %= count;
     }
     VATSMenuPrivate_VatsMenuObj_SetMenuState(this, ::VATSMenuPrivate::STATE_TARGET_SELECT);
     VATSMenuPrivate_VatsMenuObj_SelectTarget(this, (unsigned int)index);
@@ -2715,7 +2712,7 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apE
 {
     if ((UserEvents_QLook_local_static_guard & 1) == 0)
     {
-        UserEvents_QLook_local_static_guard = UserEvents_QLook_local_static_guard | 1;
+        UserEvents_QLook_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QLook_LookStr, "Look");
         atexit_atonexit(atexit_UserEvents_QLook_LookStr);
     }
@@ -2724,7 +2721,7 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apE
     {
         if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
         {
-            UserEvents_QChangePart_local_static_guard = UserEvents_QChangePart_local_static_guard | 1;
+            UserEvents_QChangePart_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QChangePart_ChangePartStr, "ChangePart");
             atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
         }
@@ -3365,10 +3362,9 @@ uint32_t VATSMenu_lambda_1d21f37d_operator_call(char* self, char* arREFR)
         void* f8;
     };
     Local20 out1;
-    uint8_t out2;
     char* value1 = *reinterpret_cast<char**>(self);
     out1.f0 = arREFR;
-    out2 = 0x0;
+    uint8_t out2 = 0x0;
     out1.f8 = &out2;
     BSTArray_ForEach_lambda_b157552f((value1 + 0x6A0), &out1);
     uint8_t value3 = out2;
@@ -3457,13 +3453,10 @@ void* BSTArray_ForEach_lambda_b157552f(void*, void*, int);
 
 int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_PotentialVATSTarget* apArg2)
 {
-    void* sptarget;
     unsigned char tmp2;
     StackObj20 tmp3;
     void* tmp4;
     Object8* value12;
-    void* result;
-    Object6* value6;
     int value2;
     Object4* __restrict value3;
     void* value4;
@@ -3476,9 +3469,9 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
     NiRefObject* sub;
     long result5;
     void* result6;
-    sptarget = 0;
-    result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(apArg2, &sptarget);
-    value6 = (Object6*)sptarget;
+    void* sptarget = 0;
+    void* result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(apArg2, &sptarget);
+    Object6* value6 = (Object6*)sptarget;
     if (apArg2->bVisible == 0 && apArg2->hTarget != apArg1->hcurrentTarget->iBits)
     {
         if (sptarget == 0)
@@ -3987,7 +3980,6 @@ struct ActionInfo
 
 int VATSMenu_lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* arAction)
 {
-    void* allocation;
     VATSCommand* command;
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -3995,7 +3987,7 @@ int VATSMenu_lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* arAction)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
 
-    allocation = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x130, 0, 0);
+    void* allocation = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x130, 0, 0);
     if (allocation != 0)
     {
         command = VATSCommand_ctor(allocation);
@@ -4179,7 +4171,6 @@ struct BSPointerHandleSmartPointer
 
 class Projectile
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -4403,13 +4394,12 @@ unsigned int VATSMenu_lambda_0e8115cd_operator_call(Object* apThis, BSPointerHan
 	if (v0)
 	{
 	unsigned char r0 = v0->IsGrenadeProjectile();
-	unsigned __int64 v1;
-	v1 = r0;
-	if ((unsigned char)r0)
+	unsigned __int64 v1 = r0;
+	if (r0)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(aspProjectile->m_pObject, &kLocal8);
 	unsigned char tESObjectREFR = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, 1);
-	apThis->btargetInFrustum->u0 = (unsigned char)tESObjectREFR;
+	apThis->btargetInFrustum->u0 = tESObjectREFR;
 	v1 = tESObjectREFR;
 	}
 	}
@@ -4723,7 +4713,6 @@ struct BSPointerHandleSmartPointer
 
 class Projectile
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -4950,22 +4939,20 @@ unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, BSPointerHan
 {
 	Local18 kLocal18;
 	unsigned char projectileCellAttached = Projectile_Manager_IsProjectileCellAttached(aspProjectile);
-	if ((unsigned char)projectileCellAttached)
+	if (projectileCellAttached)
 	{
 	Type3_0* v0 = apThis->arFunctor;
 	Projectile* v1 = aspProjectile->m_pObject;
-	unsigned __int64 v3;
-	v3 = projectileCellAttached;
+	unsigned __int64 v3 = projectileCellAttached;
 	if (v1)
 	{
 	unsigned char r1 = v1->IsGrenadeProjectile();
-	unsigned __int64 v2;
-	v2 = r1;
-	if ((unsigned char)r1)
+	unsigned __int64 v2 = r1;
+	if (r1)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(aspProjectile->m_pObject, &kLocal18);
 	unsigned char tESObjectREFR = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, 1);
-	v0->btargetInFrustum->u0 = (unsigned char)tESObjectREFR;
+	v0->btargetInFrustum->u0 = tESObjectREFR;
 	v2 = tESObjectREFR;
 	}
 	v3 = v2;
@@ -5113,53 +5100,53 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, layout::NiPoin
     int t16;
     __int64 t18;
     int t20;
-    v1006 = (unsigned int)(*(int*)((char*)((__int64)(self))));
-    v1007 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable);
-    v1008 = (__int64)((__int64)(self));
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)((__int64)(self));
-    v1009 = (__int64)((__int64)&lframe);
-    v1010 = (unsigned int)(v1006 & (unsigned int)2147483647);
-    v1011 = (__int64)((__int64)(self) + (__int64)904);
-    v1012 = (unsigned int)((int)56);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1007);
-    iindex = (int)BSTArrayBase_AddUninitialized((__int64)(v1011), (__int64)(v1009), (int)((int)(v1010)), (int)((int)(v1012)));
-    v1026 = (__int64)((__int64)(-1));
+    v1006 = (unsigned int)(*(int*)((char*)(self)));
+    v1007 = (__int64)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable;
+    v1008 = self;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = self;
+    v1009 = (__int64)&lframe;
+    v1010 = v1006 & (unsigned int)2147483647;
+    v1011 = self + (__int64)904;
+    v1012 = (unsigned int)(56);
+    *(__int64*)((char*)((__int64)&lframe)) = v1007;
+    iindex = BSTArrayBase_AddUninitialized(v1011, v1009, (int)(v1010), (int)(v1012));
+    v1026 = (__int64)(-1);
     if (iindex != (unsigned int)(-1)) {
         v1028 = aP1->m_pObject;
         if (v1028 != (__int64)0) {
-            t7 = (__int64)((__int64)&v1028->m_uiRefCount);
+            t7 = (__int64)&v1028->m_uiRefCount;
             t9 = (int)_InterlockedIncrement((long*)(t7));
         }
-        t10 = (int)((int)*(int*)((char*)(v1008)) & (int)((-2147483647 - 1)));
-        if (t10 != (int)0) {
+        t10 = *(int*)((char*)(v1008)) & (-2147483647 - 1);
+        if (t10 != 0) {
             v1029 = (void*)(v1008 + (__int64)8);
         } else {
             v1029 = (void*)(*(__int64*)((char*)(v1008) + 8));
         }
         v1030 = (__int64)(iindex);
-        v1031 = (__int64)(v1030 * (__int64)56);
+        v1031 = v1030 * (__int64)56;
         v1032 = (unsigned char*)(v1031 + (__int64)v1029);
         if (v1032 != 0) {
-            v1033 = (unsigned int)((unsigned int)0);
-            *(__int64*)((char*)(v1032)) = (__int64)(v1033);
+            v1033 = (unsigned int)0;
+            *(__int64*)((char*)(v1032)) = v1033;
             (&*(__int64*)((char*)(v1032) + 8))[0] = (__int64)(v1028);
             if (v1028 != (__int64)0) {
-                t14 = (__int64)((__int64)&v1028->m_uiRefCount);
+                t14 = (__int64)&v1028->m_uiRefCount;
                 t16 = (int)_InterlockedIncrement((long*)(t14));
             }
             *(__int64*)((char*)(v1032) + 8) = (__int64)(v1028);
-            *(__int64*)((char*)(v1032) + 16) = (__int64)(v1033);
-            *(__int64*)((char*)(v1032) + 32) = (__int64)(v1026);
-            *(int*)((char*)(v1032) + 40) = (int)((int)(-1082130432));
-            *(int*)((char*)(v1032) + 44) = (int)((int)(-1082130432));
+            *(__int64*)((char*)(v1032) + 16) = v1033;
+            *(__int64*)((char*)(v1032) + 32) = v1026;
+            *(int*)((char*)(v1032) + 40) = -1082130432;
+            *(int*)((char*)(v1032) + 44) = -1082130432;
             *(int*)((char*)(v1032) + 48) = (int)((unsigned int)(v1033));
-            *(unsigned short*)((char*)(v1032) + 52) = (unsigned short)((unsigned short)(v1033));
-            *(__int64*)((char*)(v1032) + 24) = (__int64)(v1026);
+            *(unsigned short*)((char*)(v1032) + 52) = (unsigned short)(v1033);
+            *(__int64*)((char*)(v1032) + 24) = v1026;
         }
         if (v1028 != (__int64)0) {
-            t18 = (__int64)((__int64)&v1028->m_uiRefCount);
+            t18 = (__int64)&v1028->m_uiRefCount;
             t20 = (int)_InterlockedDecrement((long*)(t18));
-            if (t20 == (int)0) {
+            if (t20 == 0) {
                 ((NiRefObject*)(v1028))->DeleteThis();
             }
         }
@@ -8362,13 +8349,11 @@ BSTFunction_VATSMenuPrivate_VatsMenuObj_ctor(uint64_t *self,int64_t arParentObje
              uint64_t arFlashTarget)
 
 {
-  int64_t value1;
-
-  value1 = arParentObject;
+  int64_t value1 = arParentObject;
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),arFuncName,arFlashTarget);
   *self = (uint64_t)BSTFunction_VATSMenuPrivate_VatsMenuObj_vftable;
   self[4] = *apMemberFunc;
   self[5] = apMemberFunc[1];
@@ -11294,7 +11279,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_26_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_26_Deallocate
 
@@ -11304,7 +11288,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_896_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 
 // @f4 0x140be6410  bscore/BSTSmallArray.inl:59
@@ -11314,7 +11297,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_168_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_168_Deallocate
 
@@ -11325,7 +11307,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_2944_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_2944_Deallocate
 
@@ -11989,14 +11970,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ShowingVATSCritAnim;
 class BSTEventSource_ShowingVATSCritAnim;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingVATSCritAnim* source) = 0;
+    virtual int ProcessEvent(const ShowingVATSCritAnim* event, BSTEventSource_ShowingVATSCritAnim* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12009,12 +11990,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ShowingVATSCritAnim_Notify(const UnknownEvent* event);
+    void BSTEventSource_ShowingVATSCritAnim_Notify(const ShowingVATSCritAnim* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ShowingVATSCritAnim::BSTEventSource_ShowingVATSCritAnim_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingVATSCritAnim::BSTEventSource_ShowingVATSCritAnim_Notify(const ShowingVATSCritAnim* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12131,14 +12112,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class VATSCommandTargetEvent;
 class BSTEventSource_VATSCommandTargetEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_VATSCommandTargetEvent* source) = 0;
+    virtual int ProcessEvent(const VATSCommandTargetEvent* event, BSTEventSource_VATSCommandTargetEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12151,12 +12132,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_VATSCommandTargetEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_VATSCommandTargetEvent_Notify(const VATSCommandTargetEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_VATSCommandTargetEvent::BSTEventSource_VATSCommandTargetEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_VATSCommandTargetEvent::BSTEventSource_VATSCommandTargetEvent_Notify(const VATSCommandTargetEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12273,14 +12254,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class VATSForcedEnemyHealthPercentEvent;
 class BSTEventSource_VATSForcedEnemyHealthPercentEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_VATSForcedEnemyHealthPercentEvent* source) = 0;
+    virtual int ProcessEvent(const VATSForcedEnemyHealthPercentEvent* event, BSTEventSource_VATSForcedEnemyHealthPercentEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -12293,12 +12274,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(const VATSForcedEnemyHealthPercentEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_VATSForcedEnemyHealthPercentEvent::BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_VATSForcedEnemyHealthPercentEvent::BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(const VATSForcedEnemyHealthPercentEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12734,7 +12715,7 @@ void* UserEvents_QApplyCritical()
 {
     if ((UserEvents_QApplyCritical_local_static_guard & 1) == 0)
     {
-        UserEvents_QApplyCritical_local_static_guard = UserEvents_QApplyCritical_local_static_guard | 1;
+        UserEvents_QApplyCritical_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QApplyCritical_ApplyCriticalStr, "ApplyCritical");
         atexit_atonexit(atexit_UserEvents_QApplyCritical_ApplyCriticalStr);
     }
@@ -12754,7 +12735,7 @@ void* UserEvents_QChangePart()
 {
     if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
     {
-        UserEvents_QChangePart_local_static_guard = UserEvents_QChangePart_local_static_guard | 1;
+        UserEvents_QChangePart_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QChangePart_ChangePartStr, "ChangePart");
         atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
     }
@@ -12774,7 +12755,7 @@ void* UserEvents_QClick()
 {
     if ((UserEvents_QClick_local_static_guard & 1) == 0)
     {
-        UserEvents_QClick_local_static_guard = UserEvents_QClick_local_static_guard | 1;
+        UserEvents_QClick_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QClick_ClickStr, "Click");
         atexit_atonexit(atexit_UserEvents_QClick_ClickStr);
     }
@@ -12794,7 +12775,7 @@ void* UserEvents_QCursor()
 {
     if ((UserEvents_QCursor_local_static_guard & 1) == 0)
     {
-        UserEvents_QCursor_local_static_guard = UserEvents_QCursor_local_static_guard | 1;
+        UserEvents_QCursor_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QCursor_CursorStr, "Cursor");
         atexit_atonexit(atexit_UserEvents_QCursor_CursorStr);
     }
@@ -12814,7 +12795,7 @@ void* UserEvents_QNextPart()
 {
     if ((UserEvents_QNextPart_local_static_guard & 1) == 0)
     {
-        UserEvents_QNextPart_local_static_guard = UserEvents_QNextPart_local_static_guard | 1;
+        UserEvents_QNextPart_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QNextPart_NextPartStr, "NextPart");
         atexit_atonexit(atexit_UserEvents_QNextPart_NextPartStr);
     }
@@ -12833,7 +12814,7 @@ void* UserEvents_QNextTarget()
 {
     if ((UserEvents_QNextTarget_local_static_guard & 1) == 0)
     {
-        UserEvents_QNextTarget_local_static_guard = UserEvents_QNextTarget_local_static_guard | 1;
+        UserEvents_QNextTarget_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QNextTarget_NextTargetStr, "NextTarget");
         atexit_atonexit(atexit_UserEvents_QNextTarget_NextTargetStr);
     }
@@ -12852,7 +12833,7 @@ void* UserEvents_QPick()
 {
     if ((UserEvents_QPick_local_static_guard & 1) == 0)
     {
-        UserEvents_QPick_local_static_guard = UserEvents_QPick_local_static_guard | 1;
+        UserEvents_QPick_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPick_PickStr, "Pick");
         atexit_atonexit(atexit_UserEvents_QPick_PickStr);
     }
@@ -12872,7 +12853,7 @@ void* UserEvents_QPrevPart()
 {
     if ((UserEvents_QPrevPart_local_static_guard & 1) == 0)
     {
-        UserEvents_QPrevPart_local_static_guard = UserEvents_QPrevPart_local_static_guard | 1;
+        UserEvents_QPrevPart_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPrevPart_PrevPartStr, "PrevPart");
         atexit_atonexit(atexit_UserEvents_QPrevPart_PrevPartStr);
     }
@@ -12892,7 +12873,7 @@ void* UserEvents_QPrevTarget()
 {
     if ((UserEvents_QPrevTarget_local_static_guard & 1) == 0)
     {
-        UserEvents_QPrevTarget_local_static_guard = UserEvents_QPrevTarget_local_static_guard | 1;
+        UserEvents_QPrevTarget_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPrevTarget_PrevTargetStr, "PrevTarget");
         atexit_atonexit(atexit_UserEvents_QPrevTarget_PrevTargetStr);
     }

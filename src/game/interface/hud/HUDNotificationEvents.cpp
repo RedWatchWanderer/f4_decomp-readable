@@ -66,8 +66,7 @@ void* ExperienceModelData_ctor(ExperienceModelData* apThis, const XPChangeData& 
     apThis->ChangeData_ExperiencePointsAdded = arData.ExperiencePointsAdded;
     (&apThis->mc)[0] = arData.mc;
     apThis->FinalExperiencePoints = (*(float*)&apThis->ChangeData_ExperiencePointsAdded) + (*(float*)&apThis->ChangeData_InitialExperiencePoints);
-    float result;
-    result = GamePlayFormulas_GetRequiredExperiencePoints(apThis->ChangeData_PlayerLevel);
+    float result = GamePlayFormulas_GetRequiredExperiencePoints(apThis->ChangeData_PlayerLevel);
     apThis->CurrentLevelThreshhold = result;
     float result2 = GamePlayFormulas_GetRequiredExperiencePoints((apThis->ChangeData_PlayerLevel + 1));
     float currentLevelThreshhold = apThis->CurrentLevelThreshhold;

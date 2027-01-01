@@ -88,7 +88,7 @@ bool FOScriptFunctions::GetParamIsTESForm(FUNCTION_DATA const& arFuncData, unsig
 }
 
 // @f4 0x1404c6210  shared/tesforms/gameplay/FOScriptFunctions.cpp:79
-struct QueryOwner;
+struct SCRIPT_PARAMETER;
 struct QueryArea;
 struct QueryResult;
 
@@ -98,13 +98,13 @@ struct CellIterator
     uint8_t iteratorData[0x70];
 };
 
-bool Script_ParseParameters(QueryOwner* owner, void* request, void* filter, QueryArea* area, void* first, void* second, void* third,
+bool Script_ParseParameters(SCRIPT_PARAMETER* owner, void* request, void* filter, QueryArea* area, void* first, void* second, void* third,
                    int* column, int* row);
 void ConditionCheckParams_ctor_TESObjectREFR(CellIterator* iterator, QueryArea* area);
 bool FOScriptFunctions_GetVATSValueConditionFunction(CellIterator* iterator, int64_t column, int64_t row, QueryResult* result);
 
 // Resolves the cell the request starts in, then runs the query from there; false if the start cannot be found.
-bool FOScriptFunctions_GetVATSValueFunction(QueryOwner* apParameters, void* apCompiledParams, QueryArea* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, QueryResult* afReturnValue,
+bool FOScriptFunctions_GetVATSValueFunction(SCRIPT_PARAMETER* apParameters, void* apCompiledParams, QueryArea* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, QueryResult* afReturnValue,
                    void* auiOffset)
 {
     int column = 0;

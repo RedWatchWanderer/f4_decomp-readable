@@ -124,7 +124,6 @@ void NiPSysFieldModifier_LinkObject();
 void NiPSysGravityFieldModifier_LinkObject(void)
 {
     NiPSysFieldModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c728d0  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:220
@@ -133,7 +132,6 @@ void NiPSysFieldModifier_RegisterStreamables();
 void NiPSysGravityFieldModifier_RegisterStreamables(void)
 {
     NiPSysFieldModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c728e0  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:225
@@ -278,7 +276,6 @@ void NiPSysGravityFieldModifier_CreateObject();
 void CreateNS_NiPSysGravityFieldModifier_Create(void)
 {
     NiPSysGravityFieldModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c73400

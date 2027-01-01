@@ -98,20 +98,20 @@ char* CombatPtr_GetObjectA(const BasedPosition* position)
 // @f4 0x1409b3c40  game/ai/combat/CombatPtr.cpp:42
 namespace ns_AutoSetCurrentCombatBehaviorThread_ctor {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
-struct ThreadState;
+struct CombatBehaviorThread;
 
-extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
 // src: PDB 1.10.155 (name). A guard that swaps the thread's state object for its lifetime.
 struct AutoSetCurrentCombatBehaviorThread {
-    ThreadState* pPreviousThread;  // 00
+    CombatBehaviorThread* pPreviousThread;  // 00
 };
 
 // src: reasoned name (the guard's constructor, written out as a free function). Saves the current state object,
 // installs the given one and returns the guard.
-AutoSetCurrentCombatBehaviorThread* AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* guard, ThreadState* apThread)
+AutoSetCurrentCombatBehaviorThread* AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* guard, CombatBehaviorThread* apThread)
 {
-    ThreadState* saved = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* saved = CombatBehaviorController_pCurrentThread;
     CombatBehaviorController_pCurrentThread = apThread;
     guard->pPreviousThread = saved;
     return guard;

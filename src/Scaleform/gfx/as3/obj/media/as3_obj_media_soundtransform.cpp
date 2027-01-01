@@ -1121,16 +1121,22 @@ void Scaleform_GFx_AS3_Value_Pick_SoundChannel(void* a_first, void* v, Less a_pr
 
 // @f4 0x1423ba420  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext {
-struct ScriptValue;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
 struct ScriptObject;
 struct Scaleform_Pickable {
     ScriptObject* pV;
     explicit Scaleform_Pickable(ScriptObject* source) : pV(source) {}
 };
 
-extern void Scaleform_GFx_AS3_Value_Pick_Object(ScriptValue* value, ScriptObject* object);
+extern void Scaleform_GFx_AS3_Value_Pick_Object(Scaleform::GFx::AS3::Value* value, ScriptObject* object);
 
-void Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext(ScriptValue* value, Scaleform_Pickable v) {
+void Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext(Scaleform::GFx::AS3::Value* value, Scaleform_Pickable v) {
     Scaleform_GFx_AS3_Value_Pick_Object(value, v.pV);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext
@@ -3555,7 +3561,7 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_vft
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundLoaderContext_MakeInstance(uint64_t arg1, uint64_t t)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(t);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, t);
         *reinterpret_cast<uint8_t*>(callResult1 + 0x48) = 0;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_vftable);

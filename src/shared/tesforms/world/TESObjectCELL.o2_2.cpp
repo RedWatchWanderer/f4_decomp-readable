@@ -61,7 +61,7 @@ uint64_t NiPointer_BSLeafAnimNode_getPtr(Owner* p) { return p->m_pObject; }
 // @f4 0x1403df280  Havok/common/base/types/hkPtrAndInt.inl:36
 // src: PDB 1.10.155 name hkPtrAndInt::getPtr; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint64_t hkPtrAndInt_hkSlot_unsigned_int_getPtr(const layout::hkPtrAndInt_hkSlot* fields) {
-    return static_cast<uint64_t>(fields->m_ptrAndInt) & 0xfffffffffffffffc;
+    return fields->m_ptrAndInt & 0xfffffffffffffffc;
 }
 
 // @f4 0x1403df290  Havok/physics/physics/collide/query/hknpCollisionResult.inl:120
@@ -1291,7 +1291,7 @@ void atexit_CELLJobs_AnimatedRefJobDataA()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x18);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

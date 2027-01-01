@@ -394,13 +394,13 @@ void Destroy(BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformControlle
 }
 
 // @f4 0x140f9a9b0  game/ai/animation/BGShkMatFadeController.cpp:92
-struct UnkObject {
+struct BGShkMatFadeController {
     uint64_t unk00;
     uint64_t unk08;
     void* spTarget;
 };
 
-void* BGShkMatFadeController_QAVObjectTarget(UnkObject* self) {
+void* BGShkMatFadeController_QAVObjectTarget(BGShkMatFadeController* self) {
     return self->spTarget;
 }
 

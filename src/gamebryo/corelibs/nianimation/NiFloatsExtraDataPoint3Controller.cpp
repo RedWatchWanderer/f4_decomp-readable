@@ -24,12 +24,12 @@ extern "C" {
     void NiExtraDataController_CopyMembers(void* param_rcx, void* param_rdx);
 }
 
-struct UnkObject {
+struct NiFloatsExtraDataPoint3Controller {
     uint8_t unk00[0x60];
     uint32_t m_iFloatsExtraDataIndex;
 };
 
-void NiFloatsExtraDataPoint3Controller_CopyMembers(UnkObject* self, UnkObject* pkDest) {
+void NiFloatsExtraDataPoint3Controller_CopyMembers(NiFloatsExtraDataPoint3Controller* self, NiFloatsExtraDataPoint3Controller* pkDest) {
     NiExtraDataController_CopyMembers(self, pkDest);
     uint32_t val = self->m_iFloatsExtraDataIndex;
     pkDest->m_iFloatsExtraDataIndex = val;
@@ -68,7 +68,6 @@ void NiExtraDataController_LinkObject();
 void NiFloatsExtraDataPoint3Controller_LinkObject(void)
 {
     NiExtraDataController_LinkObject();
-    return;
 }
 
 // @f4 0x141c3ab50  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:177
@@ -77,7 +76,6 @@ void NiExtraDataController_RegisterStreamables();
 void NiFloatsExtraDataPoint3Controller_RegisterStreamables(void)
 {
     NiExtraDataController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c3ab60  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:182
@@ -386,7 +384,7 @@ public:
 };
 
 // src: reasoned layout: NiFloatsExtraData (an array of floats)
-struct FloatsExtraDataView;
+struct NiExtraData;
 
 // src: RTTI (.?AVNiFloatsExtraDataController@@); fields from this function, names from the modding community
 class NiObjectNET;
@@ -403,7 +401,7 @@ struct NiFloatsExtraDataPoint3Controller {
     NiTimeController* m_spNext;
     NiInterpolator* m_spInterpolator;
     void* m_kExtraDataName;
-    FloatsExtraDataView* m_spExtraData;  // 58
+    NiExtraData* m_spExtraData;  // 58
     int m_iFloatsExtraDataIndex;        // 60
 };
 
@@ -421,7 +419,7 @@ inline bool IsKindOf(const ColorControllerRTTI* rtti, NiInterpolator* object)
     return false;
 }
 
-float NiFloatsExtraData_GetValue(FloatsExtraDataView* data, int index);           // NiFloatsExtraData::GetValue (modding-community name)
+float NiFloatsExtraData_GetValue(NiExtraData* data, int index);           // NiFloatsExtraData::GetValue (modding-community name)
 
 void NiPoint3Interpolator_SetPoseValue(NiInterpolator* interpolator, const NiPoint3& value);  // NiPoint3Interpolator::SetPoseValue (modding-community name)
 
@@ -436,7 +434,7 @@ void NiFloatsExtraDataPoint3Controller_SynchronizePoseInterpolator(NiFloatsExtra
         bool kind = IsKindOf(&NiPoint3Interpolator_ms_RTTI, pkInterp);
         pkFloatInterp = kind ? pkInterp : 0;
     }
-    FloatsExtraDataView* pkFloatsED = controller->m_spExtraData;
+    NiExtraData* pkFloatsED = controller->m_spExtraData;
     float z = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 2);
     float y = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 1);
     float x = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex);
@@ -568,7 +566,6 @@ void NiFloatsExtraDataPoint3Controller_CreateObject();
 void CreateNS_NiFloatsExtraDataPoint3Controller_Create(void)
 {
     NiFloatsExtraDataPoint3Controller_CreateObject();
-    return;
 }
 
 // @f4 0x141c3b170

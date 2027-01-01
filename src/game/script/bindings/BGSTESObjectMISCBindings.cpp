@@ -266,7 +266,7 @@ uint64_t* BSScript_TypeTraits_BGSComponent_QTypeInfo(uint64_t* out, void* obj)
 // @f4 0x1413fb470  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_BGSComponent_TypeMatches {
 struct ScriptValue;
-struct ScriptObject;
+struct BSScript_Object;
 struct ScriptObjectType;
 struct ScriptRegistry;
 
@@ -283,8 +283,8 @@ struct ScriptRegistry
 
 extern ScriptRegistry* BSScript_Object_pHandlePolicy;
 uint32_t BSScript_TypeInfo_GetRawType(const ScriptValue* value);
-ScriptObject* const* BSScript_Variable_AsObjectReference(const ScriptValue* value);
-ScriptObjectType* BSScript_Object_GetHandle(ScriptObject* object);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptValue* value);
+ScriptObjectType* BSScript_Object_GetHandle(BSScript_Object* object);
 
 inline bool IsObject(const ScriptValue* value)
 {
@@ -297,7 +297,7 @@ bool BSScript_TypeTraits_BGSComponent_TypeMatches(const ScriptValue* akVar, BSSc
     if (!bisObj)
         return bisObj;
 
-    ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
+    BSScript_Object* object = *BSScript_Variable_AsObjectReference(akVar);
     if (object)
     {
         const ScriptRegistryDispatch* dispatch = BSScript_Object_pHandlePolicy->dispatch;

@@ -88,29 +88,16 @@ bool TESTrapListener_lambda_4b841932_operator_call(void* unused, Record** aHandl
 }   // namespace ns_TESTrapListener_lambda_4b841932_operator_call
 
 // @f4 0x140640890  shared/havok/TESTrapListener.cpp:59
-
 void TrapEntry_Run(int64_t self,uint64_t arWorld,uint64_t abShouldDelete)
-
 {
-
   int64_t *pnext;
+  int64_t *pentry = *(int64_t * *)&((fields::TrapEntry *)self)->pTargets;
 
-  int64_t *pentry;
-
-  pentry = *(int64_t * *)&((fields::TrapEntry *)self)->pTargets;
-
-  while (pentry != (int64_t *)0x0) {
-
+  while (pentry != nullptr) {
     pnext = (int64_t *)pentry[2];
-
     reinterpret_cast<TargetEntry*>(pentry)->Run(*reinterpret_cast<const bhkWorld*>(arWorld), reinterpret_cast<ZoneEntry*>(self), *reinterpret_cast<bool*>(abShouldDelete));
-
     pentry = pnext;
-
   }
-
-  return;
-
 }
 
 // @f4 0x140640900  shared/havok/TESTrapListener.cpp:81
@@ -1283,7 +1270,6 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
 {
     __int64 tmp;
     hknpClosestPointsQuery query;
-    unsigned char result;
     CFilter* result2;
     uint64_t layerFlags;
     unsigned char result3;
@@ -1295,8 +1281,7 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
     void* value10;
     void* value12;
     void* value14;
-    unsigned char result12;
-    result = bhkNPCollisionObject_HasInstance(apColObj);
+    unsigned char result = bhkNPCollisionObject_HasInstance(apColObj);
     if (result != 0)
     {
         result2 = bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &tmp);
@@ -1334,7 +1319,7 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
             }
         }
     }
-    result12 = apArg1->collector->hasHit();
+    unsigned char result12 = apArg1->collector->hasHit();
     return (result12 != 0);
 }
 }   // namespace ns_TESTrapListener_lambda_aa2890f4_operator_call
@@ -2066,9 +2051,8 @@ extern unsigned char TrapEntry_vftable[];
 
 uint64_t TrapEntry_ctor(uint64_t self, uint64_t ahRef)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     ZoneEntry_ctor(self, reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TrapEntry_vftable);
     return self;
@@ -2672,7 +2656,7 @@ uint64_t * ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor(uin
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0xa0);
   }
   return argument1;
@@ -3365,7 +3349,7 @@ struct hknpQueryFilterData
 
 void hknpQueryFilterData::setFromBody(const hknpBody& body)
 {
-	m_materialId = (unsigned short)body.m_materialId;
+	m_materialId = body.m_materialId;
 	m_collisionFilterInfo = body.m_collisionFilterInfo;
 	unsigned __int64 u882 = body.m_userData;
 	m_userData = u882;
@@ -3612,7 +3596,7 @@ extern Slot BSTSingletonSDMBase_pinstanceS_Pathing;
 // whose reference count's low ten bits just reached zero.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener() {
     int i = 0x1fffff;
-    Slot* it = (Slot*)&BSTSingletonSDMBase_pinstanceS_Pathing;
+    Slot* it = &BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         NiRefObject* node = (--it)->node;
         if (node != 0) {

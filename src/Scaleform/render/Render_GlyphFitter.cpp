@@ -160,7 +160,6 @@ void Scaleform_Render_GlyphFitter_LineTo();
 void Scaleform_Render_GlyphFitter_AddVertex(void)
 {
     Scaleform_Render_GlyphFitter_LineTo();
-    return;
 }
 
 // @f4 0x142476640  Scaleform/render/render_containers.h:240
@@ -813,7 +812,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x4;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
@@ -821,7 +820,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++table->NumPages;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_ContourType
@@ -848,7 +847,7 @@ void* LocalReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x10;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
@@ -856,7 +855,7 @@ void* LocalReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x40);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
+    ++table->NumPages;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType

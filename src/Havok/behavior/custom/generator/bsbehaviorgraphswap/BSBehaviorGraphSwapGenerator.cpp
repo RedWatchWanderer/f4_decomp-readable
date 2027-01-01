@@ -202,18 +202,18 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSBehaviorGraphSwapGenerator_cloneNode
 
 // @f4 0x1418a48f0  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:86
-struct Obj {
+struct BSBehaviorGraphSwapGenerator {
     char m_pad_0x0[0x90];
     void* m_value;
 };
 
 #ifdef __clang__
 // GraphTraverser::Next reads the full child count in EAX.
-int BSBehaviorGraphSwapGenerator_getMaxNumChildren(Obj* self)
+int BSBehaviorGraphSwapGenerator_getMaxNumChildren(BSBehaviorGraphSwapGenerator* self)
     __asm__("?BSBehaviorGraphSwapGenerator_getMaxNumChildren@@YA_NPEAUObj@@@Z");
-int BSBehaviorGraphSwapGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
+int BSBehaviorGraphSwapGenerator_getMaxNumChildren(BSBehaviorGraphSwapGenerator* self) { return self->m_value != 0; }
 #else
-bool BSBehaviorGraphSwapGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
+bool BSBehaviorGraphSwapGenerator_getMaxNumChildren(BSBehaviorGraphSwapGenerator* self) { return self->m_value != 0; }
 #endif
 
 // @f4 0x1418a4910  Havok/behavior/custom/generator/bsbehaviorgraphswap/BSBehaviorGraphSwapGenerator.cpp:96

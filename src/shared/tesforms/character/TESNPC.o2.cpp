@@ -663,37 +663,20 @@ void BSTBTreePolicy_ClearImpl_BGSCharacterMorph(void* self, bool abFreeMemory)
 
 // @f4 0x1405cef50  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_Transform(uint32_t *apEntry,uint64_t apNext,uint32_t *aKey,uint32_t *aValue)
-
 {
-
-  if (apEntry != (uint32_t *)0x0) {
-
+  if (apEntry != nullptr) {
     *apEntry = *aKey;
-
     apEntry[1] = *aValue;
-
     apEntry[2] = aValue[1];
-
     apEntry[3] = aValue[2];
-
     apEntry[4] = aValue[3];
-
     apEntry[5] = aValue[4];
-
     apEntry[6] = aValue[5];
-
     apEntry[7] = aValue[6];
-
     apEntry[8] = aValue[7];
-
     apEntry[9] = aValue[8];
-
     *(uint64_t *)(apEntry + 10) = apNext;
-
   }
-
-  return;
-
 }
 
 // @f4 0x1405cefa0  bscore/BSTScatterTable.h:209
@@ -1013,7 +996,6 @@ void TESActorBase_GetBaseActorValue(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((TESActorBase*)((__int64)(self)))->s1();
-    return;
 }
 }   // namespace ns_TESActorBase_GetBaseActorValue
 
@@ -1222,7 +1204,6 @@ void QContainsKeyImpl();
 void BSTScrapSet_BGSCharacterMorph_Group_GetIsElement(void)
 {
     QContainsKeyImpl();
-    return;
 }
 
 // @f4 0x1405cfef0  shared/tesforms/character/BGSHeadPart.h:126
@@ -1444,7 +1425,6 @@ void TESActorBase_GetPermanentActorValue(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((TESActorBase*)((__int64)(self)))->s1();
-    return;
 }
 }   // namespace ns_TESActorBase_GetPermanentActorValue
 
@@ -1588,41 +1568,22 @@ namespace ns_BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyIndex {
 extern uint8_t BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pName[];
 
 uint32_t BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
-
 {
-
   int stricmp;
-
-  uint32_t index;
-
-  int64_t *value3;
-
-  index = 0;
-
-  value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pName);
+  uint32_t index = 0;
+  int64_t *value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pName);
 
   do {
-
     if ((*value3 != 0) && (apProperty != 0)) {
-
       stricmp = _stricmp((const char*)(*value3), (const char*)(apProperty));
-
       if (stricmp == 0) {
-
         return index;
-
       }
-
     }
-
-    index = index + 1;
-
-    value3 = value3 + 6;
-
+    ++index;
+    value3 += 6;
   } while (index < 6);
-
   return 0xffffffff;
-
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyIndex
 
@@ -1697,7 +1658,7 @@ bool Bridge<TESNPC::InstanceData>::GetPropertyValue(
 // src: public symbol name, PC_PDB_2019 0x1405d0380
 
 // A colour with four float channels.
-struct LocalNiColorA
+struct NiColorA
 {
     float r;  // 0x00
     float g;  // 0x04
@@ -1707,7 +1668,7 @@ struct LocalNiColorA
 
 // NiColorA::GetRGBA: scales each channel to a byte and packs them with red
 // in the lowest byte and alpha in the highest.
-void NiColorA_GetRGBA(LocalNiColorA* self, unsigned int* auiOut)
+void NiColorA_GetRGBA(NiColorA* self, unsigned int* auiOut)
 {
     unsigned char aucChannel[4];
     unsigned int auiHigh[1];

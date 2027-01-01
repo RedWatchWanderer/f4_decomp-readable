@@ -709,8 +709,8 @@ inline void SetProperty(Value& object, BSFixedString& key, T input) {
     value.Release();
 }
 
-struct ItemView;
-void PipboyInventoryMenu_PopulateItemcard(ItemView* view, PipboyObject* pitemDataEntry, Value* arItemInfoObj) {
+struct PipboyInventoryMenu;
+void PipboyInventoryMenu_PopulateItemcard(PipboyInventoryMenu* view, PipboyObject* pitemDataEntry, Value* arItemInfoObj) {
     void* movie = arItemInfoObj->pObjectInterface->pMovieRoot;
     if (movie) Scaleform_RefCountImpl_AddRef(movie);
     Value tempArray;

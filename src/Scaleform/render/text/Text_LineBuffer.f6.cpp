@@ -9,7 +9,6 @@
 extern "C" float sqrtf(float x);
 
 namespace Scaleform {
-
 typedef unsigned char       UInt8;
 typedef unsigned short      UInt16;
 typedef unsigned long       UInt32; // src: Kernel/SF_Types.h:481
@@ -31,11 +30,9 @@ enum StatGroup
 {
     StatGroup_Renderer = 1 << 6,
 };
-
 } // Scaleform
 
 namespace Scaleform {
-
 enum GStatRenderer
 {
     StatRender_Default            = StatGroup_Renderer,
@@ -51,11 +48,9 @@ enum GStatRenderer
     StatRender_Text_Mem           = StatRender_Mem + 9,
     StatRender_Font_Mem           = StatRender_Mem + 10
 };
-
 } // Scaleform
 
 namespace Scaleform {
-
 // src: Kernel/SF_Log.h:62
 enum LogMessageType
 {
@@ -86,11 +81,9 @@ enum LogConstants
 };
 
 void LogDebugMessage(LogMessageId id, const char* fmt, ...);
-
 } // Scaleform
 
 namespace Scaleform {
-
 // src: Kernel/SF_RefCount.h:67
 class RefCountImplCore
 {
@@ -191,11 +184,9 @@ public:
     C* operator -> () const { return pObject; }
     operator C* () const { return pObject; }
 };
-
 } // Scaleform
 
 namespace Scaleform { namespace Render {
-
 // src: Render/Render_Color.h:70
 class Color
 {
@@ -390,11 +381,9 @@ struct TextFieldParam
     float      ShadowOffsetX;
     float      ShadowOffsetY;
 };
-
 }} // Scaleform::Render
 
 namespace Scaleform { namespace Render {
-
 // src: Render/Render_TextLayout.h:222
 class TextLayout
 {
@@ -420,11 +409,9 @@ public:
         RectF          ClipBox;
     };
 };
-
 }} // Scaleform::Render
 
 namespace Scaleform {
-
 // src: Kernel/SF_Array.h:33
 struct ArrayDefaultPolicy
 {
@@ -443,11 +430,9 @@ public:
     const T& operator [] (UPInt index) const { return Data[index]; }
     T& operator [] (UPInt index) { return Data[index]; }
 };
-
 } // Scaleform
 
 namespace Scaleform { namespace Render { namespace Text {
-
 template <typename T> T PixelsToFixp(T x) { return T((x) * T(20.)); }
 
 #define GFX_TEXT_GUTTER PixelsToFixp(2.f)
@@ -928,7 +913,7 @@ void LineBuffer::CreateVisibleTextLayout(Render::TextLayout::Builder& bld,
             }
             else
             {
-                fontSize = (float)PixelsToFixp(glyph.GetFontSize());
+                fontSize = PixelsToFixp(glyph.GetFontSize());
                 scale = fontSize / 1024.0f;
 
                 pfont = glyphIt.GetFont();
@@ -1080,6 +1065,5 @@ void LineBuffer::CreateVisibleTextLayout(Render::TextLayout::Builder& bld,
     }
     bld.SetParam(textFieldParam);
 }
-
 }}}
 #pragma pop_macro("GFX_TEXT_GUTTER")

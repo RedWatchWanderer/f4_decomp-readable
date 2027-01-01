@@ -1238,12 +1238,18 @@ bool NiObject::BSScript_SelfTraits_BGSEncounterZone_IsValid()
 
 // @f4 0x1413a7fb0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch {
-struct ScriptVM;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 struct ScriptArguments;
-struct ScriptOutput;
+namespace BSScript {
+struct Variable;
+}
 struct ScratchAllocator;
 struct ScriptResult;
-typedef void (*ScriptCallback)(ScriptVM*, uint32_t stackId, ScriptArguments*);
+typedef void (*ScriptCallback)(BSScript::Internal::VirtualMachine*, uint32_t stackId, ScriptArguments*);
 
 struct StackFrame
 {
@@ -1251,7 +1257,7 @@ struct StackFrame
 };
 
 uint32_t BSScript_Stack_GetPageForFrame(ScratchAllocator* allocator, const StackFrame* block);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(ScriptOutput* output, ScriptCallback callback, ScriptVM* vm, uint32_t stackId, ScriptResult* result);
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(BSScript::Variable* output, ScriptCallback callback, BSScript::Internal::VirtualMachine* vm, uint32_t stackId, ScriptResult* result);
 
 struct BSScript_NativeFunction0_BGSEncounterZone
 {
@@ -1259,7 +1265,7 @@ struct BSScript_NativeFunction0_BGSEncounterZone
     ScriptCallback pStub;
 };
 
-bool BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch(BSScript_NativeFunction0_BGSEncounterZone* call, ScriptOutput* arSelf, ScriptVM* arVM,
+bool BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch(BSScript_NativeFunction0_BGSEncounterZone* call, BSScript::Variable* arSelf, BSScript::Internal::VirtualMachine* arVM,
                     uint32_t auiStackID, ScriptResult* arRetVal, const StackFrame* arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);

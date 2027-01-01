@@ -232,11 +232,13 @@ struct LocalRangedData {
 };
 
 // src: PC_PDB_2019 0x140359760 (TESObjectWEAP::InstanceData, fields read only)
-struct LocalInstanceData {
+struct TESObjectWEAP {
+struct InstanceData {
     uint8_t pad00[0x98];                // src: reasoned
     LocalRangedData* pRangedData;  // src: PC_PDB_2019 0x140359760
     uint8_t padA0[0x28];
     float fSpeed;                       // src: PC_PDB_2019 0x140359760
+};
 };
 
 // src: PC_PDB_2019 0x140359760 (TESObjectWEAP, fields read only)
@@ -245,10 +247,10 @@ struct Weapon {
     LocalRangedData* pRangedData;  // src: PC_PDB_2019 0x140359760
     uint8_t pad238[0x28];
     float fSpeed;                       // src: PC_PDB_2019 0x140359760
-    float TESObjectWEAP_GetBoltChargeTime(const LocalInstanceData* apData) const;
+    float TESObjectWEAP_GetBoltChargeTime(const TESObjectWEAP::InstanceData* apData) const;
 };
 // src: PC_PDB_2019 0x140359760 (TESObjectWEAP::GetBoltChargeTime)
-float Weapon::TESObjectWEAP_GetBoltChargeTime(const LocalInstanceData* apData) const {
+float Weapon::TESObjectWEAP_GetBoltChargeTime(const TESObjectWEAP::InstanceData* apData) const {
     float charge;
     const LocalRangedData* instRanged = 0;
     if (apData) {
@@ -512,7 +514,7 @@ unsigned char BGSProjectile_GetHasExplosionAltTrigger(const Record* record)
 }
 
 // @f4 0x1403598b0  shared/tesforms/objects/TESObjectWEAP.h:726
-struct TESObjectWEAP_GetImpactDataSet_Item
+struct TESObjectWEAP_InstanceData
 {
     uint8_t unk00[0x58];
     void*    pImpactDataSet; // 0x58
@@ -521,13 +523,13 @@ struct TESObjectWEAP_GetImpactDataSet_Item
 // Reasoned: the item's value, or this object's default (0x1f0) without an item.
 struct TESObjectWEAP_GetImpactDataSet_Owner
 {
-    void* TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_GetImpactDataSet_Item* item) const;
+    void* TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_InstanceData* item) const;
 
     uint8_t unk000[0x1f0];
     void*    WeaponData_pImpactDataSet; // 0x1f0
 };
 
-void* TESObjectWEAP_GetImpactDataSet_Owner::TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_GetImpactDataSet_Item* item) const
+void* TESObjectWEAP_GetImpactDataSet_Owner::TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_InstanceData* item) const
 {
     if (item)
         return item->pImpactDataSet;
@@ -802,41 +804,22 @@ namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex 
 extern uint8_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName[];
 
 uint32_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
-
 {
-
   int stricmp;
-
-  uint32_t index;
-
-  int64_t *value3;
-
-  index = 0;
-
-  value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName);
+  uint32_t index = 0;
+  int64_t *value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName);
 
   do {
-
     if ((*value3 != 0) && (apProperty != 0)) {
-
       stricmp = _stricmp((const char*)(*value3), (const char*)(apProperty));
-
       if (stricmp == 0) {
-
         return index;
-
       }
-
     }
-
-    index = index + 1;
-
-    value3 = value3 + 6;
-
+    ++index;
+    value3 += 6;
   } while (index < 0x5f);
-
   return 0xffffffff;
-
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex
 
@@ -1419,7 +1402,6 @@ extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, unsigned int);
 bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(BSTBTreePolicy* apArg1, void* arKey, void* arValue)
 {
     StackObj40 tmp;
-    uint32_t tmp3;
     uint8_t tmp2;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp4;
 
@@ -1447,7 +1429,7 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(BSTBTre
     void* value6 = apArg1->pRoot;
     tmp4.rHandler = &tmp2;
     tmp.m8 = 0;
-    tmp3 = 0;
+    uint32_t tmp3 = 0;
     tmp4.uiUniqueKey = 1;
 
     bool result3 = BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect(apArg1, value6, &tmp3, &tmp, arKey, arValue, &tmp4, 1);
@@ -5384,7 +5366,7 @@ void init_WeaponUtils_weaponToWeaponBoneName()
     {
         BSFixedString_ctor(cur);
         cur = (uint8_t*)cur + 0x8;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     atexit_atonexit(atexit_WeaponUtils_weaponToWeaponBoneName);
 }

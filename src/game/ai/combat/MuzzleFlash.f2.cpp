@@ -37,5 +37,4 @@ void MuzzleFlash_SpawnMuzzleFlash(__int64 apParentRef, __int64 apProjectile)
             return;
         }
     }
-    return;
 }

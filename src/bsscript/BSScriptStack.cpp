@@ -1902,7 +1902,7 @@ void* BSScript_UnlinkedTypes_Function_ctor(Function* apArg1)
     BSFixedString_ctor(apArg1);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2158,7 +2158,7 @@ static inline void ClearArray(BSScrapArray_BSFixedString* arr)
             do
             {
                 BSFixedString_dtor(p);
-                p = p + 1;
+                ++p;
             } while (--count != 0);
         }
         BSScrapArrayAllocator_Deallocate(arr);
@@ -2684,7 +2684,7 @@ int64_t BSScript_StackFrame_GetVariable(Tail** self, uint32_t auiVarIndex, uint3
     Tail* tail = (Tail*)((char*)value1 - 0x10);
     uint32_t value3 = 0;
     uint32_t value4 = auiPageHint;
-    BSScript_Stack_CalculateVariablePosition((uint64_t)value1, (uint64_t)self, (uint32_t)auiVarIndex, (uint64_t)&value4, (uint64_t)&value3);
+    BSScript_Stack_CalculateVariablePosition((uint64_t)value1, (uint64_t)self, auiVarIndex, (uint64_t)&value4, (uint64_t)&value3);
     int64_t value2 = (int64_t)value1 + 0x20;
     if ((tail->flags & 0x80000000) == 0)
         value2 = (int64_t)tail->data;

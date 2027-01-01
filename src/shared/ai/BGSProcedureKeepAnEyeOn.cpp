@@ -324,8 +324,6 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
         __int64 fourth;
         __int64 fifth;
     } spref;
-    layout::BGSProcessParams* ptr;
-    Actor* ptr2;
     __int64 ptr3;
     TESQuest* value2;
     __int64 value3;
@@ -348,11 +346,11 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
     __int64 ptr8;
     __int64 value15;
     __int64 ptr9;
-    ptr = reinterpret_cast<layout::BGSProcessParams*>(obj->rParams);
-    ptr2 = ptr->rProcessingActor;
-    if (((unsigned char)((unsigned int)ptr2->iFormFlags >> 11) & 1) == 0 && ptr->eProcessLevel == 0) {
+    layout::BGSProcessParams* ptr = reinterpret_cast<layout::BGSProcessParams*>(obj->rParams);
+    Actor* ptr2 = ptr->rProcessingActor;
+    if (((unsigned char)(ptr2->iFormFlags >> 11) & 1) == 0 && ptr->eProcessLevel == 0) {
         ptr3 = nullcast_down8(BGSProcedureBase_ParameterArray_GetParam_2(value + 8, 0, ptr->PackageData));
-        value2 = (reinterpret_cast<layout::BGSProcessParams*>(obj->rParams))->pQuest;
+        value2 = reinterpret_cast<layout::BGSProcessParams*>(obj->rParams)->pQuest;
         spref.fourth = reinterpret_cast<__int64>(ptr2);
         spref.fifth = reinterpret_cast<__int64>(value2);
         if (ptr3 != 0) {
@@ -718,59 +716,31 @@ uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
 uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 
 void BGSProcedureKeepAnEyeOnExecState_RecycleChildren(int64_t self)
-
 {
-
-  int64_t *value1;
-
   uint64_t value2;
-
   uint64_t iAIWorldLocation;
-
   int64_t *iAIWorldLocation2;
+  int64_t *value1 = *(int64_t * *)&((fields::BGSProcedureKeepAnEyeOnExecState *)self)->pObservationLoc;
 
-  value1 = *(int64_t * *)&((fields::BGSProcedureKeepAnEyeOnExecState *)self)->pObservationLoc;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
-
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-
-    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
-
-    if (iAIWorldLocation2 != (int64_t *)0x0) {
-
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(iAIWorldLocation,value2);
+    if (iAIWorldLocation2 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
-
     }
-
   }
-
   value1 = *(int64_t * *)&((fields::BGSProcedureKeepAnEyeOnExecState *)self)->pEndPursuitLoc;
-
-  if (value1 != (int64_t *)0x0) {
-
+  if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
-
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-
-    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
-
-    if (iAIWorldLocation2 != (int64_t *)0x0) {
-
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(iAIWorldLocation,value2);
+    if (iAIWorldLocation2 != nullptr) {
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
-
     }
-
   }
-
   *(uint64_t *)&((fields::BGSProcedureKeepAnEyeOnExecState *)self)->pObservationLoc = 0;
-
   *(uint64_t *)&((fields::BGSProcedureKeepAnEyeOnExecState *)self)->pEndPursuitLoc = 0;
-
-  return;
-
 }
 }   // namespace ns_BGSProcedureKeepAnEyeOnExecState_RecycleChildren
 
@@ -1356,7 +1326,7 @@ extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* aOwner, int aI
 // src: reasoned name
 void* BGSProcedureBase_GetParam_IPackageDataAIWorldLocationHandle(void* self, layout::BGSProcessContext* arContext, int auiParamIndex)
 {
-    void* key = (reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams))->PackageData;
+    void* key = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams)->PackageData;
     void* result = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, auiParamIndex, key);
     if (result != NULL)
         return (char*)result - 8;
@@ -2209,7 +2179,7 @@ void init_kProcedureKeepAnEyeOnParamTypes()
 {
     if ((BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef & 1) == 0)
     {
-        BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef = BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef | 1;
+        BGSPackageDataTypeCheck_local_static_guard_IAITarget_BGSPackageDataRef |= 1;
         BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance = BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataRef);
     }
@@ -2219,7 +2189,7 @@ void init_kProcedureKeepAnEyeOnParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
     kProcedureKeepAnEyeOnParamTypes_1_bRequired = 1;
@@ -2228,7 +2198,7 @@ void init_kProcedureKeepAnEyeOnParamTypes()
     if ((BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1) == 0)
     {
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation = BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
-        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation = BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation | 1;
+        BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
     kProcedureKeepAnEyeOnParamTypes_2_pTypeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;

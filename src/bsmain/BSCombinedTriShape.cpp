@@ -316,7 +316,6 @@ void BSTriShape_RegisterStreamables();
 void BSCombinedTriShape_RegisterStreamables(void)
 {
     BSTriShape_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cffda0  bsmain/BSCombinedTriShape.cpp:236
@@ -790,7 +789,6 @@ void BSCombinedTriShape_CreateObject();
 void CreateNS_BSCombinedTriShape_Create(void)
 {
     BSCombinedTriShape_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSCombinedTriShape_Create
 
@@ -1074,7 +1072,7 @@ Object* BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_uint(Object* apTh
 	BSTArrayBase_ctor(&apThis->k10);
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 	kLocalm18.p8 = apThis;
-	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, (unsigned int)aiReserveSize, 8);
+	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, aiReserveSize, 8);
 	return apThis;
 }
 }   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_uint
@@ -1528,7 +1526,7 @@ struct Object
 
 Object* BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_inc(Object* apThis)
 {
-	apThis->pCurrent = apThis->pCurrent + 0xf0;
+	apThis->pCurrent += 0xf0;
 	return apThis;
 }
 }   // namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_inc
@@ -1544,7 +1542,7 @@ struct Object
 
 Object* BSTArrayIterator_BSCombinedTriShape_WorldData_operator_inc(Object* apThis)
 {
-	apThis->pCurrent = apThis->pCurrent + 0xf0;
+	apThis->pCurrent += 0xf0;
 	return apThis;
 }
 }   // namespace ns_BSTArrayIterator_BSCombinedTriShape_WorldData_operator_inc
@@ -1607,8 +1605,8 @@ uint32_t BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add(uint64_
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xf0));
-    if (!(iindex == 0xffffffffu)) {
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, value281, static_cast<uint32_t>(0xf0));
+    if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_BSCombinedTriShape(self, iindex, 1, aValue);
     }
     return iindex;
@@ -1873,7 +1871,7 @@ void BSStaticArray_unsigned_int_AllocateElements(BSStaticArray_unsigned_int*);
 
 void BSStaticArray_unsigned_int_SetSize(BSStaticArray_unsigned_int* apThis, unsigned int aiNumElements)
 {
-	if ((unsigned int)aiNumElements != apThis->uiNumElements)
+	if (aiNumElements != apThis->uiNumElements)
 	{
 	unsigned __int64 v0 = apThis->pElements;
 	if (v0)
@@ -1885,7 +1883,7 @@ void BSStaticArray_unsigned_int_SetSize(BSStaticArray_unsigned_int* apThis, unsi
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
 	apThis->pElements = 0;
 	}
-	apThis->uiNumElements = (unsigned int)aiNumElements;
+	apThis->uiNumElements = aiNumElements;
 	BSStaticArray_unsigned_int_AllocateElements(apThis);
 	}
 }

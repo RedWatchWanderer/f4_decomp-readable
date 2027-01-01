@@ -274,7 +274,7 @@ void* MovementTweenerAgentFixedDelta_GetAgentType()
 {
     if ((S4_MovementTweenerAgentFixedDelta & 1) == 0)
     {
-        S4_MovementTweenerAgentFixedDelta = S4_MovementTweenerAgentFixedDelta | 1;
+        S4_MovementTweenerAgentFixedDelta |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentFixedDelta, "Fixed Delta");
         atexit_atonexit(atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString);
     }
@@ -293,7 +293,7 @@ void* MovementTweenerAgentFixedDelta_QClassAgentType()
 {
     if ((S4_MovementTweenerAgentFixedDelta & 1) == 0)
     {
-        S4_MovementTweenerAgentFixedDelta = S4_MovementTweenerAgentFixedDelta | 1;
+        S4_MovementTweenerAgentFixedDelta |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentFixedDelta, "Fixed Delta");
         atexit_atonexit(atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString);
     }
@@ -317,7 +317,7 @@ unsigned char MovementTweenerAgentFixedDelta_QClassAgentSaveType()
 
 // @f4 0x1424f86c0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:394
 struct Object;
-class Arg1;
+class BSPathingStreamWrite;
 
 struct Object
 {
@@ -349,7 +349,7 @@ struct Object
 	float fClipTime;
 };
 
-class Arg1
+class BSPathingStreamWrite
 {
 
 public:
@@ -357,7 +357,7 @@ public:
 	virtual bool DoWrite(float);
 };
 
-void MovementTweenerAgentFixedDelta_SaveGame(Object* apThis, Arg1* arStream)
+void MovementTweenerAgentFixedDelta_SaveGame(Object* apThis, BSPathingStreamWrite* arStream)
 {
 	arStream->DoWrite(apThis->NormalizedTranslation_x);
 	arStream->DoWrite(apThis->NormalizedTranslation_y);

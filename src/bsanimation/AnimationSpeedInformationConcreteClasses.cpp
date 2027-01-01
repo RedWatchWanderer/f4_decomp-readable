@@ -301,7 +301,6 @@ const void* BGSProcedureRangeExecState::SpeedSampledAnimationSpeedContour_GetCon
 
 // @f4 0x1416efc30  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:353
 namespace ns_SpeedSampledAnimationSpeedContour_LoadBinaryImpl {
-
 class NiBinaryStream
 {
 public:
@@ -360,7 +359,7 @@ static inline uint64_t ReadBytes(NiBinaryStream* stream, void* buffer, uint32_t 
 // src: PC_PDB_2019 0x1416efc30
 void SpeedSampledAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream, unsigned int auiStreamVersionC)
 {
-    NiBinaryStream* stream = (NiBinaryStream*)&arStream;
+    NiBinaryStream* stream = &arStream;
 
     BSSpeedSampleStateData_LoadBinary(&StoredSpeedData);
 
@@ -458,15 +457,15 @@ void CollectionAnimationSpeedContour_dtor(CollectionAnimationSpeedContour* apThi
 }   // namespace ns_CollectionAnimationSpeedContour_dtor
 
 // @f4 0x1416efdc0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:446
-struct SpeedContour {
+struct CollectionAnimationSpeedContour {
     char base[0x70];
     bool useAlternateContour;
 };
 
-extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(SpeedContour*, void*, void*, void*, void*, void*);
-extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(SpeedContour*, void*, void*, void*, void*, void*);
+extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(CollectionAnimationSpeedContour*, void*, void*, void*, void*, void*);
+extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(CollectionAnimationSpeedContour*, void*, void*, void*, void*, void*);
 
-void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl(SpeedContour* contour, void* context, void* input,
+void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl(CollectionAnimationSpeedContour* contour, void* context, void* input,
                     void* output, void* state, void* extraData)
 {
     if (contour->useAlternateContour)
@@ -1317,12 +1316,10 @@ struct BSTScatterTableBase
 unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, BSFixedString* aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, aKey->pData, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->pTable, index, aKey, aValue, arPreviousValue);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_AnimationSpeedContour_32(self);
@@ -2473,11 +2470,10 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_Clear_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_DirectionSampleData* self,char abFreeMemory)
 
 {
-  int64_t *value1;
   uint64_t value2;
 
-  value1 = (int64_t *)self->pBuffer;
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)self->pBuffer;
+  if (value1 != nullptr) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
@@ -2487,8 +2483,8 @@ void BSTArray_Clear_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_Direc
         }
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
-        value1 = value1 + 4;
-        value2 = value2 - 1;
+        value1 += 4;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2496,7 +2492,6 @@ void BSTArray_Clear_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_Direc
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_BSSpeedSampleStateData
 

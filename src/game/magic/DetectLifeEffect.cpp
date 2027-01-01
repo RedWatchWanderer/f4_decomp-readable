@@ -282,7 +282,6 @@ void ActiveEffect_DoStandardCustomSkillUsage();
 void DetectLifeEffect_Update(void)
 {
     ActiveEffect_DoStandardCustomSkillUsage();
-    return;
 }
 
 // @f4 0x142a95490  bsmain/bspointerhandlemanager.h:615

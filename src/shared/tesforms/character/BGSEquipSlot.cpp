@@ -740,7 +740,7 @@ public:
             }
             return eResult;
         }
-        arFunctor.uiindex[0] = arFunctor.uiindex[0] + 1;
+        ++arFunctor.uiindex[0];
         return this == *arFunctor.apEquipSlot ? Stop : Continue;
     }
 };

@@ -1879,7 +1879,6 @@ void Projectile_InitLoadGame();
 void GrenadeProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fb9a60  game/ai/combat/GrenadeProjectile.cpp:509
@@ -1999,7 +1998,6 @@ void TESObjectREFR_GetLinearVelocity();
 void GrenadeProjectile_GetLinearVelocity(void)
 {
     TESObjectREFR_GetLinearVelocity();
-    return;
 }
 
 // @f4 0x140fb9d50  game/ai/combat/GrenadeProjectile.cpp:185

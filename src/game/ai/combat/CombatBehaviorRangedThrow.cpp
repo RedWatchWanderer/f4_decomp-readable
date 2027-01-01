@@ -375,7 +375,7 @@ void CombatBehaviorContextThrow::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x14089a310  game/ai/combat/CombatBehaviorRangedThrow.cpp:45
 namespace ns_CombatBehaviorTreeThrow_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeThrow;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -407,7 +407,7 @@ TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranc
 TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
 TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeThrow*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -439,7 +439,7 @@ extern const char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFallbackSel
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable;
 extern const char CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextThrow;
 
-void CombatBehaviorTreeThrow_Initialize(BehaviorTree* tree)
+void CombatBehaviorTreeThrow_Initialize(CombatBehaviorTreeThrow* tree)
 {
     IdleNode* idle;
     if (IdleNode* storage = AllocateNode<IdleNode>()) {
@@ -2223,7 +2223,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextThrow(
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextThrow, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextThrow);
     }
@@ -2243,7 +2243,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorThrow & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorThrow = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorThrow | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorThrow |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorThrow);
     }
@@ -2300,7 +2300,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextThrow()
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextThrow |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextThrow, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextThrow);
     }

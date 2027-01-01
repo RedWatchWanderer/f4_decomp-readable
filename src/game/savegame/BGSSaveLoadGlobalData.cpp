@@ -80,7 +80,7 @@ namespace ns_BGSSaveLoadGlobalData_SaveGlobalDataRange {
 // src: string "Unknown global data type %u in SaveGlobalData()" (the step it calls): writes the global data of each
 // type in [first, last) to the save file and returns how many types were written.
 
-struct SaveFile;
+struct BGSSaveLoadFile;
 
 struct SaveBuffer {
     void* vtbl;
@@ -91,15 +91,15 @@ struct SaveBuffer {
 };
 void BGSSaveGameBuffer_ctor(SaveBuffer* buffer);
 void BGSSaveGameBuffer_dtor(SaveBuffer* buffer);
-void BGSSaveGameBuffer_Save(SaveBuffer* buffer, SaveFile* file);
+void BGSSaveGameBuffer_Save(SaveBuffer* buffer, BGSSaveLoadFile* file);
 
 bool BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveGameBuffer(uint32_t type, SaveBuffer* buffer);
-void BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile(uint32_t type, SaveFile* file);
-void SaveGameDataToFileFunction(SaveFile* file, const void* value, uint32_t size);
-uint32_t BGSSaveLoadFile_GetFilePosition(SaveFile* file);
-void BGSSaveLoadFile_SeekSet(SaveFile* file, uint32_t offset);
+void BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile(uint32_t type, BGSSaveLoadFile* file);
+void SaveGameDataToFileFunction(BGSSaveLoadFile* file, const void* value, uint32_t size);
+uint32_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* file);
+void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* file, uint32_t offset);
 
-uint32_t BGSSaveLoadGlobalData_SaveGlobalDataRange(SaveFile* apFile, uint32_t first, uint32_t last)
+uint32_t BGSSaveLoadGlobalData_SaveGlobalDataRange(BGSSaveLoadFile* apFile, uint32_t first, uint32_t last)
 {
     uint32_t uicount = 0;
     SaveBuffer saveGameBuffer;
@@ -309,12 +309,12 @@ namespace ns_BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile {
 // src: string "Unknown global data type %u in SaveGlobalData()": saves global data types 9 and 1001 through a sized
 // sub-stream of the save file; returns whether the data was written.
 
-struct SaveFile;
+struct BGSSaveLoadFile;
 
 struct SaveStream {
     char pad00[0x30];
 };
-void SaveStorageWrapper_ctor(SaveStream* stream, SaveFile* file);
+void SaveStorageWrapper_ctor(SaveStream* stream, BGSSaveLoadFile* file);
 void SaveStorageWrapper_dtor(SaveStream* stream);
 
 bool BSInputEnableManager_SaveGame(void* system, SaveStream* stream);
@@ -324,7 +324,7 @@ void SaveGameWarning_char(const char* format, ...);
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
-bool BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile(uint32_t auiGlobalDataType, SaveFile* apFile)
+bool BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveLoadFile(uint32_t auiGlobalDataType, BGSSaveLoadFile* apFile)
 {
     SaveStream kstorage;
     SaveStorageWrapper_ctor(&kstorage, apFile);
@@ -352,25 +352,25 @@ namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile {
 // src: string "Unknown global data type %u in LoadGlobalData()": reads count global data records from the save file;
 // most types load through a work context, types 9 and 1001 through a sized sub-stream.
 
-struct SaveFile;
+struct BGSSaveLoadFile;
 
 struct BGSLoadGameBuffer {
     char pad00[0x28];
 };
 void BGSLoadGameBuffer_ctor(BGSLoadGameBuffer* context);
 void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* context);
-void BGSLoadGameBuffer_Load(BGSLoadGameBuffer* context, SaveFile* file);
+void BGSLoadGameBuffer_Load(BGSLoadGameBuffer* context, BGSSaveLoadFile* file);
 
 struct LoadStream {
     char pad00[0x38];
 };
-void LoadStorageWrapper_ctor(LoadStream* stream, SaveFile* file);
+void LoadStorageWrapper_ctor(LoadStream* stream, BGSSaveLoadFile* file);
 void BSStorage_dtor(LoadStream* stream);
 
 void BGSSaveLoadGlobalData_LoadGlobalData_BGSLoadGameBuffer(uint32_t type, BGSLoadGameBuffer* context);
-void LoadGameDataFromFileFunction(SaveFile* file, void* value, uint32_t size);
-uint32_t BGSSaveLoadFile_GetFilePosition(SaveFile* file);
-void BGSSaveLoadFile_SeekSet(SaveFile* file, uint32_t offset);
+void LoadGameDataFromFileFunction(BGSSaveLoadFile* file, void* value, uint32_t size);
+uint32_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* file);
+void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* file, uint32_t offset);
 void SaveGameWarning_char(const char* format, ...);
 void GameVM_LoadGame(void* system, LoadStream* stream);
 void BSInputEnableManager_LoadGame(void* system, LoadStream* stream);
@@ -378,7 +378,7 @@ void BSInputEnableManager_LoadGame(void* system, LoadStream* stream);
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
-static inline void LoadSizedData(uint32_t type, SaveFile* file)
+static inline void LoadSizedData(uint32_t type, BGSSaveLoadFile* file)
 {
     LoadStream stream;
     LoadStorageWrapper_ctor(&stream, file);
@@ -396,7 +396,7 @@ static inline void LoadSizedData(uint32_t type, SaveFile* file)
     BSStorage_dtor(&stream);
 }
 
-void BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile(SaveFile* apFile, uint32_t count)
+void BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile(BGSSaveLoadFile* apFile, uint32_t count)
 {
     for (uint32_t i = 0; i < count; ++i) {
         BGSLoadGameBuffer loadGameBuffer;
@@ -1243,7 +1243,7 @@ struct BGSPlayerMusicChanger {
     virtual void Destroy();
     virtual void ProcessEvent(CellEvent* event, unsigned flags);
 };
-struct LoadBuffer;
+struct BGSLoadGameBuffer;
 struct DataHandler;
 struct LocationManager;
 extern TES* tes;
@@ -1255,8 +1255,8 @@ extern bool bEnableBorderRegion_uValue_str;
 extern const char* sSaveGameSafeMarkerID_uValue_str;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 
-void BGSLoadGameBuffer_LoadDataEndian(LoadBuffer*, void*, unsigned size, unsigned alignment);
-void BGSLoadGameBuffer_LoadFormID(LoadBuffer*, unsigned* id);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned size, unsigned alignment);
+void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer*, unsigned* id);
 TESForm* TESForm_GetFormByNumericID(unsigned id);
 void TES_SetWorldSpace(TES*, TESWorldSpace*, bool);
 void PlayerCharacter_PositionPlayer(TESObjectREFR*, Position*, Position*, TESObjectCELL*, bool);
@@ -1282,7 +1282,7 @@ void DeferredDeleter_DeleteAll();
 void NiObjectGarbage_ClearAll(unsigned);
 void BGSDynamicPersistenceManager_RunQueuedTasks(LocationManager*);
 
-static inline TESForm* ReadForm(LoadBuffer* buffer) {
+static inline TESForm* ReadForm(BGSLoadGameBuffer* buffer) {
     unsigned id = 0;
     BGSLoadGameBuffer_LoadFormID(buffer, &id);
     return TESForm_GetFormByNumericID(id);
@@ -1295,7 +1295,7 @@ static inline short GridCoordinate(float component) {
     return static_cast<short>(static_cast<int>(whole) >> 12);
 }
 
-void BGSSaveLoadGlobalData_LoadLocationData(LoadBuffer* apLoadGameBuffer)
+void BGSSaveLoadGlobalData_LoadLocationData(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     unsigned uinextID;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uinextID, 4, 4);
@@ -1668,7 +1668,7 @@ void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
                 void* pmod = RTDynamicCast(result6, 0, TESForm_RTTI_Type_Descriptor, TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
                 if (pmod != 0)
                 {
-                    ImageSpaceModifierInstanceForm* pinstance = (ImageSpaceModifierInstanceForm*)(ImageSpaceModifierInstanceForm_Trigger(pmod, (*(float*)&fstrength), 0));
+                    ImageSpaceModifierInstanceForm* pinstance = ImageSpaceModifierInstanceForm_Trigger(pmod, (*(float*)&fstrength), 0);
                     if (pinstance != 0)
                     {
                         pinstance->fAge = (*(float*)&fage);
@@ -1683,7 +1683,7 @@ void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
                         }
                     }
                 }
-                cur = cur - 1;
+                --cur;
             } while ((cur) != 0);
         }
     }
@@ -1693,7 +1693,7 @@ void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_BGSSaveLoadGlobalData_LoadEffects
 
 // @f4 0x140ce6d70  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -1704,7 +1704,7 @@ struct Owner6 {
 };
 
 // BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call: notify the optional object, then report success.
-int BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call(void* self, Owner6* apAlias)
+int BGSSaveLoadGlobalData_lambda_1f14cd2c_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;

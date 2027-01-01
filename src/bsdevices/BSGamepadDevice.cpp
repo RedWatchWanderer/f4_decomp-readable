@@ -83,10 +83,10 @@ void BSGamepadDevice::RestoreDirectionRepeatRates(bool b)
 
 // @f4 0x141b2e390  bsdevices/BSGamepadDevice.cpp:86
 namespace ns_BSGamepadDevice_NormalizeThumbstickValue {
-struct GamepadDevice;
+struct BSGamepadDevice;
 
 // src: reasoned name (converts the raw thumbstick axes to normalized floats)
-void NormalizeThumbstick(GamepadDevice* device, int aiXHardware, int aiYHardware, float* arfXOut, float* arfYOut)
+void NormalizeThumbstick(BSGamepadDevice* device, int aiXHardware, int aiYHardware, float* arfXOut, float* arfYOut)
 {
     float axis = aiXHardware * (1.0f / 32767.0f);
     if (axis > 1.0f)

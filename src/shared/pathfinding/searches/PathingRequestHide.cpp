@@ -125,14 +125,14 @@ PathingRequestHide::PathingRequestHide(const PathingRequestHide& aRequest)
 }   // namespace ns_PathingRequestHide_ctor_2
 
 // @f4 0x140796690  shared/pathfinding/searches/PathingRequestHide.cpp:43
-struct Virtual3
+struct PathingRequestHide
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestHide_operator_assign(void* apOut, Virtual3* aRequest)
+void* PathingRequestHide_operator_assign(void* apOut, PathingRequestHide* aRequest)
 {
 	aRequest->CopyTo(apOut);
 	return apOut;
@@ -389,9 +389,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestHide(Factory*
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestHide;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -699,7 +698,7 @@ void BSTDerivedCreator_PathingRequestHide_BSPathingRequest_Destroy(void*, BSPath
 
 // @f4 0x140796c50  shared/pathfinding/searches/PathingRequestHide.h:42
 struct Obj { char m_pad[1]; };
-Obj* PathingRequestHide_GetThreatLocation(Obj* self) { return (Obj*)(self + 0x140); }
+Obj* PathingRequestHide_GetThreatLocation(Obj* self) { return self + 0x140; }
 
 // @f4 0x142a66460  shared/pathfinding/searches/PathingRequestHide.cpp:19
 extern int icrc_PathingRequestHide;

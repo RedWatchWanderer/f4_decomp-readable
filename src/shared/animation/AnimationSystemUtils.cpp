@@ -240,21 +240,18 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
     unsigned char clipGeneratorName[8];
     AnimationClipDataSingleton_AnimationClipData tmp2;
     unsigned char value7;
-    void* result;
-    unsigned char result2;
     void* result3;
     void* result4;
     unsigned char result5;
     unsigned char result6;
-    void* result7;
-    result = BSFixedString_ctor(clipGeneratorName, arEventName, arGraphName, arClipData);
-    result2 = AnimationEventLookupSingleton_GetClipGeneratorForEvent(arGraphName, arEventName, clipGeneratorName);
+    void* result = BSFixedString_ctor(clipGeneratorName, arEventName, arGraphName, arClipData);
+    unsigned char result2 = AnimationEventLookupSingleton_GetClipGeneratorForEvent(arGraphName, arEventName, clipGeneratorName);
     unsigned char value9;
     if (result2 != 0)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
-            BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+            BSFixedString_QEmptyString_local_static_guard |= 1;
             result3 = BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
@@ -275,7 +272,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
         L_bb: ;
         value9 = 0;
     }
-    result7 = BSFixedString_dtor(clipGeneratorName);
+    void* result7 = BSFixedString_dtor(clipGeneratorName);
     return value9;
 }
 }   // namespace ns_AnimationSystemUtils_GetStoredClipInfoFromEvent
@@ -683,7 +680,7 @@ uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arId
     clipData.value1 = static_cast<uint64_t>(0);
     clipData.value2 = static_cast<uint64_t>(0);
     const uint64_t callResult1 = AnimationClipDataSingleton_GetClipInformation_2(value1, arIdentifier, arClipGeneratorName, arAnimationName, reinterpret_cast<uintptr_t>(&clipData));
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value22 = clipData.value2;
         const uint64_t value12 = clipData.value1;
         BSTArray_Add_AnimationSystemUtils(arClipData, value12, value22);
@@ -2052,9 +2049,9 @@ void AnimationSystemUtils_ReleaseSubGraph(BSTSmartPointer_BSAnimationGraphManage
 
 // @f4 0x140804140  shared/animation/AnimationSystemUtils.cpp:891
 namespace ns_AnimationSystemUtils_lambda_a3494641_operator_call {
-class TrackedElement;
+class BShkbAnimationGraph;
 
-bool BShkbAnimationGraph_GetCurrentSpeedContourData(TrackedElement* element, void* first, void* second);  // the test run on the element
+bool BShkbAnimationGraph_GetCurrentSpeedContourData(BShkbAnimationGraph* element, void* first, void* second);  // the test run on the element
 
 // src: reasoned name. The test's arguments and where its answer goes.
 struct KindTestArguments {
@@ -2065,7 +2062,7 @@ struct KindTestArguments {
 
 // src: reasoned name (one instance of a visitor template). Runs the test on the element with the stored
 // arguments, stores the answer and stops (returns 0).
-uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* arguments, TrackedElement* arhkbAnimationGraph)
+uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* arguments, BShkbAnimationGraph* arhkbAnimationGraph)
 {
     *arguments->bvalidContour = BShkbAnimationGraph_GetCurrentSpeedContourData(arhkbAnimationGraph, arguments->arIdentifier, arguments->arContourName);
     return BSContainer::Stop;
@@ -2374,9 +2371,9 @@ unsigned int BSTArray_Add_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocat
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm28(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm28, capacity2, 0x20);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f10 = aP2;
@@ -2608,7 +2605,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -2671,7 +2668,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(BSAnimat
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)

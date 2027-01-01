@@ -1206,13 +1206,13 @@ extern unsigned char BSGraphics_gRenderer[];
 void BSBatchRenderer_EndPass()
 {
     const uint64_t value41 = BSBatchRenderer_pLastShader;
-    if (!(value41 == 0)) {
+    if (value41 != 0) {
         const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value41);
         const uint32_t value191 = BSBatchRenderer_uiLastPass;
         reinterpret_cast<BSShader*>(value41)->RestoreTechnique(value191);
     }
     const uint8_t value281 = BSBatchRenderer_bPIXEventStarted;
-    if (!(value281 == 0)) {
+    if (value281 != 0) {
         BSGraphics_Renderer_PopDebugMarker(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer));
     }
     BSBatchRenderer_pLastShader = static_cast<uint64_t>(0);
@@ -3376,7 +3376,7 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
         if (flags & 1)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(header, false);
         }
         return header;
@@ -3391,7 +3391,7 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(data, false);
     }
     return data;

@@ -353,8 +353,7 @@ void BSTEventSource_HoursPassed_Event_Notify(char*, uint8_t*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void HoursPassed_NotifyOfHoursPassed(bool abSleeping)
 {
-    uint8_t out1;
-    out1 = abSleeping;
+    uint8_t out1 = abSleeping;
     char* result1 = HoursPassed_QEventSource();
     BSTEventSource_HoursPassed_Event_Notify(result1, &out1);
 }
@@ -987,14 +986,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace HoursPassed {
+class Event;
+}
 class BSTEventSource_HoursPassed_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HoursPassed_Event* source) = 0;
+    virtual int ProcessEvent(const HoursPassed::Event* event, BSTEventSource_HoursPassed_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1007,12 +1008,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HoursPassed_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_HoursPassed_Event_Notify(const HoursPassed::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HoursPassed_Event::BSTEventSource_HoursPassed_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HoursPassed_Event::BSTEventSource_HoursPassed_Event_Notify(const HoursPassed::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

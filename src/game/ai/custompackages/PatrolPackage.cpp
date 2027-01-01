@@ -198,7 +198,6 @@ void PatrolActorPackageData_dtor(uint64_t *self)
   BSTArrayBase_dtor((uint64_t)(self + 5));
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 3));
   ActorPackageData_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_PatrolActorPackageData_dtor
 
@@ -279,7 +278,7 @@ struct PatrolActorPackageData {
 // src: reasoned — tests a dword field for non-zero
 bool PatrolActorPackageData::QHasPatrolPoints()
 {
-    return !(References_iSize == 0);
+    return References_iSize != 0;
 }
 }   // namespace ns_PatrolActorPackageData_QHasPatrolPoints
 

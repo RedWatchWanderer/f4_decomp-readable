@@ -336,9 +336,8 @@ void* MemoryManager_UpdateInitState(void*, void*);
 
 void ContainerMenu::AddTempFusionCore()
 {
-    void* spcontainer;
     unsigned char newItem[16];
-    spcontainer = 0;
+    void* spcontainer = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&m428, &spcontainer);
     void* value15 = 0;
     void* value16 = spcontainer;
@@ -592,7 +591,7 @@ int32_t ContainerMenu_lambda_70d75085_operator_call(void** owner)
 
 // @f4 0x141266da0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -603,7 +602,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int ContainerMenu_lambda_5d929b74_operator_call(void* self, Closable21e* apAlias)
+int ContainerMenu_lambda_5d929b74_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -681,7 +680,7 @@ unsigned int ContainerMenu_lambda_6085cf3e_operator_call(Object* apThis, TESObje
 {
 	Localm18 newItem;
 	unsigned char isPlayableDroppedWeapon = ExtraDataList_GetIsPlayableDroppedWeapon(arRef);
-	if ((unsigned char)isPlayableDroppedWeapon)
+	if (isPlayableDroppedWeapon)
 	{
 	unsigned int u102 = arRef->iFormFlags;
 	if (!((unsigned char)(u102 >> 0xb) & 1))
@@ -1603,14 +1602,14 @@ unsigned int BSTArray_Add_nsContainerMenu(Object* apThis, unsigned int aP0, unsi
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)aP0;
+	v1->u0 = aP0;
 	v1->u8 = aP1;
-	v1->u10 = (unsigned int)aP2;
+	v1->u10 = aP2;
 	}
 	}
 	return iindex;
@@ -3117,14 +3116,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class OpenContainerMenuEventData;
 class BSTEventSource_OpenContainerMenuEventData;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_OpenContainerMenuEventData* source) = 0;
+    virtual int ProcessEvent(const OpenContainerMenuEventData* event, BSTEventSource_OpenContainerMenuEventData* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3137,12 +3136,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_OpenContainerMenuEventData_Notify(const UnknownEvent* event);
+    void BSTEventSource_OpenContainerMenuEventData_Notify(const OpenContainerMenuEventData* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_OpenContainerMenuEventData::BSTEventSource_OpenContainerMenuEventData_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_OpenContainerMenuEventData::BSTEventSource_OpenContainerMenuEventData_Notify(const OpenContainerMenuEventData* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

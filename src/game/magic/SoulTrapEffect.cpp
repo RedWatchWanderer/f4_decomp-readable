@@ -412,13 +412,8 @@ Actor* MagicTarget_GetTargetAsActor(void*);
 
 void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
 {
-    void* spcaster;
-    int tmp2;
     Object4* value10;
     Actor* result;
-    int value3;
-    void* result2;
-    void* value8;
     Object3* value5;
     unsigned char result3;
     unsigned char result4;
@@ -436,11 +431,11 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
     {
         value2 = 0;
     }
-    tmp2 = apArg1->hCaster;
-    value3 = apArg1->hCaster;
-    spcaster = 0;
-    result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
-    value8 = spcaster;
+    int tmp2 = apArg1->hCaster;
+    int value3 = apArg1->hCaster;
+    void* spcaster = 0;
+    void* result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
+    void* value8 = spcaster;
     if (value2 != 0)
     {
         value5 = (Object3*)spcaster;
@@ -506,8 +501,6 @@ void* Actor_TrapSoul(void*, void*);
 
 void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
 {
-    void* spcaster;
-    int tmp2;
     void* value2;
     if (apArg1->pTarget != 0)
     {
@@ -518,8 +511,8 @@ void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
     {
         value2 = 0;
     }
-    tmp2 = apArg1->hCaster;
-    spcaster = 0;
+    int tmp2 = apArg1->hCaster;
+    void* spcaster = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
     void* value11 = spcaster;
     if (spcaster != 0)

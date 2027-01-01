@@ -85,18 +85,18 @@ void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
     const uint8_t value421 = *reinterpret_cast<const uint8_t*>(self + 0x15);
     *reinterpret_cast<uint8_t*>(pkDest + 0x15) = static_cast<uint8_t>(static_cast<uint32_t>(value421));
     const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (!(value491 == 0)) {
+    if (value491 != 0) {
         const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value491);
         const uint64_t callResult641 = reinterpret_cast<NiObject*>(value491)->CreateClone(kCloning);
         const uint64_t value701 = *reinterpret_cast<const uint64_t*>(pkDest + 0x38);
-        if (!(value701 == callResult641)) {
-            if (!(callResult641 == 0)) {
+        if (value701 != callResult641) {
+            if (callResult641 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult641)->value);
             }
             *reinterpret_cast<uint64_t*>(pkDest + 0x38) = callResult641;
-            if (!(value701 == 0)) {
+            if (value701 != 0) {
                 const uint32_t atomicValue971 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));
-                if (!(atomicValue971 != 0)) {
+                if (atomicValue971 == 0) {
                     const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(value701);
                     reinterpret_cast<NiRefObject*>(value701)->DeleteThis();
                 }
@@ -179,7 +179,7 @@ void NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
     if (value531 == callResult481) {
         return;
     } else {
-        if (!(callResult481 == 0)) {
+        if (callResult481 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult481)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x38) = callResult481;
@@ -289,11 +289,9 @@ inline void WriteByte(ColSink* sink, unsigned char value)
 
 void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
 {
-    ColSink* sink;
-
     NiObject_SaveBinary(self, ctx);
 
-    sink = ctx->m_pkOstr;
+    ColSink* sink = ctx->m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(sink)->Write(&self->m_fBounce, 4);
 
     WriteByte(ctx->m_pkOstr, self->m_bSpawnOnCollide);

@@ -476,7 +476,7 @@ unsigned int BeamProjectile_AddImpact(BeamProjectile* apArg1, ImpactCreation* ar
                 {
                     Projectile_ImpactData_dtor(cur);
                     cur = (uint8_t*)cur + 0x60;
-                    cur2 = cur2 - 1;
+                    --cur2;
                 } while ((cur2) != 0);
                 value9 = cur;
             }
@@ -608,7 +608,6 @@ void Projectile_SaveGame();
 void BeamProjectile_SaveGame(void)
 {
     Projectile_SaveGame();
-    return;
 }
 
 // @f4 0x140fa57d0  game/ai/combat/BeamProjectile.cpp:493
@@ -617,7 +616,6 @@ void Projectile_LoadGame();
 void BeamProjectile_LoadGame(void)
 {
     Projectile_LoadGame();
-    return;
 }
 
 // @f4 0x140fa57e0  game/ai/combat/BeamProjectile.cpp:500
@@ -626,7 +624,6 @@ void Projectile_InitLoadGame();
 void BeamProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fa57f0  game/ai/combat/BeamProjectile.cpp:507
@@ -635,7 +632,6 @@ void Projectile_FinishLoadGame();
 void BeamProjectile_FinishLoadGame(void)
 {
     Projectile_FinishLoadGame();
-    return;
 }
 
 // @f4 0x140fa5800  game/ai/combat/BeamProjectile.cpp:514
@@ -644,7 +640,6 @@ void Projectile_Revert();
 void BeamProjectile_Revert(void)
 {
     Projectile_Revert();
-    return;
 }
 
 // @f4 0x140fa5810  game/ai/combat/BeamProjectile.cpp:446

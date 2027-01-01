@@ -543,7 +543,7 @@ void atexit_VATSMenuPrivate_PotentialTargets()
                     value8 = value4;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x20);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value9 = cur;
         }

@@ -1592,14 +1592,10 @@ struct Entry
 
 Object* CombatMathUtilities_Box_operator_assign(Object* object, Entry* entry)
 {
-    float amount;
-    float scale;
-    float factor;
-
     object->unknown000 = entry->unknown000;
-    amount = entry->unknown01c;
-    scale = entry->unknown018;
-    factor = entry->unknown014;
+    float amount = entry->unknown01c;
+    float scale = entry->unknown018;
+    float factor = entry->unknown014;
     object->unknown010 = entry->unknown010;
     object->unknown014 = factor;
     object->unknown018 = scale;
@@ -1875,31 +1871,17 @@ void* Allocate144ByteEntries(void*, uint32_t auiCount)
 
 // @f4 0x1401bad90  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(uint32_t *apEntry,uint64_t apNext,uint32_t *aKey,uint32_t *aValue)
-
 {
-
-  if (apEntry != (uint32_t *)0x0) {
-
+  if (apEntry != nullptr) {
     *apEntry = *aKey;
-
     apEntry[1] = *aValue;
-
     apEntry[2] = aValue[1];
-
     apEntry[3] = aValue[2];
-
     apEntry[4] = aValue[3];
-
     apEntry[5] = aValue[4];
-
     apEntry[6] = aValue[5];
-
     *(uint64_t *)(apEntry + 8) = apNext;
-
   }
-
-  return;
-
 }
 
 // @f4 0x1401badd0  bscore/BSTScatterTable.h:209
@@ -1933,7 +1915,6 @@ void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(uint64_t apEntry, 
     *reinterpret_cast<uint32_t*>(apEntry + 0x64) = value22;
     const uint32_t value24 = *reinterpret_cast<const uint32_t*>(aValue + 0x60);
     *reinterpret_cast<uint32_t*>(apEntry + 0x70) = value24;
-    return;
 }
 
 // @f4 0x1401bae40  bscore/BSTScatterTable.h:1666
@@ -2316,7 +2297,7 @@ void BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager(BSTScatter
         do
         {
             cur2->m0 = 0;
-            uisize = uisize - 1;
+            --uisize;
             cur2 = (Object3*)((uint8_t*)cur2 + 0x28);
         } while ((uisize) != 0);
     }

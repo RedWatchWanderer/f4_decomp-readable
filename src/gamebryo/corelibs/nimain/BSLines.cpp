@@ -75,13 +75,13 @@ void BSLines_CopyMembers(BSLines* self, BSLines* pkDest)
 {
     BSGeometry_CopyMembers();
     const uint64_t value211 = reinterpret_cast<uint64_t>(pkDest->pRendererData);
-    if (!(value211 == 0)) {
+    if (value211 != 0) {
         const uint64_t value331 = IRendererResourceManager_pInstance;
         const uint64_t value401 = *reinterpret_cast<const uint64_t*>(value331);
         reinterpret_cast<IRendererResourceManager*>(value331)->DecRefLines(value211);
     }
     const uint64_t value491 = reinterpret_cast<uint64_t>(self->pRendererData);
-    if (!(value491 == 0)) {
+    if (value491 != 0) {
         const uint64_t value611 = IRendererResourceManager_pInstance;
         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value611);
         reinterpret_cast<DispatchInterface1429765f0_47*>(value611)->IncRefLines(value491);

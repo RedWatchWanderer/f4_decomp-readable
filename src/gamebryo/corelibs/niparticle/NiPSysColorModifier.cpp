@@ -208,7 +208,7 @@ struct RefObject_141c6dab0 {
     uint8_t m_ucKeySize;
 };
 
-struct Owner_141c6dab0 {
+struct NiPSysColorModifier {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_kName;
@@ -220,10 +220,10 @@ struct Owner_141c6dab0 {
     uint32_t m_fHiKeyTime;
 };
 
-void NiPSysModifier_LinkObject(Owner_141c6dab0* owner);
+void NiPSysModifier_LinkObject(NiPSysColorModifier* owner);
 RefObject_141c6dab0* NiStream_GetObjectFromLinkID(void* arg);
 
-void NiPSysColorModifier_LinkObject(Owner_141c6dab0* owner, void* kStream)
+void NiPSysColorModifier_LinkObject(NiPSysColorModifier* owner, void* kStream)
 {
     NiPSysModifier_LinkObject(owner);
 
@@ -644,7 +644,6 @@ void NiPSysColorModifier_CreateObject();
 void CreateNS_NiPSysColorModifier_Create(void)
 {
     NiPSysColorModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6df80

@@ -62,11 +62,11 @@ Property* BSEffectShaderProperty_CreateClone(Property* self, void* arCloneData)
 
 // @f4 0x1427ca420  bsshader/shaders/BSEffectShaderProperty.cpp:335
 namespace ns_BSEffectShaderProperty_CopyMembers {
-struct SceneObject;
-struct CloneContext;
+struct BSEffectShaderProperty;
+struct NiCloningProcess;
 extern __declspec(thread) int32_t etMemContextS;
 
-void BSShaderProperty_CopyMembers(const SceneObject* source, SceneObject* destination, CloneContext* context);
+void BSShaderProperty_CopyMembers(const BSEffectShaderProperty* source, BSEffectShaderProperty* destination, NiCloningProcess* context);
 
 struct AllocationContextScope
 {
@@ -84,7 +84,7 @@ struct AllocationContextScope
     }
 };
 
-void BSEffectShaderProperty_CopyMembers(const SceneObject* source, SceneObject* pDest, CloneContext* arCloneData)
+void BSEffectShaderProperty_CopyMembers(const BSEffectShaderProperty* source, BSEffectShaderProperty* pDest, NiCloningProcess* arCloneData)
 {
     AllocationContextScope scope;
     scope.Enter(0x1c);
@@ -309,7 +309,6 @@ void BSShaderProperty_RegisterStreamables();
 void BSEffectShaderProperty_RegisterStreamables(void)
 {
     BSShaderProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1427ca810  bsshader/shaders/BSEffectShaderProperty.cpp:163
@@ -399,7 +398,6 @@ void BSShaderProperty_IsEqual();
 void BSEffectShaderProperty_IsEqual(void)
 {
     BSShaderProperty_IsEqual();
-    return;
 }
 
 // @f4 0x1427ca9e0  bsshader/shaders/BSEffectShaderProperty.cpp:38
@@ -737,12 +735,12 @@ struct EffectShaderData {
 };
 
 // BSEffectShaderProperty, virtual function slot 53.  src: RTTI
-struct EffectShaderProperty {
+struct BSEffectShaderProperty {
     char padding[0x58];
     EffectShaderData* data;
 };
 
-int BSEffectShaderProperty_ForEachTexture(EffectShaderProperty* property, EffectValueSink* arVisitor) {
+int BSEffectShaderProperty_ForEachTexture(BSEffectShaderProperty* property, EffectValueSink* arVisitor) {
     uint64_t firstValue = property->data->values[0];
     int ires = arVisitor->consume(firstValue);
     if (ires == 1) {
@@ -1143,12 +1141,12 @@ void NiStreamSaveBinary_NiColorA(NiStream& kStream, const NiColorA& value)
 }   // namespace ns_NiStreamSaveBinary_NiColorA
 
 // @f4 0x1427cbc90  bsmain/bsnodevisitation.h:394
-struct TraversalVisitor;
+struct DoSetColor;
 
-int DoSetColor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int DoSetColor_operator_call(DoSetColor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, DoSetColor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -1171,12 +1169,12 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, Tr
 }
 
 // @f4 0x1427cbd60  bsmain/bsnodevisitation.h:394
-struct TraversalVisitor;
+struct DoSetColorAlpha;
 
-int DoSetColorAlpha_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int DoSetColorAlpha_operator_call(DoSetColorAlpha* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObject, DoSetColorAlpha* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -1225,17 +1223,17 @@ extern unsigned char BSEffectShaderProperty_ms_RTTI[];
 uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
     const uint64_t callResult221 = reinterpret_cast<NiObject*>(apAVObject)->IsGeometry();
-    if (!(callResult221 == 0)) {
+    if (callResult221 != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
-        if (!(value301 == 0)) {
+        if (value301 != 0) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
-            if (!(callResult451 != reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI))) {
+            if (callResult451 == reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI)) {
                 const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
-                if (!(pprop == 0)) {
+                if (pprop != 0) {
                     const uint64_t value721 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
                     const uint32_t value761 = *reinterpret_cast<const uint32_t*>(value721 + 0x30);
-                    if (!(value761 != 0)) {
+                    if (value761 == 0) {
                         BSShaderProperty_SetMaterial(pprop, value721, 1);
                     }
                     const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -1283,17 +1281,17 @@ extern unsigned char BSEffectShaderProperty_ms_RTTI[];
 uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
     const uint64_t callResult221 = reinterpret_cast<NiObject*>(apAVObject)->IsGeometry();
-    if (!(callResult221 == 0)) {
+    if (callResult221 != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
-        if (!(value301 == 0)) {
+        if (value301 != 0) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
-            if (!(callResult451 != reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI))) {
+            if (callResult451 == reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI)) {
                 const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
-                if (!(pprop == 0)) {
+                if (pprop != 0) {
                     const uint64_t value721 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
                     const uint32_t value761 = *reinterpret_cast<const uint32_t*>(value721 + 0x30);
-                    if (!(value761 != 0)) {
+                    if (value761 == 0) {
                         BSShaderProperty_SetMaterial(pprop, value721, 1);
                     }
                     const uint64_t value931 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);

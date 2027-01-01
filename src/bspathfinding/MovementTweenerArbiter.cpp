@@ -133,13 +133,11 @@ struct IMovementControllerRegisterInterface {
 
 void MovementTweenerArbiter_dtor(uint64_t *self)
 {
-  int64_t *value1;
-
   *self = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_MovementArbiter);
   self[3] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementSetTweener);
   self[4] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementQueryTweener);
-  value1 = (int64_t *)self[0x20];
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)self[0x20];
+  if (value1 != nullptr) {
     reinterpret_cast<IMovementControllerRegisterInterface*>(value1)->UnregisterInterface((uint64_t)(IMovementSetTweener_TypeString));
     reinterpret_cast<IMovementControllerRegisterInterface*>(self[0x20])->UnregisterInterface((uint64_t)(IMovementQueryTweener_TypeString));
     self[0x20] = 0;
@@ -156,7 +154,6 @@ void MovementTweenerArbiter_dtor(uint64_t *self)
   self[3] = reinterpret_cast<uint64_t>(IMovementSetTweener_vftable);
   IMovementInterface_dtor((uint64_t)(self + 3));
   MovementArbiter_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_MovementTweenerArbiter_dtor
 
@@ -188,7 +185,7 @@ void* MovementTweenerArbiter_GetArbiterType()
 {
     if ((S4_MovementTweenerArbiter & 1) == 0)
     {
-        S4_MovementTweenerArbiter = S4_MovementTweenerArbiter | 1;
+        S4_MovementTweenerArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerArbiter, "Tweener Arbiter");
         atexit_atonexit(atexit_MovementTweenerArbiter_QClassArbiterType_typeString);
     }
@@ -208,7 +205,7 @@ void* MovementTweenerArbiter_QClassArbiterType()
 {
     if ((S4_MovementTweenerArbiter & 1) == 0)
     {
-        S4_MovementTweenerArbiter = S4_MovementTweenerArbiter | 1;
+        S4_MovementTweenerArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerArbiter, "Tweener Arbiter");
         atexit_atonexit(atexit_MovementTweenerArbiter_QClassArbiterType_typeString);
     }

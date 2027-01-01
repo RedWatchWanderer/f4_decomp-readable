@@ -111,7 +111,6 @@ bool WriteAndRelease(GameScript_Internal_BroadcastEventManager* self, void* aSav
     BSSpinLock_Lock(self, 0);
 
     uint32_t value = self->WantsEvents_iSize;
-    bool ok;
 
     int result;
     if (stream->UseStreamBuffer != 0 && stream->upStreamBuffer != NULL)
@@ -128,7 +127,7 @@ bool WriteAndRelease(GameScript_Internal_BroadcastEventManager* self, void* aSav
     {
         result = ((StreamVtable*)*(void***)stream)->Write(stream, 4, &value);
     }
-    ok = (result == 0);
+    bool ok = (result == 0);
 
     if (ok)
     {
@@ -443,18 +442,16 @@ uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
 void BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call(lambda_b9860220* self,uint8_t *arsError)
 {
-    char *v1;
     struct { uint8_t f0[1024]; char *f1; uint32_t f2; } serrorBuffer;
 
-    serrorBuffer.f1 = (char *)0x0;
+    serrorBuffer.f1 = nullptr;
     serrorBuffer.f2 = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(serrorBuffer.f0,"Object with save ID 0x%016I64X is missing, discarding %s event registration", *(uint64_t *)self->objectID,*(uint64_t *)self->aEventType);
-    v1 = "";
-    if (serrorBuffer.f1 != (char *)0x0) {
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(serrorBuffer.f0,"Object with save ID 0x%016I64X is missing, discarding %s event registration", *self->objectID,*(uint64_t *)self->aEventType);
+    char *v1 = "";
+    if (serrorBuffer.f1 != nullptr) {
         v1 = serrorBuffer.f1;
     }
     BSFixedString_operator_shl(arsError,v1);
-    return;
 }
 }   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call
 
@@ -1358,10 +1355,9 @@ void BSTArray_Clear_BSScript_Object(BSTArray* self,char abFreeMemory)
   int64_t value1;
   int value2;
   uint64_t value3;
-  int64_t *value4;
 
-  value4 = (int64_t *)self->pBuffer;
-  if (value4 != (int64_t *)0x0) {
+  int64_t *value4 = (int64_t *)self->pBuffer;
+  if (value4 != nullptr) {
     if (self->iSize != 0) {
       value3 = (uint64_t)self->iSize;
       do {
@@ -1373,8 +1369,8 @@ void BSTArray_Clear_BSScript_Object(BSTArray* self,char abFreeMemory)
           }
           MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
         }
-        value4 = value4 + 1;
-        value3 = value3 - 1;
+        ++value4;
+        --value3;
       } while (value3 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -1382,7 +1378,6 @@ void BSTArray_Clear_BSScript_Object(BSTArray* self,char abFreeMemory)
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_BSScript_Object
 

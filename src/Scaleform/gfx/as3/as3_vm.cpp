@@ -844,7 +844,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_display(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -1235,7 +1235,7 @@ extern "C" void Scaleform_MsgFormat_FormatD1_int(MsgFormat* self, int* v)
                 if (pool->pHeap != nullptr)
                     buffer = (char*)(pool->pHeap->vtable)->Alloc(pool->pHeap, 0x60, 8, nullptr);
                 else
-                    buffer = (char*)((MemoryHeapVTable*)((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->vtable)->Alloc((MemoryHeap*)Scaleform_Memory_pGlobalHeap, 0x60, 8, nullptr);
+                    buffer = (char*)(((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->vtable)->Alloc((MemoryHeap*)Scaleform_Memory_pGlobalHeap, 0x60, 8, nullptr);
             }
 
             Scaleform_MsgFormat_Bind(self, buffer ? Scaleform_LongFormatter_ctor_MsgFormat_int(buffer, self, *v) : nullptr, true);
@@ -1380,9 +1380,9 @@ extern "C" void Scaleform_MsgFormat_FormatD1_unsigned_long(MsgFormat* self, int*
             else
             {
                 if (pool->pHeap != nullptr)
-                    buffer = (char*)((MemoryHeapVTable*)pool->pHeap->vtable)->Alloc(pool->pHeap, 0x60, 8, nullptr);
+                    buffer = (char*)(pool->pHeap->vtable)->Alloc(pool->pHeap, 0x60, 8, nullptr);
                 else
-                    buffer = (char*)((MemoryHeapVTable*)((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->vtable)->Alloc((MemoryHeap*)Scaleform_Memory_pGlobalHeap, 0x60, 8, nullptr);
+                    buffer = (char*)(((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->vtable)->Alloc((MemoryHeap*)Scaleform_Memory_pGlobalHeap, 0x60, 8, nullptr);
             }
 
             Scaleform_MsgFormat_Bind(self, buffer ? Scaleform_LongFormatter_ctor_MsgFormat_ulong(buffer, self, *v) : nullptr, true);
@@ -2118,9 +2118,9 @@ W4Node40* Scaleform_HashSetBase_GetAlt_ClassTraits(Scaleform_HashSetBase* self, 
     W4Table40* table = self->pTable;
     if (table) {
         Scaleform_GFx_AS3_Instances_fl_Namespace* second = key.pNs;
-        uint32_t h1 = (uint32_t)second->Uri->HashFlags & 0xffffffu;
-        uint32_t h2 = (uint32_t)key.Name->HashFlags & 0xffffffu;
-        uint64_t hs = (uint32_t)((int64_t)(second->Field28 << 60) >> 60);
+        uint32_t h1 = second->Uri->HashFlags & 0xffffffu;
+        uint32_t h2 = key.Name->HashFlags & 0xffffffu;
+        uint64_t hs = (uint32_t)((second->Field28 << 60) >> 60);
         uint64_t hash = (((uint64_t)(h1 << 2)) ^ hs ^ (uint64_t)h2) & (uint64_t)table->SizeMask;
         int64_t index = Scaleform_HashSetBase_findIndexCore_HashNode_GFx_AS3_AS3_All(self, &key, hash);
         if (index >= 0) return &table->Nodes[index];
@@ -2753,10 +2753,9 @@ ResourceRequest** VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Catch(ResourceRequ
     VMAppDomain* resourceContext = SystemDomain;
     Scaleform_GFx_AS3_InstanceTraits_Traits* owner = p->ITraits;
     ResourceData* resource = owner->Ns;
-    ResourceRequest* entry;
     Scaleform_GFx_ASString key;
     Scaleform_GFx_ASString* resourceKey = owner->GetKey(&key);
-    entry = p;
+    ResourceRequest* entry = p;
     Scaleform_GFx_AS3_MultinameHash_Add(&resourceContext->ClassTraitsSet_Entries_mHash_pTable, resourceKey, resource, &entry);
     key.Release();
     *output = p;
@@ -2979,10 +2978,9 @@ Owner** Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_String(Scaleform_GFx_AS3_
     Node* node = self->SystemDomain;
     Scaleform_GFx_AS3_InstanceTraits_Traits* provider = p->ITraits;
     void* sibling = provider->Ns;
-    Owner* slot;
     Scaleform_GFx_ASStringNode* ref;
     void* context = provider->GetName(&ref);
-    slot = p;
+    Owner* slot = p;
     Scaleform_GFx_AS3_MultinameHash_Add(&node->entry, context, sibling, &slot);
     Scaleform_GFx_ASStringNode* doomed = ref;
     if (--doomed->RefCount == 0)
@@ -3058,10 +3056,9 @@ ResourceRequest** VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_uint(Resour
     VMAppDomain* resourceContext = SystemDomain;
     Scaleform_GFx_AS3_InstanceTraits_Traits* owner = p->ITraits;
     ResourceData* resource = owner->Ns;
-    ResourceRequest* entry;
     Scaleform_GFx_ASString key;
     Scaleform_GFx_ASString* resourceKey = owner->GetKey(&key);
-    entry = p;
+    ResourceRequest* entry = p;
     Scaleform_GFx_AS3_MultinameHash_Add(&resourceContext->ClassTraitsSet_Entries_mHash_pTable, resourceKey, resource, &entry);
     key.Release();
     *output = p;
@@ -7884,7 +7881,7 @@ void Scaleform_HashSetBase_add_Ptr_GFx_ASStringNode_AS3_All_2(Scaleform_HashSetB
             probe = sizeMask & (probe + 1);
         } while (pTable->Entries[probe].Next != -2);
 
-        long long home = (unsigned int)entry->pObject->HashFlags & sizeMask;
+        long long home = entry->pObject->HashFlags & sizeMask;
         HashEntry* freeEntry = &pTable->Entries[probe];
         if (home == (long long)hashValue)
         {
@@ -8810,8 +8807,8 @@ int64_t Scaleform_HashSetBase_findIndexAlt_MultinameHash(Scaleform_HashSetBase* 
     if (!header) return -1;
 
     Namespace* ref = key->pNs;
-    uint64_t hash = ((uint32_t)key->Name->formId ^
-                     (uint32_t)((uint32_t)ref->Uri->formId << 2) ^
+    uint64_t hash = (key->Name->formId ^
+                     (ref->Uri->formId << 2) ^
                      (uint32_t)ref->modIndex) & header->SizeMask;
     return Scaleform_HashSetBase_findIndexCore_MultinameHash_bool(self, key, hash);
 }
@@ -9579,8 +9576,7 @@ struct Scaleform_HashSetBase {
 int64_t Scaleform_HashSetBase_findIndexCore_HashNode_GFx_AS3_AS3_All_2(const Scaleform_HashSetBase* __restrict self, const Scaleform_HashNode_NodeRef& key, uint64_t hashValue)
 {
     int64_t index = (int64_t)hashValue;
-    HashEntry* pentry;
-    pentry = &self->pTable->Entries[index];
+    HashEntry* pentry = &self->pTable->Entries[index];
 
     if (pentry->Next == -2)
         return -1;
@@ -11047,24 +11043,24 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_AS3_All(ObservedLayout1* typed1,
     const uint64_t value401 = src->Second_value_2;
     typed1->Second_value_2 = value401;
     const uint32_t value481 = src->Second_Flags;
-    if (!(static_cast<int32_t>((value481 & 0x1f)) <= static_cast<int32_t>(9))) {
-        if (!((static_cast<uint8_t>((value481 >> 9)) & 1) == 0)) {
+    if (!(static_cast<int32_t>((value481 & 0x1f)) <= 9)) {
+        if ((static_cast<uint8_t>((value481 >> 9)) & 1) != 0) {
             const uint64_t value691 = src->Second_Bonus;
             *reinterpret_cast<uint32_t*>(value691) = (*reinterpret_cast<const uint32_t*>(value691) + 1);
         } else {
-            if (!((value481 & 0x1f) == 10)) {
-                if (!(static_cast<int32_t>((value481 & 0x1f)) <= static_cast<int32_t>(10))) {
-                    if (!(static_cast<int32_t>((value481 & 0x1f)) <= static_cast<int32_t>(15))) {
-                        if (!(static_cast<int32_t>((value481 & 0x1f)) > static_cast<int32_t>(0x11))) {
+            if ((value481 & 0x1f) != 10) {
+                if (!(static_cast<int32_t>((value481 & 0x1f)) <= 10)) {
+                    if (!(static_cast<int32_t>((value481 & 0x1f)) <= 15)) {
+                        if (!(static_cast<int32_t>((value481 & 0x1f)) > 0x11)) {
                             const uint64_t value961 = src->Second_value_2;
-                            if (!(value961 == 0)) {
+                            if (value961 != 0) {
                                 const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(value961 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value961 + 0x20) = ((value1111 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
                         const uint64_t value1021 = src->field20;
-                        if (!(value1021 == 0)) {
+                        if (value1021 != 0) {
                             const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(value1021 + 0x20);
                             *reinterpret_cast<uint32_t*>(value1021 + 0x20) = ((value1111 + 1) & 0x8fbfffffu);
                         }
@@ -11116,24 +11112,24 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_No
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value221 + 0x18);
     typed1->Second_value_2 = value481;
     const uint32_t value561 = *reinterpret_cast<const uint32_t*>(value221);
-    if (!(static_cast<int32_t>((value561 & 0x1f)) <= static_cast<int32_t>(9))) {
-        if (!((static_cast<uint8_t>((value561 >> 9)) & 1) == 0)) {
+    if (!(static_cast<int32_t>((value561 & 0x1f)) <= 9)) {
+        if ((static_cast<uint8_t>((value561 >> 9)) & 1) != 0) {
             const uint64_t value771 = *reinterpret_cast<const uint64_t*>(value221 + 0x8);
             *reinterpret_cast<uint32_t*>(value771) = (*reinterpret_cast<const uint32_t*>(value771) + 1);
         } else {
-            if (!((value561 & 0x1f) == 10)) {
-                if (!(static_cast<int32_t>((value561 & 0x1f)) <= static_cast<int32_t>(10))) {
-                    if (!(static_cast<int32_t>((value561 & 0x1f)) <= static_cast<int32_t>(15))) {
-                        if (!(static_cast<int32_t>((value561 & 0x1f)) > static_cast<int32_t>(0x11))) {
+            if ((value561 & 0x1f) != 10) {
+                if (!(static_cast<int32_t>((value561 & 0x1f)) <= 10)) {
+                    if (!(static_cast<int32_t>((value561 & 0x1f)) <= 15)) {
+                        if (!(static_cast<int32_t>((value561 & 0x1f)) > 0x11)) {
                             const uint64_t value1041 = *reinterpret_cast<const uint64_t*>(value221 + 0x18);
-                            if (!(value1041 == 0)) {
+                            if (value1041 != 0) {
                                 const uint32_t value1191 = *reinterpret_cast<const uint32_t*>(value1041 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value1041 + 0x20) = ((value1191 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
                         const uint64_t value1101 = *reinterpret_cast<const uint64_t*>(value221 + 0x10);
-                        if (!(value1101 == 0)) {
+                        if (value1101 != 0) {
                             const uint32_t value1191 = *reinterpret_cast<const uint32_t*>(value1101 + 0x20);
                             *reinterpret_cast<uint32_t*>(value1101 + 0x20) = ((value1191 + 1) & 0x8fbfffffu);
                         }
@@ -11530,24 +11526,24 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All(ObservedLayout1* typed
     const uint64_t value341 = src->Second_value_2;
     typed1->Second_value_2 = value341;
     const uint32_t value421 = src->Second_Flags;
-    if (!(static_cast<int32_t>((value421 & 0x1f)) <= static_cast<int32_t>(9))) {
-        if (!((static_cast<uint8_t>((value421 >> 9)) & 1) == 0)) {
+    if (!(static_cast<int32_t>((value421 & 0x1f)) <= 9)) {
+        if ((static_cast<uint8_t>((value421 >> 9)) & 1) != 0) {
             const uint64_t value631 = src->Second_Bonus;
             *reinterpret_cast<uint32_t*>(value631) = (*reinterpret_cast<const uint32_t*>(value631) + 1);
         } else {
-            if (!((value421 & 0x1f) == 10)) {
-                if (!(static_cast<int32_t>((value421 & 0x1f)) <= static_cast<int32_t>(10))) {
-                    if (!(static_cast<int32_t>((value421 & 0x1f)) <= static_cast<int32_t>(15))) {
-                        if (!(static_cast<int32_t>((value421 & 0x1f)) > static_cast<int32_t>(0x11))) {
+            if ((value421 & 0x1f) != 10) {
+                if (!(static_cast<int32_t>((value421 & 0x1f)) <= 10)) {
+                    if (!(static_cast<int32_t>((value421 & 0x1f)) <= 15)) {
+                        if (!(static_cast<int32_t>((value421 & 0x1f)) > 0x11)) {
                             const uint64_t value901 = src->Second_value_2;
-                            if (!(value901 == 0)) {
+                            if (value901 != 0) {
                                 const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(value901 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value901 + 0x20) = ((value1051 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
                         const uint64_t value961 = src->field18;
-                        if (!(value961 == 0)) {
+                        if (value961 != 0) {
                             const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(value961 + 0x20);
                             *reinterpret_cast<uint32_t*>(value961 + 0x20) = ((value1051 + 1) & 0x8fbfffffu);
                         }
@@ -11595,24 +11591,24 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_Node
     const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value161 + 0x18);
     typed1->Second_value_2 = value421;
     const uint32_t value501 = *reinterpret_cast<const uint32_t*>(value161);
-    if (!(static_cast<int32_t>((value501 & 0x1f)) <= static_cast<int32_t>(9))) {
-        if (!((static_cast<uint8_t>((value501 >> 9)) & 1) == 0)) {
+    if (!(static_cast<int32_t>((value501 & 0x1f)) <= 9)) {
+        if ((static_cast<uint8_t>((value501 >> 9)) & 1) != 0) {
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
             *reinterpret_cast<uint32_t*>(value711) = (*reinterpret_cast<const uint32_t*>(value711) + 1);
         } else {
-            if (!((value501 & 0x1f) == 10)) {
-                if (!(static_cast<int32_t>((value501 & 0x1f)) <= static_cast<int32_t>(10))) {
-                    if (!(static_cast<int32_t>((value501 & 0x1f)) <= static_cast<int32_t>(15))) {
-                        if (!(static_cast<int32_t>((value501 & 0x1f)) > static_cast<int32_t>(0x11))) {
+            if ((value501 & 0x1f) != 10) {
+                if (!(static_cast<int32_t>((value501 & 0x1f)) <= 10)) {
+                    if (!(static_cast<int32_t>((value501 & 0x1f)) <= 15)) {
+                        if (!(static_cast<int32_t>((value501 & 0x1f)) > 0x11)) {
                             const uint64_t value981 = *reinterpret_cast<const uint64_t*>(value161 + 0x18);
-                            if (!(value981 == 0)) {
+                            if (value981 != 0) {
                                 const uint32_t value1131 = *reinterpret_cast<const uint32_t*>(value981 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value981 + 0x20) = ((value1131 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
                         const uint64_t value1041 = *reinterpret_cast<const uint64_t*>(value161 + 0x10);
-                        if (!(value1041 == 0)) {
+                        if (value1041 != 0) {
                             const uint32_t value1131 = *reinterpret_cast<const uint32_t*>(value1041 + 0x20);
                             *reinterpret_cast<uint32_t*>(value1041 + 0x20) = ((value1131 + 1) & 0x8fbfffffu);
                         }
@@ -12825,23 +12821,14 @@ Scaleform_HashsetEntry* Scaleform_HashsetEntry::Scaleform_HashsetEntry_ctor_int6
 
 // @f4 0x14205bc40  Scaleform/kernel/sf_hash.h:1199
 uint64_t * Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All(uint64_t *self,uint32_t *key,uint64_t next)
-
 {
-
   *self = next;
-
   *(uint32_t *)(self + 1) = *key;
-
   self[2] = 0;
-
   *(uint8_t *)(self + 3) = *(uint8_t *)(key + 4);
-
   *(uint8_t *)(key + 4) = 0;
-
   self[2] = *(uint64_t *)(key + 2);
-
   return self;
-
 }
 
 // @f4 0x14205bc70  Scaleform/kernel/sf_hash.h:1201
@@ -12870,12 +12857,11 @@ struct Scaleform_AutoPtr
 
 uint64_t * Scaleform_HashsetNodeEntry_ctor_int_AutoPtr_ArrayLH_AS3_All_2(HashsetNodeEntry* self,NodeRef* keyRef,uint64_t next)
 {
-  Scaleform_AutoPtr *value1;
   Scaleform_AutoPtr &destHandle = *(Scaleform_AutoPtr *)&self->Value.Second;
 
   self->NextInChain = next;
   self->Value.First = *(uint32_t *)keyRef->pFirst;
-  value1 = (Scaleform_AutoPtr *)keyRef->pSecond;
+  Scaleform_AutoPtr *value1 = (Scaleform_AutoPtr *)keyRef->pSecond;
   destHandle = *value1;
   return reinterpret_cast<uint64_t*>(self);
 }
@@ -13876,7 +13862,7 @@ void* Scaleform_GFx_AS3_MovieRoot_ActionEntry_ctor(ActionEntry* apArg1)
             if ((sub->RefCount & 0x3fffff) != 0)
             {
                 void* value4 = apArg1->pAS3Obj;
-                sub->RefCount = sub->RefCount - 1;
+                --sub->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((Object2*)value4);
             }
         }
@@ -13927,7 +13913,7 @@ uint64_t * Scaleform_Render_Text_Allocator_ctor(uint64_t *self,uint64_t pheap,ui
   *(uint32_t *)((int64_t)self + 0x24) = 100;
   *(uint32_t *)(self + 5) = 1;
   self[6] = pheap;
-  Scaleform_Render_Text_TextFormat_ctor_MemoryHeap((uint64_t)(self + 7), (uint64_t)(pheap));
+  Scaleform_Render_Text_TextFormat_ctor_MemoryHeap((uint64_t)(self + 7), pheap);
   *(uint8_t *)(self + 0x11) = flags;
   return self;
 }
@@ -15109,7 +15095,7 @@ uint64_t Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(CallFrame* typed1, const Scale
     typed1->PrevInitialStackPos = value791;
     const uint64_t value871 = other->DefXMLNamespace;
     typed1->DefXMLNamespace = value871;
-    if (!(value871 == 0)) {
+    if (value871 != 0) {
         const uint32_t value1001 = *reinterpret_cast<const uint32_t*>(value871 + 0x20);
         *reinterpret_cast<uint32_t*>(value871 + 0x20) = ((value1001 + 1) & 0x8fbfffffu);
     }
@@ -15124,24 +15110,24 @@ uint64_t Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(CallFrame* typed1, const Scale
     const uint64_t value1451 = other->Invoker_value_2;
     typed1->Invoker_value_2 = value1451;
     const uint32_t value1591 = other->Invoker_Flags;
-    if (!(static_cast<int32_t>((value1591 & 0x1f)) <= static_cast<int32_t>(9))) {
-        if (!((static_cast<uint8_t>((value1591 >> 9)) & 1) == 0)) {
+    if (!(static_cast<int32_t>((value1591 & 0x1f)) <= 9)) {
+        if ((static_cast<uint8_t>((value1591 >> 9)) & 1) != 0) {
             const uint64_t value1841 = other->Invoker_Bonus;
             *reinterpret_cast<uint32_t*>(value1841) = (*reinterpret_cast<const uint32_t*>(value1841) + 1);
         } else {
-            if (!((value1591 & 0x1f) == 10)) {
-                if (!(static_cast<int32_t>((value1591 & 0x1f)) <= static_cast<int32_t>(10))) {
-                    if (!(static_cast<int32_t>((value1591 & 0x1f)) <= static_cast<int32_t>(15))) {
-                        if (!(static_cast<int32_t>((value1591 & 0x1f)) > static_cast<int32_t>(0x11))) {
+            if ((value1591 & 0x1f) != 10) {
+                if (!(static_cast<int32_t>((value1591 & 0x1f)) <= 10)) {
+                    if (!(static_cast<int32_t>((value1591 & 0x1f)) <= 15)) {
+                        if (!(static_cast<int32_t>((value1591 & 0x1f)) > 0x11)) {
                             const uint64_t value2111 = other->Invoker_value_2;
-                            if (!(value2111 == 0)) {
+                            if (value2111 != 0) {
                                 const uint32_t value2231 = *reinterpret_cast<const uint32_t*>(value2111 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value2111 + 0x20) = ((value2231 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
                         const uint64_t value2421 = other->field78;
-                        if (!(value2421 == 0)) {
+                        if (value2421 != 0) {
                             const uint32_t value2511 = *reinterpret_cast<const uint32_t*>(value2421 + 0x20);
                             *reinterpret_cast<uint32_t*>(value2421 + 0x20) = ((value2511 + 1) & 0x8fbfffffu);
                         }
@@ -15234,15 +15220,15 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
     unsigned char t19;
     unsigned int t21;
     v1004 = (unsigned int)((unsigned char)(discard_result));
-    *(unsigned char*)((char*)((__int64)(self)) + 1) = (unsigned char)((unsigned char)0);
-    v1005 = (__int64)((__int64)(self));
-    *(unsigned char*)((char*)((__int64)(self))) = (unsigned char)((unsigned char)(v1004));
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(file)) + 40));
-    v1007 = (__int64)(*(__int64*)((char*)(v1006) + 144));
-    *(__int64*)((char*)((__int64)(self)) + 16) = (__int64)((__int64)0);
-    *(__int64*)((char*)((__int64)(self)) + 8) = (__int64)(v1007);
-    v1008 = (__int64)(*(__int64*)((char*)((__int64)(file)) + 40));
-    v1009 = (__int64)(v1008 + (__int64)96);
+    *(unsigned char*)((char*)(self) + 1) = (unsigned char)0;
+    v1005 = self;
+    *(unsigned char*)((char*)(self)) = (unsigned char)(v1004);
+    v1006 = *(__int64*)((char*)(file) + 40);
+    v1007 = *(__int64*)((char*)(v1006) + 144);
+    *(__int64*)((char*)(self) + 16) = (__int64)0;
+    *(__int64*)((char*)(self) + 8) = v1007;
+    v1008 = *(__int64*)((char*)(file) + 40);
+    v1009 = v1008 + (__int64)96;
     {
         __int64& a0_in1 = self;
         __int64& v1009_in1 = v1009;
@@ -15251,108 +15237,108 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
         __int64& v1011_in1 = v1011;
         __int64& v1012_in1 = v1012;
         __int64& a5_in1 = _saved_scope;
-        *(__int64*)((char*)((__int64)(a0_in1)) + 24) = (__int64)(v1009_in1);
-        v1010_in1 = (__int64)(*(__int64*)((char*)((__int64)(a2_in1)) + 40));
-        v1011_in1 = (__int64)(*(__int64*)((char*)(v1010_in1) + 48));
-        v1012_in1 = (__int64)((__int64)(a5_in1));
+        *(__int64*)((char*)(a0_in1) + 24) = v1009_in1;
+        v1010_in1 = *(__int64*)((char*)(a2_in1) + 40);
+        v1011_in1 = *(__int64*)((char*)(v1010_in1) + 48);
+        v1012_in1 = a5_in1;
     }
-    *(__int64*)((char*)(v1005) + 40) = (__int64)((__int64)(file));
-    *(__int64*)((char*)(v1005) + 56) = (__int64)(v1012);
-    v1013 = (__int64)((__int64)(ot));
-    *(__int64*)((char*)(v1005) + 32) = (__int64)(v1011);
-    *(__int64*)((char*)(v1005) + 64) = (__int64)(v1013);
+    *(__int64*)((char*)(v1005) + 40) = file;
+    *(__int64*)((char*)(v1005) + 56) = v1012;
+    v1013 = ot;
+    *(__int64*)((char*)(v1005) + 32) = v1011;
+    *(__int64*)((char*)(v1005) + 64) = v1013;
     *(int*)((char*)(v1005) + 48) = (int)((unsigned int)(mbi_ind));
-    v1014 = (__int64)(*(__int64*)((char*)((__int64)(file)) + 40));
-    v1015 = (__int64)(v1014 + (__int64)136);
-    *(__int64*)((char*)(v1005) + 72) = (__int64)(v1015);
-    (&((CallFrameStub*)v1005)->DefXMLNamespace)[0] = (__int64)((__int64)0);
-    v1016 = (unsigned int)(*(int*)((char*)((__int64)(invoker))));
+    v1014 = *(__int64*)((char*)(file) + 40);
+    v1015 = v1014 + (__int64)136;
+    *(__int64*)((char*)(v1005) + 72) = v1015;
+    (&((CallFrameStub*)v1005)->DefXMLNamespace)[0] = (__int64)0;
+    v1016 = (unsigned int)(*(int*)((char*)(invoker)));
     *(int*)((char*)(v1005) + 104) = (int)(v1016);
-    v1017 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 8));
-    *(__int64*)((char*)(v1005) + 112) = (__int64)(v1017);
-    v1018 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 16));
-    *(__int64*)((char*)(v1005) + 120) = (__int64)(v1018);
-    v1019 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 24));
-    *(__int64*)((char*)(v1005) + 128) = (__int64)(v1019);
-    v1020 = (unsigned int)(*(int*)((char*)((__int64)(invoker))));
-    v1021 = (unsigned int)(v1020);
-    v1022 = (unsigned int)(v1021 & (unsigned int)31);
+    v1017 = *(__int64*)((char*)(invoker) + 8);
+    *(__int64*)((char*)(v1005) + 112) = v1017;
+    v1018 = *(__int64*)((char*)(invoker) + 16);
+    *(__int64*)((char*)(v1005) + 120) = v1018;
+    v1019 = *(__int64*)((char*)(invoker) + 24);
+    *(__int64*)((char*)(v1005) + 128) = v1019;
+    v1020 = (unsigned int)(*(int*)((char*)(invoker)));
+    v1021 = v1020;
+    v1022 = v1021 & (unsigned int)31;
     unsigned int v1027;
-    if ((int)(v1022) > (int)9) {
-        v1023 = (unsigned int)(v1020 >> (unsigned char)9);
+    if ((int)(v1022) > 9) {
+        v1023 = v1020 >> (unsigned char)9;
         t2 = (unsigned char)((unsigned char)(v1023) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
-            v1024 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 8));
-            *(int*)((char*)(v1024)) += (int)1;
+            v1024 = *(__int64*)((char*)(invoker) + 8);
+            *(int*)((char*)(v1024)) += 1;
             goto LocalL;
         }
         if (v1022 != (unsigned int)10) {
-            if ((int)(v1022) <= (int)10) goto LocalL;
-            if ((int)(v1022) > (int)15) {
-                if ((int)(v1022) > (int)17) goto LocalL;
-                v1025 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 24));
+            if ((int)(v1022) <= 10) goto LocalL;
+            if ((int)(v1022) > 15) {
+                if ((int)(v1022) > 17) goto LocalL;
+                v1025 = *(__int64*)((char*)(invoker) + 24);
             } else {
-                v1025 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 16));
+                v1025 = *(__int64*)((char*)(invoker) + 16);
             }
             if (v1025 == (__int64)0) goto LocalL;
             v1026 = (unsigned int)(*(int*)((char*)(v1025) + 32));
-            v1027 = (unsigned int)(v1026 + (unsigned int)1);
-            v1028 = (unsigned int)(v1027 & (unsigned int)(-1883242497));
+            v1027 = v1026 + (unsigned int)1;
+            v1028 = v1027 & (unsigned int)(-1883242497);
             *(int*)((char*)(v1025) + 32) = (int)(v1028);
             goto LocalL;
         }
-        v1029 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 16));
-        *(int*)((char*)(v1029) + 24) += (int)1;
+        v1029 = *(__int64*)((char*)(invoker) + 16);
+        *(int*)((char*)(v1029) + 24) += 1;
     }
     LocalL:;
-    v1030 = (__int64)(*(__int64*)((char*)((__int64)(file)) + 40));
+    v1030 = *(__int64*)((char*)(file) + 40);
     v1031 = (__int64)(*(int*)((char*)(v1005) + 48));
-    v1032 = (__int64)(*(__int64*)((char*)(v1030) + 64));
-    v1033 = (__int64)(v1030 + (__int64)64);
-    *(__int64*)((char*)(v1005) + 80) = (__int64)(v1032);
-    v1034 = (__int64)(*(__int64*)((char*)(v1033) + 8));
-    *(__int64*)((char*)(v1005) + 96) = (__int64)(v1034);
-    v1035 = (__int64)(*(__int64*)((char*)(v1005) + 40));
-    v1036 = (__int64)(*(__int64*)((char*)(v1035) + 152));
-    v1037 = (__int64)(*(__int64*)((char*)(v1036) + 344));
-    v1038 = (__int64)(*(__int64*)((char*)(v1037) + (v1031)*8));
+    v1032 = *(__int64*)((char*)(v1030) + 64);
+    v1033 = v1030 + (__int64)64;
+    *(__int64*)((char*)(v1005) + 80) = v1032;
+    v1034 = *(__int64*)((char*)(v1033) + 8);
+    *(__int64*)((char*)(v1005) + 96) = v1034;
+    v1035 = *(__int64*)((char*)(v1005) + 40);
+    v1036 = *(__int64*)((char*)(v1035) + 152);
+    v1037 = *(__int64*)((char*)(v1036) + 344);
+    v1038 = *(__int64*)((char*)(v1037) + (v1031)*8);
     v1039 = (unsigned int)(*(unsigned short*)((char*)(v1038) + 28));
     v1040 = (unsigned short)((unsigned short)(v1039) + (unsigned short)1);
-    Scaleform_GFx_AS3_ValueStack_Reserve((__int64)(v1033), (unsigned short)(v1040), (__int64)(v1031));
+    Scaleform_GFx_AS3_ValueStack_Reserve(v1033, v1040, v1031);
     v1054 = (unsigned int)(*(unsigned short*)((char*)(v1038) + 32));
-    v1055 = (__int64)(*(__int64*)((char*)(v1005) + 24));
-    Scaleform_GFx_AS3_ValueRegisterFile_Reserve((__int64)(v1055), (int)((int)(v1054)));
-    v1069 = (__int64)(*(__int64*)((char*)(v1005) + 40));
-    v1070 = (__int64)(*(__int64*)((char*)(v1069) + 40));
-    v1071 = (__int64)(v1070 + (__int64)640);
-    v1072 = (__int64)(*(__int64*)((char*)(v1071)));
+    v1055 = *(__int64*)((char*)(v1005) + 24);
+    Scaleform_GFx_AS3_ValueRegisterFile_Reserve(v1055, (int)(v1054));
+    v1069 = *(__int64*)((char*)(v1005) + 40);
+    v1070 = *(__int64*)((char*)(v1069) + 40);
+    v1071 = v1070 + (__int64)640;
+    v1072 = *(__int64*)((char*)(v1071));
     if (v1072 != (__int64)0) {
-        v1073 = (__int64)(v1005 + (__int64)88);
-        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2((__int64)(v1073), (__int64)(v1072));
-        v1087 = (__int64)((__int64)&_saved_scope);
+        v1073 = v1005 + (__int64)88;
+        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2(v1073, v1072);
+        v1087 = (__int64)&_saved_scope;
         if (v1087 != v1071) {
-            v1088 = (__int64)(*(__int64*)((char*)(v1071)));
+            v1088 = *(__int64*)((char*)(v1071));
             if (v1088 != (__int64)0) {
                 t19 = (unsigned char)((unsigned char)(v1088) & (unsigned char)1);
                 if (t19 != (unsigned char)0) {
-                    v1089 = (__int64)(v1088 + (__int64)(-1));
-                    *(__int64*)((char*)(v1071)) = (__int64)(v1089);
+                    v1089 = v1088 + (__int64)(-1);
+                    *(__int64*)((char*)(v1071)) = v1089;
                     goto LCopy;
                 }
                 v1090 = (unsigned int)(*(int*)((char*)(v1088) + 32));
-                t21 = (unsigned int)(v1090 & (unsigned int)4194303);
+                t21 = v1090 & (unsigned int)4194303;
                 if (t21 != (unsigned int)0) {
-                    v1091 = (unsigned int)(v1090 - (unsigned int)1);
+                    v1091 = v1090 - (unsigned int)1;
                     *(int*)((char*)(v1088) + 32) = (int)(v1091);
-                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((__int64)(v1088));
+                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(v1088);
                 }
             }
             LCopy:;
-            *(__int64*)((char*)(v1071)) = (__int64)((__int64)0);
+            *(__int64*)((char*)(v1071)) = (__int64)0;
         }
     }
-    v1107 = (__int64)(v1005);
-    return (__int64)(v1107);
+    v1107 = v1005;
+    return v1107;
 }
 }   // namespace ns_Scaleform_GFx_AS3_CallFrame_ctor_Value
 
@@ -15597,7 +15583,7 @@ void* Scaleform_GFx_AS3_Class_ctor(Class* apThis, Traits* t)
                 {
                     void* value11 = t->ITraits->pConstructor;
                     void* value12 = t->ITraits;
-                    t->ITraits->pConstructor->RefCount = t->ITraits->pConstructor->RefCount - 1;
+                    --t->ITraits->pConstructor->RefCount;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value11);
                     value14 = value12;
                 }
@@ -16600,8 +16586,7 @@ LoadQueueEntry* LoadQueueEntry::Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_utils(B
 
     int allocType = 2;
     HeapVtable* heapVtable = *(HeapVtable**)Scaleform_Memory_pGlobalHeap;
-    void* allocated;
-    allocated = heapVtable->allocFunc(Scaleform_Memory_pGlobalHeap, entry, 0x18, &allocType);
+    void* allocated = heapVtable->allocFunc(Scaleform_Memory_pGlobalHeap, entry, 0x18, &allocType);
     if (allocated)
     {
         ArrayPOD* pod = (ArrayPOD*)allocated;
@@ -16715,7 +16700,7 @@ void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_net_URLRequest(LoadQueueEntry* ap
     void* value2;
     if (request != 0)
     {
-        Object* result = (Object*)(Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(request, request, loader, method));
+        Object* result = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(request, request, loader, method);
         value2 = result->m0->m0;
     }
     else
@@ -16853,7 +16838,7 @@ void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_URLLoader(LoadQueueEntry* apArg1, vo
     void* value2;
     if (request != 0)
     {
-        Object* result = (Object*)(Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(request, request, loader, method));
+        Object* result = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(request, request, loader, method);
         value2 = result->m0->m0;
     }
     else
@@ -17310,7 +17295,7 @@ MovieRoot* MovieRoot::Scaleform_GFx_AS3_MovieRoot_ctor(MemoryContextImpl* memCon
     self.ASFramesToExecute = 0;
     self.pMovieImpl = (MovieImpl*)pmovie;
     Scaleform_GFx_MovieImpl_SetASMovieRoot(pmovie, this);
-    Scaleform_GFx_Value_ObjectInterface* result7 = (Scaleform_GFx_Value_ObjectInterface*)(self.pMovieImpl->pHeap->Alloc(0x10, 0));
+    Scaleform_GFx_Value_ObjectInterface* result7 = self.pMovieImpl->pHeap->Alloc(0x10, 0);
     Scaleform_GFx_Value_ObjectInterface* value9;
     if (result7 != 0)
     {
@@ -17396,7 +17381,7 @@ uint64_t Scaleform_GFx_AS3_Multiname_ctor_AS3_All(Multiname* typed1, const Scale
     typed1->Kind = value1;
     const uint64_t value41 = other->Obj;
     typed1->Obj = value41;
-    if (!(value41 == 0)) {
+    if (value41 != 0) {
         const uint32_t value171 = *reinterpret_cast<const uint32_t*>(value41 + 0x20);
         *reinterpret_cast<uint32_t*>(value41 + 0x20) = ((value171 + 1) & 0x8fbfffffu);
     }
@@ -17409,24 +17394,24 @@ uint64_t Scaleform_GFx_AS3_Multiname_ctor_AS3_All(Multiname* typed1, const Scale
     const uint64_t value541 = other->Name_value_2;
     typed1->Name_value_2 = value541;
     const uint32_t value621 = other->Name_Flags;
-    if (!(static_cast<int32_t>((value621 & 0x1f)) <= static_cast<int32_t>(9))) {
-        if (!((static_cast<uint8_t>((value621 >> 9)) & 1) == 0)) {
+    if (!(static_cast<int32_t>((value621 & 0x1f)) <= 9)) {
+        if ((static_cast<uint8_t>((value621 >> 9)) & 1) != 0) {
             const uint64_t value871 = other->Name_Bonus;
             *reinterpret_cast<uint32_t*>(value871) = (*reinterpret_cast<const uint32_t*>(value871) + 1);
         } else {
-            if (!((value621 & 0x1f) == 10)) {
-                if (!(static_cast<int32_t>((value621 & 0x1f)) <= static_cast<int32_t>(10))) {
-                    if (!(static_cast<int32_t>((value621 & 0x1f)) <= static_cast<int32_t>(15))) {
-                        if (!(static_cast<int32_t>((value621 & 0x1f)) > static_cast<int32_t>(0x11))) {
+            if ((value621 & 0x1f) != 10) {
+                if (!(static_cast<int32_t>((value621 & 0x1f)) <= 10)) {
+                    if (!(static_cast<int32_t>((value621 & 0x1f)) <= 15)) {
+                        if (!(static_cast<int32_t>((value621 & 0x1f)) > 0x11)) {
                             const uint64_t value1141 = other->Name_value_2;
-                            if (!(value1141 == 0)) {
+                            if (value1141 != 0) {
                                 const uint32_t value1231 = *reinterpret_cast<const uint32_t*>(value1141 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value1141 + 0x20) = ((value1231 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
                         const uint64_t value1421 = other->field20;
-                        if (!(value1421 == 0)) {
+                        if (value1421 != 0) {
                             const uint32_t value1511 = *reinterpret_cast<const uint32_t*>(value1421 + 0x20);
                             *reinterpret_cast<uint32_t*>(value1421 + 0x20) = ((value1511 + 1) & 0x8fbfffffu);
                         }
@@ -17645,9 +17630,7 @@ extern uint8_t Scaleform_GFx_AS3_Object_vftable[];
 uint64_t * Scaleform_GFx_AS3_Object_ctor_Traits(uint64_t *self,int64_t t)
 
 {
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(*(int64_t *)(t + 0x80) + 0x18);
+  uint64_t value1 = *(uint64_t *)(*(int64_t *)(t + 0x80) + 0x18);
   *(uint32_t *)(self + 4) = 1;
   *self = (uint64_t)Scaleform_GFx_AS3_Object_vftable;
   self[1] = value1;
@@ -17675,7 +17658,7 @@ uint64_t Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All(uint64_t, uint64_t);
 layout::SlotContainerType_Pair* Scaleform_GFx_AS3_SlotContainerType_Pair_ctor_AS3_All(layout::SlotContainerType_Pair* self, layout::SlotContainerType_Pair* arg2)
 {
     layout::ASStringNode* value61 = arg2->Key.pObject;
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         value61->RefCount = (value61->RefCount + 1);
     }
     layout::ASStringNode* value201 = arg2->Key.pObject;
@@ -17717,7 +17700,7 @@ uint64_t Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All(uint64_t, uint64_t);
 layout::Slots_Pair* Scaleform_GFx_AS3_Slots_Pair_ctor_AS3_All(layout::Slots_Pair* self, layout::Slots_Pair* arg2)
 {
     layout::ASStringNode* value61 = arg2->Key.pObject;
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         value61->RefCount = (value61->RefCount + 1);
     }
     layout::ASStringNode* value201 = arg2->Key.pObject;
@@ -17787,24 +17770,24 @@ uint64_t Scaleform_GFx_AS3_PropRef_ctor_Value(PropRef* typed1, const Value* _thi
     const uint64_t value311 = _this->value_2;
     typed1->This_value_2 = value311;
     const uint32_t value391 = _this->Flags;
-    if (!(static_cast<int32_t>((value391 & 0x1f)) <= static_cast<int32_t>(9))) {
-        if (!((static_cast<uint8_t>((value391 >> 9)) & 1) == 0)) {
+    if (!(static_cast<int32_t>((value391 & 0x1f)) <= 9)) {
+        if ((static_cast<uint8_t>((value391 >> 9)) & 1) != 0) {
             const uint64_t value591 = _this->Bonus;
             *reinterpret_cast<uint32_t*>(value591) = (*reinterpret_cast<const uint32_t*>(value591) + 1);
         } else {
-            if (!((value391 & 0x1f) == 10)) {
-                if (!(static_cast<int32_t>((value391 & 0x1f)) <= static_cast<int32_t>(10))) {
-                    if (!(static_cast<int32_t>((value391 & 0x1f)) <= static_cast<int32_t>(15))) {
-                        if (!(static_cast<int32_t>((value391 & 0x1f)) > static_cast<int32_t>(0x11))) {
+            if ((value391 & 0x1f) != 10) {
+                if (!(static_cast<int32_t>((value391 & 0x1f)) <= 10)) {
+                    if (!(static_cast<int32_t>((value391 & 0x1f)) <= 15)) {
+                        if (!(static_cast<int32_t>((value391 & 0x1f)) > 0x11)) {
                             const uint64_t value861 = _this->value_2;
-                            if (!(value861 == 0)) {
+                            if (value861 != 0) {
                                 const uint32_t value1011 = *reinterpret_cast<const uint32_t*>(value861 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value861 + 0x20) = ((value1011 + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
                         const uint64_t value921 = _this->field10;
-                        if (!(value921 == 0)) {
+                        if (value921 != 0) {
                             const uint32_t value1011 = *reinterpret_cast<const uint32_t*>(value921 + 0x20);
                             *reinterpret_cast<uint32_t*>(value921 + 0x20) = ((value1011 + 1) & 0x8fbfffffu);
                         }
@@ -18418,7 +18401,7 @@ Object* Scaleform_GFx_AS3_TR_ReadArgsMnObject_ctor(Object* apThis, Scaleform_GFx
 	apThis->File = file;
 	Scaleform_GFx_AS3_Multiname_ctor_VMFile(&apThis->ArgMN, file, ((unsigned __int64)((unsigned int)mn_index) << 4) + file->File->ub0);
 	unsigned int k1482 = Scaleform_GFx_AS3_TR_StackReader_Read(apThis, &apThis->ArgMN);
-	apThis->Num = apThis->Num + (unsigned int)k1482;
+	apThis->Num += k1482;
 	Scaleform_ArrayBase_Pop_AS3(&s->k38, &apThis->k178);
 	++apThis->Num;
 	return apThis;
@@ -19271,13 +19254,13 @@ uint8_t * Scaleform_GFx_AS3_ShapeObject_ctor(uint8_t *self,uint8_t *pdef,uint64_
     Scaleform_GFx_DisplayObject_ctor(self, (uint8_t *)pasRoot, (uint8_t *)pparent, &id);
 #else
     (*(uint32_t *)((uint8_t *)&a5 + 0)) = *a5;
-    Scaleform_GFx_DisplayObject_ctor((uint8_t *)self,(uint8_t *)(pasRoot),(uint8_t *)(pparent),(uint8_t)(&a5));
+    Scaleform_GFx_DisplayObject_ctor(self,(uint8_t *)(pasRoot),(uint8_t *)(pparent),(uint8_t)(&a5));
 #endif
-    Scaleform_GFx_AS3_AvmDisplayObj_ctor((uint8_t *)(self + 0x90),(uint8_t *)self);
+    Scaleform_GFx_AS3_AvmDisplayObj_ctor(self + 0x90,self);
     *(uint8_t ***)self = &Scaleform_GFx_AS3_ShapeObject_vftable_RefCountBaseWeakSupport;
     *(uint8_t ***)(self + 0x18) = &Scaleform_GFx_AS3_ShapeObject_vftable_LogBase;
     *(uint8_t ***)(self + 0x90) = &Scaleform_GFx_AS3_ShapeObject_vftable;
-    if (pdef != (uint8_t *)0x0) {
+    if (pdef != nullptr) {
         ((Scaleform::GFx::Resource *)(pdef))->AddRef();
     }
     *(uint8_t **)(self + 200) = pdef;

@@ -74,7 +74,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -84,7 +83,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGene
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    return;
 }
 
 // @f4 0x14101f500  game/ai/combat/CombatPath.h:259
@@ -94,7 +92,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -104,7 +101,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingG
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    return;
 }
 
 // @f4 0x14101f520  game/ai/combat/CombatCoverUtilities.h:762
@@ -331,7 +327,6 @@ void CombatSharedPathT_CombatCoveredPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatSharedPathT_CombatCoveredPath_GetClassType();
-    return;
 }
 
 // @f4 0x14101f840  game/ai/combat/CombatPath.h:262
@@ -341,7 +336,6 @@ void CombatSharedPathT_CombatPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatSharedPathT_CombatPath_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -506,7 +500,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -517,7 +510,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -528,7 +520,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
 void CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -539,7 +530,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
 void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -611,7 +601,6 @@ void CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover()
 void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindCover
 
@@ -969,7 +958,7 @@ int* CombatCoverSearchData_QActor(CombatCoverSearchData* src, int* out) { *out =
 }   // namespace ns_CombatCoverSearchData_QActor
 
 // @f4 0x1410205f0  game/ai/combat/CombatCoverUtilities.h:267
-struct CoverSearchWeights
+struct CombatCoverSearchData
 {
     float distanceWeight;
     float directionWeight;
@@ -982,7 +971,7 @@ struct CoverSearchWeights
     float partialCoverWeight;
 };
 
-float CombatCoverSearchData_QActorAttackOffset(const CoverSearchWeights* weights, uint32_t aeCoverType)
+float CombatCoverSearchData_QActorAttackOffset(const CombatCoverSearchData* weights, uint32_t aeCoverType)
 {
     if (aeCoverType == COVER_HIGH)
         return weights->fullCoverWeight;
@@ -2562,11 +2551,10 @@ extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
 uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64_t arVal)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
-    if (!(value4 == 0)) {
+    if (value4 != 0) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
@@ -2624,11 +2612,10 @@ extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
 uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, BSNavmeshTriHandle* arVal)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
-    if (!(value4 == 0)) {
+    if (value4 != 0) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);

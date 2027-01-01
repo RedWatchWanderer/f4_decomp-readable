@@ -17,7 +17,6 @@ void NiTransformInterpolator_LoadBinary();
 void BSRotAccumTransfInterpolator_LoadBinary(void)
 {
     NiTransformInterpolator_LoadBinary();
-    return;
 }
 
 // @f4 0x141c492a0  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:70
@@ -48,7 +47,6 @@ void NiTransformInterpolator_RegisterStreamables();
 void BSRotAccumTransfInterpolator_RegisterStreamables(void)
 {
     NiTransformInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c49300  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:99
@@ -74,7 +72,6 @@ void NiTransformInterpolator_IsEqual();
 void BSRotAccumTransfInterpolator_IsEqual(void)
 {
     NiTransformInterpolator_IsEqual();
-    return;
 }
 
 // @f4 0x141c49320  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:54
@@ -368,7 +365,6 @@ void BSRotAccumTransfInterpolator_CreateObject();
 void CreateNS_BSRotAccumTransfInterpolator_Create(void)
 {
     BSRotAccumTransfInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c499c0
@@ -443,7 +439,6 @@ void NiInterpolator_Update();
 void BSRotAccumTransfInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c49a60  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.h:49
@@ -452,7 +447,6 @@ void NiInterpolator_Update_NiColorA();
 void BSRotAccumTransfInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c49a70  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.h:48
@@ -461,7 +455,6 @@ void NiInterpolator_Update_NiPoint3();
 void BSRotAccumTransfInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c49a80  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.h:50
@@ -470,7 +463,6 @@ void NiInterpolator_Update_NiQuaternion();
 void BSRotAccumTransfInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c49a90  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.h:46
@@ -479,7 +471,6 @@ void NiInterpolator_Update_bool();
 void BSRotAccumTransfInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1dd0  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:25

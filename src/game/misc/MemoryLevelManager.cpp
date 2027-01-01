@@ -174,16 +174,13 @@ void BSResource_EntryBucketQueue_Process_lambda_f0b46634(void*, void**);
 void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
 {
     void* __restrict base;
-    void* current;
-    uint64_t count;
-    Object* waterForms;
 
     DeferredDeleter_DeleteAll();
     BShkbHkxDB_PurgeCache(true);
     BGSMaterialObject_ReleaseAllProperties();
     ShadowSceneNode_ProcessQueuedRemovals(BSShaderManager_St);
 
-    waterForms = (Object*)BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+    Object* waterForms = (Object*)BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     for (void** waterPtr = waterForms->waters.begin(), **waterEnd = waterForms->waters.end(); waterPtr != waterEnd; ++waterPtr)
     {
         if (*waterPtr != 0)
@@ -195,10 +192,10 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
     NiObjectGarbage_ClearAll(0);
     ModelLoader_ClearUnusedModels(BSTSingletonSDMBase_pinstanceS_ModelLoader, 1);
 
-    count = 0x80;
+    uint64_t count = 0x80;
     auto t3 = (uint8_t*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     base = t3 + 0x100;
-    current = (uint8_t*)base + 0x13600;
+    void* current = (uint8_t*)base + 0x13600;
     do
     {
         BSResource_EntryBucketQueue_Process_lambda_f9a5821f(current, (void**)&base);
@@ -330,9 +327,9 @@ void BSGraphics_Renderer_Lock(uint64_t);
 void MemoryLevelManager_BeginMemoryFree(MemoryLevelManager* self,MEM_FREE_DATA* aFreeData,bool abLockRenderer,bool abPauseIOManager)
 
 {
-  if ((abPauseIOManager != '\0') && (static_cast<char>(self->bBackgroundThreadOOM) == '\0')) {
+  if (abPauseIOManager && !self->bBackgroundThreadOOM) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
     if (cbuffer_1112 == 0) {
       IOManager_Pause((uint64_t)(pIOManager));
@@ -342,11 +339,10 @@ void MemoryLevelManager_BeginMemoryFree(MemoryLevelManager* self,MEM_FREE_DATA* 
   }
   aFreeData->bPausedIOManager = '\0';
 finish:
-  if (abLockRenderer != '\0') {
-    BSGraphics_Renderer_Lock((uint64_t)(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer)));
+  if (abLockRenderer) {
+    BSGraphics_Renderer_Lock(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer));
   }
   aFreeData->bLockedRenderer = abLockRenderer;
-  return;
 }
 }   // namespace ns_MemoryLevelManager_BeginMemoryFree
 

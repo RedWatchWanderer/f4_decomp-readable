@@ -28,7 +28,6 @@ void NiIntegersExtraData_CopyMembers();
 void BSWArray_CopyMembers(void)
 {
     NiIntegersExtraData_CopyMembers();
-    return;
 }
 
 // @f4 0x141cfcd20  bsmain/BSWArray.cpp:72
@@ -37,7 +36,6 @@ void NiIntegersExtraData_LoadBinary();
 void BSWArray_LoadBinary(void)
 {
     NiIntegersExtraData_LoadBinary();
-    return;
 }
 
 // @f4 0x141cfcd30  bsmain/BSWArray.cpp:79
@@ -46,7 +44,6 @@ void NiIntegersExtraData_LinkObject();
 void BSWArray_LinkObject(void)
 {
     NiIntegersExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cfcd40  bsmain/BSWArray.cpp:89
@@ -64,7 +61,6 @@ void NiIntegersExtraData_SaveBinary();
 void BSWArray_SaveBinary(void)
 {
     NiIntegersExtraData_SaveBinary();
-    return;
 }
 
 // @f4 0x141cfcd70  bsmain/BSWArray.cpp:104
@@ -73,7 +69,6 @@ void NiIntegersExtraData_IsEqual();
 void BSWArray_IsEqual(void)
 {
     NiIntegersExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141cfcd80  bsmain/BSWArray.cpp:113
@@ -109,7 +104,7 @@ Object* BSWArray_CreateObject()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* result2 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+    Object* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
     Object* value6;
     if (result2 != 0)
     {
@@ -126,7 +121,7 @@ Object* BSWArray_CreateObject()
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -269,7 +264,6 @@ void BSWArray_CreateObject();
 void CreateNS_BSWArray_Create(void)
 {
     BSWArray_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSWArray_Create
 

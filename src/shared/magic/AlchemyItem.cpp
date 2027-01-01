@@ -275,10 +275,8 @@ void AlchemyItem::InitItemImpl()
     }
     MagicItem_InitItemImpl(this);
 
-    uint32_t uitempID;
-
     SpellItem* spell = data_pAddictionItem;
-    uitempID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(spell));
+    uint32_t uitempID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(spell));
     if (uitempID) {
         AddCompileIndex(uitempID, GetFile(-1));
         spell = dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(uitempID));
@@ -987,10 +985,10 @@ ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>::~ConcreteObjectFormFactory()
 
 // @f4 0x14006a910
 namespace ns_BGSLocalizedString_operator_assign {
-struct InternedStringStorage;
-extern void BSFixedStringCS_operator_assign(InternedStringStorage* target, const InternedStringStorage* source);
+struct BGSLocalizedString;
+extern void BSFixedStringCS_operator_assign(BGSLocalizedString* target, const BGSLocalizedString* source);
 
-InternedStringStorage* BGSLocalizedString_operator_assign(InternedStringStorage* target, const InternedStringStorage* source)
+BGSLocalizedString* BGSLocalizedString_operator_assign(BGSLocalizedString* target, const BGSLocalizedString* source)
 {
     BSFixedStringCS_operator_assign(target, source);
     return target;
@@ -1852,10 +1850,8 @@ struct Data
 
 bool MagicItem_IsAutoCalc(uint8_t* self)
 {
-    uint64_t t0;
-    Data* data;
-    t0 = *(uint64_t*)(self);
-    data = ((Data* (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x400))(self);
+    uint64_t t0 = *(uint64_t*)(self);
+    Data* data = ((Data* (*)(uint8_t*))*(uint8_t**)((uint8_t*)t0 + 0x400))(self);
     return !data->IsFlagSet(0);
 }
 }   // namespace ns_MagicItem_IsAutoCalc
@@ -1875,12 +1871,14 @@ bool TESBoundObject_IsBoundObject()
 }
 
 // @f4 0x14006af70  shared/magic/MagicItem.h:127
-struct S {
+struct MagicItem {
+struct Data {
     char unk00[4];
     uint32_t iFlags;
 };
+};
 
-bool MagicItem_Data_IsFlagSet(S* self, uint32_t aiFlag)
+bool MagicItem_Data_IsFlagSet(MagicItem::Data* self, uint32_t aiFlag)
 {
     if (aiFlag < 32 && (self->iFlags & (1u << aiFlag)) != 0) return true;
     return false;
@@ -2172,9 +2170,8 @@ struct vc0 {
 
 void TESForm_LoadEdit(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Load();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Load();
 }
 
 // @f4 0x14006b0e0  shared/formcomponents/TESForm.h:290
@@ -2315,9 +2312,9 @@ bool TESForm_QAvailableInGame()
 // @f4 0x14006b1b0  shared/magic/AlchemyItem.h:135
 namespace ns_AlchemyItem_QConsumptionSound {
 class BGSSoundDescriptorForm;
-struct SharedEffectResources;
+struct AlchemyItem;
 
-void* AlchemyItem_QConsumptionSound(const SharedEffectResources* resources)
+void* AlchemyItem_QConsumptionSound(const AlchemyItem* resources)
 {
     return *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(resources) + 0x1c0);
 }
@@ -2341,10 +2338,10 @@ uint64_t Data::QConsumptionSound() const
 
 // @f4 0x14006b1d0  shared/tesforms/gameplay/BGSDefaultObjectManager.h:546
 namespace ns_BGSDefaultObjectManager_QDefaultObject {
-struct SharedEffectResources;
+struct BGSDefaultObjectManager;
 
 // src: reasoned name; selects a resource from the indexed pointer table.
-void* GetEffectResourceByIndex(const SharedEffectResources* resources, int32_t aeObject)
+void* GetEffectResourceByIndex(const BGSDefaultObjectManager* resources, int32_t aeObject)
 {
     void* const* entries = reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(resources) + 0x20);
     return entries[aeObject];

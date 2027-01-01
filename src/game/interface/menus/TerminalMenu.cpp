@@ -306,7 +306,7 @@ TerminalMenu::~TerminalMenu()
     if (handle) {
         this->spTerminalRunResultsCallback = 0;
         if (_InterlockedDecrement(&handle->uiRefCount) == 0)
-            handle->release((int)(negativeOne + 2));
+            handle->release(negativeOne + 2);
     }
 
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
@@ -952,7 +952,6 @@ void TerminalMenu::SetBodyText() throw()
         }
     }
     SetElementVisibility(TME_DISPLAY_TEXT, false);
-    return;
 }
 }   // namespace ns_TerminalMenu_SetBodyText
 
@@ -1161,10 +1160,9 @@ void TerminalMenu_UpdateBackButtonText(TerminalMenu* a_menu);
 void TerminalMenu::OnMenuItemPress()
 {
     TerminalTextInserter result;
-    uint32_t uiselectedIndex;
     uint32_t hash;
     TerminalOwner* key;
-    uiselectedIndex = TerminalMenu_GetSelectedIndex(this);
+    uint32_t uiselectedIndex = TerminalMenu_GetSelectedIndex(this);
     if (uiselectedIndex < itemCount.size) {
         uint64_t selected = uiselectedIndex;
         TerminalSoundState* sound = spTerminalRunResultsCallback;
@@ -2216,34 +2214,28 @@ uint32_t LocalHackingGame::HackingGame_ConvertCharIndex(uint32_t auiIndex)
 
 // @f4 0x140bcde50  game/interface/menus/TerminalMenu.cpp:1234
 namespace ns_HackingGame_ConvertCharIndexInverse {
-
 int HackingGame_ConvertCharIndexInverse(unsigned int auiIndex,unsigned int auiLine)
 {
-  int istartCol;
-  int value2;
-  int irowPosition;
-
-  irowPosition = auiIndex + auiLine * -0x28;
-  value2 = (int)(int64_t)((float)irowPosition * 0.025f * 2.0f);
-  istartCol = value2 * 0x14 + 7;
+  int irowPosition = auiIndex + auiLine * -0x28;
+  int value2 = (int)(int64_t)((float)irowPosition * 0.025f * 2.0f);
+  int istartCol = value2 * 0x14 + 7;
   if ((irowPosition - istartCol < 0) || ((istartCol - irowPosition) + 0xb < 0)) {
     return auiIndex;
   }
-  return auiIndex + -7 + value2 * 0xac + auiLine * -0x1c;
+  return auiIndex - 7 + value2 * 0xac + auiLine * -0x1c;
 }
 }   // namespace ns_HackingGame_ConvertCharIndexInverse
 
 // @f4 0x140bcdec0  game/interface/menus/TerminalMenu.cpp:1256
 namespace ns_HackingGame_GetRowNum {
-
 int HackingGame_GetRowNum(uint32_t auiIndex)
 {
     if (auiIndex < 0x180)
     {
         uint32_t remainder = auiIndex % 0xC0;
         float value = (float)remainder;
-        value = value * 0.0052083335f;
-        value = value * 16.0f;
+        value *= 0.0052083335f;
+        value *= 16.0f;
         return (uint32_t)value;
     }
     return -1;
@@ -2252,14 +2244,13 @@ int HackingGame_GetRowNum(uint32_t auiIndex)
 
 // @f4 0x140bcdf10  game/interface/menus/TerminalMenu.cpp:1270
 namespace ns_HackingGame_GetColNum {
-
 int HackingGame_GetColNum(uint32_t auiIndex)
 {
     if (auiIndex < 0x180)
     {
         float scaled = static_cast<float>(auiIndex);
-        scaled = scaled * 0.0026041667f;
-        scaled = scaled * 2.0f;
+        scaled *= 0.0026041667f;
+        scaled *= 2.0f;
         return static_cast<int64_t>(scaled);
     }
     return -1;
@@ -3461,7 +3452,6 @@ uint32_t BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int6
 
 // @f4 0x140bcf490  bscore/bstarrayalg.inl:118
 namespace ns_ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator {
-
 struct BSTArray
 {
     uint8_t pad0[0x8];
@@ -3487,7 +3477,7 @@ void ArrayBuildHeap_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocator(BSTArr
         {
             BSFixedStringCS* data = arArray.pBuffer;
             if ((int)(BSFixedStringCS_QLength(&data[uichildIndex]) - BSFixedStringCS_QLength(&data[uichildIndex + 1])) < 0)
-                uichildIndex = uichildIndex + 1;
+                ++uichildIndex;
         }
         uint32_t childLength = BSFixedStringCS_QLength(&arArray.pBuffer[uichildIndex]);
         if ((int)(childLength - BSFixedStringCS_QLength(&temp)) < 0)
@@ -4682,8 +4672,7 @@ uint32_t FindFirstGreaterEqualSorted_HackingGame(uint32_t, char*, char*, uint8_t
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t SortedFind_HackingGame(uint32_t arArray, char* arValue, char* arFunctor)
 {
-    uint8_t bfoundExact;
-    bfoundExact = 0x0;
+    uint8_t bfoundExact = 0x0;
     uint32_t iretIndex = FindFirstGreaterEqualSorted_HackingGame(arArray, arValue, arFunctor, &bfoundExact);
     uint32_t value2 = arArray | 0xffffffff;
     uint8_t value3 = bfoundExact;
@@ -5901,8 +5890,8 @@ void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(BSTArray_Hackin
             value3 = (uint64_t)*(uint32_t *)(value4 + 2);
             do {
               BSFixedStringCS_dtor((uint64_t)(value1));
-              value1 = value1 + 8;
-              value3 = value3 - 1;
+              value1 += 8;
+              --value3;
             } while (value3 != 0);
           }
           BSTArrayHeapAllocator_Deallocate((uint64_t)(value4));
@@ -5910,8 +5899,8 @@ void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(BSTArray_Hackin
         }
         BSTArrayBase_dtor((uint64_t)(value4 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value4));
-        value4 = value4 + 4;
-        value2 = value2 - 1;
+        value4 += 4;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -5919,7 +5908,6 @@ void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(BSTArray_Hackin
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear
 

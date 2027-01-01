@@ -462,23 +462,23 @@ void BSFaceGenManager::UnloadPresetsTextures() {
 
 // @f4 0x140678fa0  shared/facegen/BSFaceGenManager.cpp:471
 namespace ns_BSFaceGenManager_ApplyHairMorph {
-struct Obj;
-struct Handler;
+struct BSTriShape;
+struct BSFaceGenMorphDataHair;
 
-Handler* BSFaceGenUtils_GetFaceGenMorphDataHair(Obj* obj);
-void BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(void* self, Obj* obj);
-void BSFaceGenMorphDataHair_ApplyMorph(Handler* h, Obj* obj, float t);
+BSFaceGenMorphDataHair* BSFaceGenUtils_GetFaceGenMorphDataHair(BSTriShape* obj);
+void BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(void* self, BSTriShape* obj);
+void BSFaceGenMorphDataHair_ApplyMorph(BSFaceGenMorphDataHair* h, BSTriShape* obj, float t);
 
 struct BSFaceGenManager
 {
-    void BSFaceGenManager_ApplyHairMorph(Obj* obj, float t);
+    void BSFaceGenManager_ApplyHairMorph(BSTriShape* obj, float t);
 };
 
-void BSFaceGenManager::BSFaceGenManager_ApplyHairMorph(Obj* apGeom, float afModifierValue)
+void BSFaceGenManager::BSFaceGenManager_ApplyHairMorph(BSTriShape* apGeom, float afModifierValue)
 {
     if (apGeom && afModifierValue >= 0.0f)
     {
-        Handler* pmorphHair = BSFaceGenUtils_GetFaceGenMorphDataHair(apGeom);
+        BSFaceGenMorphDataHair* pmorphHair = BSFaceGenUtils_GetFaceGenMorphDataHair(apGeom);
         if (pmorphHair)
         {
             BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(this, apGeom);
@@ -796,14 +796,14 @@ uint64_t BSFaceGenManager_PendingCustomizationData_ctor(uint64_t self, uint64_t 
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arRhs + 0x8);
     *reinterpret_cast<uint64_t*>(self + 0x8) = value61;
     const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arRhs + 0x8);
-    if (!(value141 == 0)) {
+    if (value141 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value141)->value);
     }
     *reinterpret_cast<uint64_t*>(self + 0x8) = value141;
     const uint64_t value311 = *reinterpret_cast<const uint64_t*>(arRhs + 0x10);
     *reinterpret_cast<uint64_t*>(self + 0x10) = value311;
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arRhs + 0x10);
-    if (!(value391 == 0)) {
+    if (value391 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At30*>(value391)->value);
     }
     *reinterpret_cast<uint64_t*>(self + 0x10) = value391;
@@ -820,7 +820,7 @@ uint64_t BSFaceGenManager_PendingCustomizationData_ctor(uint64_t self, uint64_t 
     const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
     *reinterpret_cast<uint64_t*>(self + 0x30) = value931;
     const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
-    if (!(value1011 == 0)) {
+    if (value1011 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value1011)->value);
     }
     return self;
@@ -962,7 +962,7 @@ void BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_
 
 void BSFaceGenManager_QueueCustomizationTexturesForNPC(unsigned __int64 auiArg0, unsigned __int64 apNPC, unsigned __int64 ap3D, unsigned __int64 abUpdateBodyTint, bool abInitialize, unsigned __int64 aspFaceGenData)
 {
-	BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(auiArg0, apNPC, ap3D, abUpdateBodyTint, (unsigned char)((unsigned char)abInitialize), 0, 0, 0, 0, aspFaceGenData);
+	BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(auiArg0, apNPC, ap3D, abUpdateBodyTint, (unsigned char)abInitialize, 0, 0, 0, 0, aspFaceGenData);
 }
 }   // namespace ns_BSFaceGenManager_QueueCustomizationTexturesForNPC
 
@@ -1374,7 +1374,6 @@ void BSFaceGenPendingHeadData_UpdateLoadState();
 void BSFaceGenPendingHeadData_TryCompleteTask(void)
 {
     BSFaceGenPendingHeadData_UpdateLoadState();
-    return;
 }
 
 // @f4 0x14067b4a0  shared/facegen/BSFaceGenManager.cpp:1269
@@ -2102,13 +2101,10 @@ void BSFaceGenManager_ApplyCharGenMorphToHeadPart(uint64_t, uint64_t, uint64_t, 
 void TESNPC_ForEachHeadPart_ApplyCharGenMorphFunctor(int64_t self,uint64_t *t)
 {
   uint32_t alternateHeadPartListSize;
-  uint64_t usingAlternateHeadPartList;
-  int64_t *value3;
-  uint64_t value4;
 
-  value3 = *(int64_t * *)&((fields::TESNPC *)self)->pHeadPartsA;
-  value4 = (uint64_t)((fields::TESNPC *)self)->uiNumHeadParts;
-  usingAlternateHeadPartList = TESNPC_QUsingAlternateHeadPartList((uint64_t)(self));
+  int64_t *value3 = *(int64_t * *)&((fields::TESNPC *)self)->pHeadPartsA;
+  uint64_t value4 = (uint64_t)((fields::TESNPC *)self)->uiNumHeadParts;
+  uint64_t usingAlternateHeadPartList = TESNPC_QUsingAlternateHeadPartList((uint64_t)(self));
   if ((char)usingAlternateHeadPartList != 0) {
     value3 = (int64_t *)TESNPC_GetAlternateHeadPartList((uint64_t)(self));
     alternateHeadPartListSize = (uint32_t)(TESNPC_GetAlternateHeadPartListSize((uint64_t)(self)));
@@ -2117,13 +2113,12 @@ void TESNPC_ForEachHeadPart_ApplyCharGenMorphFunctor(int64_t self,uint64_t *t)
   if ((int)value4 != 0) {
     do {
       if (*value3 != 0) {
-        BSFaceGenManager_ApplyCharGenMorphToHeadPart((uint64_t)(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager), (uint64_t)(*t), (uint64_t)(*value3), (uint64_t)(t[2]), *(float *)(t + 3));
+        BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, *t, (uint64_t)(*value3), t[2], *(float *)(t + 3));
       }
-      value3 = value3 + 1;
-      value4 = value4 - 1;
+      ++value3;
+      --value4;
     } while (value4 != 0);
   }
-  return;
 }
 }   // namespace ns_TESNPC_ForEachHeadPart_ApplyCharGenMorphFunctor
 
@@ -4393,7 +4388,7 @@ void BSQueuedResourceCollection_OnErrorImpl_BSFaceGenDB()
 // @f4 0x14067e290  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_BSFaceGenManager {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSFaceGenManager(Obj* apPage) { return (Obj*)(apPage + 0x1c00); }
+Obj* BSTObjectArena_PageEnd_BSFaceGenManager(Obj* apPage) { return apPage + 0x1c00; }
 }   // namespace ns_BSTObjectArena_PageEnd_BSFaceGenManager
 
 // @f4 0x14067e2a0  bssystem/BSTMessageQueue.h:298
@@ -4403,7 +4398,6 @@ void BSTCommonStaticMessageQueue_TryPop_BSFaceGenManager();
 void BSTCommonStaticMessageQueue_Pop_BSFaceGenManager(void)
 {
     BSTCommonStaticMessageQueue_TryPop_BSFaceGenManager();
-    return;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_Pop_BSFaceGenManager
 

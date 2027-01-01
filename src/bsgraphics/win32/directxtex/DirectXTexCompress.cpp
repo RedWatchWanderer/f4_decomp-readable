@@ -651,7 +651,6 @@ HRESULT DirectX_CompressBC(const Image& image, const Image& result, unsigned lon
 namespace ns_DirectX_DefaultDecompress {
 // src: DirectXTex (MIT License, Microsoft Corporation), _DefaultDecompress in
 // DirectXTexCompress.cpp: picks a plain format to decode a block-compressed one into.
-
 enum DXGI_FORMAT
 {
     DXGI_FORMAT_UNKNOWN = 0,
@@ -698,33 +697,26 @@ DXGI_FORMAT DirectX_DefaultDecompress(DXGI_FORMAT format)
     case DXGI_FORMAT_BC7_TYPELESS:
     case DXGI_FORMAT_BC7_UNORM:
         return DXGI_FORMAT_R8G8B8A8_UNORM;
-
     case DXGI_FORMAT_BC1_UNORM_SRGB:
     case DXGI_FORMAT_BC2_UNORM_SRGB:
     case DXGI_FORMAT_BC3_UNORM_SRGB:
     case DXGI_FORMAT_BC7_UNORM_SRGB:
         return DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
-
     case DXGI_FORMAT_BC4_TYPELESS:
     case DXGI_FORMAT_BC4_UNORM:
         return DXGI_FORMAT_R8_UNORM;
-
     case DXGI_FORMAT_BC4_SNORM:
         return DXGI_FORMAT_R8_SNORM;
-
     case DXGI_FORMAT_BC5_TYPELESS:
     case DXGI_FORMAT_BC5_UNORM:
         return DXGI_FORMAT_R8G8_UNORM;
-
     case DXGI_FORMAT_BC5_SNORM:
         return DXGI_FORMAT_R8G8_SNORM;
-
     case DXGI_FORMAT_BC6H_TYPELESS:
     case DXGI_FORMAT_BC6H_UF16:
     case DXGI_FORMAT_BC6H_SF16:
         // BC6H is always alpha 1.0, but this format is more widely supported
         return DXGI_FORMAT_R32G32B32A32_FLOAT;
-
     default:
         return DXGI_FORMAT_UNKNOWN;
     }

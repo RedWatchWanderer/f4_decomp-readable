@@ -128,7 +128,6 @@ void NiPSysModifier_LinkObject();
 void BSParentVelocityModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141cfbfd0  bsmain/BSParentVelocityModifier.cpp:211
@@ -137,7 +136,6 @@ void NiPSysModifier_RegisterStreamables();
 void BSParentVelocityModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfbfe0  bsmain/BSParentVelocityModifier.cpp:220

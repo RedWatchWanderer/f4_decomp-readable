@@ -94,9 +94,8 @@ int BGSMotorAction_Add(TESObjectREFR& arReference, const BSFixedString& arTarget
 {
     int ret_p2;
 
-    ExtraInitActions* actions;
     FanMotor* action;
-    actions = ExtraInitActions_GetOrCreate(arReference);
+    ExtraInitActions* actions = ExtraInitActions_GetOrCreate(arReference);
     InitActionI* found = ExtraInitActions_Find(actions, 1);
 
     if (!found)
@@ -429,9 +428,9 @@ bool BGSMotorAction::SetOn(TESObjectREFR& arReference, bool abOn)
 // @f4 0x140059e80  shared/extradata/ExtraInitActions.h:136
 namespace ns_BGSMotorAction_lambda_571b29cc_operator_call {
 struct LocalVT { char pad[8]; void (*OnInit)(void*, void*); };
-struct Obj { LocalVT* vt; };
+struct InitActionI { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, Obj* arAction)
+bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, InitActionI* arAction)
 {
     arAction->vt->OnInit(arAction, *(void**)a);
     return true;
@@ -441,9 +440,9 @@ bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, Obj* arAction)
 // @f4 0x140059eb0  shared/extradata/ExtraInitActions.h:139
 namespace ns_BGSMotorAction_lambda_3d8b9731_operator_call {
 struct LocalVT { char pad[0x10]; void (*OnDetach)(void*, void*); };
-struct Obj { LocalVT* vt; };
+struct InitActionI { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, Obj* arAction)
+bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, InitActionI* arAction)
 {
     arAction->vt->OnDetach(arAction, *(void**)a);
     return true;
@@ -453,9 +452,9 @@ bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, Obj* arAction)
 // @f4 0x140059ee0  shared/extradata/ExtraInitActions.h:150
 namespace ns_BGSMotorAction_lambda_21e5af72_operator_call {
 struct LocalVT { char pad[0x28]; void (*OnFinishLoadGame)(void*, void*); };
-struct Obj { LocalVT* vt; };
+struct InitActionI { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_21e5af72_operator_call(void* a, Obj* arAction)
+bool BGSMotorAction_lambda_21e5af72_operator_call(void* a, InitActionI* arAction)
 {
     arAction->vt->OnFinishLoadGame(arAction, *(void**)a);
     return true;
@@ -1286,12 +1285,11 @@ void hknpBSWorld_unmarkForRead(__int64);
 
 int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
 {
-    bool bres;
     __int64 value2;
     unsigned int value3;
     __int64 value4;
     __int64 value5;
-    bres = ((BGSMotorAction::Action*)obj)->bAttached == 0;
+    bool bres = ((BGSMotorAction::Action*)obj)->bAttached == 0;
     if (bres) {
         value2 = apWorld;
         value3 = 1;

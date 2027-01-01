@@ -4762,10 +4762,9 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutActorArray, char* arCrime)
 {
-    uint32_t l30;
     *reinterpret_cast<char**>(self) = arOutActorArray;
     uint32_t v1 = *reinterpret_cast<uint32_t*>((arCrime + 0xC));
-    l30 = v1;
+    uint32_t l30 = v1;
     *reinterpret_cast<char**>((self + 0x8)) = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&l30, (self + 0x8));
     uint32_t v3 = *reinterpret_cast<uint32_t*>((arCrime + 0x8));
@@ -4782,9 +4781,8 @@ void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*, unsigned int);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, char* ahItemOwner, unsigned int auiInventoryIndex)
 {
-    uint32_t out1;
     uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
-    out1 = value1;
+    uint32_t    out1 = value1;
     InventoryInterface_Handle_ConstructHandle(self, &out1, auiInventoryIndex);
     return self;
 }
@@ -5596,19 +5594,18 @@ void BSTArray_dtor_IMovementPlayIdleResult(BSTArray* self)
       value3 = (uint64_t)self->iSize;
       do {
         value1 = (int64_t *)*value4;
-        if ((value1 != (int64_t *)0x0) &&
+        if ((value1 != nullptr) &&
            (value2 = (int32_t)(((Callback1R)(*(uint64_t *)(*value1 + 0x18))))((uint64_t)(value1)), value2 == 0)) {
           ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
         }
-        value4 = value4 + 2;
-        value3 = value3 - 1;
+        value4 += 2;
+        --value3;
       } while (value3 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     self->iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t>(self) + 0x18));
-  return;
 }
 }   // namespace ns_BSTArray_dtor_IMovementPlayIdleResult
 
@@ -5767,7 +5764,7 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_dtor(BSTArray_EquippedWeapon_
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -7035,21 +7032,21 @@ BSTSmartPointer_bhkRagdollPenetrationUtil* BSTSmartPointer_bhkRagdollPenetration
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSShaderTextureSet {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSShaderTextureSet* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self, BSShaderTextureSet* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSShaderTextureSet* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -7646,7 +7643,7 @@ unsigned int DeathItemAdder_operator_call(Object* apThis, unsigned __int64 arRef
 	unsigned __int64 deathItem = BGSRefAlias_GetDeathItem(arRefAlias);
 	unsigned __int64 v0 = deathItem;
 	unsigned char r1 = AddLevItemToActor(v0, apThis->rActor);
-	apThis->bAdded = apThis->bAdded | (unsigned char)r1;
+	apThis->bAdded |= r1;
 	return BSContainer::Continue;
 }
 }   // namespace ns_DeathItemAdder_operator_call
@@ -7721,10 +7718,9 @@ __int64 __fastcall EquipActorOutfitItemsFunctor_operator_call_BSTTuple(
 	const BSTTuple* arTuple)
 {
 	BGSObjectInstance arObject;
-	Actor* pInventoryOwner;
 
 	BGSObjectInstance_ctor_TESForm(&arObject, arTuple->First, nullptr);
-	pInventoryOwner = nullptr;
+	Actor* pInventoryOwner = nullptr;
 	if (thisPtr->rInventoryOwner->cFormType == ACHR_ID)
 		pInventoryOwner = (Actor*)thisPtr->rInventoryOwner;
 
@@ -7756,7 +7752,6 @@ void TESObjectREFR_HandleOutfitItemsFunctor_operator_call();
 void EquipActorOutfitItemsFunctor_operator_call_BGSInventoryItem(void)
 {
     TESObjectREFR_HandleOutfitItemsFunctor_operator_call();
-    return;
 }
 
 // @f4 0x140de5f60  game/ai/Actor.cpp:25005
@@ -9609,7 +9604,6 @@ BSTTuple* BSTTuple_scalar_deleting_dtor_BSPathingRequest(BSTTuple* a_this, unsig
 
 // @f4 0x140de76b0
 namespace ns_BSTTuple_scalar_deleting_dtor_BSPathingSolution {
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -9631,8 +9625,8 @@ void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 static inline void freeObject(void* object)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)object, false);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
 }
 
 BSTTuple* BSTTuple_scalar_deleting_dtor_BSPathingSolution(BSTTuple* object, uint32_t flags)
@@ -12159,8 +12153,7 @@ void AIProcess_SetArchetypeChangeType(void*, uint8_t*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void AIProcess_ClearArchetypeChangeType(AIProcess* self)
 {
-    uint8_t l38;
-    l38 = 0x0;
+    uint8_t l38 = 0x0;
     AIProcess_SetArchetypeChangeType(self, &l38);
 }
 }   // namespace ns_AIProcess_ClearArchetypeChangeType
@@ -12747,9 +12740,7 @@ float sinf_2(float);
 
 void NiQuaternion::FromAngleAxisZ(float fAngle)
 {
-    float scale;
-
-    scale = sinf_2(fAngle * 0.5f);
+    float scale = sinf_2(fAngle * 0.5f);
     m_fZ = scale;
     scale = cosf_2(fAngle * 0.5f);
     m_fX = 0.0f;
@@ -12903,7 +12894,7 @@ extern "C" {
 }
 
 void Actor_GetActorLevel(Actor* rcx) {
-    void* rcx_ptr = *(void* *)&((fields::Actor *)rcx)->data_pObjectReference;
+    void* rcx_ptr = *&((fields::Actor *)rcx)->data_pObjectReference;
     void* target_rcx = (void*)((uintptr_t)rcx_ptr + 0x68);
 
     TESActorBaseData_GetLevel(target_rcx);

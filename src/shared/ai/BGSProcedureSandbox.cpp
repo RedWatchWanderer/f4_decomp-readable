@@ -950,7 +950,7 @@ bool BGSProcedureSandboxExecState::IsActivityFinished(bool* abJustEndedTodayOut)
     float factivityEndHour = fActivityDuration + fActivityStartHour;
     while (factivityEndHour >= 24.0f)
     {
-        factivityEndHour = factivityEndHour + real_c1c00000;
+        factivityEndHour += real_c1c00000;
         ++iactivityEndDay;
     }
 
@@ -1492,8 +1492,8 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer,
 
 // @f4 0x1406f9120  shared/ai/BGSProcedureSandbox.cpp:1925
 namespace ns_BGSProcedureSandboxExecState_LoadGame {
-struct SaveReader;
-struct LoadContext;
+struct BGSLoadFormBuffer;
+struct CustomActorPackageData;
 struct Entry { unsigned formId, first, second, third, fourth; };
 struct BSFixedString { const char* pData; };
 struct Procedure;
@@ -1501,21 +1501,21 @@ struct ProcedureFactory { virtual ~ProcedureFactory(); virtual Procedure* Create
 struct Bucket { const char* key; ProcedureFactory* factory; Bucket* next; };
 struct Registry;
 struct BGSProcedureSandboxExecState;
-struct PathReader { void** methods; SaveReader* apLoadGameBuffer; };
+struct PathReader { void** methods; BGSLoadFormBuffer* apLoadGameBuffer; };
 
-extern void BGSLoadGameBuffer_LoadDataEndian(SaveReader*, void*, unsigned, unsigned);
-extern void AITimeStamp_LoadGame(void*, SaveReader*);
-extern void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveReader*, void*);
-extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(SaveReader*);
+extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer*, void*, unsigned, unsigned);
+extern void AITimeStamp_LoadGame(void*, BGSLoadFormBuffer*);
+extern void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer*, void*);
+extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadFormBuffer*);
 extern void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_SetSize(void*, unsigned);
 extern void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_SetSize(void*, unsigned);
 extern void BSFixedString_ctor(BSFixedString*);
 extern void BSFixedString_dtor(BSFixedString*);
-extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(SaveReader*, BSFixedString*);
+extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadFormBuffer*, BSFixedString*);
 extern Registry* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern Registry* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern void BSCRC32_GenerateCRC_uint64(unsigned*, const char*, unsigned);
-extern void PathingStreamLoadGame_ctor(PathReader*, SaveReader*);
+extern void PathingStreamLoadGame_ctor(PathReader*, BGSLoadFormBuffer*);
 extern void PathingStreamLoadGame_dtor(PathReader*);
 template<class T> inline T& member(void* object, size_t offset)
 {
@@ -1544,9 +1544,9 @@ inline void FindEntry(Registry* registry, const BSFixedString& name, Bucket*& fo
 }
 struct ProcedureMethods {
     void* baseMethods[7];
-    void (*loadState)(Procedure*, SaveReader*, LoadContext*);
+    void (*loadState)(Procedure*, BGSLoadFormBuffer*, CustomActorPackageData*);
     void* procedureMethods[17];
-    void (*loadProcedure)(Procedure*, SaveReader*);
+    void (*loadProcedure)(Procedure*, BGSLoadFormBuffer*);
 };
 struct Procedure { ProcedureMethods* methods; };
 struct PathMethods {
@@ -1554,7 +1554,7 @@ struct PathMethods {
     void (*DoReadPathingRequest)(PathReader*, void*);
 };
 
-void BGSProcedureSandboxExecState_LoadGame(BGSProcedureSandboxExecState* state, SaveReader* apLoadGameBuffer, LoadContext* apCustomData)
+void BGSProcedureSandboxExecState_LoadGame(BGSProcedureSandboxExecState* state, BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned>(state, 0x8), 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned>(state, 0x68), 4, 4);
@@ -1705,7 +1705,7 @@ uint32_t BGSProcedureSandbox_lambda_b3b0934e_operator_call(lambda_b3b0934e* self
 {
     TESObjectREFR* value1 = self->apRef;
     const uint64_t callResult1 = IsTargetRefAllowed(value1, pforEachForm, 0);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->bresult);
         *reinterpret_cast<uint8_t*>(value3) = 1;
         return BSContainer::Stop;
@@ -1963,12 +1963,12 @@ unsigned int BSTArray_int_BSScrapArrayAllocator_Add_unsigned_int(Object* apThis,
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 4);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)aP0;
+	v1->u0 = aP0;
 	}
 	}
 	return iindex;
@@ -2582,7 +2582,6 @@ void BGSProcedureBase_dtor();
 void BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_dtor(void)
 {
     BGSProcedureBase_dtor();
-    return;
 }
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_dtor
 
@@ -2763,7 +2762,7 @@ void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_dtor(BSTArray_SandboxFu
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x50);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

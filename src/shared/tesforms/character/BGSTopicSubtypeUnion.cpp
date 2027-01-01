@@ -260,7 +260,7 @@ void BGSTopicSubtypeUnion_InitItem()
 }
 
 // @f4 0x1405a1020  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:134
-struct LoadBuffer;
+struct TESFile;
 
 struct SerializedReference
 {
@@ -273,14 +273,14 @@ struct FormReference
     uint32_t kind;
     uint32_t id;
 
-    void BGSTopicSubtypeUnion_Load(LoadBuffer* buffer);
+    void BGSTopicSubtypeUnion_Load(TESFile* buffer);
 };
 
-void TESFile_GetChunkData_uint(LoadBuffer* buffer, void* destination, uint32_t size);
-void TESForm_AddCompileIndex(uint32_t* id, LoadBuffer* buffer);
+void TESFile_GetChunkData_uint(TESFile* buffer, void* destination, uint32_t size);
+void TESForm_AddCompileIndex(uint32_t* id, TESFile* buffer);
 uint32_t TESTopic_GetDialogueSubtypeFrom4CC(uint32_t id);
 
-void FormReference::BGSTopicSubtypeUnion_Load(LoadBuffer* buffer)
+void FormReference::BGSTopicSubtypeUnion_Load(TESFile* buffer)
 {
     SerializedReference record = {};
     TESFile_GetChunkData_uint(buffer, &record, sizeof(record));
@@ -373,7 +373,7 @@ void BGSTopicSubtypeUnion_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self, 4, 4, 0);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
-    if (!(value2 != 0)) {
+    if (value2 == 0) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x4);
         BGSSaveGameBuffer_SaveFormID(apSaveGameBuffer, value3, 0);
         return;
@@ -389,7 +389,7 @@ void BGSTopicSubtypeUnion_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 4, 4);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
-    if (!(value2 != 0)) {
+    if (value2 == 0) {
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, self + 0x4);
         return;
     }

@@ -470,7 +470,7 @@ void BGSTerrainManager::UpdateMultiBoundVisibility(NiCamera* apCamera)
 {
 	BSCullingProcess kcullproc;
 	unsigned char enabled = BSPreCulledObjects_QEnabled();
-	if (!(unsigned char)enabled)
+	if (!enabled)
 	{
 	if (pRootNode)
 	{
@@ -674,9 +674,8 @@ uint8_t BGSTerrainManager_GetCurrentWorldHasLOD(void)
 
 {
   int64_t terrainManager;
-  int64_t value2;
 
-  value2 = TES_GetWorldSpace((uint64_t)(tes));
+  int64_t value2 = TES_GetWorldSpace((uint64_t)(tes));
   if (value2 != 0) {
     terrainManager = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
     if (terrainManager != 0) {
@@ -699,9 +698,9 @@ extern uint8_t BSSubIndexTriShape_bDisableSegmentedTriShapes;
 void BGSTerrainManager_SetMapMode(uint64_t self, uint64_t abValue)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x3d);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(abValue);
-        if (!(static_cast<uint8_t>(abValue) == 0)) {
+        if (static_cast<uint8_t>(abValue) != 0) {
             BSSubIndexTriShape_bDisableSegmentedTriShapes = 1;
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
             BGSTerrainNode_SetMapMode(value4);
@@ -712,7 +711,6 @@ void BGSTerrainManager_SetMapMode(uint64_t self, uint64_t abValue)
         BGSTerrainNode_LeaveMapMode(value4);
         return;
     }
-    return;
 }
 
 // @f4 0x1407c29b0  shared/distantterrain/BGSTerrainManager.cpp:904
@@ -965,7 +963,7 @@ unsigned __int64 BGSTerrainManager_SetupActiveCullState();
 void BGSTerrainManager::RestoreCullState()
 {
 	u35 = u30;
-	ActiveCullState_bCullInstanced = (unsigned char)SavedCullState_bCullInstanced;
+	ActiveCullState_bCullInstanced = SavedCullState_bCullInstanced;
 	unsigned char u342 = SavedCullState_bCullInstanced;
 	unsigned __int64 setupActiveCullState = BGSTerrainManager_SetupActiveCullState();
 	unsigned __int64 v1 = setupActiveCullState;

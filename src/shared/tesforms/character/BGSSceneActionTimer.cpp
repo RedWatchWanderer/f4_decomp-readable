@@ -304,7 +304,7 @@ void BGSSceneActionTimer_Copy(BGSSceneActionTimer* apThis, Arg1* apCopy)
 	apThis->fSeconds = apCopy->u20;
 	unsigned int u202 = apCopy->u20;
 	unsigned short questStage = BGSSceneActionTimer_GetQuestStage(apCopy);
-	BGSSceneActionTimer_SetQuestStage(apThis, (unsigned short)questStage);
+	BGSSceneActionTimer_SetQuestStage(apThis, questStage);
 	unsigned int u242 = apCopy->u24;
 	apThis->fMinSeconds = u242;
 }
@@ -955,7 +955,7 @@ void BGSSceneActionTimer_ScriptCallback(void* auiSceneId, uint32_t auiActionID)
 
 // @f4 0x14059d620  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -966,7 +966,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionTimer_lambda_ca60abbb_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneActionTimer_lambda_ca60abbb_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2055,11 +2055,9 @@ bool SceneActionResultsCallBack::Load(BSStorage* akStorage)
     BGSNumericIDIndex formIDIndex;
     int tmp2;
     int value3;
-    unsigned char result;
     int result2;
-    int result3;
     int result4;
-    result = REFREventCallbacks_IEventCallback_Load(this, akStorage);
+    unsigned char result = REFREventCallbacks_IEventCallback_Load(this, akStorage);
     formIDIndex.cData1 = 0x0; formIDIndex.cData2 = 0x0;
     formIDIndex.cData3 = 0;
     unsigned char value5;
@@ -2079,7 +2077,7 @@ bool SceneActionResultsCallBack::Load(BSStorage* akStorage)
         L_45: ;
         value5 = 0;
     }
-    result3 = BGSNumericIDIndex_GetNumericID(&formIDIndex);
+    int result3 = BGSNumericIDIndex_GetNumericID(&formIDIndex);
     uiSceneFormID = result3;
     if (value5 != 0)
     {

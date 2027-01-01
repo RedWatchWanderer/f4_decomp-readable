@@ -155,7 +155,7 @@ bool MovementCorrection::ComputeCorrectionTargetPosVelAndIdle(const IMovementSta
     if (fabsf(fcurrentVelMag - fExpectedSpeed) > fTweeningMaxPercentSpeedDeltaSC.Float() * fExpectedSpeed)
     {
         if (fcurrentVelMag > 0.1f)
-            movementVector = movementVector * (fExpectedSpeed / fcurrentVelMag);
+            movementVector *= (fExpectedSpeed / fcurrentVelMag);
         else
             movementVector = Rotate(currentCCXForm.m_Rotate, expected);
     }

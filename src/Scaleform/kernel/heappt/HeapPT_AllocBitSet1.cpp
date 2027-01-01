@@ -235,12 +235,11 @@ namespace Scaleform
         void AllocBitSet1::Free(Heap::HeapSegment* seg, void* ptr, unsigned __int64 bytes)
         {
             bool freeBefore, freeAfter, notLast;
-            unsigned __int64 count;
             unsigned char* dataStart = seg->pData;
             unsigned char* dataEnd = dataStart + seg->DataSize;
             unsigned long* bits = GetBitSet(seg);
             unsigned __int64 first = (static_cast<unsigned char*>(ptr) - dataStart) >> MinAlignShift;
-            count = bytes >> MinAlignShift;
+            unsigned __int64 count = bytes >> MinAlignShift;
             markFree(bits, first, count);
             notLast = static_cast<unsigned char*>(ptr) + bytes < dataEnd;
             freeBefore = first && isZero(bits, first - 1);
@@ -400,17 +399,21 @@ struct Allocator
 };
 
 // The object whose allocator returns the block.  src: reasoned name
-struct Owner
+namespace Scaleform {
+namespace HeapPT {
+struct AllocBitSet1
 {
     uint8_t m_auGap00[0x10];
     Allocator m_kAllocator;   // 0x10
 };
+}
+}
 
 // Returns the block's memory to the allocator.  src: reasoned name
 extern "C" void Scaleform_HeapPT_FreeBin_Pull(Allocator* allocator, void* memory);
 
 // src: reasoned name — frees the block through the owner's allocator.
-void Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(Owner* self, Block* block)
+void Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(Scaleform::HeapPT::AllocBitSet1* self, Block* block)
 {
     Scaleform_HeapPT_FreeBin_Pull(&self->m_kAllocator, block->pData);
 }

@@ -417,25 +417,23 @@ inline uint32_t decref_20(uint8_t * v4, uint8_t * v6)
 void BSProceduralLightningTasklet::Process()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *v1;
-    unsigned int uiknownref;
     uint8_t *v4;
     bool v5;
     uint8_t *v6;
 
     MemoryContextScope ctx0(0x5c);
-    v1 = self + 0xbc;
-    uiknownref = _InterlockedExchangeAdd((long *)&*v1, 1);
-    if ((2 < uiknownref + 1U) && (v5 = BSProceduralGeometry::Lightning::CreateInstance(*(BSProceduralGeometry::Lightning::GenerationParams const *)((uint8_t *)(self + 0x98)), *(BSProceduralGeometry::Lightning::Instance *)((uint8_t *)(self + 0x20))), v5)) {
-        BSProceduralGeometry::Lightning::Process(*(BSProceduralGeometry::Lightning::ProcessParams const *)((uint8_t *)(self + 0xa0)), *(BSProceduralGeometry::Lightning::Instance *)((uint8_t *)(self + 0x20)));
-        v6 = ((uint8_t *)(BSProceduralGeometry::CreateDynamicTriShape(*(BSProceduralGeometry::Geometry *)((uint8_t *)(self + 0x20)))));
+    uint8_t *v1 = self + 0xbc;
+    unsigned int uiknownref = _InterlockedExchangeAdd((long *)&*v1, 1);
+    if ((2 < uiknownref + 1U) && (v5 = BSProceduralGeometry::Lightning::CreateInstance(*(BSProceduralGeometry::Lightning::GenerationParams const *)(self + 0x98), *(BSProceduralGeometry::Lightning::Instance *)(self + 0x20)), v5)) {
+        BSProceduralGeometry::Lightning::Process(*(BSProceduralGeometry::Lightning::ProcessParams const *)(self + 0xa0), *(BSProceduralGeometry::Lightning::Instance *)(self + 0x20));
+        v6 = ((uint8_t *)(BSProceduralGeometry::CreateDynamicTriShape(*(BSProceduralGeometry::Geometry *)(self + 0x20))));
         v4 = *(uint8_t **)(self + 0x90);
         if (v4 != v6) {
-            if (v6 != (uint8_t *)0x0) {
+            if (v6 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v6 + 8));
             }
             *(uint8_t **)(self + 0x90) = v6;
-            if (v4 != (uint8_t *)0x0) {
+            if (v4 != nullptr) {
                 v6 = v4 + 8;
                 decref_20(v4, v6);
             }
@@ -450,6 +448,5 @@ void BSProceduralLightningTasklet::Process()
     if (_InterlockedDecrement((long *)&*v1) == 0) {
         delete (::BSProceduralLightningTasklet *)self;
     }
-    return;
 }
 }   // namespace ns_BSProceduralLightningTasklet_Process

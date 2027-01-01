@@ -1040,7 +1040,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor(
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -1103,7 +1103,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor(BS
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -1166,7 +1166,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(BSA
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -1229,7 +1229,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(BSAn
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -2850,7 +2850,7 @@ uint64_t * hkaRaycastInterface_scalar_deleting_dtor(uint64_t *argument1,uint64_t
 
   *argument1 = reinterpret_cast<uint64_t>(hkaRaycastInterface_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -2869,7 +2869,7 @@ uint64_t * hkbSpatialQueryInterface_scalar_deleting_dtor(uint64_t *argument1,uin
 
   *argument1 = reinterpret_cast<uint64_t>(hkaRaycastInterface_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -2888,7 +2888,7 @@ uint64_t * hknpBSFootIKCollector_scalar_deleting_dtor(uint64_t *argument1,uint64
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x90);
   }
   return argument1;
@@ -2910,14 +2910,13 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems(BSTArray_CachedRaycastData* self,uint64_t aiStartIndex,uint32_t aiCount)
 {
-  uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0x28);
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (aiStartIndex & 0xffffffff) * 0x28);
   if (aiCount != 0) {
     value2 = (uint64_t)aiCount;
     do {
-      if (value1 != (uint64_t *)0x0) {
+      if (value1 != nullptr) {
         *value1 = reinterpret_cast<uint64_t>(CachedRaycastData_vftable);
         *(uint32_t *)(value1 + 1) = BSUntypedPointerHandle_21_5_hNull;
         value1[2] = 0;
@@ -2925,11 +2924,10 @@ void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems(BSTA
         *(uint32_t *)((int64_t)value1 + 0x1c) = 0x101;
         *(uint8_t *)(value1 + 4) = 0;
       }
-      value1 = value1 + 5;
-      value2 = value2 - 1;
+      value1 += 5;
+      --value2;
     } while (value2 != 0);
   }
-  return;
 }
 }   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems
 
@@ -3072,12 +3070,12 @@ int BShkbAnimationGraph::QFootIKEnabled()
 }
 
 // @f4 0x14080a730  shared/tesforms/character/TESRace.h:507
-struct UnkObject {
+struct TESRace {
     uint8_t unk000[0x1a0];
     uint32_t flags;
 };
 
-bool TESRace_QFootIKUseWorldRaycasts(UnkObject* obj)
+bool TESRace_QFootIKUseWorldRaycasts(TESRace* obj)
 {
     return (obj->flags >> 17) & 1;
 }

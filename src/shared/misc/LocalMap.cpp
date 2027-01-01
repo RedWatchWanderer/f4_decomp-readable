@@ -1448,11 +1448,9 @@ layout::TESWorldSpace* TES_GetWorldSpace(uint64_t);
 uint64_t * AccumulateSceneFunctor_ctor(AccumulateSceneFunctor* self,uint64_t arRenderer)
 
 {
-  layout::TESWorldSpace* worldSpace;
-
   self->Renderer = reinterpret_cast<LocalMapRenderer*>(arRenderer);
   self->bAccumulateLand = true;
-  worldSpace = TES_GetWorldSpace((uint64_t)(tes));
+  layout::TESWorldSpace* worldSpace = TES_GetWorldSpace((uint64_t)(tes));
   if (worldSpace != 0) {
     worldSpace = TES_GetWorldSpace((uint64_t)(tes));
     if ((worldSpace->cFlags & 0x40) != 0) {
@@ -1567,18 +1565,18 @@ void ScopedCull_dtor(ScopedCull* self)
     const uint8_t value201 = self->bOriginalState;
     (*reinterpret_cast<const MemberCallback_17*>(value171 + 0x168))(reinterpret_cast<uint64_t>(value131), static_cast<uint32_t>(value201));
     NiAVObject* value291 = self->spObject.m_pObject;
-    if (!(value291 == 0)) {
+    if (value291 != 0) {
         self->spObject.m_pObject = nullptr;
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
-        if (!(atomicValue461 != 0)) {
+        if (atomicValue461 == 0) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value291);
             reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
         }
     }
     NiAVObject* value581 = self->spObject.m_pObject;
-    if (!(value581 == 0)) {
+    if (value581 != 0) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
-        if (!(atomicValue671 != 0)) {
+        if (atomicValue671 == 0) {
             const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value581);
             reinterpret_cast<DispatchInterface_4c*>(value581)->DeleteThis();
         }
@@ -2377,7 +2375,7 @@ uint64_t BSGraphics_GetRendererShadowState()
 }   // namespace ns_BSGraphics_GetRendererShadowState
 
 // @f4 0x1401e06c0  shared/camera/TESCameraState.h:40
-struct CameraRotation {
+struct NiQuaternion {
     uint32_t m_fW;
     uint32_t m_fX;
     uint32_t m_fY;
@@ -2389,7 +2387,7 @@ extern uint32_t NiQuaternion_ZERO_m_fX;
 extern uint32_t NiQuaternion_ZERO_m_fY;
 extern uint32_t NiQuaternion_ZERO_m_fZ;
 
-void TESCameraState_GetRotation(const void*, CameraRotation* arRotation)
+void TESCameraState_GetRotation(const void*, NiQuaternion* arRotation)
 {
     arRotation->m_fW = NiQuaternion_ZERO;
     arRotation->m_fX = NiQuaternion_ZERO_m_fX;

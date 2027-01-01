@@ -590,12 +590,11 @@ void BGShkPhonemeController_dtor(uint64_t self)
     if (value2 == 0) {
         return;
     }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
     }
     reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
-    return;
 }
 }   // namespace ns_BGShkPhonemeController_dtor
 
@@ -1138,13 +1137,13 @@ void BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController
 
 // @f4 0x140667830  shared/facegen/BGShkPhonemeController.cpp:63
-struct UnkObject {
+struct BGShkPhonemeController {
     uint64_t unk00;
     uint64_t unk08;
     void* spTarget;
 };
 
-void* BGShkPhonemeController_QFaceGenNiNodeTarget(UnkObject* self) {
+void* BGShkPhonemeController_QFaceGenNiNodeTarget(BGShkPhonemeController* self) {
     return self->spTarget;
 }
 

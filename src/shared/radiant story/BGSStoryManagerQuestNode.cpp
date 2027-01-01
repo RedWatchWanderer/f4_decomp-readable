@@ -1262,7 +1262,7 @@ void BGSStoryManagerQuestNode::InitItemImpl()
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1407f5f80  shared/radiant story/BGSStoryManagerQuestNode.cpp:417
-class BGSStoryManagerQuestNode_AcceptVisitor_Visitor
+class BGSStoryManagerTreeVisitor
 {
 public:
     virtual void Unk00();
@@ -1273,10 +1273,10 @@ public:
 // Reasoned: presents this object to a visitor (with the flag set).
 struct BGSStoryManagerQuestNode_AcceptVisitor_Object
 {
-    void BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerQuestNode_AcceptVisitor_Visitor* aVisitor);
+    void BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerTreeVisitor* aVisitor);
 };
 
-void BGSStoryManagerQuestNode_AcceptVisitor_Object::BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerQuestNode_AcceptVisitor_Visitor* aVisitor)
+void BGSStoryManagerQuestNode_AcceptVisitor_Object::BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerTreeVisitor* aVisitor)
 {
     aVisitor->VisitQuestNode(this, true);
 }
@@ -1292,11 +1292,10 @@ int BGSStoryManagerQuestNode_GetQuestsStarted(int64_t self)
   uint32_t value2;
   uint32_t index2;
   uint64_t value4;
-  int index;
   int64_t *value6;
   int64_t index3;
 
-  index = 0;
+  int index = 0;
   if (((fields::BGSStoryManagerQuestNode *)self)->Children_iSize != 0) {
     value6 = *(int64_t * *)&((fields::BGSStoryManagerQuestNode *)self)->Children_pBuffer;
     value4 = (uint64_t)((fields::BGSStoryManagerQuestNode *)self)->Children_iSize;
@@ -1315,8 +1314,8 @@ finish:
             if (*(int64_t *)(index3 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x40)) == value1) {
               value2 = index2;
             }
-            index2 = index2 + 1;
-            index3 = index3 + 8;
+            ++index2;
+            index3 += 8;
           } while (index2 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x50));
           if (value2 != 0xffffffff) goto done;
         }
@@ -1329,8 +1328,8 @@ finish:
             if (*(int64_t *)(index3 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x70)) == value1) {
               value2 = index2;
             }
-            index2 = index2 + 1;
-            index3 = index3 + 8;
+            ++index2;
+            index3 += 8;
           } while (index2 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x80));
           if (value2 != 0xffffffff) goto done;
         }
@@ -1342,15 +1341,15 @@ finish:
           if (*(int64_t *)(index3 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x58)) == value1) {
             value2 = index2;
           }
-          index2 = index2 + 1;
-          index3 = index3 + 8;
+          ++index2;
+          index3 += 8;
         } while (index2 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x68));
         if (value2 == 0xffffffff) goto finish;
 done:
-        index = index + 1;
+        ++index;
       }
-      value6 = value6 + 1;
-      value4 = value4 - 1;
+      ++value6;
+      --value4;
     } while (value4 != 0);
   }
   return index;
@@ -1568,7 +1567,7 @@ int BGSStoryManagerQuestNode_lambda_44efb4e8_operator_call(void* self, BGSBaseAl
 
 // @f4 0x1407f65b0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1579,7 +1578,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSStoryManagerQuestNode_lambda_44efb4e8_helper_func_cdecl(Closable221* apAlias)
+int BGSStoryManagerQuestNode_lambda_44efb4e8_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

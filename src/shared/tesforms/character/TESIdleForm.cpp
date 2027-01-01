@@ -123,19 +123,17 @@ void TESIdleForm_dtor(uint8_t* self)
     uint64_t t3;
     uint8_t* looseIdleArray;
     unsigned int iindex;
-    uint64_t t6;
     uint32_t t7;
     uint64_t t8;
     uint8_t* formAt;
-    uint64_t t10;
     *(uint64_t*)(self) = (uint64_t)TESIdleForm_vftable;
     TESIdleForm_ClearData(self);
-    if ((BSTSingletonSDMBase_pinstanceS_TESDataHandler != (uint64_t)0)) {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x100d) == (uint8_t)0x0)) {
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler != (uint64_t)0) {
+        if (*(uint8_t*)((uint8_t*)(uint8_t*)BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x100d) == (uint8_t)0x0) {
             t0 = *(uint64_t *)&((fields::TESIdleForm *)self)->pParentIdle;
-            if ((t0 != (uint64_t)0)) {
+            if (t0 != (uint64_t)0) {
                 t1 = ((TESIdleForm*)t0)->pChildIdles;
-                if ((t1 != (uint64_t)0)) {
+                if (t1 != (uint64_t)0) {
                     indexForForm = NiFormArray_GetIndexForForm((uint8_t*)t1, self);
                     TESIdleForm_RemoveChildAtIndex((uint8_t*)t0, (uint32_t)indexForForm);
                 }
@@ -144,9 +142,9 @@ void TESIdleForm_dtor(uint8_t* self)
                 TESIdleManager_RemoveAsActionRoot((uint8_t*)BSTSingletonSDMBase_pinstanceS_TESIdleManager, self);
                 t3 = BSTSingletonSDMBase_pinstanceS_TESIdleManager;
                 looseIdleArray = TESIdleManager_GetLooseIdleArray((uint8_t*)t3, self);
-                if (((uint64_t)looseIdleArray != (uint64_t)0)) {
+                if ((uint64_t)looseIdleArray != (uint64_t)0) {
                     iindex = NiFormArray_GetIndexForForm(looseIdleArray, self);
-                    if ((iindex != 0xffffffffu)) {
+                    if (iindex != 0xffffffffu) {
                         NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(looseIdleArray, iindex);
                         NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(looseIdleArray);
                     }
@@ -158,33 +156,33 @@ void TESIdleForm_dtor(uint8_t* self)
             }
         }
     }
-    t6 = *(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles;
-    if ((t6 != (uint64_t)0)) {
+    uint64_t t6 = *(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles;
+    if (t6 != (uint64_t)0) {
         t7 = ((NiFormArray*)t6)->m_uiSize;
-        if ((t7 != 0)) {
+        if (t7 != 0) {
             i = 0;
             do {
                 t8 = *(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles;
-                if ((t8 != (uint64_t)0)) {
+                if (t8 != (uint64_t)0) {
                     formAt = NiFormArray_GetFormAt((uint8_t*)t8, i);
-                    if (((uint64_t)formAt != (uint64_t)0)) {
+                    if ((uint64_t)formAt != (uint64_t)0) {
                         *(uint64_t*)(formAt + 0x38) = (uint64_t)0;
                         ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)((uint64_t*)(formAt))[0]))(formAt, 1);
                     }
                 }
                 i = (i + 1);
-            } while ((i < t7));
+            } while (i < t7);
             v3 = t7;
         } else {
             v3 = 0;
         }
-        if ((*(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles != (uint64_t)0)) {
+        if (*(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles != (uint64_t)0) {
             ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles)))(*(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles, 1);
         }
     }
-    t10 = *(uint64_t *)&((fields::TESIdleForm *)self)->cFormEditorID_pString;
-    if ((t10 != (uint64_t)0)) {
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    uint64_t t10 = *(uint64_t *)&((fields::TESIdleForm *)self)->cFormEditorID_pString;
+    if (t10 != (uint64_t)0) {
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t10, false);
@@ -245,7 +243,7 @@ void TESIdleForm_InitializeData(TESIdleForm* apArg1)
     BSFixedString_dtor(&tmp);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -482,11 +480,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -568,7 +570,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -743,7 +745,7 @@ bool TESIdleForm::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1098,14 +1100,14 @@ extern "C" bool TESIdleForm_CheckIdleEvent(void* self)
 // @f4 0x1405a92b0  shared/tesforms/character/TESIdleForm.cpp:720
 namespace ns_TESIdleForm_GetIdleToPlay {
 struct TESIdleForm;
-struct EvaluationContext;
+struct ConditionCheckParams;
 struct ConditionList
 {
     void* Conditions;
     uint16_t conditionFlags;
     uint8_t data_cFlags;
 
-    bool TESCondition_IsTrue_ConditionCheckParams(const EvaluationContext& context) const;
+    bool TESCondition_IsTrue_ConditionCheckParams(const ConditionCheckParams& context) const;
 
     bool UsesSelection() const { return (data_cFlags & 8) ? true : false; }
     bool IsContainerOnly() const { return (data_cFlags & 2) ? true : false; }
@@ -1188,11 +1190,11 @@ struct TESIdleForm
 
     bool IsDisabled() const { return (iFormFlags & (1u << 5)) ? true : false; }
 
-    TESIdleForm* TESIdleForm_GetChildIdleToPlay(const EvaluationContext& context, const BSTSmallArray_IDLE_REPLAY_DELAY_1* selected);
-    TESIdleForm* TESIdleForm_GetIdleToPlay(const EvaluationContext& context, const BSTSmallArray_IDLE_REPLAY_DELAY_1* selected);
+    TESIdleForm* TESIdleForm_GetChildIdleToPlay(const ConditionCheckParams& context, const BSTSmallArray_IDLE_REPLAY_DELAY_1* selected);
+    TESIdleForm* TESIdleForm_GetIdleToPlay(const ConditionCheckParams& context, const BSTSmallArray_IDLE_REPLAY_DELAY_1* selected);
 };
 
-TESIdleForm* TESIdleForm::TESIdleForm_GetIdleToPlay(const EvaluationContext& arParamData, const BSTSmallArray_IDLE_REPLAY_DELAY_1* apReplayDelayA)
+TESIdleForm* TESIdleForm::TESIdleForm_GetIdleToPlay(const ConditionCheckParams& arParamData, const BSTSmallArray_IDLE_REPLAY_DELAY_1* apReplayDelayA)
 {
     TESIdleForm* result = 0;
     if (!IsDisabled() && conditions.TESCondition_IsTrue_ConditionCheckParams(arParamData))
@@ -1524,7 +1526,7 @@ void TESIdleForm_RemoveChildAtIndex(int64_t self,uint32_t aiIndex)
       value1 = *(int64_t *)(*(int64_t *)(value3 + 8) + (uint64_t)aiIndex * 8);
       *(uint64_t *)(*(int64_t *)(value3 + 8) + (uint64_t)aiIndex * 8) = 0;
       if (value1 != 0) {
-        *(int *)(value3 + 0x18) = *(int *)(value3 + 0x18) + -1;
+        --*(int *)(value3 + 0x18);
       }
       value2 = *(int *)(value3 + 0x14) - 1;
       if (aiIndex == value2) {
@@ -1533,7 +1535,6 @@ void TESIdleForm_RemoveChildAtIndex(int64_t self,uint32_t aiIndex)
     }
     NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact((uint64_t)(*(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles));
   }
-  return;
 }
 }   // namespace ns_TESIdleForm_RemoveChildAtIndex
 
@@ -1543,9 +1544,9 @@ uint64_t TESIdleForm_RemoveChildAtIndex(uint64_t, uint32_t);
 
 void TESIdleForm_RemoveChild(uint64_t self, uint64_t apChild)
 {
-    if (!(apChild == 0)) {
+    if (apChild != 0) {
         const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        if (!(value131 == 0)) {
+        if (value131 != 0) {
             const uint64_t callResult221 = NiFormArray_GetIndexForForm(value131);
             TESIdleForm_RemoveChildAtIndex(self, static_cast<uint32_t>(callResult221));
         }

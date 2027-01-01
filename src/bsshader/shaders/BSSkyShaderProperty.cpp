@@ -72,8 +72,8 @@ void BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
                 }
             }
         }
-        cursor = cursor + 8;
-        count = count - 1;
+        cursor += 8;
+        --count;
     } while (count != 0);
     *(int *)&((fields::BSSkyShaderProperty *)pDest)->fBlendValue = (unsigned int)*(int *)&((fields::BSSkyShaderProperty *)obj)->fBlendValue;
     unsigned int result = ((fields::BSSkyShaderProperty *)obj)->SkyObjectType;
@@ -143,7 +143,6 @@ void BSShaderProperty_LinkObject();
 void BSSkyShaderProperty_LinkObject(void)
 {
     BSShaderProperty_LinkObject();
-    return;
 }
 
 // @f4 0x14287c0a0  bsshader/shaders/BSSkyShaderProperty.cpp:44
@@ -152,7 +151,6 @@ void BSShaderProperty_RegisterStreamables();
 void BSSkyShaderProperty_RegisterStreamables(void)
 {
     BSShaderProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x14287c0b0  bsshader/shaders/BSSkyShaderProperty.cpp:49
@@ -190,7 +188,6 @@ void BSShaderProperty_IsEqual();
 void BSSkyShaderProperty_IsEqual(void)
 {
     BSShaderProperty_IsEqual();
-    return;
 }
 
 // @f4 0x14287c120  bsshader/shaders/BSSkyShaderProperty.cpp:19
@@ -388,7 +385,7 @@ void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
             }
         }
         cur = (Object2*)((uint8_t*)cur + 0x8);
-        count = count - 1;
+        --count;
     } while (count != 0);
     BSFixedString* cur2 = (BSFixedString*)((uint8_t*)apArg1 + 0x98);
     BSFixedString_dtor(cur2);
@@ -406,7 +403,7 @@ void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
             }
         }
         cur2 = value2;
-        count2 = count2 - 1;
+        --count2;
     } while (count2 >= 0);
     BSShaderProperty_dtor(apArg1);
 }
@@ -422,18 +419,20 @@ unsigned int BSSkyShaderProperty_QShader(const BSSkyShaderProperty*)
 
 // @f4 0x14287c620  bsshader/shaders/BSSkyShaderProperty.cpp:258
 struct SkyTexture;
-class SkyTextureVisitor {
+struct BSShaderProperty {
+class ForEachVisitor {
 public:
     virtual void Slot0();
     virtual int Visit(SkyTexture* texture);
 };
+};
 
-struct SkyShaderProperty {
+struct BSSkyShaderProperty {
     char base[0x80];
     SkyTexture* spTexture[3];
 };
 
-int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVisitor* arVisitor)
+int BSSkyShaderProperty_ForEachTexture(BSSkyShaderProperty* property, BSShaderProperty::ForEachVisitor* arVisitor)
 {
     int ires;
     for (int i = 0; i < 3; ++i) {
@@ -451,7 +450,6 @@ void BSSkyShaderProperty_CreateObject();
 void CreateNS_BSSkyShaderProperty_Create(void)
 {
     BSSkyShaderProperty_CreateObject();
-    return;
 }
 
 // @f4 0x14287c690

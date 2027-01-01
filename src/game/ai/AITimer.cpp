@@ -87,17 +87,17 @@ extern "C" void AITimer_LoadGame(layout::AITimer* self, void* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uint8_t*>(self) + 4, 4, 4);
     layout::AITimer* p = self;
     if (p->fStartTime < FLT_MAX && p->fStartTime > -FLT_MAX) {
-        p->fStartTime = p->fStartTime + AITimer_fTimer;
+        p->fStartTime += AITimer_fTimer;
     }
 }
 }   // namespace ns_AITimer_LoadGame
 
 // @f4 0x140e8f200  game/ai/AITimer.cpp:57
-struct SaveStream;
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* buffer, uint32_t size, uint32_t elementSize);
+struct BGSLoadGameBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* buffer, uint32_t size, uint32_t elementSize);
 extern const float AITimer_fTimer;
 
-void AITimeStamp_LoadGame(AITimeStamp* value, SaveStream* apLoadGameBuffer)
+void AITimeStamp_LoadGame(AITimeStamp* value, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, value, 4, 4);
     if (value->fTimeStamp < FLT_MAX && value->fTimeStamp > -FLT_MAX)

@@ -189,12 +189,11 @@ void ActorPackage_NullOut(uint8_t* self)
     uint64_t t3;
     bool isCreated;
     uint64_t t5;
-    uint32_t t6;
     BSSpinLock_Lock(self, 0);
-    if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage != (uint64_t)0)) {
+    if (*(uint64_t *)&((fields::ActorPackage *)self)->pPackage != (uint64_t)0) {
         t0 = pPlayer;
-        if ((t0 != (uint64_t)0)) {
-            if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage == ((PlayerCharacter*)t0)->pClosestConversation)) {
+        if (t0 != (uint64_t)0) {
+            if (*(uint64_t *)&((fields::ActorPackage *)self)->pPackage == ((PlayerCharacter*)t0)->pClosestConversation) {
                 ((PlayerCharacter*)t0)->pClosestConversation = (uint64_t)0;
             }
             v0 = t0;
@@ -203,14 +202,14 @@ void ActorPackage_NullOut(uint8_t* self)
         }
         t1 = *(uint64_t *)&((fields::ActorPackage *)self)->pPackage;
         interlockedDecrement = _InterlockedDecrement(&((TESPackage*)t1)->uiRefCount);
-        if ((interlockedDecrement == 0)) {
+        if (interlockedDecrement == 0) {
             t3 = *(uint64_t *)&((fields::ActorPackage *)self)->pPackage;
             isCreated = TESPackage_GetIsCreated((uint8_t*)t3);
-            if (((uint8_t)isCreated != (uint8_t)0x0)) {
+            if ((uint8_t)isCreated != (uint8_t)0x0) {
                 t5 = *(uint64_t *)&((fields::ActorPackage *)self)->pPackage;
                 *(uint64_t *)&((fields::ActorPackage *)self)->pPackage = (uint64_t)0;
-                if ((t5 != (uint64_t)0)) {
-                    ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5)))(t5, 1);
+                if (t5 != (uint64_t)0) {
+                    ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t5)))(t5, 1);
                 }
             } else {
                 *(uint64_t *)&((fields::ActorPackage *)self)->pPackage = (uint64_t)0;
@@ -219,19 +218,19 @@ void ActorPackage_NullOut(uint8_t* self)
             *(uint64_t *)&((fields::ActorPackage *)self)->pPackage = (uint64_t)0;
         }
     }
-    if ((*(uint64_t *)&((fields::ActorPackage *)self)->pData != (uint64_t)0)) {
-        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorPackage *)self)->pData)))(*(uint64_t *)&((fields::ActorPackage *)self)->pData, 1);
+    if (*(uint64_t *)&((fields::ActorPackage *)self)->pData != (uint64_t)0) {
+        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::ActorPackage *)self)->pData)))(*(uint64_t *)&((fields::ActorPackage *)self)->pData, 1);
     }
     ((uint64_t*)(self + 0x10))[0] = (uint64_t)0;
     *(uint32_t *)&((fields::ActorPackage *)self)->fPackageStartTime = 0xbf800000u;
     *(uint32_t *)&((fields::ActorPackage *)self)->iCurrentProcedureIndex = 0xffffffffu;
     *(uint64_t*)(self + 0x24) = (uint64_t)0;
     ((fields::ActorPackage *)self)->hTarget_iBits = 0;
-    if ((((uint64_t*)(self + 0x10))[0] != (uint64_t)0)) {
+    if (((uint64_t*)(self + 0x10))[0] != (uint64_t)0) {
         ((ActorPackageData *)(*(uint64_t *)&((fields::ActorPackage *)self)->pData))->ClearProcedureExecState();
     }
-    t6 = ((fields::ActorPackage *)self)->PackageLock_uiLockCount;
-    if (((t6 + 0xffffffffu) == 0)) {
+    uint32_t t6 = ((fields::ActorPackage *)self)->PackageLock_uiLockCount;
+    if ((t6 + 0xffffffffu) == 0) {
         *(uint32_t*)(self) = 0;
         _mm_mfence();
         _InterlockedCompareExchange((long*)(self + 0x4), 0, (int32_t)t6);
@@ -303,13 +302,13 @@ void* ActorPackage::ActorPackage_GetProcedureExecState()
 
 // @f4 0x140e21be0  game/ai/ActorPackage.cpp:152
 namespace ns_ActorPackage_SetProcedureExecState {
-struct Arg;
+struct IProcedureTreeExecState;
 // Takes the forwarded argument.  src: reasoned name
 struct ActorPackageData {
     virtual void Unknown00();
     virtual void GetPackageType();
     virtual void GetProcedureExecState();
-    virtual void SetProcedureExecState(Arg* arg) = 0;  // vtable +0x18
+    virtual void SetProcedureExecState(IProcedureTreeExecState* arg) = 0;  // vtable +0x18
 };
 
 // src: PDB 1.10.155 (name)
@@ -317,11 +316,11 @@ struct ActorPackage {
     char unknown000[0x10];
     ActorPackageData* pData;
 
-    void ActorPackage_SetProcedureExecState(Arg* arg);
+    void ActorPackage_SetProcedureExecState(IProcedureTreeExecState* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void ActorPackage::ActorPackage_SetProcedureExecState(Arg* apProcedureExecState)
+void ActorPackage::ActorPackage_SetProcedureExecState(IProcedureTreeExecState* apProcedureExecState)
 {
     if (pData)
         pData->SetProcedureExecState(apProcedureExecState);
@@ -476,7 +475,7 @@ void ActorPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (pData != nullptr) {
         ActorPackageLoadFormBuffer loadGameBuffer;
         ActorPackageLoadFormBuffer_ctor_TESPackage(&loadGameBuffer, apLoadGameBuffer, pPackage);
-        ((::ActorPackageData *)pData)->InitLoadGame((ActorPackageLoadFormBuffer *)&loadGameBuffer);
+        ((::ActorPackageData *)pData)->InitLoadGame(&loadGameBuffer);
     }
 
     PackageLock.Unlock();
@@ -588,7 +587,6 @@ void ActorPackage_NullOut();
 void ActorPackage_Revert(void)
 {
     ActorPackage_NullOut();
-    return;
 }
 }   // namespace ns_ActorPackage_Revert
 

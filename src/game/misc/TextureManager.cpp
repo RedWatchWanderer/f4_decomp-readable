@@ -202,7 +202,7 @@ void ProcessObjectsCheck_Run(ProcessObjectsCheck* self)
 {
     self->bRunning = true;
     ProcessObjectsLocal* value1 = self->pProcess;
-    reinterpret_cast<ProcessObjectsLocal*>(value1)->Run();
+    value1->Run();
 }
 
 // @f4 0x140d69940  game/misc/TextureManager.cpp:1571
@@ -503,11 +503,11 @@ void Main::ForceUpdateTextures()
     TextureUpdateStage::Reset();
 
     bool wasEnabled = TextureUpdateStage_bNoUpgradeS;
-    if (bCommitTexturesOnMenuLoad_uValue_str == false)
+    if (!bCommitTexturesOnMenuLoad_uValue_str)
         wasEnabled = false;
     TextureUpdateStage_bNoUpgradeS = wasEnabled;
 
-    if (TextureUpdateStage_bBatchSubmitted == false || TextureUpdateStage_uiTextureBatchTag >= TextureUpdateStage_uiTextureBatchTagValue)
+    if (!TextureUpdateStage_bBatchSubmitted || TextureUpdateStage_uiTextureBatchTag >= TextureUpdateStage_uiTextureBatchTagValue)
     {
         BSTextureStreamer::ReleaseBatch(*TextureUpdateStage_pCurTextureBatch);
         TextureUpdateStage_uiTextureBatchTag = 0;
@@ -520,7 +520,7 @@ void Main::ForceUpdateTextures()
     ResetAllToggles();
     Main::UpdateTextures(100000.0f);
     bool submitted = BSTextureStreamer::SubmitBatch(*TextureUpdateStage_pCurTextureBatch);
-    TextureUpdateStage_bBatchSubmitted = TextureUpdateStage_bBatchSubmitted | submitted;
+    TextureUpdateStage_bBatchSubmitted |= submitted;
     TextureUpdateStage::WaitBatch();
 
     long count = TextureUpdateInProgress_uiLockCount;
@@ -1319,8 +1319,8 @@ extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode* self, lambda_296
         void* pchild = self->m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr) {
             int32_t val = ProcessObjects_UpdateRec(aFunctor->__this, pchild);
-            *(int32_t*)aFunctor->eres = val;
-            econtinue = (*(int32_t*)aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
+            *aFunctor->eres = val;
+            econtinue = (*aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
         }
         ++uicurChild;
         if (econtinue == BSContainer::Continue) {
@@ -1388,8 +1388,8 @@ extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode* self, lambda_5c1
         void* pchild = self->m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr) {
             int32_t val = ProcessObjects_UpdateRec(aFunctor->__this, pchild);
-            *(int32_t*)aFunctor->eres = val;
-            econtinue = (*(int32_t*)aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
+            *aFunctor->eres = val;
+            econtinue = (*aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
         }
         ++uicurChild;
         if (econtinue == BSContainer::Continue) {
@@ -2923,7 +2923,7 @@ extern uint64_t BSShaderManager_St;
 uint64_t ProcessObjects2_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = BSShaderManager_St;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
         if (!(value2 <= 8)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
@@ -2945,7 +2945,7 @@ extern uint64_t BSShaderManager_St;
 uint64_t ProcessObjects3_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = BSShaderManager_St;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
         if (!(value2 <= 9)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);

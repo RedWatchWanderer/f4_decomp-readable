@@ -851,7 +851,7 @@ void CombatBehaviorGrenadeThrow::Update()
 
 // @f4 0x140888760  game/ai/combat/CombatBehaviorRangedGrenade.cpp:76
 namespace ns_CombatBehaviorTreeGrenade_Initialize {
-struct BehaviorTree;
+struct CombatBehaviorTreeGrenade;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -883,7 +883,7 @@ TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranc
 TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
 TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeGrenade*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_assign_2(FixedString*, const FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -925,7 +925,7 @@ bool RandomBoolChance(float);
 
 const InventoryItem* CombatBehaviorEquipContext_QEquippedItem(EquipContext*);
 
-void CombatBehaviorTreeGrenade_Initialize(BehaviorTree* tree) {
+void CombatBehaviorTreeGrenade_Initialize(CombatBehaviorTreeGrenade* tree) {
     ChanceExpression chance = { &GrenadeContext::CombatBehaviorContextGrenade_CalcThrowChance };
     Attacker attacker;
     IdleNode* idle;
@@ -1630,9 +1630,9 @@ unsigned int BSTArray_Add_CombatController(Object* apThis, float aP0, unsigned _
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm28(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm28, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f0 = aP0;
@@ -5202,23 +5202,23 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGrenade>::EnterCon
 // @f4 0x14088ca50  game/ai/combat/CombatBehaviorFlowControl.inl:329
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade {
 struct SerializedBuffer;
-struct LoadParameters;
+struct CombatSuppressiveFireRequest;
 
 struct CombatPtr
 {
     SerializedBuffer* pPointer;
     uint32_t uiOffset;
 
-    void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade(LoadParameters* parameters);
+    void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade(CombatSuppressiveFireRequest* parameters);
 };
 
 
 void AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* context, SerializedBuffer* buffer);
 void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread* context);
 ObjectData* CombatPtr_GetObjectA(CombatPtr* reference);
-void CombatBehaviorContextGrenade_ProcessEvent(ObjectData* object, LoadParameters* parameters);
+void CombatBehaviorContextGrenade_ProcessEvent(ObjectData* object, CombatSuppressiveFireRequest* parameters);
 
-void CombatPtr::CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade(LoadParameters* arEvent)
+void CombatPtr::CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade(CombatSuppressiveFireRequest* arEvent)
 {
     AutoSetCurrentCombatBehaviorThread setCurrentThread;
     AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, pPointer);
@@ -5620,7 +5620,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextGrenad
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextGrenade & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextGrenade = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextGrenade | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextGrenade |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGrenade, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGrenade);
     }
@@ -5640,7 +5640,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_Ac
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_Actor & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_Actor = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_Actor | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_Actor |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_Actor, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_Actor);
     }
@@ -5660,7 +5660,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGrenadeFlushTa
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeFlushTarget & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeFlushTarget = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeFlushTarget | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeFlushTarget |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeFlushTarget, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeFlushTarget);
     }
@@ -5707,7 +5707,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGrenadeThrowAt
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrowAtGroup & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrowAtGroup = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrowAtGroup | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrowAtGroup |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrowAtGroup, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrowAtGroup);
     }
@@ -5798,7 +5798,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_Actor()
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_Actor & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_Actor = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_Actor | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_Actor |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_Actor, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_Actor);
     }
@@ -5818,7 +5818,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGrenadeFlushTarget(
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeFlushTarget & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeFlushTarget = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeFlushTarget | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeFlushTarget |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeFlushTarget, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeFlushTarget);
     }
@@ -5838,7 +5838,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThrow_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrow & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrow = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrow | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrow |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrow, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrow);
     }
@@ -5858,7 +5858,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGrenadeThrowAtGroup
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrowAtGroup & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrowAtGroup = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrowAtGroup | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGrenadeThrowAtGroup |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrowAtGroup, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGrenadeThrowAtGroup);
     }
@@ -6523,12 +6523,12 @@ template void BSTDefaultScatterTable<CombatBlackboardMemberBase const*, unsigned
 // @f4 0x14088dde0  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextGrenade {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorContextGrenade_SaveGame(char* data, Arg* arg);
+void CombatBehaviorContextGrenade_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextGrenade(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextGrenade(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorContextGrenade_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }

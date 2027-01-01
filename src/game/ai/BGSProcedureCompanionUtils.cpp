@@ -272,10 +272,9 @@ uint64_t Actor_IsInAir(uint64_t);
 uint8_t CompanionWarpUtil_IsInAirCheck(uint64_t self,int64_t aWarpSubject,int64_t aWarpToTarget)
 
 {
-  char inAir;
   uint32_t value2;
 
-  inAir = (char)(Actor_IsInAir((uint64_t)(aWarpToTarget)));
+  char inAir = (char)(Actor_IsInAir((uint64_t)(aWarpToTarget)));
   if (inAir == '\0') {
     value2 = *(uint32_t *)(aWarpToTarget + 0x130) >> 0xe & 7;
     if ((value2 == 0) || (value2 == 5)) {

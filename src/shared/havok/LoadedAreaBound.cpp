@@ -177,15 +177,14 @@ void BSTArrayHeapAllocator_Deallocate(uint8_t *);
 void LoadedAreaBound_dtor(uint8_t *self)
 {
     struct { uint32_t v; } w_v1;
-    uint32_t i;
 
     *(uint8_t ***)self = (uint8_t **)(&LoadedAreaBound_vftable);
     w_v1.v = etMemContextS;
-    i = 0;
+    uint32_t i = 0;
     etMemContextS = 0x32;
     do {
         ((LoadedAreaBound *)(self))->ClearBound(i);
-        i = i + 1;
+        ++i;
     } while (i < 6);
     if (LoadedAreaBound_HitListS != 0) {
         BSTArrayHeapAllocator_Deallocate((uint8_t *)&LoadedAreaBound_HitListS);
@@ -194,7 +193,6 @@ void LoadedAreaBound_dtor(uint8_t *self)
     etMemContextS = w_v1.v;
     *(uint8_t ***)self = (uint8_t **)(&NiRefObject_vftable);
     _InterlockedDecrement((long *)&NiRefObject_ms_uiObjects);
-    return;
 }
 }   // namespace ns_LoadedAreaBound_dtor
 
@@ -219,7 +217,7 @@ void LoadedAreaBound_Clear(int64_t self)
 {
   *(uint64_t *)&((fields::LoadedAreaBound *)self)->pCurrentCell = 0;
   for (uint32_t i = 0; i < 6; ++i) {
-    LoadedAreaBound_ClearBound((uint64_t)(self),(uint32_t)(i));
+    LoadedAreaBound_ClearBound((uint64_t)(self),i);
   }
   LoadedAreaBound_MaxExtent = NiPoint3_ZERO;
   LoadedAreaBound_MaxExtent_y = NiPoint3_ZERO_y;
@@ -228,10 +226,9 @@ void LoadedAreaBound_Clear(int64_t self)
   LoadedAreaBound_MinExtent_y = NiPoint3_ZERO_y;
   LoadedAreaBound_MinExtent_z = NiPoint3_ZERO_z;
   if (LoadedAreaBound_HitListS != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(&LoadedAreaBound_HitListS)));
+    BSTArrayHeapAllocator_Deallocate(reinterpret_cast<uintptr_t>(&LoadedAreaBound_HitListS));
     LoadedAreaBound_HitListS_iSize = 0;
   }
-  return;
 }
 }   // namespace ns_LoadedAreaBound_Clear
 

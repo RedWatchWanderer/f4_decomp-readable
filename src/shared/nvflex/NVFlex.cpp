@@ -996,21 +996,23 @@ uint64_t NVFlex_FlexThread_dtor(uint64_t self)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace NVFlex {
+struct DebrisInstanceManager {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NVFlex::DebrisInstanceManager* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceManager_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NVFlex_DebrisInstanceManager_operator_assign(RefCell42a* self, NVFlex::DebrisInstanceManager* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NVFlex::DebrisInstanceManager* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1120,8 +1122,8 @@ uint32_t BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add(uint64_t sel
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
-    if (!(iindex == 0xffffffffu)) {
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, value281, static_cast<uint32_t>(0x40));
+    if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_SpawnDebrisEvent(self, iindex, 1, aValue);
     }
     return iindex;
@@ -1449,7 +1451,7 @@ void BSTSingletonSDM<T, Op>::KillSDM()
     if (!instance)
         return;
 
-    T* object = (T*)NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
+    T* object = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
     if ((unsigned __int64)object == instance && object)
     {
         NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance = 0;
@@ -1490,14 +1492,13 @@ void BSTSingletonSDMBase_KillSDM_NVFlex()
         return;
     }
     NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance = 0;
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
         return;
     }
     reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
     BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
-    return;
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_NVFlex
 
@@ -2158,7 +2159,7 @@ void atexit_NVFlex_debrisEvents()
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x40;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value4 = cur;
         }

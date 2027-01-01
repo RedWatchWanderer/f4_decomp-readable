@@ -182,18 +182,17 @@ void TESObjectCONT_dtor(uint8_t *self)
     *(uint8_t ***)(self + 0x118) = (uint8_t **)(&TESObjectCONT_vftable_BGSForcedLocRefType);
     *(uint8_t ***)(self + 0x128) = (uint8_t **)(&TESObjectCONT_vftable_BGSPropertySheet);
     *(uint8_t ***)(self + 0x138) = (uint8_t **)(&BaseFormComponent_vftable);
-    BGSPropertySheet_dtor((uint8_t *)(self + 0x128));
+    BGSPropertySheet_dtor(self + 0x128);
     *(uint8_t ***)(self + 0x118) = (uint8_t **)(&BaseFormComponent_vftable);
-    BGSKeywordForm_dtor((uint8_t *)(self + 0xf8));
+    BGSKeywordForm_dtor(self + 0xf8);
     *(uint8_t ***)(self + 0xf0) = (uint8_t **)(&BGSOpenCloseForm_vftable);
-    BGSDestructibleObjectForm_dtor((uint8_t *)(self + 0xe0));
-    ConstructBaseFormComponent((BaseFormComponent *)((uint8_t *)(self + 0xd0)));
-    BGSModelMaterialSwap_dtor((uint8_t *)(self + 0x90));
-    BSFixedStringCS_dtor((uint8_t *)(self + 0x88));
+    BGSDestructibleObjectForm_dtor(self + 0xe0);
+    ConstructBaseFormComponent((BaseFormComponent *)(self + 0xd0));
+    BGSModelMaterialSwap_dtor(self + 0x90);
+    BSFixedStringCS_dtor(self + 0x88);
     *(uint8_t ***)(self + 0x80) = (uint8_t **)(&BaseFormComponent_vftable);
-    TESContainer_dtor((uint8_t *)(self + 0x68));
+    TESContainer_dtor(self + 0x68);
     TESBoundAnimObject_dtor(self);
-    return;
 }
 }   // namespace ns_TESObjectCONT_dtor
 
@@ -584,9 +583,7 @@ void TESObjectCONT_InitItemImpl(TESObjectCONT* self)
     unsigned char initByte = (unsigned char)(self->iFormFlags >> 3);
     if ((initByte & 1) == 0)
     {
-        unsigned int tempint;
-
-        tempint = (unsigned int)self->pOpenSound;
+        unsigned int tempint = (unsigned int)self->pOpenSound;
         if (tempint != 0)
         {
             TESFile* file = TESForm_GetFile(self, -1);
@@ -811,10 +808,10 @@ uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint6
 
 void TESObjectCONT_HandleOpenStart(uint64_t self, uint64_t apItemActivated, uint64_t arg3, uint64_t abSnap)
 {
-    if (!(static_cast<uint8_t>(abSnap) != 0)) {
+    if (static_cast<uint8_t>(abSnap) == 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-        if (!(value1 == 0)) {
-            if (!(apItemActivated == 0)) {
+        if (value1 != 0) {
+            if (apItemActivated != 0) {
                 TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, value1, arg3, abSnap);
                 return;
             }
@@ -831,10 +828,10 @@ uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint6
 
 void TESObjectCONT_HandleCloseStart(uint64_t self, uint64_t apItemActivated, uint64_t arg3, uint64_t abSnap)
 {
-    if (!(static_cast<uint8_t>(abSnap) != 0)) {
+    if (static_cast<uint8_t>(abSnap) == 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-        if (!(value1 == 0)) {
-            if (!(apItemActivated == 0)) {
+        if (value1 != 0) {
+            if (apItemActivated != 0) {
                 TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, value1, arg3, abSnap);
                 return;
             }

@@ -335,30 +335,26 @@ void ScrapHeap_Deallocate(uint64_t, uint64_t);
 void BSPathSmootherPOVSearch_ClearPOVList(int64_t self)
 
 {
-  uint64_t value1;
-  uint64_t threadScrapHeap;
-
   ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x228),(uint8_t)(1));
   ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x248),(uint8_t)(1));
   ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x268),(uint8_t)(1));
   ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x288),(uint8_t)(1));
   ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x2a8),(uint8_t)(1));
   ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x2c8),(uint8_t)(1));
-  value1 = *(uint64_t *)&((fields::BSPathSmootherPOVSearch *)self)->pStartPov;
+  uint64_t value1 = *(uint64_t *)&((fields::BSPathSmootherPOVSearch *)self)->pStartPov;
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-  ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value1));
+  uint64_t threadScrapHeap = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+  ScrapHeap_Deallocate(threadScrapHeap,value1);
   value1 = *(uint64_t *)&((fields::BSPathSmootherPOVSearch *)self)->pGoalPov;
   *(uint64_t *)&((fields::BSPathSmootherPOVSearch *)self)->pStartPov = 0;
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-  ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value1));
+  threadScrapHeap = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+  ScrapHeap_Deallocate(threadScrapHeap,value1);
   *(uint64_t *)&((fields::BSPathSmootherPOVSearch *)self)->pGoalPov = 0;
-  return;
 }
 }   // namespace ns_BSPathSmootherPOVSearch_ClearPOVList
 
@@ -426,7 +422,7 @@ void BSPathSmootherPOVSearch::AddStartPOV()
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    Object* result3 = (Object*)(ScrapHeap_Allocate(result2, 0x40, 0x40 - 0x38));
+    Object* result3 = ScrapHeap_Allocate(result2, 0x40, 0x40 - 0x38);
     Object* value4;
     if (result3 != 0)
     {
@@ -794,41 +790,23 @@ bool BSPathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes(Query* query) {
 void BSPathSmootherPOVSearch_CheckAndAddNodeConnection(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void BSPathSmootherPOVSearch_CheckAndAddNodeConnections(uint64_t self,int64_t arArray,int64_t apNode,uint64_t arRetNodes)
-
 {
-
   int64_t value1;
-
   int64_t index;
-
   uint64_t value3;
 
   if (*(uint32_t *)(arArray + 0x18) != 0) {
-
     value3 = (uint64_t)*(uint32_t *)(arArray + 0x18);
-
     index = 0;
-
     do {
-
       value1 = *(int64_t *)(index + *(int64_t *)(arArray + 8));
-
       if ((value1 != 0) && (value1 != *(int64_t *)(apNode + 8))) {
-
-        BSPathSmootherPOVSearch_CheckAndAddNodeConnection((uint64_t)(self),(uint64_t)(apNode),(uint64_t)(value1),(uint64_t)(arRetNodes));
-
+        BSPathSmootherPOVSearch_CheckAndAddNodeConnection(self,(uint64_t)(apNode),(uint64_t)(value1),arRetNodes);
       }
-
-      index = index + 8;
-
-      value3 = value3 - 1;
-
+      index += 8;
+      --value3;
     } while (value3 != 0);
-
   }
-
-  return;
-
 }
 
 // @f4 0x1424d1540  bspathfinding/BSPathSmootherPOV.cpp:1089
@@ -1203,33 +1181,18 @@ void ArrayQuickSortRecursive_AngleSinCosArc(Sorter* arArray, void* arFunctor, ui
 // @f4 0x1424d1ae0  bscore/bstarrayalg.inl:404
 namespace ns_ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator {
 struct BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator { char pad00[0x8]; void* pBuffer; };   // the members used here
-
 void BSTArrayInternal_SwapElements(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator(BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator* arArray,uint32_t auiStart,uint32_t auiEnd)
-
 {
-
   uint8_t value1 [96];
-
   if (auiStart < auiEnd) {
-
     do {
-
-      BSTArrayInternal_SwapElements((uint64_t)((uint64_t)auiStart * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer)),(uint64_t)(
-
-                    (uint64_t)auiEnd * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer)),(uint64_t)(value1),(uint64_t)(0x60));
-
-      auiStart = auiStart + 1;
-
-      auiEnd = auiEnd - 1;
-
+      BSTArrayInternal_SwapElements((uint64_t)auiStart * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)auiEnd * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)(value1),(uint64_t)(0x60));
+      ++auiStart;
+      --auiEnd;
     } while (auiStart < auiEnd);
-
   }
-
-  return;
-
 }
 }   // namespace ns_ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator
 
@@ -5227,12 +5190,12 @@ struct Element16
     uint64_t second;
 };
 
-struct ArrayStorage;
+struct BSPathSmootherPOVNode;
 
-void BSTArrayInternal_SwapElements(ArrayStorage* array, uint32_t index, Element16* scratch, uint32_t itemSize);
+void BSTArrayInternal_SwapElements(BSPathSmootherPOVNode* array, uint32_t index, Element16* scratch, uint32_t itemSize);
 
 // Calls the shared array code for 16-byte elements, giving it a scratch element on the stack.
-void BSTArrayInternal_SwapItems_BSPathSmootherPOVNode_16_Swap(ArrayStorage* apItem1, uint32_t apItem2)
+void BSTArrayInternal_SwapItems_BSPathSmootherPOVNode_16_Swap(BSPathSmootherPOVNode* apItem1, uint32_t apItem2)
 {
     Element16 tempBuffer;
     BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, sizeof(tempBuffer));

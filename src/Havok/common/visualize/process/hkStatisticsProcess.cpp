@@ -21,12 +21,10 @@ extern uint64_t hkStatisticsProcess_ctor(uint64_t, uint64_t);
 
 int64_t hkStatisticsProcess_create(uint64_t contexts)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x70);
   if (value1 != 0) {
-    value1 = hkStatisticsProcess_ctor((uint64_t)(value1), (uint64_t)(contexts));
+    value1 = hkStatisticsProcess_ctor((uint64_t)(value1), contexts);
     if (value1 != 0) {
       return value1 + 0x10;
     }

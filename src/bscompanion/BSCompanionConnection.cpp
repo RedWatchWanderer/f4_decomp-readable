@@ -707,9 +707,8 @@ void BSCompanionConnection::SyncSendMessage(void* apMessage, uint64_t aSize, uin
     AutoScrapBuffer temporaryHeader;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&temporaryHeader, 5, 8);
     ItemBuffer* __restrict buffer = temporaryHeader.pPtr;
-    uint32_t packed;
     buffer->unk04 = flag;
-    packed = (uint32_t)aSize;
+    uint32_t packed = (uint32_t)aSize;
     memcpy_s(buffer, 5, &packed, 4);
     SendCore(buffer, 5);
     if (aSize != 0 && apMessage != 0)
@@ -1078,7 +1077,7 @@ void BSCompanionConnection::Receive() // src: PC_PDB_2019 0x141b0b610
 
     float timeout = fKeepAliveReceiveTimeoutMs_uValue_str;
     KeepAliveReceiveTimer_iStartTime = BSPrecisionTimer_GetTimer();
-    KeepAliveReceiveTimer_iTargetTime = (int64_t)(float)(BSPrecisionTimer_fFrequencyMS * timeout);
+    KeepAliveReceiveTimer_iTargetTime = (int64_t)(BSPrecisionTimer_fFrequencyMS * timeout);
 
     if (messageType == 0)
         return;

@@ -81,7 +81,6 @@ void NavMeshInfoMap_dtor(uint64_t *self)
   PrecomputedNavmeshInfoPathMap_dtor((uint64_t)(self + 6));
   BSNavmeshInfoMap_dtor((uint64_t)(self + 4));
   TESForm_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_NavMeshInfoMap_dtor
 
@@ -607,7 +606,7 @@ extern unsigned char ClearPrecomputedPathFlag_vftable[];
 
 void NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t self)
 {
-    uint64_t outputValue1;
+    uint64_t
     outputValue1 = reinterpret_cast<uintptr_t>(ClearPrecomputedPathFlag_vftable);
     reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
 }
@@ -1385,16 +1384,16 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSNavmeshInfo(OwnedObje
 // @f4 0x140752f10
 namespace ns_BSNavmeshInfo_scalar_deleting_dtor {
 struct MemoryManager;
-struct ManagedObject;
+struct BSNavmeshInfo;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSNavmeshInfo_dtor(ManagedObject* object);
+void BSNavmeshInfo_dtor(BSNavmeshInfo* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-ManagedObject* BSNavmeshInfo_scalar_deleting_dtor(ManagedObject* object, uint32_t deleteFlags)
+BSNavmeshInfo* BSNavmeshInfo_scalar_deleting_dtor(BSNavmeshInfo* object, uint32_t deleteFlags)
 {
     BSNavmeshInfo_dtor(object);
     if (deleteFlags & 1)

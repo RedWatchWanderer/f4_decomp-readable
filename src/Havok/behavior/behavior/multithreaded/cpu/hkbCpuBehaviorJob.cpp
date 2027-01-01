@@ -147,13 +147,13 @@ struct JobQueueEntry {
     float timestep;
 };
 
-struct CharacterJobQueue;
+struct hkJobQueue;
 
 void hkbWorld_updateCharacter(float timestep, void* character, hkbCharacter* world, void* simulation);
-int hkJobQueue_finishJobAndGetNextJob(CharacterJobQueue* queue, const JobQueueEntry& job, JobQueueEntry& nextJob, int flags);
+int hkJobQueue_finishJobAndGetNextJob(hkJobQueue* queue, const JobQueueEntry& job, JobQueueEntry& nextJob, int flags);
 
 // Runs one character update job, then fetches the next job.
-int hkbCpuBehaviorJob_processUpdateCharacterJob(CharacterJobQueue* jobQueue, JobQueueEntry& nextJobOut) {
+int hkbCpuBehaviorJob_processUpdateCharacterJob(hkJobQueue* jobQueue, JobQueueEntry& nextJobOut) {
     BeginTimerList("LtprocessUpdateCharacterJob", "StupdateCharacter");
     hkbWorld_updateCharacter(nextJobOut.timestep, nextJobOut.character, nextJobOut.world, nextJobOut.world->m_world);
     WriteTimer("StfinishJobAndGetNextJob");

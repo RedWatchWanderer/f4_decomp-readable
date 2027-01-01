@@ -27,7 +27,7 @@ void assign_hkStringPtr(hkStringPtr*, unsigned __int64, unsigned int);
 hkStringPtr* hkStringPtr_ctor_char(hkStringPtr* apThis, unsigned __int64 string, unsigned int auiArg2)
 {
 	apThis->m_stringAndFlag = 0;
-	assign_hkStringPtr(apThis, string, (unsigned int)auiArg2 | 0xffffffff);
+	assign_hkStringPtr(apThis, string, auiArg2 | 0xffffffff);
 	return apThis;
 }
 }   // namespace ns_hkStringPtr_ctor_char
@@ -91,18 +91,18 @@ void* hkStringPtr_operator_assign_char(void* object, void* a)
 
 // @f4 0x1414b0210  Havok/common/base/container/string/hkStringPtr.cpp:102
 namespace ns_hkStringPtr_operator_assign {
-struct Arg1;
+struct hkStringPtr;
 
-struct Arg1
+struct hkStringPtr
 {
 	unsigned __int64 u0;
 };
 
 void assign_hkStringPtr(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 hkStringPtr_operator_assign(unsigned __int64 auiArg0, Arg1* string, unsigned int auiArg2)
+unsigned __int64 hkStringPtr_operator_assign(unsigned __int64 auiArg0, hkStringPtr* string, unsigned int auiArg2)
 {
-	assign_hkStringPtr(auiArg0, string->u0 & 0xfffffffffffffffe, (unsigned int)auiArg2 | 0xffffffff);
+	assign_hkStringPtr(auiArg0, string->u0 & 0xfffffffffffffffe, auiArg2 | 0xffffffff);
 	return auiArg0;
 }
 }   // namespace ns_hkStringPtr_operator_assign
@@ -134,7 +134,6 @@ void assign_hkStringPtr();
 void hkStringPtr_set(void)
 {
     assign_hkStringPtr();
-    return;
 }
 
 // @f4 0x1414b03c0  Havok/common/base/container/string/hkStringPtr.cpp:152
@@ -175,11 +174,8 @@ struct StrDupTlsData
 // src: PC_PDB_2019 0x1414b0400
 char* strDup(const char* src)
 {
-    char* dst;
-    int length;
-
-    length = hkString_strLen(src);
-    dst = (char*)hkMemoryRouter_easyAlloc(((StrDupTlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->allocator, length + 1);
+    int length = hkString_strLen(src);
+    char* dst = (char*)hkMemoryRouter_easyAlloc(((StrDupTlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->allocator, length + 1);
     hkString_strCpy(dst, src);
     return dst;
 }

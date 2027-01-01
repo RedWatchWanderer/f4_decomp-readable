@@ -101,7 +101,7 @@ namespace ns_NiBoxBV_BoxBoxTestIntersect {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
-    return (float)fabs(fValue);
+    return fabs(fValue);
 }
 
 
@@ -150,10 +150,6 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     float absAxisDot[3][3];
     float AD0[3];            // the start offset along each axis of the first box
     float endAlong[3];              // the end offset along each axis of the first box
-    float R0;
-    float R1;
-    float R;
-    float R01;
 
     W = kV1;
     W -= kV0;
@@ -172,8 +168,8 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     absAxisDot[0][0] = NiAbs(axisDot[0][0]);
     absAxisDot[0][1] = NiAbs(axisDot[0][1]);
     absAxisDot[0][2] = NiAbs(axisDot[0][2]);
-    R1 = (extent1[0] * absAxisDot[0][0]) + (extent1[1] * absAxisDot[0][1]) + (extent1[2] * absAxisDot[0][2]);
-    R01 = extent0[0] + R1;
+    float R1 = (extent1[0] * absAxisDot[0][0]) + (extent1[1] * absAxisDot[0][1]) + (extent1[2] * absAxisDot[0][2]);
+    float R01 = extent0[0] + R1;
     if (AD0[0] > R01)
     {
         if (endAlong[0] > R01)
@@ -230,8 +226,8 @@ bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, con
     }
 
     // The second box's first axis. The end distance is only worked out when the start distance is outside.
-    R0 = (extent0[0] * absAxisDot[0][0]) + (extent0[1] * absAxisDot[1][0]) + (extent0[2] * absAxisDot[2][0]);
-    R = axes1[0].Dot(D0);
+    float R0 = (extent0[0] * absAxisDot[0][0]) + (extent0[1] * absAxisDot[1][0]) + (extent0[2] * absAxisDot[2][0]);
+    float R = axes1[0].Dot(D0);
     R01 = R0 + extent1[0];
     if (R > R01)
     {
@@ -569,7 +565,7 @@ namespace ns_NiBoxBV_BoxTriTestIntersect {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
-    return (float)fabs(fValue);
+    return fabs(fValue);
 }
 
 
@@ -1191,7 +1187,7 @@ namespace ns_NiBoxBV_BoxBoxFindIntersect {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
-    return (float)fabs(fValue);
+    return fabs(fValue);
 }
 
 // src: PDB 1.10.155 (members, constructors, assignment, operators, Dot, Cross, SqrLength, Unitize, the index operator
@@ -1351,10 +1347,6 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     float endAlong1[3];
     float radius1Along0[3];         // the second box's radius along each axis of the first
     float radius0Along1[3];         // the first box's radius along each axis of the second
-    float radius0;
-    float R1;
-    float R;
-    float reach;
 
     W = kV1;
     W -= kV0;
@@ -1379,7 +1371,7 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     absAxisDot[0][1] = NiAbs(AB[0][1]);
     absAxisDot[0][2] = NiAbs(AB[0][2]);
     radius1Along0[0] = (extent1[0] * absAxisDot[0][0]) + (extent1[1] * absAxisDot[0][1]) + (extent1[2] * absAxisDot[0][2]);
-    reach = extent0[0] + radius1Along0[0];
+    float reach = extent0[0] + radius1Along0[0];
     {
         float crossing;
         if ((AD0[0]) > (reach))
@@ -1586,9 +1578,9 @@ bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, con
     }
 
     // the first box's first axis crossed with the second box's first
-    radius0 = (extent0[1] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[1][0]);
-    R1 = (extent1[1] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][1]);
-    R = (AD0[2] * AB[1][0]) - (AD0[1] * AB[2][0]);
+    float radius0 = (extent0[1] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[1][0]);
+    float R1 = (extent1[1] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][1]);
+    float R = (AD0[2] * AB[1][0]) - (AD0[1] * AB[2][0]);
     reach = radius0 + R1;
     {
         float q, crossing;
@@ -2678,7 +2670,7 @@ namespace ns_NiBoxBV_BoxTriFindIntersect {
 // src: PDB 1.10.155 (function name, parameter name)
 inline float NiAbs(float fValue)
 {
-    return (float)fabs(fValue);
+    return fabs(fValue);
 }
 
 // Our own helper: the cross product, returned through the three-float constructor.

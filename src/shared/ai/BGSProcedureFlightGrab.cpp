@@ -227,7 +227,6 @@ void* Actor_StartFlight(void*, int);
 
 void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* arContext, BGSVisitProceduresInitActorLocation* apArg3)
 {
-    Object4* tmp;
     NiPoint3 elevatedPos;
     if (apArg3->bLookingForSafePos != 0)
     {
@@ -236,7 +235,7 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
     }
     Object3* rexecState = arContext->rExecState;
     BGSProcedureFlightGrab_UpdateExecState(apArg1, arContext, apArg3);
-    tmp = 0;
+    Object4* tmp = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&rexecState->m8, &tmp);
     unsigned __int64 value23 = (unsigned __int64)arContext;
     void* value24 = tmp;
@@ -1602,7 +1601,7 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamT
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes
 
 // @f4 0x1406da2f0  shared/ai/BGSProcessContext.h:99
-struct UnkObject {
+struct BGSVisitProceduresInitActorLocation {
     uint64_t unk00;
     uint64_t pInitialLocation;
     uint64_t pInitialTarget;
@@ -1612,7 +1611,7 @@ struct UnkObject {
     uint8_t bLookingForSafePos;
 };
 
-unsigned int BGSVisitProceduresInitActorLocation_QLookingForSafePos(UnkObject* self) {
+unsigned int BGSVisitProceduresInitActorLocation_QLookingForSafePos(BGSVisitProceduresInitActorLocation* self) {
     return self->bLookingForSafePos;
 }
 

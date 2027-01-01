@@ -100,7 +100,6 @@ void NiExtraData_LinkObject();
 void BSBound_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cd7790  bsmain/BSBound.cpp:87
@@ -156,7 +155,7 @@ void* BSBound_CreateObject()
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -232,7 +231,6 @@ void BSBound_CreateObject();
 void CreateNS_BSBound_Create(void)
 {
     BSBound_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSBound_Create
 

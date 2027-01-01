@@ -34,11 +34,10 @@ void hkMT19937RandomGenerator_dtor(hkMT19937RandomGenerator* self)
   int64_t value1;
 
   if (self->m_state != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)(self->m_state), 0x9c0);
     self->m_state = 0;
   }
-  return;
 }
 }   // namespace ns_hkMT19937RandomGenerator_dtor
 
@@ -102,7 +101,7 @@ unsigned int hkMT19937RandomGenerator::getRand()
     y ^= (y >> 11);
     y ^= (y << 7) & 0x9d2c5680u;
     y ^= (y << 15) & 0xefc60000u;
-    m_index = (unsigned int)(m_index + 1u) % 624u;
+    m_index = (m_index + 1u) % 624u;
     return y ^ (y >> 18);
 }
 

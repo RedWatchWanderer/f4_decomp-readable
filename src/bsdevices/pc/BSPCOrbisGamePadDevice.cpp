@@ -3119,7 +3119,7 @@ uint64_t getDeviceByHandle(uint64_t, uint32_t);
 uint32_t libpadGetMotionFilter(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = getDeviceByHandle(arg1, 0);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x48);
         *reinterpret_cast<uint32_t*>(arg2) = value2;
         return 0;
@@ -3206,7 +3206,7 @@ unsigned int libpadSetUpdateCounter(unsigned __int64 auiArg0, unsigned int auiAr
 	Result0* v0 = r0;
 	if (v0)
 	{
-	v0->u128 = (unsigned int)auiArg1;
+	v0->u128 = auiArg1;
 	return 0;
 	}
 	return 0x8001002d;
@@ -4181,13 +4181,11 @@ void std_Tree_Erase_wchar_t(__int64, __int64);
 
 void std_Tree_Erase_wchar_t(__int64 value, __int64 obj)
 {
-    __int64 ptr;
-    __int64 ptr2;
     __int64 value2;
     __int64 value3;
     __int64 value4;
-    ptr = obj;
-    ptr2 = obj;
+    __int64 ptr = obj;
+    __int64 ptr2 = obj;
     if (*(unsigned char*)(obj + 0x19) == 0) {
         do {
             std_Tree_Erase_wchar_t(value, *(__int64*)(ptr2 + 0x10));

@@ -36,7 +36,6 @@ void BGSSaveLoadFile_Write();
 void SaveGameDataToFileFunction(void)
 {
     BGSSaveLoadFile_Write();
-    return;
 }
 }   // namespace ns_SaveGameDataToFileFunction
 
@@ -47,7 +46,6 @@ void BGSSaveLoadFile_Read();
 void LoadGameDataFromFileFunction(void)
 {
     BGSSaveLoadFile_Read();
-    return;
 }
 }   // namespace ns_LoadGameDataFromFileFunction
 
@@ -73,11 +71,11 @@ uint32_t GetSizeTypeSize(int32_t aeSizeType)
 
 // @f4 0x140cd9e60  game/savegame/BGSSaveLoadDefines.cpp:102
 namespace ns_SaveGameSizeToFile {
-struct ByteWriter;
-void BGSSaveLoadFile_Write(ByteWriter* writer, const void* data, uint32_t size);
+struct BGSSaveLoadFile;
+void BGSSaveLoadFile_Write(BGSSaveLoadFile* writer, const void* data, uint32_t size);
 
 // Writes value as 1, 2 or 4 bytes for size codes 0, 1 and 2.
-void SaveGameSizeToFile(ByteWriter* apFile, uint32_t aiSize, uint32_t sizeCode) {
+void SaveGameSizeToFile(BGSSaveLoadFile* apFile, uint32_t aiSize, uint32_t sizeCode) {
     switch (sizeCode) {
     case 0: {
         uint8_t byteValue = static_cast<uint8_t>(aiSize);

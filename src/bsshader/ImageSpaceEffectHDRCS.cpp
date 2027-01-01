@@ -34,7 +34,7 @@ ImageSpaceEffectHDRCS* ImageSpaceEffectHDRCS_ctor(ImageSpaceEffectHDRCS* apThis)
 	ImageSpaceEffect_ctor();
 	apThis->pVtable = ImageSpaceEffectHDRCS_vftable;
 	NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apThis->k40, 3);
-	apThis->bIsActive = (unsigned char)bHDRinCS_uValue_str;
+	apThis->bIsActive = bHDRinCS_uValue_str;
 	return apThis;
 }
 }   // namespace ns_ImageSpaceEffectHDRCS_ctor

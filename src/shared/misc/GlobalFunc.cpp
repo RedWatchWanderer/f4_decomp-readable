@@ -134,7 +134,7 @@ int GetHighestPriority(NiAVObject* apRoot, NiAVObject* apObj)
 	if (!controller)
 		return 0;
 
-	int count = (uint16_t)controller->count;
+	int count = controller->count;
 	uint16_t index = 0;
 	if (count <= 0)
 		return 0;
@@ -149,7 +149,7 @@ int GetHighestPriority(NiAVObject* apRoot, NiAVObject* apObj)
 			return controller->entries[index].priority;
 		}
 		++index;
-	} while ((uint16_t)index < count);
+	} while (index < count);
 
 	return 0;
 }
@@ -366,18 +366,18 @@ void RunOnPreDisplayOnAllControllers(NiAVObject* apObj)
 // @f4 0x1401ced80  shared/misc/GlobalFunc.cpp:528
 namespace ns_TintScenegraph {
 struct Object;
-struct Arg;
+struct NiColorA;
 
 // Captures by reference.  src: reasoned name
 struct Pack {
     void** peffectShaderData;
-    Arg* arColor;
+    NiColorA* arColor;
 };
 
 void BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(Object* object, Pack* pack);
 
 // Runs the worker with a cleared result slot.
-void TintScenegraph(Object* apRoot, Arg* arColor)
+void TintScenegraph(Object* apRoot, NiColorA* arColor)
 {
     void* result = 0;
     Pack pack = { &result, arColor };
@@ -409,8 +409,7 @@ uint64_t BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(uint64_t, uint64_t
 
 bool GetTintColor(uint64_t apRoot, uint64_t arColor)
 {
-    uint64_t outputValue1;
-    outputValue1 = arColor;
+    uint64_t outputValue1 = arColor;
     *reinterpret_cast<uint64_t*>(arColor) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arColor + 0x8) = static_cast<uint64_t>(0);
     const uint64_t callResult1 = BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(apRoot, reinterpret_cast<uintptr_t>(&outputValue1));
@@ -612,11 +611,10 @@ uint64_t RecurseAndGetObjectByIndexInSceneGraph(uint64_t, uint64_t);
 
 uint64_t GetObjectByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex)
 {
-    int iindex;
-    if (!(static_cast<uint32_t>(aiIndex) != 0xffffffffu)) {
+    if (static_cast<uint32_t>(aiIndex) == 0xffffffffu) {
         return static_cast<uint64_t>(0);
     }
-    iindex = aiIndex;
+    int iindex = aiIndex;
     const uint64_t callResult1 = RecurseAndGetObjectByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&iindex));
     return callResult1;
 }
@@ -750,11 +748,10 @@ uint64_t RecurseAndGetGeometryByIndexInSceneGraph(uint64_t, uint64_t, uint64_t, 
 
 uint64_t GetGeometryByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex, uint64_t abIgnoreDecals, uint64_t abRestrictToBlocks, uint64_t abIgnoreSkinnedDecals)
 {
-    int iindex;
-    if (!(static_cast<uint32_t>(aiIndex) != 0xffffffffu)) {
+    if (static_cast<uint32_t>(aiIndex) == 0xffffffffu) {
         return static_cast<uint64_t>(0);
     }
-    iindex = aiIndex;
+    int iindex = aiIndex;
     const uint64_t callResult1 = RecurseAndGetGeometryByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&iindex), abIgnoreDecals, abRestrictToBlocks, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abIgnoreSkinnedDecals))));
     return callResult1;
 }
@@ -1023,13 +1020,13 @@ bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t 
 {
     *reinterpret_cast<uint64_t*>(arpCell) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arpWorld) = static_cast<uint64_t>(0);
-    if (!(apLocation == 0)) {
+    if (apLocation != 0) {
         const uint8_t value3 = *reinterpret_cast<const uint8_t*>(apLocation + 0x1a);
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(value3)) != 0x4a)) {
+        if (static_cast<uint8_t>(static_cast<uint32_t>(value3)) == 0x4a) {
             *reinterpret_cast<uint64_t*>(arpWorld) = apLocation;
             return static_cast<bool>(1);
         }
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(value3)) != 0x3f)) {
+        if (static_cast<uint8_t>(static_cast<uint32_t>(value3)) == 0x3f) {
             *reinterpret_cast<uint64_t*>(arpCell) = apLocation;
             return static_cast<bool>(1);
         }
@@ -2946,35 +2943,35 @@ public:
     virtual void DeleteThis() = 0;
 };
 
-struct ObservedLayout1 {
+struct BSEffectShaderData {
     uint8_t unknown0[16];
     uint64_t spBaseTexture;
     uint64_t spPaletteTexture;
     uint64_t spBlockOutTexture;
 };
 
-void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
+void BSEffectShaderData_dtor(const BSEffectShaderData* typed1)
 {
     const uint64_t value131 = typed1->spBlockOutTexture;
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue221 != 0)) {
+        if (atomicValue221 == 0) {
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_1f*>(value131)->DeleteThis();
         }
     }
     const uint64_t value341 = typed1->spPaletteTexture;
-    if (!(value341 == 0)) {
+    if (value341 != 0) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
-        if (!(atomicValue431 != 0)) {
+        if (atomicValue431 == 0) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value341);
             reinterpret_cast<DispatchInterface_34*>(value341)->DeleteThis();
         }
     }
     const uint64_t value551 = typed1->spBaseTexture;
-    if (!(value551 == 0)) {
+    if (value551 != 0) {
         const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value551)->value));
-        if (!(atomicValue641 != 0)) {
+        if (atomicValue641 == 0) {
             const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value551);
             reinterpret_cast<DispatchInterface_49*>(value551)->DeleteThis();
         }
@@ -3111,21 +3108,21 @@ void Json_Reader_dtor(Reader* self)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiAVObjectPalette {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NiAVObjectPalette* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, NiAVObjectPalette* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NiAVObjectPalette* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -3257,7 +3254,6 @@ struct BSFixedString
 
 class NiAVObject
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -3312,7 +3308,6 @@ public:
 
 class NiNode
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -3386,8 +3381,7 @@ unsigned __int64 BSstristr_BGSModelMaterialSwap(unsigned __int64, void*);
 unsigned int EditorMarkerRemover_operator_call(void*, NiAVObject* apObject)
 {
 	unsigned __int64 k102 = BSFixedString_QString(&apObject->m_kName);
-	unsigned __int64 v1;
-	v1 = k102;
+	unsigned __int64 v1 = k102;
 	if (k102)
 	{
 	unsigned __int64 k103 = BSFixedString_QString(&apObject->m_kName);
@@ -3788,7 +3782,7 @@ extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t bAlpha)
 }
 
 // @f4 0x1401d1d60  bsshader/shaders/BSEffectShaderData.h:79
-struct RefCountedObject
+struct NiTexture
 {
     virtual void unk00();
     virtual void DeleteThis() = 0;
@@ -3801,12 +3795,12 @@ struct RefHolder1d1d60
 {
     uint64_t unk00;
     uint64_t pNodeFilterFunction;
-    RefCountedObject* spBaseTexture;
+    NiTexture* spBaseTexture;
 };
 
-void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, RefCountedObject* apTex)
+void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, NiTexture* apTex)
 {
-    RefCountedObject* previous = holder->spBaseTexture;
+    NiTexture* previous = holder->spBaseTexture;
 
     if (previous != apTex)
     {

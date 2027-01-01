@@ -96,7 +96,7 @@ uint64_t hclSimClothData_createInstance(uint64_t self, uint64_t initTransform)
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->blockAlloc(0x1e0);
-    if (!(callResult2 == 0)) {
+    if (callResult2 != 0) {
         return hclSimClothInstance_ctor(callResult2, self, initTransform);
     }
     return callResult2;
@@ -265,9 +265,11 @@ char* hclSimClothData_TransferMotionData_ctor(char* record)
 }
 
 // @f4 0x141ec2c10  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:319
-struct CopyData
+struct hclSimClothData {
+struct TransferMotionData
 {
 	int m_transformSetIndex, m_transformIndex, a2, m_minTranslationSpeed, m_maxTranslationSpeed, m_minTranslationBlend, m_maxTranslationBlend, a7, m_minRotationSpeed, m_maxRotationSpeed, m_minRotationBlend, m_maxRotationBlend;
+};
 };
 
 struct Target
@@ -275,10 +277,10 @@ struct Target
 	char pad0[0x2e];
 	bool m_simulationInfo_m_transferMotionEnabled;
 	char pad1[0x150 - 0x2f];
-	CopyData m_transferMotionData;
+	hclSimClothData::TransferMotionData m_transferMotionData;
 };
 
-void hclSimClothData_enableTransferMotion(Target* self, const CopyData* src)
+void hclSimClothData_enableTransferMotion(Target* self, const hclSimClothData::TransferMotionData* src)
 {
 	self->m_simulationInfo_m_transferMotionEnabled = true;
 	self->m_transferMotionData = *src;
@@ -306,33 +308,19 @@ void hclSimClothData::hclSimClothData_disableTransferMotion()
 void hclSimClothData_ParticleData_ctor(uint64_t);
 
 void hkArrayUtil_construct_hclSimClothData_ParticleData(int64_t t,uint32_t n)
-
 {
-
   uint64_t value1;
 
   if (0 < (int)n) {
-
     value1 = (uint64_t)n;
-
     do {
-
       if (t != 0) {
-
         hclSimClothData_ParticleData_ctor((uint64_t)(t));
-
       }
-
-      t = t + 0x10;
-
-      value1 = value1 - 1;
-
+      t += 0x10;
+      --value1;
     } while (value1 != 0);
-
   }
-
-  return;
-
 }
 
 // @f4 0x141ec2e20  Havok/cloth/cloth/simcloth/hclSimClothInstance.h:34

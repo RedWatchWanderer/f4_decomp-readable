@@ -210,7 +210,7 @@ void BSTArrayBase_ctor(uint64_t);
 uint64_t * QueuedModel_ctor(uint64_t *self,uint64_t aePriority)
 
 {
-  BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY((uint64_t)(self),(uint64_t)(aePriority),(uint64_t)(0),(uint8_t)(1));
+  BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY((uint64_t)(self),aePriority,(uint64_t)(0),(uint8_t)(1));
   *self = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
   self[0xc] = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
   *(uint32_t *)(self + 0x11) = 0x80000000;
@@ -404,87 +404,87 @@ void QueuedReference_dtor(__int64 self)
     int t28;
     __int64 t33;
     int t35;
-    v1006 = (__int64)((__int64)QueuedReference_vftable_QueuedFile);
-    v1007 = (__int64)((__int64)(self));
-    v1008 = (__int64)((__int64)&spref);
-    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1006);
-    v1009 = (__int64)((__int64)QueuedReference_vftable_BSResource);
-    v1010 = (unsigned int)((unsigned int)0);
-    *(__int64*)((char*)((__int64)(self)) + 96) = (__int64)(v1009);
-    v1011 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 776));
-    v1012 = (__int64)((__int64)&v_lh0);
+    v1006 = (__int64)QueuedReference_vftable_QueuedFile;
+    v1007 = self;
+    v1008 = (__int64)&spref;
+    *(__int64*)((char*)(self)) = v1006;
+    v1009 = (__int64)QueuedReference_vftable_BSResource;
+    v1010 = (unsigned int)0;
+    *(__int64*)((char*)(self) + 96) = v1009;
+    v1011 = (unsigned int)(*(int*)((char*)(self) + 776));
+    v1012 = (__int64)&v_lh0;
     v_lh0 = (int)(v1011);
-    spref = (__int64)(v1010);
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1012), (__int64)(v1008));
-    v1026 = (__int64)(spref);
-    v1027 = (unsigned int)((int)(-1));
+    spref = v1010;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1012, v1008);
+    v1026 = spref;
+    v1027 = (unsigned int)(-1);
     if (v1026 != (__int64)0) {
-        if ((__int64)*(__int64*)((char*)(v1026) + 240) == v1010) {
-            v1028 = (__int64)(v1026 + (__int64)72);
-            hasAnimationGraphManager = (unsigned char)IAnimationGraphManagerHolder_HasAnimationGraphManager((__int64)(v1028));
+        if (*(__int64*)((char*)(v1026) + 240) == v1010) {
+            v1028 = v1026 + (__int64)72;
+            hasAnimationGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(v1028);
             if (hasAnimationGraphManager != (unsigned char)0) {
-                v1042 = (__int64)(v1007 + (__int64)216);
-                v1043 = (unsigned int)((unsigned int)(v1010) + (unsigned int)2);
-                v1044 = (__int64)((__int64)&spref);
-                v1045 = (__int64)((__int64)&animloaderTask);
-                AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint((__int64)(v1045), (__int64)(v1044), (__int64)(v1042), (int)((int)(v1043)), (int)((int)3));
-                v1059 = (__int64)(*(__int64*)((char*)((__int64)&animloaderTask) + 792));
+                v1042 = v1007 + (__int64)216;
+                v1043 = (unsigned int)(v1010) + (unsigned int)2;
+                v1044 = (__int64)&spref;
+                v1045 = (__int64)&animloaderTask;
+                AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(v1045, v1044, v1042, (int)(v1043), 3);
+                v1059 = *(__int64*)((char*)((__int64)&animloaderTask) + 792);
                 if (v1059 != (__int64)0) {
-                    v1060 = (__int64)(v1059 + (__int64)32);
-                    v1061 = (unsigned int)(v1027);
-                    t13 = (__int64)((__int64)&*(int*)((char*)(v1060) + 8));
+                    v1060 = v1059 + (__int64)32;
+                    v1061 = v1027;
+                    t13 = (__int64)&*(int*)((char*)(v1060) + 8);
                     interlockedDecrement = (int)_InterlockedDecrement((long*)(t13));
-                    t15 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
+                    t15 = interlockedDecrement & (unsigned int)1023;
                     if (t15 == (unsigned int)0) {
-                        v1064 = (__int64)(*(__int64*)((char*)(v1060)));
+                        v1064 = *(__int64*)((char*)(v1060));
                         ((NiRefObject*)(v1060))->DeleteThis();
                     }
                 }
-                v1078 = (__int64)((__int64)&animloaderTask);
-                IAnimationGraphManagerLoadingTask_dtor((__int64)(v1078));
+                v1078 = (__int64)&animloaderTask;
+                IAnimationGraphManagerLoadingTask_dtor(v1078);
             }
-            v1026 = (__int64)(spref);
+            v1026 = spref;
         }
         if (v1026 != (__int64)0) {
-            v1092 = (__int64)(v1026 + (__int64)32);
-            v1093 = (unsigned int)(v1027);
-            t20 = (__int64)((__int64)&*(int*)((char*)(v1092) + 8));
+            v1092 = v1026 + (__int64)32;
+            v1093 = v1027;
+            t20 = (__int64)&*(int*)((char*)(v1092) + 8);
             interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t20));
-            t22 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
+            t22 = interlockedDecrement2 & (unsigned int)1023;
             if (t22 == (unsigned int)0) {
-                v1096 = (__int64)(*(__int64*)((char*)(v1092)));
+                v1096 = *(__int64*)((char*)(v1092));
                 ((vc1*)(v1092))->DeleteThis();
             }
         }
     }
-    v1110 = (__int64)(*(__int64*)((char*)(v1007) + 792));
-    v1111 = (unsigned int)((int)1);
+    v1110 = *(__int64*)((char*)(v1007) + 792);
+    v1111 = (unsigned int)(1);
     if (v1110 != (__int64)0) {
-        t26 = (__int64)((__int64)&*(int*)((char*)(v1110) + 48));
+        t26 = (__int64)&*(int*)((char*)(v1110) + 48);
         t28 = (int)_InterlockedDecrement((long*)(t26));
-        if (t28 == (int)0) {
-            v1112 = (__int64)(*(__int64*)((char*)(v1110)));
-            v1113 = (unsigned int)(v1111);
-            ((IOTask*)(v1110))->s0((int)((int)(v1113)));
+        if (t28 == 0) {
+            v1112 = *(__int64*)((char*)(v1110));
+            v1113 = v1111;
+            ((IOTask*)(v1110))->s0((int)(v1113));
         }
     }
-    v1127 = (__int64)(*(__int64*)((char*)(v1007) + 784));
+    v1127 = *(__int64*)((char*)(v1007) + 784);
     if (v1127 != (__int64)0) {
-        t33 = (__int64)((__int64)&*(int*)((char*)(v1127) + 8));
+        t33 = (__int64)&*(int*)((char*)(v1127) + 8);
         t35 = (int)_InterlockedDecrement((long*)(t33));
-        if (t35 == (int)0) {
-            v1128 = (__int64)(*(__int64*)((char*)(v1127)));
+        if (t35 == 0) {
+            v1128 = *(__int64*)((char*)(v1127));
             ((vc3*)(v1127))->DeleteThis();
         }
     }
-    v1142 = (__int64)(v1007 + (__int64)1040);
+    v1142 = v1007 + (__int64)1040;
     do {
-        v1142 = (__int64)(v1142 + (__int64)(-280));
-        if ((__int64)*(__int64*)((char*)(v1142)) != v1010) {
-            *(__int64*)((char*)(v1142)) = (__int64)(v1010);
+        v1142 = v1142 + (__int64)(-280);
+        if (*(__int64*)((char*)(v1142)) != v1010) {
+            *(__int64*)((char*)(v1142)) = v1010;
         }
-        v1111 = (unsigned int)(v1111 - (unsigned int)1);
-    } while ((int)(v1111) >= (int)0);
+        v1111 = v1111 - (unsigned int)1;
+    } while ((int)(v1111) >= 0);
     }
     *(__int64*)((char*)(self)) = (__int64)TESModelDB_TESQueuedHandles_vftable_QueuedFile;
     *(__int64*)((char*)(self) + 96) = (__int64)TESModelDB_TESQueuedHandles_vftable_BSResource;
@@ -903,15 +903,12 @@ void* TESObjectREFR_Set3DVerySimple(void*, void*);
 
 void QueuedReference_DoOnCanceled(QueuedReference* apThis)
 {
-    void* spref;
-    int tmp2;
-    int tmp3;
     if (apThis->spAttachDistant3DTask_m_pObject != 0)
     {
         apThis->spAttachDistant3DTask_m_pObject->eState = BS_TASK_STATE_CANCELED;
     }
-    tmp2 = apThis->hRef_iBits;
-    spref = 0;
+    int tmp2 = apThis->hRef_iBits;
+    void* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &spref);
     Object6* value16 = (Object6*)spref;
     if (spref != 0)
@@ -951,7 +948,7 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
         }
         value16 = (Object6*)value10;
     }
-    tmp3 = apThis->hRef_iBits;
+    int tmp3 = apThis->hRef_iBits;
     ModelLoader_RemoveReferenceFromMap(BSTSingletonSDMBase_pinstanceS_ModelLoader, &tmp3);
     if (value16 != 0)
     {
@@ -1042,7 +1039,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (out.ptr->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -1259,7 +1256,7 @@ void QueuedModel_ctor(QueuedAnimationObject*, unsigned int);
 
 QueuedAnimationObject* QueuedAnimationObject_ctor(QueuedAnimationObject* apThis, unsigned __int64 apModel, unsigned int aePriority)
 {
-	QueuedModel_ctor(apThis, (unsigned int)aePriority);
+	QueuedModel_ctor(apThis, aePriority);
 	apThis->pModel = apModel;
 	apThis->pVtable = QueuedAnimationObject_vftable_QueuedFile;
 	apThis->pVtable60 = QueuedAnimationObject_vftable_BSResource;
@@ -1506,7 +1503,7 @@ void BackgroundProcessThread::Pause()
     if (saved != imp_GetCurrentThreadId())
     {
         BSTaskThread_SignalTask(this);
-        imp_WaitForSingleObjectEx(*(void* *)&((fields::BackgroundProcessThread *)this)->PauseEvent_hEvent, -1, 0);
+        imp_WaitForSingleObjectEx(*&((fields::BackgroundProcessThread *)this)->PauseEvent_hEvent, -1, 0);
     }
 }
 }   // namespace ns_BackgroundProcessThread_Pause
@@ -1617,7 +1614,6 @@ void IOManager_ProcessQueue_dtor(uint8_t *);
 void ModelLoader_dtor(uint8_t *self)
 {
     struct { uint32_t v; } w_v1;
-    uint64_t *v2;
 
     w_v1.v = etMemContextS;
     etMemContextS = 0x56;
@@ -1625,16 +1621,15 @@ void ModelLoader_dtor(uint8_t *self)
     if (uiLoaderShutdown == 0) {
         ((ModelLoader *)(self))->Shutdown();
     }
-    v2 = *(uint64_t * *)&((fields::ModelLoader *)self)->pBackgroundProcessThread;
-    if (v2 != (uint64_t *)0x0) {
+    uint64_t *v2 = *(uint64_t * *)&((fields::ModelLoader *)self)->pBackgroundProcessThread;
+    if (v2 != nullptr) {
         (*(void (**)(uint64_t *, uint64_t))*v2)(v2,1);
     }
     etMemContextS = w_v1.v;
-    IOManager_ProcessQueue_dtor((uint8_t *)(self + 0x80));
-    BSTScatterTableBase_dtor_QueuedReference ((uint8_t *)(self + 0x40));
-    BSTScatterTableBase_dtor_QueuedReference ((uint8_t *)(self + 0x10));
+    IOManager_ProcessQueue_dtor(self + 0x80);
+    BSTScatterTableBase_dtor_QueuedReference (self + 0x40);
+    BSTScatterTableBase_dtor_QueuedReference (self + 0x10);
     BSTSingletonSDMBase_pinstanceS_ModelLoader = 0;
-    return;
 }
 }   // namespace ns_ModelLoader_dtor
 
@@ -2309,14 +2304,14 @@ uint64_t ModelLoader_LoadAddons(uint64_t, uint64_t);
 
 void ModelLoader_LoadAddonNodes(uint64_t self, TESObjectREFR* apRef, uint64_t apNode)
 {
-    if (!(apNode == 0)) {
-        if (!(apRef == 0)) {
+    if (apNode != 0) {
+        if (apRef != 0) {
             const uint32_t value261 = apRef->iFormFlags;
-            if (!((static_cast<uint8_t>((value261 >> 7)) & 1) != 0)) {
+            if ((static_cast<uint8_t>((value261 >> 7)) & 1) == 0) {
                 BSXFlags* pbsx = BSXFlags_Find(apNode);
-                if (!(pbsx == 0)) {
+                if (pbsx != 0) {
                     const uint32_t value491 = pbsx->m_iValue;
-                    if (!((static_cast<uint8_t>((value491 >> 4)) & 1) == 0)) {
+                    if ((static_cast<uint8_t>((value491 >> 4)) & 1) != 0) {
                         ModelLoader_LoadAddons(self, apNode);
                     }
                 }
@@ -2444,9 +2439,8 @@ extern unsigned char QueuedActor_vftable_BSResource[];
 
 uint64_t QueuedActor_ctor(uint64_t self, uint64_t ahRef)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     QueuedReference_ctor(self, reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_QueuedFile);
     *reinterpret_cast<uint64_t*>(self + 0x60) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_BSResource);
@@ -6741,13 +6735,13 @@ void BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor(uint64_t self
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value191 == 0)) {
+    if (value191 != 0) {
         QueuedFile_QueueMe(value191);
     }
     const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value331 == 0)) {
-        const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
-        if (!(atomicValue421 != 0)) {
+    if (value331 != 0) {
+        const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1;
+        if (atomicValue421 == 0) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
@@ -7484,7 +7478,7 @@ uint64_t QueuedCharacter_dtor(uint64_t self)
     if (value1 == 0) {
         return QueuedReference_dtor(self);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1;
     if (atomicValue2 != 0) {
         return QueuedReference_dtor(self);
     }
@@ -7908,17 +7902,8 @@ IOTask** NiPointer_QueuedReference_operator_assign_ModelLoader_2(IOTask** apThis
 
 // @f4 0x1400eb0f0  shared/facegen/BSFaceGenDB.h:67
 namespace ns_BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign {
-struct Arg1;
 struct BSFaceGenDB_TRI_DBTraits_ArgsType;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned int uiBaseVertexCount;
-	unsigned char bHair;
-	unsigned char bOverrideBaseVertexCount;
-	unsigned char bHasWrinkleData;
-};
 
 struct BSFaceGenDB_TRI_DBTraits_ArgsType
 {
@@ -7931,12 +7916,12 @@ struct BSFaceGenDB_TRI_DBTraits_ArgsType
 
 void BSFixedString_operator_assign();
 
-BSFaceGenDB_TRI_DBTraits_ArgsType* BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign(BSFaceGenDB_TRI_DBTraits_ArgsType* apThis, Arg1* aRhs)
+BSFaceGenDB_TRI_DBTraits_ArgsType* BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign(BSFaceGenDB_TRI_DBTraits_ArgsType* apThis, BSFaceGenDB_TRI_DBTraits_ArgsType* aRhs)
 {
-	apThis->bHair = (unsigned char)aRhs->bHair;
+	apThis->bHair = aRhs->bHair;
 	apThis->uiBaseVertexCount = aRhs->uiBaseVertexCount;
-	apThis->bOverrideBaseVertexCount = (unsigned char)aRhs->bOverrideBaseVertexCount;
-	apThis->bHasWrinkleData = (unsigned char)aRhs->bHasWrinkleData;
+	apThis->bOverrideBaseVertexCount = aRhs->bOverrideBaseVertexCount;
+	apThis->bHasWrinkleData = aRhs->bHasWrinkleData;
 	BSFixedString_operator_assign();
 	return apThis;
 }
@@ -7981,11 +7966,11 @@ void BSFixedString_operator_assign(void*, void*);
 BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_operator_assign_BSTextureDB(BSResource_EntryDBTraits_CArgs* apThis, Arg1* arRhs)
 {
 	apThis->UserArgs_uiLoadLevel = arRhs->UserArgs_uiLoadLevel;
-	apThis->UserArgs_bIsCubeMap = (unsigned char)arRhs->UserArgs_bIsCubeMap;
-	apThis->UserArgs_bReplicateCubeMap = (unsigned char)arRhs->UserArgs_bReplicateCubeMap;
-	apThis->UserArgs_bIsDDX = (unsigned char)arRhs->UserArgs_bIsDDX;
-	apThis->UserArgs_bIsSRGB = (unsigned char)arRhs->UserArgs_bIsSRGB;
-	apThis->UserArgs_AllowDegrade = (unsigned char)arRhs->UserArgs_AllowDegrade;
+	apThis->UserArgs_bIsCubeMap = arRhs->UserArgs_bIsCubeMap;
+	apThis->UserArgs_bReplicateCubeMap = arRhs->UserArgs_bReplicateCubeMap;
+	apThis->UserArgs_bIsDDX = arRhs->UserArgs_bIsDDX;
+	apThis->UserArgs_bIsSRGB = arRhs->UserArgs_bIsSRGB;
+	apThis->UserArgs_AllowDegrade = arRhs->UserArgs_AllowDegrade;
 	BSFixedString_operator_assign(&apThis->NameText, &arRhs->NameText);
 	return apThis;
 }
@@ -8272,7 +8257,7 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(BSAutoQueuedReso
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe0, 0, 0));
+        Object2* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe0, 0, 0);
         Object2* value5;
         if (result2 != 0)
         {
@@ -8610,7 +8595,7 @@ void Scaleform_System_default_ctor_closure()
     Scaleform_MemoryHeap_HeapDesc tmp;
     if ((Scaleform_SysAllocBase_SingletonSupport_local_static_guard & 1) == 0)
     {
-        Scaleform_SysAllocBase_SingletonSupport_local_static_guard = Scaleform_SysAllocBase_SingletonSupport_local_static_guard | 1;
+        Scaleform_SysAllocBase_SingletonSupport_local_static_guard |= 1;
     }
     Scaleform_SysAllocBase_SingletonSupport_Container = Scaleform_SysAllocMalloc_vftable;
     Container_Initialized = 1;
@@ -9259,7 +9244,7 @@ BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_scalar_deleting_d
     if (deleteFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
     }
     return object;
@@ -9861,10 +9846,8 @@ extern void BSFixedString_operator_assign(uint64_t, uint64_t);
 
 Entry_StorageType* BSResource_Streamer_AcquireEntry_ModelDB(int64_t self,StreamRequest* apReq,int64_t arArgs)
 {
-  Entry_StorageType* presult;
-
-  presult = apReq->pEntry;
-  self = (((((reinterpret_cast<int64_t>(apReq) - self) + -0x10000) >> 6) & 0xffffffffU) + 0x3820) * 0x20 + self;
+  Entry_StorageType* presult = apReq->pEntry;
+  self = (((((reinterpret_cast<int64_t>(apReq) - self) - 0x10000) >> 6) & 0xffffffffU) + 0x3820) * 0x20 + self;
   BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign((uint64_t)(arArgs), (uint64_t)(self));
   BSFixedString_operator_assign((uint64_t)(arArgs + 0x18), (uint64_t)(self + 0x18));
   apReq->pEntry = nullptr;
@@ -9878,10 +9861,8 @@ extern void BSFixedString_operator_assign(uint64_t, uint64_t);
 
 uint64_t BSResource_Streamer_AcquireEntry_TRI(int64_t self,int64_t apReq,int64_t arArgs)
 {
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(apReq + 0x38);
-  self = self + (((((apReq - self) + -0x2000) >> 6) & 0xffffffffU) + 0x980) * 0x18;
+  uint64_t value1 = *(uint64_t *)(apReq + 0x38);
+  self += (((((apReq - self) - 0x2000) >> 6) & 0xffffffffU) + 0x980) * 0x18;
   *(uint8_t *)(arArgs + 0xc) = *(uint8_t *)(self + 0xc);
   *(uint32_t *)(arArgs + 8) = *(uint32_t *)(self + 8);
   *(uint8_t *)(arArgs + 0xd) = *(uint8_t *)(self + 0xd);
@@ -11143,8 +11124,7 @@ uint64_t BSResource_EntryBucketQueue_Process_lambda_73303f84(uint64_t, uint64_t)
 
 void BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB(uint64_t self)
 {
-    uint64_t outputValue1;
-    outputValue1 = self;
+    uint64_t outputValue1 = self;
     BSResource_EntryBucketQueue_Process_lambda_73303f84((self + 0x88600), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB
@@ -11385,7 +11365,6 @@ void Scaleform_SysAllocMalloc_Free(uint64_t self,int64_t ptr)
     }
     MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(ptr), (uint8_t)(1));
   }
-  return;
 }
 }   // namespace ns_Scaleform_SysAllocMalloc_Free
 
@@ -11434,7 +11413,7 @@ BGSModelMaterialSwap* TESObjectWEAP::Get1stPersonModel() { return p1stPersonMode
     struct BSFaceGenNiNode { char m_pad[1];
     BSFaceGenNiNode* GetAnimationData();
 };
-BSFaceGenNiNode* BSFaceGenNiNode::GetAnimationData() { return (BSFaceGenNiNode*)(this + 0x170); }
+BSFaceGenNiNode* BSFaceGenNiNode::GetAnimationData() { return this + 0x170; }
 
 // @f4 0x1400eeac0  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_TESObjectREFR_QueuedReference_BSTScatterTableHeapAllocator {
@@ -12324,7 +12303,7 @@ void BSTScatterTableKernel_NoOpFunctor_QueuedReference()
 // @f4 0x1400eff10  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0xc00); }
+Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd(Obj* apPage) { return apPage + 0xc00; }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd
 
 // @f4 0x1400eff20  bscore/BSTObjectArena.h:66
@@ -12333,7 +12312,7 @@ template const char* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>:
 // @f4 0x1400eff30  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0xc00); }
+Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT(Obj* apPage) { return apPage + 0xc00; }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT
 
 // @f4 0x1400eff40  bscore/BSTObjectArena.h:68
@@ -12741,9 +12720,9 @@ extern uint64_t tes;
 void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
 {
     TESObjectREFR* value1 = self->pRef;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t callResult1 = TESObjectREFR_Get3D(value1);
-        if (!(callResult1 != 0)) {
+        if (callResult1 == 0) {
             const uint64_t value3 = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
             TESObjectREFR* value4 = self->pRef;
             TESObjectREFR_Set3DSimple(value4, value3, 1);
@@ -12756,10 +12735,10 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
             return;
         }
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
-        if (!(value3 == 0)) {
+        if (value3 != 0) {
             self->spNode.m_pObject = nullptr;
-            const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue5 != 0)) {
+            const uint32_t atomicValue5 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
+            if (atomicValue5 == 0) {
                 const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value3);
                 reinterpret_cast<DispatchInterface_83*>(value3)->DeleteThis();
                 return;
@@ -12769,17 +12748,16 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
         return;
     }
     NiNode* value2 = self->spNode.m_pObject;
-    if (!(value2 == 0)) {
+    if (value2 != 0) {
         self->spNode.m_pObject = nullptr;
-        const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1);
-        if (!(atomicValue4 != 0)) {
+        const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1;
+        if (atomicValue4 == 0) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value2);
             reinterpret_cast<DispatchInterface_83*>(value2)->DeleteThis();
             return;
         }
         return;
     }
-    return;
 }
 
 // @f4 0x1400f0440  bsresource/bsresourceentryqueue.h:47
@@ -13239,8 +13217,6 @@ void ReleaseReferencedResourceStorage(BSFaceGenDB_TRI_TriData* apPtr)
 // @f4 0x1400f12f0  bsresource/BSResourceEntryDB.h:534
 namespace ns_BSResource_EntryDBBase_Release_BSTextureDB {
 class NiTexture;
-
-
 namespace BSTextureDB
 {
     struct DBTraits
@@ -13259,7 +13235,6 @@ namespace BSResource
 
     template <class Traits>
     class EntryDB;
-
     template <class Traits, class DB>
     struct EntryDBTraits
     {
@@ -13282,7 +13257,6 @@ namespace BSResource
     {
     public:
         void Push(E* apEntry);
-
         E* pHead;       // 0x00
         E** ppTail;     // 0x08
         uint64_t unk10; // 0x10
@@ -13299,7 +13273,6 @@ namespace BSResource
             const unsigned int* pPrevious = &previous;
             Buckets[*pPrevious & (N - 1)].Push(apEntry);
         }
-
         EntryQueue<E> Buckets[N];   // 0x000
         unsigned int uiCurrentBucket;  // N * 0x18
     };
@@ -13307,7 +13280,6 @@ namespace BSResource
     struct EntryDBBaseUtil
     {
         static bool ReleaseEntryAction(EntryBase* apEntry);
-
         uint64_t unk00;   // 0x00
         uint64_t unk08;   // 0x08
     };
@@ -13316,7 +13288,6 @@ namespace BSResource
     struct EntryDBBase : public EntryDBBaseUtil, public BSTextureDB::DBTraits
     {
         typedef Entry<NiPointer<NiTexture>, typename Traits::CArgs> EntryType;
-
         void Release(EntryType* apEntry);
 
         // The release queue lives at +0x22600, after the entry cache and the streamer.
@@ -13729,7 +13700,7 @@ void BSResource_EntryDBBase_ReleaseEntry_BSModelDB(EntryDBBase* apDB, BSResource
                 uint32_t mask = size - 1;
                 BSResource_Entry** table = apDB->ECache_ppTable;
                 result = 3;
-                int remaining = (int)((uint32_t)(apDB->ECache_TableSize));
+                int remaining = (int)(apDB->ECache_TableSize);
                 do
                 {
                     BSResource_Entry* p = table[idx];
@@ -16373,7 +16344,6 @@ extern void (*imp_strrchr)(void);
 void strrchr(void)
 {
     imp_strrchr();
-    return;
 }
 }   // namespace ns_strrchr
 

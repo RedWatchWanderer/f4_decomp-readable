@@ -64,7 +64,7 @@ InternalUser::InternalUser()
 // @f4 0x1425df8a0
 namespace ns_bnet_InternalUser_GetCdpAccessToken {
 struct Obj { char m_pad[1]; };
-Obj* bnet_InternalUser_GetCdpAccessToken(Obj* self) { return (Obj*)(self + 0xea8); }
+Obj* bnet_InternalUser_GetCdpAccessToken(Obj* self) { return self + 0xea8; }
 }   // namespace ns_bnet_InternalUser_GetCdpAccessToken
 
 // @f4 0x1425df8d0
@@ -122,7 +122,7 @@ Item* Slots::bnet_InternalUser_GetMasterAccountId()
 // @f4 0x1425df960
 namespace ns_bnet_InternalUser_GetSessionExternalAccountInfo {
 struct Obj { char m_pad[1]; };
-Obj* bnet_InternalUser_GetSessionExternalAccountInfo(Obj* self) { return (Obj*)(self + 0xd78); }
+Obj* bnet_InternalUser_GetSessionExternalAccountInfo(Obj* self) { return self + 0xd78; }
 }   // namespace ns_bnet_InternalUser_GetSessionExternalAccountInfo
 
 // @f4 0x1425df980
@@ -180,7 +180,7 @@ Item* Slots::bnet_InternalUser_GetSessionResumeToken()
 // @f4 0x1425df9f0
 namespace ns_bnet_InternalUser_GetSessionToken {
 struct Obj { char m_pad[1]; };
-Obj* bnet_InternalUser_GetSessionToken(Obj* self) { return (Obj*)(self + 0x578); }
+Obj* bnet_InternalUser_GetSessionToken(Obj* self) { return self + 0x578; }
 }   // namespace ns_bnet_InternalUser_GetSessionToken
 
 // @f4 0x1425dfa10
@@ -499,7 +499,7 @@ void bnet_InternalUser_SetSessionToken_bnet_Session_Token(Object* apArg1, Object
     (&sub->m20)[0] = 0;
     sub->m8 = sub->m0;
     void* value2 = apArg2->m0;
-    if ((void*)apArg2->m10 == (void*)apArg2->m0)
+    if (apArg2->m10 == apArg2->m0)
     {
         value2 = &apArg2->m20;
     }

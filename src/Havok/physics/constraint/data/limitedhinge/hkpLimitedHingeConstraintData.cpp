@@ -257,13 +257,12 @@ void hkpLimitedHingeConstraintData_setMotorEnabled(int64_t self,uint64_t *runtim
 {
   ((fields::hkpLimitedHingeConstraintData *)self)->m_atoms_m_angMotor_m_isEnabled_m_bool = isEnabled;
   *(bool *)&((fields::hkpLimitedHingeConstraintData *)self)->m_atoms_m_angFriction_m_isEnabled = isEnabled == '\0';
-  if (runtimeIn != (uint64_t *)0x0) {
+  if (runtimeIn != nullptr) {
     *runtimeIn = 0;
     runtimeIn[1] = 0;
     runtimeIn[2] = 0;
     runtimeIn[3] = 0;
   }
-  return;
 }
 
 // @f4 0x14192ad70  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:214

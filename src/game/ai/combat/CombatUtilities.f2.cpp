@@ -1944,7 +1944,7 @@ float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *apAttack
     delta.z = modifiedAttackerLocation.z - modifiedTargetLocation.z - secondHeight;
   else
     delta.z = 0.0f;
-  delta.z = delta.z * fCombatPathingHeightOffsetMult.value;
+  delta.z *= fCombatPathingHeightOffsetMult.value;
   return delta.SqrLength();
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3

@@ -5893,7 +5893,7 @@ namespace hkBlockStreamBase
 
     __forceinline const void* Reader::advanceAndAccessNext(int thisElemSize)
     {
-        m_numElementsToReadInThisBlock = m_numElementsToReadInThisBlock - 1;
+        --m_numElementsToReadInThisBlock;
         if (m_numElementsToReadInThisBlock > 0)
         {
             const char* nextLocation = hkAddByteOffsetConst(m_currentByteLocation, thisElemSize);
@@ -6285,9 +6285,7 @@ struct hknpDeactivationManager
 // src: PDB 1.10.155 (parameter names, class names, member names)
 void hknpDeactivationManager::garbageCollectAllInactiveCaches(const hknpSimulationThreadContext& tl, hknpCollisionCacheStream* inactiveStreamInOut, hknpCollisionCacheStream* inactiveChildStreamInOut)
 {
-    int value;
-
-    value = this->m_garbageIterator;
+    int value = this->m_garbageIterator;
     while (value != -1)
     {
         garbageCollectInactiveCaches(tl, inactiveStreamInOut, inactiveChildStreamInOut, true);
@@ -8976,10 +8974,8 @@ void hknpDeactivationStepInfo::hknpDeactivationStepInfo_addActiveBodyPairs_hknpD
 {
     hkBlockStream_hknpCollisionPair_Reader reader;
     hkBlockStreamBase_Reader_setToStartOfStream(&reader);
-    void* value2;
-    value2 = reader.m_currentByteLocation;
-    Object* cur;
-    cur = (Object*)value2;
+    void* value2 = reader.m_currentByteLocation;
+    Object* cur = (Object*)value2;
     while (cur)
     {
         hkUnionFind_addEdge(this->m0, cur->m0, (&cur->m4)[0]);
@@ -9024,7 +9020,7 @@ void hknpDeactivationStepInfo_addActiveBodyPairs_hknpGrid(__int64 obj, __int64 s
             value = (unsigned int)reader.fourth - 1;
             reader.fourth = value;
             if ((int)value > 0) {
-                result = (__int64)reader.second + 12;
+                result = reader.second + 12;
                 reader.second = result;
             } else {
                 result = hkBlockStreamBase_Reader_advanceToNewBlock((__int64)&reader);
@@ -9652,7 +9648,6 @@ setRecursive:
 
 // @f4 0x141759150  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hknpIslandIdDiscriminant {
-
 struct hknpIslandIdDiscriminant;
 
 namespace hkAlgorithm
@@ -9677,12 +9672,10 @@ namespace hkAlgorithm
     template<typename T, typename L>
     void quickSortRecursive(T* pArr, int d, int h, L cmpLess)
     {
-        int i;
-        int j;
         T str;
     begin:
-        i = d;
-        j = h;
+        int i = d;
+        int j = h;
         str = pArr[(d + h) >> 1];
         do
         {
@@ -10098,11 +10091,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkUnionFind_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
-  return;
 }
 }   // namespace ns_hkUnionFind_operator_new
 
@@ -10113,11 +10103,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpDeactivatedIsland_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x60);
-  return;
 }
 }   // namespace ns_hknpDeactivatedIsland_operator_new
 
@@ -10180,10 +10167,9 @@ void hknpDeactivatedIsland_operator_delete(int64_t p)
   int64_t value1;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x60);
   }
-  return;
 }
 }   // namespace ns_hknpDeactivatedIsland_operator_delete
 
@@ -10197,7 +10183,7 @@ int64_t hkUnionFind_scalar_deleting_dtor(int64_t argument1,uint64_t argument2)
   int64_t value1;
 
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
@@ -10574,18 +10560,15 @@ typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uin
 
 void hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers(int64_t cache,int64_t tl,uint64_t childCdCacheStream,uint64_t childCdCacheStreamPpu, uint64_t childCdCacheWriter)
 {
-  int64_t *value1;
-
-  value1 = *(int64_t **)
+  int64_t *value1 = *(int64_t **)
             (*(int64_t *)(tl + 0x30) + 0x5a8 + (uint64_t)((fields::hknpCollisionCache *)cache)->m_type_m_storage * 8);
   if ((((fields::hknpCollisionCache *)cache)->m_type_m_storage == 1) && (2 < ((fields::hknpCollisionCache *)cache)->m_sizeDiv16)) {
     *(uint64_t *)(cache + 0x28) = 0;
     *(uint16_t *)(cache + 0x30) = 0;
   }
   if ((int)value1[1] != 0) {
-    ((Callback6V)(*(uint64_t *)(*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(tl), (uint64_t)(cache), (uint64_t)(childCdCacheStream), (uint64_t)(childCdCacheStreamPpu), (uint64_t)(childCdCacheWriter));
+    ((Callback6V)(*(uint64_t *)(*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(tl), (uint64_t)(cache), childCdCacheStream, childCdCacheStreamPpu, childCdCacheWriter);
   }
-  return;
 }
 
 // @f4 0x14175a820  Havok/common/base/container/array/hkarray.h:345

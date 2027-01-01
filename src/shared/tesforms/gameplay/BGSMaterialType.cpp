@@ -742,7 +742,7 @@ extern unsigned char NiColor_WHITE[];
 uint64_t BGSMaterialType_GetColorByMaterial(unsigned int auiMaterialCRC)
 {
     const uint64_t callResult1 = BGSMaterialType_GetMaterialFromID(auiMaterialCRC);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         return (callResult1 + 0x6c);
     }
     return reinterpret_cast<uintptr_t>(NiColor_WHITE);
@@ -796,7 +796,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 bool BGSMaterialType_GetMaterialName(void* auiMaterialCRC, void* arMaterialName)
 {
-    Object* result = (Object*)(BGSMaterialType_GetMaterialFromID(auiMaterialCRC, arMaterialName));
+    Object* result = BGSMaterialType_GetMaterialFromID(auiMaterialCRC, arMaterialName);
     void* value4;
     if (result != 0)
     {
@@ -806,7 +806,7 @@ bool BGSMaterialType_GetMaterialName(void* auiMaterialCRC, void* arMaterialName)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
-            BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+            BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }

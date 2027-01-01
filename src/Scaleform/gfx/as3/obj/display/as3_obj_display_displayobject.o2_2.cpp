@@ -55,7 +55,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_SPtr(void)
 {
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr();
-    return;
 }
 
 // @f4 0x1422566b0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:462
@@ -107,7 +106,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SP
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_addChildAt_SPtr(void)
 {
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr();
-    return;
 }
 
 // @f4 0x142256880  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:538
@@ -743,12 +741,9 @@ extern uint64_t Scaleform_GFx_DrawingContext_CreateNewComplexFill(uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_display_Graphics_beginGradientFill(int64_t self,uint64_t result,uint32_t argc,uint64_t argv)
 {
-  uint64_t createNewComplexFill;
-
-  createNewComplexFill = Scaleform_GFx_DrawingContext_CreateNewComplexFill((uint64_t)(*(uint64_t *)(self + 0x40)));
-  Scaleform_GFx_AS3_Instances_fl_display_Graphics_CreateGradientHelper((uint64_t)(self), (uint32_t)(argc), (uint64_t)(argv), (uint64_t)(createNewComplexFill));
-  Scaleform_GFx_DrawingContext_BeginFill((uint64_t)(*(uint64_t *)(self + 0x40)));
-  return;
+  uint64_t createNewComplexFill = Scaleform_GFx_DrawingContext_CreateNewComplexFill(*(uint64_t *)(self + 0x40));
+  Scaleform_GFx_AS3_Instances_fl_display_Graphics_CreateGradientHelper((uint64_t)(self), argc, argv, createNewComplexFill);
+  Scaleform_GFx_DrawingContext_BeginFill(*(uint64_t *)(self + 0x40));
 }
 
 // @f4 0x142257400  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:120
@@ -831,7 +826,7 @@ void Bitmap::Scaleform_GFx_AS3_Instances_fl_display_Bitmap_bitmapDataGet_SPtr(SP
             result.pObject = (BitmapData*)((uintptr_t)resultObject - 1);
         else if ((resultObject->RefCount & 0x3fffffu) != 0)
         {
-            resultObject->RefCount = resultObject->RefCount - 1;
+            --resultObject->RefCount;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(resultObject);
         }
     }
@@ -2065,19 +2060,16 @@ void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_clone_SPtr(uint8_t* self,
 {
     uint8_t* v0;
     uint8_t* v1;
-    uint64_t t0;
-    uint8_t* alloc;
-    uint64_t t2;
-    t0 = *(uint64_t*)(self + 0x28);
-    alloc = Scaleform_GFx_AS3_Traits_Alloc((uint8_t*)t0);
-    if (((uint64_t)alloc != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(self + 0x28);
+    uint8_t* alloc = Scaleform_GFx_AS3_Traits_Alloc((uint8_t*)t0);
+    if ((uint64_t)alloc != (uint64_t)0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(alloc, (uint8_t*)t0);
         *(uint64_t*)(alloc) = (uint64_t)Scaleform_GFx_AS3_Instances_fl_display_BitmapData_vftable;
         *(uint64_t*)(alloc + 0x40) = (uint64_t)0;
         *(uint64_t*)(alloc + 0x48) = (uint64_t)0;
         *(uint64_t*)(alloc + 0x50) = (uint64_t)0;
         *(uint64_t*)(alloc + 0x58) = (uint64_t)0;
-        ((uint8_t*)(alloc + 0x60))[0] = (uint8_t)0x1;
+        (alloc + 0x60)[0] = (uint8_t)0x1;
         *(uint32_t*)(alloc + 0x64) = 0;
         v0 = 0;
         v1 = alloc;
@@ -2085,24 +2077,24 @@ void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_clone_SPtr(uint8_t* self,
         v0 = 0;
         v1 = 0;
     }
-    t2 = *(uint64_t*)(result);
-    if (((uint64_t)v1 != t2)) {
-        if ((t2 != (uint64_t)0)) {
-            if (((uint8_t)((uint8_t)t2 & (uint8_t)0x1) != (uint8_t)0x0)) {
+    uint64_t t2 = *(uint64_t*)(result);
+    if ((uint64_t)v1 != t2) {
+        if (t2 != (uint64_t)0) {
+            if ((uint8_t)((uint8_t)t2 & (uint8_t)0x1) != (uint8_t)0x0) {
                 *(uint64_t*)(result) = (t2 + 0xffffffffffffffffull);
             } else {
-                if (((((Scaleform::GFx::AS3::Instances::fl_display::BitmapData*)t2)->RefCount & 0x3fffff) != 0)) {
-                    *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) - 1);
+                if ((((Scaleform::GFx::AS3::Instances::fl_display::BitmapData*)t2)->RefCount & 0x3fffff) != 0) {
+                    *(uint32_t*)((uint8_t*)t2 + 0x20) = (*(uint32_t*)((uint8_t*)t2 + 0x20) - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t2);
                 }
             }
         }
         *(uint64_t*)(result) = (uint64_t)v1;
     }
-    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(result) + 0x58) = *(uint32_t*)(self + 0x58);
-    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(result) + 0x5c) = *(uint32_t*)(self + 0x5c);
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(result) + 0x60) = (uint8_t)*(uint8_t*)(self + 0x60);
-    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(result) + 0x64) = *(uint32_t*)(self + 0x64);
+    *(uint32_t*)((uint8_t*)*(uint64_t*)(result) + 0x58) = *(uint32_t*)(self + 0x58);
+    *(uint32_t*)((uint8_t*)*(uint64_t*)(result) + 0x5c) = *(uint32_t*)(self + 0x5c);
+    *((uint8_t*)*(uint64_t*)(result) + 0x60) = *(self + 0x60);
+    *(uint32_t*)((uint8_t*)*(uint64_t*)(result) + 0x64) = *(uint32_t*)(self + 0x64);
 }
 
 // @f4 0x142257a60  Scaleform/gfx/as3/obj/display/as3_obj_display_loader.cpp:96
@@ -2395,7 +2387,7 @@ void LoaderInfo::contentGet(DisplayObject** result)
         }
         else if ((incoming->RefCount & 0x3fffff) != 0)
         {
-            incoming->RefCount = incoming->RefCount - 1;
+            --incoming->RefCount;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(incoming);
         }
     }
@@ -2565,7 +2557,7 @@ void InteractiveObject::contextMenuGet(Object** result)
         }
         else if ((incoming->RefCount & 0x3fffff) != 0)
         {
-            incoming->RefCount = incoming->RefCount - 1;
+            --incoming->RefCount;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(incoming);
         }
     }
@@ -3228,7 +3220,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_currentLabelsGet_SPtr(void
     if (scene != 0 && (((unsigned __int64)scene) & 1) == 0 && (scene->RefCount & 0x3fffff) != 0)
     {
         void* value8 = scene;
-        scene->RefCount = scene->RefCount - 1;
+        --scene->RefCount;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value8);
     }
 }
@@ -3683,7 +3675,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dispatchEvent();
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_dispatchEvent(void)
 {
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dispatchEvent();
-    return;
 }
 
 // @f4 0x142258db0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:239
@@ -4305,8 +4296,8 @@ void Graphics::drawEllipse(const void* result, double x, double y, double width,
   float fyradius = (float)height * 0.5f;
   float fy = (float)y;
 
-  fx = fx + fxradius;
-  fy = fy + fyradius;
+  fx += fxradius;
+  fy += fyradius;
   Scaleform_GFx_DrawingContext_MoveTo(pDrawing, fxradius * twips + fx * twips, fy * twips);
   Scaleform_GFx_DrawingContext_CurveTo(pDrawing,
     fxradius * twips + fx * twips,
@@ -4752,7 +4743,6 @@ void Scaleform_Render_DrawableImage_FloodFill(void*, void*, void*);
 void BitmapData::floodFill(void* apArg2, long x, long y, unsigned long color)
 {
     StackObj28 tmp;
-    unsigned int tmp2;
     void* result = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(this, this);
     if (result == 0)
     {
@@ -4768,7 +4758,7 @@ void BitmapData::floodFill(void* apArg2, long x, long y, unsigned long color)
     }
     tmp.m0 = x;
     tmp.m4 = y;
-    tmp2 = color;
+    unsigned int tmp2 = color;
     Scaleform_Render_DrawableImage_FloodFill(result, &tmp, &tmp2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_floodFill
@@ -5176,12 +5166,22 @@ struct HolderB {
     HolderC* pVM;
 };
 
-struct HolderA {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+struct Stage {
     uint8_t unk00[0x28];
     HolderB* pTraits;
 };
+}
+}
+}
+}
+}
 
-void Scaleform_GFx_AS3_Instances_fl_display_Stage_frameRateGet(HolderA* source, double* result)
+void Scaleform_GFx_AS3_Instances_fl_display_Stage_frameRateGet(Scaleform::GFx::AS3::Instances::fl_display::Stage* source, double* result)
 {
     HolderB* b = source->pTraits;
     HolderC* c = b->pVM;
@@ -6226,7 +6226,7 @@ void BitmapData::getPixel32(Object5* apArg2, long x, long y)
     }
     else
     {
-        Object4* result5 = (Object4*)(Scaleform_Render_DrawableImage_GetPixel32(result, tmp2, x, y));
+        Object4* result5 = Scaleform_Render_DrawableImage_GetPixel32(result, tmp2, x, y);
         apArg2->m0 = result5->m0;
     }
 }
@@ -6351,12 +6351,9 @@ int64_t Scaleform_GFx_AS3_Instances_fl_display_MovieClip_GetSceneInfo(int64_t a1
 void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_gotoAndPlay(int64_t self,uint64_t result,uint32_t *frame,uint64_t scene)
 {
   uint8_t *pb2;
-  int64_t *pl3;
   uint64_t u4;
-  int64_t l5;
   char c6;
   uint32_t u7;
-  int i8;
   uint64_t u9;
   char *pc10;
   uint8_t h8 [4];
@@ -6364,7 +6361,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_gotoAndPlay(int64_t self,u
   int r [2];
   struct { uint8_t m0[8]; int64_t m8; } s20;
 
-  pl3 = *(int64_t **)(self + 0x60);
+  int64_t *pl3 = *(int64_t **)(self + 0x60);
   if ((*frame & 0x1f) == 10) {
     c6 = (char)(Scaleform_GFx_AS3_Instances_fl_display_MovieClip_GetLabeledFrame(self,pl3,(int64_t)(frame),(uint32_t *)(scene),(uint32_t *)(targetFrame)));
     if (c6 == '\0') {
@@ -6385,10 +6382,10 @@ void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_gotoAndPlay(int64_t self,u
     if (*pc10 == '\0') {
       return;
     }
-    targetFrame[0] = r[0] + -1;
+    targetFrame[0] = r[0] - 1;
   }
-  l5 = *(int64_t *)(*(int64_t *)(self + 0x28) + 0x80);
-  i8 = (int)((**(code_t **)(*pl3 + 0x358))(pl3));
+  int64_t l5 = *(int64_t *)(*(int64_t *)(self + 0x28) + 0x80);
+  int i8 = (int)((**(code_t **)(*pl3 + 0x358))(pl3));
   if (targetFrame[0] != i8) {
     Scaleform_GFx_AS3_MovieRoot_RemoveActionQueueEntriesFor(*(uint64_t *)(l5 + 0x2d0),Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_Frame,*(uint64_t *)(self + 0x60));
     (**(code_t **)(*pl3 + 0x370))(pl3,targetFrame[0]);
@@ -6397,14 +6394,13 @@ void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_gotoAndPlay(int64_t self,u
   Scaleform_GFx_AS3_MovieRoot_QueueFrameActions(*(uint64_t *)(l5 + 0x2d0));
   if ((*(uint8_t *)(*(int64_t *)(l5 + 0x2d0) + 0x470) & 1) == 0) {
     pb2 = (uint8_t *)(*(int64_t *)(l5 + 0x2d0) + 0x470);
-    *pb2 = *pb2 | 1;
+    *pb2 |= 1;
     Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(*(uint64_t *)(l5 + 0x2d0),Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_Highest);
     Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(*(uint64_t *)(l5 + 0x2d0),Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_High);
     Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(*(uint64_t *)(l5 + 0x2d0),Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_Frame);
     pb2 = (uint8_t *)(*(int64_t *)(l5 + 0x2d0) + 0x470);
-    *pb2 = *pb2 & 0xfe;
+    *pb2 &= 0xfe;
   }
-  return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_gotoAndPlay
 
@@ -7028,7 +7024,7 @@ void Sprite::graphicsGet(Scaleform_GFx_AS3_SPtr* apArg2)
             if ((apArg2->pObject->RefCount & 0x3fffff) != 0)
             {
                 void* value10 = apArg2->pObject;
-                apArg2->pObject->RefCount = apArg2->pObject->RefCount - 1;
+                --apArg2->pObject->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value10);
             }
         }
@@ -7044,7 +7040,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_hasEventListener();
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_hasEventListener(void)
 {
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_hasEventListener();
-    return;
 }
 
 // @f4 0x14225df50  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:396
@@ -7145,7 +7140,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_heightGet(void* owner, in
         void* loader = *(void**)((uint8_t*)content + 0x60);
         if (loader != 0)
         {
-            *(int*)((uint8_t*)loader + 8) = *(int*)((uint8_t*)loader + 8) + 1;
+            ++*(int*)((uint8_t*)loader + 8);
         }
         content = *(void**)((uint8_t*)content + 0x60);
         if (content != 0)
@@ -7780,11 +7775,8 @@ extern void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthSet_Value(uint6
 
 void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthSet_AS3_Obj_Display_All(uint64_t self,uint32_t value)
 {
-  uint64_t undefined;
-
-  undefined = Scaleform_GFx_AS3_Value_GetUndefined();
-  Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthSet_Value((uint64_t)(self), (uint64_t)(undefined), (uint64_t)(value));
-  return;
+  uint64_t undefined = Scaleform_GFx_AS3_Value_GetUndefined();
+  Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthSet_Value(self, undefined, (uint64_t)(value));
 }
 
 // @f4 0x14225f790  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:620
@@ -8036,7 +8028,7 @@ void LoaderInfo::loaderGet(Loader** result)
         }
         else if ((incoming->RefCount & 0x3fffff) != 0)
         {
-            incoming->RefCount = incoming->RefCount - 1;
+            --incoming->RefCount;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(incoming);
         }
     }
@@ -8313,15 +8305,14 @@ extern void Scaleform_GFx_DisplayObject_SetMask(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_maskSet(int64_t self,uint64_t result,int64_t *value)
 {
-  if (value == (int64_t *)0x0) {
-    Scaleform_GFx_DisplayObject_SetMask((uint64_t)(*(uint64_t *)(self + 0x60)), (uint64_t)(0));
+  if (value == nullptr) {
+    Scaleform_GFx_DisplayObject_SetMask(*(uint64_t *)(self + 0x60), (uint64_t)(0));
     return;
   }
   if (value[0xc] == 0) {
     ((Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *)value)->CreateStageObject();
   }
-  Scaleform_GFx_DisplayObject_SetMask((uint64_t)(*(uint64_t *)(self + 0x60)), (uint64_t)(value[0xc]));
-  return;
+  Scaleform_GFx_DisplayObject_SetMask(*(uint64_t *)(self + 0x60), (uint64_t)(value[0xc]));
 }
 
 // @f4 0x1422607d0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:105
@@ -9924,7 +9915,7 @@ void LoaderInfo::Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_parametersGet
     {
         __int64 tmp;
         auto t2 = this->pTraits->pVM;
-        result = (Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Object*)(Scaleform_GFx_AS3_VM_MakeObject(t2, &tmp));
+        result = Scaleform_GFx_AS3_VM_MakeObject(t2, &tmp);
     }
     void* __restrict value10 = result->pV;
     if (result->pV != apArg2->pObject)
@@ -9941,8 +9932,7 @@ void LoaderInfo::Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_parametersGet
             }
             else
             {
-                void* value7;
-                value7 = result->pV;
+                void* value7 = result->pV;
                 if (0 != (apArg2->pObject->RefCount & 0x3fffffu))
                 {
                     void* __restrict value4 = apArg2->pObject;
@@ -11169,7 +11159,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_SPtr(void)
 {
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_SPtr();
-    return;
 }
 
 // @f4 0x142262160  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:372
@@ -12775,7 +12764,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_setChildIndex
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_setChildIndex(void)
 {
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_setChildIndex();
-    return;
 }
 
 // @f4 0x1422630b0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:607
@@ -14883,7 +14871,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_swapChildrenA
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_swapChildrenAt(void)
 {
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_swapChildrenAt();
-    return;
 }
 
 // @f4 0x142263da0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:128
@@ -16356,7 +16343,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_widthGet(void* owner, int
         void* loader = *(void**)((uint8_t*)content + 0x60);
         if (loader != 0)
         {
-            *(int*)((uint8_t*)loader + 8) = *(int*)((uint8_t*)loader + 8) + 1;
+            ++*(int*)((uint8_t*)loader + 8);
         }
         content = *(void**)((uint8_t*)content + 0x60);
         if (content != 0)
@@ -16456,7 +16443,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_willTrigger();
 void Scaleform_GFx_AS3_Instances_fl_display_Stage_willTrigger(void)
 {
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_willTrigger();
-    return;
 }
 
 // @f4 0x142264f20  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspath.cpp:63
@@ -16577,11 +16563,8 @@ extern void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeUnsignedInt_Valu
 
 void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeUnsignedInt_AS3_Obj_Display_All(uint64_t self,uint32_t value)
 {
-  uint64_t undefined;
-
-  undefined = Scaleform_GFx_AS3_Value_GetUndefined();
-  Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeUnsignedInt_Value((uint64_t)(self), (uint64_t)(undefined), (uint64_t)(value));
-  return;
+  uint64_t undefined = Scaleform_GFx_AS3_Value_GetUndefined();
+  Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeUnsignedInt_Value(self, undefined, (uint64_t)(value));
 }
 
 // @f4 0x142265050  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:841

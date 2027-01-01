@@ -172,14 +172,11 @@ void hknpDefaultCompressedMeshShapeCinfo::getVertex(int vi, hkVector4f& vertexOu
 // @f4 0x141e13c50  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:46
 void hknpDefaultCompressedMeshShapeCinfo_getIndices(int64_t self,int ti,uint32_t *indices)
 {
-  uint32_t *value1;
-
-  value1 = (uint32_t *)
+  uint32_t *value1 = (uint32_t *)
            ((int64_t)ti * 0x10 + *(int64_t *)(*(int64_t *)&((fields::hknpDefaultCompressedMeshShapeCinfo *)self)->m_geometry + 0x20));
   *indices = *value1;
   indices[1] = value1[1];
   indices[2] = value1[2];
-  return;
 }
 
 // @f4 0x141e13c80  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:52

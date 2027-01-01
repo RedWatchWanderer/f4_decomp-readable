@@ -1012,7 +1012,9 @@ template bool NativeFunction0<IngredientItem, unsigned int>::MarshallAndDispatch
 // @f4 0x1413cfb30  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch {
 struct ScriptStack;
-struct ScriptValue;
+namespace BSScript {
+struct Variable;
+}
 struct VirtualMachine;
 struct IngredientItem;
 
@@ -1024,8 +1026,8 @@ struct StackFrame
 };
 
 uint32_t BSScript_Stack_GetPageForFrame(ScriptStack* stack, const StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings_2(const ScriptValue* base, IngredientCallback callback,
-                  VirtualMachine* vm, uint32_t stackId, ScriptValue& result);
+bool BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings_2(const BSScript::Variable* base, IngredientCallback callback,
+                  VirtualMachine* vm, uint32_t stackId, BSScript::Variable& result);
 
 struct BSScript_NativeFunction0_IngredientItem
 {
@@ -1037,12 +1039,12 @@ struct BSScript_NativeFunction0_IngredientItem
     uint64_t parameterInfo[5];
     IngredientCallback pStub;
 
-    bool BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch(const ScriptValue* base, VirtualMachine* vm, uint32_t stackId,
-                      ScriptValue& result, const StackFrame& frame);
+    bool BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch(const BSScript::Variable* base, VirtualMachine* vm, uint32_t stackId,
+                      BSScript::Variable& result, const StackFrame& frame);
 };
 
-bool BSScript_NativeFunction0_IngredientItem::BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch(const ScriptValue* arSelf, VirtualMachine* arVM,
-                                           uint32_t auiStackID, ScriptValue& arRetVal,
+bool BSScript_NativeFunction0_IngredientItem::BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch(const BSScript::Variable* arSelf, VirtualMachine* arVM,
+                                           uint32_t auiStackID, BSScript::Variable& arRetVal,
                                            const StackFrame& arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);

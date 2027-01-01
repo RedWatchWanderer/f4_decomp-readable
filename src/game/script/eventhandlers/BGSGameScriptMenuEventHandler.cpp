@@ -3319,7 +3319,9 @@ void BSTSetBase_ForEach_lambda_f9f22f9d(BSTSetBase* table, void* arFunctor) {
 
 // @f4 0x14133ad50  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_fa07bce2 {
-struct ScriptObject;
+namespace BSScript {
+struct Object;
+}
 
 // BSTArray<BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>  // src: PDB 1.10.155
 struct BSTArray
@@ -3329,30 +3331,30 @@ struct BSTArray
     unsigned int iSize;     // +0x10
 };
 
-extern "C" void BSScript_Object_IncRef(ScriptObject* object);
-extern "C" int BGSGameScriptMenuEventHandler_lambda_fa07bce2_operator_call(void* functor, ScriptObject** item);
+extern "C" void BSScript_Object_IncRef(BSScript::Object* object);
+extern "C" int BGSGameScriptMenuEventHandler_lambda_fa07bce2_operator_call(void* functor, BSScript::Object** item);
 
 extern "C" int BSTArray_ForEach_lambda_fa07bce2(BSTArray* array, void* functor)
 {
-    ScriptObject** pBuffer;
+    BSScript::Object** pBuffer;
     if (array->iSize == 0)
         pBuffer = nullptr;
     else
-        pBuffer = (ScriptObject**)array->pBuffer;
+        pBuffer = (BSScript::Object**)array->pBuffer;
 
-    ScriptObject** end;
+    BSScript::Object** end;
     if (array->iSize == 0)
         end = nullptr;
     else
-        end = (ScriptObject**)array->pBuffer + array->iSize;
+        end = (BSScript::Object**)array->pBuffer + array->iSize;
 
     if (pBuffer != end)
     {
         int result;
         do
         {
-            ScriptObject* object = *pBuffer;
-            ScriptObject** item = &object;
+            BSScript::Object* object = *pBuffer;
+            BSScript::Object** item = &object;
             if (object != nullptr)
                 BSScript_Object_IncRef(object);
             result = BGSGameScriptMenuEventHandler_lambda_fa07bce2_operator_call(functor, item);

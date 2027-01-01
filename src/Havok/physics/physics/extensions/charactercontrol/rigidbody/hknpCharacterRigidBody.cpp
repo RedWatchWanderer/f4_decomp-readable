@@ -1786,12 +1786,12 @@ extern "C" void hknpCharacterRigidBody_setPosition(hknpCharacterRigidBody* self,
 
 // @f4 0x141a725c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:736
 // Same code as 0x141f6acc0 (matched). Original: hknpCharacterRigidBody::onPreCollideSignal
-struct Obj {
+struct hknpCharacterRigidBody {
     char m_pad_0x0[0x70];
     int m_value;
 };
 
-void hknpCharacterRigidBody_onPreCollideSignal(Obj* self) { self->m_value = 0; }
+void hknpCharacterRigidBody_onPreCollideSignal(hknpCharacterRigidBody* self) { self->m_value = 0; }
 
 // @f4 0x141a72890  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:411
 namespace ns_hknpCharacterRigidBody_onPostSolveSignal {
@@ -1841,9 +1841,8 @@ struct vc0 {
 
 void hknpCharacterRigidBody_onCollisionDetectedForwarder(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->onCollisionDetected();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->onCollisionDetected();
 }
 
 // @f4 0x141a728c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:633

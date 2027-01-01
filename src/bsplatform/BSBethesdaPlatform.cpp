@@ -509,8 +509,7 @@ void* bnet_impl_UniquePtrFactory_Create_BSPlatform_BSTerminatedCallback(void*, B
 
 void* bnet_CallbackFactory_Create_BSTerminatedCallback(void* apArg1, Object* arg1, void* apArg3, void* apArg4)
 {
-    BSPlatform_BSTerminatedCallback* result;
-    result = (BSPlatform_BSTerminatedCallback*)(bnet_impl_Memory_s_allocator(0x458, arg1, apArg3, apArg4, 0));
+    BSPlatform_BSTerminatedCallback* result = bnet_impl_Memory_s_allocator(0x458, arg1, apArg3, apArg4, 0);
     BSPlatform_BSTerminatedCallback* value4;
     if (0 != result) {
         void* value2 = (&arg1->m0)[0];
@@ -1202,7 +1201,7 @@ std_pair* std_Tree_insert_uint64(unsigned __int64 auiArg0, std_pair* apArg1, uns
 	std__Tree_node* uint = std_Tree_buy_Buynode_uint64(auiArg0, _Val);
 	Result1* uint2 = std_Tree_Insert_nohint_uint64(auiArg0, &kLocalm18, 0, &uint->k20, uint);
 	unsigned __int64 v0 = uint2->first;
-	apArg1->second = (unsigned char)uint2->second;
+	apArg1->second = uint2->second;
 	apArg1->first = v0;
 	return apArg1;
 }
@@ -3814,17 +3813,19 @@ void* bnet_CallbackWrapper_scalar_deleting_dtor_BNetErrorResult(void** self, uin
 
 // @f4 0x142579f20
 namespace ns_BSPlatform_BSBNetAccountManager_scalar_deleting_dtor {
-struct CallbackOwner;
+namespace BSPlatform {
+struct BSBNetAccountManager;
+}
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSPlatform_BSBNetAccountManager_dtor(CallbackOwner* object);
+void BSPlatform_BSBNetAccountManager_dtor(BSPlatform::BSBNetAccountManager* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-CallbackOwner* BSPlatform_BSBNetAccountManager_scalar_deleting_dtor(CallbackOwner* object, unsigned flags)
+BSPlatform::BSBNetAccountManager* BSPlatform_BSBNetAccountManager_scalar_deleting_dtor(BSPlatform::BSBNetAccountManager* object, unsigned flags)
 {
     BSPlatform_BSBNetAccountManager_dtor(object);
     if (flags & 1)
@@ -3995,7 +3996,6 @@ extern void (*bnet_impl_Memory_s_allocator)(void);
 void bnet_impl_Memory_Allocate(void)
 {
     bnet_impl_Memory_s_allocator();
-    return;
 }
 
 // @f4 0x14257a1c0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:562
@@ -4508,7 +4508,6 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void);
 void bnet_impl_Memory_Deallocate(void)
 {
     bnet_impl_detail_ToValue_ctor_helper();
-    return;
 }
 }   // namespace ns_bnet_impl_Memory_Deallocate
 

@@ -34,15 +34,14 @@ extern "C" void LoadResponseDefinition_ActorAnimationResponseDictionaryLookup(__
 
 void ResponseDefinitionMissPolicy_OnMiss(__int64 self, __int64 arsIdentifier, __int64 arspReturnedObject)
 {
-
     {
       __int64 v1002;
 
       {
         __int64 v_lh3;
-        v1002 = (__int64)((__int64)&v_lh3);
+        v1002 = (__int64)&v_lh3;
       }
-      LoadResponseDefinition_ActorAnimationResponseDictionaryLookup((__int64)((((__int64)(arsIdentifier)))), (__int64)(v1002));
+      LoadResponseDefinition_ActorAnimationResponseDictionaryLookup(arsIdentifier, v1002);
     }
     return;
 }
@@ -1006,7 +1005,7 @@ uint64_t BSTScatterTableDefaultKVStorage_dtor_IHandlerFunctor(uint64_t self)
     if (value1 == 0) {
         return BSFixedString_dtor(self);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue2 != 0) {
         return BSFixedString_dtor(self);
     }

@@ -306,11 +306,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -392,7 +396,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -476,7 +480,7 @@ bool BGSRelationship::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -658,7 +662,6 @@ class BGSRelationship;
 
 class BGSRelationship
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -682,8 +685,8 @@ public:
 
 void BGSRelationship::SetRelationshipLevel(unsigned int aeLevel)
 {
-	uiPackedData = uiPackedData & 0x80000000;
-	uiPackedData = uiPackedData | (unsigned int)aeLevel;
+	uiPackedData &= 0x80000000;
+	uiPackedData |= (unsigned int)aeLevel;
 	AddChange(2);
 }
 }   // namespace ns_BGSRelationship_SetRelationshipLevel
@@ -749,9 +752,9 @@ uint64_t BGSAssociationType_GetAssociationLabel(uint64_t, uint32_t, uint32_t);
 uint64_t BGSRelationship_GetParentAssociationLabel(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint64_t callResult1 = TESActorBase_GetSex(value1);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
             return BGSAssociationType_GetAssociationLabel(value4, BGSAssociationType::PARENT, static_cast<uint32_t>(callResult1));

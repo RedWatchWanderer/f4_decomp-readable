@@ -182,7 +182,7 @@ uint64_t * BSPlayerDistanceCheckController_ctor(uint64_t *self)
   self[9] = 0xbf800000bf800000;
   *(uint32_t *)(self + 10) = 0xbf800000;
   self[0xb] = 0;
-  *(uint16_t *)(self + 2) = *(uint16_t *)(self + 2) | 0x100;
+  *(uint16_t *)(self + 2) |= 0x100;
   return self;
 }
 

@@ -47,8 +47,6 @@
 
 // @f4 0x140015080  shared/ai/BGSProcedureRange.cpp:689
 namespace ns_BGSProcedureRange_UpdateLeader {
-
-
 class TESFileArray;
 class TESObjectREFR
 {
@@ -117,7 +115,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
     arSmartPointer = rEntry.pObject ? T::FromHandleRef(rEntry.pObject) : 0;
     if ((rEntry.uiBits & 0x4000000) != 0 && (rEntry.uiBits & 0x3e00000) == (uiValue & 0x3e00000) &&
-        (static_cast<uint32_t>(arSmartPointer->handleRef.m_uiRefCount) >> 11) == uiIndex)
+        (arSmartPointer->handleRef.m_uiRefCount >> 11) == uiIndex)
     {
         return true;
     }

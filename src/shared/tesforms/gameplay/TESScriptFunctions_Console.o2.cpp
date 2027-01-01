@@ -698,7 +698,9 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class PapyrusProfiler;
+namespace GameScript {
+class Profiler;
+}
 
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 
@@ -775,8 +777,8 @@ public:
     volatile long refCount;  // 08
 };
 
-PapyrusProfiler* GameVM_GetProfiler(void* gameVM);                    // the profiler, or NULL when profiling is off
-void GameScript_Profiler_RegisterObjectForProfile(PapyrusProfiler* profiler, uint64_t handle);    // starts profiling an object
+GameScript::Profiler* GameVM_GetProfiler(void* gameVM);                    // the profiler, or NULL when profiling is off
+void GameScript_Profiler_RegisterObjectForProfile(GameScript::Profiler* profiler, uint64_t handle);    // starts profiling an object
 
 // src: STRING "StartPapyrusFormProfile" in the console command table (its execute slot points here); named the way
 // the modding community names command handlers (Cmd_<command>_Execute).
@@ -790,7 +792,7 @@ bool Cmd_StartPapyrusFormProfile_Execute(const SCRIPT_PARAMETER* apParameters, c
         return false;
     }
     if (pform) {
-        PapyrusProfiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+        GameScript::Profiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
         if (pprofiler) {
             IVirtualMachine* vm = NULL;
             IVirtualMachine* shared = *reinterpret_cast<IVirtualMachine**>(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_GameVM) + 0xB0);
@@ -825,7 +827,9 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class PapyrusProfiler;
+namespace GameScript {
+class Profiler;
+}
 
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 
@@ -902,8 +906,8 @@ public:
     volatile long refCount;  // 08
 };
 
-PapyrusProfiler* GameVM_GetProfiler(void* gameVM);                    // the profiler, or NULL when profiling is off
-void GameScript_Profiler_UnregisterObjectForProfile(PapyrusProfiler* profiler, uint64_t handle);    // stops profiling an object
+GameScript::Profiler* GameVM_GetProfiler(void* gameVM);                    // the profiler, or NULL when profiling is off
+void GameScript_Profiler_UnregisterObjectForProfile(GameScript::Profiler* profiler, uint64_t handle);    // stops profiling an object
 
 // src: STRING "StopPapyrusFormProfile" in the console command table (its execute slot points here); named the way
 // the modding community names command handlers (Cmd_<command>_Execute).
@@ -917,7 +921,7 @@ bool Cmd_StopPapyrusFormProfile_Execute(const SCRIPT_PARAMETER* apParameters, co
         return false;
     }
     if (pform) {
-        PapyrusProfiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+        GameScript::Profiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
         if (pprofiler) {
             IVirtualMachine* vm = NULL;
             IVirtualMachine* shared = *reinterpret_cast<IVirtualMachine**>(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_GameVM) + 0xB0);
@@ -941,7 +945,9 @@ bool Cmd_StopPapyrusFormProfile_Execute(const SCRIPT_PARAMETER* apParameters, co
 
 // @f4 0x14052e8b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17272
 namespace ns_Script_TogglePapyrusGlobalProfiler {
-struct ScriptProfiler;
+namespace GameScript {
+struct Profiler;
+}
 struct ConsoleLog;
 
 struct IVirtualMachine
@@ -959,9 +965,9 @@ struct GameVM
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-ScriptProfiler* GameVM_GetProfiler(GameVM* runtime);
-bool GameScript_Profiler_IsGlobalProfiling(ScriptProfiler* profiler) throw();
-void GameScript_Profiler_GlobalProfiling(ScriptProfiler* profiler, bool enabled) throw();
+GameScript::Profiler* GameVM_GetProfiler(GameVM* runtime);
+bool GameScript_Profiler_IsGlobalProfiling(GameScript::Profiler* profiler) throw();
+void GameScript_Profiler_GlobalProfiling(GameScript::Profiler* profiler, bool enabled) throw();
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...) throw();
 
 struct ScriptInterfaceReference
@@ -986,7 +992,7 @@ struct ScriptInterfaceReference
 bool Script_TogglePapyrusGlobalProfiler(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    ScriptProfiler* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+    GameScript::Profiler* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
     if (profiler)
     {
         ScriptInterfaceReference reference(BSTSingletonSDMBase_pinstanceS_GameVM->pImpl);
@@ -1159,7 +1165,7 @@ bool Script_ForceCloseFiles(const SCRIPT_PARAMETER* apParameters, const char* ap
 
 // @f4 0x14052ebd0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17769
 namespace ns_Script_HotLoadPlugin {
-struct ConditionParameters;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct ConditionSource;
 struct ConditionState;
@@ -1168,13 +1174,13 @@ struct TESDataHandler;
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-bool Script_ParseParameters(const ConditionParameters* parameters, const uint8_t* script,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* script,
     uint32_t* cursor, ObjectReference* subject, ConditionSource* source,
     ConditionState* state, ReferenceList* references, char* pluginName);
 void TESDataHandler_HotLoadPlugin(TESDataHandler* handler, const char* pluginName);
 void TESDataHandler_CloseAllTES(TESDataHandler* handler, bool refresh);
 
-bool Script_HotLoadPlugin(const ConditionParameters* apParameters, const uint8_t* apCompiledParams,
+bool Script_HotLoadPlugin(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ConditionSource* apContainer, ConditionState* apScript,
     ReferenceList* apScriptLocals, float*, unsigned int& auiOffset)
 {
@@ -2255,7 +2261,7 @@ bool Script_ProcessValidDismemberments(void *context, void *argument, void *refe
 
 // @f4 0x1405326f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:24871
 namespace ns_Script_ToggleSegmentVisibility {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptEventList;
 struct SceneNode;
@@ -2289,12 +2295,12 @@ struct TintUpdate
     uint32_t* subsegment;
 };
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
     uint32_t* opcodeOffset, TESObjectREFR* subject, TESObjectREFR* owner,
     Script* script, ScriptEventList* events, ...);
 void BSVisit_TraverseScenegraphGeometries_lambda_81119e01(SceneNode* node, const TintUpdate* update);
 
-bool Script_ToggleSegmentVisibility(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_ToggleSegmentVisibility(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     TESObjectREFR* subject, TESObjectREFR* apContainer, Script* apScript,
     ScriptEventList* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
@@ -3262,7 +3268,7 @@ uint8_t GetFunctionFromPapyrusObject(SmartPtrHolder* apObjType, const String& as
 
         SmartPtr* parent;
         auto t1 = (TypeInfo*)current;
-        parent = ((t1))->parent;
+        parent = (t1)->parent;
         if (parent != current)
         {
             SmartPtr* previous = current;
@@ -3294,17 +3300,17 @@ uint8_t GetFunctionFromPapyrusObject(SmartPtrHolder* apObjType, const String& as
 // src: public symbol PC_PDB_2019 0x140533380
 // GetOldVariableValue(asName, abWantRef, apScript, apScriptLocals, arValue)
 
-struct LocalScript;
+struct Script;
 struct LocalScriptLocals;
 
 // Script::FindVariable(asName, apIndex)
-extern "C" char Script_FindVariable(const LocalScript* apScript, const char* asName, unsigned int* apIndex);
+extern "C" char Script_FindVariable(const Script* apScript, const char* asName, unsigned int* apIndex);
 // ScriptLocals::IsReferenceVariable(auiIndex)
 extern "C" bool ScriptLocals_IsReferenceVariable(const LocalScriptLocals* apLocals, unsigned int auiIndex);
 // ScriptLocals::GetVariable(auiIndex, apScript)
-extern "C" float ScriptLocals_GetVariable(const LocalScriptLocals* apLocals, unsigned int auiIndex, const LocalScript* apScript);
+extern "C" float ScriptLocals_GetVariable(const LocalScriptLocals* apLocals, unsigned int auiIndex, const Script* apScript);
 
-bool GetOldVariableValue(const char* asName, bool abWantRef, LocalScript* apScript, LocalScriptLocals* apScriptLocals, float& arValue)
+bool GetOldVariableValue(const char* asName, bool abWantRef, Script* apScript, LocalScriptLocals* apScriptLocals, float& arValue)
 {
     bool bResult = false;
     if (apScript && apScriptLocals)
@@ -3950,8 +3956,7 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
 {
     if (!apObj->IsTriShape() || (apSubObjectName && !operator_eq_BSFixedString_char(apObj->name, apSubObjectName)))
     {
-        SubObjectList* list;
-        list = apObj->IsNode();
+        SubObjectList* list = apObj->IsNode();
         if (!list)
             return;
 
@@ -3961,18 +3966,15 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
         return;
     }
 
-    TESForm* form;
-    form = apObj->IsTriShape();
+    TESForm* form = apObj->IsTriShape();
 
     BSShaderProperty* shader;
     shader = form->shader;
 
     if (shader)
     {
-        bool found;
-        BSShaderMaterial* node;
-        found = false;
-        node = shader->GetRTTI();
+        bool found = false;
+        BSShaderMaterial* node = shader->GetRTTI();
         while (node)
         {
             if (node == &BSEffectShaderProperty_ms_RTTI)
@@ -3983,22 +3985,18 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
             node = node->next;
         }
 
-        BSShaderProperty* property;
-        property = found ? shader : 0;
+        BSShaderProperty* property = found ? shader : 0;
 
         if (!property)
             return;
 
-        const char* formName;
-        formName = BSFixedString_QString(form->name);
+        const char* formName = BSFixedString_QString(form->name);
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Subobject: %s", formName);
         BSShaderProperty_SetMaterial(property, property->pMaterial, true);
         BSShaderProperty_SetFlag(property, 7, true);
 
-        BSShaderMaterial* material;
-        material = property->pMaterial;
-        NiRefObject* previousMap;
-        previousMap = material->map;
+        BSShaderMaterial* material = property->pMaterial;
+        NiRefObject* previousMap = material->map;
         if (previousMap != apMap)
         {
             if (apMap)
@@ -4006,16 +4004,14 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
             material->map = apMap;
             if (previousMap)
             {
-                long remaining;
-                remaining = _InterlockedDecrement(&previousMap->m_uiRefCount);
+                long remaining = _InterlockedDecrement(&previousMap->m_uiRefCount);
                 if (remaining == 0)
                     previousMap->DeleteThis();
             }
         }
 
         material = property->pMaterial;
-        NiRefObject* previousNormals;
-        previousNormals = material->normals;
+        NiRefObject* previousNormals = material->normals;
         if (previousNormals != apNormals)
         {
             if (apNormals)
@@ -4023,8 +4019,7 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
             material->normals = apNormals;
             if (previousNormals)
             {
-                long remaining;
-                remaining = _InterlockedDecrement(&previousNormals->m_uiRefCount);
+                long remaining = _InterlockedDecrement(&previousNormals->m_uiRefCount);
                 if (remaining == 0)
                     previousNormals->DeleteThis();
             }
@@ -4033,8 +4028,6 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
         property->pMaterial->scale = afScale;
         return BSShaderProperty_ClearRenderPasses(property);
     }
-
-    return;
 }
 }   // namespace ns_SetEnv
 
@@ -4844,9 +4837,8 @@ extern unsigned char Script_ModifyFaceGen_ReplaceHeadTask_vftable[];
 
 uint64_t Script_ModifyFaceGen_ReplaceHeadTask_ctor(uint64_t self, uint64_t apNPC, layout::BSPointerHandle_TESObjectREFR* ahActor, uint64_t abChargen)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = ahActor->iBits;
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     BSFaceGenPendingHeadData_ctor(self, apNPC, reinterpret_cast<uintptr_t>(&outputValue1), abChargen, 1, static_cast<uint8_t>(0), IO_TASK_PRIORITY_CRITICAL, static_cast<uint64_t>(0));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Script_ModifyFaceGen_ReplaceHeadTask_vftable);
     return self;
@@ -5492,7 +5484,6 @@ class TESObjectREFR;
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -5688,10 +5679,10 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_operator_call(void*, TES
 	if (apRef)
 	{
 	apRef->ResetInventory(0);
-	if ((apRef->cFormType == ACHR_ID ? apRef : 0))
+	if (apRef->cFormType == ACHR_ID ? apRef : 0)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes, apRef->pParentCell, 0);
-	if ((unsigned char)cellLoaded)
+	if (cellLoaded)
 	{
 	ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apRef, IO_TASK_PRIORITY_HIGH, 0);
 	}
@@ -5707,7 +5698,6 @@ class TESObjectREFR;
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -5903,10 +5893,10 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_helper_func_cdecl(TESObj
 	if (apRef)
 	{
 	apRef->ResetInventory(0);
-	if ((apRef->cFormType == ACHR_ID ? apRef : 0))
+	if (apRef->cFormType == ACHR_ID ? apRef : 0)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes, apRef->pParentCell, 0);
-	if ((unsigned char)cellLoaded)
+	if (cellLoaded)
 	{
 	ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apRef, IO_TASK_PRIORITY_HIGH, 0);
 	}
@@ -6212,15 +6202,15 @@ void printNVHBAOSettingsToLog()
 // @f4 0x140536a10  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:24884
 namespace ns_TESScriptFunctions_Console_lambda_81119e01_operator_call {
 struct BehaviorGraph;
-struct BehaviorProvider;
+struct BSGeometry;
 
 struct BehaviorProviderOperations
 {
     void (*formOperations[59])();
-    BehaviorGraph* (*GetSegmentData)(BehaviorProvider* provider);
+    BehaviorGraph* (*GetSegmentData)(BSGeometry* provider);
 };
 
-struct BehaviorProvider
+struct BSGeometry
 {
     const BehaviorProviderOperations* operations;
 };
@@ -6235,7 +6225,7 @@ bool BSGeometrySegmentData_GetSegmentEnabled(BehaviorGraph* graph, uint32_t stat
 void BSGeometrySegmentData_DisableSegment(BehaviorGraph* graph, uint32_t state, uint32_t child, bool propagate);
 void BSGeometrySegmentData_EnableSegment(BehaviorGraph* graph, uint32_t state, uint32_t child, bool propagate);
 
-uint32_t TESScriptFunctions_Console_lambda_81119e01_operator_call(const BehaviorSelection* selection, BehaviorProvider* apGeometry)
+uint32_t TESScriptFunctions_Console_lambda_81119e01_operator_call(const BehaviorSelection* selection, BSGeometry* apGeometry)
 {
     BehaviorGraph* psegdata = apGeometry->operations->GetSegmentData(apGeometry);
     if (psegdata)
@@ -7322,8 +7312,7 @@ int TESScriptFunctions_Console_lambda_a979ecb3_operator_call(Object* apArg1, voi
     if (apArg1->bfilteringForVariables->m0 != 0)
     {
         void* result = BSFixedString_QString(apArg1->asVarMatchPattern);
-        void* result2;
-        result2 = BSFixedString_QString(asVarName);
+        void* result2 = BSFixedString_QString(asVarName);
         unsigned char result3 = WildCard_Match(result2, result, 0);
         if (0 == result3)
         {
@@ -7337,8 +7326,7 @@ int TESScriptFunctions_Console_lambda_a979ecb3_operator_call(Object* apArg1, voi
         apArg1->printLocalHeader->blocalHeaderPrinted->m0 = 1;
         if (value4->aPrintHeader->bheaderPrinted->m0 == 0)
         {
-            Object5* value7;
-            value7 = value4->aPrintHeader;
+            Object5* value7 = value4->aPrintHeader;
             value4->aPrintHeader->bheaderPrinted->m0 = 1;
             TESScriptFunctions_Console_lambda_e4ea931f_operator_call(value7->aPrintHeader);
         }
@@ -7352,9 +7340,8 @@ int TESScriptFunctions_Console_lambda_a979ecb3_operator_call(Object* apArg1, voi
     }
     auto t2 = apArg1->ptype->pPtr;
     unsigned char result9 = PrintPapyrusVariableToConsole(apArg1->spobj, apArg1->ptype, (BSScript_ObjectTypeInfo_GetVariableIndex(t2, asVarName)), asVarName, (apArg1->apVM));
-    int32_t value17;
     auto t1 = result9 == 0 && apArg1->bprintedVars->m0 == 0 ? 0 : 1;
-    value17 = t1;
+    int32_t value17 = t1;
     apArg1->bprintedVars->m0 = value17;
     return BSContainer::Continue;
 }
@@ -7597,8 +7584,7 @@ int TESScriptFunctions_Console_lambda_b549ae88_operator_call(Object* apArg1, voi
     if (apArg1->bfilteringForVariables->m0 != 0)
     {
         void* result = BSFixedString_QString(apArg1->asVarMatchPattern);
-        void* result2;
-        result2 = BSFixedString_QString(asVarName);
+        void* result2 = BSFixedString_QString(asVarName);
         unsigned char result3 = WildCard_Match(result2, result, 0);
         if (0 == result3)
         {
@@ -7612,8 +7598,7 @@ int TESScriptFunctions_Console_lambda_b549ae88_operator_call(Object* apArg1, voi
         apArg1->printLocalHeader->blocalHeaderPrinted->m0 = 1;
         if (value4->aPrintHeader->bheaderPrinted->m0 == 0)
         {
-            Object5* value7;
-            value7 = value4->aPrintHeader;
+            Object5* value7 = value4->aPrintHeader;
             value4->aPrintHeader->bheaderPrinted->m0 = 1;
             TESScriptFunctions_Console_lambda_28a33824_operator_call(value7->aPrintHeader);
         }
@@ -7627,9 +7612,8 @@ int TESScriptFunctions_Console_lambda_b549ae88_operator_call(Object* apArg1, voi
     }
     auto t2 = apArg1->ptype->pPtr;
     unsigned char result9 = PrintPapyrusVariableToConsole(apArg1->spobj, apArg1->ptype, (BSScript_ObjectTypeInfo_GetVariableIndex(t2, asVarName)), asVarName, (apArg1->apVM));
-    int32_t value17;
     auto t1 = result9 == 0 && apArg1->bprintedVars->m0 == 0 ? 0 : 1;
-    value17 = t1;
+    int32_t value17 = t1;
     apArg1->bprintedVars->m0 = value17;
     return BSContainer::Continue;
 }
@@ -11854,24 +11838,24 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
     __int64 v1024;
     __int64 v1025;
     unsigned int v1039;
-    v1007 = (unsigned int)((unsigned int)0);
+    v1007 = (unsigned int)0;
     v1008 = arFunc;
     v1009 = self;
-    v1010 = (unsigned int)(v1007);
-    if ((unsigned int)self->uiNumContainerObjects > v1010) {
-        v1011 = (unsigned int)(v1007 + (unsigned int)1);
+    v1010 = v1007;
+    if (self->uiNumContainerObjects > v1010) {
+        v1011 = v1007 + (unsigned int)1;
         do {
             v1012 = (__int64)(v1009->pContainerObjectsA);
-            v1013 = (unsigned int)(v1010);
-            v1014 = (__int64)(*(__int64*)((char*)(v1012) + (v1013)*8));
+            v1013 = v1010;
+            v1014 = *(__int64*)((char*)(v1012) + (v1013)*8);
             if (v1014 != (__int64)0) {
                 v1015 = (unsigned int)(*(int*)((char*)(v1014)));
                 v1016 = v1008->ritem;
-                v1017 = (__int64)(*(__int64*)((char*)(v1014) + 8));
-                v1016->pObject = reinterpret_cast<TESBoundObject*>((__int64)(v1017));
+                v1017 = *(__int64*)((char*)(v1014) + 8);
+                v1016->pObject = reinterpret_cast<TESBoundObject*>(v1017);
                 v1018 = v1016->spStackData.pPtr;
                 if (v1018 != (__int64)0) {
-                    v1019 = (unsigned int)((v1015 < v1011) ? v1011 : v1015);
+                    v1019 = (v1015 < v1011) ? v1011 : v1015;
                     v1018->uiCount = (int)(v1019);
                 }
                 v1020 = v1008->arFunctor;
@@ -11881,19 +11865,19 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
                 v1023 = (__int64)(v1020->pactor);
                 *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1021);
                 *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1022);
-                *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1023);
-                v1024 = (__int64)((__int64)&v_lh0);
-                v1025 = (__int64)((__int64)&lframe);
-                *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1024);
-                BGSInventoryItem_ForEachStack_lambda_37053430((__int64)(v1021), (__int64)(v1025), (int)((int)(v1013)));
+                *(__int64*)((char*)((__int64)&lframe) + 16) = v1023;
+                v1024 = (__int64)&v_lh0;
+                v1025 = (__int64)&lframe;
+                *(__int64*)((char*)((__int64)&lframe) + 24) = v1024;
+                BGSInventoryItem_ForEachStack_lambda_37053430((__int64)(v1021), v1025, (int)(v1013));
             }
-            v1010 = (unsigned int)(v1010 + (unsigned int)1);
-        } while (v1010 < (unsigned int)v1009->uiNumContainerObjects);
-        v1039 = (unsigned int)(v1011);
+            v1010 = v1010 + (unsigned int)1;
+        } while (v1010 < v1009->uiNumContainerObjects);
+        v1039 = v1011;
     } else {
-        v1039 = (unsigned int)((int)1);
+        v1039 = (unsigned int)(1);
     }
-    return (int)((int)(v1039));
+    return (int)(v1039);
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_bbe79b56
 
@@ -14945,14 +14929,14 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48(SlotTable* tab
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48
 
 // @f4 0x140545ad0  bscore/bstarrayalg.inl:99
-class SortCompare;
+class TESForm_FormSortFunc;
 
 // src: reasoned name. An array sorted in place with a quicksort over index ranges.
 class SortedArray {
 public:
-    uint32_t ArrayPartitionRecursive_FormSortFunc(SortCompare& compare, uint32_t low, uint32_t high);  // partitions [low, high], returns the pivot
-    void ArrayQuickSortRecursive_FormSortFunc(SortCompare& compare, uint32_t low, uint32_t high);        // sorts [low, high] recursively
-    void QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(SortCompare& arFunctor);
+    uint32_t ArrayPartitionRecursive_FormSortFunc(TESForm_FormSortFunc& compare, uint32_t low, uint32_t high);  // partitions [low, high], returns the pivot
+    void ArrayQuickSortRecursive_FormSortFunc(TESForm_FormSortFunc& compare, uint32_t low, uint32_t high);        // sorts [low, high] recursively
+    void QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(TESForm_FormSortFunc& arFunctor);
 
     void* pBuffer;         // 00
     uint32_t iAllocSize;  // 08
@@ -14961,7 +14945,7 @@ public:
 };
 
 // Sorts the whole array: the first quicksort step is done here, the halves recursively.
-void SortedArray::QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(SortCompare& arFunctor)
+void SortedArray::QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(TESForm_FormSortFunc& arFunctor)
 {
     if (iSize > 1) {
         uint32_t last = iSize - 1;
@@ -16765,19 +16749,21 @@ template BSTSetBase<BSTSetTraits<BSFixedString, BSTScatterTableDefaultHashPolicy
 template BSTSetKeyValuePolicy<BSFixedString, BSFixedString>::BSTSetKeyValuePolicy(const BSFixedString&, const BSFixedString&);
 
 // @f4 0x140548870  bssystem/BSTSmartPointer.h:116
-struct LockedRefObject;
+namespace BSScript {
+struct Object;
+}
 
-void BSScript_Object_IncRef(LockedRefObject* object);  // takes a reference (spin-locked count at +0x28)
+void BSScript_Object_IncRef(BSScript::Object* object);  // takes a reference (spin-locked count at +0x28)
 
 // reasoned name: a smart pointer whose constructor takes a reference on the pointee
 struct LockedRefObjectPtr
 {
-    LockedRefObjectPtr(LockedRefObject* apRhs);
+    LockedRefObjectPtr(BSScript::Object* apRhs);
 
-    LockedRefObject* pPtr;  // 00
+    BSScript::Object* pPtr;  // 00
 };
 
-LockedRefObjectPtr::LockedRefObjectPtr(LockedRefObject* apRhs)
+LockedRefObjectPtr::LockedRefObjectPtr(BSScript::Object* apRhs)
 {
     pPtr = apRhs;
     if (apRhs)
@@ -17021,7 +17007,7 @@ void* BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(PropertyTypeInfo
     apArg1->uiUserFlags = 0;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

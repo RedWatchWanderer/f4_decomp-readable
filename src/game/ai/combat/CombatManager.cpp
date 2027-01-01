@@ -653,9 +653,8 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatManager;
 
 void CombatManager_QueueCombatJobs(uint64_t self, uint64_t arJobList)
 {
-    uint64_t outputValue1;
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_CombatManager;
-    outputValue1 = arJobList;
+    uint64_t outputValue1 = arJobList;
     CombatManager_ForEachCombatant_lambda_0170166f(value1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_CombatManager_QueueCombatJobs
@@ -669,14 +668,14 @@ void CombatManager_RemoveCombatant()
 // @f4 0x141084dc0  game/ai/combat/CombatManager.cpp:462
 void CombatGroup_RemoveTarget_Actor(void* item, void* arg);
 
-struct ItemTable {
+struct CombatManager {
     uint8_t unk00[0x10];
     void** CombatGroups_m_pBase;
     uint8_t unk18[0x2];
     uint16_t CombatGroups_m_usSize;
 };
 
-void CombatManager_StopCombatWithActor(ItemTable* table, void* apActor)
+void CombatManager_StopCombatWithActor(CombatManager* table, void* apActor)
 {
     for (uint32_t i = 0; i < table->CombatGroups_m_usSize; ++i) {
         void* pcombatGroup = table->CombatGroups_m_pBase[i];
@@ -810,39 +809,22 @@ void SpectatorPackage_AddThreatFromActorToCombatTarget(uint64_t, uint64_t);
 void CombatManager_AddLocalActor(uint64_t, uint64_t);
 
 void CombatManager_AddSpectatorForCombatGroup(uint64_t self,Actor* apSpectator,int64_t apCombatant)
-
 {
-
   AIProcess* pproc;
-
   TESPackage* ppack;
 
   if (reinterpret_cast<int64_t>(apSpectator) != apCombatant) {
-
     pproc = apSpectator->pCurrentProcess;
-
     ppack = pproc->CurrentPackage.pPackage;
-
     if ((ppack == 0) || (ppack->PackData.cPackType != '\x18')) {
-
       Actor_InitiateSpectator((uint64_t)(apSpectator),(uint64_t)(apCombatant));
-
       ppack = pproc->CurrentPackage.pPackage;
-
     }
-
     if ((ppack != 0) && (ppack->PackData.cPackType == '\x18')) {
-
       SpectatorPackage_AddThreatFromActorToCombatTarget((uint64_t)(ppack),(uint64_t)(apCombatant));
-
     }
-
-    CombatManager_AddLocalActor((uint64_t)(self),(uint64_t)(apSpectator));
-
+    CombatManager_AddLocalActor(self,(uint64_t)(apSpectator));
   }
-
-  return;
-
 }
 }   // namespace ns_CombatManager_AddSpectatorForCombatGroup
 
@@ -871,19 +853,16 @@ static inline int64_t GetSmartPointer(uint32_t handle)
 
 bool CombatManager_GetWantToHelpTarget(uint64_t self, uint64_t apActor, int64_t *apAttacker)
 {
-  uint32_t itargetCount;
   int64_t l4;
   char c5;
-  int64_t l6;
   int64_t index;
-  uint32_t i;
 
-  l6 = (**(code_t **)(*apAttacker + 0x790))(apAttacker);
+  int64_t l6 = (**(code_t **)(*apAttacker + 0x790))(apAttacker);
   if (l6 == 0) {
     return 0;
   }
-  itargetCount = *(uint32_t *)(l6 + 0x18);
-  i = 0;
+  uint32_t itargetCount = *(uint32_t *)(l6 + 0x18);
+  uint32_t i = 0;
   if (itargetCount != 0) {
     index = 0;
     do {
@@ -904,8 +883,8 @@ bool CombatManager_GetWantToHelpTarget(uint64_t self, uint64_t apActor, int64_t 
           (**(code_t **)(*sub91 + 8))(sub91);
         }
       }
-      i = i + 1;
-      index = index + 0xd0;
+      ++i;
+      index += 0xd0;
     } while (i < itargetCount);
   }
   return 0;
@@ -1668,14 +1647,14 @@ float Actor_CalculateCombatStrength(unsigned __int64, unsigned __int64);
 unsigned int CombatManager_lambda_f5130914_operator_call(Object* apThis, unsigned __int64 apMember)
 {
 	unsigned char fleeing = Actor_IsFleeing(apMember);
-	if ((unsigned char)fleeing)
+	if (fleeing)
 	{
 	return BSContainer::Continue;
 	}
 	if (apThis->abDetectedOnly->u0)
 	{
 	unsigned int requestDetectionLevel = Actor_RequestDetectionLevel(pPlayer, apMember, DETECTION_PRIORITY_NORMAL);
-	if ((int)((unsigned int)requestDetectionLevel) <= 0)
+	if ((int)(requestDetectionLevel) <= 0)
 	{
 	return BSContainer::Continue;
 	}
@@ -1956,51 +1935,51 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
     __int64 t4;
     __int64 t14;
     unsigned int t16;
-    v1008 = (unsigned int)((unsigned int)0);
-    v1011 = (unsigned int)((unsigned int)(v1008));
-    if ((unsigned short)(v1008) < (unsigned short)*(unsigned short*)((char*)((__int64)(self)) + 26)) {
+    v1008 = (unsigned int)0;
+    v1011 = (unsigned int)(v1008);
+    if ((unsigned short)(v1008) < *(unsigned short*)((char*)(self) + 26)) {
         do {
-            v1012 = (__int64)(*(__int64*)((char*)(self) + 16));
-            v1013 = (unsigned int)(v1011);
-            v1014 = (__int64)(*(__int64*)((char*)(v1012) + (v1013)*8));
+            v1012 = *(__int64*)((char*)(self) + 16);
+            v1013 = v1011;
+            v1014 = *(__int64*)((char*)(v1012) + (v1013)*8);
             if (v1014 != (__int64)0) {
-                v1015 = (unsigned int)((unsigned int)(v1008));
+                v1015 = (unsigned int)(v1008);
                 if ((unsigned int)*(int*)((char*)(v1014) + 48) > v1015) {
                     do {
-                        v1016 = (unsigned int)(v1015);
-                        t4 = (__int64)(v1016 << (int)1);
-                        v1018 = (__int64)(v1016 + t4);
-                        v1019 = (__int64)(*(__int64*)((char*)(v1014) + 32));
+                        v1016 = v1015;
+                        t4 = v1016 << 1;
+                        v1018 = v1016 + t4;
+                        v1019 = *(__int64*)((char*)(v1014) + 32);
                         v1020 = (unsigned int)(*(int*)((char*)(v1019) + (v1018)*8));
                         v_lh0 = (int)(v1020);
                         v1035 = GetSmartPointer((uint32_t)v_lh0);
                         if (v1035 != (__int64)0) {
-                            v1036 = (__int64)((__int64)&v_lh2);
-                            v1037 = (__int64)(v1035);
-                            actorHandle = (__int64)Actor_GetActorHandle((__int64)(v1037), (__int64)(v1036));
-                            v1051 = (__int64)(*(__int64*)((char*)(arFunctor)));
+                            v1036 = (__int64)&v_lh2;
+                            v1037 = v1035;
+                            actorHandle = Actor_GetActorHandle(v1037, v1036);
+                            v1051 = *(__int64*)((char*)(arFunctor));
                             v1053 = (unsigned int)(*(int*)((char*)(actorHandle)));
-                            v1054 = (unsigned int)((unsigned int)0);
-                            BSJobs_JobList_AddJob((__int64)(v1051), CombatUpdateJob, (int)((int)(v1053)), (int)((int)(v1054)));
-                            v1068 = (__int64)(v1035 + (__int64)32);
-                            t14 = (__int64)((__int64)&*(int*)((char*)(v1068) + 8));
+                            v1054 = (unsigned int)0;
+                            BSJobs_JobList_AddJob(v1051, CombatUpdateJob, (int)(v1053), (int)(v1054));
+                            v1068 = v1035 + (__int64)32;
+                            t14 = (__int64)&*(int*)((char*)(v1068) + 8);
                             interlockedDecrement = (int)_InterlockedDecrement((long*)(t14));
-                            t16 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
+                            t16 = interlockedDecrement & (unsigned int)1023;
                             if (t16 == (unsigned int)0) {
                                 (*(__int64*)((char*)(v1068)));
                                 ((NiRefObject*)(v1068))->DeleteThis();
                             }
                         }
-                        v1015 = (unsigned int)(v1015 + (unsigned int)1);
+                        v1015 = v1015 + (unsigned int)1;
                     } while (v1015 < (unsigned int)*(int*)((char*)(v1014) + 48));
                 }
             }
             v1086 = (unsigned int)(((CombatManager*)self)->CombatGroups_m_usSize);
-            v1011 = (unsigned int)(v1011 + (unsigned int)1);
+            v1011 = v1011 + (unsigned int)1;
         } while (v1011 < v1086);
     }
-    v1090 = (unsigned int)((int)1);
-    return (int)((int)(v1090));
+    v1090 = (unsigned int)(1);
+    return (int)(v1090);
 }
 }   // namespace ns_CombatManager_ForEachCombatant_lambda_0170166f
 
@@ -2054,47 +2033,47 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
     __int64 t4;
     __int64 t8;
     unsigned int t10;
-    v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (__int64)((__int64)(self));
-    i = (unsigned int)((unsigned int)(v1007));
-    if ((unsigned short)(v1007) < (unsigned short)*(unsigned short*)((char*)((__int64)(self)) + 26)) {
+    v1007 = (unsigned int)0;
+    v1008 = self;
+    i = (unsigned int)(v1007);
+    if ((unsigned short)(v1007) < *(unsigned short*)((char*)(self) + 26)) {
         do {
-            v1010 = (__int64)(*(__int64*)((char*)(v1008) + 16));
-            v1011 = (unsigned int)(i);
-            v1012 = (__int64)(*(__int64*)((char*)(v1010) + (v1011)*8));
+            v1010 = *(__int64*)((char*)(v1008) + 16);
+            v1011 = i;
+            v1012 = *(__int64*)((char*)(v1010) + (v1011)*8);
             if (v1012 != (__int64)0) {
-                v1013 = (unsigned int)((unsigned int)(v1007));
+                v1013 = (unsigned int)(v1007);
                 if ((unsigned int)*(int*)((char*)(v1012) + 48) > v1013) {
                     do {
-                        v1014 = (unsigned int)(v1013);
-                        t4 = (__int64)(v1014 << (int)1);
-                        v1016 = (__int64)(v1014 + t4);
-                        v1017 = (__int64)(*(__int64*)((char*)(v1012) + 32));
+                        v1014 = v1013;
+                        t4 = v1014 << 1;
+                        v1016 = v1014 + t4;
+                        v1017 = *(__int64*)((char*)(v1012) + 32);
                         v1018 = (unsigned int)(*(int*)((char*)(v1017) + (v1016)*8));
                         v_lh0 = (int)(v1018);
                         v1024 = GetSmartPointer((uint32_t)v_lh0);
                         v1033 = v1024;
                         if (v1033 != (__int64)0) {
-                            v1034 = (__int64)(v1033 + (__int64)32);
-                            v1035 = (unsigned int)((int)(-1));
-                            t8 = (__int64)((__int64)&*(int*)((char*)(v1034) + 8));
+                            v1034 = v1033 + (__int64)32;
+                            v1035 = (unsigned int)(-1);
+                            t8 = (__int64)&*(int*)((char*)(v1034) + 8);
                             interlockedDecrement = (int)_InterlockedDecrement((long*)(t8));
-                            t10 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
+                            t10 = interlockedDecrement & (unsigned int)1023;
                             if (t10 == (unsigned int)0) {
-                                v1038 = (__int64)(*(__int64*)((char*)(v1034)));
+                                v1038 = *(__int64*)((char*)(v1034));
                                 ((NiRefObject*)(v1034))->DeleteThis();
                             }
                         }
-                        v1013 = (unsigned int)(v1013 + (unsigned int)1);
+                        v1013 = v1013 + (unsigned int)1;
                     } while (v1013 < (unsigned int)*(int*)((char*)(v1012) + 48));
                 }
             }
             v1052 = (unsigned int)(*(unsigned short*)((char*)(v1008) + 26));
-            i = (unsigned int)(i + (unsigned int)1);
+            i = i + (unsigned int)1;
         } while (i < v1052);
     }
-    v1055 = (unsigned int)((int)1);
-    return (int)((int)(v1055));
+    v1055 = (unsigned int)(1);
+    return (int)(v1055);
 }
 }   // namespace ns_CombatManager_ForEachCombatant_lambda_9b696e3c
 

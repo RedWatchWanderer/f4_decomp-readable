@@ -75,15 +75,15 @@ struct TESCustomPackageData
     BGSPackageDataList Data; // 0x08
 };
 
-struct CustomActorPackageData_Package;
-TESCustomPackageData* TESPackage_GetCustomPackageData(CustomActorPackageData_Package* package); // the package's data
+struct TESPackage;
+TESCustomPackageData* TESPackage_GetCustomPackageData(TESPackage* package); // the package's data
 
 // src: RTTI
 class IProcedureTreeExecState;
 class CustomActorPackageData
 {
 public:
-    CustomActorPackageData* CustomActorPackageData_ctor(CustomActorPackageData_Package* package);
+    CustomActorPackageData* CustomActorPackageData_ctor(TESPackage* package);
 
     void**                      vtable; // 0x00
     BGSPackageDataList PackageData;   // 0x08
@@ -91,7 +91,7 @@ public:
 };
 
 // Constructor: copies the package's data when there is some.
-CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(CustomActorPackageData_Package* apPackage)
+CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(TESPackage* apPackage)
 {
     vtable = CustomActorPackageData_vftable;
     PackageData.BGSPackageDataList_ctor();
@@ -200,12 +200,12 @@ void CustomActorPackageData_SaveGame(char* thisPtr, BGSSaveFormBuffer* apSaveGam
     {
         BGSPackageDataList_SaveGame(thisPtr + 8, apSaveGameBuffer, (char*)pkg + 8);
     }
-    if (*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState != 0)
+    if (*&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState != 0)
     {
-        void* name = ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->QType();
+        void* name = ((IProcedureTreeExecState*)*&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->QType();
         const char* str = (const char*)BSFixedString_QString(name);
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, str, 0);
-        ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->SaveGame(apSaveGameBuffer, thisPtr);
+        ((IProcedureTreeExecState*)*&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->SaveGame(apSaveGameBuffer, thisPtr);
     }
     else
     {
@@ -334,9 +334,9 @@ uint64_t BGSPackageDataList_Copy(uint64_t, uint64_t);
 
 void CustomActorPackageData_ResetPackData(uint64_t self, uint64_t apPack)
 {
-    if (!(apPack == 0)) {
+    if (apPack != 0) {
         const uint64_t callResult161 = TESPackage_GetCustomPackageData(apPack);
-        if (!(callResult161 == 0)) {
+        if (callResult161 != 0) {
             BGSPackageDataList_Copy(self + 0x8, callResult161 + 0x8);
         }
     }

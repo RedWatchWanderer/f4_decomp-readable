@@ -757,7 +757,7 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uin
     const uint64_t value411 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
     *reinterpret_cast<uint64_t*>(callResult251 + 0x8) = value411;
     const uint64_t value491 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
-    if (!(value491 == 0)) {
+    if (value491 != 0) {
         *reinterpret_cast<uint64_t*>(value491) = callResult251;
     } else {
         *reinterpret_cast<uint64_t*>(apAccumulator + 0x18) = callResult251;
@@ -783,16 +783,15 @@ void BSBatchRenderer_RegisterPassGeometryGroup(uint64_t, uint64_t, uint32_t, uin
 bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t apAccumulator,uint64_t apGeometry,int64_t *apShaderProp)
 {
   int64_t value1;
-  int64_t *value2;
 
-  value2 = (int64_t *)
-           (*(uint64_t (**)(uint64_t,uint64_t,uint64_t,uint64_t))(*apShaderProp + 0x158))((uint64_t)(apShaderProp), (uint64_t)(apGeometry), (uint64_t)(*(uint32_t *)&((fields::BSShaderAccumulator *)apAccumulator)->eRenderMode), (uint64_t)(apAccumulator))
+  int64_t *value2 = (int64_t *)
+           (*(uint64_t (**)(uint64_t,uint64_t,uint64_t,uint64_t))(*apShaderProp + 0x158))((uint64_t)(apShaderProp), apGeometry, (uint64_t)(*(uint32_t *)&((fields::BSShaderAccumulator *)apAccumulator)->eRenderMode), (uint64_t)(apAccumulator))
   ;
-  if ((value2 != (int64_t *)0x0) && (*value2 != 0)) {
+  if ((value2 != nullptr) && (*value2 != 0)) {
     *(uint32_t *)(apShaderProp + 0xc) = BSShaderManager_St_uiFrameCount;
     for (value1 = *value2; value1 != 0; value1 = *(int64_t *)(value1 + 0x38)) {
       if (*(int *)(value1 + 0x48) != -1) {
-        BSBatchRenderer_RegisterPassGeometryGroup((uint64_t)(apAccumulator + 200), (uint64_t)(value1), (uint32_t)(0xffffffff), (uint64_t)(0));
+        BSBatchRenderer_RegisterPassGeometryGroup((uint64_t)(apAccumulator + 200), (uint64_t)(value1), 0xffffffff, (uint64_t)(0));
       }
     }
   }
@@ -1827,35 +1826,34 @@ void BSShaderAccumulator::RenderBlendedDecals()
     if (self[0xc4] != (uint8_t)0x0) {
         v1 = (BSGraphics_pCurContext != 0) ? BSGraphics_pCurContext + 0x1b70 : BSGraphics_pDefaultContext + 0x1b70;
         if (*(int *)(v1 + 0xa8) != 1) {
-            *(uint32_t *)(v1) = *(uint32_t *)(v1) | 4;
+            *(uint32_t *)(v1) |= 4;
             *(uint32_t *)(v1 + 0xa8) = 1;
         }
         BSDFPrePassShader::SetDefaultZMode((BSGraphics::DepthStencilDepthMode)(1));
         v3 = BSShaderManager_bUseDepthBias != '\0';
         v1 = (BSGraphics_pCurContext != 0) ? BSGraphics_pCurContext + 0x1b70 : BSGraphics_pDefaultContext + 0x1b70;
         if (*(uint32_t *)(v1 + 0xc0) != (uint32_t)v3) {
-            *(uint32_t *)(v1) = *(uint32_t *)(v1) | 8;
+            *(uint32_t *)(v1) |= 8;
             *(uint32_t *)(v1 + 0xc0) = (uint32_t)v3;
         }
         ((BSShaderAccumulator *)(self))->RenderGeometryGroup(4, true);
         v1 = (BSGraphics_pCurContext != 0) ? BSGraphics_pCurContext + 0x1b70 : BSGraphics_pDefaultContext + 0x1b70;
         if (*(int *)(v1 + 0xa8) != 3) {
-            *(uint32_t *)(v1) = *(uint32_t *)(v1) | 4;
+            *(uint32_t *)(v1) |= 4;
             *(uint32_t *)(v1 + 0xa8) = 3;
         }
         BSDFPrePassShader::SetDefaultZMode((BSGraphics::DepthStencilDepthMode)(3));
         v1 = (BSGraphics_pCurContext != 0) ? BSGraphics_pCurContext + 0x1b70 : BSGraphics_pDefaultContext + 0x1b70;
         if (*(int *)(v1 + 0xc0) != 0) {
-            *(uint32_t *)(v1) = *(uint32_t *)(v1) | 8;
+            *(uint32_t *)(v1) |= 8;
             *(uint32_t *)(v1 + 0xc0) = 0;
         }
         v1 = (BSGraphics_pCurContext != 0) ? BSGraphics_pCurContext + 0x1b70 : BSGraphics_pDefaultContext + 0x1b70;
         if (*(int *)(v1 + 0xc8) != 0) {
-            *(uint32_t *)(v1) = *(uint32_t *)(v1) | 0x10;
+            *(uint32_t *)(v1) |= 0x10;
             *(uint32_t *)(v1 + 0xc8) = 0;
         }
     }
-    return;
 }
 }   // namespace ns_BSShaderAccumulator_RenderBlendedDecals
 
@@ -1867,7 +1865,6 @@ void BSShaderAccumulator_RenderAllBatches();
 void BSShaderAccumulator_FinishAccumulating_ScreenSplatter(void)
 {
     BSShaderAccumulator_RenderAllBatches();
-    return;
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_ScreenSplatter
 
@@ -1967,7 +1964,7 @@ void BSShaderAccumulator_FinishAccumulating_VatsMask(BSShaderAccumulator* apAccu
     void* obj = apAccumulator->unk4a8;
     if (obj)
     {
-        if ((*(uint8_t*)((uint8_t*)obj + 0x20) & 1) > 0u)
+        if ((*((uint8_t*)obj + 0x20) & 1) > 0u)
         {
             BSBatchRenderer_GeometryGroup_Render((FlagObject*)obj, 0);
         }
@@ -3387,7 +3384,7 @@ namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty {
     struct BSMultiIndexTriShape { char m_pad[1];
     BSMultiIndexTriShape* QAdditionalShaderProperty();
 };
-BSMultiIndexTriShape* BSMultiIndexTriShape::QAdditionalShaderProperty() { return (BSMultiIndexTriShape*)(this + 0x1c0); }
+BSMultiIndexTriShape* BSMultiIndexTriShape::QAdditionalShaderProperty() { return this + 0x1c0; }
 }   // namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty
 
 // @f4 0x14282fa60  bsshader/BSBatchRenderer.h:460

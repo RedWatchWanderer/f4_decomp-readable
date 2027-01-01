@@ -112,7 +112,7 @@ NiPoint3 BGSCameraShot::GetTargetPos() const {
   for (int i = 0; i < 3; ++i)
     offsetRadians[i] = BGSCameraShot_rContext->angles[i];
   for (int i = 0; i < 3; ++i)
-    offsetRadians[i] = offsetRadians[i] * DEG_TO_RAD_BGSCameraShot;
+    offsetRadians[i] *= DEG_TO_RAD_BGSCameraShot;
   BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetSpecialCameraRotation(offsetRadians[0] + fangleX,
                                offsetRadians[1] + fangleY, offsetRadians[2] + fangleZ);
   return position;

@@ -76,9 +76,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor(ObjectSlo
 
 int64_t * Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_GFx_MovieDef(layout::Ptr_ShapeMeshProvider* self,layout::Ptr_ShapeMeshProvider* src)
 {
-  layout::Render_ShapeMeshProvider* value1;
-
-  value1 = src->pObject;
+  layout::Render_ShapeMeshProvider* value1 = src->pObject;
   if (value1 != 0) {
     ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
   }
@@ -362,11 +360,8 @@ extern void Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef(uint64_t
 
 void Scaleform_HashSetBase_Add_bool_AllocatorGH(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS;
-
-  bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
-  return;
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_bool_AllocatorGH
 
@@ -377,11 +372,8 @@ extern void Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef
 
 void Scaleform_HashSetBase_Add_StringLH_HashNode_uint(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS;
-
-  bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
-  return;
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_StringLH_HashNode_uint_String_GFx_MovieDef(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_StringLH_HashNode_uint_String
 
@@ -392,11 +384,8 @@ extern void Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_M
 
 void Scaleform_HashSetBase_Add_ResourceHandle(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS;
-
-  bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
-  return;
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_StringLH_HashNode_GFx_ResourceHandle_GFx_MovieDef(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_StringLH_HashNode_ResourceHandle_String
 
@@ -1038,11 +1027,8 @@ extern void Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_Hashs
 
 void Scaleform_HashSetBase_Add_String_AllocatorGH(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS;
-
-  bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
-  return;
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_AllocatorGH_HashsetCachedEntry
 
@@ -3572,10 +3558,8 @@ void* Scaleform_ArrayDataDH_ctor_MovieDataDef(Scaleform_ArrayDataDH* apArg1, Obj
 
 uint64_t * Scaleform_HashNode_ctor_GFx_MovieDef(layout::HashNode_ShapeMeshProvider* self,layout::HashNode_ShapeMeshProvider* src)
 {
-  layout::Render_ShapeMeshProvider* value1;
-
   self->First = src->First;
-  value1 = src->Second.pObject;
+  layout::Render_ShapeMeshProvider* value1 = src->Second.pObject;
   if (value1 != 0) {
     ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
   }
@@ -3587,12 +3571,9 @@ uint64_t * Scaleform_HashNode_ctor_GFx_MovieDef(layout::HashNode_ShapeMeshProvid
 
 uint64_t * Scaleform_HashNode_ctor_Render_ShapeMeshProvider_Ptr_FixedSizeHash_NodeRef(layout::HashNode_ShapeMeshProvider* self,layout::HashNode_NodeRef* src)
 {
-  const layout::Ptr_ShapeMeshProvider* value1;
-  layout::Render_ShapeMeshProvider* value2;
-
   self->First = reinterpret_cast<layout::Render_ShapeMeshProvider*>(*(uint64_t *)src->pFirst);
-  value1 = src->pSecond;
-  value2 = value1->pObject;
+  const layout::Ptr_ShapeMeshProvider* value1 = src->pSecond;
+  layout::Render_ShapeMeshProvider* value2 = value1->pObject;
   if (value2 != 0) {
     ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value2) + 0x10))->AddRef();
   }
@@ -3606,13 +3587,10 @@ extern void Scaleform_GFx_Resource_AddRef(void*);
 
 uint32_t * Scaleform_HashNode_ctor_GFx_ResourceId_ResourceHandle_HashOp(layout::HashNode_ResourceId_ResourceHandle* self,layout::HashNode_ResourceId_ResourceHandle* src)
 {
-  int value1;
-  int64_t value2;
-
   self->First.Id = src->First.Id;
-  value1 = src->Second.HType;
+  int value1 = src->Second.HType;
   self->Second.HType = value1;
-  value2 = *(int64_t *)(reinterpret_cast<uint32_t*>(src) + 4);
+  int64_t value2 = *(int64_t *)(reinterpret_cast<uint32_t*>(src) + 4);
   *(int64_t *)(reinterpret_cast<uint32_t*>(self) + 4) = value2;
   if ((value1 == 0) && (value2 != 0)) {
     Scaleform_GFx_Resource_AddRef((void*)value2);
@@ -3629,15 +3607,11 @@ extern void Scaleform_GFx_Resource_AddRef(void*);
 
 uint32_t * Scaleform_HashNode_ctor_ResourceId_ResourceHandle_HashOp_NodeRef(layout::HashNode_ResourceId_ResourceHandle* self,NodeRef* src)
 {
-  int value1;
-  const layout::ResourceHandle* value2;
-  int64_t value3;
-
   self->First.Id = src->pFirst->Id;
-  value2 = src->pSecond;
-  value1 = value2->HType;
+  const layout::ResourceHandle* value2 = src->pSecond;
+  int value1 = value2->HType;
   self->Second.HType = value1;
-  value3 = *(int64_t *)(reinterpret_cast<const int*>(value2) + 2);
+  int64_t value3 = *(int64_t *)(reinterpret_cast<const int*>(value2) + 2);
   *(int64_t *)(reinterpret_cast<uint32_t*>(self) + 4) = value3;
   if ((value1 == 0) && (value3 != 0)) {
     Scaleform_GFx_Resource_AddRef((void*)value3);
@@ -3795,11 +3769,9 @@ void* Scaleform_HashsetCachedEntry_ctor_String_NoCaseHashFunctor_int64(Object* a
 
 uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_int64(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self,layout::HashNode_ShapeMeshProvider* key,uint64_t next)
 {
-  layout::Render_ShapeMeshProvider* value1;
-
   self->NextInChain = next;
   self->Value.First = key->First;
-  value1 = key->Second.pObject;
+  layout::Render_ShapeMeshProvider* value1 = key->Second.pObject;
   if (value1 != 0) {
     ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
   }
@@ -3811,13 +3783,10 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_in
 
 uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_NodeRef(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self,layout::HashNode_NodeRef* keyRef,uint64_t next)
 {
-  const layout::Ptr_ShapeMeshProvider* value1;
-  layout::Render_ShapeMeshProvider* value2;
-
   self->NextInChain = next;
   self->Value.First = reinterpret_cast<layout::Render_ShapeMeshProvider*>(*(uint64_t *)keyRef->pFirst);
-  value1 = keyRef->pSecond;
-  value2 = value1->pObject;
+  const layout::Ptr_ShapeMeshProvider* value1 = keyRef->pSecond;
+  layout::Render_ShapeMeshProvider* value2 = value1->pObject;
   if (value2 != 0) {
     ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value2) + 0x10))->AddRef();
   }
@@ -3827,15 +3796,12 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_No
 
 // @f4 0x1421f09c0  Scaleform/kernel/sf_hash.h:1232
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_Render_GFx_MovieDef {
-
 uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_FixedSizeHash(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self,layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* e)
 {
-  layout::Render_ShapeMeshProvider* value1;
-
   self->NextInChain = e->NextInChain;
   self->HashValue = e->HashValue;
   self->Value.First = e->Value.First;
-  value1 = e->Value.Second.pObject;
+  layout::Render_ShapeMeshProvider* value1 = e->Value.Second.pObject;
   if (value1 != 0) {
     ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
   }
@@ -4633,16 +4599,12 @@ extern void Scaleform_GFx_Resource_AddRef(void*);
 
 uint64_t * Scaleform_HashsetNodeEntry_ctor_ResourceId_ResourceHandle_HashOp_NodeRef(HashsetNodeEntry* self,NodeRef* keyRef,uint64_t next)
 {
-  int value1;
-  const layout::ResourceHandle* value2;
-  int64_t value3;
-
   self->NextInChain = next;
   self->Value.First.Id = keyRef->pFirst->Id;
-  value2 = keyRef->pSecond;
-  value1 = value2->HType;
+  const layout::ResourceHandle* value2 = keyRef->pSecond;
+  int value1 = value2->HType;
   self->Value.Second.HType = value1;
-  value3 = *(int64_t *)(reinterpret_cast<const int*>(value2) + 2);
+  int64_t value3 = *(int64_t *)(reinterpret_cast<const int*>(value2) + 2);
   reinterpret_cast<uint64_t*>(self)[3] = value3;
   if ((value1 == 0) && (value3 != 0)) {
     Scaleform_GFx_Resource_AddRef((void*)value3);
@@ -4659,14 +4621,11 @@ extern void Scaleform_GFx_Resource_AddRef(void*);
 
 uint64_t * Scaleform_HashsetNodeEntry_ctor_GFx_ResourceId_ResourceHandle_HashOp(HashsetNodeEntry* self,HashsetNodeEntry* e)
 {
-  int value1;
-  int64_t value2;
-
   self->NextInChain = e->NextInChain;
   self->Value.First.Id = e->Value.First.Id;
-  value1 = e->Value.Second.HType;
+  int value1 = e->Value.Second.HType;
   self->Value.Second.HType = value1;
-  value2 = reinterpret_cast<uint64_t*>(e)[3];
+  int64_t value2 = reinterpret_cast<uint64_t*>(e)[3];
   reinterpret_cast<uint64_t*>(self)[3] = value2;
   if ((value1 == 0) && (value2 != 0)) {
     Scaleform_GFx_Resource_AddRef((void*)value2);
@@ -4799,13 +4758,10 @@ extern void Scaleform_GFx_Resource_AddRef(void*);
 
 int64_t Scaleform_StringLH_HashNode_ctor_GFx(int64_t self,int64_t src)
 {
-  int value1;
-  int64_t value2;
-
   Scaleform_StringLH_CopyConstructHelper();
-  value1 = *(int *)(src + 8);
+  int value1 = *(int *)(src + 8);
   *(int *)(self + 8) = value1;
-  value2 = *(int64_t *)(src + 0x10);
+  int64_t value2 = *(int64_t *)(src + 0x10);
   *(int64_t *)(self + 0x10) = value2;
   if ((value1 == 0) && (value2 != 0)) {
     Scaleform_GFx_Resource_AddRef((void*)value2);
@@ -4824,15 +4780,11 @@ extern void Scaleform_GFx_Resource_AddRef(void*);
 
 int64_t Scaleform_StringLH_HashNode_ctor_GFx_ResourceHandle_NodeRef(Scaleform_StringLH_HashNode* self,NodeRef* src)
 {
-  int value1;
-  const layout::ResourceHandle* value2;
-  int64_t value3;
-
   Scaleform_StringLH_CopyConstructHelper((uint64_t)(self), (uint64_t)(src->pFirst));
-  value2 = src->pSecond;
-  value1 = value2->HType;
+  const layout::ResourceHandle* value2 = src->pSecond;
+  int value1 = value2->HType;
   self->Second.HType = value1;
-  value3 = *(int64_t *)(reinterpret_cast<const int*>(value2) + 2);
+  int64_t value3 = *(int64_t *)(reinterpret_cast<const int*>(value2) + 2);
   *(int64_t *)(reinterpret_cast<int64_t>(self) + 0x10) = value3;
   if ((value1 == 0) && (value3 != 0)) {
     Scaleform_GFx_Resource_AddRef((void*)value3);
@@ -5047,7 +4999,7 @@ public:
 
 
 Scaleform::GFx::ProgressHandler::Info::Info(Scaleform::String const& fileUrl, unsigned int bytesLoaded, unsigned int totalBytes, unsigned int frameLoading, unsigned int totalFrames)
-    : FileUrl(fileUrl), BytesLoaded((unsigned int)bytesLoaded), TotalBytes((unsigned int)totalBytes), FrameLoading((unsigned int)frameLoading), TotalFrames((unsigned int)totalFrames)
+    : FileUrl(fileUrl), BytesLoaded(bytesLoaded), TotalBytes(totalBytes), FrameLoading(frameLoading), TotalFrames(totalFrames)
 {
 }
 }   // namespace ns_Scaleform_GFx_ProgressHandler_Info_ctor
@@ -5492,7 +5444,7 @@ public:
 
 
 Scaleform::GFx::ProgressHandler::TagInfo::TagInfo(Scaleform::String const& fileUrl, int tagType, int tagOffset, int tagLength, int tagDataOffset)
-    : FileUrl(fileUrl), TagType((int)tagType), TagOffset((int)tagOffset), TagLength((int)tagLength), TagDataOffset((int)tagDataOffset)
+    : FileUrl(fileUrl), TagType(tagType), TagOffset(tagOffset), TagLength(tagLength), TagDataOffset(tagDataOffset)
 {
 }
 }   // namespace ns_Scaleform_GFx_ProgressHandler_TagInfo_ctor
@@ -7758,10 +7710,8 @@ typedef void (*Callback1V)(uint64_t);
 
 layout::HashNode_ShapeMeshProvider* Scaleform_HashNode_operator_assign_GFx_MovieDef(layout::HashNode_ShapeMeshProvider* self,layout::HashNode_ShapeMeshProvider* argument2)
 {
-  layout::Render_ShapeMeshProvider* value1;
-
   self->First = argument2->First;
-  value1 = argument2->Second.pObject;
+  layout::Render_ShapeMeshProvider* value1 = argument2->Second.pObject;
   if (value1 != 0) {
     ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
   }
@@ -7778,12 +7728,9 @@ typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_HashNode_operator_assign_Render_ShapeMeshProvider_Ptr_FixedSizeHash_NodeRef(layout::HashNode_ShapeMeshProvider* self,layout::HashNode_NodeRef* src)
 {
-  const layout::Ptr_ShapeMeshProvider* value1;
-  layout::Render_ShapeMeshProvider* value2;
-
   self->First = reinterpret_cast<layout::Render_ShapeMeshProvider*>(*(uint64_t *)src->pFirst);
-  value1 = src->pSecond;
-  value2 = value1->pObject;
+  const layout::Ptr_ShapeMeshProvider* value1 = src->pSecond;
+  layout::Render_ShapeMeshProvider* value2 = value1->pObject;
   if (value2 != 0) {
     ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value2) + 0x10))->AddRef();
   }
@@ -7792,7 +7739,6 @@ void Scaleform_HashNode_operator_assign_Render_ShapeMeshProvider_Ptr_FixedSizeHa
     ((Callback1V)(*(uint64_t *)(*(int64_t *)(reinterpret_cast<int64_t>(value2) + 0x10) + 0x10)))((uint64_t)(reinterpret_cast<int64_t>(value2) + 0x10));
   }
   self->Second.pObject = value1->pObject;
-  return;
 }
 
 // @f4 0x1421f43a0
@@ -7972,9 +7918,8 @@ extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
 
 void Scaleform_HashNode_operator_assign_String_bool_NoCaseHashFunctor_NodeRef(int64_t self,uint64_t *src)
 {
-  Scaleform_String_operator_assign_SF_String((uint64_t)(self), (uint64_t)(*src));
+  Scaleform_String_operator_assign_SF_String((uint64_t)(self), *src);
   *(uint8_t *)(self + 8) = *(uint8_t *)src[1];
-  return;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_String_bool_NoCaseHashFunctor_NodeRef
 
@@ -8674,22 +8619,19 @@ void Scaleform_GFx_ExporterInfoImpl_SetData(uint8_t*, uint16_t, int32_t, uint8_t
 
 layout::MovieHeaderData* Scaleform_GFx_MovieHeaderData_operator_assign(layout::MovieHeaderData* self, layout::MovieHeaderData* a1)
 {
-    float t0;
-    float t1;
-    float t2;
     self->FileLength = a1->FileLength;
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x2c) = a1->Version;
-    t0 = a1->FrameRect.y2;
-    t1 = a1->FrameRect.x2;
-    t2 = a1->FrameRect.y1;
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x20) = *reinterpret_cast<uint32_t*>(&a1->FrameRect.x1);
-    *(float*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x1c) = t2;
-    *(float*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x18) = t1;
-    *(float*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x14) = t0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x10) = *reinterpret_cast<uint32_t*>(&a1->FPS);
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0xc) = a1->FrameCount;
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x8) = a1->SWFFlags;
-    Scaleform_GFx_ExporterInfoImpl_SetData((uint8_t*)((uint64_t)self + (uint64_t)0x30), (uint16_t)a1->mExporterInfo.SI.Version, (int32_t)a1->mExporterInfo.SI.Format, (uint8_t*)a1->mExporterInfo.SI.pSWFName, (uint8_t*)a1->mExporterInfo.SI.pPrefix, a1->mExporterInfo.SI.ExportFlags, 0);
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x2c) = a1->Version;
+    float t0 = a1->FrameRect.y2;
+    float t1 = a1->FrameRect.x2;
+    float t2 = a1->FrameRect.y1;
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x20) = *reinterpret_cast<uint32_t*>(&a1->FrameRect.x1);
+    *(float*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x1c) = t2;
+    *(float*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x18) = t1;
+    *(float*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x14) = t0;
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x10) = *reinterpret_cast<uint32_t*>(&a1->FPS);
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0xc) = a1->FrameCount;
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x30) - 0x8) = a1->SWFFlags;
+    Scaleform_GFx_ExporterInfoImpl_SetData((uint8_t*)((uint64_t)self + (uint64_t)0x30), a1->mExporterInfo.SI.Version, a1->mExporterInfo.SI.Format, (uint8_t*)a1->mExporterInfo.SI.pSWFName, (uint8_t*)a1->mExporterInfo.SI.pPrefix, a1->mExporterInfo.SI.ExportFlags, 0);
     return self;
 }
 }   // namespace ns_Scaleform_GFx_MovieHeaderData_operator_assign
@@ -8714,7 +8656,6 @@ namespace ns_Scaleform_String_operator_eq {
 
 namespace Scaleform
 {
-
 // A reference-counted immutable string. The stored pointer is tagged: its low two bits name
 // the heap the characters were allocated from, so the character data is reached by clearing
 // them and stepping past the descriptor header.
@@ -8742,7 +8683,7 @@ public:
 
     const char* GetData() const
     {
-        return (const char*)(((unsigned __int64)HeapTypeBits & ~(unsigned __int64)3) + 0xc);
+        return (const char*)((HeapTypeBits & ~(unsigned __int64)3) + 0xc);
     }
 
 private:
@@ -8757,9 +8698,8 @@ private:
 bool String::operator==(const NoCaseKey& strKey) const
 {
     const String& rhs = *strKey.pStr;
-    return CompareNoCase(GetData(), (const char*)(((unsigned __int64)rhs.HeapTypeBits & ~(unsigned __int64)3) + 0xc)) == 0;
+    return CompareNoCase(GetData(), (const char*)((rhs.HeapTypeBits & ~(unsigned __int64)3) + 0xc)) == 0;
 }
-
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_String_operator_eq
 
@@ -8792,14 +8732,12 @@ size_t Scaleform::FixedSizeHash<Scaleform::Render::ShapeMeshProvider*>::operator
 int64_t Scaleform_FixedSizeHash_Scaleform_Render_ShapeMeshProvider_operator_call(uint64_t self,int64_t data)
 {
   int64_t value1;
-  int64_t value2;
-  int64_t value3;
 
-  value2 = 0x1505;
-  value3 = 8;
+  int64_t value2 = 0x1505;
+  int64_t value3 = 8;
   do {
-    value1 = value3 + -1;
-    value3 = value3 + -1;
+    value1 = value3 - 1;
+    --value3;
     value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + data);
   } while (value3 != 0);
   return value2;
@@ -8809,14 +8747,12 @@ int64_t Scaleform_FixedSizeHash_Scaleform_Render_ShapeMeshProvider_operator_call
 int64_t Scaleform_FixedSizeHash_Scaleform_GFx_ResourceId_operator_call(uint64_t self,int64_t data)
 {
   int64_t value1;
-  int64_t value2;
-  int64_t value3;
 
-  value2 = 0x1505;
-  value3 = 4;
+  int64_t value2 = 0x1505;
+  int64_t value3 = 4;
   do {
-    value1 = value3 + -1;
-    value3 = value3 + -1;
+    value1 = value3 - 1;
+    --value3;
     value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + data);
   } while (value3 != 0);
   return value2;
@@ -8905,7 +8841,7 @@ extern void Scaleform_ConstructorMov_DestructArray_SceneInfo(uint64_t, uint64_t)
 
 void* Scaleform_ArrayLH_scalar_deleting_dtor_MovieDataDef(ArrayLH_SceneInfo* argument1,uint32_t argument2)
 {
-  Scaleform_ConstructorMov_DestructArray_SceneInfo((uint64_t)(argument1->Data.Data), (uint64_t)(argument1->Data.Size));
+  Scaleform_ConstructorMov_DestructArray_SceneInfo((uint64_t)(argument1->Data.Data), argument1->Data.Size);
   ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1->Data.Data);
   if ((argument2 & 1) != 0) {
     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)argument1);
@@ -8921,9 +8857,7 @@ extern void operator_delete_BGSAIWorldLocation(uint64_t);
 
 int64_t Scaleform_HashNode_scalar_deleting_dtor_ShapeMeshProvider(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
-
-  value1 = *(int64_t *)(argument1 + 8);
+  int64_t value1 = *(int64_t *)(argument1 + 8);
   if (value1 != 0) {
     ((Callback1V)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + 0x10)))((uint64_t)(value1 + 0x10));
   }
@@ -9739,7 +9673,7 @@ void* Scaleform_ArrayDataBase_dtor_ImportData(ImportData*);
 ImportData* ImportData_ScalarDeletingDestructor(ImportData* self, int flags)
 {
     StringDataDesc* sub = (StringDataDesc*)(((unsigned __int64)self->SourceUrl) & 0xfffffffffffffffc);
-    if (_InterlockedDecrement((long*)&sub->RefCount) == 0)
+    if (_InterlockedDecrement(&sub->RefCount) == 0)
     {
         Scaleform_Memory_pGlobalHeap->Free(sub);
     }
@@ -10632,24 +10566,23 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(uint8_t *);
 
 uint8_t * Scaleform_GFx_MovieDataDef_LoadTaskData_AddNewResourceHandle(layout::MovieDataDef_LoadTaskData* self,uint8_t *a1,layout::ResourceId* rid)
 {
-    uint32_t v1;
     struct { uint8_t *v; } w_v2;
     struct { uint32_t *f0; uint8_t *f1; } m_s18;
 
-    v1 = self->ResIndexCounter;
+    uint32_t v1 = self->ResIndexCounter;
     *(uint32_t *)a1 = 1;
     *(uint32_t *)(a1 + 8) = v1;
-    self->ResIndexCounter = self->ResIndexCounter + 1;
-    w_v2.v = (uint8_t *)0x0;
+    ++self->ResIndexCounter;
+    w_v2.v = nullptr;
     if (self->LoadState < 2) {
         w_v2.v = reinterpret_cast<uint8_t*>(self);
         EnterCriticalSection((uint8_t *)(&self->ResourceLock));
     }
     m_s18.f0 = reinterpret_cast<uint32_t*>(rid);
     m_s18.f1 = a1;
-    ((Scaleform::HashSetBase *)((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x178)))->add((void *)((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x178)), *(Scaleform::NodeRef const *)((uint8_t *)&m_s18.f0), (uint64_t)(static_cast<uint32_t>(rid->Id) >> 8 ^ static_cast<uint32_t>(rid->Id)));
-    if (w_v2.v != (uint8_t *)0x0) {
-        LeaveCriticalSection((uint8_t *)(w_v2.v + 0x148));
+    ((Scaleform::HashSetBase *)(reinterpret_cast<uint8_t*>(self) + 0x178))->add((void *)(reinterpret_cast<uint8_t*>(self) + 0x178), *(Scaleform::NodeRef const *)((uint8_t *)&m_s18.f0), (uint64_t)(static_cast<uint32_t>(rid->Id) >> 8 ^ static_cast<uint32_t>(rid->Id)));
+    if (w_v2.v != nullptr) {
+        LeaveCriticalSection(w_v2.v + 0x148);
     }
     return a1;
 }
@@ -10809,14 +10742,11 @@ void Scaleform_GFx_MovieDefImpl_BindTaskData_AddResourceImportMovie(Scaleform::G
 
 // @f4 0x1421f6800  Scaleform/gfx/GFx_MovieDef.cpp:101
 namespace ns_Scaleform_GFx_DataAllocator_AllocIndividual {
-
 uint64_t * Scaleform_GFx_DataAllocator_AllocIndividual(int64_t self,unsigned __int64 bytes)
 {
-  uint64_t *value1;
-
-  value1 = (uint64_t *)
-           (*(Scaleform::MemoryHeap **)(self + 0x18))->Alloc((uint64_t)(bytes + 8), nullptr);
-  if (value1 == (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)
+           (*(Scaleform::MemoryHeap **)(self + 0x18))->Alloc(bytes + 8, nullptr);
+  if (value1 == nullptr) {
     return (uint64_t *)0x0;
   }
   *value1 = *(uint64_t *)(self + 0x10);
@@ -11845,14 +11775,11 @@ typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_HashsetCachedNodeEntry_Clear_ShapeMeshProvider(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self)
 {
-  layout::Render_ShapeMeshProvider* value1;
-
-  value1 = self->Value.Second.pObject;
+  layout::Render_ShapeMeshProvider* value1 = self->Value.Second.pObject;
   if (value1 != 0) {
     reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(value1) + 0x10)->Release();
   }
   self->NextInChain = 0xfffffffffffffffe;
-  return;
 }
 
 // @f4 0x1421f7ec0  Scaleform/kernel/sf_hash.h:1244
@@ -12199,7 +12126,11 @@ struct MemoryManager;
 struct Result;
 struct Arg1;
 struct Arg2;
-struct Arg3;
+namespace Scaleform {
+namespace GFx {
+struct FileOpener;
+}
+}
 struct Arg4;
 struct Allocator;
 
@@ -12207,11 +12138,11 @@ namespace Scaleform { class MemoryHeap; }
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern const char GFxMovieDataDefFileKeyInterface_Instance[];
 
-void* Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor(void* memory, Arg1* a1, Arg2* a2, Arg3* a3, Arg4* a4);
+void* Scaleform_GFx_GFxMovieDataDefFileKeyData_ctor(void* memory, Arg1* a1, Arg2* a2, Scaleform::GFx::FileOpener* a3, Arg4* a4);
 void Scaleform_GFx_ResourceKey_ctor_KeyInterface(Result* result, const char* name, void* value);
 void Scaleform_RefCountImpl_Release(void* value);
 
-Result* Scaleform_GFx_MovieDataDef_CreateMovieFileKey(Result* result, Arg1* pfilename, Arg2* modifyTime, Arg3* pfileOpener, Arg4* pimageCreator)
+Result* Scaleform_GFx_MovieDataDef_CreateMovieFileKey(Result* result, Arg1* pfilename, Arg2* modifyTime, Scaleform::GFx::FileOpener* pfileOpener, Arg4* pimageCreator)
 {
     Allocator* allocator = (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap));
     void* memory = (*(void* (__fastcall**)(Allocator*, int, int))(*reinterpret_cast<void***>(allocator) + 10))(allocator, 0x30, 0);
@@ -12675,9 +12606,8 @@ void Scaleform_GFx_MovieBindProcess_Execute(uint64_t self)
   int bindNextFrame;
 
   do {
-    bindNextFrame = (int)Scaleform_GFx_MovieBindProcess_BindNextFrame((uint64_t)(self));
+    bindNextFrame = (int)Scaleform_GFx_MovieBindProcess_BindNextFrame(self);
   } while (bindNextFrame == 1);
-  return;
 }
 
 // @f4 0x1421f8b30  Scaleform/gfx/GFx_MovieDef.cpp:2849
@@ -12810,33 +12740,30 @@ void Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource(layout::MovieDataDef
     uint64_t _Var1;
     int64_t noCaseKey;
     struct { uint8_t *v; } w_v3;
-    uint8_t *this_00;
-    uint8_t *home_8;
     struct { uint64_t f0; int64_t f1; } m_s28;
 
-    w_v3.v = (uint8_t *)0x0;
+    w_v3.v = nullptr;
     if (self->LoadState < 2) {
         w_v3.v = reinterpret_cast<uint8_t*>(self);
         EnterCriticalSection((uint8_t *)(&self->ResourceLock));
     }
-    this_00 = (uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x180);
+    uint8_t *this_00 = reinterpret_cast<uint8_t*>(self) + 0x180;
     Scaleform_StringHashLH_SetCaseInsensitive_GFx(this_00,symbol,hres);
-    home_8 = symbol;
+    uint8_t *home_8 = symbol;
     if (*(int64_t *)this_00 != 0) {
         _Var1 = Scaleform::String::BernsteinHashFunctionCIS((void const *)((uint8_t *)((int64_t)(*(uint64_t *)symbol & 0xfffffffffffffffc) + 0xc)), *(uint64_t *)(*(uint64_t *)symbol & 0xfffffffffffffffc) & 0x7fffffffffffffff, 0x1505);
         noCaseKey = Scaleform_HashSetBase_findIndexCore_ResourceHandle_NoCaseKey (this_00,(uint8_t *)&home_8, *(uint64_t *)(*(int64_t *)this_00 + 8) & _Var1);
         if (noCaseKey >= 0) goto LAB;
     }
-    this_00 = (uint8_t *)0x0;
+    this_00 = nullptr;
     noCaseKey = 0;
 LAB:
     m_s28.f1 = *(int64_t *)this_00 + (noCaseKey * 5 + 4) * 8;
     m_s28.f0 = rid;
-    Scaleform_HashSetBase_Set_ResourceId_StringLH ((uint8_t *)(&self->InvExports.mHash), (uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x188),(uint8_t *)&m_s28.f0);
-    if (w_v3.v != (uint8_t *)0x0) {
-        LeaveCriticalSection((uint8_t *)(w_v3.v + 0x148));
+    Scaleform_HashSetBase_Set_ResourceId_StringLH ((uint8_t *)(&self->InvExports.mHash), reinterpret_cast<uint8_t*>(self) + 0x188,(uint8_t *)&m_s28.f0);
+    if (w_v3.v != nullptr) {
+        LeaveCriticalSection(w_v3.v + 0x148);
     }
-    return;
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_ExportResource
 
@@ -13177,14 +13104,11 @@ typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_HashsetCachedNodeEntry_Free_ShapeMeshProvider(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self)
 {
-  layout::Render_ShapeMeshProvider* value1;
-
-  value1 = self->Value.Second.pObject;
+  layout::Render_ShapeMeshProvider* value1 = self->Value.Second.pObject;
   if (value1 != 0) {
     reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(value1) + 0x10)->Release();
   }
   self->NextInChain = 0xfffffffffffffffe;
-  return;
 }
 
 // @f4 0x1421f91e0  Scaleform/kernel/sf_hash.h:1250
@@ -13532,12 +13456,9 @@ void* Scaleform_Hash_Get_ResourceId(Container* container, const Scaleform::GFx::
 
 // @f4 0x1421f93c0  Scaleform/gfx/GFx_Loader.h:1438
 namespace ns_Scaleform_GFx_StateBag_GetAS2Support {
-
 uint64_t * Scaleform_GFx_StateBag_GetAS2Support(int64_t *argument1,uint64_t *argument2)
 {
-  uint64_t value1;
-
-  value1 = (uint64_t)((Scaleform::GFx::StateBag *)argument1)->GetStateAddRef(0x26);
+  uint64_t value1 = (uint64_t)((Scaleform::GFx::StateBag *)argument1)->GetStateAddRef(0x26);
   *argument2 = value1;
   return argument2;
 }
@@ -15083,12 +15004,10 @@ ResourceId MovieDefImpl::GetExportedResourceIdByName(const String& name) const
 // @f4 0x1421f9d70  Scaleform/gfx/GFx_MovieDef.h:1480
 int * Scaleform_GFx_MovieDefImpl_GetExporterInfo(layout::MovieDefImpl* self)
 {
-  int *value1;
-
-  value1 = (int *)(&self->pBindData.pObject->pDataDef.pObject->pData.pObject->Header.mExporterInfo)
+  int *value1 = (int *)(&self->pBindData.pObject->pDataDef.pObject->pData.pObject->Header.mExporterInfo)
   ;
   if (*value1 == 0) {
-    value1 = (int *)0x0;
+    value1 = nullptr;
   }
   return value1;
 }
@@ -15690,14 +15609,12 @@ Render::Rect<float> MovieDefImpl::GetFrameRect() const
 int64_t Scaleform_HashNode_GetHash_Render(int64_t self)
 {
   int64_t value1;
-  int64_t value2;
-  int64_t value3;
 
-  value2 = 0x1505;
-  value3 = 8;
+  int64_t value2 = 0x1505;
+  int64_t value3 = 8;
   do {
-    value1 = value3 + -1;
-    value3 = value3 + -1;
+    value1 = value3 - 1;
+    --value3;
     value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
   } while (value3 != 0);
   return value2;
@@ -15714,14 +15631,12 @@ uint64_t Scaleform_HashNode_GetHash_ResourceHandle(layout::HashNode_ResourceId_R
 int64_t Scaleform_HashNode_GetHash_StringLH(int64_t self)
 {
   int64_t value1;
-  int64_t value2;
-  int64_t value3;
 
-  value2 = 0x1505;
-  value3 = 4;
+  int64_t value2 = 0x1505;
+  int64_t value3 = 4;
   do {
-    value1 = value3 + -1;
-    value3 = value3 + -1;
+    value1 = value3 - 1;
+    --value3;
     value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
   } while (value3 != 0);
   return value2;
@@ -15877,10 +15792,8 @@ template<class A, class B, class C> struct HashNode {
 
 unsigned __int64 Scaleform::HashNode<Scaleform::GFx::ResourceId,Scaleform::StringLH,Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId> >::NodeRef::GetHash() const
 {
-    int64_t index;
-    uint64_t hash;
-    index = 8;
-    hash = 0x1505u;
+    int64_t index = 8;
+    uint64_t hash = 0x1505u;
     do {
         --index;
         hash = 0x1003f * hash + (((const uint8_t*)pFirst)[index]);
@@ -16034,10 +15947,9 @@ template<class T> inline T QLoad(const T& v) { return v; }
 
 uint64_t Scaleform_StringLH_HashNode_NodeRef::Scaleform_StringLH_HashNode_NodeRef_GetHash_uint()
 {
-    String* tagged;
-    tagged = (&this->pFirst)[0];
+    String* tagged = (&this->pFirst)[0];
     union { StringData* data; unsigned char pad_1[8]; }; data = (StringData*)((QLoad(tagged->tagged)) & ~3ULL);
-    return (uint64_t)(Scaleform_String_BernsteinHashFunctionCIS((&data->text)[0], (((&data->info))[0]) & 0x7fffffffffffffffULL, 0x1505));
+    return Scaleform_String_BernsteinHashFunctionCIS((&data->text)[0], ((&data->info)[0]) & 0x7fffffffffffffffULL, 0x1505);
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_NodeRef_GetHash_uint
 
@@ -16068,10 +15980,9 @@ template<class T> inline T QLoad(const T& v) { return v; }
 
 uint64_t Scaleform_StringLH_HashNode_NodeRef::Scaleform_StringLH_HashNode_NodeRef_GetHash_GFx()
 {
-    String* tagged;
-    tagged = (&this->pFirst)[0];
+    String* tagged = (&this->pFirst)[0];
     union { StringData* data; unsigned char pad_1[8]; }; data = (StringData*)((QLoad(tagged->tagged)) & ~3ULL);
-    return (uint64_t)(Scaleform_String_BernsteinHashFunctionCIS((&data->text)[0], (((&data->info))[0]) & 0x7fffffffffffffffULL, 0x1505));
+    return Scaleform_String_BernsteinHashFunctionCIS((&data->text)[0], ((&data->info)[0]) & 0x7fffffffffffffffULL, 0x1505);
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_NodeRef_GetHash_GFx
 
@@ -16142,9 +16053,7 @@ uint64_t Scaleform_GFx_GFxMovieDataDefFileKeyInterface_GetHashCode(void* unused,
 // @f4 0x1421fa9e0  Scaleform/gfx/GFx_MovieDef.cpp:2277
 uint64_t Scaleform_GFx_GFxMovieDefImplKey_GetHashCode(int64_t self)
 {
-  int64_t value1;
-
-  value1 = *(int64_t *)(self + 0x18);
+  int64_t value1 = *(int64_t *)(self + 0x18);
   return *(uint64_t *)(self + 0x10) ^
          ((*(uint64_t *)(self + 0x10) ^ *(uint64_t *)(value1 + 0x10) ^
           *(uint64_t *)(value1 + 0x18) ^ *(uint64_t *)(value1 + 0x20) ^ *(uint64_t *)(value1 + 0x30)
@@ -16158,9 +16067,7 @@ uint64_t Scaleform_GFx_GFxMovieDefImplKey_GetHashCode(int64_t self)
 // @f4 0x1421faa50  Scaleform/gfx/GFx_MovieDef.cpp:2308
 uint64_t Scaleform_GFx_GFxMovieDefImplKeyInterface_GetHashCode(uint64_t self,int64_t hdata)
 {
-  int64_t value1;
-
-  value1 = *(int64_t *)(hdata + 0x18);
+  int64_t value1 = *(int64_t *)(hdata + 0x18);
   return *(uint64_t *)(hdata + 0x10) ^
          ((*(uint64_t *)(hdata + 0x10) ^ *(uint64_t *)(value1 + 0x10) ^
           *(uint64_t *)(value1 + 0x18) ^ *(uint64_t *)(value1 + 0x20) ^ *(uint64_t *)(value1 + 0x30)
@@ -16785,12 +16692,10 @@ int Scaleform_GFx_MovieDefImpl_GetLoadingFrame(MovieDefImpl* apArg1)
 // @f4 0x1421faed0  Scaleform/gfx/GFx_MovieDef.cpp:787
 uint32_t Scaleform_GFx_MovieDataDef_LoadTaskData_GetMetadata(layout::MovieDataDef_LoadTaskData* self,int64_t pbuff,uint32_t buffSize)
 {
-  uint32_t value1;
-
   if (pbuff == 0) {
     return self->MetadataSize;
   }
-  value1 = self->MetadataSize;
+  uint32_t value1 = self->MetadataSize;
   if (buffSize < self->MetadataSize) {
     value1 = buffSize;
   }
@@ -16803,14 +16708,11 @@ uint32_t Scaleform_GFx_MovieDataDef_LoadTaskData_GetMetadata(layout::MovieDataDe
 // @f4 0x1421faf20  Scaleform/gfx/GFx_MovieDef.h:879
 uint32_t Scaleform_GFx_MovieDataDef_GetMetadata(layout::MovieDataDef* self,int64_t pbuff,uint32_t buffSize)
 {
-  layout::MovieDataDef_LoadTaskData* value1;
-  uint32_t value2;
-
-  value1 = self->pData.pObject;
+  layout::MovieDataDef_LoadTaskData* value1 = self->pData.pObject;
   if (pbuff == 0) {
     return value1->MetadataSize;
   }
-  value2 = value1->MetadataSize;
+  uint32_t value2 = value1->MetadataSize;
   if (buffSize < value1->MetadataSize) {
     value2 = buffSize;
   }
@@ -16823,14 +16725,11 @@ uint32_t Scaleform_GFx_MovieDataDef_GetMetadata(layout::MovieDataDef* self,int64
 // @f4 0x1421faf70  Scaleform/gfx/GFx_MovieDef.h:1490
 uint32_t Scaleform_GFx_MovieDefImpl_GetMetadata(layout::MovieDefImpl* self,int64_t pbuff,uint32_t buffSize)
 {
-  layout::MovieDataDef_LoadTaskData* value1;
-  uint32_t value2;
-
-  value1 = self->pBindData.pObject->pDataDef.pObject->pData.pObject;
+  layout::MovieDataDef_LoadTaskData* value1 = self->pBindData.pObject->pDataDef.pObject->pData.pObject;
   if (pbuff == 0) {
     return value1->MetadataSize;
   }
-  value2 = value1->MetadataSize;
+  uint32_t value2 = value1->MetadataSize;
   if (buffSize < value1->MetadataSize) {
     value2 = buffSize;
   }
@@ -17809,7 +17708,6 @@ void Scaleform_GFx_MovieDataDef_LoadTaskData_InitEmptyMovieDef(layout::MovieData
   self->InitActionsCnt = 0;
   LeaveCriticalSection((void *)(&self->PlaylistLock));
   Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState((uint64_t)(self), (uint64_t)(self->Header.FrameCount), (uint64_t)(2));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_InitEmptyMovieDef
 
@@ -17820,7 +17718,7 @@ namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyInterface_KeyEquals {
 namespace Scaleform {
 namespace GFx {
 
-class GFxResourceKey
+class ResourceKey
 {
 public:
     void* pKeyInterface;
@@ -17852,10 +17750,10 @@ struct FileKey
 class GFxMovieDataDefFileKeyInterface
 {
 public:
-    bool KeyEquals(const FileKey* pkey, const GFxResourceKey& key) const;
+    bool KeyEquals(const FileKey* pkey, const ResourceKey& key) const;
 };
 
-bool GFxMovieDataDefFileKeyInterface::KeyEquals(const FileKey* hdata, const GFxResourceKey& other) const
+bool GFxMovieDataDefFileKeyInterface::KeyEquals(const FileKey* hdata, const ResourceKey& other) const
 {
     if (this != other.pKeyInterface)
         return false;

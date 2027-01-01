@@ -134,19 +134,19 @@ uint32_t CombatInventoryItemSlot_GetSlotCount_Ref::CombatInventoryItemSlot_GetSl
 }
 
 // @f4 0x14104d8d0  game/ai/combat/CombatInventoryItem.cpp:146
-struct CombatInventoryItemSlot_GetSlotIndex_Object;
-uint32_t BGSEquipSlot_GetBaseSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* object, CombatInventoryItemSlot_GetSlotIndex_Object* other);
+struct BGSEquipSlot;
+uint32_t BGSEquipSlot_GetBaseSlotIndex(BGSEquipSlot* object, BGSEquipSlot* other);
 
 // Reasoned: BGSEquipSlot_GetBaseSlotIndex of the held object and another, unless they are the same (or there is none).
 struct CombatInventoryItemSlot_GetSlotIndex_Ref
 {
-    CombatInventoryItemSlot_GetSlotIndex_Object* pEquipSlot;
-    uint32_t CombatInventoryItemSlot_GetSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* apSlot) const;
+    BGSEquipSlot* pEquipSlot;
+    uint32_t CombatInventoryItemSlot_GetSlotIndex(BGSEquipSlot* apSlot) const;
 };
 
-uint32_t CombatInventoryItemSlot_GetSlotIndex_Ref::CombatInventoryItemSlot_GetSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* apSlot) const
+uint32_t CombatInventoryItemSlot_GetSlotIndex_Ref::CombatInventoryItemSlot_GetSlotIndex(BGSEquipSlot* apSlot) const
 {
-    CombatInventoryItemSlot_GetSlotIndex_Object* o = pEquipSlot;
+    BGSEquipSlot* o = pEquipSlot;
     if (o && o != apSlot)
         return BGSEquipSlot_GetBaseSlotIndex(o, apSlot);
     return 0;
@@ -708,12 +708,12 @@ void CombatInventoryItemComposite::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x14104de40  game/ai/combat/CombatInventoryItem.cpp:285
 namespace ns_CombatInventoryItemComposite_LoadGame {
-class CompositeLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(CompositeLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
-void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, CompositeLoadBuffer* buffer);                                   // loads the member at +0x10
-void CombatInventoryItemSlot_LoadGame(void* value, CompositeLoadBuffer* buffer);                                   // loads the member at +0x28
-void CombatFlagsT_int_LoadGame(void* value, CompositeLoadBuffer* buffer);                                   // loads the member at +0x24
-void BGSLoadGameBuffer_LoadFormID(CompositeLoadBuffer* buffer, uint32_t* formID);                              // reads a form ID
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
+void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x10
+void CombatInventoryItemSlot_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x28
+void CombatFlagsT_int_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x24
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* buffer, uint32_t* formID);                              // reads a form ID
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                            // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatInventoryItemComposite@@, a CombatInventoryItem); fields from this function
@@ -728,11 +728,11 @@ struct CombatInventoryItemComposite {
     void* pSecondaryItem;          // 38 (a form)
 };
 
-void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemComposite* item, CompositeLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemComposite* item, BGSLoadFormBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatInventoryItemComposite's vtable). Loads the base object,
 // the member at +0x10, the float at +0x20, the members at +0x28 and +0x24, then the form at +0x38 (read as an ID).
-void CombatInventoryItemComposite_LoadGame(CombatInventoryItemComposite* item, CompositeLoadBuffer* apLoadGameBuffer)
+void CombatInventoryItemComposite_LoadGame(CombatInventoryItemComposite* item, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject(item, apLoadGameBuffer);
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->unk10, apLoadGameBuffer);
@@ -1664,7 +1664,7 @@ float CombatInventoryItemRanged_GetEquipRange(FloatHolder* self)
 namespace ns_CombatInventoryItemRanged_CalculateScore {
 struct ItemForm;
 struct Ammunition;
-struct CombatContext;
+struct CombatController;
 
 struct TBO_InstanceData
 {
@@ -1698,9 +1698,9 @@ struct CombatInventoryItemRanged
 
 void BGSObjectInstance_ctor(ObjectInstance* destination, const ObjectInstance* source);
 void BGSObjectInstance_ctor_TESForm(ObjectInstance* destination, ItemForm* form, TBO_InstanceData* data);
-float CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT(CombatContext* context, ObjectInstance* instance, Ammunition* ammo, float range);
+float CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT(CombatController* context, ObjectInstance* instance, Ammunition* ammo, float range);
 
-float CombatInventoryItemRanged_CalculateScore(const CombatInventoryItemRanged* item, CombatContext* apCombatController)
+float CombatInventoryItemRanged_CalculateScore(const CombatInventoryItemRanged* item, CombatController* apCombatController)
 {
     Ammunition* ammo = item->pSecondaryItem;
     const float range = item->Range_fMaxRange;
@@ -2002,7 +2002,6 @@ extern "C" int32_t CombatInventoryItemRanged_GetEquipType(void* self, int32_t au
 
 // @f4 0x14104eda0  game/ai/combat/CombatInventoryItem.cpp:92
 namespace ns_CombatInventoryItemRanged_GetCategory {
-
 struct TBO_InstanceData
 {
     void* __vftable;
@@ -2034,7 +2033,7 @@ unsigned int CombatInventoryItemRanged_GetCategory(const CombatInventoryItemRang
     unsigned int category = isSecondary ? 5 : 0;
     if (pPtr != nullptr && _InterlockedDecrement(&pPtr->uiRefCount) == 0)
     {
-        ((void(__fastcall *)(TBO_InstanceData*, __int64))(void*)((void**)pPtr->__vftable)[0])(pPtr, 1);
+        ((void(__fastcall *)(TBO_InstanceData*, __int64))((void**)pPtr->__vftable)[0])(pPtr, 1);
     }
     return category;
 }
@@ -2501,11 +2500,11 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint8_t* CombatInventoryItemShield_Clone(uint8_t* self)
 {
-    if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x40), 0, false);
-    if (((uint64_t)allocate != (uint64_t)0)) {
+    if ((uint64_t)allocate != (uint64_t)0) {
         CombatInventoryItem_ctor(allocate, self);
         *(uint64_t*)(allocate) = (uint64_t)CombatInventoryItemShield_vftable;
         *(uint32_t*)(allocate + 0x38) = *(uint32_t *)&((fields::CombatInventoryItemShield *)self)->fMaxRange;
@@ -2873,13 +2872,13 @@ void* CombatInventoryItemOneHandedBlock_ctor_TESForm(CombatInventoryItemOneHande
 }   // namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm
 
 // @f4 0x14104f760  game/ai/combat/CombatInventoryItem.cpp:109
-struct Self14104f760 {
+struct CombatInventoryItemOneHandedBlock {
     void* f000; void* f008; void* f010; void* f018;
     float value;
 };
 
 // src: reasoned - float accessor at offset 0x20
-float CombatInventoryItemOneHandedBlock_CalculateScore(Self14104f760* self)
+float CombatInventoryItemOneHandedBlock_CalculateScore(CombatInventoryItemOneHandedBlock* self)
 {
     return self->value;
 }
@@ -2987,9 +2986,9 @@ uint64_t CombatInventoryItemTorch_ctor_TESForm(uint64_t self, uint64_t apItem, f
     *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
-    if (!(value82 == 0)) {
+    if (value82 != 0) {
         const uint32_t atomicValue1131 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value82)->value));
-        if (!(atomicValue1131 != 0)) {
+        if (atomicValue1131 == 0) {
             const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(value82);
             reinterpret_cast<TBO_InstanceData*>(value82)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
         }
@@ -3344,11 +3343,11 @@ void CombatInventoryItemTorch_SaveGame(CombatInventoryItemTorch* object, BGSSave
 
 // @f4 0x14104fef0  game/ai/combat/CombatInventoryItem.cpp:691
 namespace ns_CombatInventoryItemTorch_LoadGame {
-class TorchLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(TorchLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
-void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, TorchLoadBuffer* buffer);                                   // loads the member at +0x10
-void CombatInventoryItemSlot_LoadGame(void* value, TorchLoadBuffer* buffer);                                   // loads the member at +0x28
-void CombatFlagsT_int_LoadGame(void* value, TorchLoadBuffer* buffer);                                   // loads the member at +0x24
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
+void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x10
+void CombatInventoryItemSlot_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x28
+void CombatFlagsT_int_LoadGame(void* value, BGSLoadFormBuffer* buffer);                                   // loads the member at +0x24
 
 // src: RTTI (.?AVCombatInventoryItemTorch@@, a CombatInventoryItem); fields from this function
 struct CombatInventoryItemTorch {
@@ -3361,11 +3360,11 @@ struct CombatInventoryItemTorch {
     float fMaxRange;          // 38
 };
 
-void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemTorch* item, TorchLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatFormObject(CombatInventoryItemTorch* item, BGSLoadFormBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatInventoryItemTorch's vtable). Loads the base object,
 // the member at +0x10, the float at +0x20, the members at +0x28 and +0x24, then the float at +0x38.
-void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorch* item, TorchLoadBuffer* apLoadGameBuffer)
+void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorch* item, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject(item, apLoadGameBuffer);
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(item->unk10, apLoadGameBuffer);
@@ -4330,7 +4329,6 @@ public:
 
 void CombatInventoryItemMagic_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    uint32_t uieffectIndex;
     CombatObjectT_LoadGame_CombatFormObject();
     BGSObjectInstance_LoadGame_BGSLoadFormBuffer(self + 0x10, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x20, 4, 4);
@@ -4340,10 +4338,10 @@ void CombatInventoryItemMagic_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x40, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x44, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
-    uieffectIndex = 0;
+    uint32_t uieffectIndex = 0;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&uieffectIndex), 4, 4);
     const uint64_t callResult11 = reinterpret_cast<CombatInventoryItemMagic*>(self)->GetMagic();
-    if (!(callResult11 == 0)) {
+    if (callResult11 != 0) {
         const uint32_t value14 = uieffectIndex;
         const uint32_t value15 = *reinterpret_cast<const uint32_t*>(callResult11 + 0xa8);
         if (!(value15 <= value14)) {
@@ -4356,7 +4354,6 @@ void CombatInventoryItemMagic_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x38) = 0;
-    return;
 }
 }   // namespace ns_CombatInventoryItemMagic_LoadGame
 
@@ -4375,8 +4372,8 @@ uint32_t CombatInventoryItemMagic_GetEquipType(uint64_t self, uint64_t auiSlotIn
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x38);
-    if (!((value2 & 1) == 0)) {
-        if (!(static_cast<uint32_t>(auiSlotIndex) == 0)) {
+    if ((value2 & 1) != 0) {
+        if (static_cast<uint32_t>(auiSlotIndex) != 0) {
             return CombatInventoryItem::NONE;
         }
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x24);
@@ -4406,14 +4403,14 @@ uint64_t CombatInventoryItemStaff_GetMagic(uint64_t self)
     BGSObjectInstance_ctor(reinterpret_cast<uintptr_t>(&localState1), self + 0x10);
     const uint64_t value22 = localState1.value2;
     const uint64_t value12 = localState1.value1;
-    if (!(value22 == 0)) {
-        const uint32_t atomicValue351 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value22 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue351 != 0)) {
+    if (value22 != 0) {
+        const uint32_t atomicValue351 = reinterpret_cast<std::atomic<uint32_t>*>(value22 + 0x8)->fetch_sub(1) - 1;
+        if (atomicValue351 == 0) {
             const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value22);
             reinterpret_cast<TBO_InstanceData*>(value22)->Invoke(1);
         }
     }
-    if (!(value12 == 0)) {
+    if (value12 != 0) {
         const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value12 + 0xd0);
         result = value561;
     } else {
@@ -6026,7 +6023,6 @@ CombatInventoryItemComposite::CombatInventoryItemComposite() : Slot_Slot(0) {}
 // @f4 0x141051d70
 namespace ns_CombatInventoryItemGrenade_ctor {
 struct CombatInventoryItemGrenade;
-struct Arg1;
 
 struct CombatInventoryItemGrenade
 {
@@ -6037,20 +6033,13 @@ struct CombatInventoryItemGrenade
 	unsigned int fOptimalRange;
 };
 
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned __int64 pSecondaryItem;
-	unsigned __int64 Range;
-	unsigned int fOptimalRange;
-};
 
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 extern void* CombatInventoryItemGrenade_vftable[];
 void CombatInventoryItem_ctor();
 
-CombatInventoryItemGrenade* CombatInventoryItemGrenade_ctor(CombatInventoryItemGrenade* apThis, Arg1* apArg1)
+CombatInventoryItemGrenade* CombatInventoryItemGrenade_ctor(CombatInventoryItemGrenade* apThis, CombatInventoryItemGrenade* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemComposite_vftable;
@@ -6266,7 +6255,6 @@ CombatInventoryItemMelee::CombatInventoryItemMelee()
 // @f4 0x141051ee0
 namespace ns_CombatInventoryItemOneHandedBlock_ctor {
 struct CombatInventoryItemOneHandedBlock;
-struct Arg1;
 
 struct CombatInventoryItemOneHandedBlock
 {
@@ -6275,17 +6263,12 @@ struct CombatInventoryItemOneHandedBlock
 	unsigned int fMaxRange;
 };
 
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned int fMaxRange;
-};
 
 extern void* CombatInventoryItemShield_vftable[];
 extern void* CombatInventoryItemOneHandedBlock_vftable[];
 void CombatInventoryItem_ctor();
 
-CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_ctor(CombatInventoryItemOneHandedBlock* apThis, Arg1* apArg1)
+CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_ctor(CombatInventoryItemOneHandedBlock* apThis, CombatInventoryItemOneHandedBlock* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemShield_vftable;
@@ -6359,7 +6342,6 @@ CombatInventoryItemOneHandedBlock::CombatInventoryItemOneHandedBlock()
 // @f4 0x141051f80
 namespace ns_CombatInventoryItemRanged_ctor {
 struct CombatInventoryItemRanged;
-struct Arg1;
 
 struct CombatInventoryItemRanged
 {
@@ -6370,19 +6352,12 @@ struct CombatInventoryItemRanged
 	unsigned int fOptimalRange;
 };
 
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned __int64 pSecondaryItem;
-	unsigned __int64 Range;
-	unsigned int fOptimalRange;
-};
 
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 void CombatInventoryItem_ctor();
 
-CombatInventoryItemRanged* CombatInventoryItemRanged_ctor(CombatInventoryItemRanged* apThis, Arg1* apArg1)
+CombatInventoryItemRanged* CombatInventoryItemRanged_ctor(CombatInventoryItemRanged* apThis, CombatInventoryItemRanged* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemComposite_vftable;
@@ -6538,7 +6513,7 @@ void* CombatInventoryItemThrown_ctor(CombatInventoryItemThrown* self, const void
     CombatInventoryItem_ctor(self, pSrc);
 
     *(void**)self = CombatInventoryItemComposite_vftable;
-    *(void* *)&((fields::CombatInventoryItemThrown *)self)->pSecondaryItem = *(void**)((char*)pSrc + 0x38);
+    *&((fields::CombatInventoryItemThrown *)self)->pSecondaryItem = *(void**)((char*)pSrc + 0x38);
     *(void**)self = CombatInventoryItemRanged_vftable;
     *(void**)((char*)self + 0x40) = *(void**)((char*)pSrc + 0x40);
     *(uint32_t *)&((fields::CombatInventoryItemThrown *)self)->fOptimalRange = *(uint32_t*)((char*)pSrc + 0x48);

@@ -27,7 +27,6 @@ void hkaAnnotationTrack_dtor();
 void cleanupLoadedObjecthkaAnnotationTrack(void)
 {
     hkaAnnotationTrack_dtor();
-    return;
 }
 
 // @f4 0x141a68db0  Havok/common/base/container/array/hkarray.h:327

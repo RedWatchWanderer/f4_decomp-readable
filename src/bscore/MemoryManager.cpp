@@ -545,7 +545,7 @@ uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t ab
     if (!(static_cast<uint32_t>(auiIndex) >= static_cast<uint32_t>(value1))) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
-        if (!(value3 == 0)) {
+        if (value3 != 0) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
             return 1;
@@ -556,7 +556,7 @@ uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t ab
     if (!((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(value1)) >= static_cast<uint32_t>(value2))) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x418);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(value1))) * 8));
-        if (!(value4 == 0)) {
+        if (value4 != 0) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value4)->GetHeapStats(apStats);
             return 1;
@@ -646,7 +646,7 @@ uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeap
     if (!(static_cast<uint32_t>(auiDefaultHeapIndex) >= static_cast<uint32_t>(value1))) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiDefaultHeapIndex)) * 8));
-        if (!(value3 == 0)) {
+        if (value3 != 0) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
             return 1;
@@ -657,7 +657,7 @@ uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeap
     if (!((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(value1)) >= static_cast<uint32_t>(value2))) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x418);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(value1))) * 8));
-        if (!(value4 == 0)) {
+        if (value4 != 0) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value4)->GetHeapStats(apStats);
             return 1;
@@ -1831,14 +1831,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace MemoryManagement {
+class PMPEvent;
+}
 class BSTEventSource_MemoryManagement_PMPEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MemoryManagement_PMPEvent* source) = 0;
+    virtual int ProcessEvent(const MemoryManagement::PMPEvent* event, BSTEventSource_MemoryManagement_PMPEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1851,12 +1853,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_MemoryManagement_PMPEvent_Notify(const MemoryManagement::PMPEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MemoryManagement_PMPEvent::BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MemoryManagement_PMPEvent::BSTEventSource_MemoryManagement_PMPEvent_Notify(const MemoryManagement::PMPEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

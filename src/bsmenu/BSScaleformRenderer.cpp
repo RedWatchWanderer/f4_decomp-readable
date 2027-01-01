@@ -130,12 +130,12 @@ struct Base {
     virtual void a60();
     virtual void GetTextureManager();
 };
-struct Obj {
+struct BSScaleformRenderer {
     char m_pad[0x60];
     Base* spRenderConfig;
 };
 
-void BSScaleformRenderer_GetTextureManager(Obj* self) { self->spRenderConfig->GetTextureManager(); }
+void BSScaleformRenderer_GetTextureManager(BSScaleformRenderer* self) { self->spRenderConfig->GetTextureManager(); }
 
 // @f4 0x1422e72a0
 namespace ns_SFRenderBufferManager_scalar_deleting_dtor {

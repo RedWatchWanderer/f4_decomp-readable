@@ -425,8 +425,7 @@ void TESForm_dtor(TESPackage*);
 void TESPackage_dtor(TESPackage* apThis)
 {
 	apThis->pVtable = TESPackage_vftable;
-	TESDataHandler* v0;
-	v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+	TESDataHandler* v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
 	{
 	++apThis->uiRefCount;
@@ -438,9 +437,9 @@ void TESPackage_dtor(TESPackage* apThis)
 	v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	}
 	unsigned char u142 = TESDataHandler_IsFormIDCreated(v0, apThis->iFormID);
-	if ((unsigned char)u142)
+	if (u142)
 	{
-	apThis->PackData_iPackFlags = apThis->PackData_iPackFlags & 0xfffff7ff;
+	apThis->PackData_iPackFlags &= 0xfffff7ff;
 	}
 	TESPackage_ClearData(apThis);
 	PackageEventAction_dtor(&apThis->OnChange);
@@ -5912,16 +5911,16 @@ unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64, unsigned int);
 void TESPackage_Revert(TESPackage* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	unsigned char u142 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->iFormID);
-	if (!(unsigned char)u142)
+	if (!u142)
 	{
-	if ((apLoadGameBuffer->iOldChangeFlags & 0x80000000))
+	if (apLoadGameBuffer->iOldChangeFlags & 0x80000000)
 	{
-	apThis->PackData_iPackFlags = apThis->PackData_iPackFlags & 0xffff7fff;
+	apThis->PackData_iPackFlags &= 0xffff7fff;
 	}
 	unsigned int v0 = apLoadGameBuffer->iOldChangeFlags >> 0x1e;
-	if (((unsigned char)(v0) & 1))
+	if ((unsigned char)(v0) & 1)
 	{
-	apThis->PackData_iPackFlags = apThis->PackData_iPackFlags & 0xfffeffff;
+	apThis->PackData_iPackFlags &= 0xfffeffff;
 	}
 	}
 }
@@ -6821,7 +6820,7 @@ uint32_t GetObjectbyPackObjTypeFunctor_operator_call(uint64_t arg1, uint64_t arI
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arItem);
     const uint64_t callResult1 = TESPackage_FormMatchesPackageObjectType(value2, value1);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arItem);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value4;
         const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arItem);
@@ -6855,7 +6854,7 @@ int32_t Package_lambda_5246dfff_operator_call(void** owner)
 
 // @f4 0x14071ebd0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -6866,7 +6865,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int Package_lambda_7c768cf6_operator_call(void* self, Closable21e* apAlias)
+int Package_lambda_7c768cf6_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -7761,10 +7760,10 @@ void TESPackage::SandboxSetAllowConversation(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfffb;
+	PackData_iPackageSpecificFlags &= 0xfffb;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 4;
+	PackData_iPackageSpecificFlags |= 4;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowConversation
 
@@ -7783,10 +7782,10 @@ void TESPackage::SandboxSetAllowEating(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfffe;
+	PackData_iPackageSpecificFlags &= 0xfffe;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 1;
+	PackData_iPackageSpecificFlags |= 1;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowEating
 
@@ -7805,10 +7804,10 @@ void TESPackage::SandboxSetAllowFurniture(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xffef;
+	PackData_iPackageSpecificFlags &= 0xffef;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 0x10;
+	PackData_iPackageSpecificFlags |= 0x10;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowFurniture
 
@@ -7827,10 +7826,10 @@ void TESPackage::SandboxSetAllowIdleMarkers(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfff7;
+	PackData_iPackageSpecificFlags &= 0xfff7;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 8;
+	PackData_iPackageSpecificFlags |= 8;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowIdleMarkers
 
@@ -7849,10 +7848,10 @@ void TESPackage::SandboxSetAllowSleeping(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfffd;
+	PackData_iPackageSpecificFlags &= 0xfffd;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 2;
+	PackData_iPackageSpecificFlags |= 2;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowSleeping
 
@@ -7871,10 +7870,10 @@ void TESPackage::SandboxSetAllowWandering(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xffdf;
+	PackData_iPackageSpecificFlags &= 0xffdf;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 0x20;
+	PackData_iPackageSpecificFlags |= 0x20;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowWandering
 

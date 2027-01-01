@@ -1467,7 +1467,7 @@ unsigned __int64 MagicItemCreationHelpers_CreateNewEnchantment(unsigned __int64 
 	{
 	v0 = 0;
 	}
-	BGSCreatedObjectManager_InitEnchantment(v0, arEffectDataA, (unsigned char)((unsigned char)abWeapon));
+	BGSCreatedObjectManager_InitEnchantment(v0, arEffectDataA, (unsigned char)abWeapon);
 	TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_TESDataHandler, v0);
 	return v0;
 }

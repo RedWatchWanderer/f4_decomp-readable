@@ -313,11 +313,11 @@ int BSShaderPropertyLightData_GetNumberofShadowLights()
 }
 
 // @f4 0x1428b9c00  bsshader/BSShaderPropertyLightData.cpp:224
-struct Obj {
+struct BSShaderPropertyLightData {
     int uiLightListFence;
 };
 
-void BSShaderPropertyLightData_FenceAllLights(Obj* self) { self->uiLightListFence = 0; }
+void BSShaderPropertyLightData_FenceAllLights(BSShaderPropertyLightData* self) { self->uiLightListFence = 0; }
 
 // @f4 0x1428b9c10  bsshader/BSShaderPropertyLightData.cpp:236
 namespace ns_BSShaderPropertyLightData_RemoveFencedLights {

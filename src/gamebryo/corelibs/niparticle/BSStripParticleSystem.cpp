@@ -11,7 +11,6 @@ void NiParticleSystem_LoadBinary();
 void BSStripParticleSystem_LoadBinary(void)
 {
     NiParticleSystem_LoadBinary();
-    return;
 }
 
 // @f4 0x141c629c0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:82
@@ -20,7 +19,6 @@ void NiParticleSystem_LinkObject();
 void BSStripParticleSystem_LinkObject(void)
 {
     NiParticleSystem_LinkObject();
-    return;
 }
 
 // @f4 0x141c629d0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:87
@@ -29,7 +27,6 @@ void NiParticleSystem_RegisterStreamables();
 void BSStripParticleSystem_RegisterStreamables(void)
 {
     NiParticleSystem_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c629e0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:92
@@ -38,7 +35,6 @@ void NiParticleSystem_SaveBinary();
 void BSStripParticleSystem_SaveBinary(void)
 {
     NiParticleSystem_SaveBinary();
-    return;
 }
 
 // @f4 0x141c629f0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:97
@@ -47,7 +43,6 @@ void NiParticleSystem_IsEqual();
 void BSStripParticleSystem_IsEqual(void)
 {
     NiParticleSystem_IsEqual();
-    return;
 }
 
 // @f4 0x141c62ac0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:33
@@ -88,7 +83,6 @@ void BSGeometry_OnVisible();
 void BSStripParticleSystem_OnVisible(void)
 {
     BSGeometry_OnVisible();
-    return;
 }
 
 // @f4 0x141c62ba0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:43
@@ -118,7 +112,6 @@ void BSStripParticleSystem_CreateObject();
 void CreateNS_BSStripParticleSystem_Create(void)
 {
     BSStripParticleSystem_CreateObject();
-    return;
 }
 
 // @f4 0x141c62be0

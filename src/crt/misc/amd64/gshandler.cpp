@@ -49,12 +49,10 @@ extern "C" void __security_check_cookie(uintptr_t cookie);
 // src: PC_PDB_2019 0x1429376b0 (the CRT's GS cookie check for exception and unwind handlers)
 extern "C" void __GSHandlerCheckCommon(void* EstablisherFrame, _DISPATCHER_CONTEXT* DispatcherContext, _GS_HANDLER_DATA* GSHandlerData)
 {
-    char* CookieFrameBase;
     uintptr_t Cookie;
-    UNWIND_INFO_1429376b0* UnwindInfo;
     long CookieOffset;
 
-    CookieFrameBase = (char*)EstablisherFrame;
+    char* CookieFrameBase = (char*)EstablisherFrame;
     CookieOffset = GSHandlerData->u.CookieOffset & ~0x07;
     if (GSHandlerData->u.Bits.HasAlignment)
     {
@@ -63,7 +61,7 @@ extern "C" void __GSHandlerCheckCommon(void* EstablisherFrame, _DISPATCHER_CONTE
 
     Cookie = *(uintptr_t*)(CookieFrameBase + (int32_t)CookieOffset);
 
-    UnwindInfo = (UNWIND_INFO_1429376b0*)(DispatcherContext->FunctionEntry->UnwindData + DispatcherContext->ImageBase);
+    UNWIND_INFO_1429376b0* UnwindInfo = (UNWIND_INFO_1429376b0*)(DispatcherContext->FunctionEntry->UnwindData + DispatcherContext->ImageBase);
     char* CookieXorValue = (char*)EstablisherFrame;
     if (UnwindInfo->FrameRegister != 0)
     {

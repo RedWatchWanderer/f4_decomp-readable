@@ -110,14 +110,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDQuestVaultBoySwfName;
 class BSTEventSource_HUDQuestVaultBoySwfName;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDQuestVaultBoySwfName* source) = 0;
+    virtual int ProcessEvent(const HUDQuestVaultBoySwfName* event, BSTEventSource_HUDQuestVaultBoySwfName* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -130,12 +130,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDQuestVaultBoySwfName_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDQuestVaultBoySwfName_Notify(const HUDQuestVaultBoySwfName* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDQuestVaultBoySwfName::BSTEventSource_HUDQuestVaultBoySwfName_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDQuestVaultBoySwfName::BSTEventSource_HUDQuestVaultBoySwfName_Notify(const HUDQuestVaultBoySwfName* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -252,14 +252,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDTutorialTextEvent;
 class BSTEventSource_HUDTutorialTextEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDTutorialTextEvent* source) = 0;
+    virtual int ProcessEvent(const HUDTutorialTextEvent* event, BSTEventSource_HUDTutorialTextEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -272,12 +272,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDTutorialTextEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDTutorialTextEvent_Notify(const HUDTutorialTextEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDTutorialTextEvent::BSTEventSource_HUDTutorialTextEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDTutorialTextEvent::BSTEventSource_HUDTutorialTextEvent_Notify(const HUDTutorialTextEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -394,14 +394,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ShowingExperienceEvent;
 class BSTEventSource_ShowingExperienceEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingExperienceEvent* source) = 0;
+    virtual int ProcessEvent(const ShowingExperienceEvent* event, BSTEventSource_ShowingExperienceEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -414,12 +414,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ShowingExperienceEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ShowingExperienceEvent_Notify(const ShowingExperienceEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ShowingExperienceEvent::BSTEventSource_ShowingExperienceEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingExperienceEvent::BSTEventSource_ShowingExperienceEvent_Notify(const ShowingExperienceEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

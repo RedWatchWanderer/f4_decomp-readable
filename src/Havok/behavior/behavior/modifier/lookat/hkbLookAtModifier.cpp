@@ -143,29 +143,22 @@ hkbLookAtModifier::hkbLookAtModifier() :
 // @f4 0x141eec800  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.cpp:52
 namespace ns_hkbLookAtModifier_ctor_2 {
 struct hkbLookAtModifier;
-struct Object2;
 
 struct hkbLookAtModifier
 {
-    uint8_t pad0[0x50];
-    unsigned char m_enable; // +0x50
-    uint8_t pad51[0xf];
-    unsigned char m60; // +0x60
+    void* m0;
+    char pad08[0x48];
+    unsigned char m_enable;
+    char pad51[0xf];
+    unsigned char m60;
+    char pad61[0x75];
+    unsigned char m_isTargetInsideLimitCone;
+    char padd7[0x9];
+    __m128 m_lookAtLastTargetWS;
+    float m_lookAtWeight;
+    char padf4[0xc];
 };
 
-struct Object2
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x48];
-    unsigned char m_enable; // +0x50
-    uint8_t pad51[0xf];
-    unsigned char m60; // +0x60
-    uint8_t pad61[0x75];
-    unsigned char m_isTargetInsideLimitCone; // +0xd6
-    uint8_t padd7[0x9];
-    __m128 m_lookAtLastTargetWS; // +0xe0
-    float m_lookAtWeight; // +0xf0
-};
 
 
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -174,7 +167,7 @@ extern unsigned char hkbLookAtModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
 void hkbNode_ctor(void*, void*);
 
-void* hkbLookAtModifier_ctor(Object2* apArg1, hkbLookAtModifier* mod)
+void* hkbLookAtModifier_ctor(hkbLookAtModifier* apArg1, hkbLookAtModifier* mod)
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
@@ -282,15 +275,12 @@ extern void hkbLookAtModifier_ctor(uint64_t, uint64_t);
 
 void hkbLookAtModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x100);
   if (value1 == 0) {
     return;
   }
-  hkbLookAtModifier_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbLookAtModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbLookAtModifier_cloneNode
 

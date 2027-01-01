@@ -251,7 +251,6 @@ void hkPackfileWriter_sectionTagToIndex();
 void hkPackfileWriter_addSection(void)
 {
     hkPackfileWriter_sectionTagToIndex();
-    return;
 }
 
 // @f4 0x1417c6a00  Havok/common/serialize/packfile/hkPackfileWriter.cpp:290

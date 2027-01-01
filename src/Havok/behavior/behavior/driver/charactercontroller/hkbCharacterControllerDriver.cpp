@@ -274,7 +274,7 @@ bool hkbCharacterControllerDriver::isSupported()
 
 // @f4 0x14198c4d0  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:210
 // An object whose word at 0x50 is handed out by address.
-struct Word50Holder
+struct hkbCharacterControllerDriver
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
@@ -289,7 +289,7 @@ struct Word50Holder
     uint64_t unk50; // 050
 };
 
-uint64_t* hkbCharacterControllerDriver_getSupportingNormal(Word50Holder* object)
+uint64_t* hkbCharacterControllerDriver_getSupportingNormal(hkbCharacterControllerDriver* object)
 {
     return &object->unk50;
 }
@@ -321,9 +321,8 @@ static inline void HkRemoveReference(void* p)
     o = (HkReferencedObject*)p;
     if ((0xffff & (o->m8 >> 16)) != 0)
     {
-        long* word;
         long oldVal, newVal;
-        word = (long*)&o->m8;
+        long* word = (long*)&o->m8;
         do
         {
             oldVal = *word;

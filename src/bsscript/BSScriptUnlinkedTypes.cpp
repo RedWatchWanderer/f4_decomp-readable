@@ -1505,8 +1505,8 @@ extern uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 void BSScript_UnlinkedTypes_Function_GetLocal(int64_t self,uint64_t auiIndex,uint64_t arsName,uint64_t arsType)
 {
-  BSFixedString_operator_assign((uint64_t)(arsName), (uint64_t)(*(int64_t *)(self + 0x68) + (auiIndex & 0xffffffff) * 8));
-  BSFixedString_operator_assign((uint64_t)(arsType), (uint64_t)(*(int64_t *)(self + 0x88) + (auiIndex & 0xffffffff) * 8));
+  BSFixedString_operator_assign(arsName, *(int64_t *)(self + 0x68) + (auiIndex & 0xffffffff) * 8);
+  BSFixedString_operator_assign(arsType, *(int64_t *)(self + 0x88) + (auiIndex & 0xffffffff) * 8);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_GetLocal
 
@@ -1776,7 +1776,6 @@ void BSScript_UnlinkedTypes_Object_dtor(int64_t self)
   BSFixedString_dtor((uint64_t)(self + 0x18));
   BSFixedString_dtor((uint64_t)(self + 0x10));
   BSFixedString_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Object_dtor
 
@@ -1786,9 +1785,9 @@ uint32_t BSScript_UnlinkedTypes_CountInstructionInfo_operator_call(uint64_t arg1
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 6);
     *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(auiNumArguments);
     *reinterpret_cast<uint32_t*>(arg1 + 0x14) = 0;
-    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeOpcode)) < static_cast<int32_t>(0x14))) {
-        if (!(static_cast<int32_t>(static_cast<uint32_t>(aeOpcode)) <= static_cast<int32_t>(0x16))) {
-            if (!(static_cast<int32_t>(static_cast<uint32_t>(aeOpcode)) > static_cast<int32_t>(0x19))) {
+    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeOpcode)) < 0x14)) {
+        if (!(static_cast<int32_t>(static_cast<uint32_t>(aeOpcode)) <= 0x16)) {
+            if (!(static_cast<int32_t>(static_cast<uint32_t>(aeOpcode)) > 0x19)) {
                 *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 9);
                 return BSContainer::Continue;
             }
@@ -2400,19 +2399,15 @@ void BSFixedString_operator_shl(uint64_t, uint64_t);
 void BSScriptUnlinkedTypes_lambda_642ffada_operator_call(uint64_t *self,uint64_t arsError)
 
 {
-  uint64_t string;
-  uint64_t string2;
-  uint64_t string3;
   uint8_t serrorText [1024];
   uint8_t serrorString [1024];
 
-  string = BSFixedString_QString((uint64_t)(self[2]));
-  string2 = BSFixedString_QString((uint64_t)(self[1]));
-  string3 = BSFixedString_QString((uint64_t)(*self));
-  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)("Failed to find variable %s used in %s.%s()"),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  uint64_t string = BSFixedString_QString(self[2]);
+  uint64_t string2 = BSFixedString_QString(self[1]);
+  uint64_t string3 = BSFixedString_QString(*self);
+  BSsprintf_char_uint64((uint64_t)(serrorText),(uint64_t)(0x400),(uint64_t)("Failed to find variable %s used in %s.%s()"),string3,string2,string);
   BSScript_FormatError_BSScriptErrorLogger((uint64_t)(serrorText),(uint64_t)(2),(uint64_t)(serrorString),(uint64_t)(0x400));
-  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(serrorString));
-  return;
+  BSFixedString_operator_shl(arsError,(uint64_t)(serrorString));
 }
 }   // namespace ns_BSScriptUnlinkedTypes_lambda_642ffada_operator_call
 
@@ -2590,17 +2585,14 @@ void BSFixedString_operator_shl(uint64_t, uint64_t);
 void BSScriptUnlinkedTypes_lambda_a2cee023_operator_call(uint64_t *self,uint64_t arError)
 
 {
-  uint64_t string;
-  uint64_t string2;
   uint8_t errorText [1024];
   uint8_t errorString [1024];
 
-  string = BSFixedString_QString((uint64_t)(self[1]));
-  string2 = BSFixedString_QString((uint64_t)(*self));
-  BSsprintf_char_uint64((uint64_t)(errorText),(uint64_t)(0x400),(uint64_t)("%s.%s() is flagged as a non-normal function. Native functions must be normal."),(uint64_t)(string2),(uint64_t)(string));
+  uint64_t string = BSFixedString_QString(self[1]);
+  uint64_t string2 = BSFixedString_QString(*self);
+  BSsprintf_char_uint64((uint64_t)(errorText),(uint64_t)(0x400),(uint64_t)("%s.%s() is flagged as a non-normal function. Native functions must be normal."),string2,string);
   BSScript_FormatError_BSScriptErrorLogger((uint64_t)(errorText),(uint64_t)(2),(uint64_t)(errorString),(uint64_t)(0x400));
-  BSFixedString_operator_shl((uint64_t)(arError),(uint64_t)(errorString));
-  return;
+  BSFixedString_operator_shl(arError,(uint64_t)(errorString));
 }
 
 // @f4 0x14278fec0  bsscript/BSScriptUnlinkedTypes.cpp:1842
@@ -4166,16 +4158,15 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint64_t BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_ctor(uint8_t* self)
 {
-    uint8_t* threadScrapHeap;
     *(uint64_t*)(self) = (uint64_t)BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_vftable;
     ((uint32_t*)(self + 0x8))[0] = 0;
     *(uint64_t*)(self + 0x1c) = (uint64_t)0;
     *(uint32_t*)(self + 0x24) = 0;
     *(uint64_t*)(self + 0x28) = (uint64_t)BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
-    if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    uint8_t* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
     *(uint64_t*)(self + 0x30) = (uint64_t)threadScrapHeap;
     ((uint64_t*)(self + 0x38))[0] = (uint64_t)0;
     return (uint64_t)self;
@@ -4223,7 +4214,7 @@ void* BSScript_Internal_NativeFunctionStub_CreationParameters_ctor(CreationParam
     apArg1->uiUserFlags = 0;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -4308,16 +4299,14 @@ uint64_t *
 BSScript_UnlinkedTypes_UnpackInstructionsFunctor_ctor(uint64_t *self,uint64_t arOutputStream,uint64_t aInstructionOffsetMap,uint32_t auiNumInstructions)
 
 {
-  uint64_t threadScrapHeap;
-
   self[1] = arOutputStream;
   self[2] = aInstructionOffsetMap;
   *(uint32_t *)(self + 3) = auiNumInstructions;
   *self = (uint64_t)BSScript_UnlinkedTypes_UnpackInstructionsFunctor_vftable;
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
+  uint64_t threadScrapHeap = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
   self[4] = threadScrapHeap;
   self[5] = 0;
   self[6] = 0;
@@ -5762,7 +5751,7 @@ InstructionBuilder* BSScript_UnlinkedTypes_InstructionBuilder_scalar_deleting_dt
 
     if (flags & 1) {
         if ((*&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), (int*)(&MemoryManager_Instance_uiinitFence));
+            MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate((void*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)object, false);
     }
 
@@ -6211,7 +6200,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3215cdc4_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -6278,7 +6267,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3e02586c_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -6330,7 +6319,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3f09d96f_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -6477,7 +6466,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f2b91fcc_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

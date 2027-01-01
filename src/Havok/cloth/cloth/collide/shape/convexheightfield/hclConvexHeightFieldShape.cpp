@@ -221,13 +221,13 @@ struct FadeSource
 	float m_range;
 };
 
-struct PositionAndRadius
+struct hclConvexHeightFieldShape_BoundingVolume
 {
 	__m128 m_position;
 	__m128 m_radiusSquared;
 };
 
-PositionAndRadius& hclConvexHeightFieldShape_BoundingVolume_ctor(PositionAndRadius& a_result, FadeSource* a_source, const __m128& a_radius, const void* a_input)
+hclConvexHeightFieldShape_BoundingVolume& hclConvexHeightFieldShape_BoundingVolume_ctor(hclConvexHeightFieldShape_BoundingVolume& a_result, FadeSource* a_source, const __m128& a_radius, const void* a_input)
 {
 	Transform transform;
 	transform.hkTransformf_setMulMulInverse(a_input, &a_source->m_frame60);

@@ -935,7 +935,7 @@ void BGSStoryManager::ClearData()
 }
 
 // @f4 0x1407ef380  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -946,7 +946,7 @@ struct Owner6 {
 };
 
 // BGSStoryManager_lambda_91f50bad_operator_call: notify the optional object, then report success.
-int BGSStoryManager_lambda_91f50bad_operator_call(void* self, Owner6* apAlias)
+int BGSStoryManager_lambda_91f50bad_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;

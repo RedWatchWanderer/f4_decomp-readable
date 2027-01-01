@@ -6873,7 +6873,7 @@ void CallbackBind::Invoke()
         g.arg = arg;
         if (g.fn) g.fn(g.arg);
     }
-    void* target = (char*)m_table458 + (int64_t)(int)m_idx468;
+    void* target = (char*)m_table458 + (int64_t)m_idx468;
     void* p8 = m_ptr8;
     Slots s = { &m_arg, &m_out30 };
     m_vfn460(target, p8, s.arg, ptr28, s.out);

@@ -203,13 +203,12 @@ void BGSAutoWeaponSoundDef_InitItem(int64_t self,int64_t apOwner)
   BGSSoundDescriptor_InitItem();
   if (((*(int64_t *)&((fields::BGSAutoWeaponSoundDef *)self)->pBaseDescriptor != 0) &&
       (buffer8[0] = *(int *)(self + 0x18), buffer8[0] != 0)) && (apOwner != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
-    TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
+    value1 = TESForm_GetFile((uint64_t)(apOwner), 0xffffffff);
+    TESForm_AddCompileIndex((uint64_t)(buffer8), value1);
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
-    value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundDescriptorForm_RTTI_Type_Descriptor), (int)(0));
+    value1 = (uint64_t)__RTDynamicCast((void *)(value1), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundDescriptorForm_RTTI_Type_Descriptor), 0);
     *(uint64_t *)&((fields::BGSAutoWeaponSoundDef *)self)->pBaseDescriptor = value1;
   }
-  return;
 }
 
 // @f4 0x1402cb810  shared/tesforms/gameplay/BGSAutoWeaponSoundDef.cpp:190
@@ -496,51 +495,27 @@ extern "C" bool BGSAutoWeaponSoundDef_DoGetMultiResolves(const BGSAutoWeaponSoun
 namespace ns_BSTArray_ConstructItems_BGSAutoWeaponSoundDef {
 struct BSTArray_BGSAutoWeaponSoundDef_RateOfFireData { void* pBuffer; };   // the members used here
 struct RateOfFireData { unsigned int uiFireRate; layout::BSResource_ID FileID; };   // the members used here
-
 void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(BSTArray_BGSAutoWeaponSoundDef_RateOfFireData* self,uint64_t aiStartIndex,uint32_t aiCount,RateOfFireData* aP0)
-
 {
-
-  uint32_t *destination1;
-
   uint32_t *destination2;
-
   uint64_t value3;
-
-  destination1 = (uint32_t *)((aiStartIndex & 0xffffffff) * 0x10 + reinterpret_cast<int64_t>(self->pBuffer));
+  uint32_t *destination1 = (uint32_t *)((aiStartIndex & 0xffffffff) * 0x10 + reinterpret_cast<int64_t>(self->pBuffer));
 
   if (aiCount != 0) {
-
     destination2 = destination1 + 3;
-
     value3 = (uint64_t)aiCount;
-
     do {
-
-      if (destination1 != (uint32_t *)0x0) {
-
+      if (destination1 != nullptr) {
         *destination1 = aP0->uiFireRate;
-
         destination2[-2] = aP0->FileID.uiFile;
-
         destination2[-1] = aP0->FileID.uiExt;
-
         *destination2 = aP0->FileID.uiDir;
-
       }
-
-      destination1 = destination1 + 4;
-
-      destination2 = destination2 + 4;
-
-      value3 = value3 - 1;
-
+      destination1 += 4;
+      destination2 += 4;
+      --value3;
     } while (value3 != 0);
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSAutoWeaponSoundDef
 

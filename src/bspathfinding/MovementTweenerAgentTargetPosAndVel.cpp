@@ -325,7 +325,7 @@ void* MovementTweenerAgentTargetPosAndVel_QClassAgentType()
 {
     if ((S4_MovementTweenerAgentTargetPosAndVel & 1) == 0)
     {
-        S4_MovementTweenerAgentTargetPosAndVel = S4_MovementTweenerAgentTargetPosAndVel | 1;
+        S4_MovementTweenerAgentTargetPosAndVel |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentTargetPosAndVel, "Target Pos and Vel");
         atexit_atonexit(atexit_MovementTweenerAgentTargetPosAndVel_QClassAgentType_typeString);
     }
