@@ -2177,39 +2177,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
 class TESFile;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 // One slot of the global reference handle table (names are guesses).
@@ -2379,34 +2346,6 @@ public:
     virtual ~TESForm();
 
     void* formFields[3];
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
 };
 
 // A reference handle (index and age bits).

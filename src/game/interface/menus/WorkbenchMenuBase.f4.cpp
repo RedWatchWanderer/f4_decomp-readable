@@ -450,15 +450,6 @@ class BSPointerHandle : public Handle
 };
 
 // src: PDB 1.10.155 (member, the conversion, operator->)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 

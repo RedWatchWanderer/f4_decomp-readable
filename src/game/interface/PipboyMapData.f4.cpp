@@ -3133,25 +3133,6 @@ inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
 }
 
 // src: PDB 1.10.155 (class template NiPointer: member, constructors, destructor, conversion and operator->)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The kit's BSUntypedPointerHandle_21_5.h and BSPointerHandle.h are flag-only under Q5 and declare no members, so private
 // stand-ins carry the PDB's members this function needs; BSPointerHandle's copy constructor makes a handle argument or
@@ -3617,25 +3598,6 @@ inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
 }
 
 // src: PDB 1.10.155 (class template NiPointer: member, constructors, destructor, conversion and operator->)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The kit's BSUntypedPointerHandle_21_5.h and BSPointerHandle.h are flag-only under Q5 and declare no members, so private
 // stand-ins carry the PDB's members this function needs; BSPointerHandle's copy constructor makes a handle argument or

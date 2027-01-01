@@ -730,11 +730,6 @@ public:
 };
 class TESWaterForm;
 
-template <class T> class NiPointer {
-public:
-    T *m_pObject;
-};
-
 template <class T> class BSTSmartPointer {
 public:
     T *pPointer;
@@ -5987,20 +5982,6 @@ class TESWaterNormals : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        T* pointer = other.m_pObject;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        m_pObject = pointer;
-    }
-
-    T* m_pObject;
-};
 
 // BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>
 struct TESWaterNormalsNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -6038,20 +6019,6 @@ class TESWaterReflections : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        T* pointer = other.m_pObject;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        m_pObject = pointer;
-    }
-
-    T* m_pObject;
-};
 
 // BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>
 struct TESWaterReflectionsNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {

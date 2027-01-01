@@ -4659,13 +4659,6 @@ void Lock::WithReadLock(void* arg) {
 namespace ns_BSResource_REntryCache_PollStateImpl {
 class NiTexture;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* ptr;
-};
-
 namespace BSTextureDB
 {
     struct DBTraits

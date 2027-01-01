@@ -2527,29 +2527,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* object) : m_pObject(object)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
-
 // Opaque sub-object at offset 0x48 of a reference.
 struct IAnimationGraphManagerHolder
 {
@@ -3493,39 +3470,6 @@ class HitData;
 class TESObjectREFR;
 class GrenadeProjectile;
 class bhkNPCollisionObject;
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = apObject;
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject; // 00
-};
 
 extern __m128 DirectX_g_XMInfinity;
 

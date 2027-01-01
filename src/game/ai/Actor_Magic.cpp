@@ -42,6 +42,7 @@
 #include "enums/PROCESS_TYPE.h"
 #include "layout/Actor.h"
 #include "layout/BGSObjectInstance.h"
+#include "NiPointer.h"
 
 // @f4 0x140e10680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Magic_lambda_3917b636_operator_call {
@@ -4229,12 +4230,6 @@ public:
     char referenceComponents[0xe0-0x30];
     TESBoundObject* pObjectReference;
     char loadedReferenceData[0x28];
-};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
 };
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle&, NiPointer<TESObjectREFR>&);
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {

@@ -5072,26 +5072,6 @@ public:
 
 
 // src: PC_PDB_2019 (class key)
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            T* old = m_pObject;
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class key)
 class BSIntrusiveRefCounted {

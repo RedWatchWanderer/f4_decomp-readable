@@ -3677,18 +3677,6 @@ protected:
 
 class Archive : public BSFile, public NiRefObject {};
 
-template<class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-private:
-    T* ptr;
-};
-
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
     void DestructItems(unsigned aiStartIndex, unsigned aiCount);

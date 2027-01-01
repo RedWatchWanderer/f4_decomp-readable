@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <new>
 #include "shared/BSTHashMapTraits.h"
+#include "NiPointer.h"
 
 // @f4 0x140fa3000  game/ai/combat/BarrierProjectile.cpp:144
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -77,26 +78,6 @@ public:
 
 
 // src: reasoned (Gamebryo intrusive smart pointer NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = nullptr) : m_pObject(apObject)
-	{
-		if (m_pObject)
-			m_pObject->IncRefCount();
-	}
-	~NiPointer()
-	{
-		T* pObject = m_pObject;
-		if (pObject)
-			pObject->DecRefCount();
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;  // 00
-};
 
 class NiAVObject : public NiObjectNET
 {

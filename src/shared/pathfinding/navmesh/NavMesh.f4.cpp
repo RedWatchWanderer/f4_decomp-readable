@@ -35,6 +35,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSNavmeshVertex.h"
 #include "types/BSNavmeshTriangle.h"
+#include "NiPointer.h"
 
 // @f4 0x14073e2b0  shared/pathfinding/navmesh/NavMesh.cpp:513
 namespace ns_NavMesh_DeleteDoorPortalFromArray {
@@ -45,8 +46,6 @@ public:
     T& operator[](unsigned index) { return static_cast<T*>(data)[index]; }
     void RemoveFast(unsigned index, unsigned count);
 };
-
-template <class T> class NiPointer;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -83,41 +82,6 @@ public:
             DeleteSelf();
     }
 };
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
-
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };

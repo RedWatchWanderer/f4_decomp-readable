@@ -7825,12 +7825,6 @@ namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_RemoveAt {
 class BGSDecalNode;
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -7875,12 +7869,6 @@ namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveAt {
 class BSTempEffect;
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -8037,17 +8025,6 @@ namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_RemoveFast_ui
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
-
 class BGSDecalNode : public NiRefObject {};
 template <class T, class Allocator> class BSTArray;
 template <> class BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>
@@ -8130,17 +8107,6 @@ BSTArrayIterator_NiPointer_BSTempEffect SmartPtrArray::BSTArray_NiPointer_BSTemp
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveFast_uint {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class BSTempEffect : public NiRefObject {};
 template <class T, class Allocator> class BSTArray;
