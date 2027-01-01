@@ -345,49 +345,47 @@ extern "C" void* (__stdcall *imp_VirtualAlloc)(void*, uintptr_t, uintptr_t, uint
 
 Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecommit)
 {
-    void* value3 = auiPrecommit;
-    void* value2 = auiSize;
-    Store* result = apArg1;
-    IMemoryStoreBase_ctor(result, value2, value3);
+    Store* value1 = apArg1;
+    IMemoryStoreBase_ctor(value1, auiSize, auiPrecommit);
     int zero = 0;
-    *(void**)result = CompactingStore_Store_vftable;
-    (&result->Lock)[0] = zero;
-    (&result->pAllocBase)[0] = (CompactingStore_FreeBlock*)(uintptr_t)zero;
-    (&result->pAllocEndMin)[0] = (void*)(uintptr_t)zero;
-    (&result->pAllocEnd)[0] = (void*)(uintptr_t)zero;
-    (&result->pStoreEnd)[0] = (void*)(uintptr_t)zero;
-    (&result->pLastBlock)[0] = (void*)(uintptr_t)zero;
-    (&result->pCurrentFree)[0] = (void*)(uintptr_t)zero;
-    (&result->pNextMerge)[0] = (void*)(uintptr_t)zero;
-    (&result->pStoreBlockMin)[0] = (void*)(uintptr_t)zero;
-    (&result->pNextStoreBlock)[0] = (void*)(uintptr_t)zero;
-    (&result->pFreeStoreBlockList)[0] = (void*)(uintptr_t)zero;
+    *(void**)value1 = CompactingStore_Store_vftable;
+    (&value1->Lock)[0] = zero;
+    (&value1->pAllocBase)[0] = (CompactingStore_FreeBlock*)(uintptr_t)zero;
+    (&value1->pAllocEndMin)[0] = (void*)(uintptr_t)zero;
+    (&value1->pAllocEnd)[0] = (void*)(uintptr_t)zero;
+    (&value1->pStoreEnd)[0] = (void*)(uintptr_t)zero;
+    (&value1->pLastBlock)[0] = (void*)(uintptr_t)zero;
+    (&value1->pCurrentFree)[0] = (void*)(uintptr_t)zero;
+    (&value1->pNextMerge)[0] = (void*)(uintptr_t)zero;
+    (&value1->pStoreBlockMin)[0] = (void*)(uintptr_t)zero;
+    (&value1->pNextStoreBlock)[0] = (void*)(uintptr_t)zero;
+    (&value1->pFreeStoreBlockList)[0] = (void*)(uintptr_t)zero;
     uint32_t currentThreadId = imp_GetCurrentThreadId();
-    (&result->uiAllocated)[0] = (void*)(uintptr_t)zero;
-    (&result->uiNumAllocatedBlocks)[0] = zero;
-    (&result->uiFree)[0] = (void*)(uintptr_t)zero;
-    *(void**)((uint8_t*)result + 0x290) = (void*)(uintptr_t)zero;
-    (&result->CurrentThread)[0] = (int)currentThreadId;
+    (&value1->uiAllocated)[0] = (void*)(uintptr_t)zero;
+    (&value1->uiNumAllocatedBlocks)[0] = zero;
+    (&value1->uiFree)[0] = (void*)(uintptr_t)zero;
+    *(void**)((uint8_t*)value1 + 0x290) = (void*)(uintptr_t)zero;
+    (&value1->CurrentThread)[0] = (int)currentThreadId;
     uint32_t tlsAlloc = imp_TlsAlloc();
-    (&result->uiBatchDeallocateTlsSlot)[0] = tlsAlloc;
+    (&value1->uiBatchDeallocateTlsSlot)[0] = tlsAlloc;
 
     uint32_t value6;
     uint32_t value7;
-    if ((uint64_t)value2 <= 0x10000)
+    if ((uint64_t)auiSize <= 0x10000)
     {
         value6 = 0x20000;
         value7 = 0x10000;
     }
     else
     {
-        value6 = ((uint32_t)(uint64_t)value2 + 0xffff) & 0xffff0000;
-        if ((uint64_t)value3 <= 0x10000)
+        value6 = ((uint32_t)(uint64_t)auiSize + 0xffff) & 0xffff0000;
+        if ((uint64_t)auiPrecommit <= 0x10000)
         {
             value7 = 0x10000;
         }
         else
         {
-            value7 = ((uint32_t)(uint64_t)value3 + 0xffff) & 0xffff0000;
+            value7 = ((uint32_t)(uint64_t)auiPrecommit + 0xffff) & 0xffff0000;
             value7 -= 0x10000;
         }
     }
@@ -395,29 +393,28 @@ Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecomm
     uint32_t value8save = value6;
     void* virtualAlloc = imp_VirtualAlloc(0, value6, 0x2000, 4);
     void* value9 = (uint8_t*)virtualAlloc + value7;
-    (&result->pAllocBase)[0] = (CompactingStore_FreeBlock*)virtualAlloc;
-    (&result->pAllocEnd)[0] = value9;
-    (&result->pAllocEndMin)[0] = value9;
+    (&value1->pAllocBase)[0] = (CompactingStore_FreeBlock*)virtualAlloc;
+    (&value1->pAllocEnd)[0] = value9;
+    (&value1->pAllocEndMin)[0] = value9;
     imp_VirtualAlloc(virtualAlloc, value7, 0x1000, 4);
 
-    CompactingStore_FreeBlock* value11 = result->pAllocBase;
-    void* value12 = (uint8_t*)value11 + value8save;
-    (&result->pStoreEnd)[0] = value12;
-    (&result->pNextStoreBlock)[0] = (uint8_t*)value12 - 0x10;
+    void* value12 = (uint8_t*)value1->pAllocBase + value8save;
+    (&value1->pStoreEnd)[0] = value12;
+    (&value1->pNextStoreBlock)[0] = (uint8_t*)value12 - 0x10;
     void* value13 = (uint8_t*)value12 - 0x10000;
-    (&result->pStoreBlockMin)[0] = value13;
+    (&value1->pStoreBlockMin)[0] = value13;
     imp_VirtualAlloc(value13, 0x10000, 0x1000, 4);
 
-    CompactingStore_FreeBlock* pfreeBlock = result->pAllocBase;
+    CompactingStore_FreeBlock* pfreeBlock = value1->pAllocBase;
     (&pfreeBlock->m0)[0] = (void*)(uintptr_t)value7;
     (&pfreeBlock->pRight)[0] = pfreeBlock;
     (&pfreeBlock->pLeft)[0] = pfreeBlock;
-    (&result->pCurrentFree)[0] = pfreeBlock;
-    (&result->pLastBlock)[0] = pfreeBlock;
-    (&result->uiNumFreeBlocks)[0] = 1;
-    (&result->uiFree)[0] = (void*)(uintptr_t)value7;
-    memset_2(&result->m38, 0, 0x210);
-    return result;
+    (&value1->pCurrentFree)[0] = pfreeBlock;
+    (&value1->pLastBlock)[0] = pfreeBlock;
+    (&value1->uiNumFreeBlocks)[0] = 1;
+    (&value1->uiFree)[0] = (void*)(uintptr_t)value7;
+    memset_2(&value1->m38, 0, 0x210);
+    return value1;
 }
 }   // namespace ns_CompactingStore_Store_ctor
 
@@ -2328,63 +2325,75 @@ HeapBlock *CompactingStore_Store_MergeBlockList(CompactHeap *heap, HeapBlock *&h
 
 // @f4 0x141b192e0  bscore/CompactingStore.cpp:376
 namespace ns_CompactingStore_Store_QBlockIsValid {
+namespace CompactingStore
+{
+struct Store
+{
+    char pad0[0x10];
+    __int64 pAllocBase; // +0x10
+    char pad18[0x8];
+    __int64 pAllocEnd; // +0x20
+    __int64 pStoreEnd; // +0x28
+    char pad30[0x228];
+    __int64 pStoreBlockMin; // +0x258
+    char pad260[0x28];
+    unsigned __int64 uiFree; // +0x288
+};
+}
+
+namespace CompactingStore
+{
+struct BlockHeader
+{
+    unsigned __int64 uiSize; // +0x0
+};
+}
+
 unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
 {
-    __int64 size;
+    CompactingStore::Store* pThis = reinterpret_cast<CompactingStore::Store*>(self);    __int64 size;
     __int64 v1003;
     __int64 v1004;
     __int64 storeBlockMin;
-    unsigned int v1006;
     unsigned char v1007;
     __int64 v1008;
-    __int64 v1009;
     __int64 v1010;
-    __int64 v1011;
-    __int64 v1012;
     __int64 allocBase;
     __int64 v1014;
     __int64 v1015;
     __int64 v1016;
     __int64 v1017;
-    __int64 v1018;
-    __int64 v1019;
-    unsigned char v1020;
-    unsigned char v1021;
     unsigned char t1;
     unsigned char t5;
     unsigned char t13;
     unsigned char t23;
     unsigned char t25;
-    size = *(__int64*)((char*)(apBlock));
+    size = reinterpret_cast<CompactingStore::BlockHeader *>(apBlock)->uiSize;
     t1 = (unsigned char)((unsigned char)(size) & (unsigned char)1);
     if (t1 != (unsigned char)0) {
-        if ((unsigned __int64)(apBlock) < (unsigned __int64)*(__int64*)((char*)(self) + 16)) goto LocalL;
-        v1003 = *(__int64*)((char*)(self) + 32);
+        if ((unsigned __int64)(apBlock) < (unsigned __int64)pThis->pAllocBase) goto LocalL;
+        v1003 = pThis->pAllocEnd;
         if ((unsigned __int64)(apBlock) > (unsigned __int64)(v1003)) goto LocalL;
         v1004 = *(__int64*)((char*)(apBlock) + 8);
-        storeBlockMin = *(__int64*)((char*)(self) + 600);
-        v1006 = (unsigned int)((unsigned char)(v1004));
-        v1007 = (unsigned char)((unsigned char)(v1006) - (unsigned char)(storeBlockMin));
+        storeBlockMin = pThis->pStoreBlockMin;
+        v1007 = (unsigned char)((unsigned char)(v1004) - (unsigned char)(storeBlockMin));
         t5 = (unsigned char)(v1007 & (unsigned char)15);
         if (t5 != (unsigned char)0) goto LocalL;
         if ((unsigned __int64)(v1004) < (unsigned __int64)(storeBlockMin)) goto LocalL;
-        if ((unsigned __int64)(v1004) >= (unsigned __int64)*(__int64*)((char*)(self) + 40)) goto LocalL;
+        if ((unsigned __int64)(v1004) >= (unsigned __int64)pThis->pStoreEnd) goto LocalL;
         v1008 = *(__int64*)((char*)(v1004));
-        v1009 = v1008 - (__int64)16;
-        if (v1009 != apBlock) goto LocalL;
+        if ((v1008 - (__int64)16) != apBlock) goto LocalL;
         v1010 = (unsigned int)(-4);
-        v1011 = size & v1010;
-        v1012 = v1011 + apBlock;
-        if ((unsigned __int64)(v1012) > (unsigned __int64)(v1003)) goto LocalL;
+        if ((unsigned __int64)((size & v1010) + apBlock) > (unsigned __int64)(v1003)) goto LocalL;
     } else {
-        allocBase = *(__int64*)((char*)(self) + 16);
+        allocBase = pThis->pAllocBase;
         if ((unsigned __int64)(apBlock) < (unsigned __int64)(allocBase)) goto LocalL;
-        v1014 = *(__int64*)((char*)(self) + 32);
+        v1014 = pThis->pAllocEnd;
         if ((unsigned __int64)(apBlock) > (unsigned __int64)(v1014)) goto LocalL;
         t13 = (unsigned char)((unsigned char)(size) & (unsigned char)3);
         if (t13 != (unsigned char)0) goto LocalL;
         if ((unsigned __int64)(size) < (unsigned __int64)24) goto LocalL;
-        if ((unsigned __int64)(size) > (unsigned __int64)*(__int64*)((char*)(self) + 648)) goto LocalL;
+        if ((unsigned __int64)(size) > (unsigned __int64)pThis->uiFree) goto LocalL;
         v1015 = *(__int64*)((char*)(apBlock) + 16);
         if ((unsigned __int64)(v1015) < (unsigned __int64)(allocBase)) goto LocalL;
         if ((unsigned __int64)(v1015) > (unsigned __int64)(v1014)) goto LocalL;
@@ -2398,15 +2407,11 @@ unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
         t25 = (unsigned char)(*(unsigned char*)((char*)(v1015)) & (unsigned char)1);
         if (t25 != (unsigned char)0) goto LocalL;
         v1017 = (unsigned int)(-4);
-        v1018 = size & v1017;
-        v1019 = v1018 + apBlock;
-        if ((unsigned __int64)(v1019) > (unsigned __int64)(v1014)) goto LocalL;
+        if ((unsigned __int64)((size & v1017) + apBlock) > (unsigned __int64)(v1014)) goto LocalL;
     }
-    v1020 = (unsigned char)1;
-    return v1020;
+    return (unsigned char)1;
     LocalL:;
-    v1021 = (unsigned char)0;
-    return v1021;
+    return (unsigned char)0;
 }
 }   // namespace ns_CompactingStore_Store_QBlockIsValid
 

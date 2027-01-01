@@ -475,29 +475,28 @@ public:
 
 void BSInputDeviceManager_CreateInputDevices(uint64_t self)
 {
+    BSInputDeviceManager* pThis = reinterpret_cast<BSInputDeviceManager*>(self);
     const uint64_t callResult151 = BSInputDeviceFactory_CreateInputDevice(ID_KEYBOARD);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = callResult151;
+    reinterpret_cast<uint64_t&>(pThis->pDevicesA[0]) = callResult151;
     const uint64_t callResult291 = BSInputDeviceFactory_CreateInputDevice(ID_VIRTUAL_KEYBOARD);
-    *reinterpret_cast<uint64_t*>(self + 0x28) = callResult291;
+    reinterpret_cast<uint64_t&>(pThis->pDevicesA[4]) = callResult291;
     const uint64_t callResult431 = BSInputDeviceFactory_CreateInputDevice(ID_MOUSE);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = callResult431;
+    reinterpret_cast<uint64_t&>(pThis->pDevicesA[1]) = callResult431;
     const uint64_t callResult571 = BSInputDeviceFactory_CreateInputDevice(ID_GAMEPAD);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = callResult571;
+    reinterpret_cast<uint64_t&>(pThis->pDevicesA[2]) = callResult571;
     const uint64_t callResult711 = BSInputDeviceFactory_CreateInputDevice(ID_GAMEPAD);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = callResult711;
+    reinterpret_cast<uint64_t&>(pThis->pDevicesA[3]) = callResult711;
     uint64_t loopValue1 = callResult711;
     uint64_t loopValue2 = static_cast<uint64_t>(0);
     for (;;) {
         const uint64_t value821 = *reinterpret_cast<const uint64_t*>(self + (loopValue2 * 8) + 0x8);
         if (value821 != 0) {
             if (loopValue2 == 3) {
-                const uint64_t value961 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-                loopValue1 = value961;
+                loopValue1 =reinterpret_cast<const uint64_t&>(pThis->pDevicesA[3]);
                 *reinterpret_cast<uint32_t*>(loopValue1 + 0xa8) = 1;
             }
             const uint64_t value1101 = *reinterpret_cast<const uint64_t*>(self + (loopValue2 * 8) + 0x8);
-            const uint64_t value1151 = *reinterpret_cast<const uint64_t*>(value1101);
-            loopValue1 = value1151;
+            loopValue1 = *reinterpret_cast<const uint64_t*>(value1101);
             const uint64_t callResult1181 = reinterpret_cast<BSInputDevice*>(value1101)->Initialize();
             loopValue1 = callResult1181;
         }

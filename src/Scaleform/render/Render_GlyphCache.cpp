@@ -508,14 +508,14 @@ template <class C> class Ptr { public: C* operator->() const { return pObject; }
 namespace Render {
 struct VectorGlyphKey {
     bool operator==(const VectorGlyphKey& k) const {
-        return pFont == k.pFont && GlyphIndex == k.GlyphIndex && HintedVector == k.HintedVector && HintedRaster == k.HintedRaster && Outline == k.Outline && Flags == k.Flags;
+        return pFont == k.pFont && GlyphIndex == k.GlyphIndex && HintedVector == k.HintedVector && HintedRaster == k.HintedRaster && Flags == k.Flags && Outline == k.Outline;
     }
     void* pFont;          // 00
     uint16_t GlyphIndex;  // 08
     uint8_t HintedVector; // 0a
     uint8_t HintedRaster; // 0b
-    uint16_t Outline;     // 0c
-    uint16_t Flags;       // 0e
+    uint16_t Flags;     // 0c
+    uint16_t Outline;       // 0e
 };
 struct VectorGlyphShape {
     struct PtrHashFunctor {};
@@ -1918,19 +1918,14 @@ struct GlyphTextureMapper {
 
 uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* typed1)
 {
-    const uint64_t value91 = typed1->pFill;
-    if (value91 != 0) {
-        Scaleform_RefCountNTSImpl_Release(value91);
+    if (typed1->pFill != 0) {
+        Scaleform_RefCountNTSImpl_Release(typed1->pFill);
     }
-    const uint64_t value231 = typed1->pTexImg;
-    if (value231 != 0) {
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<RefCountVImpl*>(value231)->Release();
+    if (typed1->pTexImg != 0) {
+        reinterpret_cast<RefCountVImpl*>(typed1->pTexImg)->Release();
     }
-    const uint64_t value381 = typed1->pRawImg;
-    if (value381 != 0) {
-        const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
-        reinterpret_cast<DispatchInterface_32*>(value381)->Release();
+    if (typed1->pRawImg != 0) {
+        reinterpret_cast<DispatchInterface_32*>(typed1->pRawImg)->Release();
     }
     const uint64_t callResult571 = Scaleform_Render_ImageData_freePlanes(reinterpret_cast<uintptr_t>(typed1) + 0x20);
     const uint64_t oldPalette = typed1->Data_pPalette;
@@ -1941,9 +1936,7 @@ uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* type
         if (atomicValue711 != 0) {
             return callResult571;
         } else {
-            const uint64_t value761 = Scaleform_Memory_pGlobalHeap;
-            const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value761);
-            return reinterpret_cast<MemoryHeap*>(value761)->Free(oldPalette);
+            return reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldPalette);
         }
     }
 }
@@ -3139,9 +3132,21 @@ void Scaleform_Render_StrokeScaler_Clear()
 
 // @f4 0x142433b00  Scaleform/render/Render_GlyphCache.h:201
 // src: PDB 1.10.155 name Scaleform::Render::TextureUpdatePacker::Clear; description (ours): initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace Render
+{
+struct TextureUpdatePacker
+{
+    char pad0[0x10];
+    unsigned int LastMaxHeight; // +0x10
+};
+}
+}
+
 void Scaleform_Render_TextureUpdatePacker_Clear(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
+    reinterpret_cast<Scaleform::Render::TextureUpdatePacker*>(fields)->LastMaxHeight = 0;
 }
 
 // @f4 0x142433b10  Scaleform/kernel/sf_arraypaged.h:155
@@ -4757,6 +4762,19 @@ uint32_t Object_1424352c0::Scaleform_Render_Font_HasNativeHinting() const
 
 // @f4 0x1424352d0  Scaleform/render/Render_GlyphCache.cpp:424
 namespace ns_Scaleform_Render_GlyphCache_Initialize {
+namespace Scaleform
+{
+namespace Render
+{
+struct GlyphCache
+{
+    char pad0[0x60];
+    uint64_t pRenderer; // +0x60
+    uint64_t pFillMan; // +0x68
+};
+}
+}
+
 class HAL {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4769,8 +4787,8 @@ uint64_t Scaleform_Render_GlyphCache_initialize(uint64_t);
 
 uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t self, uint64_t ren, uint64_t fillMan)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x60) = ren;
-    *reinterpret_cast<uint64_t*>(self + 0x68) = fillMan;
+    reinterpret_cast<Scaleform::Render::GlyphCache*>(self)->pRenderer = ren;
+    reinterpret_cast<Scaleform::Render::GlyphCache*>(self)->pFillMan = fillMan;
     const uint64_t callResult1 = reinterpret_cast<HAL*>(ren)->IsInitialized();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;

@@ -3182,16 +3182,11 @@ namespace ns_atexit_BSScript_pInvalidObjValueC {
 namespace BSScript {
 struct Object;
 }
-struct MemoryManager;
 
 extern BSScript::Object* pInvalidObjValueC;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 uint32_t BSScript_Object_DecRef(BSScript::Object* object);
 void BSScript_Object_dtor(BSScript::Object* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 
 void atexit_BSScript_pInvalidObjValueC()
 {
@@ -3199,9 +3194,7 @@ void atexit_BSScript_pInvalidObjValueC()
     if (object && BSScript_Object_DecRef(object) == 0)
     {
         BSScript_Object_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        return MemoryManager::Instance().Deallocate(object, false);
     }
 }
 }   // namespace ns_atexit_BSScript_pInvalidObjValueC

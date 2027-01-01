@@ -680,26 +680,13 @@ std_function::std_function(DebrisDataLambda0f372fe2&& _Func)
 
 // @f4 0x1428365c0  VC/functional:673
 namespace ns_std_function_ctor_lambda_2f6d6b02 {
-class MemoryManager;
 int64_t std_function_ctor_NVFlex(int64_t a1,uint64_t *a2);
-class MemoryManager {
-    friend int64_t std_function_ctor_NVFlex(int64_t a1,uint64_t *a2);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t std_Func_impl_vftable_lambda_2f6d6b02;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 int64_t std_function_ctor_NVFlex(int64_t self,uint64_t *_Func)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    uint64_t *v1 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false))));
+    uint64_t *v1 = (uint64_t *)(((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false))));
     if (v1 == nullptr) {
         std::_Xbad_alloc();
     }
@@ -2204,13 +2191,13 @@ namespace ns_NVFlex_DebrisInstanceGroup_GetRTTI {
 class NiRTTI;
 extern char NVFlex_DebrisInstanceGroup_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class DebrisInstanceGroup
 {
 public:
     const void* NVFlex_DebrisInstanceGroup_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceGroup_GetRTTI() const
+const void* DebrisInstanceGroup::NVFlex_DebrisInstanceGroup_GetRTTI() const
 {
     return &NVFlex_DebrisInstanceGroup_ms_RTTI;
 }

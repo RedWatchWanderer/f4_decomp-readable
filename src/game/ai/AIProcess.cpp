@@ -70,6 +70,7 @@
 #include "layout/AIProcess.h"
 #include "layout/BGSInventoryItem.h"
 #include "BSTArray.inl"
+#include "types/ObjectstoAcquire.h"
 
 // @f4 0x140e27ec0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_lambda_3917b636_operator_call {
@@ -269,32 +270,33 @@ void ActorPackage_NullOut(uint8_t*);
 
 uint64_t AIProcess_ctor(uint64_t self)
 {
+    fields::AIProcess* pThis = reinterpret_cast<fields::AIProcess*>(self);
     *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x18) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x10) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x8) = (uint64_t)0;
     ActorPackage_ctor((uint8_t*)(self + (uint64_t)0x18));
-    *(uint32_t*)((uint8_t*)self + 0x48) = 0xbf800000u;
+    reinterpret_cast<uint32_t&>(pThis->fHourLastProcessed) = 0xbf800000u;
     *(uint64_t*)((uint8_t*)self + 0x4c) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x58) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)self + 0x60) = 0;
-    *(uint64_t*)((uint8_t*)self + 0x68) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x70) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x78) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x80) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x88) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x90) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->pCachedValues) = (uint64_t)0;
+    pThis->iNumberItemsActivate = 0;
+    reinterpret_cast<uint64_t&>(pThis->ObjectList_m_item) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->ObjectList_m_pkNext) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->GenericLocationsList_m_item) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->GenericLocationsList_m_pkNext) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->pAcquireObject) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->pSavedAcquireObject) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)self + 0x98) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)self + 0xa0) = 0;
-    *(uint64_t*)((uint8_t*)self + 0xa8) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)self + 0xb0) = 0xff7fffffu;
-    *(uint32_t*)((uint8_t*)self + 0xb4) = 0xff7fffffu;
+    reinterpret_cast<uint32_t&>(pThis->fTrackedDamage) = 0;
+    reinterpret_cast<uint64_t&>(pThis->pItemBeingUsed) = (uint64_t)0;
+    reinterpret_cast<uint32_t&>(pThis->fCombatDelayTimer_fStartTime) = 0xff7fffffu;
+    reinterpret_cast<uint32_t&>(pThis->fCombatDelayTimer_fTargetTime) = 0xff7fffffu;
     *(uint64_t*)((uint8_t*)self + 0xb8) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)self + 0xc0) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0xc8) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->pTargetFormList) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)self + 0xd0) = (uint64_t)0;
     ((uint32_t*)((uint8_t*)self + 0xd8))[0] = 0;
     *(uint64_t*)((uint8_t*)self + 0xde) = (uint64_t)0x300;
-    *((uint8_t*)self + 0xe6) = (uint8_t)0x0;
+    pThis->InitializingPosition = (uint8_t)0x0;
     ActorPackage_NullOut((uint8_t*)(self + (uint64_t)0x18));
     return self;
 }
@@ -1609,9 +1611,9 @@ uint32_t AIProcess::AIProcess_GetIsAggressor() const
 // src: PDB 1.10.155 name AIProcess::SetIsAggressor; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetIsAggressor(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x4;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x4;
     } else {
-        fields[222] &= ~0x4;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x4;
     }
 }
 
@@ -2489,9 +2491,9 @@ uint32_t AIProcess::AIProcess_GetAlert() const
 // src: PDB 1.10.155 name AIProcess::SetAlert; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetAlert(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x8;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x8;
     } else {
-        fields[222] &= ~0x8;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x8;
     }
 }
 
@@ -2610,9 +2612,9 @@ uint32_t AIProcess::AIProcess_IsAFollower() const
 // src: PDB 1.10.155 name AIProcess::SetFollower; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetFollower(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x10;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x10;
     } else {
-        fields[222] &= ~0x10;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x10;
     }
 }
 
@@ -2877,9 +2879,9 @@ uint32_t AIProcess_IsTargetActivated(const layout::AIProcess* fields) {
 // src: PDB 1.10.155 name AIProcess::SetTargetActivated; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetTargetActivated(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x1;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x1;
     } else {
-        fields[222] &= ~0x1;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x1;
     }
 }
 
@@ -3215,9 +3217,9 @@ uint32_t AIProcess::AIProcess_IsPackageDoneOnce() const
 // src: PDB 1.10.155 name AIProcess::SetPackageDoneOnce; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetPackageDoneOnce(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x20;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x20;
     } else {
-        fields[222] &= ~0x20;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x20;
     }
 }
 
@@ -3292,12 +3294,10 @@ void AIProcess_ModTrackedDamage(layout::AIProcess* self, uint64_t apAggressor, f
     if (apAggressor == 0) {
         return;
     }
-    const uint64_t value1 = TESObjectREFR_pPlayerRefr;
-    if (apAggressor != value1) {
+    if (apAggressor != TESObjectREFR_pPlayerRefr) {
         return;
     }
-    const float value2 = self->fTrackedDamage;
-    self->fTrackedDamage = (afAmount + value2);
+    self->fTrackedDamage = (afAmount + self->fTrackedDamage);
 }
 }   // namespace ns_AIProcess_ModTrackedDamage
 
@@ -3918,9 +3918,9 @@ void AIProcess::ResetTarget(Actor* apActor)
 // src: PDB 1.10.155 name AIProcess::SetPackageIdleDone; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetPackageIdleDone(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x40;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x40;
     } else {
-        fields[222] &= ~0x40;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x40;
     }
 }
 
@@ -4538,38 +4538,25 @@ void* AIProcess_ProcessFollow_MiddleHigh(void*, void*, int, int);
 void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
 {
     Object5* value22;
-    void* value2;
-    void* result2;
-    void* result3;
-    void* result4;
     Object3* ptarg;
     void* value7;
-    void* result5;
     void* value9;
     int result6;
     unsigned char result7;
-    void* result8;
-    void* result9;
     float result10;
-    void* result11;
-    void* result12;
-    void* result13;
-    void* result14;
     NiRefObject* sub2;
     long oldRefCount;
-    void* result16;
     Object2* sptarget = 0;
     void* result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
     if (sptarget == 0)
     {
-        value2 = sptarget;
-        result2 = AIProcess_SetTargetForPackage(this, apActor);
-        result3 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
+        AIProcess_SetTargetForPackage(this, apActor);
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
         if (sptarget != 0)
         {
             goto L_7d;
         }
-        result4 = AIProcess_AddToProcedureIndexRunning(this, apActor, 0 + 1);
+        AIProcess_AddToProcedureIndexRunning(this, apActor, 0 + 1);
     }
     else
     {
@@ -4579,7 +4566,7 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
         if (ptarg->pCurrentProcess != 0 && ptarg->pCurrentProcess->bEndAlarmOnActor != 0)
         {
             value7 = sptarget;
-            result5 = Actor_StopAlarmOnActor(apActor);
+            Actor_StopAlarmOnActor(apActor);
             value21 = value7;
         }
         else
@@ -4591,8 +4578,8 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
                 result7 = Actor_IsAlarmed(apActor);
                 if (result7 == 0)
                 {
-                    result8 = AIProcess_AddToProcedureIndexRunning(this, apActor, 2);
-                    result9 = Actor_RemoveFleeTarget(ptarg, apActor);
+                    AIProcess_AddToProcedureIndexRunning(this, apActor, 2);
+                    Actor_RemoveFleeTarget(ptarg, apActor);
                 }
             }
             result10 = TESObjectREFR_GetDistanceSqFromReference(apActor, value9, 0, 0, 1);
@@ -4601,23 +4588,21 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
             {
                 if (pHigh != 0)
                 {
-                    result11 = AIProcess_ProcessFollow_High(this, apActor, 0, emovemode, 1);
+                    AIProcess_ProcessFollow_High(this, apActor, 0, emovemode, 1);
                     value22 = (Object5*)value9;
                     goto L_140;
                 }
                 if (pMiddleHigh != 0)
                 {
-                    result12 = AIProcess_ProcessFollow_MiddleHigh(this, apActor, 0, emovemode);
+                    AIProcess_ProcessFollow_MiddleHigh(this, apActor, 0, emovemode);
                     value22 = (Object5*)value9;
                     goto L_140;
                 }
-                result13 = AIProcess_ProcessFollow_Low(this, apActor);
-                value19 = result13;
+                value19 = AIProcess_ProcessFollow_Low(this, apActor);
             }
             else
             {
-                result14 = AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
-                value19 = result14;
+                value19 = AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
             }
             value21 = value9;
         }
@@ -4627,7 +4612,7 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
         oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
         if (((oldRefCount - 1) & 0x3ff) == 0)
         {
-            result16 = sub2->DeleteThis();
+            sub2->DeleteThis();
         }
     }
 }
@@ -7151,9 +7136,9 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void ExtraDataList_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ObjectstoAcquire_dtor(char* self)
+void ObjectstoAcquire_dtor(ObjectstoAcquire* self)
 {
-    char* oldExtra = *reinterpret_cast<char**>((self + 0x18));
+    char* oldExtra =reinterpret_cast<char*&>(self->spExtra);
     if (oldExtra != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldExtra));
         if (interlockedDecrement == 0) {

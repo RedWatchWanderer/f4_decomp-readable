@@ -26,6 +26,7 @@
 #include "types/NiNode.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
 
 // @f4 0x141babc40  gamebryo/corelibs/nimain/NiCamera.cpp:863
 namespace ns_NiCamera_CopyMembers {
@@ -85,47 +86,48 @@ void NiStream_ReadMultipleLinkIDs(uint64_t);
 
 void NiCamera_LoadBinary(int64_t self,int64_t kStream)
 {
+  NiStream* pNiStream = reinterpret_cast<NiStream*>(kStream);
   char kValue [8];
   uint8_t usObsolete [8];
   NiAVObject_LoadBinary();
-  int64_t *value1 = *(int64_t **)(kStream + 0x398);
+  int64_t *value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(usObsolete), (uint64_t)(2));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x160), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x164), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x168), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x16c), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x170), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x174), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(kValue), (uint64_t)(1));
   value1[1] += value2;
   ((fields::NiCamera *)self)->m_kViewFrustum_m_bOrtho = kValue[0] != '\0';
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x184), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x188), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x18c), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 400), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x194), (uint64_t)(4));
   value1[1] += value2;
   NiStream_ReadLinkID((uint64_t)(kStream));
@@ -979,11 +981,12 @@ bool NiCamera::WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy,
 // @f4 0x141bad940  gamebryo/corelibs/nimain/NiCamera.cpp:663
 void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *kPt,float *fBx,float *fBy,float fZeroTolerance)
 {
-    float v1 = *(float *)kPt * *(float *)(self + 0x150) + *(float *)(kPt + 4) * *(float *)(self + 0x154) + *(float *)(kPt + 8) * *(float *)(self + 0x158) + *(float *)(self + 0x15c);
+    NiCamera* pThis = reinterpret_cast<NiCamera*>(self);
+    float v1 = *(float *)kPt * pThis->m_aafWorldToCam[3][0] + reinterpret_cast<NiPoint3*>(kPt)->y * pThis->m_aafWorldToCam[3][1] + reinterpret_cast<NiPoint3*>(kPt)->z * pThis->m_aafWorldToCam[3][2] + pThis->m_aafWorldToCam[3][3];
     if (fZeroTolerance < v1) {
         v1 = 1.0f / v1;
-        *fBx = *(float *)kPt * *(float *)(self + 0x120) + *(float *)(kPt + 4) * *(float *)(self + 0x124) + *(float *)(kPt + 8) * *(float *)(self + 0x128) + *(float *)(self + 300);
-        *fBy = *(float *)(self + 0x134) * *(float *)(kPt + 4) + *(float *)(self + 0x130) * *(float *)kPt + *(float *)(self + 0x138) * *(float *)(kPt + 8) + *(float *)(self + 0x13c);
+        *fBx = *(float *)kPt * pThis->m_aafWorldToCam[0][0] + reinterpret_cast<NiPoint3*>(kPt)->y * pThis->m_aafWorldToCam[0][1] + reinterpret_cast<NiPoint3*>(kPt)->z * pThis->m_aafWorldToCam[0][2] + pThis->m_aafWorldToCam[0][3];
+        *fBy = pThis->m_aafWorldToCam[1][1] * reinterpret_cast<NiPoint3*>(kPt)->y + pThis->m_aafWorldToCam[1][0] * *(float *)kPt + pThis->m_aafWorldToCam[1][2] * reinterpret_cast<NiPoint3*>(kPt)->z + pThis->m_aafWorldToCam[1][3];
         *fBx = v1 * *fBx;
         *fBy = v1 * *fBy;
         *fBx = (((fields::NiCamera *)self)->m_kPort_m_right - ((fields::NiCamera *)self)->m_kPort_m_left) * 0.5f * *fBx;

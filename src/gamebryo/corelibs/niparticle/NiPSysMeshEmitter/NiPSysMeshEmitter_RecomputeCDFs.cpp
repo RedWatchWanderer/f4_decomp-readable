@@ -61,7 +61,7 @@ public:
 
 extern BSFixedString BSPositionData_TagS;
 extern const __m128 DirectX_g_XMInfinity;
-namespace BSCoreMessage { void Assert(const char* apMessage, ...); }
+namespace BSCoreMessage { void Warning(const char* apMessage, ...); }
 
 // Existing member ABIs whose declarations are not in the generic shared array header.
 bool BSTArray_float_BSTArrayHeapAllocator_SetSize(BSTArray<float, BSTArrayHeapAllocator>*, unsigned int);
@@ -133,7 +133,7 @@ void NiPSysMeshEmitter::RecomputeCDFs()
             shape->GetExtraData(BSPositionData_TagS));
         if (!extra)
         {
-            BSCoreMessage::Assert("NiPSysMeshEmitter::RecomputeCDFs(): Geometry %p [%s] missing posdata.", shape, shape->m_kName.QString());
+            BSCoreMessage::Warning("NiPSysMeshEmitter::RecomputeCDFs(): Geometry %p [%s] missing posdata.", shape, shape->m_kName.QString());
             memset(cdf.QBuffer(), 0, cdf.size * sizeof(float));
         }
         else

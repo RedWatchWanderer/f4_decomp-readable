@@ -12,7 +12,8 @@ history under their own names.
 **What is added here**
 
 - Original names for many local variables and parameters.
-- Original names for class members, in place of raw offsets such as `*(int*)(p + 0x40)`, and original arrays in place of numbered members.
+- Original names for class members, in place of raw offsets such as `*(int*)(p + 0x40)` (more than 1,700 further ones since the last update), and original arrays in
+  place of numbered members.
 - Named enumerators in place of bare numbers.
 - Virtual functions called by name, in place of calls through a table or with only a number (reading and writing files is now `stream->Read(...)`),
   and about 15,000 declarations of virtual functions with their original names.
@@ -29,15 +30,16 @@ history under their own names.
 - Text and number constants written out, in place of compiler labels.
 - Exception handling written the way the game has it, for 111 more functions: real classes, containers, lambdas and `std::function` in place of imitations.
   One function is left that still differs.
-- Original small functions called again, in place of their written-out code: `MemoryManager::Instance()` in more than 15,000 places (over 200,000 lines less), and about 850
+- Original small functions called again, in place of their written-out code: `MemoryManager::Instance()` in more than 15,000 places (over 250,000 lines less), and about 850
   other calls such as `NiPoint3::Dot`.
 - Plainer lines: more than 35,000 places without needless casts, `x = x + 1`, `== false` or a `return;` at the end.
-- About 7,500 fewer numbered variables (`value6`): those that nothing needed are gone, and others have a plain name. The plain names are ours, not the original ones.
+- About 12,300 fewer numbered variables (`value6`): those that nothing needed are gone, and others have a plain name. The plain names are ours, not the original ones.
 - The game's global variables under their original names (`pPlayer`, not `pPlayer_2`), and over 1,100 pointers to them with the original class.
 
 **Where the names come from.** The debug symbols of the game's 1.10.155 build, and for most of the local variables those of a beta build. The symbol files are not
 here. Most names were placed by programs that line the builds up. Matching machine code does not prove a name, so **some names can be wrong**.
-A search by program has found about 4,000 places that contradict the original records. They are being corrected.
+A search by program had found about 4,000 places that contradict the original records, among them 579 wrong constant names and stand-in classes with a wrong name.
+About 2,300 of them are corrected now; about 1,750 are left.
 
 **How it was checked.** All 269,826 functions matched in a full comparison of this exact source. For 440 names of constants, members and virtual functions, 60 of them
 made wrong on purpose, AI reviewers judged without knowing which: they found 55 of the 60 and called none of the other 380 wrong. For 300 names of local variables
@@ -45,6 +47,8 @@ made wrong on purpose, AI reviewers judged without knowing which: they found 55 
 they found all 26 and called none of ours wrong. Much of this work was done with AI tools (Claude, with reviews by other models).
 
 **What is still rough.** Most files still have their own copies of many types they use, and many functions still use raw offsets.
+Some files also have their own copy of a small helper function that is not in the list in `build/units/`, and the comparison does not look at such copies. In 250 random files,
+64 of the 297 copies we could check differ from the game's function. They are to be replaced by the checked ones.
 In two functions of the Umbra library, some branches never run on PC and leave no code; what stands inside them is an assumption, and the comments there say so.
 
 The rest of this page comes from the main project.

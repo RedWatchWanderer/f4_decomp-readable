@@ -50,6 +50,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "shared/IBSTCreator.h"
+#include "types/BGSProcedureCleanUpContext.h"
 class IProcedureTreeExecState;
 
 // @f4 0x1406ebe90  bsmain/BSModelDB.h:365
@@ -1538,9 +1539,9 @@ public:
     virtual ~PathingRequest();
 };
 
-void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContext)
+void BGSProcedurePatrolExecState_CleanUp(uint64_t self, BGSProcedureCleanUpContext* arCleanUpContext)
 {
-    const uint64_t actor = *reinterpret_cast<const uint64_t*>(arCleanUpContext);
+    const uint64_t actor =reinterpret_cast<const uint64_t&>(arCleanUpContext->rActor);
     const uint64_t callResult191 = Actor_DoesFly(actor);
     if (static_cast<uint8_t>(callResult191) != 0) {
         const uint8_t oldInitInFlight = *reinterpret_cast<const uint8_t*>(self + 0x7a);
@@ -1554,7 +1555,6 @@ void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContex
                     *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
                     const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPathRequest)->value));
                     if (atomicValue851 == 0) {
-                        const uint64_t value911 = *reinterpret_cast<const uint64_t*>(oldPathRequest);
                         delete reinterpret_cast<PathingRequest*>(oldPathRequest);
                     }
                 }

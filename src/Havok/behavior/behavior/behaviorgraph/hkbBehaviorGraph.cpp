@@ -97,6 +97,15 @@ void hkbBehaviorGraph::hkbBehaviorGraph_dtor(){
 }   // namespace ns_hkbBehaviorGraph_dtor
 
 // @f4 0x14173e6f0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3376
+struct hkbContext
+{
+    char pad0[0x8];
+    int64_t m_rootBehavior; // +0x8
+    int64_t m_behavior; // +0x10
+    char pad18[0x20];
+    int64_t m_syncVariableSetup; // +0x38
+};
+
 extern void hkbBehaviorGraph_requestUpdateActiveNodesInternal(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setRootBehavior(uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setCurrentBehavior(uint64_t, uint64_t);
@@ -104,25 +113,25 @@ extern void hkbSyncVariableSetup_setCharacterSetup(uint64_t, uint64_t);
 
 void hkbBehaviorGraph_requestUpdateActiveNodes(int64_t self,int64_t *context,uint64_t nodeClone,char ifThisIsTrue)
 {
-  int64_t oldSyncVariableSetup;
+  hkbContext* pHkbContext = reinterpret_cast<hkbContext*>(context);  int64_t oldSyncVariableSetup;
   int64_t value2;
   uint8_t buffer58 [80];
 
   if (ifThisIsTrue != '\0') {
-    oldSyncVariableSetup = context[7];
+    oldSyncVariableSetup = pHkbContext->m_syncVariableSetup;
     if (oldSyncVariableSetup == 0) {
       hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), *(uint64_t *)(*context + 0x78));
-      value2 = context[1];
+      value2 = pHkbContext->m_rootBehavior;
       if (value2 == 0) {
         value2 = *(int64_t *)(*context + 0x80);
       }
       hkbSyncVariableSetup_setRootBehavior((uint64_t)(buffer58), (uint64_t)(value2));
-      hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(context[2]));
-      context[7] = (int64_t)buffer58;
+      hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(pHkbContext->m_behavior));
+      pHkbContext->m_syncVariableSetup = (int64_t)buffer58;
     }
     hkbBehaviorGraph_requestUpdateActiveNodesInternal((uint64_t)(self), (uint64_t)(context), nodeClone, (uint64_t)(0));
     *(uint8_t *)&((fields::hkbBehaviorGraph *)self)->m_updateActiveNodes_m_bool = 1;
-    context[7] = oldSyncVariableSetup;
+    pHkbContext->m_syncVariableSetup = oldSyncVariableSetup;
   }
 }
 
@@ -4119,8 +4128,7 @@ void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
     void* value5;
     if (memory != 0)
     {
-        void* result3 = hkbBehaviorGraph_ctor(memory, apArg1);
-        value5 = result3;
+        value5 = hkbBehaviorGraph_ctor(memory, apArg1);
     }
     else
     {

@@ -713,7 +713,7 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, u
 // @f4 0x1413f1ec0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub();
 
@@ -723,7 +723,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub()
 {
     return pStub != 0;
 }
@@ -732,7 +732,7 @@ bool TESFile::BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub()
 // @f4 0x1413f1ed0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub();
 
@@ -742,7 +742,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub()
 {
     return pStub != 0;
 }

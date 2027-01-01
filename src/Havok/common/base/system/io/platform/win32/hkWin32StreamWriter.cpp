@@ -84,8 +84,7 @@ void* hkWin32StreamWriter::open(void* fname, int dwCreationDisposition)
         void* value7 = 0;
         if (memory != 0)
         {
-            void* result6 = hkWin32StreamWriter_ctor(memory, file);
-            value7 = result6;
+            value7 = hkWin32StreamWriter_ctor(memory, file);
         }
         return value7;
     }

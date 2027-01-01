@@ -2516,7 +2516,7 @@ public:
 
 namespace InteractionUtils
 {
-    const BGSKeyword* GetPassengerSeatKeyword() throw();
+    const BGSKeyword* GetPassengerMountKeyword() throw();
 }
 
 class Actor : public TESObjectREFR
@@ -2530,7 +2530,7 @@ void Actor::CreateAndAssignInteraction(Actor& arMount, BSTSmartPointer<RefrInter
 {
     ScopedMemoryContext scope(0x65);
     arspInteractionOut.reset();
-    const BGSKeyword* pPassengerKeyword = InteractionUtils::GetPassengerSeatKeyword();
+    const BGSKeyword* pPassengerKeyword = InteractionUtils::GetPassengerMountKeyword();
     if (arMount.HasKeyword(pPassengerKeyword, 0)) {
         void* pMemory = MemoryManagerAllocate(sizeof(PassengerInteraction));
         PassengerInteraction* pPassenger = pMemory ? PassengerInteraction_ctor(pMemory, this, &arMount) : 0;

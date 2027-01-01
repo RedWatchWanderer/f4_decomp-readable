@@ -2341,19 +2341,16 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 
 void CullingJob_KillSDM()
 {
-    const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_BatchCull;
-    if (value41 != 0) {
-        CullingJob_BatchCull_dtor(value41);
+    if (BSTSingletonSDMBase_pinstanceS_BatchCull != 0) {
+        CullingJob_BatchCull_dtor(BSTSingletonSDMBase_pinstanceS_BatchCull);
         BSTSingletonSDMBase_pinstanceS_BatchCull = 0;
     }
-    const uint64_t value321 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
-    if (value321 != 0) {
-        ScrapHeap_dtor((value321 + 8));
+    if (BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap != 0) {
+        ScrapHeap_dtor((BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap + 8));
         BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     }
-    const uint64_t value641 = BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
-    if (value641 != 0) {
-        ScrapHeap_dtor((value641 + 8));
+    if (BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap != 0) {
+        ScrapHeap_dtor((BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap + 8));
         BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
     }
 }
@@ -4622,23 +4619,23 @@ extern "C" void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPag
 
 // A 0x3a70-byte block header; the fields below are the ones this unit touches.
 struct Block {
-    uint64_t unk00;
+    uint64_t pHead;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
 };
 
 void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront(Block* self, bool abFreeMemory) {
-    uint64_t base = self->unk00;
-    self->unk28 += 0x3a70;
+    uint64_t base = self->pHead;
+    self->pCurrHeadPos += 0x3a70;
     uint64_t limit = base + 0x3a70;
-    if (self->unk28 >= limit) {
+    if (self->pCurrHeadPos >= limit) {
         BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(self, abFreeMemory);
     }
-    --self->unk30;
+    --self->Size;
 }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront
 
@@ -4840,13 +4837,13 @@ namespace ns_BSCullingProcess_GetRTTI {
 class NiRTTI;
 extern char BSCullingProcess_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class BSCullingProcess
 {
 public:
     const void* BSCullingProcess_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSCullingProcess_GetRTTI() const
+const void* BSCullingProcess::BSCullingProcess_GetRTTI() const
 {
     return &BSCullingProcess_ms_RTTI;
 }
@@ -5618,8 +5615,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
     uint64_t result;
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
-    Page* value231 = self->pCurr;
-    if (value131 == value231) {
+    if (value131 == self->pCurr) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -5633,8 +5629,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
         self->pHead = pnext;
         result = callResult671;
     } else {
-        Page* value861 = self->pAvail;
-        value131->pNext = value861;
+        value131->pNext = self->pAvail;
         Page* value971 = self->pHead;
         self->pHead = pnext;
         self->pAvail = value971;

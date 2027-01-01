@@ -97,11 +97,23 @@ bool AnimationSystemUtils_lambda_4b841932_operator_call(void* context, Entry** a
 
 // @f4 0x1407ff7e0  shared/animation/AnimationSystemUtils.cpp:129
 // src: REASONED initializes the selected object fields to their observed default values.
+namespace AnimationSystemUtils
+{
+struct UtilsClipData
+{
+    uint64_t pClipData; // +0x0
+    uint64_t pAnimData; // +0x8
+    char pad10[0x8];
+    uint32_t fCurrentTime; // +0x18
+};
+}
+
 uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
+    AnimationSystemUtils::UtilsClipData* pThis = reinterpret_cast<AnimationSystemUtils::UtilsClipData*>(fields);
+    pThis->pClipData = 0;
+    pThis->pAnimData = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 24) = 0;
+    pThis->fCurrentTime = 0;
     return fields;
 }
 
@@ -240,10 +252,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
     unsigned char clipGeneratorName[8];
     AnimationClipDataSingleton_AnimationClipData tmp2;
     unsigned char value7;
-    void* result3;
-    void* result4;
     unsigned char result5;
-    unsigned char result6;
     void* result = BSFixedString_ctor(clipGeneratorName, arEventName, arGraphName, arClipData);
     unsigned char result2 = AnimationEventLookupSingleton_GetClipGeneratorForEvent(arGraphName, arEventName, clipGeneratorName);
     unsigned char value9;
@@ -252,8 +261,8 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            result3 = BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
-            result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
+            atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         tmp2.pClipData = 0;
         tmp2.pAnimData = 0;
@@ -263,7 +272,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
             value7 = result5;
             goto L_bb;
         }
-        result6 = BSTArray_Add_AnimationSystemUtils(arClipData, tmp2.pClipData, tmp2.pAnimData);
+        BSTArray_Add_AnimationSystemUtils(arClipData, tmp2.pClipData, tmp2.pAnimData);
         value9 = 1;
     }
     else
@@ -272,7 +281,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
         L_bb: ;
         value9 = 0;
     }
-    void* result7 = BSFixedString_dtor(clipGeneratorName);
+    BSFixedString_dtor(clipGeneratorName);
     return value9;
 }
 }   // namespace ns_AnimationSystemUtils_GetStoredClipInfoFromEvent
@@ -681,9 +690,7 @@ uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arId
     clipData.value2 = static_cast<uint64_t>(0);
     const uint64_t callResult1 = AnimationClipDataSingleton_GetClipInformation_2(value1, arIdentifier, arClipGeneratorName, arAnimationName, reinterpret_cast<uintptr_t>(&clipData));
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t value22 = clipData.value2;
-        const uint64_t value12 = clipData.value1;
-        BSTArray_Add_AnimationSystemUtils(arClipData, value12, value22);
+        BSTArray_Add_AnimationSystemUtils(arClipData, clipData.value1, clipData.value2);
         return 1;
     }
     return 0;
@@ -1965,7 +1972,7 @@ namespace BSResource
 
 namespace BShkbHkxDBUtils
 {
-    const BSFixedString& QTXTExtension();
+    const BSFixedString& QHKXExtension();
     const BSFixedString& QHKTExtension();
 }
 
@@ -1996,7 +2003,7 @@ namespace AnimationSystemUtils
         {
         BSStaticStringT<260> hkxFile;
         hkxFile.Set(file.c_str());
-        hkxFile += BShkbHkxDBUtils::QTXTExtension().QString();
+        hkxFile += BShkbHkxDBUtils::QHKXExtension().QString();
         BSResource::ID hkxID(hkxFile.c_str());
         BShkbHkxDB::NameContext hkxName(hkxFile.c_str());
         BSResource::ID hkxContextID(hkxName.pName);
@@ -3931,11 +3938,6 @@ void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint3
 
 // @f4 0x140806100
 namespace ns_AnimationGraphData_WeightedClipData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: AnimationGraphData::WeightedClipData::scalar deleting destructor. src: reasoned name. An object seen only as the parts its destructor destroys.
 struct WeightedClipData {
     char unk000[0x8];
@@ -3952,10 +3954,7 @@ void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(WeightedClipData*
     BSFixedString_dtor(object->AnimationFilename);
     BSFixedString_dtor(object->ClipGeneratorName);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

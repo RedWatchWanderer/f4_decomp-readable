@@ -64,7 +64,6 @@ unsigned __int64 BSFixedString_operator_assign(void*);
 void UIMessage_SetMenuAndType(Object* apThis, void*, unsigned int aeType)
 {
 	unsigned __int64 r0 = BSFixedString_operator_assign(&apThis->Menu);
-	unsigned __int64 v0 = r0;
 	apThis->eType = aeType;
 }
 

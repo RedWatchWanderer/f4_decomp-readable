@@ -306,11 +306,11 @@ void BSInvMarker::BSInvMarker_SaveBinary(NiStream* arStream)
 }   // namespace ns_BSInvMarker_SaveBinary
 
 // @f4 0x141cfca70  bsmain/BSInvMarker.cpp:121
-void NiExtraData_IsEqual();
+bool NiExtraData_IsEqual();
 
-void BSInvMarker_IsEqual(void)
+bool BSInvMarker_IsEqual(void)
 {
-    NiExtraData_IsEqual();
+    return NiExtraData_IsEqual();
 }
 
 // @f4 0x141cfca80  bsmain/BSInvMarker.cpp:134
@@ -473,8 +473,7 @@ void BSInvMarker::SetMark(const InvMarkerData& arMark)
 	Mark_usXRot = arMark.usXRot;
 	Mark_usYRot = arMark.usYRot;
 	Mark_usZRot = arMark.usZRot;
-	unsigned int v0 = arMark.fScale;
-	Mark_fScale = v0;
+	Mark_fScale = arMark.fScale;
 }
 }   // namespace ns_BSInvMarker_SetMark
 

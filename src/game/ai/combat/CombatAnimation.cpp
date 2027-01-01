@@ -396,15 +396,15 @@ struct CombatAnimation
 	unsigned __int64 ActionData_spRef;
 	char pad10[0x8];
 	unsigned __int64 ActionData_pAction;
-    void CanExecute();
+    bool CanExecute();
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESIdleManager;
-void TESIdleManager_HasAction(unsigned __int64, unsigned __int64, unsigned __int64);
+bool TESIdleManager_HasAction(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void CombatAnimation::CanExecute()
+bool CombatAnimation::CanExecute()
 {
-	TESIdleManager_HasAction(BSTSingletonSDMBase_pinstanceS_TESIdleManager, ActionData_spRef, ActionData_pAction);
+	return TESIdleManager_HasAction(BSTSingletonSDMBase_pinstanceS_TESIdleManager, ActionData_spRef, ActionData_pAction);
 }
 }   // namespace ns_CombatAnimation_CanExecute
 
@@ -457,14 +457,6 @@ namespace AnimationSystemUtils
                                   float& arfTime, bool abLast);
     void GetTranslationFromClipData(const BSScrapArray<UtilsClipData>& arClipData, float afTime, NiPoint3& arTranslation);
 }
-
-// src: PC_PDB_2019 (TESActionData, reduced)
-struct TESActionData
-{
-    void* vtable;                   // 00
-    TESObjectREFR* spRef;         // 08
-    char unk10[0x60 - 0x10];
-};
 
 // src: PC_PDB_2019 (CombatAnimation, reduced)
 class CombatAnimation
@@ -535,10 +527,7 @@ bool CombatAnimation::GetTranslation(Vector3* arTranslation)
 namespace ns_CombatAnimation_GetTranslationForDistance {
 namespace AnimationSystemUtils
 {
-    struct UtilsClipData
-    {
-        uint8_t data[16];
-    };
+    struct UtilsClipData;
 
     class BSScrapArray
     {

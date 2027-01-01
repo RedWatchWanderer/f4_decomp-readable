@@ -2701,7 +2701,7 @@ public:
     virtual void UnknownVirtual70();
     virtual void UnknownVirtual78();
     virtual void UnknownVirtual80();
-    virtual CombatPathingRequest* GetPathingRequest() const;
+    virtual CombatPathingRequest* GetRequest() const;
 
     static float GetNormalizedSpeed(SPEED aeSpeed);
 };
@@ -2809,7 +2809,7 @@ bool CombatBehaviorChargePast::BuildPath()
         float fattackerRadius = Actor_GetWidth(spattacker.pObject);
         __declspec(align(16)) NiPoint3A destination = CalculateDestination();
         spPath = CombatPathUtilities::CreatePath(spattacker.pObject, destination, fattackerRadius, Sprint ? 7 : 5);
-        spPath->GetPathingRequest()->fSpeed = CombatPath::GetNormalizedSpeed(CombatPath::SPEED_RUN);
+        spPath->GetRequest()->fSpeed = CombatPath::GetNormalizedSpeed(CombatPath::SPEED_RUN);
         spPath->Start();
         SavedTargetPos.NiPoint3::operator=(sptarget.pObject->GetLocationOnActor());
         if (!spAimController)
@@ -3901,7 +3901,7 @@ struct Actor
     NiRefObject handleRefObject;  // src: PDB 1.10.155
 };
 
-struct CombatBehaviorSideswipe
+struct CombatBehaviorSprintAway
 {
     char pad0[8];
     CombatPath* spPath;  // src: PDB 1.10.155
@@ -3933,9 +3933,9 @@ struct CombatState
 // Per-thread combat state slot.  // src: PDB 1.10.155
 extern __declspec(thread) CombatState* CombatBehaviorController_pCurrentThread;
 
-// CombatBehaviorSideswipe::ProcessEvent  // src: PDB 1.10.155
-// CombatBehaviorSprintAway::ProcessEvent in the 2019 PC symbols; placeholder name kept (this parameter type CombatBehaviorSideswipe* is not a stand-in)
-void CombatBehaviorSprintAway_ProcessEvent(CombatBehaviorSideswipe* self, const void* /*event*/)
+// CombatBehaviorSprintAway::ProcessEvent  // src: PDB 1.10.155
+// src: PDB 1.10.155 (the name)
+void CombatBehaviorSprintAway_ProcessEvent(CombatBehaviorSprintAway* self, const void* /*event*/)
 {
     ContactEvent* contact = CombatBehaviorController_pCurrentThread->holder->event;
     unsigned rawBits = contact->contactBits;
@@ -4261,7 +4261,7 @@ class CombatPath : public CombatObject {
 public:
   virtual void Update();
   virtual void Stop();
-  virtual void Begin();
+  virtual void Start();
 };
 class CombatDisableActionController : public CombatObject {
 public:
@@ -4305,7 +4305,7 @@ void CombatBehaviorAnimate::Enter() throw() {
     if (bTurnTowardTarget) {
       spPath.Set(CombatPathUtilities::CreateRotatePath(
           spattacker.pObject, sptarget.pObject->Location, 5));
-      spPath.ptr->Begin();
+      spPath.ptr->Start();
     } else
       spattacker.pObject->StopMoving(1.0f);
     CombatBehaviorContextChargingMovement *ctx = CombatBehaviorController_pCurrentThread->Context();
@@ -16095,7 +16095,7 @@ struct CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool
 {
 	void** pVtable;
 	char pad08[0x20];
-	unsigned char u28;
+	unsigned char Data1;
 };
 
 struct Arg1
@@ -16110,7 +16110,7 @@ CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool* CombatBehaviorTreeN
 {
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool_vftable;
-	apThis->u28 = arData1->u0;
+	apThis->Data1 = arData1->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool_ctor
@@ -16195,8 +16195,8 @@ struct CombatBehaviorTreeNodeObject3
 	void** pVtable;
 	char pad08[0x20];
 	unsigned int u28;
-	unsigned int u2c;
-	unsigned char u30;
+	unsigned int Data2;
+	unsigned char Data3;
 };
 
 struct Arg1
@@ -16222,8 +16222,8 @@ CombatBehaviorTreeNodeObject3* CombatBehaviorTreeNodeObject3_ctor_CombatBehavior
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeNodeObject3_vftable_CombatBehaviorAnimate;
 	apThis->u28 = arData1->u0;
-	apThis->u2c = arData2->u0;
-	apThis->u30 = arData3->u0;
+	apThis->Data2 = arData2->u0;
+	apThis->Data3 = arData3->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject3_ctor_CombatBehaviorAnimate
@@ -16241,7 +16241,7 @@ struct CombatBehaviorTreeNodeObject3
 	char pad08[0x20];
 	unsigned int u28;
 	unsigned int u2c;
-	unsigned char u30;
+	unsigned char Data3;
 };
 
 struct Arg1
@@ -16268,7 +16268,7 @@ CombatBehaviorTreeNodeObject3* CombatBehaviorTreeNodeObject3_ctor_CombatBehavior
 	apThis->pVtable = CombatBehaviorTreeNodeObject3_vftable_CombatBehaviorWithdraw;
 	apThis->u28 = arData1->u0;
 	apThis->u2c = arData2->u0;
-	apThis->u30 = arData3->u0;
+	apThis->Data3 = arData3->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject3_ctor_CombatBehaviorWithdraw
@@ -17542,33 +17542,26 @@ struct InterlockedWord4At8 {
 
 uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorChargingMovement(CombatPathRequestGeneric* self, CombatPathRequestGeneric* arg2)
 {
-    CombatPathingRequest* value61 = arg2->spRequest.pPtr;
-    self->spRequest.pPtr = value61;
-    CombatPathingRequest* value151 = arg2->spRequest.pPtr;
-    if (value151 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
+    self->spRequest.pPtr = arg2->spRequest.pPtr;
+    if (arg2->spRequest.pPtr != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2->spRequest.pPtr)->value);
     }
-    CombatNavmeshSearch* value271 = arg2->GoalData.pSearch;
-    self->GoalData.pSearch = value271;
-    BSNavmesh* value351 = arg2->GoalData.Goal.pNavMesh;
-    self->GoalData.Goal.pNavMesh = value351;
-    const uint16_t value431 = arg2->GoalData.Goal.usTriangle;
-    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value431));
+    self->GoalData.pSearch = arg2->GoalData.pSearch;
+    self->GoalData.Goal.pNavMesh = arg2->GoalData.Goal.pNavMesh;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(arg2->GoalData.Goal.usTriangle));
     const uint32_t value511 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.x);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value511;
     const uint32_t value571 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.y);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value571;
     const uint32_t value631 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value631;
-    CombatTargetLocationSearch* value691 = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    self->GoalData.spTargetLocationSearch.m_pObject = value691;
+    self->GoalData.spTargetLocationSearch.m_pObject = arg2->GoalData.spTargetLocationSearch.m_pObject;
     CombatTargetLocationSearch* targetLocationSearch = arg2->GoalData.spTargetLocationSearch.m_pObject;
     if (targetLocationSearch != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(targetLocationSearch)->value);
     }
     self->GoalData.spTargetLocationSearch.m_pObject = targetLocationSearch;
-    CombatChargingSearchData* value941 = arg2->GoalData.spSearchData.m_pObject;
-    self->GoalData.spSearchData.m_pObject = value941;
+    self->GoalData.spSearchData.m_pObject = arg2->GoalData.spSearchData.m_pObject;
     CombatChargingSearchData* searchData = arg2->GoalData.spSearchData.m_pObject;
     if (searchData != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(searchData)->value);
@@ -18854,7 +18847,7 @@ struct CombatPathT
     void* Destination_pSpace;
     float fRadius;
     uint32_t unk9c;
-    uint32_t unka0;
+    uint32_t hRef;
     uint32_t UpdateRefTimer_fStartTime;
     uint32_t UpdateRefTimer_fTargetTime;
     uint32_t unkac;
@@ -18914,7 +18907,7 @@ CombatPathT* CombatPathT_ctor_CombatBehaviorChargingMovement_10(CombatPathT* sta
     state->origin.Point_z = NiPoint3_ZERO_z;
     state->Destination_pSpace = 0;
     state->fRadius = CombatPath_DEFAULT_RADIUS;
-    (&state->unka0)[0] = 0;
+    (&state->hRef)[0] = 0;
     state->UpdateRefTimer_fStartTime = 0xff7fffff;
     state->UpdateRefTimer_fTargetTime = 0xff7fffff;
     (&state->fHeight)[0] = 0;

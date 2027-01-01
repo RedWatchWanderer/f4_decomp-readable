@@ -381,6 +381,7 @@ void NiCamera_SetViewFrustum(uint8_t*, uint8_t*);
 
 void UI3DSceneManager_RestoreCamera(uint8_t* self)
 {
+    UI3DSceneManager* pThis = reinterpret_cast<UI3DSceneManager*>(self);
     uint64_t l28[4];
     float t1;
     float t2;
@@ -429,9 +430,9 @@ void UI3DSceneManager_RestoreCamera(uint8_t* self)
         ((fields::UI3DSceneManager *)self)->kLastCameraTranslate_z = NiPoint3_ZERO_z;
         t10 = DirectX_g_XMIdentityR1;
         t11 = DirectX_g_XMIdentityR2;
-        *(__m128*)(self + 0xd0) = DirectX_g_XMIdentityR0;
-        *(__m128*)(self + 0xe0) = t10;
-        *(__m128*)(self + 0xf0) = t11;
+        reinterpret_cast<__m128&>(pThis->kLastCameraRotate.m_pEntry[0]) = DirectX_g_XMIdentityR0;
+        reinterpret_cast<__m128&>(pThis->kLastCameraRotate.m_pEntry[1]) = t10;
+        reinterpret_cast<__m128&>(pThis->kLastCameraRotate.m_pEntry[2]) = t11;
         t12 = ((uint64_t*)(self + 0x18))[0];
         *(float*)(l28) = 0.0f;
         NiAVObject_Update((uint8_t*)t12, ((uint8_t*)l28));
@@ -1243,11 +1244,7 @@ void MenuLight::AttachLightsToNode(NiNode* apNode)
 // @f4 0x1412b76a0  game/interface/UI3DSceneManager.cpp:731
 // src: PC_PDB_2019 0x1412b76a0 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 void MenuLight_DeleteChildren(uint8_t*);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 void MenuLight_DeleteChildren(uint8_t* self)
 {
@@ -1262,10 +1259,7 @@ void MenuLight_DeleteChildren(uint8_t* self)
         if (t1 != (uint64_t)0) {
             ((NiRefObject *)t1)->DecRefCount();
         }
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t0, false);
+        MemoryManager::Instance().Deallocate((uint8_t*)t0, false);
         v0 = t0;
     } else {
         v0 = (uint64_t)0;

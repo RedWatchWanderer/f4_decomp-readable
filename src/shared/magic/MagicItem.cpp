@@ -89,6 +89,7 @@ extern unsigned char MagicItem_vftable_IKeywordFormBase[];
 
 uint64_t MagicItem_ctor(uint64_t self)
 {
+    fields::MagicItem* pThis = reinterpret_cast<fields::MagicItem*>(self);
     TESBoundObject_ctor();
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
     BGSLocalizedString_ctor(self + 0x70);
@@ -99,9 +100,9 @@ uint64_t MagicItem_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(MagicItem_vftable_IKeywordFormBase);
     BSTArrayHeapAllocator_ctor(self + 0x98);
     BSTArrayBase_ctor(self + 0xa8);
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0xb8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0xc0) = 0;
+    pThis->iHostileCount = 0;
+    reinterpret_cast<uint64_t&>(pThis->pAVEffectSetting) = static_cast<uint64_t>(0);
+    pThis->uiPreloadCount = 0;
     *reinterpret_cast<uint64_t*>(self + 0xc8) = static_cast<uint64_t>(0);
     return self;
 }
@@ -1372,22 +1373,18 @@ struct ObservedLayout1 {
 
 void MagicItem_Unload(ObservedLayout1* typed1)
 {
-    const uint32_t value61 = typed1->fieldc0;
-    if (!(value61 <= 0)) {
+    if (!(typed1->fieldc0 <= 0)) {
         const uint32_t atomicValue181 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4Atc0*>(reinterpret_cast<uintptr_t>(typed1))->value));
         if (atomicValue181 == 0) {
-            const uint64_t value321 = typed1->fieldc8;
-            if (value321 != 0) {
-                const uint64_t value441 = pIOManager;
-                if (value441 != 0) {
-                    IOManager_CancelTask(value441, value321, 0);
+            if (typed1->fieldc8 != 0) {
+                if (pIOManager != 0) {
+                    IOManager_CancelTask(pIOManager, typed1->fieldc8, 0);
                 }
                 const uint64_t value641 = typed1->fieldc8;
                 if (value641 != 0) {
                     typed1->fieldc8 = 0;
                     const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value641)->value));
                     if (atomicValue871 == 0) {
-                        const uint64_t value931 = *reinterpret_cast<const uint64_t*>(value641);
                         delete reinterpret_cast<DispatchInterface_65*>(value641);
                     }
                 }

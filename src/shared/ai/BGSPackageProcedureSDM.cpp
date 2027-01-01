@@ -5019,21 +5019,12 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // Original: AutoRegisterCreator<BGSProcedureEatExecState,BGSProcedureTreeExecStateFactory>::scalar deleting destructor. src: reasoned name (an exec-state creator scalar deleting destructor; the base IBSTCreator destructor is inline)
 IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEatExecState(IBSTCreator<IProcedureTreeExecState>* creator, uint32_t flags)
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }

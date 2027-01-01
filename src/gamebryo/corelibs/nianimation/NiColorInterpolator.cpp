@@ -35,6 +35,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
 #include "types/NiColorKey.h"
+#include "types/NiColorInterpolator.h"
 
 // @f4 0x141c1ed20  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:230
 namespace ns_NiColorInterpolator_CopyMembers {
@@ -362,17 +363,18 @@ void NiKeyBasedInterpolator_ctor();
 uint64_t * NiColorInterpolator_ctor_NiColorData(uint64_t *self,int64_t pkColorData)
 
 {
+  fields::NiColorInterpolator* pThis = reinterpret_cast<fields::NiColorInterpolator*>(self);
   NiKeyBasedInterpolator_ctor();
   *self = (uint64_t)NiColorInterpolator_vftable;
-  *(uint32_t *)(self + 3) = NiInterpolator_INVALID_COLORA;
+  reinterpret_cast<uint32_t&>(pThis->m_kColorValue_r) = NiInterpolator_INVALID_COLORA;
   *(uint32_t *)&((fields::NiColorInterpolator *)self)->m_kColorValue_g = NiInterpolator_INVALID_COLORA_g;
-  *(uint32_t *)(self + 4) = NiInterpolator_INVALID_COLORA_b;
+  reinterpret_cast<uint32_t&>(pThis->m_kColorValue_b) = NiInterpolator_INVALID_COLORA_b;
   *(uint32_t *)&((fields::NiColorInterpolator *)self)->m_kColorValue_a = NiInterpolator_INVALID_COLORA_a;
   self[5] = pkColorData;
   if (pkColorData != 0) {
         _InterlockedIncrement((long *)((int *)(pkColorData + 8)));
   }
-  *(uint32_t *)(self + 6) = 0;
+  pThis->m_uiLastIdx = 0;
   return self;
 }
 
@@ -438,18 +440,13 @@ void NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColorData)->value));
         if (atomicValue331 == 0) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(oldColorData);
             reinterpret_cast<DispatchInterface141c1f260_2a*>(oldColorData)->DeleteThis();
         }
     }
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value451;
-    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value501;
-    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
-    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value621;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kPoseValue);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
 }
 
 // @f4 0x141c1f2c0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:41

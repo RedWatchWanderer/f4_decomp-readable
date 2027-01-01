@@ -382,16 +382,14 @@ uint64_t TESWaterDisplacement_SetPosition(uint64_t, uint64_t, uint64_t, uint64_t
 
 void TESWaterObject_SetPosition(uint64_t self, uint64_t arPos, uint64_t arg3, uint64_t arg4)
 {
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value101;
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
     const uint64_t waterDisplacement = *reinterpret_cast<const uint64_t*>(self + 0x48);
     if (waterDisplacement != 0) {
         TESWaterDisplacement_SetPosition(waterDisplacement, arPos, arg3, arg4);
     }
     const uint64_t waterReflections = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (waterReflections != 0) {
-        const uint32_t value451 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
-        *reinterpret_cast<uint32_t*>(waterReflections + 0x20) = value451;
+        *reinterpret_cast<uint32_t*>(waterReflections + 0x20) = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
     }
 }
 }   // namespace ns_TESWaterObject_SetPosition
@@ -2089,7 +2087,7 @@ TESWaterNormals* TESWaterSystem::FindWaterNormals(const TESWaterForm* value)
 namespace ns_TESWaterSystem_AddLODWater {
 class NiAVObject;
 class TESWaterSystem;
-struct ExtraData;
+struct BSMultiBoundNode;
 struct Handler;
 struct Queue;
 
@@ -2108,7 +2106,7 @@ struct TESWorldSpace
 };
 
 bool TESWorldSpace_GetNoLODWater(TESWorldSpace* target);
-void NiAVObject_Update(ExtraData* extra, NiUpdateData* data);
+void NiAVObject_Update(BSMultiBoundNode* self, NiUpdateData* data);
 
 struct VTableBase
 {
@@ -2174,7 +2172,7 @@ struct VTableBase
 
 struct NiNode : VTableBase
 {
-    virtual void AttachChild(ExtraData* extra, bool flag) = 0;
+    virtual void AttachChild(BSMultiBoundNode* extra, bool flag) = 0;
 };
 
 struct TESObjectACTI : VTableBase
@@ -2214,10 +2212,10 @@ TESWaterReflections* TESWaterSystem_FindWaterReflectionSkyOnly(void* output);
 
 extern Queue* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(Queue* queue, ExtraData* extra);
+void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(Queue* queue, BSMultiBoundNode* ap3D);
 void TESWaterSystem_EnableWaterSystem(void* output);
 
-void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, TESWorldSpace* apWorldSpace, NiNode* apWaterLODRoot, ExtraData* apBound, bool abLODWaterHeight)
+void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, TESWorldSpace* apWorldSpace, NiNode* apWaterLODRoot, BSMultiBoundNode* apBound, bool abLODWaterHeight)
 {
     if (!apWorldSpace)
         return;
@@ -3659,7 +3657,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -4102,7 +4100,7 @@ void hknpCastShapeFuncs_castShapeConvex_TESWater(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -4149,11 +4147,9 @@ uint8_t MovePlane(layout::BSGeometry* apGeometry, uint64_t arPos)
 {
     const uint64_t pprop = reinterpret_cast<uint64_t>(apGeometry->spProperties[1].m_pObject);
     if (pprop != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pprop);
         const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->GetRTTI();
         if (callResult1 == reinterpret_cast<uintptr_t>(BSWaterShaderProperty_ms_RTTI)) {
-            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
-            *reinterpret_cast<uint32_t*>(pprop + 0x84) = value4;
+            *reinterpret_cast<uint32_t*>(pprop + 0x84) = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
             return 1;
         }
         return 0;
@@ -4471,7 +4467,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoAddWater(TraversalNode* apAVObject, Do
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -4501,7 +4497,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(TraversalNode* apAVObject,
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -5528,17 +5524,13 @@ uint32_t DoRemoveWater_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apAVObject)->IsTriShape();
     if (callResult1 != 0) {
-        const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
-        const uint64_t callResult2 = TESWaterSystem_RemoveWater(value3, callResult1);
+        const uint64_t callResult2 = TESWaterSystem_RemoveWater(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, callResult1);
         return BSVisit::Continue;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apAVObject);
     const uint64_t callResult2 = reinterpret_cast<NiObject*>(apAVObject)->IsNode();
-    const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
-    const uint64_t callResult3 = BGSWaterAudio_IsSoundNode(value5, callResult2);
+    const uint64_t callResult3 = BGSWaterAudio_IsSoundNode(BSTSingletonSDMBase_pinstanceS_BGSWaterAudio, callResult2);
     if (static_cast<uint8_t>(callResult3) != 0) {
-        const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
-        BGSWaterAudio_UnRegisterWaterAudioEmitter(value7, callResult2);
+        BGSWaterAudio_UnRegisterWaterAudioEmitter(BSTSingletonSDMBase_pinstanceS_BGSWaterAudio, callResult2);
         return BSVisit::Continue;
     }
     return BSVisit::Continue;
@@ -6274,8 +6266,7 @@ uint8_t NiTMapBase_GetAt_BSPointerHandle(NiTMapBase* self,layout::BSPointerHandl
     if ((char)value3 != '\0') break;
     value1 = (uint64_t *)*value1;
   }
-  uint64_t value2 = value1[2];
-  *val = value2;
+  *val = value1[2];
   return (1);
 }
 }   // namespace ns_NiTMapBase_GetAt_BSPointerHandle

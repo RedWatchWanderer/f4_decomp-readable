@@ -1755,9 +1755,6 @@ struct BSStaticArray_unsigned_int
 	unsigned int uiNumElements;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 void BSStaticArray_unsigned_int_AllocateElements(BSStaticArray_unsigned_int*);
 
 void BSStaticArray_unsigned_int_SetSize(BSStaticArray_unsigned_int* apThis, unsigned int aiNumElements)
@@ -1767,11 +1764,7 @@ void BSStaticArray_unsigned_int_SetSize(BSStaticArray_unsigned_int* apThis, unsi
 	unsigned __int64 oldElements = apThis->pElements;
 	if (oldElements)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)oldElements, false);
+	MemoryManager::Instance().Deallocate((void*)oldElements, false);
 	apThis->pElements = 0;
 	}
 	apThis->uiNumElements = aiNumElements;

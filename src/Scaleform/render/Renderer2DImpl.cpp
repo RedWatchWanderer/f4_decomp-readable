@@ -1486,6 +1486,21 @@ void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_EndFrame()
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EndFrame
 
 // @f4 0x142324e90  Scaleform/render/Renderer2DImpl.cpp:219
+namespace Scaleform
+{
+namespace Render
+{
+namespace ContextImpl
+{
+struct Entry
+{
+    char pad0[0x18];
+    uint64_t pRenderer; // +0x18
+};
+}
+}
+}
+
 class DispatchInterface_1a {
 public:
 
@@ -1494,12 +1509,11 @@ public:
 
 void Scaleform_Render_Renderer2DImpl_EntryDestroy(uint64_t self, uint64_t p)
 {
-    const uint64_t oldRenderer = *reinterpret_cast<const uint64_t*>(p + 0x18);
+    const uint64_t oldRenderer =reinterpret_cast<Scaleform::Render::ContextImpl::Entry*>(p)->pRenderer;
     if (oldRenderer == 0) {
         return;
     }
-    delete reinterpret_cast<DispatchInterface_1a*>(oldRenderer);
-    *reinterpret_cast<uint64_t*>(p + 0x18) = 0;
+    delete reinterpret_cast<DispatchInterface_1a*>(oldRenderer);reinterpret_cast<Scaleform::Render::ContextImpl::Entry*>(p)->pRenderer = 0;
 }
 
 // @f4 0x142324ec0  Scaleform/render/Renderer2DImpl.cpp:231

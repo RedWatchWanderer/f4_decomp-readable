@@ -20,15 +20,7 @@
 
 // @f4 0x141baaf90  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:29
 namespace ns_NiAlphaProperty_CreateClone {
-struct MemoryManager;
 struct NiCloningProcess;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, uint32_t size, uint32_t alignment, bool aligned);
 
 class SceneProperty;
 void NiObjectNET_ctor(SceneProperty* property) throw();
@@ -65,9 +57,7 @@ void NiProperty_CopyMembers(const SceneProperty* property, SceneProperty* copy, 
 
 inline void* AllocateProperty(uint32_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 NiAlphaProperty* NiAlphaProperty::CreateClone(NiCloningProcess* kCloning) const

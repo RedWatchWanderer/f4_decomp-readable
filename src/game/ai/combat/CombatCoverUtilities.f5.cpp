@@ -499,7 +499,7 @@ public:
     unsigned char pad2[0x138 - 0x10 - sizeof(CombatCoverSearchData)];
     const CombatPathingRequest* pRequest;
     unsigned char pad3[0x164 - 0x140];
-    float fCurrentCoverOffset;
+    float fCurrentDistance;
 
     bool CheckSearchArea(const NiPoint3& akPos);
 
@@ -641,7 +641,7 @@ CombatCoverLocation* CombatCoverUtilities::CheckCoverLocation(const CombatCoverE
                                 (!CombatUtilities::CheckNavmeshLocation(BSPathingLocation(attackLocation, coverPathingLocation), data.GetNavmeshRadius(), apCoverSearch->GetNavmeshFlags()) ||
                                  !BSTSingletonSDMBase_pinstanceS_CombatPositionMap->CheckPosition(data.hActor, data.fActorRadius, attackLocation));
                             if (!bAttackFail) {
-                                float fScale = apCoverSearch->fCurrentCoverOffset / data.fActorSpeed;
+                                float fScale = apCoverSearch->fCurrentDistance / data.fActorSpeed;
                                 if (!BSTSingletonSDMBase_pinstanceS_CombatThreatMap->CheckLocationForThreats(data.hActor, coverLocation, data.fActorRadius, fScale) &&
                                     !(bCheckAttack && BSTSingletonSDMBase_pinstanceS_CombatThreatMap->CheckLocationForThreats(data.hActor, attackLocation, data.fActorRadius, fScale))) {
                                     BSPathingLocation checkCoverPathingLocation(kCheckLoc, coverPathingLocation);

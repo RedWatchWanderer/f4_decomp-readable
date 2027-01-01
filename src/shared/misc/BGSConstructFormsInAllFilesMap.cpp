@@ -482,16 +482,12 @@ struct BGSConstructWorldSpacesMap
     unsigned char m8; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTScatterTableBase_KillTable_BGSConstructCellBlocksMap_BSContainer(void*, void*, unsigned char);
 void* BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(void*, void*, unsigned char);
 void* BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(void*, void*, unsigned char);
 void* BSTScatterTableBase_dtor_BGSConstructCellBlocksMap(void*);
 void* BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(void*);
 void BSTScatterTableBase_dtor_BGSConstructFormsMap(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 // src: PC_PDB_2019 0x1401777a0
 BGSConstructFormsInFileMap::~BGSConstructFormsInFileMap()
@@ -505,11 +501,7 @@ BGSConstructFormsInFileMap::~BGSConstructFormsInFileMap()
             BGSConstructCellBlocksMap* value2 = this->pInteriorCells;
             BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(&this->pInteriorCells->m8, &tmp, 1);
             BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(&value2->m8);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
+            MemoryManager::Instance().Deallocate(value2, false);
             value7 = value2;
         }
         void* value13 = this->pWorldSpaces;
@@ -518,11 +510,7 @@ BGSConstructFormsInFileMap::~BGSConstructFormsInFileMap()
             BGSConstructWorldSpacesMap* value8 = this->pWorldSpaces;
             BSTScatterTableBase_KillTable_BGSConstructCellBlocksMap_BSContainer(&this->pWorldSpaces->m8, &tmp, 1);
             BSTScatterTableBase_dtor_BGSConstructCellBlocksMap(&value8->m8);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value8, 0);
+            MemoryManager::Instance().Deallocate(value8, false);
             value13 = value8;
         }
     }
@@ -532,10 +520,6 @@ BGSConstructFormsInFileMap::~BGSConstructFormsInFileMap()
 
 // @f4 0x140177c30  shared/misc/BGSConstructFormsInAllFilesMap.cpp:513
 namespace ns_BGSConstructFormsInFileMap_AddCellForm_TESObjectCELL {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 extern uint32_t BSTScatterTableKernel_deadbeef_BGSConstructCellSubBlocksMap;
 extern uint32_t BSTScatterTableKernel_deadbeef_BGSConstructCellBlocksMap;
 
@@ -554,10 +538,7 @@ struct TESObjectCELL {
 struct BGSConstructWorldSpacesMap {
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     BGSConstructWorldSpacesMap() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_BGSConstructCellBlocksMap), pTable(0) {}
@@ -628,10 +609,7 @@ namespace ns_BGSConstructFormsInFileMap_AddCellForm_TESWorldSpace {
 struct Entry;
 struct TESWorldSpace;
 struct EntryContext;
-struct MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern Entry BSTScatterTableKernel_deadbeef_BGSConstructCellBlocksMap;
 
 struct BGSConstructWorldSpacesMap
@@ -665,18 +643,12 @@ struct BGSConstructFormsInFileMap
     void AddCellForm(TESWorldSpace* source, int first, int last, EntryContext* context, uint32_t flags, uint32_t mode);
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void BGSConstructWorldSpacesMap_AddCellForm_TESWorldSpace(BGSConstructWorldSpacesMap* index, TESWorldSpace* source, uint32_t first, uint32_t last,
     EntryContext* context, uint32_t flags, uint32_t mode);
 
 inline void* AllocateIndex(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void BGSConstructFormsInFileMap::AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY,
@@ -1864,26 +1836,7 @@ void BGSConstructedForms::BGSConstructedForms_ForEach_InitReconstructedFormFunct
 
 // @f4 0x14017a190  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_TESFile {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -1986,26 +1939,7 @@ void FileMapTable::BSTScatterTableBase_ForEachImpl_TESFile<ConstructFormsFunctor
 
 // @f4 0x14017a240  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2115,26 +2049,7 @@ void SubBlockTable::BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap
 
 // @f4 0x14017a2f0  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_BGSConstructCellsMap {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2287,26 +2202,7 @@ void CellsTable::BSTScatterTableBase_ForEachImpl_BGSConstructCellsMap<GetFlagFun
 
 // @f4 0x14017a420  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_BGSConstructFormsMap {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2509,18 +2405,12 @@ struct ClearScratch
 {
 };
 
-extern void* MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* p, bool aligned);
 void BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(HashMapBase* map, ClearScratch* scratch, bool freeEntries);
 void BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(HashMapBase* map);
 
 inline void FreeBlock(void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 void BSTScatterTableBase_KillTable_BGSConstructCellBlocksMap_BSContainer(HashMapBase* map, ClearScratch* aFunctor, bool abFreeMemory)
@@ -2594,18 +2484,12 @@ struct ClearScratch
 {
 };
 
-extern void* MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* p, bool aligned);
 void BSTScatterTableBase_KillTable_BGSConstructCellsMap_BSContainer(HashMapBase* map, ClearScratch* scratch, bool freeEntries);
 void BSTScatterTableBase_dtor_BGSConstructCellsMap(HashMapBase* map);
 
 inline void FreeBlock(void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 void BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(HashMapBase* map, ClearScratch* aFunctor, bool abFreeMemory)
@@ -2679,18 +2563,12 @@ struct ClearScratch
 {
 };
 
-extern void* MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* p, bool aligned);
 void BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(HashMapBase* map, ClearScratch* scratch, bool freeEntries);
 void BSTScatterTableBase_dtor_BGSConstructFormsMap(HashMapBase* map);
 
 inline void FreeBlock(void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 void BSTScatterTableBase_KillTable_BGSConstructCellsMap_BSContainer(HashMapBase* map, ClearScratch* aFunctor, bool abFreeMemory)
@@ -2751,10 +2629,6 @@ struct BSTScatterTableBase {
 };
 
 extern void BGSConstructFormsMap_dtor(void* object);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(void* heap, void* state);
-extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
 void BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(BSTScatterTableBase* container, int aFunctor, bool abFreeMemory)
@@ -2770,9 +2644,7 @@ void BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(BSTScatterTa
                     void* data = entry->Value;
                     if (data) {
                         BGSConstructFormsMap_dtor(data);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+                        MemoryManager::Instance().Deallocate(data, false);
                     }
                     entry->pNext = 0;
                 }
@@ -2781,9 +2653,7 @@ void BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(BSTScatterTa
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2814,10 +2684,6 @@ struct BSTScatterTableBase {
 };
 
 extern void BGSConstructFormsInFileMap_dtor(void* object);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(void* heap, void* state);
-extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
 void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSContainer(BSTScatterTableBase* container, int aFunctor, bool abFreeMemory)
@@ -2833,9 +2699,7 @@ void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSContaine
                     void* data = entry->Value;
                     if (data) {
                         BGSConstructFormsInFileMap_dtor(data);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+                        MemoryManager::Instance().Deallocate(data, false);
                     }
                     entry->pNext = 0;
                 }
@@ -2844,9 +2708,7 @@ void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSContaine
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -3012,6 +2874,12 @@ BGSConstructedForms* BGSConstructedForms::BGSConstructedForms_ctor()
 
 // @f4 0x14017c4f0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:568
 namespace ns_BGSOffsetDataArray_ctor {
+struct BGSOffsetDataArray
+{
+    char pad0[0x18];
+    unsigned int iSize; // +0x18
+};
+
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -3029,7 +2897,7 @@ uint64_t BGSOffsetDataArray_ctor(uint64_t self)
     *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
     BSTArrayBase_ctor((self + 0x18));
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
+    reinterpret_cast<BGSOffsetDataArray*>(self)->iSize = 0;
     localState1.value2 = self;
     BSTArrayBase_InitialReserve(self + 0x18, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x20), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
     return self;
@@ -3142,11 +3010,8 @@ struct Arg2
 	Member8_Arg2 k8;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(void*, void*, unsigned char);
 void BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructCellBlocksMap(void*, void*, Arg2* apArg2)
 {
@@ -3155,11 +3020,7 @@ unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructCellBlocksMap(
 	{
 	BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(&apArg2->k8, &kLocal18, 1);
 	BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(&apArg2->k8);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(apArg2, false);
+	MemoryManager::Instance().Deallocate(apArg2, false);
 	}
 	return BSContainer::Continue;
 }
@@ -3167,13 +3028,8 @@ unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructCellBlocksMap(
 
 // @f4 0x14017d0b0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_BGSConstructCellSubBlocksMap {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 extern "C" void BSTScatterTableBase_KillTable_BGSConstructCellsMap_BSContainer(void* table, void** deleter, bool value);
 extern "C" void BSTScatterTableBase_dtor_BGSConstructCellsMap(void* table);
-extern "C" void MemoryManager_UpdateInitState(char* buffer, unsigned* fence);
-extern "C" void MemoryManager_Deallocate(void* buffer, void* item, bool free);
 
 struct BGSConstructCellSubBlocksMap {
     void* mapTraits;     // src: PDB 1.10.155
@@ -3188,9 +3044,7 @@ __int64 HashMapDeleter_BGSConstructCellSubBlocksMap_operator(void* deleter, cons
     if (apItem != nullptr) {
         BSTScatterTableBase_KillTable_BGSConstructCellsMap_BSContainer(&apItem->scatterTable, &apItema, true);
         BSTScatterTableBase_dtor_BGSConstructCellsMap(&apItem->scatterTable);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<char*>(MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, false);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return ::BSContainer::Continue;
 }
@@ -3202,10 +3056,6 @@ namespace ns_BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap {
 extern "C" {
 void BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(void* a, void* b, bool c);
 void BSTScatterTableBase_dtor_BGSConstructFormsMap(void* a);
-void MemoryManager_Deallocate(void* a, void* b, bool c);
-void MemoryManager_UpdateInitState(void* a, void* b);
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 }
 
 int BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap(void* self, void* a2, unsigned char* apItem)
@@ -3215,9 +3065,7 @@ int BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap(void* self, vo
     unsigned char scratch;
     BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(apItem + 8, &scratch, true);
     BSTScatterTableBase_dtor_BGSConstructFormsMap(apItem + 8);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
+    MemoryManager::Instance().Deallocate(apItem, false);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap
@@ -3226,12 +3074,6 @@ int BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap(void* self, vo
 namespace ns_BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap {
 // BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap: deleter callback: tears down the given object and returns its block to the
 // small-block pool; always reports success.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 struct BGSConstructFormsMap
 {
@@ -3242,10 +3084,7 @@ unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap(void*
 {
     if (apItem) {
         apItem->BGSConstructFormsMap_dtor();
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, 0);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -3253,22 +3092,14 @@ unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap(void*
 
 // @f4 0x14017d1e0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_TESFile {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSConstructFormsInFileMap_dtor(void*, void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_HashMapDeleter_operator_call_TESFile(void* apArg1, void* apArg2, void* apItem)
 {
     if (apItem != 0)
     {
         BGSConstructFormsInFileMap_dtor(apItem, apArg2, apItem);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -3311,26 +3142,6 @@ int InitReconstructedFormFunctor_operator_call(const InitReconstructedFormFuncto
 
 // @f4 0x14017d2b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructCellBlocksMap {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BGSConstructCellBlocksMap*>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_BGSConstructCellBlocksMap_ptr {
     uint32_t Key;
@@ -3346,7 +3157,7 @@ BSTScatterTableEntry_unsigned_int_BGSConstructCellBlocksMap_ptr* BSTScatterTable
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3354,26 +3165,6 @@ BSTScatterTableEntry_unsigned_int_BGSConstructCellBlocksMap_ptr* BSTScatterTable
 
 // @f4 0x14017d300
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructCellSubBlocksMap {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BGSConstructCellSubBlocksMap*>: one slot of the hash table.
 struct BSTScatterTableEntry {
     uint32_t Key;
@@ -3389,7 +3180,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3397,26 +3188,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x14017d350
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructCellsMap {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BGSConstructCellsMap*>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_BGSConstructCellsMap_ptr {
     uint32_t Key;
@@ -3432,7 +3203,7 @@ BSTScatterTableEntry_unsigned_int_BGSConstructCellsMap_ptr* BSTScatterTableEntry
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3440,26 +3211,6 @@ BSTScatterTableEntry_unsigned_int_BGSConstructCellsMap_ptr* BSTScatterTableEntry
 
 // @f4 0x14017d3a0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructFormsMap {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BGSConstructFormsMap*>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_BGSConstructFormsMap_ptr {
     uint32_t Key;
@@ -3475,7 +3226,7 @@ BSTScatterTableEntry_unsigned_int_BGSConstructFormsMap_ptr* BSTScatterTableEntry
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3483,12 +3234,6 @@ BSTScatterTableEntry_unsigned_int_BGSConstructFormsMap_ptr* BSTScatterTableEntry
 
 // @f4 0x14017d3f0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ConstructFormData {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 struct BSTScatterTableEntry_unsigned_int_ConstructFormData
 {
     uint8_t pad0[0x18];
@@ -3500,11 +3245,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ConstructFormData(BSTScatterTabl
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apObject, 0);
+        MemoryManager::Instance().Deallocate(apObject, false);
     }
     return apObject;
 }
@@ -3512,26 +3253,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ConstructFormData(BSTScatterTabl
 
 // @f4 0x14017d440
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructFormsInFileMap {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<TESFile*, BGSConstructFormsInFileMap*>: one slot of the hash table.
 struct BSTScatterTableEntry_TESFile_ptr_BGSConstructFormsInFileMap_ptr {
     void* Key;
@@ -3547,20 +3268,15 @@ BSTScatterTableEntry_TESFile_ptr_BGSConstructFormsInFileMap_ptr* BSTScatterTable
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructFormsInFileMap
 
 // @f4 0x14017d490
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void AIProcess_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* AIProcess_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3568,9 +3284,7 @@ void* AIProcess_scalar_deleting_dtor(void* object, uint32_t flags)
     AIProcess_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3585,12 +3299,8 @@ struct BGSConstructCellBlocksMap
     unsigned char m8; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(void*, void*, unsigned char);
 void* BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSConstructCellBlocksMap_scalar_deleting_dtor(BGSConstructCellBlocksMap* apArg1, int apArg2)
 {
@@ -3599,11 +3309,7 @@ void* BGSConstructCellBlocksMap_scalar_deleting_dtor(BGSConstructCellBlocksMap* 
     BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3619,12 +3325,8 @@ struct BGSConstructCellSubBlocksMap
     unsigned char m8; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTScatterTableBase_KillTable_BGSConstructCellsMap_BSContainer(void*, void*, unsigned char);
 void* BSTScatterTableBase_dtor_BGSConstructCellsMap(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSConstructCellSubBlocksMap_scalar_deleting_dtor(BGSConstructCellSubBlocksMap* apArg1, int apArg2)
 {
@@ -3633,11 +3335,7 @@ void* BGSConstructCellSubBlocksMap_scalar_deleting_dtor(BGSConstructCellSubBlock
     BSTScatterTableBase_dtor_BGSConstructCellsMap(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3653,12 +3351,8 @@ struct BGSConstructCellsMap
     unsigned char m8; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(void*, void*, unsigned char);
 void* BSTScatterTableBase_dtor_BGSConstructFormsMap(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSConstructCellsMap_scalar_deleting_dtor(BGSConstructCellsMap* apArg1, int apArg2)
 {
@@ -3667,11 +3361,7 @@ void* BGSConstructCellsMap_scalar_deleting_dtor(BGSConstructCellsMap* apArg1, in
     BSTScatterTableBase_dtor_BGSConstructFormsMap(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3679,13 +3369,7 @@ void* BGSConstructCellsMap_scalar_deleting_dtor(BGSConstructCellsMap* apArg1, in
 
 // @f4 0x14017d670
 namespace ns_BGSConstructFormsInFileMap_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSConstructFormsInFileMap_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSConstructFormsInFileMap_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3693,9 +3377,7 @@ void* BGSConstructFormsInFileMap_scalar_deleting_dtor(void* object, uint32_t fla
     BGSConstructFormsInFileMap_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3703,13 +3385,7 @@ void* BGSConstructFormsInFileMap_scalar_deleting_dtor(void* object, uint32_t fla
 
 // @f4 0x14017d6d0
 namespace ns_BGSConstructFormsMap_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSConstructFormsMap_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSConstructFormsMap_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3717,9 +3393,7 @@ void* BGSConstructFormsMap_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSConstructFormsMap_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3735,12 +3409,8 @@ struct BGSConstructWorldSpacesMap
     unsigned char m8; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTScatterTableBase_KillTable_BGSConstructCellBlocksMap_BSContainer(void*, void*, unsigned char);
 void* BSTScatterTableBase_dtor_BGSConstructCellBlocksMap(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSConstructWorldSpacesMap_scalar_deleting_dtor(BGSConstructWorldSpacesMap* apArg1, int apArg2)
 {
@@ -3749,11 +3419,7 @@ void* BGSConstructWorldSpacesMap_scalar_deleting_dtor(BGSConstructWorldSpacesMap
     BSTScatterTableBase_dtor_BGSConstructCellBlocksMap(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

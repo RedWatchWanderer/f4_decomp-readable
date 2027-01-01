@@ -992,12 +992,10 @@ void ShaderReferenceEffect_ClearEffectShaderData(uint32_t*, char*, char*, char*)
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ShaderReferenceEffect_QueuedClear(char* arTask)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arTask + 0x8));
-    char* value2 = *reinterpret_cast<char**>((arTask + 0x20));
     char* value3 = *reinterpret_cast<char**>((arTask + 0x18));
     char* value4 = *reinterpret_cast<char**>((arTask + 0x10));
-    uint32_t out1 = value1;
-    ShaderReferenceEffect_ClearEffectShaderData(&out1, value4, value3, value2);
+    uint32_t out1 = *reinterpret_cast<uint32_t*>((arTask + 0x8));
+    ShaderReferenceEffect_ClearEffectShaderData(&out1, value4, value3, *reinterpret_cast<char**>((arTask + 0x20)));
 }
 
 // @f4 0x140c812d0  game/magic/ShaderReferenceEffect.cpp:778
@@ -2858,9 +2856,9 @@ void BSTArray::BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferen
 // src: PDB 1.10.155 name ShaderReferenceEffect::SetInterfaceEffect; description (ours): sets or clears one field bit according to the requested state.
 void ShaderReferenceEffect_SetInterfaceEffect(uint32_t* fields, bool abInterfaceEffect) {
     if (abInterfaceEffect) {
-        fields[70] |= 0x2;
+        reinterpret_cast<fields::ShaderReferenceEffect*>(fields)->uiFlags |= 0x2;
     } else {
-        fields[70] &= ~0x2;
+        reinterpret_cast<fields::ShaderReferenceEffect*>(fields)->uiFlags &= ~0x2;
     }
 }
 

@@ -862,13 +862,26 @@ void ArrayDataBase<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Alloca
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_WeakPtr_InteractiveObject
 
 // @f4 0x14220b520  Scaleform/gfx/GFx_Input.cpp:33
+namespace Scaleform
+{
+namespace GFx
+{
+struct MouseState
+{
+    char pad0[0x38];
+    uint64_t LastPosition; // +0x38
+    unsigned int mPresetCursorType; // +0x40
+};
+}
+}
+
 void Scaleform_GFx_MouseState_ResetState(int64_t self)
 {
   *(uint8_t *)(self + 0x4c) &= 0xe0;
-  *(uint32_t *)(self + 0x40) = 0xffffffff;
+  reinterpret_cast<Scaleform::GFx::MouseState*>(self)->mPresetCursorType = 0xffffffff;
   *(uint64_t *)(self + 0x44) = 0;
   *(uint64_t *)(self + 0x30) = 0;
-  *(uint64_t *)(self + 0x38) = 0;
+  reinterpret_cast<Scaleform::GFx::MouseState*>(self)->LastPosition = 0;
 }
 
 // @f4 0x14220b540  Scaleform/kernel/sf_array.h:458

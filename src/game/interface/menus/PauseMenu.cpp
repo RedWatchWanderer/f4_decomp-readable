@@ -35,6 +35,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "fields/PlayerCharacter.h"
+#include "types/BSUIMessageData.h"
 
 // @f4 0x140b7e5c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1656,7 +1658,7 @@ extern char BSUIMessageData_vftable[];
 char* BSUIMessageData_ctor(char* self)
 {
     UIMessage_ctor(self);
-    *reinterpret_cast<char**>((self + 0x18)) = 0;
+    reinterpret_cast<char*&>(reinterpret_cast<BSUIMessageData*>(self)->pString) = 0;
     *reinterpret_cast<char**>(self) = BSUIMessageData_vftable;
     BSFixedString_ctor((self + 0x20));
     *reinterpret_cast<uint32_t*>((self + 0x28)) = 0x0;
@@ -2244,21 +2246,16 @@ void nsPauseMenu_UserDisengagedCallback_operator_call()
 {
 	BSSystemUtility* instance = BSSystemUtility_QInstance();
 	instance->UserEngaged = 0;
-	BSSystemUtility* v0 = instance;
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
-	unsigned __int64 v2 = pauseMenu;
-	unsigned __int64 v3 = v2;
-	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, v3);
+	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, pauseMenu);
 	if (!bSFixedString)
 	{
 	PauseMenu_TogglePauseMenu();
 	}
 	unsigned __int64 mainMenu = InterfaceStrings_QMainMenu();
-	unsigned __int64 v4 = mainMenu;
-	unsigned __int64 v5 = v4;
 	unsigned __int64 pauseMenu2 = InterfaceStrings_QPauseMenu();
-	BSUIMessageData_SendUIStringMessage(pauseMenu2, UIMT_USER_EVENT, v4);
+	BSUIMessageData_SendUIStringMessage(pauseMenu2, UIMT_USER_EVENT, mainMenu);
 }
 }   // namespace ns_nsPauseMenu_UserDisengagedCallback_operator_call
 
@@ -2433,23 +2430,24 @@ void* QQuitToDesktop()
 // @f4 0x140b81bc0  game/ai/PlayerCharacter.h:966
 void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t self, uint8_t freeze)
 {
+    fields::PlayerCharacter* pThis = reinterpret_cast<fields::PlayerCharacter*>(self);
     const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if ((value101 & 0x20) == 0) {
         const uint64_t callResult251 = GetTickCount64();
-        const uint64_t lastPlayingTimeUpdate = *reinterpret_cast<const uint64_t*>(self + 0xc08);
-        *reinterpret_cast<uint64_t*>(self + 0xc10) = (*reinterpret_cast<const uint64_t*>(self + 0xc10) + (callResult251 - lastPlayingTimeUpdate));
+        const uint64_t lastPlayingTimeUpdate = pThis->iLastPlayingTimeUpdate;
+        pThis->iTotalPlayingTime = (pThis->iTotalPlayingTime + (callResult251 - lastPlayingTimeUpdate));
     }
     const uint8_t value451 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if ((value451 & 0x20) == 0) {
         const uint64_t callResult541 = GetTickCount64();
-        *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult541;
+        pThis->iLastPlayingTimeUpdate = callResult541;
     }
     *reinterpret_cast<uint8_t*>(self + 0xe02) = (*reinterpret_cast<const uint8_t*>(self + 0xe02) & 0xdf);
     *reinterpret_cast<uint8_t*>(self + 0xe02) = (*reinterpret_cast<const uint8_t*>(self + 0xe02) | static_cast<uint8_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(freeze)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(freeze)) & 1)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(freeze)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(freeze)) & 1))) << 5))));
     const uint8_t value891 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if ((value891 & 0x20) == 0) {
         const uint64_t callResult981 = GetTickCount64();
-        *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult981;
+        pThis->iLastPlayingTimeUpdate = callResult981;
     }
 }
 

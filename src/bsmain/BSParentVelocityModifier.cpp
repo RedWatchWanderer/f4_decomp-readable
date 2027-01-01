@@ -38,19 +38,12 @@ struct Result2
 	unsigned int u38;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 Result2* BSParentVelocityModifier_ctor(unsigned __int64);
 void NiPSysModifier_CopyMembers(BSParentVelocityModifier*, Result2*, unsigned __int64);
 
 Result2* BSParentVelocityModifier_CreateClone(BSParentVelocityModifier* apThis, unsigned __int64 arCloneData)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x58, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x58, 0, false);
 	Result2* result;
 	if (r1)
 	{

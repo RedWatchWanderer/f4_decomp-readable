@@ -95,8 +95,6 @@ struct NiFormArray
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 extern uint8_t TESIdleForm_vftable[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 int32_t NiFormArray_GetIndexForForm(uint8_t*, uint8_t*);
 uint8_t* NiFormArray_GetFormAt(uint8_t*, uint32_t);
 uint8_t* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(uint8_t*, uint32_t);
@@ -107,8 +105,6 @@ void TESIdleForm_ClearData(uint8_t*);
 void TESIdleForm_RemoveChildAtIndex(uint8_t*, uint32_t);
 void TESIdleManager_RemoveAsActionRoot(uint8_t*, uint8_t*);
 void TESCondition_dtor(uint8_t*);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void BSFixedString_dtor(uint8_t*);
 
 void TESIdleForm_dtor(uint8_t* self)
@@ -183,10 +179,7 @@ void TESIdleForm_dtor(uint8_t* self)
     }
     uint64_t t10 = *(uint64_t *)&((fields::TESIdleForm *)self)->cFormEditorID_pString;
     if (t10 != (uint64_t)0) {
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t10, false);
+        MemoryManager::Instance().Deallocate((uint8_t*)t10, false);
         *(uint64_t *)&((fields::TESIdleForm *)self)->cFormEditorID_pString = (uint64_t)0;
         v4 = t10;
     } else {
@@ -1525,7 +1518,7 @@ uint64_t TESIdleForm_RemoveChildAtIndex(uint64_t, uint32_t);
 void TESIdleForm_RemoveChild(uint64_t self, uint64_t apChild)
 {
     if (apChild != 0) {
-        const uint64_t childIdles = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        const uint64_t childIdles =reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::TESIdleForm*>(self)->pChildIdles);
         if (childIdles != 0) {
             const uint64_t callResult221 = NiFormArray_GetIndexForForm(childIdles);
             TESIdleForm_RemoveChildAtIndex(self, static_cast<uint32_t>(callResult221));
@@ -2089,9 +2082,9 @@ void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
 // src: PDB 1.10.155 name TESIdleForm::SetLooseIdle; description (ours): sets or clears one field bit according to the requested state.
 void TESIdleForm_SetLooseIdle(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[42] |= 0x1;
+        reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags |= 0x1;
     } else {
-        fields[42] &= ~0x1;
+        reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags &= ~0x1;
     }
 }
 

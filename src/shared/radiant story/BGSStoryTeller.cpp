@@ -416,11 +416,7 @@ struct OwnedObject;
 struct UnkEventQueue;
 
 extern __declspec(thread) int32_t etMemContextS;
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern UnkEventQueue* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 void BGSStoryManager_Revert(void* storyManager);
@@ -512,9 +508,7 @@ void BGSStoryTeller::Revert(BGSLoadGameBuffer* buffer)
                         ClearArray(object);
                         BSTArrayBase_dtor((void*)&object->base);
                         BSTArrayHeapAllocator_dtor((void*)&object->allocator);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
+                        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
                     }
                     entry->pNext = 0;
                 }

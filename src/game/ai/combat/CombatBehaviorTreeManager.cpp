@@ -807,9 +807,7 @@ struct TreeBuilder
     uint32_t size;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char CombatBehaviorTreeNodeObject_CombatBehaviorParallel_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* CombatBehaviorTree_TreeBuilder_operator_comma(void*, void*);
 void* CombatBehaviorTree_TreeBuilder_operator_index(void*, void*);
 void* CombatBehaviorTree_TreeBuilder_GetNode(void*);
@@ -817,8 +815,6 @@ void* CombatBehaviorTree_AddNode(void*, const char*, void*);
 void* CombatBehaviorTree_CreateLink(const char*);
 void* CombatBehaviorTree_CreateTree(void*, void*);
 void* CombatBehaviorTreeNode_ctor(Object*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -829,11 +825,7 @@ void CombatBehaviorTreeCombat_Initialize(CombatBehaviorTreeCombat* apArg1)
     TreeBuilder movementLink;
     TreeBuilder parallelLink;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Object* memory = (Object*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    Object* memory = (Object*)MemoryManager::Instance().Allocate(0x28, 0, false);
     Object* value5;
     if (memory != 0)
     {
@@ -1470,12 +1462,12 @@ class CombatBehaviorParallel;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorNode_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is above 0
+bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is above 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is above 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is above 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorNode_Validate(apNode);
 }

@@ -599,10 +599,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 // @f4 0x1413568d0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_SoundMgrInternal {
 extern "C" void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct BSTScatterTableBase {
     uint32_t unk00;
@@ -638,10 +634,7 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_SoundMgrInternal(BSTScatterTab
                 if (rbx != nullptr) {
                     if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
                         BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+                        MemoryManager::Instance().Deallocate(rbx, false);
                     }
                 }
             }
@@ -649,10 +642,7 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_SoundMgrInternal(BSTScatterTab
         }
         if (r12 != 0) {
             void* rbx = self->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+            MemoryManager::Instance().Deallocate(rbx, false);
             self->uiSize = r14;
             self->pTable = nullptr;
         }
@@ -675,9 +665,6 @@ struct WaitingOnSoundScripts {
 };
 
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(uint64_t* m);
 }
 
@@ -694,10 +681,7 @@ struct BSTSmartPointer {
             pPtr = p;
             if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&old->member08);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(old, false);
+                MemoryManager::Instance().Deallocate(old, false);
             }
         }
         return *this;
@@ -821,11 +805,6 @@ CountedArray* CountedArray::GameScript_SoundMgrInternal_WaitingOnSoundScripts_ct
 
 // @f4 0x141356ee0
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_SoundMgrInternal {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -836,10 +815,7 @@ void BSTScatterTableDefaultKVStorage_dtor_SoundMgrInternal(char* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor((value1 + 0x8));
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager::Instance().Deallocate(value1, false);
         }
         return;
     }
@@ -850,12 +826,6 @@ void BSTScatterTableDefaultKVStorage_dtor_SoundMgrInternal(char* self)
 namespace ns_BSTScatterTableEntry_dtor_SoundMgrInternal {
 // BSTScatterTableEntry_dtor_SoundMgrInternal: clears the cached pointer and drops the shared block's reference; the last
 // reference tears down the payload and returns the block to the small-block pool.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 struct SharedPayload
 {
@@ -884,21 +854,13 @@ void BSTScatterTableEntry::BSTScatterTableEntry_dtor_SoundMgrInternal()
     pNext = 0;
     if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0) {
         shared->payload.BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor();
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shared, 0);
+        MemoryManager::Instance().Deallocate(shared, false);
     }
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_SoundMgrInternal
 
 // @f4 0x141356ff0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_SoundMgrInternal {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -909,10 +871,7 @@ void BSTSmartPointer_dtor_SoundMgrInternal(char* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor((value1 + 0x8));
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager::Instance().Deallocate(value1, false);
         }
         return;
     }
@@ -926,17 +885,6 @@ namespace ns_BSTSmartPointer_operator_assign_SoundMgrInternal {
 // to the heap). The pointer and the object are private stand-ins (the count at +0); MemoryManager::Deallocate is bound
 // by name.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct ObjectMember
 {
     uint8_t unknown000[0x8];
@@ -948,7 +896,7 @@ struct GameScript_SoundMgrInternal_WaitingOnSoundScripts
 {
     ~GameScript_SoundMgrInternal_WaitingOnSoundScripts() { BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&member); }
 
-    static void operator delete(void* pointer) { GetMemoryManager().Deallocate(pointer, false); }
+    static void operator delete(void* pointer) { MemoryManager::Instance().Deallocate(pointer, false); }
 
     long uiRefCount;
     uint8_t unknown004[0x4];
@@ -1106,8 +1054,6 @@ namespace GameScript
 
 // @f4 0x141357280
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SoundMgrInternal {
-class MemoryManager;
-
 struct SharedValueArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
@@ -1124,12 +1070,7 @@ struct BSTScatterTableEntry {
     void* pNext;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(SharedValueArray* array);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // Original: BSTScatterTableEntry<unsigned int,BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts,BSTSmartPointer.... src: reasoned name from releasing the shared array before optionally freeing its owner.
 BSTScatterTableEntry* DestroySharedValueArrayOwner(BSTScatterTableEntry* owner, uint32_t flags)
@@ -1138,16 +1079,10 @@ BSTScatterTableEntry* DestroySharedValueArrayOwner(BSTScatterTableEntry* owner, 
     owner->pNext = nullptr;
     if (control && _InterlockedDecrement(&control->uiRefCount) == 0) {
         BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&control->array);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, control, false);
+        MemoryManager::Instance().Deallocate(control, false);
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, owner, false);
+        MemoryManager::Instance().Deallocate(owner, false);
     }
     return owner;
 }
@@ -1164,14 +1099,10 @@ struct SoundCallbackMgr
     unsigned char m20; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char GameScript_SoundCallbackMgr_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr;
 void* BSTScatterTableBase_KillTable_SoundMgrInternal(void*, void (*)(), unsigned char);
 void BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal();
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* GameScript_SoundCallbackMgr_scalar_deleting_dtor(SoundCallbackMgr* apArg1, int apArg2)
 {
@@ -1180,11 +1111,7 @@ void* GameScript_SoundCallbackMgr_scalar_deleting_dtor(SoundCallbackMgr* apArg1,
     BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1192,10 +1119,6 @@ void* GameScript_SoundCallbackMgr_scalar_deleting_dtor(SoundCallbackMgr* apArg1,
 
 // @f4 0x1413573b0
 namespace ns_GameScript_SoundMgrInternal_WaitingOnSoundScripts_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(void*, int);
 
 void* GameScript_SoundMgrInternal_WaitingOnSoundScripts_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1203,11 +1126,7 @@ void* GameScript_SoundMgrInternal_WaitingOnSoundScripts_scalar_deleting_dtor(voi
     BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1440,11 +1359,6 @@ template void BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::S
 
 // @f4 0x1413579f0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_SoundMgrInternal {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(void* member);
 
 class WaitingOnSoundScripts
@@ -1452,9 +1366,7 @@ class WaitingOnSoundScripts
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     volatile long uiRefCount;     // 0x00

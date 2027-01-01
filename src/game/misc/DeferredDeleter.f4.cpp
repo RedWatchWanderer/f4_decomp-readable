@@ -2052,14 +2052,12 @@ public:
 };
 void CleanupQueue_CleanupNow_AnimationQueuePolicy(uint64_t self,int64_t *aItem)
 {
-    int *v1;
 
     MemoryContextScope ctx0(0x73);
     uint64_t *v3 = (uint64_t *)*aItem;
     if (v3 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 1));
-        v1 = (int *)(v3 + 1);
-        if (_InterlockedDecrement((long *)&*v1) == 0) {
+        if (_InterlockedDecrement((long *)&*(int *)(v3 + 1)) == 0) {
             (**(vfunc_t **)*v3)(v3,1);
         }
     }
@@ -2108,14 +2106,12 @@ public:
 };
 void CleanupQueue_CleanupNow_QueuedFileQueuePolicy(uint64_t self,int64_t *aItem)
 {
-    int *v1;
 
     MemoryContextScope ctx0(0x56);
     uint64_t *v3 = (uint64_t *)*aItem;
     if (v3 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 6));
-        v1 = (int *)(v3 + 6);
-        if (_InterlockedDecrement((long *)&*v1) == 0) {
+        if (_InterlockedDecrement((long *)&*(int *)(v3 + 6)) == 0) {
             (**(vfunc_t **)*v3)(v3,1);
         }
     }

@@ -1428,14 +1428,10 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
 
 extern uint32_t BSResource_REntryCache_deadbeef_BSStaticTriShapeDB;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern BSResource::Entry* BSResource_REntryCache_Create_BSStaticTriShapeDB(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_BSStaticTriShapeDB(void* self);
 extern BSResource::Entry** BSResource_REntryCache_Search_BSStaticTriShapeDB(void* self, const BSResource::ID& arID, void* sentinel);
-extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
-extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
 extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
@@ -1567,10 +1563,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            Entry* e = (Entry*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Entry), 0, false);
+            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -4534,60 +4527,32 @@ struct SpinLockStandIn
 __int64 BSStaticTriShapeDB_Manager_ctor(__int64 self)
 {
     __int64 v1003;
-    __int64 v1004;
     __int64 v1005;
-    __int64 v1006;
-    __int64 v1007;
     __int64 v1008;
-    unsigned int v1009;
-    unsigned int v1010;
-    __int64 v1024;
-    __int64 v1025;
-    __int64 v1040;
-    __int64 v1054;
-    __int64 v1068;
-    __int64 v1082;
-    __int64 v1096;
-    __int64 v1110;
-    __int64 v1125;
     v1003 = (__int64)BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable;
-    v1004 = self;
     *(__int64*)((char*)(self)) = v1003;
     v1005 = self + (__int64)8;
     if (v1005 != (__int64)0) {
-        v1006 = v1005 + (__int64)(-8);
-        *(__int64*)BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager = v1006;
+        *(__int64*)BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager = v1005 + (__int64)(-8);
     } else {
         *(__int64*)BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager = (__int64)0;
     }
-    v1007 = (__int64)BSStaticTriShapeDB_Manager_vftable;
     v1008 = self + (__int64)12;
-    v1009 = (unsigned int)0;
-    *(__int64*)((char*)(v1008) - 12) = v1007;
-    v1010 = (unsigned int)(4096);
-    BSBTreeFile_MemoryPager_ctor(v1008, (int)(v1009), (int)(v1010));
-    v1024 = v1004 + (__int64)16;
-    v1025 = v1004 + (__int64)12;
-    BSStaticTriShapeDB_Index_ctor(v1024, v1025);
-    SpinLockStandIn* lock = (SpinLockStandIn*)(v1004 + 56);
+    *(__int64*)((char*)(v1008) - 12) = (__int64)BSStaticTriShapeDB_Manager_vftable;
+    BSBTreeFile_MemoryPager_ctor(v1008, (int)(0), (int)(4096));
+    BSStaticTriShapeDB_Index_ctor(self + (__int64)16, self + (__int64)12);
+    SpinLockStandIn* lock = (SpinLockStandIn*)(self + 56);
     lock->owningThread = 0;
     lock->lockCount = 0;
     lock->whole;
-    v1040 = v1004 + (__int64)64;
-    BSTArrayHeapAllocator_ctor(v1040);
-    v1054 = v1004 + (__int64)80;
-    BSTArrayBase_ctor(v1054);
-    v1068 = v1004 + (__int64)88;
-    BSTArrayHeapAllocator_ctor(v1068);
-    v1082 = v1004 + (__int64)104;
-    BSTArrayBase_ctor(v1082);
-    v1096 = v1004 + (__int64)112;
-    BSTArrayHeapAllocator_ctor(v1096);
-    v1110 = v1004 + (__int64)128;
-    BSTArrayBase_ctor(v1110);
-    *(unsigned char*)((char*)(v1004) + 136) = (unsigned char)0;
-    v1125 = v1004;
-    return v1125;
+    BSTArrayHeapAllocator_ctor(self + (__int64)64);
+    BSTArrayBase_ctor(self + (__int64)80);
+    BSTArrayHeapAllocator_ctor(self + (__int64)88);
+    BSTArrayBase_ctor(self + (__int64)104);
+    BSTArrayHeapAllocator_ctor(self + (__int64)112);
+    BSTArrayBase_ctor(self + (__int64)128);
+    *(unsigned char*)((char*)(self) + 136) = (unsigned char)0;
+    return self;
 }
 }   // namespace ns_BSStaticTriShapeDB_Manager_ctor
 
@@ -5947,12 +5912,6 @@ void BSResource_IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
 void BSTArray_Clear_BSStaticTriShapeDB(HandleArray* array, bool freeMemory) throw();
 void BSTArrayBase_dtor(ArrayBase* base) throw();
 
-// The engine's heap.  Original: BSStaticTriShapeDB::QueuedHandles::scalar deleting destructor. src: reasoned name
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned) throw();
-
 // src: RTTI QueuedFile
 struct QueueBase {
     ~QueueBase() { QueuedFile_dtor(this); }
@@ -6001,9 +5960,7 @@ QueuedHandles* BSStaticTriShapeDB_QueuedHandles_scalar_deleting_dtor(QueuedHandl
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -7688,14 +7645,14 @@ struct Stream {
     virtual void a12();
     virtual void a13();
     virtual void a14();
-    virtual void target();
+    virtual void DoGetName();
 };
 struct CsgStream {
     char m_pad[0x88];
     Stream* m_obj;
 };
 
-void BSStaticTriShapeDB_CsgStream_DoGetName(CsgStream* self) { self->m_obj->target(); }
+void BSStaticTriShapeDB_CsgStream_DoGetName(CsgStream* self) { self->m_obj->DoGetName(); }
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoGetName
 
 // @f4 0x141c8a300  bsresource/BSResourceEntryDB.h:1371
@@ -8526,11 +8483,10 @@ uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int
 
 uint64_t BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t fPol = *reinterpret_cast<const uint64_t*>(self);
     uint64_t    outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
-    const uint64_t value4 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arResult) = value4;
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(fPol, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
+    *reinterpret_cast<uint64_t*>(arResult) = outputValue1;
     return callResult1;
 }
 
@@ -8599,8 +8555,7 @@ void BSBTreeFile_BPTree_NewRoot_BSStaticTriShapeDB(BSBTreeFile_BPTree* apThis, I
 	{
 	root->u0 = arKey->uiFile;
 	root->u4 = arKey->uiExt;
-	unsigned int v3 = arKey->uiDir;
-	root->u8 = v3;
+	root->u8 = arKey->uiDir;
 	}
 	root->u990 = v2;
 	root->u998 = auiRight;

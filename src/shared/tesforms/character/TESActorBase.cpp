@@ -54,6 +54,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "TESObjectREFR.h"
+#include "types/BGSSaveFormBuffer.h"
 #include "MemoryManager.h"
 
 // @f4 0x1405a24c0  bsmain/BSQueuedResourceCollection.h:216
@@ -519,7 +520,7 @@ void TESActorBase_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     TESActorBaseData_SaveGame(self + 0x68, apSaveGameBuffer);
     TESSpellList_SaveGame(self + 0xe8, apSaveGameBuffer);
     TESAIForm_SaveGame(self + 0xf8, apSaveGameBuffer);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x1b);
+    const uint32_t value5 = reinterpret_cast<const uint32_t&>(reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->Header.iChangeFlags);
     if ((static_cast<uint8_t>((value5 >> 5)) & 1) == 0) {
         return;
     }
@@ -835,8 +836,7 @@ void Reset3DMobIterator_Operate(uint64_t self, uint64_t apMob, uint64_t arg3, ui
     if (value3 == 0) {
         return;
     }
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    AIProcess_Set3DUpdateFlag(value3, static_cast<uint32_t>(value4), self, arg4);
+    AIProcess_Set3DUpdateFlag(value3, static_cast<uint32_t>(*reinterpret_cast<const uint8_t*>(self + 0x18)), self, arg4);
 }
 }   // namespace ns_Reset3DMobIterator_Operate
 

@@ -7,22 +7,12 @@
 
 // @f4 0x14014e890  shared/formcomponents/TESContainer.cpp:804
 namespace ns_TESContainer_FreeObjectList {
-class MemoryManager;
 class TESContainer;
-class MemoryManager {
-    friend class TESContainer;
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 class TESContainer {
 public:
     void FreeObjectList();
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 void ContainerItemExtra_dtor(uint8_t *);
 
@@ -47,22 +37,13 @@ void TESContainer::FreeObjectList()
             this_00 = *(uint8_t **)((int64_t)v2 + 0x10);
             if (this_00 != nullptr) {
                 ContainerItemExtra_dtor(this_00);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                }
-                ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+                MemoryManager::Instance().Deallocate((void *)(this_00), false);
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
+            MemoryManager::Instance().Deallocate((void *)(v2), false);
         }
     }
     v2 = *(uint8_t **)(self + 8);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
+    MemoryManager::Instance().Deallocate((void *)(v2), false);
     *(uint64_t *)(self + 8) = 0;
     *(uint32_t *)(self + 0x10) = 0;
 }

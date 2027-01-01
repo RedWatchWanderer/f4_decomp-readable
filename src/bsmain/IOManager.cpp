@@ -632,7 +632,6 @@ void IOManager::ProcessQueue::Pop(NiPointer<IOTask>& aspTask)
 // @f4 0x141ca2f60  bsmain/IOManager.cpp:778
 namespace ns_IOManager_dtor {
 class IOManager;
-class MemoryManager;
 void IOManager_dtor(uint8_t *self);
 class IOManager {
 public:
@@ -644,17 +643,8 @@ public:
 public:
     void Shutdown();
 };
-class MemoryManager {
-    friend void IOManager_dtor(uint8_t *self);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t IOManager_vftable;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern int uiIOManagerShutdown;
 
 void BSTArrayBase_dtor(uint8_t *);
@@ -678,10 +668,7 @@ void IOManager_dtor(uint8_t *self)
         (*(void (**)(uint64_t *, uint64_t))*thread)(thread,1);
     }
     w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->pBucketCounts;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v2.v), false);
+    MemoryManager::Instance().Deallocate((void *)(w_v2.v), false);
     DeleteCriticalSection(self + 0x1398);
     if (*(int64_t *)&((fields::IOManager *)self)->ResourceDBA_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(self + 0x1380);
@@ -692,10 +679,7 @@ void IOManager_dtor(uint8_t *self)
     ((IOManager::ProcessQueue *)(self + 0x100))->RemoveAll();
     w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->PostProcessQueue_pMemoryRoot;
     if (w_v2.v != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v2.v), false);
+        MemoryManager::Instance().Deallocate((void *)(w_v2.v), false);
     }
     BSTEventSource_BSTaskManagerTaskCycleComleteEvent_dtor (self + 0x60);
     BSTEventSource_BSTaskManagerWaitAction_dtor(self + 8);

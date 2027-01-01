@@ -147,19 +147,14 @@ bool BSGraphics::Renderer::ReadStreamingTextureData(BSGraphics::Texture* apTextu
 
 // @f4 0x141d35c00  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:929
 namespace ns_BSGraphics_Renderer_Create3DTextureFrom2D_BSResourceNiBinaryStream {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 class ID3D11Device;
 extern ID3D11Device* BSGraphics_pDevice;
 
 // Callees.  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* a_buffer, unsigned* a_fence);
-void* MemoryManager_Allocate(void* a_buffer, unsigned __int64 a_size, unsigned int a_align, bool a_clear);
 void* MemoryManager_Instance();
 void* MemoryManager_GetThreadScrapHeap(void* a_manager);
 void* ScrapHeap_Allocate(void* a_heap, unsigned __int64 a_size, unsigned int a_align);
 void ScrapHeap_Deallocate(void* a_heap, void* a_memory);
-void MemoryManager_Deallocate(void* a_buffer, void* a_memory, bool a_clear);
 void* BSGraphics_ResourceCache_BSGraphics_Texture_Get(void* a_cache);
 void BSGraphics_GetSurfaceInfo(unsigned int a_width, unsigned int a_height, int a_format, unsigned int* a_slicePitch, unsigned int* a_pitch);
 
@@ -312,9 +307,7 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
     Texture* pbsgtex = nullptr;
     if (uiTotalSize != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* pbuffer = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiTotalSize, 0, false);
+        void* pbuffer = MemoryManager::Instance().Allocate(uiTotalSize, 0, false);
         arStream.m_uiAbsoluteCurrentPos += arStream.DoRead(pbuffer, uiTotalSize);
 
         unsigned int flags = *(unsigned int*)((char*)pbuffer + 0x50);
@@ -399,15 +392,11 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
             device->vtbl->CreateShaderResourceView(device, pD3DTex3D, &SRVDesc, &pbsgtex->pSRView);
             ((Unknown*)pD3DTex3D)->vtbl->Release(pD3DTex3D);
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* heap2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+            void* heap2 = MemoryManager::Instance().GetThreadScrapHeap();
             ScrapHeap_Deallocate(heap2, scratch);
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pbuffer, false);
+        MemoryManager::Instance().Deallocate(pbuffer, false);
     }
     return pbsgtex;
 }

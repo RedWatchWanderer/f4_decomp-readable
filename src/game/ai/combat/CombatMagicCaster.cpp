@@ -1214,7 +1214,6 @@ void CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
         if (oldMagicItem != 0) {
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldMagicItem)->value));
             if (atomicValue561 == 0) {
-                const uint64_t value621 = *reinterpret_cast<const uint64_t*>(oldMagicItem);
                 reinterpret_cast<NiRefObject*>(oldMagicItem)->DeleteThis();
             }
         }
@@ -3289,13 +3288,13 @@ struct CasterVTable
 };
 
 // A magic caster whose first word is its virtual table.  src: reasoned name
-struct MagicCaster
+struct CombatMagicCasterStagger
 {
     CasterVTable* vtable;
 };
 
 // CombatMagicCasterStagger, virtual function slot 7.  src: RTTI + owner
-bool CombatMagicCasterStagger_IsStaggered(MagicCaster* self, void* apCombatController)
+bool CombatMagicCasterStagger_IsStaggered(CombatMagicCasterStagger* self, void* apCombatController)
 {
     CombatHandlePtr_Actor sptarget;
     bool result = false;

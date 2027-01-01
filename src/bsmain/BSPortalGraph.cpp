@@ -38,6 +38,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/BSPortalGraphEntry.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -424,12 +425,13 @@ public:
 
 void BSPortalGraphEntry_SetPortalGraph(uint64_t self, uint64_t apPortalGraph)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x10) = apPortalGraph;
-    const uint64_t oldMultiBoundRoomRoot = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    BSPortalGraphEntry    * pThis =reinterpret_cast<BSPortalGraphEntry*>(self);
+    reinterpret_cast<uint64_t&>(pThis->pPortalGraph) = apPortalGraph;
+    const uint64_t oldMultiBoundRoomRoot =reinterpret_cast<const uint64_t&>(pThis->spMultiBoundRoomRoot);
     if (oldMultiBoundRoomRoot == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+reinterpret_cast<uint64_t&>(pThis->spMultiBoundRoomRoot) = 0;
     const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(oldMultiBoundRoomRoot + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
@@ -958,8 +960,7 @@ void BSPortalGraph_AddPortal(uint64_t self, uint64_t apPortal)
         const uint64_t callResult301 = BSPointerAllocator_Allocate((self + 0x38));
         *reinterpret_cast<uint64_t*>(callResult301 + 0x10) = apPortal;
         *reinterpret_cast<uint64_t*>(callResult301) = 0;
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        *reinterpret_cast<uint64_t*>(callResult301 + 0x8) = value461;
+        *reinterpret_cast<uint64_t*>(callResult301 + 0x8) = *reinterpret_cast<const uint64_t*>(self + 0x30);
         const uint64_t oldPortalListTail = *reinterpret_cast<const uint64_t*>(self + 0x30);
         if (oldPortalListTail != 0) {
             *reinterpret_cast<uint64_t*>(oldPortalListTail) = callResult301;

@@ -34,6 +34,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/BGSProcessContext.h"
+#include "types/BGSProcessParams.h"
 #include "MemoryManager.h"
 
 // @f4 0x1406e8250  bsmain/BSModelDB.h:365
@@ -497,7 +499,7 @@ uint64_t BGSProcedureBase_AllocateLocation(uint64_t, uint64_t, uint32_t, uint64_
 
 void BGSProcedureUnlock_InitExecState(uint64_t self, uint64_t arContext)
 {
-    const uint64_t rexecState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint64_t rexecState = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSProcessContext*>(arContext)->rExecState);
     BGSProcedureBase_AllocateLocation(self, arContext, 0, rexecState + 0x8);
     *reinterpret_cast<uint8_t*>(rexecState + 0x10) = 0;
     *reinterpret_cast<uint8_t*>(rexecState + 0x12) = 0;
@@ -2410,9 +2412,9 @@ const char* BGSProcedureTyped_BGSProcedureBase_kProcedureUnlockParamTypes_QTypeS
 // @f4 0x1406ea0f0  shared/ai/BGSProcessContext.h:105
 // Stores a byte into the object at offset 0x1c.
 // src: reasoned name from the stored field offset
-void BGSVisitProceduresInitActorLocation_SetRandomizeLocation(unsigned char* object, unsigned char abRandomize)
+void BGSVisitProceduresInitActorLocation_SetRandomizeLocation(BGSVisitProceduresInitActorLocation* object, unsigned char abRandomize)
 {
-    object[0x1c] = abRandomize;
+    reinterpret_cast<unsigned char&>(object->bRandomizeLocationInInterior) = abRandomize;
 }
 
 // @f4 0x142a5d420  bsmain/bspointerhandlemanager.h:615

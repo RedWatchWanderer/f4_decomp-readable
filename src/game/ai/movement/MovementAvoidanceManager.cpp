@@ -218,12 +218,9 @@ void MovementAvoidanceManager_Update(__int64 self)
     struct { __int64 q[6]; } lframe;
     __int64 v1005;
     __int64 v1006;
-    __int64 v1007;
     unsigned int v1008;
     __int64 v1009;
     __int64 v1023;
-    unsigned int v1024;
-    unsigned int v1025;
     __int64 v1026;
     __int64 v1027;
     __int64 v1028;
@@ -237,27 +234,17 @@ void MovementAvoidanceManager_Update(__int64 self)
     __int64 v1048;
     unsigned int v1049;
     int v_lh0;
-    __int64 v1050;
     unsigned int v1063;
     __int64 v1064;
-    __int64 v1065;
     int v_lh1;
     __int64 v1079;
-    __int64 v1080;
-    unsigned int v1081;
-    __int64 v1095;
-    __int64 v1096;
     unsigned int v1110;
-    unsigned int v1111;
-    __int64 v1112;
-    __int64 v1126;
     __int64 t19;
     int v_w_rax;
     __int64 t23;
     int t25;
     v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ProcessLists;
     v1006 = (unsigned int)0;
-    v1007 = self;
     v1008 = (unsigned int)(*(int*)((char*)(v1005) + 32));
     v1009 = (__int64)&lframe + (__int64)40;
     *(__int64*)((char*)((__int64)&lframe) + 16) = v1006;
@@ -265,14 +252,12 @@ void MovementAvoidanceManager_Update(__int64 self)
     *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1006));
     BSTArrayBase_ctor(v1009);
     v1023 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    v1024 = v1008 + (unsigned int)1;
-    v1025 = (unsigned int)(v1006) + (unsigned int)44;
     *(__int64*)((char*)((__int64)&lframe)) = v1023;
     v1026 = (__int64)&lframe + (__int64)16;
     v1027 = (__int64)&lframe;
     v1028 = (__int64)&lframe + (__int64)40;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1026;
-    BSTArrayBase_InitialReserve(v1028, v1027, (int)(v1024), (int)(v1025));
+    BSTArrayBase_InitialReserve(v1028, v1027, (int)(v1008 + (unsigned int)1), (int)((unsigned int)(v1006) + (unsigned int)44));
     v1042 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ProcessLists;
     v1043 = (__int64)&lframe + (__int64)16;
     std::atomic_signal_fence(std::memory_order_seq_cst);
@@ -287,28 +272,21 @@ void MovementAvoidanceManager_Update(__int64 self)
             v1048 = (__int64)&v_lh0;
             v1049 = (unsigned int)(*(int*)((char*)(v1046) + (v1047)*4));
             v_lh0 = (int)(v1049);
-            v1050 = (__int64)&collectAvoidanceData;
-            v1045 = CollectHighActorsAvoidanceData_operator_call(v1050, v1048);
+            v1045 = CollectHighActorsAvoidanceData_operator_call((__int64)&collectAvoidanceData, v1048);
             v1044 = v1044 + (unsigned int)1;
             if (v1044 < (unsigned int)*(int*)((char*)(v1042) + 80)) goto LocalL;
         }
     }
     v1063 = (unsigned int)(*(int*)hPlayer);
     v1064 = (__int64)&v_lh1;
-    v1065 = (__int64)&collectAvoidanceData;
     v_lh1 = (int)(v1063);
-    CollectHighActorsAvoidanceData_operator_call(v1065, v1064);
-    v1079 = v1007 + (__int64)12;
-    v1080 = v1079;
-    v1081 = (unsigned int)0;
-    BSSpinLock_Lock(v1080, (int)(v1081));
-    v1095 = v1007 + (__int64)24;
-    v1096 = (__int64)&lframe + (__int64)16;
-    BSTArray_CopyTo_IMovementAvoidanceManager(v1096, v1095);
+    CollectHighActorsAvoidanceData_operator_call((__int64)&collectAvoidanceData, v1064);
+    v1079 = self + (__int64)12;
+    BSSpinLock_Lock(v1079, (int)(0));
+    BSTArray_CopyTo_IMovementAvoidanceManager((__int64)&lframe + (__int64)16, self + (__int64)24);
     if (v1079 != (__int64)0) {
         v1110 = (unsigned int)(*(int*)((char*)(v1079) + 4));
-        v1111 = v1110 + (unsigned int)(-1);
-        if (v1111 == (unsigned int)0) {
+        if ((v1110 + (unsigned int)(-1)) == (unsigned int)0) {
             *(int*)((char*)(v1079)) = (int)((unsigned int)(v1006));
             _mm_mfence();
             t19 = (__int64)&*(int*)((char*)(v1079) + 4);
@@ -319,12 +297,10 @@ void MovementAvoidanceManager_Update(__int64 self)
         }
     }
     if (*(__int64*)((char*)((__int64)&lframe) + 24) != v1006) {
-        v1112 = (__int64)&lframe + (__int64)16;
-        BSScrapArrayAllocator_Deallocate(v1112);
+        BSScrapArrayAllocator_Deallocate((__int64)&lframe + (__int64)16);
         *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1006));
     }
-    v1126 = (__int64)&lframe + (__int64)40;
-    BSTArrayBase_dtor(v1126);
+    BSTArrayBase_dtor((__int64)&lframe + (__int64)40);
     return;
 }
 }   // namespace ns_MovementAvoidanceManager_Update
@@ -1719,11 +1695,6 @@ void* IMovementAvoidanceManager_AvoidanceData_scalar_deleting_dtor(void* apArg1,
 
 // @f4 0x140f26dc0
 namespace ns_IMovementAvoidanceManager_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 extern char IMovementAvoidanceManager_vftable[];
 extern char* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
 
@@ -1733,10 +1704,7 @@ char* IMovementAvoidanceManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = IMovementAvoidanceManager_vftable;
     BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS = 0;
     if ((arg1 & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
+        MemoryManager::Instance().Deallocate(arg0, false);
     }
     return arg0;
 }
@@ -1846,22 +1814,22 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_IMovementAvoidanceMa
 
 // @f4 0x140f27010  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

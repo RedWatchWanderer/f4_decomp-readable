@@ -2222,17 +2222,13 @@ uint64_t TESActorBaseData_IsActorBaseInTemplateHierarchy(uint64_t);
 void TESActorBaseData_lambda_94e5e77e_operator_call(lambda_94e5e77e* self, TESForm* apTemplate)
 {
     if (apTemplate != 0) {
-        const uint64_t value101 = reinterpret_cast<uint64_t>(self->apCheckBase);
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value101);
+        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(self->apCheckBase);
         if (reinterpret_cast<uint64_t>(apTemplate) == value161) {
-            const uint64_t value241 = reinterpret_cast<uint64_t>(self->bretval);
-            *reinterpret_cast<uint8_t*>(value241) = 1;
+            *reinterpret_cast<uint8_t*>(self->bretval) = 1;
         } else {
-            const uint8_t value371 = apTemplate->cFormType;
-            if (value371 == 0x2d) {
+            if (apTemplate->cFormType == 0x2d) {
                 const uint64_t callResult431 = TESActorBaseData_IsActorBaseInTemplateHierarchy(value161);
-                const uint64_t value481 = reinterpret_cast<uint64_t>(self->bretval);
-                *reinterpret_cast<uint8_t*>(value481) = static_cast<uint8_t>(callResult431);
+                *reinterpret_cast<uint8_t*>(self->bretval) = static_cast<uint8_t>(callResult431);
             }
         }
     }

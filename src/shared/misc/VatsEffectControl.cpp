@@ -3655,8 +3655,7 @@ void BSTArray_dtor_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegmen
         VatsEffectTarget_GeometrySegmentState* value11 = apArg1->pBuffer;
         if (apArg1->iSize != 0)
         {
-            int value2 = apArg1->iSize;
-            unsigned __int64 cur = (unsigned int)value2;
+            unsigned __int64 cur = (unsigned int)apArg1->iSize;
             VatsEffectTarget_GeometrySegmentState* cur2 = apArg1->pBuffer;
             void* cur3 = (&apArg1->pBuffer->m10);
             do
@@ -3799,12 +3798,8 @@ namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_d
 struct OwnedObject;
 
 // Allocator instance used for the block and the lock word that guards it.
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void VatsEffectTarget_dtor(OwnedObject*);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,void*,int);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -3819,10 +3814,7 @@ void BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor(RefC
 
     VatsEffectTarget_dtor((OwnedObject*)object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor
 
@@ -4686,7 +4678,6 @@ void VatsEffectTarget::HighlightPart(unsigned int auiPart, unsigned int auiSubSe
 	BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 	}
 	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&Parts, (((unsigned char)(auiPart) << 8) | (unsigned char)(auiSubSegmentIndex)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
-	unsigned __int64 v0 = setSegmentBoneName;
 	bPartiallyLit = 1;
 }
 }   // namespace ns_VatsEffectTarget_HighlightPart_VatsEffectControl

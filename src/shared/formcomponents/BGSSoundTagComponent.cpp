@@ -713,10 +713,6 @@ bool TESForm_InitItemTT_BGSSoundTagSet(FormReference<BGSSoundTagSet>& apData, ui
 
 // @f4 0x140055ce0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 template void BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableBase::KillTable(void (&)(const BGSSoundTagComponent* const&, BGSSoundTagSet* const&), bool);
 
@@ -743,26 +739,6 @@ void* TESForm_DefaultFormIDResolver_BGSSoundTagSet_operator_call(void* a, uint32
 
 // @f4 0x140056480
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundTagComponent {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BGSSoundTagComponent*, BGSSoundTagSet*>: one slot of the hash table.
 struct BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr {
     void* Key;
@@ -778,7 +754,7 @@ BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* BSTScatterTabl
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -791,11 +767,7 @@ namespace ns_BGSSoundTagComponent_scalar_deleting_dtor {
 extern "C" {
     extern char BGSSoundTagComponent_vftable[];
     extern char BaseFormComponent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void BGSSoundTagComponent_ClearDataComponent(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct BGSSoundTagComponent_scalar_deleting_dtor {
@@ -810,9 +782,7 @@ BGSSoundTagComponent_scalar_deleting_dtor::BGSSoundTagComponent_scalar_deleting_
     BGSSoundTagComponent_ClearDataComponent(this);
     vptr = BaseFormComponent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_BGSSoundTagComponent_scalar_deleting_dtor

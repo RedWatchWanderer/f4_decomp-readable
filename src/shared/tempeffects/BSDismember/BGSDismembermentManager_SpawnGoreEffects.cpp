@@ -23,19 +23,20 @@
 #include "shared/HandleManager.h"
 #include "AIProcess.h"
 #include "ACTOR_CRITICAL_STAGE.h"
+#include "types/BGSBodyPartData.h"
+#include "types/BGSDebris.h"
+#include "types/BGSImpactData.h"
+#include "types/BGSImpactDataSet.h"
+#include "types/BSUtilities.h"
+#include "types/NiObjectGarbage.h"
+#include "types/TESModel.h"
 
 // src: PC_PDB_2019 0x1402ae970 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; bytes with no member names are gaps named by their offset)
 
-class TESObjectCELL;
 class TESRace;
-class BGSExplosion;
-class BGSMaterialType;
-class BGSImpactDataSet;
 class BSShaderTextureSet;
-class ActorValueInfo;
-class MagicItem;
 class EffectItem;
 class MagicCaster;
 class NiNode;
@@ -129,72 +130,12 @@ public:
     virtual void DetachChild(NiAVObject* apChild);
 };
 
-// src: PDB 1.10.155 (class NiObjectGarbage, Add)
-class NiObjectGarbage
-{
-public:
-    static bool Add(const NiPointer<NiRefObject>& arspObject);
-};
-
-// src: PDB 1.10.155 (class BSUtilities, GetObjectByName)
-class BSUtilities
-{
-public:
-    static NiAVObject* GetObjectByName(NiAVObject* apRoot, const BSFixedString& arName, bool abTryCaseSensitive, bool abSearchChildren);
-};
-
-// src: PDB 1.10.155 (class TESModel: the model path, GetModel)
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual const char* GetModel();
-
-    BSFixedString cModel;  // 08
-    uint8_t gap010[0x20];
-};
-
-// src: PDB 1.10.155 (class BGSImpactData: bases, the decal texture set at its offset)
-class BGSImpactData : public TESForm, public TESModel
-{
-public:
-    uint8_t IsTriShape[0x18];
-    BSShaderTextureSet* pDecalTextureSet;  // 68
-};
-
-// src: PDB 1.10.155 (class BGSImpactDataSet, GetImpactData)
-class BGSImpactDataSet
-{
-public:
-    BGSImpactData* GetImpactData(const BGSMaterialType* apMaterial);
-};
-
 // src: PDB 1.10.155 (class BGSBodyPart: the target bone name at its offset)
 class BGSBodyPart
 {
 public:
     uint8_t unknown000[0x48];
     BSFixedString GoreObjectName;  // 48
-};
-
-// src: PDB 1.10.155 (class BGSBodyPartData, GetBodyPart)
-class BGSBodyPartData
-{
-public:
-    BGSBodyPart* GetBodyPart(BGSBodyPartDefs::LIMB_ENUM aeLimb) const;
-};
-
-// src: PDB 1.10.155 (class BGSDebris, SpawnDebris)
-class BGSDebris
-{
-public:
-    void SpawnDebris(TESObjectCELL* apCell, const NiPoint3& arPos, unsigned int auiCount, float afScale, TESObjectREFR* apRef) const;
 };
 
 // src: PDB 1.10.155 (class TESRace: the dismemberment members)

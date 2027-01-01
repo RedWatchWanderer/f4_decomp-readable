@@ -10,6 +10,7 @@
 #include "types/PackageLocation.h"
 #include "types/TESTopic.h"
 #include "enums/PDIAL_TRIGGER_TYPE.h"
+#include "types/TESDialoguePackageData.h"
 
 // @f4 0x140722760  shared/ai/PackageDataDialogue.cpp:43
 namespace ns_TESDialoguePackageData_ctor_PackageDataDialogue {
@@ -166,14 +167,10 @@ struct PackageLocation
     virtual void* vf0(int);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESPackageData_RTTI_Type_Descriptor[];
 extern unsigned char TESDialoguePackageData_RTTI_Type_Descriptor[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* PackageLocation_ctor(void*);
 void* PackageLocation_Copy(void*, void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 Object* RTDynamicCast(void*, int, void*, void*, int);
 
 void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
@@ -193,11 +190,7 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
         void* value9 = 0;
         if (pcopy->pTargetLocation != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+            void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
             void* value7 = 0;
             if (memory != 0)
             {
@@ -227,14 +220,12 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
 {
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    uint32_t itempint = value61;
+    uint32_t itempint = *reinterpret_cast<const uint32_t*>(self + 0x10);
     const uint64_t callResult251 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&itempint), callResult251);
-    const uint32_t value431 = itempint;
-    const uint64_t callResult471 = TESForm_GetFormByNumericID(value431);
+    const uint64_t callResult471 = TESForm_GetFormByNumericID(itempint);
     const uint64_t callResult791 = RTDynamicCast(callResult471, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESTopic_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = callResult791;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<TESDialoguePackageData*>(self)->ptopic) = callResult791;
 }
 
 // @f4 0x140722a70  shared/ai/PackageDataDialogue.cpp:245

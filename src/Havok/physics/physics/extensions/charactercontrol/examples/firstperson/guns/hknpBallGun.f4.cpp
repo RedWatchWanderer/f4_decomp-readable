@@ -277,48 +277,6 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // The result of a Havok operation.  src: modding community (Buffout 4 PDB)
 enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
-// Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
-class hkLifoAllocator : public hkMemoryAllocator {
-protected:
-    // src: PC_PDB_2019 (bound name)
-    void* allocateFromNewSlab(int nbytes);
-    // src: PC_PDB_2019 (bound name)
-    void slowBlockFree(void* p, int nbytes);
-public:
-
-    // Takes the next block of the current slab when it fits.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void* fastBlockAlloc(int numBytesIn)
-    {
-        const int numBytes = (numBytesIn + 15) & ~15;
-        void* ret = m_cur;
-        void* nextPtr = static_cast<char*>(ret) + numBytes;
-        if (numBytes <= m_slabSize && nextPtr <= m_end) {
-            m_cur = nextPtr;
-            return ret;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
-    // Gives back the top block of the current slab by moving the top back.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void fastBlockFree(void* p, int numBytesIn)
-    {
-        const int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-        } else {
-            slowBlockFree(p, numBytes);
-        }
-    }
-
-    void* m_impl;               // +08
-    int m_slabSize;             // +10
-    void* m_cur;                // +18
-    void* m_end;                // +20
-    void* m_firstNonLifoEnd;    // +28
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 // Stack blocks for n elements, in 128-byte steps.  src: modding community (Havok headers)
@@ -334,63 +292,6 @@ HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
 }
 
 // The root of Havok's classes with virtual functions.  src: modding community (Buffout 4 PDB)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
-
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject : public hkBaseObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject() {}
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject() const;
-
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-
-    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void addReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-        }
-    }
-
-    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void removeReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            unsigned short m_referenceCount;
-            unsigned short m_memSize;
-        };
-    };
-};
-
 
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 
@@ -403,29 +304,11 @@ struct hkHandle {
 template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
 struct hkIsPodType<hkHandle<TYPE, INVALID_VALUE, DISCRIMINANT> > { typedef hkTypeIsPod type; };
 
-struct hknpConstraintIdDiscriminant;
-struct hknpBodyIdDiscriminant;
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 // src: modding community (Havok headers)
 struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
 };
-
-
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
-
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
-
 
 
 // A first-in, first-out queue in a ring buffer.  src: modding community (Havok headers)
@@ -451,7 +334,6 @@ public:
     int m_tail;             // +10
     int m_elementsInUse;    // +14
 };
-class hknpWorld;
 class hknpShape : public hkReferencedObject {
 };
 // Hears about a gun's bullets.  src: modding community (Buffout 4 PDB); slot order src: reasoned

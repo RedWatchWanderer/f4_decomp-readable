@@ -930,16 +930,13 @@ uint64_t Workshop_lambda_b620b0be_operator_call(lambda_b620b0be*, BGSConstructib
 
 uint32_t Workshop_lambda_1e44b046_operator_call(lambda_1e44b046* self, layout::Attachment_Mod* arMod, layout::BGSMod_ObjectIndexData* arData)
 {
-    const uint8_t value41 = arData->bDisabled;
-    if (value41 == 0) {
-        const uint64_t value111 = reinterpret_cast<uint64_t>(self->abIgnoreCollections);
-        const uint8_t value141 = *reinterpret_cast<const uint8_t*>(value111);
+    if (arData->bDisabled == 0) {
+        const uint8_t value141 = *reinterpret_cast<const uint8_t*>(self->abIgnoreCollections);
         if ((value141 == 0) || (static_cast<uint8_t>(((arMod->iFormFlags) >> 7)) & 1) == 0) {
             const lambda_aabeb3da* value341 = self->arFunctor;
             BGSConstructibleObject* callResult411 = BGSConstructibleObject_FindRecipe(reinterpret_cast<uint64_t>(arMod));
             if (!((callResult411 == 0) || ((static_cast<uint8_t>(((callResult411->iFormFlags) >> 5)) & 1) != 0))) {
-                lambda_b620b0be* value621 = value341->_processConstructibleObject;
-                Workshop_lambda_b620b0be_operator_call(value621, callResult411);
+                Workshop_lambda_b620b0be_operator_call(value341->_processConstructibleObject, callResult411);
             }
         }
     }
@@ -1622,12 +1619,9 @@ uint64_t AddUnique_PowerUtils(uint64_t arObjectArena, uint64_t arValue, uint64_t
     if (static_cast<uint32_t>(callResult1) == 0xffffffffu) {
         const uint64_t callResult2 = BSTObjectArena_Reserve_PowerUtils(arObjectArena);
         if (callResult2 != 0) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arValue);
-            *reinterpret_cast<uint32_t*>(callResult2) = value3;
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arValue + 0x4);
-            *reinterpret_cast<uint32_t*>(callResult2 + 0x4) = value5;
-            const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arValue + 0x8);
-            *reinterpret_cast<uint32_t*>(callResult2 + 0x8) = value7;
+            *reinterpret_cast<uint32_t*>(callResult2) = *reinterpret_cast<const uint32_t*>(arValue);
+            *reinterpret_cast<uint32_t*>(callResult2 + 0x4) = *reinterpret_cast<const uint32_t*>(arValue + 0x4);
+            *reinterpret_cast<uint32_t*>(callResult2 + 0x8) = *reinterpret_cast<const uint32_t*>(arValue + 0x8);
             const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arObjectArena + 0x38);
             return static_cast<uint64_t>((value9 - 1));
         }
@@ -10439,7 +10433,7 @@ struct TESObjectCELL
 struct TESObjectREFR
 {
     virtual void slot0();
-    virtual bool GetFormComponentType(void* owner, bool flag) throw();
+    virtual bool HasKeyword(void* owner, bool flag) throw();
 };
 
 // One element of the list.  src: reasoned name
@@ -10501,7 +10495,7 @@ int32_t TESObjectCELL_ForEachReference_lambda_1ffa9604(TESObjectCELL* self, Argu
 
         if (Workshop_WorkshopKeyword_pForm != NULL)
         {
-            if (element->filter.GetFormComponentType(Workshop_WorkshopKeyword_pForm, false))
+            if (element->filter.HasKeyword(Workshop_WorkshopKeyword_pForm, false))
             {
                 void** slot = (void**)BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(aFunc->arOUTWorkshopsA);
                 if (slot != NULL)
@@ -14381,7 +14375,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_df449300(Ni
     BSVisit::BSVisitControl result = BSVisit::kContinue;
     if (apAVObject != nullptr) {
         bhkNPCollisionObject* collision =
-            *reinterpret_cast<bhkNPCollisionObject**>(reinterpret_cast<char*>(apAVObject) + 0x100);
+            reinterpret_cast<bhkNPCollisionObject*&>(apAVObject->m_spCollisionObject);
         if (collision != nullptr && CallVirtualSlot<25>(collision) != nullptr) {
             hkAabb aabb;
             collision->GetAabb(aabb);
@@ -14585,23 +14579,13 @@ namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(void);
 }
 
-extern "C" {
-    extern void MemoryManager_UpdateInitState(void* allocator, void* state);
-    extern void* MemoryManager_Allocate(void* allocator, size_t bytes, unsigned int a3, unsigned int a4);
-    extern char MemoryManager_Instance_cbuffer;
-    extern int MemoryManager_Instance_uiinitFence;
-}
-
 // src: reasoned name; allocates a block of 32-byte records from the engine global allocator.
 void* AllocateRecordBlock(size_t _Count)
 {
     void* _Ptr = nullptr;
     if (_Count != 0) {
         if (_Count <= 0x7ffffffffffffffull) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            _Ptr = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * 32, 0, 0);
+            _Ptr = MemoryManager::Instance().Allocate(_Count * 32, 0, false);
         }
         if (_Ptr == nullptr) {
             std::_Xbad_alloc();
@@ -14855,12 +14839,6 @@ Item* std_Allocate_lambda_c29ad068(size_t _Count)
 
 // @f4 0x14022d010  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_e0e04721 {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 namespace std
 {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -14878,9 +14856,7 @@ Element* std_Allocate_lambda_e0e04721(size_t _Count)
     {
         if (_Count <= 0xfffffffffffffffULL)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            _Ptr = (Element*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * sizeof(Element), 0, false);
+            _Ptr = (Element*)MemoryManager::Instance().Allocate(_Count * sizeof(Element), 0, false);
         }
         if (!_Ptr)
             std::_Xbad_alloc();

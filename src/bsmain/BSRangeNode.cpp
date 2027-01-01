@@ -216,10 +216,10 @@ class BSRangeNode : public NiNode
 public:
     virtual bool IsEqual(NiObject* object);
 
-    uint8_t cFlags;    // +0x140
-    uint8_t cMin;      // +0x141
-    uint8_t cMax;      // +0x142
-    uint8_t cCurrent;  // +0x143
+    uint8_t bEnabled;    // +0x140
+    uint8_t cCurrent;      // +0x141
+    uint8_t cMin;      // +0x142
+    uint8_t cMax;  // +0x143
 };
 
 // src: PC_PDB_2019 0x141cbff70
@@ -229,7 +229,7 @@ bool BSRangeNode::IsEqual(NiObject* apObject)
     if (bres)
     {
         BSRangeNode* node = static_cast<BSRangeNode*>(apObject);
-        bres = cMax == node->cMax && cCurrent == node->cCurrent && cMin == node->cMin;
+        bres = cMin == node->cMin && cMax == node->cMax && cCurrent == node->cCurrent;
     }
     return bres;
 }

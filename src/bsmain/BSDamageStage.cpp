@@ -17,20 +17,13 @@ struct NiObject
 	void** pVtable;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSDamageStage_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSRangeNode_ctor(NiObject*);
 void BSRangeNode_CopyMembers(unsigned __int64, NiObject*, unsigned __int64);
 
 NiObject* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 arCloneData)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x150, 0x10, true));
 	NiObject* result;
 	if (r1)
 	{
@@ -81,11 +74,11 @@ void BSDamageStage_SaveBinary(void)
 }
 
 // @f4 0x141cc0890  bsmain/BSDamageStage.cpp:121
-void BSRangeNode_IsEqual();
+bool BSRangeNode_IsEqual();
 
-void BSDamageStage_IsEqual(void)
+bool BSDamageStage_IsEqual(void)
 {
-    BSRangeNode_IsEqual();
+    return BSRangeNode_IsEqual();
 }
 
 // @f4 0x141cc08a0  bsmain/BSDamageStage.cpp:132
@@ -175,19 +168,19 @@ void CreateNS_BSDamageStage_Create(void)
 
 // @f4 0x141cc0980  bsmain/BSDamageStage.h:44
 namespace ns_BSDamageStage_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSDamageStage.  src: RTTI
 extern const void* const BSDamageStage_vftable[];
 
-struct CombatInventoryItem {
+struct BSDamageStage {
     const void* const* vftable;
 
-    CombatInventoryItem* BSDamageStage_ctor();
+    BSDamageStage* BSDamageStage_ctor();
 };
 // Base class constructor.
-void BSRangeNode_ctor(CombatInventoryItem* item);
+void BSRangeNode_ctor(BSDamageStage* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSDamageStage_ctor()
+// src: RTTI - BSDamageStage constructor.
+BSDamageStage* BSDamageStage::BSDamageStage_ctor()
 {
     BSRangeNode_ctor(this);
     vftable = BSDamageStage_vftable;

@@ -1156,7 +1156,7 @@ namespace ns_BSBatchRenderer_BeginPass {
 struct BSShader {
     virtual void v0();
     virtual void DeleteThis();
-    virtual bool Accept(uint32_t id);
+    virtual bool SetupTechnique(uint32_t id);
     virtual void RestoreTechnique(uint32_t id);
 };
 
@@ -1176,7 +1176,7 @@ void BSBatchRenderer_BeginPass(uint32_t auiPass, BSShader* apShader) {
     BSBatchRenderer_pLastShader = 0;
     BSBatchRenderer_uiLastPass = 0;
     BSBatchRenderer_pLastMaterial = 0;
-    if (apShader->Accept(auiPass)) {
+    if (apShader->SetupTechnique(auiPass)) {
         BSBatchRenderer_pLastShader = apShader;
         BSBatchRenderer_uiLastPass = auiPass;
     } else {
@@ -1205,14 +1205,10 @@ extern unsigned char BSGraphics_gRenderer[];
 
 void BSBatchRenderer_EndPass()
 {
-    const uint64_t value41 = BSBatchRenderer_pLastShader;
-    if (value41 != 0) {
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value41);
-        const uint32_t value191 = BSBatchRenderer_uiLastPass;
-        reinterpret_cast<BSShader*>(value41)->RestoreTechnique(value191);
+    if (BSBatchRenderer_pLastShader != 0) {
+        reinterpret_cast<BSShader*>(BSBatchRenderer_pLastShader)->RestoreTechnique(BSBatchRenderer_uiLastPass);
     }
-    const uint8_t value281 = BSBatchRenderer_bPIXEventStarted;
-    if (value281 != 0) {
+    if (BSBatchRenderer_bPIXEventStarted != 0) {
         BSGraphics_Renderer_PopDebugMarker(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer));
     }
     BSBatchRenderer_pLastShader = static_cast<uint64_t>(0);
@@ -3327,10 +3323,6 @@ struct ArrayHeader {
     int32_t unk04;
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-
 void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, uint32_t flags)
 {
     if (flags & 2)
@@ -3350,9 +3342,7 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(data) - 1;
         if (flags & 1)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(header, false);
+            MemoryManager::Instance().Deallocate(header, false);
         }
         return header;
     }
@@ -3365,9 +3355,7 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
     }
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
     return data;
 }

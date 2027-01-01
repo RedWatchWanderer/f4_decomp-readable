@@ -510,13 +510,11 @@ uint64_t TESObjectCELL_GetDetachTime(uint64_t);
 
 bool BGSEncounterZone_ShouldCellRecalc(BGSEncounterZone* self, uint64_t apCell)
 {
-    const uint32_t value1 = self->GameData.iResetTime;
-    if (value1 == 0) {
+    if (self->GameData.iResetTime == 0) {
         return static_cast<bool>(0);
     }
     const uint64_t callResult1 = TESObjectCELL_GetDetachTime(apCell);
-    const uint32_t value3 = self->GameData.iResetTime;
-    return static_cast<uint32_t>(callResult1) < value3;
+    return static_cast<uint32_t>(callResult1) < self->GameData.iResetTime;
 }
 
 // @f4 0x140372d50  shared/tesforms/world/BGSEncounterZone.cpp:196

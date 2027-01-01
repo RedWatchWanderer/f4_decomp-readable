@@ -34,6 +34,14 @@
 
 // @f4 0x140780b80  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:87
 namespace ns_NavMeshSearchClosePoint_ctor {
+struct NavMeshSearchClosePoint
+{
+    char pad0[0x168];
+    uint64_t spCurrentRequest; // +0x168
+    char pad170[0x50];
+    uint64_t pFilters; // +0x1C0
+};
+
 extern const void* const NavMeshSearchClosePoint_vftable[];
 extern uint8_t* AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor(uint8_t*);
 
@@ -41,14 +49,20 @@ extern uint8_t* AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_c
 uint8_t* InitializeNavMeshSearchClosePoint(uint8_t* fields) {
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor(fields);
     *reinterpret_cast<const void* const**>(fields) = NavMeshSearchClosePoint_vftable;
-    *reinterpret_cast<uint64_t*>(fields + 0x168) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 0x1c0) = 0;
+    reinterpret_cast<NavMeshSearchClosePoint*>(fields)->spCurrentRequest = 0;
+    reinterpret_cast<NavMeshSearchClosePoint*>(fields)->pFilters = 0;
     return fields;
 }
 }   // namespace ns_NavMeshSearchClosePoint_ctor
 
 // @f4 0x140780bc0  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:92
 namespace ns_NavMeshSearchClosePoint_dtor {
+struct NavMeshSearchClosePoint
+{
+    char pad0[0x168];
+    uint64_t spCurrentRequest; // +0x168
+};
+
 uint64_t AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(uint64_t);
 class PathingRequestClosePoint {
 public:
@@ -61,7 +75,7 @@ extern unsigned char NavMeshSearchClosePoint_vftable[];
 uint64_t NavMeshSearchClosePoint_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NavMeshSearchClosePoint_vftable);
-    const uint64_t currentRequest = *reinterpret_cast<const uint64_t*>(self + 0x168);
+    const uint64_t currentRequest =reinterpret_cast<NavMeshSearchClosePoint*>(self)->spCurrentRequest;
     if (currentRequest == 0) {
         return AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
     }
@@ -2233,10 +2247,9 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshS
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->pNavMesh;
@@ -2244,7 +2257,7 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshS
 	v2->u10 = aValue->iEdgeIndex;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint
 
@@ -2286,10 +2299,9 @@ unsigned int BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMesh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x20);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->pNavMesh;
@@ -2299,7 +2311,7 @@ unsigned int BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMesh
 	v2->u18 = aValue->Location_z;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint
 

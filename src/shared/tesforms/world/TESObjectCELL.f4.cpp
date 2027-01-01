@@ -7386,7 +7386,6 @@ inline uint32_t decref_13(int64_t * v1, int64_t * portalGraph)
 void TESObjectCELL::ClearPortalGraph()
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t *v1;
     int64_t v3;
     int64_t *portalGraph;
 
@@ -7398,8 +7397,7 @@ void TESObjectCELL::ClearPortalGraph()
         portalGraph = *(int64_t **)(*(int64_t *)(self + 0xd0) + 0x1b8);
         if (portalGraph != nullptr) {
             *(uint64_t *)(*(int64_t *)(self + 0xd0) + 0x1b8) = 0;
-            v1 = portalGraph + 1;
-            decref_13(v1, portalGraph);
+            decref_13(portalGraph + 1, portalGraph);
         }
         if (((self[0x40] & 1) == 0) && (*(uint8_t **)(self + 200) != nullptr)) {
             ((TESWorldSpace *)(*(uint8_t **)(self + 200)))->ClearPortalGraph();
@@ -7440,7 +7438,7 @@ void BSReadWriteLock_UnlockRead(BSReadWriteLock* apLock);
 class NiAVObject {
 public:
     virtual void VSlot000(); virtual void VSlot001(); virtual void VSlot002(); virtual void VSlot003();
-    virtual NiNode* AsNode(); virtual void VSlot005(); virtual void VSlot006(); virtual BSMultiBoundNode* GetShape();
+    virtual NiNode* AsNode(); virtual void VSlot005(); virtual void VSlot006(); virtual BSMultiBoundNode* IsMultiBoundNode();
 };
 
 class TESObjectREFRFormPart {
@@ -7997,7 +7995,7 @@ bool TESObjectCELL::GetWaterHeightForLoadedData(LOADED_CELL_DATA* apLoadedData, 
                     CollisionLambda kLambda = { &pcol };
                     BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(spref->Get3D(), kLambda);
                     NiNode* pRoot = spref->Get3D()->AsNode();
-                    BSMultiBoundNode* pChainShape = pRoot->m_kChildren[0]->GetShape();
+                    BSMultiBoundNode* pChainShape = pRoot->m_kChildren[0]->IsMultiBoundNode();
                     if (pcol && bhkNPCollisionObject_GetBody(pcol)) {
                         hknpAnyHitCollector collector;
                         __m128 targetPointHK;

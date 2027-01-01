@@ -1613,7 +1613,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1641,7 +1641,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -2030,22 +2030,22 @@ bool CanBeCollapsed(const NiNode& arNode)
 
 // @f4 0x141ba3410  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -2123,8 +2123,8 @@ bool NiObject::NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* pkRTTI
 
 // @f4 0x141ba3530  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2 {
-struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetType() const; };
-bool NiObject_IsFinalKindOf_BSFlattenedBoneTree_2(const TypeInfo* pkRTTI,const NiObject* pkObject) { if(!pkObject) return false; return pkObject->GetType()==pkRTTI; }
+struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetRTTI() const; };
+bool NiObject_IsFinalKindOf_BSFlattenedBoneTree_2(const TypeInfo* pkRTTI,const NiObject* pkObject) { if(!pkObject) return false; return pkObject->GetRTTI()==pkRTTI; }
 }   // namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2
 
 // @f4 0x141ba35d0  bscore/bsthashmap.h:228

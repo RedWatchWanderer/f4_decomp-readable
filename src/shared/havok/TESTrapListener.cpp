@@ -31,7 +31,7 @@
 #include "havok_base.h"
 #include "fields/TrapEntry.h"
 #include "types/hknpEvent.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "types/hknpEventHandlerInput.h"
 #include "types/TargetEntry.h"
 #include "types/hknpEventType.h"
@@ -2051,8 +2051,7 @@ extern unsigned char TrapEntry_vftable[];
 
 uint64_t TrapEntry_ctor(uint64_t self, uint64_t ahRef)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(ahRef);
     ZoneEntry_ctor(self, reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TrapEntry_vftable);
     return self;
@@ -2526,12 +2525,8 @@ struct TESTrapListener
 
 extern const void* TESTrapListener_vftable_BGSZoneTargetListener[];
 extern const void* TESTrapListener_vftable_bhkTrapListener[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BGSZoneTargetListener_dtor(TESTrapListener* listener);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener, uint32_t flags)
 {
@@ -2541,9 +2536,7 @@ TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener,
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, listener, false);
+        MemoryManager::Instance().Deallocate(listener, false);
     }
     return listener;
 }
@@ -2551,13 +2544,7 @@ TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener,
 
 // @f4 0x1406438b0
 namespace ns_TrapEntry_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void ZoneEntry_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2565,9 +2552,7 @@ void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
     ZoneEntry_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2575,20 +2560,10 @@ void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140643910
 namespace ns_ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Small-array block: one pointer inline (flag bit 31 set), otherwise on the heap.
@@ -2930,12 +2905,6 @@ void BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_hkn
 
 // @f4 0x140643eb0  shared/havok/TESTrapListener.h:201
 namespace ns_TESTrapListener_CreateZoneEntry {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-
 struct BSPointerHandle_TESObjectREFR {
     uint32_t iBits;
     BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& o) : iBits(o.iBits) {}
@@ -2954,9 +2923,7 @@ public:
     virtual ~TrapEntry();
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 

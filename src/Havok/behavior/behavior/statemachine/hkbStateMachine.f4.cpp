@@ -2022,7 +2022,7 @@ public:
   char m_pad2[0xf8 - 0xc9];
   int m_activeTransitions_m_size;
   char m_pad3[0x128 - 0xfc];
-  int m_timeInState;
+  int m_delayedTransitions_m_size;
   char m_pad4[0x140 - 0x12c];
   hkBool m_stateOrTransitionChanged;
 
@@ -2060,7 +2060,7 @@ void hkbStateMachine::setState(int stateId, const hkbContext &context, bool igno
     }
   }
   endTransition(m_activeTransitions_m_size - 1, context, true);
-  m_timeInState = 0;
+  m_delayedTransitions_m_size = 0;
   m_stateOrTransitionChanged = true;
   setStateInternal(stateId, clearStateHistory, context, false);
   setSyncVariable(context, stateId);
@@ -2140,12 +2140,12 @@ public:
     __forceinline hkbCharacter* getCharacter() const { return m_character; }
     __forceinline const hkbBehaviorGraph* getBehavior() const
     {
-        return m_behavior ? m_behavior : m_character->getBehaviorGraph();
+        return m_rootBehavior ? m_rootBehavior : m_character->getBehaviorGraph();
     }
 
 private:
     hkbCharacter* m_character;
-    hkbBehaviorGraph* m_behavior;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
 class hkbCondition : public hkReferencedObject

@@ -139,8 +139,13 @@ CombatPathStartedEvent* CombatPathStartedEvent_ctor(CombatPathStartedEvent* pair
 }
 
 // @f4 0x1408bf4c0  game/ai/combat/CombatEvents.cpp:26
+struct CombatMovementRequestEvent
+{
+    void * spRequest; // +0x0
+};
+
 void *CombatMovementRequestEvent_ctor(void *object, void *apRequest) {
-  *reinterpret_cast<void **>(object) = apRequest;
+  reinterpret_cast<CombatMovementRequestEvent*>(object)->spRequest = apRequest;
   void *result = object;
   if (apRequest) {
     _InterlockedIncrement(

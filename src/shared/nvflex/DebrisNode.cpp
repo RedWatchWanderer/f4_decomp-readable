@@ -27,19 +27,12 @@
 
 // @f4 0x140265b30  shared/nvflex/DebrisNode.cpp:37
 namespace ns_NVFlex_DebrisNode_CreateClone {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 NVFlex_DebrisNode_ctor(unsigned __int64);
 void BSNiNode_CopyMembers(unsigned __int64, unsigned __int64, unsigned __int64);
 
 unsigned __int64 NVFlex_DebrisNode_CreateClone(unsigned __int64 auiArg0, unsigned __int64 cloneData)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x150, 0x10, true);
 	unsigned __int64 result;
 	if (r1)
 	{
@@ -157,10 +150,8 @@ extern uint64_t TaskQueueInterface_pInstance;
 void NVFlex_DebrisNode_DetachRigidBody(uint64_t self, uint64_t node)
 {
     if (node != 0) {
-        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x140);
-        NVFlex_DebrisInstanceManager_RemoveDebrisInstance(value101);
-        const uint64_t value251 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueNodeDetach(value251, node);
+        NVFlex_DebrisInstanceManager_RemoveDebrisInstance(*reinterpret_cast<const uint64_t*>(self + 0x140));
+        TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, node);
     }
 }
 

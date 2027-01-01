@@ -2850,7 +2850,7 @@ BGSSoundCategory* BGSAudio_QMasterSoundCategory();
 
 namespace BGSAudio
 {
-    float QPipboyRadioMinFrequency();
+    float QDefaultSpeedOfSound();
     BGSReverbParameters* QPlayerVoiceHelmetReverb();
     void RegisterAllKeywordMappings();
 }
@@ -2949,7 +2949,7 @@ namespace
         if (akEvent.eStage == MainStatus::StageEvent::STAGE_DATA_LOADED)
         {
             ESMLoaded = true;
-            BSAudioManager_QInstance()->SetSpeedOfSound(BGSAudio::QPipboyRadioMinFrequency());
+            BSAudioManager_QInstance()->SetSpeedOfSound(BGSAudio::QDefaultSpeedOfSound());
             BGSSoundCategory* pNonDialog = BGSAudio_QNonDialogVoiceSoundCategory();
             NonDialogSubCategory_pNonDialogVoiceCategory = pNonDialog ? &pNonDialog->kSoundCategory : 0;
             BGSReverbParameters* pReverb = BGSAudio::QPlayerVoiceHelmetReverb();

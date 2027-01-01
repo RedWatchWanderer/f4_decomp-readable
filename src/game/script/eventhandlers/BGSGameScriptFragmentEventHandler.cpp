@@ -240,6 +240,15 @@ namespace GameScript
 
 // @f4 0x141307720  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:142
 namespace ns_GameScript_FragmentEventHandler_dtor {
+namespace GameScript
+{
+struct FragmentEventHandler
+{
+    char pad0[0x60];
+    char* spVM; // +0x60
+};
+}
+
 extern char BSTEventSink_TerminalMenuItemRunEvent_vftable[];
 extern char BSTEventSink_TESPackageEvent_vftable[];
 extern char BSTEventSink_TESPerkEntryRunEvent_vftable[];
@@ -269,7 +278,7 @@ void GameScript_FragmentEventHandler_dtor(char* self)
     *reinterpret_cast<char**>((self + 0x28)) = GameScript_FragmentEventHandler_vftable_TESSceneEvent;
     *reinterpret_cast<char**>((self + 0x30)) = GameScript_FragmentEventHandler_vftable_TESScenePhaseEvent;
     *reinterpret_cast<char**>((self + 0x38)) = GameScript_FragmentEventHandler_vftable_TESTopicInfoEvent;
-    char* oldVm = *reinterpret_cast<char**>((self + 0x60));
+    char* oldVm =reinterpret_cast<GameScript::FragmentEventHandler*>(self)->spVM;
     if (oldVm != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldVm + 0x8)));
         if (interlockedDecrement == 0) {
@@ -7980,16 +7989,16 @@ void* std_Func_impl_Get_TopicInfoEventArguments(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_TopicInfoEventArguments
 
 // @f4 0x141311510  VC/functional:515
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_BSTSmartPointer_Object();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_BSTSmartPointer_Object()
+bool std___Func_class::std_Func_class_Local_BSTSmartPointer_Object()
 {
     return _Impl == this;
 }

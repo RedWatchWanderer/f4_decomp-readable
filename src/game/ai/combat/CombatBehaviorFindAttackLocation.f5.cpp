@@ -243,7 +243,7 @@ public:
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult();
   virtual void GetPathRequest();
-  virtual CombatPathingRequest *GetPathingRequest();
+  virtual CombatPathingRequest *GetRequest();
   void AddAvoidNode(const BSPathingAvoidNode &arAvoidNode);
 };
 extern void CombatPath_SetSearchRadius(CombatPath *, float);
@@ -374,7 +374,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     spPath = pPath;
     CombatPath *pCurrentPath = spPath;
     CombatPath_SetSearchRadius(pCurrentPath, CombatAIFormulas::CalcFindAttackLocationSearchDistance(spattacker.pObject));
-    spPath->GetPathingRequest()->Flags |= 0x10;
+    spPath->GetRequest()->Flags |= 0x10;
     float fAvoidCost = fCombatFindAttackLocationAvoidTargetCost.uValue.f;
     float fAvoidRadius = fCombatFindAttackLocationAvoidTargetRadius.uValue.f;
     spPath->AddAvoidNode(BSPathingAvoidNode(targetLocation, sptarget.pObject->GetRadius() + fAvoidRadius, fAvoidCost));

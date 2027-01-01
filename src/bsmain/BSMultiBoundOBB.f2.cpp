@@ -157,7 +157,7 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual int GetType() const;
+    virtual int QType() const;
     virtual void QMultiBoundRadius();
     virtual BSMBIntersectResult CheckBound(const NiBound&) const;
     virtual BSMBIntersectResult CheckBound(const BSMultiBound&) const;
@@ -189,7 +189,7 @@ static_assert(sizeof(BSMultiBoundOBB) == 112, "OBB size");
 
 BSMultiBoundShape::BSMBIntersectResult BSMultiBoundOBB::CheckBound(const BSMultiBound& aTargetBound) const
 {
-    int kshape = aTargetBound.spShape->GetType();
+    int kshape = aTargetBound.spShape->QType();
     if (kshape == 2) {
         NiPoint3 kOBBPoint[8];
         static_cast<const BSMultiBoundOBB*>(aTargetBound.spShape)->GetVertices(kOBBPoint);

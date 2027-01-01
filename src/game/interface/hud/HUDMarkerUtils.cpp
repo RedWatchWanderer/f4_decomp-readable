@@ -104,7 +104,7 @@ namespace ns_HUDMarkerUtils_GetHostileEnemyMaxDistance {
 
 enum DifficultyLevel
 {
-    DIFFICULTY_SURVIVAL = 6
+    DIFFICULTY_TRUE_SURVIVAL = 6
 };
 
 class ActorValueInfo;
@@ -154,7 +154,7 @@ float HUDMarkerUtils::GetHostileEnemyMaxDistance()
     const ActorValueInfo* pPerception;
     float fMult;
     float fBase;
-    if (eDifficulty == DIFFICULTY_SURVIVAL) {
+    if (eDifficulty == DIFFICULTY_TRUE_SURVIVAL) {
         pPerception = BSTSingletonImplicit<ActorValue>::QInstance().pPerception;
         fMult = fSurvivalPerceptionCompassMult.uValue.f;
         fBase = fSurvivalPerceptionCompassBase.uValue.f;

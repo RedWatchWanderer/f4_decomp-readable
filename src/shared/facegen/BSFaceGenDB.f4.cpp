@@ -80,13 +80,7 @@ namespace TRI {
 class TriData;
 
 struct DBTraits {
-    struct ArgsType {
-        BSFixedString WrinkleMapPath;
-        uint32_t uiBaseVertexCount;
-        bool bHair;
-        bool bOverrideBaseVertexCount;
-        bool bHasWrinkleData;
-    };
+    struct ArgsType;
 
     static void Create(BSTSmartPointer<BSResource::Stream>& arspStream, const char* apNameText, const ArgsType& arArgs,
                        BSTSmartPointer<TriData>& arspTriData);
@@ -1165,10 +1159,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -1316,10 +1307,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -1778,10 +1766,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -1929,10 +1914,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

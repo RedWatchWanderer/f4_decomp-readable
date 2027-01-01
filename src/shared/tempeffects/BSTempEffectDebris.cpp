@@ -134,7 +134,7 @@ void BSTempEffectDebris_dtor(uint8_t *self)
         ((NiNode *)v3)->DetachChild((NiAVObject *)oldSp3D);
     }
     TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance,*(uint8_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject);
-    if (self[0x40] != (uint8_t)0x0) {
+    if (reinterpret_cast<BSTempEffectDebris*>(self)->bUseDebrisCounter != (uint8_t)0x0) {
         BSTempEffectDebris::RemoveFromDebrisCounter((BSTempEffectDebris *)(self));
     }
     ((BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->UnregisterDynamicObject((NiAVObject *)(*(uint8_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject));
@@ -840,14 +840,11 @@ public:
 void BSPointerListBase_BSTempEffectDebris_AddHead(BSPointerListBase_BSTempEffectDebris_ptr* self, uint64_t element)
 {
     const uint64_t pkNode = reinterpret_cast<DispatchInterface_13*>(self)->NewItem();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(element);
-    *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value3;
+    *reinterpret_cast<uint64_t*>(pkNode + 0x10) = *reinterpret_cast<const uint64_t*>(element);
     *reinterpret_cast<uint64_t*>(pkNode + 0x8) = 0;
-    BSListItem_BSTempEffectDebris_ptr* value6 = self->m_pkHead;
-    *reinterpret_cast<uint64_t*>(pkNode) = reinterpret_cast<uint64_t>(value6);
-    BSListItem_BSTempEffectDebris_ptr* value8 = self->m_pkHead;
-    if (value8 != 0) {
-        value8->m_pkPrev = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
+    *reinterpret_cast<uint64_t*>(pkNode) = reinterpret_cast<uint64_t>(self->m_pkHead);
+    if (self->m_pkHead != 0) {
+        self->m_pkHead->m_pkPrev = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
         self->m_uiCount = (self->m_uiCount + 1);
         self->m_pkHead = reinterpret_cast<BSListItem_BSTempEffectDebris_ptr*>(pkNode);
         return;

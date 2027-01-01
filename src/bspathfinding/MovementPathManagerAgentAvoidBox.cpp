@@ -79,12 +79,8 @@ struct Object6
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MovementPathManagerAgentAvoidBox_vftable_MovementAgent[];
 extern unsigned char MovementPathManagerAgentAvoidBox_vftable_IMovementPathManagerAgent[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_dtor(void*);
 void* BSPathingSolution_dtor(void*);
 void MovementPathManagerAgent_dtor(void*);
@@ -108,11 +104,7 @@ MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
         if (_InterlockedDecrement((long*)&this->spPathingSolution_pPtr->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(oldPathingSolution);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPathingSolution, 0);
+            MemoryManager::Instance().Deallocate(oldPathingSolution, false);
         }
         value7 = oldPathingSolution;
     }
@@ -364,11 +356,11 @@ struct MovementPathManagerAgentAvoidBox {
     char path[0x8];
     bool active;
 
-    void Update(const BSTSmartPointer_BSPathingRequest& ref, void* source) throw();
+    void SetNewPath(const BSTSmartPointer_BSPathingRequest& ref, void* source) throw();
 };
 
 // src: RTTI (MovementPathManagerAgentAvoidBox, virtual function slot 2), reasoned name
-void MovementPathManagerAgentAvoidBox::Update(const BSTSmartPointer_BSPathingRequest& aspRequest, void* aspSolution) throw()
+void MovementPathManagerAgentAvoidBox::SetNewPath(const BSTSmartPointer_BSPathingRequest& aspRequest, void* aspSolution) throw()
 {
     if (bUseActorAvoidBox_uValue_str) {
         BSWriteLocker locker(&lock);

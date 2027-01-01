@@ -414,12 +414,12 @@ extern unsigned char hkBaseObject_vftable[];
 uint64_t HavokFileStreambufReader_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufReader_vftable);
-    const uint64_t file = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t file =reinterpret_cast<const uint64_t&>(reinterpret_cast<HavokFileStreambufReader*>(self)->pFile);
     if (file == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
-    const uint8_t owned = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t owned =reinterpret_cast<HavokFileStreambufReader*>(self)->bOwned;
     if (owned == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
@@ -595,6 +595,13 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter
 
 // @f4 0x140633a40  shared/havok/HavokStream.cpp:782
 namespace ns_HavokFileStreambufWriter_dtor {
+struct HavokFileStreambufWriter
+{
+    char pad0[0x10];
+    uint64_t pFile; // +0x10
+    uint8_t bOwned; // +0x18
+};
+
 class BSFile {
 public:
 
@@ -606,12 +613,11 @@ extern unsigned char hkBaseObject_vftable[];
 
 uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
 {
-    const uint8_t owned = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t owned =reinterpret_cast<HavokFileStreambufWriter*>(self)->bOwned;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufWriter_vftable);
     if (owned != 0) {
-        const uint64_t file = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint64_t file =reinterpret_cast<HavokFileStreambufWriter*>(self)->pFile;
         if (file != 0) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(file);
             delete reinterpret_cast<BSFile*>(file);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
             return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
@@ -1557,11 +1563,10 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_scalar_deleting_dtor(HavokFil
 	apThis->pVtable = hkBaseObject_vftable;
 	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned short v1 = apThis->ua;
 	unsigned int v2 = 0x20;
-	if (v1 != 0xffff)
+	if (apThis->ua != 0xffff)
 	{
-	v2 = v1;
+	v2 = apThis->ua;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v2);
@@ -1996,7 +2001,7 @@ struct hknpCollisionCache;
 class hknpModifier
 {
 public:
-    virtual void cacheReactivatedCallback(hknpSimulationThreadContext const& tl,
+    virtual void cacheDeactivatedCallback(hknpSimulationThreadContext const& tl,
                                           hknpModifierSharedData const& sharedData,
                                           hknpCdBodyBase const& cdBodyA,
                                           hknpCdBodyBase const& cdBodyB,
@@ -2004,7 +2009,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140635490
-void hknpModifier::cacheReactivatedCallback(hknpSimulationThreadContext const& tl,
+void hknpModifier::cacheDeactivatedCallback(hknpSimulationThreadContext const& tl,
                                             hknpModifierSharedData const& sharedData,
                                             hknpCdBodyBase const& cdBodyA,
                                             hknpCdBodyBase const& cdBodyB,
@@ -2218,7 +2223,7 @@ namespace ns_hkError_getMinimumMessageLevel {
 class hkError {
 public:
     enum Message {
-        MESSAGE_NONE = 0
+        MESSAGE_ALL = 0
     };
 
     virtual Message getMinimumMessageLevel();
@@ -2226,7 +2231,7 @@ public:
 
 hkError::Message hkError::getMinimumMessageLevel()
 {
-    return MESSAGE_NONE;
+    return MESSAGE_ALL;
 }
 }   // namespace ns_hkError_getMinimumMessageLevel
 
@@ -2242,11 +2247,11 @@ int hkArrayBase_HavokError_hkFileLine_getSize(Owner* p) { return p->m_size; }
 
 // @f4 0x1406357c0  Havok/common/base/container/pointermap/hkpointermap.h:185
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault {
-void hkMapBase_getWithDefault_uint64(unsigned __int64, unsigned __int64, unsigned __int64);
+unsigned __int64 hkMapBase_getWithDefault_uint64(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int64 auiArg0, unsigned int key, unsigned int def)
+int hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int64 auiArg0, unsigned int key, unsigned int def)
 {
-	hkMapBase_getWithDefault_uint64(auiArg0, (int)(key), (int)(def));
+	return hkMapBase_getWithDefault_uint64(auiArg0, (int)(key), (int)(def));
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault
 
@@ -2571,7 +2576,7 @@ struct hknpStreamContactJacobian;
 class hknpModifier
 {
 public:
-    virtual void postContactJacobianReused(hknpSimulationThreadContext const& tl,
+    virtual void postConstraintExport(hknpSimulationThreadContext const& tl,
                                            hknpSolverInfo const& solverInfo,
                                            hknpCdBodyBase const& cdBodyA,
                                            hknpCdBodyBase const& cdBodyB,
@@ -2580,7 +2585,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140635b10
-void hknpModifier::postContactJacobianReused(hknpSimulationThreadContext const& tl,
+void hknpModifier::postConstraintExport(hknpSimulationThreadContext const& tl,
                                              hknpSolverInfo const& input,
                                              hknpCdBodyBase const& solverResults,
                                              hknpCdBodyBase const& cdBodyB,
@@ -2619,14 +2624,14 @@ class hknpModifier
 {
 public:
     struct ContactSolverCallbackInput;
-    virtual void postContactSolve(hknpSimulationThreadContext const& tl,
+    virtual void postContactJacobianReused(hknpSimulationThreadContext const& tl,
                                   ContactSolverCallbackInput const& input,
                                   hkVector4f const& contactImpulses,
                                   float frictionFactor);
 };
 
 // src: PC_PDB_2019 0x140635b30
-void hknpModifier::postContactSolve(hknpSimulationThreadContext const& tl,
+void hknpModifier::postContactJacobianReused(hknpSimulationThreadContext const& tl,
                                     ContactSolverCallbackInput const& solverInfo,
                                     hkVector4f const& cdBodyA,
                                     float cdBodyB)
@@ -2774,12 +2779,12 @@ namespace ns_hkError_sectionBegin {
 // src: PC_PDB_2019 (hkError), 16 bytes
 class hkError {
 public:
-    virtual void sectionEnd();
+    virtual void sectionBegin();
 };
 
 // Nothing to close.
 // src: PC_PDB_2019 0x140635d20
-void hkError::sectionEnd()
+void hkError::sectionBegin()
 {
 }
 }   // namespace ns_hkError_sectionBegin

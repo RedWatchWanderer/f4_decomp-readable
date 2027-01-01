@@ -5235,9 +5235,7 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scalar_del
     }
     Scaleform_GFx_AS3_Instance_dtor(arg1);
     if ((static_cast<uint8_t>(arg2) & 1) != 0) {
-        const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
-        reinterpret_cast<MemoryHeap*>(value871)->Free(arg1);
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(arg1);
     }
     return arg1;
 }

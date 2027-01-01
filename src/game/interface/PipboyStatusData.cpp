@@ -2967,20 +2967,13 @@ struct Result1
 	float f18;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PipboyPrimitiveValue_float_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyValue_ctor(Result1*, unsigned __int64);
 void PipboyArray_AddElement(unsigned __int64, Result1*);
 
 Result1* PipboyArray_CreateElement_float(unsigned __int64 auiArg0, float aValue)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
 	Result1* result;
 	if (r1)
 	{

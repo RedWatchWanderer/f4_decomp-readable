@@ -1969,28 +1969,24 @@ void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(__int6
 float AnimationStanceData_NiPoint3_AddFireLocationData(__int64 self, uint32_t auiFireLocationIndex, __int64 arGridLocation, __int64 arFireLocationTransformData)
 {
     struct { __int64 q[4]; } lframe;
-    uint32_t v1003;
     __int64 fireLocationDataArrayBuffer;
     uint32_t v1006;
     __int64 v1007;
     uint32_t v1008;
     __int64 v1009;
     __int64 v1010;
-    uint32_t v1011;
     uint32_t v1012;
     uint32_t v1013;
     __int64 v1014;
     float v1029;
     float v1030;
     float v1031;
-    v1003 = auiFireLocationIndex;
     v1006 = (uint32_t)(*(signed char*)((char*)(arGridLocation)));
-    v1007 = (__int64)v1003 * 6;
+    v1007 = (__int64)auiFireLocationIndex * 6;
     fireLocationDataArrayBuffer = *(__int64*)((char*)(self) + 0x28);
     v1008 = (uint32_t)(*(signed char*)((char*)(fireLocationDataArrayBuffer) + (v1007)*8 + 0x15));
-    v1011 = v1008 * v1006;
     v1012 = (uint32_t)(*(signed char*)((char*)(arGridLocation) + 1));
-    v1013 = v1011 + v1012;
+    v1013 = (v1008 * v1006) + v1012;
     v1014 = (__int64)v1013 + ((__int64)v1013 << 1);
     v1009 = *(__int64*)((char*)(fireLocationDataArrayBuffer) + (v1007)*8 + 0x28);
     v1010 = (__int64)&lframe;
@@ -2014,9 +2010,8 @@ float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self,
     struct { __int64 q[4]; } lframe;
     unsigned int v1004 = (unsigned int)(*(signed char*)((char*)(arGridLocation)));
     unsigned int v1003 = (unsigned int)(*(signed char*)((char*)(self) + 13));
-    unsigned int v1006 = v1003 * v1004;
     unsigned int v1007 = (unsigned int)(*(signed char*)((char*)(arGridLocation) + 1));
-    unsigned int uigridOffset = v1006 + v1007;
+    unsigned int uigridOffset = (v1003 * v1004) + v1007;
     __int64 v1011 = (__int64)uigridOffset + ((__int64)uigridOffset << 1);
     __int64 fireLocationGridArray = *(__int64*)((char*)(self) + 32);
     __int64 v1008 = (__int64)&lframe;
@@ -2833,13 +2828,13 @@ BSFixedStringIBSTCreatorIAnimationStanceDataEntry* BSFixedStringIBSTCreatorIAnim
 namespace ns_AnimationStanceData_AnimationBoneTransform_GetType {
 extern char AnimationStanceDataType_AnimationBoneTransform;
 
-class BGSProcedureRangeExecState
+class AnimationStanceData
 {
 public:
     const void* AnimationStanceData_AnimationBoneTransform_GetType() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationStanceData_AnimationBoneTransform_GetType() const
+const void* AnimationStanceData::AnimationStanceData_AnimationBoneTransform_GetType() const
 {
     return &AnimationStanceDataType_AnimationBoneTransform;
 }
@@ -2849,13 +2844,13 @@ const void* BGSProcedureRangeExecState::AnimationStanceData_AnimationBoneTransfo
 namespace ns_AnimationStanceData_NiPoint3_GetType {
 extern char AnimationStanceDataType_NiPoint3;
 
-class BGSProcedureRangeExecState
+class AnimationStanceData
 {
 public:
     const void* AnimationStanceData_NiPoint3_GetType() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationStanceData_NiPoint3_GetType() const
+const void* AnimationStanceData::AnimationStanceData_NiPoint3_GetType() const
 {
     return &AnimationStanceDataType_NiPoint3;
 }

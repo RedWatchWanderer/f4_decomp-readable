@@ -959,13 +959,23 @@ int BSSemaphoreBase_dtor(BSSemaphoreBase* apThis)
 
 // @f4 0x14026a120
 namespace ns_NVFlex_FlexThread_dtor {
+namespace NVFlex
+{
+struct FlexThread
+{
+    char pad0[0x58];
+    uint64_t workReady; // +0x58
+    uint64_t workFinished; // +0x60
+};
+}
+
 uint64_t BSThread_dtor(uint64_t);
 
 uint64_t NVFlex_FlexThread_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value1 = reinterpret_cast<NVFlex::FlexThread*>(self)->workFinished;
     static_cast<uint32_t>(CloseHandle(reinterpret_cast<void*>(value1)));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t value3 = reinterpret_cast<NVFlex::FlexThread*>(self)->workReady;
     static_cast<uint32_t>(CloseHandle(reinterpret_cast<void*>(value3)));
     return BSThread_dtor(self);
 }

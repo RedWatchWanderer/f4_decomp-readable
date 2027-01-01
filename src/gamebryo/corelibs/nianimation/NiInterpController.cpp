@@ -51,11 +51,11 @@ void NiInterpController_SaveBinary(void)
 }
 
 // @f4 0x141c1b640  gamebryo/corelibs/nianimation/NiInterpController.cpp:155
-void NiTimeController_IsEqual();
+bool NiTimeController_IsEqual();
 
-void NiInterpController_IsEqual(void)
+bool NiInterpController_IsEqual(void)
 {
-    NiTimeController_IsEqual();
+    return NiTimeController_IsEqual();
 }
 
 // @f4 0x141c1b650  gamebryo/corelibs/nianimation/NiInterpController.cpp:41

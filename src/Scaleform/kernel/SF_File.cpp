@@ -10,6 +10,20 @@
 // @f4 0x14239d8a0  Scaleform/kernel/SF_File.cpp:46
 namespace ns_Scaleform_BufferedFile_ctor_SF_File {
 // rewrite: vol (insights L0646)
+namespace Scaleform
+{
+struct BufferedFile
+{
+    char pad0[0x10];
+    uint64_t pFile; // +0x10
+    uint64_t pBuffer; // +0x18
+    char pad20[0x8];
+    unsigned int DataSize; // +0x28
+    char pad2C[0x4];
+    unsigned __int64 FilePos; // +0x30
+};
+}
+
 
 // src: PC_PDB_2019 0x14239d8a0 (declaration types; members are read and written at byte offsets)
 
@@ -25,18 +39,19 @@ struct Vol_8_uint32_t
 
 uint64_t Scaleform_BufferedFile_ctor_SF_File(uint8_t* self)
 {
+    Scaleform::BufferedFile* pThis = reinterpret_cast<Scaleform::BufferedFile*>(self);
     *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
     ((Vol_8_uint32_t*)(self))->f = 1;
-    *(uint64_t*)(self + 0x10) = (uint64_t)0;
+    pThis->pFile = (uint64_t)0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_BufferedFile_vftable;
     uint64_t t0 = Scaleform_Memory_pGlobalHeap;
     uint64_t t1 = *(uint64_t*)((uint8_t*)t0);
     uint64_t r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)t1 + 0x48))(t0, 0x1ff8, 1, 0);
     uint8_t* t3 = *(uint8_t**)((uint8_t*)t1 + 0x48);
     *(uint64_t*)(self + 0x20) = (uint64_t)0;
-    *(uint64_t*)(self + 0x30) = (uint64_t)0;
-    *(uint64_t*)(self + 0x18) = r2;
-    *(uint32_t*)(self + 0x28) = 0;
+    pThis->FilePos = (uint64_t)0;
+    pThis->pBuffer = r2;
+    pThis->DataSize = 0;
     return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_BufferedFile_ctor_SF_File

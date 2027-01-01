@@ -289,11 +289,7 @@ struct BSPathingRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSPathBuilder_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_ctor(void*, void*, void*);
 void* BSPathingLocation_operator_assign(void*, void*);
 void* BSPathingLocation_ResolveNavMeshLocation(void*);
@@ -314,11 +310,7 @@ BSPathBuilder::BSPathBuilder(BSTSmartPointer_BSPathingRequest* aspRequest, BSTSm
     {
         _InterlockedIncrement((long*)&aspSolution->pPtr->uiRefCount);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* threadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     BSPathingRequest* value6 = this->spRequest_pPtr;
     this->bPathUpdate = 0;
     this->pScrapHeap = threadScrapHeap;
@@ -494,7 +486,7 @@ void BSPathingSolution_ClearCurrentDetailedPath(void* target);
 // Calls BSPathingSolution_ClearCurrentDetailedPath on the object's pointer at offset 0x40 and returns 1.
 uint32_t BSPathBuilder_UpdatePathMoveToLow(char* object)
 {
-    BSPathingSolution_ClearCurrentDetailedPath(*reinterpret_cast<void**>(object + 0x40));
+    BSPathingSolution_ClearCurrentDetailedPath(reinterpret_cast<void*&>(reinterpret_cast<BSPathBuilder*>(object)->spSolution));
     return BSPathing_UPDATE_DETAILED_PATH_RESULT::CLEARED_DETAILED_PATH;
 }
 
@@ -1513,44 +1505,32 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
     __int64 v1014;
     __int64 v1028;
     __int64 v1029;
-    unsigned int v1030;
     unsigned int v1031;
     __int64 v1032;
     __int64 v1033;
     __int64 v1047;
     __int64 v1049;
-    float v1057;
-    __int64 v1063;
     __int64 v1064;
     __int64 v1065;
-    __int64 v1066;
     float v1067;
     unsigned int v1081;
     __int64 v1082;
     __int64 v1083;
-    unsigned int v1084;
     __int64 v1085;
     unsigned int v1086;
-    __int64 v1087;
-    unsigned int v1088;
     __int64 v1102;
     unsigned int size;
     __int64 v1104;
     int v_lh1;
     __int64 v1105;
     __int64 v1106;
-    __int64 v1107;
     __int64 v1108;
     __int64 v1109;
-    __int64 v1110;
-    __int64 v1111;
-    __int64 v1126;
-    __int64 v1140;
     __int64 t18;
     __int64 t19;
     __int64 t25;
-    v1008 = (unsigned int)(*(unsigned short*)((char*)(arOriginInfo) + 58));
-    if (*(unsigned short*)((char*)(arOriginInfo) + 88) < (unsigned short)(v1008)) {
+    v1008 = (unsigned int)(reinterpret_cast<BSNavmeshInfo*>(arOriginInfo)->usAdjacentMeshCount);
+    if (reinterpret_cast<BSNavmeshInfo*>(arOriginInfo)->usPreferredStartIndex < (unsigned short)(v1008)) {
         v1013 = (unsigned int)0;
         v1014 = (__int64)&lframe + (__int64)40;
         *(__int64*)((char*)((__int64)&lframe) + 16) = v1013;
@@ -1560,33 +1540,26 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
         v1028 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         *(__int64*)((char*)((__int64)&lframe)) = v1028;
         v1029 = (__int64)&lframe + (__int64)16;
-        v1030 = (unsigned int)(v1013) + (unsigned int)8;
         v1031 = (unsigned int)(v1013) + (unsigned int)32;
         v1032 = (__int64)&lframe;
         v1033 = (__int64)&lframe + (__int64)40;
         *(__int64*)((char*)((__int64)&lframe) + 8) = v1029;
-        BSTArrayBase_InitialReserve(v1033, v1032, (int)(v1031), (int)(v1030));
+        BSTArrayBase_InitialReserve(v1033, v1032, (int)(v1031), (int)((unsigned int)(v1013) + (unsigned int)8));
         v1047 = *(__int64*)BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
         (*(__int64*)((char*)(v1047)));
         v1049 = *(__int64*)BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        v1057 = ((BSPathingCellManager*)(v1047))->s0();
-        v1063 = (__int64)&lframe + (__int64)16;
         v1064 = arOrigin;
         v1065 = arOriginInfo;
-        v1066 = v1049;
-        v1067 = v1057;
-        BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(v1066, v1065, v1064, v1067, v1063);
+        v1067 = ((BSPathingCellManager*)(v1047))->s0();
+        BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(v1049, v1065, v1064, v1067, (__int64)&lframe + (__int64)16);
         v1081 = (unsigned int)(v1013);
         if ((unsigned int)*(int*)((char*)((__int64)&lframe) + 40) > (unsigned int)(v1013)) {
             do {
                 v1082 = *(__int64*)((char*)((__int64)&lframe) + 24);
                 v1083 = v1081;
-                v1084 = (unsigned int)0;
                 v1085 = *(__int64*)((char*)(v1082) + (v1083)*8);
                 v1086 = (unsigned int)(*(int*)((char*)(v1085)));
-                v1087 = (__int64)&v_lh1;
-                v1088 = v1086;
-                BSCRC32_GenerateCRC_2(v1087, (int)(v1088), (int)(v1084));
+                BSCRC32_GenerateCRC_2((__int64)&v_lh1, (int)(v1086), (int)(0));
                 v1102 = *(__int64*)((char*)(aspLoadedNavmeshes) + 40);
                 if (v1102 != (__int64)0) {
                     size = (unsigned int)(*(int*)((char*)(aspLoadedNavmeshes) + 12));
@@ -1594,8 +1567,7 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
                     v1105 = size - (unsigned int)1;
                     v1106 = v1105 & v1104;
                     t18 = v1106 << 1;
-                    v1107 = v1106 + t18;
-                    t19 = v1107 << 3;
+                    t19 = (v1106 + t18) << 3;
                     v1108 = v1102 + t19;
                     if (v1108 != (__int64)0 && *(__int64*)((char*)(v1108) + 16) != v1013) {
                         for (;;) {
@@ -1604,10 +1576,8 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
                                 if (v1108 != (__int64)0 && v1108 != *(__int64*)((char*)(aspLoadedNavmeshes) + 24)) continue;
                             } else {
                                 v1109 = *(__int64*)((char*)((__int64)&lframe) + 24);
-                                v1110 = arOutAllowedMeshesA;
                                 t25 = v1083 << 3;
-                                v1111 = v1109 + t25;
-                                AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(v1110, v1111);
+                                AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(arOutAllowedMeshesA, v1109 + t25);
                             }
                             break;
                         }
@@ -1617,12 +1587,10 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
             } while (v1081 < (unsigned int)*(int*)((char*)((__int64)&lframe) + 40));
         }
         if (*(__int64*)((char*)((__int64)&lframe) + 24) != v1013) {
-            v1126 = (__int64)&lframe + (__int64)16;
-            BSScrapArrayAllocator_Deallocate(v1126);
+            BSScrapArrayAllocator_Deallocate((__int64)&lframe + (__int64)16);
             *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1013));
         }
-        v1140 = (__int64)&lframe + (__int64)40;
-        v1008 = BSTArrayBase_dtor(v1140);
+        v1008 = BSTArrayBase_dtor((__int64)&lframe + (__int64)40);
     }
 }
 }   // namespace ns_AddConnectedPreferredMeshes
@@ -2939,22 +2907,22 @@ bool CheckLineOfSightTriangleFlagFiltersAdapter::CanCrossEdge(const BSFastNavmes
 
 // @f4 0x142529530  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_NodeData {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_NodeData(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_NodeData(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_NodeData(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -3014,22 +2982,22 @@ template void BSTArray<ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArray
 
 // @f4 0x142529600  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_WaveSettings {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_WaveSettings(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_WaveSettings(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_WaveSettings(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

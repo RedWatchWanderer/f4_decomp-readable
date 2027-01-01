@@ -2219,7 +2219,7 @@ public:
     bool ProcessGreet(Actor* apActor, TESTopic* apTopic, TESTopicInfo* apInfo, bool abSubtitle, bool abA, bool abB, bool abC);
 };
 
-enum PROCESS_TYPE { PROCESS_TYPE_NONE };
+enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1 };
 
 class Actor : public TESObjectREFR {
 public:

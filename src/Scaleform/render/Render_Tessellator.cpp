@@ -153,13 +153,7 @@ uint64_t Scaleform_Render_Math2D_LinePointDistance_float(float, float, float, fl
 
 void Scaleform_Render_Math2D_LinePointDistance_TessVertex(TessVertex* v1, TessVertex* v2, TessVertex* v)
 {
-    const float value1 = v->y;
-    const float value2 = v->x;
-    const float value3 = v2->y;
-    const float value4 = v2->x;
-    const float value5 = v1->x;
-    const float value6 = v1->y;
-    Scaleform_Render_Math2D_LinePointDistance_float(value5, value6, value4, value3, value2, value1);
+    Scaleform_Render_Math2D_LinePointDistance_float(v1->x, v1->y, v2->x, v2->y, v->x, v->y);
 }
 }   // namespace ns_Scaleform_Render_Math2D_LinePointDistance_TessVertex
 
@@ -7252,16 +7246,10 @@ struct OuterEdgeType { EdgeAAType* edge; };   // the members used here
 
 bool Scaleform_Render_Tessellator_cmpOuterEdges(OuterEdgeType* a, OuterEdgeType* b)
 {
-    EdgeAAType* value1 = a->edge;
-    EdgeAAType* value2 = b->edge;
-    MonoVertexType* value3 = value1->cntVer;
-    MonoVertexType* value4 = value2->cntVer;
-    if (value3 != value4) {
-        return reinterpret_cast<uint64_t>(value3) < reinterpret_cast<uint64_t>(value4);
+    if (a->edge->cntVer != b->edge->cntVer) {
+        return reinterpret_cast<uint64_t>(a->edge->cntVer) < reinterpret_cast<uint64_t>(b->edge->cntVer);
     }
-    MonoVertexType* value5 = value2->rayVer;
-    MonoVertexType* value6 = value1->rayVer;
-    return reinterpret_cast<uint64_t>(value6) < reinterpret_cast<uint64_t>(value5);
+    return reinterpret_cast<uint64_t>(a->edge->rayVer) < reinterpret_cast<uint64_t>(b->edge->rayVer);
 }
 }   // namespace ns_Scaleform_Render_Tessellator_cmpOuterEdges
 
@@ -13937,18 +13925,18 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
             *reinterpret_cast<uint64_t*>(value10 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value4)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value4)) & 15))) * 8) + 0x8) = 0;
             return;
         }
-        const uint32_t monoVerticesSize = *reinterpret_cast<const uint32_t*>(m + 0xc);
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(m + 0xc);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(m + 0x10);
         *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;
-        *reinterpret_cast<uint32_t*>(m + 0x8) = monoVerticesSize;
+        *reinterpret_cast<uint32_t*>(m + 0x8) = value3;
         *reinterpret_cast<uint32_t*>(m + 0xc) = value4;
-        if (monoVerticesSize == 0xffffffffu) {
+        if (value3 == 0xffffffffu) {
             *reinterpret_cast<uint64_t*>(m) = 0;
             return;
         }
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x310);
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + ((static_cast<uint64_t>(monoVerticesSize) >> 4) * 8));
-        *reinterpret_cast<uint64_t*>(value9 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(monoVerticesSize)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(monoVerticesSize)) & 15))) * 8) + 0x8) = 0;
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + ((static_cast<uint64_t>(value3) >> 4) * 8));
+        *reinterpret_cast<uint64_t*>(value9 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value3)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value3)) & 15))) * 8) + 0x8) = 0;
         return;
     }
 }

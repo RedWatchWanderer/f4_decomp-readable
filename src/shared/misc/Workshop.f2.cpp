@@ -1446,7 +1446,7 @@ struct Setting;
 struct ConditionQuery
 {
     virtual ~ConditionQuery();
-    virtual bool Test(const Setting* setting, bool defaultValue);
+    virtual bool HasKeyword(const Setting* setting, bool defaultValue);
 };
 struct FloatQuery
 {
@@ -1465,7 +1465,7 @@ extern Setting* CanBePoweredAV_pForm;
 
 bool PowerUtils_ItemCanBePowered(TESObjectREFR* arRefr)
 {
-    bool result = arRefr->condition.Test(CanBePowered_pForm, false);
+    bool result = arRefr->condition.HasKeyword(CanBePowered_pForm, false);
     if (!result && CanBePoweredAV_pForm)
     {
         if (arRefr->value.GetActorValue(CanBePoweredAV_pForm) != 0.0f)

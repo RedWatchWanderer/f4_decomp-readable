@@ -122,6 +122,15 @@ CustomEventHandler::CustomEventHandler() {
 
 // @f4 0x141312a60  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:485
 namespace ns_GameScript_CustomEventHandler_dtor {
+namespace GameScript
+{
+struct CustomEventHandler
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+
 void BSTScatterTableBase_dtor_CustomEventRelay(char*);
 extern char GameScript_CustomEventHandler_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
@@ -131,7 +140,7 @@ void GameScript_CustomEventHandler_dtor(char* self)
 {
     *reinterpret_cast<char**>(((self + 0x28) - 0x28)) = GameScript_CustomEventHandler_vftable;
     BSTScatterTableBase_dtor_CustomEventRelay((self + 0x28));
-    char* oldVm = *reinterpret_cast<char**>((self + 0x10));
+    char* oldVm =reinterpret_cast<GameScript::CustomEventHandler*>(self)->pVM;
     if (oldVm != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldVm + 0x8)));
         if (interlockedDecrement == 0) {
@@ -1777,49 +1786,36 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, 
 {
     __int64 v1004;
     __int64 v1005;
-    __int64 v1006;
     __int64 v1007;
     __int64 v1008;
-    __int64 v1009;
     __int64 saveHandle;
     __int64 v1023;
     __int64 v_lh0;
-    unsigned int v1024;
-    __int64 v1025;
     unsigned int prepareStreamBuffer;
     __int64 v1039;
-    __int64 v1040;
     __int64 v1041;
     unsigned int v1042;
     __int64 v1043;
     __int64 v1044;
-    unsigned int v1045;
-    __int64 v1046;
     unsigned int v1051;
     __int64 v1060;
     __int64 v1062;
     unsigned int v1063;
-    unsigned int v1064;
     v1004 = *(__int64*)((char*)(self));
     v1005 = (unsigned int)0;
-    v1006 = self;
     if (*(unsigned char*)((char*)(v1004)) != (unsigned char)(v1005)) {
         v1007 = *(__int64*)((char*)(self) + 16);
         v1008 = *(__int64*)((char*)(apObj));
-        v1009 = *(__int64*)((char*)(v1007));
         saveHandle = ((IVMSaveLoadInterface*)(v1007))->GetSaveHandleForObject(v1008);
-        v1023 = *(__int64*)((char*)(v1006) + 8);
+        v1023 = *(__int64*)((char*)(self) + 8);
         v_lh0 = saveHandle;
         if (*(unsigned char*)((char*)(v1023) + 24) != (unsigned char)(v1005)) {
             if (*(__int64*)((char*)(v1023) + 16) != v1005) {
-                v1024 = (unsigned int)(v1005) + (unsigned int)8;
-                v1025 = v1023;
-                prepareStreamBuffer = BSStorage_PrepareStreamBuffer(v1025, (int)(v1024));
+                prepareStreamBuffer = BSStorage_PrepareStreamBuffer(v1023, (int)((unsigned int)(v1005) + (unsigned int)8));
                 if (prepareStreamBuffer != (unsigned int)0) goto LocalL;
                 v1039 = *(__int64*)((char*)(v1023) + 16);
-                v1040 = v_lh0;
                 v1041 = *(__int64*)((char*)(v1039) + 16);
-                *(__int64*)((char*)(v1041)) = v1040;
+                *(__int64*)((char*)(v1041)) = v_lh0;
                 *(__int64*)((char*)(v1039) + 16) += (__int64)8;
                 v1042 = (unsigned int)(v1005) + (unsigned int)1;
                 goto LCopy;
@@ -1827,9 +1823,7 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, 
         }
         v1043 = *(__int64*)((char*)(v1023));
         v1044 = (__int64)&v_lh0;
-        v1045 = (unsigned int)(8);
-        v1046 = v1023;
-        v1051 = ((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1043) + 40)))(v1046, (int)(v1045), v1044);
+        v1051 = ((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1043) + 40)))(v1023, (int)(8), v1044);
         if (v1051 == (unsigned int)0) {
             std::atomic_signal_fence(std::memory_order_seq_cst); v1042 = (unsigned int)(1);
             goto LCopy;
@@ -1838,12 +1832,11 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, 
     LocalL:;
     v1042 = (unsigned int)(v1005);
     LCopy:;
-    v1060 = *(__int64*)((char*)(v1006));
+    v1060 = *(__int64*)((char*)(self));
     *(unsigned char*)((char*)(v1060)) = (unsigned char)(v1042);
-    v1062 = *(__int64*)((char*)(v1006));
+    v1062 = *(__int64*)((char*)(self));
     v1063 = (unsigned int)(*(unsigned char*)((char*)(v1062)) != (unsigned char)(v1005));
-    v1064 = v1063;
-    return (int)(v1064);
+    return (int)(v1063);
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call
 
@@ -1890,8 +1883,7 @@ uint32_t BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call(uint64_t 
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value3 = aEventName;
     localState1.value1 = value2;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState1.value2 = value5;
+    localState1.value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     uint64_t localState2 = reinterpret_cast<uintptr_t>(&localState1);
     BSTScatterTableBase_ForEachImpl_lambda_6a5e608e((value1 + 16), reinterpret_cast<uintptr_t>(&localState2), aspTargets, self);
     return BSContainer::Continue;
@@ -3803,8 +3795,8 @@ struct TableEntry {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
     TableEntry* entries;
@@ -3847,8 +3839,8 @@ void BSTScatterTableBase_KillTable_CustomEventTargets(EntryTable* table, EntryCa
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_CustomEventTargets
 
@@ -5076,12 +5068,8 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_CustomEventTargets(Cls* sel
 // @f4 0x141318eb0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BSScript_Array_BSTSmartPointerIntrusiveRefCount_dtor {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void BSScript_Array_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void*,uint32_t*);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -5096,10 +5084,7 @@ void BSTSmartPointer_BSScript_Array_BSTSmartPointerIntrusiveRefCount_dtor(RefCou
 
     BSScript_Array_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_BSScript_Array_BSTSmartPointerIntrusiveRefCount_dtor
 

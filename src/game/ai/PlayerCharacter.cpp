@@ -437,8 +437,7 @@ uint64_t BSTEventSource_ChestLooted_Event_Notify(uint64_t, uint64_t);
 
 void ChestLooted_NotifyOfChestLooted(layout::BSPointerHandle_TESObjectREFR* ahChest)
 {
-    const uint32_t value1 = ahChest->iBits;
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = ahChest->iBits;
     const uint64_t callResult1 = ChestLooted_QEventSource();
     BSTEventSource_ChestLooted_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
@@ -3120,7 +3119,7 @@ struct PlayerCharacter
 struct Actor
 {
     uint8_t pad0[0xd0];
-    __m128 md0;
+    __m128 data_Location;
 };
 
 struct TESPackage
@@ -3185,7 +3184,7 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             BSTSingletonSDMBase_pinstanceS_PlayerControls->m88 = 0;
             this->mdfe |= 2;
             PlayerCamera_StartTempForced3rdPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
-            tmp = _mm_sub_ps(apArg2->md0, this->md0);
+            tmp = _mm_sub_ps(apArg2->data_Location, this->md0);
             float result7 = NiPoint3_GetZAngleFromVector(&tmp);
             tmp2.m0 = 0;
             tmp2.z = result7;
@@ -7690,9 +7689,7 @@ struct Object3
     void* m428;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int hPlayer;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void TESObjectREFR_InitAnimation(PlayerCharacter*);
 int Actor_GetCurrentProcessType(PlayerCharacter*);
@@ -7701,9 +7698,6 @@ void* AIProcess_ctor(void*);
 void* AIProcess_dtor(void*);
 void* AIProcess_MoveToHigh(void*, PlayerCharacter*);
 void* ProcessLists_RemoveReference(void*, void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
 {
@@ -7712,35 +7706,24 @@ void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
     {
         void* value = apArg1->pCurrentProcess;
         AIProcess_dtor(apArg1->pCurrentProcess);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
         value5 = value;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe8, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0xe8, 0, false);
     void* value9 = memory;
     if (memory != 0)
     {
-        void* result6 = AIProcess_ctor(memory);
-        value9 = result6;
+        value9 = AIProcess_ctor(memory);
     }
     apArg1->pCurrentProcess = value9;
     {
         int tmp = hPlayer;
         void* processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        int result7 = Actor_GetCurrentProcessType(apArg1);
-        ProcessLists_RemoveReference(processLists, &tmp, result7);
+        ProcessLists_RemoveReference(processLists, &tmp, Actor_GetCurrentProcessType(apArg1));
         AIProcess_MoveToHigh(apArg1->pCurrentProcess, apArg1);
         tmp = hPlayer;
         processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        int result10 = Actor_GetCurrentProcessType(apArg1);
-        ProcessLists_RemoveReference(processLists, &tmp, result10);
+        ProcessLists_RemoveReference(processLists, &tmp, Actor_GetCurrentProcessType(apArg1));
     }
     ((Object3*)apArg1)->m428;
     apArg1->InitHavok();
@@ -10346,9 +10329,7 @@ void PlayerCharacter_ModPlayerGreetTimer(layout::PlayerCharacter* self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xdfd);
     if ((value1 & 16) != 0) {
-        const float value2 = appTimer_fDelta;
-        const float value3 = self->fGreetTimer;
-        self->fGreetTimer = (value2 + value3);
+        self->fGreetTimer = (appTimer_fDelta + self->fGreetTimer);
     }
 }
 }   // namespace ns_PlayerCharacter_ModPlayerGreetTimer
@@ -13867,7 +13848,7 @@ Actor * PlayerCharacter::GetBumpedActor()
 // @f4 0x140eb2010  game/ai/PlayerCharacter.cpp:3866
 // src: PDB 1.10.155 name PlayerCharacter::StartPivotToFaceCamera; description (ours): sets the field to the observed constant.
 void PlayerCharacter_StartPivotToFaceCamera(uint32_t* fields) {
-    fields[745] = 0x3f000000;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<fields::PlayerCharacter*>(fields)->fPivotToFaceCamera) = 0x3f000000;
 }
 
 // @f4 0x140eb2030  game/ai/PlayerCharacter.cpp:3872
@@ -15602,7 +15583,6 @@ extern Type* pPlayer;
 
 void PlayerCharacter_SpeakDoneCallback(void*, bool)
 {
-	Type* v0 = pPlayer;
 	pPlayer->udfd &= 0xfd;
 }
 }   // namespace ns_PlayerCharacter_SpeakDoneCallback
@@ -21727,15 +21707,15 @@ void PlayerCharacter::AddRumorInfo(TESTopicInfo* apInfo)
 }   // namespace ns_PlayerCharacter_AddRumorInfo
 
 // @f4 0x140eb8a10  game/ai/PlayerCharacter.cpp:14783
-class MovementHandlerArbiter;
+class PlayerCharacter;
 
-// src: RTTI (slot 17 of MovementHandlerArbiter's vtable). Resets the 32-bit value at
+// src: PDB 1.10.155 (the name). Resets the 32-bit value at
 // +0x9e8 when the pointer at +0x9d8 is set.
-void PlayerCharacter_ClearRumorInfos(MovementHandlerArbiter* object)
+void PlayerCharacter_ClearRumorInfos(PlayerCharacter* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    if (*reinterpret_cast<void**>(bytes + 0x9d8)) {
-        *reinterpret_cast<unsigned int*>(bytes + 0x9e8) = 0;
+    if (reinterpret_cast<fields::PlayerCharacter*>(bytes)->RumorTopicInfoList_pBuffer) {
+        reinterpret_cast<fields::PlayerCharacter*>(bytes)->RumorTopicInfoList_iSize = 0;
     }
 }
 
@@ -25786,8 +25766,8 @@ uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint
     if ((static_cast<uint8_t>((newOtherEventFlag >> 8)) & 1) == 0) {
         return Continue;
     }
-    const uint32_t otherEventFlag = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
-    if ((static_cast<uint8_t>((otherEventFlag >> 8)) & 1) != 0) {
+    const uint32_t oldOtherEventFlag = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
+    if ((static_cast<uint8_t>((oldOtherEventFlag >> 8)) & 1) != 0) {
         return Continue;
     }
     Actor_ForceUpdateCachedMovementType((self + 0xfffffffffffffb58ULL));

@@ -5695,7 +5695,7 @@ struct Scaleform_GFx_AS3_DefArgs5 {
     uint64_t _1_Bonus;
     uint64_t unk18;
     uint64_t _1_value_2;
-    uint8_t unk28;
+    uint8_t _2;
     uint8_t unk29[7];
     uint32_t _3;
     uint8_t unk34[4];
@@ -5724,7 +5724,7 @@ Scaleform_GFx_AS3_DefArgs5* Scaleform_GFx_AS3_DefArgs5_ctor_ASString(Scaleform_G
             Scaleform_GFx_AS3_Value_AddRefInternal(reinterpret_cast<LocalSource*>(a1));
     }
 
-    result->unk28 = a2;
+    result->_2 = a2;
     result->_3 = a3;
     result->_4 = a4;
     return result;
@@ -5927,7 +5927,6 @@ struct Scaleform_GFx_AS3_UnboxArgV1 *Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_
     const struct Scaleform_GFx_AS3_Value *argv,
     const struct Scaleform_GFx_AS3_DefArgs1_unsigned_long *da)
 {
-    const struct Scaleform_GFx_AS3_DefArgs1_unsigned_long *v6 = da;
     unsigned int argca;
 
     pThis->Vm = vm;
@@ -5936,7 +5935,7 @@ struct Scaleform_GFx_AS3_UnboxArgV1 *Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_
     struct ASStringNode *p_EmptyStringNode = (struct ASStringNode *)((char *)pStringManager + 0x40);
     pThis->pNode = p_EmptyStringNode;
     ++p_EmptyStringNode->RefCount;
-    pThis->a0 = v6->_0;
+    pThis->a0 = da->_0;
     if (argc != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32((struct Scaleform_GFx_AS3_Value *)argv, (struct Scaleform_GFx_AS3_CheckResult *)&argca, &pThis->a0);
@@ -7621,7 +7620,7 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_SPtr_AS3_Obj_Net_All {
 struct Scaleform_GFx_AS3_UnboxArgV3
 {
     uint8_t unk00[0x28];
-    void* unk28;
+    void* a2;
 };
 
 void Scaleform_GFx_AS3_UnboxArgV2_ctor_SharedObject(Scaleform_GFx_AS3_UnboxArgV3* self, void* arg1, void* arg2, uint32_t mode, void* arg4, void* arg5);
@@ -7636,7 +7635,7 @@ Scaleform_GFx_AS3_UnboxArgV3* Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_net(Scaleform
     else
         result = (uint8_t*)da + 0x10;
 
-    self->unk28 = result;
+    self->a2 = result;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_SPtr_AS3_Obj_Net_All
@@ -8956,7 +8955,7 @@ struct Outer
 struct Base
 {
     uint8_t unk00[0x28];
-    Outer* unk28;
+    Outer* pTraits;
 };
 
 struct URLLoader
@@ -8964,9 +8963,9 @@ struct URLLoader
     void* vtable;
     uint8_t unk08[0x50];
     uint64_t unk58;
-    uint32_t unk60;
+    uint32_t data_Flags;
     uint32_t unk64;
-    uint64_t unk68;
+    uint64_t data_Bonus;
     uint8_t unk70[0x10];
     RefCounted* dataFormat;
 };
@@ -8981,11 +8980,11 @@ URLLoader* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ctor(URLLoader* object, 
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(object, t);
     object->vtable = &Scaleform_GFx_AS3_Instances_fl_net_URLLoader_vftable;
     object->unk58 = 0;
-    object->unk60 = 0;
-    object->unk68 = 0;
+    object->data_Flags = 0;
+    object->data_Bonus = 0;
 
     Base* base = (Base*)object;
-    Outer* outer = base->unk28;
+    Outer* outer = base->pTraits;
     Mid* mid = outer->unk80;
     Inner* inner = mid->unk10;
     RefCounted* ref = (RefCounted*)((uint8_t*)inner->unk208 + 0x40);
@@ -20096,12 +20095,60 @@ void URLRequest::requestHeadersGet(SPtr& result)
 
 // @f4 0x1421cad10  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequest.cpp:215
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersSet {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_net
+{
+struct URLRequest
+{
+    char pad0[0x28];
+    __int64 pTraits; // +0x28
+    char pad30[0x48];
+    __int64 Headers; // +0x78
+};
+}
+}
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl
+{
+struct Array
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+    char pad24[0x1C];
+    unsigned __int64 SA_Length; // +0x40
+};
+}
+}
+}
+}
+}
+
 unsigned char Scaleform_GFx_AS3_VM_IsOfType(__int64, __int64, __int64, __int64);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(__int64);
 __int64 Scaleform_GFx_AS3_Impl_SparseArray_At(__int64, __int64);
 
 void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersSet(__int64 obj, __int64 result, __int64 obj2)
 {
+    Scaleform::GFx::AS3::Instances::fl::Array* pArray = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Array*>(obj2);
+    Scaleform::GFx::AS3::Instances::fl_net::URLRequest* pThis = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_net::URLRequest*>(obj);
     __int64 index;
     __int64 ptr;
     __int64 value;
@@ -20112,26 +20159,26 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersSet(__int64 obj
     unsigned int refCount;
     if (obj2 != 0) {
         index = 0;
-        if ((unsigned __int64)*(__int64*)(obj2 + 0x40) > (unsigned __int64)index) {
+        if ((unsigned __int64)pArray->SA_Length > (unsigned __int64)index) {
             do {
-                ptr = *(__int64*)(obj + 0x28);
+                ptr = pThis->pTraits;
                 value = index;
                 currentDomain = *(__int64*)((char*)*(__int64*)(ptr + 0x80) + 0x1a0);
                 value3 = Scaleform_GFx_AS3_Impl_SparseArray_At(obj2 + 64, value);
-                value4 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
+                value4 = *(__int64*)((char*)pThis->pTraits + 0x80);
                 if (Scaleform_GFx_AS3_VM_IsOfType(value4, value3, (__int64)"flash.net.URLRequestHeader", currentDomain) == 0) return;
                 ++index;
-            } while ((unsigned __int64)index < (unsigned __int64)*(__int64*)(obj2 + 0x40));
+            } while ((unsigned __int64)index < (unsigned __int64)pArray->SA_Length);
         }
     }
-    if (obj2 != *(__int64*)(obj + 0x78)) {
+    if (obj2 != pThis->Headers) {
         if (obj2 != 0) {
-            *(int*)(obj2 + 0x20) = ((unsigned int)*(int*)(obj2 + 0x20) + 1) & -1883242497;
+            pArray->RefCount = ((unsigned int)pArray->RefCount + 1) & -1883242497;
         }
-        oldHeaders = *(__int64*)(obj + 0x78);
+        oldHeaders = pThis->Headers;
         if (oldHeaders != 0) {
             if (((unsigned char)oldHeaders & 1) != 0) {
-                *(__int64*)(obj + 0x78) = oldHeaders - 1;
+                pThis->Headers = oldHeaders - 1;
             } else {
                 refCount = *(int*)(oldHeaders + 0x20);
                 if ((refCount & 4194303) != 0) {
@@ -20140,7 +20187,7 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersSet(__int64 obj
                 }
             }
         }
-        *(__int64*)(obj + 0x78) = obj2;
+        pThis->Headers = obj2;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersSet

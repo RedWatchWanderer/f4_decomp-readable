@@ -55,11 +55,11 @@ void BSTextureSet_SaveBinary(void)
 }
 
 // @f4 0x1427bcd90  bsshader/BSShaderTextureSet.cpp:52
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSTextureSet_IsEqual(void)
+bool BSTextureSet_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x1427bcda0  bsshader/BSShaderTextureSet.cpp:92

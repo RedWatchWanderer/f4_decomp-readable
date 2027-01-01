@@ -130,9 +130,9 @@ void hknpLodShape_dtor(hknpLodShape* apArg1)
 
 // @f4 0x141f92ba0  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:220
 namespace ns_hknpLodShape_getType {
-class hknpLodShape { public: virtual int calcSize() const; };
+class hknpLodShape { public: virtual int getType() const; };
 // src: PC_PDB_2019 0x141f92ba0
-int hknpLodShape::calcSize() const { return hknpShapeType::LOD; }
+int hknpLodShape::getType() const { return hknpShapeType::LOD; }
 }   // namespace ns_hknpLodShape_getType
 
 // @f4 0x141f92bb0  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:70

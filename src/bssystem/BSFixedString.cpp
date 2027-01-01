@@ -522,8 +522,7 @@ uint64_t BSFixedString_QString(uint64_t self)
     if (value1 != 0) {
         const uint32_t flags = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
         if ((static_cast<uint8_t>((flags >> 14)) & 1) != 0) {
-            const uint64_t value181 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
-            return BSStringPool_Entry_GetStringC(value181);
+            return BSStringPool_Entry_GetStringC(*reinterpret_cast<const uint64_t*>(value1 + 0x10));
         } else {
             return value1 + 0x18;
         }
@@ -1367,19 +1366,19 @@ struct Entry;
 void GetEntry_wchar_t(BSStringPool::Entry*& result, const wchar_t* string, bool unk);
 
 // A pooled string: the pool entry it holds.  src: Fallout 3 twin (BSFixedString), modding community (F4SE StringCache::Ref)
-class BSFixedString {
+class BSFixedStringWCS {
 public:
-    BSFixedString(const wchar_t* apString);
+    BSFixedStringWCS(const wchar_t* apString);
 
-    BSStringPool::Entry* data;
+    BSStringPool::Entry* pData;
 };
 
 // Looks the wide text up in the string pool (empty for a null pointer).  src: modding community (F4SE 0.6.23, Ref::ctor_w)
-BSFixedString::BSFixedString(const wchar_t* apString)
-    : data(0)
+BSFixedStringWCS::BSFixedStringWCS(const wchar_t* apString)
+    : pData(0)
 {
     if (apString) {
-        GetEntry_wchar_t(data, apString, true);
+        GetEntry_wchar_t(pData, apString, true);
     }
 }
 

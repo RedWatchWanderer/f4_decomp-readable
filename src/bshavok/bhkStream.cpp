@@ -133,14 +133,14 @@ int LoadBinary(NiStream& arStream, hkArray<hkVector4f, hkContainerHeapAllocator>
 
 // @f4 0x141db9bc0  bshavok/bhkStream.cpp:206
 namespace ns_bhkStream_SaveBinary_uint {
-int bhkStream_SaveBinary_hkArray(int64_t arStream,int64_t *arArray)
+int bhkStream_SaveBinary_hkArray(NiStream* arStream,int64_t *arArray)
 {
   int64_t value4;
   int ielements [2];
   uint32_t iv [2];
 
   ielements[0] = (int)arArray[1];
-  int64_t *ostr = *(int64_t **)(arStream + 0x3a0);
+  int64_t *ostr = reinterpret_cast<int64_t *&>(arStream->m_pkOstr);
   int64_t value3 = ((NiBinaryStream *)ostr)->DoWrite((const void *)ielements, (uint64_t)(4));
   int I = 0;
   ostr[1] += value3;
@@ -148,7 +148,7 @@ int bhkStream_SaveBinary_hkArray(int64_t arStream,int64_t *arArray)
   if (0 < ielements[0]) {
     value3 = 0;
     do {
-      ostr = *(int64_t **)(arStream + 0x3a0);
+      ostr = reinterpret_cast<int64_t *&>(arStream->m_pkOstr);
       iv[0] = *(uint32_t *)(value3 + *arArray);
       value4 = ((NiBinaryStream *)ostr)->DoWrite((const void *)iv, (uint64_t)(4));
       ++I;
@@ -509,7 +509,6 @@ void hkObjectResource_stealContents_hkRootLevelContainer(uint64_t self)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = hkRootLevelContainer_staticClass();
     const uint64_t callResult3 = hkClass_getName(callResult2);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4 + 0x48);
-    reinterpret_cast<HelperCallback_4e>(value7)(self, callResult3, callResult1);
+    reinterpret_cast<HelperCallback_4e>(*reinterpret_cast<const uint64_t*>(value4 + 0x48))(self, callResult3, callResult1);
 }
 }   // namespace ns_hkObjectResource_stealContents_hkRootLevelContainer

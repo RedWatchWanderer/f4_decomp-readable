@@ -925,16 +925,16 @@ void Scaleform_Hash_Add_GlyphParamHash(uint64_t self, uint64_t key, uint64_t val
     };
     LocalHelperState1 localState1;
     localState1.value2 = value;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(key);
+    const uint64_t param = *reinterpret_cast<const uint64_t*>(key);
     localState1.value1 = key;
-    const uint16_t blurStrength = *reinterpret_cast<const uint16_t*>(value2 + 0x12);
-    const uint16_t blurY = *reinterpret_cast<const uint16_t*>(value2 + 0x10);
-    const uint16_t blurX = *reinterpret_cast<const uint16_t*>(value2 + 0xe);
-    const uint16_t flags = *reinterpret_cast<const uint16_t*>(value2 + 0xc);
-    const uint16_t fontSize = *reinterpret_cast<const uint16_t*>(value2 + 0xa);
-    const uint16_t glyphIndex = *reinterpret_cast<const uint16_t*>(value2 + 0x8);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value2);
+    const uint16_t blurStrength = *reinterpret_cast<const uint16_t*>(param + 0x12);
+    const uint16_t blurY = *reinterpret_cast<const uint16_t*>(param + 0x10);
+    const uint16_t blurX = *reinterpret_cast<const uint16_t*>(param + 0xe);
+    const uint16_t flags = *reinterpret_cast<const uint16_t*>(param + 0xc);
+    const uint16_t fontSize = *reinterpret_cast<const uint16_t*>(param + 0xa);
+    const uint16_t glyphIndex = *reinterpret_cast<const uint16_t*>(param + 0x8);
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(param);
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(param);
     Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue_2(self, self, reinterpret_cast<uintptr_t>(&localState1), ((((((((static_cast<uint64_t>(static_cast<uint32_t>(blurY)) + static_cast<uint64_t>(static_cast<uint32_t>(blurY))) ^ static_cast<uint64_t>(static_cast<uint32_t>(blurStrength))) ^ static_cast<uint64_t>(static_cast<uint32_t>(blurX))) ^ static_cast<uint64_t>(static_cast<uint32_t>(flags))) ^ static_cast<uint64_t>(static_cast<uint32_t>(fontSize))) ^ static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex))) ^ (value10 >> 6)) ^ value11));
 }
 
@@ -991,14 +991,14 @@ struct glyph_head {
 
 GlyphNode* Scaleform_ListAllocBase_Alloc_GlyphNode(uint64_t self,GlyphNode* v)
 {
-  GlyphNode* result = Scaleform_ListAllocBase_allocate_GlyphNode();
-  *(glyph_head *)result = *(glyph_head *)v;
+  GlyphNode* value2 = Scaleform_ListAllocBase_allocate_GlyphNode();
+  *(glyph_head *)value2 = *(glyph_head *)v;
   uint16_t originX = v->Origin.x;
   uint16_t originY = v->Origin.y;
-  result->Origin.x = originX;
-  result->Origin.y = originY;
-  *reinterpret_cast<uint32_t*>(&result->Scale) = *reinterpret_cast<uint32_t*>(&v->Scale);
-  return result;
+  value2->Origin.x = originX;
+  value2->Origin.y = originY;
+  *reinterpret_cast<uint32_t*>(&value2->Scale) = *reinterpret_cast<uint32_t*>(&v->Scale);
+  return value2;
 }
 }   // namespace ns_Scaleform_ListAllocBase_Alloc_GlyphNode
 
@@ -1731,10 +1731,9 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_ClearAndRelease_GlyphSlot(Scaleform_ListAllocBase* apThis)
 {
-	Type1_0* v0 = apThis->FirstPage;
-	if (v0)
+	if (apThis->FirstPage)
 	{
-	Type1_0* v1 = v0;
+	Type1_0* v1 = apThis->FirstPage;
 	do
 	{
 	unsigned __int64 u33982 = v1->u3398;
@@ -3068,9 +3067,8 @@ void* Scaleform_ListAllocBase_allocate_GlyphSlot(Scaleform_ListAllocBase* apArg1
         ++apArg1->NumElementsInPage;
         return value2;
     }
-    void* value4 = apArg1->pHeapOrPtr;
     int tmp = 0x4b;
-    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x33a0, &tmp);
+    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1->pHeapOrPtr, 0x33a0, &tmp);
     result->m3398 = 0;
     if (apArg1->LastPage != 0)
     {

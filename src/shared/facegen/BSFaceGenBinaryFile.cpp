@@ -252,11 +252,10 @@ public:
     virtual void Seek(int64_t) = 0;
 };
 
-uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBeginning)
+uint8_t BSResourceFaceGenBinaryFile_seek(BSResourceFaceGenBinaryFile* self, uint64_t offsetFromBeginning)
 {
-    const uint64_t stream = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    const uint64_t stream =reinterpret_cast<const uint64_t&>(self->pStream);
     if (stream != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream);
         reinterpret_cast<DispatchInterface_13*>(stream)->Seek(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
         return 1;
     }
@@ -270,15 +269,13 @@ public:
     virtual ~DispatchInterface_1a();
 };
 
-void BSResourceFaceGenBinaryFile_close(uint64_t self)
+void BSResourceFaceGenBinaryFile_close(BSResourceFaceGenBinaryFile* self)
 {
-    const uint64_t oldStream = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (oldStream == 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
+    const uint64_t oldStream =reinterpret_cast<const uint64_t&>(self->pStream);
+    if (oldStream == 0) {reinterpret_cast<uint64_t&>(self->pStream) = 0;
         return;
     }
-    delete reinterpret_cast<DispatchInterface_1a*>(oldStream);
-    *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
+    delete reinterpret_cast<DispatchInterface_1a*>(oldStream);reinterpret_cast<uint64_t&>(self->pStream) = 0;
 }
 
 // @f4 0x14066a390  shared/facegen/BSFaceGenBinaryFile.cpp:225

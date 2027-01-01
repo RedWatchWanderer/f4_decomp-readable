@@ -282,9 +282,10 @@ void ThirdPersonState_GetRotation(const uint32_t* src, uint32_t* arRotation) {
 // @f4 0x141251ce0  game/ai/camera/ThirdPersonState.cpp:983
 // src: PDB 1.10.155 name ThirdPersonState::GetTranslation; description (ours): copies the observed fields in order.
 void ThirdPersonState_GetTranslation(const uint32_t* src, uint32_t* arTranslation) {
-    arTranslation[0] = src[18];
-    arTranslation[1] = src[19];
-    arTranslation[2] = src[20];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arTranslation);
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = src[18];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = src[19];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = src[20];
 }
 
 // @f4 0x141251d00  game/ai/camera/ThirdPersonState.cpp:991
@@ -548,9 +549,10 @@ struct Record { unsigned char unknown[0x90]; unsigned RootOffset[3]; };
 
 void ThirdPersonState_GetRootOffset(const Record* record, unsigned* arOffset)
 {
-    arOffset[0] = record->RootOffset[0];
-    arOffset[1] = record->RootOffset[1];
-    arOffset[2] = record->RootOffset[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arOffset);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = record->RootOffset[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = record->RootOffset[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = record->RootOffset[2];
 }
 
 // @f4 0x1412520c0  game/ai/camera/ThirdPersonState.cpp:228

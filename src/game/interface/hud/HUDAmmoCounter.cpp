@@ -999,8 +999,7 @@ struct OutputRecord {
 uint32_t * HUDAmmoCounter_lambda_4010ab3c_operator_call(int64_t *argument1,uint32_t *argument2)
 {
   int64_t value2 = *argument1;
-  uint32_t *value1 = (uint32_t *)(value2 + 0x224);
-  SpinLockGuard guard((BSSpinLock *)(value1));
+  SpinLockGuard guard((BSSpinLock *)(value2 + 0x224));
   OutputRecord *out = (OutputRecord *)argument2;
   uint8_t *foundSlot = &out->found;
   *foundSlot = 0;
@@ -6858,11 +6857,6 @@ void* DeleteEventSourceOfPlayerWeaponReloadEvent(void* object, uint32_t flags) {
 
 // @f4 0x140a154b0
 namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAmmoCountEvent {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData::scalar deleting destructor. src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x8.
 struct BSTValueEventSink_PlayerAmmoCountEvent_BSTEventValueData {
     char unk00[0x8];
@@ -6877,10 +6871,7 @@ BSTValueEventSink_PlayerAmmoCountEvent_BSTEventValueData* BSTValueEventSink_BSTE
         holder->OptionalValue_hasValue = false;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }

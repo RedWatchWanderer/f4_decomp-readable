@@ -753,12 +753,7 @@ struct BSMemStorageAllocated_BSMemStorageScrapAllocator
     void* pBuffer; // +0x30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSMemStorageAllocated_BSMemStorageScrapAllocator_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void* MemoryManager_Deallocate(void*, BSMemStorageAllocated_BSMemStorageScrapAllocator*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Deallocate(void*, void*);
 void* BSMemStorage_dtor(BSMemStorageAllocated_BSMemStorageScrapAllocator*);
 
@@ -766,20 +761,12 @@ BSMemStorageAllocated_BSMemStorageScrapAllocator* BSMemStorageAllocated_BSMemSto
 {
     void* value = apArg1->pBuffer;
     apArg1->m0 = BSMemStorageAllocated_BSMemStorageScrapAllocator_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* threadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(threadScrapHeap, value);
     BSMemStorage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

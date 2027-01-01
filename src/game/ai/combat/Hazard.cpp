@@ -700,13 +700,12 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 void Hazard_Kill(uint64_t self)
 {
-    const uint32_t flags = *reinterpret_cast<const uint32_t*>(self + 0x148);
+    const uint32_t flags =reinterpret_cast<Hazard*>(self)->uiFlags;
     if ((static_cast<uint8_t>((flags >> 3)) & 1) != 0) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x148) = (flags | 8);
-    const uint64_t value3 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueKillHazard(value3, self);
+reinterpret_cast<Hazard*>(self)->uiFlags = (flags | 8);
+    TaskQueueInterface_QueueKillHazard(TaskQueueInterface_pInstance, self);
 }
 
 // @f4 0x140fbb8d0  game/ai/combat/Hazard.cpp:669

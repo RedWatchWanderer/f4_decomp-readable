@@ -347,10 +347,6 @@ unsigned char BSInputDevice_LoadButtonInfoFromFile(unsigned __int64 auiArg0, uns
 
 // @f4 0x141b2ffb0  bsdevices/BSInputDevice.cpp:155
 namespace ns_BSInputDevice_ClearButtonMap {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 class BSFixedStringCS
 {
 public:
@@ -419,9 +415,7 @@ void BSInputDevice::ClearButtonMap()
                 if (button)
                 {
                     button->name.~BSFixedStringCS();
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(button, false);
+                    MemoryManager::Instance().Deallocate(button, false);
                 }
                 entry->next = 0;
             }
@@ -569,19 +563,12 @@ template bool BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_GetA
 // @f4 0x141b30420  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_InputButtonClearFunctor {
 struct InternedString;
-struct MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSFixedStringCS_dtor(InternedString* text);
 
 inline void FreeTableMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr
@@ -691,42 +678,28 @@ InputButton* BSInputDevice_InputButton_ctor(InputButton* self)
 }   // namespace ns_BSInputDevice_InputButton_ctor
 
 // @f4 0x141b30a10  bsdevices/BSInputDevice.h:67
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*);
 
 void BSInputDevice_InputButtonClearFunctor_operator_call(void*, void*, void* object)
 {
     if (object != 0) {
         BSFixedStringCS_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }
 
 // @f4 0x141b30a60
 namespace ns_BSInputDevice_InputButton_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSFixedStringCS_dtor(FixedString* string);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 FixedString* BSInputDevice_InputButton_scalar_deleting_dtor(FixedString* string, uint32_t deleteFlags)
 {
     BSFixedStringCS_dtor(string);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, string, false);
+        MemoryManager::Instance().Deallocate(string, false);
     }
     return string;
 }

@@ -190,10 +190,7 @@ struct TESEatPackageData
 	unsigned __int64 pSearchLocation;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 unsigned __int64 BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 PackageLocation_ctor(unsigned __int64);
 unsigned __int64 PackageLocation_LoadGame(unsigned __int64, unsigned __int64);
 
@@ -205,11 +202,7 @@ void TESEatPackageData_LoadGame(TESEatPackageData* apThis, unsigned __int64 apLo
 	unsigned __int64 v1 = loadDataEndian;
 	if (bhasLocation.u0)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x20, 0, false);
 	unsigned __int64 v0 = r2;
 	if (r2)
 	{

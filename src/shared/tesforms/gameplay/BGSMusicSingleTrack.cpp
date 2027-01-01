@@ -25,6 +25,7 @@
 #include "BSSoundHandle.h"
 #include "enums/BSCRC32.h"
 #include "BSTArray.inl"
+#include "types/ScrapHeap.h"
 
 // @f4 0x1404b8df0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:98
 extern int uiSingleClassKey;
@@ -119,13 +120,6 @@ public:
 
     uint8_t pad000[0x2b8];
     uint32_t m_actualChunkSize;   // 2b8
-};
-
-class ScrapHeap
-{
-public:
-    void* ScrapHeap_Allocate(size_t size, uint32_t alignment);         // Allocate
-    void ScrapHeap_Deallocate(void* memory);                             // Deallocate
 };
 
 class MemoryManager
@@ -279,11 +273,11 @@ void BGSMusicSingleTrack::Load(TESFile* apFile)
                 const uint32_t size = apFile->m_actualChunkSize;
                 const uint32_t count = size >> 2;
                 CuePointsA.SetSize(count);
-                float* cuePoints = (float*)GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Allocate(size, 8);
+                float* cuePoints = (float*)GetMemoryManager().GetThreadScrapHeap()->Allocate(size, 8);
                 apFile->TESFile_GetChunkData_uint(cuePoints, size);
                 for (uint32_t i = 0; i < count; ++i)
                     CuePointsA.data_()[i] = cuePoints[i];
-                GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Deallocate(cuePoints);
+                GetMemoryManager().GetThreadScrapHeap()->Deallocate(cuePoints);
                 SortCuePoints(CuePointsA);
                 break;
             }
@@ -504,7 +498,7 @@ public:
     virtual void GetDurationImpl();
     virtual void GetType();
     virtual void TestCanPlay();
-    virtual int32_t GetKind(int32_t argument);  // 0x40
+    virtual int32_t GetMusicStatus(int32_t argument);  // 0x40
 
     int32_t state;        // 0x08
     uint8_t pad0c[0x54];  // 0x0c
@@ -516,7 +510,7 @@ public:
 // src: RTTI (BGSMusicSingleTrack, virtual function slot 3)
 void BGSMusicSingleTrack_ApplySettings(Track* self, int32_t argument)
 {
-    if (self->GetKind(argument) == 3) {
+    if (self->GetMusicStatus(argument) == 3) {
         self->state = 4;
         BSSoundHandle_FadeOutAndRelease(self->value60, 0x1f4);
         BSSoundHandle_FadeOutAndRelease(self->value68, 0x1f4);
@@ -639,17 +633,6 @@ extern float fMusicDuckingSeconds_uValue_str;   // the ducking time setting, in 
 
 uint16_t BSAudioUtil_ClampFadeTimeSeconds(float seconds);   // a fade time in milliseconds, clamped
 
-// src: CommonLibF4 BSSoundHandle.h
-class BSSoundHandle
-{
-public:
-    bool BSSoundHandle_FadeTo(uint16_t volume, uint16_t milliseconds);   // fades the sound
-
-    uint32_t iSoundID;
-    bool bAssumeSuccess;
-    int8_t eState;
-};
-
 // src: RTTI (BSIMusicTrack); trackStatus after CommonLibF4 FormComponents.h
 class BSIMusicTrack
 {
@@ -676,7 +659,7 @@ public:
 
 void BGSMusicSingleTrack::DoSetDuckingAttenuation(uint16_t ausDucking)
 {
-    hTrackHandle.BSSoundHandle_FadeTo(ausDucking, BSAudioUtil_ClampFadeTimeSeconds(fMusicDuckingSeconds_uValue_str));
+    hTrackHandle.FadeTo(ausDucking, BSAudioUtil_ClampFadeTimeSeconds(fMusicDuckingSeconds_uValue_str));
 }
 }   // namespace ns_BGSMusicSingleTrack_DoSetDuckingAttenuation
 

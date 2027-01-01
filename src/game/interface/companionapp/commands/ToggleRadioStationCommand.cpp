@@ -121,21 +121,13 @@ struct Object2
 };
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* PipboyCommandResult_ctor(void*, int, bool, int);
 void* PipboyRadioData_GetRadioStation(void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ToggleRadioStationCommand_DoValidate(const ToggleRadioStationCommand* apArg1)
 {
     void* result = PipboyRadioData_GetRadioStation(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->ma28, apArg1->uiRadioStationId);
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0 + 0x10, 0, false);
     if (memory != 0)
     {
         return PipboyCommandResult_ctor(memory, apArg1->uiId, (result != 0), 0);

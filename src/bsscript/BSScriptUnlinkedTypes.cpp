@@ -108,7 +108,7 @@ struct InstructionStream
     uint32_t uiNumArguments;
     uint32_t unk0c;
     uint32_t unk10;
-    uint32_t unk14;
+    uint32_t uiMemberVarBitCount;
     InstructionInfo* buffer;
     InstructionInfo* begin;
     InstructionInfo* current;
@@ -131,7 +131,7 @@ InstructionStream* BSScript_UnlinkedTypes_InstructionStream_ctor_BSTArray(Instru
     result->uiNumArguments = akInstructions->count;
     result->unk0c = 0;
     result->unk10 = 0;
-    result->unk14 = 0;
+    result->uiMemberVarBitCount = 0;
 
     uint64_t size = (uint64_t)akInstructions->count * 12;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&result->buffer, size, 8);
@@ -1465,12 +1465,26 @@ void Function::BSScript_UnlinkedTypes_Function_SetArgument(uint32_t auiIndex, vo
 
 // @f4 0x14278cd80  bsscript/BSScriptUnlinkedTypes.cpp:1353
 namespace ns_BSScript_UnlinkedTypes_Function_GetLocal {
+namespace BSScript
+{
+namespace UnlinkedTypes
+{
+struct Function
+{
+    char pad0[0x68];
+    int64_t LocalNamesA_pBuffer; // +0x68
+    char pad70[0x18];
+    int64_t LocalTypesA_pBuffer; // +0x88
+};
+}
+}
+
 extern uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 void BSScript_UnlinkedTypes_Function_GetLocal(int64_t self,uint64_t auiIndex,uint64_t arsName,uint64_t arsType)
 {
-  BSFixedString_operator_assign(arsName, *(int64_t *)(self + 0x68) + (auiIndex & 0xffffffff) * 8);
-  BSFixedString_operator_assign(arsType, *(int64_t *)(self + 0x88) + (auiIndex & 0xffffffff) * 8);
+  BSFixedString_operator_assign(arsName, reinterpret_cast<BSScript::UnlinkedTypes::Function*>(self)->LocalNamesA_pBuffer + (auiIndex & 0xffffffff) * 8);
+  BSFixedString_operator_assign(arsType, reinterpret_cast<BSScript::UnlinkedTypes::Function*>(self)->LocalTypesA_pBuffer + (auiIndex & 0xffffffff) * 8);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_GetLocal
 
@@ -5472,8 +5486,6 @@ StringBufferRecord* StringBufferRecord::BSScript_UnlinkedTypes_FunctionDebugInfo
 namespace ns_BSScript_UnlinkedTypes_InstructionBuilder_scalar_deleting_dtor {
 struct OwnedObject;
 
-class MemoryManager;
-
 struct InstructionInfo {
     uint32_t eOpcode;
     uint16_t uiNumArguments;
@@ -5495,10 +5507,6 @@ struct InstructionBuilder {
     Target AllArgumentsA;
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(void*,OwnedObject*,int);
 void BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(InstructionBuilder* object);
 void BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(Target* target, InstructionInfo* storage);
 
@@ -5515,9 +5523,7 @@ InstructionBuilder* BSScript_UnlinkedTypes_InstructionBuilder_scalar_deleting_dt
     BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(&object->AllArgumentsA, storage);
 
     if (flags & 1) {
-        if ((*&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((void*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)object, false);
+        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
     }
 
     return object;

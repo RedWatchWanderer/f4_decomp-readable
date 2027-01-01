@@ -39,11 +39,11 @@ void BSStripParticleSystem_SaveBinary(void)
 }
 
 // @f4 0x141c629f0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:97
-void NiParticleSystem_IsEqual();
+bool NiParticleSystem_IsEqual();
 
-void BSStripParticleSystem_IsEqual(void)
+bool BSStripParticleSystem_IsEqual(void)
 {
-    NiParticleSystem_IsEqual();
+    return NiParticleSystem_IsEqual();
 }
 
 // @f4 0x141c62ac0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:33

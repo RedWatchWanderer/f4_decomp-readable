@@ -788,7 +788,7 @@ uint64_t BGSInventoryItem_Stack_MakeDeepCopy(uint64_t, uint64_t);
 
 uint64_t BGSInventoryItem_ctor_Stack(uint64_t self, uint64_t apObject, uint64_t arStack)
 {
-    *reinterpret_cast<uint64_t*>(self) = apObject;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<fields::BGSInventoryItem*>(self)->pObject) = apObject;
     *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
     BGSInventoryItem_Stack_MakeDeepCopy(arStack, self + 0x8);
     return self;
@@ -2740,6 +2740,12 @@ void BGSInventoryItem::ToggleFavorite(unsigned auiStackID) {
 
 // @f4 0x1401a74f0  shared/misc/BGSInventoryItem.cpp:1142
 namespace ns_BGSInventoryItem_GetInventoryValue {
+struct BGSInventoryItem
+{
+    uint64_t pObject; // +0x0
+    uint64_t spStackData; // +0x8
+};
+
 int BGSInventoryItemUtils_GetInventoryValue(uint64_t, uint64_t);
 
 static inline bool HasStack(uint64_t p, uint64_t q)
@@ -2749,13 +2755,13 @@ static inline bool HasStack(uint64_t p, uint64_t q)
 
 int BGSInventoryItem_GetInventoryValue(uint64_t* self, bool abScale)
 {
-    uint64_t l2 = self[1];
+    uint64_t l2 = reinterpret_cast<BGSInventoryItem*>(self)->spStackData;
     uint8_t scale = abScale;
     uint64_t* p = self;
     int ivalue = 0;
     while (HasStack(l2, l2))
     {
-        int i1 = BGSInventoryItemUtils_GetInventoryValue(p[0], *(uint64_t*)(l2 + 0x18));
+        int i1 = BGSInventoryItemUtils_GetInventoryValue(reinterpret_cast<BGSInventoryItem*>(p)->pObject, *(uint64_t*)(l2 + 0x18));
         if (scale != 0)
         {
             i1 *= *(int32_t*)(l2 + 0x20);
@@ -3788,7 +3794,7 @@ private:
 
 extern void ExtraDataList_SetHealthPerc(ExtraDataList* extra, float timeLeft);
 
-class SetTimeLeftFunctor : public StackDataWriteFunctor
+class SetHealthFunctor : public StackDataWriteFunctor
 {
 public:
     void BGSInventoryItem_SetHealthFunctor_WriteDataImpl(TESBoundObject&, BGSInventoryItem_Stack& stack);
@@ -3796,7 +3802,7 @@ private:
     float fHealth;
 };
 
-void SetTimeLeftFunctor::BGSInventoryItem_SetHealthFunctor_WriteDataImpl(TESBoundObject&, BGSInventoryItem_Stack& arStack)
+void SetHealthFunctor::BGSInventoryItem_SetHealthFunctor_WriteDataImpl(TESBoundObject&, BGSInventoryItem_Stack& arStack)
 {
     ExtraDataList_SetHealthPerc(arStack.spExtra, fHealth);
 }
@@ -5629,8 +5635,7 @@ unsigned int GetValueFunctor_operator_call(Object* apThis, BGSInventoryItem_Stac
 {
 	unsigned int u202 = arStack->uiCount;
 	unsigned __int64 u182 = ExtraDataList_GetInstanceData(arStack->spExtra);
-	unsigned __int64 v1 = u182;
-	unsigned int formValue = TESValueForm_GetFormValue(apThis->pObject, v1);
+	unsigned int formValue = TESValueForm_GetFormValue(apThis->pObject, u182);
 	apThis->iValue += (formValue * u202);
 	return BSContainer::Continue;
 }
@@ -5856,6 +5861,12 @@ template void BSTEventSource<BGSInventoryItemEvent::Event>::UnregisterSink(BSTEv
 
 // @f4 0x1401aae60  shared/misc/BGSInventoryItem.cpp:592
 namespace ns_MatchEquippedAndFavoriteDataFunctor_WriteDataImpl {
+struct MatchEquippedAndFavoriteDataFunctor
+{
+    char pad0[0x10];
+    __int64 spSourceStack; // +0x10
+};
+
 int ExtraDataList_SetFavorite(__int64, int);
 unsigned char ExtraDataList_IsFavorite(__int64);
 unsigned char ExtraDataList_GetQuickkeyIndex(__int64);
@@ -5884,8 +5895,6 @@ static __forceinline void Help_3(unsigned int& v1009, __int64& v1008, unsigned s
 void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1, __int64 arStack)
 {
     __int64 v1003;
-    __int64 v1004;
-    __int64 v1005;
     unsigned int flags;
 
     __int64 v1008;
@@ -5902,10 +5911,8 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
     __int64 v1043;
     unsigned int v1044;
     unsigned char t1;
-    v1003 = *(__int64*)((char*)(self) + 16);
-    v1004 = arStack;
+    v1003 = reinterpret_cast<MatchEquippedAndFavoriteDataFunctor *>(self)->spSourceStack;
     t1 = (unsigned char)(*(unsigned char*)((char*)(v1003) + 36) & (unsigned char)7);
-    v1005 = self;
     if (t1 != (unsigned char)0) {
         unsigned int v1007;
         flags = (unsigned int)(*(unsigned short*)((char*)(arStack) + 36));
@@ -5924,13 +5931,13 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
             *(unsigned short*)((char*)(a2_in1) + 36) = v1011_in1;
         }
     }
-    v1012 = *(__int64*)((signed char*)(self) + 16);
+    v1012 = reinterpret_cast<MatchEquippedAndFavoriteDataFunctor *>(self)->spSourceStack;
     __int64 extra;
     extra = *(__int64*)((char*)(v1012) + 24);
     favorite = ExtraDataList_IsFavorite(extra);
     __int64 v1029;
     if (favorite != (unsigned char)0) {
-        Help_1(v1027, v1005, v1028, v1004, v1029, v1034);
+        Help_1(v1027, self, v1028, arStack, v1029, v1034);
         v1043 = v1028;
         v1044 = (unsigned int)(v1034);
         ExtraDataList_SetFavorite(v1043, (int)(v1044));

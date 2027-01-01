@@ -153,7 +153,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* node, Tra
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = node->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; index < icount && result != 1; ++index) {

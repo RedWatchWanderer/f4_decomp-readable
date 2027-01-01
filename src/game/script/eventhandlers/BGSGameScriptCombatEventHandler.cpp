@@ -284,6 +284,15 @@ CombatEventHandler::CombatEventHandler()
 
 // @f4 0x1412ea580  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:1478
 namespace ns_GameScript_CombatEventHandler_dtor {
+namespace GameScript
+{
+struct CombatEventHandler
+{
+    char pad0[0x20];
+    uint64_t pVM; // +0x20
+};
+}
+
 uint64_t BSTScatterTableBase_KillTable_RadiationDamageRegistrationList(uint64_t, uint64_t, uint8_t);
 uint64_t BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(uint64_t, uint64_t, uint8_t);
 uint64_t BSTScatterTableBase_KillTable_HitRegistrationList(uint64_t, uint64_t, uint8_t);
@@ -312,7 +321,7 @@ uint64_t GameScript_CombatEventHandler_dtor(uint64_t self)
     BSTScatterTableBase_KillTable_RadiationDamageRegistrationList((self + 0xa8), reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_RadiationDamageRegistrationList), 1);
     BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(self + 0x70, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyRegistrationList), 1);
     BSTScatterTableBase_KillTable_HitRegistrationList(self + 0x38, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_HitRegistrationList), 1);
-    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t vm =reinterpret_cast<GameScript::CombatEventHandler*>(self)->pVM;
     if (vm == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSRadiationDamageEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESMagicEffectApplyEvent_vftable);
@@ -1351,27 +1360,23 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(item172, (__int64)"%s\t", apLinePrefix);
     __int64 value5 = apLinePrefix;
     __int64 value6 = (__int64)(&((BSScript::IVirtualMachine *)aVM)->GetErrorLogger());
-    __int64 value7 = (__int64)&locals;
-    __int64 value8 = value6;
-    BSScript_ICachedErrorMessage_ctor(value7);
+    BSScript_ICachedErrorMessage_ctor((__int64)&locals);
     locals.first = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_vftable;
-    __int64 value9 = (__int64)&value5;
     __int64 third2 = (__int64)&locals.third;
-    locals.second = value9;
+    locals.second = (__int64)&value5;
     BSFixedString_ctor(third2);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value8, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value6, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
     BSFixedString_dtor((__int64)&locals.third);
     BSScript_ICachedErrorMessage_dtor((__int64)&locals);
     __int64 ptr2 = obj + 40;
     BSSpinLock_Lock(ptr2, 0);
     __int64 item173 = (__int64)&locals.item17;
-    __int64 value12 = obj + 56;
     __int64 twelfth2 = (__int64)&locals.twelfth;
     locals.twelfth = item173;
     locals.item13 = aObject;
     locals.item14 = aScriptName;
     locals.item15 = aVM;
-    BSTScatterTableBase_ForEachImpl_lambda_3647a27c(value12, twelfth2);
+    BSTScatterTableBase_ForEachImpl_lambda_3647a27c(obj + 56, twelfth2);
     if (ptr2 != 0) {
         value14 = *(int*)(ptr2 + 4);
         if (value14 - 1 == 0) {
@@ -1385,13 +1390,12 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     __int64 ptr3 = obj + 96;
     BSSpinLock_Lock(ptr3, 0);
     __int64 item174 = (__int64)&locals.item17;
-    __int64 value16 = obj + 112;
     __int64 fourth2 = (__int64)&locals.fourth;
     locals.fourth = item174;
     locals.fifth = aObject;
     locals.sixth = aScriptName;
     locals.seventh = aVM;
-    BSTScatterTableBase_ForEachImpl_lambda_4c76fae2(value16, fourth2);
+    BSTScatterTableBase_ForEachImpl_lambda_4c76fae2(obj + 112, fourth2);
     if (ptr3 != 0) {
         value18 = *(int*)(ptr3 + 4);
         if (value18 - 1 == 0) {
@@ -1405,13 +1409,12 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     __int64 ptr4 = obj + 152;
     BSSpinLock_Lock(ptr4, 0);
     __int64 item175 = (__int64)&locals.item17;
-    __int64 value20 = obj + 168;
     __int64 eighth2 = (__int64)&locals.eighth;
     locals.eighth = item175;
     locals.ninth = aObject;
     locals.tenth = aScriptName;
     locals.eleventh = aVM;
-    BSTScatterTableBase_ForEachImpl_lambda_37f4ed17(value20, eighth2);
+    BSTScatterTableBase_ForEachImpl_lambda_37f4ed17(obj + 168, eighth2);
     if (ptr4 != 0) {
         value22 = *(int*)(ptr4 + 4);
         if (value22 - 1 == 0) {
@@ -6342,7 +6345,6 @@ unsigned int BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call(Objec
     {
         value = 0;
     }
-    void* value2 = apArg1->bretVal;
     apArg1->bretVal->m0 = value;
     if (apValue->pPtr != 0)
     {
@@ -6510,7 +6512,6 @@ unsigned int BGSGameScriptCombatEventHandler_lambda_1de7aca9_operator_call(Objec
     {
         value = 0;
     }
-    void* value2 = apArg1->bretVal;
     apArg1->bretVal->m0 = value;
     if (apValue->pPtr != 0)
     {
@@ -12335,8 +12336,8 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, GameScript_Internal_H
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -12372,8 +12373,8 @@ void BSTScatterTableBase_KillTable_HitRegistrationList(EntryTable* table, EntryC
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_HitRegistrationList
 
@@ -12400,8 +12401,8 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, GameScript_Internal_M
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -12437,8 +12438,8 @@ void BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(EntryTable* 
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList
 
@@ -12465,8 +12466,8 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, GameScript_Internal_R
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -12502,8 +12503,8 @@ void BSTScatterTableBase_KillTable_RadiationDamageRegistrationList(EntryTable* t
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_RadiationDamageRegistrationList
 
@@ -15798,10 +15799,6 @@ struct BSTScatterTableEntry { layout::BSTSmartPointer_Object Item; BSTScatterTab
 
 uint32_t BSScript_Object_DecRef(layout::BSScript_Object*);
 void BSScript_Object_dtor(layout::BSScript_Object*);
-void MemoryManager_UpdateInitState(char*, uint32_t*);
-void MemoryManager_Deallocate(char*, void*, uint32_t);
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTScatterTableEntry_dtor_Object_BSTSetKeyValuePolicy(BSTScatterTableEntry* self)
@@ -15812,10 +15809,7 @@ void BSTScatterTableEntry_dtor_Object_BSTSetKeyValuePolicy(BSTScatterTableEntry*
         uint32_t result2 = BSScript_Object_DecRef(value1);
         if (result2 == 0) {
             BSScript_Object_dtor(value1);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value1, 0);
+            MemoryManager::Instance().Deallocate(value1, false);
         }
         return;
     }
@@ -17780,11 +17774,7 @@ void* std_Func_impl_scalar_deleting_dtor_MagicEffectApplyRegistrationList(void**
 
 // @f4 0x141301210
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_HitRegistrationList[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {

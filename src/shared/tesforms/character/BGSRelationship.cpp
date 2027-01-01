@@ -749,14 +749,14 @@ namespace ns_BGSRelationship_GetParentAssociationLabel {
 uint64_t TESActorBase_GetSex(uint64_t);
 uint64_t BGSAssociationType_GetAssociationLabel(uint64_t, uint32_t, uint32_t);
 
-uint64_t BGSRelationship_GetParentAssociationLabel(uint64_t self)
+uint64_t BGSRelationship_GetParentAssociationLabel(BGSRelationship* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pNPC1);
     if (value1 != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->pAssocType);
         if (value2 != 0) {
             const uint64_t callResult1 = TESActorBase_GetSex(value1);
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+            const uint64_t value4 = reinterpret_cast<const uint64_t&>(self->pAssocType);
             return BGSAssociationType_GetAssociationLabel(value4, BGSAssociationType::PARENT, static_cast<uint32_t>(callResult1));
         }
         return static_cast<uint64_t>(0);

@@ -18,6 +18,12 @@
 
 // @f4 0x140f3be10  game/ai/movement/MovementPlannerAgentDirectControl.cpp:43
 namespace ns_MovementPlannerAgentDirectControl_dtor {
+struct MovementPlannerAgentDirectControl
+{
+    char pad0[0x28];
+    uint64_t pRegisterInterface; // +0x28
+};
+
 uint64_t IMovementInterface_dtor(uint64_t);
 uint64_t MovementPlannerAgent_dtor(uint64_t);
 class IMovementControllerRegisterInterface {
@@ -40,14 +46,13 @@ uint64_t MovementPlannerAgentDirectControl_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_MovementAgent);
     *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent);
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable);
-    const uint64_t oldRegisterInterface = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t oldRegisterInterface =reinterpret_cast<MovementPlannerAgentDirectControl*>(self)->pRegisterInterface;
     if (oldRegisterInterface == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
         const uint64_t callResult1 = IMovementInterface_dtor(self + 0x20);
         return MovementPlannerAgent_dtor(self);
     }
-    const uint64_t callResult1 = reinterpret_cast<IMovementControllerRegisterInterface*>(oldRegisterInterface)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryState_TypeString));
-    *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
+    const uint64_t callResult1 = reinterpret_cast<IMovementControllerRegisterInterface*>(oldRegisterInterface)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryState_TypeString));reinterpret_cast<MovementPlannerAgentDirectControl*>(self)->pRegisterInterface = 0;
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
     IMovementInterface_dtor(self + 0x20);
     return MovementPlannerAgent_dtor(self);

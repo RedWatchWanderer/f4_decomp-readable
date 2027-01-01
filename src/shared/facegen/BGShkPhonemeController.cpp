@@ -573,6 +573,12 @@ void BSTScatterTableBase_dtor_BShkNonTransformController(BSTScatterTableBase* se
 
 // @f4 0x140667200
 namespace ns_BGShkPhonemeController_dtor {
+struct BGShkPhonemeController
+{
+    char pad0[0x10];
+    uint64_t spTarget; // +0x10
+};
+
 uint64_t BSFixedString_dtor(uint64_t);
 class NiRefObject {
 public:
@@ -585,7 +591,7 @@ extern unsigned char BShkNonTransformController_vftable[];
 void BGShkPhonemeController_dtor(uint64_t self)
 {
     BSFixedString_dtor((self + 0x18));
-    const uint64_t oldTarget = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t oldTarget =reinterpret_cast<BGShkPhonemeController*>(self)->spTarget;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BShkNonTransformController_vftable);
     if (oldTarget == 0) {
         return;
@@ -744,10 +750,6 @@ IBSTCreator<BShkNonTransformController>* IBSTCreator_BShkNonTransformController_
 
 // @f4 0x140667490
 namespace ns_BGShkPhonemeController_scalar_deleting_dtor {
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-
 // Destroys the interned string at +0x18.  Original: BGShkPhonemeController::scalar deleting destructor. src: reasoned name
 extern "C" void BSFixedString_dtor(void* string);
 
@@ -783,9 +785,7 @@ void* DestroyPhonemeController(BGShkPhonemeController* self, unsigned int flags)
         ref->DeleteThis();
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;

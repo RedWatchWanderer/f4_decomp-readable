@@ -250,8 +250,8 @@ uint64_t * CombatInventoryItem_ctor(uint64_t *self,int64_t arItem)
   self[5] = 0;
   *(uint32_t *)(self + 6) = 0;
   BGSObjectInstance_operator_assign((uint64_t)(self + 2),(uint64_t)(arItem + 0x10));
-  *(uint32_t *)(self + 4) = *(uint32_t *)(arItem + 0x20);
-  self[5] = *(uint64_t *)(arItem + 0x28);
+  *(uint32_t *)(self + 4) = reinterpret_cast<uint32_t&>(reinterpret_cast<fields::CombatInventoryItem*>(arItem)->fScore);
+  self[5] = reinterpret_cast<uint64_t&>(reinterpret_cast<fields::CombatInventoryItem*>(arItem)->Slot_pEquipSlot);
   self[6] = *(uint64_t *)(arItem + 0x30);
   return self;
 }
@@ -1286,14 +1286,14 @@ public:
     BGSEquipSlot* pEquipSlot;
 };
 
-class CombatInventoryItemRanged : public CombatInventoryItem
+class CombatInventoryItemMelee : public CombatInventoryItem
 {
 public:
     virtual bool CheckBusy(CombatController* apController) const;
 };
 
 // src: PC_PDB_2019 0x14104e380
-bool CombatInventoryItemRanged::CheckBusy(CombatController* apCombatController) const
+bool CombatInventoryItemMelee::CheckBusy(CombatController* apCombatController) const
 {
     CombatHandlePtr<Actor> spattacker(apCombatController->GetAttackerProxy());
     bool bBusy = spattacker->IsMidAttack(spattacker->GetEquipIndex(pEquipSlot)) || spattacker->GetBlocking();
@@ -2883,7 +2883,7 @@ CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_Clone(const
     {
         CombatInventoryItem_ctor(item, source);
         item->vtable = CombatInventoryItemShield_vftable;
-        int value = *(const int*)((const uint8_t*)source + 0x38);
+        int value = reinterpret_cast<const int&>(source->fMaxRange);
         item->vtable = CombatInventoryItemOneHandedBlock_vftable;
         item->fMaxRange = value;
 
@@ -2921,6 +2921,19 @@ unsigned int CombatInventoryItemOneHandedBlock_GetCategory(const CombatInventory
 
 // @f4 0x14104f9c0  game/ai/combat/CombatInventoryItem.cpp:622
 namespace ns_CombatInventoryItemTorch_ctor_TESForm {
+struct CombatInventoryItemTorch
+{
+    char pad0[0x8];
+    unsigned int m_uiRefCount; // +0x8
+    char padC[0x14];
+    float fScore; // +0x20
+    uint32_t Flags; // +0x24
+    uint64_t Slot_pEquipSlot; // +0x28
+    uint32_t Slot_Slot; // +0x30
+    char pad34[0x4];
+    float fMaxRange; // +0x38
+};
+
 uint64_t BGSObjectInstance_ctor_TESForm(uint64_t, uint64_t, uint32_t);
 uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -2940,6 +2953,7 @@ extern unsigned char CombatInventoryItemTorch_vftable[];
 
 uint64_t CombatInventoryItemTorch_ctor_TESForm(uint64_t self, uint64_t apItem, float afScore, float afMaxRange)
 {
+    CombatInventoryItemTorch* pThis = reinterpret_cast<CombatInventoryItemTorch*>(self);
     struct LocalRecord1 {
         uint8_t unusedData0[8];
         uint64_t value8;
@@ -2947,23 +2961,22 @@ uint64_t CombatInventoryItemTorch_ctor_TESForm(uint64_t self, uint64_t apItem, f
     LocalRecord1 localRecord1;
     BGSObjectInstance_ctor_TESForm(reinterpret_cast<uintptr_t>(&localRecord1), apItem, 0);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    pThis->m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatInventoryItem_vftable);
     BGSObjectInstance_ctor(self + 0x10, reinterpret_cast<uintptr_t>(&localRecord1));
     const uint64_t value82 = localRecord1.value8;
-    *reinterpret_cast<float*>(self + 0x20) = afScore;
-    *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+    pThis->fScore = afScore;
+    pThis->Flags = 0;
+    pThis->Slot_pEquipSlot = static_cast<uint64_t>(0);
+    pThis->Slot_Slot = 0;
     if (value82 != 0) {
         const uint32_t atomicValue1131 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value82)->value));
         if (atomicValue1131 == 0) {
-            const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(value82);
             reinterpret_cast<TBO_InstanceData*>(value82)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
         }
     }
-    *reinterpret_cast<float*>(self + 0x38) = afMaxRange;
+    pThis->fMaxRange = afMaxRange;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatInventoryItemTorch_vftable);
     return self;
 }
@@ -3880,7 +3893,7 @@ struct MagicCaster
     virtual void DeselectSpellImpl() {}
     virtual void SetSkipCheckCast() {}
     virtual void SetCastingTimerForCharge() {}
-    virtual int GetState() { return 0; }
+    virtual int GetCastingSource() { return 0; }
     char pad8[0x28 - 8];
     MagicItem* pCurrentSpell;
 };
@@ -4084,7 +4097,7 @@ bool CombatInventoryItemMagic::CombatInventoryItemMagic_CheckBusy(CombatControll
     pAttacker = spattacker.pObject;
 
     MagicCaster* caster = pAttacker->GetMagicCaster(Actor_GetMagicCastingSource_BGSEquipSlot(pAttacker, Slot_pEquipSlot));
-    bool busy = caster->pCurrentSpell != nullptr || (caster->GetState() == 1 && Actor_GetIsDualCasting(pAttacker));
+    bool busy = caster->pCurrentSpell != nullptr || (caster->GetCastingSource() == 1 && Actor_GetIsDualCasting(pAttacker));
 
     if (held != nullptr)
     {
@@ -4365,13 +4378,11 @@ uint64_t CombatInventoryItemStaff_GetMagic(uint64_t self)
     if (value22 != 0) {
         const uint32_t atomicValue351 = reinterpret_cast<std::atomic<uint32_t>*>(value22 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue351 == 0) {
-            const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value22);
             reinterpret_cast<TBO_InstanceData*>(value22)->Invoke(1);
         }
     }
     if (value12 != 0) {
-        const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value12 + 0xd0);
-        result = value561;
+        result = *reinterpret_cast<const uint64_t*>(value12 + 0xd0);
     } else {
         result = static_cast<uint64_t>(0);
     }

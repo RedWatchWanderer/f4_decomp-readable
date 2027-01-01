@@ -3583,7 +3583,7 @@ struct HksFile {
 };
 
 // src: PC_PDB_2019 0x141a16d40
-int hksf_feof(HksFile* file)
+int hksf_pclose(HksFile* file)
 {
     return _pclose(file->m_file);
 }
@@ -3619,7 +3619,7 @@ struct HksFile
 };
 
 // Reports whether the file's stream has hit its end.
-int hksf_fgetc(HksFile* file)
+int hksf_feof(HksFile* file)
 {
     return feof(file->m_file);
 }
@@ -3988,8 +3988,8 @@ struct LuaStateOutFile;
 struct LuaStateOutFile
 {
     void* m0; // +0x0
-    void* m8; // +0x8
-    unsigned char m10; // +0x10
+    void* m_file; // +0x8
+    unsigned char m_fileOwner; // +0x10
 };
 
 extern unsigned char hkbInternal_LuaPlus_LuaStateOutFile_vftable[];
@@ -3997,9 +3997,9 @@ void hkbInternal_LuaPlus_LuaStateOutFile_Open(LuaStateOutFile*, hkbInternal::lua
 
 void* hkbInternal_LuaPlus_LuaStateOutFile_ctor_lua_State(LuaStateOutFile* apArg1, hkbInternal::lua_State* s, const char* fileName)
 {
-    apArg1->m8 = 0;
+    apArg1->m_file = 0;
     apArg1->m0 = hkbInternal_LuaPlus_LuaStateOutFile_vftable;
-    apArg1->m10 = 0;
+    apArg1->m_fileOwner = 0;
     hkbInternal_LuaPlus_LuaStateOutFile_Open(apArg1, s, fileName);
     return apArg1;
 }

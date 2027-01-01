@@ -9,12 +9,7 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include <new>
-
-class ScrapHeap {
-public:
-    void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-    void Deallocate(void *apMem);
-};
+#include "types/ScrapHeap.h"
 
 template <class T> struct ScrapBuffer {
     T *pPtr;

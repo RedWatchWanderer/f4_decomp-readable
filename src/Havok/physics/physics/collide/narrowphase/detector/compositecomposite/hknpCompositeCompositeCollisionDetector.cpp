@@ -170,21 +170,34 @@ void hknpGskCollisionCache::_destructCollisionCacheImpl(const hknpSimulationThre
 }   // namespace ns_hknpGskCollisionCache_destructCollisionCacheImpl
 
 // @f4 0x14176df70  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.inl:285
+namespace hkBlockStreamBase
+{
+struct RandomAccessConsumer
+{
+    char pad0[0x8];
+    int m_debugOffset; // +0x8
+    char padC[0xC];
+    int64_t m_currentBlock; // +0x18
+    int m_numElementsToFreeInCurrentBlock; // +0x20
+};
+}
+
 extern void hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(void);
 
 void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t self,int64_t block,uint32_t offset)
 {
-  if (block == *(int64_t *)(self + 0x18)) {
-    ++*(int *)(self + 0x20);
-    *(uint32_t *)(self + 8) = offset;
+  hkBlockStreamBase::RandomAccessConsumer* pThis = reinterpret_cast<hkBlockStreamBase::RandomAccessConsumer*>(self);
+  if (block == pThis->m_currentBlock) {
+    ++pThis->m_numElementsToFreeInCurrentBlock;
+    pThis->m_debugOffset = offset;
     return;
   }
-  if (*(int64_t *)(self + 0x18) != 0) {
+  if (pThis->m_currentBlock != 0) {
     hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock();
   }
-  *(int64_t *)(self + 0x18) = block;
-  *(uint32_t *)(self + 0x20) = 1;
-  *(uint32_t *)(self + 8) = offset;
+  pThis->m_currentBlock = block;
+  pThis->m_numElementsToFreeInCurrentBlock = 1;
+  pThis->m_debugOffset = offset;
 }
 
 // @f4 0x14176dfd0  Havok/physics/physics/collide/shape/tagcodec/hknpShapeTagCodec.h:83

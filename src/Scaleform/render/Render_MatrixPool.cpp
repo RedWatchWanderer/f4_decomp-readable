@@ -2301,6 +2301,24 @@ bool MatrixPool::ensureAllocSpace(unsigned __int64 size)
 
 // @f4 0x142340590  Scaleform/render/Render_MatrixPool.cpp:535
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage {
+namespace Scaleform
+{
+namespace Render
+{
+namespace MatrixPoolImpl
+{
+struct MatrixPool
+{
+    char pad0[0x18];
+    unsigned __int64 AllocatedSpace; // +0x18
+    unsigned __int64 DataPageCount; // +0x20
+    char pad28[0x58];
+    uint64_t pLastFreedPage; // +0x80
+};
+}
+}
+}
+
 class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2322,25 +2340,22 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, uint64_t page)
 {
+    Scaleform::Render::MatrixPoolImpl::MatrixPool* pThis = reinterpret_cast<Scaleform::Render::MatrixPoolImpl::MatrixPool*>(self);
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(page);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(page + 0x8);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = value2;
+    *reinterpret_cast<uint64_t*>(value1 + 0x8) = *reinterpret_cast<const uint64_t*>(page + 0x8);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(page + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(page);
-    *reinterpret_cast<uint64_t*>(value4) = value5;
+    *reinterpret_cast<uint64_t*>(value4) = *reinterpret_cast<const uint64_t*>(page);
     *reinterpret_cast<uint64_t*>(page) = 0xffffffffffffffffULL;
     *reinterpret_cast<uint64_t*>(page + 0x8) = 0xffffffffffffffffULL;
-    const uint64_t oldLastFreedPage = *reinterpret_cast<const uint64_t*>(self + 0x80);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + 0xfffffffffffff020ULL);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = (*reinterpret_cast<const uint64_t*>(self + 0x20) - 1);
+    const uint64_t oldLastFreedPage = pThis->pLastFreedPage;
+    pThis->AllocatedSpace = (pThis->AllocatedSpace + 0xfffffffffffff020ULL);
+    pThis->DataPageCount = (pThis->DataPageCount - 1);
     if (oldLastFreedPage != 0) {
-        const uint64_t value12 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
-        reinterpret_cast<MemoryHeap*>(value12)->Free(oldLastFreedPage, value4);
-        *reinterpret_cast<uint64_t*>(self + 0x80) = page;
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldLastFreedPage, value4);
+        pThis->pLastFreedPage = page;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x80) = page;
+    pThis->pLastFreedPage = page;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage
 

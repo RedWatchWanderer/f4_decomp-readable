@@ -187,17 +187,6 @@ void TESFollowPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x1407237a0  shared/ai/PackageDataFollow.cpp:158
 namespace ns_TESFollowPackageData_LoadGame {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct BGSLoadFormBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* buffer, uint32_t size, uint32_t count);
 
@@ -219,7 +208,7 @@ void TESFollowPackageData::TESFollowPackageData_LoadGame(BGSLoadFormBuffer* apLo
     bool bhasLocation = false;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
     if (bhasLocation) {
-        void* memory = GetMemoryManager()->Allocate(0x20, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
         LoadedData* loaded = memory ? PackageLocation_ctor(memory) : 0;
         pStartLocation = loaded;
         PackageLocation_LoadGame(loaded, apLoadGameBuffer);

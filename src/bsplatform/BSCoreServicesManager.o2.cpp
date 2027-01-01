@@ -25,10 +25,22 @@
 
 // @f4 0x1425da080  bsplatform/BSCoreServicesManager.cpp:59
 // src: REASONED initializes selected object fields from the argument and defaults.
+namespace BSPlatform
+{
+struct BSCoreServicesManager
+{
+    uint64_t pParent; // +0x0
+    int iMotdProductId; // +0x8
+    char padC[0x4];
+    uint64_t sCachedMotdMessage_pString; // +0x10
+};
+}
+
 uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t apParent) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = apParent;
-    *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
+    BSPlatform::BSCoreServicesManager* pThis = reinterpret_cast<BSPlatform::BSCoreServicesManager*>(fields);
+    pThis->pParent = apParent;
+    pThis->iMotdProductId = 0;
+    pThis->sCachedMotdMessage_pString = 0;
     *reinterpret_cast<uint32_t*>(fields + 24) = 0;
     return fields;
 }
@@ -73,7 +85,7 @@ void BSPlatform_BSCoreServicesManager_Initialize(ValueHolder *self, uint32_t aiM
 // @f4 0x1425da120  bsplatform/BSCoreServicesManager.cpp:82
 // src: REASONED sets the field to the observed constant.
 void BSPlatform_BSCoreServicesManager_Shutdown(uint32_t* fields) {
-    fields[2] = 0x0;
+    reinterpret_cast<BSPlatform::BSCoreServicesManager*>(fields)->iMotdProductId = 0x0;
 }
 
 // @f4 0x1425da130  bsplatform/BSCoreServicesManager.cpp:90
@@ -1591,12 +1603,7 @@ namespace ns_std_Func_class_Reset_alloc_BSExternalServerStatusInfo {
 // src: PDB 1.10.155
 // std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Reset_alloc<<lambda_d63480f72a49d2082d1e27bc3155bb9a>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> > >
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const unsigned char std_Func_impl_vftable_lambda_d63480f7[];
-
-extern void *MemoryManager_Allocate(void *manager, unsigned int size, unsigned int alignment, unsigned int zeroed); // src: PDB 1.10.155 MemoryManager::Allocate
-extern void MemoryManager_UpdateInitState(void *cbuffer, unsigned int *fence); // src: PDB 1.10.155 MemoryManager::UpdateInitState
 
 namespace std {
 	__declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -1620,11 +1627,7 @@ struct LambdaVal {
 
 void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(std__Func_class *func, LambdaVal *_Val, void *_Ax) // src: PDB 1.10.155
 {
-	if (MemoryManager_Instance_uiinitFence != 2) {
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-
-	FuncImpl *impl = (FuncImpl *)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+	FuncImpl *impl = (FuncImpl *)MemoryManager::Instance().Allocate(0x20, 0, false);
 	if (impl == nullptr) {
 		std::_Xbad_alloc();
 		__debugbreak();

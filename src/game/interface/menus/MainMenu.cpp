@@ -500,7 +500,6 @@ bool BSStringT_char_260_FixedLengthMemoryManagementPol_Set(uint8_t *, char *, ui
 uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
 {
     uint8_t MVar1;
-    bool v2;
     uint8_t *this_00;
 
     uint8_t *v3 = ((uint8_t *)&(InterfaceStrings::QConsoleNativeUIMenu()));
@@ -519,8 +518,7 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
                 return Continue;
             }
             this_00 = ((uint8_t *)&(BSSystemUtility::QInstance()));
-            v2 = ((BSSystemUtility *)(this_00))->GetUserSignedIn();
-            if (v2) {
+            if (((BSSystemUtility *)(this_00))->GetUserSignedIn()) {
                 ((MainMenu *)(self - 0x228))->ShowGamerTagAndIcon(true);
                 ((Scaleform::GFx::Value::ObjectInterface *)(*(uint8_t **)(self - 0x208)))->Invoke((void *)(*(uint8_t **)(self - 0x1f8)), (Scaleform::GFx::Value *)((uint8_t *)0x0), "ReturnToMainState", (Scaleform::GFx::Value const *)((uint8_t *)0x0), 0, (*(uint32_t *)(self - 0x200) & 0x8f) == 10);
             }
@@ -4309,13 +4307,13 @@ void std_Func_class_Reset_Func_class(std__Func_class* self, std__Func_class* _Ri
 // @f4 0x1412a75f0  VC/functional:239
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSExternalServerStatusInfo_const_ptr;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSExternalServerStatusInfo() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSExternalServerStatusInfo() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSExternalServerStatusInfo() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSExternalServerStatusInfo_const_ptr;
 }

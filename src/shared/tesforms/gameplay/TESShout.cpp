@@ -1279,12 +1279,6 @@ TESShoutFormFactory* ConcreteObjectFormFactory_TESShout_ScalarDeletingDestructor
 
 // @f4 0x140559640
 namespace ns_TESShout_scalar_deleting_dtor {
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-
-// Prepares the memory manager before its first use.  Original: TESShout::scalar deleting destructor. src: reasoned name
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-
 // The vtables the shout's subobjects point at.  src: RTTI
 extern "C" char TESShout_vftable_TESForm[];  // ??_7TESShout@@6B@
 extern "C" char TESShout_vftable_TESFullName[];  // ??_7TESShout@@6BTESFullName@@@
@@ -1332,9 +1326,7 @@ void* TESShout_scalar_deleting_dtor(TESShout* self, unsigned int flags)
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -1458,14 +1450,14 @@ struct TESWordOfPower
 {
     uint8_t pad0[0x30];
     void* Translation; // +0x30
-    void GetTranslation();
+    const char* GetTranslation();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void TESWordOfPower::GetTranslation()
+const char* TESWordOfPower::GetTranslation()
 {
-    BGSLocalizedString_QString(&Translation);
+    return BGSLocalizedString_QString(&Translation);
 }
 }   // namespace ns_TESWordOfPower_GetTranslation
 

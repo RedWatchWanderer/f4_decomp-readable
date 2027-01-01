@@ -19,6 +19,7 @@
 #include "layout/BGSChangeFlags.h"
 #include "layout/BGSTalkingActivator.h"
 #include "layout/TESObjectREFR.h"
+#include "types/BGSSaveFormBuffer.h"
 #include "MemoryManager.h"
 
 // @f4 0x140305d60  bsmain/BSQueuedResourceCollection.h:216
@@ -366,12 +367,11 @@ uint64_t BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint32_t);
 void BGSTalkingActivator_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     TESObjectACTI_SaveGame();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x1b);
+    const uint32_t value2 = reinterpret_cast<const uint32_t&>(reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->Header.iChangeFlags);
     if ((static_cast<uint8_t>((value2 >> 0x17)) & 1) == 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x148);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value3, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x148), 0);
 }
 
 // @f4 0x1403063e0  shared/tesforms/objects/BGSTalkingActivator.cpp:227

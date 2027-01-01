@@ -33,6 +33,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/BSPathingGoal.h"
 #include "MemoryManager.h"
 
 // @f4 0x140714c10  bsmain/BSModelDB.h:365
@@ -714,11 +715,6 @@ void BGSProcedureWanderExecState::clear() {
 
 // @f4 0x140715210  shared/ai/BGSProcedureWander.cpp:522
 namespace ns_BGSProcedureWanderExecState_Init_IAIWorldLocation {
-struct IAIWorldLocation
-{
-    virtual ~IAIWorldLocation();
-    virtual void* Clone();
-};
 
 extern float AITimer_fTimer;
 
@@ -1190,16 +1186,14 @@ public:
 
 void BGSProcedureWanderExecState_InitLoadGame(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 != 0) {
-        const uint64_t value91 = *reinterpret_cast<const uint64_t*>(value1);
-        reinterpret_cast<DispatchInterface_c*>(value1)->InitLoadGame();
+    const uint64_t location = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (location != 0) {
+        reinterpret_cast<DispatchInterface_c*>(location)->InitLoadGame();
     }
 }
 
 // @f4 0x140715f20  shared/ai/BGSProcedureWander.cpp:407
 namespace ns_BGSProcedureWanderExecState_ProcessLow {
-class TESWorldSpace;
 
 class BGSProcessContext
 {
@@ -1213,15 +1207,6 @@ struct ScopedMemoryContext
     unsigned previous;
     __forceinline ScopedMemoryContext() throw() : previous(etMemContextS) { etMemContextS = 0x4a; }
     __forceinline ~ScopedMemoryContext() throw() { etMemContextS = previous; }
-};
-
-struct BSPathingGoal
-{
-    float TargetPoint_x;
-    char facingPoint[8];
-    float fTargetAngleTolerance;
-    char goalData[0x3b - 0x10];
-    unsigned char Location_uiClientData;
 };
 
 struct BSIntrusiveRefCounted { long refCount; };
@@ -1253,23 +1238,6 @@ public:
     __forceinline ~BSTSmartPointer() throw() { T* old = pPtr; if (old && !_InterlockedDecrement(&old->refCount)) delete old; }
     __forceinline T* operator->() const throw() { return pPtr; }
     void BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(T* p) throw();
-};
-
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation() throw();
-    virtual void Clone() throw();
-    virtual void RecycleChildren() throw();
-    virtual bool IsInSameSpaceAs(const Actor* apActor) const throw();
-    virtual void GetRefDistanceSqFrom() throw();
-    virtual void IsRefAt() throw();
-    virtual void GetOrientation() throw();
-    virtual const NiPoint3& GetCenter() const throw();
-    virtual TESObjectCELL* GetParentCell() const throw();
-    virtual TESWorldSpace* GetWorldSpace() const throw();
-    virtual void GetOuterBoundRadius() throw();
-    virtual float GetRadius() const throw();
 };
 
 bool Actor_IsPathing(const Actor*) throw();
@@ -1310,11 +1278,11 @@ void BGSProcedureWanderExecState::BGSProcedureWanderExecState_ProcessLow(BGSProc
                 PathingRequest* pNew = (PathingRequest*)operator_new(0x140);
                 pNew = pNew ? pNew->PathingRequest_ctor() : 0;
                 spPathRequest.BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(pNew);
-                Actor_BuildRequest_TESObjectCELL(ractor, spPathRequest, pLocation->GetCenter(), pLocation->GetParentCell(),
+                Actor_BuildRequest_TESObjectCELL(ractor, spPathRequest, pLocation->GetLocationCoord(), pLocation->GetParentCell(),
                               pLocation->GetWorldSpace(), pLocation->GetRadius(), 0, false);
                 BSPathingGoal& goal = spPathRequest->Goal;
-                goal.Location_uiClientData &= ~1;
-                goal.Location_uiClientData |= 2;
+                goal.Location.uiClientData &= ~1;
+                goal.Location.uiClientData |= 2;
                 if (Actor_SetPathfindingGoal_BSTSmartPointer(ractor, spPathRequest))
                     fDelayTimer.SetFromNow(AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(ractor)));
             }
@@ -1795,13 +1763,6 @@ WanderProcedure* BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_c
 // @f4 0x140716700  shared/ai/BGSProcedureWander.h:56
 namespace ns_BGSProcedureWander_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureWander)
-
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
-
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

@@ -65,6 +65,7 @@
 #include "layout/CombatFlagsT_int.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_CombatPath.h"
+#include "types/CombatBehaviorContextMovementRequest.h"
 
 // @f4 0x140882380  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor {
@@ -816,15 +817,16 @@ CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest(uint64_t *se
              int aePriority)
 
 {
+  fields::CombatMovementRequestFollowActor* pThis = reinterpret_cast<fields::CombatMovementRequestFollowActor*>(self);
   *self = (uint64_t)NiRefObject_vftable;
-  *(uint32_t *)(self + 1) = 0;
+  pThis->m_uiRefCount = 0;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
   *(int *)(self + 2) = aePriority << 0x1b;
   *self = (uint64_t)CombatMovementRequestFollowActor_vftable;
   self[3] = 0;
   *(uint32_t *)(self + 4) = *ahActor;
   ((fields::CombatMovementRequestFollowActor *)self)->hTarget_iBits = *ahTarget;
-  *(float *)(self + 5) = afDistance;
+  pThis->fDistance = afDistance;
   return self;
 }
 }   // namespace ns_CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest
@@ -3493,11 +3495,6 @@ void* CombatBehaviorContextMovementRequest_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x1408854c0
 namespace ns_CombatBehaviorMovementRequest_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: CombatBehaviorMovementRequest::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
@@ -3508,10 +3505,7 @@ CountedRefHolder* CombatBehaviorMovementRequest_scalar_deleting_dtor(CountedRefH
         object->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -3602,11 +3596,6 @@ void* CombatMovementRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140885640
 namespace ns_CombatMovementRequestFollowActor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: CombatMovementRequestFollowActor::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x18 on top of its base part.
 struct CombatMovementRequestFollowActor {
     char base[0x18];          // 00 (destroyed by the base destructor)
@@ -3625,10 +3614,7 @@ CombatMovementRequestFollowActor* CombatMovementRequestFollowActor_scalar_deleti
     }
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3847,9 +3833,10 @@ struct Vol_10_uint32_t
 
 bool CombatBehaviorContextMovementRequest_ClearRequest(uint8_t* self)
 {
+    CombatBehaviorContextMovementRequest* pThis = reinterpret_cast<CombatBehaviorContextMovementRequest*>(self);
     uint32_t v0;
     int32_t interlockedExchangeAdd;
-    uint64_t t0 = *(uint64_t*)(self);
+    uint64_t t0 = reinterpret_cast<uint64_t&>(pThis->spRequest);
     if (t0 != (uint64_t)0) {
         if ((((uint32_t)((int32_t)((Vol_10_uint32_t*)((uint8_t*)t0))->f >> (int8_t)0x1d) & 7) - 2) <= 1) {
             v0 = ((uint32_t)((int32_t)*(uint32_t*)((uint8_t*)t0 + 0x10) >> (int8_t)0x1d) & 7);
@@ -3858,11 +3845,11 @@ bool CombatBehaviorContextMovementRequest_ClearRequest(uint8_t* self)
         }
         *(uint32_t*)((uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)t0 + 0x10) & 0x1fffffff);
         *(uint32_t*)((uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)t0 + 0x10) | (v0 << (uint8_t)0x1d));
-        ((CombatMovementRequest *)(*(uint64_t*)(self)))->Clear();
+        ((CombatMovementRequest *)(reinterpret_cast<uint64_t&>(pThis->spRequest)))->Clear();
     }
-    uint64_t t1 = *(uint64_t*)(self);
+    uint64_t t1 = reinterpret_cast<uint64_t&>(pThis->spRequest);
     if (t1 != (uint64_t)0) {
-        *(uint64_t*)(self) = (uint64_t)0;
+        reinterpret_cast<uint64_t&>(pThis->spRequest) = (uint64_t)0;
         interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)t1 + 0x8), -1);
         if (((uint32_t)interlockedExchangeAdd - 1) == 0) {
             ((CombatMovementRequest *)t1)->DeleteThis();

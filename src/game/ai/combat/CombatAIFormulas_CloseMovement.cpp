@@ -604,7 +604,7 @@ extern "C" const float fCombatFlankingDistractTargetLifeTimeMin_uValue_str;
 
 struct ValueSource {
     virtual void Slot0();
-    virtual float GetValue(void* context);
+    virtual float GetActorValue(void* context);
 };
 
 struct Target {
@@ -665,7 +665,7 @@ float Scaler::CombatAIFormulas_CalcDistractChance(Target* target)
 {
     float fdps = Actor_GetDamagePerSecond(this, target);
     Context* ctx = BSTSingletonImplicit_ActorValue_QInstance();
-    float value = target->source.GetValue(ctx->pHEALTH);
+    float value = target->source.GetActorValue(ctx->pHEALTH);
     return CombatAIFormulas_Interpolate(value / fdps, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
 }
 

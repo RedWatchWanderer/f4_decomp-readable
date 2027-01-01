@@ -1310,32 +1310,73 @@ extern "C" ReturnValueHolder* Scaleform_GFx_MovieImpl_ReturnValueHolder_ctor(Ret
 
 // @f4 0x1420f7f50  Scaleform/render/Render_ScreenToWorld.h:39
 namespace ns_Scaleform_Render_ScreenToWorld_ctor {
+namespace Scaleform
+{
+namespace Render
+{
+struct ScreenToWorld
+{
+    uint32_t Sx; // +0x0
+    uint32_t Sy; // +0x4
+    uint32_t LastX; // +0x8
+    uint32_t LastY; // +0xC
+    uint32_t MatProj_M_0_0; // +0x10
+    char pad14[0x10];
+    uint32_t MatProj_M_1_1; // +0x24
+    char pad28[0x10];
+    uint32_t MatProj_M_2_2; // +0x38
+    char pad3C[0x10];
+    uint32_t MatProj_M_3_3; // +0x4C
+    uint32_t MatView_M_0_0; // +0x50
+    char pad54[0x10];
+    uint32_t MatView_M_1_1; // +0x64
+    char pad68[0x10];
+    uint32_t MatView_M_2_2; // +0x78
+    char pad7C[0x4];
+    uint32_t MatWorld_M_0_0; // +0x80
+    char pad84[0x10];
+    uint32_t MatWorld_M_1_1; // +0x94
+    char pad98[0x10];
+    uint32_t MatWorld_M_2_2; // +0xA8
+    char padAC[0x4];
+    uint32_t MatInvProj_M_0_0; // +0xB0
+    char padB4[0x10];
+    uint32_t MatInvProj_M_1_1; // +0xC4
+    char padC8[0x10];
+    uint32_t MatInvProj_M_2_2; // +0xD8
+    char padDC[0x10];
+    uint32_t MatInvProj_M_3_3; // +0xEC
+};
+}
+}
+
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 uint64_t Scaleform_Render_ScreenToWorld_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0x7f7fffff;
-    *reinterpret_cast<uint32_t*>(self + 0x4) = 0x7f7fffff;
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0x7f7fffff;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0x7f7fffff;
+    Scaleform::Render::ScreenToWorld* pThis = reinterpret_cast<Scaleform::Render::ScreenToWorld*>(self);
+    pThis->Sx = 0x7f7fffff;
+    pThis->Sy = 0x7f7fffff;
+    pThis->LastX = 0x7f7fffff;
+    pThis->LastY = 0x7f7fffff;
     memset_2((self + 16), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40));
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x24) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x38) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x4c) = 0x3f800000;
+    pThis->MatProj_M_0_0 = 0x3f800000;
+    pThis->MatProj_M_1_1 = 0x3f800000;
+    pThis->MatProj_M_2_2 = 0x3f800000;
+    pThis->MatProj_M_3_3 = 0x3f800000;
     memset_2(self + 0x50, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30));
-    *reinterpret_cast<uint32_t*>(self + 0x50) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x64) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x78) = 0x3f800000;
+    pThis->MatView_M_0_0 = 0x3f800000;
+    pThis->MatView_M_1_1 = 0x3f800000;
+    pThis->MatView_M_2_2 = 0x3f800000;
     memset_2(self + 0x80, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30));
-    *reinterpret_cast<uint32_t*>(self + 0x80) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0x94) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0xa8) = 0x3f800000;
+    pThis->MatWorld_M_0_0 = 0x3f800000;
+    pThis->MatWorld_M_1_1 = 0x3f800000;
+    pThis->MatWorld_M_2_2 = 0x3f800000;
     memset_2(self + 0xb0, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40));
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0xc4) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0xd8) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(self + 0xec) = 0x3f800000;
+    pThis->MatInvProj_M_0_0 = 0x3f800000;
+    pThis->MatInvProj_M_1_1 = 0x3f800000;
+    pThis->MatInvProj_M_2_2 = 0x3f800000;
+    pThis->MatInvProj_M_3_3 = 0x3f800000;
     return self;
 }
 }   // namespace ns_Scaleform_Render_ScreenToWorld_ctor
@@ -3118,9 +3159,7 @@ layout::Ptr_CharacterHandle* Scaleform_Ptr_Scaleform_GFx_CharacterHandle_operato
         const uint32_t refCount = value281->RefCount;
         if (!(static_cast<int32_t>(refCount) > 0)) {
             Scaleform_GFx_CharacterHandle_dtor(value281);
-            const uint64_t value511 = Scaleform_Memory_pGlobalHeap;
-            const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value511);
-            reinterpret_cast<MemoryHeap*>(value511)->Free(reinterpret_cast<uint64_t>(value281));
+            reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(value281));
         }
     }
     self->pObject = psrc;
@@ -7477,7 +7516,7 @@ struct MemoryHeap
     virtual void v07();
     virtual void v08();
     virtual void v09();
-    virtual void* Allocate(uint64_t size, uint32_t align);
+    virtual void* Alloc(uint64_t size, uint32_t align);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -7488,7 +7527,7 @@ void* Scaleform_GFx_MovieDataDef_ctor(void* mem, void* a, int32_t b, void* c, Me
 void* Scaleform_GFx_MovieDataDef_Create(void* creationKey, int32_t mtype, void* purl, MemoryHeap* pargHeap, bool debugHeap, void* memoryArena)
 {
     MemoryHeap* use = pargHeap ? pargHeap : Scaleform_Memory_pGlobalHeap;
-    void* mem = use->Allocate(0x48, 0);
+    void* mem = use->Alloc(0x48, 0);
     if (mem)
         return Scaleform_GFx_MovieDataDef_ctor(mem, creationKey, mtype, purl, pargHeap, debugHeap, memoryArena);
     return 0;
@@ -7800,7 +7839,7 @@ struct ASMovieRootBase {
     virtual void a42();
     virtual void a43();
     virtual void a44();
-    virtual void target();
+    virtual void CreateStringW();
 };
 namespace Scaleform {
 namespace GFx {
@@ -7811,7 +7850,7 @@ struct Movie {
 }
 }
 
-void Scaleform_GFx_Movie_CreateStringW(Scaleform::GFx::Movie* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_CreateStringW(Scaleform::GFx::Movie* self) { self->m_obj->CreateStringW(); }
 }   // namespace ns_Scaleform_GFx_Movie_CreateStringW
 
 // @f4 0x1420ff4b0  Scaleform/render/render_point3.h:81
@@ -10860,14 +10899,14 @@ struct ASMovieRootBase {
     virtual void a50();
     virtual void a51();
     virtual void a52();
-    virtual void target();
+    virtual void GetVariableArraySize();
 };
 struct Movie {
     char m_pad[0x18];
     ASMovieRootBase* m_obj;
 };
 
-void Scaleform_GFx_Movie_GetVariableArraySize(Movie* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_GetVariableArraySize(Movie* self) { self->m_obj->GetVariableArraySize(); }
 }   // namespace ns_Scaleform_GFx_Movie_GetVariableArraySize
 
 // @f4 0x142101e20  Scaleform/gfx/GFx_PlayerImpl.h:755
@@ -12333,7 +12372,7 @@ struct ASMovieRootBase {
     virtual void a52();
     virtual void a53();
     virtual void a54();
-    virtual void target();
+    virtual void IsAvailable();
 };
 namespace Scaleform {
 namespace GFx {
@@ -12344,7 +12383,7 @@ struct Movie {
 }
 }
 
-void Scaleform_GFx_Movie_IsAvailable(Scaleform::GFx::Movie* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_IsAvailable(Scaleform::GFx::Movie* self) { self->m_obj->IsAvailable(); }
 }   // namespace ns_Scaleform_GFx_Movie_IsAvailable
 
 // @f4 0x142103420  Scaleform/gfx/GFx_Input.h:81
@@ -15702,37 +15741,23 @@ void Scaleform_RefCountImpl_Release(__int64);
 
 void Scaleform_GFx_Movie_Release(__int64 self, __int64 a1)
 {
-    __int64 v1003;
     __int64 v1004;
-    __int64 v1005;
     __int64 memoryContext;
-    __int64 v1019;
-    __int64 v1020;
     __int64 v1034;
-    unsigned int v1035;
-    __int64 v1036;
-    __int64 v1050;
     __int64 t1;
     __int64 t3;
     t1 = (__int64)&*(int*)((char*)(self) + 8);
     t3 = (__int64)_InterlockedDecrement((long*)(t1));
-    v1003 = self;
     if (t3 == (__int64)0) {
         v1004 = *(__int64*)((char*)(self) + 24);
-        v1005 = *(__int64*)((char*)(v1004));
         memoryContext = ((ASMovieRootBase*)(v1004))->GetMemoryContext();
-        v1019 = memoryContext;
         if (memoryContext != (__int64)0) {
-            v1020 = memoryContext;
-            Scaleform_RefCountImpl_AddRef(v1020);
+            Scaleform_RefCountImpl_AddRef(memoryContext);
         }
-        v1034 = *(__int64*)((char*)(v1003));
-        v1035 = (unsigned int)(1);
-        v1036 = v1003;
-        ((void (*)(__int64, int))(*(__int64*)((char*)(v1034))))(v1036, (int)(v1035));
-        if (v1019 != (__int64)0) {
-            v1050 = v1019;
-            Scaleform_RefCountImpl_Release(v1050);
+        v1034 = *(__int64*)((char*)(self));
+        ((void (*)(__int64, int))(*(__int64*)((char*)(v1034))))(self, (int)(1));
+        if (memoryContext != (__int64)0) {
+            Scaleform_RefCountImpl_Release(memoryContext);
         }
     }
     return;
@@ -16073,8 +16098,6 @@ void Scaleform_GFx_MovieImpl_RemoveTopmostLevelCharacter(layout::MovieImpl* obj,
     __int64 ptr;
     __int64 cursor;
     __int64 value3;
-    __int64 value4;
-    __int64 value5;
     __int64 value6;
     __int64 size = obj->TopmostLevelCharacters.Data.Size;
     __int64 index = 0;
@@ -16097,10 +16120,8 @@ void Scaleform_GFx_MovieImpl_RemoveTopmostLevelCharacter(layout::MovieImpl* obj,
         if (value3 != 0) {
             Scaleform_RefCountNTSImpl_Release(value3);
         }
-        value4 = *(__int64*)ptr;
-        value5 = *(__int64*)(ptr + 8);
-        value6 = value4 + (index << 3);
-        memmove_2(value6, value6 + 8, ((value5 - index) << 3) - 8);
+        value6 = *(__int64*)ptr + (index << 3);
+        memmove_2(value6, value6 + 8, ((*(__int64*)(ptr + 8) - index) << 3) - 8);
         *(__int64*)(ptr + 8) -= (__int64)1;
     }
 }
@@ -17103,28 +17124,17 @@ void Scaleform_RefCountNTSImpl_Release(__int64);
 void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
 {
     unsigned int v1010;
-    __int64 v1011;
-    __int64 v1012;
     __int64 v1013;
-    __int64 v1014;
     __int64 v1015;
-    __int64 v1016;
     __int64 v1017;
     __int64 v1018;
     __int64 v1019;
     unsigned int v1020;
-    unsigned int v1021;
-    __int64 v1022;
-    __int64 v1036;
     unsigned char v1008; unsigned int v1008s;
-    __int64 v1051;
     __int64 v1065;
     __int64 v1066;
     __int64 v1067;
     unsigned int v1068;
-    unsigned int v1069;
-    __int64 v1070;
-    __int64 v1084;
     unsigned char shutdowning;
     unsigned int v1098;
     __int64 v1099;
@@ -17137,32 +17147,17 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
     struct { unsigned int rz_v; } v1106;
     unsigned int v1107;
     struct { unsigned int rz_v; } v1108;
-    __int64 v1109;
-    __int64 v1110;
     __int64 controllerCount;
-    unsigned int v1124;
-    unsigned int v1125;
     unsigned int v1126;
-    unsigned int v1127;
-    __int64 v1128;
-    __int64 v1142;
-    __int64 v1143;
     __int64 v1157;
-    __int64 v1158;
-    __int64 v1159;
-    __int64 v1173;
     __int64 t2;
     v1010 = (unsigned int)0;
-    v1011 = ch;
-    v1012 = self;
     if ((unsigned int)*(int*)((char*)(self) + 12112) > v1010) {
         do {
             v1013 = (__int64)(v1010) * 3;
-            v1014 = v1012 + (__int64)10616;
             t2 = (__int64)(v1010 << 1);
             v1015 = (unsigned int)0;
-            v1016 = v1013 << (unsigned char)5;
-            v1017 = v1014 + v1016;
+            v1017 = (self + (__int64)10616) + (v1013 << (unsigned char)5);
             v1018 = *(__int64*)((char*)(v1017));
             if (v1018 != (__int64)0) {
                 v1019 = *(__int64*)((char*)(v1018) + 8);
@@ -17172,25 +17167,21 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
                     if (v1020 == (unsigned int)0) {
                         v1015 = (unsigned int)0;
                     } else {
-                        v1021 = v1020 + (unsigned int)1;
-                        v1022 = v1015;
-                        *(int*)((char*)(v1015) + 8) = (int)(v1021);
+                        *(int*)((char*)(v1015) + 8) = (int)(v1020 + (unsigned int)1);
                         ((Scaleform::RefCountImplCore*)(v1015))->RefCount++;
-                        Scaleform_RefCountNTSImpl_Release(v1022);
+                        Scaleform_RefCountNTSImpl_Release(v1015);
                     }
                 } else {
                     *(int*)((char*)(v1018)) -= 1;
                     if (*(int*)((char*)(v1018)) == 0) {
-                        v1036 = *(__int64*)Scaleform_Memory_pGlobalHeap;
-                        ((MemoryHeap*)(v1036))->Free(v1018);
+                        ((MemoryHeap*)(*(__int64*)Scaleform_Memory_pGlobalHeap))->Free(v1018);
                     }
                     *(__int64*)((char*)(v1017)) = v1015;
                 }
             }
-            v1008 = (unsigned char)(v1015 == v1011);
+            v1008 = (unsigned char)(v1015 == ch);
             if (v1015 != (__int64)0) {
-                v1051 = v1015;
-                Scaleform_RefCountNTSImpl_Release(v1051);
+                Scaleform_RefCountNTSImpl_Release(v1015);
             }
             if (v1008 != (unsigned char)0) {
                 v1065 = *(__int64*)((char*)(v1017));
@@ -17204,16 +17195,13 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
                             v1066 = (unsigned int)0;
                             goto LCopy;
                         }
-                        v1069 = v1068 + (unsigned int)1;
-                        v1070 = v1066;
-                        *(int*)((char*)(v1066) + 8) = (int)(v1069);
+                        *(int*)((char*)(v1066) + 8) = (int)(v1068 + (unsigned int)1);
                         ((Scaleform::RefCountImplCore*)(v1066))->RefCount++;
-                        Scaleform_RefCountNTSImpl_Release(v1070);
-                        v1084 = v1012;
-                        shutdowning = (unsigned char)Scaleform_GFx_MovieImpl_IsShutdowning(v1084);
+                        Scaleform_RefCountNTSImpl_Release(v1066);
+                        shutdowning = (unsigned char)Scaleform_GFx_MovieImpl_IsShutdowning(self);
                         if (shutdowning != (unsigned char)0) goto LCopy;
                         v1098 = (unsigned int)0;
-                        v1099 = v1012 + (__int64)12117;
+                        v1099 = self + (__int64)12117;
                         v1100.rz_v = v1098 + (unsigned int)1;
                         v1101 = v1098 + (unsigned int)4;
                         do {
@@ -17240,27 +17228,19 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
                             v1099 = v1099 + (__int64)4;
                             v1101 = v1101 - (__int64)1;
                         } while (v1101 != (__int64)0);
-                        v1109 = *(__int64*)((char*)(v1012));
-                        v1110 = v1012;
-                        controllerCount = (__int64)((MovieImpl*)(v1110))->GetControllerCount(v1099, v1101);
-                        v1124 = (unsigned int)(controllerCount);
+                        controllerCount = (__int64)((MovieImpl*)(self))->GetControllerCount(v1099, v1101);
                         v1008s = (unsigned int)0;
                         while (v1098 != (unsigned int)0) {
-                            if (v1008s >= v1124) break;
-                            v1125 = (unsigned int)(2);
+                            if (v1008s >= (unsigned int)(controllerCount)) break;
                             v1126 = v1008s;
-                            v1127 = (unsigned int)0;
-                            v1128 = v1012;
-                            Scaleform_GFx_MovieImpl_SetFocusTo(v1128, (int)(v1127), (int)(v1126), (int)(v1125));
+                            Scaleform_GFx_MovieImpl_SetFocusTo(self, (int)(0), (int)(v1126), (int)(2));
                             v1008s = v1008s + (unsigned int)1;
                             v1098 = v1098 >> 1;
                         }
                     } else {
                         *(int*)((char*)(v1065)) -= 1;
                         if (*(int*)((char*)(v1065)) == 0) {
-                            v1142 = *(__int64*)Scaleform_Memory_pGlobalHeap;
-                            v1143 = *(__int64*)((char*)(v1142));
-                            ((vc2*)(v1142))->Free(v1065);
+                            ((vc2*)(*(__int64*)Scaleform_Memory_pGlobalHeap))->Free(v1065);
                         }
                         *(__int64*)((char*)(v1017)) = v1066;
                     }
@@ -17270,19 +17250,16 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
                 if (v1157 != (__int64)0) {
                     *(int*)((char*)(v1157)) -= 1;
                     if (*(int*)((char*)(v1157)) == 0) {
-                        v1158 = *(__int64*)Scaleform_Memory_pGlobalHeap;
-                        v1159 = *(__int64*)((char*)(v1158));
-                        ((vc3*)(v1158))->Free(v1157);
+                        ((vc3*)(*(__int64*)Scaleform_Memory_pGlobalHeap))->Free(v1157);
                     }
                 }
                 *(__int64*)((char*)(v1017)) = (__int64)0;
                 if (v1066 != (__int64)0) {
-                    v1173 = v1066;
-                    Scaleform_RefCountNTSImpl_Release(v1173);
+                    Scaleform_RefCountNTSImpl_Release(v1066);
                 }
             }
             v1010++;
-        } while (v1010 < (unsigned int)*(int*)((char*)(v1012) + 12112));
+        } while (v1010 < (unsigned int)*(int*)((char*)(self) + 12112));
     }
     return;
 }

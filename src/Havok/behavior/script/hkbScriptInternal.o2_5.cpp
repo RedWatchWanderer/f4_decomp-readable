@@ -201,12 +201,24 @@ void Debugger::RemoveAllBreakpoints()
 }   // namespace ns_hkbInternal_hks_Debugger_RemoveAllBreakpoints
 
 // @f4 0x141a12580  Havok/script/vm/debugger/Debugger.cpp:364
+namespace hkbInternal
+{
+namespace hks
+{
+struct Debugger
+{
+    char pad0[0x548];
+    int64_t m_head; // +0x548
+};
+}
+}
+
 int hkbInternal_hks_Debugger_CountRegisteredStates(int64_t self)
 {
   int64_t value1;
 
   int value2 = 0;
-  for (value1 = *(int64_t *)(self + 0x548); value1 != 0; value1 = *(int64_t *)(value1 + 0x40)) {
+  for (value1 = reinterpret_cast<hkbInternal::hks::Debugger*>(self)->m_head; value1 != 0; value1 = *(int64_t *)(value1 + 0x40)) {
     ++value2;
   }
   return value2;
@@ -3580,34 +3592,34 @@ namespace ns_hkbInternal_hks_BytecodeReader_Reader_ctor {
 
 struct Reader
 {
-    void* m00;          // 00
+    void* m_owner;          // 00
     void* m08;          // 08
     void* m10;          // 10
     void* m18;          // 18
-    uint64_t m20;       // 20
-    void* m28;          // 28
+    uint64_t m_bytesRemaining;       // 20
+    void* m_bufferPos;          // 28
     uint32_t m30;       // 30
     char pad34[4];      // 34
-    uint32_t m38;       // 38
+    uint32_t m_sizeTSize;       // 38
     char pad3c[4];      // 3c
-    uint64_t m40;       // 40
-    uint64_t m48;       // 48
-    uint64_t m50;       // 50
+    uint64_t m_stringbuffer;       // 40
+    uint64_t m_stringbuffersize;       // 48
+    uint64_t m_offset;       // 50
 };
 
 Reader* hkbInternal_hks_BytecodeReader_Reader_ctor(Reader* self, void* s, void* reader, void* readerData, void* lastFetchedData, uint64_t lastFetchedSize)
 {
-    self->m00 = 0;
+    self->m_owner = 0;
     self->m08 = s;
     self->m10 = reader;
     self->m18 = readerData;
-    self->m20 = lastFetchedSize;
-    self->m28 = lastFetchedData;
+    self->m_bytesRemaining = lastFetchedSize;
+    self->m_bufferPos = lastFetchedData;
     self->m30 = 0;
-    self->m38 = 0;
-    self->m40 = 0;
-    self->m48 = 0;
-    self->m50 = 0;
+    self->m_sizeTSize = 0;
+    self->m_stringbuffer = 0;
+    self->m_stringbuffersize = 0;
+    self->m_offset = 0;
     return self;
 }
 }   // namespace ns_hkbInternal_hks_BytecodeReader_Reader_ctor
@@ -3988,9 +4000,9 @@ struct LookaheadReader
     void* unk00;
     void* unk08;
     void* unk10;
-    uint32_t unk18;
+    uint32_t m_read;
     uint32_t unk1c;
-    void* unk20;
+    void* m_lastReadData;
     uint8_t unk28;
 };
 
@@ -4001,9 +4013,9 @@ LookaheadReader* hkbInternal_hks_LookaheadReader_ctor(LookaheadReader* self, voi
     self->unk08 = readerFunction;
     self->unk00 = s;
     self->unk10 = userData;
-    self->unk18 = 1;
+    self->m_read = 1;
     Callback callback = (Callback)readerFunction;
-    self->unk20 = callback(s, userData, &self->unk28);
+    self->m_lastReadData = callback(s, userData, &self->unk28);
     return self;
 }
 }   // namespace ns_hkbInternal_hks_LookaheadReader_ctor
@@ -4149,27 +4161,27 @@ int OutOfMemoryError(lua_State* s, unsigned __int64 request)
 }   // namespace ns_hkbInternal_hks_OutOfMemoryError
 
 // @f4 0x141a1b390  Havok/script/vm/virtualmachine/memoryutils.cpp:172
-void hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
+void* hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
 
-void hkbInternal_hks_getMemory(void)
+void* hkbInternal_hks_getMemory(void)
 {
-    hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
+    return hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
 }
 
 // @f4 0x141a1b3a0  Havok/script/vm/virtualmachine/memoryutils.cpp:164
-void hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
+void* hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
 
-void hkbInternal_hks_getMemoryNoHeader(void)
+void* hkbInternal_hks_getMemoryNoHeader(void)
 {
-    hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
+    return hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
 }
 
 // @f4 0x141a1b3b0  Havok/script/vm/virtualmachine/memoryutils.cpp:156
-void hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
+void* hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
 
-void hkbInternal_hks_getMemoryNoSweep(void)
+void* hkbInternal_hks_getMemoryNoSweep(void)
 {
-    hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
+    return hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
 }
 
 // @f4 0x141a1b3c0  Havok/script/vm/virtualmachine/memoryutils.cpp:177
@@ -4197,10 +4209,8 @@ void hkbInternal_hks_getTableMemory(layout::hkbInternal_lua_State* obj, __int64 
     __int64 value14;
     __int64 value15;
     layout::hks_HksGlobal* value4 = obj->m_global;
-    __int64 value5 = value + value2 + value3;
-    __int64 value6 = reinterpret_cast<__int64>(&value4->m_collector);
-    __int64 value7 = value5;
-    hkbInternal_hks_GarbageCollector_checkStep(value6, obj, 3);
+    __int64 value7 = value + value2 + value3;
+    hkbInternal_hks_GarbageCollector_checkStep(reinterpret_cast<__int64>(&value4->m_collector), obj, 3);
     __int64 value8 = 0;
     again:
     unsigned int index = (unsigned int)value8;
@@ -6078,14 +6088,28 @@ extern "C" void* hkbInternal_hks_CompilerLexer_readBOM(hkbInternal_hks_CompilerL
 }   // namespace ns_hkbInternal_hks_CompilerLexer_readBOM
 
 // @f4 0x141a1ff60  Havok/script/vm/virtualmachine/compiler/compilerparser.cpp:41
+namespace hkbInternal
+{
+namespace hks
+{
+struct Parser
+{
+    char pad0[0x28];
+    unsigned int m_numLevels; // +0x28
+    char pad2C[0x4];
+    uint64_t m_internedSource; // +0x30
+};
+}
+}
+
 int64_t hkbInternal_hks_Parser_ctor(int64_t self,uint64_t state,uint64_t lexer,uint64_t acceptor, uint64_t stateInterface)
 {
   *(uint64_t *)(self + 8) = state;
   *(uint64_t *)(self + 0x18) = lexer;
   *(uint64_t *)(self + 0x10) = stateInterface;
   *(uint64_t *)(self + 0x20) = acceptor;
-  *(uint32_t *)(self + 0x28) = 0;
-  *(uint64_t *)(self + 0x30) = 0;
+  reinterpret_cast<hkbInternal::hks::Parser*>(self)->m_numLevels = 0;
+  reinterpret_cast<hkbInternal::hks::Parser*>(self)->m_internedSource = 0;
   return self;
 }
 

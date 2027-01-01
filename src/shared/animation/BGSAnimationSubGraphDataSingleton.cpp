@@ -4138,7 +4138,7 @@ uint64_t BSScrapArrayAllocator::QBuffer() const
 // @f4 0x140036320  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:85
 bool RaceSubGraphData_QInUse(uint64_t self)
 {
-    const uint8_t useCount = *reinterpret_cast<const uint8_t*>(self + 0x1f8);
+    const uint8_t useCount =reinterpret_cast<fields::RaceSubGraphData*>(self)->ucUseCount;
     return useCount > static_cast<uint8_t>(0);
 }
 

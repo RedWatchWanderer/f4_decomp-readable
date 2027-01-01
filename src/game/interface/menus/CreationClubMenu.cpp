@@ -5806,7 +5806,6 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, unsigned
 void CreationClub_VirtualKeyboardDone(void*, unsigned __int64 apEnteredText)
 {
 	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(CreationClub_strEnteredText, apEnteredText, 0);
-	unsigned __int64 v0 = set;
 	CreationClub_QueuedActions |= 8;
 }
 }   // namespace ns_CreationClub_VirtualKeyboardDone
@@ -10494,12 +10493,12 @@ uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, u
 
 void Scaleform_GFx_Value_SetNull(uint64_t self)
 {
+    Scaleform::GFx::Value* pThis = reinterpret_cast<Scaleform::GFx::Value*>(self);
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if ((static_cast<uint8_t>((value1 >> 6)) & 1) != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint64_t oldObjectInterface = *reinterpret_cast<const uint64_t*>(self);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, value2);
-        *reinterpret_cast<uint64_t*>(self) = 0;
+        const uint64_t value2 =reinterpret_cast<const uint64_t&>(pThis->mValue);
+        const uint64_t oldObjectInterface =reinterpret_cast<const uint64_t&>(pThis->pObjectInterface);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, value2);reinterpret_cast<uint64_t&>(pThis->pObjectInterface) = 0;
         *reinterpret_cast<uint32_t*>(self + 0x8) = 1;
         return;
     }
@@ -11609,13 +11608,13 @@ CopyableBlock* std_Func_impl_Move_Callable_fun_char(CopyableBlock* source, Copya
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSPlatform {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_RTTI_Type_Descriptor;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSPlatform() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSPlatform() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSPlatform() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_RTTI_Type_Descriptor;
 }
@@ -11625,13 +11624,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 namespace ns_std_Func_impl_Target_type_BSStringT_char_DynamicMemoryManagementPol {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSStringT;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_BSStringT_char_DynamicMemoryManagementPol() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_BSStringT_char_DynamicMemoryManagementPol() const
+const void* std___Func_impl::std_Func_impl_Target_type_BSStringT_char_DynamicMemoryManagementPol() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSStringT;
 }
@@ -11641,13 +11640,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_BSStringT_char
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSTArray_BSCreation {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSCreation;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSTArray_BSCreation() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSTArray_BSCreation() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSTArray_BSCreation() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSCreation;
 }
@@ -11657,13 +11656,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSLegalDocument {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSLegalDocument;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSLegalDocument() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSLegalDocument() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSLegalDocument() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSLegalDocument;
 }
@@ -11673,13 +11672,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSPlatform_BSCreation {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSCreation_const_ptr64_RTTI_Type_Descriptor;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSPlatform_BSCreation() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSPlatform_BSCreation() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSPlatform_BSCreation() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSCreation_const_ptr64_RTTI_Type_Descriptor;
 }
@@ -11689,13 +11688,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 namespace ns_std_Func_impl_Target_type_Callable_fun_int {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_int_RTTI_Type_Descriptor;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_int() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_int() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_int() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_int_RTTI_Type_Descriptor;
 }
@@ -11705,13 +11704,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_i
 namespace ns_std_Func_impl_Target_type_Callable_fun_char {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_RTTI_Type_Descriptor;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_char() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_char() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_char() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_RTTI_Type_Descriptor;
 }

@@ -13,6 +13,15 @@
 
 // @f4 0x140567a00  shared/tesforms/character/BGSIdleMarker.cpp:37
 namespace ns_BGSIdleMarker_ctor {
+struct BGSIdleMarker
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0xBD];
+    uint64_t pAnimArchType; // +0xD8
+    uint64_t pFlavorAnim; // +0xE0
+};
+
 uint64_t TESBoundObject_ctor();
 uint64_t BGSKeywordForm_ctor(uint64_t);
 uint64_t TESModel_ctor(uint64_t);
@@ -26,18 +35,19 @@ extern unsigned char BGSIdleMarker_vftable_BGSIdleCollection[];
 
 uint64_t BGSIdleMarker_ctor(uint64_t self)
 {
+    BGSIdleMarker* pThis = reinterpret_cast<BGSIdleMarker*>(self);
     TESBoundObject_ctor();
     BGSKeywordForm_ctor(self + 0x68);
     TESModel_ctor(self + 0x88);
     BGSIdleCollection_ctor(self + 0xb8);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x31;
+    pThis->cFormType = 0x31;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESBoundObject);
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BaseFormComponent);
     *reinterpret_cast<uint64_t*>(self + 0x70) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_IKeywordFormBase);
     *reinterpret_cast<uint64_t*>(self + 0x88) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESModel);
     *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BGSIdleCollection);
-    *reinterpret_cast<uint64_t*>(self + 0xd8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0xe0) = static_cast<uint64_t>(0);
+    pThis->pAnimArchType = static_cast<uint64_t>(0);
+    pThis->pFlavorAnim = static_cast<uint64_t>(0);
     return self;
 }
 }   // namespace ns_BGSIdleMarker_ctor
@@ -165,19 +175,9 @@ void BGSIdleMarker::InitItemImpl()
 
 // @f4 0x140567ff0  shared/tesforms/character/BGSIdleMarker.cpp:120
 namespace ns_BGSIdleMarker_Clone3D {
-class MemoryManager;
 void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2);
-class MemoryManager {
-    friend void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern char bLoadMarkers_uValue_str;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 void TESBoundObject_Clone3DMarker(uint8_t *, uint8_t *, uint8_t *, uint8_t *, char *, float);
 
 uint64_t BSFixedString_ctor(uint8_t *);
@@ -204,7 +204,6 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
     char *v5;
     uint8_t *v6;
     uint8_t *this_00;
-    uint64_t v8;
     uint64_t home_20;
     uint8_t s28[16];
 
@@ -228,10 +227,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
         v6 = (uint8_t *)(&home_20);
     }
     else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x1c0, 0x10, true)));
+        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x1c0, 0x10, true)));
         if (this_00 != nullptr) {
             v7 = (int64_t *)BSFadeNode_ctor(this_00);
         }
@@ -250,8 +246,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
         }
         v3 = *(uint64_t *)arsp3d;
         v5 = (char *)((BGSIdleMarker *)self)->GetFormEditorID();
-        v8 = BSFixedString_ctor_char(s28,v5);
-        NiObjectNET_SetName_2(v3,v8);
+        NiObjectNET_SetName_2(v3,BSFixedString_ctor_char(s28,v5));
         v6 = s28;
     }
     BSFixedString_dtor(v6);

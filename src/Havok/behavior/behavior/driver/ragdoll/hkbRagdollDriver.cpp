@@ -885,13 +885,15 @@ extern const float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
 
 void hkbRagdollDriver_scaleTransf(bool abToPhysics, __m128* arUnscaledTransfC, __m128* arScaledTransf)
 {
+    hkQsTransformf* pHkQsTransformf = reinterpret_cast<hkQsTransformf*>(arScaledTransf);
+    hkQsTransformf* pHkQsTransformf2 = reinterpret_cast<hkQsTransformf*>(arUnscaledTransfC);
     float scale = abToPhysics != 0 ? hkbRagdollDriver_m_fAnimationToPhysicsScaleS : hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
-    arScaledTransf[0] = arUnscaledTransfC[0];
-    arScaledTransf[1] = arUnscaledTransfC[1];
-    __m128 third = arUnscaledTransfC[2];
-    __m128 scaled = _mm_mul_ps(_mm_set1_ps(scale), arScaledTransf[0]);
-    arScaledTransf[2] = third;
-    arScaledTransf[0] = scaled;
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_translation) = reinterpret_cast<__m128&>(pHkQsTransformf2->m_translation);
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_rotation) = reinterpret_cast<__m128&>(pHkQsTransformf2->m_rotation);
+    __m128 third = reinterpret_cast<__m128&>(pHkQsTransformf2->m_scale);
+    __m128 scaled = _mm_mul_ps(_mm_set1_ps(scale), reinterpret_cast<__m128&>(pHkQsTransformf->m_translation));
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_scale) = third;
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_translation) = scaled;
 }
 }   // namespace ns_hkbRagdollDriver_scaleTransf
 

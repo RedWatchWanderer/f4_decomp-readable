@@ -21,8 +21,8 @@ class hkDisplayPlane : public hkReferencedObject {
 public:
     char pad[0x60];
     hkVector4f m_normal;
-    hkVector4f m_perpToNormal;
     hkVector4f m_center;
+    hkVector4f m_perpToNormal;
     hkVector4f m_extent;
 
     virtual void getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a);
@@ -31,7 +31,7 @@ public:
 void hkDisplayPlane::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemoryAllocator& a) {
     lines._setSize(a, 12);
     hkGeometry geometry;
-    hkGeometryUtils::createPlaneGeometry(m_normal, m_center, m_perpToNormal, m_extent, geometry);
+    hkGeometryUtils::createPlaneGeometry(m_normal, m_perpToNormal, m_center, m_extent, geometry);
     lines[0] = geometry.m_vertices[0];
     lines[1] = geometry.m_vertices[1];
     lines[2] = geometry.m_vertices[1];

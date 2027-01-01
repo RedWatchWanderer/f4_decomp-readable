@@ -3329,7 +3329,6 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
     __int64 v1026;
     unsigned char v1032;
     __int64 v1041;
-    unsigned int v1044;
     v1004 = (unsigned int)(1);
     if (apContObj == (__int64)0) goto LType;
     Help_3(v1005, self, v1006, apContObj);
@@ -3358,8 +3357,7 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
     }
     LCopy:;
     LType:;
-    v1044 = v1004;
-    return (int)(v1044);
+    return (int)(v1004);
 }
 }   // namespace ns_Actor_lambda_36dd7852_operator_call
 
@@ -8389,10 +8387,7 @@ __declspec(noalias) void Actor_AdjustArrowsInQuiver(__int64, __int64, int, int);
 
 struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int size; E* begin() { return size == 0 ? 0 : data; } E* end() { return size == 0 ? 0 : data + size; } }; int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6952106a(__int64 self, __int64 functor)
 {
-    __int64 v1006;
     __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
     struct { __int64 rz_v; } v1010;
 
 
@@ -8410,19 +8405,13 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     __int64 v1024;
     __int64 v1025;
     struct { unsigned int rz_v; } v1026;
-    __int64 v1027;
     __int64 biped;
     __int64 v1041;
 
-    __int64 v1043;
     unsigned int rz_v3;
-    unsigned int v1062;
 
 
-    v1006 = (unsigned int)(*(int*)((char*)(self) + 16));
     ;
-    v1008 = functor;
-    v1009 = self;
     ;
     v1010.rz_v = (__int64)(((BA_167e*)(self))->begin()); v1007 = (__int64)(((BA_167e*)(self))->end());
     ;
@@ -8434,11 +8423,11 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     ;
     if (v1010.rz_v != v1007) {
         do {
-            aeFormType = *(__int64*)((char*)(v1008));
+            aeFormType = *(__int64*)((char*)(functor));
             rz_v2 = *(__int64*)((char*)(v1010.rz_v));
             v1015 = (unsigned int)(*(unsigned char*)((char*)(aeFormType)));
             if (*(unsigned char*)((char*)(rz_v2) + 26) == (unsigned char)(v1015)) {
-                v1016 = *(__int64*)((char*)(v1008) + 8);
+                v1016 = *(__int64*)((char*)(functor) + 8);
                 v1017 = *(__int64*)((char*)(v1010.rz_v) + 32);
                 v1018 = *(__int64*)((char*)(v1016));
                 v1019 = *(__int64*)((char*)(v1018));
@@ -8452,20 +8441,17 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
                     *(int*)((char*)(v1024)) -= (int)(v1023);
                     v1025 = *(__int64*)((char*)(v1018) + 16);
                     v1026.rz_v = (unsigned int)(*(int*)((char*)(v1010.rz_v) + 24));
-                    v1027 = *(__int64*)((char*)(v1025));
                     biped = ((Actor*)(v1025))->GetBiped((int)(v1023), v1017);
                     v1041 = *(__int64*)((char*)(v1018) + 16);
 
-                    v1043 = biped;
                     rz_v3 = v1026.rz_v;
-                    Actor_AdjustArrowsInQuiver(v1041, v1043, (int)(rz_v3), (int)(((unsigned int)0)));
+                    Actor_AdjustArrowsInQuiver(v1041, biped, (int)(rz_v3), (int)(((unsigned int)0)));
                 }
             }
             v1010.rz_v = v1010.rz_v + (__int64)40;
         } while (v1010.rz_v != v1007);
     }
-    v1062 = (unsigned int)(1);
-    return (int)(v1062);
+    return (int)(1);
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6952106a
 
@@ -15535,8 +15521,7 @@ void BGSBodyPartData_ForEachPart_lambda_af75cfe1(uint64_t self, uint64_t arFunct
     for (;;) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1);
         if (value321 != 0) {
-            const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arFunctor);
-            BGSBodyPart_RemoveOnCrippleArtObject(value321, value401);
+            BGSBodyPart_RemoveOnCrippleArtObject(value321, *reinterpret_cast<const uint64_t*>(arFunctor));
         }
         loopValue1 = (loopValue1 + 8);
         loopValue2 = (loopValue2 - 1);
@@ -19727,7 +19712,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_64299df6(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -19865,7 +19850,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_b5b5fd7d(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {

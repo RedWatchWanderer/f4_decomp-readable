@@ -38,6 +38,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiAlphaProperty.h"
 #include "layout/NiTFlags_unsigned_short_NiProperty.h"
+#include "TESForm.h"
 
 // @f4 0x1401ce9f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -635,8 +636,8 @@ public:
     virtual void* IsFadeNode();
     virtual void* IsMultiBoundNode();
     virtual void* IsLeafAnim();
-    virtual void* IsTriShape();
-    virtual BSGeometry* IsGeometry();
+    virtual void* IsTriStrips();
+    virtual BSGeometry* IsTriShape();
 };
 
 class NiTimeController;
@@ -707,7 +708,7 @@ int GetGeometryCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool a
 {
     int icount = 0;
     if (apRoot) {
-        if (apRoot->IsGeometry()) {
+        if (apRoot->IsTriShape()) {
             if ((!abIgnoreDecals || (apRoot->GetName() && strncmp(apRoot->GetName(), "Decal", 5)))
                 && (!abIgnoreSkinnedDecals || (apRoot->GetName() && strncmp(apRoot->GetName(), "Skinned Decal", 13)))
                 && (!abRestrictToBlocks || !strncmp(apRoot->GetName(), "Block (", 7)))
@@ -1021,7 +1022,7 @@ bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t 
     *reinterpret_cast<uint64_t*>(arpCell) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arpWorld) = static_cast<uint64_t>(0);
     if (apLocation != 0) {
-        const uint8_t formType = *reinterpret_cast<const uint8_t*>(apLocation + 0x1a);
+        const uint8_t formType =reinterpret_cast<TESForm*>(apLocation)->cFormType;
         if (static_cast<uint8_t>(static_cast<uint32_t>(formType)) == 0x4a) {
             *reinterpret_cast<uint64_t*>(arpWorld) = apLocation;
             return static_cast<bool>(1);
@@ -2142,7 +2143,7 @@ int BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc(Trave
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
+            TraversalChildren* group = apAVObject->IsNode();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -2172,7 +2173,7 @@ int BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(TraversalNode* apAVO
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -2624,7 +2625,7 @@ namespace ns_BSEffectShaderData_ctor {
 
 uint64_t BSEffectShaderData_ctor(uint8_t* self)
 {
-    *(uint32_t*)(self) = 0;
+    reinterpret_cast<fields::BSEffectShaderData*>(self)->uiRefCount = 0;
     *(uint64_t *)&((fields::BSEffectShaderData *)self)->pNodeFilterFunction = (uint64_t)0;
     *(uint64_t *)&((fields::BSEffectShaderData *)self)->spBaseTexture_m_pObject = (uint64_t)0;
     *(uint64_t *)&((fields::BSEffectShaderData *)self)->spPaletteTexture_m_pObject = (uint64_t)0;
@@ -2925,7 +2926,6 @@ void BSEffectShaderData_dtor(const BSEffectShaderData* typed1)
     if (oldBlockOutTexture != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBlockOutTexture)->value));
         if (atomicValue221 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(oldBlockOutTexture);
             reinterpret_cast<DispatchInterface_1f*>(oldBlockOutTexture)->DeleteThis();
         }
     }
@@ -2933,7 +2933,6 @@ void BSEffectShaderData_dtor(const BSEffectShaderData* typed1)
     if (oldPaletteTexture != 0) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPaletteTexture)->value));
         if (atomicValue431 == 0) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(oldPaletteTexture);
             reinterpret_cast<DispatchInterface_34*>(oldPaletteTexture)->DeleteThis();
         }
     }
@@ -2941,7 +2940,6 @@ void BSEffectShaderData_dtor(const BSEffectShaderData* typed1)
     if (oldBaseTexture != 0) {
         const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBaseTexture)->value));
         if (atomicValue641 == 0) {
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(oldBaseTexture);
             reinterpret_cast<DispatchInterface_49*>(oldBaseTexture)->DeleteThis();
         }
     }
@@ -3658,6 +3656,11 @@ void* BSEffectShaderData::QFillColor() {
 }   // namespace ns_BSEffectShaderData_QFillColor
 
 // @f4 0x1401d1c90  bssystem/BSSystemFile.h:124
+struct BSSystemFile
+{
+    unsigned int uiFlags; // +0x0
+};
+
 extern "C" {
 
     int32_t BSSystemFile_DoRead(int32_t*, void*, unsigned __int64, unsigned __int64&);
@@ -3667,10 +3670,10 @@ void BSSystemFile_Read(int32_t* out_val, void* apvBuffer, unsigned __int64 auiBy
     int32_t result = BSSystemFile_DoRead(out_val, apvBuffer, auiBytes, auiRead);
 
 
-    out_val[0] &= 0x80000000;
+    reinterpret_cast<BSSystemFile*>(out_val)->uiFlags &= 0x80000000;
 
 
-    out_val[0] |= result;
+    reinterpret_cast<BSSystemFile*>(out_val)->uiFlags |= result;
 }
 
 // @f4 0x1401d1d20  gamebryo/corelibs/nimain/NiAlphaProperty.inl:29
@@ -3939,11 +3942,7 @@ struct std_basic_string_char {
     void std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy(bool _Built, uint64_t _Newsize);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void memcpy_2(void*, void*, uint64_t);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 
 void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_allocator_char_Tidy(bool _Built, uint64_t _Newsize)
 {
@@ -3952,9 +3951,7 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
         uint8_t* _Ptr = data;
         if (1 <= _Newsize)
             memcpy_2(this, _Ptr, _Newsize);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+        MemoryManager::Instance().Deallocate(_Ptr, false);
     }
     _Myres = 0xf;
     _Mysize = _Newsize;

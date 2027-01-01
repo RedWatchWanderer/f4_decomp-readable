@@ -238,7 +238,7 @@ class BSAnimationDBData {
 public:
     virtual void reserved0() = 0;
     virtual void GetDBDataTypeImpl() = 0;
-    virtual bool Load(char const* apAssetName,
+    virtual bool LoadImpl(char const* apAssetName,
                       BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arpStream) = 0;
 };
 
@@ -290,7 +290,7 @@ void BShkbHkxDB::DBTraits::Create(
     if (pCreator) {
         BSAnimationDBData* pData = pCreator->Create();
         if (pData) {
-            if (pData->Load(apAssetName, arpStream)) {
+            if (pData->LoadImpl(apAssetName, arpStream)) {
                 arpResult = pData;
                 aruiFlags = 0;
             } else {

@@ -1489,27 +1489,6 @@ template <class T, int SID> struct AllocatorLH {};
 template <class T, int SID> struct AllocatorGH {};
 template <class T, int SID> struct AllocatorDH {};
 
-class String {
-public:
-    struct DataDesc {
-        uint64_t Size;
-        volatile int32_t RefCount;
-        char Data[1];
-    };
-    uintptr_t HeapTypeBits;
-
-    __forceinline DataDesc* GetData() const {
-        return reinterpret_cast<DataDesc*>(HeapTypeBits & ~static_cast<uintptr_t>(3));
-    }
-    __forceinline uint64_t GetSize() const {
-        return GetData()->Size & 0x7fffffffffffffffULL;
-    }
-    __forceinline const char* ToCStr() const {
-        return GetData()->Data;
-    }
-    static uint64_t BernsteinHashFunctionCIS(const void* pdataIn, uint64_t size, uint64_t seed);
-};
-
 template <class T>
 class IdentityHash {
 public:
@@ -1681,35 +1660,6 @@ namespace Scaleform {
 template <class T, int SID> struct AllocatorLH {};
 template <class T, int SID> struct AllocatorGH {};
 
-class String {
-protected:
-    struct NoInit {};
-    __forceinline String(NoInit) {}
-public:
-    uintptr_t HeapTypeBits;
-    String(const String& src);
-    void operator=(const String& src);
-    struct NoCaseHashFunctor {};
-};
-
-class StringLH : public String {
-private:
-    void CopyConstructHelper(const String& src);
-public:
-    __forceinline StringLH(const String& src) : String(NoInit()) {
-        CopyConstructHelper(src);
-    }
-    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
-        CopyConstructHelper(src);
-    }
-    __forceinline void operator=(const String& src) {
-        String::operator=(src);
-    }
-    __forceinline void operator=(const StringLH& src) {
-        String::operator=(src);
-    }
-};
-
 template <class T>
 class IdentityHash {
 public:
@@ -1873,35 +1823,6 @@ private:
 };
 
 namespace GFx {
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-    uint32_t HashFlags;
-    void ReleaseNode();
-    __forceinline void AddRef() { ++RefCount; }
-    __forceinline void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
-class ASString {
-public:
-    ASStringNode* pNode;
-    __forceinline ASString(const ASString& s) : pNode(s.pNode) { pNode->AddRef(); }
-    __forceinline ASString& operator=(const ASString& s) {
-        ASStringNode* p = s.pNode;
-        p->AddRef();
-        pNode->Release();
-        pNode = p;
-        return *this;
-    }
-};
-struct ASStringHashFunctor {
-    __forceinline uint64_t operator()(const ASString& s) const {
-        return s.pNode->HashFlags;
-    }
-};
 namespace AS3 {
 class Value {
 public:
@@ -1909,15 +1830,6 @@ public:
     void Assign(const Value& o);
     __forceinline Value& operator=(const Value& o) { Assign(o); return *this; }
     struct HashFunctor {};
-};
-class Object {
-public:
-    struct DynAttrsKey {
-        uint32_t Flags;
-        uint32_t unk04;
-        ASString Name;
-        struct HashFunctor {};
-    };
 };
 }}
 
@@ -1981,35 +1893,6 @@ namespace Scaleform {
 
 template <class T, int SID> struct AllocatorLH {};
 template <class T, int SID> struct AllocatorGH {};
-
-class String {
-protected:
-    struct NoInit {};
-    __forceinline String(NoInit) {}
-public:
-    uintptr_t HeapTypeBits;
-    String(const String& src);
-    void operator=(const String& src);
-    struct NoCaseHashFunctor {};
-};
-
-class StringLH : public String {
-private:
-    void CopyConstructHelper(const String& src);
-public:
-    __forceinline StringLH(const String& src) : String(NoInit()) {
-        CopyConstructHelper(src);
-    }
-    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
-        CopyConstructHelper(src);
-    }
-    __forceinline void operator=(const String& src) {
-        String::operator=(src);
-    }
-    __forceinline void operator=(const StringLH& src) {
-        String::operator=(src);
-    }
-};
 
 template <class T>
 class IdentityHash {
@@ -2174,35 +2057,6 @@ private:
 };
 
 namespace GFx {
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-    uint32_t HashFlags;
-    void ReleaseNode();
-    __forceinline void AddRef() { ++RefCount; }
-    __forceinline void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
-class ASString {
-public:
-    ASStringNode* pNode;
-    __forceinline ASString(const ASString& s) : pNode(s.pNode) { pNode->AddRef(); }
-    __forceinline ASString& operator=(const ASString& s) {
-        ASStringNode* p = s.pNode;
-        p->AddRef();
-        pNode->Release();
-        pNode = p;
-        return *this;
-    }
-};
-struct ASStringHashFunctor {
-    __forceinline uint64_t operator()(const ASString& s) const {
-        return s.pNode->HashFlags;
-    }
-};
 namespace AS3 {
 class Value {
 public:
@@ -2210,15 +2064,6 @@ public:
     void Assign(const Value& o);
     __forceinline Value& operator=(const Value& o) { Assign(o); return *this; }
     struct HashFunctor {};
-};
-class Object {
-public:
-    struct DynAttrsKey {
-        uint32_t Flags;
-        uint32_t unk04;
-        ASString Name;
-        struct HashFunctor {};
-    };
 };
 }}
 
@@ -2331,7 +2176,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct TypeInfo { uint64_t qUnused; };
+struct TypeInfo;
 
 class CheckResult {
 public:
@@ -2404,24 +2249,7 @@ struct ObjectTraits {
     virtual bool Coerce(const Value& src, Value& dst);
 };
 
-class VM {
-public:
-    uint64_t qHeader[2];
-    struct StringMgrHolder {
-        uint64_t Builtins[65];
-        ASStringManager* pStringManager;
-    }* StringManagerRef;
-    uint64_t qState[18];
-    uint8_t HandleException;
-    uint8_t bPad[7];
-    uint64_t qMid[37];
-    ObjectTraits* TraitsObject;
-
-    ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pStringManager;
-    }
-    bool IsException() const { return HandleException != 0; }
-};
+class VM;
 
 namespace Impl {
     void CoerceInternal(VM& vm, const TypeInfo& ti, Value& dst, const Value& src);
@@ -2434,33 +2262,23 @@ public:
     SPtr() : pObject(0) {}
 };
 
-class Class { uint64_t qF; };
-
 namespace Instances {
 namespace fl {
-    class Object { uint64_t qF; };
 }
 namespace fl_display {
-    class DisplayObject { uint64_t qF; };
 }
 namespace fl_utils {
     class ByteArray { uint64_t qF; };
 }
 namespace fl_text {
-    class TextField { uint64_t qF; };
 }
 namespace fl_external {
-    class ExtensionContext { uint64_t qF; };
 }
 namespace fl_vec {
-    class Vector_object { uint64_t qF; };
 }
 namespace fl_geom {
-    class Matrix { uint64_t qF; };
-    class ColorTransform { uint64_t qF; };
 }
 namespace fl_net {
-    class URLRequest { uint64_t qF; };
 }
 }
 
@@ -3840,7 +3658,7 @@ enum StatGroup
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3991,9 +3809,6 @@ class HashUncachedLH
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -4167,10 +3982,7 @@ enum BuiltinType
     AS3Builtin_scroll,
     AS3BuiltinConst_Count_
 };
-class StringManager
-    : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_>
-{
-};
+class StringManager;
 }}}
 namespace Scaleform
 {
@@ -4518,9 +4330,6 @@ namespace Scaleform { namespace GFx { namespace AS3
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class VTable;
-class SlotInfo
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -4528,9 +4337,7 @@ namespace Instances { namespace fl
 {
     class XMLList;
 }}
-class Multiname
-{
-};
+class Multiname;
 enum BuiltinTraitsType
 {
     Traits_Unknown,
@@ -4541,14 +4348,9 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
     Traits_Vector_object,
     Traits_QName,
     Traits_XML,
@@ -4588,9 +4390,7 @@ public:
     VM& GetVM() const;
     VTable& GetVT();
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -4651,9 +4451,6 @@ namespace InstanceTraits
     class Traits : public AS3::Traits
     {
     };
-    class CTraits : public Traits
-    {
-    };
 }
 class Instance : public AS3::Object
 {
@@ -4670,9 +4467,7 @@ namespace Instances { namespace fl
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class FlashUI
-{
-};
+class FlashUI;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -4687,9 +4482,7 @@ protected:
 class ValueStack : public VSBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     Page*   pCurrentPage;
     Page*   pReserved;
@@ -4705,9 +4498,7 @@ protected:
 class ValueRegisterFile : public VRFBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     UInt16      MaxReservedPageSize;
     Page*       pCurrentPage;
@@ -5232,18 +5023,6 @@ namespace Scaleform
                 unsigned char unknown1c8[0x108];
             };
 
-            // src: PDB 1.10.155 (class, member Result, the constructors, the destructor)
-            class CheckResult
-            {
-            public:
-                CheckResult(bool result) : Result(result) {}
-                CheckResult(const CheckResult& other) : Result(other.Result) {}
-                ~CheckResult() {}
-
-            private:
-                bool Result;
-            };
-
             // src: PDB 1.10.155 (class, member Index, the constructor, operator<, Get, IsValid)
             class AbsoluteIndex
             {
@@ -5508,7 +5287,7 @@ enum StatGroup
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5671,9 +5450,6 @@ class HashUncachedLH
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -6195,14 +5971,9 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
     Traits_Vector_object,
     Traits_QName,
     Traits_XML,
@@ -6242,9 +6013,7 @@ public:
     VM& GetVM() const;
     VTable& GetVT() const;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -6588,7 +6357,7 @@ enum StatGroup
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -6751,9 +6520,6 @@ class HashUncachedLH
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -7263,14 +7029,9 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
     Traits_Vector_object,
     Traits_QName,
     Traits_XML,
@@ -7310,9 +7071,7 @@ public:
     VM& GetVM() const;
     VTable& GetVT() const;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -7643,7 +7402,7 @@ enum StatGroup
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -7806,9 +7565,6 @@ class HashUncachedLH
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -8312,14 +8068,9 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
     Traits_Vector_object,
     Traits_QName,
     Traits_XML,
@@ -8359,9 +8110,7 @@ public:
     VM& GetVM() const;
     VTable& GetVT() const;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -9096,7 +8845,7 @@ enum StatGroup
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -9242,9 +8991,6 @@ class HashUncachedLH
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -9675,15 +9421,11 @@ namespace Scaleform { namespace GFx { namespace AS3
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class VTable;
-class SlotInfo
-{
-};
+class SlotInfo;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class Multiname
-{
-};
+class Multiname;
 enum BuiltinTraitsType
 {
     Traits_Unknown,
@@ -9694,14 +9436,9 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
     Traits_Vector_object,
     Traits_QName,
     Traits_XML,
@@ -9751,9 +9488,7 @@ public:
         return AS3::FindFixedSlot(GetVM(), GetTraits(), name, index, this);
     }
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -9830,9 +9565,6 @@ namespace Instances { namespace fl
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class VRFBase
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -10742,7 +10474,7 @@ enum StatGroup
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -10888,9 +10620,6 @@ class HashUncachedLH
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -11355,9 +11084,7 @@ public:
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class Multiname
-{
-};
+class Multiname;
 enum BuiltinTraitsType
 {
     Traits_Unknown,
@@ -11368,14 +11095,9 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
     Traits_Vector_object,
     Traits_QName,
     Traits_XML,
@@ -11425,9 +11147,7 @@ public:
         return AS3::FindFixedSlot(GetVM(), GetTraits(), name, index, this);
     }
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -11488,9 +11208,6 @@ namespace InstanceTraits
     class Traits : public AS3::Traits
     {
     };
-    class CTraits : public Traits
-    {
-    };
 }
 class Instance : public AS3::Object
 {
@@ -11524,9 +11241,7 @@ protected:
 class ValueStack : public VSBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     Page*   pCurrentPage;
     Page*   pReserved;
@@ -11542,9 +11257,7 @@ protected:
 class ValueRegisterFile : public VRFBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     UInt16      MaxReservedPageSize;
     Page*       pCurrentPage;

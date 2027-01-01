@@ -490,8 +490,7 @@ void* hkDataWorldNative_findObject(void* apArg1, hkDataObject* apArg2, void* han
     Object4* value4 = (Object4*)memory;
     if (memory != 0)
     {
-        Object4* result3 = hkDataObjectNative_ctor(memory, handle, apArg1);
-        value4 = result3;
+        value4 = hkDataObjectNative_ctor(memory, handle, apArg1);
     }
     apArg2->m_impl = value4;
     if (value4 != 0)
@@ -919,20 +918,27 @@ hkDataArrayNative* hkDataArrayNative_ctor(hkDataArrayNative* apArg1, hkDataWorld
 
 // @f4 0x1417d94d0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:461
 namespace ns_hkDataObjectNative_ctor_hkDataObject_Handle {
+struct hkDataObject_Handle
+{
+    char pad0[0x8];
+    uint64_t p1; // +0x8
+};
+
 extern uint8_t hkDataObjectNative_vftable[];
 extern void hkClassAccessor_ctor_hkClass(uint64_t, uint64_t, uint64_t);
 
 uint64_t * hkDataObjectNative_ctor(uint64_t *self,uint64_t *h,int64_t world)
 {
-  *(uint32_t *)(self + 1) = 0xffff0000;
+  fields::hkDataObjectNative* pThis = reinterpret_cast<fields::hkDataObjectNative*>(self);
+  pThis->m_memSizeAndExternalCount = 0xffff0000;
   *(uint32_t *)&((fields::hkDataObjectNative *)self)->m_count = 0;
   *self = reinterpret_cast<uint64_t>(hkDataObjectNative_vftable);
-  int64_t value1 = h[1];
+  int64_t value1 = reinterpret_cast<hkDataObject_Handle*>(h)->p1;
   if (value1 == 0) {
     value1 = (uint64_t)((hkVtableClassRegistry *)(*(int64_t * *)&((fields::hkDataWorldNative *)world)->m_vtable_m_pntr))->getClassFromVirtualInstance((const void *)*h);
   }
   hkClassAccessor_ctor_hkClass((uint64_t)(self + 2), *h, (uint64_t)(value1));
-  self[4] = world;
+  reinterpret_cast<uint64_t&>(pThis->m_world) = world;
   *(uint8_t *)(self + 5) = 0;
   return self;
 }
@@ -2805,11 +2811,11 @@ void hkDataClassNative_getName(const hkDataClassNative* apArg1)
 }   // namespace ns_hkDataClassNative_getName
 
 // @f4 0x1417dad70  Havok/common/base/container/stringmap/hkstringmap.h:155
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
+Dummy* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 
-void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getNext(void)
+Dummy* hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getNext(void)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
+    return hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 }
 
 // @f4 0x1417dad80  Havok/common/serialize/data/native/hkDataObjectNative.cpp:525

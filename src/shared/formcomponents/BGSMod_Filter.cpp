@@ -113,11 +113,6 @@ void BGSMod_Filter_Test(void* arData)
 
 // @f4 0x14004f010  bscore/bststaticprimitivearray.h:45
 namespace ns_BSTStaticPrimitiveArray_char_Create {
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // A byte buffer prefixed with its length.
 struct BSTStaticPrimitiveArray_char {
     BSTStaticPrimitiveArray_char(uint32_t size) : uiLen(size) {}
@@ -129,9 +124,7 @@ struct BSTStaticPrimitiveArray_char {
 // src: reasoned name (allocates a length-prefixed buffer and copies the source bytes into it)
 BSTStaticPrimitiveArray_char* CreateSizedBuffer(uint32_t auiSize, const void* apSource)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* pc = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize + sizeof(uint32_t), 0, false);
+    void* pc = MemoryManager::Instance().Allocate(auiSize + sizeof(uint32_t), 0, false);
     BSTStaticPrimitiveArray_char* parray = new (pc) BSTStaticPrimitiveArray_char(auiSize);
     if (apSource)
         memcpy_s(parray->BufferA, parray->uiLen, apSource, parray->uiLen);

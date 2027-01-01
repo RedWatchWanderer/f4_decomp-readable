@@ -589,8 +589,7 @@ uint8_t Script_ToggleMenusFunction(const SCRIPT_PARAMETER* apParameters, const c
     const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint8_t value341 = *reinterpret_cast<const uint8_t*>(value271 + 0x248);
     Interface3D_Renderer_DisableAll(value341 == 0);
-    const uint8_t value731 = Script_m_bSystemOutput;
-    if (value731 != 0) {
+    if (Script_m_bSystemOutput != 0) {
         const uint64_t value791 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint8_t value1001 = *reinterpret_cast<const uint8_t*>(value791 + 0x248);
         const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -741,10 +740,8 @@ uint8_t Script_ToggleCollisionFunction(uint64_t apParameters, uint64_t apCompile
         const uint64_t callResult171 = TESObjectREFR_GetNoCollision(apRefObject);
         TESObjectREFR_SetNoCollision(apRefObject, static_cast<uint8_t>(callResult171) == 0);
     } else {
-        const uint64_t value431 = tes;
-        TES_ToggleCollision(value431);
-        const uint8_t value791 = Script_m_bSystemOutput;
-        if (value791 != 0) {
+        TES_ToggleCollision(tes);
+        if (Script_m_bSystemOutput != 0) {
             const uint8_t collisionDisable = TES_bCollisionDisable;
             const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("Collision -> %s"), (collisionDisable != 0) ? reinterpret_cast<uintptr_t>("Off") : reinterpret_cast<uintptr_t>("On"));
@@ -4460,12 +4457,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 uint8_t Script_ToggleAnimations(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    ProcessLists_ToggleAnimation(value41);
-    const uint8_t value401 = Script_m_bSystemOutput;
-    if (value401 != 0) {
-        const uint64_t value461 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        const uint8_t value671 = *reinterpret_cast<const uint8_t*>(value461 + 0x216);
+    ProcessLists_ToggleAnimation(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+    if (Script_m_bSystemOutput != 0) {
+        const uint8_t value671 = *reinterpret_cast<const uint8_t*>(BSTSingletonSDMBase_pinstanceS_ProcessLists + 0x216);
         const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("All Animation Processing is  %s"), (value671 != 0) ? reinterpret_cast<uintptr_t>("On") : reinterpret_cast<uintptr_t>("Off"));
     }
@@ -6040,8 +6034,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 uint8_t Script_SetTargetDOF()
 {
-    const uint8_t value281 = Script_m_bSystemOutput;
-    if (value281 != 0) {
+    if (Script_m_bSystemOutput != 0) {
         const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("This function is no longer supported"));
     }
@@ -8063,7 +8056,7 @@ struct BSShader {
     virtual void RestoreGeometry();
     virtual void GetTechniqueName();
     virtual void RecreateRendererData();
-    virtual void Reload(bool reportErrors);
+    virtual void ReloadShaders(bool reportErrors);
     char shaderState[0x110];
 };
 struct ImageEffect { const void* dispatch; };
@@ -8126,7 +8119,7 @@ bool Script_ReloadShaders(const SCRIPT_PARAMETER* apParameters, const uint8_t* a
             pshader = BSShaderManager_GetShader(7);
         }
         else if (_strnicmp("lmap", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[152])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[152])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("imagespace", cshaderNameA, 4) == 0) {
@@ -8134,52 +8127,52 @@ bool Script_ReloadShaders(const SCRIPT_PARAMETER* apParameters, const uint8_t* a
             return true;
         }
         else if (_strnicmp("sao", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[176])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[177])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[178])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[179])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[180])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[176])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[177])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[178])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[179])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[180])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("saocs", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[184])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[182])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[183])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[186])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[187])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[188])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[184])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[182])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[183])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[186])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[187])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[188])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("mb", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[189])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[189])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("taa", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[190])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[191])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[192])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[190])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[191])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[192])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("ssr", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[195])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[196])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[184])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[185])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[197])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[198])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[195])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[196])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[184])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[185])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[197])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[198])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("udr", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[204])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[204])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("hdr", cshaderNameA, 4) == 0) {
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[99])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[100])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[102])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[106])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[105])->Reload(false);
-            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[104])->Reload(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[99])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[100])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[102])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[106])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[105])->ReloadShaders(false);
+            static_cast<ImageShader*>(ImageSpaceManager_pInstance->pEffectList_m_pBase[104])->ReloadShaders(false);
             return true;
         }
         else if (_strnicmp("dfp", cshaderNameA, 3) == 0) {
@@ -8226,7 +8219,7 @@ bool Script_ReloadShaders(const SCRIPT_PARAMETER* apParameters, const uint8_t* a
         if (pshader) {
             ErrorReporter previous = BSShaderManager_pShaderErrorCallback;
             BSShaderManager_pShaderErrorCallback = ConsoleShaderError;
-            pshader->Reload(true);
+            pshader->ReloadShaders(true);
             BSShaderManager_pShaderErrorCallback = previous;
         }
     } else {
@@ -15747,9 +15740,7 @@ uint8_t Script_PlayEventCamera(uint64_t apParameters, uint64_t apCompiledParams,
         if (value4 != 0) {
             const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4 + 0x1a);
             if (value5 == 0x63) {
-                const uint64_t value6 = pref;
-                const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-                PlayerCamera_PlayDialogueCameraEventCam(value7, value4, value6, value6);
+                PlayerCamera_PlayDialogueCameraEventCam(BSTSingletonSDMBase_pinstanceS_PlayerCamera, value4, pref, pref);
                 return 1;
             }
             return 0;

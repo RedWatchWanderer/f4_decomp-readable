@@ -47,6 +47,7 @@
 #include "layout/BSTScatterTableKernel_unsigned_int_float.h"
 #include "BSTScrapHashMap.h"
 #include "BSTObjectArena.h"
+#include "NiPoint3.h"
 
 // @f4 0x141afab40  bsaudio/xaudio2/BSXAudio2GameSound.cpp:83
 namespace ns_BSXAudio2GameSound_ctor {
@@ -1055,27 +1056,16 @@ BSEventNotifyControl BSXAudio2GameSound::ProcessEvent(const BSXAudio2StreamEvent
 
 // @f4 0x141afc4f0  bsaudio/xaudio2/BSXAudio2GameSound.cpp:1654
 namespace ns_BSXAudio2GameSound_ClearDefaultOutputMatrices {
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 pDefaultMonoOutputMatrix;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 pDefaultStereoOutputMatrix;
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSXAudio2GameSound_ClearDefaultOutputMatrices()
 {
 	unsigned __int64 oldDefaultMonoOutputMatrix = pDefaultMonoOutputMatrix;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)oldDefaultMonoOutputMatrix, false);
+	MemoryManager::Instance().Deallocate((void*)oldDefaultMonoOutputMatrix, false);
 	unsigned __int64 oldDefaultStereoOutputMatrix = pDefaultStereoOutputMatrix;
 	pDefaultMonoOutputMatrix = 0;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)oldDefaultStereoOutputMatrix, false);
+	MemoryManager::Instance().Deallocate((void*)oldDefaultStereoOutputMatrix, false);
 	pDefaultStereoOutputMatrix = 0;
 }
 }   // namespace ns_BSXAudio2GameSound_ClearDefaultOutputMatrices
@@ -1773,9 +1763,10 @@ void BSXAudio2GameSound_DoApplyReverbIndex(BSXAudio2GameSound* obj)
 // @f4 0x141afda90  bsaudio/xaudio2/BSXAudio2GameSound.cpp:967
 // src: PDB 1.10.155 name BSXAudio2GameSound::GetEmitterPositionImpl; description (ours): copies the observed fields in order.
 void BSXAudio2GameSound_GetEmitterPositionImpl(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[103];
-    dest[1] = src[105];
-    dest[2] = src[104];
+    NiPoint3* arPosition = reinterpret_cast<NiPoint3*>(dest);
+    reinterpret_cast<uint32_t&>(arPosition->x) = src[103];
+    reinterpret_cast<uint32_t&>(arPosition->y) = src[105];
+    reinterpret_cast<uint32_t&>(arPosition->z) = src[104];
 }
 
 // @f4 0x141afdac0  bsaudio/xaudio2/BSXAudio2GameSound.cpp:773
@@ -1940,10 +1931,18 @@ void BSXAudio2GameSound_OnVoiceError(BSXAudio2GameSound*)
 // @f4 0x141afdbb0  bsaudio/xaudio2/BSXAudio2GameSound.cpp:46
 namespace ns_NiPoint3ToX3DVector {
 // src: REASONED copies the observed fields in order.
+struct _D3DVECTOR
+{
+    uint32_t x; // +0x0
+    uint32_t y; // +0x4
+    uint32_t z; // +0x8
+};
+
 void CopyDword0To0And8To4And4To8(const uint32_t* arPoint3, uint32_t* arX3DVector) {
-    arX3DVector[0] = arPoint3[0];
-    arX3DVector[1] = arPoint3[2];
-    arX3DVector[2] = arPoint3[1];
+    _D3DVECTOR* p_D3DVECTOR = reinterpret_cast<_D3DVECTOR*>(arX3DVector);
+    p_D3DVECTOR->x = arPoint3[0];
+    p_D3DVECTOR->y = arPoint3[2];
+    p_D3DVECTOR->z = arPoint3[1];
 }
 }   // namespace ns_NiPoint3ToX3DVector
 
@@ -1951,9 +1950,10 @@ void CopyDword0To0And8To4And4To8(const uint32_t* arPoint3, uint32_t* arX3DVector
 namespace ns_X3DVectorToNiPoint3 {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To0And8To4And4To8(const uint32_t* arX3DVector, uint32_t* arPoint3) {
-    arPoint3[0] = arX3DVector[0];
-    arPoint3[1] = arX3DVector[2];
-    arPoint3[2] = arX3DVector[1];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arPoint3);
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = arX3DVector[0];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = arX3DVector[2];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = arX3DVector[1];
 }
 }   // namespace ns_X3DVectorToNiPoint3
 
@@ -2668,13 +2668,13 @@ int BSXAudio2DataSrc::QDPDSPacketCount() { return RiffData_uiDPDSPackets; }
 // @f4 0x141b003e0  bsaudio/BSGameSound.h:145
 namespace ns_BSGameSound_QDebugIDCString {
 
-class BGSProcedureRangeExecState
+class BSGameSound
 {
 public:
     const char* BSGameSound_QDebugIDCString() const;
 };
 
-const char* BGSProcedureRangeExecState::BSGameSound_QDebugIDCString() const
+const char* BSGameSound::BSGameSound_QDebugIDCString() const
 {
     return "";
 }
@@ -2845,8 +2845,7 @@ unsigned char BSXAudio2GameSound::QStreamDriver()
 {
 	if (spStreamState)
 	{
-	unsigned int v0 = uiStateFlags >> 0x12;
-	if ((unsigned char)(v0) & 1)
+	if ((unsigned char)(uiStateFlags >> 0x12) & 1)
 	{
 	return 1;
 	}

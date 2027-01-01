@@ -1838,11 +1838,10 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 uint8_t BSTextureDB_lambda_0084b712_operator_call(lambda_0084b712* self, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    layout::BSResource_Entry_NiTexture* value1 = aHandle->pEntry;
-    const uint64_t callResult1 = BSTextureStreamer_ExistsIn(reinterpret_cast<uint64_t>(value1));
+    const uint64_t callResult1 = BSTextureStreamer_ExistsIn(reinterpret_cast<uint64_t>(aHandle->pEntry));
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint32_t handleEntry = self->aeNewPriority;
-        if (handleEntry == 0) {
+        const uint32_t value3 = self->aeNewPriority;
+        if (value3 == 0) {
             const uint64_t callResult2 = BSTextureStreamer_WaitForStreamedHandle(aHandle);
             return 1;
         }
@@ -5017,7 +5016,7 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    Object4* m_pObject; // +0x0
 };
 
 struct Object4
@@ -5042,15 +5041,15 @@ int BSResource_EntryDBBase_RegisterAt_BSTextureDB(Object* arNameID, void* arData
 {
     Object2* pentry = BSResource_REntryCache_AcquireFresh_NiTexture(&arNameID->m80, arData, arResult, apArg1);
     BSResource_RHandleType_operator_assign_TESDataHandler(apArg1, pentry);
-    if ((void*)pentry->Data != arResult->m0)
+    if ((void*)pentry->Data != arResult->m_pObject)
     {
-        void* value5 = arResult->m0;
+        void* value5 = arResult->m_pObject;
         Object5* value6 = pentry->Data;
-        if (arResult->m0 != 0)
+        if (arResult->m_pObject != 0)
         {
             void* value3 = pentry->Data;
-            void* value4 = arResult->m0;
-            _InterlockedIncrement((long*)&arResult->m0->m8);
+            void* value4 = arResult->m_pObject;
+            _InterlockedIncrement((long*)&arResult->m_pObject->m8);
             value5 = value4;
             value6 = (Object5*)value3;
         }

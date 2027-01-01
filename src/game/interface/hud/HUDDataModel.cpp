@@ -298,21 +298,17 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 void GameUIModel_OnIdle_PollControls()
 {
-    const uint8_t value1 = Main_bGameDataLoaded;
-    if (value1 == 0) {
+    if (Main_bGameDataLoaded == 0) {
         return;
     }
-    Main* value2 = appMain;
-    const uint8_t value3 = value2->bOnIdle;
-    if (value3 == 0) {
+    if (appMain->bOnIdle == 0) {
         return;
     }
-    const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_HUDDataModel;
-    if (value4 == 0) {
+    if (BSTSingletonSDMBase_pinstanceS_HUDDataModel == 0) {
         return;
     }
     const uint64_t inputEventQueue = BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
-    BSInputEventQueue_StartInputProcessing(inputEventQueue, value4);
+    BSInputEventQueue_StartInputProcessing(inputEventQueue, BSTSingletonSDMBase_pinstanceS_HUDDataModel);
 }
 }   // namespace ns_GameUIModel_OnIdle_PollControls
 
@@ -7071,18 +7067,18 @@ void NiCamera::ResetCamera()
 
 // @f4 0x140a593f0
 namespace ns_BSTValueEvent_HUDEnemyHealthDisplayData_dtor {
-class NiAVObject {
+class BSTValueEvent {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEvent_HUDEnemyHealthDisplayData_dtor(NiAVObject* apArg1)
+void BSTValueEvent_HUDEnemyHealthDisplayData_dtor(BSTValueEvent* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -7928,18 +7924,18 @@ void LocalEventSource::BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEv
 
 // @f4 0x140a59c20
 namespace ns_HUDEnemyHealthDisplayEvent_dtor {
-class NiAVObject {
+class HUDEnemyHealthDisplayEvent {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void HUDEnemyHealthDisplayEvent_dtor(NiAVObject* apArg1)
+void HUDEnemyHealthDisplayEvent_dtor(HUDEnemyHealthDisplayEvent* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }

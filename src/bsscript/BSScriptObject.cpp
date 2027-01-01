@@ -856,6 +856,15 @@ void BSScript::Object::Construct()
 
 // @f4 0x1426ed5a0  bsscript/BSScriptObject.cpp:679
 namespace ns_BSScript_Object_Reset {
+namespace BSScript
+{
+struct Object
+{
+    char pad0[0x8];
+    uint64_t pType; // +0x8
+};
+}
+
 uint64_t BSScript_ObjectTypeInfo_GetVariableCount(uint64_t);
 void BSScript_Variable_Cleanup(uint64_t);
 void BSScript_Object_Construct(uint64_t);
@@ -868,7 +877,7 @@ void BSScript_Object_Reset(uint32_t *self,unsigned int auiRemainingPropsToInit)
   uint64_t value3;
 
   if ((*self & 1) != 0) {
-    variableCount = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount(*(uint64_t *)(self + 2)));
+    variableCount = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount(reinterpret_cast<BSScript::Object*>(self)->pType));
     if (variableCount != 0) {
       value3 = (uint64_t)variableCount;
       value2 = self + 0xc;
@@ -1960,16 +1969,16 @@ void* std_Func_impl_Get_lambda_c4dfd8b8(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_c4dfd8b8
 
 // @f4 0x1426eeb60  VC/functional:515
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_bool_Object();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_bool_Object()
+bool std___Func_class::std_Func_class_Local_bool_Object()
 {
     return _Impl == this;
 }

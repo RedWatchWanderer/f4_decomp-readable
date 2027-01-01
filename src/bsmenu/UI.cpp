@@ -2324,12 +2324,10 @@ bool UI_lambda_b5de1dde_operator_call(uint64_t self, uint64_t arMenu)
     if (static_cast<uint8_t>(callResult311) != 0) {
         const uint64_t callResult411 = IMenu_IsMenuDisplayEnabled(arMenu);
         if (static_cast<uint8_t>(callResult411) != 0) {
-            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self);
-            *reinterpret_cast<uint8_t*>(value501) = 1;
+            *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(self)) = 1;
         }
     }
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self);
-    const uint8_t value661 = *reinterpret_cast<const uint8_t*>(value561);
+    const uint8_t value661 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self));
     return value661 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_UI_lambda_b5de1dde_operator_call
@@ -2858,7 +2856,7 @@ struct IMenu
 	virtual void AdvanceMovie();
 	virtual void PreDisplay();
 	virtual void PostDisplay();
-	virtual bool Query(uint32_t a_kind, void* a_argument);
+	virtual bool PassesRenderConditionText(uint32_t a_kind, void* a_argument);
 
 	void Scaleform_RefCountImpl_AddRef();
 	void Scaleform_RefCountImpl_Release();
@@ -2948,7 +2946,7 @@ void UI::UI_EnumerateMenuStack_lambda_b9571ee6(QueryContext* apfRenderFunc)
 		if (*it)
 			(*it)->Scaleform_RefCountImpl_AddRef();
 		IMenu* listener = *it;
-		if (listener->Query(3, apfRenderFunc->arCustomRenderName))
+		if (listener->PassesRenderConditionText(3, apfRenderFunc->arCustomRenderName))
 			*apfRenderFunc->bFoundAtLeastOneMovieToRender = true;
 		if (*apfRenderFunc->bFoundAtLeastOneMovieToRender)
 		{
@@ -2990,7 +2988,7 @@ public:
     virtual void CanHandleWhenDisabled();
     virtual void OnButtonEventRelease();
     virtual void CacheShaderFXQuadsForRenderer_Impl();
-    virtual void Notify(void* data);                        // 0x88
+    virtual void TransferCachedShaderFXQuadsForRenderer(void* data);                        // 0x88
 };
 
 struct HeldListener
@@ -3038,7 +3036,7 @@ void UI::UI_EnumerateMenuStack_lambda_cac9fe86(Event* apfRenderFunc)
         if (listener->Accepts(3, apfRenderFunc->arCustomRenderName))
         {
             *apfRenderFunc->bFoundAtLeastOneMovieToRender = true;
-            listener->Notify(apfRenderFunc->arCustomRenderName);
+            listener->TransferCachedShaderFXQuadsForRenderer(apfRenderFunc->arCustomRenderName);
         }
         Scaleform_RefCountImpl_Release(listener);
     }
@@ -3151,7 +3149,7 @@ public:
     virtual void MenuSlot3();
     virtual void MenuSlot4();
     virtual void MenuSlot5();
-    virtual void Render();
+    virtual void PostDisplay();
     virtual bool ShouldRender(int stage, const BSFixedString& name);
     bool IsMenuDisplayEnabled() const;
 };
@@ -3192,7 +3190,7 @@ void UI_EnumerateMenuStack_lambda_fbafdd68(UI* ui)
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         if (item->ShouldRender(6, BSFixedString_QEmptyString_empty) && item->IsMenuDisplayEnabled())
-            item->Render();
+            item->PostDisplay();
         item->Release();
     }
     MenuStackRWLock.UnlockRead();
@@ -4415,12 +4413,12 @@ extern "C" {
     void BSFixedString_ctor_2(void* this_ptr);
 }
 
-struct BSFixedString {
+struct MenuModeChangeEvent {
     uint64_t MenuName;
     uint8_t bEnteringMenuMode;
 };
 
-BSFixedString* MenuModeChangeEvent_ctor(BSFixedString* self, void* arName, bool abEnteringMenuMode) {
+MenuModeChangeEvent* MenuModeChangeEvent_ctor(MenuModeChangeEvent* self, void* arName, bool abEnteringMenuMode) {
     BSFixedString_ctor_2(self);
     self->bEnteringMenuMode = abEnteringMenuMode;
     return self;
@@ -4433,12 +4431,12 @@ extern "C" {
     void BSFixedString_ctor_2(void* this_ptr);
 }
 
-struct BSFixedString {
+struct MenuOpenCloseEvent {
     uint64_t MenuName;
     uint8_t bOpening;
 };
 
-BSFixedString* MenuOpenCloseEvent_ctor(BSFixedString* self, void* arName, bool abOpening) {
+MenuOpenCloseEvent* MenuOpenCloseEvent_ctor(MenuOpenCloseEvent* self, void* arName, bool abOpening) {
     BSFixedString_ctor_2(self);
     self->bOpening = abOpening;
     return self;
@@ -4974,7 +4972,7 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_dtor(uint64_t self)
 {
-    const uint64_t oldMenu = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t oldMenu =reinterpret_cast<const uint64_t&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,UIMenuEntry>*>(self)->Value.spMenu);
     if (oldMenu == 0) {
         return BSFixedString_dtor(self);
     }
@@ -5254,21 +5252,19 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Add(Object* apTh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
-	unsigned __int64 v3 = aValue->pObject;
-	if (v3)
+	if (aValue->pObject)
 	{
-	Scaleform_RefCountImpl_AddRef(v3);
+	Scaleform_RefCountImpl_AddRef(aValue->pObject);
 	}
 	v2->u0 = aValue->pObject;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Add
 
@@ -5301,21 +5297,19 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add(Object* apTh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
-	unsigned __int64 v3 = aValue->pObject;
-	if (v3)
+	if (aValue->pObject)
 	{
-	Scaleform_RefCountImpl_AddRef(v3);
+	Scaleform_RefCountImpl_AddRef(aValue->pObject);
 	}
 	v2->u0 = aValue->pObject;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add
 

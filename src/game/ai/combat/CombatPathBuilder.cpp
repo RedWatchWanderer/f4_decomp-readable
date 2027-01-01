@@ -70,6 +70,7 @@
 #include "layout/CombatMathUtilities_GenericShape.h"
 #include "layout/CombatPathBuilder.h"
 #include "BSTArray.inl"
+#include "Actor.h"
 
 // @f4 0x1411e2870  bsmain/BSModelDB.h:365
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -2135,15 +2136,11 @@ void CombatPathBuilder::RetryPathSearch(unsigned int auiStage)
 namespace ns_CombatPathBuilder_GetTargetRadius {
 float CombatPathBuilder_GetTargetRadius(layout::CombatPathBuilder* self)
 {
-    layout::BSPathingSolution* value1 = self->spSolution.pPtr;
-    const uint8_t value2 = value1->bRequestGoalUnused;
-    if (value2 != 0) {
-        const float value3 = 10.0f;
-        return value3;
+    if (self->spSolution.pPtr->bRequestGoalUnused != 0) {
+        return 10.0f;
     }
     const uint64_t value3 = reinterpret_cast<uint64_t>(self->spRequest.pPtr);
-    const float value4 = *reinterpret_cast<const float*>(value3 + 0x8c);
-    return value4;
+    return *reinterpret_cast<const float*>(value3 + 0x8c);
 }
 }   // namespace ns_CombatPathBuilder_GetTargetRadius
 
@@ -7193,14 +7190,14 @@ struct CheckNavmeshPathFilter
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
-    void CanCrossEdge();
+    bool CanCrossEdge();
 };
 
-void CombatPathingSearchPolicyStandard_CanCrossEdge(void*);
+bool CombatPathingSearchPolicyStandard_CanCrossEdge(void*);
 
-void CheckNavmeshPathFilter::CanCrossEdge()
+bool CheckNavmeshPathFilter::CanCrossEdge()
 {
-    CombatPathingSearchPolicyStandard_CanCrossEdge(&m8);
+    return CombatPathingSearchPolicyStandard_CanCrossEdge(&m8);
 }
 }   // namespace ns_CheckNavmeshPathFilter_CanCrossEdge
 
@@ -8115,11 +8112,11 @@ uint16_t BSPathingRequest::BSPathingRequest_GetRetryCount()
 
 // @f4 0x1411ebbd0  game/ai/combat/CombatPathUtilities.h:286
 namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType {
-void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
+unsigned int CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
 
-void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType(void)
+unsigned int CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType(void)
 {
-    CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
+    return CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
 }
 }   // namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType
 
@@ -8150,7 +8147,7 @@ uint64_t CombatEventSource_NotifyInternal_CombatPathTeleportEvent(uint64_t, uint
 
 void CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage(uint64_t self, uint64_t apActor)
 {
-    const uint64_t combatController = *reinterpret_cast<const uint64_t*>(apActor + 0x328);
+    const uint64_t combatController =reinterpret_cast<const uint64_t&>(reinterpret_cast<Actor*>(apActor)->pCombatController);
     if (combatController == 0) {
         return;
     }

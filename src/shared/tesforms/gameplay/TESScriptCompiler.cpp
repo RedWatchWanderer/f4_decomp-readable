@@ -3697,7 +3697,7 @@ uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 uint64_t SCRIPT_WORD_ctor(SCRIPT_WORD* self)
 {
     self->uiRefObjectIndex = 0;
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self) + 0x208) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(&self->pText[0] + 0x208) = static_cast<uint64_t>(0);
     self->cVariableType = static_cast<uint8_t>(0);
     self->pForm = 0;
     memset_2(reinterpret_cast<uint64_t>(self), 0, 0x200);
@@ -4055,7 +4055,6 @@ uint32_t FindObjectTypeHelper_VisitFactory(uint64_t self, uint64_t arFactory)
     const uint64_t textToMatch = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(textToMatch), reinterpret_cast<const char*>(callResult1)));
     if (callResult2 == 0) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arFactory);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(arFactory)->GetObjectType();
         *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(callResult3);
         return BSContainer::Stop;

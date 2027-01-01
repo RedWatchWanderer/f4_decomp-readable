@@ -59,7 +59,8 @@ struct BSSpinLock {
 };
 
 enum FIGHT_REACTION {
-    FIGHT_REACTION_NEUTRAL = 4
+    FIGHT_REACTION_NEUTRAL,
+    FIGHT_REACTION_COUNT = 4
 };
 
 typedef float AITimeStamp;
@@ -88,7 +89,7 @@ public:
 ActorKnowledge::ActorKnowledge()
     : hOwner()
     , hTarget()
-    , eFactionFightReaction(FIGHT_REACTION_NEUTRAL)
+    , eFactionFightReaction(FIGHT_REACTION_COUNT)
     , fShouldAttackTargetTimeStamp(-FLT_MAX)
     , fDamagePerSecond(-FLT_MAX)
     , spDetectionState()

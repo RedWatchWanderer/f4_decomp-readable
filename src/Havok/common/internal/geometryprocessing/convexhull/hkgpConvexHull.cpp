@@ -221,7 +221,7 @@ void hkgpConvexHull_dtor(uint64_t *self)
 {
   int64_t memoryRouter;
 
-  int64_t value1 = self[2];
+  int64_t value1 = reinterpret_cast<uint64_t&>(reinterpret_cast<hkgpConvexHull*>(self)->m_data);
   *self = reinterpret_cast<uint64_t>(hkgpConvexHull_vftable);
   if (value1 != 0) {
     hkgpConvexHullImpl_dtor((uint64_t)(value1));
@@ -1424,10 +1424,10 @@ class hkgpConvexHull
 {
 public:
     void getWidthBounds(hkSimdFloat32& minWidth, hkSimdFloat32& maxWidth) const;
-    hkSimdFloat32 getMaxWidth() const;
+    hkSimdFloat32 getMinWidth() const;
 };
 
-hkSimdFloat32 hkgpConvexHull::getMaxWidth() const
+hkSimdFloat32 hkgpConvexHull::getMinWidth() const
 {
     hkSimdFloat32 widths[2];
     getWidthBounds(widths[0], widths[1]);
@@ -5241,6 +5241,7 @@ void* hkAllocateStack_hkMxVector_4(int n)
 
 // @f4 0x141821900  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_VertexInfo {
+struct VertexInfo;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -5250,7 +5251,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
 
 // src: PC_PDB_2019 0x141821900
-void hkDeallocateStack_VertexInfo(hkbGeneratorOutput* ptr, int n) {
+void hkDeallocateStack_VertexInfo(VertexInfo* ptr, int n) {
     int bytes = (n * 48 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree(ptr, bytes);
@@ -10209,8 +10210,8 @@ struct hkMemoryAllocator;
 struct Object
 {
     uint8_t pad0[0x1008];
-    Object2* m1008; // +0x1008
-    Object4* m1010; // +0x1010
+    Object2* m_links_0; // +0x1008
+    Object4* m_links_1; // +0x1010
 };
 
 struct Object2
@@ -10241,17 +10242,17 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkGeometryProcessing_PoolAllocator_releasePool_Triangle(hkGeometryProcessing_PoolAllocator* apArg1, Object* pool)
 {
-    if (pool->m1008 != 0)
+    if (pool->m_links_0 != 0)
     {
-        pool->m1008->m1010 = pool->m1010;
+        pool->m_links_0->m1010 = pool->m_links_1;
     }
     else
     {
-        apArg1->m_firstPool = pool->m1010;
+        apArg1->m_firstPool = pool->m_links_1;
     }
-    if (pool->m1010 != 0)
+    if (pool->m_links_1 != 0)
     {
-        pool->m1010->m1008 = pool->m1008;
+        pool->m_links_1->m1008 = pool->m_links_0;
     }
     ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(pool, 0x1020);
 }

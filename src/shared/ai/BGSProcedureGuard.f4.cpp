@@ -249,7 +249,7 @@ public:
     virtual void UnmappedLocationFunction15();
     virtual void UnmappedLocationFunction16();
     virtual void UnmappedLocationFunction17();
-    virtual BSPointerHandle<TESObjectREFR> GetReference() const;
+    virtual BSPointerHandle<TESObjectREFR> GetAsRef() const;
 };
 
 // src: PC_PDB_2019 0x1406a2310 and 0x1406a2610.
@@ -323,7 +323,7 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
         }
     }
 
-    BSPointerHandle<TESObjectREFR> hguardedRef = pWarnAndAttackArea->GetReference();
+    BSPointerHandle<TESObjectREFR> hguardedRef = pWarnAndAttackArea->GetAsRef();
     NiPointer<TESObjectREFR> spguardedRef;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hguardedRef, spguardedRef);
     if (spguardedRef) {

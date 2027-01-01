@@ -2289,22 +2289,22 @@ template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<AnimationSpeedConto
 
 // @f4 0x1416edfb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_float_AnimationSpeedInformationTypes_RequestedSpeed(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_float_AnimationSpeedInformationTypes_RequestedSpeed(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_float_AnimationSpeedInformationTypes_RequestedSpeed(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

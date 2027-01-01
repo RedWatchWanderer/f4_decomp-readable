@@ -878,17 +878,8 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
     __int64 v1010;
     __int64 sptarget;
     __int64 v1011;
-    __int64 v1012;
     __int64 v1017;
-    __int64 v1026;
-    __int64 v1027;
-    __int64 v1043;
-    int v1048;
     __int64 v1057;
-    unsigned int v1058;
-    __int64 v1060;
-    float v1073;
-    __int64 v1074;
     __int64 v1075;
 
     {
@@ -909,20 +900,14 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
               t4 = (__int64)&*(int*)((char*)(v1010) + 40);
               t6 = (int)_InterlockedIncrement((long*)(t4));
               v1011 = (__int64)"KillActor";
-              v1012 = (__int64)&lframe;
-              v1017 = BSFixedString_ctor_char(v1012, v1011);
-              v1026 = (__int64)&funused;
-              v1027 = (__int64)&sptarget;
-              GetTimesForClipFromEventOnActor_NiPointer_Actor(v1027, v1017, arHitFrameSec, v1026);
-              v1043 = (__int64)&lframe;
-              v1048 = BSFixedString_dtor(v1043);
+              v1017 = BSFixedString_ctor_char((__int64)&lframe, v1011);
+              GetTimesForClipFromEventOnActor_NiPointer_Actor((__int64)&sptarget, v1017, arHitFrameSec, (__int64)&funused);
+              BSFixedString_dtor((__int64)&lframe);
               v1057 = v1010 + (__int64)32;
-              v1058 = (unsigned int)(-1);
               t14 = (__int64)&*(int*)((char*)(v1057) + 8);
               v1001 = (unsigned int)_InterlockedDecrement((long*)(t14));
               t16 = (unsigned int)(v1001) & (unsigned int)1023;
               if (t16 == (unsigned int)0) {
-                  v1060 = *(__int64*)((char*)(v1057));
                   v1001 = ((NiRefObject*)(v1057))->DeleteThis();
               }
               if (v1006 != ((float*)arHitFrameSec)[0]) { ret_p2 = (unsigned char)1; {
@@ -931,12 +916,10 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
           }
       }
       if (abAutomaticMelee != (unsigned char)0) {
-          v1073 = *(float*)fVATSCameraAutoMeleeHitTimeSec_uValue_str;
-          ((float*)arHitFrameSec)[0] = v1073;
+          ((float*)arHitFrameSec)[0] = *(float*)fVATSCameraAutoMeleeHitTimeSec_uValue_str;
       } else {
-          v1074 = (__int64)&funused;
           v1075 = (__int64)FixedStrings_strHitFrame;
-          v1001 = GetTimesForClipFromEventOnActor_NiPointer_Actor(arVATSAttacker, v1075, arHitFrameSec, v1074);
+          v1001 = GetTimesForClipFromEventOnActor_NiPointer_Actor(arVATSAttacker, v1075, arHitFrameSec, (__int64)&funused);
       }
     }
     ret_p2 = (unsigned char)(v1006 != ((float*)arHitFrameSec)[0]);

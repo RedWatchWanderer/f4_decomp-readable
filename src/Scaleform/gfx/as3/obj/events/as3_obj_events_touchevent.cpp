@@ -6392,6 +6392,27 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_events_ActivityEvent_ctor(ActivityEvent* 
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_ActivityEvent_ctor
 
 // @f4 0x1422166a0  Scaleform/gfx/as3/obj/events/as3_obj_events_activityevent.cpp:56
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Classes
+{
+namespace fl_events
+{
+struct ActivityEvent
+{
+    char pad0[0x50];
+    uint64_t ACTIVITY; // +0x50
+};
+}
+}
+}
+}
+}
+
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
@@ -6399,7 +6420,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_ctor(uint64_t *self
 {
   Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_vftable);
-  self[10] = (uint64_t)"activity";
+  reinterpret_cast<Scaleform::GFx::AS3::Classes::fl_events::ActivityEvent*>(self)->ACTIVITY = (uint64_t)"activity";
   return self;
 }
 
@@ -7900,7 +7921,7 @@ struct Value
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t field10;
-    uint64_t field18;
+    uint64_t value_VS__2;
 };
 
 struct Listener
@@ -7909,9 +7930,9 @@ struct Listener
     uint32_t unk04;
     uint32_t flags;
     uint32_t unk0c;
-    uint64_t field10;
+    uint64_t mFunction_Bonus;
     uint64_t field18;
-    uint64_t field20;
+    uint64_t mFunction_value_VS__2;
 };
 
 void Scaleform_GFx_AS3_Value_AddRefInternal(Value* source);
@@ -7921,9 +7942,9 @@ Listener* Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Listener_ctor_ui
 {
     destination->value = p;
     destination->flags = v->Flags;
-    destination->field10 = v->Bonus;
+    destination->mFunction_Bonus = v->Bonus;
     destination->field18 = v->field10;
-    destination->field20 = v->field18;
+    destination->mFunction_value_VS__2 = v->value_VS__2;
 
     uint32_t flags = v->Flags;
     if ((int)(flags & 0x1f) > 9) {

@@ -84,11 +84,6 @@ void BSSystemUtilitiesStrings_Destroy(BSSystemUtilitiesStrings* array)
 }   // namespace ns_BSSystemUtilitiesStrings_Destroy
 
 // @f4 0x14292d5d0  bssystemutilities/BSSystemUtilitiesStrings.cpp:69
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
 
 struct BSSystemUtilitiesStrings {
     void* header;
@@ -103,16 +98,12 @@ void BSSystemUtilitiesStrings::SetString(int aeType, const char* apcString)
     char*& slot = strings[aeType];
     char* old = slot;
     if (old) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, false);
+        MemoryManager::Instance().Deallocate(old, false);
         slot = 0;
     }
     if (apcString) {
         size_t isize = strlen(apcString) + 1;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        slot = static_cast<char*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, isize, 0, false));
+        slot = static_cast<char*>(MemoryManager::Instance().Allocate(isize, 0, false));
         memset(slot, 0, isize);
         strcpy_s(slot, isize, apcString);
     }

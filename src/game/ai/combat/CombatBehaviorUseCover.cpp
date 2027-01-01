@@ -1781,6 +1781,11 @@ void CombatBehaviorFindCover_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 // @f4 0x1411bd530  game/ai/combat/CombatBehaviorUseCover.cpp:1123
 namespace ns_CombatBehaviorFindCover_LoadGame {
 // src: PC_PDB_2019 0x1411bd530 (declaration types; members are read and written at byte offsets)
+struct CombatBehaviorFindCover
+{
+    uint64_t spPath; // +0x0
+};
+
 
 uint8_t* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(uint8_t*);
 uint8_t* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(uint8_t*);
@@ -1795,7 +1800,7 @@ void CombatBehaviorFindCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBuffer)
     uint8_t* v3;
     uint8_t* v4;
     uint8_t* combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    uint64_t t1 = *(uint64_t*)(self);
+    uint64_t t1 = reinterpret_cast<CombatBehaviorFindCover*>(self)->spPath;
     if (t1 != (uint64_t)combatObjectSaveLoadManager) {
         if ((uint64_t)combatObjectSaveLoadManager != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager + 0x8));
@@ -1803,7 +1808,7 @@ void CombatBehaviorFindCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBuffer)
         } else {
             v0 = 0;
         }
-        *(uint64_t*)(self) = (uint64_t)v0;
+        reinterpret_cast<CombatBehaviorFindCover*>(self)->spPath = (uint64_t)v0;
         if (t1 != (uint64_t)0) {
             ((NiRefObject *)t1)->DecRefCount();
         }
@@ -2296,6 +2301,11 @@ void CombatBehaviorCoverRush::StartPath() {
 
 // @f4 0x1411bf9b0  game/ai/combat/CombatBehaviorUseCover.cpp:1553
 namespace ns_CombatBehaviorCoverPairedRush_SaveGame {
+struct CombatBehaviorCoverPairedRush
+{
+    void* spPath; // +0x0
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorCoverPairedRush;
 void AITimer_SaveGame(void*, void*);
@@ -2303,7 +2313,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 
 void CombatBehaviorCoverPairedRush_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<CombatBehaviorCoverPairedRush*>(apArg1)->spPath);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 8, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorCoverPairedRush_SaveGame
@@ -2547,13 +2557,13 @@ public:
     virtual void Start();
 };
 
-struct CombatBehaviorCoverRush {
+struct CombatBehaviorCoverPairedRush {
     CombatPath* spPath;
     void CombatBehaviorCoverPairedRush_StartPath();
 };
 
 // src: PC_PDB_2019 0x1411bfa50
-void CombatBehaviorCoverRush::CombatBehaviorCoverPairedRush_StartPath() {
+void CombatBehaviorCoverPairedRush::CombatBehaviorCoverPairedRush_StartPath() {
     CombatBehaviorController_pCurrentThread->GetContext<CombatBehaviorContextUseCover>()->ClearCover();
 
     CombatController_ClearStance(CombatBehaviorController_pCurrentThread->pHolder->pCombatController);
@@ -3503,7 +3513,6 @@ int32_t CombatBehaviorUseCover_lambda_89ff3d09_operator_call(void** owner)
 // @f4 0x1411c3560  game/ai/combat/CombatBehaviorUseCover.cpp:195
 namespace ns_CombatBehaviorMoveInCover_Initialize {
 struct CombatBehaviorMoveInCover;
-struct MemoryManager;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -3536,10 +3545,6 @@ inline void CombatBehaviorTree::TreeBuilder::Release() {
     BSTArrayHeapAllocator_dtor(this);
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void CombatBehaviorTreeNode_ctor(TreeNode*);
 CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder*, const char*, TreeNode*);
 CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder*, CombatBehaviorTree::TreeBuilder*);
@@ -3554,9 +3559,7 @@ int FormatTextBuffer(char*, size_t, const char*, ...);
 
 template<class T>
 inline T* AllocateNode() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return static_cast<T*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(T), 0, false));
+    return static_cast<T*>(MemoryManager::Instance().Allocate(sizeof(T), 0, false));
 }
 
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorForceSuccess_vftable;
@@ -6480,11 +6483,11 @@ struct CombatPath;
 struct CombatPathingSearchPolicyStandard;
 struct PathingSearchPolicy;
 
-CombatPath* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2(CombatPathBuilder* builder, const CombatTarget& target,
+CombatPath* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2(Actor* apActor, const CombatPathingGoalPolicyFindFlankCover& arGoalPolicy,
                           const CombatPathingSearchPolicyStandard& request, const CombatPathDestinationNone& destination,
                           const PathingSearchPolicy& policy);
 
-CombatPath* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover(CombatPathBuilder* apActor, const CombatTarget& arGoalPolicy,
+CombatPath* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover(Actor* apActor, const CombatPathingGoalPolicyFindFlankCover& arGoalPolicy,
                        const CombatPathingSearchPolicyStandard& arSearchPolicy, const PathingSearchPolicy& aParameters)
 {
     CombatPathDestinationNone destination;
@@ -10455,19 +10458,19 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 
 // @f4 0x1411c9ce0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCover>.  src: RTTI
 extern const void* const CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeCreateContextNode {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_ctor();
+    CombatBehaviorTreeCreateContextNode* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeCreateContextNode* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_ctor()
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCover> constructor.
+CombatBehaviorTreeCreateContextNode* CombatBehaviorTreeCreateContextNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_vftable;
@@ -10566,19 +10569,19 @@ Object* CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorWaitBehindCover(Object*
 
 // @f4 0x1411c9dd0
 namespace ns_CombatBehaviorTreeNodeObject_ctor_RandomChoiceChildSelector {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<RandomChoiceChildSelector> >.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_vftable_RandomChoiceChildSelector[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_ctor_RandomChoiceChildSelector();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_ctor_RandomChoiceChildSelector();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_RandomChoiceChildSelector()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<RandomChoiceChildSelector> > constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_ctor_RandomChoiceChildSelector()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_vftable_RandomChoiceChildSelector;
@@ -10588,19 +10591,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_Rand
 
 // @f4 0x1411c9e00
 namespace ns_CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFallbackSelector_RandomChanceChildSelector {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorFallbackSelector<RandomChanceChildSelector> >.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFallbackSelector_RandomChanceChildSelector[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFallbackSelector_RandomChanceChildSelector();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFallbackSelector_RandomChanceChildSelector();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFallbackSelector_RandomChanceChildSelector()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorFallbackSelector<RandomChanceChildSelector> > constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFallbackSelector_RandomChanceChildSelector()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFallbackSelector_RandomChanceChildSelector;
@@ -10610,19 +10613,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_Comb
 
 // @f4 0x1411c9e30
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorAttackFromCover>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorAttackFromCover> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_vftable;
@@ -10632,19 +10635,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411c9e60
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorBlindFireFromCover>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorBlindFireFromCover> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_vftable;
@@ -10654,19 +10657,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411c9e90
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorChangeCoverDirection>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorChangeCoverDirection> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_vftable;
@@ -10676,19 +10679,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411c9ec0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorChangeCoverPosition>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorChangeCoverPosition> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_vftable;
@@ -10698,19 +10701,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411c9ef0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorChangeCoverStance>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorChangeCoverStance> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_vftable;
@@ -10720,19 +10723,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411c9f20
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorCoverAdvance>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorCoverAdvance> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_vftable;
@@ -10742,19 +10745,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411c9f50
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorCoverFlank>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorCoverFlank> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_vftable;
@@ -10764,19 +10767,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411c9f80
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorCoverPairedRush>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorCoverPairedRush> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_vftable;
@@ -10786,19 +10789,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411c9fb0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorCoverRush>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorCoverRush> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_vftable;
@@ -10808,19 +10811,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411c9fe0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorFindCover>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorFindCover> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_vftable;
@@ -10830,19 +10833,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411ca010
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorIgnoreFailure>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorIgnoreFailure> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_vftable;
@@ -10852,19 +10855,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411ca040
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorLoop_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorLoop>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorLoop_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorLoop_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorLoop_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorLoop_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorLoop> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorLoop_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorLoop_vftable;
@@ -10874,19 +10877,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411ca070
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorWaitBehindCover>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorWaitBehindCover> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_vftable;
@@ -10896,19 +10899,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1411ca0a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_RandomChoiceChildSelector {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomChoiceChildSelector> >.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_RandomChoiceChildSelector[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor_RandomChoiceChildSelector();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_ctor_RandomChoiceChildSelector();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_RandomChoiceChildSelector()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomChoiceChildSelector> > constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_ctor_RandomChoiceChildSelector()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_RandomChoiceChildSelector;
@@ -10918,19 +10921,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_
 
 // @f4 0x1411ca0d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFallbackSelector_RandomChanceChildSelector {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector> >.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorFallbackSelector_RandomChanceChildSelector[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFallbackSelector_RandomChanceChildSelector();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFallbackSelector_RandomChanceChildSelector();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFallbackSelector_RandomChanceChildSelector()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector> > constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFallbackSelector_RandomChanceChildSelector()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorFallbackSelector_RandomChanceChildSelector;
@@ -10940,19 +10943,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_
 
 // @f4 0x1411ca100
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_vftable;
@@ -10962,19 +10965,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1411ca130
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorBlindFireFromCover[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorBlindFireFromCover;
@@ -10984,19 +10987,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1411ca160
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverDirection_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorChangeCoverDirection[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverDirection_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverDirection_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverDirection_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverDirection_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorChangeCoverDirection;
@@ -11006,19 +11009,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1411ca190
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverPosition_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorChangeCoverPosition[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverPosition_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverPosition_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverPosition_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverPosition_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorChangeCoverPosition;
@@ -11028,19 +11031,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1411ca1c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_vftable;
@@ -11050,19 +11053,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1411ca1f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_vftable;
@@ -11072,19 +11075,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1411ca220
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_vftable;
@@ -11121,19 +11124,19 @@ CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>::CombatBehaviorT
 
 // @f4 0x1411ca280
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_vftable;
@@ -11172,19 +11175,19 @@ template class CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>;
 
 // @f4 0x1411ca2e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_vftable;
@@ -11194,19 +11197,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1411ca310
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_vftable;
@@ -11216,19 +11219,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1411ca340
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_vftable;
@@ -11478,21 +11481,21 @@ CombatNavmeshSearchT* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlank
 
 // @f4 0x1411ca580  game/ai/combat/CombatTunnelPath.inl:96
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindFlankCover {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>.  src: RTTI
 extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFindFlankCover[];
 
-struct CombatInventoryItem {
+struct CombatNavmeshSearchTunnel {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindFlankCover(CombatPathBuilder* apBuilder,
+    CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindFlankCover(CombatPathBuilder* apBuilder,
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item, CombatPathBuilder*,
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchTunnel* self, CombatPathBuilder*,
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindFlankCover(CombatPathBuilder* apBuilder,
+// src: RTTI - CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard> constructor.
+CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindFlankCover(CombatPathBuilder* apBuilder,
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
     CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
@@ -11503,22 +11506,22 @@ CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatP
 
 // @f4 0x1411ca5b0  game/ai/combat/CombatPathBuilder.h:175
 namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindFlankCover {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>.  src: RTTI
 extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindFlankCover[];
 
-struct CombatInventoryItem {
+struct CombatPathBuilderT {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindFlankCover(
+    CombatPathBuilderT* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindFlankCover(
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
     const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
 };
 // Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatInventoryItem* item, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+void CombatPathBuilderOpen_ctor(CombatPathBuilderT* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
     const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindFlankCover(
+// src: RTTI - CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard> constructor.
+CombatPathBuilderT* CombatPathBuilderT::CombatPathBuilderT_ctor_CombatPathingGoalPolicyFindFlankCover(
     const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
     const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
@@ -12088,36 +12091,60 @@ RecordArray* CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextCover(R
 
 // @f4 0x1411cac90
 namespace ns_CombatBehaviorAttackFromCover_ctor {
+struct CombatBehaviorAttackFromCover
+{
+    char pad0[0x4];
+    uint32_t WaitTimer_fStartTime; // +0x4
+    uint32_t WaitTimer_fTargetTime; // +0x8
+    uint32_t AttackTimer_fStartTime; // +0xC
+    uint32_t AttackTimer_fTargetTime; // +0x10
+    char pad14[0x4];
+    uint64_t spPath; // +0x18
+};
+
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(uint64_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatActorHitEvent(uint64_t);
 
 uint64_t CombatBehaviorAttackFromCover_ctor(uint64_t self)
 {
+    CombatBehaviorAttackFromCover* pThis = reinterpret_cast<CombatBehaviorAttackFromCover*>(self);
     CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((self + 1));
     CombatBehaviorEventSink_ctor_CombatActorHitEvent(self + 0x2);
-    *reinterpret_cast<uint32_t*>(self + 0x4) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0xff7fffffu;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
+    pThis->WaitTimer_fStartTime = 0xff7fffffu;
+    pThis->WaitTimer_fTargetTime = 0xff7fffffu;
+    pThis->AttackTimer_fStartTime = 0xff7fffffu;
+    pThis->AttackTimer_fTargetTime = 0xff7fffffu;
+    pThis->spPath = 0;
     return self;
 }
 }   // namespace ns_CombatBehaviorAttackFromCover_ctor
 
 // @f4 0x1411cace0
 namespace ns_CombatBehaviorBlindFireFromCover_ctor {
+struct CombatBehaviorBlindFireFromCover
+{
+    char pad0[0x4];
+    uint32_t WaitTimer_fStartTime; // +0x4
+    uint32_t WaitTimer_fTargetTime; // +0x8
+    uint32_t AttackTimer_fStartTime; // +0xC
+    uint32_t AttackTimer_fTargetTime; // +0x10
+    char pad14[0x4];
+    uint64_t spPath; // +0x18
+};
+
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(uint64_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatActorHitEvent(uint64_t);
 
 uint64_t CombatBehaviorBlindFireFromCover_ctor(uint64_t self)
 {
+    CombatBehaviorBlindFireFromCover* pThis = reinterpret_cast<CombatBehaviorBlindFireFromCover*>(self);
     CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((self + 1));
     CombatBehaviorEventSink_ctor_CombatActorHitEvent(self + 0x2);
-    *reinterpret_cast<uint32_t*>(self + 0x4) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0xff7fffffu;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
+    pThis->WaitTimer_fStartTime = 0xff7fffffu;
+    pThis->WaitTimer_fTargetTime = 0xff7fffffu;
+    pThis->AttackTimer_fStartTime = 0xff7fffffu;
+    pThis->AttackTimer_fTargetTime = 0xff7fffffu;
+    pThis->spPath = 0;
     return self;
 }
 }   // namespace ns_CombatBehaviorBlindFireFromCover_ctor

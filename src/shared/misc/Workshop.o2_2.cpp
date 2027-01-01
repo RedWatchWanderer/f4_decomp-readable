@@ -4126,7 +4126,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8;
+    int uiActiveEntry;
     unsigned int uiAllocatedSize;
     void* pRoot;
     Object2* pAvailNodes;
@@ -4223,7 +4223,7 @@ int BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(Object* arKey, void* arValue, void
         value9->m28 = tmp3.pNode;
         arKey->pRoot = value9;
     }
-    arKey->m8 += tmp2.uiUniqueKey;
+    arKey->uiActiveEntry += tmp2.uiUniqueKey;
     return result2;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet
@@ -4457,8 +4457,7 @@ uint64_t TESObjectCELL_StaticNode()
 {
     layout::NiNode* callResult1 = TESObjectCELL_Get3D();
     if (callResult1 != 0) {
-        const uint16_t value2 = callResult1->m_kChildren.m_usSize;
-        if (!(static_cast<uint16_t>(3) >= value2)) {
+        if (!(static_cast<uint16_t>(3) >= callResult1->m_kChildren.m_usSize)) {
             layout::NiPointer_NiAVObject* value3 = callResult1->m_kChildren.m_pBase;
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x18);
             return value4;

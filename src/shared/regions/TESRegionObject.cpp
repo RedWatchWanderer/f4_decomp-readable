@@ -20,21 +20,14 @@
 namespace ns_TESRegionObject_AddToSaveArray {
 // src: PC_PDB_2019 0x1402945a0 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
-uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
 void TESRegionObject_AddToSaveArray(uint8_t*, uint8_t*, int32_t);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void memcpy_2(uint8_t*, uint64_t, int64_t);
 
 struct Slot52 {
     uint8_t b[52];
     static void* operator new[](size_t sz)
     {
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
@@ -59,10 +52,7 @@ void TESRegionObject_AddToSaveArray(uint8_t* self, uint8_t* apData, int32_t aiPa
             t3 = *(uint32_t*)(apData + 0xc);
             *(uint64_t*)(apData) = (uint64_t)r2;
             memcpy_2(r2, pTemp, ((int64_t)t3 * (int64_t)0x34));
-            if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)pTemp, false);
+            MemoryManager::Instance().Deallocate((uint8_t*)pTemp, false);
         }
         islot = *(int32_t*)(apData + 0xc);
         *(uint16_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x4) = (uint16_t)aiParentIndex;
@@ -229,8 +219,7 @@ uint64_t TESRegionObject_ConstrainData();
 uint8_t TESRegionObject_SetCluster(layout::TESRegionObject* self, uint64_t acCluster)
 {
     if (!(static_cast<uint8_t>(acCluster) > 0x64)) {
-        const uint8_t value1 = self->Data.cCluster;
-        if (static_cast<uint8_t>(acCluster) != value1) {
+        if (static_cast<uint8_t>(acCluster) != self->Data.cCluster) {
             self->Data.cCluster = static_cast<uint8_t>(acCluster);
             TESRegionObject_ConstrainData();
             return 1;
@@ -400,10 +389,8 @@ uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetParentRadius(layout::TESRegionObject* self, uint64_t asParentRadius)
 {
-    const uint16_t value1 = self->Data.sGenerateNearRadius;
-    if (!(static_cast<uint16_t>(asParentRadius) < value1)) {
-        const uint16_t value2 = self->Data.sParentRadius;
-        if (static_cast<uint16_t>(asParentRadius) != value2) {
+    if (!(static_cast<uint16_t>(asParentRadius) < self->Data.sGenerateNearRadius)) {
+        if (static_cast<uint16_t>(asParentRadius) != self->Data.sParentRadius) {
             self->Data.sParentRadius = static_cast<uint16_t>(asParentRadius);
             TESRegionObject_ConstrainData();
             return 1;
@@ -419,8 +406,7 @@ uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetGenerateNearRadius(layout::TESRegionObject* self, uint64_t asGenerateNearRadius)
 {
-    const uint16_t value1 = self->Data.sGenerateNearRadius;
-    if (static_cast<uint16_t>(asGenerateNearRadius) != value1) {
+    if (static_cast<uint16_t>(asGenerateNearRadius) != self->Data.sGenerateNearRadius) {
         self->Data.sGenerateNearRadius = static_cast<uint16_t>(asGenerateNearRadius);
         TESRegionObject_ConstrainData();
         return 1;

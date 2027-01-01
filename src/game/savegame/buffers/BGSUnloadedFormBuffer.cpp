@@ -167,8 +167,7 @@ uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
     uint32_t esizeType = value2 >> 6;
     uint32_t uidataSize = 0x0;
     LoadGameSizeFromBuffer_char_uint((buffer + 0x2), &uidataSize, esizeType);
-    uint32_t value5 = uidataSize;
-    return value5;
+    return uidataSize;
 }
 
 // @f4 0x140d0aff0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:151

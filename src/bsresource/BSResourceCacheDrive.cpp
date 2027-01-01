@@ -606,8 +606,7 @@ void BSResource_CacheDrive_Task_CleanFilesFromDrive(uint64_t self, uint64_t arCt
     if (cleanFilesList == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
-    uint64_t functor = value2;
+    uint64_t functor = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
     BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(cleanFilesList, reinterpret_cast<uintptr_t>(&functor));
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CleanFilesFromDrive
@@ -1163,7 +1162,7 @@ class Op {
 public:
     virtual ~Op();
     virtual void v08();
-    virtual void Begin(LocalCacheDrive* apDrive);                           // +0x10
+    virtual void OnInit(LocalCacheDrive* apDrive);                           // +0x10
     virtual void OnPacketWrite(LocalCacheDrive* apDrive, uint64_t auiBytes);     // +0x18
     virtual void Finish(LocalCacheDrive* apDrive);                          // +0x20
 
@@ -1229,7 +1228,7 @@ int Task::CopyStreamASync(CacheContext& arCtx, const BSTSmartPointer_BSResource_
     pbuffers[0] = arCtx.pBuffer;
     pbuffers[1] = arCtx.pBuffer + uihalfSize;
 
-    arspOp->Begin(arCtx.rCacheDrive);
+    arspOp->OnInit(arCtx.rCacheDrive);
     result = arFunctor.spSource->StartRead(pbuffers[0], uihalfSize, arFunctor.uiStreamPos);
     if (result == 0) {
         while (remaining) {

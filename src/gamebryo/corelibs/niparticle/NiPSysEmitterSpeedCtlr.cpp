@@ -83,11 +83,11 @@ void NiPSysEmitterSpeedCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c719b0  gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysEmitterSpeedCtlr_IsEqual(void)
+bool NiPSysEmitterSpeedCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c71a70  gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr.cpp:25

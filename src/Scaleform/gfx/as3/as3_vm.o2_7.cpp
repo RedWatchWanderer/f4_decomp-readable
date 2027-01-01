@@ -2145,7 +2145,7 @@ public:
 
 namespace Abc {
     enum MultinameKind : std::uint32_t {
-        MN_Invalid = 0
+        MN_Invalid = 32
     };
 }
 
@@ -8770,91 +8770,91 @@ void* Scaleform_GFx_AS3_AvmButton_ToAvmButttonBase(AvmButton* apArg1)
 
 // @f4 0x1420d8880  Scaleform/gfx/as3/as3_avmdisplayobj.h:116
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_ToAvmButttonBase {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmDisplayObj {
 public:
     virtual int Scaleform_GFx_AS3_AvmDisplayObj_ToAvmButttonBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmDisplayObj_ToAvmButttonBase() {
+int AvmDisplayObj::Scaleform_GFx_AS3_AvmDisplayObj_ToAvmButttonBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_ToAvmButttonBase
 
 // @f4 0x1420d8890  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:56
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmButttonBase {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmDisplayObjContainer {
 public:
     virtual int Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmButttonBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmButttonBase() {
+int AvmDisplayObjContainer::Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmButttonBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmButttonBase
 
 // @f4 0x1420d88b0  Scaleform/gfx/as3/as3_avminteractiveobj.h:75
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmButttonBase {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmInteractiveObj {
 public:
     virtual int Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmButttonBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmButttonBase() {
+int AvmInteractiveObj::Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmButttonBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmButttonBase
 
 // @f4 0x1420d88c0  Scaleform/gfx/as3/as3_avmsprite.h:99
 namespace ns_Scaleform_GFx_AS3_AvmSprite_ToAvmButttonBase {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmSprite {
 public:
     virtual int Scaleform_GFx_AS3_AvmSprite_ToAvmButttonBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmSprite_ToAvmButttonBase() {
+int AvmSprite::Scaleform_GFx_AS3_AvmSprite_ToAvmButttonBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_ToAvmButttonBase
 
 // @f4 0x1420d88f0  Scaleform/gfx/as3/as3_avmtextfield.h:83
 namespace ns_Scaleform_GFx_AS3_AvmTextField_ToAvmButttonBase {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmTextField {
 public:
     virtual int Scaleform_GFx_AS3_AvmTextField_ToAvmButttonBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmTextField_ToAvmButttonBase() {
+int AvmTextField::Scaleform_GFx_AS3_AvmTextField_ToAvmButttonBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_ToAvmButttonBase
 
 // @f4 0x1420d8910  Scaleform/gfx/as3/as3_avmbutton.h:56
 namespace ns_Scaleform_GFx_AS3_AvmButton_ToAvmDispContainerBase {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmButton {
 public:
     virtual int Scaleform_GFx_AS3_AvmButton_ToAvmDispContainerBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmButton_ToAvmDispContainerBase() {
+int AvmButton::Scaleform_GFx_AS3_AvmButton_ToAvmDispContainerBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_ToAvmDispContainerBase
 
 // @f4 0x1420d8930  Scaleform/gfx/as3/as3_avmdisplayobj.h:118
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_ToAvmDispContainerBase {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmDisplayObj {
 public:
     virtual int Scaleform_GFx_AS3_AvmDisplayObj_ToAvmDispContainerBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmDisplayObj_ToAvmDispContainerBase() {
+int AvmDisplayObj::Scaleform_GFx_AS3_AvmDisplayObj_ToAvmDispContainerBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_ToAvmDispContainerBase
@@ -8936,13 +8936,13 @@ template void InstantiateVtable<ThunkOwner>();
 
 // @f4 0x1420d8970  Scaleform/gfx/as3/as3_avminteractiveobj.h:77
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmDispContainerBase_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmInteractiveObj {
 public:
     virtual int Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmDispContainerBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmDispContainerBase() {
+int AvmInteractiveObj::Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmDispContainerBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmDispContainerBase_AS3_All
@@ -9093,13 +9093,13 @@ template void InstantiateVtable<ThunkOwner>();
 
 // @f4 0x1420d89c0  Scaleform/gfx/as3/as3_avmtextfield.h:85
 namespace ns_Scaleform_GFx_AS3_AvmTextField_ToAvmDispContainerBase_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmTextField {
 public:
     virtual int Scaleform_GFx_AS3_AvmTextField_ToAvmDispContainerBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmTextField_ToAvmDispContainerBase() {
+int AvmTextField::Scaleform_GFx_AS3_AvmTextField_ToAvmDispContainerBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_ToAvmDispContainerBase_AS3_All
@@ -9272,7 +9272,7 @@ public:
 
 namespace AS3 {
 
-AvmInteractiveObj* ToAvmInteractiveObj(InteractiveObject* po)
+AvmInteractiveObj* ToAvmDisplayObjContainer(InteractiveObject* po)
 {
     if (!po)
         return 0;
@@ -9456,13 +9456,13 @@ template AvmAdapter<AvmPrimaryBase, AvmSecondaryBase>::AvmAdapter();
 
 // @f4 0x1420d8a90  Scaleform/gfx/as3/as3_avmdisplayobj.h:114
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_ToAvmInteractiveObjBase {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmDisplayObj {
 public:
     virtual int Scaleform_GFx_AS3_AvmDisplayObj_ToAvmInteractiveObjBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmDisplayObj_ToAvmInteractiveObjBase() {
+int AvmDisplayObj::Scaleform_GFx_AS3_AvmDisplayObj_ToAvmInteractiveObjBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_ToAvmInteractiveObjBase
@@ -9900,13 +9900,13 @@ Scaleform::GFx::AS3::AvmSprite* Scaleform::GFx::AS3::ToAvmSprite(Scaleform::GFx:
 
 // @f4 0x1420d8b70  Scaleform/gfx/as3/as3_avmbutton.h:53
 namespace ns_Scaleform_GFx_AS3_AvmButton_ToAvmSpriteBase_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmButton {
 public:
     virtual int Scaleform_GFx_AS3_AvmButton_ToAvmSpriteBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmButton_ToAvmSpriteBase() {
+int AvmButton::Scaleform_GFx_AS3_AvmButton_ToAvmSpriteBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_ToAvmSpriteBase_AS3_All
@@ -9967,26 +9967,26 @@ template void InstantiateVtable<ThunkOwner>();
 
 // @f4 0x1420d8b90  Scaleform/gfx/as3/as3_avmdisplayobj.h:115
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_ToAvmSpriteBase {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmDisplayObj {
 public:
     virtual int Scaleform_GFx_AS3_AvmDisplayObj_ToAvmSpriteBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmDisplayObj_ToAvmSpriteBase() {
+int AvmDisplayObj::Scaleform_GFx_AS3_AvmDisplayObj_ToAvmSpriteBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_ToAvmSpriteBase
 
 // @f4 0x1420d8ba0  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:55
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmSpriteBase_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmDisplayObjContainer {
 public:
     virtual int Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmSpriteBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmSpriteBase() {
+int AvmDisplayObjContainer::Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmSpriteBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmSpriteBase_AS3_All
@@ -10074,13 +10074,13 @@ template AvmAdapter<DisplayObjectInterface>::AvmAdapter();
 
 // @f4 0x1420d8bc0  Scaleform/gfx/as3/as3_avminteractiveobj.h:74
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmSpriteBase_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmInteractiveObj {
 public:
     virtual int Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmSpriteBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmSpriteBase() {
+int AvmInteractiveObj::Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmSpriteBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmSpriteBase_AS3_All
@@ -10243,13 +10243,13 @@ template AvmTextField<AvmInteractiveObj>::AvmTextField();
 
 // @f4 0x1420d8c10  Scaleform/gfx/as3/as3_avmtextfield.h:82
 namespace ns_Scaleform_GFx_AS3_AvmTextField_ToAvmSpriteBase_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmTextField {
 public:
     virtual int Scaleform_GFx_AS3_AvmTextField_ToAvmSpriteBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmTextField_ToAvmSpriteBase() {
+int AvmTextField::Scaleform_GFx_AS3_AvmTextField_ToAvmSpriteBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_ToAvmSpriteBase_AS3_All
@@ -10310,13 +10310,13 @@ template void InstantiateVtable<ThunkOwner>();
 
 // @f4 0x1420d8c30  Scaleform/gfx/as3/as3_avmbutton.h:55
 namespace ns_Scaleform_GFx_AS3_AvmButton_ToAvmTextFieldBase_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmButton {
 public:
     virtual int Scaleform_GFx_AS3_AvmButton_ToAvmTextFieldBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmButton_ToAvmTextFieldBase() {
+int AvmButton::Scaleform_GFx_AS3_AvmButton_ToAvmTextFieldBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_ToAvmTextFieldBase_AS3_All
@@ -10418,26 +10418,26 @@ template AvmObject<AvmObjectInterface>::AvmObject();
 
 // @f4 0x1420d8c50  Scaleform/gfx/as3/as3_avmdisplayobj.h:117
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_ToAvmTextFieldBase {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmDisplayObj {
 public:
     virtual int Scaleform_GFx_AS3_AvmDisplayObj_ToAvmTextFieldBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmDisplayObj_ToAvmTextFieldBase() {
+int AvmDisplayObj::Scaleform_GFx_AS3_AvmDisplayObj_ToAvmTextFieldBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_ToAvmTextFieldBase
 
 // @f4 0x1420d8c60  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:57
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmTextFieldBase_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmDisplayObjContainer {
 public:
     virtual int Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmTextFieldBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmTextFieldBase() {
+int AvmDisplayObjContainer::Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmTextFieldBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_ToAvmTextFieldBase_AS3_All
@@ -10532,13 +10532,13 @@ namespace GFx {
 
 // @f4 0x1420d8c80  Scaleform/gfx/as3/as3_avminteractiveobj.h:76
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmTextFieldBase_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmInteractiveObj {
 public:
     virtual int Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmTextFieldBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmTextFieldBase() {
+int AvmInteractiveObj::Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmTextFieldBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_ToAvmTextFieldBase_AS3_All
@@ -10588,13 +10588,13 @@ template AvmDisplayAdapter<AvmInteractiveInterface>::AvmDisplayAdapter();
 
 // @f4 0x1420d8c90  Scaleform/gfx/as3/as3_avmsprite.h:100
 namespace ns_Scaleform_GFx_AS3_AvmSprite_ToAvmTextFieldBase_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmSprite {
 public:
     virtual int Scaleform_GFx_AS3_AvmSprite_ToAvmTextFieldBase();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmSprite_ToAvmTextFieldBase() {
+int AvmSprite::Scaleform_GFx_AS3_AvmSprite_ToAvmTextFieldBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_ToAvmTextFieldBase_AS3_All
@@ -11674,14 +11674,14 @@ struct Image {
     virtual void a16();
     virtual void a17();
     virtual void a18();
-    virtual void target();
+    virtual void Update();
 };
 struct ImageDelegate {
     char m_pad[0x28];
     Image* pImage;
 };
 
-void Scaleform_Render_ImageDelegate_Update_ImageUpdate(ImageDelegate* self) { self->pImage->target(); }
+void Scaleform_Render_ImageDelegate_Update_ImageUpdate(ImageDelegate* self) { self->pImage->Update(); }
 }   // namespace ns_Scaleform_Render_ImageDelegate_Update_ImageUpdate
 
 // @f4 0x1420daa50  Scaleform/render/Render_Image.h:1511
@@ -12387,10 +12387,9 @@ Result0* Scaleform_Render_Text_TextFormat_GetFontHandle(unsigned __int64);
 unsigned char Scaleform_GFx_AS3_MovieRoot_UnloadMovie_TextFormatVisitor_Visit(Object* apThis, unsigned __int64 tf)
 {
 	Result0* fontHandle = Scaleform_Render_Text_TextFormat_GetFontHandle(tf);
-	Result0* v0 = fontHandle;
-	if (v0)
+	if (fontHandle)
 	{
-	if (v0->u38 == apThis->pDefImpl)
+	if (fontHandle->u38 == apThis->pDefImpl)
 	{
 	return 0;
 	}
@@ -14072,12 +14071,10 @@ void Scaleform_GFx_AS3_VM_exec_convert_d(VM* self)
     double outputValue2;
     layout::AS3_Value* current = self->OpStack.pCurrent;
     Scaleform_GFx_AS3_Value_Convert2NumberInline(current, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint8_t value3 = outputValue1;
-    if (value3 == 0) {
+    if (outputValue1 == 0) {
         return;
     }
-    const double value4 = outputValue2;
-    Scaleform_GFx_AS3_Value_SetNumber(current, value4);
+    Scaleform_GFx_AS3_Value_SetNumber(current, outputValue2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_convert_d
 
@@ -19420,15 +19417,12 @@ void Scaleform_GFx_AS3_VM_exec_increment(uint64_t self)
     double outputValue2;
     const uint64_t current = *reinterpret_cast<const uint64_t*>(self + 0x40);
     Scaleform_GFx_AS3_Value_Convert2NumberInline(current, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint8_t value281 = outputValue1;
-    if (value281 == 0) {
+    if (outputValue1 == 0) {
         return;
     } else {
-        const double value351 = outputValue2;
-        Scaleform_GFx_AS3_Value_SetNumber(current, value351);
+        Scaleform_GFx_AS3_Value_SetNumber(current, outputValue2);
         const double value491 = *reinterpret_cast<const double*>(current + 0x10);
-        const double value541 = 1.0;
-        *reinterpret_cast<double*>(current + 0x10) = (value491 + value541);
+        *reinterpret_cast<double*>(current + 0x10) = (value491 + 1.0);
         return;
     }
 }
@@ -19969,7 +19963,6 @@ int32_t VM::exec_lookupswitch()
         if (((uint8_t)(OpStack_pCurrent->Flags >> 9) & 1) != 0)
         {
             Scaleform_GFx_AS3_Value* value = OpStack_pCurrent;
-            int value3 = value14;
             void* oldBonus = OpStack_pCurrent->Bonus;
             if (--OpStack_pCurrent->Bonus->RefCount == 0)
             {
@@ -19980,15 +19973,14 @@ int32_t VM::exec_lookupswitch()
             (*(void**)&value->m10) = 0;
             (&value->m18)[0] = 0;
             value11 = value;
-            value12 = value3;
+            value12 = value14;
         }
         else
         {
             void* current = OpStack_pCurrent;
-            int value8 = value14;
             Scaleform_GFx_AS3_Value_ReleaseInternal(OpStack_pCurrent);
             value11 = current;
-            value12 = value8;
+            value12 = value14;
             value13 = value11;
         }
         value14 = value12;
@@ -24950,7 +24942,6 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 void VM::exec_setlocal1()
 {
 	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&RegisterFile_pRF->k20, OpStack_pCurrent);
-	unsigned __int64 v0 = u402;
 	OpStack_pCurrent += 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal1
@@ -25063,7 +25054,6 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 void VM::exec_setlocal2()
 {
 	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&RegisterFile_pRF->k40, OpStack_pCurrent);
-	unsigned __int64 v0 = u402;
 	OpStack_pCurrent += 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal2
@@ -25154,7 +25144,6 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 void VM::exec_setlocal3()
 {
 	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&RegisterFile_pRF->k60, OpStack_pCurrent);
-	unsigned __int64 v0 = u402;
 	OpStack_pCurrent += 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal3

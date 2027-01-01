@@ -274,16 +274,11 @@ void PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
     BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(arStream, self + 0x148);
-    const float value4 = *reinterpret_cast<const float*>(self + 0x160);
-    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value4);
-    const float value7 = *reinterpret_cast<const float*>(self + 0x164);
-    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(value7);
-    const float value10 = *reinterpret_cast<const float*>(self + 0x168);
-    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(value10);
-    const float value13 = *reinterpret_cast<const float*>(self + 0x16c);
-    reinterpret_cast<DispatchInterface_65*>(arStream)->DoWrite(value13);
-    const float value16 = *reinterpret_cast<const float*>(self + 0x170);
-    reinterpret_cast<DispatchInterface_80*>(arStream)->DoWrite(value16);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x160));
+    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x164));
+    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x168));
+    reinterpret_cast<DispatchInterface_65*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x16c));
+    reinterpret_cast<DispatchInterface_80*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x170));
 }
 }   // namespace ns_PathingRequestLOS_Write
 
@@ -849,19 +844,19 @@ struct BSTArray_NiPoint3 {
 };
 
 // Stand-in sink: virtual add(float) lives in vtable slot 1 (+0x08),
-// reserve(uint32_t) lives in vtable slot 4 (+0x20).
+// DoWrite(uint32_t) lives in vtable slot 4 (+0x20).
 class BSPathingStreamWrite {
 public:
     virtual void slot00() = 0;
     virtual void add(float value) = 0;
     virtual void slot10() = 0;
     virtual void slot18() = 0;
-    virtual void reserve(uint32_t count) = 0;
+    virtual void DoWrite(uint32_t count) = 0;
 };
 
 bool BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* arStream, const BSTArray_NiPoint3* arVal) {
     uint32_t isize = arVal->iSize;
-    arStream->reserve(isize);
+    arStream->DoWrite(isize);
     if (isize == 0)
         return true;
     for (uint32_t i = 0; i < isize; ++i) {

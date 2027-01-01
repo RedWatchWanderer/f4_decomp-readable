@@ -1340,14 +1340,14 @@ struct BGSProjectile
 {
 	char pad00[0x180];
 	unsigned int eSoundLevel;
-    void GetSoundLevelValue();
+    int GetSoundLevelValue();
 };
 
-void AiFormulas_GetSoundLevelValue(unsigned int, float);
+int AiFormulas_GetSoundLevelValue(unsigned int, float);
 
-void BGSProjectile::GetSoundLevelValue()
+int BGSProjectile::GetSoundLevelValue()
 {
-	AiFormulas_GetSoundLevelValue(eSoundLevel, 1.0f);
+	return AiFormulas_GetSoundLevelValue(eSoundLevel, 1.0f);
 }
 }   // namespace ns_BGSProjectile_GetSoundLevelValue
 

@@ -411,7 +411,7 @@ extern void* BGSZoneTargetListener_vftable[];
 
 void** BGSZoneTargetListener_ctor(void** apThis)
 {
-	apThis[1] = 0;
+	reinterpret_cast<void*&>(reinterpret_cast<BGSZoneTargetListener*>(apThis)->pZones) = 0;
 	*apThis = BGSZoneTargetListener_vftable;
 	return apThis;
 }

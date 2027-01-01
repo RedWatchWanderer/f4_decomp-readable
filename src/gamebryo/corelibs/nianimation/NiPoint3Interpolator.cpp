@@ -74,14 +74,14 @@ void NiPoint3Interpolator_LoadBinary(uint64_t self, uint64_t kStream)
     NiKeyBasedInterpolator_LoadBinary();
     NiPoint3_LoadBinary(self + 0x18, kStream);
     const uint64_t callResult361 = NiStream_ResolveLinkID(kStream);
-    const uint64_t oldPoint3Data = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t oldPoint3Data =reinterpret_cast<const uint64_t&>(reinterpret_cast<NiPoint3Interpolator*>(self)->m_spPoint3Data);
     if (oldPoint3Data == callResult361) {
         return;
     } else {
         if (callResult361 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
+reinterpret_cast<uint64_t&>(reinterpret_cast<NiPoint3Interpolator*>(self)->m_spPoint3Data) = callResult361;
         if (oldPoint3Data == 0) {
             return;
         } else {
@@ -344,7 +344,7 @@ uint64_t NiPoint3Interpolator_ctor_NiPosData(NiPoint3Interpolator* self, uint64_
     self->m_kPoint3Value.x = NiInterpolator_INVALID_POINT3;
     self->m_kPoint3Value.y = NiInterpolator_INVALID_POINT3_y;
     const float value7 = NiInterpolator_INVALID_POINT3_z;
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self) + 0x28) = pkPoint3Data;
+    reinterpret_cast<uint64_t&>(self->m_spPoint3Data) = pkPoint3Data;
     self->m_kPoint3Value.z = value7;
     if (pkPoint3Data == 0) {
         self->m_uiLastIdx = 0;
@@ -423,16 +423,12 @@ void NiPoint3Interpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPoint3Data)->value));
         if (atomicValue331 == 0) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(oldPoint3Data);
             reinterpret_cast<NiRefObject*>(oldPoint3Data)->DeleteThis();
         }
     }
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value451;
-    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value501;
-    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kPoseValue);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
 }
 }   // namespace ns_NiPoint3Interpolator_SetPoseValue
 

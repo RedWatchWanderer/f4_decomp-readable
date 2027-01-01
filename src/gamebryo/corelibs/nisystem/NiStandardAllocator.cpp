@@ -253,7 +253,7 @@ void* memset_2(void*, int, void*);
 
 void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* stSizeInBytes, Object2* stAlignment, int eEventType)
 {
-    void* result;
+    void* value11;
     if (eEventType != NI_EXTERNAL_ALIGNEDMALLOC)
     {
         void* value3 = stSizeInBytes->m0;
@@ -264,7 +264,7 @@ void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* stSizeInBytes, 
             value3 = value;
         }
         void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, value3, 0, 0);
-        result = result2;
+        value11 = result2;
     }
     else
     {
@@ -279,10 +279,10 @@ void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* stSizeInBytes, 
             value9 = value6;
         }
         void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, value8, value9, 1);
-        result = result4;
+        value11 = result4;
     }
-    memset_2(result, 0, stSizeInBytes->m0);
-    return result;
+    memset_2(value11, 0, stSizeInBytes->m0);
+    return value11;
 }
 }   // namespace ns_NiStandardAllocator_AllocateExternal
 
@@ -328,7 +328,7 @@ extern "C" void* __cdecl memset(void*, int, size_t);
 
 unsigned __int64 NiStandardAllocator_ReallocateExternal(void*, unsigned __int64 pvMemory, Arg2* stSizeInBytes, Arg3* stAlignment, unsigned int eEventType)
 {
-	unsigned __int64 result;
+	unsigned __int64 v1;
 	if (eEventType != NI_EXTERNAL_ALGINEDREALLOC)
 	{
 	unsigned __int64 sizeInBytes = stSizeInBytes->u0;
@@ -337,15 +337,15 @@ unsigned __int64 NiStandardAllocator_ReallocateExternal(void*, unsigned __int64 
 	MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, pvMemory, sizeInBytes, 0, 0);
-	result = uint;
+	v1 = uint;
 	}
 	else
 	{
 	unsigned __int64 r2 = ourMemalignRealloc(pvMemory, stAlignment->u0, stSizeInBytes->u0);
-	result = r2;
+	v1 = r2;
 	}
-	memset((void*)result, 0, stSizeInBytes->u0);
-	return result;
+	memset((void*)v1, 0, stSizeInBytes->u0);
+	return v1;
 }
 }   // namespace ns_NiStandardAllocator_ReallocateExternal
 

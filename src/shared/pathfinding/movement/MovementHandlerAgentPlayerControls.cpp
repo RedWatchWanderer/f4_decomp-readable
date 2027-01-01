@@ -224,12 +224,13 @@ extern unsigned char IMovementQueryDesiredDeltas_TypeString[];
 
 uint64_t MovementHandlerAgentPlayerControls_dtor(uint64_t self)
 {
+    fields::MovementHandlerAgentPlayerControls* pThis = reinterpret_cast<fields::MovementHandlerAgentPlayerControls*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_MovementAgent);
     *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementHandlerAgent);
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementSetPlayerControls);
     *reinterpret_cast<uint64_t*>(self + 0x28) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementQueryDesiredDeltas);
     *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementTweenerAgent);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t value6 = reinterpret_cast<const uint64_t&>(pThis->pRegisterInterface);
     if (value6 == 0) {
         const uint64_t callResult1 = IPipelineStageInterface_dtor(self + 0x30);
         const uint64_t callResult2 = IMovementQueryDesiredDeltas_dtor(self + 0x28);
@@ -237,9 +238,9 @@ uint64_t MovementHandlerAgentPlayerControls_dtor(uint64_t self)
         return MovementHandlerAgent_dtor(self);
     }
     const uint64_t callResult1 = reinterpret_cast<IMovementControllerRegisterInterface*>(value6)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementSetPlayerControls_TypeString));
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t value9 = reinterpret_cast<const uint64_t&>(pThis->pRegisterInterface);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_72*>(value9)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryDesiredDeltas_TypeString));
-    *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
+    reinterpret_cast<uint64_t&>(pThis->pRegisterInterface) = 0;
     const uint64_t callResult3 = IPipelineStageInterface_dtor(self + 0x30);
     IMovementQueryDesiredDeltas_dtor(self + 0x28);
     IMovementInterface_dtor(self + 0x20);
@@ -590,24 +591,21 @@ void MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStrea
 {
     uint32_t outputValue2;
     reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint32_t value301 = outputValue2;
-    *reinterpret_cast<uint32_t*>(self + 0x68) = value301;
+    *reinterpret_cast<uint32_t*>(self + 0x68) = outputValue2;
     reinterpret_cast<DispatchInterface_2f*>(arStream)->DoRead(self + 0x74);
     const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arStream)->GetDynamicDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult561) >= 9)) {
-        *reinterpret_cast<uint32_t*>(self + 0x74) = 0x3f800000;
+        reinterpret_cast<uint32_t&>(reinterpret_cast<fields::MovementHandlerAgentPlayerControls*>(self)->DampenAccelerationMultiplier) = 0x3f800000;
     }
     bool bunused = false;
     const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arStream)->GetDynamicDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult851) >= 0x21)) {
-        const uint64_t value961 = *reinterpret_cast<const uint64_t*>(arStream);
         reinterpret_cast<DispatchInterface_6b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
     }
     const uint64_t callResult1161 = reinterpret_cast<DispatchInterface_74*>(arStream)->GetDynamicDataVersionNumber();
     if (static_cast<uint32_t>(callResult1161) >= 2) {
         return;
     } else {
-        const uint64_t value1271 = *reinterpret_cast<const uint64_t*>(arStream);
         reinterpret_cast<DispatchInterface_8a*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
         return;
     }

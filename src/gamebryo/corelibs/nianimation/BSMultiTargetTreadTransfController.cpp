@@ -56,11 +56,11 @@ void BSMultiTargetTreadTransfController_SaveBinary(void)
 }
 
 // @f4 0x141c1a770  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:113
-void NiInterpController_IsEqual();
+bool NiInterpController_IsEqual();
 
-void BSMultiTargetTreadTransfController_IsEqual(void)
+bool BSMultiTargetTreadTransfController_IsEqual(void)
 {
-    NiInterpController_IsEqual();
+    return NiInterpController_IsEqual();
 }
 
 // @f4 0x141c1a840  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:124
@@ -245,9 +245,9 @@ BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInter
 }
 
 // @f4 0x141c1aae0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:414
-uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t self, uint64_t ausIndex)
+uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(BSMultiTargetTreadTransfController* self, uint64_t ausIndex)
 {
-    const uint64_t links = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t links =reinterpret_cast<const uint64_t&>(self->pLinksA);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(links + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
     return *reinterpret_cast<const uint64_t*>(value2 + 0x8);
 }
@@ -285,13 +285,13 @@ void BSMultiTargetTreadTransfController::SetInterpolatorTarget(uint16_t ausIndex
 // @f4 0x141c1ab50  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:441
 void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t self, uint64_t ausIndex, uint64_t apTarget)
 {
-    const uint64_t links = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t links =reinterpret_cast<const uint64_t&>(reinterpret_cast<BSMultiTargetTreadTransfController*>(self)->pLinksA);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(links + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = apTarget;
     if (apTarget == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(apTarget + 0x108) = (*reinterpret_cast<const uint64_t*>(apTarget + 0x108) | 0x80);
+    reinterpret_cast<uint64_t&>(reinterpret_cast<NiAVObject*>(apTarget)->m_uFlags) = (reinterpret_cast<const uint64_t&>(reinterpret_cast<NiAVObject*>(apTarget)->m_uFlags) | 0x80);
 }
 
 // @f4 0x141c1ab80  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:455
@@ -831,10 +831,6 @@ namespace ns_BSBlendTreadTransfInterpolator_vector_deleting_dtor {
 typedef uint64_t code_t(...);
 
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSBlendTreadTransfInterpolator_dtor(uint64_t *a1);
 void BSBlendTreadTransfInterpolator_dtor(void);
 
@@ -851,19 +847,13 @@ void * BSBlendTreadTransfInterpolator_vector_deleting_dtor(void *a1,uint32_t a2)
       BSBlendTreadTransfInterpolator_dtor((uint64_t *)(pv2));
     }
     if ((a2 & 1) != 0) {
-      if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-      }
-      MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer,(void *)((int64_t)a1 - 8),0);
+      MemoryManager::Instance().Deallocate((void *)((int64_t)a1 - 8),false);
     }
     return (void *)((int64_t)a1 - 8);
   }
   BSBlendTreadTransfInterpolator_dtor(static_cast<uint64_t *>(a1));
   if ((a2 & 1) != 0) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer,a1,0);
+    MemoryManager::Instance().Deallocate(a1,false);
   }
   return a1;
 }

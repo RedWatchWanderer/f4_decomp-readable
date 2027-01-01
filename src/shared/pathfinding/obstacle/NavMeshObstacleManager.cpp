@@ -360,10 +360,6 @@ class ObstacleTaskData;
 extern void NavMeshObstacleManager_ForceUpdateAllObstacles(NavMeshObstacleManager *self) throw();
 extern int ClearObstaclesFtor_operator_call(void *self, unsigned int __formal,
                          void *aspArray) throw();
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,
-                          unsigned int *apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
-                          bool abAlignmentRequired) throw();
 extern void
 BSTScatterTableKernel_NoOpFunctor_BSNavmeshReferenceObstacleArray(unsigned int const &arg0,
               const NiPointer<BSNavmeshReferenceObstacleArray> &arg1) throw();
@@ -373,8 +369,6 @@ extern void BSTScatterTableKernel_NoOpFunctor_ObstacleTaskData(unsigned const &k
                           ObstacleTaskData *const &value) throw();
 extern BSReadWriteLock UpdateLock;
 extern unsigned __declspec(thread) etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 class BSNavmeshObstacleData : public NiRefObject {};
 typedef const bhkNPCollisionObject *CollisionPtr;
 struct ClearObstaclesFtor {
@@ -421,10 +415,7 @@ public:
       }
       if (freeMemory) {
         Entry *mem = entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-          MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer),
-                        &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, mem, false);
+        MemoryManager::Instance().Deallocate(mem, false);
         entries = 0;
         capacity = 0;
       }
@@ -4865,26 +4856,7 @@ uint32_t ItemListOwner::NiNode_ForEachChild_lambda_64e5c9ff(AnyItemFunctor& aFun
 
 // @f4 0x14075f590  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_7346a7c8 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -4984,26 +4956,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_7346a7c8<GatherObs
 
 // @f4 0x14075f600  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_8bb11850 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5103,26 +5056,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_8bb11850<GatherObs
 
 // @f4 0x14075f670  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BSNavmeshReferenceObstacleArray_ForEachResult {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5279,26 +5213,7 @@ void PointerMap::BSTScatterTableBase_ForEachImpl_ObstacleTaskData(DebugTextPrint
 
 // @f4 0x14075f7b0  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_BSNavmeshReferenceObstacleArray_DebugTextPrinterFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5431,26 +5346,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_5ce1cbf0(EntryTable* table, void* aF
 
 // @f4 0x14075f900  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_bhkNPCollisionObject_ForEachKeyFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -6026,18 +5922,6 @@ template void BSTSet<bhkNPCollisionObject const*>::TableBase::KillTable(void (&)
 
 // @f4 0x140760830  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_BSNavmeshObstacleData {
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the memory manager
-extern int MemoryManager_Instance_uiinitFence;            // its initialisation state (2 once set up)
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-// The memory manager, set up on first use.
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
-
 // A reference-counted object (count at +8) that deletes itself through its second virtual.
 class BSNavmeshObstacleData
 {
@@ -6112,7 +5996,7 @@ void HashMap::BSTScatterTableBase_KillTable_bhkNPCollisionObject_BSNavmeshObstac
 		if (abFreeMemory)
 		{
 			BSTScatterTableEntry* entries = m_entries;
-			GetMemoryManager().Deallocate(entries, false);
+			MemoryManager::Instance().Deallocate(entries, false);
 			m_capacity = 0;
 			m_entries = 0;
 		}
@@ -6126,18 +6010,8 @@ void HashMap::BSTScatterTableBase_KillTable_bhkNPCollisionObject_BSNavmeshObstac
 
 // @f4 0x140760900  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ClearObstaclesFtor {
-class MemoryManager;
 void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t a1,uint64_t a2,char a3);
-class MemoryManager {
-    friend void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t a1,uint64_t a2,char a3);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 uint8_t ClearObstaclesFtor_operator_call(uint64_t, uint32_t, uint32_t *);
 
 inline uint32_t decref_17(int64_t * v1, int64_t * v2)
@@ -6151,7 +6025,6 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 
 void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFunctor,char abFreeMemory)
 {
-    int64_t *v1;
     int64_t *v2;
     uint8_t *oldTable;
     unsigned int uisize;
@@ -6166,18 +6039,14 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFun
                 v2 = *(int64_t **)(v5 + 2);
                 *(uint64_t *)(v5 + 4) = 0;
                 if (v2 != nullptr) {
-                    v1 = v2 + 1;
-                    decref_17(v1, v2);
+                    decref_17(v2 + 1, v2);
                 }
             }
             v5 += 6;
         }
         if (abFreeMemory != '\0') {
             oldTable = *(uint8_t **)(self + 0x20);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldTable), false);
+            MemoryManager::Instance().Deallocate((void *)(oldTable), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }
@@ -7201,11 +7070,6 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 class NiRefObject
 {
 public:
@@ -7253,9 +7117,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_bhkNPCollisionObject_BSNavmes
 			++entry;
 		}
 		Entry* storage = pTable;
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(storage, false);
+		MemoryManager::Instance().Deallocate(storage, false);
 		uiSize = 0;
 		pTable = 0;
 	}
@@ -7318,20 +7180,9 @@ void* hkSignal2_MemberSlot_operator_new_hknpBodyId_NavMeshObstacleManager()
 
 // @f4 0x140762810  bspathfinding/BSNavmeshObstacleData.h:66
 namespace ns_BSNavmeshObstacleData_operator_new {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSNavmeshObstacleData_operator_new(size_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 }   // namespace ns_BSNavmeshObstacleData_operator_new
 
@@ -7611,18 +7462,8 @@ unsigned int DebugTextPrinterFunctor_operator_call_ObstacleTaskData(Object* apTh
 
 // @f4 0x140762ed0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ObstacleTaskData {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_ObstacleTaskData(void** self, uint32_t flags) {
@@ -7636,18 +7477,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ObstacleTaskData(void** self, ui
 
 // @f4 0x140762f20
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshReferenceObstacleArray {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshReferenceObstacleArray(void** self, uint32_t flags) {
@@ -7665,18 +7496,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshReferenceObstacleArray(
 
 // @f4 0x140762f90
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSTSetKeyValuePolicy {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -7690,18 +7511,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSTSetKeyVa
 
 // @f4 0x140762fe0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSNavmeshObstacleData {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSNavmeshObstacleData(void** self, uint32_t flags) {
@@ -7777,18 +7588,8 @@ void* hkSignal2_MemberSlot_scalar_deleting_dtor_NavMeshObstacleManager(hkSlot* s
 
 // @f4 0x1407630d0
 namespace ns_NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor(layout::NiPointer_BSNavmeshObstacleData* self, uint32_t flags) {
@@ -7806,18 +7607,10 @@ void* NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor(layout::NiPointer_BSN
 // @f4 0x140763140
 namespace ns_BSNavmeshReferenceObstacleArray_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Count of live reference-counted objects (NiRefObject::ms_uiObjects).
@@ -8119,22 +7912,12 @@ template BSTScatterTableEntry<bhkNPCollisionObject const*, bhkNPCollisionObject 
 
 // @f4 0x140763630  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject_BSNavmeshObstacleData {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject_BSNavmeshObstacleData(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject_BSNavmeshObstacleData
 
@@ -8287,20 +8070,9 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionOb
 
 // @f4 0x140763c00  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObject_BSNavmeshObstacleData {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObject_BSNavmeshObstacleData(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObject_BSNavmeshObstacleData
 
@@ -8771,30 +8543,16 @@ template void BSTSet<bhkNPCollisionObject const*>::TableBase::Rehash();
 // @f4 0x1407652a0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshObstacleData {
 // src: modding community
-struct MemoryManager;
 // src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 // src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 // src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -8825,9 +8583,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshO
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
+        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
     capacity = uinewsize;
@@ -8855,7 +8611,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshO
             }
             ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshObstacleData

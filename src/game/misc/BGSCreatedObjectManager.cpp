@@ -1426,21 +1426,14 @@ void MagicItemCreationHelpers_SaveCreatedItem(BGSSaveGameBuffer* apSaveGameBuffe
 
 // @f4 0x140d15a60  game/misc/BGSCreatedObjectManager.cpp:203
 namespace ns_MagicItemCreationHelpers_CreateNewEnchantment {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 EnchantmentItem_ctor(unsigned __int64);
 void BGSCreatedObjectManager_InitEnchantment(unsigned __int64, unsigned __int64, unsigned int);
 void TESDataHandler_AddFormToDataHandler(unsigned __int64, unsigned __int64);
 
 unsigned __int64 MagicItemCreationHelpers_CreateNewEnchantment(unsigned __int64 arEffectDataA, bool abWeapon)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x100, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x100, 0, false);
 	unsigned __int64 result;
 	if (r1)
 	{

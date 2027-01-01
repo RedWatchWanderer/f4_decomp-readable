@@ -111,18 +111,14 @@ struct BSPathingRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMovementSetPathFollowing_vftable[];
 extern unsigned char MovementAgentPathFollowerVirtual_vftable_MovementAgent[];
 extern unsigned char MovementAgentPathFollowerVirtual_vftable_IMovementPlannerAgent[];
 extern unsigned char MovementAgentPathFollowerVirtual_vftable_IMovementPathManagerAgent[];
 extern unsigned char MovementAgentPathFollowerVirtual_vftable_IMovementQueryPathFollowing[];
 extern unsigned char MovementAgentPathFollowerVirtual_vftable_IMovementSetPathFollowing[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char IMovementSetPathFollowing_TypeString[];
 extern unsigned char IMovementQueryPathFollowing_TypeString[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingSolution_dtor(void*);
 void MovementAgent_dtor(void*);
 void* IMovementInterface_dtor(void*);
@@ -149,11 +145,7 @@ void MovementAgentPathFollowerVirtual_dtor(MovementAgentPathFollowerVirtual* apA
         if (_InterlockedDecrement((long*)&apArg1->spPath->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(oldPath);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
+            MemoryManager::Instance().Deallocate(oldPath, false);
         }
         value7 = oldPath;
     }
@@ -953,6 +945,12 @@ void MovementAgentPathFollowerVirtual_SaveGame(MovementAgentPathFollowerVirtual*
 
 // @f4 0x142543090  bspathfinding/MovementAgentPathFollowerVirtual.cpp:683
 namespace ns_MovementAgentPathFollowerVirtual_LoadGame {
+struct MovementAgentPathFollowerVirtual
+{
+    char pad0[0x50];
+    uint64_t spPath; // +0x50
+};
+
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1006,7 +1004,7 @@ uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t self, uint64_t arStr
     *reinterpret_cast<uint32_t*>(self + 0x40) = outputValue1;
     reinterpret_cast<DispatchInterface_34*>(arStream)->DoReadPathingRequest(self + 0x48);
     const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arStream)->DoReadPathingSolution(self + 0x50);
-    const uint64_t path = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    const uint64_t path =reinterpret_cast<MovementAgentPathFollowerVirtual*>(self)->spPath;
     if (path == 0) {
         return callResult651;
     } else {

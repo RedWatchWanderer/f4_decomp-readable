@@ -42,7 +42,6 @@ void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
         if (oldTableCurve != 0) {
             const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldTableCurve)->value));
             if (atomicValue521 == 0) {
-                const uint64_t value581 = *reinterpret_cast<const uint64_t*>(oldTableCurve);
                 reinterpret_cast<DispatchInterface_3d*>(oldTableCurve)->DeleteThis();
             }
         }
@@ -75,10 +74,6 @@ struct BSTableCurve
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiPSysModifier_LoadBinary(void*, void*);
 Object2* BSTableCurve_ctor(void*);
 void BSTableCurve_LoadBinary(void*, void*);
@@ -86,11 +81,7 @@ void BSTableCurve_LoadBinary(void*, void*);
 void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* kStream)
 {
     NiPSysModifier_LoadBinary(apArg1, kStream);
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
     Object2* value5 = (Object2*)memory;
     if (memory != 0)
     {

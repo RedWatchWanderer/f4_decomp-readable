@@ -1177,36 +1177,24 @@ public:
 void BGSDistantObjectBlock::SetMapMode(bool abSet)
 {
     struct { __int64 q[2]; } lframe;
-    __int64 v1003;
     __int64 v1004;
     __int64 v1005;
     __int64 v_lh2;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
     __int64 v_lh1;
     __int64 v1040;
     __int64 v1041;
-    __int64 v1042;
     unsigned char releaseEntryAction;
-    __int64 v1057;
-    __int64 v1062;
 
-    v1003 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     bool functor = abSet;
     v1004 = (__int64)128;
-    v1005 = v1003 + (__int64)256;
+    v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB + (__int64)256;
     v_lh2 = v1005;
-    v1006 = v1005 + (__int64)83456;
     do {
-        v1007 = (__int64)&v_lh2;
-        v1008 = v1006;
-        BSResource_EntryBucketQueue_Process_lambda_102c47dd(v1008, v1007);
+        BSResource_EntryBucketQueue_Process_lambda_102c47dd(v1005 + (__int64)83456, (__int64)&v_lh2);
         v1004 = v1004 - (__int64)1;
     } while (v1004 != (__int64)0);
 
@@ -1215,21 +1203,17 @@ void BGSDistantObjectBlock::SetMapMode(bool abSet)
     v1024 = (__int64)&lframe;
     *(__int64*)((char*)((__int64)&lframe)) = v1023;
     v1025 = (__int64)&v_lh1;
-    v1026 = v1022 + (__int64)384;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1025;
     v_lh1 = v1004;
-    BSResource_REntryCache_ForEach_lambda_bd2eb0f3(v1026, v1024);
+    BSResource_REntryCache_ForEach_lambda_bd2eb0f3(v1022 + (__int64)384, v1024);
 
     v1040 = v_lh1;
     if (v1040 != (__int64)0) {
         v1041 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
-        v1042 = v1040;
-        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1042);
+        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1040);
         if (releaseEntryAction != (unsigned char)0) {
             LocalDB* pDB = (LocalDB*)v1041;
-            v1057 = v1040;
-            v1062 = (__int64)pDB->kRing.GetPrevQueue();
-            BSResource_EntryQueue_Push_BGSDistantObjectBlock(v1062, v1057);
+            BSResource_EntryQueue_Push_BGSDistantObjectBlock((__int64)pDB->kRing.GetPrevQueue(), v1040);
         }
     }
     return;
@@ -1631,14 +1615,10 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
 
 extern uint32_t BSResource_REntryCache_deadbeef_BGSDistantObjectBlock;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern BSResource::Entry* BSResource_REntryCache_Create_BGSDistantObjectBlock(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_BGSDistantObjectBlock(void* self);
 extern BSResource::Entry** BSResource_REntryCache_Search_BGSDistantObjectBlock(void* self, const BSResource::ID& arID, void* sentinel);
-extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
-extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
 extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
@@ -1770,10 +1750,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            Entry* e = (Entry*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Entry), 0, false);
+            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -4490,7 +4467,7 @@ public:
     virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
     virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
     virtual void IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* Next();                    // 0x68
+    virtual BSSubIndexTriShape* IsSubIndexTriShape();                    // 0x68
     virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
     virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
     virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
@@ -4503,7 +4480,7 @@ public:
     virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound();
     virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate();
     virtual void PostAttachUpdate(); virtual void OnVisible(); virtual void UpdatePropertyControllers();
-    virtual BSSubIndexTriShape* Resolve();                 // 0x1d8
+    virtual BSSubIndexTriShape* GetSegmentData();                 // 0x1d8
 
     char pad08[0x3d - 8];
     uint8_t flag;                   // 0x3d
@@ -4526,10 +4503,10 @@ int BGSBtoDB_DisableBlockVisibilityFunctor_operator_call(void* a, void* b, Owner
     for (uint32_t i = 0; i < (*aHandle)->Data->spNode->m_kChildren_m_usESize; ++i)
     {
         BGSDistantObjectBlock* holder = (*aHandle)->Data;
-        BSSubIndexTriShape* w = i < holder->spNode->m_kChildren_m_usESize ? holder->spNode->m_kChildren_m_pBase[i]->GetNode()->m_kChildren_m_pBase[0]->Next() : 0;
-        BSSubIndexTriShape* pmesh = w->Next();
+        BSSubIndexTriShape* w = i < holder->spNode->m_kChildren_m_usESize ? holder->spNode->m_kChildren_m_pBase[i]->GetNode()->m_kChildren_m_pBase[0]->IsSubIndexTriShape() : 0;
+        BSSubIndexTriShape* pmesh = w->IsSubIndexTriShape();
         if (pmesh)
-            pmesh->Resolve()->flag = 0;
+            pmesh->GetSegmentData()->flag = 0;
     }
     return BSContainer::Continue;
 }

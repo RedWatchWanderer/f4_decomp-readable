@@ -45,7 +45,7 @@ uint64_t BSGeometryConstructor_ctor(uint64_t self, uint64_t apParent)
 {
     BSNiTriShapeConstructor_ctor();
     BSNiLinesConstructor_ctor(self + 0x28, apParent);
-    *reinterpret_cast<uint64_t*>(self + 0x50) = apParent;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<BSGeometryConstructor*>(self)->spParentNode) = apParent;
     if (apParent == 0) {
         return self;
     }

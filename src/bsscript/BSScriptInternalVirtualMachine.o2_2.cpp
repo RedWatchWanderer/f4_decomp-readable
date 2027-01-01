@@ -1185,7 +1185,7 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk08();
-    virtual bool Accept(void* item, void* reserved, void* value);  // slot 9
+    virtual bool CreateObject(void* item, void* reserved, void* value);  // slot 9
 };
 struct VirtualMachine {
     char pad00[0x10];
@@ -1196,7 +1196,7 @@ void BSScript_Internal_VirtualMachine_CallOnInit(VirtualMachine* object, void* v
 // Offers the item to the handler at +0x10 (slot 9); when accepted, records the value (BSScript_Internal_VirtualMachine_CallOnInit).
 bool BSScript_Internal_VirtualMachine_CreateObject_BSScriptInternalVirtualMachine(VirtualMachine* object, void* asObjectTypeName, void* arNewObj)
 {
-    bool bretVal = object->handler.Accept(asObjectTypeName, 0, arNewObj);
+    bool bretVal = object->handler.CreateObject(asObjectTypeName, 0, arNewObj);
     if (bretVal) {
         BSScript_Internal_VirtualMachine_CallOnInit(object, arNewObj);
     }
@@ -2343,6 +2343,15 @@ bool VirtualMachine::SaveGame(BSStorage& stream, void* akHandleReaderWriter, boo
 
 // @f4 0x14273b1d0  bsscript/BSScriptInternalVirtualMachine.cpp:2625
 namespace ns_BSScript_Internal_VirtualMachine_MarkSaveInvalid {
+namespace BSStorageDefs
+{
+struct StreamBuffer
+{
+    char pad0[0x10];
+    uint64_t pHead; // +0x10
+};
+}
+
 class BSStorage {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2359,16 +2368,16 @@ void BSScript_Internal_VirtualMachine_MarkSaveInvalid(uint64_t self, uint64_t ar
     const uint8_t useStreamBuffer = *reinterpret_cast<const uint8_t*>(arBuffer + 0x18);
     uint16_t outputValue1 = static_cast<uint16_t>(0xffff);
     if ((useStreamBuffer == 0) || ((*reinterpret_cast<const uint64_t*>(arBuffer + 0x10)) == 0)) {
-        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(arBuffer);
         reinterpret_cast<BSStorage*>(arBuffer)->Write(2, reinterpret_cast<uintptr_t>(&outputValue1));
     } else {
         const uint64_t callResult401 = BSStorage_PrepareStreamBuffer(arBuffer, 2);
         if (static_cast<uint32_t>(callResult401) == 0) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arBuffer + 0x10);
+            BSStorageDefs::StreamBuffer* pStreamBuffer = reinterpret_cast<BSStorageDefs::StreamBuffer*>(value491);
             const uint16_t value531 = outputValue1;
-            const uint64_t oldHead = *reinterpret_cast<const uint64_t*>(value491 + 0x10);
+            const uint64_t oldHead = pStreamBuffer->pHead;
             *reinterpret_cast<uint16_t*>(oldHead) = static_cast<uint16_t>(static_cast<uint32_t>(value531));
-            *reinterpret_cast<uint64_t*>(value491 + 0x10) = (*reinterpret_cast<const uint64_t*>(value491 + 0x10) + 2);
+            pStreamBuffer->pHead = (pStreamBuffer->pHead + 2);
         }
     }
 }
@@ -3892,6 +3901,18 @@ void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_BSScriptInternalVi
 
 // @f4 0x14273fc70  bsscript/BSScriptInternalVirtualMachine.cpp:4685
 namespace ns_BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint {
+namespace BSScript
+{
+namespace Internal
+{
+struct VirtualMachine
+{
+    char pad0[0x80];
+    __int64 rkErrorLogger; // +0x80
+};
+}
+}
+
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_82258dc9_vftable[];
 void BSFixedString_ctor(__int64);
 void BSFixedString_dtor(__int64);
@@ -3910,12 +3931,7 @@ void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 self,
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
-    __int64 v1038;
-    unsigned int v1039;
-    __int64 v1040;
-    __int64 v1054;
-    __int64 v1068;
-    rkErrorLogger = *(__int64*)((char*)(self) + 128);
+    rkErrorLogger = reinterpret_cast<BSScript::Internal::VirtualMachine *>(self)->rkErrorLogger;
     v1005 = (__int64)&aStackID;
     *(__int64*)((char*)((__int64)&lframe) + 24) = self;
     *(__int64*)((char*)((__int64)&lframe) + 32) = v1005;
@@ -3931,14 +3947,9 @@ void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 self,
     v1024 = (__int64)&lframe + (__int64)24;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1024;
     BSFixedString_ctor(v1023);
-    v1038 = (__int64)&lframe;
-    v1039 = v1008;
-    v1040 = rkErrorLogger;
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(v1040, v1038, (int)(v1039));
-    v1054 = (__int64)&lframe + (__int64)16;
-    BSFixedString_dtor(v1054);
-    v1068 = (__int64)&lframe;
-    BSScript_ICachedErrorMessage_dtor(v1068);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(rkErrorLogger, (__int64)&lframe, (int)(v1008));
+    BSFixedString_dtor((__int64)&lframe + (__int64)16);
+    BSScript_ICachedErrorMessage_dtor((__int64)&lframe);
     return;
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint
@@ -6696,10 +6707,9 @@ unsigned int BSTArray_Add_BSScriptInternalVirtualMachine(Object* apThis, unsigne
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v2 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem1_0* v2 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aP0;
@@ -6709,7 +6719,7 @@ unsigned int BSTArray_Add_BSScriptInternalVirtualMachine(Object* apThis, unsigne
 	}
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSScriptInternalVirtualMachine
 
@@ -12530,8 +12540,8 @@ struct BSTScatterTableEntry {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -12574,8 +12584,8 @@ void BSTScatterTableBase_KillTable_TargetList(EntryTable* table, EntryCallback a
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TargetList
 
@@ -12748,8 +12758,8 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, BSScript_Internal_Eve
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -12785,8 +12795,8 @@ void BSTScatterTableBase_KillTable_Internal_EventRelay(EntryTable* table, EntryC
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_Internal_EventRelay
 

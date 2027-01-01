@@ -143,7 +143,6 @@ bool TESContainer_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x14014e2b0  shared/formcomponents/TESContainer.cpp:59
 namespace ns_ContainerObject_dtor {
-struct MemoryManager;
 struct ContainerItemExtra;
 
 class TESBoundObject;
@@ -154,12 +153,7 @@ struct ContainerObject
     ContainerItemExtra* pItemExtra;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void ContainerItemExtra_dtor(ContainerItemExtra* record);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void ContainerObject_dtor(ContainerObject* holder)
 {
@@ -167,9 +161,7 @@ void ContainerObject_dtor(ContainerObject* holder)
     if (record)
     {
         ContainerItemExtra_dtor(record);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, record, false);
+        MemoryManager::Instance().Deallocate(record, false);
     }
 }
 }   // namespace ns_ContainerObject_dtor
@@ -187,20 +179,18 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void ContainerObject_InitItem(uint64_t self, uint64_t apOwner)
 {
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    uint32_t tempint = value101;
+    uint32_t tempint = *reinterpret_cast<const uint32_t*>(self + 0x8);
     const uint64_t callResult291 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&tempint), callResult291);
-    const uint32_t value471 = tempint;
-    const uint64_t callResult511 = TESForm_GetFormByNumericID(value471);
+    const uint64_t callResult511 = TESForm_GetFormByNumericID(tempint);
     const uint64_t callResult831 = RTDynamicCast(callResult511, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = callResult831;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<ContainerObject*>(self)->pObj) = callResult831;
     if (callResult831 == 0) {
         if (apOwner != 0) {
             reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
         }
     }
-    const uint64_t itemExtra = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t itemExtra =reinterpret_cast<const uint64_t&>(reinterpret_cast<ContainerObject*>(self)->pItemExtra);
     if (itemExtra != 0) {
         ContainerItemExtra_InitItem(itemExtra, apOwner);
     }

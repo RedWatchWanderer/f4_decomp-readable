@@ -1333,11 +1333,9 @@ extern uint64_t pPlayer;
 
 uint32_t PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint64_t value41 = pPlayer;
-    const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvent + 0x10);
-    if (value111 == value41) {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arEvent + 0x8);
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(value171);
+    const uint64_t actorAffected = *reinterpret_cast<const uint64_t*>(arEvent + 0x10);
+    if (actorAffected == pPlayer) {
+        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arEvent + 0x8));
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value211 + 0x1a);
         if (static_cast<uint8_t>(static_cast<uint32_t>(value241)) == 0x2b) {
             PipboyPlayerInfoData_FillWeaponData((self + 0xffffffffffffff58ULL), value211);
@@ -1365,9 +1363,8 @@ extern uint32_t hPlayer;
 
 uint32_t PipboyPlayerInfoData_ProcessEvent_PerkValueEvents(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t value41 = hPlayer;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arEvent);
-    if (value101 == value41) {
+    if (value101 == hPlayer) {
         PipboyDataGroup_LockDataGroup(self - 0xc0);
         PipboyPlayerInfoData_UpdateCarryWeightData(self - 0xc0);
         PipboyPlayerInfoData_FillArmorData(self - 0xc0);
@@ -1954,19 +1951,12 @@ uint32_t BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Add_int_floa
 
 // @f4 0x140c3dd50  game/interface/PipboyArray.h:125
 namespace ns_PipboyArray_CreateElement_PipboyArray {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 PipboyArray_ctor(unsigned __int64, unsigned __int64);
 void PipboyArray_AddElement(unsigned __int64, unsigned __int64);
 
 unsigned __int64 PipboyArray_CreateElement_PipboyArray(unsigned __int64 auiArg0)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x80, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x80, 0, false);
 	unsigned __int64 result;
 	if (r1)
 	{
@@ -1999,20 +1989,13 @@ struct Result1
 	unsigned char u18;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PipboyPrimitiveValue_char_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyValue_ctor(Result1*, unsigned __int64);
 void PipboyObject_AddMember(unsigned __int64, unsigned __int64, Result1*);
 
 Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int64 arName, Arg2* aValue)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
 	Result1* result;
 	if (r1)
 	{

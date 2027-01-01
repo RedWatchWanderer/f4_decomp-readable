@@ -22,15 +22,16 @@
 void** Modifiers_ctor_ActorValueStorage(void** apThis)
 {
 	apThis[0] = 0;
-	*reinterpret_cast<int*>(apThis + 1) = 0;
+	reinterpret_cast<int&>(reinterpret_cast<Modifiers*>(apThis)->fModifiers[2]) = 0;
 	return apThis;
 }
 
 // @f4 0x140e25800  game/ai/ActorValueStorage.cpp:38
 uint32_t *Modifiers_ctor_ActorValueStorage_2(uint32_t *destination, const uint32_t *arThat) {
-  destination[0] = arThat[0];
-  destination[1] = arThat[1];
-  destination[2] = arThat[2];
+  Modifiers* pThis = reinterpret_cast<Modifiers*>(destination);
+  reinterpret_cast<uint32_t&>(pThis->fModifiers[0]) = arThat[0];
+  reinterpret_cast<uint32_t&>(pThis->fModifiers[1]) = arThat[1];
+  reinterpret_cast<uint32_t&>(pThis->fModifiers[2]) = arThat[2];
   return destination;
 }
 
@@ -224,6 +225,16 @@ ActorValueStorage::ActorValueStorage() : AVLock(BSReadWriteLock()) {}
 }   // namespace ns_ActorValueStorage_ctor
 
 // @f4 0x140e25a70  game/ai/ActorValueStorage.cpp:154
+struct ActorValueStorage
+{
+    char pad0[0x10];
+    unsigned int BaseValuesA_iSize; // +0x10
+    char pad14[0x4];
+    int64_t ModifiersA_pBuffer; // +0x18
+    char pad20[0x8];
+    unsigned int ModifiersA_iSize; // +0x28
+};
+
 extern void ActorValueStorage_ClearData(void);
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -231,16 +242,17 @@ extern void BSTArrayHeapAllocator_dtor(uint64_t);
 
 void ActorValueStorage_dtor(int64_t *self)
 {
+  ActorValueStorage* pThis = reinterpret_cast<ActorValueStorage*>(self);
   ActorValueStorage_ClearData();
-  if (self[3] != 0) {
+  if (pThis->ModifiersA_pBuffer != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 3));
-    *(uint32_t *)(self + 5) = 0;
+    pThis->ModifiersA_iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 5));
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 3));
   if (*self != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-    *(uint32_t *)(self + 2) = 0;
+    pThis->BaseValuesA_iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));

@@ -666,10 +666,9 @@ extern uint64_t pPlayer;
 
 void DisguiseEffect_Finish(DisguiseEffect* self)
 {
-    MagicTarget* value41 = self->pTarget;
-    if (value41 != 0) {
+    if (self->pTarget != 0) {
         const uint64_t player = pPlayer;
-        const uint64_t callResult251 = MagicTarget_GetTargetAsActor(value41);
+        const uint64_t callResult251 = MagicTarget_GetTargetAsActor(self->pTarget);
         PlayerCharacter_ClearAssumedIdentity(player, callResult251);
     }
 }

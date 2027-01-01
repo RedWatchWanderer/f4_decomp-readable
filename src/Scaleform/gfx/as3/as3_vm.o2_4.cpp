@@ -414,26 +414,26 @@ void Scaleform_Memory_GetHeapByAddress(void* p)
 
 // @f4 0x1420a7060  Scaleform/gfx/GFx_DisplayObjContainer.h:101
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetHitArea {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DisplayObjContainer {
 public:
     virtual int Scaleform_GFx_DisplayObjContainer_GetHitArea();
 };
 
-int BGSActionData::Scaleform_GFx_DisplayObjContainer_GetHitArea() {
+int DisplayObjContainer::Scaleform_GFx_DisplayObjContainer_GetHitArea() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetHitArea
 
 // @f4 0x1420a7070  Scaleform/gfx/GFx_DisplayObjContainer.h:102
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetHitAreaHolder {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DisplayObjContainer {
 public:
     virtual int Scaleform_GFx_DisplayObjContainer_GetHitAreaHolder();
 };
 
-int BGSActionData::Scaleform_GFx_DisplayObjContainer_GetHitAreaHolder() {
+int DisplayObjContainer::Scaleform_GFx_DisplayObjContainer_GetHitAreaHolder() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetHitAreaHolder
@@ -928,13 +928,13 @@ void* VM::GetITraitsVoid()
 
 // @f4 0x1420a71c0  Scaleform/gfx/as3/as3_vm.cpp:1195
 namespace ns_Scaleform_GFx_AS3_XMLSupport_GetITraitsXML {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class XMLSupport {
 public:
     virtual int Scaleform_GFx_AS3_XMLSupport_GetITraitsXML();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_XMLSupport_GetITraitsXML() {
+int XMLSupport::Scaleform_GFx_AS3_XMLSupport_GetITraitsXML() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupport_GetITraitsXML
@@ -965,13 +965,13 @@ void* Scaleform_GFx_AS3_XMLSupportImpl_GetITraitsXML(XMLSupportImpl* apArg1)
 
 // @f4 0x1420a71e0  Scaleform/gfx/as3/as3_vm.cpp:1205
 namespace ns_Scaleform_GFx_AS3_XMLSupport_GetITraitsXMLList {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class XMLSupport {
 public:
     virtual int Scaleform_GFx_AS3_XMLSupport_GetITraitsXMLList();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_XMLSupport_GetITraitsXMLList() {
+int XMLSupport::Scaleform_GFx_AS3_XMLSupport_GetITraitsXMLList() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupport_GetITraitsXMLList
@@ -2787,13 +2787,13 @@ int Scaleform_GFx_AS3_FrameCounter_GetLoadingFrame()
 
 // @f4 0x1420a7d80  Scaleform/gfx/GFx_InteractiveObject.h:394
 namespace ns_Scaleform_GFx_InteractiveObject_GetLoadingFrame {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class InteractiveObject {
 public:
     virtual int Scaleform_GFx_InteractiveObject_GetLoadingFrame();
 };
 
-int BGSActionData::Scaleform_GFx_InteractiveObject_GetLoadingFrame() {
+int InteractiveObject::Scaleform_GFx_InteractiveObject_GetLoadingFrame() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_GetLoadingFrame
@@ -3875,7 +3875,7 @@ int64_t * Scaleform_GFx_AS3_InstanceTraits_RTraits_GetName(int64_t argument1,int
 namespace ns_Scaleform_GFx_AS3_Abc_TraitInfo_GetName {
 struct TraitInfo {
     int32_t unk00;
-    int32_t Ind;
+    int32_t name_ind;
 };
 
 struct ConstPool {
@@ -3901,7 +3901,7 @@ struct ConstPool {
 
 uint64_t Scaleform_GFx_AS3_Abc_TraitInfo_GetName(TraitInfo* source, ConstPool* cp)
 {
-    return (uint64_t)source->Ind * 16 + cp->const_multiname_Data_Data;
+    return (uint64_t)source->name_ind * 16 + cp->const_multiname_Data_Data;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_TraitInfo_GetName
 
@@ -4178,11 +4178,26 @@ void** Scaleform_GFx_AS3_Abc_Multiname_GetNamespaceSetInfo(Multiname* holder, Co
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_GetNamespaceSetInfo
 
 // @f4 0x1420a8f20  Scaleform/gfx/as3/as3_tracer.h:1301
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Tracer
+{
+    char pad0[0x20];
+    int64_t CF; // +0x20
+};
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_Tracer_GetNamespaceType(int64_t self)
 {
   return *(uint64_t *)
           (*(int64_t *)
-            (*(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x20) + 0x28) + 0x28) + 0x1e0) +
+            (*(int64_t *)(*(int64_t *)(reinterpret_cast<Scaleform::GFx::AS3::Tracer*>(self)->CF + 0x28) + 0x28) + 0x1e0) +
           200);
 }
 
@@ -6871,13 +6886,13 @@ void* Scaleform_GFx_AS3_VM_GetRegisteredClassTraits(VM* object, Key* mn, VMAppDo
 
 // @f4 0x1420ab910  Scaleform/gfx/GFx_DisplayObject.h:552
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetRenderContainer {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DisplayObjectBase {
 public:
     virtual int Scaleform_GFx_DisplayObjectBase_GetRenderContainer();
 };
 
-int BGSActionData::Scaleform_GFx_DisplayObjectBase_GetRenderContainer() {
+int DisplayObjectBase::Scaleform_GFx_DisplayObjectBase_GetRenderContainer() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetRenderContainer
@@ -7218,13 +7233,13 @@ Scaleform::GFx::MovieDefImpl* Scaleform_GFx_DisplayObjectBase_GetResourceMovieDe
 
 // @f4 0x1420abb30  Scaleform/gfx/GFx_Resource.h:460
 namespace ns_Scaleform_GFx_Resource_GetResourceReport {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class Resource {
 public:
     virtual int Scaleform_GFx_Resource_GetResourceReport();
 };
 
-int BGSActionData::Scaleform_GFx_Resource_GetResourceReport() {
+int Resource::Scaleform_GFx_Resource_GetResourceReport() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_Resource_GetResourceReport
@@ -7263,13 +7278,13 @@ unsigned int Scaleform_GFx_ImageResource_GetResourceTypeCode(const FlagsOwner* o
 
 // @f4 0x1420abb70  Scaleform/gfx/GFx_Resource.h:458
 namespace ns_Scaleform_GFx_Resource_GetResourceTypeCode {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class Resource {
 public:
     virtual int Scaleform_GFx_Resource_GetResourceTypeCode();
 };
 
-int BGSActionData::Scaleform_GFx_Resource_GetResourceTypeCode() {
+int Resource::Scaleform_GFx_Resource_GetResourceTypeCode() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_Resource_GetResourceTypeCode
@@ -9402,7 +9417,7 @@ struct MemoryHeap {
     virtual void GetName();
     virtual void Allocate();
     virtual void Deallocate();
-    virtual void* PointerInHeap(uint32_t id, uint32_t flags);
+    virtual void* Alloc(uint32_t id, uint32_t flags);
 };
 
 struct Scaleform_GFx_AS3_MemoryContextImpl {
@@ -9424,7 +9439,7 @@ void* Scaleform_GFx_AS3_MovieRoot_GetTextAllocator(MovieRoot* self)
 {
     if (self->MemContext->TextAllocator == 0)
     {
-        void* created = self->MemContext->Heap->PointerInHeap(0x90, 0);
+        void* created = self->MemContext->Heap->Alloc(0x90, 0);
         void* handle;
         if (created != 0)
             handle = Scaleform_Render_Text_Allocator_ctor(created, self->MemContext->Heap, 0);
@@ -9778,7 +9793,7 @@ class ShapeBaseCharacterDef;
 class DisplayObject;
 class DisplayObjectBase {
 public:
-    enum TopMostResult { TopMost_FoundNothing = 0, TopMost_Found = 1, TopMost_Continue = 2, TopMost_FoundDef = 3 };
+    enum TopMostResult { TopMost_Found = 1, TopMost_FoundNothing = 2, TopMost_Continue = 3 };
     struct TopMostDescr {
         InteractiveObject* pResult;
         Render::Point<float> LocalPt;
@@ -9835,9 +9850,9 @@ DisplayObjectBase::TopMostResult ShapeObject::GetTopMostMouseEntity(const Render
     {
         pdescr->pResult = GetTopMostMouseEntityDef(pDef.GetPtr(), pt, pdescr->TestAll, pdescr->pIgnoreMC);
         if (pdescr->pResult)
-            return TopMost_FoundDef;
+            return TopMost_Continue;
     }
-    return TopMost_Continue;
+    return TopMost_FoundNothing;
 }
 }
 }
@@ -14697,11 +14712,26 @@ bool AvmSprite::IsChildrenCreatedFlagSet() const
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsChildrenCreatedFlagSet
 
 // @f4 0x1420b3200  Scaleform/gfx/as3/as3_slot.cpp:167
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct SlotInfo
+{
+    char pad0[0x20];
+    uint8_t * TI; // +0x20
+};
+}
+}
+}
+
 bool Scaleform_GFx_AS3_SlotInfo_IsClass(uint32_t *self)
 {
   uint64_t value1 = (uint64_t)(*self & 0x7c00);
   if (((*self & 0x7c00) == 0x400) ||
-     (*(uint8_t **)(self + 8) != nullptr && (value1 = 0, (**(uint8_t **)(self + 8) & 0xf) == 4))) {
+     (reinterpret_cast<Scaleform::GFx::AS3::SlotInfo*>(self)->TI != nullptr && (value1 = 0, (*reinterpret_cast<Scaleform::GFx::AS3::SlotInfo*>(self)->TI & 0xf) == 4))) {
     return 1;
   }
   return 0;

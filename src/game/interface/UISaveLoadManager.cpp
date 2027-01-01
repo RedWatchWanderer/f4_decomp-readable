@@ -330,15 +330,14 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 aiSaveIndex)
 {
 	if ((int)((unsigned int)aiSaveIndex) >= 0)
 	{
-	Type* v0 = pSaveLoadManager;
-	unsigned int u182 = v0->u18;
+	unsigned int u182 = pSaveLoadManager->u18;
 	if ((int)((unsigned int)aiSaveIndex) < (int)u182)
 	{
-	unsigned __int64 v2 = v0->p8->a0[(unsigned __int64)((u182 - (unsigned int)aiSaveIndex) - 1)];
-	unsigned __int64 v4 = (unsigned __int64)v0->p8;
+	unsigned __int64 v2 = pSaveLoadManager->p8->a0[(unsigned __int64)((u182 - (unsigned int)aiSaveIndex) - 1)];
+	unsigned __int64 v4 = (unsigned __int64)pSaveLoadManager->p8;
 	if (v2)
 	{
-	unsigned char corrupt = BGSSaveLoadFileEntry_IsCorrupt(v2, aiSaveIndex, v0);
+	unsigned char corrupt = BGSSaveLoadFileEntry_IsCorrupt(v2, aiSaveIndex, pSaveLoadManager);
 	unsigned __int64 v3 = corrupt;
 	if (!corrupt)
 	{
@@ -1042,7 +1041,7 @@ struct BGSSaveLoadFileEntry {
     unsigned int iScreenshotHeight;
     unsigned int iScreenshotOffset;
 
-    bool IsAutosave();
+    bool IsExitsave();
     bool IsQuicksave();
     bool IsModded();
     // LoadData called by placeholder below
@@ -1076,7 +1075,7 @@ void SetLocationName(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* ap
     const char* location;
     if (apEntry->IsQuicksave()) {
         location = sMenuDisplayQuicksaveName_uValue_str;
-    } else if (apEntry->IsAutosave()) {
+    } else if (apEntry->IsExitsave()) {
         location = sMenuDisplayExitsaveName_uValue_str;
     } else {
         const char* loc = EnsureLocation(apEntry);

@@ -1295,7 +1295,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* DestroyArena(unsigned __int64, int);
+    virtual void* Alloc(unsigned __int64, int);
 };
 
 void Scaleform_GFx_ASStringManager_AllocateTextBuffers(ASStringManager*, unsigned __int64);
@@ -1319,7 +1319,7 @@ void* ASStringManager::AllocTextBuffer(unsigned __int64 length)
     }
     else
     {
-        return pHeap->DestroyArena(length + 1, 0);
+        return pHeap->Alloc(length + 1, 0);
     }
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_AllocTextBuffer
@@ -2985,7 +2985,7 @@ struct ASStringNode
     void* unk10;
     uint32_t unk18;
     uint32_t flags;
-    uint32_t unk20;
+    uint32_t Size;
     uint32_t unk24;
 };
 
@@ -3027,7 +3027,7 @@ void ASStringManager::FreeStringNode(ASStringNode* pnode)
     {
         if ((pnode->flags & 0x40000000) == 0)
         {
-            if (pnode->unk20 < 0x10)
+            if (pnode->Size < 0x10)
             {
                 old->pData = pFreeTextBuffers;
                 pFreeTextBuffers = old;
@@ -3146,12 +3146,11 @@ extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_ASConstString_GetLength(ASConstString* self)
 {
-  layout::ASStringNode* value2 = self->pNode;
-  uint32_t nodeSize = value2->Size;
-  if ((static_cast<uint32_t>(value2->HashFlags) & 0x8000000) != 0) {
+  uint32_t nodeSize = self->pNode->Size;
+  if ((static_cast<uint32_t>(self->pNode->HashFlags) & 0x8000000) != 0) {
     return (uint64_t)nodeSize;
   }
-  uint64_t length = Scaleform_UTF8Util_GetLength((uint64_t)(value2->pData), (uint64_t)nodeSize);
+  uint64_t length = Scaleform_UTF8Util_GetLength((uint64_t)(self->pNode->pData), (uint64_t)nodeSize);
   if ((uint32_t)length == nodeSize) {
     self->pNode->HashFlags |= 0x8000000;
   }

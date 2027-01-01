@@ -122,9 +122,9 @@ void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint
     uint32_t *v4;
     int index;
 
-    if (2 < cacheToDestruct[9]) {
+    if (2 < reinterpret_cast<hknpCollisionCache*>(cacheToDestruct)->m_sizeDiv16) {
         w_v1.v = *(uint32_t *)(cacheToDestruct + 0x24);
-        modifierManager = *(uint32_t **)(tl + 0x30);
+        modifierManager = reinterpret_cast<uint32_t *&>(reinterpret_cast<hknpSimulationThreadContext*>(tl)->m_modifierManager);
         if ((*modifierManager & w_v1.v) != 0) {
             index = 0;
             v4 = modifierManager;

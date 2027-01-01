@@ -43,8 +43,8 @@ struct Info
     uint8_t pad08[0x20];
     void* strUserEvent_pData;
     uint8_t unk30[8];
-    float unk38;
-    float unk3c;
+    float fValue;
+    float fHeldDownSecs;
 };
 
 extern uint32_t UserEvents_QCancel_local_static_guard;
@@ -78,8 +78,8 @@ void TerminalMenu::HandleEvent(const ButtonEvent* apEvent)
     Info* info = (Info*)apEvent;
     StringHolder* holder = info->QUserEvent();
     if (holder->pData == UserEvents_QCancel_CancelStr.pData &&
-        0.0f != info->unk38 &&
-        0.0f == info->unk3c)
+        0.0f != info->fValue &&
+        0.0f == info->fHeldDownSecs)
     {
         cancelFlag = 1;
     }
@@ -87,13 +87,13 @@ void TerminalMenu::HandleEvent(const ButtonEvent* apEvent)
     if (cancelFlag == 0)
         return;
 
-    if (0.0f == info->unk38 && !(0.0f > info->unk3c) && info->strUserEvent_pData == UserEvents_QPipboy()->pData) goto finish;
+    if (0.0f == info->fValue && !(0.0f > info->fHeldDownSecs) && info->strUserEvent_pData == UserEvents_QPipboy()->pData) goto finish;
     InitCancel();
     if (info->strUserEvent_pData != UserEvents_QCancel_CancelStr.pData)
         return;
-    if (0.0f == info->unk38)
+    if (0.0f == info->fValue)
         return;
-    if (fTerminalHoldButtonClose_uValue_str > info->unk3c)
+    if (fTerminalHoldButtonClose_uValue_str > info->fHeldDownSecs)
         return;
 
 finish:

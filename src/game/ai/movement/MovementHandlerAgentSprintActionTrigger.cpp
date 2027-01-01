@@ -369,9 +369,8 @@ void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprint
 {
 	Local8 kLocal8;
 	unsigned int r0 = apThis->pMovementState->DoGetNumericID();
-	unsigned int v0 = r0;
 	apThis->MyID = r0;
-	TESForm* pform = TESForm_GetFormByNumericID(v0);
+	TESForm* pform = TESForm_GetFormByNumericID(r0);
 	if (pform)
 	{
 	if (pform->cFormType == 0x41)
@@ -547,7 +546,7 @@ public:
     virtual void DoRead(bool* value);
     virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18();
-    virtual uint32_t GetVersion();
+    virtual uint32_t GetDynamicDataVersionNumber();
 };
 
 // src: RTTI (.?AVMovementHandlerAgentSprintActionTrigger@@); fields from this function
@@ -567,7 +566,7 @@ void MovementHandlerAgentSprintActionTrigger_LoadGame(SprintActionTriggerLoadVie
         arStream->ReadUInt32(&value);
         agent->eState = value;
         arStream->DoRead(&agent->bWantSprinting);
-        if (arStream->GetVersion() < 0x24) {
+        if (arStream->GetDynamicDataVersionNumber() < 0x24) {
             arStream->DoRead(reinterpret_cast<bool*>(&value));   // the old flag, read into the spent value and dropped
         }
     }

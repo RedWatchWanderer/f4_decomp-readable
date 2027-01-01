@@ -947,7 +947,7 @@ namespace ns_hkbLuaBase_hklua_hkbGetBoneIndex {
 namespace hkbInternal {
 struct lua_State;
 int lua_isnumber(lua_State* L, int idx);
-int lua_isthread(lua_State* L, int idx);
+int lua_isstring(lua_State* L, int idx);
 int luaL_checkinteger(lua_State* L, int idx);
 const char* luaL_checklstring(lua_State* L, int idx, unsigned __int64* len);
 void lua_pushinteger(lua_State* L, int n);
@@ -974,7 +974,7 @@ private:
 int hkbLuaBase::hklua_hkbGetBoneIndex(hkbInternal::lua_State* L)
 {
     checkNumArgs(L, 1, "getBoneName");
-    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isthread(L, 1),
+    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isstring(L, 1),
                 "Expected name or number for bone identifier");
     if (hkbInternal::lua_isnumber(L, 1))
     {
@@ -1938,7 +1938,7 @@ namespace hkbInternal
 {
     struct lua_State;
     const char* luaL_checklstring(lua_State*, int, unsigned __int64*);
-    const char* lua_tolstring(lua_State*, int, unsigned __int64*);
+    const char* lua_toboolean(lua_State*, int, unsigned __int64*);
 }
 
 class hkbContext;
@@ -2023,7 +2023,7 @@ int hkbLuaBase::hklua_hkbSetVariable(hkbInternal::lua_State* L)
     if (nArgs == 3)
     {
         typedef int (*CheckFn)(hkbInternal::lua_State*, int);
-        CheckFn check = reinterpret_cast<CheckFn>(&hkbInternal::lua_tolstring);
+        CheckFn check = reinterpret_cast<CheckFn>(&hkbInternal::lua_toboolean);
         hasValue = check(L, 3) != 0;
     }
     setVariableValueInternal(L, variableId, value, 2, hasValue, *behavior);
@@ -2296,7 +2296,7 @@ namespace hkbInternal {
     void lua_getglobal(lua_State* L, const char* name);
     int lua_isnil(lua_State* L, int n);
     void lua_pop(lua_State* L, int n);
-    lua_State* lua_tothread(lua_State* L, int idx);
+    lua_State* lua_topointer(lua_State* L, int idx);
 }
 
 class hkbLuaBase {
@@ -2312,7 +2312,7 @@ private:
 const hkbLuaBase::LuaOptions* hkbLuaBase::getOptions(hkbInternal::lua_State* L) {
     hkbInternal::lua_getglobal(L, "hkbSelf");
     hklua_error(L, !hkbInternal::lua_isnil(L, 1), "The Behavior Context is not available from this callback.");
-    const LuaOptions* options = (const LuaOptions*)hkbInternal::lua_tothread(L, -1);
+    const LuaOptions* options = (const LuaOptions*)hkbInternal::lua_topointer(L, -1);
     hkbInternal::lua_pop(L, 1);
     return options;
 }
@@ -2367,7 +2367,7 @@ float lua_State::accessTimestep(hkbInternal::lua_State* L, const LuaOptions* opt
 namespace ns_hkbLuaBase_accessContext {
 
 class hkbBehaviorGraph;
-class hkbContext;
+class LuaOptions;
 
 namespace hkbInternal
 {
@@ -2377,11 +2377,11 @@ struct lua_State;
 class hkbLuaBase
 {
     static int hklua_error(hkbInternal::lua_State* L, bool a2, const char* a3, ...);
-    static const hkbBehaviorGraph* accessBehavior(hkbInternal::lua_State* L, const hkbContext* context);
+    static const hkbBehaviorGraph* accessContext(hkbInternal::lua_State* L, const LuaOptions* options);
 };
 
 // src: PC_PDB_2019 0x1419fb1b0
-const hkbBehaviorGraph* hkbLuaBase::accessBehavior(hkbInternal::lua_State* L, const hkbContext* options)
+const hkbBehaviorGraph* hkbLuaBase::accessContext(hkbInternal::lua_State* L, const LuaOptions* options)
 {
     const hkbBehaviorGraph* behavior = *reinterpret_cast<const hkbBehaviorGraph* const*>(reinterpret_cast<const char*>(options) + 0x10);
     hklua_error(L, behavior != 0, "The Behavior Context is not available from this callback.");
@@ -2960,7 +2960,7 @@ namespace ns_hkbLuaBase_checkBoneIndexInternal {
 namespace hkbInternal {
 struct lua_State;
 int lua_isnumber(lua_State* L, int idx);
-int lua_isthread(lua_State* L, int idx);
+int lua_isstring(lua_State* L, int idx);
 int lua_tointeger(lua_State* L, int idx);
 const char* lua_tostring(lua_State* L, int idx);
 int luaL_error(lua_State* L, const char* fmt, ...);
@@ -2987,7 +2987,7 @@ int hkbLuaBase::checkBoneIndexInternal(hkbInternal::lua_State* L, int i, const h
     {
         boneIndex = hkbInternal::lua_tointeger(L, i);
     }
-    else if (hkbInternal::lua_isthread(L, i))
+    else if (hkbInternal::lua_isstring(L, i))
     {
         const char* name = hkbInternal::lua_tostring(L, i);
         boneIndex = getBoneIndexFromNameInternal(skeleton, name);
@@ -5225,11 +5225,11 @@ void* hkbLuaBase_hkVector4_check(void* L, int i)
 }   // namespace ns_hkbLuaBase_hkVector4_check
 
 // @f4 0x1419fe060  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:214
-void hkbLuaBase_isUserData(void*, void*, const char*);
+bool hkbLuaBase_isUserData(void*, void*, const char*);
 
-void hkbLuaBase_hkVector4_isType(void* apArg1, void* apArg2)
+bool hkbLuaBase_hkVector4_isType(void* apArg1, void* apArg2)
 {
-    hkbLuaBase_isUserData(apArg1, apArg2, "Havok.hkVector4");
+    return hkbLuaBase_isUserData(apArg1, apArg2, "Havok.hkVector4");
 }
 
 // @f4 0x1419fe080  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:219
@@ -6382,11 +6382,11 @@ Quaternion* hkbLuaBase_hkQuaternion_check(void* L, int i)
 
 // @f4 0x1419ff160  Havok/behavior/behavior/generator/script/lua/hkbluaquaternion.cxx:165
 namespace ns_hkbLuaBase_hkQuaternion_isType {
-void hkbLuaBase_isUserData(void*, void*, const char*);
+bool hkbLuaBase_isUserData(void*, void*, const char*);
 
-void hkbLuaBase_hkQuaternion_isType(void* L, void* i)
+bool hkbLuaBase_hkQuaternion_isType(void* L, void* i)
 {
-    hkbLuaBase_isUserData(L, i, "Havok.hkQuaternion");
+    return hkbLuaBase_isUserData(L, i, "Havok.hkQuaternion");
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_isType
 
@@ -7500,11 +7500,11 @@ QsTransform* hkbLuaBase_hkQsTransform_check(void* L, int i)
 
 // @f4 0x141a00fc0  Havok/behavior/behavior/generator/script/lua/hkbluaqstransform.cxx:190
 namespace ns_hkbLuaBase_hkQsTransform_isType {
-void hkbLuaBase_isUserData(void*, void*, const char*);
+bool hkbLuaBase_isUserData(void*, void*, const char*);
 
-void hkbLuaBase_hkQsTransform_isType(void* L, void* i)
+bool hkbLuaBase_hkQsTransform_isType(void* L, void* i)
 {
-    hkbLuaBase_isUserData(L, i, "Havok.hkQsTransform");
+    return hkbLuaBase_isUserData(L, i, "Havok.hkQsTransform");
 }
 }   // namespace ns_hkbLuaBase_hkQsTransform_isType
 

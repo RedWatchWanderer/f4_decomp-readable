@@ -186,22 +186,16 @@ namespace ns_NiSkinPartition_Partition_LoadBinary {
 class NiStream {
 public:
     char streamHeader[8];
-    unsigned m_uiNifFileVersion;
+    unsigned m_BSStreamHeader_uiVersion;
     char streamState[0x398 - 12];
     NiBinaryStream* m_pkIstr;
     void Read(void* dest, size_t bytes) { m_pkIstr->Read(dest, bytes); }
     template<class T> void Read(T& value) { m_pkIstr->Read(&value, sizeof(T)); }
 };
 
-class ScrapHeap;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern void* NiMalloc_uint64(size_t stSizeInBytes);
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* self);
 extern void* ScrapHeap_Allocate(ScrapHeap* self, size_t aSize, size_t aAlignment);
 extern void ScrapHeap_Deallocate(ScrapHeap* self, void* apMem);
-extern void* MemoryManager_Allocate(MemoryManager* self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
 
 struct BSGeometrySegmentData;
 struct NiObjectMethods {
@@ -217,9 +211,7 @@ struct BSGeometrySegmentData {
     BSGeometrySegmentData();
     void EnableAllSegments();
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -314,10 +306,10 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
     }
 
     kStream.Read(m_ucLODLevel);
-    if (kStream.m_uiNifFileVersion >= 0x4f)
+    if (kStream.m_BSStreamHeader_uiVersion >= 0x4f)
         kStream.Read(m_bGlobalVB);
 
-    if (kStream.m_uiNifFileVersion >= 0x65) {
+    if (kStream.m_BSStreamHeader_uiVersion >= 0x65) {
         kStream.Read(uiVertexDesc);
         if (abDynamicPos) {
             unsigned __int64* pDesc = &uiVertexDesc;
@@ -331,21 +323,17 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
             uiVertexDesc |= 0x2000000000ULL;
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         unsigned short* pusIndices = static_cast<unsigned short*>(
-            ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)),
+            ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(),
                           (m_usTriangles * 3) * sizeof(unsigned short), 8));
         unsigned uiNumTriIndices = m_usTriangles * 3;
         kStream.Read(pusIndices, uiNumTriIndices * sizeof(unsigned short));
         pRendererData = IRendererResourceManager_pInstance->methods->createGeometry(IRendererResourceManager_pInstance, apVB, uiVertexDesc, pusIndices,
                                                               m_usTriangles * 3);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)), pusIndices);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pusIndices);
     }
 
-    if (kStream.m_uiNifFileVersion >= 0x66) {
+    if (kStream.m_BSStreamHeader_uiVersion >= 0x66) {
         bool bhassegdata;
         kStream.Read(bhassegdata);
         if (bhassegdata) {

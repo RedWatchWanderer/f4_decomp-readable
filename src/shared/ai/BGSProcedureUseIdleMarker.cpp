@@ -538,6 +538,12 @@ void BGSProcedureUseIdleMarkerExecState::Init(const ObjectHandle& ahTarget, bool
 
 // @f4 0x140709910  shared/ai/BGSProcedureUseIdleMarker.cpp:639
 namespace ns_BGSProcedureUseIdleMarkerExecState_dtor {
+struct BGSProcedureUseIdleMarkerExecState
+{
+    char pad0[0x30];
+    uint64_t spPathRequest; // +0x30
+};
+
 uint64_t TESObjectREFR_Events_UnregisterForPickNewIdleEvent(uint64_t);
 class PathingRequest {
 public:
@@ -555,7 +561,7 @@ uint64_t BGSProcedureUseIdleMarkerExecState_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSProcedureUseIdleMarkerExecState_vftable_BGSTypedItem);
     *reinterpret_cast<uint64_t*>((self + 8)) = reinterpret_cast<uintptr_t>(BGSProcedureUseIdleMarkerExecState_vftable_BSTEventSink);
     TESObjectREFR_Events_UnregisterForPickNewIdleEvent((self + 8));
-    const uint64_t pathRequest = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t pathRequest =reinterpret_cast<BGSProcedureUseIdleMarkerExecState*>(self)->spPathRequest;
     if (pathRequest == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);

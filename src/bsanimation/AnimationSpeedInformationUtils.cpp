@@ -212,7 +212,6 @@ inline void decref_25(int * v1, uint64_t * home_8)
 
 bool StateMachineSpeedInformationInitializationFunctor_operator_call(uint8_t *a1,uint8_t *a2, uint8_t *a3,uint8_t *a4, uint8_t *a5)
 {
-    int *v1;
     uint64_t home_10;
     struct { uint8_t f0[264]; char *f1; uint32_t f2; } m_s138;
 
@@ -232,8 +231,7 @@ bool StateMachineSpeedInformationInitializationFunctor_operator_call(uint8_t *a1
     }
     result = BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call(a1,a2,a3,a4,a5);
     if (home_8 != nullptr) {
-        v1 = (int *)(home_8 + 1);
-        decref_25(v1, home_8);
+        decref_25((int *)(home_8 + 1), home_8);
     }
     return result;
 }

@@ -155,56 +155,30 @@ int BSTranslateFileError_ulong(int);
 int BSSystemFile_RenameFile(__int64 apcOldPath, __int64 apcNewPath, unsigned char abFailIfExists)
 {
     int eresult;
-    unsigned int v1004;
-    __int64 v1005;
-    __int64 v1006;
     unsigned int v1011;
-    unsigned int v1020;
-    unsigned int v1021;
-    __int64 v1025;
     unsigned int v1030;
-    unsigned int v1039;
-    unsigned int v1040;
     unsigned int v1041;
-    __int64 v1042;
-    __int64 v1043;
     unsigned int v1048;
     unsigned int v1061;
-    unsigned int v1070;
-    unsigned int v1074;
-    unsigned int v1080;
     int t10;
-    v1004 = (unsigned int)(abFailIfExists);
-    v1005 = apcNewPath;
-    v1006 = apcOldPath;
     v1011 = ((int (*)(void))(*(__int64*)imp_MoveFileA))();
     if (v1011 != (unsigned int)0) {
-        v1020 = (unsigned int)0;
-        v1021 = v1020;
-        { eresult = (int)(v1021); goto exit_p2; }
+        { eresult = (int)(0); goto exit_p2; }
     }
-    if ((unsigned char)(v1004) == (unsigned char)0) {
-        v1025 = v1005;
-        v1030 = ((int (*)(__int64))(*(__int64*)imp_DeleteFileA))(v1025);
-        v1039 = (unsigned int)0;
-        v1040 = (unsigned int)(6);
-        v1041 = (v1030 != (unsigned int)0) ? v1039 : v1040;
+    if ((unsigned char)(abFailIfExists) == (unsigned char)0) {
+        v1030 = ((int (*)(__int64))(*(__int64*)imp_DeleteFileA))(apcNewPath);
+        v1041 = (v1030 != (unsigned int)0) ? (unsigned int)0 : (unsigned int)(6);
         if (v1041 == (unsigned int)0) {
-            v1042 = v1005;
-            v1043 = v1006;
-            v1048 = ((int (*)(__int64, __int64))(*(__int64*)imp_MoveFileA))(v1043, v1042);
+            v1048 = ((int (*)(__int64, __int64))(*(__int64*)imp_MoveFileA))(apcOldPath, apcNewPath);
             if (v1048 == (unsigned int)0) {
                 v1061 = ((int (*)(void))(*(__int64*)imp_GetLastError))();
-                v1070 = v1061;
-                t10 = BSTranslateFileError_ulong((int)(v1070));
+                t10 = BSTranslateFileError_ulong((int)(v1061));
                 { eresult = t10; goto exit_p2; }
             }
         }
-        v1074 = v1041;
-        { eresult = (int)(v1074); goto exit_p2; }
+        { eresult = (int)(v1041); goto exit_p2; }
     }
-    v1080 = (unsigned int)(6);
-    eresult = (int)(v1080);
+    eresult = (int)(6);
     exit_p2:
     return eresult;
 }

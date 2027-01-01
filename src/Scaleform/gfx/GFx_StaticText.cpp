@@ -2551,6 +2551,18 @@ uint32_t Font::Scaleform_Render_Font_HasLayout() const
 }
 
 // @f4 0x142300380  Scaleform/gfx/GFx_StaticText.h:130
+namespace Scaleform
+{
+namespace GFx
+{
+struct StaticTextCharacter
+{
+    char pad0[0x90];
+    uint64_t pDef; // +0x90
+};
+}
+}
+
 class DispatchInterface_14 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2564,7 +2576,7 @@ public:
 
 uint64_t Scaleform_GFx_StaticTextCharacter_PointTestLocal(uint64_t self, uint64_t pt, uint64_t hitTestMask)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x90);
+    const uint64_t value1 = reinterpret_cast<Scaleform::GFx::StaticTextCharacter*>(self)->pDef;
     return reinterpret_cast<DispatchInterface_14*>(value1)->DefPointTestLocal(pt, (static_cast<uint8_t>(hitTestMask) & 1), self);
 }
 
@@ -3313,16 +3325,31 @@ void Scaleform_ArrayDataBase::ResizeNoConstruct(const void* pheapAddr, uint64_t 
 // @f4 0x142301400  Scaleform/gfx/GFx_StaticText.cpp:806
 // permuter: matched under flags: /O2 /GS /MD /GR
 
+namespace Scaleform
+{
+namespace GFx
+{
+struct StaticTextSnapshotData
+{
+    char pad0[0x8];
+    unsigned __int64 StaticTextCharRefs_Data_Size; // +0x8
+    char pad10[0x10];
+    uint32_t SelectColor; // +0x20
+};
+}
+}
+
 extern void Scaleform_Render_Text_Highlighter_SetSelectColor(uint64_t, uint64_t);
 
 void Scaleform_GFx_StaticTextSnapshotData_SetSelectColor(int64_t *self,uint32_t *color)
 {
+  Scaleform::GFx::StaticTextSnapshotData* pThis = reinterpret_cast<Scaleform::GFx::StaticTextSnapshotData*>(self);
   int64_t value1;
   int64_t value3;
 
   uint64_t index = 0;
-  *(uint32_t *)(self + 4) = *color;
-  if ((uint64_t)self[1] > 0) {
+  pThis->SelectColor = *color;
+  if ((uint64_t)pThis->StaticTextCharRefs_Data_Size > 0) {
     value3 = 0;
     do {
       int64_t * __restrict ptr = (int64_t *)(*self + value3);
@@ -3332,7 +3359,7 @@ void Scaleform_GFx_StaticTextSnapshotData_SetSelectColor(int64_t *self,uint32_t 
       }
       ++index;
       value3 = 0x10 + value3;
-    } while (index < (uint64_t)self[1]);
+    } while (index < (uint64_t)pThis->StaticTextCharRefs_Data_Size);
   }
 }
 

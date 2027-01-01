@@ -20,6 +20,12 @@
 
 // @f4 0x1428ba060  bsshader/shaders/BSUtilityShader.cpp:71
 namespace ns_BSUtilityShader_ctor {
+struct BSUtilityShader
+{
+    char pad0[0x18];
+    int iShaderType; // +0x18
+};
+
 uint64_t BSShader_ctor(uint64_t, uint64_t);
 
 extern unsigned char BSUtilityShader_vftable_NiRefObject[];
@@ -29,7 +35,7 @@ extern uint64_t BSUtilityShader_pInstance;
 uint64_t BSUtilityShader_ctor(uint64_t self)
 {
     BSShader_ctor(self, reinterpret_cast<uintptr_t>("Utility"));
-    *reinterpret_cast<uint32_t*>(self + 0x18) = 1;
+    reinterpret_cast<BSUtilityShader*>(self)->iShaderType = 1;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSUtilityShader_vftable_NiRefObject);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSUtilityShader_vftable_BSReloadShaderI);
     BSUtilityShader_pInstance = self;

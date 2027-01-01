@@ -729,7 +729,7 @@ public:
     virtual void vfunc0E();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual PathingRequest* GetPathingRequest();
+    virtual PathingRequest* GetRequest();
 };
 
 class CombatAimController;
@@ -782,7 +782,7 @@ void CombatBehaviorAcquireFurniture::Enter()
     spPath = CombatPathUtilities::CreatePath(spattacker.GetPointer(), Furniture.Location, CombatPath_DEFAULT_RADIUS, CombatFlagsT<__int64>(5));
     const float fDistance = Furniture.fAngle;
     const float fAngle = DEG_1_CombatBehaviorAcquire;
-    spPath->GetPathingRequest()->SetGoal(fDistance, fAngle);
+    spPath->GetRequest()->SetGoal(fDistance, fAngle);
     spPath->Start();
 }
 }   // namespace ns_CombatBehaviorAcquireFurniture_Enter

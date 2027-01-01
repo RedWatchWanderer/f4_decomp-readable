@@ -828,7 +828,7 @@ struct hknpSimulationThreadContext
 struct hknpManifoldCollisionCache
 {
     char pad0[11];
-    unsigned char m_numContactPoints;
+    unsigned char m_propertiesStartOffset;
     char pad1[12];
     unsigned int m_propertyOffsets;
     char padRest[80 - 36];
@@ -862,7 +862,7 @@ void hknpSoftContactModifier::postContactJacobianSetup(
     if (*(unsigned char const*)((char const*)cache + 0x15) & 4)
     {
         int idx = ((cache->m_propertyOffsets >> 8) & 0xf)
-                + cache->m_numContactPoints * 4;
+                + cache->m_propertiesStartOffset * 4;
         factors = (float const*)((char const*)cache + (idx << 2));
     }
     hknpContactJacobianUtil::scaleEffectiveMass(tl.m_contactSolverType, jac, factors[2]);

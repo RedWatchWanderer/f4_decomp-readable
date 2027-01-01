@@ -293,7 +293,7 @@ void ImageFileHandlerRegistry::AddHandler(ImageFileHandler* handler)
 // @f4 0x1422fc5b0  Scaleform/render/imagefiles/Render_ImageFile.cpp:144
 struct Item {
     virtual void unk00() = 0;
-    virtual uint32_t GetFormComponentType() = 0;
+    virtual uint32_t GetFormat() = 0;
     virtual bool InitializeDataComponent() = 0;
     virtual void unk18() = 0;
     virtual bool unk20(void* a, void* b, void* c) = 0;
@@ -316,7 +316,7 @@ uint32_t Scaleform_Render_ImageFileHandlerRegistry_DetectFormat(Container* conta
             item = container->Handlers_Data_Data[index];
             if (item->unk20(a, b, c)) {
                 *out = item;
-                return item->GetFormComponentType();
+                return item->GetFormat();
             }
         }
     }

@@ -206,13 +206,13 @@ void MovementPlannerArbiter_dtor(MovementPlannerArbiter* self)
 namespace ns_MovementPlannerArbiter_GetPipelineStage {
 extern char IMovementPlannerAgent_StageString;
 
-class BGSProcedureRangeExecState
+class MovementPlannerArbiter
 {
 public:
     const void* MovementPlannerArbiter_GetPipelineStage() const;
 };
 
-const void* BGSProcedureRangeExecState::MovementPlannerArbiter_GetPipelineStage() const
+const void* MovementPlannerArbiter::MovementPlannerArbiter_GetPipelineStage() const
 {
     return &IMovementPlannerAgent_StageString;
 }
@@ -373,7 +373,7 @@ struct IMovementControllerRegisterInterface {
 void MovementPlannerArbiter_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = &arRegisterInterface;
+    reinterpret_cast<fields::MovementPlannerArbiter*>(bytes)->pRegisterInterface = &arRegisterInterface;
     arRegisterInterface.RegisterInterface(&IMovementPlannerSetArbitration_TypeString, bytes + 0x18);
 }
 }   // namespace ns_MovementPlannerArbiter_RegisterWithController

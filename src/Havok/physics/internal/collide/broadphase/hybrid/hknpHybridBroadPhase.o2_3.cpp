@@ -12,6 +12,7 @@
 #include "shared/HashTable.h"
 #include "types/KeyCenter2.h"
 #include "types/TreeSortData.h"
+#include "types/hknpRayCastQuery.h"
 
 // @f4 0x141798010  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_ctor {
@@ -480,6 +481,7 @@ void hknpInplaceTriangleShape_ctor(uint8_t*, float);
 
 uint64_t RayCastVisitor_ctor(uint8_t* self, uint64_t query, uint64_t rayInTreeSpace, uint64_t bodies, uint64_t collector)
 {
+    hknpRayCastQuery* pHknpRayCastQuery = reinterpret_cast<hknpRayCastQuery*>(query);
     __m128 t0;
     hknpInplaceTriangleShape_ctor((self + 0x40), 0.0f);
     *(uint64_t*)(self + 0x148) = (uint64_t)(self + 0x40);
@@ -489,9 +491,9 @@ uint64_t RayCastVisitor_ctor(uint8_t* self, uint64_t query, uint64_t rayInTreeSp
     *(uint64_t*)(self + 0x140) = (uint64_t)0;
     _mm_storeu_ps((float*)(self + 0x160), *(__m128*)((uint8_t*)query));
     _mm_storeu_ps((float*)(self + 0x170), *(__m128*)((uint8_t*)query + 0x10));
-    _mm_storeu_ps((float*)(self + 0x180), *(__m128*)((uint8_t*)query + 0x20));
-    _mm_storeu_ps((float*)(self + 0x190), *(__m128*)((uint8_t*)query + 0x30));
-    _mm_storeu_ps((float*)(self + 0x1a0), *(__m128*)((uint8_t*)query + 0x40));
+    _mm_storeu_ps((float*)(self + 0x180), reinterpret_cast<__m128&>(pHknpRayCastQuery->m_ray.m_origin));
+    _mm_storeu_ps((float*)(self + 0x190), reinterpret_cast<__m128&>(pHknpRayCastQuery->m_ray.m_direction));
+    _mm_storeu_ps((float*)(self + 0x1a0), reinterpret_cast<__m128&>(pHknpRayCastQuery->m_ray.m_invDirection));
     t0 = *(__m128*)((uint8_t*)query + 0x50);
     *(uint64_t*)(self + 0x1c0) = rayInTreeSpace;
     _mm_storeu_ps((float*)(self + 0x1b0), t0);

@@ -66,12 +66,13 @@ extern __m128 g_vectorfConstants_33_m128_f32_0;
 
 void hknpQueryAabbNmpUtil_clearNmp(__m128* nmp)
 {
+    hkAabb* pHkAabb = reinterpret_cast<hkAabb*>(nmp);
     __m128 v = g_vectorfConstants_33_m128_f32_0;
     __m128i mask = _mm_setzero_si128();
-    nmp[0] = v;
+    reinterpret_cast<__m128&>(pHkAabb->m_min) = v;
     mask = _mm_insert_epi16(mask, 0x8000, 1);
     __m128 shuffled = _mm_castsi128_ps(_mm_shuffle_epi32(mask, 0));
-    nmp[1] = _mm_xor_ps(shuffled, nmp[0]);
+    reinterpret_cast<__m128&>(pHkAabb->m_max) = _mm_xor_ps(shuffled, reinterpret_cast<__m128&>(pHkAabb->m_min));
 }
 
 // @f4 0x1417c46a0  Havok/physics/internal/collide/query/hknpQueryAabbNmpUtil.cpp:38

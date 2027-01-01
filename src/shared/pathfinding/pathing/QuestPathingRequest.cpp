@@ -1132,22 +1132,12 @@ void BSPathingSolution::AddVirtualPathingNode()
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_QuestPathingRequest {
 typedef uint64_t vfunc_t(...);
 
-class MemoryManager;
 namespace BSCRC32 {
 enum ForceCaseMode {};
 }
 namespace BSCRC32 { unsigned int GenerateCRC(unsigned int &, char const *__restrict, BSCRC32::ForceCaseMode, unsigned int); }
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *a1, uint8_t *a3);
-class MemoryManager {
-    friend bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *a1, uint8_t *a3);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t crc;
 bool QuestPathingRequestBuilder_BuildPath(uint8_t *, uint8_t *, uint8_t *);
 
@@ -1155,7 +1145,6 @@ void BSPathingSolution_dtor(uint8_t *);
 
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *aspRequest, uint8_t *aspRetSolution)
 {
-    int *v1;
     uint64_t *v3;
     int v4;
     bool bret;
@@ -1177,8 +1166,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
             }
             bret = QuestPathingRequestBuilder_BuildPath(self + 8, (uint8_t *)&spreq,aspRetSolution);
             if (v3 != nullptr) {
-                v1 = (int *)(v3 + 1);
-                if (_InterlockedDecrement((long *)&*v1) == 0) {
+                if (_InterlockedDecrement((long *)&*(int *)(v3 + 1)) == 0) {
                     (**(vfunc_t **)*v3)(v3,1);
                 }
             }
@@ -1191,10 +1179,7 @@ LAB:
     if (this_00 != nullptr) {
         if (_InterlockedDecrement((long *)&*this_00) == 0) {
             BSPathingSolution_dtor(this_00);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+            MemoryManager::Instance().Deallocate((void *)(this_00), false);
         }
     }
     return bret;

@@ -80,7 +80,7 @@ struct hkbnpPhysicsInterface
     void* m_taskQueue; // +0x20
     void* m_threadPool; // +0x28
     void* m_stepLocalAllocator; // +0x30
-    unsigned int m38; // +0x38
+    unsigned int m_multiThreadCheck_m_threadId; // +0x38
     uint8_t pad3c[0x4];
     unsigned short m_multiThreadCheck_m_markCount; // +0x40
     uint8_t pad42[0xe];
@@ -115,7 +115,7 @@ void* hkbnpPhysicsInterface_ctor_hknpWorld(hkbnpPhysicsInterface* apArg1, hknpWo
     apArg1->m_threadPool = 0;
     apArg1->m_stepLocalAllocator = 0;
     (&apArg1->m_multiThreadCheck_m_markCount)[0] = 0x8000;
-    (&apArg1->m38)[0] = 0xfffffff1;
+    (&apArg1->m_multiThreadCheck_m_threadId)[0] = 0xfffffff1;
     apArg1->m_newRbHandles_m_data = 0;
     apArg1->m_newRbHandles_m_size = 0;
     (&apArg1->m_newRbHandles_m_capacityAndFlags)[0] = 0x80000000;
@@ -6606,7 +6606,6 @@ public:
 void hknpStepInput_calcNumberOfThreads(hknpStepInput* self, uint64_t threadPool)
 {
     if (threadPool != 0) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(threadPool);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(threadPool)->getNumThreads();
         self->m_numSpuThreads = 0;
         self->m_numCpuThreads = (static_cast<uint32_t>(callResult1) + 1);

@@ -99,6 +99,7 @@
 #include "layout/hknpBodyManager.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "types/VATSMenu.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -237,7 +238,7 @@ void VATSMenu_dtor(char* self)
     if (value5 != 0) {
         BSTEventSource_MenuOpenCloseEvent_UnregisterSink((value5 + 0x18), (self + 0xE0));
     }
-    char* value8 = *reinterpret_cast<char**>((self + 0xE8));
+    char* value8 = reinterpret_cast<char*&>(reinterpret_cast<VATSMenu*>(self)->pVatsMenuObj);
     if (value8 != 0) {
         delete reinterpret_cast<BSGFxDisplayObject*>(value8);
     }
@@ -1065,10 +1066,9 @@ void VATSMenu_lambda_4aff7326_operator_call(unsigned __int64, Projectile*);
 unsigned int VATSMenu_lambda_e70009a0_operator_call(Object* apThis, BSPointerHandleSmartPointer* apArg1)
 {
 	Local10 kLocal10;
-	Projectile* v0 = apArg1->m_pObject;
-	if (v0)
+	if (apArg1->m_pObject)
 	{
-	unsigned char r0 = v0->IsGrenadeProjectile();
+	unsigned char r0 = apArg1->m_pObject->IsGrenadeProjectile();
 	if (r0)
 	{
 	Type4_0* onlyAccumulated = apThis->abOnlyAccumulated;
@@ -3354,8 +3354,7 @@ uint32_t VATSMenu_lambda_1d21f37d_operator_call(char* self, char* arREFR)
     uint8_t btargeted = 0x0;
     out1.f8 = &btargeted;
     BSTArray_ForEach_lambda_b157552f((value1 + 0x6A0), &out1);
-    uint8_t value3 = btargeted;
-    return value3;
+    return btargeted;
 }
 }   // namespace ns_VATSMenu_lambda_1d21f37d_operator_call
 
@@ -3447,15 +3446,12 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
     int hcurrentTargetBits;
     Object4* __restrict value3;
     void* value4;
-    void* result2;
     unsigned char result3;
     void* value11;
     void* value8;
     Object7* value9;
-    void* result4;
     NiRefObject* sub;
     long oldRefCount;
-    void* result6;
     void* sptarget = 0;
     void* result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(apArg2, &sptarget);
     Object6* value6 = (Object6*)sptarget;
@@ -3471,7 +3467,7 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
         value3 = apArg1->isREFRTargeted;
         tmp3.m0 = sptarget;
         value4 = sptarget;
-        result2 = BSTArray_ForEach_lambda_b157552f(&value3->__this->m6a0, &tmp3, hcurrentTargetBits);
+        BSTArray_ForEach_lambda_b157552f(&value3->__this->m6a0, &tmp3, hcurrentTargetBits);
         if (tmp2 == 0)
         {
             value12 = (Object8*)value4;
@@ -3491,7 +3487,7 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
         }
         value9 = apArg1->__this;
         tmp4 = value8;
-        result4 = BSTArray_Add_NiPointer_TESObjectREFR_BSPointerHandleSmartPointer(&value9->m220, &tmp4);
+        BSTArray_Add_NiPointer_TESObjectREFR_BSPointerHandleSmartPointer(&value9->m220, &tmp4);
         value11 = value8;
     }
     value12 = (Object8*)value11;
@@ -3502,7 +3498,7 @@ int VATSMenu_lambda_60c89b6a_operator_call(Object2* apArg1, VATSMenuPrivate_Pote
         oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((oldRefCount - 1) & 0x3ff) == 0)
         {
-            result6 = sub->DeleteThis();
+            sub->DeleteThis();
         }
     }
     return BSContainer::Continue;
@@ -3931,12 +3927,8 @@ namespace ns_VATSMenu_lambda_3b9b62ad_operator_call {
 struct VATSCommand;
 struct HitData;
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void* MemoryManager_Allocate(void*, int, int, int);
 extern "C" VATSCommand* VATSCommand_ctor(void*);
 extern "C" void VATSMenuPrivate_SetVATSCommandValues(VATSCommand*, void*);
 extern "C" bool ActionPoints_IsAttackAction(int);
@@ -3967,12 +3959,7 @@ int VATSMenu_lambda_3b9b62ad_operator_call(void* apThis, ActionInfo* arAction)
 {
     VATSCommand* command;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    void* allocation = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x130, 0, 0);
+    void* allocation = MemoryManager::Instance().Allocate(0x130, 0, false);
     if (allocation != 0)
     {
         command = VATSCommand_ctor(allocation);
@@ -4374,10 +4361,9 @@ unsigned char VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(unsigned __int64, 
 unsigned int VATSMenu_lambda_0e8115cd_operator_call(Object* apThis, BSPointerHandleSmartPointer* aspProjectile)
 {
 	Local8 kLocal8;
-	Projectile* v0 = aspProjectile->m_pObject;
-	if (v0)
+	if (aspProjectile->m_pObject)
 	{
-	unsigned char r0 = v0->IsGrenadeProjectile();
+	unsigned char r0 = aspProjectile->m_pObject->IsGrenadeProjectile();
 	unsigned __int64 v1 = r0;
 	if (r0)
 	{
@@ -4925,11 +4911,10 @@ unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, BSPointerHan
 	if (projectileCellAttached)
 	{
 	Type3_0* v0 = apThis->arFunctor;
-	Projectile* v1 = aspProjectile->m_pObject;
 	unsigned __int64 v3 = projectileCellAttached;
-	if (v1)
+	if (aspProjectile->m_pObject)
 	{
-	unsigned char r1 = v1->IsGrenadeProjectile();
+	unsigned char r1 = aspProjectile->m_pObject->IsGrenadeProjectile();
 	unsigned __int64 v2 = r1;
 	if (r1)
 	{
@@ -5060,17 +5045,10 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, layout::NiPoin
     struct { __int64 q[2]; } lframe;
     unsigned int v1006;
     __int64 v1007;
-    __int64 v1008;
     __int64 v1009;
-    unsigned int v1010;
-    __int64 v1011;
-    unsigned int v1012;
     unsigned int iindex;
-    __int64 v1026;
     NiAVObject* v1028;
     void* v1029;
-    __int64 v1030;
-    __int64 v1031;
     unsigned char* v1032;
     __int64 v1033;
     NiAVObject* v1048;
@@ -5083,30 +5061,23 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, layout::NiPoin
     int t20;
     v1006 = (unsigned int)(*(int*)((char*)(self)));
     v1007 = (__int64)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable;
-    v1008 = self;
     *(__int64*)((char*)((__int64)&lframe) + 8) = self;
     v1009 = (__int64)&lframe;
-    v1010 = v1006 & (unsigned int)2147483647;
-    v1011 = self + (__int64)904;
-    v1012 = (unsigned int)(56);
     *(__int64*)((char*)((__int64)&lframe)) = v1007;
-    iindex = BSTArrayBase_AddUninitialized(v1011, v1009, (int)(v1010), (int)(v1012));
-    v1026 = (__int64)(-1);
+    iindex = BSTArrayBase_AddUninitialized(self + (__int64)904, v1009, (int)(v1006 & (unsigned int)2147483647), (int)(56));
     if (iindex != (unsigned int)(-1)) {
         v1028 = aP1->m_pObject;
         if (v1028 != (__int64)0) {
             t7 = (__int64)&v1028->m_uiRefCount;
             t9 = (int)_InterlockedIncrement((long*)(t7));
         }
-        t10 = *(int*)((char*)(v1008)) & (-2147483647 - 1);
+        t10 = *(int*)((char*)(self)) & (-2147483647 - 1);
         if (t10 != 0) {
-            v1029 = (void*)(v1008 + (__int64)8);
+            v1029 = (void*)(self + (__int64)8);
         } else {
-            v1029 = (void*)(*(__int64*)((char*)(v1008) + 8));
+            v1029 = (void*)(*(__int64*)((char*)(self) + 8));
         }
-        v1030 = (__int64)(iindex);
-        v1031 = v1030 * (__int64)56;
-        v1032 = (unsigned char*)(v1031 + (__int64)v1029);
+        v1032 = (unsigned char*)(((__int64)(iindex) * (__int64)56) + (__int64)v1029);
         if (v1032 != 0) {
             v1033 = (unsigned int)0;
             *(__int64*)((char*)(v1032)) = v1033;
@@ -5117,12 +5088,12 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, layout::NiPoin
             }
             *(__int64*)((char*)(v1032) + 8) = (__int64)(v1028);
             *(__int64*)((char*)(v1032) + 16) = v1033;
-            *(__int64*)((char*)(v1032) + 32) = v1026;
+            *(__int64*)((char*)(v1032) + 32) = (__int64)(-1);
             *(int*)((char*)(v1032) + 40) = -1082130432;
             *(int*)((char*)(v1032) + 44) = -1082130432;
             *(int*)((char*)(v1032) + 48) = (int)((unsigned int)(v1033));
             *(unsigned short*)((char*)(v1032) + 52) = (unsigned short)(v1033);
-            *(__int64*)((char*)(v1032) + 24) = v1026;
+            *(__int64*)((char*)(v1032) + 24) = (__int64)(-1);
         }
         if (v1028 != (__int64)0) {
             t18 = (__int64)&v1028->m_uiRefCount;
@@ -9215,11 +9186,6 @@ void FXPartInfo::VATSMenuPrivate_VatsMenuObj_FXPartInfo_dtor()
 
 // @f4 0x140be4670  game/interface/menus/VATSMenu.cpp:702
 namespace ns_VATSMenuPrivate_PartInfo_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void VatsEffectTarget_dtor(VatsEffectTarget*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -9230,10 +9196,7 @@ void VATSMenuPrivate_PartInfo_dtor(layout::VATSMenuPrivate_PartInfo* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldVatsEffectTarget));
         if (interlockedDecrement == 0) {
             VatsEffectTarget_dtor(oldVatsEffectTarget);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldVatsEffectTarget), false);
+            MemoryManager::Instance().Deallocate(reinterpret_cast<char*>(oldVatsEffectTarget), false);
         }
     }
     if (self->spPartObj.m_pObject != 0) {
@@ -9297,11 +9260,6 @@ void VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_dtor(PartInfoInit* apAr
 
 // @f4 0x140be4750
 namespace ns_VATSMenuPrivate_PotentialVATSTarget_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void VatsEffectTarget_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -9312,10 +9270,7 @@ void VATSMenuPrivate_PotentialVATSTarget_dtor(char* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldOcclusionTarget));
         if (interlockedDecrement == 0) {
             VatsEffectTarget_dtor(oldOcclusionTarget);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(oldOcclusionTarget, false);
+            MemoryManager::Instance().Deallocate(oldOcclusionTarget, false);
         }
         return;
     }

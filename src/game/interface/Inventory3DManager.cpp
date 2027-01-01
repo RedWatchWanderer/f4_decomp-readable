@@ -234,12 +234,11 @@ void BGSCreatedObjectManager_DecrementRef(unsigned __int64, TESForm*);
 
 void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apThis)
 {
-	TESBoundObject* v0 = apThis->pModelObj;
-	if (v0)
+	if (apThis->pModelObj)
 	{
-	if ((unsigned char)(v0->iFormFlags >> 0xe) & 1)
+	if ((unsigned char)(apThis->pModelObj->iFormFlags >> 0xe) & 1)
 	{
-	delete v0;
+	delete apThis->pModelObj;
 	}
 	}
 	NiAVObject* p102 = apThis->spModel;
@@ -424,18 +423,10 @@ void LoadedInventoryModel::Update()
 
 // @f4 0x14128a280  game/interface/Inventory3DManager.cpp:227
 namespace ns_Inventory3DManager_dtor {
-class MemoryManager;
 struct Record;
 void ClearEmbeddedList(Record *);
 namespace BSCRC32 { void GenerateCRC(unsigned int &, unsigned __int64, unsigned int); }
 void Inventory3DManager_dtor(uint8_t *self);
-class MemoryManager {
-    friend void Inventory3DManager_dtor(uint8_t *self);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t BSInputEventUser_vftable;
 extern uint8_t Inventory3DManager_vftable;
@@ -443,8 +434,6 @@ extern int nsInventory3DManager_Active3DManagers_uiSize;
 extern int nsInventory3DManager_Active3DManagers_uiFree;
 extern uint8_t * nsInventory3DManager_Active3DManagers_pTerminator;
 extern int64_t nsInventory3DManager_Active3DManagers_pTable;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern int64_t * BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern int64_t * BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern int64_t * BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -460,7 +449,6 @@ void BSFixedString_dtor(uint8_t *);
 
 void Inventory3DManager_dtor(uint8_t *self)
 {
-    int *v2;
     uint8_t *_Src;
     int64_t *v5;
     int64_t *_Dst;
@@ -504,16 +492,12 @@ void Inventory3DManager_dtor(uint8_t *self)
     if (oldOriginalExtra != nullptr) {
         if (_InterlockedDecrement((long *)&*oldOriginalExtra) == 0) {
             ClearEmbeddedList((Record *)(oldOriginalExtra));
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldOriginalExtra), false);
+            MemoryManager::Instance().Deallocate((void *)(oldOriginalExtra), false);
         }
     }
     uint64_t *oldLoadTask = *(uint64_t * *)&((fields::Inventory3DManager *)self)->spLoadTask_m_pObject;
     if (oldLoadTask != nullptr) {
-        v2 = (int *)(oldLoadTask + 6);
-        if (_InterlockedDecrement((long *)&*v2) == 0) {
+        if (_InterlockedDecrement((long *)&*(int *)(oldLoadTask + 6)) == 0) {
             delete (nsInventory3DManager::NewInventoryMenuItemLoadTask *)oldLoadTask;
         }
     }
@@ -2291,8 +2275,7 @@ void Inventory3DManager_QueueLoad3D(layout::Inventory3DManager* self, BGSInvento
     if (apItemBaseOverride != 0) {
         self->pItemBase = reinterpret_cast<TESForm*>(apItemBaseOverride);
     } else {
-        TESBoundObject* value2 = arItem->pObject;
-        self->pItemBase = reinterpret_cast<TESForm*>(value2);
+        self->pItemBase = reinterpret_cast<TESForm*>(arItem->pObject);
     }
     self->bQueueShowItem = true;
 }
@@ -2695,8 +2678,7 @@ addToTable:
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t Inventory3DManager_lambda_fd0cb865_operator_call(void* self, layout::NiPointer_NiAVObject* arspObj, char* apParent)
 {
-    NiAVObject* v2 = arspObj->m_pObject;
-    reinterpret_cast<NiNode*>(apParent)->DetachChild(v2);
+    reinterpret_cast<NiNode*>(apParent)->DetachChild(arspObj->m_pObject);
     return 1;
 }
 
@@ -3029,8 +3011,7 @@ add_entry:
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t Inventory3DManager_lambda_e25afece_operator_call(void* self, layout::NiPointer_NiAVObject* arspObj, char* apParent)
 {
-    NiAVObject* v2 = arspObj->m_pObject;
-    reinterpret_cast<NiNode*>(apParent)->DetachChild(v2);
+    reinterpret_cast<NiNode*>(apParent)->DetachChild(arspObj->m_pObject);
     return 1;
 }
 
@@ -5561,7 +5542,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(TraversalNode* node, Tra
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = node->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -5590,7 +5571,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -6398,10 +6379,8 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(N
         void* value7 = sub->pBuffer;
         if (sub->m10 != 0)
         {
-            void* value3 = sub->pBuffer;
-            int value4 = sub->m10;
-            void* cur = value3;
-            unsigned __int64 cur2 = (unsigned int)value4;
+            void* cur = sub->pBuffer;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
@@ -7769,9 +7748,7 @@ unsigned int BSTInterpolator_QFinished(BSTInterpolator* self) {
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Inventory3DManager_QInputEnabled(layout::Inventory3DManager* self)
 {
-    uint8_t value1 = self->DisableInputUserCount;
-    bool value2 = value1 == 0;
-    return value2;
+    return self->DisableInputUserCount == 0;
 }
 
 // @f4 0x141295810  bscore/BSTScatterTable.h:1615

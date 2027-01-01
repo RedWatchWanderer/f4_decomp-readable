@@ -209,28 +209,41 @@ uint32_t BSBTreeFile_PageInfoTable_QRequiredTableSize(uint32_t count)
 }
 
 // @f4 0x141b595c0  bssystem/BSTBTreeFile.cpp:267
+namespace BSBTreeFile
+{
+struct PageInfoTable
+{
+    char pad0[0x8];
+    uint64_t pLRU; // +0x8
+    uint64_t ppTable; // +0x10
+    uint64_t pInfoA; // +0x18
+    unsigned int uiTableSize; // +0x20
+};
+}
+
 uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint32_t auiTableSize,uint64_t apInfoA,uint32_t auiPageCount)
 {
+  BSBTreeFile::PageInfoTable* pThis = reinterpret_cast<BSBTreeFile::PageInfoTable*>(self);
   uint64_t *value1;
   uint64_t value2;
 
   int64_t index = 0;
-  self[2] = appTable;
-  self[3] = apInfoA;
-  *(uint32_t *)(self + 4) = auiTableSize;
+  pThis->ppTable = appTable;
+  pThis->pInfoA = apInfoA;
+  pThis->uiTableSize = auiTableSize;
   *self = 0;
-  self[1] = 0;
+  pThis->pLRU = 0;
   *(uint64_t *)((int64_t)self + 0x24) = 0;
   if (auiPageCount != 0) {
     value2 = (uint64_t)auiPageCount;
     do {
-      value1 = (uint64_t *)(self[3] + index);
+      value1 = (uint64_t *)(pThis->pInfoA + index);
       index += 0x18;
       *value1 = *self;
       *self = (uint64_t)value1;
       --value2;
     } while (value2 != 0);
-    memset((void *)(self[2]), 0, (uint64_t)auiTableSize << 3);
+    memset((void *)(pThis->ppTable), 0, (uint64_t)auiTableSize << 3);
   }
   return self;
 }

@@ -5,6 +5,7 @@
 #include <new>
 #include "shared/NiAnimationKey.h"
 #include "shared/NiBinaryStream.h"
+#include "fields/NiStream.h"
 #include "MemoryManager.h"
 
 // @f4 0x141c52200  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:23
@@ -207,14 +208,15 @@ public:
 
 void NiTCBFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 {
+    fields::NiStream* pNiStream = reinterpret_cast<fields::NiStream*>(stream);
     NiFloatKey_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(pNiStream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(pkKey + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t value6 = reinterpret_cast<const uint64_t&>(pNiStream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->DoWrite(pkKey + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t value10 = reinterpret_cast<const uint64_t&>(pNiStream->m_pkOstr);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->DoWrite(pkKey + 0x10, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
 }

@@ -75,11 +75,11 @@ void BSLeafAnimNode_SaveBinary(void)
 }
 
 // @f4 0x1427d39a0  bsshader/BSLeafAnimNode.cpp:116
-void NiNode_IsEqual();
+bool NiNode_IsEqual();
 
-void BSLeafAnimNode_IsEqual(void)
+bool BSLeafAnimNode_IsEqual(void)
 {
-    NiNode_IsEqual();
+    return NiNode_IsEqual();
 }
 
 // @f4 0x1427d39b0  bsshader/BSLeafAnimNode.cpp:62

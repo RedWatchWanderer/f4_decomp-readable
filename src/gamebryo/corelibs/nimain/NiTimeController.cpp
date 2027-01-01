@@ -239,21 +239,22 @@ void NiStream_ReadLinkID(uint64_t);
 void NiTimeController_LoadBinary(int64_t self,int64_t kStream)
 
 {
+  NiStream* pNiStream = reinterpret_cast<NiStream*>(kStream);
   NiObject_LoadBinary();
   NiStream_ReadLinkID((uint64_t)(kStream));
-  int64_t *istr = *(int64_t **)(kStream + 0x398);
+  int64_t *istr = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   int64_t value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x10), (uint64_t)(2));
   istr[1] += value2;
-  istr = *(int64_t **)(kStream + 0x398);
+  istr = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x14), (uint64_t)(4));
   istr[1] += value2;
-  istr = *(int64_t **)(kStream + 0x398);
+  istr = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x18), (uint64_t)(4));
   istr[1] += value2;
-  istr = *(int64_t **)(kStream + 0x398);
+  istr = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x1c), (uint64_t)(4));
   istr[1] += value2;
-  istr = *(int64_t **)(kStream + 0x398);
+  istr = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x20), (uint64_t)(4));
   istr[1] += value2;
   NiStream_ReadLinkID((uint64_t)(kStream));
@@ -285,7 +286,6 @@ uint64_t NiTimeController_LinkObject(layout::NiTimeController* self, uint64_t kS
         if (oldNext != 0) {
             const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNext)->value));
             if (atomicValue511 == 0) {
-                const uint64_t value571 = *reinterpret_cast<const uint64_t*>(oldNext);
                 reinterpret_cast<DispatchInterface141ba6680_3c*>(oldNext)->DeleteThis();
             }
         }

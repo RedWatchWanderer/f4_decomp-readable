@@ -40602,7 +40602,7 @@
 "functions":[
 {
 "address":"0x14295ed00",
-"symbol":"?NvAPI_D3D_DirectModeSetDisplayMode@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_D3D_DirectModeSetDisplayMode@@YA?AW4_NvAPI_Status@@PEAU_NV_DIRECT_MODE_DISPLAY_HANDLE@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -40680,7 +40680,7 @@
 "functions":[
 {
 "address":"0x14295eba0",
-"symbol":"?NvAPI_D3D_GetDirectModePresentStats@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_D3D_GetDirectModePresentStats@@YA?AW4_NvAPI_Status@@PEAU_NV_DIRECT_MODE_DISPLAY_HANDLE@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -40706,7 +40706,7 @@
 "functions":[
 {
 "address":"0x14295a950",
-"symbol":"?NvAPI_D3D_GetIDXGIAdapter@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_D3D_GetIDXGIAdapter@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -40888,7 +40888,7 @@
 "functions":[
 {
 "address":"0x142954640",
-"symbol":"?NvAPI_D3D_Query_GetDataSize@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_D3D_Query_GetDataSize@@YA?AW4_NvAPI_Status@@PEAUNVDX_ObjectHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -40914,7 +40914,7 @@
 "functions":[
 {
 "address":"0x1429547a0",
-"symbol":"?NvAPI_D3D_Query_GetType@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_D3D_Query_GetType@@YA?AW4_NvAPI_Status@@PEAUNVDX_ObjectHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -41252,7 +41252,7 @@
 "functions":[
 {
 "address":"0x1429502a0",
-"symbol":"?NvAPI_DISP_DirectModeGetVSyncWaitableObject@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_DISP_DirectModeGetVSyncWaitableObject@@YA?AW4_NvAPI_Status@@PEAU_NV_DIRECT_MODE_DISPLAY_HANDLE@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -41616,7 +41616,7 @@
 "functions":[
 {
 "address":"0x14294ffe0",
-"symbol":"?NvAPI_DISP_GetDisplayIdFromDirectModeDisplayHandle@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_DISP_GetDisplayIdFromDirectModeDisplayHandle@@YA?AW4_NvAPI_Status@@PEAU_NV_DIRECT_MODE_DISPLAY_HANDLE@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],

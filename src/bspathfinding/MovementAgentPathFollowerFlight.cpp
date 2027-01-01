@@ -48,7 +48,6 @@ struct BSPathingRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMovementQueryState_vftable[];
 extern unsigned char IMovementSetState_vftable[];
 extern unsigned char IMovementQueryFlight_vftable[];
@@ -60,10 +59,7 @@ extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementPathManage
 extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementHandlerAgent[];
 extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing[];
 extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSBezierCurve_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingSolution_dtor(void*);
 void MovementAgent_dtor(void*);
 void* IMovementInterface_dtor(void*);
@@ -91,11 +87,7 @@ MovementAgentPathFollowerFlight::~MovementAgentPathFollowerFlight()
         if (_InterlockedDecrement((long*)&this->spPath_pPtr->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(oldPath);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
+            MemoryManager::Instance().Deallocate(oldPath, false);
         }
         value7 = oldPath;
     }
@@ -869,7 +861,7 @@ public:
     virtual void v10();
     virtual void v11();
     virtual void v12();
-    virtual void ReadHandle(void* handle);
+    virtual void DoReadPathingRequest(void* handle);
     virtual void DoReadPathingSolution(void* handle);
 };
 
@@ -902,7 +894,7 @@ void MovementAgentPathFollowerFlight_LoadGame(MovementAgentPathFollowerFlightLoa
     }
     stream->ReadFloat(&agent->fApproximateSolutionDistance);
     stream->ReadFloat(&agent->fSolutionDistanceTraveled);
-    stream->ReadHandle(agent->unk58);
+    stream->DoReadPathingRequest(agent->unk58);
     stream->DoReadPathingSolution(agent->unk60);
     stream->ReadFloat(&agent->State_fCurveDistanceTraveled);
     stream->ReadUInt32(&agent->uiCurPathNodeIndex);

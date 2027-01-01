@@ -394,11 +394,11 @@ void BSEffectShaderProperty_SaveBinary(BSEffectShaderProperty* self, NiStream& k
 }   // namespace ns_BSEffectShaderProperty_SaveBinary
 
 // @f4 0x1427ca9d0  bsshader/shaders/BSEffectShaderProperty.cpp:185
-void BSShaderProperty_IsEqual();
+bool BSShaderProperty_IsEqual();
 
-void BSEffectShaderProperty_IsEqual(void)
+bool BSEffectShaderProperty_IsEqual(void)
 {
-    BSShaderProperty_IsEqual();
+    return BSShaderProperty_IsEqual();
 }
 
 // @f4 0x1427ca9e0  bsshader/shaders/BSEffectShaderProperty.cpp:38
@@ -1156,7 +1156,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, Do
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1184,7 +1184,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1227,7 +1227,6 @@ uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
     if (callResult221 != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
         if (value301 != 0) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
             if (callResult451 == reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI)) {
                 const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
@@ -1239,14 +1238,10 @@ uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
                     }
                     const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg1);
                     const uint64_t value961 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
-                    const uint32_t value1001 = *reinterpret_cast<const uint32_t*>(value931);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x48) = value1001;
-                    const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(value931 + 0x4);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x4c) = value1051;
-                    const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(value931 + 0x8);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x50) = value1111;
-                    const uint32_t value1171 = *reinterpret_cast<const uint32_t*>(value931 + 0xc);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x54) = value1171;
+                    *reinterpret_cast<uint32_t*>(value961 + 0x48) = *reinterpret_cast<const uint32_t*>(value931);
+                    *reinterpret_cast<uint32_t*>(value961 + 0x4c) = *reinterpret_cast<const uint32_t*>(value931 + 0x4);
+                    *reinterpret_cast<uint32_t*>(value961 + 0x50) = *reinterpret_cast<const uint32_t*>(value931 + 0x8);
+                    *reinterpret_cast<uint32_t*>(value961 + 0x54) = *reinterpret_cast<const uint32_t*>(value931 + 0xc);
                 }
             }
         }
@@ -1285,7 +1280,6 @@ uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
     if (callResult221 != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
         if (value301 != 0) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
             if (callResult451 == reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI)) {
                 const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
@@ -1296,8 +1290,7 @@ uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
                         BSShaderProperty_SetMaterial(pprop, value721, 1);
                     }
                     const uint64_t value931 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
-                    const uint32_t value971 = *reinterpret_cast<const uint32_t*>(arg1);
-                    *reinterpret_cast<uint32_t*>(value931 + 0x54) = value971;
+                    *reinterpret_cast<uint32_t*>(value931 + 0x54) = *reinterpret_cast<const uint32_t*>(arg1);
                 }
             }
         }

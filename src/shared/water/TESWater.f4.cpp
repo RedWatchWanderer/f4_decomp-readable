@@ -1377,7 +1377,7 @@ public:
     virtual void NiObjSlot04();
     virtual void NiObjSlot05();
     virtual void NiObjSlot06();
-    virtual NiNode* IsNode();
+    virtual NiNode* IsMultiBoundNode();
 };
 
 class NiObjectNET : public NiObject {
@@ -1743,7 +1743,7 @@ TESWaterSystem::TESWaterSystem()
 
     if (spmodel && spmodel->m_kChildren.m_usESize != 0) {
         NiAVObject* pmbobj = spmodel->m_kChildren.m_pBase[0];
-        if (pmbobj && pmbobj->IsNode()) {
+        if (pmbobj && pmbobj->IsMultiBoundNode()) {
             NiNode* pChildNode = static_cast<NiNode*>(pmbobj);
             if (pChildNode->m_kChildren.m_usESize != 0) {
                 spDefaultDisplacementWaterObject = pChildNode->m_kChildren.m_pBase[0].m_pObject;

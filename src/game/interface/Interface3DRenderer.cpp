@@ -53,6 +53,7 @@
 #include "types/NiPick.h"
 #include "enums/Interface3D.h"
 #include "BSTArray.inl"
+#include "fields/NiCamera.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace Interface3D { class Renderer; }
@@ -4909,10 +4910,9 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->Type;
@@ -4936,7 +4936,7 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 	v2->p20 = p202;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 
@@ -5206,10 +5206,11 @@ void ImageSpaceEffectHUDGlass_SetUIFXInfoArrays(FieldHolder_ptr_108* holder, voi
 // @f4 0x140aec560  gamebryo/corelibs/nimain/NiCamera.inl:90
 // src: PDB 1.10.155 name NiCamera::SetViewPort; description (ours): copies the observed fields in order.
 void NiCamera_SetViewPort(uint32_t* dest, const uint32_t* kPort) {
-    dest[97] = kPort[0];
-    dest[98] = kPort[1];
-    dest[99] = kPort[2];
-    dest[100] = kPort[3];
+    fields::NiCamera* pThis = reinterpret_cast<fields::NiCamera*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->m_kPort_m_left) = kPort[0];
+    reinterpret_cast<uint32_t&>(pThis->m_kPort_m_right) = kPort[1];
+    reinterpret_cast<uint32_t&>(pThis->m_kPort_m_top) = kPort[2];
+    reinterpret_cast<uint32_t&>(pThis->m_kPort_m_bottom) = kPort[3];
 }
 
 // @f4 0x140aec590  Scaleform/src/gfx/gfx_player.h:1968

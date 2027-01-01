@@ -6420,8 +6420,6 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
     } locals;
     __int64 ptr;
     unsigned int value6;
-    unsigned int value7;
-    __int64 value8;
     __int64 value4 = 0;
     if (ctr != 0) {
         value4 = ((Callback)*(__int64*)((char*)*(__int64*)ctr + 0x38))(ctr);
@@ -6442,10 +6440,8 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
                 if (((unsigned char)ptr & 1) == 0 && ptr != 0) {
                     value6 = *(int*)(ptr + 0x20);
                     if ((value6 & 4194303) != 0) {
-                        value7 = value6 - 1;
-                        value8 = ptr;
-                        *(int*)(ptr + 0x20) = value7;
-                        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value8);
+                        *(int*)(ptr + 0x20) = value6 - 1;
+                        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ptr);
                     }
                 }
                 if (Scaleform_GFx_AS3_PropRef_operator_cast_bool(result) != 0) break;
@@ -14143,11 +14139,11 @@ Value GetAbsObject(unsigned __int64 addr) {
 }   // namespace ns_Scaleform_GFx_AS3_GetAbsObject
 
 // @f4 0x1420a18b0  Scaleform/gfx/as3/as3_avmbutton.h:81
-void Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+const char* Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 
-void Scaleform_GFx_AS3_AvmButton_GetAbsolutePath(void)
+const char* Scaleform_GFx_AS3_AvmButton_GetAbsolutePath(void)
 {
-    Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+    return Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 }
 
 // @f4 0x1420a18b8
@@ -14223,11 +14219,11 @@ template void InstantiateVtable<Scaleform::GFx::AS3::AvmButton>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_GetAbsolutePath_AS3_All_3
 
 // @f4 0x1420a1950  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:110
-void Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+const char* Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 
-void Scaleform_GFx_AS3_AvmDisplayObjContainer_GetAbsolutePath(void)
+const char* Scaleform_GFx_AS3_AvmDisplayObjContainer_GetAbsolutePath(void)
 {
-    Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+    return Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 }
 
 // @f4 0x1420a1958
@@ -14303,11 +14299,11 @@ template void InstantiateVtable<Scaleform::GFx::AS3::AvmInteractiveObj>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_GetAbsolutePath_AS3_All_3
 
 // @f4 0x1420a1970  Scaleform/gfx/as3/as3_avminteractiveobj.h:86
-void Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+const char* Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 
-void Scaleform_GFx_AS3_AvmInteractiveObj_GetAbsolutePath(void)
+const char* Scaleform_GFx_AS3_AvmInteractiveObj_GetAbsolutePath(void)
 {
-    Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+    return Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 }
 
 // @f4 0x1420a1978
@@ -14357,14 +14353,14 @@ public:
 class AvmInteractiveObj : public AvmDisplayObj
 {};
 
-class AvmTextField : public AvmInteractiveObj
+class AvmSprite : public AvmInteractiveObj
 {
 public:
     virtual const char* GetAbsolutePath(String* ppath) const;
 };
 
 // src: PC_PDB_2019 0x1420a1990
-const char* AvmTextField::GetAbsolutePath(String* ppath) const
+const char* AvmSprite::GetAbsolutePath(String* ppath) const
 {
     return AvmDisplayObj::GetAbsolutePath(ppath);
 }
@@ -14479,11 +14475,11 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_GetAbsolutePath_AS3_All_4
 
 // @f4 0x1420a19c0  Scaleform/gfx/as3/as3_avmtextfield.h:119
-void Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+const char* Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 
-void Scaleform_GFx_AS3_AvmTextField_GetAbsolutePath(void)
+const char* Scaleform_GFx_AS3_AvmTextField_GetAbsolutePath(void)
 {
-    Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+    return Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 }
 
 // @f4 0x1420a19c8
@@ -14998,13 +14994,13 @@ uint64_t Scaleform_Render_ImageDelegate_GetAsImage(Scaleform::Render::ImageDeleg
 
 // @f4 0x1420a1ec0  Scaleform/render/Render_Image.h:1455
 namespace ns_Scaleform_Render_Image_GetAsMemoryImage {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Scaleform::Render::Image virtual slot 25: returns zero.
+class Image {
 public:
     virtual int Scaleform_Render_Image_GetAsMemoryImage();
 };
 
-int BGSActionData::Scaleform_Render_Image_GetAsMemoryImage() {
+int Image::Scaleform_Render_Image_GetAsMemoryImage() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_Image_GetAsMemoryImage
@@ -16167,52 +16163,52 @@ const AS3::ChainArray* AS3::EventChains::GetChain(EventId::IdCode evtId) const {
 
 // @f4 0x1420a2d90  Scaleform/gfx/as3/as3_avmbitmap.h:73
 namespace ns_Scaleform_GFx_AS3_AvmBitmap_GetCharacterDef {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmBitmap {
 public:
     virtual int Scaleform_GFx_AS3_AvmBitmap_GetCharacterDef();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmBitmap_GetCharacterDef() {
+int AvmBitmap::Scaleform_GFx_AS3_AvmBitmap_GetCharacterDef() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmBitmap_GetCharacterDef
 
 // @f4 0x1420a2da0  Scaleform/gfx/as3/as3_avmloader.h:64
 namespace ns_Scaleform_GFx_AS3_AvmLoader_GetCharacterDef {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmLoader {
 public:
     virtual int Scaleform_GFx_AS3_AvmLoader_GetCharacterDef();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmLoader_GetCharacterDef() {
+int AvmLoader::Scaleform_GFx_AS3_AvmLoader_GetCharacterDef() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmLoader_GetCharacterDef
 
 // @f4 0x1420a2db0  Scaleform/gfx/GFx_DisplayObjContainer.h:60
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetCharacterDef {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DisplayObjContainer {
 public:
     virtual int Scaleform_GFx_DisplayObjContainer_GetCharacterDef();
 };
 
-int BGSActionData::Scaleform_GFx_DisplayObjContainer_GetCharacterDef() {
+int DisplayObjContainer::Scaleform_GFx_DisplayObjContainer_GetCharacterDef() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetCharacterDef
 
 // @f4 0x1420a2dc0  Scaleform/gfx/as3/as3_avmstage.cpp:48
 namespace ns_Scaleform_GFx_AS3_FrameCounter_GetCharacterDef {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class FrameCounter {
 public:
     virtual int Scaleform_GFx_AS3_FrameCounter_GetCharacterDef();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_FrameCounter_GetCharacterDef() {
+int FrameCounter::Scaleform_GFx_AS3_FrameCounter_GetCharacterDef() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_FrameCounter_GetCharacterDef
@@ -17905,13 +17901,13 @@ const ClassTraits::Traits& VM::GetClassTraits(const Value& v) const {
 
 // @f4 0x1420a37a0  Scaleform/gfx/as3/as3_vm.cpp:1190
 namespace ns_Scaleform_GFx_AS3_XMLSupport_GetClassTraitsXML {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class XMLSupport {
 public:
     virtual int Scaleform_GFx_AS3_XMLSupport_GetClassTraitsXML();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_XMLSupport_GetClassTraitsXML() {
+int XMLSupport::Scaleform_GFx_AS3_XMLSupport_GetClassTraitsXML() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupport_GetClassTraitsXML
@@ -17969,13 +17965,13 @@ ClassTraits::Traits const* XMLSupportImpl::GetClassTraitsXML() const {
 
 // @f4 0x1420a37c0  Scaleform/gfx/as3/as3_vm.cpp:1200
 namespace ns_Scaleform_GFx_AS3_XMLSupport_GetClassTraitsXMLList {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class XMLSupport {
 public:
     virtual int Scaleform_GFx_AS3_XMLSupport_GetClassTraitsXMLList();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_XMLSupport_GetClassTraitsXMLList() {
+int XMLSupport::Scaleform_GFx_AS3_XMLSupport_GetClassTraitsXMLList() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupport_GetClassTraitsXMLList
@@ -19333,13 +19329,13 @@ void* VM::GetCurrentAppDomain()
 
 // @f4 0x1420a3d30  Scaleform/gfx/GFx_InteractiveObject.h:386
 namespace ns_Scaleform_GFx_InteractiveObject_GetCurrentFrame {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class InteractiveObject {
 public:
     virtual int Scaleform_GFx_InteractiveObject_GetCurrentFrame();
 };
 
-int BGSActionData::Scaleform_GFx_InteractiveObject_GetCurrentFrame() {
+int InteractiveObject::Scaleform_GFx_InteractiveObject_GetCurrentFrame() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_GetCurrentFrame
@@ -19756,13 +19752,13 @@ template void InstantiateVtable<Scaleform::GFx::AS3::AvmButton>();
 
 // @f4 0x1420a3da0  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:80
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_GetCursorType_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmDisplayObjContainer {
 public:
     virtual int Scaleform_GFx_AS3_AvmDisplayObjContainer_GetCursorType();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmDisplayObjContainer_GetCursorType() {
+int AvmDisplayObjContainer::Scaleform_GFx_AS3_AvmDisplayObjContainer_GetCursorType() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_GetCursorType_AS3_All
@@ -19802,13 +19798,13 @@ template CursorAdapter<CursorProvider>::CursorAdapter();
 
 // @f4 0x1420a3db0  Scaleform/gfx/as3/as3_avminteractiveobj.h:96
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_GetCursorType {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmInteractiveObj {
 public:
     virtual int Scaleform_GFx_AS3_AvmInteractiveObj_GetCursorType();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmInteractiveObj_GetCursorType() {
+int AvmInteractiveObj::Scaleform_GFx_AS3_AvmInteractiveObj_GetCursorType() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_GetCursorType
@@ -19904,13 +19900,13 @@ template void InstantiateVtable<Scaleform::GFx::AS3::AvmSprite>();
 
 // @f4 0x1420a3de0  Scaleform/gfx/as3/as3_avmtextfield.h:122
 namespace ns_Scaleform_GFx_AS3_AvmTextField_GetCursorType_AS3_All {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class AvmTextField {
 public:
     virtual int Scaleform_GFx_AS3_AvmTextField_GetCursorType();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_AvmTextField_GetCursorType() {
+int AvmTextField::Scaleform_GFx_AS3_AvmTextField_GetCursorType() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_GetCursorType_AS3_All
@@ -20843,13 +20839,13 @@ DoubleClickInfo& Scaleform_GFx_AS3_MovieRoot_MouseState_GetDoubleClickInfo(Mouse
 
 // @f4 0x1420a59b0  Scaleform/gfx/GFx_DisplayObject.h:845
 namespace ns_Scaleform_GFx_DisplayObject_GetDrawingContext {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DisplayObject {
 public:
     virtual int Scaleform_GFx_DisplayObject_GetDrawingContext();
 };
 
-int BGSActionData::Scaleform_GFx_DisplayObject_GetDrawingContext() {
+int DisplayObject::Scaleform_GFx_DisplayObject_GetDrawingContext() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObject_GetDrawingContext
@@ -21155,13 +21151,13 @@ void Matrix3x4<float>::GetEulerAngles(float* eX, float* eY, float* eZ) const {
 
 // @f4 0x1420a5ff0  Scaleform/gfx/as3/as3_traits.cpp:1230
 namespace ns_Scaleform_GFx_AS3_Traits_GetFilePtr {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class Traits {
 public:
     virtual int Scaleform_GFx_AS3_Traits_GetFilePtr();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_Traits_GetFilePtr() {
+int Traits::Scaleform_GFx_AS3_Traits_GetFilePtr() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_GetFilePtr
@@ -23416,13 +23412,13 @@ void* VM::GetGlobalObjectCPP()
 
 // @f4 0x1420a6c20  Scaleform/gfx/as3/as3_traits.cpp:242
 namespace ns_Scaleform_GFx_AS3_Traits_GetGlobalObjectScript {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class Traits {
 public:
     virtual int Scaleform_GFx_AS3_Traits_GetGlobalObjectScript();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_Traits_GetGlobalObjectScript() {
+int Traits::Scaleform_GFx_AS3_Traits_GetGlobalObjectScript() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_GetGlobalObjectScript

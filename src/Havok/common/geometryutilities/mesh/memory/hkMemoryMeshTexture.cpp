@@ -233,12 +233,12 @@ namespace ns_hkMemoryMeshTexture_setHasMipMaps {
 struct hkMemoryMeshTexture
 {
     char pad[41];
-    char m_filterMode;
+    char m_hasMipMaps;
 };
 
 void hkMemoryMeshTexture_setHasMipMaps(hkMemoryMeshTexture* p, bool hasMipMaps)
 {
-    p->m_filterMode = hasMipMaps;
+    p->m_hasMipMaps = hasMipMaps;
 }
 }   // namespace ns_hkMemoryMeshTexture_setHasMipMaps
 
@@ -253,12 +253,12 @@ namespace ns_hkMemoryMeshTexture_setFilterMode {
 struct hkMemoryMeshTexture
 {
     char pad[42];
-    char m_usageHint;
+    char m_filterMode;
 };
 
 void hkMemoryMeshTexture_setFilterMode(hkMemoryMeshTexture* p, char filterMode)
 {
-    p->m_usageHint = filterMode;
+    p->m_filterMode = filterMode;
 }
 }   // namespace ns_hkMemoryMeshTexture_setFilterMode
 

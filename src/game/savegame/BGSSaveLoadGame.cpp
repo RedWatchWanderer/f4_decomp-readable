@@ -782,14 +782,14 @@ struct BGSSaveLoadGame
 {
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
-    void HasReferenceChangedCells();
+    bool HasReferenceChangedCells();
 };
 
-void BGSSaveLoadReferencesMap_GetMovedReference(void*);
+bool BGSSaveLoadReferencesMap_GetMovedReference(void*);
 
-void BGSSaveLoadGame::HasReferenceChangedCells()
+bool BGSSaveLoadGame::HasReferenceChangedCells()
 {
-    BGSSaveLoadReferencesMap_GetMovedReference(&me0);
+    return BGSSaveLoadReferencesMap_GetMovedReference(&me0);
 }
 }   // namespace ns_BGSSaveLoadGame_HasReferenceChangedCells
 
@@ -2077,7 +2077,6 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
     __int64 ptr2;
     __int64 ptr3;
     __int64 terminator;
-    __int64 value5;
     unsigned int value = *(int *)&((fields::Actor *)apActor)->iFormID;
     BSCRC32_GenerateCRC_2((__int64)&crc, value, 0);
     __int64 table = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
@@ -2101,9 +2100,8 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
                 *(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiFree += 1;
                 return;
             }
-            value5 = ptr3;
             *(__int64*)(ptr + 8) = 0;
-            ((Callback)imp_memcpy_s)(ptr, 16, value5, 16);
+            ((Callback)imp_memcpy_s)(ptr, 16, ptr3, 16);
             *(__int64*)(ptr3 + 8) = 0;
             *(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiFree += 1;
         }
@@ -4502,22 +4500,22 @@ template void BSTArray<BSTTuple<unsigned int,unsigned int>, BSScrapArrayAllocato
 
 // @f4 0x140ce3030  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_SaveForm_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_SaveForm_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_SaveForm_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_SaveForm_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

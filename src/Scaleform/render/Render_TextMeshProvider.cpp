@@ -846,16 +846,13 @@ uint64_t Scaleform_Render_Fence_Release(layout::Render_Fence*);
 
 layout::Ptr_Fence* Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider(layout::Ptr_Fence* self, layout::Ptr_Fence* src)
 {
-    layout::Render_Fence* value101 = src->pObject;
-    if (value101 != 0) {
-        value101->RefCount = (value101->RefCount + 1);
+    if (src->pObject != 0) {
+        src->pObject->RefCount = (src->pObject->RefCount + 1);
     }
-    layout::Render_Fence* value281 = self->pObject;
-    if (value281 != 0) {
-        Scaleform_Render_Fence_Release(value281);
+    if (self->pObject != 0) {
+        Scaleform_Render_Fence_Release(self->pObject);
     }
-    layout::Render_Fence* value411 = src->pObject;
-    self->pObject = value411;
+    self->pObject = src->pObject;
     return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider
@@ -3634,6 +3631,19 @@ void Scaleform_Render_GlyphParam_SetFontSize(ScaledValue* self, float amount)
 }
 
 // @f4 0x14246d3e0  Scaleform/render/Render_TextMeshProvider.cpp:456
+namespace Scaleform
+{
+namespace Render
+{
+struct TextMeshProvider
+{
+    char pad0[0x28];
+    int64_t Notifiers_Data_Data; // +0x28
+    unsigned __int64 Notifiers_Data_Size; // +0x30
+};
+}
+}
+
 extern void Scaleform_Render_Fence_Release(uint64_t);
 extern uint64_t Scaleform_Render_TextMeshProvider_GetLatestFence(void);
 extern void Scaleform_Render_GlyphQueue_UnpinSlot(uint64_t, uint64_t);
@@ -3644,8 +3654,8 @@ void Scaleform_Render_TextMeshProvider_UnpinSlots(int64_t self)
   if (latestFence != 0) {
     ++*(short *)(latestFence + 8);
   }
-  for (uint64_t index = 0; index < *(uint64_t *)(self + 0x30); ++index) {
-    Scaleform_Render_GlyphQueue_UnpinSlot(*(uint64_t *)(*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) + 0x18), (uint64_t)(latestFence));
+  for (uint64_t index = 0; index < reinterpret_cast<Scaleform::Render::TextMeshProvider*>(self)->Notifiers_Data_Size; ++index) {
+    Scaleform_Render_GlyphQueue_UnpinSlot(*(uint64_t *)(*(int64_t *)(reinterpret_cast<Scaleform::Render::TextMeshProvider*>(self)->Notifiers_Data_Data + index * 8) + 0x18), (uint64_t)(latestFence));
   }
   if (latestFence != 0) {
     Scaleform_Render_Fence_Release((uint64_t)(latestFence));

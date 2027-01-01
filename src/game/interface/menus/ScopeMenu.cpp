@@ -81,11 +81,6 @@ bool ScopeMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 
 // @f4 0x140bb7160  game/interface/menus/ScopeMenu.cpp:257
 namespace ns_ScopeMenu_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 char* Interface3D_Renderer_GetByName(char*);
 void Interface3D_Renderer_Disable(char*);
 void Interface3D_Renderer_Release(char*);
@@ -124,10 +119,7 @@ void ScopeMenu_dtor(char* self)
     if (oldInputLayer != 0) {
         uint32_t result22 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result22 == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(oldInputLayer, false);
+            MemoryManager::Instance().Deallocate(oldInputLayer, false);
         }
     }
     char* oldFadeCallback = *reinterpret_cast<char**>((self + 0xE0));
@@ -552,17 +544,14 @@ void ScopeMenu::OnEnteringFade()
     Object4* value6;
     ImageSpaceModifierInstance* value10;
     void* value5;
-    void* result2;
-    void* result5;
     void* result6;
-    void* result7;
     void* result = IMenu_SetMenuCanBeVisible(this, true);
     if (0 != bWasIn3rdPerson)
     {
-        result2 = PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
+        PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     }
-    void* result3 = TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
-    void* result4 = Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
+    TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
+    Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
     if (weapon.pObject != 0)
     {
         if (weapon.spInstanceData != 0)
@@ -580,7 +569,7 @@ void ScopeMenu::OnEnteringFade()
 L_82:
     if ((spImageSpaceMod_m_pObject == 0 && value6 != 0) && value6->m38 != 0)
     {
-        result5 = ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
+        ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
         result6 = ImageSpaceModifierInstanceForm_Trigger(value6->m38, 1.0f, 0);
         if (spImageSpaceMod_m_pObject != result6)
         {
@@ -597,7 +586,7 @@ L_82:
                 long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    result7 = value10->DeleteThis();
+                    value10->DeleteThis();
                 }
             }
         }
@@ -922,13 +911,22 @@ ScopeMenuUtil::FadeCallback::FadeCallback(void* arMenu)
 
 // @f4 0x140bb7ee0
 namespace ns_ScopeMenuUtil_FadeCallback_dtor {
+namespace ScopeMenuUtil
+{
+struct FadeCallback
+{
+    char pad0[0x18];
+    char* spMenu; // +0x18
+};
+}
+
 void Scaleform_RefCountImpl_Release(char*);
 extern char IFadeDoneCallback_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenuUtil_FadeCallback_dtor(char* self)
 {
-    char* oldMenu = *reinterpret_cast<char**>((self + 0x18));
+    char* oldMenu =reinterpret_cast<ScopeMenuUtil::FadeCallback*>(self)->spMenu;
     if (oldMenu != 0) {
         Scaleform_RefCountImpl_Release(oldMenu);
     }

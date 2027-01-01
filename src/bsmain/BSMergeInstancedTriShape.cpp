@@ -338,7 +338,7 @@ extern unsigned char BSGraphics_gRenderer[];
 void BSMergeInstancedTriShape_SetupShapeDataBuffer(uint64_t self, uint64_t apShapeData, uint64_t aShapeCount)
 {
     const uint64_t callResult1 = BSGraphics_Renderer_CreateStructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x50), aShapeCount, 0, 0, apShapeData, 0, 0);
-    *reinterpret_cast<uint64_t*>(self + 0x170) = callResult1;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<BSMergeInstancedTriShape*>(self)->pShapeDataBuffer) = callResult1;
 }
 }   // namespace ns_BSMergeInstancedTriShape_SetupShapeDataBuffer
 
@@ -359,8 +359,7 @@ unsigned __int64 BSGraphics_Renderer_CreateByteBuffer(void*, unsigned int, unsig
 void BSMergeInstancedTriShape::SetupShapeIdLookupTable(unsigned __int64 apLookupTableData, unsigned int aDataSize)
 {
 	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, aDataSize, apLookupTableData);
-	unsigned __int64 v0 = createByteBuffer;
-	pLookupTableBuffer = v0;
+	pLookupTableBuffer = createByteBuffer;
 }
 }   // namespace ns_BSMergeInstancedTriShape_SetupShapeIdLookupTable
 
@@ -458,11 +457,11 @@ const NiRTTI* BSMergeInstancedTriShape_GetRTTI(const BSMergeInstancedTriShape*)
 }   // namespace ns_BSMergeInstancedTriShape_GetRTTI
 
 // @f4 0x141cd83e0  bsmain/BSMergeInstancedTriShape.h:89
-void BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
+unsigned int BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
 
-void BSMergeInstancedTriShape_GetRenderableTris(void)
+unsigned int BSMergeInstancedTriShape_GetRenderableTris(void)
 {
-    BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
+    return BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
 }
 
 // @f4 0x141cd83f0  bsmain/BSMergeInstancedTriShape.h:73

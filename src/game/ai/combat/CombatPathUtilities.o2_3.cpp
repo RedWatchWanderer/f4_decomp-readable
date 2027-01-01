@@ -41,12 +41,6 @@
 
 // @f4 0x14121eb20  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-
 void CombatCoveredPath_ctor(char*);
 void CombatPathRequestHover_ctor(char*);
 extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone[];
@@ -54,10 +48,7 @@ extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatP
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    char* memory = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x98, 0, false));
+    char* memory = static_cast<char*>(MemoryManager::Instance().Allocate(0x98, 0, false));
     if (memory != 0) {
         CombatCoveredPath_ctor(memory);
         CombatPathRequestHover_ctor((memory + 0x78));
@@ -100,20 +91,13 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, Combat
 namespace ns_BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern uint8_t CombatPathT_vftable_55[];
 extern uint8_t CombatPathT_vftable_56[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-uint64_t MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 void CombatCoveredPath_ctor(uint64_t);
 void CombatPathDestinationRefs_ctor_CombatPathUtilities_2(uint64_t);
 
 uint64_t * BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(void)
 
 {
-  if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
-  }
-  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)MemoryManager::Instance().Allocate((uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     CombatCoveredPath_ctor((uint64_t)(destination1));
     destination1[0x19] = 0;
@@ -373,10 +357,6 @@ WeightedCoveredPath* BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_Comb
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern uint8_t CombatPathT_vftable_64[];
 extern uint8_t CombatPathT_vftable_65[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-uint64_t MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 void CombatCoveredPath_ctor(uint64_t);
 void CombatPathRequestWeightedMultiGoal_ctor(uint64_t);
 void CombatPathDestinationRefs_ctor_CombatPathUtilities_2(uint64_t);
@@ -384,10 +364,7 @@ void CombatPathDestinationRefs_ctor_CombatPathUtilities_2(uint64_t);
 uint64_t * BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(void)
 
 {
-  if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
-  }
-  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xe8),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)MemoryManager::Instance().Allocate((uint64_t)(0xe8),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     CombatCoveredPath_ctor((uint64_t)(destination1));
     CombatPathRequestWeightedMultiGoal_ctor((uint64_t)(destination1 + 0x19));
@@ -4365,7 +4342,7 @@ const uint8_t* BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetAt(const uint8_t
 
 // @f4 0x1412217d0  game/ai/combat/combatpathingrequestgeneric.h:62
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFollow {
-// CombatPathingRequestStandard::GetBuilderType - class type of the path builder
+// CombatPathingRequestGeneric::GetBuilderType - class type of the path builder
 // this request builds.
 // src: PC_PDB_2019 0x1412217d0
 
@@ -4381,7 +4358,7 @@ struct CombatFlagsT  // src: PDB 1.10.155
     T Flags;
 };
 
-struct CombatPathingRequestStandard  // src: PDB 1.10.155
+struct CombatPathingRequestGeneric  // src: PDB 1.10.155
 {
     virtual unsigned int GetBuilderType() const;
 
@@ -4391,7 +4368,7 @@ struct CombatPathingRequestStandard  // src: PDB 1.10.155
 
 // Every builder variant of the standard request is a CombatPathBuilderStandard,
 // so each arm hands back its class type, initialised on first use.
-unsigned int CombatPathingRequestStandard::GetBuilderType() const
+unsigned int CombatPathingRequestGeneric::GetBuilderType() const
 {
     unsigned int uiNoneClassType;
     unsigned int uiLastClassType;
@@ -7557,7 +7534,7 @@ uint32_t CombatPathingTweener_GetClassType() {
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel {
 // src: reasoned name - lazily resolved goal-policy type ID for a combat navmesh search.
 // The search object embeds its follow goal policy at offset 0x1d0.
-struct CombatNavmeshSearch
+struct CombatNavmeshSearchT
 {
     uint64_t unk000;
     uint64_t unk008;
@@ -7617,7 +7594,7 @@ struct CombatNavmeshSearch
     uint64_t unk1B8;
     uint64_t pAlternateGoalNode;
     uint64_t unk1C8;
-    void* followGoalPolicy; // +0x1d0
+    void* pSearch; // +0x1d0
 };
 
 // Cached hash of "CombatPathingGoalPolicyFollow" and the one-time initialization flag.
@@ -7627,7 +7604,7 @@ extern uint32_t CombatPathingGoalPolicyFollow_GetClassType_local_static_guard;
 // String hash: stores the hash of name into out and returns the number of characters consumed.
 extern uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, const char* name, int caseMode, uint32_t seed);
 
-void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(CombatNavmeshSearch* self, uint32_t policyId)
+void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchT* self, uint32_t policyId)
 {
     uint32_t flags = CombatPathingGoalPolicyFollow_GetClassType_local_static_guard;
     uint32_t hash;
@@ -7646,7 +7623,7 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPat
     }
 
     if (hash == policyId && self != nullptr)
-        return &self->followGoalPolicy;
+        return &self->pSearch;
     return nullptr;
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel

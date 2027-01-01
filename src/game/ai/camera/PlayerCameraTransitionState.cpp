@@ -110,17 +110,15 @@ extern uint32_t NiQuaternion_IDENTITY_m_fZ;
 
 uint64_t PlayerCameraTransitionState_GetRotation(uint64_t self, uint64_t arRotation)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t camera = *reinterpret_cast<const uint64_t*>(self + 0x18);
     uint64_t spcameraRoot = 0;
-    const uint64_t callResult271 = TESCamera_GetCameraRoot(value61, reinterpret_cast<uintptr_t>(&spcameraRoot));
+    const uint64_t callResult271 = TESCamera_GetCameraRoot(camera, reinterpret_cast<uintptr_t>(&spcameraRoot));
     if (static_cast<uint8_t>(callResult271) != 0) {
-        const uint64_t value361 = spcameraRoot;
-        const uint64_t callResult481 = NiQuaternion_FromRotation(arRotation, (value361 + 0x70));
+        const uint64_t callResult481 = NiQuaternion_FromRotation(arRotation, (spcameraRoot + 0x70));
         const uint64_t value901 = spcameraRoot;
         if (value901 != 0) {
             const uint32_t atomicValue1001 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value));
             if (atomicValue1001 == 0) {
-                const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(value901);
                 const uint64_t callResult1091 = reinterpret_cast<NiRefObject*>(value901)->DeleteThis();
                 return callResult1091;
             } else {
@@ -130,19 +128,15 @@ uint64_t PlayerCameraTransitionState_GetRotation(uint64_t self, uint64_t arRotat
             return callResult481;
         }
     } else {
-        const uint32_t value551 = NiQuaternion_IDENTITY;
-        *reinterpret_cast<uint32_t*>(arRotation) = value551;
-        const uint32_t value631 = NiQuaternion_IDENTITY_m_fX;
-        *reinterpret_cast<uint32_t*>(arRotation + 0x4) = value631;
-        const uint32_t value721 = NiQuaternion_IDENTITY_m_fY;
-        *reinterpret_cast<uint32_t*>(arRotation + 0x8) = value721;
+        *reinterpret_cast<uint32_t*>(arRotation) = NiQuaternion_IDENTITY;
+        *reinterpret_cast<uint32_t*>(arRotation + 0x4) = NiQuaternion_IDENTITY_m_fX;
+        *reinterpret_cast<uint32_t*>(arRotation + 0x8) = NiQuaternion_IDENTITY_m_fY;
         const uint32_t value811 = NiQuaternion_IDENTITY_m_fZ;
         *reinterpret_cast<uint32_t*>(arRotation + 0xc) = value811;
         const uint64_t value901 = spcameraRoot;
         if (value901 != 0) {
             const uint32_t atomicValue1001 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value));
             if (atomicValue1001 == 0) {
-                const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(value901);
                 const uint64_t callResult1091 = reinterpret_cast<NiRefObject*>(value901)->DeleteThis();
                 return callResult1091;
             } else {

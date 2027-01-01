@@ -102,12 +102,10 @@ void BSBehaviorGraphSwapSingleton::KillSDM()
         if (value4 == 0) {
             return;
         }
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_41*>(value4)->Invoke(0);
         BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = static_cast<uint64_t>(0);
         return;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(value1)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton = static_cast<uint64_t>(0);
     const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
@@ -1204,10 +1202,9 @@ struct Type1_8
 
 unsigned char CompareBehaviorGraphSwapDataToSubBehaviorRoot(Object* arGraphSwapData, unsigned __int64 apSubBehaviorRoot)
 {
-	Type1_8* v0 = arGraphSwapData->pSharedData;
-	if (v0)
+	if (arGraphSwapData->pSharedData)
 	{
-	if (v0->pRootSubGraph == apSubBehaviorRoot)
+	if (arGraphSwapData->pSharedData->pRootSubGraph == apSubBehaviorRoot)
 	{
 	return 1;
 	}
@@ -5426,13 +5423,13 @@ bool BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton(BSTScatterTableB
 // @f4 0x1416faf30  bssystem/IDeferredDeleter.h:579
 namespace ns_CleanupQueue_GetName_GlobalTransitionDataQueuePolicy {
 
-class BGSProcedureRangeExecState
+class CleanupQueue
 {
 public:
     const void* CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const;
 };
 
-const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const
+const void* CleanupQueue::CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const
 {
     return "DeferredDeleter:hkbBehaviorGraph::GlobalTransitionData";
 }
@@ -5442,11 +5439,10 @@ const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDat
 uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(layout::BSTLocklessQueue_PtrMultiProdCons_GlobalTransitionData* self)
 {
     const uint32_t queueEnd = self->uiQueueEnd;
-    const uint32_t value2 = self->uiQueueStart;
-    if (!(static_cast<int32_t>((queueEnd & 0x7f)) < static_cast<int32_t>((value2 & 0x7f)))) {
-        return ((queueEnd & 0x7f) - (value2 & 0x7f));
+    if (!(static_cast<int32_t>((queueEnd & 0x7f)) < static_cast<int32_t>((self->uiQueueStart & 0x7f)))) {
+        return ((queueEnd & 0x7f) - (self->uiQueueStart & 0x7f));
     }
-    return (((queueEnd & 0x7f) - (value2 & 0x7f)) - 0xffffff80u);
+    return (((queueEnd & 0x7f) - (self->uiQueueStart & 0x7f)) - 0xffffff80u);
 }
 
 // @f4 0x1416faf60  bscore/bstlocklessqueue.h:373

@@ -15,6 +15,12 @@
 
 // @f4 0x141caa600  bsmain/BSMultiBound.cpp:70
 namespace ns_BSMultiBound_CopyMembers {
+struct BSMultiBound
+{
+    char pad0[0x18];
+    uint64_t spShape; // +0x18
+};
+
 uint64_t NiObject_CopyMembers();
 class BSMultiBoundShape {
 public:
@@ -59,18 +65,17 @@ public:
 void BSMultiBound_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arCloneData)
 {
     NiObject_CopyMembers();
-    const uint64_t shape = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t shape =reinterpret_cast<BSMultiBound*>(self)->spShape;
     const uint64_t callResult391 = reinterpret_cast<BSMultiBoundShape*>(shape)->CreateClone(arCloneData);
-    const uint64_t oldShape = *reinterpret_cast<const uint64_t*>(pDest + 0x18);
+    const uint64_t oldShape =reinterpret_cast<BSMultiBound*>(pDest)->spShape;
     if (oldShape != callResult391) {
         if (callResult391 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult391)->value);
         }
-        *reinterpret_cast<uint64_t*>(pDest + 0x18) = callResult391;
+reinterpret_cast<BSMultiBound*>(pDest)->spShape = callResult391;
         if (oldShape != 0) {
             const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldShape)->value));
             if (atomicValue721 == 0) {
-                const uint64_t value781 = *reinterpret_cast<const uint64_t*>(oldShape);
                 reinterpret_cast<NiRefObject*>(oldShape)->DeleteThis();
                 return;
             } else {
@@ -305,7 +310,6 @@ uint64_t BSMultiBound_dtor(BSMultiBound* self)
         self->spShape.m_pObject = nullptr;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (atomicValue401 == 0) {
-            const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
@@ -313,7 +317,6 @@ uint64_t BSMultiBound_dtor(BSMultiBound* self)
     if (value521 != 0) {
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (atomicValue611 == 0) {
-            const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value521);
             reinterpret_cast<DispatchInterface_46*>(value521)->DeleteThis();
         }
     }

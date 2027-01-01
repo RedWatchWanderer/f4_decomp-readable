@@ -46,11 +46,11 @@ void NiAccumulator_SaveBinary(void)
 }
 
 // @f4 0x141bda600  gamebryo/corelibs/nimain/NiAccumulator.cpp:85
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void NiAccumulator_IsEqual(void)
+bool NiAccumulator_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141bda610  gamebryo/corelibs/nimain/NiAccumulator.cpp:23

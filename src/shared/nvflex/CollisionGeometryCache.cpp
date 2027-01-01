@@ -4845,11 +4845,11 @@ namespace ns_std_list_Incsize {
 
 void std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
 {
-    const uint64_t oldMysize = self->_Mysize;
-    if (!((0x7fffffffffffffeULL - oldMysize) >= _Count)) {
+    const uint64_t mysize = self->_Mysize;
+    if (!((0x7fffffffffffffeULL - mysize) >= _Count)) {
         std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("list<T> too long")));
     }
-    self->_Mysize = oldMysize + _Count;
+    self->_Mysize = mysize + _Count;
 }
 }   // namespace ns_std_list_Incsize
 
@@ -5679,11 +5679,6 @@ void std_allocator_deallocate_long(void*, void* _Ptr, unsigned __int64)
 
 // @f4 0x14025dad0  VC/list:1416
 namespace ns_std_list_erase {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 struct std__List_node_std_pair_double_double_void_ptr
 {
     std__List_node_std_pair_double_double_void_ptr* _Next;
@@ -5724,9 +5719,7 @@ std__List_const_iterator std_list_std_pair_double_double::std_list_erase(std__Li
     {
         _Pnode->_Prev->_Next = _Pnode->_Next;
         _Pnode->_Next->_Prev = _Pnode->_Prev;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(_Pnode, false);
+        MemoryManager::Instance().Deallocate(_Pnode, false);
         --_Mysize;
     }
     return _Where;

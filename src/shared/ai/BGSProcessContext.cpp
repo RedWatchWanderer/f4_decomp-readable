@@ -162,6 +162,12 @@ void BGSVisitProceduresProcess::BGSVisitProceduresProcess_Visit(IProcedure* apPr
 
 // @f4 0x140716e10  shared/ai/BGSProcessContext.cpp:78
 namespace ns_BGSVisitProceduresInitActorLocation_dtor {
+struct BGSVisitProceduresInitActorLocation
+{
+    char pad0[0x8];
+    uint64_t pInitialLocation; // +0x8
+};
+
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 extern uint8_t IVisitProcedures_vftable[];
 extern uint8_t BGSVisitProceduresInitActorLocation_vftable[];
@@ -175,7 +181,7 @@ void BGSVisitProceduresInitActorLocation_dtor(uint64_t *self)
   uint64_t iAIWorldLocation;
   int64_t *iAIWorldLocation2;
 
-  int64_t *oldInitialLocation = (int64_t *)self[1];
+  int64_t *oldInitialLocation = (int64_t *)reinterpret_cast<BGSVisitProceduresInitActorLocation*>(self)->pInitialLocation;
   *self = (uint64_t)BGSVisitProceduresInitActorLocation_vftable;
   if (oldInitialLocation != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(oldInitialLocation)->QType());
@@ -185,7 +191,7 @@ void BGSVisitProceduresInitActorLocation_dtor(uint64_t *self)
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(oldInitialLocation));
     }
   }
-  self[1] = 0;
+  reinterpret_cast<BGSVisitProceduresInitActorLocation*>(self)->pInitialLocation = 0;
   *self = (uint64_t)IVisitProcedures_vftable;
 }
 }   // namespace ns_BGSVisitProceduresInitActorLocation_dtor

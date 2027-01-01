@@ -619,15 +619,14 @@ struct Info   // the members used here
 
 uint8_t BSSystemDir_GetInfo(BSSystemDir* self, Info* arInfo)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftCreationTime);
-    *reinterpret_cast<uint64_t*>(&arInfo->CreateTime) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastAccessTime);
-    *reinterpret_cast<uint64_t*>(arInfo) = value3;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastWriteTime);
-    *reinterpret_cast<uint64_t*>(&arInfo->ModifyTime) = value5;
-    const uint32_t value7 = self->FindData_.nFileSizeLow;
+    const uint64_t ftCreationTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftCreationTime);
+    *reinterpret_cast<uint64_t*>(&arInfo->CreateTime) = ftCreationTime;
+    const uint64_t ftLastAccessTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastAccessTime);
+    *reinterpret_cast<uint64_t*>(arInfo) = ftLastAccessTime;
+    const uint64_t ftLastWriteTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastWriteTime);
+    *reinterpret_cast<uint64_t*>(&arInfo->ModifyTime) = ftLastWriteTime;
     const uint32_t fileSizeHigh = self->FindData_.nFileSizeHigh;
-    arInfo->uiFileSize = ((static_cast<uint64_t>(fileSizeHigh) << 0x20) | static_cast<uint64_t>(value7));
+    arInfo->uiFileSize = ((static_cast<uint64_t>(fileSizeHigh) << 0x20) | static_cast<uint64_t>(self->FindData_.nFileSizeLow));
     return 1;
 }
 }   // namespace ns_BSSystemDir_GetInfo
@@ -781,10 +780,8 @@ unsigned int BSSystemFile_GetSizeOfFile(unsigned __int64 apcPath, Arg1* auiSize)
 	if (!(File.uiFlags & 0x3fffffff))
 	{
 	unsigned int doGetSize = BSSystemFile_DoGetSize(&File, auiSize);
-	unsigned int v0 = doGetSize;
-	unsigned int v1 = (File.uiFlags & 0x80000000) | v0;
-	File.uiFlags = v1;
-	result = v0;
+	File.uiFlags = (File.uiFlags & 0x80000000) | doGetSize;
+	result = doGetSize;
 	}
 	else
 	{

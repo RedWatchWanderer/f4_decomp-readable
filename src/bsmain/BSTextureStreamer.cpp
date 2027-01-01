@@ -227,9 +227,18 @@ extern "C" BSTextureStreamer_TextureDescHeader_operator_assign_Struct* BSTexture
 // @f4 0x141caec60  bsmain/BSTextureStreamer.cpp:133
 // Returns a pointer to data embedded in the object: the 16-bit relative
 // offset stored at +0xE is added to the object's base address.
+namespace BSTextureStreamer
+{
+struct TextureDescHeader
+{
+    char pad0[0xE];
+    unsigned short usChunkOffset; // +0xE
+};
+}
+
 void* BSTextureStreamer_TextureDescHeader_QChunkA(void* obj)
 {
-    return (char*)obj + *(uint16_t*)((char*)obj + 0xE);
+    return (char*)obj + reinterpret_cast<BSTextureStreamer::TextureDescHeader*>(obj)->usChunkOffset;
 }
 
 // @f4 0x141caec70  bsmain/BSTextureStreamer.cpp:137
@@ -10369,8 +10378,7 @@ void BSTextureStreamer_LocalHeap_InsertFreeBlock(LocalHeap* self, FreeBlock* apF
         return;
     }
     apFreeBlock->pRightSibling = reinterpret_cast<FreeBlock*>(value3);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
-    apFreeBlock->pLeftSibling = reinterpret_cast<FreeBlock*>(value5);
+    apFreeBlock->pLeftSibling = reinterpret_cast<FreeBlock*>(*reinterpret_cast<const uint64_t*>(value3 + 0x28));
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
     *reinterpret_cast<uint64_t*>(value7 + 0x30) = reinterpret_cast<uint64_t>(apFreeBlock);
     *reinterpret_cast<uint64_t*>(value3 + 0x28) = reinterpret_cast<uint64_t>(apFreeBlock);
@@ -10485,11 +10493,10 @@ uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int
 
 uint64_t BSBTreeFile_BPTree_NewPage_BSTextureStreamer(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t fPol = *reinterpret_cast<const uint64_t*>(self);
     uint64_t    outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
-    const uint64_t value4 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arResult) = value4;
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(fPol, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
+    *reinterpret_cast<uint64_t*>(arResult) = outputValue1;
     return callResult1;
 }
 }   // namespace ns_BSBTreeFile_BPTree_NewPage_BSTextureStreamer
@@ -10559,8 +10566,7 @@ void BSBTreeFile_BPTree_NewRoot_BSTextureStreamer(BSBTreeFile_BPTree* apThis, ID
 	{
 	root->u0 = arKey->uiFile;
 	root->u4 = arKey->uiExt;
-	unsigned int v3 = arKey->uiDir;
-	root->u8 = v3;
+	root->u8 = arKey->uiDir;
 	}
 	root->u990 = v2;
 	root->u998 = auiRight;
@@ -11368,7 +11374,6 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt(Object* apNode, unsigned
 {
 	unsigned int uinewActive = apNode->uffc - 1;
 	unsigned __int64 shiftLeft = BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(apNode, auiPos - 1, uinewActive);
-	unsigned __int64 v1 = shiftLeft;
 	apNode->uffc = uinewActive;
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt
@@ -11571,6 +11576,15 @@ void Manager::Schedule(TextureRequest* apReq)
 
 // @f4 0x141cb9db0  bsmain/BSTextureStreamer.cpp:1202
 namespace ns_BSTextureStreamer_Manager_ScheduleList {
+namespace BSTextureStreamer
+{
+struct Manager
+{
+    char pad0[0x98D98];
+    int64_t pLowestRequest; // +0x98D98
+};
+}
+
 void BSTIntrusiveRBTree_Insert_TextureRequest(uint64_t, uint64_t, uint64_t);
 
 void BSTextureStreamer_Manager_ScheduleList(int64_t self,int64_t *appList)
@@ -11582,13 +11596,14 @@ void BSTextureStreamer_Manager_ScheduleList(int64_t self,int64_t *appList)
   while (newLowestRequest != 0) {
     *appList = *(int64_t *)(newLowestRequest + 0xb0);
     *(uint64_t *)(newLowestRequest + 0xb0) = 0;
-    oldLowestRequest = *(int64_t *)(self + 0x98d98);
+    oldLowestRequest = reinterpret_cast<BSTextureStreamer::Manager *>(self)->pLowestRequest;
     if ((oldLowestRequest == 0) ||
        ((((int64_t)*(int *)(newLowestRequest + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(newLowestRequest + 0xec)) << 0x20 |
         (uint64_t)*(uint32_t *)(newLowestRequest + 0xf0)) <
         (((int64_t)*(int *)(oldLowestRequest + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(oldLowestRequest + 0xec)) << 0x20 |
         (uint64_t)*(uint32_t *)(oldLowestRequest + 0xf0)))) {
-      *(int64_t *)(self + 0x98d98) = newLowestRequest;
+      reinterpret_cast<BSTextureStreamer::Manager
+      *>(self)->pLowestRequest = newLowestRequest;
     }
     BSTIntrusiveRBTree_Insert_TextureRequest((uint64_t)(self + 0x98d90),(uint64_t)(newLowestRequest),(uint64_t)(auStackX_10));
     newLowestRequest = *appList;
@@ -12060,11 +12075,20 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetBlack(BSTextureStreamer::Loc
 
 // @f4 0x141cba110  bsmain/BSTextureStreamer.cpp:1033
 // src: PDB 1.10.155 name BSTextureStreamer::TextureRequestAccess::SetBlack; description (ours): sets or clears one field bit according to the requested state.
+namespace BSTextureStreamer
+{
+struct TextureRequest
+{
+    char pad0[0x90];
+    unsigned __int64 uiParentAndBlack; // +0x90
+};
+}
+
 void BSTextureStreamer_TextureRequestAccess_SetBlack(uint64_t* apReq, bool abBlack) {
     if (abBlack) {
-        apReq[18] |= 0x1;
+        reinterpret_cast<BSTextureStreamer::TextureRequest*>(apReq)->uiParentAndBlack |= 0x1;
     } else {
-        apReq[18] &= ~0x1;
+        reinterpret_cast<BSTextureStreamer::TextureRequest*>(apReq)->uiParentAndBlack &= ~0x1;
     }
 }
 
@@ -12115,10 +12139,10 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetLeftChild(void* apBlock, voi
 namespace ns_BSTextureStreamer_TextureRequestAccess_SetLeftChild {
 struct TextureRequest {
     char m_pad_0x0[0x98];
-    void* pRight;
+    void* pLeft;
 };
 
-void BSTextureStreamer_TextureRequestAccess_SetLeftChild(TextureRequest* apReq, void* apChild) { apReq->pRight = apChild; }
+void BSTextureStreamer_TextureRequestAccess_SetLeftChild(TextureRequest* apReq, void* apChild) { apReq->pLeft = apChild; }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetLeftChild
 
 // @f4 0x141cba170  bscore/bstintrusiverbtree.h:30
@@ -12272,10 +12296,10 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRightChild(void* apBlock, vo
 namespace ns_BSTextureStreamer_TextureRequestAccess_SetRightChild {
 struct TextureRequest {
     char m_pad_0x0[0xa0];
-    void* ppRoot;
+    void* pRight;
 };
 
-void BSTextureStreamer_TextureRequestAccess_SetRightChild(TextureRequest* apReq, void* apChild) { apReq->ppRoot = apChild; }
+void BSTextureStreamer_TextureRequestAccess_SetRightChild(TextureRequest* apReq, void* apChild) { apReq->pRight = apChild; }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetRightChild
 
 // @f4 0x141cba240  bsmain/BSTextureStreamer.cpp:744
@@ -12290,10 +12314,10 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetRootPtr(void* apBlock, void*
 namespace ns_BSTextureStreamer_TextureRequestAccess_SetRootPtr {
 struct TextureRequest {
     char m_pad_0x0[0xa8];
-    void* pLeft;
+    void* ppRoot;
 };
 
-void BSTextureStreamer_TextureRequestAccess_SetRootPtr(TextureRequest* apReq, void* appRoot) { apReq->pLeft = appRoot; }
+void BSTextureStreamer_TextureRequestAccess_SetRootPtr(TextureRequest* apReq, void* appRoot) { apReq->ppRoot = appRoot; }
 }   // namespace ns_BSTextureStreamer_TextureRequestAccess_SetRootPtr
 
 // @f4 0x141cba260  bsmain/BSTextureStreamer.cpp:504

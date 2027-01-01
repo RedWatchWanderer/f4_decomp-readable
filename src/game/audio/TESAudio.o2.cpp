@@ -38,11 +38,6 @@
 namespace ns_BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release {
 struct RepeaterData { char pad00[0x4]; BSSoundHandle CurrSound; };   // the members used here
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void BSSoundHandle_FadeOutAndRelease(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -54,10 +49,7 @@ void BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release(RepeaterData
             if (apPtr->CurrSound.iSoundID != 0xFFFFFFFF) {
                 BSSoundHandle_FadeOutAndRelease((reinterpret_cast<char*>(&apPtr->CurrSound)), 0x1F4);
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(apPtr), false);
+            MemoryManager::Instance().Deallocate(reinterpret_cast<char*>(apPtr), false);
         }
     }
 }

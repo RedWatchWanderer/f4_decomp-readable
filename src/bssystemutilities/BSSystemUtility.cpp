@@ -122,7 +122,7 @@ class Resettable
 public:
     virtual void v0();
     virtual void v1();
-    virtual void Reset();       // 0x10
+    virtual void Destroy();       // 0x10
 };
 
 struct Manager;
@@ -180,9 +180,9 @@ void BSSystemUtility::BSSystemUtility_Destroy()
 {
     UserEngaged = 0;
     BSSysInfoSystemUtility_Destroy(BSSysInfoSystemUtility_QInstance());
-    BSDiscBootSystemUtility_QInstance()->Reset();
-    BSSaveDataSystemUtility_QInstance()->Reset();
-    BSSystemUtilitiesStrings_QInstance()->Reset();
+    BSDiscBootSystemUtility_QInstance()->Destroy();
+    BSSaveDataSystemUtility_QInstance()->Destroy();
+    BSSystemUtilitiesStrings_QInstance()->Destroy();
     BSGameDataSystemUtility_Destroy(BSGameDataSystemUtility_QInstance());
     BSCacheDriveSystemUtility_Destroy(BSCacheDriveSystemUtility_QInstance());
     memset(cTitle, 0, sizeof(cTitle));
@@ -323,7 +323,7 @@ namespace ns_BSSystemUtility_DisplaySelectUserDialog {
 class BSSystemUtility
 {
 public:
-    void DisplayNoUserWarningDialog();
+    void DisplaySelectUserDialog();
 
 private:
     virtual void Slot0();
@@ -341,7 +341,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x14292c710
-void BSSystemUtility::DisplayNoUserWarningDialog()
+void BSSystemUtility::DisplaySelectUserDialog()
 {
     DisplayNoUserWarningDialogImpl();
 }

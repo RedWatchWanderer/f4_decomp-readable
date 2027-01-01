@@ -97,23 +97,22 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkMonitorStream_clear(uint64_t self)
 {
-    const uint64_t oldStart = *reinterpret_cast<const uint64_t*>(self);
+    hkMonitorStream* pThis = reinterpret_cast<hkMonitorStream*>(self);    const uint64_t oldStart =reinterpret_cast<const uint64_t&>(pThis->m_start);
     if (oldStart != 0) {
-        const uint8_t value211 = *reinterpret_cast<const uint8_t*>(self + 0x20);
+        const uint8_t value211 =reinterpret_cast<const uint8_t&>(pThis->m_isBufferAllocatedOnTheHeap);
         if (value211 != 0) {
-            const uint64_t capacity = *reinterpret_cast<const uint64_t*>(self + 0x10);
+            const uint64_t capacity =reinterpret_cast<const uint64_t&>(pThis->m_capacity);
             const uint32_t value361 = hkMemoryRouter_s_memoryRouter;
             const uint64_t callResult421 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value361)));
             const uint64_t value531 = *reinterpret_cast<const uint64_t*>(callResult421 + 0x60);
-            const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value531);
             reinterpret_cast<hkMemoryAllocator*>(value531)->bufFree(oldStart, (static_cast<uint32_t>(capacity) - static_cast<uint32_t>(oldStart)));
         }
     }
-    *reinterpret_cast<uint8_t*>(self + 0x20) = 0;
-    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint8_t&>(pThis->m_isBufferAllocatedOnTheHeap) = 0;
+    reinterpret_cast<uint64_t&>(pThis->m_start) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint64_t&>(pThis->m_capacity) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint64_t&>(pThis->m_end) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint64_t&>(pThis->m_capacityMinus16) = static_cast<uint64_t>(0);
 }
 }   // namespace ns_hkMonitorStream_clear
 
@@ -270,14 +269,11 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 uint64_t hkMemDebugBufAlloc_char(uint64_t reqInOut)
 {
-    const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
-    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
+    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(hkMemoryRouter_s_memoryRouter)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x60);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reqInOut);
-    uint32_t outputValue1 = value4;
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(reqInOut);
     const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->bufAlloc(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value8 = outputValue1;
-    *reinterpret_cast<uint32_t*>(reqInOut) = value8;
+    *reinterpret_cast<uint32_t*>(reqInOut) = outputValue1;
     return callResult2;
 }
 }   // namespace ns_hkMemDebugBufAlloc_char

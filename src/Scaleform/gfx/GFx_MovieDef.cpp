@@ -76,9 +76,8 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor(ObjectSlo
 
 int64_t * Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_ctor_GFx_MovieDef(layout::Ptr_ShapeMeshProvider* self,layout::Ptr_ShapeMeshProvider* src)
 {
-  layout::Render_ShapeMeshProvider* value1 = src->pObject;
-  if (value1 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
+  if (src->pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(src->pObject) + 0x10))->AddRef();
   }
   self->pObject = src->pObject;
   return reinterpret_cast<int64_t*>(self);
@@ -3559,9 +3558,8 @@ void* Scaleform_ArrayDataDH_ctor_MovieDataDef(Scaleform_ArrayDataDH* apArg1, Obj
 uint64_t * Scaleform_HashNode_ctor_GFx_MovieDef(layout::HashNode_ShapeMeshProvider* self,layout::HashNode_ShapeMeshProvider* src)
 {
   self->First = src->First;
-  layout::Render_ShapeMeshProvider* value1 = src->Second.pObject;
-  if (value1 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
+  if (src->Second.pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(src->Second.pObject) + 0x10))->AddRef();
   }
   self->Second.pObject = src->Second.pObject;
   return reinterpret_cast<uint64_t*>(self);
@@ -3573,9 +3571,8 @@ uint64_t * Scaleform_HashNode_ctor_Render_ShapeMeshProvider_Ptr_FixedSizeHash_No
 {
   self->First = reinterpret_cast<layout::Render_ShapeMeshProvider*>(*(uint64_t *)src->pFirst);
   const layout::Ptr_ShapeMeshProvider* value1 = src->pSecond;
-  layout::Render_ShapeMeshProvider* value2 = value1->pObject;
-  if (value2 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value2) + 0x10))->AddRef();
+  if (value1->pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1->pObject) + 0x10))->AddRef();
   }
   self->Second.pObject = value1->pObject;
   return reinterpret_cast<uint64_t*>(self);
@@ -3771,9 +3768,8 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_in
 {
   self->NextInChain = next;
   self->Value.First = key->First;
-  layout::Render_ShapeMeshProvider* value1 = key->Second.pObject;
-  if (value1 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
+  if (key->Second.pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(key->Second.pObject) + 0x10))->AddRef();
   }
   self->Value.Second.pObject = key->Second.pObject;
   return reinterpret_cast<uint64_t*>(self);
@@ -3786,9 +3782,8 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_No
   self->NextInChain = next;
   self->Value.First = reinterpret_cast<layout::Render_ShapeMeshProvider*>(*(uint64_t *)keyRef->pFirst);
   const layout::Ptr_ShapeMeshProvider* value1 = keyRef->pSecond;
-  layout::Render_ShapeMeshProvider* value2 = value1->pObject;
-  if (value2 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value2) + 0x10))->AddRef();
+  if (value1->pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1->pObject) + 0x10))->AddRef();
   }
   self->Value.Second.pObject = value1->pObject;
   return reinterpret_cast<uint64_t*>(self);
@@ -3801,9 +3796,8 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_Fi
   self->NextInChain = e->NextInChain;
   self->HashValue = e->HashValue;
   self->Value.First = e->Value.First;
-  layout::Render_ShapeMeshProvider* value1 = e->Value.Second.pObject;
-  if (value1 != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1) + 0x10))->AddRef();
+  if (e->Value.Second.pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(e->Value.Second.pObject) + 0x10))->AddRef();
   }
   self->Value.Second.pObject = e->Value.Second.pObject;
   return reinterpret_cast<uint64_t*>(self);
@@ -11771,9 +11765,8 @@ typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_HashsetCachedNodeEntry_Clear_ShapeMeshProvider(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self)
 {
-  layout::Render_ShapeMeshProvider* value1 = self->Value.Second.pObject;
-  if (value1 != 0) {
-    reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(value1) + 0x10)->Release();
+  if (self->Value.Second.pObject != 0) {
+    reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(self->Value.Second.pObject) + 0x10)->Release();
   }
   self->NextInChain = 0xfffffffffffffffe;
 }
@@ -13100,9 +13093,8 @@ typedef void (*Callback1V)(uint64_t);
 
 void Scaleform_HashsetCachedNodeEntry_Free_ShapeMeshProvider(layout::HashsetCachedNodeEntry_HashNode_ShapeMeshProvider* self)
 {
-  layout::Render_ShapeMeshProvider* value1 = self->Value.Second.pObject;
-  if (value1 != 0) {
-    reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(value1) + 0x10)->Release();
+  if (self->Value.Second.pObject != 0) {
+    reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<int64_t>(self->Value.Second.pObject) + 0x10)->Release();
   }
   self->NextInChain = 0xfffffffffffffffe;
 }
@@ -15129,13 +15121,13 @@ void Scaleform_GFx_ConstShapeNoStyles_GetFillStyle() {
 
 // @f4 0x1421f9e00  Scaleform/gfx/GFx_ShapeSwf.h:167
 namespace ns_Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ConstShapeNoStyles {
 public:
     virtual int Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount();
 };
 
-int BGSActionData::Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount() {
+int ConstShapeNoStyles::Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount
@@ -17150,9 +17142,9 @@ void* Scaleform_GFx_MovieDataDef_GetResourceReport(MovieDataDef* apArg1)
 // @f4 0x1421fb670  Scaleform/gfx/GFx_MovieDef.h:942
 namespace ns_Scaleform_GFx_MovieDataDef_GetResourceTypeCode {
 namespace Scaleform { namespace GFx {
-class MovieDefImpl { public: virtual unsigned int GetResourceTypeCode() const; };
+class MovieDataDef { public: virtual unsigned int GetResourceTypeCode() const; };
 // src: PC_PDB_2019 0x1421fb670
-unsigned int MovieDefImpl::GetResourceTypeCode() const { return 0x8000; }
+unsigned int MovieDataDef::GetResourceTypeCode() const { return 0x8000; }
 } }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_GetResourceTypeCode
 
@@ -17451,13 +17443,13 @@ void Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyle() {
 
 // @f4 0x1421fb930  Scaleform/gfx/GFx_ShapeSwf.h:168
 namespace ns_Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ConstShapeNoStyles {
 public:
     virtual int Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount();
 };
 
-int BGSActionData::Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount() {
+int ConstShapeNoStyles::Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount
@@ -17470,13 +17462,13 @@ int Scaleform_GFx_MovieDataDef_GetType()
 
 // @f4 0x1421fb950  Scaleform/gfx/GFx_CharacterDef.h:137
 namespace ns_Scaleform_GFx_CharacterDef_GetVersion {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class CharacterDef {
 public:
     virtual int Scaleform_GFx_CharacterDef_GetVersion();
 };
 
-int BGSActionData::Scaleform_GFx_CharacterDef_GetVersion() {
+int CharacterDef::Scaleform_GFx_CharacterDef_GetVersion() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_CharacterDef_GetVersion

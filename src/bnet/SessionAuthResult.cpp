@@ -404,7 +404,6 @@ extern "C" void* bnet_impl_detail_FixedString_Append_2000_uint64(Object*, void*,
 
 void* bnet_SessionAuthResult_operator_assign(Object* apArg1, Object2* apArg2)
 {
-    int value4;
 
     apArg1->m18 = 0;
     apArg1->m20 = 0;
@@ -417,7 +416,7 @@ void* bnet_SessionAuthResult_operator_assign(Object* apArg1, Object2* apArg2)
     void* result = bnet_impl_detail_FixedString_Append_2000_uint64(apArg1, value, apArg2->m18);
     apArg1->m7f0 = apArg2->m7f0;
     apArg1->m7f8 = apArg2->m7f8;
-    void* result2 = bnet_SessionExternalAccountInfo_operator_assign(&apArg1->m800, &apArg2->m800);
+    bnet_SessionExternalAccountInfo_operator_assign(&apArg1->m800, &apArg2->m800);
     if (apArg1->m934 != 0)
     {
         if (apArg2->m934 != 0)
@@ -432,7 +431,6 @@ void* bnet_SessionAuthResult_operator_assign(Object* apArg1, Object2* apArg2)
         if (apArg2->m934 != 0)
         {
             (&apArg1->m930)[0] = apArg2->m930;
-            value4 = apArg2->m930;
             apArg1->m934 = 1;
         }
     }
@@ -446,7 +444,7 @@ L_b0:
     {
         value6 = &apArg2->m958;
     }
-    void* result3 = bnet_impl_detail_FixedString_Append_40_uint64(sub, value6, apArg2->m950);
+    bnet_impl_detail_FixedString_Append_40_uint64(sub, value6, apArg2->m950);
     Object4* sub2 = (Object4*)&apArg1->m980;
     sub2->m18 = 0;
     sub2->m20 = 0;
@@ -456,7 +454,7 @@ L_b0:
     {
         value9 = &apArg2->m9a0;
     }
-    void* result4 = bnet_impl_detail_FixedString_Append_40_uint64(sub2, value9, apArg2->m998);
+    bnet_impl_detail_FixedString_Append_40_uint64(sub2, value9, apArg2->m998);
     bnet__impl__detail_FixedString* sub3 = (bnet__impl__detail_FixedString*)&apArg1->m9c8;
     sub3->m_length = 0;
     sub3->m20 = 0;
@@ -467,7 +465,7 @@ L_b0:
     {
         value12 = &apArg2->m9e8;
     }
-    void* result5 = bnet_impl_detail_FixedString_Append_64_uint64(sub3, value12, value13);
+    bnet_impl_detail_FixedString_Append_64_uint64(sub3, value12, value13);
     return apArg1;
 }
 }   // namespace ns_bnet_SessionAuthResult_operator_assign

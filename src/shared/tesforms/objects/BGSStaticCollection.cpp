@@ -101,6 +101,14 @@ bool BGSStaticCollection_lambda_4b841932_operator_call(void* context, ManagedObj
 
 // @f4 0x1402fc810  shared/tesforms/objects/BGSStaticCollection.cpp:146
 namespace ns_BGSStaticCollection_ctor {
+struct BGSStaticCollection
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0x8D];
+    uint64_t pDataMap; // +0xA8
+};
+
 uint64_t TESBoundObject_ctor();
 uint64_t BGSModelMaterialSwap_ctor(uint64_t);
 
@@ -112,9 +120,9 @@ uint64_t BGSStaticCollection_ctor(uint64_t self)
     TESBoundObject_ctor();
     BGSModelMaterialSwap_ctor(self + 0x68);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSStaticCollection_vftable_TESBoundObject);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x25;
+    reinterpret_cast<BGSStaticCollection*>(self)->cFormType = 0x25;
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSStaticCollection_vftable_BGSModelMaterialSwap);
-    *reinterpret_cast<uint64_t*>(self + 0xa8) = 0;
+    reinterpret_cast<BGSStaticCollection*>(self)->pDataMap = 0;
     return self;
 }
 }   // namespace ns_BGSStaticCollection_ctor
@@ -2739,18 +2747,10 @@ template bool BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatter
 
 // @f4 0x1403010d0  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_9ad1a97a {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state) throw();
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned) throw();
-
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAlloc(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 
@@ -2820,24 +2820,12 @@ struct SubMap {
     uint64_t lock;
 };
 
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" SubMap* NiExtraDataContainer_ctor(void* ptr, uint32_t arg);
 extern "C" void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(SubMap* sub);
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock);
 extern "C" void NiExtraDataContainer_GetOrCreate_lambda_9ad1a97a(SubMap* sub, void* a2, void* a3);
 extern "C" __declspec(thread) uint32_t etMemContextS;
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
 
 struct AutoWriteLock {
     void* lock;
@@ -2869,14 +2857,14 @@ struct NiObjectNET {
 void NiObjectNET::Dispatch(void* arKey, void* arFunc) {
     AutoTag tag(0x3c);
     if (!pExtra) {
-        void* mem = MemoryManager_Allocate(GetMemMgr(), sizeof(SubMap), 0, false);
+        void* mem = MemoryManager::Instance().Allocate(sizeof(SubMap), 0, false);
         SubMap* created = mem ? NiExtraDataContainer_ctor(mem, 1) : NULL;
         if (_InterlockedCompareExchange64((long long*)&pExtra, (long long)created, 0) != 0 && created) {
             {
                 AutoWriteLock guard(&created->lock);
             }
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(created);
-            MemoryManager_Deallocate(GetMemMgr(), created, false);
+            MemoryManager::Instance().Deallocate(created, false);
         }
     }
     NiExtraDataContainer_GetOrCreate_lambda_9ad1a97a(pExtra, arKey, arFunc);
@@ -3496,15 +3484,13 @@ extern unsigned char BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_vf
 void BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_dtor(BSAutoQueuedResourceCollection* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_vftable);
-    QueuedBGSStaticCollection* value191 = self->spCollection.pPtr;
-    if (value191 != 0) {
-        QueuedFile_QueueMe(reinterpret_cast<uint64_t>(value191));
+    if (self->spCollection.pPtr != 0) {
+        QueuedFile_QueueMe(reinterpret_cast<uint64_t>(self->spCollection.pPtr));
     }
     QueuedBGSStaticCollection* value331 = self->spCollection.pPtr;
     if (value331 != 0) {
         const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1;
         if (atomicValue421 == 0) {
-            const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
     }
@@ -4484,12 +4470,6 @@ void* BSTHashMap_scalar_deleting_dtor_TESBoundObject(void* apArg1, int apArg2)
 }   // namespace ns_BSTHashMap_scalar_deleting_dtor_TESBoundObject
 
 // @f4 0x1403035f0
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
 
 static inline void HeapFree(void* ptr) {
     MemoryManager::Instance().Deallocate(ptr, false);
@@ -5276,20 +5256,13 @@ void RootFacade::BGSStaticCollection_RootFacade_CopyMembers(RootFacade* apDest, 
 namespace ns_ConcreteFormFactory_BGSStaticCollection_37_Create {
 extern uint8_t BGSStaticCollection_vftable_TESBoundObject[];
 extern uint8_t BGSStaticCollection_vftable_BGSModelMaterialSwap[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-uint64_t MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 void TESBoundObject_ctor(uint64_t);
 void BGSModelMaterialSwap_ctor(uint64_t);
 
 uint64_t * ConcreteFormFactory_BGSStaticCollection_37_Create(void)
 
 {
-  if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
-  }
-  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xb0),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)MemoryManager::Instance().Allocate((uint64_t)(0xb0),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     TESBoundObject_ctor((uint64_t)(destination1));
     BGSModelMaterialSwap_ctor((uint64_t)(destination1 + 0xd));

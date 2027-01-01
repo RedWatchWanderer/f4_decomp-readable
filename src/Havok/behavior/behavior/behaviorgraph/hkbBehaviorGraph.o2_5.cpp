@@ -697,20 +697,21 @@ extern void hkbSyncVariableSetup_setCharacterSetup(uint64_t, uint64_t);
 
 void hkbBehaviorGraph_addRootNodeReference(int64_t self,int64_t *context,uint64_t nodeTemplate)
 {
+  hkbContext* pHkbContext = reinterpret_cast<hkbContext*>(context);
   uint8_t buffer58 [80];
 
-  context[2] = self;
+  reinterpret_cast<int64_t&>(pHkbContext->m_behavior) = self;
   hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), *(uint64_t *)(*context + 0x78));
-  int64_t value1 = context[1];
+  int64_t value1 = reinterpret_cast<int64_t&>(pHkbContext->m_rootBehavior);
   if (value1 == 0) {
     value1 = *(int64_t *)(*context + 0x80);
   }
   hkbSyncVariableSetup_setRootBehavior((uint64_t)(buffer58), (uint64_t)(value1));
-  hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(context[2]));
-  context[7] = (int64_t)buffer58;
+  hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(reinterpret_cast<int64_t&>(pHkbContext->m_behavior)));
+  reinterpret_cast<int64_t&>(pHkbContext->m_syncVariableSetup) = (int64_t)buffer58;
   hkbBehaviorGraph_addNodeReference((uint64_t)(self), (uint64_t)(context), nodeTemplate, (uint64_t)(0));
-  context[7] = 0;
-  context[2] = 0;
+  reinterpret_cast<int64_t&>(pHkbContext->m_syncVariableSetup) = 0;
+  reinterpret_cast<int64_t&>(pHkbContext->m_behavior) = 0;
 }
 
 // @f4 0x141742740  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3552
@@ -721,20 +722,21 @@ extern void hkbSyncVariableSetup_setCharacterSetup(uint64_t, uint64_t);
 
 void hkbBehaviorGraph_removeRootNodeReference(int64_t self,int64_t *context,uint64_t nodeClone)
 {
+  hkbContext* pHkbContext = reinterpret_cast<hkbContext*>(context);
   uint8_t buffer58 [80];
 
-  context[2] = self;
+  reinterpret_cast<int64_t&>(pHkbContext->m_behavior) = self;
   hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), *(uint64_t *)(*context + 0x78));
-  int64_t value1 = context[1];
+  int64_t value1 = reinterpret_cast<int64_t&>(pHkbContext->m_rootBehavior);
   if (value1 == 0) {
     value1 = *(int64_t *)(*context + 0x80);
   }
   hkbSyncVariableSetup_setRootBehavior((uint64_t)(buffer58), (uint64_t)(value1));
-  hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(context[2]));
-  context[7] = (int64_t)buffer58;
+  hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(reinterpret_cast<int64_t&>(pHkbContext->m_behavior)));
+  reinterpret_cast<int64_t&>(pHkbContext->m_syncVariableSetup) = (int64_t)buffer58;
   hkbBehaviorGraph_removeNodeReference((uint64_t)(self), (uint64_t)(context), nodeClone);
-  context[7] = 0;
-  context[2] = 0;
+  reinterpret_cast<int64_t&>(pHkbContext->m_syncVariableSetup) = 0;
+  reinterpret_cast<int64_t&>(pHkbContext->m_behavior) = 0;
 }
 
 // @f4 0x141742cf0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3575

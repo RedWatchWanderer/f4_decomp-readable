@@ -260,34 +260,53 @@ BSLegalDocument& BSLegalDocument::operator=(const BSLegalDocument& rhs)
 }   // namespace ns_BSPlatform_BSLegalDocument_operator_assign
 
 // @f4 0x14256c5a0  bsplatform/BSLegalDocument.cpp:118
+namespace BSPlatform
+{
+struct BSLegalDocument
+{
+    char pad0[0x8];
+    uint64_t sInternalName_pString; // +0x8
+    unsigned short sInternalName_sLen; // +0x10
+    char pad12[0x6];
+    uint64_t sInternalType_pString; // +0x18
+    unsigned short sInternalType_sLen; // +0x20
+    char pad22[0x6];
+    uint64_t sInternalURL_pString; // +0x28
+    unsigned short sInternalURL_sLen; // +0x30
+    char pad32[0x6];
+    uint64_t upBody__Myptr; // +0x38
+};
+}
+
 uint32_t * BSPlatform_BSLegalDocument_ctor_3(uint32_t *self,uint32_t *rhs)
 {
+  BSPlatform::BSLegalDocument* pThis = reinterpret_cast<BSPlatform::BSLegalDocument*>(self);
   *self = *rhs;
   self[1] = rhs[1];
-  *(uint64_t *)(self + 2) = 0;
-  *(uint16_t *)(self + 4) = *(uint16_t *)(rhs + 4);
+  pThis->sInternalName_pString = 0;
+  pThis->sInternalName_sLen = *(uint16_t *)(rhs + 4);
   *(uint16_t *)((int64_t)self + 0x12) = *(uint16_t *)((int64_t)rhs + 0x12);
   uint64_t value1 = *(uint64_t *)(rhs + 2);
   *(uint64_t *)(rhs + 2) = 0;
-  *(uint64_t *)(self + 2) = value1;
+  pThis->sInternalName_pString = value1;
   rhs[4] = 0;
-  *(uint64_t *)(self + 6) = 0;
-  *(uint16_t *)(self + 8) = *(uint16_t *)(rhs + 8);
+  pThis->sInternalType_pString = 0;
+  pThis->sInternalType_sLen = *(uint16_t *)(rhs + 8);
   *(uint16_t *)((int64_t)self + 0x22) = *(uint16_t *)((int64_t)rhs + 0x22);
   value1 = *(uint64_t *)(rhs + 6);
   *(uint64_t *)(rhs + 6) = 0;
-  *(uint64_t *)(self + 6) = value1;
+  pThis->sInternalType_pString = value1;
   rhs[8] = 0;
-  *(uint64_t *)(self + 10) = 0;
-  *(uint16_t *)(self + 0xc) = *(uint16_t *)(rhs + 0xc);
+  pThis->sInternalURL_pString = 0;
+  pThis->sInternalURL_sLen = *(uint16_t *)(rhs + 0xc);
   *(uint16_t *)((int64_t)self + 0x32) = *(uint16_t *)((int64_t)rhs + 0x32);
   value1 = *(uint64_t *)(rhs + 10);
   *(uint64_t *)(rhs + 10) = 0;
-  *(uint64_t *)(self + 10) = value1;
+  pThis->sInternalURL_pString = value1;
   rhs[0xc] = 0;
   value1 = *(uint64_t *)(rhs + 0xe);
   *(uint64_t *)(rhs + 0xe) = 0;
-  *(uint64_t *)(self + 0xe) = value1;
+  pThis->upBody__Myptr = value1;
   return self;
 }
 

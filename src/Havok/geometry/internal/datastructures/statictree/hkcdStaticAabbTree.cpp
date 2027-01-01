@@ -1701,7 +1701,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
 
 // src: PC_PDB_2019 0x141f3f290
-void hkDeallocateStack_DefaultTreeStorage6(hkbGeneratorOutput* ptr, int n) {
+void hkDeallocateStack_DefaultTreeStorage6(SlotPair* ptr, int n) {
     int bytes = (n * 96 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree(ptr, bytes);

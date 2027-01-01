@@ -119,15 +119,15 @@ bool ExtraScale_CompareImpl(FloatCmp* self, FloatCmp* arCompare) {
 }   // namespace ns_ExtraScale_CompareImpl
 
 // @f4 0x1400bd3b0  shared/extradata/ExtraDataObjects.cpp:3114
-struct ExtraTimeLeft
+struct ExtraRadius
 {
     uint8_t unk00[0x18];
-    float value;
+    float fRadius;
 };
 
-bool ExtraRadius_CompareImpl(ExtraTimeLeft* a, ExtraTimeLeft* arCompare)
+bool ExtraRadius_CompareImpl(ExtraRadius* a, ExtraRadius* arCompare)
 {
-    return arCompare->value != a->value;
+    return arCompare->fRadius != a->fRadius;
 }
 
 // @f4 0x1400c08d0  shared/extradata/ExtraDataObjects.cpp:4052
@@ -399,9 +399,6 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedAr
     __int64 v1017;
 
     float v1019;
-    float v1020;
-    unsigned char v1021;
-    unsigned char v1022;
     {
     unsigned char t2;
     unsigned char t6;
@@ -425,19 +422,16 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedAr
                 t6 = (unsigned char)((unsigned char)(v1018) & (unsigned char)1);
                 if (t6 == (unsigned char)0) {
                     v1019 = *(float*)((char*)(v1001) + 416);
-                    v1020 = (float)0;
-                    if (v1019 <= v1020) goto LocalL;
+                    if (v1019 <= (float)0) goto LocalL;
                     if (v1019 >= *(float*)real_3f800000) goto LocalL;
                 }
-                v1021 = (unsigned char)1;
-                return v1021;
+                return (unsigned char)1;
             }
         }
     }
     }
     LocalL:;
-    v1022 = (unsigned char)0;
-    return v1022;
+    return (unsigned char)0;
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_IsFadingOut
 

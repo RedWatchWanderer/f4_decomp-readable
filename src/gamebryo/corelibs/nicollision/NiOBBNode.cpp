@@ -177,44 +177,10 @@ bool OBBNode::TestCollision(OBBNode* pTestNode, SceneData* pkObj0, SceneData* pk
 }
 
 // @f4 0x141c038c0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:532
-namespace ns_NiOBBNode_FindCollisions {
-class NiNode;
 
-
-class NiOBBox
-{
-public:
-    void Transform(const NiTransform& kXform);
-    int TestIntersection(const NiOBBox& kTestBox);
-
-    float m_afBoxData[32];
-};
-
-class NiOBBNode
-{
-public:
-    virtual ~NiOBBNode();
-    virtual bool IsLeaf();
-    virtual void TransformTree();
-    virtual int FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObject* pkRoot1, NiAVObject* pkObj0,
-        NiAVObject* pkObj1, int iMaxDepth, int iTestMaxDepth, unsigned int uiChangeStamp0,
-        unsigned int uiChangeStamp1, bool& bCollision);
-
-protected:
-    int BoxBoxCollision(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObject* pkRoot1, NiAVObject* pkObj0,
-        NiAVObject* pkObj1, bool& bCollision);
-
-public:
-    NiOBBox m_box;
-    NiOBBNode* m_pLeft;
-    NiOBBNode* m_pRight;
-    unsigned int m_uiChangeStamp;
-};
 
 // src: PC_PDB_2019 0x141c038c0
-int NiOBBNode::FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObject* pkRoot1, NiAVObject* pkObj0,
-    NiAVObject* pkObj1, int iMaxDepth, int iTestMaxDepth, unsigned int uiChangeStamp0, unsigned int uiChangeStamp1,
-    bool& bCollision)
+int NiOBBNode::FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObject* pkRoot1, NiAVObject* pkObj0, NiAVObject* pkObj1, int iMaxDepth, int iTestMaxDepth, unsigned int uiChangeStamp0, unsigned int uiChangeStamp1, bool& bCollision)
 {
     if (!pTestNode)
         return 0;
@@ -290,7 +256,7 @@ int NiOBBNode::FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObj
     }
     return 0;
 }
-}   // namespace ns_NiOBBNode_FindCollisions
+
 
 // @f4 0x141c03cb0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:662
 struct QueryContext

@@ -1073,10 +1073,10 @@ struct hkbCharacter {
 class hkbContext {
 public:
     hkbCharacter* m_character;
-    hkbBehaviorGraph* m_behavior;
+    hkbBehaviorGraph* m_rootBehavior;
 
     __forceinline hkbBehaviorGraph* getBehavior() const {
-        return m_behavior ? m_behavior : m_character->m_behaviorGraph;
+        return m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph;
     }
 };
 
@@ -1913,8 +1913,8 @@ void BSFixedString_ctor_2(void*, void*);
 void* BSTTuple_BSFixedString_float_ctor(void* apArg1, void* arOtherPair)
 {
     BSFixedString_ctor_2(apArg1, arOtherPair);
-    int32_t value = *(int32_t*)((uint8_t*)arOtherPair + 8);
-    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
+    int32_t value = reinterpret_cast<int32_t&>(reinterpret_cast<BSTTuple<BSFixedString,float>*>(arOtherPair)->Second);
+    reinterpret_cast<int32_t&>(reinterpret_cast<BSTTuple<BSFixedString,float>*>(apArg1)->Second) = value;
     return apArg1;
 }
 }   // namespace ns_BSTTuple_BSFixedString_float_ctor_BShkbSaveLoadUtils
@@ -2640,18 +2640,31 @@ Block16* Block16::BShkbUtils_SavedHavokVectorData_ctor(const Block16* arVector)
 
 // @f4 0x141731bf0
 namespace ns_BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils {
+namespace BShkbUtils
+{
+struct SavedIntervalTransitionInfo
+{
+    char pad0[0x10];
+    uint8_t bWildcardTransition; // +0x10
+    uint8_t bInsideInitiateInterval; // +0x11
+    uint8_t bInsideTriggerInterval; // +0x12
+};
+}
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils(uint64_t self, uint64_t arg2)
 {
+    BShkbUtils::SavedIntervalTransitionInfo* pOther = reinterpret_cast<BShkbUtils::SavedIntervalTransitionInfo*>(arg2);
+    BShkbUtils::SavedIntervalTransitionInfo* pThis = reinterpret_cast<BShkbUtils::SavedIntervalTransitionInfo*>(self);
     BSFixedString_ctor_2(self, arg2);
     BSFixedString_ctor_2(self + 0x8, arg2 + 0x8);
-    const uint8_t wildcardTransition = *reinterpret_cast<const uint8_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(wildcardTransition));
-    const uint8_t insideInitiateInterval = *reinterpret_cast<const uint8_t*>(arg2 + 0x11);
-    *reinterpret_cast<uint8_t*>(self + 0x11) = static_cast<uint8_t>(static_cast<uint32_t>(insideInitiateInterval));
-    const uint8_t insideTriggerInterval = *reinterpret_cast<const uint8_t*>(arg2 + 0x12);
-    *reinterpret_cast<uint8_t*>(self + 0x12) = static_cast<uint8_t>(static_cast<uint32_t>(insideTriggerInterval));
+    const uint8_t wildcardTransition = pOther->bWildcardTransition;
+    pThis->bWildcardTransition = static_cast<uint8_t>(static_cast<uint32_t>(wildcardTransition));
+    const uint8_t insideInitiateInterval = pOther->bInsideInitiateInterval;
+    pThis->bInsideInitiateInterval = static_cast<uint8_t>(static_cast<uint32_t>(insideInitiateInterval));
+    const uint8_t insideTriggerInterval = pOther->bInsideTriggerInterval;
+    pThis->bInsideTriggerInterval = static_cast<uint8_t>(static_cast<uint32_t>(insideTriggerInterval));
     return self;
 }
 }   // namespace ns_BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils
@@ -3374,7 +3387,7 @@ PoolBlock* BSTObjectArena_Reserve_SavedDirectAtModifierData(BSTObjectArena* pool
 namespace ns_BSTObjectArena_Reserve_SavedLayerGeneratorData {
 // src: PC_PDB_2019 0x1417340b0
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3387,7 +3400,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedLayerGeneratorData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedLayerGeneratorData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0x200;
     const uint32_t elem = 0x10;
@@ -3436,7 +3449,7 @@ void* BSTObjectArena_Reserve_SavedLayerGeneratorData(BSTObjectArenaScrapAlloc* s
 namespace ns_BSTObjectArena_Reserve_SavedLookAtModifierData {
 // src: PC_PDB_2019 0x141734140
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3449,7 +3462,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedLookAtModifierData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedLookAtModifierData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0xb00;
     const uint32_t elem = 0x58;
@@ -3574,7 +3587,7 @@ template class BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedManualSel
 namespace ns_BSTObjectArena_Reserve_SavedPoseMatchingGenData {
 // src: PC_PDB_2019 0x141734260
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3587,7 +3600,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedPoseMatchingGenData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedPoseMatchingGenData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0x400;
     const uint32_t elem = 0x20;
@@ -3636,7 +3649,7 @@ void* BSTObjectArena_Reserve_SavedPoseMatchingGenData(BSTObjectArenaScrapAlloc* 
 namespace ns_BSTObjectArena_Reserve_SavedStateMachineData {
 // src: PC_PDB_2019 0x1417342f0
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3649,7 +3662,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedStateMachineData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedStateMachineData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0x500;
     const uint32_t elem = 0x28;
@@ -3698,7 +3711,7 @@ void* BSTObjectArena_Reserve_SavedStateMachineData(BSTObjectArenaScrapAlloc* sel
 namespace ns_BSTObjectArena_Reserve_SavedTweenerModifierData {
 // src: PC_PDB_2019 0x141734380
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3711,7 +3724,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedTweenerModifierData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedTweenerModifierData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0xe00;
     const uint32_t elem = 0x70;

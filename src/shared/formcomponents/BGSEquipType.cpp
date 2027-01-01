@@ -22,7 +22,7 @@ extern void* BGSEquipType_vftable[];
 
 void** BGSEquipType_ctor(void** apThis)
 {
-	apThis[1] = 0;
+	reinterpret_cast<void*&>(reinterpret_cast<BGSEquipType*>(apThis)->pEquipSlot) = 0;
 	*apThis = BGSEquipType_vftable;
 	return apThis;
 }

@@ -36,6 +36,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/BGSProcessContext.h"
+#include "types/BGSProcessParams.h"
 
 struct BSPathingFaceTarget;
 
@@ -366,8 +368,7 @@ public:
 
 uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext);
-    const uint64_t processingActor = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t processingActor = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arContext));
     const uint64_t callResult1 = Actor_DoesFly(processingActor);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
@@ -385,7 +386,6 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
         if (atomicValue9 != 0) {
             return callResult2;
         }
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value7);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_66*>(value7)->Invoke(1);
         return callResult3;
     }
@@ -399,7 +399,6 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
     if (atomicValue9 != 0) {
         return callResult2;
     }
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value7);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_66*>(value7)->Invoke(1);
     return callResult3;
 }
@@ -761,7 +760,7 @@ class IAIWorldLocation
 
 public:
     // src: reasoned name for the serialized location type identifier
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
     // src: PC_PDB_2019 0x140009460
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 };
@@ -795,7 +794,7 @@ void BGSProcedureHoverExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, C
 
     if (bhasTargetLocation)
     {
-        apSaveGameBuffer->SaveString(pTargetLocation->GetTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pTargetLocation->QType().QString(), 0);
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
 

@@ -67,11 +67,11 @@ void BSDebrisNode_SaveBinary(void)
 }
 
 // @f4 0x141cc0660  bsmain/BSDebrisNode.cpp:120
-void BSRangeNode_IsEqual();
+bool BSRangeNode_IsEqual();
 
-void BSDebrisNode_IsEqual(void)
+bool BSDebrisNode_IsEqual(void)
 {
-    BSRangeNode_IsEqual();
+    return BSRangeNode_IsEqual();
 }
 
 // @f4 0x141cc0670  bsmain/BSDebrisNode.cpp:131
@@ -110,19 +110,19 @@ void CreateNS_BSDebrisNode_Create(void)
 
 // @f4 0x141cc06f0  bsmain/BSDebrisNode.h:42
 namespace ns_BSDebrisNode_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSDebrisNode.  src: RTTI
 extern const void* const BSDebrisNode_vftable[];
 
-struct CombatInventoryItem {
+struct BSDebrisNode {
     const void* const* vftable;
 
-    CombatInventoryItem* BSDebrisNode_ctor();
+    BSDebrisNode* BSDebrisNode_ctor();
 };
 // Base class constructor.
-void BSRangeNode_ctor(CombatInventoryItem* item);
+void BSRangeNode_ctor(BSDebrisNode* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSDebrisNode_ctor()
+// src: RTTI - BSDebrisNode constructor.
+BSDebrisNode* BSDebrisNode::BSDebrisNode_ctor()
 {
     BSRangeNode_ctor(this);
     vftable = BSDebrisNode_vftable;

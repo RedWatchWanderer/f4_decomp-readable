@@ -152,10 +152,8 @@ extern uint32_t iSaveGameFormTypeCount;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadFormInfo_GetFormType(BGSSaveLoadFormInfo* self)
 {
-    uint8_t value1 = self->cData;
-    uint8_t csaveGameFormType = value1 & 0x3f;
-    uint32_t value3 = iSaveGameFormTypeCount;
-    if (csaveGameFormType < value3) {
+    uint8_t csaveGameFormType = self->cData & 0x3f;
+    if (csaveGameFormType < iSaveGameFormTypeCount) {
         uint32_t value4 = *reinterpret_cast<uint32_t*>((cSaveGameFormTypes + csaveGameFormType * 4));
         return value4;
     }
@@ -564,13 +562,19 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
 
 // @f4 0x140cffe00  game/savegame/BGSSaveLoadStructs.cpp:398
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
+struct BGSSaveLoadStatsMap
+{
+    char pad0[0x30];
+    char* pFile; // +0x30
+};
+
 void BGSSaveLoadStatsMap_CloseFile(char* self)
 {
-    char* oldFile = *reinterpret_cast<char**>((self + 0x30));
+    char* oldFile =reinterpret_cast<BGSSaveLoadStatsMap*>(self)->pFile;
     if (oldFile != 0) {
         delete reinterpret_cast<NiFile*>(oldFile);
     }
-    *reinterpret_cast<char**>((self + 0x30)) = 0;
+    reinterpret_cast<BGSSaveLoadStatsMap*>(self)->pFile = 0;
 }
 
 // @f4 0x140cffe30  game/savegame/BGSSaveLoadStructs.cpp:840
@@ -1744,8 +1748,7 @@ void NiTMapBase_dtor_ENUM_FORM_ID(char* self)
 {
     *reinterpret_cast<char**>(self) = NiTMapBase_vftable_ENUM_FORM_ID;
     NiTMapBase_RemoveAll_ENUM_FORM_ID(self);
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<char**>((self + 0x10)));
 }
 }   // namespace ns_NiTMapBase_dtor_ENUM_FORM_ID
 
@@ -2067,7 +2070,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *apEntry,uint6
     *apEntry = *aKey;
     apEntry[2] = *aValue;
     *(uint64_t *)(apEntry + 4) = 0;
-    *(uint64_t *)(apEntry + 4) = *(uint64_t *)(aValue + 2);
+    *(uint64_t *)(apEntry + 4) = reinterpret_cast<uint64_t&>(reinterpret_cast<BGSFormChanges*>(aValue)->UnloadedFormBuffer);
     *(uint64_t *)(apEntry + 6) = apNext;
   }
 }

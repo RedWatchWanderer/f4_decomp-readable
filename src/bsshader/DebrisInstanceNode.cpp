@@ -295,7 +295,7 @@ struct DebrisInstanceNode
 {
     void* m0; // +0x0
     uint8_t pad8[0x140];
-    void* m148; // +0x148
+    void* m_geom; // +0x148
     uint8_t pad150[0x70];
     void* m1c0; // +0x1c0
     void* m1c8; // +0x1c8
@@ -318,7 +318,7 @@ void* NVFlex_DebrisInstanceNode_ctor(DebrisInstanceNode* apArg1)
     (&apArg1->m1c8)[0] = 0;
     apArg1->m1d0 = 0;
     apArg1->m1d8 = 0;
-    apArg1->m148 = 0;
+    apArg1->m_geom = 0;
     NiObjectNET_SetName_2(apArg1, BSFixedString_ctor_char(&tmp, "FLEX"));
     BSFixedString_dtor(&tmp);
     return apArg1;
@@ -587,13 +587,13 @@ namespace ns_NVFlex_DebrisInstanceNode_GetRTTI {
 class NiRTTI;
 extern char NVFlex_DebrisInstanceNode_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class DebrisInstanceNode
 {
 public:
     const void* NVFlex_DebrisInstanceNode_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceNode_GetRTTI() const
+const void* DebrisInstanceNode::NVFlex_DebrisInstanceNode_GetRTTI() const
 {
     return &NVFlex_DebrisInstanceNode_ms_RTTI;
 }

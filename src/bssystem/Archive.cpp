@@ -191,23 +191,13 @@ typedef uint64_t vfunc_t(...);
 
 class Archive;
 class ArchiveManager;
-class MemoryManager;
 void * AllocateDefaultAlignedBytes(unsigned __int64);
 class ArchiveManager {
 public:
     static Archive * OpenArchive(char const * apArchiveName, unsigned short aiForceArchiveType, bool abInvalidateOtherArchives);
 };
-class MemoryManager {
-    friend class ArchiveManager;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern char ArchiveManager_bUseArchives;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * FileFinder_pFinder;
 extern uint8_t * ArchiveManager_pArchiveList;
 
@@ -230,10 +220,7 @@ Archive * ArchiveManager::OpenArchive(char const * apArchiveName, unsigned short
         return (Archive *)((uint8_t *)0x0);
     }
     strcpy_s(pnewPath2,0x104,pnewPath);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    uint8_t *v2 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x260, 0, false)));
+    uint8_t *v2 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x260, 0, false)));
     v2 = v2 != 0 ? (uint8_t *)Archive_ctor(v2,pnewPath2,0x40000,false,abInvalidateOtherArchives) : 0;
     if (v2 != nullptr) {
         if ((v2[0x4c] != (uint8_t)0x0) && ((v2[0x238] & 1) == 0)) {
@@ -284,10 +271,9 @@ unsigned char ArchiveManager_CloseArchive(unsigned __int64 apArchiveName)
 	if (ArchiveManager_pArchiveList)
 	{
 	strcpy_s((char*)&pnewPath, 0x104, (const char*)apArchiveName);
-	unsigned __int64 v0 = FileFinder_pFinder;
-	if (v0)
+	if (FileFinder_pFinder)
 	{
-	unsigned int exist = FileFinder_Exist(v0, apArchiveName, &pnewPath, 1, 0xffffffff);
+	unsigned int exist = FileFinder_Exist(FileFinder_pFinder, apArchiveName, &pnewPath, 1, 0xffffffff);
 	if (exist)
 	{
 	unsigned __int64 archive = ArchiveManager_GetArchive(&pnewPath);
@@ -1415,51 +1401,31 @@ __declspec(noalias) bool Archive_FindFileInDirectory(__int64, __int64, __int64, 
 struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(layout::Archive* self, __int64 arDirectoryHash, __int64 arFileNameHash, __int64 a3)
 {
     U_lframe uidirectoryIndex;
-    __int64 v1003;
     __int64 v1004;
-    unsigned int v1005;
-    layout::Archive* v1006;
     unsigned char directory;
     __int64 v1020;
     __int64 v1021;
     __int64 v1022;
-    layout::Archive* v1023;
-    __int64 v1024;
     unsigned char fileInDirectory;
-    BSDirectoryEntry* v1038;
     __int64 v1039;
-    __int64 v1040;
-    __int64 v1041;
     __int64 v1042;
-    unsigned char v1043;
-    unsigned char v1046;
     __int64 t13;
-    v1003 = arFileNameHash;
     v1004 = (__int64)&uidirectoryIndex;
-    v1005 = (unsigned int)0;
-    v1006 = self;
-    directory = (unsigned char)Archive_FindDirectory((__int64)(self), arDirectoryHash, v1004, (int)(v1005));
+    directory = (unsigned char)Archive_FindDirectory((__int64)(self), arDirectoryHash, v1004, (int)(0));
     if (directory != (unsigned char)0) {
-        v1020 = v1003;
+        v1020 = arFileNameHash;
         v1021 = *(__int64*)((char*)((__int64)&uidirectoryIndex));
         v1022 = (__int64)&uidirectoryIndex + (__int64)8;
-        v1023 = v1006;
-        v1024 = v1021;
-        fileInDirectory = (unsigned char)Archive_FindFileInDirectory((__int64)(v1023), v1024, v1020, v1022, (__int64)0, (unsigned char)0);
+        fileInDirectory = (unsigned char)Archive_FindFileInDirectory((__int64)(self), v1021, v1020, v1022, (__int64)0, (unsigned char)0);
         if (fileInDirectory != (unsigned char)0) {
-            v1038 = v1006->pDirectories;
             v1039 = *(__int64*)((char*)((__int64)&uidirectoryIndex) + 8);
             t13 = v1021 << 1;
-            v1040 = v1021 + t13;
-            v1041 = v1039 << (unsigned char)4;
-            v1042 = v1041 + *(__int64*)((char*)(v1038) + (v1040)*8 + 16);
-            v1043 = (unsigned char)1;
+            v1042 = (v1039 << (unsigned char)4) + *(__int64*)((char*)(self->pDirectories) + (v1021 + t13)*8 + 16);
             *(int*)((char*)(v1042) + 12) &= (-2147483647 - 1);
-            return v1043 != 0;
+            return (unsigned char)1 != 0;
         }
     }
-    v1046 = (unsigned char)0;
-    return v1046 != 0;
+    return (unsigned char)0 != 0;
 }
 }   // namespace ns_Archive_InvalidateFile
 

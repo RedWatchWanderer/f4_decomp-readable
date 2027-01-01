@@ -14,12 +14,6 @@
 
 // @f4 0x141cc7af0  bsmain/BSOcclusionBox.cpp:100
 namespace ns_BSOcclusionBox_CreateClone {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
-
 struct NiCloningProcess;
 
 struct OcclusionShape
@@ -44,9 +38,7 @@ void BSOcclusionShape_CopyMembers(const OcclusionShape*, OcclusionShape*, NiClon
 
 inline void* AllocateOcclusionBox()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSOcclusionBox), 16, true);
+    return MemoryManager::Instance().Allocate(sizeof(BSOcclusionBox), 16, true);
 }
 
 BSOcclusionBox* BSOcclusionBox::BSOcclusionBox_CreateClone(NiCloningProcess& arCloneData) const

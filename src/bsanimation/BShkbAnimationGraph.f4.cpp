@@ -5471,7 +5471,7 @@ public:
   virtual void v12();
   virtual void v13();
   virtual void v14();
-  virtual void ReadString(BSFixedString &);
+  virtual void ReadImpl(BSFixedString &);
 };
 
 typedef ScatterTable ScrapHashMap;
@@ -5483,7 +5483,7 @@ void ReadNodeData(IAnimationStreamRead &arReadFrom, ScrapHashMap &arDataMap,
   BSFixedString readDataName;
   for (unsigned i = 0; i < auiNumItems; ++i) {
     float readData;
-    arReadFrom.ReadString(readDataName);
+    arReadFrom.ReadImpl(readDataName);
     arReadFrom.ReadFloat(readData);
     float oldValue;
     arDataMap.find(readDataName, oldValue);

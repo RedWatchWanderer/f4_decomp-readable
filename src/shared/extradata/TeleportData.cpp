@@ -30,6 +30,7 @@
 #include "types/BGSWorldLocation.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/DoorTeleportData.h"
 
 // @f4 0x1400dfe30  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -714,7 +715,7 @@ void DoorTeleportData_SetConnectedCellsPublic(uint64_t self, uint64_t apDoorRef,
                 TESObjectCELL_SetWarnToLeave(callResult311, 0);
             }
         }
-        const uint64_t parentCell = *reinterpret_cast<const uint64_t*>(apDoorRef + 0xb8);
+        const uint64_t parentCell =reinterpret_cast<const uint64_t&>(reinterpret_cast<TESObjectREFR*>(apDoorRef)->pParentCell);
         if (parentCell != 0) {
             const uint64_t callResult941 = TESObjectCELL_GetOwner(parentCell);
             if (callResult941 != 0) {

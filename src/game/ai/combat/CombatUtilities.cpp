@@ -1585,7 +1585,7 @@ public:
 	virtual void SetRunsInLow();
 	virtual void SetObjectReference();
 	virtual void MoveHavok();
-	virtual NiPoint3 GetVelocity() const;
+	virtual NiPoint3 GetLinearVelocity() const;
 	virtual void ApplyMovementDelta();
 	virtual void SetActionComplete();
 	virtual void SetMovementComplete();
@@ -1641,7 +1641,7 @@ extern float CombatUtilities_fWorldGravity;
 // src: reasoned from PC_PDB_2019 0x1410afe60, CombatUtilities CalculateProjectileTrajectory
 void CombatUtilities_CalculateProjectileTrajectory_Projectile(const Projectile& arProjectile, float afTime, NiPoint3& arTrajectoryLocation)
 {
-	NiPoint3 projectileVelocity = arProjectile.GetVelocity();
+	NiPoint3 projectileVelocity = arProjectile.GetLinearVelocity();
 	float fGravity = arProjectile.GetGravity();
 
 	float fZ = projectileVelocity.z * afTime + arProjectile.position.z;
@@ -3472,11 +3472,11 @@ float CombatUtilities::CalculateBoundDistanceSquared(const TESObjectREFR& arRef,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1410b72a0  game/ai/combat/CombatUtilities.cpp:2738
-void CombatUtilities_IsActorMovingAway_NiPoint3(unsigned __int64, unsigned __int64);
+bool CombatUtilities_IsActorMovingAway_NiPoint3(unsigned __int64, unsigned __int64);
 
-void CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+bool CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	CombatUtilities_IsActorMovingAway_NiPoint3(auiArg0, auiArg1 + 0xd0);
+	return CombatUtilities_IsActorMovingAway_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
 
 // @f4 0x1410b72c0  game/ai/combat/CombatUtilities.cpp:2712
@@ -3778,11 +3778,11 @@ bool CombatUtilities::IsActorMovingAway(Actor* apActor, const NiPoint3& arLocati
 }   // namespace ns_CombatUtilities_IsActorMovingAway_NiPoint3
 
 // @f4 0x1410b73a0  game/ai/combat/CombatUtilities.cpp:2775
-void CombatUtilities_IsActorMovingToward_NiPoint3(unsigned __int64, unsigned __int64);
+bool CombatUtilities_IsActorMovingToward_NiPoint3(unsigned __int64, unsigned __int64);
 
-void CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+bool CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	CombatUtilities_IsActorMovingToward_NiPoint3(auiArg0, auiArg1 + 0xd0);
+	return CombatUtilities_IsActorMovingToward_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
 
 // @f4 0x1410b73c0  game/ai/combat/CombatUtilities.cpp:2748
@@ -4542,15 +4542,13 @@ bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
 uint8_t CombatUtilities_IsSecondaryItem(layout::BGSObjectInstance* arItem)
 {
     uint8_t result;
-    TESForm* value1 = arItem->pObject;
-    const uint8_t value31 = value1->cFormType;
-    if (value31 == 0x2b) {
+    if (arItem->pObject->cFormType == 0x2b) {
         TBO_InstanceData* instanceData = arItem->spInstanceData.pPtr;
         if (instanceData != 0) {
             const uint32_t value181 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(instanceData) + 0x110);
             result = (static_cast<uint8_t>((value181 >> 0x17)) & 1);
         } else {
-            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value1) + 0x2a8);
+            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(arItem->pObject) + 0x2a8);
             result = (static_cast<uint8_t>((value301 >> 0x17)) & 1);
         }
     } else {
@@ -9517,22 +9515,22 @@ template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle,float>, BSScrapArrayAllo
 
 // @f4 0x1410bea40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_LineSegment {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_LineSegment(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_LineSegment(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_LineSegment(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

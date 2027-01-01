@@ -1549,7 +1549,7 @@ namespace Scaleform
 
                 MemoryHeap* pHeap;
                 char pad10[0x38 - 0x10];
-                UPInt StagingBufferSize;
+                UPInt Params_LRUTailSize;
                 char pad40[0x60 - 0x40];
                 MeshStagingBuffer StagingBuffer;
                 MeshCacheListSet CacheList;
@@ -1568,7 +1568,7 @@ namespace Scaleform
                 destroyBuffers(MeshBuffer::AT_Chunk);
                 ChunkBuffers.Clear();
                 StagingBuffer.Reset();
-                StagingBuffer.Initialize(pHeap, StagingBufferSize);
+                StagingBuffer.Initialize(pHeap, Params_LRUTailSize);
             }
         }
     }
@@ -1663,7 +1663,6 @@ void Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer(uint64_t self, uint64_t 
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(value7 + (value6 * 8)) = 0;
     if (static_cast<uint8_t>(static_cast<uint32_t>(deleteBuffer)) != 0) {
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(pbuffer);
         delete reinterpret_cast<MeshBuffer*>(pbuffer);
         return;
     }

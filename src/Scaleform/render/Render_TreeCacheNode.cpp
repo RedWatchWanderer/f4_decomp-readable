@@ -1053,7 +1053,6 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
         __int64 second;
     } locals;
     unsigned int value3;
-    __int64 ptr4;
     __int64 value4;
     int value5;
     unsigned int value = *(unsigned short*)(obj + 0x4a);
@@ -1067,17 +1066,15 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
     if (*(int*)ptr3 != 0) {
         if (*(int*)(ptr3 + 4) != 0) {
             value3 = *(int*)(ptr2 + 0xcc);
-            ptr4 = *(__int64*)(obj + 0x28);
             value4 = (__int64)&value5;
             value5 = value3;
-            Scaleform_Render_HAL_BeginDisplay(*(__int64*)(ptr4 + 0x50), value4, ptr3);
+            Scaleform_Render_HAL_BeginDisplay(*(__int64*)(*(__int64*)(obj + 0x28) + 0x50), value4, ptr3);
         }
     }
-    __int64 value6 = *(__int64*)(obj + 0x80);
     __int64 renderer2D = *(__int64*)(obj + 0x28);
     __int64 value7 = (__int64)&locals;
     __int64 hal = *(__int64*)(renderer2D + 0x50);
-    locals.first = value6;
+    locals.first = *(__int64*)(obj + 0x80);
     locals.second = *(__int64*)(obj + 0x88);
     *(__int64*)hal;
     ((VObject*)hal)->DrawBundleEntries(value7, renderer2D);
@@ -2016,7 +2013,6 @@ uint8_t Scaleform_Render_CacheEffectChain_GetRange(uint64_t self)
 {
     const uint64_t effect = *reinterpret_cast<const uint64_t*>(self);
     if (effect != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(effect);
         reinterpret_cast<DispatchInterface_f*>(effect)->GetRange();
         return 1;
     }
@@ -2440,10 +2436,8 @@ public:
 void Scaleform_Render_TreeCacheNode_HandleRemoveNode(layout::Render_TreeCacheNode* self)
 {
     self->pRoot = nullptr;
-    layout::Render_TreeCacheNode* value81 = self->pMask;
-    if (value81 != 0) {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value81);
-        reinterpret_cast<DispatchInterface_14*>(value81)->HandleRemoveNode();
+    if (self->pMask != 0) {
+        reinterpret_cast<DispatchInterface_14*>(self->pMask)->HandleRemoveNode();
     }
 }
 
@@ -2465,14 +2459,14 @@ bool TreeCacheNode::Scaleform_Render_TreeCacheNode_HasMask() const
 }   // namespace ns_Scaleform_Render_TreeCacheNode_HasMask
 
 // @f4 0x142361b70  Scaleform/render/Render_Bundle.h:362
-class NiObject {
+class BundleEntry {
 public:
     bool Scaleform_Render_BundleEntry_HasNextPattern();
 
     void* pNextPattern;
 };
 
-bool NiObject::Scaleform_Render_BundleEntry_HasNextPattern()
+bool BundleEntry::Scaleform_Render_BundleEntry_HasNextPattern()
 {
     return pNextPattern != 0;
 }

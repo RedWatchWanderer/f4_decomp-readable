@@ -70,13 +70,13 @@ struct IMovementSelectIdle {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual void Run(void* first, void* second, void* third, void* context);
+    virtual void PlayIdle(void* first, void* second, void* third, void* context);
 };
 
 // Calls the object's fourth virtual function with its three arguments and the member at +0x28 of BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS.
 void IMovementSelectIdle_PlayIdle(IMovementSelectIdle* object, void* aIdleFormIDC, void* arDynamicIdleNameC, void* arCorrectionC)
 {
-    object->Run(aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS + 0x28);
+    object->PlayIdle(aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS + 0x28);
 }
 }   // namespace ns_IMovementSelectIdle_PlayIdle
 
@@ -509,6 +509,15 @@ void IdleResultMovementData_Read(char* object, BSPathingStreamRead& arStream)
 }
 
 // @f4 0x1424f4610  bspathfinding/MovementSelectIdleUtils.cpp:115
+namespace MovementSelectIdleUtils
+{
+struct PathEventIdleSelector
+{
+    void* rState; // +0x0
+    void* rPathFollowing; // +0x8
+};
+}
+
 struct Source {
     virtual void Unused0();
     virtual void Unused1();
@@ -521,10 +530,11 @@ struct Source {
 // reader.
 void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source* arState, void* arPathFollowing)
 {
-    reader[0] = arState;
-    reader[1] = arPathFollowing;
+    MovementSelectIdleUtils::PathEventIdleSelector* pThis = reinterpret_cast<MovementSelectIdleUtils::PathEventIdleSelector*>(reader);
+    pThis->rState = arState;
+    pThis->rPathFollowing = arPathFollowing;
     arState->DoGetLocation(reader + 2);
-    static_cast<Source*>(reader[0])->DoGetEulerAngles(reader + 4);
+    static_cast<Source*>(pThis->rState)->DoGetEulerAngles(reader + 4);
     return reader;
 }
 

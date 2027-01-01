@@ -278,6 +278,12 @@ bool ImmunityEffect_lambda_aeed3b54_helper_func_cdecl(ManagedObject* const& aHan
 
 // @f4 0x140c5fc10  game/magic/ImmunityEffect.cpp:34
 namespace ns_ImmunityEffect_ctor {
+struct ImmunityEffect
+{
+    char pad0[0x98];
+    char* pWhichActorValue; // +0x98
+};
+
 void ValueModifierEffect_ctor(char*, Actor*, MagicItem*, EffectItem*);
 layout::EffectSetting* ActiveEffect_QEffectSetting(char*);
 extern char ImmunityEffect_vftable[];
@@ -292,7 +298,7 @@ char* ImmunityEffect_ctor(char* self, Actor* apCaster, MagicItem* apSpell, Effec
     if (pform != 0) {
         if (pform->cFormType == 0xC) {
             char* value5 = *reinterpret_cast<char**>((reinterpret_cast<char*>(pform) + 0x20));
-            *reinterpret_cast<char**>((self + 0x98)) = value5;
+            reinterpret_cast<ImmunityEffect*>(self)->pWhichActorValue = value5;
         }
     }
     return self;

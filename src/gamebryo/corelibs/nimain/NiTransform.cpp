@@ -85,11 +85,11 @@ void NiTransform::TransformPoints(unsigned short count, const float* input, floa
 }
 
 // @f4 0x141b90070  gamebryo/corelibs/nimain/NiTransform.cpp:91
-// Helpers that read a rotation matrix and a translation vector from the source cursor.
+// Helpers that DoRead a rotation matrix and a translation vector from the source cursor.
 void NiMatrix3_LoadBinary(void* dest, void* owner);
 void NiPoint3_LoadBinary(void* dest, void* owner);
 
-// Read cursor stored by the source object. src: RTTI (virtual read at vtable slot 5)
+// Read cursor stored by the source object. src: RTTI (virtual DoRead at vtable slot 5)
 struct LoadStream
 {
     virtual void unk00() = 0;
@@ -97,12 +97,12 @@ struct LoadStream
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
-    virtual uint64_t read(void* dst, uint32_t size) = 0;
+    virtual uint64_t DoRead(void* dst, uint32_t size) = 0;
 
     uint64_t bytesRead; // +0x08
 };
 
-// Source object that owns the read cursor. src: reasoned name
+// Source object that owns the DoRead cursor. src: reasoned name
 struct StreamOwner
 {
     uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018;
@@ -154,7 +154,7 @@ void NiTransform_LoadBinary(Transform* self, StreamOwner* src)
     NiMatrix3_LoadBinary(self, src);
     NiPoint3_LoadBinary(&self->posX, src);
     LoadStream* stream = src->m_pkIstr;
-    stream->bytesRead += stream->read(&self->m_fScale, 4);
+    stream->bytesRead += stream->DoRead(&self->m_fScale, 4);
 }
 
 // @f4 0x141b900c0  gamebryo/corelibs/nimain/NiTransform.cpp:99

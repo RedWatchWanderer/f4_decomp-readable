@@ -4809,16 +4809,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable[];
 
-struct CombatInventoryItem {
+struct Point {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    Point* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(Point* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+Point* Point::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable;
@@ -7197,17 +7197,14 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_operator_add_String_GFx(uint64_t arg1, uint64_t l, layout::ASString* r)
 {
     uint64_t outputValue1;
-    layout::ASStringNode* value101 = r->pNode;
-    const uint32_t nodeSize = value101->Size;
-    const uint64_t value231 = reinterpret_cast<uint64_t>(value101->pData);
+    const uint32_t nodeSize = r->pNode->Size;
+    const uint64_t value231 = reinterpret_cast<uint64_t>(r->pNode->pData);
     const uint64_t callResult311 = Scaleform_String_ctor_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value231, nodeSize);
     Scaleform_String_operator_add_SF_String(l, arg1, callResult311);
     const uint64_t value501 = outputValue1;
     const uint32_t atomicValue591 = reinterpret_cast<std::atomic<uint32_t>*>((value501 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
     if (atomicValue591 == 0) {
-        const uint64_t value651 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value651);
-        reinterpret_cast<MemoryHeap*>(value651)->Free((value501 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value501 & 0xfffffffffffffffcULL));
     }
     return arg1;
 }

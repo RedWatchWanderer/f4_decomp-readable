@@ -333,13 +333,19 @@ uint64_t * PromptMenuData_ctor(uint64_t *self,int64_t apRequestObj)
 
 // @f4 0x140ba9b00
 namespace ns_PromptMenuData_dtor {
+struct PromptMenuData
+{
+    char pad0[0x18];
+    char* spRequestObj; // +0x18
+};
+
 void UIMessage_dtor(char*);
 extern char IUIMessageData_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PromptMenuData_dtor(char* self)
 {
-    char* oldRequestObj = *reinterpret_cast<char**>((self + 0x18));
+    char* oldRequestObj =reinterpret_cast<PromptMenuData*>(self)->spRequestObj;
     if (oldRequestObj != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldRequestObj + 0x8)));
         if (interlockedDecrement == 0) {

@@ -204,9 +204,9 @@ struct NiPSysPlanarCollider
     float m_kPosition_y; // +0x84
     float m_kPosition_z; // +0x88
     uint8_t pad8c[0x4];
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
-    __m128 mb0; // +0xb0
+    __m128 m_kRotation_m_pEntry_0; // +0x90
+    __m128 m_kRotation_m_pEntry_1; // +0xa0
+    __m128 m_kRotation_m_pEntry_2; // +0xb0
     unsigned char mc0; // +0xc0
     uint8_t padc1[0x3b];
     int m_kLastColliderTransform_m_fScale; // +0xfc
@@ -217,16 +217,16 @@ struct NiPSysPlanarCollider
 
 struct Object2
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
+    int x; // +0x0
+    int y; // +0x4
+    int z; // +0x8
 };
 
 struct Object3
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
+    int x; // +0x0
+    int y; // +0x4
+    int z; // +0x8
 };
 
 
@@ -248,21 +248,21 @@ void* NiPSysPlanarCollider_ctor(NiPSysPlanarCollider* apArg1, void* fBounce, voi
     apArg1->m_fHeight = fHeight;
     apArg1->m0 = NiPSysPlanarCollider_vftable;
     apArg1->m_pkColliderObj = pkColliderObj;
-    apArg1->m_kXAxis_x = kXAxis->m0;
-    apArg1->m_kXAxis_y = kXAxis->m4;
-    apArg1->m_kXAxis_z = kXAxis->m8;
-    apArg1->m_kYAxis_x = kYAxis->m0;
-    apArg1->m_kYAxis_y = kYAxis->m4;
-    (&apArg1->m_kYAxis_z)[0] = kYAxis->m8;
+    apArg1->m_kXAxis_x = kXAxis->x;
+    apArg1->m_kXAxis_y = kXAxis->y;
+    apArg1->m_kXAxis_z = kXAxis->z;
+    apArg1->m_kYAxis_x = kYAxis->x;
+    apArg1->m_kYAxis_y = kYAxis->y;
+    (&apArg1->m_kYAxis_z)[0] = kYAxis->z;
     apArg1->m_fHalfSqScaledWidth = 0x3f000000;
     apArg1->m_fHalfSqScaledHeight = 0x3f000000;
     NiPlane_ctor_float(&apArg1->m70, &NiPoint3_ZERO, 0.0f);
     apArg1->m_kPosition_x = NiPoint3_ZERO;
     apArg1->m_kPosition_y = NiPoint3_ZERO_y;
     apArg1->m_kPosition_z = NiPoint3_ZERO_z;
-    apArg1->m90 = NiMatrix3_IDENTITY;
-    apArg1->ma0 = NiMatrix3_IDENTITY_m_pEntry_1_v_x;
-    (&apArg1->mb0)[0] = NiMatrix3_IDENTITY_m_pEntry_2_v_x;
+    apArg1->m_kRotation_m_pEntry_0 = NiMatrix3_IDENTITY;
+    apArg1->m_kRotation_m_pEntry_1 = NiMatrix3_IDENTITY_m_pEntry_1_v_x;
+    (&apArg1->m_kRotation_m_pEntry_2)[0] = NiMatrix3_IDENTITY_m_pEntry_2_v_x;
     apArg1->m_kLastColliderTransform_m_fScale = 0x3f800000;
     apArg1->m_kLastPSysTransform_m_fScale = 0x3f800000;
     NiTransform_MakeIdentity(&apArg1->mc0);

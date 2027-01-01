@@ -72,14 +72,22 @@ namespace BSScript
 
 // @f4 0x1426fcb80  bsscript/BSScriptTypeInfo.cpp:31
 namespace ns_BSScript_TypeInfo_ctor_ObjectTypeInfo {
+namespace BSScript
+{
+struct TypeInfo
+{
+    uint64_t pComplexTypeInfo; // +0x0
+};
+}
+
 uint64_t BSScript_TypeInfo_ctor_ObjectTypeInfo(uint64_t self, uint64_t apObjTypeInfo, uint64_t abIsArray)
 {
     if (apObjTypeInfo != 0) {
         if (static_cast<uint8_t>(abIsArray) != 0) {
-            *reinterpret_cast<uint64_t*>(self) = (apObjTypeInfo | 1);
+            reinterpret_cast<BSScript::TypeInfo*>(self)->pComplexTypeInfo = (apObjTypeInfo | 1);
             return self;
         }
-        *reinterpret_cast<uint64_t*>(self) = apObjTypeInfo;
+        reinterpret_cast<BSScript::TypeInfo*>(self)->pComplexTypeInfo = apObjTypeInfo;
         return self;
     }
     *reinterpret_cast<uint32_t*>(self) = (static_cast<uint8_t>(abIsArray) != 0) ? 11 : 1;

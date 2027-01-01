@@ -490,11 +490,7 @@ extern "C" void NiGeometryData_CreateVertices(NiGeometryData* self, bool bInitia
 
 // @f4 0x141baee60  gamebryo/corelibs/nimain/NiGeometryData.cpp:161
 namespace ns_NiGeometryData_CreateNormals {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
 extern "C" void* memset_2(void* dst, int value, uint64_t size);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 class NiPoint3;
 struct NiGeometryData {
@@ -517,10 +513,7 @@ extern "C" void NiGeometryData_CreateNormals(NiGeometryData* self, bool bInitial
         uint32_t size = count * uiFactor;
         size *= 3;
         size <<= 2;
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        self->NormalA = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 4, true);
+        self->NormalA = MemoryManager::Instance().Allocate(size, 4, true);
     }
     if (bInitialize != 0) {
         uint64_t count = self->m_usVertices;
@@ -1203,11 +1196,6 @@ extern "C" Cls* NiGeometryData_AllocateColors_bool(Cls* self, uint32_t auiCount,
 
 // @f4 0x141bafa30  gamebryo/corelibs/nimain/NiGeometryData.cpp:1043
 namespace ns_NiGeometryData_AllocateTextures_bool {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 struct Cls {
     void* data;
 };
@@ -1215,10 +1203,7 @@ struct Cls {
 extern "C" Cls* NiGeometryData_AllocateTextures_bool(Cls* self, uint32_t auiCount, uint32_t auiAlign)
 {
     uint32_t uisize = auiCount * 8;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, auiAlign, true);
+    self->data = MemoryManager::Instance().Allocate(uisize, auiAlign, true);
     return self;
 }
 }   // namespace ns_NiGeometryData_AllocateTextures_bool
@@ -1920,9 +1905,9 @@ void NiPoint2_SaveBinary_uint(int64_t argument1, uint64_t pkValues, uint32_t uiN
 
 // @f4 0x141bb0820  gamebryo/corelibs/nimain/NiPoint3.h:702
 namespace ns_NiPoint3_SaveBinary_uint {
-void NiPoint3_SaveBinary_uint(int64_t stream,uint64_t pkValues,uint32_t uiNumValues)
+void NiPoint3_SaveBinary_uint(NiStream* stream,uint64_t pkValues,uint32_t uiNumValues)
 {
-  int64_t *ostr = *(int64_t **)(stream + 0x3a0);
+  int64_t *ostr = reinterpret_cast<int64_t *&>(stream->m_pkOstr);
   uint64_t value2 = ((NiBinaryStream *)ostr)->DoWrite((const void *)pkValues, (uint64_t)(uiNumValues * 0xc));
   ostr[1] += value2;
 }

@@ -1037,39 +1037,30 @@ struct PrimitiveFillData {
 
 uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const PrimitiveFillData* src)
 {
-    const uint32_t value101 = src->Type;
-    *reinterpret_cast<uint32_t*>(self) = value101;
-    const uint32_t value201 = src->SolidColor;
-    *reinterpret_cast<uint32_t*>(self + 0x4) = value201;
+    *reinterpret_cast<uint32_t*>(self) = src->Type;
+    *reinterpret_cast<uint32_t*>(self + 0x4) = src->SolidColor;
     *reinterpret_cast<uint16_t*>(self + 0x8) = static_cast<uint16_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
-    const uint64_t value401 = src->pFormat;
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value401;
-    const uint8_t value481 = src->field8;
-    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value481));
-    const uint8_t value551 = src->field9;
-    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value551));
-    const uint64_t value621 = src->field10;
-    if (value621 != 0) {
-        Scaleform_RefCountImpl_AddRef(value621);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = src->pFormat;
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(src->field8));
+    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(src->field9));
+    if (src->field10 != 0) {
+        Scaleform_RefCountImpl_AddRef(src->field10);
     }
     const uint64_t value761 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (value761 != 0) {
         Scaleform_RefCountImpl_Release(value761);
     }
-    const uint64_t value901 = src->field10;
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value901;
-    const uint64_t value981 = src->field18;
-    if (value981 != 0) {
-        Scaleform_RefCountImpl_AddRef(value981);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = src->field10;
+    if (src->field18 != 0) {
+        Scaleform_RefCountImpl_AddRef(src->field18);
     }
     const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (value1121 != 0) {
         Scaleform_RefCountImpl_Release(value1121);
     }
-    const uint64_t value1261 = src->field18;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value1261;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = src->field18;
     return self;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_HAL
@@ -1222,28 +1213,20 @@ struct ObservedLayout1 {
 
 uint64_t Scaleform_Render_HAL_FilterStackEntry_operator_assign(ObservedLayout1* typed1, const Scaleform::Render::HAL::FilterStackEntry* typed2)
 {
-    const uint64_t value131 = typed2->pPrimitive;
-    if (value131 != 0) {
-        Scaleform_RefCountImpl_AddRef(value131);
+    if (typed2->pPrimitive != 0) {
+        Scaleform_RefCountImpl_AddRef(typed2->pPrimitive);
     }
-    const uint64_t value291 = typed1->pPrimitive;
-    if (value291 != 0) {
-        Scaleform_RefCountImpl_Release(value291);
+    if (typed1->pPrimitive != 0) {
+        Scaleform_RefCountImpl_Release(typed1->pPrimitive);
     }
-    const uint64_t value421 = typed2->pPrimitive;
-    typed1->pPrimitive = value421;
-    const uint64_t value481 = typed2->pRenderTarget;
-    if (value481 != 0) {
-        const uint64_t value571 = *reinterpret_cast<const uint64_t*>(value481);
-        reinterpret_cast<RenderBuffer*>(value481)->AddRef();
+    typed1->pPrimitive = typed2->pPrimitive;
+    if (typed2->pRenderTarget != 0) {
+        reinterpret_cast<RenderBuffer*>(typed2->pRenderTarget)->AddRef();
     }
-    const uint64_t value631 = typed1->pRenderTarget;
-    if (value631 != 0) {
-        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value631);
-        reinterpret_cast<DispatchInterface_4b*>(value631)->Release();
+    if (typed1->pRenderTarget != 0) {
+        reinterpret_cast<DispatchInterface_4b*>(typed1->pRenderTarget)->Release();
     }
-    const uint64_t value781 = typed2->pRenderTarget;
-    typed1->pRenderTarget = value781;
+    typed1->pRenderTarget = typed2->pRenderTarget;
     return reinterpret_cast<uintptr_t>(typed1);
 }
 }   // namespace ns_Scaleform_Render_HAL_FilterStackEntry_operator_assign

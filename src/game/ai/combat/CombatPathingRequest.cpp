@@ -991,9 +991,8 @@ void BSPathingRequest_Write(CombatPathingRequest*, Arg1*);
 void CombatPathingRequest_Write(CombatPathingRequest* apThis, Arg1* arStream)
 {
 	unsigned int r0 = arStream->GetType();
-	unsigned int v0 = r0;
 	unsigned int classType = PathingStreamSaveGame_GetClassType();
-	if (v0 == classType)
+	if (r0 == classType)
 	{
 	apThis->SaveGame(arStream->u8);
 	return;
@@ -1060,9 +1059,8 @@ void BSPathingRequest_Read(CombatPathingRequest*, Arg1*);
 void CombatPathingRequest_Read(CombatPathingRequest* apThis, Arg1* arStream)
 {
 	unsigned int r0 = arStream->GetType();
-	unsigned int v0 = r0;
 	unsigned int classType = PathingStreamLoadGame_GetClassType();
-	if (v0 == classType)
+	if (r0 == classType)
 	{
 	apThis->LoadGame(arStream->u8);
 	return;
@@ -1494,11 +1492,11 @@ bool CombatPathingRequestMultiGoal::SetupSearch(CombatNavmeshSearch* apSearch)
 }   // namespace ns_CombatPathingRequestMultiGoal_SetupSearch
 
 // @f4 0x1411eec70  game/ai/combat/CombatPathingRequest.cpp:42
-void CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestMultiGoal();
+unsigned int CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestMultiGoal();
 
-void CombatPathingRequestMultiGoal_GetBuilderType(void)
+unsigned int CombatPathingRequestMultiGoal_GetBuilderType(void)
 {
-    CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestMultiGoal();
+    return CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestMultiGoal();
 }
 
 // @f4 0x1411eec80  game/ai/combat/CombatPathingRequest.cpp:43

@@ -25221,7 +25221,7 @@ struct SlotRecord {
 // src: reasoned name — growable slot table, append returning the new slot.
 class hkArray {
 public:
-    SlotRecord* append();
+    SlotRecord* expandOne();
 
 private:
     SlotRecord* m_data;  // +0x00
@@ -25229,7 +25229,7 @@ private:
     uint32_t m_capacityAndFlags;  // +0x0c
 };
 
-SlotRecord* hkArray::append() {
+SlotRecord* hkArray::expandOne() {
     if (m_size == (m_capacityAndFlags & 0x3fffffffu)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, sizeof(SlotRecord));
     }
@@ -25763,14 +25763,12 @@ void SetRecordValuePair(hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_SA
 // @f4 0x14153d1d0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:378
 void hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicCompoundShapeInternals(uint64_t self, uint64_t transform, uint64_t scale, uint64_t invScale, uint64_t childCollector)
 {
-    const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(scale));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), value1);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), _mm_load_ps(reinterpret_cast<const float*>(scale)));
     const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(invScale));
     *reinterpret_cast<uint64_t*>(self + 0x48) = childCollector;
     *reinterpret_cast<uint64_t*>(self + 0x40) = transform;
     _mm_store_ps(reinterpret_cast<float*>(self + 0x30), value3);
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(childCollector + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value7;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(childCollector + 0x8);
     const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(childCollector + 0x10));
     _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
 }

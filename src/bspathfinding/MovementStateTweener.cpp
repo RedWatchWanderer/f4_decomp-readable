@@ -198,7 +198,7 @@ extern uint8_t atexit_MovementStateTweener_QClassAgentType_typeString_address;
 void BSFixedString_ctor_char(Object* self, const char* text);
 void atexit_atonexit(void* target);
 
-void MovementStateFollowPath_RegisterWithController(MovementStateTweener* __restrict event, IMovementControllerRegisterInterface& arRegisterInterface)
+void MovementStateTweener_RegisterWithController(MovementStateTweener* __restrict event, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     event->pRegisterInterface = &arRegisterInterface;
     void* outParam = &event->outParam;

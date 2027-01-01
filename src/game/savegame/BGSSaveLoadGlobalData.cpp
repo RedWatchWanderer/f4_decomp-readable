@@ -39,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTScrapHashMap.h"
 #include "BSTScatterTable.h"
+#include "types/BGSSaveLoadGlobalData.h"
+#include "types/TES.h"
 
 // @f4 0x140ce4470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadGlobalData_lambda_3917b636_operator_call {
@@ -1113,7 +1115,6 @@ bool BGSSaveLoadGlobalData_RevertGlobalData_uint(unsigned auiGlobalDataType, Rev
 
 // @f4 0x140ce5d50  game/savegame/BGSSaveLoadGlobalData.cpp:564
 namespace ns_BGSSaveLoadGlobalData_SaveLocationData {
-class TESWorldSpace;
 
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned int auiMinSize);
@@ -1155,13 +1156,6 @@ public:
         pDest->z = z;
         iBufferPosition = end;
     }
-};
-
-class TES {
-public:
-    char tesState[0x48];
-    int iCurrentGridX;
-    int iCurrentGridY;
 };
 
 class PlayerCharacter : public TESObjectREFR {
@@ -1470,7 +1464,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-class TESGlobal;
 
 // src: PC_PDB_2019 (BGSConstructFormsInAllFilesMap::AddForm)
 class BGSConstructFormsInAllFilesMap
@@ -1498,16 +1491,14 @@ public:
 extern BGSSaveLoadGame* pSaveLoadGame;   // the save/load manager
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;    // the data handler
 
-class BGSSaveLoadGlobalData
-{
-protected:
-    static void RevertGlobals();
-};
+}   // namespace ns_BGSSaveLoadGlobalData_RevertGlobals
 
 // Re-registers every global with the forms-in-all-files map.
 // src: PC_PDB_2019 0x140ce6800
 void BGSSaveLoadGlobalData::RevertGlobals()
 {
+    using namespace ns_BGSSaveLoadGlobalData_RevertGlobals;
+    using ns_BGSSaveLoadGlobalData_RevertGlobals::BSTArray;
     ScopedMemoryContext kContext(0x58);
     BGSConstructFormsInAllFilesMap* pMap = &pSaveLoadGame->kConstructFormsInAllFilesMap;
     if (pMap)
@@ -1521,7 +1512,7 @@ void BGSSaveLoadGlobalData::RevertGlobals()
         }
     }
 }
-}   // namespace ns_BGSSaveLoadGlobalData_RevertGlobals
+
 
 // @f4 0x140ce68d0  game/savegame/BGSSaveLoadGlobalData.cpp:928
 namespace ns_BGSSaveLoadGlobalData_SaveEffects {

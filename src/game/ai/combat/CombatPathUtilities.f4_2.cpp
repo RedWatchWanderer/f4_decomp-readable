@@ -227,7 +227,7 @@ public:
   virtual void Slot14();
   virtual void SetAccelerationDecelerationMult(float, float);
   virtual void GetPathRequest();
-  virtual BSPathingRequest *GetPathingRequest() const;
+  virtual BSPathingRequest *GetRequest() const;
   void AddPathController(CombatPathController *);
 };
 extern SettingT<GameSettingCollection> fCombatFollowTargetAccelerationMult;
@@ -267,7 +267,7 @@ CombatPathUtilities::CreateFollowPath(Actor *apActor, Actor *apTarget,
   path->SetAccelerationDecelerationMult(
       fCombatFollowTargetAccelerationMult.uValue.f,
       fCombatFollowTargetDecelerationMult.uValue.f);
-  path->GetPathingRequest()->bDisablePathEndIdle = true;
+  path->GetRequest()->bDisablePathEndIdle = true;
   path->AddPathController(new CombatFollowTargetPathController(
       apTarget->GetActorHandle(), distance, 0));
   return path;

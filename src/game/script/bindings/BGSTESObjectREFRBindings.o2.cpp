@@ -5225,7 +5225,7 @@ GameScript_EnableFunctor_ctor(uint64_t *self,int64_t arRef,char abWaitToFade,cha
     *(uint8_t *)((int64_t)self + 0x24) |= 2;
   }
   self[3] = appTimer_uiLastTime;
-  GameScript_SetFadeStatus((uint64_t)(*(uint32_t *)(arRef + 0x14)),(uint64_t)(1));
+  GameScript_SetFadeStatus((uint64_t)(reinterpret_cast<TESObjectREFR*>(arRef)->iFormID),(uint64_t)(1));
   return self;
 }
 }   // namespace ns_GameScript_EnableFunctor_ctor

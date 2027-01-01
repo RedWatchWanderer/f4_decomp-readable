@@ -980,24 +980,13 @@ namespace ns_AlarmPackage_Copy {
 typedef uint64_t vfunc_t(...);
 
 class AlarmPackage;
-class MemoryManager;
 class AlarmPackage {
 public:
     virtual void Copy(TESForm * apCopy);
 };
-class MemoryManager {
-    friend class AlarmPackage;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t TESForm_RTTI_Type_Descriptor;
 extern uint8_t AlarmPackage_RTTI_Type_Descriptor;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 void BSSimpleList_Crime_RemoveAll(uint8_t *, vfunc_t *, uint8_t *);
 
 int64_t RTDynamicCast(uint8_t *, uint64_t, uint8_t * *, uint8_t * *, uint32_t);
@@ -1021,10 +1010,7 @@ void AlarmPackage::Copy(TESForm * apCopy)
         this_00 = *(uint8_t **)(self + 0xd0);
         if (this_00 != nullptr) {
             BSSimpleList_Crime_RemoveAll(this_00,(vfunc_t *)0x0, (uint8_t *)0x0);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+            MemoryManager::Instance().Deallocate((void *)(this_00), false);
         }
         *(int64_t *)(self + 0xd0) = v3;
     }
@@ -1033,10 +1019,7 @@ void AlarmPackage::Copy(TESForm * apCopy)
     if (v3 != 0) {
         for (v1 = (int64_t *)(v3 + 200); (v1 != nullptr && (v3 = *v1, v3 != 0)); v1 = (int64_t *)v1[1]) {
             if (*(int64_t *)(self + 200) != 0) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                }
-                v4 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false))));
+                v4 = (uint64_t *)(((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false))));
                 if (v4 != nullptr) {
                     v2 = *(uint64_t *)(self + 200);
                     v4[1] = 0;

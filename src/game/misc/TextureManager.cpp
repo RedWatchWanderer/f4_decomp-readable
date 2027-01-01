@@ -126,9 +126,9 @@ extern "C" ProcessObjectsCheck* ProcessObjectsCheck_ctor(ProcessObjectsCheck* se
 
 // @f4 0x140d698c0  game/misc/TextureManager.cpp:1557
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ProcessObjectsCheck_dtor(char* self)
+void ProcessObjectsCheck_dtor(ProcessObjectsCheck* self)
 {
-    char* process = *reinterpret_cast<char**>(self);
+    char* process =reinterpret_cast<char*&>(self->pProcess);
     if (process != 0) {
         (*reinterpret_cast<void (***)(char*, uint32_t)>((process + 0x8)))[0]((process + 0x8), 1);
     }
@@ -193,8 +193,7 @@ bool ProcessObjectsCheck::CheckFinished() {
 void ProcessObjectsCheck_Run(ProcessObjectsCheck* self)
 {
     self->bRunning = true;
-    ProcessObjectsLocal* value1 = self->pProcess;
-    value1->Run();
+    self->pProcess->Run();
 }
 
 // @f4 0x140d69940  game/misc/TextureManager.cpp:1571
@@ -1557,6 +1556,19 @@ extern "C" ArchiveCacheEvent* ArchiveCacheEvent_ctor(ArchiveCacheEvent* self)
 
 // @f4 0x140d6b0d0  game/misc/TextureManager.cpp:1451
 namespace ns_ProcessObjectsLocal_ctor {
+struct ProcessObjectsLocal
+{
+    char pad0[0x10];
+    char* pPlayer3d; // +0x10
+    char* pPlayer3d1stPerson; // +0x18
+    unsigned int uiWantState; // +0x20
+    char pad24[0xC];
+    char* pRoot; // +0x30
+    char pad38[0x18];
+    char Undo; // +0x50
+    char Wait; // +0x51
+};
+
 void BSTextureStreamer_TextureModifyBatch_ctor(char*);
 extern char ProcessObjectsLocal_vftable_TextureUpdateStage[];
 extern char ProcessObjectsLocal_vftable_BSShaderProperty[];
@@ -1564,16 +1576,17 @@ extern char ProcessObjectsLocal_vftable_BSShaderProperty[];
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* ProcessObjectsLocal_ctor(char* self, char* apRoot, bool aUndo, bool aWait)
 {
+    ProcessObjectsLocal* pThis = reinterpret_cast<ProcessObjectsLocal*>(self);
     *reinterpret_cast<char**>((self + 0x24)) = reinterpret_cast<char*>(0x1000000);
-    *reinterpret_cast<char**>((self + 0x10)) = 0;
-    *reinterpret_cast<char**>((self + 0x18)) = 0;
-    *reinterpret_cast<uint32_t*>((self + 0x20)) = 0;
+    pThis->pPlayer3d = 0;
+    pThis->pPlayer3d1stPerson = 0;
+    pThis->uiWantState = 0;
     *reinterpret_cast<char**>(((self + 0x38) - 0x38)) = ProcessObjectsLocal_vftable_TextureUpdateStage;
     *reinterpret_cast<char**>(((self + 0x38) - 0x30)) = ProcessObjectsLocal_vftable_BSShaderProperty;
     BSTextureStreamer_TextureModifyBatch_ctor((self + 0x38));
-    *((self + 0x50)) = aUndo;
-    *((self + 0x51)) = aWait;
-    *reinterpret_cast<char**>((self + 0x30)) = apRoot;
+    pThis->Undo = aUndo;
+    pThis->Wait = aWait;
+    pThis->pRoot = apRoot;
     return self;
 }
 }   // namespace ns_ProcessObjectsLocal_ctor
@@ -2083,11 +2096,6 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
 
 // @f4 0x140d6ba00
 namespace ns_ProcessObjects_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 extern char BSShaderProperty_ForEachVisitor_vftable[];
 extern char ProcessObjects_vftable[];
 
@@ -2097,10 +2105,7 @@ char* ProcessObjects_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = ProcessObjects_vftable;
     *reinterpret_cast<char**>((arg0 + 0x8)) = BSShaderProperty_ForEachVisitor_vftable;
     if ((arg1 & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
+        MemoryManager::Instance().Deallocate(arg0, false);
     }
     return arg0;
 }
@@ -2783,11 +2788,10 @@ extern uint64_t BSShaderManager_St;
 
 uint64_t ProcessObjects2_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = BSShaderManager_St;
-    if (value1 != 0) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
+    if (BSShaderManager_St != 0) {
+        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(BSShaderManager_St + 0x132);
         if (!(value2 <= 8)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x128);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x40);
             return ProcessObjects_UpdateRec(self, value4, arg3, arg4);
         }
@@ -2805,11 +2809,10 @@ extern uint64_t BSShaderManager_St;
 
 uint64_t ProcessObjects3_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = BSShaderManager_St;
-    if (value1 != 0) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
+    if (BSShaderManager_St != 0) {
+        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(BSShaderManager_St + 0x132);
         if (!(value2 <= 9)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x128);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x48);
             return ProcessObjects_UpdateRec(self, value4, arg3, arg4);
         }

@@ -1168,7 +1168,6 @@ unsigned char ActorMover::IsPathing()
     void* value2;
     IMovementQueryPathingState* pqueryPathingState;
     unsigned char isPathing;
-    void* result4;
     BSTSmartPointer_MovementControllerNPC* result = Actor_QMovementControllerNPC(pActor);
     MovementControllerNPC* value3 = result->pPtr;
     if (result->pPtr != 0)
@@ -1201,7 +1200,7 @@ unsigned char ActorMover::IsPathing()
     {
         if (_InterlockedDecrement((long*)&value3->uiRefCount) == 0)
         {
-            result4 = value3->vf0(1);
+            value3->vf0(1);
         }
     }
     return value6;

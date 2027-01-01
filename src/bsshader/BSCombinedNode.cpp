@@ -181,13 +181,13 @@ public:
     virtual void UpdateDownwardPass();
     virtual void UpdateSelectedDownwardPass();
     virtual void UpdateRigidDownwardPass();
-    virtual void Run();  // slot 51
+    virtual void UpdateWorldBound();  // slot 51
 };
 
 // Calls slot 51 and returns 0.
 uint32_t BSCombinedNode_lambda_92e46936_helper_func_cdecl(BSGeometry* apGeometry)
 {
-    apGeometry->Run();
+    apGeometry->UpdateWorldBound();
     return BSVisit::Continue;
 }
 }   // namespace ns_BSCombinedNode_lambda_92e46936_helper_func_cdecl
@@ -389,13 +389,13 @@ public:
     virtual void UpdateDownwardPass();
     virtual void UpdateSelectedDownwardPass();
     virtual void UpdateRigidDownwardPass();
-    virtual void Run();  // slot 51
+    virtual void UpdateWorldBound();  // slot 51
 };
 
 // Calls slot 51 and returns 0.
 uint32_t BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl(BSGeometry* apGeometry)
 {
-    apGeometry->Run();
+    apGeometry->UpdateWorldBound();
     return BSVisit::Continue;
 }
 }   // namespace ns_BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl

@@ -934,20 +934,12 @@ struct Object
 	unsigned __int64 _Myend;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void std_vector_short_std_allocator_short_Tidy(Object* apThis)
 {
 	unsigned __int64 oldMyfirst = apThis->_Myfirst;
 	if (oldMyfirst)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)oldMyfirst, false);
+	MemoryManager::Instance().Deallocate((void*)oldMyfirst, false);
 	apThis->_Myfirst = 0;
 	apThis->_Mylast = 0;
 	apThis->_Myend = 0;

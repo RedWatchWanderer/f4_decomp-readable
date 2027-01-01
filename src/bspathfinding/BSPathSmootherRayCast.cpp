@@ -33,6 +33,7 @@
 #include "types/BSNavmesh.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/PathSmootherRayCastUseTrianglePath.h"
 
 // @f4 0x14252a0e0  bspathfinding/BSPathSmootherRayCast.cpp:21
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -300,7 +301,7 @@ extern unsigned char IPathSmootherRayCast_vftable[];
 uint64_t PathSmootherRayCastUseTrianglePath_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathSmootherRayCastUseTrianglePath_vftable);
-    const uint64_t actorLockData = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    const uint64_t actorLockData =reinterpret_cast<const uint64_t&>(reinterpret_cast<PathSmootherRayCastUseTrianglePath*>(self)->Params.spActorLockData);
     if (actorLockData == 0) {
         const uint64_t callResult1 = BSTScatterTableBase_dtor_BSNavmeshTriangle(self + 0x18);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
@@ -994,18 +995,9 @@ bool EdgeFilterFunctor::operator()(const BSFastNavmeshEdgeLocation& arSource,
 }   // namespace ns_EdgeFilterFunctor_operator_call
 
 // @f4 0x14252d7d0
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshTriangle(void** self, uint32_t flags) {
@@ -1035,12 +1027,8 @@ struct BSPathingLockData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IPathSmootherRayCast_vftable[];
 extern unsigned char PathSmootherRayCastUsePreferredTris_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor(PathSmootherRayCastUsePreferredTris* apArg1, int apArg2)
 {
@@ -1056,11 +1044,7 @@ void* PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor(PathSmootherRayCa
     apArg1->m0 = IPathSmootherRayCast_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1087,12 +1071,8 @@ struct BSPathingLockData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IPathSmootherRayCast_vftable[];
 extern unsigned char PathSmootherRayCastUseTrianglePath_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTScatterTableBase_dtor_BSNavmeshTriangle(void*);
 
 void* PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor(PathSmootherRayCastUseTrianglePath* apArg1, int apArg2)
@@ -1110,11 +1090,7 @@ void* PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor(PathSmootherRayCas
     apArg1->m0 = IPathSmootherRayCast_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

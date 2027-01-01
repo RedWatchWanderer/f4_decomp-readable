@@ -141,13 +141,13 @@ void MovementHandlerArbiter_dtor(MovementHandlerArbiter* apArg1)
 namespace ns_MovementHandlerArbiter_GetPipelineStage {
 extern char IMovementHandlerAgent_StageString;
 
-class BGSProcedureRangeExecState
+class MovementHandlerArbiter
 {
 public:
     const void* MovementHandlerArbiter_GetPipelineStage() const;
 };
 
-const void* BGSProcedureRangeExecState::MovementHandlerArbiter_GetPipelineStage() const
+const void* MovementHandlerArbiter::MovementHandlerArbiter_GetPipelineStage() const
 {
     return &IMovementHandlerAgent_StageString;
 }
@@ -290,7 +290,7 @@ public:
     virtual void Unk1() = 0;
     virtual void Unk2() = 0;
     virtual void Unk3() = 0;
-    virtual void GetCount(uint32_t* count) = 0;
+    virtual void DoRead(uint32_t* count) = 0;
 };
 
 template <class T>
@@ -324,7 +324,7 @@ void MovementHandlerArbiter::Init(BSPathingStreamRead& source)
     BSTArrayBase_ctor(&agentOrder.base);
 
     uint32_t count;
-    source.GetCount(&count);
+    source.DoRead(&count);
     BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&agentOrder, count);
     for (uint32_t i = 0; i < count; ++i)
         source.Read(&agentOrder.data[i]);

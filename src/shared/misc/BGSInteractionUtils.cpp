@@ -1117,30 +1117,18 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
 {
     struct { __int64 q[11]; } lframe;
     __int64 v1010;
-    TESRace* v1011;
     __int64 v1012;
-    __int64 v1013;
-    unsigned int v1014;
-    unsigned int v1015;
     bool v1016;
     __int64 v1030;
     __int64 v1031;
-    unsigned int v1032;
     unsigned int v1033;
     __int64 v1034;
     __int64 v1035;
     __int64 v1049;
     __int64 v1063;
-    unsigned int v1064;
     __int64 v1065;
     __int64 v1066;
-    unsigned int v1067;
-    __int64 v1081;
-    __int64 v1082;
-    unsigned int v1083;
-    TESRace* v1084;
     unsigned char v1089;
-    unsigned int v1098;
     __int64 v1099;
     __int64 v1100;
     __int64 v1101;
@@ -1158,27 +1146,15 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
     __int64 v1137;
     __int64 v1138;
     __int64 v1152;
-    __int64 v1166;
-    __int64 v1180;
     __int64 v1194;
     unsigned int v1195;
     __int64 v1196;
     __int64 v1197;
     __int64 v1211;
-    __int64 v1225;
-    __int64 v1239;
-    __int64 v1253;
-    __int64 v1255;
-    __int64 v1256;
-    __int64 v1257;
     __int64 v_l40;
     __int64 v_w_rsp;
     v1010 = (unsigned int)0;
-    v1011 = arRace;
     v1012 = (__int64)&lframe + (__int64)80;
-    v1013 = apActionRefr;
-    v1014 = (unsigned int)(auiAction);
-    v1015 = (unsigned int)(aeSex);
     v1016 = false;
     *(__int64*)((char*)((__int64)&lframe) + 56) = v1010;
     *(__int64*)((char*)((__int64)&lframe) + 64) = v1010;
@@ -1186,41 +1162,33 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
     BSTArrayBase_ctor(v1012);
     v1030 = (__int64)&lframe + (__int64)56;
     v1031 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    v1032 = (unsigned int)(v1010) + (unsigned int)32;
     v1033 = (unsigned int)(v1010) + (unsigned int)16;
     v1034 = (__int64)&lframe + (__int64)8;
     v1035 = (__int64)&lframe + (__int64)80;
     *(__int64*)((char*)((__int64)&lframe) + 16) = v1030;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1031;
-    BSTArrayBase_InitialReserve(v1035, v1034, (int)(v1033), (int)(v1032));
+    BSTArrayBase_InitialReserve(v1035, v1034, (int)(v1033), (int)((unsigned int)(v1010) + (unsigned int)32));
     v1049 = (__int64)&lframe + (__int64)48;
     *(__int64*)((char*)((__int64)&lframe) + 24) = v1010;
     *(__int64*)((char*)((__int64)&lframe) + 32) = v1010;
     *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1010));
     BSTArrayBase_ctor(v1049);
     v1063 = (__int64)&lframe + (__int64)24;
-    v1064 = (unsigned int)(32);
     v1065 = (__int64)&lframe + (__int64)8;
     v1066 = (__int64)&lframe + (__int64)48;
-    v1067 = v1064;
     *(__int64*)((char*)((__int64)&lframe) + 16) = v1063;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1031;
-    BSTArrayBase_InitialReserve(v1066, v1065, (int)(v1067), (int)(v1064));
-    v1081 = arSubGraphIDA;
-    v1082 = (__int64)&lframe + (__int64)56;
-    v1083 = v1015;
-    v1084 = v1011;
-    v1089 = CreateIdleRootArray((__int64)(v1084), (int)(v1083), v1081, v1082);
+    BSTArrayBase_InitialReserve(v1066, v1065, (int)(32), (int)(32));
+    v1089 = CreateIdleRootArray((__int64)(arRace), (int)(aeSex), arSubGraphIDA, (__int64)&lframe + (__int64)56);
     if (v1089 != (unsigned char)0) {
-        v1098 = (unsigned int)(static_cast<int>(v1011->iFormID));
         v1099 = (__int64)&lframe;
         v1100 = (__int64)&lframe + (__int64)56;
-        *(int*)((char*)((__int64)&lframe)) = (int)(v1098);
+        *(int*)((char*)((__int64)&lframe)) = (int)(arRace->iFormID);
         v1101 = (__int64)&lframe + (__int64)24;
-        v1102 = v1013;
+        v1102 = apActionRefr;
         v1103 = apFilter;
         v1104 = apInteractionRefr;
-        v1105 = v1014;
+        v1105 = (unsigned int)(auiAction);
         v1110 = CollectQualifyingIdlesForBehaviors(v1100, v1099, (int)(v1105), v1102, v1104, v1103, (unsigned char)(false), v1101);
         if (v1110 != (unsigned char)0) {
             v1119 = arEntryDataA;
@@ -1244,12 +1212,10 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
                 v1137 = v1137 - (__int64)1;
             } while (v1137 != (__int64)0);
         }
-        v1166 = (__int64)&lframe + (__int64)24;
-        BSScrapArrayAllocator_Deallocate(v1166);
+        BSScrapArrayAllocator_Deallocate((__int64)&lframe + (__int64)24);
         *(int*)((char*)((__int64)&lframe) + 48) = (int)((unsigned int)(v1010));
     }
-    v1180 = (__int64)&lframe + (__int64)48;
-    BSTArrayBase_dtor(v1180);
+    BSTArrayBase_dtor((__int64)&lframe + (__int64)48);
     v1194 = *(__int64*)((char*)((__int64)&lframe) + 64);
     if (v1194 != (__int64)0) {
         v1195 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 80));
@@ -1264,17 +1230,11 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
                 v1196 = v1196 - (__int64)1;
             } while (v1196 != (__int64)0);
         }
-        v1225 = (__int64)&lframe + (__int64)56;
-        BSScrapArrayAllocator_Deallocate(v1225);
+        BSScrapArrayAllocator_Deallocate((__int64)&lframe + (__int64)56);
         *(int*)((char*)((__int64)&lframe) + 80) = (int)((unsigned int)(v1010));
     }
-    v1239 = (__int64)&lframe + (__int64)80;
-    BSTArrayBase_dtor(v1239);
-    v1253 = (__int64)&v_l40;
-    v1255 = *(__int64*)((char*)(v1253) + 48);
-    v1256 = *(__int64*)((char*)(v1253) + 56);
-    v1257 = *(__int64*)((char*)(v1253) + 64);
-    v_w_rsp = v1253;
+    BSTArrayBase_dtor((__int64)&lframe + (__int64)80);
+    v_w_rsp = (__int64)&v_l40;
     return (int)(v1016);
 }
 
@@ -5650,23 +5610,23 @@ LocalHkVector4Comparison hkSimdFloat32::hkSimdFloat32_greater(const hkSimdFloat3
 }   // namespace ns_hkSimdFloat32_greater
 
 // @f4 0x1401a3100  Havok/physics/physics/collide/shape/convex/hknpConvexShape.inl:74
-void hknpConvexShape_init(uint64_t self, uint64_t numVertices, float radius, uint64_t sizeOfBaseClass)
+void hknpConvexShape_init(hknpConvexShape* self, uint64_t numVertices, float radius, uint64_t sizeOfBaseClass)
 {
-    *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) | 1);
-    *reinterpret_cast<float*>(self + 0x14) = radius;
-    *reinterpret_cast<uint16_t*>(self + 0x30) = static_cast<uint16_t>(numVertices);
-    *reinterpret_cast<uint16_t*>(self + 0x32) = (((static_cast<uint16_t>(sizeOfBaseClass) + 15) & static_cast<uint16_t>(0xfff0)) - 0x30);
+    reinterpret_cast<uint16_t&>(self->m_flags) = (reinterpret_cast<const uint16_t&>(self->m_flags) | 1);
+    self->m_convexRadius = radius;
+    self->m_vertices.m_size = static_cast<uint16_t>(numVertices);
+    self->m_vertices.m_offset = (((static_cast<uint16_t>(sizeOfBaseClass) + 15) & static_cast<uint16_t>(0xfff0)) - 0x30);
 }
 
 // @f4 0x1401a3130  Havok/physics/physics/collide/shape/hknpShape.inl:60
 // src: REASONED initializes selected object fields from the argument and defaults.
-void InitializeFieldsFromArgumentAt13And20And12And18And14And10(uint8_t* fields, uint8_t dispatchType) {
-    fields[19] = dispatchType;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    fields[18] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 20) = 0;
-    *reinterpret_cast<uint16_t*>(fields + 16) = 0;
+void InitializeFieldsFromArgumentAt13And20And12And18And14And10(hknpShape* fields, uint8_t dispatchType) {
+    reinterpret_cast<uint8_t&>(fields->m_dispatchType) = dispatchType;
+    reinterpret_cast<uint64_t&>(fields->m_properties) = 0;
+    fields->m_numShapeKeyBits = 0;
+    fields->m_userData = 0;
+    reinterpret_cast<uint32_t&>(fields->m_convexRadius) = 0;
+    reinterpret_cast<uint16_t&>(fields->m_flags) = 0;
 }
 
 // @f4 0x1401a3150  Havok/physics/physics/collide/shape/convex/sphere/hknpSphereShape.inl:20

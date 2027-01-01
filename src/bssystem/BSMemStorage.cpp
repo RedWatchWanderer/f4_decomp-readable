@@ -10646,7 +10646,7 @@ namespace ns_BSMemStorage_Seek {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 // src: PC_PDB_2019 0x141b58fa0
-// virtual BSStorageDefs::ErrorCode BSCounterStorage::Seek(__int64 aiOffset, BSStorageDefs::SeekMode aeSeekMode) const
+// virtual BSStorageDefs::ErrorCode BSMemStorage::Seek(__int64 aiOffset, BSStorageDefs::SeekMode aeSeekMode) const
 // (BSSystem/BSMemStorage.cpp): moves the counted position inside [0, uiBufferSize).
 
 namespace BSStorageDefs
@@ -10668,8 +10668,8 @@ namespace BSStorageDefs
 }
 
 
-// src: PC_PDB_2019 (BSCounterStorage: counts bytes without storing them)
-class BSCounterStorage : public BSStorage
+// src: PC_PDB_2019 (BSMemStorage)
+class BSMemStorage : public BSStorage
 {
 public:
     virtual BSStorageDefs::ErrorCode Seek(__int64 aiOffset, BSStorageDefs::SeekMode aeSeekMode) const;
@@ -10678,7 +10678,7 @@ public:
     mutable unsigned __int64 uiCurrentPos;  // 28
 };
 
-BSStorageDefs::ErrorCode BSCounterStorage::Seek(__int64 aiOffset, BSStorageDefs::SeekMode aeSeekMode) const
+BSStorageDefs::ErrorCode BSMemStorage::Seek(__int64 aiOffset, BSStorageDefs::SeekMode aeSeekMode) const
 {
     BSStorageDefs::ErrorCode eResult = BSStorageDefs::kSuccess;
     switch (aeSeekMode) {

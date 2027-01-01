@@ -96,25 +96,16 @@ static inline void Help_1(__int64& v1069, __int64& v1060, __int64& v1023, __int6
 
 unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 apVM, int auiStackID, __int64 apSelf, __int64 arg1, __int64 arg2)
 {
-    __int64 v1009;
     struct { __int64 q[4]; } lframe;
     __int64 v1005;
-    unsigned int v1006;
     __int64 v1007;
-    __int64 v1008;
 
     __declspec(align(16)) int functionName;
     __int64 v1023;
-    __int64 v1024;
-    __int64 v1025;
-    __int64 v1039;
     __int64 threadScrapHeap;
-    unsigned int v1053;
     unsigned int v1054;
-    __int64 v1055;
     __int64 allocate;
     __int64 v1069;
-    __int64 v1070;
     __int64 v1084;
     __int64 v1085;
     __int64 v1086;
@@ -137,38 +128,29 @@ unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 apVM, int a
     unsigned char cleanup;
     unsigned char v1209;
     v1005 = apVM;
-    v1006 = (unsigned int)(auiStackID);
     v1007 = (__int64)&functionName;
-    v1008 = arg1;
-    v1009 = apSelf;
     functionName = 0;
-    BSFixedString_ctor_2(v1007, v1008);
+    BSFixedString_ctor_2(v1007, arg1);
     v1023 = arg2;
     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-        v1024 = (__int64)MemoryManager_Instance_uiinitFence;
-        v1025 = (__int64)MemoryManager_Instance_cbuffer;
-        MemoryManager_UpdateInitState(v1025, v1024);
+        MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
     }
-    v1039 = (__int64)MemoryManager_Instance_cbuffer;
-    threadScrapHeap = MemoryManager_GetThreadScrapHeap(v1039);
-    v1053 = (unsigned int)(32);
-    v1054 = v1053 + (unsigned int)(-24);
-    v1055 = threadScrapHeap;
-    allocate = ScrapHeap_Allocate(v1055, (int)(v1053), (int)(v1054));
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap((__int64)MemoryManager_Instance_cbuffer);
+    v1054 = (unsigned int)(32) + (unsigned int)(-24);
+    allocate = ScrapHeap_Allocate(threadScrapHeap, (int)(32), (int)(v1054));
     if (allocate != (__int64)0) {
         Help_1(v1069, allocate, v1023, v1005);
     }
     *(__int64*)((char*)((__int64)&lframe) + 24) = allocate;
-    arg2 = v1009;
-    if (v1009 != (__int64)0) {
-        v1070 = v1009;
-        BSScript_Object_IncRef(v1070);
+    arg2 = apSelf;
+    if (apSelf != (__int64)0) {
+        BSScript_Object_IncRef(apSelf);
     }
     v1084 = *(__int64*)BSTSingletonSDMBase_pinstanceS_GameVM;
     v1085 = (__int64)&lframe;
     v1086 = (__int64)&functionName;
     v1087 = (__int64)&arg2;
-    GameVM_CallMemberFunctionLatent(v1084, v1087, v1086, v1085, (int)(v1006));
+    GameVM_CallMemberFunctionLatent(v1084, v1087, v1086, v1085, (int)(auiStackID));
     v1101 = arg2;
     if (v1101 != (__int64)0) {
         v1102 = v1101;
@@ -6578,7 +6560,7 @@ bool BSScript_NativeFunction2_HasStub_Object_bool(const void *object) {
 // @f4 0x1413e36e0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_Object_bool_TESObjectREFR_BSFixedString {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_Object_bool_TESObjectREFR_BSFixedString();
 
@@ -6588,7 +6570,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_Object_bool_TESObjectREFR_BSFixedString()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_Object_bool_TESObjectREFR_BSFixedString()
 {
     return pStub != 0;
 }
@@ -6597,7 +6579,7 @@ bool TESFile::BSScript_NativeFunction2_HasStub_Object_bool_TESObjectREFR_BSFixed
 // @f4 0x1413e36f0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_HasStub_Object {
 class BSFile;
-class TESFile {
+class NativeFunction3 {
 public:
     bool BSScript_NativeFunction3_HasStub_Object();
 
@@ -6607,7 +6589,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction3_HasStub_Object()
+bool NativeFunction3::BSScript_NativeFunction3_HasStub_Object()
 {
     return pStub != 0;
 }
@@ -6631,7 +6613,7 @@ bool BSScript_NativeFunction4_HasStub_Object_TESForm(BSScript_NativeFunction4* s
 // @f4 0x1413e3710  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction4_HasStub_BSFixedString {
 class BSFile;
-class TESFile {
+class NativeFunction4 {
 public:
     bool BSScript_NativeFunction4_HasStub_BSFixedString();
 
@@ -6641,7 +6623,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction4_HasStub_BSFixedString()
+bool NativeFunction4::BSScript_NativeFunction4_HasStub_BSFixedString()
 {
     return pStub != 0;
 }

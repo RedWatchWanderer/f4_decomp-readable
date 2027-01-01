@@ -85,28 +85,28 @@ void NiPSysFieldMagnitudeCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c72110  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysFieldMagnitudeCtlr_IsEqual(void)
+bool NiPSysFieldMagnitudeCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c721d0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:25
 namespace ns_NiPSysFieldMagnitudeCtlr_ctor_char {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysFieldMagnitudeCtlr.  src: RTTI
 extern const void* const NiPSysFieldMagnitudeCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysFieldMagnitudeCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysFieldMagnitudeCtlr_ctor_char(const char* pcModifierName);
+    NiPSysFieldMagnitudeCtlr* NiPSysFieldMagnitudeCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
+void NiPSysModifierFloatCtlr_ctor_char(NiPSysFieldMagnitudeCtlr* self, const char*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysFieldMagnitudeCtlr_ctor_char(const char* pcModifierName)
+// src: RTTI - NiPSysFieldMagnitudeCtlr constructor.
+NiPSysFieldMagnitudeCtlr* NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr_ctor_char(const char* pcModifierName)
 {
     NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysFieldMagnitudeCtlr_vftable;

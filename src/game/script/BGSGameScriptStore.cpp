@@ -143,11 +143,9 @@ uint64_t GameScript_Store_GetPosition(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->GetIsOpen();
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_19*>(self)->GetIsGood();
         if (static_cast<uint8_t>(callResult2) != 0) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-            return value5;
+            return *reinterpret_cast<const uint64_t*>(self + 0x20);
         }
         return (callResult2 | 0xffffffffffffffffULL);
     }

@@ -94,8 +94,7 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char
     void* value4 = 0;
     if (memory != 0)
     {
-        void* result3 = hkArrayStreamWriter_ctor(memory, arr, 0 + 1);
-        value4 = result3;
+        value4 = hkArrayStreamWriter_ctor(memory, arr, 0 + 1);
     }
     if (apArg1->m_writer != 0 && apArg1->m_writer != value4)
     {
@@ -110,13 +109,13 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char
 namespace ns_hkOArchive_write8 {
 class hkOArchive : public hkReferencedObject {
 public:
-    void write8u(signed char u);
+    void write8(signed char u);
     hkRefPtr<hkStreamWriter> m_writer;   // 10
     bool m_byteSwap;                     // 18
 };
 
 // src: PC_PDB_2019 0x1417c5920
-void hkOArchive::write8u(signed char c) {
+void hkOArchive::write8(signed char c) {
     m_writer->write(&c, 1);
 }
 }   // namespace ns_hkOArchive_write8

@@ -15,7 +15,7 @@ extern const void* hclInputConvertOperator_vftable;
 void hkStringPtr_ctor_char(void* base, uint32_t arg);
 void hkStringPtr_operator_assign_char(void* base, const char* name);
 
-struct hclOperator
+struct hclInputConvertOperator
 {
     const void** vtable;
     uint32_t m_memSizeAndRefCount;
@@ -28,7 +28,7 @@ struct hclOperator
 };
 
 // src: PC_PDB_2019 0x141ec07a0 (??0hclInputConvertOperator@@QEAA@XZ bound to 0x141dfbea0)
-hclOperator* hclInputConvertOperator_ctor(hclOperator* self)
+hclInputConvertOperator* hclInputConvertOperator_ctor(hclInputConvertOperator* self)
 {
     self->m_memSizeAndRefCount = 0xffff0001u;
     self->vtable = &hclOperator_vftable;

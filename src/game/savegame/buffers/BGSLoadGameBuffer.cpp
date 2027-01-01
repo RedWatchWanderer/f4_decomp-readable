@@ -102,10 +102,8 @@ void BGSLoadGameBuffer::BGSLoadGameBuffer_Load_uint(BGSSaveLoadFile* apFile, uin
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSLoadGameBuffer_SetBuffer(layout::BGSLoadGameBuffer* self, layout::BGSSaveLoadScrapBuffer* arBuffer, uint32_t aiSize, uint32_t aiPosition)
 {
-    char* value1 = arBuffer->pBuffer;
-    self->Buffer.pBuffer = value1;
-    ScrapHeap* value2 = arBuffer->pScrapHeap;
-    self->Buffer.pScrapHeap = value2;
+    self->Buffer.pBuffer = arBuffer->pBuffer;
+    self->Buffer.pScrapHeap = arBuffer->pScrapHeap;
     char* value3 = *reinterpret_cast<char**>((reinterpret_cast<char*>(arBuffer) + 0x10));
     self->iBufferSize = aiSize;
     *reinterpret_cast<char**>((reinterpret_cast<char*>(self) + 0x18)) = value3;
@@ -162,11 +160,11 @@ void BGSLoadGameBuffer::SetBufferSize(unsigned int auiSize)
 // @f4 0x140d06ba0  game/savegame/buffers/BGSLoadGameBuffer.cpp:30
 class BGSSaveLoadGame;
 extern BGSSaveLoadGame* pSaveLoadGame;
-void BGSSaveLoadGame_GetCurrentMinorVersion(void*);
+unsigned char BGSSaveLoadGame_GetCurrentMinorVersion(void*);
 
-void BGSLoadGameBuffer_GetVersion()
+unsigned char BGSLoadGameBuffer_GetVersion()
 {
-    BGSSaveLoadGame_GetCurrentMinorVersion(pSaveLoadGame);
+    return BGSSaveLoadGame_GetCurrentMinorVersion(pSaveLoadGame);
 }
 
 // @f4 0x140d06bc0  game/savegame/buffers/BGSLoadGameBuffer.cpp:98

@@ -106,24 +106,24 @@ extern uint32_t UserEvents_QActivate_local_static_guard;
 extern uint32_t UserEvents_QAccept_local_static_guard;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
+bool SleepWaitMenu_OnButtonEventRelease(char* self, BSFixedString* arEventName)
 {
     if ((UserEvents_QAccept_local_static_guard & 1) == 0) {
         UserEvents_QAccept_local_static_guard = UserEvents_QAccept_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QAccept_AcceptStr, "Accept");
         atexit_atonexit(atexit_UserEvents_QAccept_AcceptStr);
     }
-    char* value7 = *reinterpret_cast<char**>(arEventName);
+    char* value7 =reinterpret_cast<char*&>(arEventName->pData);
     if (value7 != UserEvents_QAccept_AcceptStr) {
         if ((UserEvents_QActivate_local_static_guard & 1) == 0) {
             UserEvents_QActivate_local_static_guard = UserEvents_QActivate_local_static_guard | 1;
             BSFixedString_ctor_char(&UserEvents_QActivate_ActivateStr, "Activate");
             atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
         }
-        char* value14 = *reinterpret_cast<char**>(arEventName);
+        char* value14 =reinterpret_cast<char*&>(arEventName->pData);
         if (value14 != UserEvents_QActivate_ActivateStr) {
             char* value17 = *reinterpret_cast<char**>(UserEvents_QCancel());
-            char* value18 = *reinterpret_cast<char**>(arEventName);
+            char* value18 =reinterpret_cast<char*&>(arEventName->pData);
             if (value18 == value17) {
                 char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                 UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QSleepWaitMenu(value17), UIMT_HIDE);
@@ -346,8 +346,7 @@ void BSTEventSource_HoursPassed_Event_Notify(char*, uint8_t*);
 void HoursPassed_NotifyOfHoursPassed(bool abSleeping)
 {
     uint8_t out1 = abSleeping;
-    char* result1 = HoursPassed_QEventSource();
-    BSTEventSource_HoursPassed_Event_Notify(result1, &out1);
+    BSTEventSource_HoursPassed_Event_Notify(HoursPassed_QEventSource(), &out1);
 }
 }   // namespace ns_HoursPassed_NotifyOfHoursPassed
 

@@ -668,7 +668,6 @@ uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(BSPathingLOSGrid* self, uint64_t a
         if (value651 != 0) {
             const uint32_t atomicValue751 = reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1;
             if (atomicValue751 == 0) {
-                const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value651);
                 const uint64_t callResult891 = reinterpret_cast<BSNavmesh*>(value651)->Invoke(1);
                 result = callResult891;
             } else {
@@ -683,7 +682,6 @@ uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(BSPathingLOSGrid* self, uint64_t a
         if (value651 != 0) {
             const uint32_t atomicValue751 = reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1;
             if (atomicValue751 == 0) {
-                const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value651);
                 const uint64_t callResult891 = reinterpret_cast<BSNavmesh*>(value651)->Invoke(1);
                 result = callResult891;
             } else {

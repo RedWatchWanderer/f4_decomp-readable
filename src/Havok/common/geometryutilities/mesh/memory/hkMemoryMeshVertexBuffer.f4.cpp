@@ -3,18 +3,10 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "types/hkMeshVertexBuffer.h"
+#include "types/hkVertexFormat.h"
 
 // @f4 0x141f5db20  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshVertexBuffer.cpp:16
 namespace ns_hkMemoryMeshVertexBuffer_ctor_hkVertexFormat {
-
-
-
-struct hkVertexFormat
-{
-public:
-    hkVertexFormat() throw();
-    char data[0x104];
-};
 
 
 

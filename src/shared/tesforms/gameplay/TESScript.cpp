@@ -2049,22 +2049,11 @@ char Script_FindVariable(LookupList* list, const char* name, uint32_t* outId)
 // @f4 0x1404e3090  shared/tesforms/gameplay/TESScript.cpp:1393
 namespace ns_Script_CopyReferencedObjectList {
 class BSString;
-class MemoryManager;
 void Script_CopyReferencedObjectList(uint8_t *a1, uint8_t *a2,uint8_t *a3);
 class BSString {
 public:
     bool Set(char const *, unsigned __int64);
 };
-class MemoryManager {
-    friend void Script_CopyReferencedObjectList(uint8_t *a1, uint8_t *a2,uint8_t *a3);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToList,uint8_t *apOwner)
 {
@@ -2077,10 +2066,7 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
 
     if (pCopyToList != nullptr) {
         for (; (pCopyFromList != nullptr && (*(int64_t *)(pCopyFromList + 8) != 0 || (*(int64_t *)pCopyFromList != 0))); pCopyFromList = *(uint8_t **)(pCopyFromList + 8)) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            self = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
+            self = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
             if (self != nullptr) {
                 v1 = *(int64_t **)pCopyFromList;
                 *(uint64_t *)self = 0;
@@ -2099,10 +2085,7 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
                     v2 = *(int64_t *)(v3 + 8);
                 }
                 if (*(int64_t *)v3 != 0) {
-                    if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                    }
-                    memory = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false))));
+                    memory = (uint64_t *)(((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false))));
                     uint64_t *node;
                     if (memory != nullptr) {
                         memory[0] = (uint64_t)(self);
@@ -3844,11 +3827,9 @@ extern __declspec(thread) uint32_t Script_iLastRefSearchIndex;
 
 void Script_ClearOptimizationsForVar(uint64_t apVarData, uint64_t auiVarID)
 {
-    const uint64_t value261 = Script_pLastScriptLocals;
-    if (value261 == apVarData) {
-        const uint64_t value371 = Script_pLastRefObject;
-        if (value371 != 0) {
-            const uint32_t value461 = *reinterpret_cast<const uint32_t*>(value371 + 0x18);
+    if (Script_pLastScriptLocals == apVarData) {
+        if (Script_pLastRefObject != 0) {
+            const uint32_t value461 = *reinterpret_cast<const uint32_t*>(Script_pLastRefObject + 0x18);
             if (value461 == static_cast<uint32_t>(auiVarID)) {
                 Script_pLastRefSearchScript = static_cast<uint64_t>(0);
                 Script_pLastScriptLocals = static_cast<uint64_t>(0);

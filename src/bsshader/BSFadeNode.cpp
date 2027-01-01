@@ -594,12 +594,8 @@ struct Object2
 
 extern NiRefObject* BSFadeNode_spFadeAlpha;
 extern Object2* BSFadeNode_spNullFadeNode;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 class BSFixedString;
 extern BSFixedString* BSFadeNode_pFadeNodeAnimName;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void BSFadeNode_KillSDM()
@@ -619,11 +615,7 @@ void BSFadeNode_KillSDM()
     {
         void* oldFadeNodeAnimName = BSFadeNode_pFadeNodeAnimName;
         BSFixedString_dtor(BSFadeNode_pFadeNodeAnimName);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldFadeNodeAnimName, 0);
+        MemoryManager::Instance().Deallocate(oldFadeNodeAnimName, false);
         value7 = oldFadeNodeAnimName;
     }
     BSFadeNode_pFadeNodeAnimName = 0;
@@ -1507,10 +1499,9 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->kBound_m_kCenter_x;
@@ -1528,7 +1519,7 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 	v2->u18 = aValue->uiFlags;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 

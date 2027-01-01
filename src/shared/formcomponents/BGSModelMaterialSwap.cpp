@@ -59,13 +59,11 @@ uint64_t BGSModelMaterialSwap_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSModelMaterialSwap_vftable);
     TESModel_ClearDataComponent();
-    const uint8_t value481 = TESDataHandler_bSaveLoad;
-    if (value481 == 0) {
+    if (TESDataHandler_bSaveLoad == 0) {
         const uint64_t oldSwapForm = *reinterpret_cast<const uint64_t*>(self + 0x30);
         if (oldSwapForm != 0) {
             const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(oldSwapForm + 0x10);
             if ((static_cast<uint8_t>((formFlags >> 14)) & 1) != 0) {
-                const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldSwapForm);
                 delete reinterpret_cast<BGSMaterialSwap*>(oldSwapForm);
             }
         }
@@ -103,13 +101,11 @@ extern __declspec(thread) uint8_t TESDataHandler_bSaveLoad;
 void BGSModelMaterialSwap_ClearDataComponent(BGSModelMaterialSwap* self)
 {
     TESModel_ClearDataComponent();
-    const uint8_t value381 = TESDataHandler_bSaveLoad;
-    if (value381 == 0) {
+    if (TESDataHandler_bSaveLoad == 0) {
         const uint64_t oldSwapForm = reinterpret_cast<uint64_t>(self->pSwapForm);
         if (oldSwapForm != 0) {
             const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(oldSwapForm + 0x10);
             if ((static_cast<uint8_t>((formFlags >> 14)) & 1) != 0) {
-                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(oldSwapForm);
                 delete reinterpret_cast<BGSMaterialSwap*>(oldSwapForm);
             }
         }
@@ -196,7 +192,7 @@ public:
     virtual void vf18();
     virtual void vf20();
     virtual void IsSwitchNode();
-    virtual NiNode* IsNode();
+    virtual NiNode* IsFadeNode();
 
     uint64_t unk008, m_kName, m_spControllers, pExtra;
     uint64_t m_pkParent, unk030, unk038, unk040;
@@ -300,7 +296,7 @@ void BGSModelMaterialSwap::SwapMaterials(
     if (!pbaseswap && apBaseSwap)
         pbaseswap = apBaseSwap->pSwapForm;
 
-    if (!pbaseswap && !ap3D->GetAppCulledOrFlag() && ap3D->IsNode() && !apRequestOnlyTask)
+    if (!pbaseswap && !ap3D->GetAppCulledOrFlag() && ap3D->IsFadeNode() && !apRequestOnlyTask)
         IRendererResourceManager_pInstance->ApplyMaterials(ap3D);
 
     BGSModelMaterialSwap::Apply(ap3D, pbaseswap, fbaseColorRemappingIndex, fcolorRemappingIndexOverride, apRequestOnlyTask);
@@ -990,14 +986,14 @@ class Iface {
 public:
     virtual void a() {}
     virtual void b() {}
-    virtual Node* getParent() { return 0; }
+    virtual Node* GetRTTI() { return 0; }
 };
 
 bool NiObject_IsKindOf_BGSModelMaterialSwap_2(Iface* pkRTTI, Iface* pkObject)
 {
     if (!pkObject)
         return false;
-    Node* p = pkObject->getParent();
+    Node* p = pkObject->GetRTTI();
     while (p) {
         if ((Iface*)p == pkRTTI)
             return true;

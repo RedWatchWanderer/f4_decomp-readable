@@ -110,6 +110,7 @@
 #include "layout/TESObjectCELL.h"
 #include "types/BSTriShape.h"
 #include "BSTObjectArena.h"
+#include "types/BSMultiBoundNode.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1298,9 +1299,9 @@ uint8_t TESObjectCELL_GetPersistentCell(const BGSMovableStatic* object)
 // src: PDB 1.10.155 name TESObjectCELL::SetPersistentCell; description (ours): sets or clears one field bit according to the requested state.
 void TESObjectCELL_SetPersistentCell(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[4] |= 0x400;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags |= 0x400;
     } else {
-        fields[4] &= ~0x400;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags &= ~0x400;
     }
 }
 
@@ -3890,10 +3891,8 @@ void TESObjectCELL_GetDataXandY(uint64_t self, uint64_t arX, uint64_t arY)
     if ((value1 & 1) == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
         if (value2 != 0) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2);
-            *reinterpret_cast<uint32_t*>(arX) = value3;
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value2 + 0x4);
-            *reinterpret_cast<uint32_t*>(arY) = value5;
+            *reinterpret_cast<uint32_t*>(arX) = *reinterpret_cast<const uint32_t*>(value2);
+            *reinterpret_cast<uint32_t*>(arY) = *reinterpret_cast<const uint32_t*>(value2 + 0x4);
             return;
         }
         *reinterpret_cast<uint32_t*>(arX) = 0;
@@ -3980,8 +3979,7 @@ uint32_t TESObjectCELL_GetWorldXandY(uint64_t self, uint64_t arX, uint64_t arY)
     if ((value1 & 1) == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
         if (value2 != 0) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x1c);
-            *reinterpret_cast<uint32_t*>(arX) = value3;
+            *reinterpret_cast<uint32_t*>(arX) = *reinterpret_cast<const uint32_t*>(value2 + 0x1c);
             const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value2 + 0x20);
             *reinterpret_cast<uint32_t*>(arY) = value5;
             return value5;
@@ -4844,18 +4842,6 @@ struct BGSSaveLoadGame {
     unsigned char saveLoadData[0x360];
     unsigned iGlobalFlags;
 };
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-struct MemoryManager {
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 extern __declspec(thread) unsigned etMemContextS;
 struct AutoMemContext {
     unsigned previous;
@@ -4875,7 +4861,7 @@ extern BSMultiBound* BSMultiBound_ctor(void*);
 extern BSMultiBoundAABB* BSMultiBoundAABB_ctor(void*);
 extern NiNode* NiNode_ctor(void*, unsigned short);
 inline NiNode* NiNode::Create(unsigned short childCount) {
-    void* storage = MemoryManager::GetSingleton()->Allocate(sizeof(NiNode), 16, true);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(NiNode), 16, true);
     return storage ? NiNode_ctor(storage, childCount) : 0;
 }
 extern FixedString* BSFixedString_ctor_char(FixedString*, const char*);
@@ -4895,14 +4881,14 @@ NiNode* TESObjectCELL::Load3D() {
     if (!root) {
         cCellState = Loading;
         bCellDetached = false;
-        void* memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundNode), 16, true);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundNode), 16, true);
         BSMultiBoundNode* cellRoot = memory ? BSMultiBoundNode_ctor(memory) : 0;
         root = cellRoot;
         root->local.m_Translate = NiPoint3_ZERO;
         root->local.m_Rotate = NiMatrix3_IDENTITY;
-        memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBound), 0, false);
+        memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBound), 0, false);
         BSMultiBound* pcmBound = memory ? BSMultiBound_ctor(memory) : 0;
-        memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundAABB), 16, true);
+        memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundAABB), 16, true);
         BSMultiBoundAABB* pcmbaabb = memory ? BSMultiBoundAABB_ctor(memory) : 0;
         NiPoint3 cellLoc;
         if (!(sCellFlags & 1) && exterior) {
@@ -4964,12 +4950,12 @@ NiNode* TESObjectCELL::Load3D() {
         landNode->children.NiTArray_SetSize_NiAVObject_NiTNewInterface(4);
 
         for (size_t i = 0; i < 4; ++i) {
-            memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundNode), 16, true);
+            memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundNode), 16, true);
             BSMultiBoundNode* plandnode = memory ? BSMultiBoundNode_ctor(memory) : 0;
             plandnode->cullMode = 1;
-            memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBound), 0, false);
+            memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBound), 0, false);
             BSMultiBound* pmultibound = memory ? BSMultiBound_ctor(memory) : 0;
-            memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundAABB), 16, true);
+            memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundAABB), 16, true);
             pmultibound->spShape = memory ? BSMultiBoundAABB_ctor(memory) : 0;
             plandnode->bound = pmultibound;
             landNode->AttachChild(plandnode, true);
@@ -5840,47 +5826,36 @@ __int64 Actor_GetActorBase(__int64);
 
 struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operator*() const { return *p; } Fl_32_48It& operator++() { ++p; return *this; } bool operator!=(const Fl_32_48It& o) const { return p != o.p; } }; struct Fl_32_48 { char p0[32]; __int64* data; char p1[8]; unsigned int count; bool empty() const { return count == 0; } Fl_32_48It begin() { return Fl_32_48It(empty() ? 0 : data); } Fl_32_48It end() { return Fl_32_48It(empty() ? 0 : data + count); } }; bool TESObjectCELL_GetActorInLockList(layout::TESObjectCELL* self, __int64 arActor)
 {
-    ExtraDataList* v1004;
     ;
     TESForm* lockList;
-    TESForm* v1019;
     unsigned int eformType;
-    __int64 v1021;
     __int64 actorBase;
     unsigned char v1035;
-    __int64 v1038;
     bool v1039;
     __int64 actorBase2;
     ;
     ;
-    __int64 v1055;
     ;
     ;
     ;
     ;
-    unsigned char v1066;
     bool bresult = false;
-    v1004 = self->spExtraList.pPtr;
     ;
-    lockList = ExtraDataList_GetLockList((__int64)(v1004));
-    v1019 = lockList;
+    lockList = ExtraDataList_GetLockList((__int64)(self->spExtraList.pPtr));
     if (lockList != (__int64)0) {
         eformType = (unsigned int)(lockList->cFormType);
         if (eformType == (unsigned int)45) {
-            v1021 = (arActor);
-            actorBase = Actor_GetActorBase(v1021);
-            v1035 = (unsigned char)(actorBase == reinterpret_cast<__int64>(v1019));
+            actorBase = Actor_GetActorBase((arActor));
+            v1035 = (unsigned char)(actorBase == reinterpret_cast<__int64>(lockList));
             bresult = (v1035 != 0); goto L_ret;
         }
         if (eformType == (unsigned int)94) {
-            v1038 = (arActor);
             v1039 = 0;
-            actorBase2 = Actor_GetActorBase(v1038);
+            actorBase2 = Actor_GetActorBase((arActor));
 
-            v1055 = actorBase2;
 
-            for (__int64 fl_x53 : *(Fl_32_48*)(v1019)) {
-                if (fl_x53 == v1055) {
+            for (__int64 fl_x53 : *(Fl_32_48*)(lockList)) {
+                if (fl_x53 == actorBase2) {
                 v1039 = 1; break;
                 }
             }
@@ -5888,7 +5863,6 @@ struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operat
             bresult = v1039; goto L_ret;
         }
     }
-    v1066 = (unsigned char)0;
     L_ret:; return bresult;
 }
 }   // namespace ns_TESObjectCELL_GetActorInLockList
@@ -6610,8 +6584,7 @@ public:
 void TESObjectCELL_FreeCellHfCollision(layout::TESObjectCELL* self)
 {
     uint64_t outputValue1;
-    ExtraDataList* value41 = self->spExtraList.pPtr;
-    const uint64_t callResult81 = ExtraDataList_GetCellHfCollision(value41);
+    const uint64_t callResult81 = ExtraDataList_GetCellHfCollision(self->spExtraList.pPtr);
     if (callResult81 != 0) {
         outputValue1 = callResult81;
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult81)->value);
@@ -6620,7 +6593,6 @@ void TESObjectCELL_FreeCellHfCollision(layout::TESObjectCELL* self)
         if (value371 != 0) {
             const uint32_t atomicValue471 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value371)->value));
             if (atomicValue471 == 0) {
-                const uint64_t value531 = *reinterpret_cast<const uint64_t*>(value371);
                 reinterpret_cast<NiRefObject*>(value371)->DeleteThis();
             }
         }
@@ -8015,9 +7987,9 @@ bool TESObjectCELL::GetOffLimits()
 // src: PDB 1.10.155 name TESObjectCELL::SetOffLimits; description (ours): sets or clears one field bit according to the requested state.
 void TESObjectCELL_SetOffLimits(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[4] |= 0x20000;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags |= 0x20000;
     } else {
-        fields[4] &= ~0x20000;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags &= ~0x20000;
     }
 }
 
@@ -16942,7 +16914,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -17385,7 +17357,7 @@ void hknpCastShapeFuncs_castShapeConvex_hknpStaticCompoundShape(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -18778,7 +18750,7 @@ public:
     virtual void TryUpdateActorLastSeenTime();                  // 0x5e0 (index 188)
     virtual void Slot189();
     virtual void Slot190();
-    virtual void Detach(uint32_t flags);     // 0x5f8 (index 191)
+    virtual void SetParentCell(uint32_t flags);     // 0x5f8 (index 191)
 };
 
 struct BGSSaveLoadGame
@@ -18808,7 +18780,7 @@ void RefUnloadHelper(TESObjectREFR* object, void* apCell)
     }
     if (!handled && object != TESObjectREFR_pPlayerRefr)
     {
-        object->Detach(0);
+        object->SetParentCell(0);
         char buffer[8];
         DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(object, buffer));
     }
@@ -20264,14 +20236,12 @@ uint32_t TESObjectCELL_lambda_9ff6a16c_operator_call(lambda_9ff6a16c* self, uint
     if (callResult1 != 0) {
         const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x158);
         if (value3 == 5) {
-            const uint64_t value4 = reinterpret_cast<uint64_t>(self->pAnimNode);
             const uint64_t value5 = reinterpret_cast<uint64_t>(self->meshcombiner);
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4);
+            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self->pAnimNode);
             const uint64_t callResult2 = BSMeshCombiner_AddLODTriShape(value5, callResult1, 0, value6);
             return 0;
         }
-        const uint64_t value4 = reinterpret_cast<uint64_t>(self->pAnimNode);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self->pAnimNode);
         const uint32_t value6 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x160);
         BSMeshCombiner* value7 = self->meshcombiner;
         const uint64_t callResult2 = BSMeshCombiner_AddTriShape(value7, callResult1, 0, 0, value6, 0, value5, static_cast<uint64_t>(0));

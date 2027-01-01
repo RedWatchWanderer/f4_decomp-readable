@@ -4103,11 +4103,8 @@ unsigned char UIMessageQueue_HasMessage_BSTArray(void*, void*, int);
 bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
 {
     Object2* value;
-    unsigned int value2;
-    bool value3;
     Object4* value7;
     Object4* value5;
-    bool value6;
     void* value50;
     Object5* value13;
     Object5* value8;
@@ -4123,8 +4120,6 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
     void* value47;
     Object8* value20;
     Object8* value17;
-    void* value18;
-    int value19;
     void* value44;
     void* value45;
     Object10* result5;
@@ -4133,8 +4128,6 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
     Object11* value26;
     Object11* value22;
     BSPointerHandleSmartPointer* result6;
-    void* value24;
-    unsigned int value25;
     void* value40;
     void* value41;
     Object13* value30;
@@ -4154,9 +4147,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
     if (apArg1->inIronSights->hasValue == 0)
     {
         value = apArg1->inIronSights;
-        value2 = (((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6;
         apArg1->inIronSights->AlignedBuffer = ((((((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
-        value3 = ((((((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
         value->hasValue = 1;
         value4 = value;
     }
@@ -4168,7 +4159,6 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
         {
             value5 = apArg1->playerIsGrabbing;
             apArg1->playerIsGrabbing->AlignedBuffer = (pPlayer->eGrabType == 1);
-            value6 = (pPlayer->eGrabType == 1);
             value5->hasValue = 1;
             value7 = value5;
         }
@@ -4227,9 +4217,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                     if (apArg1->rolloverSuppressed->hasValue == 0)
                     {
                         value17 = apArg1->rolloverSuppressed;
-                        value18 = apArg1->rolloverSuppressed->Functor;
                         apArg1->rolloverSuppressed->AlignedBuffer = apArg1->rolloverSuppressed->Functor->RolloverSuppressed_OptionalValue_AlignedBuffer;
-                        value19 = apArg1->rolloverSuppressed->Functor->RolloverSuppressed_OptionalValue_AlignedBuffer;
                         value17->hasValue = 1;
                         value20 = value17;
                     }
@@ -4247,11 +4235,9 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                             {
                                 value22 = apArg1->isDestroyed;
                                 result6 = BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->isDestroyed->Functor);
-                                value24 = result6->m_pObject;
                                 value22->AlignedBuffer = ((unsigned int)result6->m_pObject->iFormFlags >> 0x17) & 1;
                                 if (value22->hasValue == 0)
                                 {
-                                    value25 = ((unsigned int)result6->m_pObject->iFormFlags >> 0x17) & 1;
                                     value22->hasValue = 1;
                                 }
                                 value26 = value22;
@@ -10359,18 +10345,18 @@ void BSTCachedCalculation_lambda_b5a70c2f_dtor(OptionalStringRecord* optional)
 
 // @f4 0x140a9cba0
 namespace ns_BSTCachedCalculation_lambda_db61711d_dtor {
-class NiAVObject {
+class BSTCachedCalculation {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedStringCS_dtor(NiAVObject* object);
+void BSFixedStringCS_dtor(BSFixedStringCS* self);
 
-void BSTCachedCalculation_lambda_db61711d_dtor(NiAVObject* apArg1)
+void BSTCachedCalculation_lambda_db61711d_dtor(BSTCachedCalculation* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedStringCS_dtor(apArg1);
+        BSFixedStringCS_dtor(reinterpret_cast<BSFixedStringCS*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -12124,8 +12110,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 uint64_t BSTCachedCalculation_lambda_1f69866f_operator_call(BSTCachedCalculation* self)
 {
-    const uint8_t value61 = self->hasValue;
-    if (value61 == 0) {
+    if (self->hasValue == 0) {
         const uint64_t value201 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint64_t callResult271 = InterfaceStrings_QSitWaitMenu();
         const uint64_t callResult381 = UI_GetMenuOpen_BSFixedString(value201, callResult271);
@@ -14303,39 +14288,30 @@ extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 
 uint64_t HealthiestBatteryCollector_operator_call_Stack(HealthiestBatteryCollector* arg1, layout::BGSInventoryItem_Stack* arStack)
 {
-    const BGSInventoryItem* value101 = arg1->pCurrItem;
-    TESBoundObject* currItem = value101->pObject;
+    TESBoundObject* currItem = arg1->pCurrItem->pObject;
     const uint64_t callResult231 = PowerArmor_IsPowerArmorBattery(currItem);
     if (static_cast<uint8_t>(callResult231) != 0) {
-        ExtraDataList* value321 = arStack->spExtra.pPtr;
-        const float fcurHealth = ExtraDataList_GetHealthPerc(value321);
+        const float fcurHealth = ExtraDataList_GetHealthPerc(arStack->spExtra.pPtr);
         if (fcurHealth >= _mm_cvtss_f32(_mm_setzero_ps())) {
-            const float value571 = arg1->fBestHealth;
-            if (!(!(fcurHealth > value571))) {
-                const uint64_t value631 = reinterpret_cast<uint64_t>(arg1->pCurrItem);
-                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value631);
+            if (!(!(fcurHealth > arg1->fBestHealth))) {
+                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg1->pCurrItem);
                 const uint32_t value701 = arg1->uiStackID;
                 arg1->fBestHealth = fcurHealth;
                 arg1->uiBestStackID = value701;
                 arg1->pBestObj = reinterpret_cast<TESBoundObject*>(value671);
             }
         } else {
-            const float value491 = PowerArmor_fNewBatteryCapacity_uValue_str;
-            const float value571 = arg1->fBestHealth;
-            if (!(!(value491 > value571))) {
-                const uint64_t value631 = reinterpret_cast<uint64_t>(arg1->pCurrItem);
-                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value631);
+            if (!(!(PowerArmor_fNewBatteryCapacity_uValue_str > arg1->fBestHealth))) {
+                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg1->pCurrItem);
                 const uint32_t value701 = arg1->uiStackID;
-                arg1->fBestHealth = value491;
+                arg1->fBestHealth = PowerArmor_fNewBatteryCapacity_uValue_str;
                 arg1->uiBestStackID = value701;
                 arg1->pBestObj = reinterpret_cast<TESBoundObject*>(value671);
             }
         }
     }
     arg1->uiStackID = (arg1->uiStackID + 1);
-    const float value871 = PowerArmor_fNewBatteryCapacity_uValue_str;
-    const float value971 = arg1->fBestHealth;
-    return static_cast<uint8_t>(value871 > value971);
+    return static_cast<uint8_t>(PowerArmor_fNewBatteryCapacity_uValue_str > arg1->fBestHealth);
 }
 }   // namespace ns_HealthiestBatteryCollector_operator_call_Stack
 

@@ -5596,42 +5596,16 @@ void Scaleform_GFx_AS3_Traits_UpdateVT4IM(__int64, __int64, __int64, __int64, in
 
 void Scaleform_GFx_AS3_Traits_Add2VT_ASString(layout::AS3_Traits* self, __int64 mn_name, __int64 mn_ns, __int64 nsi, __int64 v, int bt)
 {
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    layout::AS3_Traits* v1010;
-    __int64 v1011;
-    __int64 v1012;
     __int64 v1026;
-    unsigned int v1027;
-    __int64 v1028;
-    __int64 v1029;
-    __int64 v1030;
-    __int64 v1031;
-    layout::AS3_Traits* v1032;
-    __int64 v1033;
     __int64 v1034;
-    v1007 = mn_ns;
-    v1008 = mn_name;
-    v1009 = mn_name;
-    v1010 = self;
-    v1012 = (__int64)(self) + (__int64)40;
     {
         int v_lh0;
-        v1011 = (__int64)&v_lh0;
-        Scaleform_GFx_AS3_Slots_Add(v1012, v1011, v1009);
+        Scaleform_GFx_AS3_Slots_Add((__int64)(self) + (__int64)40, (__int64)&v_lh0, mn_name);
         v1026 = (unsigned int)(v_lh0);
     }
-    v1027 = (unsigned int)(bt);
-    v1028 = v1026 - (__int64)v1010->FirstOwnSlotNum;
-    v1029 = v;
-    v1030 = v1007;
-    v1031 = v1008;
-    v1032 = v1010;
-    v1033 = v1028 * (__int64)56;
-    v1034 = v1033 + (__int64)v1010->VArray.Data.Data;
-    Scaleform_GFx_AS3_Traits_UpdateVT4IM((__int64)(v1032), v1031, v1030, v1029, (int)(v1027));
-    Scaleform_GFx_AS3_Traits_Add2VT_SlotInfo_Value((__int64)(v1010), v1034 + 16, v, (int)(v1027));
+    v1034 = ((v1026 - (__int64)self->FirstOwnSlotNum) * (__int64)56) + (__int64)self->VArray.Data.Data;
+    Scaleform_GFx_AS3_Traits_UpdateVT4IM((__int64)(self), mn_name, mn_ns, v, (int)(bt));
+    Scaleform_GFx_AS3_Traits_Add2VT_SlotInfo_Value((__int64)(self), v1034 + 16, v, (int)(bt));
 }
 
 // @f4 0x142079d70  Scaleform/gfx/as3/as3_vm.h:324
@@ -7763,9 +7737,24 @@ void Scaleform_WeakPtrProxy::inc()
 }   // namespace ns_Scaleform_WeakPtrProxy_AddRef
 
 // @f4 0x14207dac0  Scaleform/gfx/as3/as3_object.h:990
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Value
+{
+    char pad0[0x18];
+    int64_t value_VS__2; // +0x18
+};
+}
+}
+}
+
 void Scaleform_GFx_AS3_Value_AddRefClosure(int64_t self)
 {
-  int64_t value1 = *(int64_t *)(self + 0x18);
+  int64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::Value*>(self)->value_VS__2;
   if (value1 != 0) {
     *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
   }
@@ -7798,7 +7787,7 @@ public:
 class Value
 {
 public:
-    enum KindType { kString = 10, kNamespace = 11, kObject = 15, kThunkClosure = 16, kVTableIndClosure = 17 };
+    enum KindType { kString = 10, kNamespace, kObject, kThunkClosure = 16, kVTableIndClosure };
     unsigned int Flags;
     void* Bonus;
     union { ASStringNode* VStr; GASRefCountBase* VObj; } _1;
@@ -9032,7 +9021,7 @@ struct ASMovieRootBase
 struct FrameCounter
 {
     uint8_t pad0[0x20];
-    ASMovieRootBase* pRoot;
+    ASMovieRootBase* pASRoot;
 
     void AdvanceFrame(bool nextFrame, float framePos);
 };
@@ -9044,7 +9033,7 @@ extern "C" void Scaleform_GFx_AS3_MovieRoot_RequeueActionQueue(MovieRoot*, int, 
 
 void FrameCounter::AdvanceFrame(bool nextFrame, float framePos)
 {
-    MovieRoot* pMovieRoot = pRoot->pMovieImpl->pASMovieRoot;
+    MovieRoot* pMovieRoot = pASRoot->pMovieImpl->pASMovieRoot;
     if (!nextFrame)
         return;
 
@@ -9587,9 +9576,8 @@ struct MemoryHeap
 void Traits::Alloc()
 {
     Scaleform_GFx_AS3_VM* value = pVM;
-    int value2 = MemSize;
     int ainfo = 0x151;
-    value->MHeap->vf10(value2, &ainfo);
+    value->MHeap->vf10(MemSize, &ainfo);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_Alloc
 
@@ -9898,26 +9886,26 @@ void Scaleform_ArrayDataDH_Append_AS3(layout::ArrayDataDH_Value* self,uint64_t o
 // @f4 0x142080610  Scaleform/render/Render_Matrix2x4.h:645
 namespace ns_Scaleform_Render_Matrix2x4_float_AppendScaling {
 struct Object {
-    float m00;
-    float m01;
-    float m02;
-    float m03;
-    float m10;
-    float m11;
-    float m12;
-    float m13;
+    float M_0_0;
+    float M_0_1;
+    float M_0_2;
+    float M_0_3;
+    float M_1_0;
+    float M_1_1;
+    float M_1_2;
+    float M_1_3;
 };
 
 Object* Scaleform_Render_Matrix2x4_float_AppendScaling(Object* matrix, float sx, float sy)
 {
-    matrix->m00 *= sx;
-    matrix->m01 *= sx;
-    matrix->m02 *= sx;
-    matrix->m03 *= sx;
-    matrix->m10 *= sy;
-    matrix->m11 *= sy;
-    matrix->m12 *= sy;
-    matrix->m13 *= sy;
+    matrix->M_0_0 *= sx;
+    matrix->M_0_1 *= sx;
+    matrix->M_0_2 *= sx;
+    matrix->M_0_3 *= sx;
+    matrix->M_1_0 *= sy;
+    matrix->M_1_1 *= sy;
+    matrix->M_1_2 *= sy;
+    matrix->M_1_3 *= sy;
     return matrix;
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_AppendScaling
@@ -11065,7 +11053,7 @@ struct WeakProxy {
     }
 };
 
-struct RefCountBase {
+struct Class {
     char pad00[0x20];
     unsigned int RefCount;
 
@@ -11083,7 +11071,7 @@ public:
     };
 
     struct VU {
-        RefCountBase* VObj;
+        Class* VObj;
         void* VPad;
     };
 
@@ -11114,10 +11102,10 @@ public:
         }
     }
 
-    void AssignObject(RefCountBase* p);
+    void AssignObject(Class* p);
 };
 
-void Value::AssignObject(RefCountBase* v) {
+void Value::AssignObject(Class* v) {
     Release();
     Flags = (Flags & ~0x1Fu) | kClass;
     VU u;
@@ -12069,7 +12057,7 @@ void Scaleform_GFx_AS3_Object_Call() {
 namespace ns_Scaleform_GFx_AS3_TR_State_CanBeNull {
 struct Node
 {
-    Node* unk00;
+    Node* pTracer;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -12139,7 +12127,7 @@ struct Node
 
 int Scaleform_GFx_AS3_TR_State_CanBeNull(Node* root, uint64_t tr)
 {
-    Node* first = root->unk00;
+    Node* first = root->pTracer;
     Node* second = first->unk20;
     Node* third = second->unk28;
     Node* fourth = third->unk28;
@@ -12342,13 +12330,32 @@ int32_t Tracer::CanBeNull(Scaleform_GFx_AS3_InstanceTraits_Traits* tr)
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_CanBeNull_InstanceTraits
 
 // @f4 0x142082c40  Scaleform/gfx/as3/as3_movieroot.h:198
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct LoadQueueEntry
+{
+    char pad0[0x25];
+    uint8_t Canceled; // +0x25
+    char pad26[0x2];
+    int64_t mLoader; // +0x28
+    int64_t mURLLoader; // +0x30
+};
+}
+}
+}
+
 void Scaleform_GFx_AS3_LoadQueueEntry_Cancel(int64_t self,int64_t e)
 {
-  if (((*(int64_t *)(self + 0x28) != 0) &&
-      (*(int64_t *)(self + 0x28) == *(int64_t *)(e + 0x28))) ||
-     (*(int64_t *)(self + 0x30) != 0 &&
-      (*(int64_t *)(self + 0x30) == *(int64_t *)(e + 0x30)))) {
-    *(uint8_t *)(self + 0x25) = 1;
+  Scaleform::GFx::AS3::LoadQueueEntry* pThis = reinterpret_cast<Scaleform::GFx::AS3::LoadQueueEntry*>(self);
+  if (((pThis->mLoader != 0) &&
+      (pThis->mLoader == reinterpret_cast<Scaleform::GFx::AS3::LoadQueueEntry*>(e)->mLoader)) ||
+     (pThis->mURLLoader != 0 &&
+      (pThis->mURLLoader == reinterpret_cast<Scaleform::GFx::AS3::LoadQueueEntry*>(e)->mURLLoader))) {
+    pThis->Canceled = 1;
   }
 }
 
@@ -20047,7 +20054,7 @@ struct MemoryHeap
     virtual void GetName();
     virtual void Allocate() throw();
     virtual void Deallocate();
-    virtual MovieDefRootNode* PointerInHeap(unsigned int, unsigned int, unsigned char);
+    virtual MovieDefRootNode* Alloc(unsigned int, unsigned int, unsigned char);
 };
 
 struct MovieDefRootNode
@@ -20070,7 +20077,7 @@ extern uint8_t Scaleform_GFx_AS3_MovieDefRootNode_vftable[];
 
 MovieDefRootNode* Scaleform_GFx_AS3_MovieRoot_CreateMovieDefRootNode(void* apArg1, MemoryHeap* pheap, void* pdefImpl, bool importFlag)
 {
-    MovieDefRootNode* result = pheap->PointerInHeap(0x58, 0, importFlag);
+    MovieDefRootNode* result = pheap->Alloc(0x58, 0, importFlag);
     MovieDefRootNode* ret;
     if (result)
     {

@@ -58,6 +58,7 @@
 #include "layout/ContainerObject.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "Scaleform_GFx_Value.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1657,7 +1658,7 @@ public:
 };
 
 enum BIPED_OBJECT {
-    BIPED_OBJECT_COUNT = 32
+    BIPED_OBJECT_EDITOR_COUNT = 32
 };
 
 enum ENUM_FORM_ID {
@@ -1716,7 +1717,7 @@ struct BIPOBJECT {
 
 struct BipedAnim {
     uint8_t unknown00[0x10];
-    BIPOBJECT object[BIPED_OBJECT_COUNT];  // 10
+    BIPOBJECT object[BIPED_OBJECT_EDITOR_COUNT];  // 10
 };
 
 struct TESObjectREFRVtbl;
@@ -1795,12 +1796,12 @@ struct ItemChangeComparator {
     ItemChangeComparator();
 
     ArmorRatingArray ArmorRatingsA;      // 00
-    int ArmorValuesA[BIPED_OBJECT_COUNT];  // 18
+    int ArmorValuesA[BIPED_OBJECT_EDITOR_COUNT];  // 18
 };
 
 ItemChangeComparator::ItemChangeComparator() {
-    ArmorRatingsA.Resize(BIPED_OBJECT_COUNT);
-    for (uint32_t uiarmorSlot = 0; uiarmorSlot < BIPED_OBJECT_COUNT; ++uiarmorSlot) {
+    ArmorRatingsA.Resize(BIPED_OBJECT_EDITOR_COUNT);
+    for (uint32_t uiarmorSlot = 0; uiarmorSlot < BIPED_OBJECT_EDITOR_COUNT; ++uiarmorSlot) {
         BIPOBJECT* pbipObject = &(*pPlayer->vtable->GetBiped(pPlayer, false))->object[uiarmorSlot];
         if (pbipObject && pbipObject->parent && pbipObject->parent->cFormType == ARMO_ID) {
             TESBoundObject* pequippedObj = pPlayer->GetEquippedObject(static_cast<BIPED_OBJECT>(uiarmorSlot), NO_FORM).pObject;
@@ -4628,21 +4629,16 @@ uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(lambda_5ea149dd*
 {
     if (apContObj != 0) {
         layout::BGSInventoryItem* value151 = self->ritem;
-        TESBoundObject* value181 = apContObj->pObj;
         const uint32_t value221 = apContObj->i_count;
-        value151->pObject = value181;
-        layout::BGSInventoryItem_Stack* value281 = value151->spStackData.pPtr;
-        if (value281 != 0) {
-            value281->uiCount = (value221 < 1) ? 1 : value221;
+        value151->pObject = apContObj->pObj;
+        if (value151->spStackData.pPtr != 0) {
+            value151->spStackData.pPtr->uiCount = (value221 < 1) ? 1 : value221;
         }
         const lambda_0c8daead* value631 = self->arFunctor;
         layout::BGSInventoryItem* value671 = self->ritem;
-        const uint64_t value701 = reinterpret_cast<uint64_t>(value631->apObject);
-        TESBoundObject* value731 = value671->pObject;
-        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value701);
+        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value631->apObject);
         const uint8_t value791 = *reinterpret_cast<const uint8_t*>(value761 + 0x1a);
-        const uint8_t value831 = value731->cFormType;
-        if (value831 == static_cast<uint8_t>(static_cast<uint32_t>(value791))) {
+        if (value671->pObject->cFormType == static_cast<uint8_t>(static_cast<uint32_t>(value791))) {
             const uint64_t callResult941 = BGSInventoryItem_IsEquipped(value671, 0);
             if (static_cast<uint8_t>(callResult941) != 0) {
                 const uint64_t callResult1061 = BGSInventoryItem_GetEquippedStackID(value671);
@@ -8053,18 +8049,18 @@ uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, u
 
 void Scaleform_GFx_Value_SetString(uint64_t self, uint64_t p)
 {
+    Scaleform::GFx::Value* pThis = reinterpret_cast<Scaleform::GFx::Value*>(self);
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if ((static_cast<uint8_t>((value1 >> 6)) & 1) != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint64_t oldObjectInterface = *reinterpret_cast<const uint64_t*>(self);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, value2);
-        *reinterpret_cast<uint64_t*>(self) = 0;
+        const uint64_t value2 =reinterpret_cast<const uint64_t&>(pThis->mValue);
+        const uint64_t oldObjectInterface =reinterpret_cast<const uint64_t&>(pThis->pObjectInterface);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, value2);reinterpret_cast<uint64_t&>(pThis->pObjectInterface) = 0;
         *reinterpret_cast<uint32_t*>(self + 0x8) = 6;
-        *reinterpret_cast<uint64_t*>(self + 0x10) = p;
+        reinterpret_cast<uint64_t&>(pThis->mValue) = p;
         return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x8) = 6;
-    *reinterpret_cast<uint64_t*>(self + 0x10) = p;
+    reinterpret_cast<uint64_t&>(pThis->mValue) = p;
 }
 }   // namespace ns_Scaleform_GFx_Value_SetString
 

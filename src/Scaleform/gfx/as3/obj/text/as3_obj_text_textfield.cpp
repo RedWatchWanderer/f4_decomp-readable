@@ -5862,16 +5862,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_text_Font_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_text_Font_vftable[];
 
-struct CombatInventoryItem {
+struct Font {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_text_Font_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    Font* Scaleform_GFx_AS3_Classes_fl_text_Font_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(Font* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_text_Font_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+Font* Font::Scaleform_GFx_AS3_Classes_fl_text_Font_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_text_Font_vftable;
@@ -6296,7 +6296,7 @@ struct StyleSheet
 	void** pVtable;
 	char pad08[0x50];
 	void** pVtable58;
-	volatile unsigned __int64 u60;
+	volatile unsigned __int64 CSS_Styles;
 	volatile unsigned int u68;
 	char pad6c[0x4];
 	Member70 k70;
@@ -6312,7 +6312,7 @@ StyleSheet* Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_ctor(StyleSheet* apTh
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_vftable;
 	apThis->pVtable58 = Scaleform_GFx_Text_StyleManager_vftable;
-	apThis->u60 = 0;
+	apThis->CSS_Styles = 0;
 	apThis->u68 = 2;
 	Scaleform_StringLH_ctor_SF_String(&apThis->k70);
 	apThis->u80 = 0;
@@ -6776,16 +6776,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_vftable[];
 
-struct CombatInventoryItem {
+struct TextRenderer {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    TextRenderer* Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(TextRenderer* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+TextRenderer* TextRenderer::Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_vftable;
@@ -8224,6 +8224,27 @@ void Scaleform_GFx_AS3_ClassTraits_fl_text_CSMSettings_dtor(CSMSettings* object)
 
 // @f4 0x1423acc50
 namespace ns_Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_text
+{
+struct StyleSheet
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 uint64_t Scaleform_ArrayDataBase_dtor_TextField(uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
@@ -8238,9 +8259,8 @@ uint64_t Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor(uint64_t self)
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
         }
-        const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        if ((refCount & 0x3fffff) != 0) {
-            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (refCount - 1);
+        const uint32_t refCount =reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(value1)->RefCount;
+        if ((refCount & 0x3fffff) != 0) {reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(value1)->RefCount = (refCount - 1);
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
@@ -11513,7 +11533,6 @@ unsigned __int64 Scaleform_Render_Text_DocView_AppendText(unsigned __int64, cons
 void TextField::AppendText(const char* putf8Str, unsigned __int64 utf8Len)
 {
 	unsigned __int64 ue02 = Scaleform_Render_Text_DocView_AppendText(ue0, putf8Str, utf8Len);
-	unsigned __int64 v0 = ue02;
 	ufc |= 0x10000;
 }
 }   // namespace ns_Scaleform_GFx_TextField_AppendText
@@ -11983,9 +12002,7 @@ void Scaleform_HashsetNodeEntry_Free_StyleKey(HashsetNodeEntry* self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10);
     const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>((value1 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
     if (atomicValue2 == 0) {
-        const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-        reinterpret_cast<MemoryHeap*>(value3)->Free((value1 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value1 & 0xfffffffffffffffcULL));
         self->NextInChain = 0xfffffffffffffffeULL;
         return;
     }
@@ -13410,12 +13427,23 @@ unsigned __int64 Scaleform_Render_Text_ParagraphFormat_AllocTabStops();
 void ParagraphFormat::SetTabStopsNum()
 {
 	unsigned __int64 allocTabStops = Scaleform_Render_Text_ParagraphFormat_AllocTabStops();
-	unsigned __int64 v0 = allocTabStops;
 	PresentMask |= 0x40;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStopsNum
 
 // @f4 0x1423b30b0  Scaleform/gfx/as3/as3_avmtextfield.h:191
+namespace Scaleform
+{
+namespace GFx
+{
+struct InteractiveObject
+{
+    char pad0[0x6D];
+    unsigned char AvmObjOffset; // +0x6D
+};
+}
+}
+
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -13424,7 +13452,7 @@ public:
 
 uint64_t Scaleform_GFx_AS3_ToAvmTextField(uint64_t po)
 {
-    const uint8_t avmObjOffset = *reinterpret_cast<const uint8_t*>(po + 0x6d);
+    const uint8_t avmObjOffset =reinterpret_cast<Scaleform::GFx::InteractiveObject*>(po)->AvmObjOffset;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(po + (static_cast<uint64_t>(static_cast<uint32_t>(avmObjOffset)) * 4))->Invoke();
     if (callResult1 != 0) {
         return (callResult1 + 0xffffffffffffffc8ULL);

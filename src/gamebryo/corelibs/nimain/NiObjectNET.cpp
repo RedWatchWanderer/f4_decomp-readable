@@ -773,9 +773,6 @@ struct NiObjectNET
     unsigned char InsertExtraData(unsigned __int64 auiArg1);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 NiExtraDataContainer_ctor(unsigned __int64, unsigned int);
 void NiExtraDataContainer_Add(unsigned __int64, unsigned __int64);
 
@@ -787,11 +784,7 @@ unsigned char NiObjectNET::InsertExtraData(unsigned __int64 pkExtra)
 	}
 	if (!pExtra)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x20, 0, false);
 	unsigned __int64 v0 = r1;
 	if (r1)
 	{

@@ -445,7 +445,7 @@ extern const wchar_t str_src_network_ConnectionInfo_cpp[];  // L"src\\network\\C
 class ConnectionInfo
 {
 public:
-    void SetServer(BNetServer::Type server, const char* url, const char* name, uint16_t port, const char* extra);
+    void DoSetServer(BNetServer::Type server, const char* url, const char* name, uint16_t port, const char* extra);
 };
 
 // One 0xA68-byte endpoint record per server.
@@ -455,7 +455,7 @@ struct ServerEndpoint
 };
 
 // reasoned name: fills in the endpoint record of one Bethesda.net server
-void ConnectionInfo::SetServer(BNetServer::Type server, const char* url, const char* name, uint16_t port, const char* extra)
+void ConnectionInfo::DoSetServer(BNetServer::Type server, const char* url, const char* name, uint16_t port, const char* extra)
 {
     if (!(static_cast< int >( server ) >= 0 && server < BNetServer::Count))
         _wassert(str_static_cast_int_server, str_src_network_ConnectionInfo_cpp, 195);

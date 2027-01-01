@@ -843,7 +843,7 @@ private:
 
 namespace BSCoreMessage
 {
-void Assert(const char* format, ...);
+void Warning(const char* format, ...);
 }
 
 
@@ -882,10 +882,10 @@ void BGSDistantObjectBlock::UpdateToggles()
                         const bool disabled = pform->IsDisabled();
                         pmesh->SetAppCulled(disabled);
                     } else {
-                        BSCoreMessage::Assert("LOD toggle parent %x is invalid. Regenerate object LOD.", id);
+                        BSCoreMessage::Warning("LOD toggle parent %x is invalid. Regenerate object LOD.", id);
                     }
                 } else {
-                    BSCoreMessage::Assert("LOD toggle parent %x could not be found. Regenerate object LOD.", id);
+                    BSCoreMessage::Warning("LOD toggle parent %x could not be found. Regenerate object LOD.", id);
                 }
             }
             root = spNode;

@@ -26,16 +26,12 @@ struct NiPSysRotationModifier {
 };
 
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern void* NiPSysRotationModifier_vftable;
 extern float NiPoint3_UNIT_X;
 extern float NiPoint3_UNIT_X_y;
 extern float NiPoint3_UNIT_X_z;
 extern __declspec(thread) int etMemContextS;
 
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void* MemoryManager_Allocate(HeapManager* heap, size_t size, size_t alignment, bool aligned);
 void NiPSysModifier_ctor(void* object);
 
 struct AllocationTagScope {
@@ -52,10 +48,7 @@ struct AllocationTagScope {
 // Allocates and constructs a particle-system rotation modifier under allocation tag 0x3e.
 NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
     AllocationTagScope tag(0x3e);
-    if (MemoryManager_Instance_uiinitFence != 2u) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    NiPSysRotationModifier* pkObject = static_cast<NiPSysRotationModifier*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false));
+    NiPSysRotationModifier* pkObject = static_cast<NiPSysRotationModifier*>(MemoryManager::Instance().Allocate(0x50, 0, false));
     if (pkObject) {
         NiPSysModifier_ctor(pkObject);
         pkObject->vtable = &NiPSysRotationModifier_vftable;
