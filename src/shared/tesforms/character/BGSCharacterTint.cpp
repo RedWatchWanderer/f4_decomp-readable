@@ -3588,7 +3588,7 @@ struct ColorArray : BSTArrayHeapAllocator, BSTArrayBase
 
 struct FileHolder
 {
-    TESFile* file;
+    TESForm* form;
 };
 
 struct Palette
@@ -3613,7 +3613,7 @@ struct ResolveContext
     Palette* __this;
 };
 
-void* TESForm_GetFile(TESFile* file, int32_t index);
+void* TESForm_GetFile(TESForm* form, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* formID, void* fileInfo);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
@@ -3628,11 +3628,11 @@ void BSTArray_ConditionalRemove_Template(ColorArray* list, ResolveContext* aFunc
         formID = entryID;
         if (entryID != 0)
         {
-            TESFile* file = aFunctor->apOwnerForm->file;
+            TESForm* form = aFunctor->apOwnerForm->form;
             formID = entryID;
-            if (!file)
+            if (!form)
                 goto next;
-            TESForm_AddCompileIndex(&formID, TESForm_GetFile(file, -1));
+            TESForm_AddCompileIndex(&formID, TESForm_GetFile(form, -1));
             it.entry->form = dynamic_cast<BGSColorForm*>(TESForm_GetFormByNumericID(formID));
             if (it.entry->form)
                 goto next;

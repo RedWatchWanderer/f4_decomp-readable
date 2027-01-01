@@ -240,7 +240,7 @@ public:
     void* pForm;
 };
 
-struct Target { };
+struct TESObjectREFR { };
 
 struct TESForm
 {
@@ -295,7 +295,7 @@ struct TESForm
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void v50();
-    virtual Target* IsReference();
+    virtual TESObjectREFR* IsReference();
     virtual void w52();
     virtual void w53();
     virtual void w54();
@@ -325,7 +325,7 @@ extern BGSSaveLoadManager* pSaveLoadManager;
 
 void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
 {
-    Target* pref = apForm->IsReference();
+    TESObjectREFR* pref = apForm->IsReference();
     if (pref)
     {
         char saveFormBuffer[0x30];

@@ -35025,7 +35025,7 @@
 },
 {
 "address":"0x140250170",
-"symbol":"?hkArrayBase_hkAabb_clearAndDeallocate@@YAXPEAUEntry32Array@@PEAVScrapAllocator@@@Z",
+"symbol":"?hkArrayBase_hkAabb_clearAndDeallocate@@YAXPEAUEntry32Array@@PEAVhkMemoryAllocator@@@Z",
 "size":91
 },
 {
@@ -135136,7 +135136,7 @@
 },
 {
 "address":"0x1402be540",
-"symbol":"?BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear@ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear@@YAXPEAUPool@1@_N@Z",
+"symbol":"?BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear@ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear@@YAXPEAUBSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc@1@_N@Z",
 "size":298
 },
 {
@@ -136136,7 +136136,7 @@
 "?BSTObjectArenaHeapAlloc_Allocate@ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_Reserve@@YAPEAXPEAUItemPoolHeap@1@_K@Z":"0x141b13790",
 "?BSTObjectArenaHeapAlloc_Deallocate@BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16@ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_dtor@@QEAAXPEAUBSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page@2@@Z":"0x141b137e0",
 "?BSTObjectArenaHeapAlloc_Deallocate@ns_BSTObjectArena_Clear_NiAVObject@@YAXPEAUBSTObjectArena@1@PEAUBSTObjectArena_Page@1@@Z":"0x141b137e0",
-"?BSTObjectArenaHeapAlloc_Deallocate@ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear@@YAXPEAUPool@1@PEAUBSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page@1@@Z":"0x141b137e0",
+"?BSTObjectArenaHeapAlloc_Deallocate@ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear@@YAXPEAUBSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc@1@PEAUBSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page@1@@Z":"0x141b137e0",
 "?BSTObjectArenaHeapAlloc_Deallocate@ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_ClearFront@@YAXPEAUBSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16@1@PEAUBSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page@1@@Z":"0x141b137e0",
 "?BSTObjectArenaHeapAlloc_Deallocate@ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_Clear@@YAXPEAUBSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16@1@PEAUBSTObjectArena_Page@1@@Z":"0x141b137e0",
 "?BSTObjectArenaHeapAlloc_Deallocate@ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_dtor@@YAXPEAUBSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16@1@PEAUBSTObjectArena_Page@1@@Z":"0x141b137e0",
@@ -152498,7 +152498,7 @@
 "?TESForm_AddCompileIndex@ns_BSTArray_ConditionalRemove_lambda_7848109b@@YAXPEAIPEAX@Z":"0x1401549f0",
 "?TESForm_AddCompileIndex@ns_TESForm_InitItemTT_BGSColorForm@@YAXAEAIPEAVTESFile@1@@Z":"0x1401549f0",
 "?TESForm_GetFile@ns_BGSCharacterTint_lambda_7848109b_operator_call@@YAPEAXPEAXH@Z":"0x140153690",
-"?TESForm_GetFile@ns_BSTArray_ConditionalRemove_lambda_7848109b@@YAPEAXPEAVTESFile@1@H@Z":"0x140153690",
+"?TESForm_GetFile@ns_BSTArray_ConditionalRemove_lambda_7848109b@@YAPEAXPEAVTESForm@@H@Z":"0x140153690",
 "?TESForm_GetFile@ns_TESForm_InitItemTT_BGSColorForm@@YAPEAVTESFile@1@PEAVTESForm@@H@Z":"0x140153690",
 "?TESForm_GetFormByNumericID@ns_BGSCharacterTint_lambda_7848109b_operator_call@@YAPEAXI@Z":"0x140152c90",
 "?TESForm_GetFormByNumericID@ns_BSTArray_ConditionalRemove_lambda_7848109b@@YAPEAVTESForm@@I@Z":"0x140152c90",
@@ -187534,7 +187534,7 @@
 },
 {
 "address":"0x1405a3740",
-"symbol":"?TESClass_lambda_9f8e891c_operator_call@ns_TESClass_lambda_9f8e891c_operator_call@@YAHPEAUOwner@1@PEAUTarget@1@@Z",
+"symbol":"?TESClass_lambda_9f8e891c_operator_call@ns_TESClass_lambda_9f8e891c_operator_call@@YAHPEAUOwner@1@PEAUTESForm@1@@Z",
 "size":71
 },
 {
@@ -201513,7 +201513,7 @@
 },
 {
 "address":"0x1405d7c30",
-"symbol":"?TESQuest_OnStartUpShutDownFunctor_operator_call@ns_TESQuest_OnStartUpShutDownFunctor_operator_call@@YAHPEAUOnStartUpShutDownFunctor@1@PEAUTarget@1@@Z",
+"symbol":"?TESQuest_OnStartUpShutDownFunctor_operator_call@ns_TESQuest_OnStartUpShutDownFunctor_operator_call@@YAHPEAUOnStartUpShutDownFunctor@1@PEAUBGSScene@1@@Z",
 "size":46
 },
 {

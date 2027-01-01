@@ -17585,7 +17585,7 @@
 },
 {
 "address":"0x1425b0310",
-"symbol":"?bnet_BNetOption_GetLogMinSeverity@ns_bnet_BNetOption_GetLogMinSeverity@@YAHPEBURecord@1@@Z",
+"symbol":"?bnet_BNetOption_GetLogMinSeverity@ns_bnet_BNetOption_GetLogMinSeverity@@YAHPEBUBNetOption@1@@Z",
 "size":4
 },
 {
@@ -17600,12 +17600,12 @@
 },
 {
 "address":"0x1425f4650",
-"symbol":"?bnet_BNetOption_GetRequestDelayRate@ns_bnet_BNetOption_GetRequestDelayRate@@YANPEBURecord@1@@Z",
+"symbol":"?bnet_BNetOption_GetRequestDelayRate@ns_bnet_BNetOption_GetRequestDelayRate@@YANPEBUBNetOption@1@@Z",
 "size":9
 },
 {
 "address":"0x1425f4660",
-"symbol":"?bnet_BNetOption_GetRequestFailureRate@ns_bnet_BNetOption_GetRequestFailureRate@@YANPEBURecord@1@@Z",
+"symbol":"?bnet_BNetOption_GetRequestFailureRate@ns_bnet_BNetOption_GetRequestFailureRate@@YANPEBUBNetOption@1@@Z",
 "size":9
 },
 {
@@ -96191,7 +96191,7 @@
 },
 {
 "address":"0x1426a1c90",
-"symbol":"?bnet_impl_Memory_PlacementNew_bnet_MediaImage_bnet_MediaImage@ns_bnet_impl_Memory_PlacementNew_bnet_MediaImage_bnet_MediaImage@@YAPEAUElem@1@PEAXAEBU21@@Z",
+"symbol":"?bnet_impl_Memory_PlacementNew_bnet_MediaImage_bnet_MediaImage@ns_bnet_impl_Memory_PlacementNew_bnet_MediaImage_bnet_MediaImage@@YAPEAUMediaImage@1@PEAXAEBU21@@Z",
 "size":100
 },
 {
@@ -120949,7 +120949,7 @@
 },
 {
 "address":"0x1426b0c20",
-"symbol":"?bnet_UgcContent_SetFollowerCount@@YAXPEAUValueHolder@@H@Z",
+"symbol":"?bnet_UgcContent_SetFollowerCount@@YAXPEAUUgcContent@@H@Z",
 "size":7
 },
 {
@@ -147092,7 +147092,7 @@
 "functions":[
 {
 "address":"0x1426cf8c0",
-"symbol":"?bnet_VCCS_Wallet_Converter_ConvertBalance@ns_bnet_VCCS_Wallet_Converter_ConvertBalance@@YAXPEBUJsonValue@1@PEAUWallet@1@PEA_KPEAULogger@1@@Z",
+"symbol":"?bnet_VCCS_Wallet_Converter_ConvertBalance@ns_bnet_VCCS_Wallet_Converter_ConvertBalance@@YAXPEBUJsonValue@1@PEAUWallet@1@PEA_KPEAUbnet_impl_FixedString_StdAllocator_char@1@@Z",
 "size":248
 },
 {
@@ -147141,7 +147141,7 @@
 "?bnet_impl_Memory_s_allocator@_impl@bnet@ns_bnet_VCCS_Wallet_Converter_ConvertPurchaseResult@@3P6APEAX_K@ZEA":"0x1465a34b8",
 "?bnet_impl_Memory_s_allocator@ns_std_vector_Reallocate_Mapping@@3P6APEAX_K@ZEA":"0x1465a34b8",
 "?bnet_impl_detail_FixedString_Append_37_uint64@ns_bnet_impl_detail_FixedString_append_37_uint64@@YAXPEAX@Z":"0x1426cf640",
-"?bnet_impl_detail_FixedString_format_512_0@ns_bnet_VCCS_Wallet_Converter_ConvertBalance@@YAXPEAULogger@1@PEBDZZ":"0x142694bc0",
+"?bnet_impl_detail_FixedString_format_512_0@ns_bnet_VCCS_Wallet_Converter_ConvertBalance@@YAXPEAUbnet_impl_FixedString_StdAllocator_char@1@PEBDZZ":"0x142694bc0",
 "?bnet_impl_detail_FixedString_format_512_0@ns_bnet_VCCS_Wallet_Converter_ConvertPurchaseResult@@YAXPEAV?$TextBuffer@$0CAA@@_impl@bnet@1@PEBDZZ":"0x142694bc0",
 "?bnet_impl_detail_ToValue_ctor_helper@ns_bnet_impl_FixedVector_dtor_Entitlements@@3P6AXPEAX@ZEA":"0x1465a34c0",
 "?bnet_impl_detail_ToValue_ctor_helper@ns_std_vector_Reallocate_Mapping@@3P6AXPEAX@ZEA":"0x1465a34c0",

@@ -12426,7 +12426,8 @@ struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page {
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* pNext;
 };
 
-struct Pool {
+// BSTObjectArena<HavokBodySaveLoad,BSTObjectArenaHeapAlloc,16>
+struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc {
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* head;      // 0x00
     void* sentinel;           // 0x08
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* end;       // 0x10
@@ -12436,9 +12437,9 @@ struct Pool {
     int32_t count;            // 0x30
 };
 
-void BSTObjectArenaHeapAlloc_Deallocate(Pool* self, BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* item);
+void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc* self, BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* item);
 
-void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear(Pool* self, bool abFreeMemory)
+void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Clear(BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc* self, bool abFreeMemory)
 {
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* node;
     BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Page* next;

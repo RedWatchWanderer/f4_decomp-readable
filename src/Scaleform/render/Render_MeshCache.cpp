@@ -788,7 +788,7 @@ void* Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index_Array::Scale
 }
 
 // @f4 0x14243c440  Scaleform/render/Render_MeshCache.h:199
-struct Record
+struct MeshCacheItem
 {
     int unk00;
     int unk04;
@@ -804,7 +804,7 @@ struct Record
     int unk2c;
     int HashKey;
 };
-int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context, const Record* record)
+int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context, const MeshCacheItem* record)
 {
     return record->HashKey;
 }

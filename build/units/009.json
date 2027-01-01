@@ -122310,7 +122310,7 @@
 },
 {
 "address":"0x141df94f0",
-"symbol":"?hkArrayBase_hclTransformSetDefinition_clearAndDeallocate@HeapPointerArray@@QEAAXPEAUMemoryHeap@@@Z",
+"symbol":"?hkArrayBase_hclTransformSetDefinition_clearAndDeallocate@HeapPointerArray@@QEAAXPEAVhkMemoryAllocator@@@Z",
 "size":91
 },
 {
@@ -131106,7 +131106,7 @@
 },
 {
 "address":"0x141dfde70",
-"symbol":"?hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate@LargeElementArray@@QEAAXPEAVBufferAllocator@@@Z",
+"symbol":"?hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate@LargeElementArray@@QEAAXPEAVhkMemoryAllocator@@@Z",
 "size":91
 },
 {

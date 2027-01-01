@@ -3441,7 +3441,7 @@ struct OnStartUpShutDownFunctor { bool bActive; };   // the members used here
 extern "C" void BGSScene_SetSceneActive(void* aObject, unsigned char aFlag);
 
 // The object being updated.  src: reasoned name
-struct Target
+struct BGSScene
 {
     char pad000[0xb8];
     unsigned char m_b8;  // 0xb8
@@ -3449,7 +3449,7 @@ struct Target
 
 // Updates the object when the flag allows it.
 // src: reasoned name
-int TESQuest_OnStartUpShutDownFunctor_operator_call(OnStartUpShutDownFunctor* a1, Target* apScene)
+int TESQuest_OnStartUpShutDownFunctor_operator_call(OnStartUpShutDownFunctor* a1, BGSScene* apScene)
 {
     if (apScene != NULL && (a1->bActive == 0 || (apScene->m_b8 & 1) != 0))
         BGSScene_SetSceneActive(apScene, a1->bActive);

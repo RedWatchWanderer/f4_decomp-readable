@@ -81576,7 +81576,7 @@
 },
 {
 "address":"0x1400ad0e0",
-"symbol":"?NiPoint3_operator_eq@@YA_NPEBUVec3@@0@Z",
+"symbol":"?NiPoint3_operator_eq@@YA_NPEBVNiPoint3@@0@Z",
 "size":37
 },
 {
@@ -96322,7 +96322,7 @@
 },
 {
 "address":"0x1400cbc10",
-"symbol":"?CompareArrays_float@@YA_NAEBUFloatArray@@0AEBUEqualFunctor@@@Z",
+"symbol":"?CompareArrays_float@@YA_NAEBUFloatArray@@0AEBUArrayEqualFunctor_float@@@Z",
 "size":214
 },
 {
@@ -266626,7 +266626,7 @@
 },
 {
 "address":"0x140071a90",
-"symbol":"?BGSProjectile_GetMotionType@ns_BGSProjectile_GetMotionType@@YAIPEBVEffectSetting@1@@Z",
+"symbol":"?BGSProjectile_GetMotionType@ns_BGSProjectile_GetMotionType@@YAIPEBVBGSProjectile@1@@Z",
 "size":12
 },
 {
@@ -266706,12 +266706,12 @@
 },
 {
 "address":"0x140071bd0",
-"symbol":"?BGSDualCastData_IsFlagSet@ns_BGSDualCastData_IsFlagSet@@YA_NPEBVEffectSetting@1@I@Z",
+"symbol":"?BGSDualCastData_IsFlagSet@ns_BGSDualCastData_IsFlagSet@@YA_NPEBVBGSDualCastData@1@I@Z",
 "size":10
 },
 {
 "address":"0x140071be0",
-"symbol":"?BGSExplosion_IsFlagSet@ns_BGSExplosion_IsFlagSet@@YA_NPEBVEffectSetting@1@I@Z",
+"symbol":"?BGSExplosion_IsFlagSet@ns_BGSExplosion_IsFlagSet@@YA_NPEBVBGSExplosion@1@I@Z",
 "size":10
 },
 {

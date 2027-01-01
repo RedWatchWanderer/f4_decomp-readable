@@ -3499,11 +3499,11 @@ void* BGSMenuDisplayObject_GetMenuDisplayObject(HolderB* self)
 
 // @f4 0x140071a90  shared/tesforms/objects/BGSProjectile.h:198
 namespace ns_BGSProjectile_GetMotionType {
-class EffectSetting;
+class BGSProjectile;
 
-uint32_t BGSProjectile_GetMotionType(const EffectSetting* setting)
+uint32_t BGSProjectile_GetMotionType(const BGSProjectile* projectile)
 {
-    return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0xc0) & 0x7f0000;
+    return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(projectile) + 0xc0) & 0x7f0000;
 }
 }   // namespace ns_BGSProjectile_GetMotionType
 
@@ -3664,21 +3664,21 @@ bool TESForm_IsBoundObject()
 
 // @f4 0x140071bd0  shared/magic/BGSDualCastData.h:107
 namespace ns_BGSDualCastData_IsFlagSet {
-class EffectSetting;
+class BGSDualCastData;
 
-bool BGSDualCastData_IsFlagSet(const EffectSetting* setting, uint32_t aeFlag)
+bool BGSDualCastData_IsFlagSet(const BGSDualCastData* dualCastData, uint32_t aeFlag)
 {
-    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x90) & aeFlag) != 0;
+    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(dualCastData) + 0x90) & aeFlag) != 0;
 }
 }   // namespace ns_BGSDualCastData_IsFlagSet
 
 // @f4 0x140071be0  shared/tesforms/objects/BGSExplosion.h:196
 namespace ns_BGSExplosion_IsFlagSet {
-class EffectSetting;
+class BGSExplosion;
 
-bool BGSExplosion_IsFlagSet(const EffectSetting* setting, uint32_t aeFlag)
+bool BGSExplosion_IsFlagSet(const BGSExplosion* explosion, uint32_t aeFlag)
 {
-    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x134) & aeFlag) != 0;
+    return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(explosion) + 0x134) & aeFlag) != 0;
 }
 }   // namespace ns_BGSExplosion_IsFlagSet
 

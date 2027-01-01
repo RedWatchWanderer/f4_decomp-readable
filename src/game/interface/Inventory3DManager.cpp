@@ -3899,7 +3899,7 @@ struct RotationPositionInfo
 template <class T> class GetCurrentRotationPositionFunctor
 {
 public:
-    template <class U> void operator()(U& afCurrent, U afStart, U afFinish, float afPercent) const
+    template <class U> void operator()(RotationPositionInfo& afCurrent, U afStart, U afFinish, float afPercent) const
     {
         afCurrent.kRotation.Slerp(afPercent, afStart.kRotation, afFinish.kRotation);
         afCurrent.kPosition = afStart.kPosition + (afFinish.kPosition - afStart.kPosition) * afPercent;

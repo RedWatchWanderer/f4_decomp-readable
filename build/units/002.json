@@ -70545,7 +70545,7 @@
 },
 {
 "address":"0x1425f6460",
-"symbol":"?std_Ref_count_base_Get_uses@@YAHPEBURecord@@@Z",
+"symbol":"?std_Ref_count_base_Get_uses@@YAHPEBU_Ref_count_base@@@Z",
 "size":4
 },
 {
@@ -95127,7 +95127,7 @@
 },
 {
 "address":"0x142621120",
-"symbol":"?std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_MediaImage@ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_MediaImage@@YAXPEAURecord@1@0@Z",
+"symbol":"?std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_MediaImage@ns_std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_MediaImage@@YAXPEAUMediaImage@1@0@Z",
 "size":212
 },
 {
@@ -140979,7 +140979,7 @@
 },
 {
 "address":"0x1427980a0",
-"symbol":"?BSTScatterTableEntry_operator_assign_TargetList@@YAPEAURecord@@PEAU1@PEBU1@@Z",
+"symbol":"?BSTScatterTableEntry_operator_assign_TargetList@@YAPEAUBSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList@@PEAU1@PEBU1@@Z",
 "size":56
 },
 {
@@ -169508,7 +169508,7 @@
 },
 {
 "address":"0x1426a31f0",
-"symbol":"?std_Alloc_construct_Fn_MediaLink@Allocator@ns_std_Alloc_construct_Fn_MediaLink@@QEAAXPEAXPEAUElem@2@AEBU32@@Z",
+"symbol":"?std_Alloc_construct_Fn_MediaLink@Allocator@ns_std_Alloc_construct_Fn_MediaLink@@QEAAXPEAXPEAUMediaLink@2@AEBU32@@Z",
 "size":83
 },
 {
@@ -219170,7 +219170,7 @@
 },
 {
 "address":"0x1428c7a50",
-"symbol":"?CreateUniqueMaterialFunctor_operator_call@ns_CreateUniqueMaterialFunctor_operator_call@@YAIPEAXPEAUSource@1@@Z",
+"symbol":"?CreateUniqueMaterialFunctor_operator_call@ns_CreateUniqueMaterialFunctor_operator_call@@YAIPEAXPEAUBSGeometry@1@@Z",
 "size":35
 },
 {

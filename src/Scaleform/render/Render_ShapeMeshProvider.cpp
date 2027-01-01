@@ -4907,13 +4907,13 @@ struct LogInfo
     uint32_t unknown000;
 };
 
-struct Logger
+struct Log
 {
     virtual void unknown000();
     virtual void LogMessageVarg(LogInfo* info, const char* format, va_list args);
 };
 
-void Scaleform_Log_LogWarning(Logger* object, const char* format, ...)
+void Scaleform_Log_LogWarning(Log* object, const char* format, ...)
 {
     LogInfo info;
     info.unknown000 = 0x21000;

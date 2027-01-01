@@ -2274,13 +2274,14 @@ struct SharedPtrField {
     void* pPtr;
 };
 
-struct Record {
+// BSTScatterTableEntry<BSFixedString,BSTSmartPointer<BSScript::Internal::EventRelay::TargetList,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage>
+struct BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList {
     RefStringField Key;    // 0x00
     SharedPtrField Value;   // 0x08
     uint64_t pNext;          // 0x10
 };
 
-Record* BSTScatterTableEntry_operator_assign_TargetList(Record* self, const Record* src) {
+BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* BSTScatterTableEntry_operator_assign_TargetList(BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* self, const BSTScatterTableEntry_BSFixedString_BSTSmartPointer_TargetList* src) {
     self->Key.BSFixedString_operator_assign(src->Key);
     self->Value.BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(src->Value);
     self->pNext = src->pNext;

@@ -17702,7 +17702,7 @@
 },
 {
 "address":"0x140c12330",
-"symbol":"?PipboyInventoryData_lambda_c82a2352_operator_call@ns_PipboyInventoryData_lambda_c82a2352_operator_call@@YAHPEAUModifier@1@PEAUSource@1@H@Z",
+"symbol":"?PipboyInventoryData_lambda_c82a2352_operator_call@ns_PipboyInventoryData_lambda_c82a2352_operator_call@@YAHPEAUModifier@1@PEAUTESForm@1@H@Z",
 "size":229
 },
 {
@@ -21748,14 +21748,14 @@
 "?SuperStimpakObject_pForm@ns_PipboyInventoryData_GetItemIconID@@3PEAUForm@1@EA":"0x1459dcbe8",
 "?SuperStimpakObject_pForm@ns_PipboyInventoryData_GetItemIconID@@3PEAUTESForm@1@EA":"0x1459dcbe8",
 "?TESContainer_ForEachContainerObject_lambda_02fc1470@ns_PipboyInventoryData_GetComparisonItems@@YAXPEAVTESContainer@1@AEAUUnknown_Adapter@1@@Z":"0x140c16420",
-"?TESContainer_ForEachContainerObject_lambda_02fc1470@ns_TESObjectREFR_ForEachInventoryItem_lambda_b561313f@@YAXPEAUManager@1@PEAUPair@1@@Z":"0x140c16420",
+"?TESContainer_ForEachContainerObject_lambda_02fc1470@ns_TESObjectREFR_ForEachInventoryItem_lambda_b561313f@@YAXPEAUTESContainer@1@PEAUPair@1@@Z":"0x140c16420",
 "?TESContainer_ForEachContainerObject_lambda_3689ff35@ns_PipboyInventoryData_Populate@@YAXPEAXPEAUPendingAdd@1@@Z":"0x140c164b0",
 "?TESContainer_ForEachContainerObject_lambda_3689ff35@ns_TESObjectREFR_ForEachInventoryItem_lambda_54ba5e51@@YAXPEAUManager@1@PEAUPair@1@@Z":"0x140c164b0",
 "?TESContainer_IsGold@ns_PipboyInventoryData_InitializeItem@@YA_NPEAUTESForm@1@@Z":"0x14014f320",
 "?TESObjectREFR_HasContainer@ns_PipboyInventoryData_GetComparisonItems@@YAPEAVTESContainer@1@PEAVTESObjectREFR@1@@Z":"0x1404011f0",
 "?TESObjectREFR_HasContainer@ns_PipboyInventoryData_Populate@@YAPEAXPEAUInventorySources@1@@Z":"0x1404011f0",
 "?TESObjectREFR_HasContainer@ns_TESObjectREFR_ForEachInventoryItem_lambda_54ba5e51@@YAPEAUManager@1@XZ":"0x1404011f0",
-"?TESObjectREFR_HasContainer@ns_TESObjectREFR_ForEachInventoryItem_lambda_b561313f@@YAPEAUManager@1@XZ":"0x1404011f0",
+"?TESObjectREFR_HasContainer@ns_TESObjectREFR_ForEachInventoryItem_lambda_b561313f@@YAPEAUTESContainer@1@XZ":"0x1404011f0",
 "?TESObjectREFR_RegisterInventoryEventSink@ns_PipboyInventoryData_Populate@@YAXPEAUInventorySources@1@PEAUEventSink@1@@Z":"0x1403fb380",
 "?TableId_Lookup@ns_PipboyInventoryData_RemoveItem@@YAXPEAUTableId@1@@Z":"0x1401a3530",
 "?UnarmedPlayerWeapon_DO_pForm@ns_PipboyInventoryData_Populate@@3PEAXEA":"0x1459dcd70",
@@ -240783,7 +240783,7 @@
 },
 {
 "address":"0x1413b66d0",
-"symbol":"?BSScript_NativeFunction0_BGSScene_bool_ctor@ns_BSScript_NativeFunction0_BGSScene_bool_ctor@@YAPEAUFunction@1@PEAU21@PEAX11AEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"symbol":"?BSScript_NativeFunction0_BGSScene_bool_ctor@ns_BSScript_NativeFunction0_BGSScene_bool_ctor@@YAPEAUBSScript_NativeFunction0_BGSScene_bool@1@PEAU21@PEAX11AEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "size":117
 },
 {

@@ -105183,7 +105183,7 @@
 },
 {
 "address":"0x14243c440",
-"symbol":"?Scaleform_Render_MeshCacheItem_HashFunctor_operator_call@@YAHPEBXPEBURecord@@@Z",
+"symbol":"?Scaleform_Render_MeshCacheItem_HashFunctor_operator_call@@YAHPEBXPEBUMeshCacheItem@@@Z",
 "size":4
 },
 {
@@ -113703,7 +113703,7 @@
 },
 {
 "address":"0x1421d8580",
-"symbol":"?Scaleform_Log_LogWarning@@YAXPEAULogger@@PEBDZZ",
+"symbol":"?Scaleform_Log_LogWarning@@YAXPEAULog@@PEBDZZ",
 "size":51
 },
 {

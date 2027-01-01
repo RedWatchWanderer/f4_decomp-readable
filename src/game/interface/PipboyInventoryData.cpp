@@ -4078,7 +4078,7 @@ struct ActorValue
     void* pDAMAGE_RESISTANCE;
 };
 
-struct Source
+struct TESForm
 {
     char pad00[0x20];
     void* key;
@@ -4109,7 +4109,7 @@ Handle BGSObjectInstance_ctor_TESForm(void* source, void* extra) throw();
 ActorValue* BSTSingletonImplicit_ActorValue_QInstance() throw();
 uint32_t InventoryUserUIUtils_GetDamageTypePosition_BGSDamageType(void* source) throw();
 
-int PipboyInventoryData_lambda_c82a2352_operator_call(Modifier* self, Source* apForm, int aValue)
+int PipboyInventoryData_lambda_c82a2352_operator_call(Modifier* self, TESForm* apForm, int aValue)
 {
     Handle damageTypeInstance = BGSObjectInstance_ctor_TESForm(apForm, 0);
     float total = (float)aValue;

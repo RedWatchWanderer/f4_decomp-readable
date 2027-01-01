@@ -374,15 +374,6 @@ void hkArrayBase_hclSimClothData_ptr::hkArrayBase_hclSimClothData_clearAndDeallo
 }   // namespace ns_hkArrayBase_hclSimClothData_clearAndDeallocate
 
 // @f4 0x141df94f0  Havok/common/base/container/array/hkarray.inl:169
-// The heap interface the array frees its block through.
-struct MemoryHeap
-{
-    virtual ~MemoryHeap();
-    virtual void* Allocate(size_t size, uint32_t alignment);
-    virtual void* Reallocate(void* block, size_t size, uint32_t alignment);
-    virtual void ContainsBlockImpl();
-    virtual void bufFree(void* block, uint32_t size);
-};
 
 // A dynamic array of pointers whose block comes from a caller-supplied heap. The top bit of the
 // capacity word marks a block the array does not own.
@@ -392,11 +383,11 @@ struct HeapPointerArray
     uint32_t size;      // 08
     int32_t capacity;   // 0C
 
-    void hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(MemoryHeap* heap);
+    void hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(hkMemoryAllocator* heap);
 };
 
 // Empties the array and returns its block to the heap when the array owns it.
-void HeapPointerArray::hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(MemoryHeap* heap)
+void HeapPointerArray::hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(hkMemoryAllocator* heap)
 {
     size = 0;
     if (capacity >= 0) {
