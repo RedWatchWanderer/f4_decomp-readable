@@ -1038,25 +1038,26 @@ uint64_t BShkbAnimationGraph_SyncNonTransControllers(uint64_t, uint64_t);
 
 void BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
 {
+    fields::BShkbAnimationGraph* pThis = reinterpret_cast<fields::BShkbAnimationGraph*>(self);
     if (apResults != 0) {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x390);
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(value141);
+        const uint64_t value141 = reinterpret_cast<const uint64_t&>(pThis->pOutput);
+        const uint64_t value211 = reinterpret_cast<const uint64_t&>(reinterpret_cast<hkbGeneratorOutput*>(value141)->m_tracks);
         *reinterpret_cast<uint32_t*>(value211 + 0x38) = 0x3f800000;
-        const uint64_t value311 = *reinterpret_cast<const uint64_t*>(self + 0x390);
+        const uint64_t value311 = reinterpret_cast<const uint64_t&>(pThis->pOutput);
         BShkbAnimationGraph_SyncNonTransControllers(self, value311);
     }
-    const uint16_t value431 = *reinterpret_cast<const uint16_t*>(self + 0x3c0);
+    const uint16_t value431 = pThis->usNumBones;
     BShkbAnimationGraph_InterpPose(self, static_cast<uint32_t>(value431), 0);
     const uint64_t callResult671 = reinterpret_cast<BSIRagdollDriver*>(self)->IsPhysicsDrivenImpl();
     if (static_cast<uint8_t>(callResult671) != 0) {
         return;
     } else {
-        const uint16_t value771 = *reinterpret_cast<const uint16_t*>(self + 0x3c0);
+        const uint16_t value771 = pThis->usNumBones;
         if (static_cast<uint16_t>(static_cast<uint32_t>(value771)) == 0) {
             return;
         } else {
-            const uint64_t value891 = *reinterpret_cast<const uint64_t*>(self + 0x1f8);
-            const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value891);
+            const uint64_t value891 = reinterpret_cast<const uint64_t&>(pThis->CharacterInstance_m_generatorOutput);
+            const uint64_t value1071 = reinterpret_cast<const uint64_t&>(reinterpret_cast<hkbGeneratorOutput*>(value891)->m_tracks);
             const int16_t value1171 = *reinterpret_cast<const int16_t*>(value1071 + 0x34);
             BShkbUtils_SyncSceneGraphs((static_cast<uint64_t>(static_cast<int64_t>(value1171)) + value1071), self + 0x2a0, static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value771))), self + 0x360);
             return;
@@ -12593,7 +12594,7 @@ extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 // src: REASONED retains the source name and initializes the accompanying fields.
 uint8_t* InitializeRetainedNameAndMetadataAt8(uint8_t* fields, const uintptr_t* aKey, const uint32_t* aValue) {
     BSFixedString_ctor_2(fields, aKey);
-    *reinterpret_cast<uint32_t*>(fields + 8) = *aValue;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,float>*>(fields)->Value) = *aValue;
     return fields;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_float_ctor
@@ -13178,21 +13179,35 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_ctor_SavedLayer
 
 // @f4 0x141631b90  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_SavedLookAtModifierData {
+namespace BShkbUtils
+{
+struct SavedLookAtModifierData
+{
+    uint8_t bPrevLookAtTarget; // +0x0
+    uint8_t bTargetOutsideLimitsPrev; // +0x1
+    uint8_t bUseCustomRefPose; // +0x2
+    char pad3[0x1];
+    uint32_t fRefPoseGain; // +0x4
+    uint8_t bSnapToTarget; // +0x8
+};
+}
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t BSTArray_ctor_BShkbAnimationGraph(uint64_t, uint64_t);
 
 uint64_t BSTScatterTableEntry_ctor_SavedLookAtModifierData(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
+    BShkbUtils::SavedLookAtModifierData* pSavedLookAtModifierData = reinterpret_cast<BShkbUtils::SavedLookAtModifierData*>(aValue);
     BSFixedString_ctor_2(self, aKey);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(aValue);
+    const uint8_t value2 = pSavedLookAtModifierData->bPrevLookAtTarget;
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(aValue + 0x1);
+    const uint8_t value4 = pSavedLookAtModifierData->bTargetOutsideLimitsPrev;
     *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    const uint8_t value6 = *reinterpret_cast<const uint8_t*>(aValue + 0x2);
+    const uint8_t value6 = pSavedLookAtModifierData->bUseCustomRefPose;
     *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aValue + 0x4);
+    const uint32_t value8 = pSavedLookAtModifierData->fRefPoseGain;
     *reinterpret_cast<uint32_t*>(self + 0xc) = value8;
-    const uint8_t value10 = *reinterpret_cast<const uint8_t*>(aValue + 0x8);
+    const uint8_t value10 = pSavedLookAtModifierData->bSnapToTarget;
     *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value10));
     BSTArray_ctor_BShkbAnimationGraph(self + 0x18, aValue + 0x10);
     BSTArray_ctor_BShkbAnimationGraph(self + 0x38, aValue + 0x30);
@@ -14146,13 +14161,22 @@ void* hkStringMap_int_hkContainerHeapAllocator_ctor(void* object)
 
 // @f4 0x1416330f0
 namespace ns_BShkbUtils_ClipGeneratorSaveData_ctor_BShkbAnimationGraph {
+namespace BShkbUtils
+{
+struct ClipGeneratorSaveData
+{
+    char pad0[0x8];
+    int32_t fClipLocalTime; // +0x8
+};
+}
+
 void BSFixedString_ctor_2(void*, void*);
 
 void* BShkbUtils_ClipGeneratorSaveData_ctor_BShkbAnimationGraph(void* apArg1, void* apArg2)
 {
     BSFixedString_ctor_2(apArg1, apArg2);
-    int32_t value = *(int32_t*)((uint8_t*)apArg2 + 8);
-    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
+    int32_t value = reinterpret_cast<BShkbUtils::ClipGeneratorSaveData*>(apArg2)->fClipLocalTime;
+    reinterpret_cast<int32_t&>(reinterpret_cast<BShkbUtils::ClipGeneratorSaveData*>(apArg1)->fClipLocalTime) = value;
     return apArg1;
 }
 }   // namespace ns_BShkbUtils_ClipGeneratorSaveData_ctor_BShkbAnimationGraph

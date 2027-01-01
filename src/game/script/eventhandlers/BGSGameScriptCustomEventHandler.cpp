@@ -122,6 +122,15 @@ CustomEventHandler::CustomEventHandler() {
 
 // @f4 0x141312a60  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:485
 namespace ns_GameScript_CustomEventHandler_dtor {
+namespace GameScript
+{
+struct CustomEventHandler
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+
 void BSTScatterTableBase_dtor_CustomEventRelay(char*);
 extern char GameScript_CustomEventHandler_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
@@ -131,7 +140,7 @@ void GameScript_CustomEventHandler_dtor(char* self)
 {
     *reinterpret_cast<char**>(((self + 0x28) - 0x28)) = GameScript_CustomEventHandler_vftable;
     BSTScatterTableBase_dtor_CustomEventRelay((self + 0x28));
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
+    char* value2 = reinterpret_cast<GameScript::CustomEventHandler*>(self)->pVM;
     if (value2 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
         if (interlockedDecrement == 0) {

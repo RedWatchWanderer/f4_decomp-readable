@@ -432,17 +432,18 @@ extern float NiPoint3_ZERO_z;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float PlayerCamera_Get1stPersonCameraPosition(char* self, char* arPosition)
 {
-    char* pstate = *reinterpret_cast<char**>((self + 0xE0));
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arPosition);
+    char* pstate = reinterpret_cast<char*&>(reinterpret_cast<PlayerCamera*>(self)->CameraStatesA[0]);
     if (pstate != 0) {
         char* value5 = *reinterpret_cast<char**>(pstate);
         return (*reinterpret_cast<float (***)(char*)>(pstate))[13](pstate);
     }
     float value2 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(arPosition) = value2;
+    pNiPoint3->x = value2;
     float value3 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((arPosition + 0x4)) = value3;
+    pNiPoint3->y = value3;
     float value4 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>((arPosition + 0x8)) = value4;
+    pNiPoint3->z = value4;
     return value4;
 }
 }   // namespace ns_PlayerCamera_Get1stPersonCameraPosition

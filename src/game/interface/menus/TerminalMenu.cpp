@@ -76,6 +76,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "types/ButtonEvent.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace HackingGame { class WordBucket; }
@@ -1247,7 +1248,7 @@ extern char* UserEvents_QActivate_ActivateStr;
 extern uint32_t UserEvents_QActivate_local_static_guard;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
+bool TerminalMenu_CanHandleWhenDisabled(char* self, ButtonEvent* apEvent)
 {
     uint32_t value1 = UserEvents_QActivate_local_static_guard;
     if ((value1 & 1) == 0) {
@@ -1257,7 +1258,7 @@ bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
         atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
     }
     char* value6 = UserEvents_QActivate_ActivateStr;
-    char* value7 = *reinterpret_cast<char**>((apEvent + 0x28));
+    char* value7 = reinterpret_cast<char*&>(apEvent->strUserEvent);
     bool value8 = value7 == value6;
     return value8;
 }
@@ -4983,16 +4984,26 @@ WordBucket* HackingGame_WordBucket_ctor(WordBucket* object, void* auiID)
 
 // @f4 0x140bd1000
 namespace ns_HackingGame_WordMapping_ctor_TerminalMenu {
+namespace HackingGame
+{
+struct WordMapping
+{
+    char pad0[0x8];
+    unsigned int uiPosition; // +0x8
+    char bRemoved; // +0xC
+};
+}
+
 void BSFixedStringCS_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* HackingGame_WordMapping_ctor_TerminalMenu(char* self, char* arg1)
 {
     BSFixedStringCS_ctor_2(self);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
-    *reinterpret_cast<uint32_t*>((self + 0x8)) = value2;
-    uint8_t value3 = *((arg1 + 0xC));
-    *((self + 0xC)) = value3;
+    uint32_t value2 = reinterpret_cast<HackingGame::WordMapping*>(arg1)->uiPosition;
+    reinterpret_cast<HackingGame::WordMapping*>(self)->uiPosition = value2;
+    uint8_t value3 = reinterpret_cast<HackingGame::WordMapping*>(arg1)->bRemoved;
+    reinterpret_cast<HackingGame::WordMapping*>(self)->bRemoved = value3;
     return self;
 }
 }   // namespace ns_HackingGame_WordMapping_ctor_TerminalMenu

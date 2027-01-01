@@ -1156,9 +1156,9 @@ void BGSSaveLoadChangesMap_RemoveChanges(char*, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadGame_ClearChanges(char* self, uint32_t aiFormID)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x350));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<BGSSaveLoadGame*>(self)->pChangesMap);
     BGSSaveLoadChangesMap_RemoveChanges(value1, aiFormID);
-    char* value3 = *reinterpret_cast<char**>((self + 0x358));
+    char* value3 = reinterpret_cast<char*&>(reinterpret_cast<BGSSaveLoadGame*>(self)->pOldChangesMap);
     if (value3 != 0) {
         BGSSaveLoadChangesMap_RemoveChanges(value3, aiFormID);
     }
@@ -1829,10 +1829,10 @@ void BGSSaveLoadGame::BGSSaveLoadGame_IsFormIDInUse()
 char* BGSSaveLoadChangesMap_GetChangeBuffer(char*, uint64_t*, uint32_t);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-bool BGSSaveLoadGame_IsFormUnloaded(char* self, uint32_t aiFormID)
+bool BGSSaveLoadGame_IsFormUnloaded(BGSSaveLoadGame* self, uint32_t aiFormID)
 {
     uint64_t out1;
-    char* value1 = *reinterpret_cast<char**>((self + 0x350));
+    char* value1 = reinterpret_cast<char*&>(self->pChangesMap);
     char* result2 = BGSSaveLoadChangesMap_GetChangeBuffer(value1, &out1, aiFormID);
     char* value3 = *reinterpret_cast<char**>(result2);
     bool value4 = value3 != 0;

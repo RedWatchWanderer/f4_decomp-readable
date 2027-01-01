@@ -1147,6 +1147,7 @@ namespace PendingHeadTrackQueue
 // @f4 0x140e615a0  game/ai/AIProcess_High.cpp:8698
 void PendingHeadTrackQueue_DoLookAt(MiddleHighProcessData* apData, layout::Actor* apActor, uint64_t arTarget)
 {
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arTarget);
     const uint8_t value1 = apData->bLookAt;
     if (value1 == 0) {
         return;
@@ -1166,11 +1167,11 @@ void PendingHeadTrackQueue_DoLookAt(MiddleHighProcessData* apData, layout::Actor
     if (value4 == 0) {
         return;
     }
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arTarget);
+    const uint32_t value5 = reinterpret_cast<const uint32_t&>(pNiPoint3->x);
     *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.x) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arTarget + 0x4);
+    const uint32_t value7 = reinterpret_cast<const uint32_t&>(pNiPoint3->y);
     *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.y) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arTarget + 0x8);
+    const uint32_t value9 = reinterpret_cast<const uint32_t&>(pNiPoint3->z);
     *reinterpret_cast<uint32_t*>(&apData->LookAtLocation.z) = value9;
 }
 
@@ -1488,18 +1489,27 @@ void LoadGame_QueuedDialogType(QueuedDialogueType* arData, Reader* apLoadGameBuf
 
 // @f4 0x140e62660  game/ai/AIProcess_High.cpp:597
 namespace ns_SaveGame_QueuedDialogType {
+struct QueuedDialogueType
+{
+    char pad0[0x8];
+    uint64_t pTopic; // +0x8
+    uint64_t pInfo; // +0x10
+    uint64_t pTarget; // +0x18
+};
+
 uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 uint64_t BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint32_t);
 
 void SaveGame_QueuedDialogType(uint64_t arData, uint64_t apSaveGameBuffer)
 {
+    QueuedDialogueType* pQueuedDialogueType = reinterpret_cast<QueuedDialogueType*>(arData);
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arData, 4, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arData + 0x4, 4, 4, 0);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arData + 0x8);
+    const uint64_t value3 = pQueuedDialogueType->pTopic;
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value3, 0);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
+    const uint64_t value5 = pQueuedDialogueType->pInfo;
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value5, 0);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arData + 0x18);
+    const uint64_t value7 = pQueuedDialogueType->pTarget;
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value7, 0);
 }
 }   // namespace ns_SaveGame_QueuedDialogType

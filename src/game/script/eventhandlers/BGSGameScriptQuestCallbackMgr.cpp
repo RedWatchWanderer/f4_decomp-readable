@@ -3002,9 +3002,9 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableDefaultKVStorage_dtor_WaitingOnProcessEventScripts(char* self)
+void BSTScatterTableDefaultKVStorage_dtor_WaitingOnProcessEventScripts(BSTScatterTableDefaultKVStorage<unsigned int,BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnProcessEventScripts,BSTSmartPointerIntrusiveRefCount> >* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    char* value1 = reinterpret_cast<char*&>(self->Value);
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
@@ -3070,9 +3070,9 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableDefaultKVStorage_dtor_WaitingOnQuestStartScripts(char* self)
+void BSTScatterTableDefaultKVStorage_dtor_WaitingOnQuestStartScripts(BSTScatterTableDefaultKVStorage<unsigned int,BSTSmartPointer<GameScript::QuestMgrInternal::WaitingOnQuestStartScripts,BSTSmartPointerIntrusiveRefCount> >* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    char* value1 = reinterpret_cast<char*&>(self->Value);
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {

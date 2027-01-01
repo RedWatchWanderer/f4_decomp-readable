@@ -223,6 +223,17 @@ int FaceGenData::FindLayer(const ID* apLayer)
 
 // @f4 0x140687a00  shared/facegen/BSFaceGenUtils.cpp:3661
 namespace ns_BSFaceGenUtils_FaceGenData_Reset {
+namespace BSFaceGenUtils
+{
+struct FaceGenData
+{
+    char pad0[0x30];
+    unsigned int LayerCount; // +0x30
+    char pad34[0x200];
+    unsigned int Stamp; // +0x234
+};
+}
+
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -236,8 +247,8 @@ public:
 
 void BSFaceGenUtils_FaceGenData_Reset(uint64_t self)
 {
-    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0x234) = 0;
+    reinterpret_cast<BSFaceGenUtils::FaceGenData*>(self)->LayerCount = 0;
+    reinterpret_cast<BSFaceGenUtils::FaceGenData*>(self)->Stamp = 0;
     const uint64_t callResult411 = memset_2((self + 0x34), 0, 0x200);
     uint64_t loopValue1 = callResult411;
     uint64_t loopValue2 = (self + 8);
@@ -2487,7 +2498,7 @@ extern unsigned char bted[];
 void BSFaceGenUtils_RemoveHairHighlight_BSTriShape(uint64_t apHair)
 {
     if (apHair != 0) {
-        const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apHair + 0x138);
+        const uint64_t pprop = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSTriShape*>(apHair)->spProperties[1]);
         if (pprop != 0) {
             const uint8_t value261 = *reinterpret_cast<const uint8_t*>(pprop + 0x30);
             if (!((value261 & 2) <= 0)) {
@@ -3735,7 +3746,7 @@ extern unsigned char bted[];
 
 uint32_t BSFaceGenUtils_lambda_3c0bff4e_helper_func_cdecl(uint64_t apGeometry)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSGeometry*>(apGeometry)->spProperties[1]);
     if (value1 == 0) {
         return BSVisit::Continue;
     }

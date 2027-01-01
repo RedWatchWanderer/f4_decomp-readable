@@ -64,6 +64,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_TESForm.h"
 #include "BSTArray.inl"
+#include "types/WorkshopMenuGeometry.h"
 
 // @f4 0x140beddf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -7093,11 +7094,11 @@ void SimpleAnimationGraphManagerHolder_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void WorkshopMenuGeometry_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x28));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<WorkshopMenuGeometry*>(self)->spDisplay3DRoot);
     if (value1 != 0) {
         reinterpret_cast<NiRefObject*>(value1)->DecRefCount();
     }
-    char* value5 = *reinterpret_cast<char**>((self + 0x20));
+    char* value5 = reinterpret_cast<char*&>(reinterpret_cast<WorkshopMenuGeometry*>(self)->spdbGlass);
     if (value5 != 0) {
         reinterpret_cast<NiRefObject*>(value5)->DecRefCount();
     }

@@ -4705,6 +4705,7 @@ void TESObjectREFR::SetLinkedRef(TESObjectREFR * apRef, BGSKeyword * apKeyword)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apRef;
+    ::TESObjectREFR* pTESObjectREFR = reinterpret_cast<::TESObjectREFR*>(a1);
     uint8_t * a2 = (uint8_t *)apKeyword;
     bool v1;
 
@@ -4724,9 +4725,9 @@ void TESObjectREFR::SetLinkedRef(TESObjectREFR * apRef, BGSKeyword * apKeyword)
                     ((BGSDynamicPersistenceManager *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager))->DemoteReference((TESObjectREFR *)(this_00), (TESForm *)(self), false);
                 }
             }
-            if ((a1 != nullptr) && (!bit_14(*(uint32_t *)(a1 + 0x10)) || (*(int64_t *)(a1 + 0xe0) == pSplineEndpointMarker))) {
+            if ((a1 != nullptr) && (!bit_14(pTESObjectREFR->iFormFlags) || (reinterpret_cast<int64_t&>(pTESObjectREFR->data.pObjectReference) == pSplineEndpointMarker))) {
                 home_10 = hthis;
-                ExtraDataList_AddLinkedRefChild(*(uint8_t **)(a1 + 0x100),(uint8_t)(&home_10),a2);
+                ExtraDataList_AddLinkedRefChild(reinterpret_cast<uint8_t *&>(pTESObjectREFR->spExtraList),(uint8_t)(&home_10),a2);
                 v1 = ((TESObjectREFR *)(a1))->GetPermanentlyPersistent();
                 if (!v1) {
                     v1 = ExtraLinkedRef::IsTransientLinkedRefKeyword((BGSKeyword const *)(a2));

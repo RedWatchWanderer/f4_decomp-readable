@@ -822,6 +822,22 @@ namespace Scaleform
 // @f4 0x142146fa0  Scaleform/render/render_buffer.h:161
 namespace ns_Scaleform_Render_RenderTarget_ctor {
 // rewrite: vol (insights L0646)
+namespace Scaleform
+{
+namespace Render
+{
+struct RenderTarget
+{
+    char pad0[0x18];
+    uint64_t pManager; // +0x18
+    uint64_t pRenderTargetData; // +0x20
+    unsigned long BufferSize_Width; // +0x28
+    char pad2C[0x10];
+    int ViewRect_y2; // +0x3C
+};
+}
+}
+
 
 // src: PC_PDB_2019 0x142146fa0 (declaration types; members are read and written at byte offsets)
 
@@ -837,20 +853,21 @@ struct Vol_8_uint32_t
 
 uint64_t Scaleform_Render_RenderTarget_ctor(uint8_t* self, uint64_t manager, uint32_t type, uint8_t* bufferSize)
 {
+    Scaleform::Render::RenderTarget* pThis = reinterpret_cast<Scaleform::Render::RenderTarget*>(self);
     *(uint32_t*)(self + 0x10) = type;
-    *(uint64_t*)(self + 0x18) = manager;
+    pThis->pManager = manager;
     *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
     ((Vol_8_uint32_t*)(self))->f = 1;
-    *(uint64_t*)(self + 0x20) = (uint64_t)0;
+    pThis->pRenderTargetData = (uint64_t)0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_Render_RenderBuffer_vftable;
     uint32_t t0 = *(uint32_t*)(bufferSize + 0x4);
-    *(uint32_t*)(self + 0x28) = *(uint32_t*)(bufferSize);
+    pThis->BufferSize_Width = *(uint32_t*)(bufferSize);
     ((uint32_t*)(self + 0x2c))[0] = t0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_Render_RenderTarget_vftable;
     uint32_t t1 = *(uint32_t*)(bufferSize + 0x4);
     ((uint32_t*)(self + 0x38))[0] = *(uint32_t*)(bufferSize);
     *(uint64_t*)(self + 0x30) = (uint64_t)0;
-    *(uint32_t*)(self + 0x3c) = t1;
+    pThis->ViewRect_y2 = t1;
     return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_Render_RenderTarget_ctor
@@ -2660,6 +2677,21 @@ void Scaleform_Render_RenderTarget_dtor(RenderTarget* apArg1)
 
 // @f4 0x142148260
 namespace ns_Scaleform_Render_D3D1x_ShaderManager_dtor {
+namespace Scaleform
+{
+namespace Render
+{
+namespace D3D1x
+{
+struct ShaderManager
+{
+    char pad0[0x37160];
+    __int64 pDevice; // +0x37160
+};
+}
+}
+}
+
 struct IUnknown {
     virtual void QueryInterface();
     virtual void AddRef();
@@ -2684,7 +2716,7 @@ void Scaleform_Render_D3D1x_ShaderManager_dtor(__int64 obj)
 {
     __int64 ptr3;
     __int64 ptr5;
-    __int64 ptr = *(__int64*)(obj + 0x37160);
+    __int64 ptr = reinterpret_cast<Scaleform::Render::D3D1x::ShaderManager*>(obj)->pDevice;
     if (ptr != 0) {
         ((IUnknown*)ptr)->Release();
     }
@@ -7365,9 +7397,9 @@ Scaleform::Ptr<Scaleform::Render::D3D1x::TextureManager>::GetPtr() const
 }
 
 // Required target symbol for this claim.
-void* Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr(const void* pThis)
+void* Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr(const Scaleform::Ptr<Scaleform::Render::D3D1x::TextureManager>* pThis)
 {
-    return *reinterpret_cast<void* const*>(pThis);
+    return reinterpret_cast<void* const&>(pThis->pObject);
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr
 
@@ -11595,23 +11627,45 @@ void* Scaleform_Render_D3D1x_RenderSync_SetFence(RenderSync* apArg1)
 }   // namespace ns_Scaleform_Render_D3D1x_RenderSync_SetFence
 
 // @f4 0x1421506e0  Scaleform/render/render_shader.h:794
+namespace Scaleform
+{
+namespace Render
+{
+namespace D3D1x
+{
+struct ShaderInterface
+{
+    char pad0[0x1118];
+    uint8_t UniformSet_24; // +0x1118
+    char pad1119[0x7];
+    uint64_t Textures_0; // +0x1120
+    uint64_t Textures_1; // +0x1128
+    uint64_t Textures_2; // +0x1130
+    uint64_t Textures_3; // +0x1138
+    char PrimitiveOpen; // +0x1140
+};
+}
+}
+}
+
 extern uint64_t Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFillType(void);
 extern void Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader(uint64_t, uint64_t, uint64_t);
 
 int64_t Scaleform_Render_StaticShaderManager_SetFill(uint64_t self,uint64_t fillType,uint64_t fillFlags,uint64_t batchType,uint64_t pvf,int64_t psi)
 {
+  Scaleform::Render::D3D1x::ShaderInterface* pShaderInterface = reinterpret_cast<Scaleform::Render::D3D1x::ShaderInterface*>(psi);
   uint32_t primitiveFillType = (uint32_t)Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFillType();
   Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader((uint64_t)(psi), (uint64_t)(primitiveFillType), (uint64_t)(pvf));
-  if (*(char *)(psi + 0x1140) == '\0') {
-    *(uint8_t *)(psi + 0x1140) = 1;
+  if (pShaderInterface->PrimitiveOpen == '\0') {
+    pShaderInterface->PrimitiveOpen = 1;
     *(uint64_t *)(psi + 0x1100) = 0;
     *(uint64_t *)(psi + 0x1108) = 0;
     *(uint64_t *)(psi + 0x1110) = 0;
-    *(uint8_t *)(psi + 0x1118) = 0;
-    *(uint64_t *)(psi + 0x1120) = 0;
-    *(uint64_t *)(psi + 0x1128) = 0;
-    *(uint64_t *)(psi + 0x1130) = 0;
-    *(uint64_t *)(psi + 0x1138) = 0;
+    pShaderInterface->UniformSet_24 = 0;
+    pShaderInterface->Textures_0 = 0;
+    pShaderInterface->Textures_1 = 0;
+    pShaderInterface->Textures_2 = 0;
+    pShaderInterface->Textures_3 = 0;
   }
   return psi + 0x1150;
 }
@@ -12685,9 +12739,26 @@ void Scaleform_Render_HAL_applyBlendModeEnableImpl() {
 
 // @f4 0x142152a20  Scaleform/render/d3d1x/D3D1x_HAL.cpp:450
 
+namespace Scaleform
+{
+namespace Render
+{
+namespace D3D1x
+{
+struct HAL
+{
+    char pad0[0x38690];
+    ID3D11DeviceContext * pDeviceContext; // +0x38690
+    char pad38698[0x510];
+    unsigned int CurrentConstantBuffer; // +0x38BA8
+};
+}
+}
+}
+
 void Scaleform_Render_D3D1x_HAL_applyRasterModeImpl(int64_t self,int mode)
 {
-                     (*(ID3D11DeviceContext **)(self + 0x38690))->RSSetState((ID3D11RasterizerState *)(*(uint64_t *)(self + 0x38b50 + (int64_t)mode * 8)));
+                     (reinterpret_cast<Scaleform::Render::D3D1x::HAL*>(self)->pDeviceContext)->RSSetState((ID3D11RasterizerState *)(*(uint64_t *)(self + 0x38b50 + (int64_t)mode * 8)));
 }
 
 // @f4 0x142152b50  Scaleform/render/Render_HAL.h:753
@@ -13053,7 +13124,7 @@ void ScaleformRenderD3D1xHAL::Scaleform_Render_D3D1x_HAL_drawIndexedInstanced(un
 
 void Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive(int64_t self,uint64_t indexCount,uint64_t vertexCount,uint64_t meshCount, uint32_t indexPtr,uint32_t vertexOffset)
 {
-                     (*(ID3D11DeviceContext **)(self + 0x38690))->DrawIndexed(indexCount, indexPtr, vertexOffset);
+                     (reinterpret_cast<Scaleform::Render::D3D1x::HAL*>(self)->pDeviceContext)->DrawIndexed(indexCount, indexPtr, vertexOffset);
 }
 
 // @f4 0x1421548e0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:979
@@ -13580,8 +13651,8 @@ void PagedItemBuffer<VertexElement, 32>::freePages(bool keepLast)
 // @f4 0x142155300  Scaleform/render/d3d1x/D3D1x_HAL.cpp:679
 uint64_t Scaleform_Render_D3D1x_HAL_getNextConstantBuffer(int64_t self)
 {
-  uint32_t value1 = *(int *)(self + 0x38ba8) + 1U & 7;
-  *(uint32_t *)(self + 0x38ba8) = value1;
+  uint32_t value1 = reinterpret_cast<Scaleform::Render::D3D1x::HAL*>(self)->CurrentConstantBuffer + 1U & 7;
+  reinterpret_cast<Scaleform::Render::D3D1x::HAL*>(self)->CurrentConstantBuffer = value1;
   return *(uint64_t *)(self + 0x38b68 + (uint64_t)value1 * 8);
 }
 

@@ -1702,9 +1702,15 @@ extern "C" uint32_t BGSProcedureTreeRandomExecState_QNodeIndex(Lookup* self)
 
 // @f4 0x1406bf340  shared/ai/BGSProcedureTree.h:295
 // Reads the dword the object keeps at offset 0x10; no other part of the type is visible here.
+struct BGSProcedureTreeSequenceExecState
+{
+    char pad0[0x10];
+    unsigned int iNodeIndex; // +0x10
+};
+
 uint32_t BGSProcedureTreeSequenceExecState_QNodeIndex(uint32_t* object)
 {
-    return object[4];
+    return reinterpret_cast<BGSProcedureTreeSequenceExecState*>(object)->iNodeIndex;
 }
 
 // @f4 0x1406bf350  shared/ai/BGSProcedureTree.h:326

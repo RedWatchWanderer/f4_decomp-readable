@@ -197559,7 +197559,7 @@
 },
 {
 "address":"0x141271eb0",
-"symbol":"?FavoritesMenu_CanHandleWhenDisabled@ns_FavoritesMenu_CanHandleWhenDisabled@@YA_NPEAD0@Z",
+"symbol":"?FavoritesMenu_CanHandleWhenDisabled@ns_FavoritesMenu_CanHandleWhenDisabled@@YA_NPEADPEAVButtonEvent@@@Z",
 "size":79
 },
 {
@@ -261214,7 +261214,7 @@
 },
 {
 "address":"0x140bcac00",
-"symbol":"?TerminalMenu_CanHandleWhenDisabled@ns_TerminalMenu_CanHandleWhenDisabled@@YA_NPEAD0@Z",
+"symbol":"?TerminalMenu_CanHandleWhenDisabled@ns_TerminalMenu_CanHandleWhenDisabled@@YA_NPEADPEAVButtonEvent@@@Z",
 "size":79
 },
 {

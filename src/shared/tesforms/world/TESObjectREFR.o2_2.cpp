@@ -92,6 +92,8 @@
 #include "BSTHashMap.h"
 #include "types/HavokBodySaveLoad.h"
 #include "BSTObjectArena.h"
+#include "Actor.h"
+#include "types/BSValueNode.h"
 
 template <class T0, class T1> class BSPointerHandle;
 template <int V0, int V1> class BSUntypedPointerHandle;
@@ -9260,11 +9262,11 @@ void UpdateByteBitsAt0(uint8_t* fields, bool abTF, uint8_t aMask) {
 // @f4 0x14042ed80  bsmain/BSValueNode.h:42
 namespace ns_BSValueNode_SetBit {
 // src: REASONED sets or clears the bits selected by the caller.
-void UpdateByteBitsAt140(uint8_t* fields, bool bVal, uint8_t uMask) {
+void UpdateByteBitsAt140(BSValueNode* fields, bool bVal, uint8_t uMask) {
     if (bVal) {
-        fields[320] |= uMask;
+        reinterpret_cast<uint8_t&>(fields->m_uFlags) |= uMask;
     } else {
-        fields[320] &= ~uMask;
+        reinterpret_cast<uint8_t&>(fields->m_uFlags) &= ~uMask;
     }
 }
 }   // namespace ns_BSValueNode_SetBit
@@ -9353,9 +9355,9 @@ void MenuTopicManager::SetDialogueMenuSlow(bool abflag) { bMenuSlow = abflag; }
 // src: PDB 1.10.155 name Actor::SetDisableQueued; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetDisableQueued(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[272] |= 0x400;
+        reinterpret_cast<Actor*>(fields)->uiMoreFlags |= 0x400;
     } else {
-        fields[272] &= ~0x400;
+        reinterpret_cast<Actor*>(fields)->uiMoreFlags &= ~0x400;
     }
 }
 

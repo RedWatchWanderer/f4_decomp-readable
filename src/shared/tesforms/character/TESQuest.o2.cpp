@@ -69,6 +69,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "types/BGSBaseAlias.h"
 
 // @f4 0x1405edcf0  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_TESQuest_ctor {
@@ -7589,9 +7590,9 @@ namespace ns_BGSBaseAlias_SetIsForcedFromAlias {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt1CMask800(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[7] |= 0x800;
+        reinterpret_cast<BGSBaseAlias*>(fields)->uiFlags |= 0x800;
     } else {
-        fields[7] &= ~0x800;
+        reinterpret_cast<BGSBaseAlias*>(fields)->uiFlags &= ~0x800;
     }
 }
 }   // namespace ns_BGSBaseAlias_SetIsForcedFromAlias
@@ -7623,9 +7624,10 @@ void Unk_Array::BSTBTreePolicy_Node_SetLeftEntryNode_TESQuest(uint32_t index, ui
 // @f4 0x1405f7ce0  shared/tesforms/world/TESObjectREFR.h:1867
 // src: PDB 1.10.155 name TESObjectREFR::SetLocationOnReferenceSimple; description (ours): copies the observed fields in order.
 void TESObjectREFR_SetLocationOnReferenceSimple(uint32_t* dest, const uint32_t* src) {
-    dest[52] = src[0];
-    dest[53] = src[1];
-    dest[54] = src[2];
+    TESObjectREFR* pThis = reinterpret_cast<TESObjectREFR*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->data.Location.x) = src[0];
+    reinterpret_cast<uint32_t&>(pThis->data.Location.y) = src[1];
+    reinterpret_cast<uint32_t&>(pThis->data.Location.z) = src[2];
 }
 
 // @f4 0x1405f7d00  shared/tesforms/world/TESObjectREFR.h:1866
@@ -7635,7 +7637,7 @@ class bhkCharRigidBodyControllerCinfo;
 // vector it is given at +0xD0.
 void TESObjectREFR_SetLocationOnReferenceSimple(bhkCharRigidBodyControllerCinfo* object, const __m128* value)
 {
-    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xD0) = *value;
+    reinterpret_cast<__m128&>(reinterpret_cast<TESObjectREFR*>(object)->data.Location) = *value;
 }
 
 // @f4 0x1405f7d10  shared/tesforms/character/BGSBaseAlias.h:80

@@ -60,6 +60,7 @@
 #include "layout/InventoryInterface_Handle.h"
 #include "NiPointer.h"
 #include "BSTScatterTable.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140af96f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
@@ -7659,8 +7660,8 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char
 void Scaleform_GFx_Value_Invoke_BarterMenu(char* self, char* name, char* presult)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    char* value3 = *reinterpret_cast<char**>(self);
+    char* value2 = reinterpret_cast<char*&>(reinterpret_cast<Scaleform::GFx::Value*>(self)->mValue);
+    char* value3 = reinterpret_cast<char*&>(reinterpret_cast<Scaleform::GFx::Value*>(self)->pObjectInterface);
     uint32_t value4 = value1 & 0x8f;
     bool value5 = value4 == 0xA;
     Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, presult, name, 0, 0, value5);

@@ -71,6 +71,7 @@
 #include "NiPointer.h"
 #include "enums/BGSBodyPartDefs.h"
 #include "BSTObjectArena.h"
+#include "types/Crime.h"
 
 template <class T> struct IBSTCreator;
 class BSPathingRequest;
@@ -4760,14 +4761,14 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutActorArray, char* arCrime)
+char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutActorArray, Crime* arCrime)
 {
     *reinterpret_cast<char**>(self) = arOutActorArray;
-    uint32_t v1 = *reinterpret_cast<uint32_t*>((arCrime + 0xC));
+    uint32_t v1 = reinterpret_cast<uint32_t&>(arCrime->hCriminal);
     uint32_t l30 = v1;
     *reinterpret_cast<char**>((self + 0x8)) = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&l30, (self + 0x8));
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((arCrime + 0x8));
+    uint32_t v3 = reinterpret_cast<uint32_t&>(arCrime->hCrimetarget);
     l30 = v3;
     *reinterpret_cast<char**>((self + 0x10)) = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&l30, (self + 0x10));
@@ -4904,23 +4905,36 @@ void* PathingStreamSaveGameScrapMaps_ctor(PathingStreamSaveGameScrapMaps* apThis
 
 // @f4 0x140de2930  game/ai/movement/PathingStreamSaveLoadGame.h:86
 namespace ns_PathingStreamScrapMaps_ctor {
+struct PathingStreamScrapMaps
+{
+    char pad0[0x20];
+    uint64_t PathingSolutionMap_PointerTupleArray_pScrapHeap; // +0x20
+    uint64_t PathingSolutionMap_PointerTupleArray_pBuffer; // +0x28
+    unsigned int PathingSolutionMap_PointerTupleArray_uiAllocSize; // +0x30
+    char pad34[0xC];
+    uint64_t PlayIdleResultMap_PointerTupleArray_pScrapHeap; // +0x40
+    uint64_t PlayIdleResultMap_PointerTupleArray_pBuffer; // +0x48
+    unsigned int PlayIdleResultMap_PointerTupleArray_uiAllocSize; // +0x50
+};
+
 uint64_t BSTArrayBase_ctor(uint64_t);
 
 extern __declspec(thread) uint64_t PathingStreamScrapMaps_pInstance;
 
 uint64_t PathingStreamScrapMaps_ctor(uint64_t self)
 {
+    PathingStreamScrapMaps* pThis = reinterpret_cast<PathingStreamScrapMaps*>(self);
     *reinterpret_cast<uint64_t*>((self + 0x18) - 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>((self + 0x18) - 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
     BSTArrayBase_ctor((self + 0x18));
-    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+    pThis->PathingSolutionMap_PointerTupleArray_pScrapHeap = static_cast<uint64_t>(0);
+    pThis->PathingSolutionMap_PointerTupleArray_pBuffer = static_cast<uint64_t>(0);
+    pThis->PathingSolutionMap_PointerTupleArray_uiAllocSize = 0;
     BSTArrayBase_ctor(self + 0x38);
-    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x48) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
+    pThis->PlayIdleResultMap_PointerTupleArray_pScrapHeap = static_cast<uint64_t>(0);
+    pThis->PlayIdleResultMap_PointerTupleArray_pBuffer = static_cast<uint64_t>(0);
+    pThis->PlayIdleResultMap_PointerTupleArray_uiAllocSize = 0;
     BSTArrayBase_ctor(self + 0x58);
     PathingStreamScrapMaps_pInstance = self;
     return self;

@@ -8812,7 +8812,7 @@ void BGSSaveGameBuffer_SaveData_char(BGSSaveGameBuffer* buffer, const uint8_t* a
         }
 
         const uint32_t index = size;
-        uint8_t* const data = *reinterpret_cast<uint8_t**>(reinterpret_cast<char*>(buffer) + 0x08);
+        uint8_t* const data = reinterpret_cast<uint8_t*&>(buffer->Buffer);
         data[index] = value;
         size = newSize;
     } else {

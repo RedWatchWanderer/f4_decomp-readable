@@ -1584,24 +1584,25 @@ unsigned char CombatPathingGoalPolicyFindTargetLocation::IsGoal(CombatNavmeshSea
 // @f4 0x1410962c0  game/ai/combat/CombatTargetMap.cpp:1199
 uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(layout::CombatPathingGoalPolicyFindTargetLocation* self, uint64_t arGoalLocation)
 {
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arGoalLocation);
     layout::CombatTargetLocationSearch* value1 = reinterpret_cast<layout::CombatTargetLocationSearch*>(self->spTargetLocationSearch.m_pObject);
     if (value1 != 0) {
         const uint32_t value2 = value1->uiGoalLocationIndex;
         const uint64_t value3 = reinterpret_cast<uint64_t>(value1->GoalLocationArray.pBuffer);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(value2) << 5) + value3 + 0x14);
-        *reinterpret_cast<uint32_t*>(arGoalLocation) = value4;
+        reinterpret_cast<uint32_t&>(pNiPoint3->x) = value4;
         const uint32_t value6 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(value2) << 5) + value3 + 0x18);
-        *reinterpret_cast<uint32_t*>(arGoalLocation + 0x4) = value6;
+        reinterpret_cast<uint32_t&>(pNiPoint3->y) = value6;
         const uint32_t value8 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(value2) << 5) + value3 + 0x1c);
-        *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = value8;
+        reinterpret_cast<uint32_t&>(pNiPoint3->z) = value8;
         return 1;
     }
     const uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.x);
-    *reinterpret_cast<uint32_t*>(arGoalLocation) = value2;
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = value2;
     const uint32_t value4 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.y);
-    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x4) = value4;
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = value4;
     const uint32_t value6 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.z);
-    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = value6;
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = value6;
     return 1;
 }
 

@@ -4634,10 +4634,11 @@ char* GetThreadScopedEntryAddress()
 // @f4 0x141130080  game/ai/combat/CombatBehaviorFlankingMovement.cpp:1231
 // src: PDB 1.10.155 name CombatPathingGoalPolicyDistract::GetGoalLocation; description (ours): copies three fields from the referenced object into the output.
 bool CombatPathingGoalPolicyDistract_GetGoalLocation(const uint32_t* const* fields, uint32_t* arGoalLocation) {
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arGoalLocation);
     const uint32_t* values = fields[5];
-    arGoalLocation[0] = values[13];
-    arGoalLocation[1] = values[14];
-    arGoalLocation[2] = values[15];
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = values[13];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = values[14];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = values[15];
     return true;
 }
 

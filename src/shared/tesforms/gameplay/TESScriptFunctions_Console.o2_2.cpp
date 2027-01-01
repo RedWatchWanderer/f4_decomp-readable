@@ -61,6 +61,7 @@
 #include "BSTArray.inl"
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
+#include "fields/ShadowSceneNode.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -6374,10 +6375,19 @@ uint32_t BGSDialogueEvent_QIndex()
 }
 
 // @f4 0x14054faa0  bsscript/BSScriptObjectTypeInfo.h:368
+namespace BSScript
+{
+struct ObjectTypeInfo
+{
+    char pad0[0x50];
+    uint64_t pData; // +0x50
+};
+}
+
 uint64_t BSScript_ObjectTypeInfo_QInitialValues(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x40);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    const uint64_t value2 = reinterpret_cast<BSScript::ObjectTypeInfo*>(self)->pData;
     return value2 + ((static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 8)) & 0x3ff)) + (static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 8)) & 0x3ff)) * 2) + static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 3)) & 0x1f))) * 8);
 }
 
@@ -8454,10 +8464,10 @@ void ShadowSceneNode_SetWetnessLevel(uint64_t self, float afWetnessLevel)
 {
     const uint8_t value1 = bEnableWetnessMaterials_uValue_str;
     if (value1 != 0) {
-        *reinterpret_cast<float*>(self + 0x2f8) = afWetnessLevel;
+        reinterpret_cast<fields::ShadowSceneNode*>(self)->fWorldWetnessLevel = afWetnessLevel;
         return;
     }
-    *reinterpret_cast<float*>(self + 0x2f8) = _mm_cvtss_f32(_mm_setzero_ps());
+    reinterpret_cast<fields::ShadowSceneNode*>(self)->fWorldWetnessLevel = _mm_cvtss_f32(_mm_setzero_ps());
 }
 
 // @f4 0x140551670  shared/speedtree/BSTreeManager.h:101

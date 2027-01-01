@@ -38,6 +38,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiAlphaProperty.h"
 #include "layout/NiTFlags_unsigned_short_NiProperty.h"
+#include "TESForm.h"
 
 // @f4 0x1401ce9f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1021,7 +1022,7 @@ bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t 
     *reinterpret_cast<uint64_t*>(arpCell) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arpWorld) = static_cast<uint64_t>(0);
     if (apLocation != 0) {
-        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(apLocation + 0x1a);
+        const uint8_t value3 = reinterpret_cast<TESForm*>(apLocation)->cFormType;
         if (static_cast<uint8_t>(static_cast<uint32_t>(value3)) == 0x4a) {
             *reinterpret_cast<uint64_t*>(arpWorld) = apLocation;
             return static_cast<bool>(1);
@@ -2624,7 +2625,7 @@ namespace ns_BSEffectShaderData_ctor {
 
 uint64_t BSEffectShaderData_ctor(uint8_t* self)
 {
-    *(uint32_t*)(self) = 0;
+    reinterpret_cast<fields::BSEffectShaderData*>(self)->uiRefCount = 0;
     *(uint64_t *)&((fields::BSEffectShaderData *)self)->pNodeFilterFunction = (uint64_t)0;
     *(uint64_t *)&((fields::BSEffectShaderData *)self)->spBaseTexture_m_pObject = (uint64_t)0;
     *(uint64_t *)&((fields::BSEffectShaderData *)self)->spPaletteTexture_m_pObject = (uint64_t)0;
@@ -3740,6 +3741,11 @@ void* BSEffectShaderData::QFillColor() {
 }   // namespace ns_BSEffectShaderData_QFillColor
 
 // @f4 0x1401d1c90  bssystem/BSSystemFile.h:124
+struct BSSystemFile
+{
+    unsigned int uiFlags; // +0x0
+};
+
 extern "C" {
 
     int32_t BSSystemFile_DoRead(int32_t*, void*, unsigned __int64, unsigned __int64&);
@@ -3749,10 +3755,10 @@ void BSSystemFile_Read(int32_t* out_val, void* apvBuffer, unsigned __int64 auiBy
     int32_t result = BSSystemFile_DoRead(out_val, apvBuffer, auiBytes, auiRead);
 
 
-    out_val[0] &= 0x80000000;
+    reinterpret_cast<BSSystemFile*>(out_val)->uiFlags &= 0x80000000;
 
 
-    out_val[0] |= result;
+    reinterpret_cast<BSSystemFile*>(out_val)->uiFlags |= result;
 }
 
 // @f4 0x1401d1d20  gamebryo/corelibs/nimain/NiAlphaProperty.inl:29

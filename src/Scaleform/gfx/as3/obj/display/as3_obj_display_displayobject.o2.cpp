@@ -11972,16 +11972,39 @@ void Scaleform::GFx::AS3::Instances::fl_display::Loader::ExecuteProgressEvent(un
 
 // @f4 0x142251010  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:142
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Bitmap_ForEachChild_GC {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_display
+{
+struct Bitmap
+{
+    char pad0[0x58];
+    int64_t pLoaderInfo; // +0x58
+    char pad60[0x10];
+    int64_t pBitmapData; // +0x70
+};
+}
+}
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ForEachChild_GC(void);
 
 void Scaleform_GFx_AS3_Instances_fl_display_Bitmap_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x58) != 0) {
+  if (reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::Bitmap*>(self)->pLoaderInfo != 0) {
     (*op)(prcc, (uint64_t)(self + 0x58));
   }
-  if (*(int64_t *)(self + 0x70) != 0) {
+  if (reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::Bitmap*>(self)->pBitmapData != 0) {
     (*op)(prcc, (uint64_t)(self + 0x70));
   }
 }
@@ -12225,16 +12248,39 @@ void MovieClip::FrameScript::ForEachChild_GC(RefCountCollector<328>* prcc, void 
 
 // @f4 0x142251220  Scaleform/gfx/as3/obj/display/as3_obj_display_interactiveobject.cpp:192
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_ForEachChild_GC {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_display
+{
+struct InteractiveObject
+{
+    char pad0[0x58];
+    int64_t pLoaderInfo; // +0x58
+    char pad60[0x10];
+    int64_t pContextMenu; // +0x70
+};
+}
+}
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ForEachChild_GC(void);
 
 void Scaleform_GFx_AS3_Instances_fl_display_InteractiveObject_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x58) != 0) {
+  if (reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject*>(self)->pLoaderInfo != 0) {
     (*op)(prcc, (uint64_t)(self + 0x58));
   }
-  if (*(int64_t *)(self + 0x70) != 0) {
+  if (reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject*>(self)->pContextMenu != 0) {
     (*op)(prcc, (uint64_t)(self + 0x70));
   }
 }
@@ -12292,16 +12338,39 @@ void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_ForEachChild_GC(MovieClip*
 
 // @f4 0x142251350  Scaleform/gfx/as3/obj/display/as3_obj_display_shape.cpp:80
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Shape_ForEachChild_GC {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_display
+{
+struct Shape
+{
+    char pad0[0x58];
+    int64_t pLoaderInfo; // +0x58
+    char pad60[0x10];
+    int64_t pGraphics; // +0x70
+};
+}
+}
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ForEachChild_GC(void);
 
 void Scaleform_GFx_AS3_Instances_fl_display_Shape_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x58) != 0) {
+  if (reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::Shape*>(self)->pLoaderInfo != 0) {
     (*op)(prcc, (uint64_t)(self + 0x58));
   }
-  if (*(int64_t *)(self + 0x70) != 0) {
+  if (reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::Shape*>(self)->pGraphics != 0) {
     (*op)(prcc, (uint64_t)(self + 0x70));
   }
 }
@@ -18576,12 +18645,27 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_VerifyAppDomain
 
 // @f4 0x142256400  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:57
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct AS3ByteArray_DIPixelProvider
+{
+    char pad0[0x8];
+    uint64_t PixelArray; // +0x8
+};
+}
+}
+}
+
 extern uint64_t Scaleform_GFx_AS3_Value_GetUndefined(void);
 extern void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeUnsignedInt_Value(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AS3ByteArray_DIPixelProvider_WriteNextPixel(int64_t self,uint32_t pixel)
 {
-  uint64_t value1 = *(uint64_t *)(self + 8);
+  uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::AS3ByteArray_DIPixelProvider*>(self)->PixelArray;
   uint64_t undefined = Scaleform_GFx_AS3_Value_GetUndefined();
   Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeUnsignedInt_Value(value1, undefined, (uint64_t)(pixel));
 }

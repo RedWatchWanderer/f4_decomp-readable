@@ -31610,7 +31610,7 @@
 },
 {
 "address":"0x1420b4f90",
-"symbol":"?Scaleform_GFx_AS3_Tracer_IsPrimitiveType@@YAE_J0@Z",
+"symbol":"?Scaleform_GFx_AS3_Tracer_IsPrimitiveType@@YAEPEAUTracer@AS3@GFx@Scaleform@@_J@Z",
 "size":116
 },
 {

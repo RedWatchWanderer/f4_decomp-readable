@@ -231,13 +231,14 @@ void MagicCaster_InterruptCast(uint64_t, uint64_t);
 void CombatBehaviorContextMagic_StopCast(uint64_t *self)
 
 {
+  CombatBehaviorContextMagic* pThis = reinterpret_cast<CombatBehaviorContextMagic*>(self);
   uint32_t *destination1;
   MagicCaster_InterruptCast(*self,(uint64_t)(0));
-  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[2] + 0x60)))(self[2], *(uint64_t *)
+  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)reinterpret_cast<uint64_t&>(pThis->spCaster) + 0x60)))(reinterpret_cast<uint64_t&>(pThis->spCaster), *(uint64_t *)
               (*(int64_t *)
                 (CombatBehaviorController_pCurrentThread + 0x158) + 0x68));
-  if (self[3] != 0) {
-    destination1 = (uint32_t *)(self[3] + 0x34);
+  if (reinterpret_cast<uint64_t&>(pThis->spAimController) != 0) {
+    destination1 = (uint32_t *)(reinterpret_cast<uint64_t&>(pThis->spAimController) + 0x34);
     *destination1 &= 0xfffffebf;
   }
 }

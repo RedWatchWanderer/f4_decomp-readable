@@ -4171,14 +4171,14 @@ public:
 
 extern unsigned char BSWaterShaderProperty_ms_RTTI[];
 
-uint8_t MovePlane(layout::BSGeometry* apGeometry, uint64_t arPos)
+uint8_t MovePlane(layout::BSGeometry* apGeometry, NiPoint3* arPos)
 {
     const uint64_t pprop = reinterpret_cast<uint64_t>(apGeometry->spProperties[1].m_pObject);
     if (pprop != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pprop);
         const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->GetRTTI();
         if (callResult1 == reinterpret_cast<uintptr_t>(BSWaterShaderProperty_ms_RTTI)) {
-            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
+            const uint32_t value4 = reinterpret_cast<const uint32_t&>(arPos->z);
             *reinterpret_cast<uint32_t*>(pprop + 0x84) = value4;
             return 1;
         }

@@ -4971,7 +4971,7 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchInvestigateFromCove
     CombatBehaviorIdle_ctor((uint64_t)(value3), value4);
     *(uint64_t *)(value3 + 8) = 0;
   }
-  CombatBehaviorSearchInvestigateFromCover_Enter((uint64_t)*(uint32_t *)(apThread + 0x24) + *apThread);
+  CombatBehaviorSearchInvestigateFromCover_Enter((uint64_t)reinterpret_cast<CombatBehaviorThread*>(apThread)->uiStackPosition + *apThread);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchInvestigateFromCover
 

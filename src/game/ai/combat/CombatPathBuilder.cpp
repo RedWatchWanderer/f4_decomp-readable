@@ -70,6 +70,7 @@
 #include "layout/CombatMathUtilities_GenericShape.h"
 #include "layout/CombatPathBuilder.h"
 #include "BSTArray.inl"
+#include "Actor.h"
 
 // @f4 0x1411e2870  bsmain/BSModelDB.h:365
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -8218,7 +8219,7 @@ uint64_t CombatEventSource_NotifyInternal_CombatPathTeleportEvent(uint64_t, uint
 
 void CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage(uint64_t self, uint64_t apActor)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apActor + 0x328);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<Actor*>(apActor)->pCombatController);
     if (value1 == 0) {
         return;
     }

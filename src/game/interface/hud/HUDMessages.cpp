@@ -4345,18 +4345,26 @@ void LocalEventSource::BSTGlobalEvent_EventSource_ShowingFeaturedItemVaultBoyEve
 
 // @f4 0x140a42a90
 namespace ns_BSGFxObject_dtor {
+struct BSGFxObject
+{
+    uint64_t pObjectInterface; // +0x0
+    char pad8[0x8];
+    uint64_t mValue; // +0x10
+};
+
 uint64_t BSTArray_dtor_BSGFxFunctionBase(uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
 uint32_t BSGFxObject_dtor(uint64_t self)
 {
+    BSGFxObject* pThis = reinterpret_cast<BSGFxObject*>(self);
     BSTArray_dtor_BSGFxFunctionBase((self + 0x20));
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if ((static_cast<uint8_t>((value2 >> 6)) & 1) != 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value3 = pThis->mValue;
+        const uint64_t value4 = pThis->pObjectInterface;
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value4, self, value3);
-        *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+        pThis->pObjectInterface = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
         return 0;
     }

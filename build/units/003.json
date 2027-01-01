@@ -102088,7 +102088,7 @@
 },
 {
 "address":"0x140de2390",
-"symbol":"?FindActorsToRespondToCrimeinHighListVisitor_ctor@ns_FindActorsToRespondToCrimeinHighListVisitor_ctor@@YAPEADPEAD00@Z",
+"symbol":"?FindActorsToRespondToCrimeinHighListVisitor_ctor@ns_FindActorsToRespondToCrimeinHighListVisitor_ctor@@YAPEADPEAD0PEAVCrime@@@Z",
 "size":90
 },
 {
@@ -119933,7 +119933,7 @@
 },
 {
 "address":"0x140e1a3b0",
-"symbol":"?TESSpellList_GetSpellItem@@YA_K_K0@Z",
+"symbol":"?TESSpellList_GetSpellItem@@YA_KPEAVTESSpellList@@_K@Z",
 "size":27
 },
 {

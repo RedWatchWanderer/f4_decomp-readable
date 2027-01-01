@@ -155317,7 +155317,7 @@
 },
 {
 "address":"0x140cde3a0",
-"symbol":"?BGSSaveLoadGame_IsFormUnloaded@@YA_NPEADI@Z",
+"symbol":"?BGSSaveLoadGame_IsFormUnloaded@@YA_NPEAVBGSSaveLoadGame@@I@Z",
 "size":37
 },
 {
@@ -173913,7 +173913,7 @@
 },
 {
 "address":"0x1412dbdd0",
-"symbol":"?BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript@ns_BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript@@YAXPEAD@Z",
+"symbol":"?BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript@ns_BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript@@YAXPEAU?$BSTScatterTableDefaultKVStorage@IV?$BSTSmartPointer@VBoundScript@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@@@Z",
 "size":94
 },
 {

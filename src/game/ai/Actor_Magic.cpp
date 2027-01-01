@@ -46,6 +46,7 @@
 #include "NiPointer.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "types/TESSpellList.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace SoulsTrapped { struct Event; }
@@ -12659,9 +12660,9 @@ int32_t CastPowerItem_GetCount_Node::CastPowerItem_GetCount() const
 }
 
 // @f4 0x140e1a3b0  shared/formcomponents/TESSpellList.h:106
-uint64_t TESSpellList_GetSpellItem(uint64_t self, uint64_t auiIndex)
+uint64_t TESSpellList_GetSpellItem(TESSpellList* self, uint64_t auiIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pSpellData);
     if (value1 != 0) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
         if (!(static_cast<uint32_t>(auiIndex) >= value2)) {

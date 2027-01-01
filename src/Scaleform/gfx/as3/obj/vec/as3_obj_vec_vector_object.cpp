@@ -9013,6 +9013,29 @@ void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_object_ctor(Vector_object* apArg1,
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_object_ctor
 
 // @f4 0x1422b9890  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:472
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace InstanceTraits
+{
+namespace fl_vec
+{
+struct Vector_object
+{
+    char pad0[0x68];
+    unsigned int MemSize; // +0x68
+    char pad6C[0x4];
+    __int64 Flags; // +0x70
+};
+}
+}
+}
+}
+}
+
 extern unsigned char Scaleform_GFx_AS3_fl_vec_Vector_objectCI[];
 extern __int64 Scaleform_GFx_AS3_fl_vec_Vector_objectCI_InstanceMethod;
 extern unsigned char Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_vftable[];
@@ -9025,9 +9048,9 @@ __int64 Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ctor(__int64 obj, 
     __int64 value6;
     __int64 value8;
     Scaleform_GFx_AS3_InstanceTraits_RTraits_ctor(obj, value, value2, value3, value4, (unsigned char)(unsigned int)flag, (unsigned char)(unsigned int)flag2);
-    *(__int64*)(obj + 0x70) |= (__int64)1;
+    reinterpret_cast<Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_object*>(obj)->Flags |= (__int64)1;
     *(int*)(obj + 0x78) = 11;
-    *(int*)(obj + 0x68) = 120;
+    reinterpret_cast<Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_object*>(obj)->MemSize = 120;
     *(__int64*)obj = (__int64)Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_vftable;
     __int64 ptr = *(__int64*)Scaleform_GFx_AS3_fl_vec_Vector_objectCI;
     unsigned char flag3 = 0;

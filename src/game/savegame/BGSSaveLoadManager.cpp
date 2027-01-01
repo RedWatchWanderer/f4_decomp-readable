@@ -87,6 +87,7 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "BSTHashMap.h"
+#include "fields/BGSSaveLoadFileEntry.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BGSSaveLoadFileEntry;
@@ -2474,9 +2475,9 @@ char* BSSaveDataSystemUtility_QInstance();
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadManager_ChangeDisplayPlayerID(char* self, char* aNewID)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0xD8));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<fields::BGSSaveLoadManager*>(self)->DisplayPlayerID);
     if (aNewID != value1) {
-        *reinterpret_cast<char**>((self + 0xD8)) = aNewID;
+        reinterpret_cast<char*&>(reinterpret_cast<fields::BGSSaveLoadManager*>(self)->DisplayPlayerID) = aNewID;
         char* result2 = BSSaveDataSystemUtility_QInstance();
         *reinterpret_cast<char**>((result2 + 0x18)) = aNewID;
     }
@@ -6677,6 +6678,14 @@ extern "C" void BSTLocklessQueue_ObjQueueBase_dtor_BGSSaveLoadThread(void* self)
 
 // @f4 0x140cf8270
 namespace ns_BGSSaveLoadThread_dtor {
+struct BGSSaveLoadThread
+{
+    char pad0[0x58];
+    char* HaveTask; // +0x58
+    char pad60[0x6A0];
+    char* AsyncSaveLoadOperationQueue_pLLQueue; // +0x700
+};
+
 void BSThread_dtor(char*);
 extern char BSTMessageQueue_BGSSaveLoadThread_AsyncRequest_vftable[];
 extern void* imp_CloseHandle;
@@ -6684,9 +6693,9 @@ extern void* imp_CloseHandle;
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadThread_dtor(char* self)
 {
-    *reinterpret_cast<char**>((self + 0x700)) = 0;
+    reinterpret_cast<BGSSaveLoadThread*>(self)->AsyncSaveLoadOperationQueue_pLLQueue = 0;
     *reinterpret_cast<char**>((self + 0x80)) = BSTMessageQueue_BGSSaveLoadThread_AsyncRequest_vftable;
-    char* value1 = *reinterpret_cast<char**>((self + 0x58));
+    char* value1 = reinterpret_cast<BGSSaveLoadThread*>(self)->HaveTask;
     reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
     BSThread_dtor(self);
 }
@@ -7989,9 +7998,9 @@ void BGSSaveLoadFileEntry_LoadData(char*);
 void BGSSaveLoadFileEntry_GetPlayerLevelProgress(char* self, char* afProgress, char* afThreshold)
 {
     BGSSaveLoadFileEntry_LoadData(self);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x3C));
+    uint32_t value2 = reinterpret_cast<uint32_t&>(reinterpret_cast<fields::BGSSaveLoadFileEntry*>(self)->fLevelProgress);
     *reinterpret_cast<uint32_t*>(afProgress) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x40));
+    uint32_t value3 = reinterpret_cast<uint32_t&>(reinterpret_cast<fields::BGSSaveLoadFileEntry*>(self)->fLevelThreshold);
     *reinterpret_cast<uint32_t*>(afThreshold) = value3;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetPlayerLevelProgress

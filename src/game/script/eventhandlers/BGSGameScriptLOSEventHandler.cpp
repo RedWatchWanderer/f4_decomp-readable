@@ -158,6 +158,15 @@ LOSEventHandler::LOSEventHandler() throw()
 
 // @f4 0x14132fe50  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:611
 namespace ns_GameScript_LOSEventHandler_dtor {
+namespace GameScript
+{
+struct LOSEventHandler
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+
 void BSTArray_dtor_LOSEventData(char*);
 extern char GameScript_LOSEventHandler_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
@@ -167,7 +176,7 @@ void GameScript_LOSEventHandler_dtor(char* self)
 {
     *reinterpret_cast<char**>(((self + 0x20) - 0x20)) = GameScript_LOSEventHandler_vftable;
     BSTArray_dtor_LOSEventData((self + 0x20));
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
+    char* value2 = reinterpret_cast<GameScript::LOSEventHandler*>(self)->pVM;
     if (value2 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
         if (interlockedDecrement == 0) {

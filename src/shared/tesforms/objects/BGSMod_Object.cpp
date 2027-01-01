@@ -69,6 +69,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "fields/TESObjectMISC.h"
 
 // @f4 0x1402f1550  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2197,11 +2198,11 @@ void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arM
     if (apLooseMod == 0) {
         return;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apLooseMod + 0x1a);
+    const uint8_t value1 = reinterpret_cast<fields::TESObjectMISC*>(apLooseMod)->cFormType;
     if (value1 != 0x23) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apLooseMod + 0x10);
+    const uint32_t value2 = reinterpret_cast<fields::TESObjectMISC*>(apLooseMod)->iFormFlags;
     if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
         return;
     }

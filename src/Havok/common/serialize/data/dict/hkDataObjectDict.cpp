@@ -104,7 +104,7 @@ void hkDataWorldDict_dtor(uint64_t *self)
 {
   int64_t value2;
 
-  int64_t value1 = self[2];
+  int64_t value1 = reinterpret_cast<uint64_t&>(reinterpret_cast<hkDataWorldDict*>(self)->m_tracker);
   *self = reinterpret_cast<uint64_t>(hkDataWorldDict_vftable);
   if (value1 != 0) {
     hkDataWorldDict_ObjectTracker_dtor((uint64_t)(value1));
@@ -3357,7 +3357,7 @@ void hkDataObjectDict_dtor(uint64_t *self)
 
   *self = (uint64_t)hkDataObjectDict_vftable;
   hkDataObjectDict_selfDestruct();
-  uint64_t *value2 = (uint64_t *)self[2];
+  uint64_t *value2 = (uint64_t *)reinterpret_cast<uint64_t&>(reinterpret_cast<hkDataObjectDict*>(self)->m_class);
   if (value2 != nullptr) {
     destination1 = (int *)((int64_t)value2 + 0xc);
     --*destination1;
@@ -3365,7 +3365,7 @@ void hkDataObjectDict_dtor(uint64_t *self)
       (*reinterpret_cast<const StoredCallback1*>(*value2))((uint64_t)(value2), (uint64_t)(1));
     }
   }
-  self[2] = 0;
+  reinterpret_cast<uint64_t&>(reinterpret_cast<hkDataObjectDict*>(self)->m_class) = 0;
   *self = (uint64_t)hkDataRefCounted_vftable;
 }
 }   // namespace ns_hkDataObjectDict_dtor
@@ -10942,7 +10942,7 @@ void hkDataClassDict_getAllMemberInfo(hkDataClassDict* head, hkArrayBase_hkDataC
 void* BasicArrayImplementation_unsigned_char_getAllocator(void* self)
 {
     void* inner = *(void**)((char*)self + 0x20);
-    return *(void**)((char*)inner + 0x18);
+    return reinterpret_cast<void*&>(reinterpret_cast<hkDataWorldDict*>(inner)->m_allocator);
 }
 
 // @f4 0x1417d3d90  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1290
@@ -11652,12 +11652,13 @@ int hkDataClassDict::getDeclaredMemberIndexByName(const char* nameIn) const
 // @f4 0x1417d4100  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:494
 void hkDataClassDict_getDeclaredMemberInfo(int64_t self,int i,uint64_t *info)
 {
+  hkDataClass_MemberInfo* pHkDataClass_MemberInfo = reinterpret_cast<hkDataClass_MemberInfo*>(info);
   uint64_t *memberInfo_m_data = (uint64_t *)((int64_t)i * 0x20 + *(int64_t *)&((fields::hkDataClassDict *)self)->m_memberInfo_m_data);
   uint64_t value1 = *memberInfo_m_data;
-  info[1] = self;
+  reinterpret_cast<uint64_t&>(pHkDataClass_MemberInfo->m_owner) = self;
   *info = value1;
-  info[2] = memberInfo_m_data[2];
-  info[3] = memberInfo_m_data[3];
+  reinterpret_cast<uint64_t&>(pHkDataClass_MemberInfo->m_type) = memberInfo_m_data[2];
+  reinterpret_cast<uint64_t&>(pHkDataClass_MemberInfo->m_valuePtr) = memberInfo_m_data[3];
 }
 
 // @f4 0x1417d4130  Havok/common/serialize/data/hkDataObjectImpl.h:93
@@ -12145,11 +12146,12 @@ void hkDataClassDict_getMemberInfo(const hkDataClassDict* self, int memberIndex,
 // @f4 0x1417d44e0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1267
 void hkDataObjectDict_getMemberInfo(uint64_t self,uint64_t *handle,uint64_t *infoOut)
 {
+  hkDataClass_MemberInfo* pHkDataClass_MemberInfo = reinterpret_cast<hkDataClass_MemberInfo*>(infoOut);
   uint64_t value1 = *handle;
-  infoOut[1] = 0;
+  reinterpret_cast<uint64_t&>(pHkDataClass_MemberInfo->m_owner) = 0;
   *infoOut = value1;
-  infoOut[2] = handle[2];
-  infoOut[3] = handle[3];
+  reinterpret_cast<uint64_t&>(pHkDataClass_MemberInfo->m_type) = handle[2];
+  reinterpret_cast<uint64_t&>(pHkDataClass_MemberInfo->m_valuePtr) = handle[3];
 }
 
 // @f4 0x1417d45b0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2449

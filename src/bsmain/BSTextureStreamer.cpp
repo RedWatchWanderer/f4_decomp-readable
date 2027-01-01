@@ -227,9 +227,18 @@ extern "C" BSTextureStreamer_TextureDescHeader_operator_assign_Struct* BSTexture
 // @f4 0x141caec60  bsmain/BSTextureStreamer.cpp:133
 // Returns a pointer to data embedded in the object: the 16-bit relative
 // offset stored at +0xE is added to the object's base address.
+namespace BSTextureStreamer
+{
+struct TextureDescHeader
+{
+    char pad0[0xE];
+    unsigned short usChunkOffset; // +0xE
+};
+}
+
 void* BSTextureStreamer_TextureDescHeader_QChunkA(void* obj)
 {
-    return (char*)obj + *(uint16_t*)((char*)obj + 0xE);
+    return (char*)obj + reinterpret_cast<BSTextureStreamer::TextureDescHeader*>(obj)->usChunkOffset;
 }
 
 // @f4 0x141caec70  bsmain/BSTextureStreamer.cpp:137
@@ -11679,6 +11688,15 @@ void Manager::Schedule(TextureRequest* apReq)
 
 // @f4 0x141cb9db0  bsmain/BSTextureStreamer.cpp:1202
 namespace ns_BSTextureStreamer_Manager_ScheduleList {
+namespace BSTextureStreamer
+{
+struct Manager
+{
+    char pad0[0x98D98];
+    int64_t pLowestRequest; // +0x98D98
+};
+}
+
 void BSTIntrusiveRBTree_Insert_TextureRequest(uint64_t, uint64_t, uint64_t);
 
 void BSTextureStreamer_Manager_ScheduleList(int64_t self,int64_t *appList)
@@ -11690,13 +11708,13 @@ void BSTextureStreamer_Manager_ScheduleList(int64_t self,int64_t *appList)
   while (value1 != 0) {
     *appList = *(int64_t *)(value1 + 0xb0);
     *(uint64_t *)(value1 + 0xb0) = 0;
-    value2 = *(int64_t *)(self + 0x98d98);
+    value2 = reinterpret_cast<BSTextureStreamer::Manager*>(self)->pLowestRequest;
     if ((value2 == 0) ||
        ((((int64_t)*(int *)(value1 + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(value1 + 0xec)) << 0x20 |
         (uint64_t)*(uint32_t *)(value1 + 0xf0)) <
         (((int64_t)*(int *)(value2 + 0x104) << 0x1c | (uint64_t)*(uint32_t *)(value2 + 0xec)) << 0x20 |
         (uint64_t)*(uint32_t *)(value2 + 0xf0)))) {
-      *(int64_t *)(self + 0x98d98) = value1;
+      reinterpret_cast<BSTextureStreamer::Manager*>(self)->pLowestRequest = value1;
     }
     BSTIntrusiveRBTree_Insert_TextureRequest((uint64_t)(self + 0x98d90),(uint64_t)(value1),(uint64_t)(auStackX_10));
     value1 = *appList;
@@ -12168,11 +12186,20 @@ void BSTextureStreamer_LocalHeap_FreeBlockAccess_SetBlack(BSTextureStreamer::Loc
 
 // @f4 0x141cba110  bsmain/BSTextureStreamer.cpp:1033
 // src: PDB 1.10.155 name BSTextureStreamer::TextureRequestAccess::SetBlack; description (ours): sets or clears one field bit according to the requested state.
+namespace BSTextureStreamer
+{
+struct TextureRequest
+{
+    char pad0[0x90];
+    unsigned __int64 uiParentAndBlack; // +0x90
+};
+}
+
 void BSTextureStreamer_TextureRequestAccess_SetBlack(uint64_t* apReq, bool abBlack) {
     if (abBlack) {
-        apReq[18] |= 0x1;
+        reinterpret_cast<BSTextureStreamer::TextureRequest*>(apReq)->uiParentAndBlack |= 0x1;
     } else {
-        apReq[18] &= ~0x1;
+        reinterpret_cast<BSTextureStreamer::TextureRequest*>(apReq)->uiParentAndBlack &= ~0x1;
     }
 }
 

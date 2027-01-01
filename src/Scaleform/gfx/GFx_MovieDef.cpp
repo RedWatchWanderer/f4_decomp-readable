@@ -16051,17 +16051,51 @@ uint64_t Scaleform_GFx_GFxMovieDataDefFileKeyInterface_GetHashCode(void* unused,
 }   // namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyInterface_GetHashCode
 
 // @f4 0x1421fa9e0  Scaleform/gfx/GFx_MovieDef.cpp:2277
+namespace Scaleform
+{
+namespace GFx
+{
+struct MovieDefBindStates
+{
+    char pad0[0x10];
+    uint64_t pFileOpener; // +0x10
+    uint64_t pURLBulider; // +0x18
+    uint64_t pImageCreator; // +0x20
+    char pad28[0x8];
+    uint64_t pImportVisitor; // +0x30
+    uint64_t pFontPackParams; // +0x38
+    uint64_t pFontCompactorParams; // +0x40
+    uint64_t pImagePackParams; // +0x48
+};
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+struct GFxMovieDefImplKey
+{
+    char pad0[0x10];
+    uint64_t pDataDef; // +0x10
+    int64_t pBindStates; // +0x18
+};
+}
+}
+
 uint64_t Scaleform_GFx_GFxMovieDefImplKey_GetHashCode(int64_t self)
 {
-  int64_t value1 = *(int64_t *)(self + 0x18);
-  return *(uint64_t *)(self + 0x10) ^
-         ((*(uint64_t *)(self + 0x10) ^ *(uint64_t *)(value1 + 0x10) ^
-          *(uint64_t *)(value1 + 0x18) ^ *(uint64_t *)(value1 + 0x20) ^ *(uint64_t *)(value1 + 0x30)
-          ^ *(uint64_t *)(value1 + 0x38) ^ *(uint64_t *)(value1 + 0x40) ^
-         *(uint64_t *)(value1 + 0x48)) >> 7) ^ *(uint64_t *)(value1 + 0x10) ^
-         *(uint64_t *)(value1 + 0x18) ^ *(uint64_t *)(value1 + 0x20) ^ *(uint64_t *)(value1 + 0x30)
-         ^ *(uint64_t *)(value1 + 0x38) ^ *(uint64_t *)(value1 + 0x40) ^
-         *(uint64_t *)(value1 + 0x48);
+  Scaleform::GFx::GFxMovieDefImplKey* pThis = reinterpret_cast<Scaleform::GFx::GFxMovieDefImplKey*>(self);
+  int64_t value1 = pThis->pBindStates;
+  Scaleform::GFx::MovieDefBindStates* pMovieDefBindStates = reinterpret_cast<Scaleform::GFx::MovieDefBindStates*>(value1);
+  return pThis->pDataDef ^
+         ((pThis->pDataDef ^ pMovieDefBindStates->pFileOpener ^
+          pMovieDefBindStates->pURLBulider ^ pMovieDefBindStates->pImageCreator ^ pMovieDefBindStates->pImportVisitor
+          ^ pMovieDefBindStates->pFontPackParams ^ pMovieDefBindStates->pFontCompactorParams ^
+         pMovieDefBindStates->pImagePackParams) >> 7) ^ pMovieDefBindStates->pFileOpener ^
+         pMovieDefBindStates->pURLBulider ^ pMovieDefBindStates->pImageCreator ^ pMovieDefBindStates->pImportVisitor
+         ^ pMovieDefBindStates->pFontPackParams ^ pMovieDefBindStates->pFontCompactorParams ^
+         pMovieDefBindStates->pImagePackParams;
 }
 
 // @f4 0x1421faa50  Scaleform/gfx/GFx_MovieDef.cpp:2308

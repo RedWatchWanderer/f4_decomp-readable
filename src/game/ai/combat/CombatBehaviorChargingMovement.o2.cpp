@@ -53,6 +53,7 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
+#include "types/CombatDelegateBase.h"
 
 // @f4 0x140860af0  game/ai/combat/combatdelegate.h:31
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -62,7 +63,7 @@ void CombatPtr_ctor_CombatBehaviorThread(void* apThis, void* apA, void* apB);
 void** CombatDelegateBase_ctor_CombatBehaviorThread(void** apThis, CombatBehaviorThread* apThread, void* apObject, void* apFunction)
 {
 	CombatPtr_ctor_CombatBehaviorThread(apThis, apThread, apObject);
-	apThis[2] = apFunction;
+	reinterpret_cast<void*&>(reinterpret_cast<CombatDelegateBase*>(apThis)->pFunction) = apFunction;
 	return apThis;
 }
 }   // namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread
@@ -1966,6 +1967,12 @@ void CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyCharge::CombatPath
 namespace ns_CombatSharedPathT_CombatPath_dtor {
 // src: PC_PDB_2019 0x140862e70
 // CombatSharedPathT<CombatPath>::~CombatSharedPathT<CombatPath>
+struct CombatMovementRequest
+{
+    char pad0[0x10];
+    int Flags; // +0x10
+};
+
 
 template<class T>
 class __declspec(align(16)) NiPointer {
@@ -2017,9 +2024,9 @@ void CombatSharedPathT_CombatPath_dtor(void* self)
     }
     void* v1027 = *(void**)((char*)self + 0x60);
     if (v1027 != 0) {
-        int v1028 = *(int*)((char*)v1027 + 0x10);
+        int v1028 = reinterpret_cast<CombatMovementRequest*>(v1027)->Flags;
         int v1030 = (*(int*)((char*)self + 0x14) == 6);
-        *(int*)((char*)v1027 + 0x10) = (v1028 & 0x1fffffff) | ((v1030 + 2) << 29);
+        reinterpret_cast<CombatMovementRequest*>(v1027)->Flags = (v1028 & 0x1fffffff) | ((v1030 + 2) << 29);
     }
     if (pObject != 0) {
         void* v1036 = (char*)pObject + 0x20;
@@ -9085,7 +9092,7 @@ uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *
         if (v2 != nullptr) {
             *(uint64_t *)v2 = *(uint64_t *)aValue;
             *(uint64_t *)(v2 + 8) = *(uint64_t *)(aValue + 8);
-            *(uint64_t *)(v2 + 0x10) = *(uint64_t *)(aValue + 0x10);
+            *(uint64_t *)(v2 + 0x10) = reinterpret_cast<uint64_t&>(reinterpret_cast<CombatDelegateBase*>(aValue)->pFunction);
         }
     }
     return iindex;

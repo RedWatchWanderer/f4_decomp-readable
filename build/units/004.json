@@ -37944,7 +37944,7 @@
 },
 {
 "address":"0x1410d5790",
-"symbol":"?CombatAcquireObject_ctor_BSPointerHandle@ns_CombatAcquireObject_ctor_BSPointerHandle@@YA_K_K00M0M@Z",
+"symbol":"?CombatAcquireObject_ctor_BSPointerHandle@ns_CombatAcquireObject_ctor_BSPointerHandle@@YA_K_K00MPEAVNiPoint3@@M@Z",
 "size":86
 },
 {
@@ -300597,7 +300597,7 @@
 },
 {
 "address":"0x140fceab0",
-"symbol":"?Projectile_DetachLight@@YAX_K@Z",
+"symbol":"?Projectile_DetachLight@@YAXPEAVProjectile@@@Z",
 "size":80
 },
 {

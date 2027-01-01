@@ -7982,7 +7982,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_LoadGame(uint64_t se
     value2[3] = 0x19;
     *(uint8_t *)(value2 + 4) = 1;
   }
-  CombatBehaviorAnimate_LoadGame((uint64_t)*(uint32_t *)(apThread + 0x24) + *apThread, apLoadGameBuffer);
+  CombatBehaviorAnimate_LoadGame((uint64_t)reinterpret_cast<CombatBehaviorThread*>(apThread)->uiStackPosition + *apThread, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_LoadGame
 
@@ -10377,9 +10377,15 @@ bool CombatBehaviorThread::QCompleted() const
 }   // namespace ns_CombatBehaviorThread_QCompleted
 
 // @f4 0x140879090  game/ai/combat/CombatBehaviorMovementRequest.h:88
+struct CombatMovementRequest
+{
+    char pad0[0x10];
+    uint32_t Flags; // +0x10
+};
+
 bool CombatMovementRequest_QCompleted(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t value1 = reinterpret_cast<CombatMovementRequest*>(self)->Flags;
     return (static_cast<uint8_t>((static_cast<int32_t>(value1) >> 0x1d)) & 7) == 2;
 }
 

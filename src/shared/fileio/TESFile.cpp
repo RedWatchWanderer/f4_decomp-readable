@@ -3331,9 +3331,9 @@ namespace ns_TESFile_SetOptimizedFile {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt334Mask10(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[205] |= 0x10;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags |= 0x10;
     } else {
-        fields[205] &= ~0x10;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags &= ~0x10;
     }
 }
 }   // namespace ns_TESFile_SetOptimizedFile
@@ -3388,9 +3388,9 @@ namespace ns_TESFile_SetAltered {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt334Mask2(uint32_t* fields, bool altered) {
     if (altered) {
-        fields[205] |= 0x2;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags |= 0x2;
     } else {
-        fields[205] &= ~0x2;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags &= ~0x2;
     }
 }
 }   // namespace ns_TESFile_SetAltered
@@ -3415,9 +3415,9 @@ bool TESFile::GetAltered() const
 // src: PDB 1.10.155 name TESFile::SetActive; description (ours): sets or clears one field bit according to the requested state.
 void TESFile_SetActive(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[205] |= 0x8;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags |= 0x8;
     } else {
-        fields[205] &= ~0x8;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags &= ~0x8;
     }
 }
 
@@ -4418,9 +4418,9 @@ bool TESFile_AddAuxBuffer()
 // src: PDB 1.10.155 name TESFile::SetTempIDOwner; description (ours): sets or clears one field bit according to the requested state.
 void TESFile_SetTempIDOwner(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[205] |= 0x20;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags |= 0x20;
     } else {
-        fields[205] &= ~0x20;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags &= ~0x20;
     }
 }
 

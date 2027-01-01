@@ -79,6 +79,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_CombatPath.h"
 #include "BSTArray.inl"
+#include "types/CombatBehaviorFlyingAttack.h"
 
 // @f4 0x14114e930  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1438,33 +1439,43 @@ bool CombatBehaviorPerchAttack_CheckTargetAngle(const CombatBehaviorPerchAttack*
 
 // @f4 0x141152560  game/ai/combat/CombatBehaviorFlight.cpp:1068
 namespace ns_CombatBehaviorFlyingAttack_SaveGame {
+struct BGSSaveFormBuffer
+{
+    char pad0[0x8];
+    uint64_t Buffer; // +0x8
+    unsigned int iBufferSize; // +0x10
+    unsigned int iBufferPosition; // +0x14
+};
+
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 uint64_t CombatBehaviorFlyingAttack_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
+    CombatBehaviorFlyingAttack* pThis = reinterpret_cast<CombatBehaviorFlyingAttack*>(self);
+    BGSSaveFormBuffer* pBGSSaveFormBuffer = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer);
+    const uint64_t value131 = reinterpret_cast<const uint64_t&>(pThis->spPath);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value131);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value431 = reinterpret_cast<const uint64_t&>(pThis->spTargetSelector);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value431);
-    const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value551 = reinterpret_cast<const uint64_t&>(pThis->spDisableActionController);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value551);
     AITimer_SaveGame(self + 0x24, apSaveGameBuffer);
-    const float value791 = *reinterpret_cast<const float*>(self + 0x18);
-    const float value841 = *reinterpret_cast<const float*>(self + 0x1c);
-    const float value891 = *reinterpret_cast<const float*>(self + 0x20);
-    const uint32_t value951 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value1011 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    const float value791 = pThis->TargetLocation.x;
+    const float value841 = pThis->TargetLocation.y;
+    const float value891 = pThis->TargetLocation.z;
+    const uint32_t value951 = pBGSSaveFormBuffer->iBufferPosition;
+    const uint32_t value1011 = pBGSSaveFormBuffer->iBufferSize;
     if (!((value951 + 12) <= value1011)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value951 + 12));
     }
-    const uint32_t value1161 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+    const uint32_t value1161 = pBGSSaveFormBuffer->iBufferPosition;
+    const uint64_t value1191 = pBGSSaveFormBuffer->Buffer;
     *reinterpret_cast<float*>((static_cast<uint64_t>(value1161) + value1191)) = value791;
     *reinterpret_cast<float*>((static_cast<uint64_t>(value1161) + value1191) + 0x4) = value841;
     *reinterpret_cast<float*>((static_cast<uint64_t>(value1161) + value1191) + 0x8) = value891;
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value951 + 12);
+    pBGSSaveFormBuffer->iBufferPosition = (value951 + 12);
     return (static_cast<uint64_t>(value1161) + value1191);
 }
 }   // namespace ns_CombatBehaviorFlyingAttack_SaveGame

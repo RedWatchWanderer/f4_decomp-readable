@@ -1142,11 +1142,19 @@ bool TESWorldSpace::CantTravelFrom() const
 
 // @f4 0x140493180  shared/tesforms/world/TESWorldSpace.cpp:2399
 // src: PDB 1.10.155 name TESWorldSpace::SetCantTravelFrom; description (ours): sets or clears one field bit according to the requested state.
+struct TESWorldSpace
+{
+    char pad0[0x88];
+    unsigned char cFlags; // +0x88
+    char pad89[0x3];
+    unsigned char cWorldFlags; // +0x8C
+};
+
 void TESWorldSpace_SetCantTravelFrom(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x2;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x2;
     } else {
-        fields[136] &= ~0x2;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x2;
     }
 }
 
@@ -1204,9 +1212,9 @@ bool TESWorldSpace::TESWorldSpace_PlayerFollowersCantWarpHere() const
 // src: PDB 1.10.155 name TESWorldSpace::SetPlayerFollowersCantWarpHere; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetPlayerFollowersCantWarpHere(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[140] |= 0x1;
+        reinterpret_cast<TESWorldSpace*>(fields)->cWorldFlags |= 0x1;
     } else {
-        fields[140] &= ~0x1;
+        reinterpret_cast<TESWorldSpace*>(fields)->cWorldFlags &= ~0x1;
     }
 }
 
@@ -1370,9 +1378,9 @@ bool TESWorldSpace::GetNoLODWater() const
 // src: PDB 1.10.155 name TESWorldSpace::SetNoLODWater; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoLODWater(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x8;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x8;
     } else {
-        fields[136] &= ~0x8;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x8;
     }
 }
 
@@ -1397,9 +1405,9 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoLand() const
 // src: PDB 1.10.155 name TESWorldSpace::SetNoLand; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoLand(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x10;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x10;
     } else {
-        fields[136] &= ~0x10;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x10;
     }
 }
 
@@ -1424,9 +1432,9 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoSky() const
 // src: PDB 1.10.155 name TESWorldSpace::SetNoSky; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoSky(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x20;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x20;
     } else {
-        fields[136] &= ~0x20;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x20;
     }
 }
 
@@ -1440,9 +1448,9 @@ uint32_t TESWorldSpace_GetNoGrass(const layout::TESWorldSpace* fields) {
 // src: PDB 1.10.155 name TESWorldSpace::SetNoGrass; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoGrass(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x80;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x80;
     } else {
-        fields[136] &= ~0x80;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x80;
     }
 }
 

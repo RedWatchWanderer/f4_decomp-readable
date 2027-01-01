@@ -8224,6 +8224,27 @@ void Scaleform_GFx_AS3_ClassTraits_fl_text_CSMSettings_dtor(CSMSettings* object)
 
 // @f4 0x1423acc50
 namespace ns_Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_text
+{
+struct StyleSheet
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 uint64_t Scaleform_ArrayDataBase_dtor_TextField(uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
@@ -8238,9 +8259,9 @@ uint64_t Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor(uint64_t self)
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
         }
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
+        const uint32_t value2 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(value1)->RefCount;
         if ((value2 & 0x3fffff) != 0) {
-            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
+            reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(value1)->RefCount = (value2 - 1);
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
@@ -13416,6 +13437,18 @@ void ParagraphFormat::SetTabStopsNum()
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStopsNum
 
 // @f4 0x1423b30b0  Scaleform/gfx/as3/as3_avmtextfield.h:191
+namespace Scaleform
+{
+namespace GFx
+{
+struct InteractiveObject
+{
+    char pad0[0x6D];
+    unsigned char AvmObjOffset; // +0x6D
+};
+}
+}
+
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -13424,7 +13457,7 @@ public:
 
 uint64_t Scaleform_GFx_AS3_ToAvmTextField(uint64_t po)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(po + 0x6d);
+    const uint8_t value1 = reinterpret_cast<Scaleform::GFx::InteractiveObject*>(po)->AvmObjOffset;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(po + (static_cast<uint64_t>(static_cast<uint32_t>(value1)) * 4))->Invoke();
     if (callResult1 != 0) {
         return (callResult1 + 0xffffffffffffffc8ULL);

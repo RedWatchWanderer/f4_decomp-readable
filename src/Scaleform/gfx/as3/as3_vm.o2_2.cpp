@@ -7763,9 +7763,24 @@ void Scaleform_WeakPtrProxy::inc()
 }   // namespace ns_Scaleform_WeakPtrProxy_AddRef
 
 // @f4 0x14207dac0  Scaleform/gfx/as3/as3_object.h:990
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Value
+{
+    char pad0[0x18];
+    int64_t value_VS__2; // +0x18
+};
+}
+}
+}
+
 void Scaleform_GFx_AS3_Value_AddRefClosure(int64_t self)
 {
-  int64_t value1 = *(int64_t *)(self + 0x18);
+  int64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::Value*>(self)->value_VS__2;
   if (value1 != 0) {
     *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
   }
@@ -12342,13 +12357,32 @@ int32_t Tracer::CanBeNull(Scaleform_GFx_AS3_InstanceTraits_Traits* tr)
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_CanBeNull_InstanceTraits
 
 // @f4 0x142082c40  Scaleform/gfx/as3/as3_movieroot.h:198
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct LoadQueueEntry
+{
+    char pad0[0x25];
+    uint8_t Canceled; // +0x25
+    char pad26[0x2];
+    int64_t mLoader; // +0x28
+    int64_t mURLLoader; // +0x30
+};
+}
+}
+}
+
 void Scaleform_GFx_AS3_LoadQueueEntry_Cancel(int64_t self,int64_t e)
 {
-  if (((*(int64_t *)(self + 0x28) != 0) &&
-      (*(int64_t *)(self + 0x28) == *(int64_t *)(e + 0x28))) ||
-     (*(int64_t *)(self + 0x30) != 0 &&
-      (*(int64_t *)(self + 0x30) == *(int64_t *)(e + 0x30)))) {
-    *(uint8_t *)(self + 0x25) = 1;
+  Scaleform::GFx::AS3::LoadQueueEntry* pThis = reinterpret_cast<Scaleform::GFx::AS3::LoadQueueEntry*>(self);
+  if (((pThis->mLoader != 0) &&
+      (pThis->mLoader == reinterpret_cast<Scaleform::GFx::AS3::LoadQueueEntry*>(e)->mLoader)) ||
+     (pThis->mURLLoader != 0 &&
+      (pThis->mURLLoader == reinterpret_cast<Scaleform::GFx::AS3::LoadQueueEntry*>(e)->mURLLoader))) {
+    pThis->Canceled = 1;
   }
 }
 

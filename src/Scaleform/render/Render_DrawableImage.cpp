@@ -1602,20 +1602,36 @@ bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_HitTest(Render::DI
 // @f4 0x1422d1820  Scaleform/render/Render_DrawableImage_Queue.h:307
 // src: PC_PDB_2019 0x1422d1820 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+namespace Render
+{
+struct DICommand_Merge
+{
+    char pad0[0x30];
+    unsigned int RedMultiplier; // +0x30
+    unsigned int GreenMultiplier; // +0x34
+    unsigned int BlueMultiplier; // +0x38
+    unsigned int AlphaMultiplier; // +0x3C
+};
+}
+}
+
 extern uint8_t Scaleform_Render_DICommand_Merge_vftable[];
 uint8_t* Scaleform_Render_DICommandQueue_allocCommandFromPage(uint8_t*, uint32_t, uint8_t*);
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(uint8_t*, uint8_t*);
 
 bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Merge(uint8_t* self, uint8_t* src)
 {
+    Scaleform::Render::DICommand_Merge* pDICommand_Merge = reinterpret_cast<Scaleform::Render::DICommand_Merge*>(src);
     uint8_t* allocCommandFromPage = Scaleform_Render_DICommandQueue_allocCommandFromPage(self, 0x40, (self + 0x70));
     if ((uint64_t)allocCommandFromPage != (uint64_t)0) {
         Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(allocCommandFromPage, src);
         *(uint64_t*)(allocCommandFromPage) = (uint64_t)Scaleform_Render_DICommand_Merge_vftable;
-        *(uint32_t*)(allocCommandFromPage + 0x30) = *(uint32_t*)(src + 0x30);
-        *(uint32_t*)(allocCommandFromPage + 0x34) = *(uint32_t*)(src + 0x34);
-        *(uint32_t*)(allocCommandFromPage + 0x38) = *(uint32_t*)(src + 0x38);
-        *(uint32_t*)(allocCommandFromPage + 0x3c) = *(uint32_t*)(src + 0x3c);
+        *(uint32_t*)(allocCommandFromPage + 0x30) = pDICommand_Merge->RedMultiplier;
+        *(uint32_t*)(allocCommandFromPage + 0x34) = pDICommand_Merge->GreenMultiplier;
+        *(uint32_t*)(allocCommandFromPage + 0x38) = pDICommand_Merge->BlueMultiplier;
+        *(uint32_t*)(allocCommandFromPage + 0x3c) = pDICommand_Merge->AlphaMultiplier;
         return (uint8_t)0x1 != 0;
     } else {
         return allocCommandFromPage != 0;

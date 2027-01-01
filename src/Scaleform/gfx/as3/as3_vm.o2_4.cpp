@@ -4178,11 +4178,26 @@ void** Scaleform_GFx_AS3_Abc_Multiname_GetNamespaceSetInfo(Multiname* holder, Co
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_GetNamespaceSetInfo
 
 // @f4 0x1420a8f20  Scaleform/gfx/as3/as3_tracer.h:1301
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Tracer
+{
+    char pad0[0x20];
+    int64_t CF; // +0x20
+};
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_Tracer_GetNamespaceType(int64_t self)
 {
   return *(uint64_t *)
           (*(int64_t *)
-            (*(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x20) + 0x28) + 0x28) + 0x1e0) +
+            (*(int64_t *)(*(int64_t *)(reinterpret_cast<Scaleform::GFx::AS3::Tracer*>(self)->CF + 0x28) + 0x28) + 0x1e0) +
           200);
 }
 
@@ -5240,6 +5255,53 @@ bool Scaleform_GFx_AS3_AvmDisplayObj_GetObjectsUnderPoint(AvmDisplayObj* apArg1,
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_GetObjectsUnderPoint
 
 // @f4 0x1420a9d40  Scaleform/gfx/as3/as3_vm.cpp:999
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VM
+{
+    char pad0[0xA8];
+    char HandleException; // +0xA8
+};
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct CallFrame
+{
+    char pad0[0x30];
+    int MBIIndex; // +0x30
+};
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VMAbcFile
+{
+    char pad0[0x28];
+    int64_t VMRef; // +0x28
+    char pad30[0xA0];
+    int64_t MethodInfoArray_Data_Data; // +0xD0
+};
+}
+}
+}
+
 extern void Scaleform_GFx_AS3_Tracer_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Tracer_dtor(uint64_t);
 extern void Scaleform_GFx_AS3_Tracer_EmitCode(uint64_t);
@@ -5248,11 +5310,11 @@ int64_t Scaleform_GFx_AS3_VMAbcFile_GetOpCode(int64_t self,int64_t cf)
 {
   uint8_t buffer148 [320];
 
-  int64_t value1 = *(int64_t *)(self + 0x28);
-  int64_t value2 = (int64_t)*(int *)(cf + 0x30) * 0x38 + *(int64_t *)(self + 0xd0);
+  int64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::VMAbcFile*>(self)->VMRef;
+  int64_t value2 = (int64_t)reinterpret_cast<Scaleform::GFx::AS3::CallFrame*>(cf)->MBIIndex * 0x38 + reinterpret_cast<Scaleform::GFx::AS3::VMAbcFile*>(self)->MethodInfoArray_Data_Data;
   if (*(int64_t *)(value2 + 0x10) == 0) {
     Scaleform_GFx_AS3_Tracer_ctor((uint64_t)(buffer148), *(uint64_t *)(value1 + 0x30), (uint64_t)(cf), (uint64_t)(value2));
-    if (*(char *)(value1 + 0xa8) == '\0') {
+    if (reinterpret_cast<Scaleform::GFx::AS3::VM*>(value1)->HandleException == '\0') {
       Scaleform_GFx_AS3_Tracer_EmitCode((uint64_t)(buffer148));
     }
     Scaleform_GFx_AS3_Tracer_dtor((uint64_t)(buffer148));
@@ -14697,11 +14759,26 @@ bool AvmSprite::IsChildrenCreatedFlagSet() const
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsChildrenCreatedFlagSet
 
 // @f4 0x1420b3200  Scaleform/gfx/as3/as3_slot.cpp:167
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct SlotInfo
+{
+    char pad0[0x20];
+    uint8_t * TI; // +0x20
+};
+}
+}
+}
+
 bool Scaleform_GFx_AS3_SlotInfo_IsClass(uint32_t *self)
 {
   uint64_t value1 = (uint64_t)(*self & 0x7c00);
   if (((*self & 0x7c00) == 0x400) ||
-     (*(uint8_t **)(self + 8) != nullptr && (value1 = 0, (**(uint8_t **)(self + 8) & 0xf) == 4))) {
+     (reinterpret_cast<Scaleform::GFx::AS3::SlotInfo*>(self)->TI != nullptr && (value1 = 0, (*reinterpret_cast<Scaleform::GFx::AS3::SlotInfo*>(self)->TI & 0xf) == 4))) {
     return 1;
   }
   return 0;

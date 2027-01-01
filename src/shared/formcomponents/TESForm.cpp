@@ -2435,9 +2435,9 @@ void TESForm::IsCreated()
 // src: PDB 1.10.155 name TESForm::SetNonOccluder; description (ours): sets or clears one field bit according to the requested state.
 void TESForm_SetNonOccluder(uint32_t* fields, bool abNonOccluder) {
     if (abNonOccluder) {
-        fields[4] |= 0x10;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags |= 0x10;
     } else {
-        fields[4] &= ~0x10;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags &= ~0x10;
     }
 }
 
@@ -2445,9 +2445,9 @@ void TESForm_SetNonOccluder(uint32_t* fields, bool abNonOccluder) {
 // src: PDB 1.10.155 name TESForm::SetMaster; description (ours): sets or clears one field bit according to the requested state.
 void TESForm_SetMaster(uint32_t* fields, bool abMaster) {
     if (abMaster) {
-        fields[4] |= 0x1;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags |= 0x1;
     } else {
-        fields[4] &= ~0x1;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags &= ~0x1;
     }
 }
 
@@ -2506,9 +2506,9 @@ void TESForm::SetDelete(bool abDeleted)
 // src: PDB 1.10.155 name TESForm::SetInitialized; description (ours): sets or clears one field bit according to the requested state.
 void TESForm_SetInitialized(uint32_t* fields, bool abInit) {
     if (abInit) {
-        fields[4] |= 0x8;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags |= 0x8;
     } else {
-        fields[4] &= ~0x8;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags &= ~0x8;
     }
 }
 
@@ -2871,9 +2871,9 @@ void TESForm::SetLockMultiBound(bool abVal)
 // src: PDB 1.10.155 name TESForm::SetGlobalConstant; description (ours): sets or clears one field bit according to the requested state.
 void TESForm_SetGlobalConstant(uint32_t* fields, bool abValue) {
     if (abValue) {
-        fields[4] |= 0x40;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags |= 0x40;
     } else {
-        fields[4] &= ~0x40;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags &= ~0x40;
     }
 }
 
@@ -5935,16 +5935,16 @@ uint32_t BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::Add(const BSTTuple
 uint64_t TESFileArray_AddNew(uint64_t);
 uint64_t TESFileArray_Add(uint64_t);
 
-void TESFileContainer_Add(uint64_t self, uint64_t apFile)
+void TESFileContainer_Add(TESFileContainer* self, uint64_t apFile)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pArray);
     if (value1 != 0) {
         const uint64_t callResult1 = TESFileArray_Add(value1);
-        *reinterpret_cast<uint64_t*>(self) = callResult1;
+        reinterpret_cast<uint64_t&>(self->pArray) = callResult1;
         return;
     }
     const uint64_t callResult1 = TESFileArray_AddNew(apFile);
-    *reinterpret_cast<uint64_t*>(self) = callResult1;
+    reinterpret_cast<uint64_t&>(self->pArray) = callResult1;
 }
 
 // @f4 0x140157f40  bscore/BSTArray.inl:731
@@ -6380,19 +6380,25 @@ void BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::BSTArray_RemoveFast_TE
 template bool BSTSet<unsigned int>::TableBase::RemoveImpl(const unsigned int&);
 
 // @f4 0x140158f20  shared/formcomponents/TESFileContainer.h:135
+struct TESFileArray
+{
+    uint64_t pElements; // +0x0
+    unsigned int uiNumElements; // +0x8
+};
+
 uint64_t TESFileArray_Remove(uint64_t, uint64_t);
 
-void TESFileContainer_RemoveLast(uint64_t self)
+void TESFileContainer_RemoveLast(TESFileContainer* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pArray);
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint32_t value2 = reinterpret_cast<TESFileArray*>(value1)->uiNumElements;
+    const uint64_t value3 = reinterpret_cast<TESFileArray*>(value1)->pElements;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((value2 - 1)) * 8));
     const uint64_t callResult1 = TESFileArray_Remove(value1, value4);
-    *reinterpret_cast<uint64_t*>(self) = callResult1;
+    reinterpret_cast<uint64_t&>(self->pArray) = callResult1;
 }
 
 // @f4 0x140158f50  shared/formcomponents/TESFileContainer.h:143

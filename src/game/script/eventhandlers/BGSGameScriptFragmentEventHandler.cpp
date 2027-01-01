@@ -240,6 +240,15 @@ namespace GameScript
 
 // @f4 0x141307720  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:142
 namespace ns_GameScript_FragmentEventHandler_dtor {
+namespace GameScript
+{
+struct FragmentEventHandler
+{
+    char pad0[0x60];
+    char* spVM; // +0x60
+};
+}
+
 extern char BSTEventSink_TerminalMenuItemRunEvent_vftable[];
 extern char BSTEventSink_TESPackageEvent_vftable[];
 extern char BSTEventSink_TESPerkEntryRunEvent_vftable[];
@@ -269,7 +278,7 @@ void GameScript_FragmentEventHandler_dtor(char* self)
     *reinterpret_cast<char**>((self + 0x28)) = GameScript_FragmentEventHandler_vftable_TESSceneEvent;
     *reinterpret_cast<char**>((self + 0x30)) = GameScript_FragmentEventHandler_vftable_TESScenePhaseEvent;
     *reinterpret_cast<char**>((self + 0x38)) = GameScript_FragmentEventHandler_vftable_TESTopicInfoEvent;
-    char* value1 = *reinterpret_cast<char**>((self + 0x60));
+    char* value1 = reinterpret_cast<GameScript::FragmentEventHandler*>(self)->spVM;
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
         if (interlockedDecrement == 0) {

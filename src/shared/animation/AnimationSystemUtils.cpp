@@ -97,11 +97,23 @@ bool AnimationSystemUtils_lambda_4b841932_operator_call(void* context, Entry** a
 
 // @f4 0x1407ff7e0  shared/animation/AnimationSystemUtils.cpp:129
 // src: REASONED initializes the selected object fields to their observed default values.
+namespace AnimationSystemUtils
+{
+struct UtilsClipData
+{
+    uint64_t pClipData; // +0x0
+    uint64_t pAnimData; // +0x8
+    char pad10[0x8];
+    uint32_t fCurrentTime; // +0x18
+};
+}
+
 uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
+    AnimationSystemUtils::UtilsClipData* pThis = reinterpret_cast<AnimationSystemUtils::UtilsClipData*>(fields);
+    pThis->pClipData = 0;
+    pThis->pAnimData = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 24) = 0;
+    pThis->fCurrentTime = 0;
     return fields;
 }
 

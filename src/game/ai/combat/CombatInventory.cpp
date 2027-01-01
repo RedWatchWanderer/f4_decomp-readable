@@ -78,6 +78,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
+#include "types/CombatInventoryResourceManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct FindEquippedItemFunctor;
@@ -3696,14 +3697,15 @@ uint64_t BSTArrayBase_ctor(uint64_t);
 
 uint64_t CombatInventoryResourceManager_ctor(uint64_t self, uint64_t apOwner, uint64_t apInventory, float afRequiredMult, float afRegenTime)
 {
+    CombatInventoryResourceManager* pThis = reinterpret_cast<CombatInventoryResourceManager*>(self);
     *reinterpret_cast<uint64_t*>((self + 0x18) - 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>((self + 0x18) - 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
     BSTArrayBase_ctor((self + 0x18));
-    *reinterpret_cast<float*>(self + 0x30) = afRequiredMult;
-    *reinterpret_cast<uint64_t*>(self + 0x20) = apOwner;
-    *reinterpret_cast<uint64_t*>(self + 0x28) = apInventory;
-    *reinterpret_cast<float*>(self + 0x34) = afRegenTime;
+    pThis->fRequiredMult = afRequiredMult;
+    reinterpret_cast<uint64_t&>(pThis->pOwner) = apOwner;
+    reinterpret_cast<uint64_t&>(pThis->pInventory) = apInventory;
+    pThis->fRegenTime = afRegenTime;
     return self;
 }
 }   // namespace ns_CombatInventoryResourceManager_ctor

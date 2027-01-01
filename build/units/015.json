@@ -58027,7 +58027,7 @@
 },
 {
 "address":"0x14214cfc0",
-"symbol":"?Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr@ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr@@YAPEAXPEBX@Z",
+"symbol":"?Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr@ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr@@YAPEAXPEBV?$Ptr@VTextureManager@D3D1x@Render@Scaleform@ns_Scaleform_Ptr_Scaleform_Render_D3D1x_TextureManager_GetPtr@@@Scaleform@1@@Z",
 "size":4
 },
 {

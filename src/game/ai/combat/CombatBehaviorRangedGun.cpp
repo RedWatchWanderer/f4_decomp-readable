@@ -1166,12 +1166,13 @@ uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 
 void CombatBehaviorContextGun_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
+    CombatBehaviorContextGun* pThis = reinterpret_cast<CombatBehaviorContextGun*>(self);
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextGun();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(pThis->spAimController);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value4 = reinterpret_cast<const uint64_t&>(pThis->spSuppressionAimController);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value4);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value6 = reinterpret_cast<const uint64_t&>(pThis->pCurrentAimController);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value6);
     BGSObjectInstance_SaveGame_BGSSaveFormBuffer(self + 0x28, apSaveGameBuffer);
     BGSEquipIndex_SaveGame(self + 0x38, apSaveGameBuffer);

@@ -60,6 +60,7 @@
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/ButtonEvent.h"
 
 // @f4 0x14126f220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
@@ -2165,7 +2166,7 @@ extern char* UserEvents_QPrimaryAttack_PrimaryAttackStr;
 extern uint32_t UserEvents_QPrimaryAttack_local_static_guard;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-bool FavoritesMenu_CanHandleWhenDisabled(char* self, char* apEvent)
+bool FavoritesMenu_CanHandleWhenDisabled(char* self, ButtonEvent* apEvent)
 {
     uint32_t value1 = UserEvents_QPrimaryAttack_local_static_guard;
     if ((value1 & 1) == 0) {
@@ -2175,7 +2176,7 @@ bool FavoritesMenu_CanHandleWhenDisabled(char* self, char* apEvent)
         atexit_atonexit(atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
     }
     char* value6 = UserEvents_QPrimaryAttack_PrimaryAttackStr;
-    char* value7 = *reinterpret_cast<char**>((apEvent + 0x28));
+    char* value7 = reinterpret_cast<char*&>(apEvent->strUserEvent);
     bool value8 = value7 == value6;
     return value8;
 }

@@ -58,6 +58,7 @@
 #include "layout/ContainerObject.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "Scaleform_GFx_Value.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -8083,18 +8084,19 @@ uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, u
 
 void Scaleform_GFx_Value_SetString(uint64_t self, uint64_t p)
 {
+    Scaleform::GFx::Value* pThis = reinterpret_cast<Scaleform::GFx::Value*>(self);
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if ((static_cast<uint8_t>((value1 >> 6)) & 1) != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value2 = reinterpret_cast<const uint64_t&>(pThis->mValue);
+        const uint64_t value3 = reinterpret_cast<const uint64_t&>(pThis->pObjectInterface);
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, self, value2);
-        *reinterpret_cast<uint64_t*>(self) = 0;
+        reinterpret_cast<uint64_t&>(pThis->pObjectInterface) = 0;
         *reinterpret_cast<uint32_t*>(self + 0x8) = 6;
-        *reinterpret_cast<uint64_t*>(self + 0x10) = p;
+        reinterpret_cast<uint64_t&>(pThis->mValue) = p;
         return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x8) = 6;
-    *reinterpret_cast<uint64_t*>(self + 0x10) = p;
+    reinterpret_cast<uint64_t&>(pThis->mValue) = p;
 }
 }   // namespace ns_Scaleform_GFx_Value_SetString
 

@@ -3025,7 +3025,7 @@ uint32_t TESAudio_lambda_4d886659_helper_func_cdecl(uint64_t apForm)
     if (apForm == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
+    const uint32_t value1 = reinterpret_cast<TESForm*>(apForm)->iFormFlags;
     if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
         return BSContainer::Continue;
     }
@@ -9410,6 +9410,18 @@ void* BSTSmallArray_BGSMusicType_2_ctor(void* apArg1)
 
 // @f4 0x140c974e0  game/audio/TESAudio.cpp:2458
 namespace ns_TESAudio_DuckingMgmt_AttenInstancedIni_ctor {
+namespace TESAudio
+{
+namespace DuckingMgmt
+{
+struct AttenInstancedIni
+{
+    char pad0[0x20];
+    unsigned short CachedVal; // +0x20
+};
+}
+}
+
 uint64_t TESAudio_DuckingMgmt_InstancedIni_BuildSettingName(uint64_t);
 uint64_t SettingT_INISettingCollection_ctor_float(uint64_t, uint64_t, float);
 
@@ -9421,7 +9433,7 @@ uint64_t TESAudio_DuckingMgmt_AttenInstancedIni_ctor(uint64_t self, uint64_t apP
     *reinterpret_cast<uint64_t*>((self + 0x22) - 0x22) = reinterpret_cast<uintptr_t>(TESAudio_DuckingMgmt_InstancedIni_vftable);
     const uint64_t callResult1 = TESAudio_DuckingMgmt_InstancedIni_BuildSettingName((self + 0x22));
     SettingT_INISettingCollection_ctor_float(self + 0x8, callResult1, aDefault);
-    *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(0);
+    reinterpret_cast<TESAudio::DuckingMgmt::AttenInstancedIni*>(self)->CachedVal = static_cast<uint16_t>(0);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESAudio_DuckingMgmt_AttenInstancedIni_vftable);
     return self;
 }
@@ -9557,6 +9569,18 @@ AttenuationSettings TESAudio_DuckingMgmt_DuckingAttenSettings_ctor(const char* a
 
 // @f4 0x140c979b0  game/audio/TESAudio.cpp:2432
 namespace ns_TESAudio_DuckingMgmt_InstancedIni_ctor {
+namespace TESAudio
+{
+namespace DuckingMgmt
+{
+struct InstancedIni
+{
+    char pad0[0x20];
+    unsigned short CachedVal; // +0x20
+};
+}
+}
+
 uint64_t TESAudio_DuckingMgmt_InstancedIni_BuildSettingName(uint64_t);
 uint64_t SettingT_INISettingCollection_ctor_float(uint64_t, uint64_t, float);
 
@@ -9567,7 +9591,7 @@ uint64_t TESAudio_DuckingMgmt_InstancedIni_ctor(uint64_t self, uint64_t apPrefix
     *reinterpret_cast<uint64_t*>((self + 0x22) - 0x22) = reinterpret_cast<uintptr_t>(TESAudio_DuckingMgmt_InstancedIni_vftable);
     const uint64_t callResult1 = TESAudio_DuckingMgmt_InstancedIni_BuildSettingName((self + 0x22));
     SettingT_INISettingCollection_ctor_float(self + 0x8, callResult1, aDefault);
-    *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(0);
+    reinterpret_cast<TESAudio::DuckingMgmt::InstancedIni*>(self)->CachedVal = static_cast<uint16_t>(0);
     return self;
 }
 }   // namespace ns_TESAudio_DuckingMgmt_InstancedIni_ctor

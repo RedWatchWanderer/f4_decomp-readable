@@ -4611,20 +4611,35 @@ AnimationEventArguments* GameScript_AnimationEventArguments_ctor_TESObjectREFR(A
 }   // namespace ns_GameScript_AnimationEventArguments_ctor_TESObjectREFR
 
 // @f4 0x1412cf9b0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.h:60
+namespace GameScript
+{
+namespace Internal
+{
+struct AnimationEventCallback
+{
+    unsigned int uiRefCount; // +0x0
+    char pad4[0x4];
+    char* pTargetObj; // +0x8
+    unsigned int uiSenderFormID; // +0x10
+};
+}
+}
+
 void BSScript_Object_IncRef(char*);
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* GameScript_Internal_AnimationEventCallback_ctor_BSTSmartPointer(char* self, char* apTargetObj, uint32_t auiSenderFormID, char* asEventName)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0;
+    GameScript::Internal::AnimationEventCallback* pThis = reinterpret_cast<GameScript::Internal::AnimationEventCallback*>(self);
+    pThis->uiRefCount = 0;
     char* value1 = *reinterpret_cast<char**>(apTargetObj);
-    *reinterpret_cast<char**>((self + 0x8)) = value1;
+    pThis->pTargetObj = value1;
     char* value2 = *reinterpret_cast<char**>(apTargetObj);
     if (value2 != 0) {
         BSScript_Object_IncRef(value2);
     }
-    *reinterpret_cast<uint32_t*>((self + 0x10)) = auiSenderFormID;
+    pThis->uiSenderFormID = auiSenderFormID;
     BSFixedString_ctor_2((self + 0x18), asEventName);
     return self;
 }
@@ -5039,7 +5054,7 @@ void BSFixedString_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTScatterTableDefaultKVStorage_dtor_CallbackList(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSTSmartPointer<GameScript::Internal::CallbackList,BSTSmartPointerIntrusiveRefCount> >*>(self)->Value);
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
@@ -5150,6 +5165,18 @@ void BSTSmartPointer_GameScript_Internal_AnimationEventCallback::BSTSmartPointer
 
 // @f4 0x1412d01a0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_LatentAnimationCallback {
+namespace GameScript
+{
+namespace Internal
+{
+struct LatentAnimationCallback
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5162,7 +5189,7 @@ void BSTSmartPointer_dtor_LatentAnimationCallback(char* self)
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>((value1 + 0x10));
+            char* value3 = reinterpret_cast<GameScript::Internal::LatentAnimationCallback*>(value1)->pVM;
             if (value3 != 0) {
                 long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((value3 + 0x8)));
                 if (interlockedDecrement2 == 0) {
@@ -7411,6 +7438,18 @@ void ReleaseReferencedResourceStorage(AnimationEventCallback* apPtr)
 
 // @f4 0x1412d32f0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback {
+namespace GameScript
+{
+namespace Internal
+{
+struct LatentAnimationCallback
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7422,7 +7461,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback(char* apPt
     if (apPtr != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
         if (interlockedDecrement == 0) {
-            char* value2 = *reinterpret_cast<char**>((apPtr + 0x10));
+            char* value2 = reinterpret_cast<GameScript::Internal::LatentAnimationCallback*>(apPtr)->pVM;
             if (value2 != 0) {
                 long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
                 if (interlockedDecrement2 == 0) {

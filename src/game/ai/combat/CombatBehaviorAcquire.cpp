@@ -225,14 +225,14 @@ void CombatBehaviorContextAcquireObject_LoadGame(uint64_t self, uint64_t apLoadG
     CombatAcquireObject_LoadGame(self, apLoadGameBuffer);
     CombatAcquireObject_LoadGame(self + 0x30, apLoadGameBuffer);
     const uint64_t callResult471 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value521 = reinterpret_cast<const uint64_t&>(reinterpret_cast<CombatBehaviorContextAcquireObject*>(self)->spPath);
     if (value521 == callResult471) {
         return;
     } else {
         if (callResult471 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult471)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x60) = callResult471;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<CombatBehaviorContextAcquireObject*>(self)->spPath) = callResult471;
         if (value521 == 0) {
             return;
         } else {
@@ -4430,19 +4430,20 @@ CombatAcquireObject* CombatAcquireObject_ctor_CombatBehaviorAcquire(CombatAcquir
 namespace ns_CombatAcquireObject_ctor_BSPointerHandle {
 uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 
-uint64_t CombatAcquireObject_ctor_BSPointerHandle(uint64_t self, uint64_t ahRef, uint64_t arObject, float afRadius, uint64_t arLocation, float afAngle)
+uint64_t CombatAcquireObject_ctor_BSPointerHandle(uint64_t self, uint64_t ahRef, uint64_t arObject, float afRadius, NiPoint3* arLocation, float afAngle)
 {
+    CombatAcquireObject* pThis = reinterpret_cast<CombatAcquireObject*>(self);
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
     *reinterpret_cast<uint32_t*>((self + 8) - 0x8) = value1;
     BGSObjectInstance_ctor((self + 8), arObject);
-    *reinterpret_cast<float*>(self + 0x18) = afRadius;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arLocation);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arLocation + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arLocation + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value9;
-    *reinterpret_cast<float*>(self + 0x28) = afAngle;
+    pThis->fRadius = afRadius;
+    const uint32_t value5 = reinterpret_cast<const uint32_t&>(arLocation->x);
+    reinterpret_cast<uint32_t&>(pThis->Location.x) = value5;
+    const uint32_t value7 = reinterpret_cast<const uint32_t&>(arLocation->y);
+    reinterpret_cast<uint32_t&>(pThis->Location.y) = value7;
+    const uint32_t value9 = reinterpret_cast<const uint32_t&>(arLocation->z);
+    reinterpret_cast<uint32_t&>(pThis->Location.z) = value9;
+    pThis->fAngle = afAngle;
     return self;
 }
 }   // namespace ns_CombatAcquireObject_ctor_BSPointerHandle
@@ -7030,7 +7031,7 @@ void CombatAcquireObject_Clear(uint8_t* self)
 {
     uint64_t l18[2];
     int32_t interlockedDecrement;
-    *(uint32_t*)(self) = BSUntypedPointerHandle_21_5_hNull;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<CombatAcquireObject*>(self)->hRef) = BSUntypedPointerHandle_21_5_hNull;
     BGSObjectInstance_ctor_TESForm(((uint8_t*)l18), 0, 0);
     BGSObjectInstance_operator_assign((self + 0x8), ((uint8_t*)l18));
     uint64_t t0 = *(uint64_t*)((uint8_t*)l18 + 0x8);

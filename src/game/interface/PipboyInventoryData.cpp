@@ -858,6 +858,12 @@ C0B7D0_Data::C0B7D0_Data(PipboyThrottleManager& arThrottleManager, PipboyObject&
 
 // @f4 0x140c0bf80  game/interface/PipboyInventoryData.cpp:524
 namespace ns_PipboyInventoryData_DoClearData {
+struct PipboyInventoryData
+{
+    char pad0[0xE8];
+    char* rInventoryObject; // +0xE8
+};
+
 void PipboyInventoryData_ClearAllItems(char*);
 void PipboyObject_Clear(char*);
 
@@ -865,7 +871,7 @@ void PipboyObject_Clear(char*);
 void PipboyInventoryData_DoClearData(char* self)
 {
     PipboyInventoryData_ClearAllItems(self);
-    char* value2 = *reinterpret_cast<char**>((self + 0xE8));
+    char* value2 = reinterpret_cast<PipboyInventoryData*>(self)->rInventoryObject;
     PipboyObject_Clear(value2);
 }
 }   // namespace ns_PipboyInventoryData_DoClearData

@@ -169083,7 +169083,7 @@
 },
 {
 "address":"0x14042ed80",
-"symbol":"?UpdateByteBitsAt140@ns_BSValueNode_SetBit@@YAXPEAE_NE@Z",
+"symbol":"?UpdateByteBitsAt140@ns_BSValueNode_SetBit@@YAXPEAVBSValueNode@@_NE@Z",
 "size":23
 },
 {
@@ -202478,7 +202478,7 @@
 },
 {
 "address":"0x1407e2c50",
-"symbol":"?MovePlane@ns_MovePlane@@YAEPEAUBSGeometry@layout@@_K@Z",
+"symbol":"?MovePlane@ns_MovePlane@@YAEPEAUBSGeometry@layout@@PEAVNiPoint3@@@Z",
 "size":81
 },
 {

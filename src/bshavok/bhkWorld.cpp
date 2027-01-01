@@ -1614,6 +1614,12 @@ void bhkWorld_SetOrigin(bhkWorld* object, Vector4* arOrigin)
 
 // @f4 0x141d6e6f0  bshavok/bhkWorld.cpp:1643
 namespace ns_bhkWorld_GetOrigin {
+struct bhkWorld
+{
+    char pad0[0x50];
+    __m128 Origin; // +0x50
+};
+
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_4_bhkWorld[];
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_8_bhkWorld[];
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_16_bhkWorld[];
@@ -1654,7 +1660,7 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
     __m128 v1028;
     v1001 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_4_bhkWorld));
     v1002 = *(float*)fHk2BSScaleSC_bhkWorld;
-    v1003 = _mm_and_ps(v1001, *(__m128*)((char*)(self) + 80));
+    v1003 = _mm_and_ps(v1001, reinterpret_cast<bhkWorld*>(self)->Origin);
     v1004 = (__m128)(v1003);
     v1005 = _mm_shuffle_ps(v1004, v1003, (int)78);
     v1006 = _mm_or_ps(v1005, v1003);
@@ -1665,7 +1671,7 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
     v1010 = _mm_mul_ss(v1009, t5001);
     _mm_store_ss((float*)((__int64)&arOrigin->x), v1010);
     v1011 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_8_bhkWorld));
-    v1012 = _mm_and_ps(v1011, *(__m128*)((char*)(self) + 80));
+    v1012 = _mm_and_ps(v1011, reinterpret_cast<bhkWorld*>(self)->Origin);
     v1013 = (__m128)(v1012);
     v1014 = _mm_shuffle_ps(v1013, v1012, (int)78);
     v1015 = _mm_or_ps(v1014, v1012);
@@ -1676,7 +1682,7 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
     v1019 = _mm_mul_ss(v1018, t5002);
     _mm_store_ss((float*)((__int64)&arOrigin->y), v1019);
     v1020 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_16_bhkWorld));
-    std::atomic_signal_fence(std::memory_order_seq_cst); v1021 = _mm_and_ps(v1020, *(__m128*)((char*)(self) + 80));
+    std::atomic_signal_fence(std::memory_order_seq_cst); v1021 = _mm_and_ps(v1020, reinterpret_cast<bhkWorld*>(self)->Origin);
     v1022 = (__m128)(v1021);
     v1023 = _mm_shuffle_ps(v1022, v1021, (int)78);
     v1024 = _mm_or_ps(v1023, v1021);
@@ -4149,10 +4155,16 @@ void bhkPickData::AddAllCollectorRayHit() const
 
 // @f4 0x141d72fb0  bshavok/bhkWorld.cpp:2228
 namespace ns_bhkPickData_SetHitFraction {
+struct bhkPickData
+{
+    char pad0[0x80];
+    float npResult_m_fraction; // +0x80
+};
+
 float bhkPickData_SetHitFraction(uint64_t self, float afFraction)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x3c);
-    *reinterpret_cast<float*>(self + 0x80) = (value1 * afFraction);
+    reinterpret_cast<bhkPickData*>(self)->npResult_m_fraction = (value1 * afFraction);
     return (value1 * afFraction);
 }
 }   // namespace ns_bhkPickData_SetHitFraction
@@ -7403,13 +7415,19 @@ VectorRecord& VectorRecord::DeferredPhysicsWorld_Command_hknpSetBodyPositionComm
 }   // namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyPositionCommand_ctor_bhkWorld
 
 // @f4 0x141d76ce0  bshavok/bhkWorld.cpp:2994
+struct hknpSetBodyPositionCommand
+{
+    char pad0[0x8];
+    uint32_t m_bodyId; // +0x8
+};
+
 uint64_t DeferredPhysicsWorld_Command_hknpSetBodyPositionCommand_ctor_hknpBSWorld(uint64_t self, uint64_t arNPCommand, uint64_t apPhysicsWorld)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arNPCommand);
     *reinterpret_cast<uint32_t*>(self) = value1;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arNPCommand + 0x4);
     *reinterpret_cast<uint32_t*>(self + 0x4) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arNPCommand + 0x8);
+    const uint32_t value5 = reinterpret_cast<hknpSetBodyPositionCommand*>(arNPCommand)->m_bodyId;
     *reinterpret_cast<uint32_t*>(self + 0x8) = value5;
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arNPCommand + 0xc);
     *reinterpret_cast<uint32_t*>(self + 0xc) = value7;
@@ -7556,9 +7574,9 @@ extern uint8_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_vftable
 uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_ctor(uint8_t* self, uint8_t* _slots, uint64_t method, const char* name)
 {
     *(uint64_t*)(self) = (uint64_t)hkSlot_vftable;
-    *(uint64_t*)(self + 0x8) = (*(uint64_t*)(_slots) & 0xfffffffffffffffcull);
+    *(uint64_t*)(self + 0x8) = (reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt & 0xfffffffffffffffcull);
     ((uint64_t*)(self + 0x10))[0] = (uint64_t)0;
-    *(uint64_t*)(_slots) = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
+    reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
     *(uint64_t*)(self + 0x18) = method;
     *(uint64_t*)(self) = (uint64_t)hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_vftable;
     return (uint64_t)self;
@@ -7575,9 +7593,9 @@ extern uint8_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_v
 uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_ctor(uint8_t* self, uint8_t* _slots, uint64_t method, const char* name)
 {
     *(uint64_t*)(self) = (uint64_t)hkSlot_vftable;
-    *(uint64_t*)(self + 0x8) = (*(uint64_t*)(_slots) & 0xfffffffffffffffcull);
+    *(uint64_t*)(self + 0x8) = (reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt & 0xfffffffffffffffcull);
     ((uint64_t*)(self + 0x10))[0] = (uint64_t)0;
-    *(uint64_t*)(_slots) = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
+    reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
     *(uint64_t*)(self + 0x18) = method;
     *(uint64_t*)(self) = (uint64_t)hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_vftable;
     return (uint64_t)self;

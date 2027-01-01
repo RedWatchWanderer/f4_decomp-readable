@@ -201,12 +201,24 @@ void Debugger::RemoveAllBreakpoints()
 }   // namespace ns_hkbInternal_hks_Debugger_RemoveAllBreakpoints
 
 // @f4 0x141a12580  Havok/script/vm/debugger/Debugger.cpp:364
+namespace hkbInternal
+{
+namespace hks
+{
+struct Debugger
+{
+    char pad0[0x548];
+    int64_t m_head; // +0x548
+};
+}
+}
+
 int hkbInternal_hks_Debugger_CountRegisteredStates(int64_t self)
 {
   int64_t value1;
 
   int value2 = 0;
-  for (value1 = *(int64_t *)(self + 0x548); value1 != 0; value1 = *(int64_t *)(value1 + 0x40)) {
+  for (value1 = reinterpret_cast<hkbInternal::hks::Debugger*>(self)->m_head; value1 != 0; value1 = *(int64_t *)(value1 + 0x40)) {
     ++value2;
   }
   return value2;
@@ -6078,14 +6090,28 @@ extern "C" void* hkbInternal_hks_CompilerLexer_readBOM(hkbInternal_hks_CompilerL
 }   // namespace ns_hkbInternal_hks_CompilerLexer_readBOM
 
 // @f4 0x141a1ff60  Havok/script/vm/virtualmachine/compiler/compilerparser.cpp:41
+namespace hkbInternal
+{
+namespace hks
+{
+struct Parser
+{
+    char pad0[0x28];
+    unsigned int m_numLevels; // +0x28
+    char pad2C[0x4];
+    uint64_t m_internedSource; // +0x30
+};
+}
+}
+
 int64_t hkbInternal_hks_Parser_ctor(int64_t self,uint64_t state,uint64_t lexer,uint64_t acceptor, uint64_t stateInterface)
 {
   *(uint64_t *)(self + 8) = state;
   *(uint64_t *)(self + 0x18) = lexer;
   *(uint64_t *)(self + 0x10) = stateInterface;
   *(uint64_t *)(self + 0x20) = acceptor;
-  *(uint32_t *)(self + 0x28) = 0;
-  *(uint64_t *)(self + 0x30) = 0;
+  reinterpret_cast<hkbInternal::hks::Parser*>(self)->m_numLevels = 0;
+  reinterpret_cast<hkbInternal::hks::Parser*>(self)->m_internedSource = 0;
   return self;
 }
 

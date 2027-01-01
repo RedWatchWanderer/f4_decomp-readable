@@ -3777,7 +3777,7 @@ void BSFixedString_ctor_2(void*, void*, void*);
 void* BSTScatterTableDefaultKVStorage_ctor_ObjStruct(void* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    reinterpret_cast<void*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSScript::UnlinkedTypes::ObjStruct *>*>(apArg1)->Value) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_ObjStruct
@@ -3789,7 +3789,7 @@ void BSFixedString_ctor_2(void*, void*, void*);
 void* BSTScatterTableDefaultKVStorage_ctor_Property(void* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    reinterpret_cast<void*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSScript::UnlinkedTypes::Property *>*>(apArg1)->Value) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_Property
@@ -3801,7 +3801,7 @@ void BSFixedString_ctor_2(void*, void*, void*);
 void* BSTScatterTableDefaultKVStorage_ctor_BSTScrapHashMap_Function(void* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    reinterpret_cast<void*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSTScrapHashMap<BSFixedString,BSScript::UnlinkedTypes::Function *> *>*>(apArg1)->Value) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSTScrapHashMap_Function
@@ -3813,7 +3813,7 @@ void BSFixedString_ctor_2(void*, void*, void*);
 void* BSTScatterTableDefaultKVStorage_ctor_UnlinkedTypes_Function(void* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    reinterpret_cast<void*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSScript::UnlinkedTypes::Function *>*>(apArg1)->Value) = *(void**)(aValue);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_UnlinkedTypes_Function

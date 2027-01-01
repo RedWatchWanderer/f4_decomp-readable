@@ -727,29 +727,48 @@ void CombatBehaviorMaintainOptimalRange::Enter()
 
 // @f4 0x14118cc40  game/ai/combat/CombatBehaviorRangedMovement.cpp:755
 namespace ns_CombatBehaviorMaintainOptimalRange_SaveGame {
+struct BGSSaveFormBuffer
+{
+    char pad0[0x8];
+    uint64_t Buffer; // +0x8
+    unsigned int iBufferSize; // +0x10
+    unsigned int iBufferPosition; // +0x14
+};
+
+struct CombatBehaviorMaintainOptimalRange
+{
+    uint64_t spPath; // +0x0
+    char pad8[0x8];
+    float TargetLocation_x; // +0x10
+    float TargetLocation_y; // +0x14
+    float TargetLocation_z; // +0x18
+};
+
 uint64_t AITimer_SaveGame(uint64_t);
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 uint64_t CombatBehaviorMaintainOptimalRange_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
+    CombatBehaviorMaintainOptimalRange* pThis = reinterpret_cast<CombatBehaviorMaintainOptimalRange*>(self);
+    BGSSaveFormBuffer* pBGSSaveFormBuffer = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer);
     AITimer_SaveGame((self + 8));
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value411 = pThis->spPath;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value411);
-    const float value521 = *reinterpret_cast<const float*>(self + 0x10);
-    const float value571 = *reinterpret_cast<const float*>(self + 0x14);
-    const float value621 = *reinterpret_cast<const float*>(self + 0x18);
-    const uint32_t value681 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value741 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    const float value521 = pThis->TargetLocation_x;
+    const float value571 = pThis->TargetLocation_y;
+    const float value621 = pThis->TargetLocation_z;
+    const uint32_t value681 = pBGSSaveFormBuffer->iBufferPosition;
+    const uint32_t value741 = pBGSSaveFormBuffer->iBufferSize;
     if (!((value681 + 12) <= value741)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value681 + 12));
     }
-    const uint32_t value891 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint64_t value921 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+    const uint32_t value891 = pBGSSaveFormBuffer->iBufferPosition;
+    const uint64_t value921 = pBGSSaveFormBuffer->Buffer;
     *reinterpret_cast<float*>((static_cast<uint64_t>(value891) + value921)) = value521;
     *reinterpret_cast<float*>((static_cast<uint64_t>(value891) + value921) + 0x4) = value571;
     *reinterpret_cast<float*>((static_cast<uint64_t>(value891) + value921) + 0x8) = value621;
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value681 + 12);
+    pBGSSaveFormBuffer->iBufferPosition = (value681 + 12);
     return (static_cast<uint64_t>(value891) + value921);
 }
 }   // namespace ns_CombatBehaviorMaintainOptimalRange_SaveGame
@@ -785,6 +804,11 @@ void CombatBehaviorMaintainOptimalRange::CombatBehaviorMaintainOptimalRange_Load
 
 // @f4 0x14118e3f0  game/ai/combat/CombatBehaviorRangedMovement.cpp:856
 namespace ns_CombatBehaviorAcquireOptimalRange_SaveGame {
+struct CombatBehaviorAcquireOptimalRange
+{
+    void* spPath; // +0x0
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorAcquireOptimalRange;
 void AITimer_SaveGame(void*, void*);
@@ -792,7 +816,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 
 void CombatBehaviorAcquireOptimalRange_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<CombatBehaviorAcquireOptimalRange*>(apArg1)->spPath);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 8, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorAcquireOptimalRange_SaveGame

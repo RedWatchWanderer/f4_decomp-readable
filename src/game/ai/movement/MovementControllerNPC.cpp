@@ -5107,8 +5107,25 @@ template BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16
 
 // @f4 0x140f2ce80
 namespace ns_IdleMovementData_ctor_MovementControllerNPC {
+struct IdleMovementData
+{
+    char pad0[0xA0];
+    uint32_t fDuration; // +0xA0
+    uint32_t fTweenStart; // +0xA4
+    uint32_t fTweenEnd; // +0xA8
+    uint32_t fRotationTweenStart; // +0xAC
+    uint32_t fRotationTweenEnd; // +0xB0
+    uint32_t SyncAnimTimes_0; // +0xB4
+    uint32_t SyncAnimTimes_1; // +0xB8
+    uint32_t SyncAnimTimes_2; // +0xBC
+    uint32_t SyncAnimTimes_3; // +0xC0
+    uint8_t bUsesAllowRotation; // +0xC4
+};
+
 uint64_t IdleMovementData_ctor_MovementControllerNPC(uint64_t self, uint64_t arg2)
 {
+    IdleMovementData* pOther = reinterpret_cast<IdleMovementData*>(arg2);
+    IdleMovementData* pThis = reinterpret_cast<IdleMovementData*>(self);
     const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(arg2));
     _mm_store_ps(reinterpret_cast<float*>(self), value1);
     const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x10));
@@ -5129,26 +5146,26 @@ uint64_t IdleMovementData_ctor_MovementControllerNPC(uint64_t self, uint64_t arg
     _mm_store_ps(reinterpret_cast<float*>(self + 0x80), value17);
     const __m128 value19 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x90));
     _mm_store_ps(reinterpret_cast<float*>(self + 0x90), value19);
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa0);
-    *reinterpret_cast<uint32_t*>(self + 0xa0) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa4);
-    *reinterpret_cast<uint32_t*>(self + 0xa4) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa8);
-    *reinterpret_cast<uint32_t*>(self + 0xa8) = value25;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arg2 + 0xac);
-    *reinterpret_cast<uint32_t*>(self + 0xac) = value27;
-    const uint32_t value29 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb0);
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = value29;
-    const uint32_t value31 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb4);
-    *reinterpret_cast<uint32_t*>(self + 0xb4) = value31;
-    const uint32_t value33 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb8);
-    *reinterpret_cast<uint32_t*>(self + 0xb8) = value33;
-    const uint32_t value35 = *reinterpret_cast<const uint32_t*>(arg2 + 0xbc);
-    *reinterpret_cast<uint32_t*>(self + 0xbc) = value35;
-    const uint32_t value37 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
-    *reinterpret_cast<uint32_t*>(self + 0xc0) = value37;
-    const uint8_t value39 = *reinterpret_cast<const uint8_t*>(arg2 + 0xc4);
-    *reinterpret_cast<uint8_t*>(self + 0xc4) = static_cast<uint8_t>(static_cast<uint32_t>(value39));
+    const uint32_t value21 = pOther->fDuration;
+    pThis->fDuration = value21;
+    const uint32_t value23 = pOther->fTweenStart;
+    pThis->fTweenStart = value23;
+    const uint32_t value25 = pOther->fTweenEnd;
+    pThis->fTweenEnd = value25;
+    const uint32_t value27 = pOther->fRotationTweenStart;
+    pThis->fRotationTweenStart = value27;
+    const uint32_t value29 = pOther->fRotationTweenEnd;
+    pThis->fRotationTweenEnd = value29;
+    const uint32_t value31 = pOther->SyncAnimTimes_0;
+    pThis->SyncAnimTimes_0 = value31;
+    const uint32_t value33 = pOther->SyncAnimTimes_1;
+    pThis->SyncAnimTimes_1 = value33;
+    const uint32_t value35 = pOther->SyncAnimTimes_2;
+    pThis->SyncAnimTimes_2 = value35;
+    const uint32_t value37 = pOther->SyncAnimTimes_3;
+    pThis->SyncAnimTimes_3 = value37;
+    const uint8_t value39 = pOther->bUsesAllowRotation;
+    pThis->bUsesAllowRotation = static_cast<uint8_t>(static_cast<uint32_t>(value39));
     return self;
 }
 }   // namespace ns_IdleMovementData_ctor_MovementControllerNPC

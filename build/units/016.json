@@ -57625,7 +57625,7 @@
 },
 {
 "address":"0x1407a7a60",
-"symbol":"?BGSDistantObjectBlock_GetMesh@@YA_K_K0@Z",
+"symbol":"?BGSDistantObjectBlock_GetMesh@@YA_KPEAVBGSDistantObjectBlock@@_K@Z",
 "size":67
 },
 {
@@ -166211,7 +166211,7 @@
 },
 {
 "address":"0x140157f10",
-"symbol":"?TESFileContainer_Add@@YAX_K0@Z",
+"symbol":"?TESFileContainer_Add@@YAXPEAVTESFileContainer@@_K@Z",
 "size":48
 },
 {
@@ -166396,7 +166396,7 @@
 },
 {
 "address":"0x140158f20",
-"symbol":"?TESFileContainer_RemoveLast@@YAX_K@Z",
+"symbol":"?TESFileContainer_RemoveLast@@YAXPEAVTESFileContainer@@@Z",
 "size":43
 },
 {
@@ -288264,12 +288264,12 @@
 },
 {
 "address":"0x1401a3100",
-"symbol":"?hknpConvexShape_init@@YAX_K0M0@Z",
+"symbol":"?hknpConvexShape_init@@YAXPEAVhknpConvexShape@@_KM1@Z",
 "size":39
 },
 {
 "address":"0x1401a3130",
-"symbol":"?InitializeFieldsFromArgumentAt13And20And12And18And14And10@@YAXPEAEE@Z",
+"symbol":"?InitializeFieldsFromArgumentAt13And20And12And18And14And10@@YAXPEAVhknpShape@@E@Z",
 "size":24
 },
 {

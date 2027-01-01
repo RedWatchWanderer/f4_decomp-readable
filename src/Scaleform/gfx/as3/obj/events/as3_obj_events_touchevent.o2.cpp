@@ -12709,24 +12709,53 @@ void* Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_clone_AS3_Obj_Event
 
 // @f4 0x142226360  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:193
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_clone_SPtr {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_events
+{
+struct GeolocationEvent
+{
+    char pad0[0x60];
+    __int64 latitude; // +0x60
+    __int64 longitude; // +0x68
+    __int64 altitude; // +0x70
+    __int64 hAccuracy; // +0x78
+    __int64 vAccuracy; // +0x80
+    __int64 speed; // +0x88
+    __int64 heading; // +0x90
+    __int64 timestamp; // +0x98
+};
+}
+}
+}
+}
+}
+
 __int64 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(__int64);
 void Scaleform_GFx_AS3_Instances_fl_events_Event_Clone(__int64, __int64);
 __int64 Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(__int64, __int64, __int64);
 
 void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_clone_SPtr(__int64 obj, __int64 value)
 {
+    Scaleform::GFx::AS3::Instances::fl_events::GeolocationEvent* pThis = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_events::GeolocationEvent*>(obj);
     __int64 ptr;
     Scaleform_GFx_AS3_Instances_fl_events_Event_Clone(obj, (__int64)&ptr);
-    __int64 value2 = *(__int64*)(obj + 0x60);
+    __int64 value2 = pThis->latitude;
     __int64 ptr2 = ptr;
     *(__int64*)(ptr2 + 0x60) = value2;
-    *(__int64*)(ptr2 + 0x68) = *(__int64*)(obj + 0x68);
-    *(__int64*)(ptr2 + 0x70) = *(__int64*)(obj + 0x70);
-    *(__int64*)(ptr2 + 0x78) = *(__int64*)(obj + 0x78);
-    *(__int64*)(ptr2 + 0x80) = *(__int64*)(obj + 0x80);
-    *(__int64*)(ptr2 + 0x88) = *(__int64*)(obj + 0x88);
-    *(__int64*)(ptr2 + 0x90) = *(__int64*)(obj + 0x90);
-    *(__int64*)(ptr2 + 0x98) = *(__int64*)(obj + 0x98);
+    *(__int64*)(ptr2 + 0x68) = pThis->longitude;
+    *(__int64*)(ptr2 + 0x70) = pThis->altitude;
+    *(__int64*)(ptr2 + 0x78) = pThis->hAccuracy;
+    *(__int64*)(ptr2 + 0x80) = pThis->vAccuracy;
+    *(__int64*)(ptr2 + 0x88) = pThis->speed;
+    *(__int64*)(ptr2 + 0x90) = pThis->heading;
+    *(__int64*)(ptr2 + 0x98) = pThis->timestamp;
     __int64 result = Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(value, ptr, ptr2);
     __int64 ptr3 = ptr;
     if (ptr3 != 0) {

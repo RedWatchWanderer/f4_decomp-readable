@@ -4933,7 +4933,7 @@ OwnedController::OwnedController(TESObjectREFR* apTarget, BGSArtObject* apArt, T
     }
     hTarget.value = 0;
     uint32_t handleValue;
-    if (apFacingTarget && (*(uint32_t*)((uint8_t*)apFacingTarget + 0x28) & 0x3ff) == 0) {
+    if (apFacingTarget && (apFacingTarget->m_uiRefCount & 0x3ff) == 0) {
         handleValue = BSUntypedPointerHandle_21_5_hNull;
     }
     else {

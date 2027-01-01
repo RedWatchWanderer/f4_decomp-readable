@@ -6151,14 +6151,15 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 
 void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFunctor,char abFreeMemory)
 {
+    BSTScatterTableBase<BSTScatterTableTraits<unsigned int,NiPointer<BSNavmeshReferenceObstacleArray>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int,NiPointer<BSNavmeshReferenceObstacleArray>,BSTScatterTableDefaultKVStorage> >,8> >* pThis = reinterpret_cast<BSTScatterTableBase<BSTScatterTableTraits<unsigned int,NiPointer<BSNavmeshReferenceObstacleArray>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int,NiPointer<BSNavmeshReferenceObstacleArray>,BSTScatterTableDefaultKVStorage> >,8> >*>(self);
     int64_t *v1;
     int64_t *v2;
     uint8_t *v3;
     unsigned int uisize;
 
-    uint32_t *v5 = *(uint32_t **)(self + 0x20);
+    uint32_t *v5 = reinterpret_cast<uint32_t *&>(pThis->pTable);
     if (v5 != nullptr) {
-        uisize = *(int *)(self + 4);
+        uisize = pThis->uiSize;
         while (uisize != 0) {
             --uisize;
             if (*(int64_t *)(v5 + 4) != 0) {
@@ -6173,20 +6174,20 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFun
             v5 += 6;
         }
         if (abFreeMemory != '\0') {
-            v3 = *(uint8_t **)(self + 0x20);
+            v3 = reinterpret_cast<uint8_t *&>(pThis->pTable);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
             ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
-            *(uint32_t *)(self + 4) = 0;
-            *(uint64_t *)(self + 0x20) = 0;
+            pThis->uiSize = 0;
+            reinterpret_cast<uint64_t&>(pThis->pTable) = 0;
         }
     }
     else {
-        *(uint32_t *)(self + 4) = 0;
+        pThis->uiSize = 0;
     }
-    *(uint32_t *)(self + 8) = *(uint32_t *)(self + 4);
-    *(uint32_t *)(self + 0xc) = *(uint32_t *)(self + 4);
+    pThis->uiFree = pThis->uiSize;
+    pThis->uiLastFree = pThis->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ClearObstaclesFtor
 

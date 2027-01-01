@@ -66514,7 +66514,7 @@
 },
 {
 "address":"0x14134f9b0",
-"symbol":"?BSTScatterTableDefaultKVStorage_dtor_WaitingOnProcessEventScripts@ns_BSTScatterTableDefaultKVStorage_dtor_WaitingOnProcessEventScripts@@YAXPEAD@Z",
+"symbol":"?BSTScatterTableDefaultKVStorage_dtor_WaitingOnProcessEventScripts@ns_BSTScatterTableDefaultKVStorage_dtor_WaitingOnProcessEventScripts@@YAXPEAU?$BSTScatterTableDefaultKVStorage@IV?$BSTSmartPointer@VWaitingOnProcessEventScripts@QuestMgrInternal@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@@@@Z",
 "size":86
 },
 {
@@ -66529,7 +66529,7 @@
 },
 {
 "address":"0x14134fad0",
-"symbol":"?BSTScatterTableDefaultKVStorage_dtor_WaitingOnQuestStartScripts@ns_BSTScatterTableDefaultKVStorage_dtor_WaitingOnQuestStartScripts@@YAXPEAD@Z",
+"symbol":"?BSTScatterTableDefaultKVStorage_dtor_WaitingOnQuestStartScripts@ns_BSTScatterTableDefaultKVStorage_dtor_WaitingOnQuestStartScripts@@YAXPEAU?$BSTScatterTableDefaultKVStorage@IV?$BSTSmartPointer@VWaitingOnQuestStartScripts@QuestMgrInternal@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@@@@Z",
 "size":86
 },
 {

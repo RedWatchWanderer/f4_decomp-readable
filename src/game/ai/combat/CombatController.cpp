@@ -1175,7 +1175,7 @@ struct Counter {
 struct CombatController;
 
 inline Counter* GetCounter(CombatController* owner) {
-    return *reinterpret_cast<Counter**>(reinterpret_cast<char*>(owner) + 0x40);
+    return reinterpret_cast<Counter*&>(owner->pCombatGroup);
 }
 
 inline uint32_t GetCount(Counter* counter) {
@@ -9719,8 +9719,14 @@ uint8_t CombatArea_QActive(const CombatArea* holder)
 }
 
 // @f4 0x1408a93f0  game/ai/combat/CombatTargetSelector.h:58
+struct CombatTargetSelector
+{
+    char pad0[0x20];
+    unsigned Flags; // +0x20
+};
+
 unsigned CombatTargetSelector_QActive(unsigned* values) {
-    return values[8] & 1u;
+    return reinterpret_cast<CombatTargetSelector*>(values)->Flags & 1u;
 }
 
 // @f4 0x1408a9400  game/ai/combat/CombatViewController.h:59
