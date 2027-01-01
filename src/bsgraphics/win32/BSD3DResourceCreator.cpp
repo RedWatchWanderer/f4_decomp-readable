@@ -7903,7 +7903,7 @@ class BSSmallBlockAllocator;
 
 class MemoryManager {
 public:
-	static MemoryManager& GetSingleton();
+	static MemoryManager& Instance();
 	BSSmallBlockAllocator* GetSmallBlockAllocator() const { return pSmallBlockAllocator; }
 protected:
 	static void UpdateInitState(char* buffer, uint32_t* fence);
@@ -7915,7 +7915,7 @@ protected:
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-inline MemoryManager& MemoryManager::GetSingleton() {
+inline MemoryManager& MemoryManager::Instance() {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
@@ -7942,7 +7942,7 @@ template <uint32_t BLOCK_SIZE, class TAG, class LOCK>
 class TLockingUserPool : public UserPoolBase {
 public:
 	__forceinline TLockingUserPool(uint32_t auiSize)
-		: UserPoolBase(MemoryManager::GetSingleton().GetSmallBlockAllocator(), BLOCK_SIZE, auiSize)
+		: UserPoolBase(MemoryManager::Instance().GetSmallBlockAllocator(), BLOCK_SIZE, auiSize)
 	{
 	}
 	virtual ~TLockingUserPool();
