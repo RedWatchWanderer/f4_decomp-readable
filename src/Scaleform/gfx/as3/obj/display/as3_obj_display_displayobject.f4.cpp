@@ -9,6 +9,8 @@
 #include "shared/MemberFnPtr.h"
 #include "shared/ThunkInfo.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x14222d520  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_42_Event {
 // src: PC_PDB_2019 0x14222d520
@@ -23534,7 +23536,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_FrameLabel(
     const void*,
     VM_1422386b0& vm,
     const ThunkInfo_1422386b0& ti,
-    Value_1422386b0& result
+    Value_1422386b0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_1422386b0 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_FrameLabel_long.adj;

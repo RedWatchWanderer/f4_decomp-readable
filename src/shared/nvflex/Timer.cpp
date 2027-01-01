@@ -682,7 +682,7 @@ void* std_Tree_alloc_ctor_char_double(void* apArg1)
 namespace ns_std_Tree_alloc_ctor_long {
 void* std_Tree_alloc_Buyheadnode_long(void*);
 
-void* std_Tree_alloc_ctor_long(void* apArg1)
+void* std_Tree_alloc_ctor_long(void* apArg1, const std::allocator<std::pair<char const* const,std::pair<long,double> > >&)
 {
     *(void**)((uint8_t*)apArg1 + 0) = nullptr;
     *(void**)((uint8_t*)apArg1 + 8) = nullptr;

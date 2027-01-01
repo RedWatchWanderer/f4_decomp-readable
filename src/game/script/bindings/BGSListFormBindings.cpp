@@ -508,7 +508,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_BGSListForm_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction0_BGSListForm_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
 	apThis->pCallback = apStub;

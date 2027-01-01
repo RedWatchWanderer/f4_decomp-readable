@@ -686,7 +686,8 @@ struct Object
 
 void Scaleform_HeapPT_AllocEngine_Alloc(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap(Object* apThis, void*, unsigned __int64 size, unsigned __int64 align)
+void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap(Object* apThis, void*, unsigned __int64 size, unsigned __int64 align,
+    const Scaleform::AllocInfo* info)
 {
 	Scaleform_HeapPT_AllocEngine_Alloc(apThis->uc8, size, align);
 }

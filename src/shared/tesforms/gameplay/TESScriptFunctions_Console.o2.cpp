@@ -1301,7 +1301,8 @@ bool Script_PushCameraFunction()
 
 // @f4 0x14052f070  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17949
 // Always true (a trivial override).
-bool Script_MoveToEditorCameraFunction()
+bool Script_MoveToEditorCameraFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -1665,7 +1666,8 @@ bool Script_VerifyOTPFunction()
 
 // @f4 0x14052fa20  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22952
 // Always true (a trivial override).
-bool Script_GetLegalDocsFunction()
+bool Script_GetLegalDocsFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }

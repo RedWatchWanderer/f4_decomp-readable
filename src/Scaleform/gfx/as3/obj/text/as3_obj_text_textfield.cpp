@@ -33,6 +33,9 @@
 #include "types/Scaleform_MemoryHeap.h"
 #include "layout/ASString.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class StringManager; } } }
+
 // @f4 0x1423a2080  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextField_82 {
 // src: PC_PDB_2019 0x1423a2080
@@ -3633,7 +3636,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_25_ASString(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_25_ASString(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;
@@ -6690,7 +6694,7 @@ void Scaleform_GFx_AS3_Value_AddRefInternal(const Scaleform_GFx_AS3_Value* entry
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Scaleform_GFx_AS3_Value* entry);
 
 // Copies the shared entry into the object, then dispatches on its flags.
-Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_25(Scaleform_GFx_AS3_Value* object) {
+Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_25(Scaleform_GFx_AS3_Value* object, Scaleform::GFx::AS3::StringManager& sm) {
     const Scaleform_GFx_AS3_Value* source = Scaleform_GFx_AS3_Value_GetUndefined();
     uint64_t field_08 = source->Bonus;
     uint32_t flags = source->Flags;

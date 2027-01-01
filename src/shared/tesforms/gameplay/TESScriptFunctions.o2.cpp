@@ -389,7 +389,7 @@ namespace ns_Script_IsPS3Function {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_IsPS3ConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_IsPS3Function(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue)
+uintptr_t Script_IsPS3Function(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -2415,7 +2415,8 @@ unsigned char Script_SetImageSpace(unsigned __int64 apParameters, unsigned __int
 
 // @f4 0x1405059c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:14433
 // Always true (a trivial override).
-bool Script_ShowCharGenMenu()
+bool Script_ShowCharGenMenu(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -3285,7 +3286,7 @@ namespace ns_Script_DoesNotExistFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_DoesNotExistConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_DoesNotExistFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue)
+uintptr_t Script_DoesNotExistFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -4603,7 +4604,8 @@ namespace ns_Script_GetAggroRadiusViolatedFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
 uintptr_t Script_GetAggroRadiusViolatedConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_GetAggroRadiusViolatedFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue)
+uintptr_t Script_GetAggroRadiusViolatedFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue,
+    unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -8258,7 +8260,8 @@ namespace ns_Script_GetIsHastyLandRequest {
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetIsHastyLandRequestConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
-void Script_GetIsHastyLandRequest(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue)
+void Script_GetIsHastyLandRequest(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
+    unsigned int& auiOffset)
 {
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -11681,7 +11684,8 @@ namespace ns_Script_GetLoadedAmmoCountFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetLoadedAmmoCountConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
-void Script_GetLoadedAmmoCountFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue)
+void Script_GetLoadedAmmoCountFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
+    unsigned int& auiOffset)
 {
     ConditionCheckParams data;
     ConditionCheckParams_ctor_TESObjectREFR(&data, apRefObject);
@@ -11695,7 +11699,8 @@ namespace ns_Script_GetInfoChallengeSuccessFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_GetInfoChallengeSuccessConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
-void Script_GetInfoChallengeSuccessFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue)
+void Script_GetInfoChallengeSuccessFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
+    unsigned int& auiOffset)
 {
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -12130,7 +12135,8 @@ namespace ns_Script_IsCommandedActorFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsCommandedActorConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
-void Script_IsCommandedActorFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue)
+void Script_IsCommandedActorFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
+    unsigned int& auiOffset)
 {
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -13776,7 +13782,8 @@ namespace ns_Script_IsStaggeredFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
 void Script_IsStaggeredConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
-void Script_IsStaggeredFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue)
+void Script_IsStaggeredFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
+    unsigned int& auiOffset)
 {
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);

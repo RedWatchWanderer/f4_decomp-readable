@@ -119150,7 +119150,7 @@
 },
 {
 "address":"0x140cbd4f0",
-"symbol":"?JobListManager_TESAnimations@ns_JobListManager_TESAnimations@@YAXXZ",
+"symbol":"?JobListManager_TESAnimations@ns_JobListManager_TESAnimations@@YAXPEAX@Z",
 "size":175
 },
 {
@@ -151996,7 +151996,7 @@
 },
 {
 "address":"0x140cd76a0",
-"symbol":"?BGSChangeFlags_IsForcedChange@@YA_NHH@Z",
+"symbol":"?BGSChangeFlags_IsForcedChange@@YA_NHHI@Z",
 "size":70
 },
 {
@@ -192275,7 +192275,7 @@
 },
 {
 "address":"0x141370300",
-"symbol":"?BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils@ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils@@YAXPEAVScrapAllocator@1@PEAX@Z",
+"symbol":"?BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils@ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils@@YAXPEAVScrapAllocator@1@PEAX_K@Z",
 "size":65
 },
 {
@@ -192325,7 +192325,7 @@
 },
 {
 "address":"0x141370620",
-"symbol":"?BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10@ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10@@YAXPEAVScrapAllocator@1@PEAX@Z",
+"symbol":"?BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10@ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10@@YAXPEAVScrapAllocator@1@PEAX_K@Z",
 "size":65
 },
 {
@@ -192340,12 +192340,12 @@
 },
 {
 "address":"0x141370710",
-"symbol":"?BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13@ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13@@YAXPEAVScrapAllocator@1@PEAX@Z",
+"symbol":"?BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13@ns_BSTThreadScrapSTLAllocator_deallocate_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_13@@YAXPEAVScrapAllocator@1@PEAX_K@Z",
 "size":65
 },
 {
 "address":"0x141370760",
-"symbol":"?BSTThreadScrapSTLAllocator_deallocate_RefStoryEventArgConverter_BoolStoryEventArgConverter@ns_BSTThreadScrapSTLAllocator_deallocate_RefStoryEventArgConverter_BoolStoryEventArgConverter@@YAXPEAVScrapAllocator@1@PEAX@Z",
+"symbol":"?BSTThreadScrapSTLAllocator_deallocate_RefStoryEventArgConverter_BoolStoryEventArgConverter@ns_BSTThreadScrapSTLAllocator_deallocate_RefStoryEventArgConverter_BoolStoryEventArgConverter@@YAXPEAVScrapAllocator@1@PEAX_K@Z",
 "size":65
 },
 {
@@ -200852,7 +200852,7 @@
 },
 {
 "address":"0x141384440",
-"symbol":"?BSTThreadScrapSTLAllocator_allocate_lambda_f3f42e8e@ns_BSTThreadScrapSTLAllocator_allocate_lambda_f3f42e8e@@YAPEAXPEAVScrapAllocator@1@_K@Z",
+"symbol":"?BSTThreadScrapSTLAllocator_allocate_lambda_f3f42e8e@ns_BSTThreadScrapSTLAllocator_allocate_lambda_f3f42e8e@@YAPEAXPEAVScrapAllocator@1@_KPEBX@Z",
 "size":76
 },
 {
@@ -209286,7 +209286,7 @@
 },
 {
 "address":"0x1413a0540",
-"symbol":"?BSScript_TypeTraits_bool_GetFromStackFrame@ns_BSScript_TypeTraits_bool_GetFromStackFrame@@YA_NPEAUStackFrame@1@II@Z",
+"symbol":"?BSScript_TypeTraits_bool_GetFromStackFrame@ns_BSScript_TypeTraits_bool_GetFromStackFrame@@YA_NPEAUStackFrame@1@IIAEAVIVirtualMachine@BSScript@@@Z",
 "size":84
 },
 {
@@ -228457,7 +228457,7 @@
 },
 {
 "address":"0x1413addc0",
-"symbol":"?BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFromValue@ns_BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFromValue@@YAPEAXPEAX0@Z",
+"symbol":"?BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFromValue@ns_BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFromValue@@YAPEAXPEAX0AEAVIVirtualMachine@BSScript@@@Z",
 "size":54
 },
 {
@@ -258792,7 +258792,7 @@
 },
 {
 "address":"0x1413cf420",
-"symbol":"?BSScript_NativeFunction1_IngredientItem_void_unsigned_int_ctor@ns_BSScript_NativeFunction1_IngredientItem_void_unsigned_int_ctor@@YAPEAUNativeFunction@1@PEAU21@PEBD1PEAX@Z",
+"symbol":"?BSScript_NativeFunction1_IngredientItem_void_unsigned_int_ctor@ns_BSScript_NativeFunction1_IngredientItem_void_unsigned_int_ctor@@YAPEAUNativeFunction@1@PEAU21@PEBD1PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "size":146
 },
 {
@@ -261477,7 +261477,7 @@
 },
 {
 "address":"0x1413d3e30",
-"symbol":"?BSScript_NativeFunction0_BGSListForm_void_ctor@ns_BSScript_NativeFunction0_BGSListForm_void_ctor@@YAPEAUNativeFunction@1@PEAU21@PEBD1PEAX@Z",
+"symbol":"?BSScript_NativeFunction0_BGSListForm_void_ctor@ns_BSScript_NativeFunction0_BGSListForm_void_ctor@@YAPEAUNativeFunction@1@PEAU21@PEBD1PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "size":117
 },
 {
@@ -265502,7 +265502,7 @@
 },
 {
 "address":"0x1413e5730",
-"symbol":"?BSTThreadScrapSTLAllocator_allocate_lambda_6b0764d4@ns_BSTThreadScrapSTLAllocator_allocate_lambda_6b0764d4@@YAPEAXPEAVScrapAllocator@1@_K@Z",
+"symbol":"?BSTThreadScrapSTLAllocator_allocate_lambda_6b0764d4@ns_BSTThreadScrapSTLAllocator_allocate_lambda_6b0764d4@@YAPEAXPEAVScrapAllocator@1@_KPEBX@Z",
 "size":75
 },
 {
@@ -270108,7 +270108,7 @@
 },
 {
 "address":"0x1413e80d0",
-"symbol":"?BSScript_NativeFunction0_SpellItem_bool_ctor@ns_BSScript_NativeFunction0_SpellItem_bool_ctor@@YAPEAUFunction@1@PEAU21@PEAX11@Z",
+"symbol":"?BSScript_NativeFunction0_SpellItem_bool_ctor@ns_BSScript_NativeFunction0_SpellItem_bool_ctor@@YAPEAUFunction@1@PEAU21@PEAX11AEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "size":117
 },
 {
@@ -295186,7 +295186,7 @@
 },
 {
 "address":"0x1413fb470",
-"symbol":"?BSScript_TypeTraits_BGSComponent_TypeMatches@ns_BSScript_TypeTraits_BGSComponent_TypeMatches@@YA_NPEBUScriptValue@1@@Z",
+"symbol":"?BSScript_TypeTraits_BGSComponent_TypeMatches@ns_BSScript_TypeTraits_BGSComponent_TypeMatches@@YA_NPEBUScriptValue@1@AEAVIVirtualMachine@BSScript@@@Z",
 "size":93
 },
 {

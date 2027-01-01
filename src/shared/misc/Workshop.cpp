@@ -21762,7 +21762,7 @@ struct ArenaTable
 ArenaAllocator* BSTObjectArenaScrapAllocBase_ctor(ArenaAllocator* allocator);
 TableStorage* BSTObjectArenaScrapAlloc_Allocate(ArenaAllocator* allocator, uint32_t size);
 
-ArenaTable* BSTBTreePolicy_ctor_TESObjectREFR_uint(ArenaTable* table)
+ArenaTable* BSTBTreePolicy_ctor_TESObjectREFR_uint(ArenaTable* table, unsigned int)
 {
     BSTObjectArenaScrapAllocBase_ctor(&table->allocator);
     table->bucketShift = 6;

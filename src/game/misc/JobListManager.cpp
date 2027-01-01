@@ -530,7 +530,7 @@ extern "C" void BSThreadStagesManager_SetThreadStage(int32_t eventId);
 
 // Fills the exchange parameters from the global table and runs the handlers.
 // src: reasoned name
-void JobListManager_TESAnimations(void)
+void JobListManager_TESAnimations(void*)
 {
     RunAnimationsParams params = { Main_fFrameAnimTime, fCellAppTime };
 

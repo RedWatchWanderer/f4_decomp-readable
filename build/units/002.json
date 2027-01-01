@@ -71295,7 +71295,7 @@
 },
 {
 "address":"0x1425a4f90",
-"symbol":"?std_pair_BSPlatform_BNetResult_char_ctor_8@ns_std_pair_BSPlatform_BNetResult_char_ctor_8@@YAPEAUCountedCell25a4@1@PEAU21@PEBU21@PEAX@Z",
+"symbol":"?std_pair_BSPlatform_BNetResult_char_ctor_8@ns_std_pair_BSPlatform_BNetResult_char_ctor_8@@YAPEAUCountedCell25a4@1@PEAU21@PEBU21@PEAXPEAPEAX@Z",
 "size":12
 },
 {
@@ -71405,7 +71405,7 @@
 },
 {
 "address":"0x1425a50f0",
-"symbol":"?std_pair_BSPlatform_BNetResult_char_ctor_35@ns_std_pair_BSPlatform_BNetResult_char_ctor_35@@YAPEAUCountedCell25a4@1@PEAU21@PEBU21@PEAX@Z",
+"symbol":"?std_pair_BSPlatform_BNetResult_char_ctor_35@ns_std_pair_BSPlatform_BNetResult_char_ctor_35@@YAPEAUCountedCell25a4@1@PEAU21@PEBU21@PEAXPEAPEAX@Z",
 "size":12
 },
 {
@@ -75364,7 +75364,7 @@
 },
 {
 "address":"0x14257c2f0",
-"symbol":"?std_Wrap_alloc_deallocate_BSPlatform@ns_std_Wrap_alloc_deallocate_BSPlatform@@YAXPEAX0@Z",
+"symbol":"?std_Wrap_alloc_deallocate_BSPlatform@ns_std_Wrap_alloc_deallocate_BSPlatform@@YAXPEAX0_K@Z",
 "size":60
 },
 {
@@ -91932,7 +91932,7 @@
 },
 {
 "address":"0x1425d9790",
-"symbol":"?std_allocator_deallocate_lambda_0bac696f@ns_std_allocator_deallocate_lambda_0bac696f@@YAXPEAX0@Z",
+"symbol":"?std_allocator_deallocate_lambda_0bac696f@ns_std_allocator_deallocate_lambda_0bac696f@@YAXPEAX0_K@Z",
 "size":60
 },
 {
@@ -91977,7 +91977,7 @@
 },
 {
 "address":"0x1425d99d0",
-"symbol":"?std_allocator_deallocate_lambda_95f5adb3@ns_std_allocator_deallocate_lambda_95f5adb3@@YAXPEAX0@Z",
+"symbol":"?std_allocator_deallocate_lambda_95f5adb3@ns_std_allocator_deallocate_lambda_95f5adb3@@YAXPEAX0_K@Z",
 "size":60
 },
 {
@@ -108776,7 +108776,7 @@
 },
 {
 "address":"0x142599f70",
-"symbol":"?std_allocator_deallocate_BSModsManager_3@ns_std_allocator_deallocate_BSModsManager_3@@YAXPEAX0@Z",
+"symbol":"?std_allocator_deallocate_BSModsManager_3@ns_std_allocator_deallocate_BSModsManager_3@@YAXPEAX0_K@Z",
 "size":60
 },
 {
@@ -137855,7 +137855,7 @@
 },
 {
 "address":"0x142788aa0",
-"symbol":"?BSTThreadScrapSTLAllocator_deallocate_lambda_76127435@ns_BSTThreadScrapSTLAllocator_deallocate_lambda_76127435@@YAXPEAVScrapAllocator@1@PEAX@Z",
+"symbol":"?BSTThreadScrapSTLAllocator_deallocate_lambda_76127435@ns_BSTThreadScrapSTLAllocator_deallocate_lambda_76127435@@YAXPEAVScrapAllocator@1@PEAX_K@Z",
 "size":65
 },
 {

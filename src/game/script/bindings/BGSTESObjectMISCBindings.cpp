@@ -16,6 +16,8 @@
 #include "shared/Sink.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1413face0  game/script/bindings/BGSTESObjectMISCBindings.cpp:53
 struct Holder {
     Sink* pPtr;
@@ -288,7 +290,7 @@ inline bool IsObject(const ScriptValue* value)
     return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
-bool BSScript_TypeTraits_BGSComponent_TypeMatches(const ScriptValue* akVar)
+bool BSScript_TypeTraits_BGSComponent_TypeMatches(const ScriptValue* akVar, BSScript::IVirtualMachine&)
 {
     const bool bisObj = IsObject(akVar);
     if (!bisObj)

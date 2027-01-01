@@ -3407,12 +3407,12 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_HashsetCachedEntry_GetCachedHash_FontManager();
+    virtual void *Scaleform_HashsetCachedEntry_GetCachedHash_FontManager(unsigned __int64 maskValue);
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedEntry_GetCachedHash_FontManager()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedEntry_GetCachedHash_FontManager(unsigned __int64 maskValue)
 {
     return form;
 }

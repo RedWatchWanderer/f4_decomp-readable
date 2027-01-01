@@ -1241,7 +1241,7 @@
 },
 {
 "address":"0x1401d2540",
-"symbol":"?std_allocator_Json_Value_deallocate_GlobalFunc@@YAXPEAX0@Z",
+"symbol":"?std_allocator_Json_Value_deallocate_GlobalFunc@@YAXPEAX0_K@Z",
 "size":60
 },
 {
@@ -27320,7 +27320,7 @@
 },
 {
 "address":"0x1402346d0",
-"symbol":"?BSTBTreePolicy_ctor_TESObjectREFR_uint@ns_BSTBTreePolicy_ctor_TESObjectREFR_uint@@YAPEAUArenaTable@1@PEAU21@@Z",
+"symbol":"?BSTBTreePolicy_ctor_TESObjectREFR_uint@ns_BSTBTreePolicy_ctor_TESObjectREFR_uint@@YAPEAUArenaTable@1@PEAU21@I@Z",
 "size":76
 },
 {
@@ -35276,7 +35276,7 @@
 },
 {
 "address":"0x1402533b0",
-"symbol":"?std_allocator_deallocate_lambda_f84b8c60@ns_std_allocator_deallocate_lambda_f84b8c60@@YAXPEAX0@Z",
+"symbol":"?std_allocator_deallocate_lambda_f84b8c60@ns_std_allocator_deallocate_lambda_f84b8c60@@YAXPEAX0_K@Z",
 "size":60
 },
 {
@@ -60425,7 +60425,7 @@
 },
 {
 "address":"0x1402728f0",
-"symbol":"?std_Tree_alloc_ctor_long@ns_std_Tree_alloc_ctor_long@@YAPEAXPEAX@Z",
+"symbol":"?std_Tree_alloc_ctor_long@ns_std_Tree_alloc_ctor_long@@YAPEAXPEAXAEBV?$allocator@U?$pair@QEBDU?$pair@JN@std@@@std@@@std@@@Z",
 "size":35
 },
 {
@@ -205225,7 +205225,7 @@
 },
 {
 "address":"0x1405edd40",
-"symbol":"?BSTScrapSet_ctor_uint@ns_BSTScrapSet_ctor_uint@@YAPEAUObject@1@PEAU21@@Z",
+"symbol":"?BSTScrapSet_ctor_uint@ns_BSTScrapSet_ctor_uint@@YAPEAUObject@1@PEAU21@I@Z",
 "size":76
 },
 {

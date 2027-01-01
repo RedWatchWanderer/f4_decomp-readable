@@ -2949,7 +2949,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTreePolicy_ctor_bhkPhysicsSystem(BlockTree* tree)
+BlockTree* BSTBTreePolicy_ctor_bhkPhysicsSystem(BlockTree* tree, unsigned int)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;

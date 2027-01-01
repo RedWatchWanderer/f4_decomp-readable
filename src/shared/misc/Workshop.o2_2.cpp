@@ -13313,7 +13313,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_f84b8c60(void* apArg1, void* _Ptr)
+void std_allocator_deallocate_lambda_f84b8c60(void* apArg1, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {

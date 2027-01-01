@@ -1497,7 +1497,7 @@ struct CountedCell25a4 {
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_8(CountedCell25a4* self,
                                const CountedCell25a4* _Val1,
-                               void* _Val2)
+                               void* _Val2, void**)
 {
     unsigned int incoming = _Val1->count;
     self->link = _Val2;
@@ -1949,7 +1949,7 @@ struct CountedCell25a4 {
 // Initializes the cell from a source count and a fresh link.
 CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_35(CountedCell25a4* self,
                                const CountedCell25a4* _Val1,
-                               void* _Val2)
+                               void* _Val2, void**)
 {
     unsigned int incoming = _Val1->count;
     self->link = _Val2;

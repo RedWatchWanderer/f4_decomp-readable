@@ -10,7 +10,7 @@
 #include "layout/NiStream.h"
 
 // @f4 0x141c2bf80  gamebryo/corelibs/nianimation/NiAnimationKey.cpp:65
-int NiAnimationKey_CreateFromStream()
+int NiAnimationKey_CreateFromStream(NiStream&, unsigned int)
 {
     return 0;
 }

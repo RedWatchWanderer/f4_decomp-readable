@@ -14029,7 +14029,8 @@ public:
 
 extern "C" Scaleform::GFx::AS3::Class* Scaleform_GFx_AS3_VM_GetClassBoolean(Scaleform::GFx::AS3::VM* vm);
 
-void Boolean_toString(void* ti, Scaleform::GFx::AS3::VM& vm, Scaleform::GFx::AS3::Value& _this, Scaleform::GFx::AS3::Value& result) {
+void Boolean_toString(void* ti, Scaleform::GFx::AS3::VM& vm, Scaleform::GFx::AS3::Value& _this, Scaleform::GFx::AS3::Value& result, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv) {
     if (_this.IsObject()) {
         void* obj = _this.VObj1;
         if (obj == &Scaleform_GFx_AS3_VM_GetClassBoolean(&vm)->GetPrototype()) {

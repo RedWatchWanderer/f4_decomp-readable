@@ -34933,7 +34933,7 @@
 },
 {
 "address":"0x1404f0bb0",
-"symbol":"?Script_ShowViewerStringsFunction@@YA_NXZ",
+"symbol":"?Script_ShowViewerStringsFunction@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -35053,7 +35053,7 @@
 },
 {
 "address":"0x1404f2d30",
-"symbol":"?Script_GetFullyEnabledActorsInHighFunction@ns_Script_GetFullyEnabledActorsInHighFunction@@YAXPEAX00000_K@Z",
+"symbol":"?Script_GetFullyEnabledActorsInHighFunction@ns_Script_GetFullyEnabledActorsInHighFunction@@YAXPEAX00000_KAEAI@Z",
 "size":51
 },
 {
@@ -35323,7 +35323,7 @@
 },
 {
 "address":"0x1404f63a0",
-"symbol":"?Script_ScriptEffectUpdateFunction@@YAE_K000000@Z",
+"symbol":"?Script_ScriptEffectUpdateFunction@@YAE_K000000AEAI@Z",
 "size":49
 },
 {
@@ -35348,7 +35348,7 @@
 },
 {
 "address":"0x1404f6870",
-"symbol":"?Script_GetIsLockBrokenFunction@ns_Script_GetIsLockBrokenFunction@@YAXPEAX00000_K@Z",
+"symbol":"?Script_GetIsLockBrokenFunction@ns_Script_GetIsLockBrokenFunction@@YAXPEAX00000_KAEAI@Z",
 "size":51
 },
 {
@@ -35543,7 +35543,7 @@
 },
 {
 "address":"0x1404f8510",
-"symbol":"?Script_GetAllowFlyingFunction@ns_Script_GetAllowFlyingFunction@@YAXPEAX00000_K@Z",
+"symbol":"?Script_GetAllowFlyingFunction@ns_Script_GetAllowFlyingFunction@@YAXPEAX00000_KAEAI@Z",
 "size":51
 },
 {
@@ -35628,7 +35628,7 @@
 },
 {
 "address":"0x1404f8dd0",
-"symbol":"?Script_GetIsSnowing@ns_Script_GetIsSnowing@@YAXPEAX00000_K@Z",
+"symbol":"?Script_GetIsSnowing@ns_Script_GetIsSnowing@@YAXPEAX00000_KAEAI@Z",
 "size":51
 },
 {
@@ -35638,7 +35638,7 @@
 },
 {
 "address":"0x1404f8e50",
-"symbol":"?Script_GetWeatherPercentFunction@ns_Script_GetWeatherPercentFunction@@YAXPEAX00000_K@Z",
+"symbol":"?Script_GetWeatherPercentFunction@ns_Script_GetWeatherPercentFunction@@YAXPEAX00000_KAEAI@Z",
 "size":51
 },
 {
@@ -36063,7 +36063,7 @@
 },
 {
 "address":"0x1404fcfb0",
-"symbol":"?Script_GetAttackStateFunction@ns_Script_GetAttackStateFunction@@YA_NPEAXI00000@Z",
+"symbol":"?Script_GetAttackStateFunction@ns_Script_GetAttackStateFunction@@YA_NPEAXI00000AEAI@Z",
 "size":66
 },
 {
@@ -36148,7 +36148,7 @@
 },
 {
 "address":"0x1404fd840",
-"symbol":"?Script_GetCurrentAIProcedureFunction@ns_Script_GetCurrentAIProcedureFunction@@YA_NPEAXI00000@Z",
+"symbol":"?Script_GetCurrentAIProcedureFunction@ns_Script_GetCurrentAIProcedureFunction@@YA_NPEAXI00000AEAI@Z",
 "size":66
 },
 {
@@ -36248,7 +36248,7 @@
 },
 {
 "address":"0x1404fec30",
-"symbol":"?Script_IsSwimming@ns_Script_IsSwimming@@YA_NPEAX00HHHPEAM@Z",
+"symbol":"?Script_IsSwimming@ns_Script_IsSwimming@@YA_NPEAX00HHHPEAMAEAI@Z",
 "size":66
 },
 {
@@ -36688,7 +36688,7 @@
 },
 {
 "address":"0x140501fa0",
-"symbol":"?Script_IsHorseStolenFunction@ns_Script_IsHorseStolenFunction@@YA_NPEAX00000_K@Z",
+"symbol":"?Script_IsHorseStolenFunction@ns_Script_IsHorseStolenFunction@@YA_NPEAX00000_KAEAI@Z",
 "size":53
 },
 {
@@ -39814,7 +39814,7 @@
 },
 {
 "address":"0x140503420",
-"symbol":"?Script_IsPS3Function@ns_Script_IsPS3Function@@YA_KPEAX0PEBX0000@Z",
+"symbol":"?Script_IsPS3Function@ns_Script_IsPS3Function@@YA_KPEAX0PEBX0000AEAI@Z",
 "size":51
 },
 {
@@ -40119,7 +40119,7 @@
 },
 {
 "address":"0x1405059c0",
-"symbol":"?Script_ShowCharGenMenu@@YA_NXZ",
+"symbol":"?Script_ShowCharGenMenu@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -40199,7 +40199,7 @@
 },
 {
 "address":"0x140506400",
-"symbol":"?Script_DoesNotExistFunction@ns_Script_DoesNotExistFunction@@YA_KPEAX0PEBX0000@Z",
+"symbol":"?Script_DoesNotExistFunction@ns_Script_DoesNotExistFunction@@YA_KPEAX0PEBX0000AEAI@Z",
 "size":51
 },
 {
@@ -40404,7 +40404,7 @@
 },
 {
 "address":"0x140507ca0",
-"symbol":"?Script_GetAggroRadiusViolatedFunction@ns_Script_GetAggroRadiusViolatedFunction@@YA_KPEAX0PEBX0000@Z",
+"symbol":"?Script_GetAggroRadiusViolatedFunction@ns_Script_GetAggroRadiusViolatedFunction@@YA_KPEAX0PEBX0000AEAI@Z",
 "size":51
 },
 {
@@ -40834,7 +40834,7 @@
 },
 {
 "address":"0x14050baa0",
-"symbol":"?Script_GetIsHastyLandRequest@ns_Script_GetIsHastyLandRequest@@YAXPEAX00000_K@Z",
+"symbol":"?Script_GetIsHastyLandRequest@ns_Script_GetIsHastyLandRequest@@YAXPEAX00000_KAEAI@Z",
 "size":51
 },
 {
@@ -41249,12 +41249,12 @@
 },
 {
 "address":"0x14050f2b0",
-"symbol":"?Script_GetLoadedAmmoCountFunction@ns_Script_GetLoadedAmmoCountFunction@@YAXPEAX00000_K@Z",
+"symbol":"?Script_GetLoadedAmmoCountFunction@ns_Script_GetLoadedAmmoCountFunction@@YAXPEAX00000_KAEAI@Z",
 "size":51
 },
 {
 "address":"0x14050f2f0",
-"symbol":"?Script_GetInfoChallengeSuccessFunction@ns_Script_GetInfoChallengeSuccessFunction@@YAXPEAX00000_K@Z",
+"symbol":"?Script_GetInfoChallengeSuccessFunction@ns_Script_GetInfoChallengeSuccessFunction@@YAXPEAX00000_KAEAI@Z",
 "size":51
 },
 {
@@ -41364,7 +41364,7 @@
 },
 {
 "address":"0x140510180",
-"symbol":"?Script_IsCommandedActorFunction@ns_Script_IsCommandedActorFunction@@YAXPEAX00000_K@Z",
+"symbol":"?Script_IsCommandedActorFunction@ns_Script_IsCommandedActorFunction@@YAXPEAX00000_KAEAI@Z",
 "size":51
 },
 {
@@ -41579,7 +41579,7 @@
 },
 {
 "address":"0x140511d30",
-"symbol":"?Script_IsStaggeredFunction@ns_Script_IsStaggeredFunction@@YAXPEAX00000_K@Z",
+"symbol":"?Script_IsStaggeredFunction@ns_Script_IsStaggeredFunction@@YAXPEAX00000_KAEAI@Z",
 "size":51
 },
 {
@@ -45619,7 +45619,7 @@
 },
 {
 "address":"0x140517ec0",
-"symbol":"?Script_ToggleMaterialGeometryFunction@@YA_NXZ",
+"symbol":"?Script_ToggleMaterialGeometryFunction@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -45739,7 +45739,7 @@
 },
 {
 "address":"0x14051a380",
-"symbol":"?ToggleScreenSpaceReflections@ns_Script_ToggleSSR@@YA_NXZ",
+"symbol":"?ToggleScreenSpaceReflections@ns_Script_ToggleSSR@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":174
 },
 {
@@ -45799,7 +45799,7 @@
 },
 {
 "address":"0x14051b0c0",
-"symbol":"?Script_ToggleHandsCulled@@YA_NXZ",
+"symbol":"?Script_ToggleHandsCulled@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -46119,7 +46119,7 @@
 },
 {
 "address":"0x14051f600",
-"symbol":"?Script_OutputAllocations@@YA_NXZ",
+"symbol":"?Script_OutputAllocations@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -46219,7 +46219,7 @@
 },
 {
 "address":"0x1405200b0",
-"symbol":"?Script_ToggleFullScreenMotionBlur@@YA_NXZ",
+"symbol":"?Script_ToggleFullScreenMotionBlur@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -46244,7 +46244,7 @@
 },
 {
 "address":"0x140520530",
-"symbol":"?Script_ToggleGamePause@ns_Script_ToggleGamePause@@YA_NXZ",
+"symbol":"?Script_ToggleGamePause@ns_Script_ToggleGamePause@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":20
 },
 {
@@ -46309,7 +46309,7 @@
 },
 {
 "address":"0x1405211e0",
-"symbol":"?Script_ExportPerfTrackingData@@YA_NXZ",
+"symbol":"?Script_ExportPerfTrackingData@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -46429,12 +46429,12 @@
 },
 {
 "address":"0x1405247b0",
-"symbol":"?Script_StartTrackPlayerPath@@YA_NXZ",
+"symbol":"?Script_StartTrackPlayerPath@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
 "address":"0x1405247c0",
-"symbol":"?Script_StopTrackPlayerPath@@YA_NXZ",
+"symbol":"?Script_StopTrackPlayerPath@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -46949,7 +46949,7 @@
 },
 {
 "address":"0x140527e70",
-"symbol":"?Script_ToggleMarkers@@YA_NXZ",
+"symbol":"?Script_ToggleMarkers@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -47069,7 +47069,7 @@
 },
 {
 "address":"0x1405296f0",
-"symbol":"?Script_SoundCatMod@@YA_NXZ",
+"symbol":"?Script_SoundCatMod@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -47359,7 +47359,7 @@
 },
 {
 "address":"0x14052c580",
-"symbol":"?Script_CombineLoadedObjectsFunction@@YA_NXZ",
+"symbol":"?Script_CombineLoadedObjectsFunction@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -47394,7 +47394,7 @@
 },
 {
 "address":"0x14052c950",
-"symbol":"?Script_ChangeStanceFunction@@YA_NXZ",
+"symbol":"?Script_ChangeStanceFunction@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -50980,7 +50980,7 @@
 },
 {
 "address":"0x14052f070",
-"symbol":"?Script_MoveToEditorCameraFunction@@YA_NXZ",
+"symbol":"?Script_MoveToEditorCameraFunction@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -51085,7 +51085,7 @@
 },
 {
 "address":"0x14052fa20",
-"symbol":"?Script_GetLegalDocsFunction@@YA_NXZ",
+"symbol":"?Script_GetLegalDocsFunction@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEAMAEAI@Z",
 "size":3
 },
 {
@@ -57945,7 +57945,7 @@
 },
 {
 "address":"0x140554930",
-"symbol":"?BSTThreadScrapSTLAllocator_allocate_lambda_b0b33eca@ns_BSTThreadScrapSTLAllocator_allocate_lambda_b0b33eca@@YAPEAXPEAVScrapAllocator@1@_K@Z",
+"symbol":"?BSTThreadScrapSTLAllocator_allocate_lambda_b0b33eca@ns_BSTThreadScrapSTLAllocator_allocate_lambda_b0b33eca@@YAPEAXPEAVScrapAllocator@1@_KPEBX@Z",
 "size":75
 },
 {
@@ -58050,7 +58050,7 @@
 },
 {
 "address":"0x140555120",
-"symbol":"?BSTThreadScrapSTLAllocator_deallocate_lambda_8011a55e@ns_BSTThreadScrapSTLAllocator_deallocate_lambda_8011a55e@@YAXPEAVScrapAllocator@1@PEAX@Z",
+"symbol":"?BSTThreadScrapSTLAllocator_deallocate_lambda_8011a55e@ns_BSTThreadScrapSTLAllocator_deallocate_lambda_8011a55e@@YAXPEAVScrapAllocator@1@PEAX_K@Z",
 "size":65
 },
 {

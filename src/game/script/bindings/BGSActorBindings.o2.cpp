@@ -14,6 +14,8 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "types/GameScript_DelayFunctor.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1413a0200  bsscript/bsscripttypetraitsobject.inl:340
 namespace ns_BSScript_TypeTraits_BGSKeyword_GetFromStackFrame_BGSActorBindings {
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
@@ -260,7 +262,7 @@ struct ScriptValue
 ScriptValue* BSScript_Stack_GetStackFrameVariable(StackFrames* stack, StackFrame* frame, uint32_t index, uint32_t pageHint);
 ScriptValueType BSScript_TypeInfo_GetRawType(const ScriptValue* value);
 
-bool BSScript_TypeTraits_bool_GetFromStackFrame(StackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint)
+bool BSScript_TypeTraits_bool_GetFromStackFrame(StackFrame* akFrame, uint32_t auiIndex, uint32_t auiPageHint, BSScript::IVirtualMachine& arVM)
 {
     if (auiIndex < akFrame->uiSize)
     {

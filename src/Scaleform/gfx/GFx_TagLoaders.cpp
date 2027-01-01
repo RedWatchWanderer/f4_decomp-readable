@@ -26,6 +26,8 @@
 #include "layout/ResourceId.h"
 #include "layout/StringDH.h"
 
+namespace Scaleform { namespace GFx { struct TagInfo; } }
+
 // @f4 0x14212f990  Scaleform/gfx/GFx_TagLoaders.cpp:231
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_GFx_NullLoader() {
@@ -2360,7 +2362,7 @@ struct LoadProcess
 
 void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogWarning(void*, const char*);
 
-void Scaleform_GFx_GFx_DefineGradientMapLoader(LoadProcess* p)
+void Scaleform_GFx_GFx_DefineGradientMapLoader(LoadProcess* p, const Scaleform::GFx::TagInfo& tagInfo)
 {
     Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogWarning(&p->m20, "Deprecated tag 1004 - DefineGradientMapLoader encountered, ignored");
 }

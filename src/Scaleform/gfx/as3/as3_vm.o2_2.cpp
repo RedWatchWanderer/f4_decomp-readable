@@ -9418,7 +9418,7 @@ struct MemoryHeap {
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AllocatorBaseLH_340_Alloc(void* pheapAddr, void* size)
+void Scaleform_AllocatorBaseLH_340_Alloc(void* pheapAddr, void* size, const char*, unsigned int)
 {
     uint32_t code[4];
     MemoryHeap* manager = Scaleform_Memory_pGlobalHeap;

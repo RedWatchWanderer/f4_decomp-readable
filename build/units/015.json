@@ -12303,7 +12303,7 @@
 },
 {
 "address":"0x1422e1750",
-"symbol":"?Scaleform_HashsetCachedEntry_GetCachedHash_FontManager@?$ConcreteFormFactory@VEnchantmentItem@@$0BI@@@UEAAPEAXXZ",
+"symbol":"?Scaleform_HashsetCachedEntry_GetCachedHash_FontManager@?$ConcreteFormFactory@VEnchantmentItem@@$0BI@@@UEAAPEAX_K@Z",
 "size":5
 },
 {
@@ -37881,7 +37881,7 @@
 },
 {
 "address":"0x142132e80",
-"symbol":"?Scaleform_GFx_GFx_DefineGradientMapLoader@ns_Scaleform_GFx_GFx_DefineGradientMapLoader@@YAXPEAULoadProcess@1@@Z",
+"symbol":"?Scaleform_GFx_GFx_DefineGradientMapLoader@ns_Scaleform_GFx_GFx_DefineGradientMapLoader@@YAXPEAULoadProcess@1@AEBUTagInfo@GFx@Scaleform@@@Z",
 "size":16
 },
 {
@@ -49035,7 +49035,7 @@
 },
 {
 "address":"0x1421210f0",
-"symbol":"?Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap@ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap@@YAXPEAUObject@1@PEAX_K2@Z",
+"symbol":"?Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap@ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap@@YAXPEAUObject@1@PEAX_K2PEBUAllocInfo@Scaleform@@@Z",
 "size":18
 },
 {
@@ -96471,7 +96471,7 @@
 },
 {
 "address":"0x142433c70",
-"symbol":"?Scaleform_ConstructorPOD_float_ConstructArray@@YAXXZ",
+"symbol":"?Scaleform_ConstructorPOD_float_ConstructArray@@YAXPEAX_K@Z",
 "size":3
 },
 {
@@ -107119,7 +107119,7 @@
 },
 {
 "address":"0x14232cf50",
-"symbol":"?Scaleform_HashsetCachedEntry_GetCachedHash_PrimitiveFill@@YA_JPEA_J@Z",
+"symbol":"?Scaleform_HashsetCachedEntry_GetCachedHash_PrimitiveFill@@YA_JPEA_J_K@Z",
 "size":5
 },
 {

@@ -24388,7 +24388,7 @@
 },
 {
 "address":"0x14207ff40",
-"symbol":"?Scaleform_AllocatorBaseLH_340_Alloc@ns_Scaleform_AllocatorBaseLH_340_Alloc@@YAXPEAX0@Z",
+"symbol":"?Scaleform_AllocatorBaseLH_340_Alloc@ns_Scaleform_AllocatorBaseLH_340_Alloc@@YAXPEAX0PEBDI@Z",
 "size":44
 },
 {
@@ -47104,7 +47104,7 @@
 },
 {
 "address":"0x14215c390",
-"symbol":"?Boolean_toString@ns_Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_toStringProto@@YAXPEAXAEAVVM@AS3@GFx@Scaleform@1@AEAVValue@3451@2@Z",
+"symbol":"?Boolean_toString@ns_Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_toStringProto@@YAXPEAXAEAVVM@AS3@GFx@Scaleform@1@AEAVValue@3451@2IPEBV63451@@Z",
 "size":196
 },
 {
@@ -66338,7 +66338,7 @@
 },
 {
 "address":"0x1422386b0",
-"symbol":"?Scaleform_GFx_AS3_ThunkFunc0_Func_FrameLabel@@YAXPEBXAEAUVM_1422386b0@@AEBUThunkInfo_1422386b0@@AEAUValue_1422386b0@@@Z",
+"symbol":"?Scaleform_GFx_AS3_ThunkFunc0_Func_FrameLabel@@YAXPEBXAEAUVM_1422386b0@@AEBUThunkInfo_1422386b0@@AEAUValue_1422386b0@@IPEBVValue@AS3@GFx@Scaleform@@@Z",
 "size":104
 },
 {
@@ -87745,7 +87745,7 @@
 },
 {
 "address":"0x1423d9810",
-"symbol":"?Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_22@ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_22@@YAXPEAXPEAUVM@1@PEAUAnimationContext@@0@Z",
+"symbol":"?Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_22@ns_Scaleform_GFx_AS3_ThunkFunc0_Func_BevelFilter_22@@YAXPEAXPEAUVM@1@PEAUAnimationContext@@0IPEBVValue@AS3@GFx@Scaleform@@@Z",
 "size":111
 },
 {
@@ -111011,7 +111011,7 @@
 },
 {
 "address":"0x1423a5930",
-"symbol":"?Scaleform_GFx_AS3_ThunkFunc0_Func_25_ASString@ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_25@@YAXPEAXPEAUVM@1@PEAUAnimationContext@@0@Z",
+"symbol":"?Scaleform_GFx_AS3_ThunkFunc0_Func_25_ASString@ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_25@@YAXPEAXPEAUVM@1@PEAUAnimationContext@@0IPEBVValue@AS3@GFx@Scaleform@@@Z",
 "size":111
 },
 {
@@ -111331,7 +111331,7 @@
 },
 {
 "address":"0x1423a9b20",
-"symbol":"?Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_25@ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_25@@YAPEAUScaleform_GFx_AS3_Value@1@PEAU21@@Z",
+"symbol":"?Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_25@ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_25@@YAPEAUScaleform_GFx_AS3_Value@1@PEAU21@AEAVStringManager@AS3@GFx@Scaleform@@@Z",
 "size":91
 },
 {
