@@ -8691,6 +8691,21 @@ void BSPlatform_BSCreation_dtor(BSCreation* owner)
 
 // @f4 0x140b5b440
 namespace ns_BSPlatform_BSLegalDocument_dtor {
+namespace BSPlatform
+{
+struct BSLegalDocument
+{
+    char pad0[0x8];
+    char* sInternalName_pString; // +0x8
+    char pad10[0x8];
+    char* sInternalType_pString; // +0x18
+    char pad20[0x8];
+    char* sInternalURL_pString; // +0x28
+    char pad30[0x8];
+    char* upBody__Myptr; // +0x38
+};
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8699,38 +8714,39 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSPlatform_BSLegalDocument_dtor(char* self)
 {
+    BSPlatform::BSLegalDocument* pThis = reinterpret_cast<BSPlatform::BSLegalDocument*>(self);
     int value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = *reinterpret_cast<char**>((self + 0x38));
+    char* value2 = pThis->upBody__Myptr;
     if (value1 != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value2, false);
-    char* value5 = *reinterpret_cast<char**>((self + 0x28));
+    char* value5 = pThis->sInternalURL_pString;
     if (value5 != 0) {
         int value6 = MemoryManager_Instance_uiinitFence;
         if (value6 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>((self + 0x28)) = 0;
+        pThis->sInternalURL_pString = 0;
     }
-    char* value11 = *reinterpret_cast<char**>((self + 0x18));
+    char* value11 = pThis->sInternalType_pString;
     if (value11 != 0) {
         int value12 = MemoryManager_Instance_uiinitFence;
         if (value12 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value11, false);
-        *reinterpret_cast<char**>((self + 0x18)) = 0;
+        pThis->sInternalType_pString = 0;
     }
-    char* value17 = *reinterpret_cast<char**>((self + 0x8));
+    char* value17 = pThis->sInternalName_pString;
     if (value17 != 0) {
         int value18 = MemoryManager_Instance_uiinitFence;
         if (value18 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value17, false);
-        *reinterpret_cast<char**>((self + 0x8)) = 0;
+        pThis->sInternalName_pString = 0;
     }
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_dtor
@@ -11070,12 +11086,13 @@ uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, u
 
 void Scaleform_GFx_Value_SetNull(uint64_t self)
 {
+    Scaleform::GFx::Value* pThis = reinterpret_cast<Scaleform::GFx::Value*>(self);
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if ((static_cast<uint8_t>((value1 >> 6)) & 1) != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value2 = reinterpret_cast<const uint64_t&>(pThis->mValue);
+        const uint64_t value3 = reinterpret_cast<const uint64_t&>(pThis->pObjectInterface);
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, self, value2);
-        *reinterpret_cast<uint64_t*>(self) = 0;
+        reinterpret_cast<uint64_t&>(pThis->pObjectInterface) = 0;
         *reinterpret_cast<uint32_t*>(self + 0x8) = 1;
         return;
     }

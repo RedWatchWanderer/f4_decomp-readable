@@ -8484,14 +8484,14 @@ uint8_t BSPathingStreamRead_Read_BSNavmeshEdgeHandle(uint64_t self, uint64_t arR
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
-        *reinterpret_cast<uint64_t*>(arRetVal) = callResult2;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<BSNavmeshEdgeHandle*>(arRetVal)->pNavMeshInfo) = callResult2;
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(arRetVal + 0x8);
         const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<DispatchInterface_5b*>(self)->DoRead(arRetVal + 0x10);
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(arRetVal) = 0;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<BSNavmeshEdgeHandle*>(arRetVal)->pNavMeshInfo) = 0;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(arRetVal + 0x8);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(self)->DoRead(arRetVal + 0x10);
@@ -11769,6 +11769,18 @@ CombatPathT* CombatPathT_ctor_CombatCoverUtilities(CombatPathT* apThis)
 
 // @f4 0x1410187c0  game/ai/combat/combatpathingrequestgeneric.h:59
 namespace ns_CombatPathingRequestGeneric_ctor_CombatCoverUtilities {
+struct CombatPathingSearchPolicyStandard
+{
+    char pad0[0x8];
+    uint64_t pRequest; // +0x8
+};
+
+struct CombatPathingGoalPolicyFindCover
+{
+    char pad0[0x8];
+    uint64_t spCoverSearch; // +0x8
+};
+
 extern uint8_t CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindCover[];
 void CombatPathingRequest_ctor();
 
@@ -11778,14 +11790,14 @@ uint64_t * CombatPathingRequestGeneric_ctor_CombatCoverUtilities(uint64_t *self,
   CombatPathingRequest_ctor();
   *self = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindCover;
   self[0x2d] = *arGoalPolicy;
-  self[0x2e] = arGoalPolicy[1];
-  int64_t value1 = arGoalPolicy[1];
+  self[0x2e] = reinterpret_cast<CombatPathingGoalPolicyFindCover*>(arGoalPolicy)->spCoverSearch;
+  int64_t value1 = reinterpret_cast<CombatPathingGoalPolicyFindCover*>(arGoalPolicy)->spCoverSearch;
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 8)));
   }
   self[0x2e] = value1;
   self[0x2f] = *arSearchPolicy;
-  self[0x30] = arSearchPolicy[1];
+  self[0x30] = reinterpret_cast<CombatPathingSearchPolicyStandard*>(arSearchPolicy)->pRequest;
   self[0x31] = arSearchPolicy[2];
   return self;
 }

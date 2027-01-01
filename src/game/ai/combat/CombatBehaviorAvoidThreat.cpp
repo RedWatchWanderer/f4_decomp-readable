@@ -857,6 +857,12 @@ void CombatBehaviorEvadeThreat::CombatBehaviorEvadeThreat_SaveGame(Actor* apSave
 
 // @f4 0x1410e2810  game/ai/combat/CombatBehaviorAvoidThreat.cpp:683
 namespace ns_CombatBehaviorDodgeThreat_SaveGame {
+struct CombatBehaviorDodgeThreat
+{
+    char pad0[0x10];
+    uint64_t spAimController; // +0x10
+};
+
 void AITimer_SaveGame(uint64_t, uint64_t);
 void PathingStreamSaveGame_ctor(uint64_t, uint64_t);
 void PathingStreamSaveGame_dtor(uint64_t);
@@ -871,7 +877,7 @@ void CombatBehaviorDodgeThreat_SaveGame(uint64_t *self,uint64_t apSaveGameBuffer
     ((PathingStreamSaveGame *)value1)->DoWritePathingRequest((void *)(self + 1));
     PathingStreamSaveGame_dtor((uint64_t)(value1));
   }
-  CombatObjectT_Save_CombatObject(apSaveGameBuffer, self[2]);
+  CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<CombatBehaviorDodgeThreat*>(self)->spAimController);
   AITimer_SaveGame((uint64_t)(self + 3), apSaveGameBuffer);
   AITimer_SaveGame((uint64_t)(self + 4), apSaveGameBuffer);
 }
@@ -11839,7 +11845,7 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorAvoidThreat_Enter(uint64_t self,
         words->unk28 = 0;
         quads->unk10 = 0;
     }
-    CombatBehaviorAvoidThreat_Enter((uint64_t)*(uint32_t *)(apThread + 0x24) + *apThread);
+    CombatBehaviorAvoidThreat_Enter((uint64_t)reinterpret_cast<CombatBehaviorThread*>(apThread)->uiStackPosition + *apThread);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAvoidThreat_Enter
 

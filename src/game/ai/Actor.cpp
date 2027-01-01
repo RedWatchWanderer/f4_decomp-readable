@@ -1104,7 +1104,7 @@ void ActorSounds_PauseAwakeSound(uint8_t* arActor)
 {
     uint64_t l28[4];
     float t0 = 1.0f;
-    uint64_t t1 = *(uint64_t*)(arActor + 0x100);
+    uint64_t t1 = reinterpret_cast<uint64_t&>(reinterpret_cast<Actor*>(arActor)->spExtraList);
     *(uint32_t*)(l28) = 0xffffffffu;
     *(float*)((uint8_t*)l28 + 0xc) = t0;
     *((uint8_t*)l28 + 0x4) = (uint8_t)0x0; *(((uint8_t*)l28 + 0x4) + 1) = (uint8_t)0x0;
@@ -1118,7 +1118,7 @@ void ActorSounds_PauseAwakeSound(uint8_t* arActor)
     }
     *(uint32_t*)((uint8_t*)l28 + 0x10) = 1;
     ((Actor *)arActor)->AddChange(0x80000000u);
-    ExtraDataList_SetCreatureAwakeSound((uint8_t*)*(uint64_t*)(arActor + 0x100), ((uint8_t*)l28));
+    ExtraDataList_SetCreatureAwakeSound((uint8_t*)reinterpret_cast<uint64_t&>(reinterpret_cast<Actor*>(arActor)->spExtraList), ((uint8_t*)l28));
 }
 
 // @f4 0x140d6e610  game/ai/Actor.cpp:35844
@@ -3866,6 +3866,7 @@ float TESObjectREFR_GetScale(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
 {
+    Actor* pThis = reinterpret_cast<Actor*>(self);
     struct Local20 {
         float f0;
         float f4;
@@ -3877,11 +3878,11 @@ void Actor_GetActorTransform(char* self, NiTransform* arOutTransform)
     float value3 = out1.f0;
     float value4 = out1.f8;
     NiMatrix3_FromEulerAnglesZXY(reinterpret_cast<char*>(arOutTransform), value4, value3, value2);
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((self + 0xD0));
+    uint32_t value6 = reinterpret_cast<uint32_t&>(pThis->data.Location.x);
     *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.x) = value6;
-    uint32_t value7 = *reinterpret_cast<uint32_t*>((self + 0xD4));
+    uint32_t value7 = reinterpret_cast<uint32_t&>(pThis->data.Location.y);
     *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.y) = value7;
-    uint32_t value8 = *reinterpret_cast<uint32_t*>((self + 0xD8));
+    uint32_t value8 = reinterpret_cast<uint32_t&>(pThis->data.Location.z);
     *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.z) = value8;
     float result9 = TESObjectREFR_GetScale(self);
     arOutTransform->m_fScale = result9;
@@ -13123,6 +13124,12 @@ void Actor_UpdateMovement_ResetBumpTimer(Actor* self)
 }
 
 // @f4 0x140d7d550  game/ai/Actor.cpp:6538
+struct bhkCharacterController
+{
+    char pad0[0x300];
+    unsigned int iFlags; // +0x300
+};
+
 extern uint32_t Main_iSceneIsComplex;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
@@ -13130,10 +13137,10 @@ void Actor_UpdateCharacterControllerSimulationSettings(char* self, char* arCharC
 {
     uint32_t value1 = Main_iSceneIsComplex;
     if (value1 != 0) {
-        *reinterpret_cast<uint32_t*>((arCharController + 0x300)) |= 0x100000;
+        reinterpret_cast<bhkCharacterController*>(arCharController)->iFlags |= 0x100000;
         return;
     }
-    *reinterpret_cast<uint32_t*>((arCharController + 0x300)) &= 0xFFEFFFFF;
+    reinterpret_cast<bhkCharacterController*>(arCharController)->iFlags &= 0xFFEFFFFF;
 }
 
 // @f4 0x140d7d780  game/ai/Actor.cpp:36963

@@ -107,6 +107,7 @@
 #include "layout/NiTFlags_unsigned_int.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "types/CombatController.h"
 
 // @f4 0x141386200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
@@ -3997,13 +3998,14 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 void GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x418);
+    Actor* pActor = reinterpret_cast<Actor*>(apSelf);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(pActor->pRace);
     if (arg1 == value1) {
         return;
     }
     const uint64_t value2 = TESObjectREFR_pPlayerRefr;
     Actor_SwitchRace(apSelf, arg1, apSelf == value2, 1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apSelf + 0xb8);
+    const uint64_t value4 = reinterpret_cast<const uint64_t&>(pActor->pParentCell);
     if (value4 == 0) {
         return;
     }
@@ -4012,7 +4014,7 @@ void GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t a
     if (static_cast<uint8_t>(callResult2) == 0) {
         return;
     }
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
+    const uint64_t value7 = reinterpret_cast<const uint64_t&>(pActor->pCurrentProcess);
     AIProcess_Set3DUpdateFlag(value7, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE);
     const uint64_t value9 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
     ModelLoader_QueueReference(value9, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
@@ -4406,7 +4408,7 @@ void ExtraDataList_SetOverrideVoiceType(char*, void*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void GameScript_mem_Actor_SetOverrideVoiceType(void* apVM, void* auiStackID, char* apSelf, void* arg1)
 {
-    char* v1 = *reinterpret_cast<char**>((apSelf + 0x100));
+    char* v1 = reinterpret_cast<char*&>(reinterpret_cast<Actor*>(apSelf)->spExtraList);
     ExtraDataList_SetOverrideVoiceType(v1, arg1);
     reinterpret_cast<Actor*>(apSelf)->AddChange(0x80000000);
 }
@@ -4502,7 +4504,7 @@ void GameScript_mem_Actor_StartCannibal(uint8_t *apVM,uint32_t auiStackID,uint8_
     uint8_t s18[16];
 
     if (arg1 != nullptr) {
-        v2 = arg1[0x1a] == 0x41 ? arg1 : (uint8_t *)0x0;
+        v2 = reinterpret_cast<Actor*>(arg1)->cFormType == 0x41 ? arg1 : (uint8_t *)0x0;
         if (v2 != nullptr) {
             v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)arg1 + 0x600)))(arg1,0));
             if ((v1 != '\0') && (*(int64_t *)&((fields::Actor *)arg1)->pCurrentProcess != 0)) {
@@ -4587,16 +4589,16 @@ extern char* TESObjectREFR_pPlayerRefr;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Actor_StopCombat(char* apVM, char* auiStackID, char* apSelf)
 {
-    char* value1 = *reinterpret_cast<char**>((apSelf + 0x328));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<Actor*>(apSelf)->pCombatController);
     if (value1 != 0) {
-        *((value1 + 0x189)) = 1;
+        reinterpret_cast<CombatController*>(value1)->bStopCombat = 1;
     } else {
         char* value2 = TESObjectREFR_pPlayerRefr;
         if (apSelf == value2) {
             reinterpret_cast<Actor*>(apSelf)->StopCombat();
         }
     }
-    char* value7 = *reinterpret_cast<char**>((apSelf + 0x100));
+    char* value7 = reinterpret_cast<char*&>(reinterpret_cast<Actor*>(apSelf)->spExtraList);
     ExtraDataList_RemovePlayerCrimeListExtra(value7, apSelf);
     Actor_SetAngryAtPlayer(apSelf, 0);
 }

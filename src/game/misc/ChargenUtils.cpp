@@ -83,6 +83,7 @@
 #include "layout/BSTArray_Group.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "fields/TESNPC.h"
 
 namespace BSResource { struct ID; }
 
@@ -538,7 +539,7 @@ void BGSChargenUtils_CopyToNPC(BGSChargenUtils* self, uint64_t arCopyTo)
         const uint64_t value3 = pPlayer;
         const uint64_t callResult2 = Actor_GetNPC(value3);
         if (arCopyTo == callResult2) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arCopyTo + 0x300);
+            const uint64_t value5 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::TESNPC*>(arCopyTo)->pTintingData);
             const uint64_t value6 = pPlayer;
             if (value5 != 0) {
                 const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + 0xd00);

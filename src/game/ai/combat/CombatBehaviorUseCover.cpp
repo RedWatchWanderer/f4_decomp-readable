@@ -1752,6 +1752,14 @@ void CombatBehaviorFindCover::Exit()
 
 // @f4 0x1411bd490  game/ai/combat/CombatBehaviorUseCover.cpp:1108
 namespace ns_CombatBehaviorFindCover_SaveGame {
+struct BGSSaveFormBuffer
+{
+    char pad0[0x8];
+    uint64_t Buffer; // +0x8
+    unsigned int iBufferSize; // +0x10
+    unsigned int iBufferPosition; // +0x14
+};
+
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 uint64_t CombatObjectT_Save_CombatSharedObject(uint64_t, uint64_t);
 uint64_t AITimer_SaveGame(uint64_t, uint64_t);
@@ -1759,6 +1767,8 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 void CombatBehaviorFindCover_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
+    fields::CombatBehaviorFindCover* pThis = reinterpret_cast<fields::CombatBehaviorFindCover*>(self);
+    BGSSaveFormBuffer* pBGSSaveFormBuffer = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer);
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value131);
     const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -1770,22 +1780,27 @@ void CombatBehaviorFindCover_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     CombatObjectT_Save_CombatSharedObject(apSaveGameBuffer, value681);
     AITimer_SaveGame(self + 0x28, apSaveGameBuffer);
-    const float value921 = *reinterpret_cast<const float*>(self + 0x30);
-    const uint32_t value971 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value1031 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    const float value921 = pThis->fSearchRadius;
+    const uint32_t value971 = pBGSSaveFormBuffer->iBufferPosition;
+    const uint32_t value1031 = pBGSSaveFormBuffer->iBufferSize;
     if (!((value971 + 4) <= value1031)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value971 + 4));
     }
-    const uint32_t value1181 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint64_t value1211 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+    const uint32_t value1181 = pBGSSaveFormBuffer->iBufferPosition;
+    const uint64_t value1211 = pBGSSaveFormBuffer->Buffer;
     *reinterpret_cast<float*>(static_cast<uint64_t>(value1181) + value1211) = value921;
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value971 + 4);
+    pBGSSaveFormBuffer->iBufferPosition = (value971 + 4);
 }
 }   // namespace ns_CombatBehaviorFindCover_SaveGame
 
 // @f4 0x1411bd530  game/ai/combat/CombatBehaviorUseCover.cpp:1123
 namespace ns_CombatBehaviorFindCover_LoadGame {
 // src: PC_PDB_2019 0x1411bd530 (declaration types; members are read and written at byte offsets)
+struct CombatBehaviorFindCover
+{
+    uint64_t spPath; // +0x0
+};
+
 
 uint8_t* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(uint8_t*);
 uint8_t* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(uint8_t*);
@@ -1800,7 +1815,7 @@ void CombatBehaviorFindCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBuffer)
     uint8_t* v3;
     uint8_t* v4;
     uint8_t* combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    uint64_t t1 = *(uint64_t*)(self);
+    uint64_t t1 = reinterpret_cast<CombatBehaviorFindCover*>(self)->spPath;
     if (t1 != (uint64_t)combatObjectSaveLoadManager) {
         if ((uint64_t)combatObjectSaveLoadManager != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager + 0x8));
@@ -1808,7 +1823,7 @@ void CombatBehaviorFindCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBuffer)
         } else {
             v0 = 0;
         }
-        *(uint64_t*)(self) = (uint64_t)v0;
+        reinterpret_cast<CombatBehaviorFindCover*>(self)->spPath = (uint64_t)v0;
         if (t1 != (uint64_t)0) {
             ((NiRefObject *)t1)->DecRefCount();
         }
@@ -2301,6 +2316,11 @@ void CombatBehaviorCoverRush::StartPath() {
 
 // @f4 0x1411bf9b0  game/ai/combat/CombatBehaviorUseCover.cpp:1553
 namespace ns_CombatBehaviorCoverPairedRush_SaveGame {
+struct CombatBehaviorCoverPairedRush
+{
+    void* spPath; // +0x0
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorCoverPairedRush;
 void AITimer_SaveGame(void*, void*);
@@ -2308,7 +2328,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 
 void CombatBehaviorCoverPairedRush_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<CombatBehaviorCoverPairedRush*>(apArg1)->spPath);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 8, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorCoverPairedRush_SaveGame
@@ -12274,36 +12294,60 @@ RecordArray* CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextCover(R
 
 // @f4 0x1411cac90
 namespace ns_CombatBehaviorAttackFromCover_ctor {
+struct CombatBehaviorAttackFromCover
+{
+    char pad0[0x4];
+    uint32_t WaitTimer_fStartTime; // +0x4
+    uint32_t WaitTimer_fTargetTime; // +0x8
+    uint32_t AttackTimer_fStartTime; // +0xC
+    uint32_t AttackTimer_fTargetTime; // +0x10
+    char pad14[0x4];
+    uint64_t spPath; // +0x18
+};
+
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(uint64_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatActorHitEvent(uint64_t);
 
 uint64_t CombatBehaviorAttackFromCover_ctor(uint64_t self)
 {
+    CombatBehaviorAttackFromCover* pThis = reinterpret_cast<CombatBehaviorAttackFromCover*>(self);
     CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((self + 1));
     CombatBehaviorEventSink_ctor_CombatActorHitEvent(self + 0x2);
-    *reinterpret_cast<uint32_t*>(self + 0x4) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0xff7fffffu;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
+    pThis->WaitTimer_fStartTime = 0xff7fffffu;
+    pThis->WaitTimer_fTargetTime = 0xff7fffffu;
+    pThis->AttackTimer_fStartTime = 0xff7fffffu;
+    pThis->AttackTimer_fTargetTime = 0xff7fffffu;
+    pThis->spPath = 0;
     return self;
 }
 }   // namespace ns_CombatBehaviorAttackFromCover_ctor
 
 // @f4 0x1411cace0
 namespace ns_CombatBehaviorBlindFireFromCover_ctor {
+struct CombatBehaviorBlindFireFromCover
+{
+    char pad0[0x4];
+    uint32_t WaitTimer_fStartTime; // +0x4
+    uint32_t WaitTimer_fTargetTime; // +0x8
+    uint32_t AttackTimer_fStartTime; // +0xC
+    uint32_t AttackTimer_fTargetTime; // +0x10
+    char pad14[0x4];
+    uint64_t spPath; // +0x18
+};
+
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest(uint64_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatActorHitEvent(uint64_t);
 
 uint64_t CombatBehaviorBlindFireFromCover_ctor(uint64_t self)
 {
+    CombatBehaviorBlindFireFromCover* pThis = reinterpret_cast<CombatBehaviorBlindFireFromCover*>(self);
     CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((self + 1));
     CombatBehaviorEventSink_ctor_CombatActorHitEvent(self + 0x2);
-    *reinterpret_cast<uint32_t*>(self + 0x4) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0xc) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0xff7fffffu;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
+    pThis->WaitTimer_fStartTime = 0xff7fffffu;
+    pThis->WaitTimer_fTargetTime = 0xff7fffffu;
+    pThis->AttackTimer_fStartTime = 0xff7fffffu;
+    pThis->AttackTimer_fTargetTime = 0xff7fffffu;
+    pThis->spPath = 0;
     return self;
 }
 }   // namespace ns_CombatBehaviorBlindFireFromCover_ctor

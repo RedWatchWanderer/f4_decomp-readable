@@ -9064,13 +9064,18 @@ VtableObject* BGSTextureModel_ctor(VtableObject* object)
 
 // @f4 0x14060c420  shared/tesforms/character/TESRace.h:349
 namespace ns_EquipSlotData_ctor {
+struct EquipSlotData
+{
+    void* pEquipSlot; // +0x0
+};
+
 class BGSEquipSlot;
 struct EquipSlotData;
 void BSFixedString_ctor_2(void*, void*);
 
 void* EquipSlotData_ctor(void* apArg1, void* apEquipSlot, void* arEquipSlotNode)
 {
-    *reinterpret_cast<void**>(apArg1) = apEquipSlot;
+    reinterpret_cast<EquipSlotData*>(apArg1)->pEquipSlot = apEquipSlot;
     void* temp = apArg1;
     apArg1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
     apEquipSlot = arEquipSlotNode;

@@ -13914,6 +13914,27 @@ void XML::AS3comments(SPtr<XMLList>& result)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3comments_SPtr
 
 // @f4 0x142172b90  Scaleform/gfx/as3/obj/as3_obj_array.cpp:1123
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl
+{
+struct Array
+{
+    char pad0[0x28];
+    __int64 pTraits; // +0x28
+};
+}
+}
+}
+}
+}
+
 __int64 Scaleform_GFx_AS3_Traits_Alloc(__int64);
 __int64 Scaleform_GFx_AS3_VM_GetValueTraits(__int64, __int64);
 void Scaleform_GFx_AS3_Value_Pick_Object(__int64, __int64);
@@ -13926,7 +13947,7 @@ void Scaleform_GFx_AS3_Instances_fl_Array_AS3concat(__int64 obj, __int64 value, 
 {
     __int64 value5;
     __int64 ptr2;
-    __int64 value3 = *(__int64*)(obj + 0x28);
+    __int64 value3 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Array*>(obj)->pTraits;
     __int64 alloc = Scaleform_GFx_AS3_Traits_Alloc(value3);
     if (alloc != 0) {
         value5 = Scaleform_GFx_AS3_Instances_fl_Array_ctor(alloc, value3);
@@ -13937,7 +13958,7 @@ void Scaleform_GFx_AS3_Instances_fl_Array_AS3concat(__int64 obj, __int64 value, 
     if (value5 != obj) {
         Scaleform_GFx_AS3_Impl_SparseArray_Assign(value5 + 64, obj + 64);
     }
-    __int64 value6 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
+    __int64 value6 = *(__int64*)((char*)reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Array*>(obj)->pTraits + 0x80);
     __int64 ptr = Scaleform_GFx_AS3_VM_GetValueTraits(value6, obj2);
     if ((unsigned int)value2 == 1) {
         if (*(int*)(ptr + 0x78) == 7) {
@@ -22022,11 +22043,32 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AddInScopeNamespace() {
 }
 
 // @f4 0x142180020  Scaleform/gfx/as3/obj/as3_obj_namespace.cpp:152
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl
+{
+struct Namespace
+{
+    char pad0[0x38];
+    int64_t Uri; // +0x38
+};
+}
+}
+}
+}
+}
+
 extern void Scaleform_HashSetBase_add_NamespaceInstanceFactory(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_NamespaceInstanceFactory_AddNamespace(int64_t self,int64_t ns)
 {
-  Scaleform_HashSetBase_add_NamespaceInstanceFactory((uint64_t)(self + 0x10), (uint64_t)(self + 0x10), (uint64_t)(&ns), (uint64_t)(((*(uint32_t *)(*(int64_t *)(ns + 0x38) + 0x1c) & 0xffffff) << 2) ^
+  Scaleform_HashSetBase_add_NamespaceInstanceFactory((uint64_t)(self + 0x10), (uint64_t)(self + 0x10), (uint64_t)(&ns), (uint64_t)(((*(uint32_t *)(reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Namespace*>(ns)->Uri + 0x1c) & 0xffffff) << 2) ^
                 (uint32_t)((*(int64_t *)(ns + 0x28) << 0x3c) >> 0x3c)));
 }
 

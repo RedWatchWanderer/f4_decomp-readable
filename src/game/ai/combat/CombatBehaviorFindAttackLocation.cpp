@@ -835,6 +835,11 @@ void CombatBehaviorFindAllyAttackLocation::Update()
 
 // @f4 0x141109580  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:562
 namespace ns_CombatBehaviorFindAllyAttackLocation_SaveGame {
+struct CombatBehaviorFindAllyAttackLocation
+{
+    void* spPath; // +0x0
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorFindAllyAttackLocation;
 void AITimer_SaveGame(void*, void*);
@@ -842,7 +847,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 
 void CombatBehaviorFindAllyAttackLocation_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<CombatBehaviorFindAllyAttackLocation*>(apArg1)->spPath);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 8, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorFindAllyAttackLocation_SaveGame
@@ -949,6 +954,11 @@ void CombatBehaviorFindHoldPositionAttackLocation::Update()
 
 // @f4 0x141109ac0  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:659
 namespace ns_CombatBehaviorFindHoldPositionAttackLocation_SaveGame {
+struct CombatBehaviorFindHoldPositionAttackLocation
+{
+    void* spPath; // +0x0
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorFindHoldPositionAttackLocation;
 void AITimer_SaveGame(void*, void*);
@@ -956,7 +966,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 
 void CombatBehaviorFindHoldPositionAttackLocation_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<CombatBehaviorFindHoldPositionAttackLocation*>(apArg1)->spPath);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 8, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorFindHoldPositionAttackLocation_SaveGame

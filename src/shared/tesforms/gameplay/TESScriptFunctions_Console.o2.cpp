@@ -106,6 +106,7 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
+#include "types/BSStream.h"
 
 namespace BSScript { class Variable; }
 
@@ -16839,8 +16840,8 @@ extern uint8_t* NiStream_ctor(uint8_t*);
 uint8_t* InitializeBSStream(uint8_t* fields) {
     NiStream_ctor(fields);
     *reinterpret_cast<const void* const**>(fields) = BSStream_vftable;
-    *reinterpret_cast<uint64_t*>(fields + 0x700) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 0x6f8) = 0;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<BSStream*>(fields)->spNodeReferences) = 0;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<BSStream*>(fields)->pObjectRefMap) = 0;
     return fields;
 }
 

@@ -98,6 +98,7 @@
 #include "BSTSet.h"
 #include "BSTObjectArena.h"
 #include "shared/BSTTuple3.h"
+#include "types/CombatSearchDoor.h"
 
 // @f4 0x141023eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -1035,7 +1036,7 @@ int CombatSearchLocation::CalculatePriority(float afScore) const {
 uint8_t* CombatSearchDoor_ctor(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint16_t*>(fields + 8) = 0;
-    fields[10] = 0;
+    reinterpret_cast<CombatSearchDoor*>(fields)->bReserved = 0;
     return fields;
 }
 

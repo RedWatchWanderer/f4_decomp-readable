@@ -9850,10 +9850,19 @@ PipboyFrequencyDetectionEvent* RadioManager_PipboyFrequencyDetectionEvent_ctor(P
 
 // @f4 0x140cce340  game/misc/RadioManager.h:59
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+namespace RadioManager
+{
+struct PipboyRadioTuningEvent
+{
+    float fFrequency; // +0x0
+    char bTemporary; // +0x4
+};
+}
+
 char* RadioManager_PipboyRadioTuningEvent_ctor(char* self, float afFrequency, uint8_t abTemporary)
 {
-    *reinterpret_cast<float*>(self) = afFrequency;
-    *((self + 0x4)) = abTemporary;
+    reinterpret_cast<RadioManager::PipboyRadioTuningEvent*>(self)->fFrequency = afFrequency;
+    reinterpret_cast<RadioManager::PipboyRadioTuningEvent*>(self)->bTemporary = abTemporary;
     return self;
 }
 

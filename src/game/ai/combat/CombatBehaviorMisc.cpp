@@ -128,6 +128,8 @@
 #include "layout/NiPointer_CombatArea.h"
 #include "AITimeStamp.h"
 #include "BSTScatterTable.h"
+#include "types/CombatBehaviorReturnToCombatArea.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x14116cc70  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1824,8 +1826,8 @@ struct Vol_14_uint32_t
 void CombatBehaviorReturnToCombatArea_Update(uint8_t* self)
 {
     uint64_t t1;
-    ((CombatPath *)(*(uint64_t*)(self)))->Update();
-    uint64_t t0 = *(uint64_t*)(self);
+    ((CombatPath *)(reinterpret_cast<uint64_t&>(reinterpret_cast<CombatBehaviorReturnToCombatArea*>(self)->spPath)))->Update();
+    uint64_t t0 = reinterpret_cast<uint64_t&>(reinterpret_cast<CombatBehaviorReturnToCombatArea*>(self)->spPath);
     if (*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x14) == 6) {
         if (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::CombatBehaviorReturnToCombatArea *)self)->spCombatArea_m_pObject + 0x28) != 5) {
             *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::CombatBehaviorReturnToCombatArea *)self)->spCombatArea_m_pObject + 0x2c) = (uint8_t)0x0;
@@ -2335,12 +2337,23 @@ uint32_t CombatBehaviorMisc_lambda_22b44603_operator_call(ParentWriter* visitor,
 // @f4 0x14116fd90  game/ai/combat/CombatBehaviorMisc.cpp:622
 // src: PC_PDB_2019 0x14116fd90 (declaration types; members are read and written at byte offsets)
 
+struct CombatNavmeshSearchNode
+{
+    uint64_t pNavMesh; // +0x0
+    unsigned short usTriangle; // +0x8
+    char padA[0x6];
+    uint32_t Location_x; // +0x10
+    uint32_t Location_y; // +0x14
+    uint32_t Location_z; // +0x18
+};
+
 bool CombatUtilities_FindValidNavmeshLocation(uint8_t*, float, uint8_t, uint8_t*);
 void BSPathingLocation_ctor_BSFastNavmeshTriLocation(uint8_t*, uint8_t*);
 void BSPathingLocation_dtor(uint8_t*);
 
 bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* arNode)
 {
+    CombatNavmeshSearchNode* pCombatNavmeshSearchNode = reinterpret_cast<CombatNavmeshSearchNode*>(arNode);
     uint64_t l38[6];
     uint64_t v0;
     uint64_t v1;
@@ -2358,11 +2371,11 @@ bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* ar
     uint64_t t0 = *(uint64_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->spCombatArea_m_pObject;
     uint64_t r2 = ((CombatArea *)t0)->CheckLocation(*(const NiPoint3 *)((uint64_t)arNode + (uint64_t)0x10), 0.0f);
     if ((uint8_t)r2 != (uint8_t)0x0) {
-        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_x = *(uint32_t*)(arNode + 0x10);
-        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_y = *(uint32_t*)(arNode + 0x14);
-        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_z = *(uint32_t*)(arNode + 0x18);
+        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_x = pCombatNavmeshSearchNode->Location_x;
+        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_y = pCombatNavmeshSearchNode->Location_y;
+        *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_z = pCombatNavmeshSearchNode->Location_z;
         BSPathingLocation_ctor_BSFastNavmeshTriLocation(((uint8_t*)l38), arNode);
-        t3 = *(uint64_t*)(self);
+        t3 = reinterpret_cast<uint64_t&>(reinterpret_cast<CombatPathingGoalPolicyReturnToCombatArea*>(self)->pSearch);
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x170);
         t5 = *(uint8_t*)((uint8_t*)(uint8_t*)t4 + 0xdc);
         t6 = *(float*)((uint8_t*)(uint8_t*)t4 + 0xc0);
@@ -2389,8 +2402,8 @@ bool CombatPathingGoalPolicyReturnToCombatArea_IsGoal(uint8_t* self, uint8_t* ar
         BSPathingLocation_dtor(((uint8_t*)l38));
         return true;
     } else {
-        if (*(uint64_t*)(arNode) == *(uint64_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_pNavMesh) {
-            if (*(uint16_t*)(arNode + 0x8) == (uint16_t)((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_usTriangle) {
+        if (pCombatNavmeshSearchNode->pNavMesh == *(uint64_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_pNavMesh) {
+            if (pCombatNavmeshSearchNode->usTriangle == (uint16_t)((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_usTriangle) {
                 *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_x = *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_Location_x;
                 *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_y = *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_Location_y;
                 *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->GoalLocation_z = *(uint32_t *)&((fields::CombatPathingGoalPolicyReturnToCombatArea *)self)->Goal_Location_z;
@@ -17383,7 +17396,7 @@ void CombatBehaviorTreeNodeObject_Enter_CombatUnreachableTargetAddedEvent(uint64
     CombatBehaviorEventSink_ctor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent((uint64_t)(value4 + 1));
     *(uint32_t *)(value4 + 4) = 3;
   }
-  uint32_t *destination1 = (uint32_t *)((uint64_t)*(uint32_t *)(apThread + 0x24) + 4 + *apThread);
+  uint32_t *destination1 = (uint32_t *)((uint64_t)reinterpret_cast<CombatBehaviorThread*>(apThread)->uiStackPosition + 4 + *apThread);
   *destination1 |= 4;
   destination1 = (uint32_t *)(CombatBehaviorController_pCurrentThread
                    + 0x150);

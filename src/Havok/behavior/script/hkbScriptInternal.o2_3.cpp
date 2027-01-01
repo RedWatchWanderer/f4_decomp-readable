@@ -5058,7 +5058,7 @@ int hkbInternal_hksi_lua_getmetatable(lua_State* s, int index)
             goto fail;
         }
     } else if (index == (int)0xffffd8f0) {
-        obj = (const HksObject*)(*(uint8_t**)((uint8_t*)s + 0x10) + 0x1c8);
+        obj = (const HksObject*)(reinterpret_cast<uint8_t*&>(s->m_global) + 0x1c8);
     } else if (index == (int)0xffffd8ee) {
         obj = (const HksObject*)s->globals;
     } else if (index == (int)0xffffd8ef) {
@@ -6475,12 +6475,21 @@ void hkbInternal_hksi_lua_pushinteger(hkbInternal::lua_State* s, int n)
 
 // @f4 0x141a52730  Havok/script/vm/virtualmachine/lua_impl.inl:446
 namespace ns_hkbInternal_hksi_lua_pushlightuserdata {
+namespace hkbInternal
+{
+struct lua_State
+{
+    char pad0[0x48];
+    uint32_t * m_apistack_top; // +0x48
+};
+}
+
 void hkbInternal_hksi_lua_pushlightuserdata(int64_t s,uint64_t p)
 {
-  uint32_t *value1 = *(uint32_t **)(s + 0x48);
+  uint32_t *value1 = reinterpret_cast<hkbInternal::lua_State*>(s)->m_apistack_top;
   *(uint64_t *)(value1 + 2) = p;
   *value1 = 2;
-  *(uint32_t **)(s + 0x48) = value1 + 4;
+  reinterpret_cast<hkbInternal::lua_State*>(s)->m_apistack_top = value1 + 4;
 }
 }   // namespace ns_hkbInternal_hksi_lua_pushlightuserdata
 

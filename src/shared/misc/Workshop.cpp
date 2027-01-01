@@ -14487,7 +14487,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_df449300(Ni
     BSVisit::BSVisitControl result = BSVisit::kContinue;
     if (apAVObject != nullptr) {
         bhkNPCollisionObject* collision =
-            *reinterpret_cast<bhkNPCollisionObject**>(reinterpret_cast<char*>(apAVObject) + 0x100);
+            reinterpret_cast<bhkNPCollisionObject*&>(apAVObject->m_spCollisionObject);
         if (collision != nullptr && CallVirtualSlot<25>(collision) != nullptr) {
             hkAabb aabb;
             collision->GetAabb(aabb);

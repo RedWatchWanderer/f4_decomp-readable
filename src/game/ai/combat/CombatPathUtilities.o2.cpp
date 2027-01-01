@@ -1457,6 +1457,11 @@ void** CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAtta
 
 // @f4 0x14120ac00  game/ai/combat/CombatPath.h:254
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor {
+struct CombatPathRequestHover
+{
+    char* spRequest; // +0x0
+};
+
 void CombatSharedPathT_CombatPath_ctor_Actor(char*, void*, void*);
 void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(char*, char*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone[];
@@ -1465,9 +1470,9 @@ extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHo
 char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
     CombatSharedPathT_CombatPath_ctor_Actor(self, apActor, aParameters);
-    char* value2 = *reinterpret_cast<char**>(arRequest);
+    char* value2 = reinterpret_cast<CombatPathRequestHover*>(arRequest)->spRequest;
     *reinterpret_cast<char**>((self + 0x98)) = value2;
-    char* value3 = *reinterpret_cast<char**>(arRequest);
+    char* value3 = reinterpret_cast<CombatPathRequestHover*>(arRequest)->spRequest;
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
@@ -5381,20 +5386,27 @@ template CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationR
 
 // @f4 0x14120ce50  game/ai/combat/CombatPath.h:254
 namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor {
+struct CombatPathRequestFlyingAttack
+{
+    char* spRequest; // +0x0
+    uint32_t hTarget; // +0x8
+};
+
 void CombatPath_ctor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
+    CombatPathRequestFlyingAttack* pCombatPathRequestFlyingAttack = reinterpret_cast<CombatPathRequestFlyingAttack*>(arRequest);
     CombatPath_ctor(self, apActor, aParameters);
-    char* value2 = *reinterpret_cast<char**>(arRequest);
+    char* value2 = pCombatPathRequestFlyingAttack->spRequest;
     *reinterpret_cast<char**>((self + 0x40)) = value2;
-    char* value3 = *reinterpret_cast<char**>(arRequest);
+    char* value3 = pCombatPathRequestFlyingAttack->spRequest;
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arRequest + 0x8));
+    uint32_t value5 = pCombatPathRequestFlyingAttack->hTarget;
     *reinterpret_cast<uint32_t*>((self + 0x48)) = value5;
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone;
     return self;
@@ -5481,6 +5493,11 @@ CombatPathT* CombatPathT::CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAtt
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack
 
 // @f4 0x14120cf10  game/ai/combat/CombatPath.h:254
+struct CombatPathRequestHover
+{
+    char* spRequest; // +0x0
+};
+
 void CombatPath_ctor(char*, void*, void*);
 void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(char*, char*);
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestHover_CombatPathDestinationNone[];
@@ -5489,9 +5506,9 @@ extern char CombatPathT_vftable_CombatPath_CombatPathRequestHover_CombatPathDest
 char* CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
     CombatPath_ctor(self, apActor, aParameters);
-    char* value2 = *reinterpret_cast<char**>(arRequest);
+    char* value2 = reinterpret_cast<CombatPathRequestHover*>(arRequest)->spRequest;
     *reinterpret_cast<char**>((self + 0x40)) = value2;
-    char* value3 = *reinterpret_cast<char**>(arRequest);
+    char* value3 = reinterpret_cast<CombatPathRequestHover*>(arRequest)->spRequest;
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }

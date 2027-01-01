@@ -158,11 +158,23 @@ extern "C" void BSFaceGenDB_TRI_DBTraits_Destroy(RefCounted** arspTriData)
 }   // namespace ns_BSFaceGenDB_TRI_DBTraits_Destroy
 
 // @f4 0x14066b6c0  shared/facegen/BSFaceGenDB.cpp:115
+namespace BSFaceGenDB
+{
+namespace TRI
+{
+struct TriData
+{
+    char pad0[0x58];
+    uint64_t spMorphData; // +0x58
+};
+}
+}
+
 bool BSFaceGenDB_TRI_DBTraits_IsReleasable(uint64_t arg1, uint64_t arspTriData)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspTriData);
     if (value1 != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
+        const uint64_t value2 = reinterpret_cast<BSFaceGenDB::TRI::TriData*>(value1)->spMorphData;
         if (value2 != 0) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x8);
             return value3 == 1;

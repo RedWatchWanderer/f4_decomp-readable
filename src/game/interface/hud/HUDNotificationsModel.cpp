@@ -655,6 +655,12 @@ void HUDNotificationsModel::UpdateObjectivesVignette()
 
 // @f4 0x140a65b90  game/interface/hud/HUDNotificationsModel.cpp:315
 namespace ns_HUDNotificationsModel_UpdateQuestVignette {
+struct HUDNotificationsModel
+{
+    char pad0[0x98];
+    uint64_t NotificationsA_pBuffer; // +0x98
+};
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t HUDNotificationsModel_UpdateQuestVignette_QuestFailed(uint64_t);
@@ -668,7 +674,7 @@ extern uint64_t HUDCRC32_HDT_QUEST_FAILED;
 uint64_t HUDNotificationsModel_UpdateQuestVignette(uint64_t self)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    const uint64_t value1 = reinterpret_cast<HUDNotificationsModel*>(self)->NotificationsA_pBuffer;
     BSFixedString_ctor_2(reinterpret_cast<uintptr_t>(&outputValue1), (value1 + 0x30));
     const uint64_t value3 = outputValue1;
     const uint64_t value4 = HUDCRC32_HDT_QUEST_ADDED;

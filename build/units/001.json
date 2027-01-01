@@ -26984,7 +26984,7 @@
 },
 {
 "address":"0x141d128f0",
-"symbol":"?BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass@ns_BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass@@YAX_K00000000@Z",
+"symbol":"?BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass@ns_BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass@@YAX_K0000000PEAVNiColorA@@@Z",
 "size":127
 },
 {

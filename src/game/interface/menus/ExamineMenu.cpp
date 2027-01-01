@@ -73,6 +73,7 @@
 #include "layout/BSTTuple_TESBoundObject.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140b17620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExamineMenu_lambda_3917b636_operator_call {
@@ -14785,10 +14786,10 @@ namespace ns_Scaleform_GFx_Value_VisitElements_ExamineMenu {
 void Scaleform_GFx_Value_ObjectInterface_VisitElements(char*, char*, void*, uint32_t, uint32_t);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
-void Scaleform_GFx_Value_VisitElements_ExamineMenu(char* self, void* visitor)
+void Scaleform_GFx_Value_VisitElements_ExamineMenu(Scaleform::GFx::Value* self, void* visitor)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x10));
-    char* v2 = *reinterpret_cast<char**>(self);
+    char* v1 = reinterpret_cast<char*&>(self->mValue);
+    char* v2 = reinterpret_cast<char*&>(self->pObjectInterface);
     Scaleform_GFx_Value_ObjectInterface_VisitElements(v2, v1, visitor, 0, 0xFFFFFFFF);
 }
 }   // namespace ns_Scaleform_GFx_Value_VisitElements_ExamineMenu
@@ -14798,10 +14799,10 @@ namespace ns_Scaleform_GFx_Value_VisitElements_uint {
 void Scaleform_GFx_Value_ObjectInterface_VisitElements(char*, char*, void*, uint32_t, uint32_t);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
-void Scaleform_GFx_Value_VisitElements_uint(char* self, void* visitor, uint32_t idx, int count)
+void Scaleform_GFx_Value_VisitElements_uint(Scaleform::GFx::Value* self, void* visitor, uint32_t idx, int count)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x10));
-    char* v2 = *reinterpret_cast<char**>(self);
+    char* v1 = reinterpret_cast<char*&>(self->mValue);
+    char* v2 = reinterpret_cast<char*&>(self->pObjectInterface);
     Scaleform_GFx_Value_ObjectInterface_VisitElements(v2, v1, visitor, idx, count);
 }
 }   // namespace ns_Scaleform_GFx_Value_VisitElements_uint

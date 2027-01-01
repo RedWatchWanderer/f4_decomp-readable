@@ -1179,6 +1179,27 @@ void Scaleform::GFx::AS3::Classes::fl::Number::Construct(
 
 // @f4 0x1421837b0  Scaleform/gfx/as3/obj/as3_obj_qname.cpp:407
 namespace ns_Scaleform_GFx_AS3_Classes_fl_QName_Construct {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Classes
+{
+namespace fl
+{
+struct QName
+{
+    char pad0[0x28];
+    __int64 pTraits; // +0x28
+};
+}
+}
+}
+}
+}
+
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(__int64, __int64);
 void Scaleform_GFx_AS3_Class_Construct(__int64, __int64, int, __int64, unsigned char);
 __int64 Scaleform_GFx_AS3_VM_GetValueTraits(__int64, __int64);
@@ -1188,7 +1209,7 @@ void Scaleform_GFx_AS3_Classes_fl_QName_Construct(__int64 obj, __int64 _this, un
     __int64 value4;
     __int64 ptr;
     if (argc == (unsigned int)1) {
-        value4 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
+        value4 = *(__int64*)((char*)reinterpret_cast<Scaleform::GFx::AS3::Classes::fl::QName*>(obj)->pTraits + 0x80);
         ptr = Scaleform_GFx_AS3_VM_GetValueTraits(value4, argv);
         if (*(int*)(ptr + 0x78) == 12) {
             if (((unsigned char)argc & (unsigned char)~(unsigned char)((unsigned char)(unsigned int)*(unsigned char*)(ptr + 0x70) >> 5)) != 0) {
@@ -1203,6 +1224,27 @@ void Scaleform_GFx_AS3_Classes_fl_QName_Construct(__int64 obj, __int64 _this, un
 
 // @f4 0x142183d30  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:1952
 namespace ns_Scaleform_GFx_AS3_Classes_fl_XMLList_Construct {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Classes
+{
+namespace fl
+{
+struct XMLList
+{
+    char pad0[0x28];
+    __int64 pTraits; // +0x28
+};
+}
+}
+}
+}
+}
+
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(__int64, __int64);
 void Scaleform_GFx_AS3_Class_Construct(__int64, __int64, int, __int64, unsigned char);
 __int64 Scaleform_GFx_AS3_VM_GetValueTraits(__int64, __int64);
@@ -1212,7 +1254,7 @@ void Scaleform_GFx_AS3_Classes_fl_XMLList_Construct(__int64 obj, __int64 _this, 
     __int64 value4;
     __int64 ptr;
     if (argc == (unsigned int)1) {
-        value4 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
+        value4 = *(__int64*)((char*)reinterpret_cast<Scaleform::GFx::AS3::Classes::fl::XMLList*>(obj)->pTraits + 0x80);
         ptr = Scaleform_GFx_AS3_VM_GetValueTraits(value4, argv);
         if (*(int*)(ptr + 0x78) == 14) {
             if (((unsigned char)argc & (unsigned char)~(unsigned char)((unsigned char)(unsigned int)*(unsigned char*)(ptr + 0x70) >> 5)) != 0) {
@@ -6532,38 +6574,69 @@ void Scaleform_GFx_AS3_Instances_fl_XML_ForEachChild_GC(XML* self,uint64_t prcc,
 
 // @f4 0x142187ec0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:919
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_ForEachChild_GC {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl
+{
+struct XMLElement
+{
+    char pad0[0x48];
+    int64_t Parent; // +0x48
+    int64_t Ns; // +0x50
+    int64_t Namespaces_Data_Data; // +0x58
+    unsigned __int64 Namespaces_Data_Size; // +0x60
+    char pad68[0x8];
+    int64_t Attrs_Data_Data; // +0x70
+    unsigned __int64 Attrs_Data_Size; // +0x78
+    char pad80[0x8];
+    int64_t Children_Data_Data; // +0x88
+    unsigned __int64 Children_Data_Size; // +0x90
+};
+}
+}
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 
 void Scaleform_GFx_AS3_Instances_fl_XMLElement_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
+  Scaleform::GFx::AS3::Instances::fl::XMLElement* pThis = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::XMLElement*>(self);
   uint64_t index2;
 
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x48) != 0) {
+  if (pThis->Parent != 0) {
     (*op)(prcc, (uint64_t)(self + 0x48));
   }
-  if (*(int64_t *)(self + 0x50) != 0) {
+  if (pThis->Ns != 0) {
     (*op)(prcc, (uint64_t)(self + 0x50));
   }
-  uint64_t value1 = *(uint64_t *)(self + 0x60);
+  uint64_t value1 = pThis->Namespaces_Data_Size;
   uint64_t index = 0;
   for (index2 = 0; index2 < value1; ++index2) {
-    if (*(int64_t *)(*(int64_t *)(self + 0x58) + index2 * 8) != 0) {
-      (*op)(prcc, *(int64_t *)(self + 0x58) + index2 * 8);
+    if (*(int64_t *)(pThis->Namespaces_Data_Data + index2 * 8) != 0) {
+      (*op)(prcc, pThis->Namespaces_Data_Data + index2 * 8);
     }
   }
-  value1 = *(uint64_t *)(self + 0x78);
+  value1 = pThis->Attrs_Data_Size;
   for (index2 = 0; index2 < value1; ++index2) {
-    if (*(int64_t *)(*(int64_t *)(self + 0x70) + index2 * 8) != 0) {
-      (*op)(prcc, *(int64_t *)(self + 0x70) + index2 * 8);
+    if (*(int64_t *)(pThis->Attrs_Data_Data + index2 * 8) != 0) {
+      (*op)(prcc, pThis->Attrs_Data_Data + index2 * 8);
     }
   }
-  value1 = *(uint64_t *)(self + 0x90);
+  value1 = pThis->Children_Data_Size;
   if (value1 != 0) {
     do {
-      if (*(int64_t *)(*(int64_t *)(self + 0x88) + index * 8) != 0) {
-        (*op)(prcc, *(int64_t *)(self + 0x88) + index * 8);
+      if (*(int64_t *)(pThis->Children_Data_Data + index * 8) != 0) {
+        (*op)(prcc, pThis->Children_Data_Data + index * 8);
       }
       ++index;
     } while (index < value1);
@@ -6573,22 +6646,48 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_ForEachChild_GC(int64_t self,uint
 
 // @f4 0x142187fc0  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:879
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_ForEachChild_GC {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl
+{
+struct XMLList
+{
+    char pad0[0x40];
+    int64_t TargetObject; // +0x40
+    char pad48[0x8];
+    int64_t TargetNamespace; // +0x50
+    int64_t List_Data_Data; // +0x58
+    unsigned __int64 List_Data_Size; // +0x60
+};
+}
+}
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 
 void Scaleform_GFx_AS3_Instances_fl_XMLList_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
+  Scaleform::GFx::AS3::Instances::fl::XMLList* pThis = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::XMLList*>(self);
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x40) != 0) {
+  if (pThis->TargetObject != 0) {
     (*op)(prcc, (uint64_t)(self + 0x40));
   }
-  if (*(int64_t *)(self + 0x50) != 0) {
+  if (pThis->TargetNamespace != 0) {
     (*op)(prcc, (uint64_t)(self + 0x50));
   }
-  uint64_t value1 = *(uint64_t *)(self + 0x60);
+  uint64_t value1 = pThis->List_Data_Size;
   for (uint64_t index = 0; index < value1; ++index) {
-    if (*(int64_t *)(*(int64_t *)(self + 0x58) + index * 8) != 0) {
-      (*op)(prcc, *(int64_t *)(self + 0x58) + index * 8);
+    if (*(int64_t *)(pThis->List_Data_Data + index * 8) != 0) {
+      (*op)(prcc, pThis->List_Data_Data + index * 8);
     }
   }
 }
@@ -9911,13 +10010,28 @@ void* Scaleform_GFx_AS3_Abc_MethodInfo_GetMethodBodyInfo(IndexedTable* table, vo
 }
 
 // @f4 0x142192ce0  Scaleform/gfx/as3/as3_vm.h:504
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VMAbcFile
+{
+    char pad0[0x98];
+    int64_t File; // +0x98
+};
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_VMAbcFile_GetMethodBodyInfo(int64_t self,int ind)
 {
   return *(uint64_t *)
-          (*(int64_t *)(*(int64_t *)(self + 0x98) + 0x158) +
+          (*(int64_t *)(reinterpret_cast<Scaleform::GFx::AS3::VMAbcFile*>(self)->File + 0x158) +
           (int64_t)
           *(int *)(*(int64_t *)
-                    (*(int64_t *)(*(int64_t *)(self + 0x98) + 0xe0) + (int64_t)ind * 8) +
+                    (*(int64_t *)(reinterpret_cast<Scaleform::GFx::AS3::VMAbcFile*>(self)->File + 0xe0) + (int64_t)ind * 8) +
                   8) * 8);
 }
 

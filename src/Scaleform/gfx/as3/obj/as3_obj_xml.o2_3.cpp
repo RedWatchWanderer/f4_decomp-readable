@@ -10247,6 +10247,78 @@ void Scaleform::GFx::AS3::Classes::fl::Math::cos(double& result, double x)
 // @f4 0x1421a4500  Scaleform/gfx/as3/obj/as3_obj_domain.cpp:239
 namespace ns_Scaleform_GFx_AS3_Classes_fl_Domain_currentDomainGet {
 // src: PC_PDB_2019 0x1421a4500 (declaration types; members are read and written at byte offsets)
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VM
+{
+    char pad0[0x1A0];
+    uint64_t CurrentDomain; // +0x1A0
+};
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Traits
+{
+    char pad0[0x80];
+    uint64_t pVM; // +0x80
+};
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl
+{
+struct Domain
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Classes
+{
+namespace fl
+{
+struct Domain
+{
+    char pad0[0x28];
+    uint64_t pTraits; // +0x28
+};
+}
+}
+}
+}
+}
+
 
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_Domain_vftable[];
 uint8_t* Scaleform_GFx_AS3_Traits_Alloc(uint8_t*);
@@ -10264,7 +10336,7 @@ void Scaleform_GFx_AS3_Classes_fl_Domain_currentDomainGet(uint8_t* self, uint8_t
     uint64_t t3;
     uint64_t t4;
     uint8_t* frameAppDomain;
-    uint64_t t0 = *(uint64_t*)(self + 0x28);
+    uint64_t t0 = reinterpret_cast<Scaleform::GFx::AS3::Classes::fl::Domain*>(self)->pTraits;
     uint64_t t1 = *(uint64_t*)((uint8_t*)t0 + 0xc8);
     uint8_t* alloc = Scaleform_GFx_AS3_Traits_Alloc((uint8_t*)t1);
     if ((uint64_t)alloc != (uint64_t)0) {
@@ -10291,23 +10363,24 @@ void Scaleform_GFx_AS3_Classes_fl_Domain_currentDomainGet(uint8_t* self, uint8_t
         v2 = 0;
     }
     uint64_t t6 = *(uint64_t*)(result);
+    Scaleform::GFx::AS3::Instances::fl::Domain* pDomain = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Domain*>(t6);
     if ((uint64_t)v2 != t6) {
         if (t6 != (uint64_t)0) {
             if ((uint8_t)((uint8_t)t6 & (uint8_t)0x1) != (uint8_t)0x0) {
                 *(uint64_t*)(result) = (t6 + 0xffffffffffffffffull);
             } else {
-                if ((*(uint32_t*)((uint8_t*)t6 + 0x20) & 0x3fffff) != 0) {
-                    *(uint32_t*)((uint8_t*)t6 + 0x20) = (*(uint32_t*)((uint8_t*)t6 + 0x20) - 1);
+                if ((pDomain->RefCount & 0x3fffff) != 0) {
+                    pDomain->RefCount = (pDomain->RefCount - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t6);
                 }
             }
         }
         *(uint64_t*)(result) = (uint64_t)v2;
     }
-    uint64_t t7 = *(uint64_t*)(self + 0x28);
+    uint64_t t7 = reinterpret_cast<Scaleform::GFx::AS3::Classes::fl::Domain*>(self)->pTraits;
     uint64_t t8 = *(uint64_t*)(result);
-    uint64_t t9 = *(uint64_t*)((uint8_t*)t7 + 0x80);
-    uint64_t t10 = *(uint64_t*)((uint8_t*)t9 + 0x1a0);
+    uint64_t t9 = reinterpret_cast<Scaleform::GFx::AS3::Traits*>(t7)->pVM;
+    uint64_t t10 = reinterpret_cast<Scaleform::GFx::AS3::VM*>(t9)->CurrentDomain;
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAppDomain_SetPtr((uint8_t*)(t8 + (uint64_t)0x40), (uint8_t*)t10);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Domain_currentDomainGet

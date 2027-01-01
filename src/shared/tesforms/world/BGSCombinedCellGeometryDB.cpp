@@ -5649,6 +5649,15 @@ void* BGSCombinedCellGeometryDB_CDX_Pager_ctor(void* apArg1, void* aPageCount)
 
 // @f4 0x140364430  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1652
 namespace ns_BGSCombinedCellGeometryDB_PreloadTask_ctor {
+namespace BGSCombinedCellGeometryDB
+{
+struct PreloadTask
+{
+    char pad0[0xE500];
+    uint64_t Queue_pLLQueue; // +0xE500
+};
+}
+
 uint64_t IOSystemTask_ctor();
 uint64_t BSTLocklessQueue_ObjQueueBase_ctor_PreloadTask(uint64_t);
 
@@ -5662,10 +5671,10 @@ uint64_t BGSCombinedCellGeometryDB_PreloadTask_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(BSTCommonStaticMessageQueue_vftable_PreloadTask);
     if (self + 0x100 != 0) {
         BSTLocklessQueue_ObjQueueBase_ctor_PreloadTask(self + 0x100);
-        *reinterpret_cast<uint64_t*>(self + 0xe500) = self + 0x100;
+        reinterpret_cast<BGSCombinedCellGeometryDB::PreloadTask*>(self)->Queue_pLLQueue = self + 0x100;
         return self;
     }
-    *reinterpret_cast<uint64_t*>(self + 0xe500) = 0;
+    reinterpret_cast<BGSCombinedCellGeometryDB::PreloadTask*>(self)->Queue_pLLQueue = 0;
     return self;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_PreloadTask_ctor

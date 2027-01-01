@@ -5699,6 +5699,21 @@ AbsoluteIndex SlotContainerType::FindOrAdd(const ASString& k, const SlotInfo& v)
 
 // @f4 0x142099ea0  Scaleform/gfx/as3/as3_traits.cpp:157
 namespace ns_Scaleform_GFx_AS3_Slots_FindAddOwnSlotInfo {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct SlotInfo
+{
+    char pad0[0x8];
+    uint64_t pNs; // +0x8
+};
+}
+}
+}
+
 struct Slots { unsigned __int64 FirstOwnSlotNum; char pad08[0x8]; layout::ArrayLH_Pair VArray; };   // the members used here
 
 extern uint64_t Scaleform_GFx_AS3_Slots_Add(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -5709,7 +5724,7 @@ int64_t Scaleform_GFx_AS3_Slots_FindAddOwnSlotInfo(Slots* self,uint64_t name,int
   uint64_t *add;
   uint8_t buffer8 [8];
 
-  int64_t *slotInfoIndex = (int64_t *)Scaleform_GFx_AS3_Slots_FindSlotInfoIndex((uint64_t)(self), (uint64_t)(buffer8), name, *(uint64_t *)(v + 8));
+  int64_t *slotInfoIndex = (int64_t *)Scaleform_GFx_AS3_Slots_FindSlotInfoIndex((uint64_t)(self), (uint64_t)(buffer8), name, reinterpret_cast<Scaleform::GFx::AS3::SlotInfo*>(v)->pNs);
   int64_t value1 = *slotInfoIndex;
   ind->Index = value1;
   if (value1 < 0) {
@@ -9103,16 +9118,32 @@ void Scaleform::GFx::AS3::InstanceTraits::CTraits::ForEachChild_GC(
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_ForEachChild_GC
 
 // @f4 0x14209d430  Scaleform/gfx/as3/as3_object.cpp:2002
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Class
+{
+    char pad0[0x40];
+    int64_t ParentClass; // +0x40
+    int64_t pPrototype; // +0x48
+};
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 
 void Scaleform_GFx_AS3_Class_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
-  if (*(int64_t *)(self + 0x40) != 0) {
+  if (reinterpret_cast<Scaleform::GFx::AS3::Class*>(self)->ParentClass != 0) {
     (*op)(prcc, (uint64_t)(self + 0x40));
   }
-  if (*(int64_t *)(self + 0x48) != 0) {
+  if (reinterpret_cast<Scaleform::GFx::AS3::Class*>(self)->pPrototype != 0) {
     (*op)(prcc, (uint64_t)(self + 0x48));
   }
 }
@@ -9176,14 +9207,31 @@ void Multiname::ForEachChild_GC(void* prcc, void (*op)(void*, void**))
 }   // namespace ns_Scaleform_GFx_AS3_Multiname_ForEachChild_GC
 
 // @f4 0x14209d520  Scaleform/gfx/as3/as3_object.cpp:395
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct NamespaceSet
+{
+    char pad0[0x28];
+    int64_t Namespaces_Data_Data; // +0x28
+    unsigned __int64 Namespaces_Data_Size; // +0x30
+};
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_NamespaceSet_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
-  uint64_t value1 = *(uint64_t *)(self + 0x30);
+  Scaleform::GFx::AS3::NamespaceSet* pThis = reinterpret_cast<Scaleform::GFx::AS3::NamespaceSet*>(self);
+  uint64_t value1 = pThis->Namespaces_Data_Size;
   for (uint64_t index = 0; index < value1; ++index) {
-    if (*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) != 0) {
-      (*op)(prcc, *(int64_t *)(self + 0x28) + index * 8);
+    if (*(int64_t *)(pThis->Namespaces_Data_Data + index * 8) != 0) {
+      (*op)(prcc, pThis->Namespaces_Data_Data + index * 8);
     }
   }
 }
@@ -9553,17 +9601,35 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_SlotInfo_ForEachChild_GC_Object
 
 // @f4 0x14209d870  Scaleform/gfx/as3/as3_slot.cpp:979
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct SlotInfo
+{
+    char pad0[0x8];
+    int64_t pNs; // +0x8
+    int64_t CTraits; // +0x10
+    int64_t File; // +0x18
+};
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_SlotInfo_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
-  if (*(int64_t *)(self + 0x18) != 0) {
+  Scaleform::GFx::AS3::SlotInfo* pThis = reinterpret_cast<Scaleform::GFx::AS3::SlotInfo*>(self);
+  if (pThis->File != 0) {
     (*op)(prcc, (uint64_t)(self + 0x18));
   }
-  if (*(int64_t *)(self + 8) != 0) {
+  if (pThis->pNs != 0) {
     (*op)(prcc, (uint64_t)(self + 8));
   }
-  if (*(int64_t *)(self + 0x10) != 0) {
+  if (pThis->CTraits != 0) {
     (*op)(prcc, (uint64_t)(self + 0x10));
   }
 }
@@ -10677,11 +10743,26 @@ void ForEachChild_GC_Internal(RefCountCollector328* prcc, const Value& v, ForEac
 }   // namespace ns_Scaleform_GFx_AS3_ForEachChild_GC_Internal
 
 // @f4 0x14209e0b0  Scaleform/gfx/as3/as3_object.cpp:1390
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Object
+{
+    char pad0[0x28];
+    int64_t pTraits; // +0x28
+};
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_Object_ForEachChild_GC_NoValues(int64_t self,uint64_t prcc,Callback2V UNRECOVERED_JUMPTABLE)
 {
-  if (*(int64_t *)(self + 0x28) == 0) {
+  if (reinterpret_cast<Scaleform::GFx::AS3::Object*>(self)->pTraits == 0) {
     return;
   }
                      (*UNRECOVERED_JUMPTABLE)(prcc, (uint64_t)(self + 0x28));
@@ -16324,7 +16405,7 @@ void DisplayObjContainer::GetChildByName(void* name)
 
 int64_t Scaleform_GFx_AS3_Object_GetClass_AS3_All(int64_t self)
 {
-  int64_t *value1 = *(int64_t **)(self + 0x28);
+  int64_t *value1 = reinterpret_cast<int64_t *&>(reinterpret_cast<Scaleform::GFx::AS3::Object*>(self)->pTraits);
   if (value1[0x11] == 0) {
     ((Scaleform::GFx::AS3::Traits *)value1)->InitOnDemand();
   }
@@ -16335,7 +16416,7 @@ int64_t Scaleform_GFx_AS3_Object_GetClass_AS3_All(int64_t self)
 
 int64_t Scaleform_GFx_AS3_Object_GetClass_AS3_All_2(int64_t self)
 {
-  int64_t *value1 = *(int64_t **)(self + 0x28);
+  int64_t *value1 = reinterpret_cast<int64_t *&>(reinterpret_cast<Scaleform::GFx::AS3::Object*>(self)->pTraits);
   if (value1[0x11] == 0) {
     ((Scaleform::GFx::AS3::Traits *)value1)->InitOnDemand();
   }
@@ -17753,13 +17834,28 @@ ClassTraits::Traits** Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString(VMApp
 }   // namespace ns_Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString
 
 // @f4 0x1420a3470  Scaleform/gfx/as3/as3_vm.cpp:1831
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VMAppDomain
+{
+    char pad0[0x28];
+    uint8_t * ParentDomain; // +0x28
+};
+}
+}
+}
+
 uint8_t * * Scaleform_GFx_AS3_MultinameHash_Get_Multiname(uint8_t *, uint8_t *);
 
 uint8_t * * Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_Multiname(uint8_t *self,uint8_t *mn)
 {
     uint8_t **v1;
 
-    if ((*(uint8_t **)(self + 0x28) != nullptr) && (v1 = Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_Multiname(*(uint8_t **)(self + 0x28),mn), v1 != nullptr)) {
+    if ((reinterpret_cast<Scaleform::GFx::AS3::VMAppDomain*>(self)->ParentDomain != nullptr) && (v1 = Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_Multiname(reinterpret_cast<Scaleform::GFx::AS3::VMAppDomain*>(self)->ParentDomain,mn), v1 != nullptr)) {
         return v1;
     }
     v1 = Scaleform_GFx_AS3_MultinameHash_Get_Multiname(self + 0x30,mn);
@@ -19253,11 +19349,28 @@ unsigned short DisplayList::GetCurModId() const
 }   // namespace ns_Scaleform_GFx_DisplayList_GetCurModId
 
 // @f4 0x1420a3cd0  Scaleform/gfx/as3/as3_vm.h:1863
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VM
+{
+    char pad0[0xF0];
+    unsigned __int64 CallStack_Size; // +0xF0
+    char padF8[0x10];
+    int64_t CallStack_Pages; // +0x108
+};
+}
+}
+}
+
 int64_t Scaleform_GFx_AS3_VM_GetCurrCallFrame(int64_t self)
 {
-  uint64_t value1 = *(int64_t *)(self + 0xf0) - 1;
+  uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::VM*>(self)->CallStack_Size - 1;
   return (uint64_t)((uint32_t)value1 & 0x3f) * 0x88 +
-         *(int64_t *)(*(int64_t *)(self + 0x108) + (value1 >> 6) * 8);
+         *(int64_t *)(reinterpret_cast<Scaleform::GFx::AS3::VM*>(self)->CallStack_Pages + (value1 >> 6) * 8);
 }
 
 // @f4 0x1420a3d00  Scaleform/gfx/as3/as3_tracer.h:1181

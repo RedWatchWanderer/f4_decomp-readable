@@ -10914,12 +10914,12 @@ bool Cmd_SendStealAlarm_Execute(const SCRIPT_PARAMETER* apParameters, const char
         parsed = false;
     }
     if (refObject && thief) {
-        ExtraDataList* extraList = *reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(refObject) + 0x100);
-        TESForm* baseObject = *reinterpret_cast<TESForm**>(reinterpret_cast<char*>(refObject) + 0xE0);
+        ExtraDataList* extraList = reinterpret_cast<ExtraDataList*&>(refObject->spExtraList);
+        TESForm* baseObject = reinterpret_cast<TESForm*&>(refObject->data.pObjectReference);
         BGSObjectInstance objInstance;
         objInstance.BGSObjectInstance_ctor_TESForm(baseObject, ExtraDataList_GetInstanceData(extraList));
         Actor_StealAlarm(thief, refObject, &objInstance,
-                      ExtraDataList_GetCount(*reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(refObject) + 0x100)), 0,
+                      ExtraDataList_GetCount(reinterpret_cast<ExtraDataList*&>(refObject->spExtraList)), 0,
                       NULL, true);
         if (Script_m_bSystemOutput) {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("steal alarm sent ");

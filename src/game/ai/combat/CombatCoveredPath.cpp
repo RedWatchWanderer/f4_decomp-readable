@@ -7511,6 +7511,15 @@ void CombatPathingRequestCovered::CombatPathingRequestCovered_dtor()
 
 // @f4 0x1408b3ba0
 namespace ns_CombatSuppressiveFireRequest_dtor {
+struct CombatSuppressiveFireRequest
+{
+    uint64_t SuppressorArray_pBuffer; // +0x0
+    char pad8[0x8];
+    unsigned int SuppressorArray_iSize; // +0x10
+    char pad14[0x2C];
+    uint64_t spBehavior; // +0x40
+};
+
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -7522,7 +7531,8 @@ public:
 
 uint64_t CombatSuppressiveFireRequest_dtor(uint64_t self)
 {
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x40);
+    CombatSuppressiveFireRequest* pThis = reinterpret_cast<CombatSuppressiveFireRequest*>(self);
+    const uint64_t value91 = pThis->spBehavior;
     if (value91 != 0) {
         const uint32_t atomicValue181 = reinterpret_cast<std::atomic<uint32_t>*>(value91 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue181 == 0) {
@@ -7530,10 +7540,10 @@ uint64_t CombatSuppressiveFireRequest_dtor(uint64_t self)
             reinterpret_cast<NiRefObject*>(value91)->DeleteThis();
         }
     }
-    const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value301 = pThis->SuppressorArray_pBuffer;
     if (value301 != 0) {
         BSTArrayHeapAllocator_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+        pThis->SuppressorArray_iSize = 0;
     }
     BSTArrayBase_dtor(self + 0x10);
     return BSTArrayHeapAllocator_dtor(self);

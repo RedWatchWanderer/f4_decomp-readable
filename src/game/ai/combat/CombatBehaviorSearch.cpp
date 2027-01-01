@@ -142,6 +142,7 @@
 #include "layout/CombatPathingSearchPolicyStandard.h"
 #include "layout/NiPointer_CombatCoverSearch.h"
 #include "layout/NiPointer_CombatPath.h"
+#include "types/CombatBehaviorSearchTakeCover.h"
 
 // @f4 0x141195f20  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorSearch_lambda_3763db3e_ctor {
@@ -257,22 +258,23 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 void CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
+    BGSSaveFormBuffer* pBGSSaveFormBuffer = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer);
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextSearch();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value261 = reinterpret_cast<const uint64_t&>(reinterpret_cast<CombatBehaviorContextSearch*>(self)->spCoverLocation);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value261);
     BGSWorldLocation_SaveGame(self + 0x8, apSaveGameBuffer);
     AITimer_SaveGame(self + 0x20, apSaveGameBuffer);
     AITimeStamp_SaveGame(self + 0x28, apSaveGameBuffer);
-    const uint32_t value731 = *reinterpret_cast<const uint32_t*>(self + 0x2c);
-    const uint32_t value761 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value821 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    const uint32_t value731 = reinterpret_cast<CombatBehaviorContextSearch*>(self)->uiCurrentSearchPriority;
+    const uint32_t value761 = pBGSSaveFormBuffer->iBufferPosition;
+    const uint32_t value821 = pBGSSaveFormBuffer->iBufferSize;
     if (!((value761 + 4) <= value821)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value761 + 4));
     }
-    const uint32_t value971 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint64_t value1001 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+    const uint32_t value971 = pBGSSaveFormBuffer->iBufferPosition;
+    const uint64_t value1001 = reinterpret_cast<const uint64_t&>(pBGSSaveFormBuffer->Buffer);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value971) + value1001) = value731;
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value761 + 4);
+    pBGSSaveFormBuffer->iBufferPosition = (value761 + 4);
 }
 }   // namespace ns_CombatBehaviorContextSearch_SaveGame
 
@@ -1163,7 +1165,7 @@ void CombatBehaviorSearchTakeCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBu
     uint8_t* v3;
     uint8_t* v4;
     uint8_t* combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    uint64_t t1 = *(uint64_t*)(self);
+    uint64_t t1 = reinterpret_cast<uint64_t&>(reinterpret_cast<CombatBehaviorSearchTakeCover*>(self)->spPath);
     if (t1 != (uint64_t)combatObjectSaveLoadManager) {
         if ((uint64_t)combatObjectSaveLoadManager != (uint64_t)0) {
             _InterlockedIncrement((long*)(combatObjectSaveLoadManager + 0x8));
@@ -1171,7 +1173,7 @@ void CombatBehaviorSearchTakeCover_LoadGame(uint8_t* self, uint8_t* apLoadGameBu
         } else {
             v0 = 0;
         }
-        *(uint64_t*)(self) = (uint64_t)v0;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<CombatBehaviorSearchTakeCover*>(self)->spPath) = (uint64_t)v0;
         if (t1 != (uint64_t)0) {
             ((NiRefObject *)t1)->DecRefCount();
         }

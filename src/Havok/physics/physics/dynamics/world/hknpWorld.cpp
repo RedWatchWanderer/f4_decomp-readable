@@ -5885,6 +5885,18 @@ void hknpWorldEx::hknpWorldEx_onQualityModifiedSignal(hknpBodyQualityId qualityI
 
 // @f4 0x1414c54b0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:221
 namespace ns_setupModifierManager {
+struct hknpWorldCinfo
+{
+    char pad0[0xA8];
+    int64_t m_collisionFilter; // +0xA8
+};
+
+struct hknpDefaultModifierSet
+{
+    char pad0[0x8];
+    unsigned int m_memSizeAndRefCount; // +0x8
+};
+
 typedef uint64_t code_t(...);
 
 void hknpModifierManager_addModifier(uint32_t *a1, uint32_t a2, int64_t *a3, int a4);
@@ -5899,7 +5911,7 @@ void setupModifierManager(int64_t cinfo, int64_t *defaultModifierSet, uint64_t c
 
   if (*(short *)((int64_t)defaultModifierSet + 10) != 0) {
     do {
-      u1 = *(uint32_t *)(defaultModifierSet + 1);
+      u1 = reinterpret_cast<hknpDefaultModifierSet*>(defaultModifierSet)->m_memSizeAndRefCount;
       u2 = (u1 - 1 ^ u1) & 0xffff ^ u1;
     } while (_InterlockedCompareExchange((long *)(defaultModifierSet + 1), (long)(u2), (long)(u1)) != (long)(u1));
     if ((short)u2 == 0) {
@@ -5919,7 +5931,7 @@ void setupModifierManager(int64_t cinfo, int64_t *defaultModifierSet, uint64_t c
   *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_neighborWeldingModifier = defaultModifierSet + 7;
   *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_motionWeldingModifier = defaultModifierSet + 8;
   *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_triangleWeldingModifier = defaultModifierSet + 9;
-  int64_t ref = *(int64_t *)(cinfo + 0xa8);
+  int64_t ref = reinterpret_cast<hknpWorldCinfo*>(cinfo)->m_collisionFilter;
   if (ref != 0) {
     hknpModifierManager_setCollisionFilter(modifierManager, ref);
   }
@@ -18149,8 +18161,8 @@ void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_
         m_s60.f6 = *(uint32_t *)(a4 + 3);
         m_s60.f7 = a3[4];
         m_s98.f0[0] = *a6;
-        m_s98.f1 = *(uint32_t *)(a6 + 2);
-        m_s98.f2 = *(uint64_t *)(a6 + 4);
+        m_s98.f1 = reinterpret_cast<uint32_t&>(reinterpret_cast<hknpQueryFilterData*>(a6)->m_collisionFilterInfo);
+        m_s98.f2 = reinterpret_cast<uint64_t&>(reinterpret_cast<hknpQueryFilterData*>(a6)->m_userData);
         m_s98.f3 = *a7;
         m_s98.f4 = a7[1];
         m_s98.f5 = a7[2];

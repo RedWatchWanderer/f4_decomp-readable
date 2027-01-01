@@ -142215,7 +142215,7 @@
 },
 {
 "address":"0x140e74940",
-"symbol":"?AIProcess_Clear3DUpdateFlag@@YAX_K0@Z",
+"symbol":"?AIProcess_Clear3DUpdateFlag@@YAXPEAVAIProcess@@_K@Z",
 "size":21
 },
 {
@@ -142340,7 +142340,7 @@
 },
 {
 "address":"0x140e757d0",
-"symbol":"?AIProcess_SetCurrentFurnitureToOccupied@@YAX_K@Z",
+"symbol":"?AIProcess_SetCurrentFurnitureToOccupied@@YAXPEAVAIProcess@@@Z",
 "size":39
 },
 {
@@ -142365,7 +142365,7 @@
 },
 {
 "address":"0x140e767f0",
-"symbol":"?AIProcess_SetHorseMountEntryPosition@@YAX_K0@Z",
+"symbol":"?AIProcess_SetHorseMountEntryPosition@@YAXPEAVAIProcess@@PEAVNiPoint3@@@Z",
 "size":40
 },
 {
@@ -143055,12 +143055,12 @@
 },
 {
 "address":"0x140e7cfb0",
-"symbol":"?AIProcess_UpdateKillMoveTimer@@YAX_K0M@Z",
+"symbol":"?AIProcess_UpdateKillMoveTimer@@YAXPEAVAIProcess@@_KM@Z",
 "size":72
 },
 {
 "address":"0x140e7d000",
-"symbol":"?AIProcess_UpdateStaggerTimer@@YAX_K0M@Z",
+"symbol":"?AIProcess_UpdateStaggerTimer@@YAXPEAVAIProcess@@_KM@Z",
 "size":72
 },
 {
@@ -143305,7 +143305,7 @@
 },
 {
 "address":"0x140e87990",
-"symbol":"?AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl@ns_AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl@@YAI_K@Z",
+"symbol":"?AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl@ns_AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl@@YAIPEAVEquippedWeapon@@@Z",
 "size":38
 },
 {

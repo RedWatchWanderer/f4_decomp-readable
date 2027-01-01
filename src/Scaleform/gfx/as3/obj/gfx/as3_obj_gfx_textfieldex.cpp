@@ -9473,15 +9473,36 @@ void Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_dtor(FocusEventEx* owner)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_dtor
 
 // @f4 0x142410950
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_gfx
+{
+struct FocusEventEx
+{
+    char pad0[0x68];
+    uint64_t RelatedObj; // +0x68
+};
+}
+}
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    const uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx*>(self)->RelatedObj;
     if (value1 != 0) {
         if ((static_cast<uint8_t>(value1) & 1) != 0) {
-            *reinterpret_cast<uint64_t*>(self + 0x68) = value1 - 0x1;
+            reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx*>(self)->RelatedObj = value1 - 0x1;
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
@@ -9888,20 +9909,62 @@ void Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseEventEx_dtor(MouseEventEx* object
 
 // @f4 0x142411330
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_display
+{
+struct InteractiveObject
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_gfx
+{
+struct MouseEventEx
+{
+    char pad0[0x68];
+    uint64_t RelatedObj; // +0x68
+};
+}
+}
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    const uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::MouseEventEx*>(self)->RelatedObj;
     if (value1 != 0) {
         if ((static_cast<uint8_t>(value1) & 1) != 0) {
-            *reinterpret_cast<uint64_t*>(self + 0x68) = value1 - 0x1;
+            reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::MouseEventEx*>(self)->RelatedObj = value1 - 0x1;
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
+        const uint32_t value2 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject*>(value1)->RefCount;
         if ((value2 & 0x3fffff) != 0) {
-            *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
+            reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::InteractiveObject*>(value1)->RefCount = (value2 - 1);
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
             return Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(self);
         }
@@ -15474,12 +15537,27 @@ void FocusManager::getControllerFocusGroup(Arg1* result, unsigned long controlle
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerFocusGroup
 
 // @f4 0x142414880  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_focusmanager.cpp:401
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Traits
+{
+    char pad0[0x80];
+    uint64_t pVM; // +0x80
+};
+}
+}
+}
+
 uint64_t Scaleform_GFx_MovieImpl_GetControllerMaskByFocusGroup(uint64_t, uint32_t);
 
 void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerMaskByFocusGroup(uint64_t self, uint64_t result, uint64_t focusGroupIdx)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x80);
+    const uint64_t value2 = reinterpret_cast<Scaleform::GFx::AS3::Traits*>(value1)->pVM;
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x3c0);
     if (value3 != 0) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x2d0);

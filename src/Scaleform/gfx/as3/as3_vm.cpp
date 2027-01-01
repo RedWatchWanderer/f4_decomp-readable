@@ -11305,11 +11305,32 @@ extern "C" Scaleform_HashNode* Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_AS3
 }   // namespace ns_Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_AS3_All_2
 
 // @f4 0x14205b120  Scaleform/kernel/sf_hash.h:1147
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl
+{
+struct Namespace
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 uint64_t Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_bool_AS3_All(uint64_t self, uint64_t src)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
     *reinterpret_cast<uint64_t*>(self) = value1;
-    *reinterpret_cast<uint32_t*>(value1 + 0x18) = (*reinterpret_cast<const uint32_t*>(value1 + 0x18) + 1);
+    reinterpret_cast<Scaleform::GFx::ASStringNode*>(value1)->RefCount = (reinterpret_cast<Scaleform::GFx::ASStringNode*>(value1)->RefCount + 1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(src + 0x8);
     *reinterpret_cast<uint64_t*>(self + 0x8) = value4;
     if (value4 == 0) {
@@ -11317,8 +11338,8 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_MultinameHash_bool_AS3_All(uint64_t sel
         *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
         return self;
     }
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value4 + 0x20);
-    *reinterpret_cast<uint32_t*>(value4 + 0x20) = ((value6 + 1) & 0x8fbfffffu);
+    const uint32_t value6 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Namespace*>(value4)->RefCount;
+    reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Namespace*>(value4)->RefCount = ((value6 + 1) & 0x8fbfffffu);
     const uint8_t value8 = *reinterpret_cast<const uint8_t*>(src + 0x10);
     *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value8));
     return self;
@@ -15145,6 +15166,57 @@ uint64_t Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(CallFrame* typed1, const Scale
 
 // @f4 0x14205f480  Scaleform/gfx/as3/as3_vm.h:2992
 namespace ns_Scaleform_GFx_AS3_CallFrame_ctor_Value {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Value
+{
+    unsigned long Flags; // +0x0
+    char pad4[0x4];
+    __int64 Bonus; // +0x8
+    char pad10[0x8];
+    __int64 value_VS__2; // +0x18
+};
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VMAbcFile
+{
+    char pad0[0x28];
+    __int64 VMRef; // +0x28
+};
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct CallFrame
+{
+    unsigned char DiscardResult; // +0x0
+    unsigned char ACopy; // +0x1
+    char pad2[0x6];
+    unsigned __int64 ScopeStackBaseInd; // +0x8
+    __int64 CP; // +0x10
+};
+}
+}
+}
+
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(__int64);
 void Scaleform_GFx_AS3_ValueRegisterFile_Reserve(__int64, int);
 void Scaleform_GFx_AS3_ValueStack_Reserve(__int64, unsigned short, __int64);
@@ -15166,6 +15238,9 @@ static inline void Help_1(__int64& a0, __int64& v1009, __int64& v1010, __int64& 
 
 __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __int64 file, int mbi_ind, bool discard_result, __int64 _saved_scope, __int64 ot)
 {
+    Scaleform::GFx::AS3::CallFrame* pThis = reinterpret_cast<Scaleform::GFx::AS3::CallFrame*>(self);
+    Scaleform::GFx::AS3::VMAbcFile* pVMAbcFile = reinterpret_cast<Scaleform::GFx::AS3::VMAbcFile*>(file);
+    Scaleform::GFx::AS3::Value* pValue = reinterpret_cast<Scaleform::GFx::AS3::Value*>(invoker);
     unsigned int v1004;
     __int64 v1005;
     __int64 v1006;
@@ -15220,14 +15295,14 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
     unsigned char t19;
     unsigned int t21;
     v1004 = (unsigned int)((unsigned char)(discard_result));
-    *(unsigned char*)((char*)(self) + 1) = (unsigned char)0;
+    pThis->ACopy = (unsigned char)0;
     v1005 = self;
-    *(unsigned char*)((char*)(self)) = (unsigned char)(v1004);
-    v1006 = *(__int64*)((char*)(file) + 40);
+    pThis->DiscardResult = (unsigned char)(v1004);
+    v1006 = pVMAbcFile->VMRef;
     v1007 = *(__int64*)((char*)(v1006) + 144);
-    *(__int64*)((char*)(self) + 16) = (__int64)0;
-    *(__int64*)((char*)(self) + 8) = v1007;
-    v1008 = *(__int64*)((char*)(file) + 40);
+    pThis->CP = (__int64)0;
+    pThis->ScopeStackBaseInd = v1007;
+    v1008 = pVMAbcFile->VMRef;
     v1009 = v1008 + (__int64)96;
     {
         __int64& a0_in1 = self;
@@ -15248,19 +15323,19 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
     *(__int64*)((char*)(v1005) + 32) = v1011;
     *(__int64*)((char*)(v1005) + 64) = v1013;
     *(int*)((char*)(v1005) + 48) = (int)((unsigned int)(mbi_ind));
-    v1014 = *(__int64*)((char*)(file) + 40);
+    v1014 = pVMAbcFile->VMRef;
     v1015 = v1014 + (__int64)136;
     *(__int64*)((char*)(v1005) + 72) = v1015;
     (&((CallFrameStub*)v1005)->DefXMLNamespace)[0] = (__int64)0;
-    v1016 = (unsigned int)(*(int*)((char*)(invoker)));
+    v1016 = (unsigned int)(pValue->Flags);
     *(int*)((char*)(v1005) + 104) = (int)(v1016);
-    v1017 = *(__int64*)((char*)(invoker) + 8);
+    v1017 = pValue->Bonus;
     *(__int64*)((char*)(v1005) + 112) = v1017;
     v1018 = *(__int64*)((char*)(invoker) + 16);
     *(__int64*)((char*)(v1005) + 120) = v1018;
-    v1019 = *(__int64*)((char*)(invoker) + 24);
+    v1019 = pValue->value_VS__2;
     *(__int64*)((char*)(v1005) + 128) = v1019;
-    v1020 = (unsigned int)(*(int*)((char*)(invoker)));
+    v1020 = (unsigned int)(pValue->Flags);
     v1021 = v1020;
     v1022 = v1021 & (unsigned int)31;
     unsigned int v1027;
@@ -15268,7 +15343,7 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
         v1023 = v1020 >> (unsigned char)9;
         t2 = (unsigned char)((unsigned char)(v1023) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
-            v1024 = *(__int64*)((char*)(invoker) + 8);
+            v1024 = pValue->Bonus;
             *(int*)((char*)(v1024)) += 1;
             goto LocalL;
         }
@@ -15276,7 +15351,7 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
             if ((int)(v1022) <= 10) goto LocalL;
             if ((int)(v1022) > 15) {
                 if ((int)(v1022) > 17) goto LocalL;
-                v1025 = *(__int64*)((char*)(invoker) + 24);
+                v1025 = pValue->value_VS__2;
             } else {
                 v1025 = *(__int64*)((char*)(invoker) + 16);
             }
@@ -15291,7 +15366,7 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
         *(int*)((char*)(v1029) + 24) += 1;
     }
     LocalL:;
-    v1030 = *(__int64*)((char*)(file) + 40);
+    v1030 = pVMAbcFile->VMRef;
     v1031 = (__int64)(*(int*)((char*)(v1005) + 48));
     v1032 = *(__int64*)((char*)(v1030) + 64);
     v1033 = v1030 + (__int64)64;
@@ -17874,11 +17949,30 @@ PropRef* Scaleform_GFx_AS3_PropRef_ctor_Object_SlotInfo(PropRef* self, Object* _
 
 // @f4 0x142062100  Scaleform/gfx/as3/as3_object.h:281
 // src: PDB 1.10.155 name Scaleform::GFx::AS3::PropRef::PropRef; description (ours): initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct PropRef
+{
+    char pad0[0x8];
+    unsigned __int64 SlotIndex; // +0x8
+    unsigned long This_Flags; // +0x10
+    char pad14[0x4];
+    uint64_t This_Bonus; // +0x18
+};
+}
+}
+}
+
 uint8_t* Scaleform_GFx_AS3_PropRef_ctor(uint8_t* fields) {
+    Scaleform::GFx::AS3::PropRef* pThis = reinterpret_cast<Scaleform::GFx::AS3::PropRef*>(fields);
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
+    pThis->SlotIndex = 0;
+    pThis->This_Flags = 0;
+    pThis->This_Bonus = 0;
     return fields;
 }
 
@@ -18251,20 +18345,76 @@ Scaleform_GFx_AS3_ReadArgsMn* Scaleform_GFx_AS3_ReadArgsMn_ctor(Scaleform_GFx_AS
 }   // namespace ns_Scaleform_GFx_AS3_ReadArgsMn_ctor
 
 // @f4 0x1420625f0  Scaleform/gfx/as3/as3_tracer.h:829
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Abc
+{
+struct File
+{
+    char pad0[0xB0];
+    uint64_t Const_Pool_const_multiname_Data_Data; // +0xB0
+};
+}
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace TR
+{
+struct ReadArgsMn
+{
+    char pad0[0x10];
+    int Num; // +0x10
+    char pad14[0x12C];
+    uint64_t File; // +0x140
+};
+}
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VMAbcFile
+{
+    char pad0[0x28];
+    uint64_t VMRef; // +0x28
+    char pad30[0x68];
+    uint64_t File; // +0x98
+};
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_TR_ReadArgs_ctor(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_Multiname_ctor_VMFile(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_TR_StackReader_Read(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_AS3_TR_ReadArgsMn_ctor(uint64_t self, uint64_t file, uint64_t s, uint64_t arg_count, uint64_t mn_index)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(file + 0x28);
+    Scaleform::GFx::AS3::TR::ReadArgsMn* pThis = reinterpret_cast<Scaleform::GFx::AS3::TR::ReadArgsMn*>(self);
+    const uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::VMAbcFile*>(file)->VMRef;
     Scaleform_GFx_AS3_TR_ReadArgs_ctor(self, value1);
-    *reinterpret_cast<uint64_t*>(self + 0x140) = file;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(file + 0x98);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0xb0);
+    pThis->File = file;
+    const uint64_t value4 = reinterpret_cast<Scaleform::GFx::AS3::VMAbcFile*>(file)->File;
+    const uint64_t value5 = reinterpret_cast<Scaleform::GFx::AS3::Abc::File*>(value4)->Const_Pool_const_multiname_Data_Data;
     Scaleform_GFx_AS3_Multiname_ctor_VMFile(self + 0x148, file, ((static_cast<uint64_t>(static_cast<uint32_t>(mn_index)) << 4) + value5));
     const uint64_t callResult3 = Scaleform_GFx_AS3_TR_StackReader_Read(self, self + 0x148);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) + static_cast<uint32_t>(callResult3));
+    pThis->Num = (pThis->Num + static_cast<uint32_t>(callResult3));
     return self;
 }
 
@@ -18980,28 +19130,65 @@ ReadValue* Scaleform_GFx_AS3_TR_ReadValue_ctor(ReadValue* self, uint64_t vm, uin
 }   // namespace ns_Scaleform_GFx_AS3_TR_ReadValue_ctor
 
 // @f4 0x142062d30  Scaleform/gfx/as3/as3_tracer.h:987
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace TR
+{
+struct ReadValueMn
+{
+    uint64_t VMRef; // +0x0
+    uint64_t StateRef; // +0x8
+    int Num; // +0x10
+    char pad14[0x24];
+    uint64_t File; // +0x38
+};
+}
+}
+}
+}
+
 uint64_t Scaleform_ArrayBase_Pop_AS3(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_Multiname_ctor_VMFile(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_TR_StackReader_Read(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_AS3_TR_ReadValueMn_ctor(uint64_t self, uint64_t file, uint64_t s, uint32_t mn_index)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(file + 0x28);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = s;
-    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    *reinterpret_cast<uint64_t*>(self) = value1;
+    Scaleform::GFx::AS3::TR::ReadValueMn* pThis = reinterpret_cast<Scaleform::GFx::AS3::TR::ReadValueMn*>(self);
+    const uint64_t value1 = reinterpret_cast<Scaleform::GFx::AS3::VMAbcFile*>(file)->VMRef;
+    pThis->StateRef = s;
+    pThis->Num = 0;
+    pThis->VMRef = value1;
     Scaleform_ArrayBase_Pop_AS3(s + 0x38, self + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) + 1);
-    *reinterpret_cast<uint64_t*>(self + 0x38) = file;
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(file + 0x98);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + 0xb0);
+    pThis->Num = (pThis->Num + 1);
+    pThis->File = file;
+    const uint64_t value8 = reinterpret_cast<Scaleform::GFx::AS3::VMAbcFile*>(file)->File;
+    const uint64_t value9 = reinterpret_cast<Scaleform::GFx::AS3::Abc::File*>(value8)->Const_Pool_const_multiname_Data_Data;
     Scaleform_GFx_AS3_Multiname_ctor_VMFile(self + 0x40, file, ((static_cast<uint64_t>(mn_index) << 4) + value9));
     const uint64_t callResult3 = Scaleform_GFx_AS3_TR_StackReader_Read(self, self + 0x40);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) + static_cast<uint32_t>(callResult3));
+    pThis->Num = (pThis->Num + static_cast<uint32_t>(callResult3));
     return self;
 }
 
 // @f4 0x142062dc0  Scaleform/gfx/as3/as3_vmread.h:413
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VMFile
+{
+    char pad0[0x28];
+    __int64 VMRef; // +0x28
+};
+}
+}
+}
+
 namespace Scaleform
 {
     namespace GFx
@@ -19023,7 +19210,7 @@ void Scaleform_GFx_AS3_StackReader_Read(__int64, __int64);
 
 __int64 Scaleform_GFx_AS3_ReadValueMnObject_ctor(__int64 obj, __int64 obj2, __int64 value)
 {
-    __int64 ptr = *(__int64*)(obj2 + 0x28);
+    __int64 ptr = reinterpret_cast<Scaleform::GFx::AS3::VMFile*>(obj2)->VMRef;
     *(__int64*)obj = ptr;
     __int64 ptr2 = ptr + 64;
     __int64 ptr3 = obj + 48;
@@ -19218,6 +19405,22 @@ StateSnapshot* StateSnapshot::Scaleform_GFx_AS3_TR_ReadValueObject_ctor(void* a_
 
 // @f4 0x142063290  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:791
 namespace ns_Scaleform_GFx_AS3_ShapeObject_ctor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct ShapeObject
+{
+    char pad0[0xC8];
+    uint8_t * pDef; // +0xC8
+    uint64_t pDrawing; // +0xD0
+};
+}
+}
+}
+
 namespace Scaleform {
 namespace GFx {
 class Resource;
@@ -19263,8 +19466,8 @@ uint8_t * Scaleform_GFx_AS3_ShapeObject_ctor(uint8_t *self,uint8_t *pdef,uint64_
     if (pdef != nullptr) {
         ((Scaleform::GFx::Resource *)(pdef))->AddRef();
     }
-    *(uint8_t **)(self + 200) = pdef;
-    *(uint64_t *)(self + 0xd0) = 0;
+    reinterpret_cast<Scaleform::GFx::AS3::ShapeObject*>(self)->pDef = pdef;
+    reinterpret_cast<Scaleform::GFx::AS3::ShapeObject*>(self)->pDrawing = 0;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ShapeObject_ctor

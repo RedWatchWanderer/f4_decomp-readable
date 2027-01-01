@@ -193136,12 +193136,12 @@
 },
 {
 "address":"0x140b321e0",
-"symbol":"?Scaleform_GFx_Value_VisitElements_ExamineMenu@ns_Scaleform_GFx_Value_VisitElements_ExamineMenu@@YAXPEADPEAX@Z",
+"symbol":"?Scaleform_GFx_Value_VisitElements_ExamineMenu@ns_Scaleform_GFx_Value_VisitElements_ExamineMenu@@YAXPEAVValue@GFx@Scaleform@@PEAX@Z",
 "size":35
 },
 {
 "address":"0x140b32210",
-"symbol":"?Scaleform_GFx_Value_VisitElements_uint@ns_Scaleform_GFx_Value_VisitElements_uint@@YAXPEADPEAXIH@Z",
+"symbol":"?Scaleform_GFx_Value_VisitElements_uint@ns_Scaleform_GFx_Value_VisitElements_uint@@YAXPEAVValue@GFx@Scaleform@@PEAXIH@Z",
 "size":32
 },
 {

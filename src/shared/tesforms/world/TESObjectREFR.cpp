@@ -5341,9 +5341,9 @@ uint32_t TESObjectREFR::TESObjectREFR_GetBypassHavokSettleOnLoad() const
 // src: PDB 1.10.155 name TESObjectREFR::SetBypassHavokSettleOnLoad; description (ours): sets or clears one field bit according to the requested state.
 void TESObjectREFR_SetBypassHavokSettleOnLoad(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[4] |= 0x20000000;
+        reinterpret_cast<TESObjectREFR*>(fields)->iFormFlags |= 0x20000000;
     } else {
-        fields[4] &= ~0x20000000;
+        reinterpret_cast<TESObjectREFR*>(fields)->iFormFlags &= ~0x20000000;
     }
 }
 
@@ -5422,9 +5422,9 @@ unsigned char TESObjectREFR::GetVisibleDistant()
 // src: PDB 1.10.155 name TESObjectREFR::SetVisibleDistant; description (ours): sets or clears one field bit according to the requested state.
 void TESObjectREFR_SetVisibleDistant(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[4] |= 0x8000;
+        reinterpret_cast<TESObjectREFR*>(fields)->iFormFlags |= 0x8000;
     } else {
-        fields[4] &= ~0x8000;
+        reinterpret_cast<TESObjectREFR*>(fields)->iFormFlags &= ~0x8000;
     }
 }
 
@@ -7775,9 +7775,9 @@ bool TESObjectREFR::HasActiveExtra()
 // @f4 0x1403f5f00  shared/tesforms/world/TESObjectREFR.cpp:16045
 uint32_t TESObjectREFR_GetShieldObject(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<TESObjectREFR*>(self)->data.pObjectReference);
     if (value1 != 0) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
+        const uint8_t value2 = reinterpret_cast<TESBoundObject*>(value1)->cFormType;
         if (value2 == 0x2d) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x1b8);
             if (value3 != 0) {
@@ -7794,9 +7794,9 @@ uint32_t TESObjectREFR_GetShieldObject(uint64_t self)
 // @f4 0x1403f5f30  shared/tesforms/world/TESObjectREFR.cpp:16060
 uint32_t TESObjectREFR_GetPipboyObject(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<TESObjectREFR*>(self)->data.pObjectReference);
     if (value1 != 0) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
+        const uint8_t value2 = reinterpret_cast<TESBoundObject*>(value1)->cFormType;
         if (value2 == 0x2d) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x1b8);
             if (value3 != 0) {
@@ -14069,7 +14069,7 @@ bool TESContainer_ForEachContainerObject_lambda_ac7e0394(void* container, BaseCo
 
 // src: REASONED visits live inventory entries or falls back to the base container.
 void VisitReferenceInventoryEntries(unsigned char* reference, void* aspBipedAnim) {
-    unsigned char* inventory = *reinterpret_cast<unsigned char**>(reference + 0xF8);
+    unsigned char* inventory = reinterpret_cast<unsigned char*&>(reinterpret_cast<TESObjectREFR*>(reference)->pInventoryList);
     InventoryVisitorState initWorn = {reference, aspBipedAnim, 0, 0, nullptr, false, false};
     if (inventory) {
         BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(inventory + 0x78);
@@ -14079,7 +14079,7 @@ void VisitReferenceInventoryEntries(unsigned char* reference, void* aspBipedAnim
             BSReadWriteLock_UnlockRead(lock);
         }
     } else {
-        void* baseForm = *reinterpret_cast<void**>(reference + 0xE0);
+        void* baseForm = reinterpret_cast<void*&>(reinterpret_cast<TESObjectREFR*>(reference)->data.pObjectReference);
         if (baseForm) {
             const uint32_t containerComponent = 0x544E4343;  // CCNT
             void* container = TESForm_GetFormComponent_2(baseForm, containerComponent);
@@ -14399,13 +14399,21 @@ extern "C" uint32_t TESObjectREFR_FindInventoryItemIndex(void* self)
 }   // namespace ns_TESObjectREFR_FindInventoryItemIndex
 
 // @f4 0x1403fdf40  shared/tesforms/world/TESObjectREFR.cpp:17263
+struct BGSInventoryList
+{
+    char pad0[0x58];
+    uint64_t DataA_pBuffer; // +0x58
+    char pad60[0x8];
+    unsigned int DataA_iSize; // +0x68
+};
+
 uint64_t TESObjectREFR_GetInventoryItemAt(uint64_t self, uint64_t auiIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xf8);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<TESObjectREFR*>(self)->pInventoryList);
     if (value1 != 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x68);
+        const uint32_t value2 = reinterpret_cast<BGSInventoryList*>(value1)->DataA_iSize;
         if (!(static_cast<uint32_t>(auiIndex) >= value2)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
+            const uint64_t value3 = reinterpret_cast<BGSInventoryList*>(value1)->DataA_pBuffer;
             return ((static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) << 4) + value3);
         }
         return static_cast<uint64_t>(0);
@@ -18518,8 +18526,8 @@ uint8_t TESObjectREFR_GetHasMandatoryAnimUpdate(uint64_t self)
     if (static_cast<uint8_t>(callResult121) != 0) {
         result = 1;
     } else {
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
-        const uint8_t value371 = *reinterpret_cast<const uint8_t*>(value301 + 0x1a);
+        const uint64_t value301 = reinterpret_cast<const uint64_t&>(reinterpret_cast<TESObjectREFR*>(self)->data.pObjectReference);
+        const uint8_t value371 = reinterpret_cast<TESBoundObject*>(value301)->cFormType;
         if (value371 == 0x20) {
             const uint8_t value431 = *reinterpret_cast<const uint8_t*>(value301 + 0x130);
             result = ((static_cast<uint8_t>(static_cast<uint32_t>(value431)) >> 1) & 1);
@@ -19512,12 +19520,13 @@ float TESObjectREFR_GetScale(uint64_t);
 
 float TESObjectREFR_GetTransform(uint64_t self, NiTransform* arOutTransform)
 {
+    TESObjectREFR* pThis = reinterpret_cast<TESObjectREFR*>(self);
     TESObjectREFR_GetOrientation();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xd0);
+    const uint32_t value2 = reinterpret_cast<const uint32_t&>(pThis->data.Location.x);
     *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.x) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0xd4);
+    const uint32_t value4 = reinterpret_cast<const uint32_t&>(pThis->data.Location.y);
     *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.y) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0xd8);
+    const uint32_t value6 = reinterpret_cast<const uint32_t&>(pThis->data.Location.z);
     *reinterpret_cast<uint32_t*>(&arOutTransform->m_Translate.z) = value6;
     const float callResult2 = TESObjectREFR_GetScale(self);
     arOutTransform->m_fScale = callResult2;
@@ -21462,7 +21471,7 @@ uint64_t ExtraDataList_GetDismembermentExtra(uint64_t);
 
 uint32_t TESObjectREFR_GetLastHitLimb(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x100);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<TESObjectREFR*>(self)->spExtraList);
     const uint64_t callResult1 = ExtraDataList_GetDismembermentExtra(value1);
     if (callResult1 != 0) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x44);

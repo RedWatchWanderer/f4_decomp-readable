@@ -8035,6 +8035,14 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSFixed
 
 // @f4 0x1413cac50  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_Actor_1 {
+namespace BSScript
+{
+struct Variable
+{
+    uint64_t VarType; // +0x0
+};
+}
+
 typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
@@ -8049,8 +8057,8 @@ uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_Actor_1(
     const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(apStub)(apVM, static_cast<uint32_t>(auiStackID), 0);
     BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(reinterpret_cast<uintptr_t>(&localState1), callResult1, apVM);
     const uint64_t value12 = localState1.value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
-    *reinterpret_cast<uint64_t*>(arRetValue) = value12;
+    const uint64_t value4 = reinterpret_cast<BSScript::Variable*>(arRetValue)->VarType;
+    reinterpret_cast<BSScript::Variable*>(arRetValue)->VarType = value12;
     const uint64_t value6 = arRetValue->uiValue;
     localState1.value1 = value4;
     const uint64_t value22 = localState1.value2;
@@ -8159,6 +8167,14 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_TESForm(Nat
 
 // @f4 0x1413cae30  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESObjectREFR_1 {
+namespace BSScript
+{
+struct Variable
+{
+    uint64_t VarType; // +0x0
+};
+}
+
 typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
@@ -8173,8 +8189,8 @@ uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESObjec
     const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(apStub)(apVM, static_cast<uint32_t>(auiStackID), 0);
     BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(reinterpret_cast<uintptr_t>(&localState1), callResult1, apVM);
     const uint64_t value12 = localState1.value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
-    *reinterpret_cast<uint64_t*>(arRetValue) = value12;
+    const uint64_t value4 = reinterpret_cast<BSScript::Variable*>(arRetValue)->VarType;
+    reinterpret_cast<BSScript::Variable*>(arRetValue)->VarType = value12;
     const uint64_t value6 = arRetValue->uiValue;
     localState1.value1 = value4;
     const uint64_t value22 = localState1.value2;
@@ -8343,6 +8359,14 @@ bool BSScript::NativeFunction5<BSScript::StaticFunctionTag, TESObjectREFR*, TESF
 
 // @f4 0x1413caff0  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActorValueInfo {
+namespace BSScript
+{
+struct Variable
+{
+    uint64_t VarType; // +0x0
+};
+}
+
 typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
@@ -8357,8 +8381,8 @@ uint8_t BSScript_NativeFunction0_StubHandler_CallStub_ActorValueInfo(uint64_t ar
     const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(apStub)(apVM, static_cast<uint32_t>(auiStackID), 0);
     BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(reinterpret_cast<uintptr_t>(&localState1), callResult1, apVM);
     const uint64_t value12 = localState1.value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
-    *reinterpret_cast<uint64_t*>(arRetValue) = value12;
+    const uint64_t value4 = reinterpret_cast<BSScript::Variable*>(arRetValue)->VarType;
+    reinterpret_cast<BSScript::Variable*>(arRetValue)->VarType = value12;
     const uint64_t value6 = arRetValue->uiValue;
     localState1.value1 = value4;
     const uint64_t value22 = localState1.value2;

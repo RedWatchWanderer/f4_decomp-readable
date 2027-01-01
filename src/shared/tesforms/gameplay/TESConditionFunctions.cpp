@@ -21582,6 +21582,11 @@ bool Cmd_IsMyDialogueTargetPlayer_Eval(ConditionCheckParams& arData, void* apPar
 
 // @f4 0x1404d9150  shared/tesforms/gameplay/TESConditionFunctions.cpp:13370
 namespace ns_Script_IsMyDialogueTargetActorConditionFunction {
+struct ConditionCheckParams
+{
+    __int64 pActionRef; // +0x0
+};
+
 struct NiRefObject {
     virtual void s0();
     virtual void DeleteThis();
@@ -21616,7 +21621,7 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
     char v_lh0;
     __int64 t10;
     unsigned int t12;
-    v1003 = *(__int64*)((char*)(arData));
+    v1003 = reinterpret_cast<ConditionCheckParams*>(arData)->pActionRef;
     (*(__int64*)((char*)(v1003)));
     v1010 = (__int64)((TESObjectREFR*)(v1003))->GetCurrentScene();
     if (v1010 != (__int64)0) {

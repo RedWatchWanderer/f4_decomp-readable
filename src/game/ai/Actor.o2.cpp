@@ -699,7 +699,7 @@ void Actor_AddFollower(uint64_t self, Actor* apFollower, float afIntendedDistanc
         } else {
             BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
         }
-        const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x100);
+        const uint64_t value521 = reinterpret_cast<const uint64_t&>(reinterpret_cast<Actor*>(self)->spExtraList);
         ExtraDataList_AddFollower(value521, reinterpret_cast<uintptr_t>(&outputValue1), afIntendedDistance);
         const uint64_t value721 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<TESForm*>(self)->AddChange(0x800);
@@ -980,9 +980,9 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
 // src: PDB 1.10.155 name Actor::SetAttackOnSight; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetAttackOnSight(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[271] |= 0x8000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x8000;
     } else {
-        fields[271] &= ~0x8000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x8000;
     }
 }
 
@@ -991,9 +991,9 @@ namespace ns_Actor_SetEssential {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt43CMask40000(uint32_t* fields, bool abEssential) {
     if (abEssential) {
-        fields[271] |= 0x40000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x40000;
     } else {
-        fields[271] &= ~0x40000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x40000;
     }
 }
 }   // namespace ns_Actor_SetEssential
@@ -1002,9 +1002,9 @@ void SetDwordBitAt43CMask40000(uint32_t* fields, bool abEssential) {
 // src: PDB 1.10.155 name Actor::SetProtected; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetProtected(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[271] |= 0x80000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x80000;
     } else {
-        fields[271] &= ~0x80000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x80000;
     }
 }
 
@@ -1012,9 +1012,9 @@ void Actor_SetProtected(uint32_t* fields, bool enabled) {
 // src: PDB 1.10.155 name Actor::SetSceneRotationHeadTrack; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[271] |= 0x400000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x400000;
     } else {
-        fields[271] &= ~0x400000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x400000;
     }
 }
 
@@ -1022,9 +1022,9 @@ void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool enabled) {
 // src: PDB 1.10.155 name Actor::SetCrimeSearch; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetCrimeSearch(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[271] |= 0x1000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x1000000;
     } else {
-        fields[271] &= ~0x1000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x1000000;
     }
 }
 
@@ -1033,9 +1033,9 @@ namespace ns_Actor_SetMovingIntoLoadedArea {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt43CMask2000000(uint32_t* fields, bool abMoving) {
     if (abMoving) {
-        fields[271] |= 0x2000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x2000000;
     } else {
-        fields[271] &= ~0x2000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x2000000;
     }
 }
 }   // namespace ns_Actor_SetMovingIntoLoadedArea
@@ -1044,9 +1044,9 @@ void SetDwordBitAt43CMask2000000(uint32_t* fields, bool abMoving) {
 // src: PDB 1.10.155 name Actor::SetNotShowOnStealthMeter; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetNotShowOnStealthMeter(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[271] |= 0x4000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x4000000;
     } else {
-        fields[271] &= ~0x4000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x4000000;
     }
 }
 
@@ -4248,9 +4248,9 @@ namespace ns_Actor_DestroyMovementController {
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DestroyMovementController(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x318));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<Actor*>(self)->spMovementController);
     if (value1 != 0) {
-        *reinterpret_cast<char**>((self + 0x318)) = 0;
+        reinterpret_cast<char*&>(reinterpret_cast<Actor*>(self)->spMovementController) = 0;
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
         if (interlockedDecrement == 0) {
             delete reinterpret_cast<MovementControllerNPC*>(value1);
@@ -16636,9 +16636,10 @@ void Actor_DoGetPathingLocation(int64_t self,uint64_t arRetLocation)
 namespace ns_Actor_DoGetLocation {
 // src: REASONED copies the observed fields in order.
 void CopyDwordMinus58To0AndMinus54To4AndMinus50To8(const uint32_t* src, uint32_t* arRetLocation) {
-    arRetLocation[0] = src[-22];
-    arRetLocation[1] = src[-21];
-    arRetLocation[2] = src[-20];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arRetLocation);
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = src[-22];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = src[-21];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = src[-20];
 }
 }   // namespace ns_Actor_DoGetLocation
 
@@ -17552,20 +17553,21 @@ uint8_t Actor_IsBeingRiddenBy(Actor*, Actor*);
 
 void Actor_DoGetMaxAngles(const Actor* a, float* arMaxAngles)
 {
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arMaxAngles);
     float* __restrict rbx = arMaxAngles;
     float xmm0 = DEG_90_Actor;
     void* praceC = *(void* *)&((fields::Actor *)a)->pEditorLocForm;
-    arMaxAngles[0] = xmm0;
-    arMaxAngles[1] = xmm0;
+    pNiPoint3->x = xmm0;
+    pNiPoint3->y = xmm0;
     xmm0 = DEG_360_Actor;
-    arMaxAngles[2] = xmm0;
+    pNiPoint3->z = xmm0;
     if (praceC) {
         float xmm1 = DEG_TO_RAD_Actor;
         xmm0 = xmm1;
         xmm0 *= *(float*)((uint8_t*)praceC + 0x270);
-        arMaxAngles[0] = xmm0;
+        pNiPoint3->x = xmm0;
         xmm1 *= *(float*)((uint8_t*)praceC + 0x274);
-        arMaxAngles[1] = xmm1;
+        pNiPoint3->y = xmm1;
     }
     uint32_t eax = *(uint32_t*)((uint8_t*)a + 8);
     eax = (eax >> 14) & 7;

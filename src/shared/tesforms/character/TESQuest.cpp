@@ -10354,7 +10354,7 @@ uint32_t TESQuest_lambda_8ecbb0c9_helper_func_cdecl(uint64_t apAlias)
     if (apAlias == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apAlias + 0x1c);
+    const uint32_t value1 = reinterpret_cast<::BGSBaseAlias*>(apAlias)->uiFlags;
     if ((static_cast<uint8_t>((value1 >> 0x14)) & 1) == 0) {
         return BSContainer::Continue;
     }

@@ -6379,14 +6379,35 @@ void MovieRoot::Shutdown()
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_Shutdown
 
 // @f4 0x1420d5ee0  Scaleform/gfx/as3/as3_tracer.cpp:5191
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Tracer
+{
+    char pad0[0x28];
+    int64_t MI; // +0x28
+    char pad30[0x18];
+    uint64_t pCode; // +0x48
+    unsigned __int64 CodeEnd; // +0x50
+    char pad58[0x70];
+    int64_t Orig2newPosMap_Data_Data; // +0xC8
+};
+}
+}
+}
+
 extern void Scaleform_ArrayBase_PushBack_uint64(uint64_t);
 
 void Scaleform_GFx_AS3_Tracer_SkipOrigOpCode(int64_t self,uint64_t *opcode_cp,uint64_t new_cp)
 {
-  if (*opcode_cp < *(uint64_t *)(self + 0x50)) {
+  Scaleform::GFx::AS3::Tracer* pThis = reinterpret_cast<Scaleform::GFx::AS3::Tracer*>(self);
+  if (*opcode_cp < pThis->CodeEnd) {
     Scaleform_ArrayBase_PushBack_uint64((uint64_t)(self + 0x68));
-    *(uint64_t *)(*(int64_t *)(self + 200) + *opcode_cp * 8) =
-         *(uint64_t *)(*(int64_t *)(self + 0x28) + 0x10);
+    *(uint64_t *)(pThis->Orig2newPosMap_Data_Data + *opcode_cp * 8) =
+         *(uint64_t *)(pThis->MI + 0x10);
     *opcode_cp = new_cp;
     return;
   }
@@ -13553,10 +13574,27 @@ Scaleform_GFx_AS3_VM_describeTypeEx_Ptr Scaleform_GFx_AS3_VM_describeTypeEx_Owne
 }
 
 // @f4 0x1420dcb10  Scaleform/gfx/as3/as3_tracer.cpp:1240
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace TR
+{
+struct State
+{
+    char * pTracer; // +0x0
+};
+}
+}
+}
+}
+
 void Scaleform_GFx_AS3_TR_State_RefineOpCodeStack2(void *object, int adjusted, void *data, int tag);
 
 void Scaleform_GFx_AS3_TR_State_exec_add_d(void *object) {
-  char *first = *reinterpret_cast<char **>(object);
+  char *first = reinterpret_cast<Scaleform::GFx::AS3::TR::State*>(object)->pTracer;
   char *second = *reinterpret_cast<char **>(first + 0x20);
   char *third = *reinterpret_cast<char **>(second + 0x28);
   char *fourth = *reinterpret_cast<char **>(third + 0x28);
@@ -18165,6 +18203,21 @@ unsigned int VM::exec_ifeq(long v)
 
 // @f4 0x1420e6a00  Scaleform/gfx/as3/as3_codeexecute.cpp:366
 namespace ns_Scaleform_GFx_AS3_VM_exec_iffalse {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Value
+{
+    char pad0[0x10];
+    uint8_t value_VS__1_VBool; // +0x10
+};
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_Value_Convert2Boolean(uint64_t);
 uint64_t Scaleform_GFx_AS3_Value_SetBool(uint64_t, uint32_t);
 
@@ -18173,7 +18226,7 @@ uint32_t Scaleform_GFx_AS3_VM_exec_iffalse(uint64_t self, long v)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     const uint64_t callResult1 = Scaleform_GFx_AS3_Value_Convert2Boolean(value1);
     Scaleform_GFx_AS3_Value_SetBool(value1, static_cast<uint32_t>(static_cast<uint8_t>(callResult1)));
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value1 + 0x10);
+    const uint8_t value4 = reinterpret_cast<Scaleform::GFx::AS3::Value*>(value1)->value_VS__1_VBool;
     *reinterpret_cast<uint64_t*>(self + 0x40) = (*reinterpret_cast<const uint64_t*>(self + 0x40) + 0xffffffffffffffe0ULL);
     return (static_cast<uint8_t>(static_cast<uint32_t>(value4)) == 0) ? v : 0;
 }
@@ -19532,9 +19585,9 @@ uint64_t Scaleform_GFx_AS3_Tracer_AddBlock(uint64_t, uint64_t, uint64_t, uint32_
 
 void Scaleform_GFx_AS3_TR_State_exec_jump(uint64_t self, uint64_t bcp)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<Scaleform::GFx::AS3::TR::State*>(self)->pTracer);
     Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(value1, Scaleform::GFx::AS3::Abc::Code_OpCode::op_jump);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x48);
+    const uint64_t value3 = reinterpret_cast<Scaleform::GFx::AS3::Tracer*>(value1)->pCode;
     const uint64_t callResult2 = Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_uint64(value3, bcp);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(bcp);
     Scaleform_GFx_AS3_Tracer_StoreOffset(value1, value5, self, static_cast<uint32_t>(callResult2), 0xffffffffu);
@@ -21798,6 +21851,21 @@ void State::exec_not()
 
 // @f4 0x1420ea560  Scaleform/gfx/as3/as3_codeexecute.cpp:1318
 namespace ns_Scaleform_GFx_AS3_VM_exec_not {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct Value
+{
+    char pad0[0x10];
+    uint8_t value_VS__1_VBool; // +0x10
+};
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_Value_Convert2Boolean(uint64_t);
 uint64_t Scaleform_GFx_AS3_Value_SetBool(uint64_t, uint32_t);
 
@@ -21806,8 +21874,8 @@ void Scaleform_GFx_AS3_VM_exec_not(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     const uint64_t callResult1 = Scaleform_GFx_AS3_Value_Convert2Boolean(value1);
     Scaleform_GFx_AS3_Value_SetBool(value1, static_cast<uint32_t>(static_cast<uint8_t>(callResult1)));
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value1 + 0x10);
-    *reinterpret_cast<uint8_t*>(value1 + 0x10) = static_cast<uint8_t>(value4 == 0);
+    const uint8_t value4 = reinterpret_cast<Scaleform::GFx::AS3::Value*>(value1)->value_VS__1_VBool;
+    reinterpret_cast<Scaleform::GFx::AS3::Value*>(value1)->value_VS__1_VBool = static_cast<uint8_t>(value4 == 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_not
 

@@ -2349,6 +2349,15 @@ bool VirtualMachine::SaveGame(BSStorage& stream, void* akHandleReaderWriter, boo
 
 // @f4 0x14273b1d0  bsscript/BSScriptInternalVirtualMachine.cpp:2625
 namespace ns_BSScript_Internal_VirtualMachine_MarkSaveInvalid {
+namespace BSStorageDefs
+{
+struct StreamBuffer
+{
+    char pad0[0x10];
+    uint64_t pHead; // +0x10
+};
+}
+
 class BSStorage {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2371,10 +2380,11 @@ void BSScript_Internal_VirtualMachine_MarkSaveInvalid(uint64_t self, uint64_t ar
         const uint64_t callResult401 = BSStorage_PrepareStreamBuffer(arBuffer, 2);
         if (static_cast<uint32_t>(callResult401) == 0) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arBuffer + 0x10);
+            BSStorageDefs::StreamBuffer* pStreamBuffer = reinterpret_cast<BSStorageDefs::StreamBuffer*>(value491);
             const uint16_t value531 = outputValue1;
-            const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value491 + 0x10);
+            const uint64_t value581 = pStreamBuffer->pHead;
             *reinterpret_cast<uint16_t*>(value581) = static_cast<uint16_t>(static_cast<uint32_t>(value531));
-            *reinterpret_cast<uint64_t*>(value491 + 0x10) = (*reinterpret_cast<const uint64_t*>(value491 + 0x10) + 2);
+            pStreamBuffer->pHead = (pStreamBuffer->pHead + 2);
         }
     }
 }
@@ -3911,6 +3921,18 @@ void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_BSScriptInternalVi
 
 // @f4 0x14273fc70  bsscript/BSScriptInternalVirtualMachine.cpp:4685
 namespace ns_BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint {
+namespace BSScript
+{
+namespace Internal
+{
+struct VirtualMachine
+{
+    char pad0[0x80];
+    __int64 rkErrorLogger; // +0x80
+};
+}
+}
+
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_lambda_82258dc9_vftable[];
 void BSFixedString_ctor(__int64);
 void BSFixedString_dtor(__int64);
@@ -3934,7 +3956,7 @@ void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 self,
     __int64 v1040;
     __int64 v1054;
     __int64 v1068;
-    v1004 = *(__int64*)((char*)(self) + 128);
+    v1004 = reinterpret_cast<BSScript::Internal::VirtualMachine*>(self)->rkErrorLogger;
     v1005 = (__int64)&aStackID;
     *(__int64*)((char*)((__int64)&lframe) + 24) = self;
     *(__int64*)((char*)((__int64)&lframe) + 32) = v1005;

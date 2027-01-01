@@ -110,6 +110,7 @@
 #include "layout/TESObjectCELL.h"
 #include "types/BSTriShape.h"
 #include "BSTObjectArena.h"
+#include "types/BSMultiBoundNode.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1316,9 +1317,9 @@ uint8_t TESObjectCELL_GetPersistentCell(const BGSMovableStatic* object)
 // src: PDB 1.10.155 name TESObjectCELL::SetPersistentCell; description (ours): sets or clears one field bit according to the requested state.
 void TESObjectCELL_SetPersistentCell(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[4] |= 0x400;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags |= 0x400;
     } else {
-        fields[4] &= ~0x400;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags &= ~0x400;
     }
 }
 
@@ -8062,9 +8063,9 @@ bool TESObjectCELL::GetOffLimits()
 // src: PDB 1.10.155 name TESObjectCELL::SetOffLimits; description (ours): sets or clears one field bit according to the requested state.
 void TESObjectCELL_SetOffLimits(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[4] |= 0x20000;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags |= 0x20000;
     } else {
-        fields[4] &= ~0x20000;
+        reinterpret_cast<TESObjectCELL*>(fields)->iFormFlags &= ~0x20000;
     }
 }
 
@@ -18332,7 +18333,7 @@ uint64_t TESObjectREFR_QBoundInsideMultibound(uint64_t, uint64_t);
 bool CheckRefAgainstBound(uint64_t apRef, uint64_t aspBoundRef, uint64_t aspBoundNode)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspBoundNode);
-    const uint64_t pbound = *reinterpret_cast<const uint64_t*>(value1 + 0x140);
+    const uint64_t pbound = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSMultiBoundNode*>(value1)->spMultiBound);
     if (pbound != 0) {
         const uint64_t callResult1 = TESObjectREFR_QBoundInsideMultibound(apRef, pbound);
         return static_cast<uint8_t>(callResult1) != 0;

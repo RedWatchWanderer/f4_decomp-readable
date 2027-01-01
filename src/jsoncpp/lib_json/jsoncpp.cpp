@@ -3264,7 +3264,7 @@ uint64_t std_deque_Json_Value_std_allocator_Json_Value_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint64_t*>(value10) = self;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<std::_Container_proxy*>(value10)->_Mycont) = self;
     return self;
 }
 
@@ -3287,7 +3287,7 @@ uint64_t std_deque_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint64_t*>(value10) = self;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<std::_Container_proxy*>(value10)->_Mycont) = self;
     return self;
 }
 }   // namespace ns_std_deque_ctor
@@ -3310,7 +3310,7 @@ uint64_t std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_cto
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint64_t*>(value10) = self;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<std::_Container_proxy*>(value10)->_Mycont) = self;
     return self;
 }
 

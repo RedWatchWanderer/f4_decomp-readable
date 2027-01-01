@@ -443,11 +443,17 @@ ICallback* ExamineConfirmMenu_ICallback_ctor(ICallback* self, ExamineMenu* apThi
 
 // @f4 0x140235ff0  game/interface/UIMessageData.h:140
 namespace ns_IMessageBoxCallback_ctor {
+struct IMessageBoxCallback
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+
 extern void* IMessageBoxCallback_vftable[];
 
 void** IMessageBoxCallback_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<IMessageBoxCallback*>(apThis)->uiRefCount = 0;
 	*apThis = IMessageBoxCallback_vftable;
 	return apThis;
 }

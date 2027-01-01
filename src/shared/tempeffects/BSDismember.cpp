@@ -11444,16 +11444,25 @@ bool BSDismember::FindRootFunctor::DoFind(NiNode* apNode)
 }   // namespace ns_BSDismember_FindRootFunctor_DoFind
 
 // @f4 0x1402bf000  shared/tempeffects/BSDismember.cpp:385
+namespace BSDismember
+{
+struct FindRootFunctor
+{
+    char pad0[0x8];
+    uint64_t pRoot; // +0x8
+};
+}
+
 uint64_t BSDismember_FindRootFunctor_DoFind();
 
 uint64_t BSDismember_FindRootFunctor_Find(uint64_t self, uint64_t apNode)
 {
     if (apNode != 0) {
         BSDismember_FindRootFunctor_DoFind();
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value2 = reinterpret_cast<BSDismember::FindRootFunctor*>(self)->pRoot;
         return value2;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = reinterpret_cast<BSDismember::FindRootFunctor*>(self)->pRoot;
     return value1;
 }
 

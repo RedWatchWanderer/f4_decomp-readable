@@ -1094,6 +1094,12 @@ unsigned int HUDMenu_ProcessEvent_UserEventEnabledEvent(void*, Arg1* arEvent)
 
 // @f4 0x141279c60  game/interface/menus/HUDMenu.cpp:1152
 namespace ns_PowerArmorHUDMenu_dtor {
+struct PowerArmorHUDMenu
+{
+    char pad0[0xE8];
+    char* spPowerArmorCompass; // +0xE8
+};
+
 void BSTEventSource_HUDModeEvent_UnregisterSink(char*, char*);
 void GameMenuBase_dtor(char*);
 extern char BSTEventSink_HUDModeEvent_vftable[];
@@ -1112,7 +1118,7 @@ void PowerArmorHUDMenu_dtor(char* self)
     if (value1 != 0) {
         BSTEventSource_HUDModeEvent_UnregisterSink((value1 + 0x10), (self + 0xE0));
     }
-    char* value4 = *reinterpret_cast<char**>((self + 0xE8));
+    char* value4 = reinterpret_cast<PowerArmorHUDMenu*>(self)->spPowerArmorCompass;
     if (value4 != 0) {
         delete reinterpret_cast<BSGFxShaderFXTarget*>(value4);
     }

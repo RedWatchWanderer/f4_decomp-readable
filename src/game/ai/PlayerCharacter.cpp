@@ -13914,7 +13914,7 @@ Actor * PlayerCharacter::GetBumpedActor()
 // @f4 0x140eb2010  game/ai/PlayerCharacter.cpp:3866
 // src: PDB 1.10.155 name PlayerCharacter::StartPivotToFaceCamera; description (ours): sets the field to the observed constant.
 void PlayerCharacter_StartPivotToFaceCamera(uint32_t* fields) {
-    fields[745] = 0x3f000000;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<fields::PlayerCharacter*>(fields)->fPivotToFaceCamera) = 0x3f000000;
 }
 
 // @f4 0x140eb2030  game/ai/PlayerCharacter.cpp:3872
@@ -21781,8 +21781,8 @@ class MovementHandlerArbiter;
 void PlayerCharacter_ClearRumorInfos(MovementHandlerArbiter* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    if (*reinterpret_cast<void**>(bytes + 0x9d8)) {
-        *reinterpret_cast<unsigned int*>(bytes + 0x9e8) = 0;
+    if (reinterpret_cast<fields::PlayerCharacter*>(bytes)->RumorTopicInfoList_pBuffer) {
+        reinterpret_cast<fields::PlayerCharacter*>(bytes)->RumorTopicInfoList_iSize = 0;
     }
 }
 

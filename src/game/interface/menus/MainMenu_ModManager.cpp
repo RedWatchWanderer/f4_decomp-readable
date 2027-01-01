@@ -7364,16 +7364,27 @@ GetDependencyRequest* ModManager_GetDependencyRequest_ctor(GetDependencyRequest*
 
 // @f4 0x140b771f0  game/interface/menus/MainMenu_ModManager.cpp:659
 namespace ns_ModManager_GetDetailsRequest_ctor {
+namespace ModManager
+{
+struct GetDetailsRequest
+{
+    char pad0[0x8];
+    char* _ID; // +0x8
+    char pad10[0x8];
+    char* _AffectedContentID; // +0x18
+};
+}
+
 void BSPlatform_BSUserContent_ctor(char*);
 extern char ModManager_GetDetailsRequest_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* ModManager_GetDetailsRequest_ctor(char* self, uint32_t aType, char* aID, char* aAffectedContent)
 {
-    *reinterpret_cast<char**>((self + 0x8)) = aID;
+    reinterpret_cast<ModManager::GetDetailsRequest*>(self)->_ID = aID;
     *reinterpret_cast<uint32_t*>((self + 0x10)) = aType;
     *reinterpret_cast<uint32_t*>((self + 0x14)) = 0x145;
-    *reinterpret_cast<char**>((self + 0x18)) = aAffectedContent;
+    reinterpret_cast<ModManager::GetDetailsRequest*>(self)->_AffectedContentID = aAffectedContent;
     *reinterpret_cast<char**>(self) = ModManager_GetDetailsRequest_vftable;
     BSPlatform_BSUserContent_ctor((self + 0x20));
     return self;

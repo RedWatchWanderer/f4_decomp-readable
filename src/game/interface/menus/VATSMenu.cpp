@@ -99,6 +99,7 @@
 #include "layout/hknpBodyManager.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "types/VATSMenu.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -239,7 +240,7 @@ void VATSMenu_dtor(char* self)
     if (value5 != 0) {
         BSTEventSource_MenuOpenCloseEvent_UnregisterSink((value5 + 0x18), (self + 0xE0));
     }
-    char* value8 = *reinterpret_cast<char**>((self + 0xE8));
+    char* value8 = reinterpret_cast<char*&>(reinterpret_cast<VATSMenu*>(self)->pVatsMenuObj);
     if (value8 != 0) {
         delete reinterpret_cast<BSGFxDisplayObject*>(value8);
     }
@@ -8511,40 +8512,60 @@ void* TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_ctor(void* object, void
 // @f4 0x140be3750
 namespace ns_VATSMenuPrivate_ActionInfo_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+namespace VATSMenuPrivate
+{
+struct ActionInfo
+{
+    char* spTarget; // +0x0
+    char* pPart; // +0x8
+    char* spAimObj; // +0x10
+    char pad18[0x4];
+    unsigned int uiNumRoundsToFire; // +0x1C
+    unsigned int uiLoadedAmmoCount; // +0x20
+    uint32_t fActionPointCost; // +0x24
+    uint32_t fChanceToHit; // +0x28
+    uint32_t fDamageMult; // +0x2C
+    char bAttackSuccess; // +0x30
+    uint8_t bCritical; // +0x31
+};
+}
+
 char* VATSMenuPrivate_ActionInfo_ctor(char* self, char* arg1)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(self) = value1;
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    VATSMenuPrivate::ActionInfo* pOther = reinterpret_cast<VATSMenuPrivate::ActionInfo*>(arg1);
+    VATSMenuPrivate::ActionInfo* pThis = reinterpret_cast<VATSMenuPrivate::ActionInfo*>(self);
+    char* value1 = pOther->spTarget;
+    pThis->spTarget = value1;
+    char* value2 = pOther->spTarget;
     if (value2 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
     }
-    *reinterpret_cast<char**>(self) = value2;
-    char* value4 = *reinterpret_cast<char**>((arg1 + 0x8));
-    *reinterpret_cast<char**>((self + 0x8)) = value4;
-    char* value5 = *reinterpret_cast<char**>((arg1 + 0x10));
-    *reinterpret_cast<char**>((self + 0x10)) = value5;
-    char* value6 = *reinterpret_cast<char**>((arg1 + 0x10));
+    pThis->spTarget = value2;
+    char* value4 = pOther->pPart;
+    pThis->pPart = value4;
+    char* value5 = pOther->spAimObj;
+    pThis->spAimObj = value5;
+    char* value6 = pOther->spAimObj;
     if (value6 != 0) {
         long interlockedIncrement2 = _InterlockedIncrement(reinterpret_cast<long*>((value6 + 0x8)));
     }
-    *reinterpret_cast<char**>((self + 0x10)) = value6;
+    pThis->spAimObj = value6;
     uint32_t value8 = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
     *reinterpret_cast<uint32_t*>((self + 0x18)) = value8;
-    uint32_t value9 = *reinterpret_cast<uint32_t*>((arg1 + 0x1C));
-    *reinterpret_cast<uint32_t*>((self + 0x1C)) = value9;
-    uint32_t value10 = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
-    *reinterpret_cast<uint32_t*>((self + 0x20)) = value10;
-    uint32_t value11 = *reinterpret_cast<uint32_t*>((arg1 + 0x24));
-    *reinterpret_cast<uint32_t*>((self + 0x24)) = value11;
-    uint32_t value12 = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
-    *reinterpret_cast<uint32_t*>((self + 0x28)) = value12;
-    uint32_t value13 = *reinterpret_cast<uint32_t*>((arg1 + 0x2C));
-    *reinterpret_cast<uint32_t*>((self + 0x2C)) = value13;
-    uint8_t value14 = *((arg1 + 0x30));
-    *((self + 0x30)) = value14;
-    uint8_t value15 = *reinterpret_cast<uint8_t*>((arg1 + 0x31));
-    *((self + 0x31)) = value15;
+    uint32_t value9 = pOther->uiNumRoundsToFire;
+    pThis->uiNumRoundsToFire = value9;
+    uint32_t value10 = pOther->uiLoadedAmmoCount;
+    pThis->uiLoadedAmmoCount = value10;
+    uint32_t value11 = pOther->fActionPointCost;
+    pThis->fActionPointCost = value11;
+    uint32_t value12 = pOther->fChanceToHit;
+    pThis->fChanceToHit = value12;
+    uint32_t value13 = pOther->fDamageMult;
+    pThis->fDamageMult = value13;
+    uint8_t value14 = pOther->bAttackSuccess;
+    pThis->bAttackSuccess = value14;
+    uint8_t value15 = pOther->bCritical;
+    pThis->bCritical = value15;
     return self;
 }
 }   // namespace ns_VATSMenuPrivate_ActionInfo_ctor
@@ -9356,6 +9377,15 @@ void VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_dtor(PartInfoInit* apAr
 
 // @f4 0x140be4750
 namespace ns_VATSMenuPrivate_PotentialVATSTarget_dtor {
+namespace VATSMenuPrivate
+{
+struct PotentialVATSTarget
+{
+    char pad0[0x10];
+    char* spOcclusionTarget; // +0x10
+};
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9366,7 +9396,7 @@ void VatsEffectTarget_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void VATSMenuPrivate_PotentialVATSTarget_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
+    char* value1 = reinterpret_cast<VATSMenuPrivate::PotentialVATSTarget*>(self)->spOcclusionTarget;
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {

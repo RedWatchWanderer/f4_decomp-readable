@@ -21828,20 +21828,27 @@ template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlig
 
 // @f4 0x141209a10  game/ai/combat/CombatPath.h:254
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor {
+struct CombatPathRequestFlyingAttack
+{
+    char* spRequest; // +0x0
+    uint32_t hTarget; // +0x8
+};
+
 void CombatSharedPathT_CombatCoveredPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
+    CombatPathRequestFlyingAttack* pCombatPathRequestFlyingAttack = reinterpret_cast<CombatPathRequestFlyingAttack*>(arRequest);
     CombatSharedPathT_CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
-    char* value2 = *reinterpret_cast<char**>(arRequest);
+    char* value2 = pCombatPathRequestFlyingAttack->spRequest;
     *reinterpret_cast<char**>((self + 0xD0)) = value2;
-    char* value3 = *reinterpret_cast<char**>(arRequest);
+    char* value3 = pCombatPathRequestFlyingAttack->spRequest;
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arRequest + 0x8));
+    uint32_t value5 = pCombatPathRequestFlyingAttack->hTarget;
     *reinterpret_cast<uint32_t*>((self + 0xD8)) = value5;
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack;
     return self;

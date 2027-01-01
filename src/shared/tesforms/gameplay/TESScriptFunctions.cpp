@@ -100,6 +100,7 @@
 #include "enums/UserEvents.h"
 #include "types/hknpCharacterState.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "types/SCRIPT_EFFECT_DATA.h"
 
 // @f4 0x1404ee9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_3917b636_operator_call {
@@ -5947,9 +5948,9 @@ uint8_t Script_ScriptEffectStartFunction(uint64_t apParameters, uint64_t apCompi
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apScriptLocals != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
+        const uint64_t value2 = reinterpret_cast<const uint64_t&>(reinterpret_cast<ScriptLocals*>(apScriptLocals)->m_pScriptEffectData);
         if (value2 != 0) {
-            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2);
+            const uint8_t value3 = reinterpret_cast<SCRIPT_EFFECT_DATA*>(value2)->m_bScriptEffectStart;
             if (value3 != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
@@ -5967,9 +5968,9 @@ uint8_t Script_ScriptEffectFinishFunction(uint64_t apParameters, uint64_t apComp
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apScriptLocals != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
+        const uint64_t value2 = reinterpret_cast<const uint64_t&>(reinterpret_cast<ScriptLocals*>(apScriptLocals)->m_pScriptEffectData);
         if (value2 != 0) {
-            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x1);
+            const uint8_t value3 = reinterpret_cast<SCRIPT_EFFECT_DATA*>(value2)->m_bScriptEffectFinish;
             if (value3 != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
@@ -5988,7 +5989,7 @@ uint8_t Script_ScriptEffectUpdateFunction(uint64_t apParameters, uint64_t apComp
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apScript != 0) {
         if (apScript + 0x20 != 0) {
-            const uint8_t value2 = *reinterpret_cast<const uint8_t*>(apScript + 0x31);
+            const uint8_t value2 = reinterpret_cast<Script*>(apScript)->m_header.bIsMagicEffectScript;
             if (value2 != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
@@ -6008,11 +6009,11 @@ uint8_t Script_ScriptEffectElapsedTimeFunction(uint64_t apParameters, uint64_t a
     if (apScriptLocals == 0) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(reinterpret_cast<ScriptLocals*>(apScriptLocals)->m_pScriptEffectData);
     if (value2 == 0) {
         return 1;
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x4);
+    const uint32_t value3 = reinterpret_cast<const uint32_t&>(reinterpret_cast<SCRIPT_EFFECT_DATA*>(value2)->m_fSecondsElapsed);
     *reinterpret_cast<uint32_t*>(afReturnValue) = value3;
     return 1;
 }
@@ -14864,8 +14865,8 @@ bool Cmd_SetDefaultOpen_Execute(const SCRIPT_PARAMETER* apParameters, const char
             TESObjectREFR_ClearAction(apRefObject, OBJECT_ACTION_OPEN_BY_DEFAULT);
         }
         const bool bnewOpenByDefault = TESObjectREFR_GetAction(apRefObject, OBJECT_ACTION_OPEN_BY_DEFAULT);
-        ExtraDataList_RemoveSavedAnimation(*reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(apRefObject) + 0x100));
-        ExtraDataList_RemoveLastFinishedSequence(*reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(apRefObject) + 0x100));
+        ExtraDataList_RemoveSavedAnimation(reinterpret_cast<ExtraDataList*&>(apRefObject->spExtraList));
+        ExtraDataList_RemoveLastFinishedSequence(reinterpret_cast<ExtraDataList*&>(apRefObject->spExtraList));
         if (bopenByDefault != bnewOpenByDefault) {
             if (BGSSaveLoadGame_GetChange(pSaveLoadGame, apRefObject, 0x400000)) {
                 reinterpret_cast<TESForm*>(apRefObject)->AddChange(0x400000);

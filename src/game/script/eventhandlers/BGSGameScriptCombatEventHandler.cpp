@@ -284,6 +284,15 @@ CombatEventHandler::CombatEventHandler()
 
 // @f4 0x1412ea580  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:1478
 namespace ns_GameScript_CombatEventHandler_dtor {
+namespace GameScript
+{
+struct CombatEventHandler
+{
+    char pad0[0x20];
+    uint64_t pVM; // +0x20
+};
+}
+
 uint64_t BSTScatterTableBase_KillTable_RadiationDamageRegistrationList(uint64_t, uint64_t, uint8_t);
 uint64_t BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(uint64_t, uint64_t, uint8_t);
 uint64_t BSTScatterTableBase_KillTable_HitRegistrationList(uint64_t, uint64_t, uint8_t);
@@ -312,7 +321,7 @@ uint64_t GameScript_CombatEventHandler_dtor(uint64_t self)
     BSTScatterTableBase_KillTable_RadiationDamageRegistrationList((self + 0xa8), reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_RadiationDamageRegistrationList), 1);
     BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(self + 0x70, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyRegistrationList), 1);
     BSTScatterTableBase_KillTable_HitRegistrationList(self + 0x38, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_HitRegistrationList), 1);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value7 = reinterpret_cast<GameScript::CombatEventHandler*>(self)->pVM;
     if (value7 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSRadiationDamageEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESMagicEffectApplyEvent_vftable);

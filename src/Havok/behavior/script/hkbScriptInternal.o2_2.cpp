@@ -19476,6 +19476,18 @@ namespace hkbInternal
 
 // @f4 0x141a477f0  Havok/script/vm/virtualmachine/visitors/HeapVisitor.h:177
 namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StructProto {
+namespace hkbInternal
+{
+namespace hks
+{
+struct Visitor
+{
+    char pad0[0x8];
+    __int64 visited; // +0x8
+};
+}
+}
+
 struct Visitor {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -19536,7 +19548,7 @@ void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StructProto(__int64 obj,
     ((Visitor*)obj)->target((__int64)&value);
     __int64 value2 = value;
     if (value2 != 0) {
-        ptr = *(__int64*)(obj + 8);
+        ptr = reinterpret_cast<hkbInternal::hks::Visitor*>(obj)->visited;
         if (ptr != 0) {
             value3 = *(__int64*)ptr;
             if ((unsigned __int64)value2 < (unsigned __int64)value3) {
@@ -20030,20 +20042,46 @@ void* hkbInternal_hks_CompilerToken_ctor(CompilerToken* apArg1, lua_State* s, in
 }   // namespace ns_hkbInternal_hks_CompilerToken_ctor
 
 // @f4 0x141a48760  Havok/script/vm/debugger/DebugInstance.h:157
+namespace hkbInternal
+{
+namespace hks
+{
+struct DebugInstance_restorePC
+{
+    char pad0[0x8];
+    int m_callstackLevel; // +0x8
+    char padC[0x4];
+    int64_t m_savedPc; // +0x10
+};
+}
+}
+
 extern uint64_t hkbInternal_hks_CallStack_getPC(uint64_t, uint64_t, uint64_t);
 
 int64_t * hkbInternal_hks_DebugInstance_restorePC_ctor(int64_t *self,int64_t s)
 {
   *self = s;
   uint32_t value1 = (uint32_t)((*(int64_t *)(s + 0x28) - *(int64_t *)(s + 0x18)) / 0x18);
-  *(uint32_t *)(self + 1) = value1;
+  reinterpret_cast<hkbInternal::hks::DebugInstance_restorePC*>(self)->m_callstackLevel = value1;
   int64_t value2 = hkbInternal_hks_CallStack_getPC((uint64_t)(s + 0x18), (uint64_t)(s), (uint64_t)(value1));
-  self[2] = value2;
+  reinterpret_cast<hkbInternal::hks::DebugInstance_restorePC*>(self)->m_savedPc = value2;
   return self;
 }
 
 // @f4 0x141a487c0  Havok/script/vm/debugger/Debugger.cpp:28
 namespace ns_hkbInternal_hks_Debugger_manageEntryPC_ctor {
+namespace hkbInternal
+{
+namespace hks
+{
+struct Debugger
+{
+    char pad0[0x8];
+    int64_t m_entryPC; // +0x8
+};
+}
+}
+
 namespace hkbInternal {
 struct hksInstruction;
 struct lua_State;
@@ -20066,13 +20104,13 @@ uint8_t * hkbInternal_hks_Debugger_manageEntryPC_ctor(uint8_t *self,uint8_t *dbg
     int v1;
 
     uint8_t *v2 = nullptr;
-    if (*(int64_t *)(dbg + 8) == 0) {
+    if (reinterpret_cast<hkbInternal::hks::Debugger*>(dbg)->m_entryPC == 0) {
         *(uint8_t **)self = dbg;
         v1 = (int)((*(int64_t *)(s + 0x28) - *(int64_t *)(s + 0x18)) / 0x18);
         if (v1 >= 0) {
             v2 = ((uint8_t *)(((hkbInternal::hks::CallStack *)(s + 0x18))->getPC((hkbInternal::lua_State *)(s), v1)));
         }
-        *(uint8_t **)(dbg + 8) = (v2 == nullptr ? (uint8_t *)0xffffffffffffffff : v2);
+        reinterpret_cast<uint8_t *&>(reinterpret_cast<hkbInternal::hks::Debugger*>(dbg)->m_entryPC) = (v2 == nullptr ? (uint8_t *)0xffffffffffffffff : v2);
         return self;
     }
     *(uint64_t *)self = 0;
@@ -23161,16 +23199,35 @@ void* hkbInternal_LuaPlus_LuaState_GetGlobals(void* apArg1, void* apArg2)
 
 // @f4 0x141a4bba0  Havok/script/vm/debugger/Breakpoint.h:59
 namespace ns_hkbInternal_hks_Breakpoint_Init {
+namespace hkbInternal
+{
+namespace hks
+{
+struct Breakpoint
+{
+    char pad0[0x200];
+    char m_expression_0; // +0x200
+    char pad201[0x1FF];
+    uint64_t m_next; // +0x400
+    uint64_t m_nextInChain; // +0x408
+    uint64_t m_coroutine; // +0x410
+    char pad418[0x8];
+    int m_line; // +0x420
+};
+}
+}
+
 extern void hkbInternal_hkss_stringCopy(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_Breakpoint_Init(int64_t self,uint64_t file,int line)
 {
+  hkbInternal::hks::Breakpoint* pThis = reinterpret_cast<hkbInternal::hks::Breakpoint*>(self);
   hkbInternal_hkss_stringCopy((uint64_t)(self), (uint64_t)(0x200), file);
-  *(uint32_t *)(self + 0x420) = line;
-  *(uint8_t *)(self + 0x200) = 0;
-  *(uint64_t *)(self + 0x400) = 0;
-  *(uint64_t *)(self + 0x408) = 0;
-  *(uint64_t *)(self + 0x410) = 0;
+  pThis->m_line = line;
+  pThis->m_expression_0 = 0;
+  pThis->m_next = 0;
+  pThis->m_nextInChain = 0;
+  pThis->m_coroutine = 0;
   *(uint64_t *)(self + 0x418) = 0;
   *(uint64_t *)(self + 0x424) = 0;
   *(uint32_t *)(self + 0x42c) = 2;
@@ -23833,12 +23890,24 @@ void StructInst::arrayInsert(lua_State* s, int k, const HksObject* value) {
 
 // @f4 0x141a4cd70  Havok/script/vm/virtualmachine/utils.h:119
 namespace ns_hkbInternal_hks_callCFunction {
+namespace hkbInternal
+{
+namespace hks
+{
+struct cclosure
+{
+    char pad0[0x10];
+    uint64_t m_function; // +0x10
+};
+}
+}
+
 typedef void (*Callback1V)(uint64_t);
 extern void hkbInternal_hksi_luaL_error(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_callCFunction(layout::hkbInternal_lua_State* s,int64_t cc)
 {
-  uint64_t value1 = *(uint64_t *)(cc + 0x10);
+  uint64_t value1 = reinterpret_cast<hkbInternal::hks::cclosure*>(cc)->m_function;
   ++s->m_numberOfCCalls;
   if (0x80 < s->m_numberOfCCalls) {
     hkbInternal_hksi_luaL_error((uint64_t)(s), (uint64_t)("C stack overflow: too many (%d) nested C function calls.\n"), (uint64_t)(0x80));
@@ -25723,6 +25792,18 @@ void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(Context* context,
 }   // namespace ns_hkbInternal_hks_StructInst_ensureBackTableForArrayInsert
 
 // @f4 0x141a4e9f0  Havok/script/vm/virtualmachine/hksstruct.inl:228
+namespace hkbInternal
+{
+namespace hks
+{
+struct StructInst
+{
+    char pad0[0x18];
+    __int64 m_slotStorage_1; // +0x18
+};
+}
+}
+
 extern unsigned char hkbInternal_hks_s_compilerTypeName_2[];
 void hkbInternal_hks_GarbageCollector_writeBarrier(__int64, __int64, __int64);
 void hkbInternal_hksi_luaL_error(__int64, __int64, __int64, __int64);
@@ -25741,7 +25822,7 @@ __int64 hkbInternal_hks_StructInst_ensureBackTableForInsert(__int64 obj, layout:
     __int64 value3;
     __int64 result = *(__int64*)(obj + 0x28);
     if (result == 0) {
-        ptr = *(__int64*)(obj + 0x18);
+        ptr = reinterpret_cast<hkbInternal::hks::StructInst*>(obj)->m_slotStorage_1;
         if (*(int*)(ptr + 0xc) == (int)(unsigned int)result) {
             hkbInternal_hksi_luaL_error(reinterpret_cast<__int64>(obj2), (__int64)"Cannot set key of type %s on instances of structure '%s' as it does not allow a backing table.", *(__int64*)((char*)(__int64)hkbInternal_hks_s_compilerTypeName_2 + (__int64)(obj3->t & 15) * 8), *(__int64*)(ptr + 0x18) + 20);
         }
@@ -25863,6 +25944,18 @@ HashTable* StructInst::ensureBackTableForNumberInsert(lua_State* s, unsigned int
 
 // @f4 0x141a4eb60  Havok/script/vm/virtualmachine/hksstruct.inl:215
 namespace ns_hkbInternal_hks_StructInst_ensureBackTableForStringInsert {
+namespace hkbInternal
+{
+namespace hks
+{
+struct StructInst
+{
+    char pad0[0x18];
+    __int64 m_slotStorage_1; // +0x18
+};
+}
+}
+
 void hkbInternal_hks_GarbageCollector_writeBarrier(__int64, __int64, __int64);
 void hkbInternal_hksi_luaL_error(__int64, __int64, __int64, __int64);
 __int64 hkbInternal_hks_HashTable_Create(layout::hkbInternal_lua_State*, int, int);
@@ -25880,7 +25973,7 @@ __int64 hkbInternal_hks_StructInst_ensureBackTableForStringInsert(__int64 obj, l
     __int64 value4;
     __int64 result = *(__int64*)(obj + 0x28);
     if (result == 0) {
-        ptr = *(__int64*)(obj + 0x18);
+        ptr = reinterpret_cast<hkbInternal::hks::StructInst*>(obj)->m_slotStorage_1;
         if (*(int*)(ptr + 0xc) == (int)(unsigned int)result) {
             hkbInternal_hksi_luaL_error(reinterpret_cast<__int64>(s), (__int64)"Key '%s' is not defined on instances of structure '%s'.", key + 20, *(__int64*)(ptr + 0x18) + 20);
         }

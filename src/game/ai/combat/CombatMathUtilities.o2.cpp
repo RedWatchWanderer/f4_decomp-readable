@@ -22608,9 +22608,10 @@ struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule
 
@@ -22620,9 +22621,10 @@ struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Cone(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone
 
@@ -22632,9 +22634,10 @@ struct Record { unsigned char unknown[0x1c]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace
 
@@ -22644,9 +22647,10 @@ struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Point(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point
 
@@ -22656,9 +22660,10 @@ struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Sphere(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere
 
@@ -22721,9 +22726,10 @@ struct Record { unsigned char unknown[0x50]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Box_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Box_2
 
@@ -22733,9 +22739,10 @@ struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2
 
@@ -22745,9 +22752,10 @@ struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2
 
@@ -22757,9 +22765,10 @@ struct Record { unsigned char unknown[0x18]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2
 
@@ -22769,9 +22778,10 @@ struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Point_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point_2
 
@@ -22781,9 +22791,10 @@ struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2
 
@@ -22835,9 +22846,10 @@ struct Record { unsigned char unknown[0x40]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box
 
@@ -22847,9 +22859,10 @@ struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule
 
@@ -22859,9 +22872,10 @@ struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone
 
@@ -22871,9 +22885,10 @@ struct Record { unsigned char unknown[0x14]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace
 
@@ -22883,9 +22898,10 @@ struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point
 
@@ -22895,9 +22911,10 @@ struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere
 
