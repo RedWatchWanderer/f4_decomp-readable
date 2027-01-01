@@ -106,7 +106,7 @@ extern uint32_t UserEvents_QActivate_local_static_guard;
 extern uint32_t UserEvents_QAccept_local_static_guard;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
+bool SleepWaitMenu_OnButtonEventRelease(char* self, BSFixedString* arEventName)
 {
     uint32_t value1 = UserEvents_QAccept_local_static_guard;
     if ((value1 & 1) == 0) {
@@ -116,7 +116,7 @@ bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
         atexit_atonexit(atexit_UserEvents_QAccept_AcceptStr);
     }
     char* value6 = UserEvents_QAccept_AcceptStr;
-    char* value7 = *reinterpret_cast<char**>(arEventName);
+    char* value7 = reinterpret_cast<char*&>(arEventName->pData);
     if (value7 != value6) {
         uint32_t value8 = UserEvents_QActivate_local_static_guard;
         if ((value8 & 1) == 0) {
@@ -126,11 +126,11 @@ bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
             atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
         }
         char* value13 = UserEvents_QActivate_ActivateStr;
-        char* value14 = *reinterpret_cast<char**>(arEventName);
+        char* value14 = reinterpret_cast<char*&>(arEventName->pData);
         if (value14 != value13) {
             char* result16 = UserEvents_QCancel();
             char* value17 = *reinterpret_cast<char**>(result16);
-            char* value18 = *reinterpret_cast<char**>(arEventName);
+            char* value18 = reinterpret_cast<char*&>(arEventName->pData);
             if (value18 == value17) {
                 char* value19 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                 char* result20 = InterfaceStrings_QSleepWaitMenu(value17);

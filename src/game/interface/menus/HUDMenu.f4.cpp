@@ -2771,7 +2771,7 @@ void FlashLocationText_ShowLocationText(void* self, const char* text);
 
 bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
 {
-    if (*(void**)(event + 0x18) == HUDCRC32_HDT_SHOW_LOCATION) {
+    if (reinterpret_cast<void*&>(reinterpret_cast<HUDDataBase*>(event)->MessageType) == HUDCRC32_HDT_SHOW_LOCATION) {
         uint8_t* text = event + 0x28;
         BSFixedString locationText(BSFixedStringCS_QString(text));
         bool matched = *&((fields::HUDLocationText *)self)->MostRecentLocationText_pData == locationText.data;

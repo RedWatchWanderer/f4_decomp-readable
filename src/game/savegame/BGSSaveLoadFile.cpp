@@ -58,7 +58,7 @@ BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* apFileNam
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadFile_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x108));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<BGSSaveLoadFile*>(self)->pFile);
     if (value1 != 0) {
         delete reinterpret_cast<NiFile*>(value1);
     }
@@ -141,7 +141,7 @@ bool BGSSaveLoadFile_Open(char* self)
     if (value2 != 0) {
         return true;
     }
-    char* value3 = *reinterpret_cast<char**>((self + 0x108));
+    char* value3 = reinterpret_cast<char*&>(reinterpret_cast<BGSSaveLoadFile*>(self)->pFile);
     char* value4 = *reinterpret_cast<char**>(value3);
     return (*reinterpret_cast<bool (***)(char*, uint32_t, uint32_t)>(value3))[9](value3, 0, 0);
 }
@@ -176,15 +176,15 @@ namespace ns_BGSSaveLoadFile_GetFileSize {
 extern char* pSaveLoadManager;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-uint32_t BGSSaveLoadFile_GetFileSize(char* self)
+uint32_t BGSSaveLoadFile_GetFileSize(BGSSaveLoadFile* self)
 {
     char* value1 = pSaveLoadManager;
     uint8_t value2 = *((value1 + 0x3C));
     if (value2 != 0) {
-        uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x110));
+        uint32_t value5 = self->iSimulatedFileSize;
         return value5;
     }
-    char* value3 = *reinterpret_cast<char**>((self + 0x108));
+    char* value3 = reinterpret_cast<char*&>(self->pFile);
     return reinterpret_cast<NiFile*>(value3)->GetFileSize();
 }
 }   // namespace ns_BGSSaveLoadFile_GetFileSize
@@ -292,7 +292,7 @@ void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* BGSSaveLoadFile_GetFileName(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x108));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<BGSSaveLoadFile*>(self)->pFile);
     if (value1 != 0) {
         return (value1 + 0x6C);
     }
@@ -368,6 +368,7 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t aiDeviceID)
 {
+    fields::BGSSaveLoadFileEntry* pThis = reinterpret_cast<fields::BGSSaveLoadFileEntry*>(self);
     *(uint32_t*)((self + 0x34) + 4) = 0xffffffff; ((fields::BGSSaveLoadFileEntry *)self)->uiSaveGameNumber = 0xffffffff;
     *(uint32_t *)&((fields::BGSSaveLoadFileEntry *)self)->iDeviceID = aiDeviceID;
     *(uint64_t *)&((fields::BGSSaveLoadFileEntry *)self)->pPlayerName = (uint64_t)0;
@@ -388,13 +389,23 @@ uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t 
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (ilength + (uint64_t)1), 0, false);
-    *(uint64_t*)(self) = (uint64_t)allocate;
+    reinterpret_cast<uint64_t&>(pThis->pFileName) = (uint64_t)allocate;
     strcpy_s((char*)allocate, (ilength + (uint64_t)1), (const char*)apFileName);
     return (uint64_t)self;
 }
 
 // @f4 0x140cda780  game/savegame/BGSSaveLoadFile.cpp:146
 namespace ns_BGSSaveLoadFileEntry_dtor {
+struct BGSSaveLoadFileEntry
+{
+    char* pFileName; // +0x0
+    char* pPlayerName; // +0x8
+    char* pPlayerTitle; // +0x10
+    char* pLocation; // +0x18
+    char* pPlayTime; // +0x20
+    char* pRaceName; // +0x28
+};
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -403,38 +414,39 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadFileEntry_dtor(char* self)
 {
+    BGSSaveLoadFileEntry* pThis = reinterpret_cast<BGSSaveLoadFileEntry*>(self);
     int value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = *reinterpret_cast<char**>(self);
+    char* value2 = pThis->pFileName;
     if (value1 != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value2, false);
     int value5 = MemoryManager_Instance_uiinitFence;
-    char* value6 = *reinterpret_cast<char**>((self + 0x20));
+    char* value6 = pThis->pPlayTime;
     if (value5 != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value6, false);
     int value10 = MemoryManager_Instance_uiinitFence;
-    char* value11 = *reinterpret_cast<char**>((self + 0x18));
+    char* value11 = pThis->pLocation;
     if (value10 != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value11, false);
     int value15 = MemoryManager_Instance_uiinitFence;
-    char* value16 = *reinterpret_cast<char**>((self + 0x8));
+    char* value16 = pThis->pPlayerName;
     if (value15 != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value16, false);
     int value20 = MemoryManager_Instance_uiinitFence;
-    char* value21 = *reinterpret_cast<char**>((self + 0x10));
+    char* value21 = pThis->pPlayerTitle;
     if (value20 != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value21, false);
     int value25 = MemoryManager_Instance_uiinitFence;
-    char* value26 = *reinterpret_cast<char**>((self + 0x28));
+    char* value26 = pThis->pRaceName;
     if (value25 != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }

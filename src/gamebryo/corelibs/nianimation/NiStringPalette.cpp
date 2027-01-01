@@ -249,7 +249,7 @@ extern volatile long NiRefObject_ms_uiObjects;
 uint64_t NiStringPalette_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiStringPalette_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(reinterpret_cast<NiStringPalette*>(self)->m_pcBuffer);
     NiFree_NiMemoryDefines(value2);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

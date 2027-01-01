@@ -68,11 +68,11 @@ void* GameScript_FormOrInventoryObj_GetForm(GameScript::FormOrInventoryObj* self
 
 // @f4 0x1412c6540  game/script/BGSGameScriptInventoryObj.cpp:48
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void* GameScript_FormOrInventoryObj_GetContainer(char* self)
+void* GameScript_FormOrInventoryObj_GetContainer(GameScript::FormOrInventoryObj* self)
 {
-    uint16_t value1 = *reinterpret_cast<uint16_t*>((self + 0x8));
+    uint16_t value1 = self->usUniqueID;
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
+        char* value2 = reinterpret_cast<char*&>(self->pFormOrContainer);
         return reinterpret_cast<TESForm*>(value2)->IsReference();
     }
     return 0;

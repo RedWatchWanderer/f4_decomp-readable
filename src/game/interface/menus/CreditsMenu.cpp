@@ -12,6 +12,7 @@
 #include "enums/UI_MESSAGE_RESULTS.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "types/CreditsMenu.h"
 
 // @f4 0x14126a380  game/interface/menus/CreditsMenu.cpp:62
 namespace ns_CreditsMenu_dtor {
@@ -34,13 +35,14 @@ extern unsigned char CreditsMenu_vftable_BSInputEventUser[];
 
 uint64_t CreditsMenu_dtor(uint64_t self)
 {
+    CreditsMenu* pThis = reinterpret_cast<CreditsMenu*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_SWFToCodeFunctionHandler);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_BSInputEventUser);
     const uint64_t callResult1 = InterfaceStrings_QMainMenu();
     BSUIMessageData_SendUIBoolMessage(callResult1, UIMT_UPDATE, 1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
+    const uint64_t value5 = reinterpret_cast<const uint64_t&>(pThis->pBackground);
     if (value5 == 0) {
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+        const uint64_t value6 = reinterpret_cast<const uint64_t&>(pThis->pCreditsContainer);
         if (value6 == 0) {
             return GameMenuBase_dtor(self);
         }
@@ -50,7 +52,7 @@ uint64_t CreditsMenu_dtor(uint64_t self)
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
     const uint64_t callResult3 = reinterpret_cast<BSGFxShaderFXTarget*>(value5)->Invoke(1);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    const uint64_t value8 = reinterpret_cast<const uint64_t&>(pThis->pCreditsContainer);
     if (value8 == 0) {
         return GameMenuBase_dtor(self);
     }

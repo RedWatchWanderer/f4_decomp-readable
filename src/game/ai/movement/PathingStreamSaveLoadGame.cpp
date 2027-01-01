@@ -25,6 +25,7 @@
 #include "enums/BSCRC32.h"
 #include "types/BSPathingRequest.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution.h"
+#include "types/PathingStreamSaveGame.h"
 
 // @f4 0x140f3fa20  game/ai/movement/PathingStreamSaveLoadGame.cpp:38
 namespace ns_PathingStreamLoadGame_ctor {
@@ -771,9 +772,9 @@ bool PathingStreamSaveGame::PathingStreamSaveGame_DoWrite_float(float aFloat)
 void BGSSaveGameBuffer_SaveFormID(char*, void*, uint32_t);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
-uint8_t PathingStreamSaveGame_DoWriteNumericID(char* self, void* arRetID)
+uint8_t PathingStreamSaveGame_DoWriteNumericID(PathingStreamSaveGame* self, void* arRetID)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x8));
+    char* v1 = reinterpret_cast<char*&>(self->apSaveGameBuffer);
     BGSSaveGameBuffer_SaveFormID(v1, arRetID, 0);
     return 1;
 }
@@ -782,10 +783,10 @@ uint8_t PathingStreamSaveGame_DoWriteNumericID(char* self, void* arRetID)
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t BGSSaveGameBuffer_SaveString(uint64_t, uint64_t, uint32_t);
 
-uint8_t PathingStreamSaveGame_DoWrite_BSFixedString(uint64_t self, uint64_t arText)
+uint8_t PathingStreamSaveGame_DoWrite_BSFixedString(PathingStreamSaveGame* self, uint64_t arText)
 {
     const uint64_t callResult1 = BSFixedString_QString(arText);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->apSaveGameBuffer);
     BGSSaveGameBuffer_SaveString(value2, callResult1, 0);
     return 1;
 }

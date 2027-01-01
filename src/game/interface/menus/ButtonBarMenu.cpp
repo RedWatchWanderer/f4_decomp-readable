@@ -280,12 +280,18 @@ void ButtonHintData::SetButtonText()
 }   // namespace ns_ButtonHintData_SetButtonText
 
 // @f4 0x140b050d0  game/interface/menus/ButtonBarMenu.cpp:298
+struct ButtonHintData
+{
+    char pad0[0x91];
+    char bButtonDisabled; // +0x91
+};
+
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ButtonHintData_SetButtonDisabled(char* self, uint8_t abDisabled)
 {
-    *((self + 0x91)) = abDisabled;
+    reinterpret_cast<ButtonHintData*>(self)->bButtonDisabled = abDisabled;
     BSGFxObject_SetMemberBool(self, "ButtonDisabled", abDisabled);
 }
 
@@ -748,6 +754,14 @@ ButtonBarMenu::ButtonBarMenu()
 }   // namespace ns_ButtonBarMenu_ctor
 
 // @f4 0x140b05de0  game/interface/menus/ButtonBarMenu.cpp:89
+struct ButtonHintDataVector
+{
+    uint64_t pObjectInterface; // +0x0
+    char pad8[0x8];
+    uint64_t mValue; // +0x10
+    unsigned __int64 DataAux; // +0x18
+};
+
 uint64_t BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(uint64_t, uint32_t, float);
 uint64_t ButtonHintDataVector_SetSourceButtons(uint64_t, uint64_t);
 uint64_t BSGFxObject_Invoke_uint(uint64_t, uint64_t, uint32_t, uint64_t, uint32_t);
@@ -765,6 +779,7 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     };
     LocalHelperState1 localState1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
+    ButtonHintDataVector* pButtonHintDataVector = reinterpret_cast<ButtonHintDataVector*>(value1);
     const float value2 = 1.0f;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arSourceButtonBar + 0xa8);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x90);
@@ -773,9 +788,9 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     localState1.value1 = 0;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     localState1.value2 = value8;
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
+    const uint64_t value10 = pButtonHintDataVector->mValue;
     localState1.value3 = value10;
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
+    const uint64_t value12 = pButtonHintDataVector->DataAux;
     localState1.value4 = value12;
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     if ((static_cast<uint8_t>((value14 >> 6)) & 1) == 0) {
@@ -791,7 +806,7 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
         const uint64_t callResult4 = Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value20, reinterpret_cast<uintptr_t>(&localState1), value32);
         return;
     }
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value15 = pButtonHintDataVector->pObjectInterface;
     localState1.value1 = value15;
     const uint64_t callResult3 = Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(value15, reinterpret_cast<uintptr_t>(&localState1), value10);
     const uint64_t value18 = *reinterpret_cast<const uint64_t*>(self + 0x90);

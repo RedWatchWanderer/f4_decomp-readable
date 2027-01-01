@@ -1858,15 +1858,21 @@ void PipboyManager::HandleEvent(const ThumbstickEvent* apEvent)
 
 // @f4 0x140c203b0  game/interface/PipboyManager.cpp:1076
 namespace ns_PipboyManager_HandleEvent_ButtonEvent {
+struct PipboyManager
+{
+    char pad0[0x38];
+    uint64_t spDebugModeGeom; // +0x38
+};
+
 typedef uint64_t (*MemberCallback_1d)(uint64_t);
 typedef uint64_t (*MemberCallback_3e)(uint64_t, uint64_t);
 
 uint64_t PipboyManager_HandleEvent(uint64_t self, layout::ButtonEvent* apEvent)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    const uint64_t value151 = reinterpret_cast<PipboyManager*>(self)->spDebugModeGeom;
     const uint64_t callResult291 = (*reinterpret_cast<const MemberCallback_1d*>(value151 + 0x8))((self + 0x38));
     if (static_cast<uint8_t>(callResult291) != 0) {
-        const uint64_t value361 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+        const uint64_t value361 = reinterpret_cast<PipboyManager*>(self)->spDebugModeGeom;
         return (*reinterpret_cast<const MemberCallback_3e*>(value361 + 0x40))(self + 0x38, reinterpret_cast<uint64_t>(apEvent));
     } else {
         const uint8_t value661 = *reinterpret_cast<const uint8_t*>(self + 0x1bc);
@@ -2380,11 +2386,11 @@ namespace ns_PipboyManager_GetLoadMenuImmediate {
 char* InterfaceStrings_QPipboyMenu();
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-bool PipboyManager_GetLoadMenuImmediate(char* self, char* arMenuName)
+bool PipboyManager_GetLoadMenuImmediate(char* self, BSFixedString* arMenuName)
 {
     char* result1 = InterfaceStrings_QPipboyMenu();
     char* value2 = *reinterpret_cast<char**>(result1);
-    char* value3 = *reinterpret_cast<char**>(arMenuName);
+    char* value3 = reinterpret_cast<char*&>(arMenuName->pData);
     bool value4 = value3 == value2;
     return value4;
 }

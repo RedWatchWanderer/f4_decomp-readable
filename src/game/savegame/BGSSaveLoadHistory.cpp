@@ -22,6 +22,12 @@
 #include "BSTArray.inl"
 
 // @f4 0x140ce9b70  game/savegame/BGSSaveLoadHistory.cpp:20
+struct BGSSaveLoadHistory
+{
+    char pad0[0x8];
+    unsigned int Notes_iAllocSize; // +0x8
+};
+
 void BSTArrayHeapAllocator_ctor();
 void BSTArrayBase_ctor(char*);
 void BSTArrayBase_SetAllocSize(char*, void*, uint32_t, uint32_t, uint32_t);
@@ -40,7 +46,7 @@ char* BGSSaveLoadHistory_ctor(char* self)
     BSTArrayBase_ctor((self + 0x10));
     uint8_t value3 = bUseSaveGameHistory_uValue_str;
     if (value3 != 0) {
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((self + 0x8));
+        uint32_t value4 = reinterpret_cast<BGSSaveLoadHistory*>(self)->Notes_iAllocSize;
         out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         out1.f8 = self;
         BSTArrayBase_SetAllocSize((self + 0x10), &out1, value4, 0x40, 0x8);

@@ -164,6 +164,14 @@ void* DispelEffect_Instantiate(void* a, void* b, void* c) {
 }
 
 // @f4 0x140c5c320  game/magic/DispelEffect.cpp:37
+namespace ActiveEffectFactory
+{
+struct CheckTargetArgs
+{
+    char* pTarget; // +0x0
+};
+}
+
 char* RTDynamicCast(char*, uint32_t, char*, char*, uint32_t);
 extern char Actor_RTTI_Type_Descriptor[];
 extern char MagicTarget_RTTI_Type_Descriptor[];
@@ -171,7 +179,7 @@ extern char MagicTarget_RTTI_Type_Descriptor[];
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool CheckDispelEffectTarget(char* arArgs)
 {
-    char* value1 = *reinterpret_cast<char**>(arArgs);
+    char* value1 = reinterpret_cast<ActiveEffectFactory::CheckTargetArgs*>(arArgs)->pTarget;
     char* result2 = RTDynamicCast(value1, 0, MagicTarget_RTTI_Type_Descriptor, Actor_RTTI_Type_Descriptor, 0);
     bool value3 = result2 != 0;
     return value3;

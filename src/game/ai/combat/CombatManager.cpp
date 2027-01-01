@@ -53,6 +53,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "fields/CombatManager.h"
 
 // @f4 0x141083fd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -175,7 +176,7 @@ uint64_t CombatManager_dtor(uint64_t self)
 {
     CombatManager_ClearData();
     CombatMathUtilities_Shutdown();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value3 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::CombatManager*>(self)->CombatGroups_m_pBase);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_vftable);
     const uint64_t callResult3 = NiFree_NiMemoryDefines(value3);
     BSTSingletonSDMBase_pinstanceS_CombatManager = 0;
@@ -1937,9 +1938,9 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
     unsigned int t16;
     v1008 = (unsigned int)0;
     v1011 = (unsigned int)(v1008);
-    if ((unsigned short)(v1008) < *(unsigned short*)((char*)(self) + 26)) {
+    if ((unsigned short)(v1008) < reinterpret_cast<fields::CombatManager*>(self)->CombatGroups_m_usSize) {
         do {
-            v1012 = *(__int64*)((char*)(self) + 16);
+            v1012 = reinterpret_cast<__int64&>(reinterpret_cast<fields::CombatManager*>(self)->CombatGroups_m_pBase);
             v1013 = v1011;
             v1014 = *(__int64*)((char*)(v1012) + (v1013)*8);
             if (v1014 != (__int64)0) {

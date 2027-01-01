@@ -141,29 +141,30 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 uint64_t ReferenceEffect_dtor(uint64_t self)
 {
+    ReferenceEffect* pThis = reinterpret_cast<ReferenceEffect*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ReferenceEffect_vftable);
     const uint32_t value2 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(self + 0x38) = value2;
+    reinterpret_cast<uint32_t&>(pThis->hTarget) = value2;
     const uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(self + 0x3c) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    reinterpret_cast<uint32_t&>(pThis->hAimAtTarget) = value4;
+    const uint64_t value6 = reinterpret_cast<const uint64_t&>(pThis->pController);
     if (value6 == 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+        reinterpret_cast<uint64_t&>(pThis->pController) = 0;
         return BSTempEffect_dtor(self);
     }
     reinterpret_cast<ReferenceEffectController*>(value6)->RemoveHitEffect(self);
-    const uint8_t value9 = *reinterpret_cast<const uint8_t*>(self + 0x41);
+    const uint8_t value9 = pThis->bOwnController;
     if (value9 == 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+        reinterpret_cast<uint64_t&>(pThis->pController) = 0;
         return BSTempEffect_dtor(self);
     }
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t value10 = reinterpret_cast<const uint64_t&>(pThis->pController);
     if (value10 == 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+        reinterpret_cast<uint64_t&>(pThis->pController) = 0;
         return BSTempEffect_dtor(self);
     }
     delete reinterpret_cast<DispatchInterface_4e*>(value10);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+    reinterpret_cast<uint64_t&>(pThis->pController) = 0;
     return BSTempEffect_dtor(self);
 }
 }   // namespace ns_ReferenceEffect_dtor
@@ -206,8 +207,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 bool ReferenceEffect_InitializeBipedAnimHitEffect(char* apEffect)
 {
     char* value1 = *reinterpret_cast<char**>(apEffect);
-    *reinterpret_cast<uint32_t*>((apEffect + 0x10)) = 0xBF800000;
-    *((apEffect + 0x41)) = 1;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<ReferenceEffect*>(apEffect)->fLifetime) = 0xBF800000;
+    reinterpret_cast<ReferenceEffect*>(apEffect)->bOwnController = 1;
     uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(apEffect))[58](apEffect);
     if (result2 != 0) {
         char* value3 = BSTSingletonSDMBase_pinstanceS_ProcessLists;

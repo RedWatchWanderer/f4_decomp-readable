@@ -155,16 +155,22 @@ Target* Object::NightEyeEffect_Start()
 }
 
 // @f4 0x140c76f50  game/magic/NightEyeEffect.cpp:69
+struct NightEyeEffect
+{
+    char pad0[0x58];
+    char* pTarget; // +0x58
+};
+
 void ValueModifierEffect_Finish();
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void NightEyeEffect_Finish(char* self)
 {
     ValueModifierEffect_Finish();
-    char* value2 = *reinterpret_cast<char**>((self + 0x58));
+    char* value2 = reinterpret_cast<NightEyeEffect*>(self)->pTarget;
     char* result4 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value2)->GetTargetStatsObject());
     if (result4 != 0) {
-        char* value5 = *reinterpret_cast<char**>((self + 0x58));
+        char* value5 = reinterpret_cast<NightEyeEffect*>(self)->pTarget;
         reinterpret_cast<MagicTarget*>(value5)->GetTargetStatsObject();
     }
 }

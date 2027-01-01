@@ -104,7 +104,7 @@ void ActiveEffect_ClearTargetImpl(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ScriptEffect_ClearTargetImpl(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0xA0));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<ScriptEffect*>(self)->pEffectLocals);
     if (value1 != 0) {
         ScriptLocals_dtor(value1);
         int value3 = MemoryManager_Instance_uiinitFence;

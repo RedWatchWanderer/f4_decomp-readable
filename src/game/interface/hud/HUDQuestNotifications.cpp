@@ -40,6 +40,14 @@ template <class L, class R> struct ArrayEqualFunctor;
 class ObjectivesInWayOfXP;
 
 // @f4 0x140a83b30  game/interface/hud/HUDQuestNotifications.cpp:33
+struct HUDQuestVaultBoy
+{
+    char pad0[0xE8];
+    float fFadePerSecond; // +0xE8
+    char padEC[0x34];
+    uint8_t QueueUnloadSwfAfterFadeOut; // +0x120
+};
+
 uint64_t nsHUDModes_QQuestUpdateModesA();
 uint64_t HUDComponentBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSTValueEventSink_HUDQuestVaultBoySwfName_ctor(uint64_t);
@@ -56,10 +64,10 @@ uint64_t HUDQuestVaultBoy_ctor(uint64_t self, uint64_t arFlashObject, uint64_t a
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HUDQuestVaultBoy_vftable_BSGFxDisplayObject);
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(HUDQuestVaultBoy_vftable_BSTEventSink);
     BSTValueEventSink_HUDQuestVaultBoySwfName_ctor(self + 0xf8);
-    *reinterpret_cast<uint8_t*>(self + 0x120) = 0;
+    reinterpret_cast<HUDQuestVaultBoy*>(self)->QueueUnloadSwfAfterFadeOut = 0;
     HUDComponentBase_DisableWidgetDisplay(self);
     const float value8 = fQuestFadePerSecond_uValue_str;
-    *reinterpret_cast<float*>(self + 0xe8) = value8;
+    reinterpret_cast<HUDQuestVaultBoy*>(self)->fFadePerSecond = value8;
     return self;
 }
 

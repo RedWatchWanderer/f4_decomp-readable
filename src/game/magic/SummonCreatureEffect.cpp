@@ -45,6 +45,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "fields/SummonCreatureEffect.h"
 
 // @f4 0x140c85120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call {
@@ -161,7 +162,7 @@ void SummonCreatureEffect_ClearTargetImpl(char* self)
     if (value1 != 0) {
         *reinterpret_cast<char**>((value1 + 0x30)) = 0;
     }
-    char* value2 = *reinterpret_cast<char**>((self + 0x58));
+    char* value2 = reinterpret_cast<char*&>(reinterpret_cast<fields::SummonCreatureEffect*>(self)->pTarget);
     if (value2 != 0) {
         reinterpret_cast<MagicTarget*>(value2)->InvalidateCommandedActorEffect(reinterpret_cast<ActiveEffect*>(self));
     }
@@ -312,7 +313,7 @@ void SummonCreatureEffect_Finish(__int64 self)
     unsigned int t39;
     int count;
     v1004 = self;
-    v1005 = *(__int64*)((char*)(self) + 88);
+    v1005 = reinterpret_cast<__int64&>(reinterpret_cast<fields::SummonCreatureEffect*>(self)->pTarget);
     if (v1005 != (__int64)0) {
         targetAsActor = MagicTarget_GetTargetAsActor(v1005);
         v1019 = targetAsActor;
@@ -2674,9 +2675,10 @@ void Object::NiPointer_SummonPlacementEffect_Release(SummonPlacementEffect* apOb
 // @f4 0x140c87d80  game/magic/SummonCreatureEffect.h:62
 // src: PDB 1.10.155 name SummonCreatureEffect::SetLocation; description (ours): copies the observed fields in order.
 void SummonCreatureEffect_SetLocation(uint32_t* dest, const uint32_t* arLocation) {
-    dest[38] = arLocation[0];
-    dest[39] = arLocation[1];
-    dest[40] = arLocation[2];
+    fields::SummonCreatureEffect* pThis = reinterpret_cast<fields::SummonCreatureEffect*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->AppearLocation_x) = arLocation[0];
+    reinterpret_cast<uint32_t&>(pThis->AppearLocation_y) = arLocation[1];
+    reinterpret_cast<uint32_t&>(pThis->AppearLocation_z) = arLocation[2];
 }
 
 // @f4 0x142a98c70  bsmain/bspointerhandlemanager.h:615

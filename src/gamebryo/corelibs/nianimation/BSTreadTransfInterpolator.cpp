@@ -199,12 +199,13 @@ uint64_t *
 BSTreadTransfInterpolator_ctor_uint(uint64_t *self,uint32_t auiNumLinks,uint64_t apLinks,int64_t apLerpData)
 
 {
+  fields::BSTreadTransfInterpolator* pThis = reinterpret_cast<fields::BSTreadTransfInterpolator*>(self);
   NiKeyBasedInterpolator_ctor();
   *self = (uint64_t)BSTreadTransfInterpolator_vftable;
-  self[3] = apLinks;
+  reinterpret_cast<uint64_t&>(pThis->Links) = apLinks;
   *(uint64_t *)((int64_t)self + 0x24) = 0;
   ((fields::BSTreadTransfInterpolator *)self)->uiLastLerpIdx = 0;
-  *(uint32_t *)(self + 4) = auiNumLinks;
+  pThis->uiNumLinks = auiNumLinks;
   self[6] = apLerpData;
   if (apLerpData != 0) {
         _InterlockedIncrement((long *)((int *)(apLerpData + 8)));

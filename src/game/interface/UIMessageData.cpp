@@ -28,6 +28,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTEventSource.inl"
+#include "types/FaderData.h"
 
 // @f4 0x1412b92a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UIMessageData_lambda_3917b636_operator_call {
@@ -932,7 +933,7 @@ extern char IUIMessageData_vftable[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void FaderData_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<FaderData*>(self)->spCallback);
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
         if (interlockedDecrement == 0) {

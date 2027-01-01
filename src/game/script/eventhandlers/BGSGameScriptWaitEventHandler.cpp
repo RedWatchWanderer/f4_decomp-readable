@@ -128,6 +128,15 @@ void* GameScript_WaitEventHandler_ctor(WaitEventHandler* self)
 
 // @f4 0x14147f8e0  game/script/eventhandlers/BGSGameScriptWaitEventHandler.cpp:41
 namespace ns_GameScript_WaitEventHandler_dtor {
+namespace GameScript
+{
+struct WaitEventHandler
+{
+    char pad0[0x18];
+    uint64_t spVM; // +0x18
+};
+}
+
 uint64_t BSTArray_Clear_BSScript_Object(uint64_t, uint8_t);
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
@@ -150,7 +159,7 @@ uint64_t GameScript_WaitEventHandler_dtor(uint64_t self)
     BSTArray_Clear_BSScript_Object((self + 0x28), 1);
     BSTArrayBase_dtor(self + 0x38);
     BSTArrayHeapAllocator_dtor(self + 0x28);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value6 = reinterpret_cast<GameScript::WaitEventHandler*>(self)->spVM;
     if (value6 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);

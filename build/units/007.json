@@ -79698,7 +79698,7 @@
 },
 {
 "address":"0x141c48320",
-"symbol":"?NiStreamLoadBinary_BSAnimNote_AnimNoteType@ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType@@YAXPEADPEAX@Z",
+"symbol":"?NiStreamLoadBinary_BSAnimNote_AnimNoteType@ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType@@YAXPEAVNiStream@@PEAX@Z",
 "size":38
 },
 {
@@ -81567,12 +81567,12 @@
 },
 {
 "address":"0x141c48a60",
-"symbol":"?NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM@ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM@@YAXPEADPEAX@Z",
+"symbol":"?NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM@ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM@@YAXPEAVNiStream@@PEAX@Z",
 "size":38
 },
 {
 "address":"0x141c48a90",
-"symbol":"?NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE@ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE@@YAXPEADPEAX@Z",
+"symbol":"?NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE@ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE@@YAXPEAVNiStream@@PEAX@Z",
 "size":38
 },
 {
@@ -82687,7 +82687,7 @@
 },
 {
 "address":"0x141c1aae0",
-"symbol":"?BSMultiTargetTreadTransfController_GetInterpolatorTarget@@YA_K_K0@Z",
+"symbol":"?BSMultiTargetTreadTransfController_GetInterpolatorTarget@@YA_KPEAVBSMultiTargetTreadTransfController@@_K@Z",
 "size":16
 },
 {
@@ -91924,7 +91924,7 @@
 },
 {
 "address":"0x141c25030",
-"symbol":"?NiBlendInterpolator_GetUpdateTimeForItem@@YAE_K00@Z",
+"symbol":"?NiBlendInterpolator_GetUpdateTimeForItem@@YAEPEAVNiBlendInterpolator@@_K1@Z",
 "size":47
 },
 {
@@ -97936,7 +97936,7 @@
 "functions":[
 {
 "address":"0x141c35240",
-"symbol":"?NiBSplineData_LoadBinary@ns_NiBSplineData_LoadBinary@@YAX_J0@Z",
+"symbol":"?NiBSplineData_LoadBinary@ns_NiBSplineData_LoadBinary@@YAX_JPEAVNiStream@@@Z",
 "size":218
 },
 {
@@ -102828,7 +102828,7 @@
 },
 {
 "address":"0x141c0c270",
-"symbol":"?NiControllerManager_LoadBinary@@YAX_K0@Z",
+"symbol":"?NiControllerManager_LoadBinary@@YAXPEAVNiControllerManager@@_K@Z",
 "size":148
 },
 {
@@ -104843,7 +104843,7 @@
 },
 {
 "address":"0x141c1a1a0",
-"symbol":"?NiTextKeyMatch_IsKeyMatch@@YAE_K0@Z",
+"symbol":"?NiTextKeyMatch_IsKeyMatch@@YAE_KPEAVBSFixedString@@@Z",
 "size":36
 },
 {
@@ -134127,7 +134127,7 @@
 },
 {
 "address":"0x141c26cc0",
-"symbol":"?NiTransformInterpolator_SetPoseTranslate@@YAX_K0@Z",
+"symbol":"?NiTransformInterpolator_SetPoseTranslate@@YAX_KPEAVNiPoint3@@@Z",
 "size":41
 },
 {

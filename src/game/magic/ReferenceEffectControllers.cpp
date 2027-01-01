@@ -782,7 +782,7 @@ bool OwnedController_GetManagerHandlesSaveLoad(const OwnedController*)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* OwnedController_GetAttachRoot(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<OwnedController*>(self)->spAttachRootOverride);
     if (value1 == 0) {
         char* result3 = reinterpret_cast<char*>(reinterpret_cast<OwnedController*>(self)->GetTargetReference());
         if (result3 != 0) {
@@ -1008,12 +1008,12 @@ void OwnedCameraEffectController_LoadGame(char* self, char* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (self + 0x28), 1, 1);
     OwnedController_LoadGame(self, apLoadGameBuffer);
     char* value3 = Main_spWeatherRoot;
-    char* value4 = *reinterpret_cast<char**>((self + 0x18));
+    char* value4 = reinterpret_cast<char*&>(reinterpret_cast<OwnedCameraEffectController*>(self)->spAttachRootOverride);
     if (value4 != value3) {
         if (value3 != 0) {
             long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
         }
-        *reinterpret_cast<char**>((self + 0x18)) = value3;
+        reinterpret_cast<char*&>(reinterpret_cast<OwnedCameraEffectController*>(self)->spAttachRootOverride) = value3;
         if (value4 != 0) {
             reinterpret_cast<NiRefObject*>(value4)->DecRefCount();
         }

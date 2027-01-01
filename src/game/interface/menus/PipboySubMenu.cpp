@@ -13,6 +13,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140b9fef0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboySubMenu_lambda_3917b636_operator_call {
@@ -77,6 +78,12 @@ PipboySubMenu::PipboySubMenu(void* arDataObj, void* arMenuObj) throw()
 
 // @f4 0x140b9ffb0  game/interface/menus/PipboySubMenu.cpp:39
 namespace ns_PipboySubMenu_InvalidateData {
+struct PipboySubMenu
+{
+    char pad0[0x10];
+    char* rMenuObj; // +0x10
+};
+
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -85,10 +92,10 @@ void PipboySubMenu_InvalidateData(char* self)
 {
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x44;
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
+    char* value2 = reinterpret_cast<PipboySubMenu*>(self)->rMenuObj;
     uint32_t value3 = *reinterpret_cast<uint32_t*>((value2 + 0x8));
-    char* value4 = *reinterpret_cast<char**>((value2 + 0x10));
-    char* value5 = *reinterpret_cast<char**>(value2);
+    char* value4 = reinterpret_cast<char*&>(reinterpret_cast<Scaleform::GFx::Value*>(value2)->mValue);
+    char* value5 = reinterpret_cast<char*&>(reinterpret_cast<Scaleform::GFx::Value*>(value2)->pObjectInterface);
     uint32_t value6 = value3 & 0x8f;
     bool value7 = value6 == 0xA;
     Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "InvalidateData", 0, 0, value7);

@@ -81,6 +81,14 @@ bool ScopeMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 
 // @f4 0x140bb7160  game/interface/menus/ScopeMenu.cpp:257
 namespace ns_ScopeMenu_dtor {
+struct ScopeMenu
+{
+    char pad0[0xE0];
+    char* spFadeCallback; // +0xE0
+    char* spInputLayer; // +0xE8
+    char* spImageSpaceMod; // +0xF0
+};
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -99,6 +107,7 @@ extern char* pPlayer;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenu_dtor(char* self)
 {
+    ScopeMenu* pThis = reinterpret_cast<ScopeMenu*>(self);
     *reinterpret_cast<char**>(((self + 0x48) - 0x48)) = ScopeMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>(((self + 0x48) - 0x38)) = ScopeMenu_vftable_BSInputEventUser;
     char* value1 = pPlayer;
@@ -108,20 +117,20 @@ void ScopeMenu_dtor(char* self)
         Interface3D_Renderer_Disable(result2);
         Interface3D_Renderer_Release(result2);
     }
-    char* value6 = *reinterpret_cast<char**>((self + 0xF0));
+    char* value6 = pThis->spImageSpaceMod;
     if (value6 != 0) {
         ImageSpaceModifierInstance_Stop(value6);
-        char* value8 = *reinterpret_cast<char**>((self + 0xF0));
+        char* value8 = pThis->spImageSpaceMod;
         if (value8 != 0) {
-            *reinterpret_cast<char**>((self + 0xF0)) = 0;
+            pThis->spImageSpaceMod = 0;
             reinterpret_cast<NiRefObject*>(value8)->DecRefCount();
         }
     }
-    char* value15 = *reinterpret_cast<char**>((self + 0xF0));
+    char* value15 = pThis->spImageSpaceMod;
     if (value15 != 0) {
         reinterpret_cast<NiRefObject*>(value15)->DecRefCount();
     }
-    char* value21 = *reinterpret_cast<char**>((self + 0xE8));
+    char* value21 = pThis->spInputLayer;
     if (value21 != 0) {
         uint32_t result22 = BSInputEnableLayer_DecRef(value21);
         if (result22 == 0) {
@@ -132,7 +141,7 @@ void ScopeMenu_dtor(char* self)
             MemoryManager_Instance_cbuffer.Deallocate(value21, false);
         }
     }
-    char* value29 = *reinterpret_cast<char**>((self + 0xE0));
+    char* value29 = pThis->spFadeCallback;
     if (value29 != 0) {
         long interlockedDecrement3 = _InterlockedDecrement(reinterpret_cast<long*>((value29 + 0x8)));
         if (interlockedDecrement3 == 0) {
@@ -924,13 +933,22 @@ ScopeMenuUtil::FadeCallback::FadeCallback(void* arMenu)
 
 // @f4 0x140bb7ee0
 namespace ns_ScopeMenuUtil_FadeCallback_dtor {
+namespace ScopeMenuUtil
+{
+struct FadeCallback
+{
+    char pad0[0x18];
+    char* spMenu; // +0x18
+};
+}
+
 void Scaleform_RefCountImpl_Release(char*);
 extern char IFadeDoneCallback_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenuUtil_FadeCallback_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
+    char* value1 = reinterpret_cast<ScopeMenuUtil::FadeCallback*>(self)->spMenu;
     if (value1 != 0) {
         Scaleform_RefCountImpl_Release(value1);
     }

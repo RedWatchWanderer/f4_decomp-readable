@@ -5,6 +5,7 @@
 #include <string.h>
 #include "types/BGSSaveLoadFile.h"
 #include "enums/BSStorageDefs.h"
+#include "types/LoadStorageWrapper.h"
 
 // @f4 0x140d0a4a0  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:33
 namespace ns_SaveStorageWrapper_dtor {
@@ -279,9 +280,9 @@ unsigned int LoadStorageWrapper_Seek(const LoadStorageWrapper*)
 char* BGSSaveLoadFile_Read(char*, char*, char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-uint32_t LoadStorageWrapper_Read(char* self, char* auiNumBytes, char* aucBytes)
+uint32_t LoadStorageWrapper_Read(LoadStorageWrapper* self, char* auiNumBytes, char* aucBytes)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x20));
+    char* value1 = reinterpret_cast<char*&>(self->rFile);
     char* result2 = BGSSaveLoadFile_Read(value1, aucBytes, auiNumBytes);
     bool value3 = result2 != auiNumBytes;
     return value3;

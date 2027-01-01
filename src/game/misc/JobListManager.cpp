@@ -1409,6 +1409,17 @@ void JobListManager_SetThreadStageJob(void)
 
 // @f4 0x140cbdf50  game/misc/JobListManager.cpp:1232
 namespace ns_JobListManager_PlayerClothFilter {
+namespace BSClothUtils
+{
+struct BSTransformSet
+{
+    char pad0[0x88];
+    uint64_t BoneMap_pBuffer; // +0x88
+    char pad90[0xF8];
+    unsigned int uiRootIdx; // +0x188
+};
+}
+
 uint64_t TESObjectREFR_FindReferenceFor3D(uint64_t);
 
 extern uint64_t pPlayer;
@@ -1417,9 +1428,9 @@ bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 {
     bool bplayerCloth;
     if (apTransformSet != 0) {
-        const uint32_t value121 = *reinterpret_cast<const uint32_t*>(apTransformSet + 0x188);
+        const uint32_t value121 = reinterpret_cast<BSClothUtils::BSTransformSet*>(apTransformSet)->uiRootIdx;
         if (value121 != 0xffffffffu) {
-            const uint64_t value231 = *reinterpret_cast<const uint64_t*>(apTransformSet + 0x88);
+            const uint64_t value231 = reinterpret_cast<BSClothUtils::BSTransformSet*>(apTransformSet)->BoneMap_pBuffer;
             const uint64_t value351 = pPlayer;
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value231 + (static_cast<uint64_t>(value121) * 8));
             const uint64_t callResult461 = TESObjectREFR_FindReferenceFor3D(value421);
@@ -1900,13 +1911,22 @@ void std_unique_ptr_dtor_JobListManager(std_unique_ptr_JobListManager_ManagerJL*
 
 // @f4 0x140cbf7c0
 namespace ns_JobListManager_ManagerJL_dtor {
+namespace JobListManager
+{
+struct ManagerJL
+{
+    char pad0[0x8];
+    char* JobsDone; // +0x8
+};
+}
+
 void BSJobs_JobList_dtor(char*);
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void JobListManager_ManagerJL_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    char* value1 = reinterpret_cast<JobListManager::ManagerJL*>(self)->JobsDone;
     reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
     BSJobs_JobList_dtor(self);
 }
@@ -1914,6 +1934,16 @@ void JobListManager_ManagerJL_dtor(char* self)
 
 // @f4 0x140cbf7e0  game/misc/JobListManager.cpp:178
 namespace ns_JobListManager_ServingThread_dtor {
+namespace JobListManager
+{
+struct ServingThread
+{
+    char pad0[0x58];
+    char* NewWork; // +0x58
+    char* WorkDone; // +0x60
+};
+}
+
 void BSThread_dtor(char*);
 extern char JobListManager_ServingThread_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_JobListManager;
@@ -1923,9 +1953,9 @@ extern void* imp_CloseHandle;
 void JobListManager_ServingThread_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = JobListManager_ServingThread_vftable;
-    char* value1 = *reinterpret_cast<char**>((self + 0x60));
+    char* value1 = reinterpret_cast<JobListManager::ServingThread*>(self)->WorkDone;
     reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
-    char* value3 = *reinterpret_cast<char**>((self + 0x58));
+    char* value3 = reinterpret_cast<JobListManager::ServingThread*>(self)->NewWork;
     reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value3);
     BSTSingletonSDMBase_pinstanceS_JobListManager = 0;
     BSThread_dtor(self);
@@ -2706,6 +2736,15 @@ void JobListManager_ManagerJL_WaitOnEvent(char* self, uint32_t arg1)
 
 // @f4 0x140cc0890  VC/Memory:1442
 namespace ns_std_unique_ptr_Delete_JobListManager {
+namespace JobListManager
+{
+struct ManagerJL
+{
+    char pad0[0x8];
+    char* JobsDone; // +0x8
+};
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer_address;  // the heap manager singleton
@@ -2719,7 +2758,7 @@ void std_unique_ptr_Delete_JobListManager(char* self)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
+        char* value2 = reinterpret_cast<JobListManager::ManagerJL*>(value1)->JobsDone;
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value2);
         BSJobs_JobList_dtor(value1);
         int value5 = MemoryManager_Instance_uiinitFence_address;
@@ -2733,6 +2772,15 @@ void std_unique_ptr_Delete_JobListManager(char* self)
 
 // @f4 0x140cc0970  VC/Memory:1432
 namespace ns_std_unique_ptr_reset_JobListManager {
+namespace JobListManager
+{
+struct ManagerJL
+{
+    char pad0[0x8];
+    char* JobsDone; // +0x8
+};
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer_address;  // the heap manager singleton
@@ -2747,7 +2795,7 @@ void std_unique_ptr_reset_JobListManager(char* self, char* _Ptr)
     char* value1 = *reinterpret_cast<char**>(self);
     if (_Ptr != value1) {
         if (value1 != 0) {
-            char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
+            char* value2 = reinterpret_cast<JobListManager::ManagerJL*>(value1)->JobsDone;
             reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value2);
             BSJobs_JobList_dtor(value1);
             int value5 = MemoryManager_Instance_uiinitFence_address;

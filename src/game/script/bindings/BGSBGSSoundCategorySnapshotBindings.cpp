@@ -400,15 +400,25 @@ void* UnpackScriptForm(const void* akVar) {
 }   // namespace ns_BSScript_TypeTraits_BGSSoundCategorySnapshot_ExtractFromVariable
 
 // @f4 0x1412c8950  bsscript/bsscripttypetraitsfloat.inl:42
+namespace BSScript
+{
+struct StackFrame
+{
+    char* rkParent; // +0x0
+    char pad8[0x30];
+    unsigned int uiSize; // +0x38
+};
+}
+
 char* BSScript_Stack_GetStackFrameVariable(char*, char*, uint32_t, uint32_t);
 uint32_t BSScript_TypeInfo_GetRawType(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 float BSScript_TypeTraits_float_GetFromStackFrame(char* akFrame, uint32_t auiIndex, uint32_t auiPageHint, BSScript::IVirtualMachine& arVM)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
+    uint32_t value1 = reinterpret_cast<BSScript::StackFrame*>(akFrame)->uiSize;
     if (auiIndex < value1) {
-        char* value2 = *reinterpret_cast<char**>(akFrame);
+        char* value2 = reinterpret_cast<BSScript::StackFrame*>(akFrame)->rkParent;
         char* result3 = BSScript_Stack_GetStackFrameVariable(value2, akFrame, auiIndex, auiPageHint);
         uint32_t result4 = BSScript_TypeInfo_GetRawType(result3);
         if (result4 == 4) {

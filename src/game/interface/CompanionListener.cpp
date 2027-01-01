@@ -85,6 +85,12 @@ bool CompanionListener_lambda_4b841932_operator_call(void* context, Entry** aHan
 
 // @f4 0x1409ff8f0  game/interface/CompanionListener.cpp:35
 namespace ns_CompanionListener_UpdatePickRef {
+struct CompanionListener
+{
+    char pad0[0x20];
+    uint8_t _IsEnabled_OptionalValue_AlignedBuffer; // +0x20
+};
+
 enum COMMAND_TYPE {};
 class PlayerCharacter;
 namespace UIUtils { char const * GetHUDTextForCommandOnTarget(COMMAND_TYPE, TESObjectREFR *); }
@@ -147,7 +153,7 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     home_18 = false;
 LAB:
     BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent(self + 0x18,&home_18);
-    if (self[0x20] != (uint8_t)0x0) {
+    if (reinterpret_cast<CompanionListener*>(self)->_IsEnabled_OptionalValue_AlignedBuffer != (uint8_t)0x0) {
         ecommandType = (pPlayer->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4)));
         v12 = ((char *)(UIUtils::GetHUDTextForCommandOnTarget((COMMAND_TYPE)(ecommandType), (TESObjectREFR *)(v4))));
         *(char * *)&((fields::CompanionListener *)self)->pCommandText = v12;

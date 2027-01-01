@@ -371,13 +371,14 @@ public:
 
 void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
 {
-    const uint16_t value231 = *reinterpret_cast<const uint16_t*>(self + 0x12);
+    fields::BSAnimNoteListener* pThis = reinterpret_cast<fields::BSAnimNoteListener*>(self);
+    const uint16_t value231 = pThis->ReceiverA_m_usSize;
     if (static_cast<uint16_t>(0) >= value231) {
         return;
     } else {
         uint32_t loopValue1 = 0;
         for (;;) {
-            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+            const uint64_t value321 = reinterpret_cast<const uint64_t&>(pThis->ReceiverA_m_pBase);
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(loopValue1) * 8));
             const uint32_t value401 = *reinterpret_cast<const uint32_t*>(apNote + 0x10);
             const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361);
@@ -386,7 +387,7 @@ void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
                 const uint64_t value541 = *reinterpret_cast<const uint64_t*>(value471);
                 reinterpret_cast<DispatchInterface_39*>(value471)->Update(apNote);
             }
-            const uint16_t value601 = *reinterpret_cast<const uint16_t*>(self + 0x12);
+            const uint16_t value601 = pThis->ReceiverA_m_usSize;
             loopValue1 = (loopValue1 + 1);
             if (loopValue1 < static_cast<uint32_t>(value601)) {
                 continue;

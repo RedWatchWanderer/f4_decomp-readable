@@ -18,6 +18,7 @@
 #include "layout/NiPointer_NiInterpolator.h"
 #include "layout/NiQuatTransform.h"
 #include "layout/NiQuaternion.h"
+#include "fields/NiTransformInterpolator.h"
 
 // @f4 0x141c26170  gamebryo/corelibs/nianimation/NiTransformController.cpp:139
 namespace ns_NiTransformController_CreateClone {
@@ -783,7 +784,7 @@ uint64_t NiTransformData_ReplaceScaleAnim(uint64_t, uint32_t, uint32_t, uint32_t
 
 void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
 {
-    *reinterpret_cast<float*>(self + 0x34) = fScale;
+    reinterpret_cast<fields::NiTransformInterpolator*>(self)->m_kTransformValue_m_fScale = fScale;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value2 == 0) {
         return;
@@ -794,14 +795,15 @@ void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
 // @f4 0x141c26cc0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:73
 uint64_t NiTransformData_ReplacePosAnim(uint64_t, uint32_t, uint32_t, uint32_t);
 
-void NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTranslate)
+void NiTransformInterpolator_SetPoseTranslate(uint64_t self, NiPoint3* kTranslate)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(kTranslate);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(kTranslate + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(kTranslate + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value5;
+    fields::NiTransformInterpolator* pThis = reinterpret_cast<fields::NiTransformInterpolator*>(self);
+    const uint32_t value1 = reinterpret_cast<const uint32_t&>(kTranslate->x);
+    reinterpret_cast<uint32_t&>(pThis->m_kTransformValue_m_kTranslate_x) = value1;
+    const uint32_t value3 = reinterpret_cast<const uint32_t&>(kTranslate->y);
+    reinterpret_cast<uint32_t&>(pThis->m_kTransformValue_m_kTranslate_y) = value3;
+    const uint32_t value5 = reinterpret_cast<const uint32_t&>(kTranslate->z);
+    reinterpret_cast<uint32_t&>(pThis->m_kTransformValue_m_kTranslate_z) = value5;
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value7 == 0) {
         return;

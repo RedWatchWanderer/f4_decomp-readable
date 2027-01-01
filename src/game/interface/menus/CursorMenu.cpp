@@ -8,6 +8,7 @@
 #include "enums/UserEvents.h"
 #include "types/BSGFxShaderFXTarget.h"
 #include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
+#include "types/CursorMenu.h"
 
 // @f4 0x14126ab10  game/interface/menus/CursorMenu.cpp:28
 namespace ns_CursorMenu_ctor {
@@ -149,7 +150,7 @@ void CursorMenu_dtor(char* self)
     if (value1 != 0) {
         MenuCursor_UnregisterCursor(value1);
     }
-    char* value4 = *reinterpret_cast<char**>((self + 0xE0));
+    char* value4 = reinterpret_cast<char*&>(reinterpret_cast<CursorMenu*>(self)->pCursor_mc);
     if (value4 != 0) {
         delete reinterpret_cast<BSGFxShaderFXTarget*>(value4);
     }
@@ -384,14 +385,15 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 void CursorMenu_UpdateCustomRenderer(uint64_t self, uint64_t apMessageData)
 {
+    CursorMenu* pThis = reinterpret_cast<CursorMenu*>(self);
     if (apMessageData != 0) {
         const uint32_t topMenuFlags = *reinterpret_cast<const uint32_t*>(apMessageData + 0x28);
         if ((topMenuFlags & (1u << 16)) != 0) {
             BSFixedString_operator_assign((self + 0x48), (apMessageData + 0x20));
             if ((topMenuFlags & (1u << 15)) != 0) {
-                *reinterpret_cast<uint32_t*>(self + 0x58) = (*reinterpret_cast<const uint32_t*>(self + 0x58) | 0x8000);
+                pThis->uiMenuFlags = (pThis->uiMenuFlags | 0x8000);
             } else {
-                *reinterpret_cast<uint32_t*>(self + 0x58) = (*reinterpret_cast<const uint32_t*>(self + 0x58) & 0xffff7fffu);
+                pThis->uiMenuFlags = (pThis->uiMenuFlags & 0xffff7fffu);
             }
         }
     }

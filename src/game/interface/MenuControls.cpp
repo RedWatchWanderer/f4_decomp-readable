@@ -358,7 +358,7 @@ void MenuControls_ForcePauseGame(__int64 self)
             v1114 = (__int64)&pauseEvent + (__int64)40;
             v1115 = pause;
             BSFixedString_operator_assign(v1114, v1115);
-            v1129 = *(__int64*)((char*)(self) + 80);
+            v1129 = reinterpret_cast<__int64&>(reinterpret_cast<MenuControls*>(self)->pMenuOpenHandler);
             v1130 = (__int64)&pauseEvent;
             v1131 = *(__int64*)((char*)(v1129));
             ((MenuOpenHandler*)(v1129))->HandleEvent(v1130);

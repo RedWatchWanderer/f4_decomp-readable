@@ -44,6 +44,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "BSTArray.inl"
+#include "types/OpenContainerMenuEventData.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -140,6 +141,14 @@ OpenContainerMenuEventData* OpenContainerMenuEventData::OpenContainerMenuEventDa
 }   // namespace ns_OpenContainerMenuEventData_ctor
 
 // @f4 0x1412636e0  game/interface/menus/ContainerMenu.cpp:77
+struct OpenContainerMenuMessage
+{
+    char pad0[0x18];
+    uint32_t OpenContainerData_hContainerRef; // +0x18
+    char pad1C[0x4];
+    char OpenContainerData_ContainerAnimatingOpen; // +0x20
+};
+
 void UIMessage_ctor(char*);
 extern char OpenContainerMenuMessage_vftable[];
 
@@ -148,12 +157,12 @@ char* OpenContainerMenuMessage_ctor(char* self, char* arOpenContainerData)
 {
     UIMessage_ctor(self);
     *reinterpret_cast<char**>(self) = OpenContainerMenuMessage_vftable;
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(arOpenContainerData);
-    *reinterpret_cast<uint32_t*>((self + 0x18)) = v2;
+    uint32_t v2 = reinterpret_cast<uint32_t&>(reinterpret_cast<OpenContainerMenuEventData*>(arOpenContainerData)->hContainerRef);
+    reinterpret_cast<OpenContainerMenuMessage*>(self)->OpenContainerData_hContainerRef = v2;
     uint32_t v3 = *reinterpret_cast<uint32_t*>((arOpenContainerData + 0x4));
     *reinterpret_cast<uint32_t*>((self + 0x1C)) = v3;
-    uint8_t v4 = *((arOpenContainerData + 0x8));
-    *((self + 0x20)) = v4;
+    uint8_t v4 = reinterpret_cast<OpenContainerMenuEventData*>(arOpenContainerData)->ContainerAnimatingOpen;
+    reinterpret_cast<OpenContainerMenuMessage*>(self)->OpenContainerData_ContainerAnimatingOpen = v4;
     return self;
 }
 

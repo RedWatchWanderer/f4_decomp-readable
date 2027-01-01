@@ -1439,13 +1439,23 @@ bool GameScript::BaseHandleReaderWriter::ReadHandleNoRemap(const BSStorage& aSto
 
 // @f4 0x1412e4830  game/script/BGSGameScriptHandlePolicy.cpp:1724
 namespace ns_GameScript_DataFileHandleReaderWriter_ctor {
+namespace GameScript
+{
+struct DataFileHandleReaderWriter
+{
+    char pad0[0x8];
+    char* TheHandlePolicy; // +0x8
+    char* rkDestFile; // +0x10
+};
+}
+
 extern char GameScript_DataFileHandleReaderWriter_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* GameScript_DataFileHandleReaderWriter_ctor(char* self, char* arDestFile, char* aHandlePolicy)
 {
-    *reinterpret_cast<char**>((self + 0x8)) = aHandlePolicy;
-    *reinterpret_cast<char**>((self + 0x10)) = arDestFile;
+    reinterpret_cast<GameScript::DataFileHandleReaderWriter*>(self)->TheHandlePolicy = aHandlePolicy;
+    reinterpret_cast<GameScript::DataFileHandleReaderWriter*>(self)->rkDestFile = arDestFile;
     *reinterpret_cast<char**>(self) = GameScript_DataFileHandleReaderWriter_vftable;
     return self;
 }

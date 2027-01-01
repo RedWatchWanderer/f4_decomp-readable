@@ -593,8 +593,8 @@ uint64_t SubtitleInfo_ctor_BSPointerHandle(uint64_t self, uint64_t ahSpeaker, ui
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahSpeaker);
     *reinterpret_cast<uint32_t*>((self + 8) - 0x8) = value1;
     BSFixedStringCS_ctor_2((self + 8), arSubtitleText);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = apTopicInfo;
-    *reinterpret_cast<float*>(self + 0x1c) = afDistFromPlayer;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<SubtitleInfo*>(self)->pTopicInfo) = apTopicInfo;
+    reinterpret_cast<SubtitleInfo*>(self)->fDistFromPlayer = afDistFromPlayer;
     *reinterpret_cast<uint32_t*>(self + 0x18) = static_cast<uint32_t>(aePriority);
     return self;
 }

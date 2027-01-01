@@ -137,6 +137,12 @@ void PipboyPerksData::GetPerkRankInfo(const BGSPerk* apPerk, const BGSPerk*& arL
 }   // namespace ns_PipboyPerksData_GetPerkRankInfo
 
 // @f4 0x140c33450  game/interface/PipboyPerksData.cpp:52
+struct PipboyPerksData
+{
+    char pad0[0xA0];
+    char* rPerkChains; // +0xA0
+};
+
 void PipboyDataGroup_ctor(char*);
 void BSTArrayBase_ctor(char*);
 void BSTArrayHeapAllocator_ctor(char*);
@@ -147,7 +153,7 @@ extern char PipboyPerksData_vftable_BSTEventSink[];
 char* PipboyPerksData_ctor(char* self, void* arThrottleManager, char* arPerkChains)
 {
     PipboyDataGroup_ctor(self);
-    *reinterpret_cast<char**>((self + 0xA0)) = arPerkChains;
+    reinterpret_cast<PipboyPerksData*>(self)->rPerkChains = arPerkChains;
     *reinterpret_cast<char**>(self) = PipboyPerksData_vftable_PipboyDataGroup;
     *reinterpret_cast<char**>((self + 0x98)) = PipboyPerksData_vftable_BSTEventSink;
     BSTArrayHeapAllocator_ctor((self + 0xA8));

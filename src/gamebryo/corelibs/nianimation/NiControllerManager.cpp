@@ -43,6 +43,7 @@
 #include "types/NiQuatTransform.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c0c090  gamebryo/corelibs/nianimation/NiControllerManager.cpp:874
 namespace ns_NiControllerManager_CreateClone {
@@ -270,22 +271,22 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-void NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
+void NiControllerManager_LoadBinary(NiControllerManager* self, uint64_t kStream)
 {
     uint8_t bCumulative;
     NiTimeController_LoadBinary();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t value261 = reinterpret_cast<const uint64_t&>(reinterpret_cast<NiStream*>(kStream)->m_pkIstr);
     reinterpret_cast<NiBinaryStream*>(value261)->Read(&bCumulative, 1);
     const uint8_t value601 = bCumulative;
-    *reinterpret_cast<uint8_t*>(self + 0xa8) = static_cast<uint8_t>(value601 != 0);
+    self->m_bCumulative = static_cast<uint8_t>(value601 != 0);
     NiStream_ReadMultipleLinkIDs(kStream);
     const uint64_t callResult821 = NiStream_ResolveLinkID(kStream);
-    const uint64_t value871 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
+    const uint64_t value871 = reinterpret_cast<const uint64_t&>(self->m_spObjectPalette);
     if (value871 != callResult821) {
         if (callResult821 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult821)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0xc0) = callResult821;
+        reinterpret_cast<uint64_t&>(self->m_spObjectPalette) = callResult821;
         if (value871 != 0) {
             const uint32_t atomicValue1201 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value871)->value));
             if (atomicValue1201 == 0) {
@@ -3758,8 +3759,8 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     __int64 t46;
     int t48;
     unsigned char t51;
-    v1009 = (unsigned int)(*(int*)((char*)(self) + 188));
-    uiArraySize = (unsigned int)(*(int*)((char*)(pkSequence) + 24));
+    v1009 = (unsigned int)(reinterpret_cast<fields::NiControllerManager*>(self)->m_kTempBlendSeqs_m_uiUsed);
+    uiArraySize = (unsigned int)(reinterpret_cast<NiControllerSequence*>(pkSequence)->m_uiArraySize);
     v1011 = (unsigned int)0;
     v1012 = pkSequenceToSynchronize;
     v1013 = pkSequence;
@@ -3768,7 +3769,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     v1015 = (unsigned int)(v1011);
     ui = (unsigned int)(v1011);
     if (v1009 != (unsigned int)0) {
-        v1017 = *(__int64*)((char*)(self) + 176);
+        v1017 = reinterpret_cast<__int64&>(reinterpret_cast<fields::NiControllerManager*>(self)->m_kTempBlendSeqs_m_pBase);
         LocalL:;
         v1018 = *(__int64*)((char*)(v1017));
         if (*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(v1015))) {

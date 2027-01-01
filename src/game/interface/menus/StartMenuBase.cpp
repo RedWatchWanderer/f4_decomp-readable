@@ -351,6 +351,14 @@ void StartMenuBase_PopulateSaveLoadListForContinueCharacter()
 
 // @f4 0x140bbce00  game/interface/menus/StartMenuBase.cpp:644
 namespace ns_StartMenuBase_PrepSaveGameScreenshot {
+struct StartMenuBase
+{
+    char pad0[0x200];
+    char* SaveLoadPanelObj_pObjectInterface; // +0x200
+    char pad208[0x8];
+    char* SaveLoadPanelObj_mValue; // +0x210
+};
+
 uint8_t UISaveLoadManager_PrepSaveGameScreenshot(char*, char*, char*, uint32_t);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
@@ -362,8 +370,8 @@ void StartMenuBase_PrepSaveGameScreenshot(char* self, char* aiSaveIndex, char* a
     uint8_t result2 = UISaveLoadManager_PrepSaveGameScreenshot(value1, aiSaveIndex, arSaveEntry, UIST_SCENE);
     if (result2 != 0) {
         uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x208));
-        char* value4 = *reinterpret_cast<char**>((self + 0x210));
-        char* value5 = *reinterpret_cast<char**>((self + 0x200));
+        char* value4 = reinterpret_cast<StartMenuBase*>(self)->SaveLoadPanelObj_mValue;
+        char* value5 = reinterpret_cast<StartMenuBase*>(self)->SaveLoadPanelObj_pObjectInterface;
         uint32_t value6 = value3 & 0x8f;
         bool value7 = value6 == 0xA;
         Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "ShowScreenshot", 0, 0, value7);

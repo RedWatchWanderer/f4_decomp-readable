@@ -15,6 +15,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiKeyBasedInterpolator.h"
 #include "shared/NiAnimationKey.h"
+#include "types/NiQuaternionInterpolator.h"
 
 // @f4 0x141c434e0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:238
 namespace ns_NiQuaternionInterpolator_CopyMembers {
@@ -80,14 +81,14 @@ void NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
     NiKeyBasedInterpolator_LoadBinary();
     NiQuaternion_LoadBinary(self + 0x18, kStream);
     const uint64_t callResult361 = NiStream_ResolveLinkID(kStream);
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t value411 = reinterpret_cast<const uint64_t&>(reinterpret_cast<NiQuaternionInterpolator*>(self)->m_spQuaternionData);
     if (value411 == callResult361) {
         return;
     } else {
         if (callResult361 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<NiQuaternionInterpolator*>(self)->m_spQuaternionData) = callResult361;
         if (value411 == 0) {
             return;
         } else {
@@ -414,6 +415,24 @@ bool NiQuaternionInterpolator_IsQuaternionValueSupported(const NiQuaternionInter
 
 // @f4 0x141c43a20  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:163
 namespace ns_NiQuaternionInterpolator_SetPoseValue {
+struct NiQuaternion
+{
+    uint32_t m_fW; // +0x0
+    uint32_t m_fX; // +0x4
+    uint32_t m_fY; // +0x8
+    uint32_t m_fZ; // +0xC
+};
+
+struct NiQuaternionInterpolator
+{
+    char pad0[0x18];
+    uint32_t m_kQuaternionValue_m_fW; // +0x18
+    uint32_t m_kQuaternionValue_m_fX; // +0x1C
+    uint32_t m_kQuaternionValue_m_fY; // +0x20
+    uint32_t m_kQuaternionValue_m_fZ; // +0x24
+    uint64_t m_spQuaternionData; // +0x28
+};
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -426,23 +445,25 @@ public:
 
 void NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    NiQuaternionInterpolator* pThis = reinterpret_cast<NiQuaternionInterpolator*>(self);
+    NiQuaternion* pNiQuaternion = reinterpret_cast<NiQuaternion*>(kPoseValue);
+    const uint64_t value131 = pThis->m_spQuaternionData;
     if (value131 != 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
+        pThis->m_spQuaternionData = 0;
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (atomicValue331 == 0) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value451;
-    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value501;
-    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
-    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value621;
+    const uint32_t value451 = pNiQuaternion->m_fW;
+    pThis->m_kQuaternionValue_m_fW = value451;
+    const uint32_t value501 = pNiQuaternion->m_fX;
+    pThis->m_kQuaternionValue_m_fX = value501;
+    const uint32_t value561 = pNiQuaternion->m_fY;
+    pThis->m_kQuaternionValue_m_fY = value561;
+    const uint32_t value621 = pNiQuaternion->m_fZ;
+    pThis->m_kQuaternionValue_m_fZ = value621;
 }
 }   // namespace ns_NiQuaternionInterpolator_SetPoseValue
 

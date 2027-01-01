@@ -16,6 +16,26 @@
 
 // @f4 0x140b325a0  game/interface/menus/GameMenuBase.cpp:28
 namespace ns_GameMenuBase_dtor {
+struct GameMenuBase
+{
+    char pad0[0x70];
+    uint64_t ShaderFXObjectsA_pBuffer; // +0x70
+    char pad78[0x8];
+    unsigned int ShaderFXObjectsA_iSize; // +0x80
+    char pad84[0x4];
+    uint64_t pFilterHolder; // +0x88
+    uint64_t pButtonHintBar_mc; // +0x90
+    uint64_t CachedColorFXInfosA_pBuffer; // +0x98
+    char padA0[0x8];
+    unsigned int CachedColorFXInfosA_iSize; // +0xA8
+    char padAC[0x4];
+    uint64_t CachedBackgroundFXInfosA_pBuffer; // +0xB0
+    char padB8[0x8];
+    unsigned int CachedBackgroundFXInfosA_iSize; // +0xC0
+    char padC4[0x14];
+    char MenuHUDMode_hasValue; // +0xD8
+};
+
 extern uint8_t GameMenuBase_vftable_SWFToCodeFunctionHandler[];
 extern uint8_t GameMenuBase_vftable_BSInputEventUser[];
 extern void BSTArrayBase_dtor(uint64_t);
@@ -28,35 +48,36 @@ extern void IMenu_dtor(uint64_t);
 
 void GameMenuBase_dtor(uint64_t *self)
 {
+  GameMenuBase* pThis = reinterpret_cast<GameMenuBase*>(self);
   *self = reinterpret_cast<uint64_t>(GameMenuBase_vftable_SWFToCodeFunctionHandler);
   self[2] = reinterpret_cast<uint64_t>(GameMenuBase_vftable_BSInputEventUser);
-  if (*(char *)(self + 0x1b) != '\0') {
+  if (pThis->MenuHUDMode_hasValue != '\0') {
     BSFixedString_dtor((uint64_t)(self + 0x1a));
-    *(uint8_t *)(self + 0x1b) = 0;
+    pThis->MenuHUDMode_hasValue = 0;
   }
-  if (self[0x16] != 0) {
+  if (pThis->CachedBackgroundFXInfosA_pBuffer != 0) {
     BSTAlignedHeapArrayAllocatorBase_Deallocate((uint64_t)(self + 0x16));
-    *(uint32_t *)(self + 0x18) = 0;
+    pThis->CachedBackgroundFXInfosA_iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 0x18));
   BSTAlignedHeapArrayAllocatorBase_dtor((uint64_t)(self + 0x16));
-  if (self[0x13] != 0) {
+  if (pThis->CachedColorFXInfosA_pBuffer != 0) {
     BSTAlignedHeapArrayAllocatorBase_Deallocate((uint64_t)(self + 0x13));
-    *(uint32_t *)(self + 0x15) = 0;
+    pThis->CachedColorFXInfosA_iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 0x15));
   BSTAlignedHeapArrayAllocatorBase_dtor((uint64_t)(self + 0x13));
-  uint64_t *value1 = (uint64_t *)self[0x12];
+  uint64_t *value1 = (uint64_t *)pThis->pButtonHintBar_mc;
   if (value1 != nullptr) {
     delete (ButtonHintBar *)value1;
   }
-  value1 = (uint64_t *)self[0x11];
+  value1 = (uint64_t *)pThis->pFilterHolder;
   if (value1 != nullptr) {
     delete (BSGFxShaderFXTarget *)value1;
   }
-  if (self[0xe] != 0) {
+  if (pThis->ShaderFXObjectsA_pBuffer != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0xe));
-    *(uint32_t *)(self + 0x10) = 0;
+    pThis->ShaderFXObjectsA_iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 0x10));
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 0xe));

@@ -2391,8 +2391,14 @@ TESObjectREFR* WorkbenchMenuBase::QWorkbenchRef() { return spWorkbenchRef; }
 
 // @f4 0x140b14840  game/interface/menus/ExamineMenu.h:242
 // src: PDB 1.10.155 name ExamineMenu::QueueItemHighlight; description (ours): sets the field to the observed constant.
+struct ExamineMenu
+{
+    char pad0[0x558];
+    uint8_t bQueueItemHighlight; // +0x558
+};
+
 void ExamineMenu_QueueItemHighlight(uint8_t* fields) {
-    fields[1368] = 0x1;
+    reinterpret_cast<ExamineMenu*>(fields)->bQueueItemHighlight = 0x1;
 }
 
 // @f4 0x140b14850  bscore/BSTArray.inl:1146

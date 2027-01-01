@@ -350,16 +350,17 @@ uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, 
 
 void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    NiPosData* pThis = reinterpret_cast<NiPosData*>(self);
+    const uint32_t value1 = pThis->m_uiNumKeys;
     if (value1 <= 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(pThis->m_pkKeys);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     uint64_t pkKeys = value2;
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(::NiAnimationKey::POSKEY, value3, reinterpret_cast<uintptr_t>(&pkKeys), self + 0x10, fStartTime, fEndTime);
     const uint64_t value6 = pkKeys;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
+    reinterpret_cast<uint64_t&>(pThis->m_pkKeys) = value6;
 }
 
 // @f4 0x141c30010  gamebryo/corelibs/nianimation/NiPosData.cpp:80

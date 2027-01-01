@@ -204,8 +204,8 @@ void ScenegraphUtils_AccumulateTransformToChild(char* apParentObject, char* apCh
 {
     NiTransform_MakeIdentity(arTransf);
     if (apParentObject != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((apParentObject + 0x6C));
-        *reinterpret_cast<uint32_t*>((arTransf + 0x3C)) = value2;
+        uint32_t value2 = reinterpret_cast<uint32_t&>(reinterpret_cast<NiAVObject*>(apParentObject)->m_kLocal.m_fScale);
+        reinterpret_cast<uint32_t&>(reinterpret_cast<NiTransform*>(arTransf)->m_fScale) = value2;
     }
     ScenegraphUtils_AccumulateTransformToChildRec(apParentObject, apChildObject, arTransf);
 }

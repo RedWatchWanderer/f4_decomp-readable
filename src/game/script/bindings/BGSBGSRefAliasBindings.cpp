@@ -242,11 +242,11 @@ uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
     if (arg1 != 0) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x10);
+        const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::BGSRefAlias*>(apSelf)->pOwningQuest);
         if (value1 != 0) {
             const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xf4);
             if ((value2 & 1) != 0) {
-                const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSelf + 0x18);
+                const uint32_t value3 = reinterpret_cast<fields::BGSRefAlias*>(apSelf)->uiAliasID;
                 return TESQuest_ForceRefIntoAlias(value1, value3, arg1);
             }
             const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>("Cannot force into an alias on a non-enabled quest"), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);

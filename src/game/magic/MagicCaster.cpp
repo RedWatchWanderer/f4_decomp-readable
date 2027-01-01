@@ -4200,14 +4200,25 @@ void ReleaseSoundFunctor::EffectSetting_ForEachCastingSound_ReleaseSoundFunctor(
 
 // @f4 0x140c696c0  shared/magic/EffectSetting.h:192
 namespace ns_EffectSetting_ForEachCastingSound_StopSoundFunctor {
+struct MagicCaster
+{
+    char pad0[0x8];
+    uint64_t hSounds_pBuffer; // +0x8
+};
+
+struct StopSoundFunctor
+{
+    uint64_t rCaster; // +0x0
+};
+
 uint64_t BSSoundHandle_Stop(uint64_t, uint64_t);
 
 void EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
 {
     uint32_t eid = 0;
     for (;;) {
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(functor);
-        const uint64_t value191 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
+        const uint64_t value161 = reinterpret_cast<StopSoundFunctor*>(functor)->rCaster;
+        const uint64_t value191 = reinterpret_cast<MagicCaster*>(value161)->hSounds_pBuffer;
         BSSoundHandle_Stop(value191 + (static_cast<uint64_t>(eid) * 8), value191);
         eid = (eid + 1);
         if (static_cast<int32_t>(eid) <= 4) {

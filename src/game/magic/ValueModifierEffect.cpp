@@ -93,16 +93,17 @@ extern unsigned char ValueModifierEffect_vftable[];
 
 uint64_t ValueModifierEffect_ctor_ActorValueInfo(uint64_t self, uint64_t apCaster, uint64_t apSpell, EffectItem* apEffect, uint64_t arActorValue)
 {
+    ValueModifierEffect* pThis = reinterpret_cast<ValueModifierEffect*>(self);
     ActiveEffect_ctor();
-    *reinterpret_cast<uint32_t*>(self + 0xa0) = 0;
+    reinterpret_cast<uint32_t&>(pThis->fLastAVDelta) = 0;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
-    *reinterpret_cast<uint64_t*>(self + 0x98) = arActorValue;
+    reinterpret_cast<uint64_t&>(pThis->pWhichActorValue) = arActorValue;
     const uint64_t value5 = reinterpret_cast<uint64_t>(apEffect->pEffectSetting);
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x70);
     if ((static_cast<uint8_t>((value6 >> 10)) & 1) == 0) {
         return self;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x80) = 0x3f800000;
+    reinterpret_cast<uint32_t&>(pThis->fMagnitude) = 0x3f800000;
     return self;
 }
 }   // namespace ns_ValueModifierEffect_ctor_ActorValueInfo

@@ -1084,15 +1084,23 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_ctor(CachedErrorM
 
 // @f4 0x1412e9b70  bsscript/BSScriptStack.h:84
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+namespace BSScript
+{
+struct AutoMultiDispatchCallback
+{
+    char* spCallback; // +0x0
+};
+}
+
 char* BSScript_AutoMultiDispatchCallback_ctor(char* self, char* aspCallback)
 {
     char* value1 = *reinterpret_cast<char**>(aspCallback);
-    *reinterpret_cast<char**>(self) = value1;
+    reinterpret_cast<BSScript::AutoMultiDispatchCallback*>(self)->spCallback = value1;
     char* value2 = *reinterpret_cast<char**>(aspCallback);
     if (value2 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
     }
-    char* value4 = *reinterpret_cast<char**>(self);
+    char* value4 = reinterpret_cast<BSScript::AutoMultiDispatchCallback*>(self)->spCallback;
     if (value4 != 0) {
         reinterpret_cast<BSScript::IStackCallbackFunctor*>(value4)->StartMultiDispatch();
     }
@@ -1163,11 +1171,11 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_dtor(CachedErrorMe
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSScript_AutoMultiDispatchCallback_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
+    char* value1 = reinterpret_cast<BSScript::AutoMultiDispatchCallback*>(self)->spCallback;
     if (value1 != 0) {
         reinterpret_cast<BSScript::IStackCallbackFunctor*>(value1)->EndMultiDispatch();
     }
-    char* value4 = *reinterpret_cast<char**>(self);
+    char* value4 = reinterpret_cast<BSScript::AutoMultiDispatchCallback*>(self)->spCallback;
     if (value4 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
         if (interlockedDecrement == 0) {

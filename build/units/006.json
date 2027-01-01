@@ -23123,7 +23123,7 @@
 },
 {
 "address":"0x140c211f0",
-"symbol":"?PipboyManager_GetLoadMenuImmediate@ns_PipboyManager_GetLoadMenuImmediate@@YA_NPEAD0@Z",
+"symbol":"?PipboyManager_GetLoadMenuImmediate@ns_PipboyManager_GetLoadMenuImmediate@@YA_NPEADPEAVBSFixedString@@@Z",
 "size":29
 },
 {
@@ -149030,7 +149030,7 @@
 },
 {
 "address":"0x140d698c0",
-"symbol":"?ProcessObjectsCheck_dtor@@YAXPEAD@Z",
+"symbol":"?ProcessObjectsCheck_dtor@@YAXPEAVProcessObjectsCheck@@@Z",
 "size":26
 },
 {
@@ -154199,7 +154199,7 @@
 },
 {
 "address":"0x140cda500",
-"symbol":"?BGSSaveLoadFile_GetFileSize@ns_BGSSaveLoadFile_GetFileSize@@YAIPEAD@Z",
+"symbol":"?BGSSaveLoadFile_GetFileSize@ns_BGSSaveLoadFile_GetFileSize@@YAIPEAVBGSSaveLoadFile@@@Z",
 "size":34
 },
 {
@@ -171752,7 +171752,7 @@
 },
 {
 "address":"0x140d0a6b0",
-"symbol":"?LoadStorageWrapper_Read@@YAIPEAD00@Z",
+"symbol":"?LoadStorageWrapper_Read@@YAIPEAVLoadStorageWrapper@@PEAD1@Z",
 "size":43
 },
 {
@@ -178396,7 +178396,7 @@
 },
 {
 "address":"0x1412c6540",
-"symbol":"?GameScript_FormOrInventoryObj_GetContainer@@YAPEAXPEAD@Z",
+"symbol":"?GameScript_FormOrInventoryObj_GetContainer@@YAPEAXPEAUFormOrInventoryObj@GameScript@@@Z",
 "size":23
 },
 {

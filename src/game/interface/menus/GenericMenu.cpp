@@ -82,7 +82,7 @@ void GenericMenu_dtor(char* self)
         char* result2 = HUDMode_QPipboy();
         SendHUDMessage_PopHudMode(result2);
     }
-    char* value5 = *reinterpret_cast<char**>((self + 0xE0));
+    char* value5 = reinterpret_cast<char*&>(reinterpret_cast<GenericMenu*>(self)->pCompiler);
     if (value5 != 0) {
         ScriptCompiler_dtor(value5);
         int value7 = MemoryManager_Instance_uiinitFence;

@@ -47,6 +47,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
+#include "fields/PipboyMapData.h"
 
 // @f4 0x140c05ae0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyDataManager_lambda_3917b636_operator_call {
@@ -1556,6 +1557,14 @@ template BSTSet<ENUM_FORM_ID>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c086f0
 namespace ns_PipboyInventoryData_dtor {
+struct PipboyInventoryData
+{
+    char pad0[0x150];
+    char* SortedItems_pBuffer; // +0x150
+    char pad158[0x8];
+    unsigned int SortedItems_iSize; // +0x160
+};
+
 void BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy(char*);
 void BSTArrayHeapAllocator_Deallocate(char*);
 void BSTArrayBase_dtor(char*);
@@ -1580,10 +1589,10 @@ extern void* imp_DeleteCriticalSection;
 void PipboyInventoryData_dtor(char* self)
 {
     BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy((self + 0x170));
-    char* value2 = *reinterpret_cast<char**>((self + 0x150));
+    char* value2 = reinterpret_cast<PipboyInventoryData*>(self)->SortedItems_pBuffer;
     if (value2 != 0) {
         BSTArrayHeapAllocator_Deallocate((self + 0x150));
-        *reinterpret_cast<uint32_t*>((self + 0x160)) = 0;
+        reinterpret_cast<PipboyInventoryData*>(self)->SortedItems_iSize = 0;
     }
     BSTArrayBase_dtor((self + 0x160));
     BSTArrayHeapAllocator_dtor((self + 0x150));
@@ -1649,19 +1658,20 @@ extern void* imp_DeleteCriticalSection;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PipboyMapData_dtor(char* self)
 {
+    fields::PipboyMapData* pThis = reinterpret_cast<fields::PipboyMapData*>(self);
     BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((self + 0x1B8));
     BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((self + 0x188));
-    char* value3 = *reinterpret_cast<char**>((self + 0x168));
+    char* value3 = reinterpret_cast<char*&>(pThis->DoorRefrHandles_pBuffer);
     if (value3 != 0) {
         BSTArrayHeapAllocator_Deallocate((self + 0x168));
-        *reinterpret_cast<uint32_t*>((self + 0x178)) = 0;
+        pThis->DoorRefrHandles_iSize = 0;
     }
     BSTArrayBase_dtor((self + 0x178));
     BSTArrayHeapAllocator_dtor((self + 0x168));
-    char* value8 = *reinterpret_cast<char**>((self + 0x150));
+    char* value8 = reinterpret_cast<char*&>(pThis->DoorMarkers_pBuffer);
     if (value8 != 0) {
         BSTArrayHeapAllocator_Deallocate((self + 0x150));
-        *reinterpret_cast<uint32_t*>((self + 0x160)) = 0;
+        pThis->DoorMarkers_iSize = 0;
     }
     BSTArrayBase_dtor((self + 0x160));
     BSTArrayHeapAllocator_dtor((self + 0x150));

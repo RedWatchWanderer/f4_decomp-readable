@@ -133,9 +133,9 @@ extern "C" ProcessObjectsCheck* ProcessObjectsCheck_ctor(ProcessObjectsCheck* se
 
 // @f4 0x140d698c0  game/misc/TextureManager.cpp:1557
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ProcessObjectsCheck_dtor(char* self)
+void ProcessObjectsCheck_dtor(ProcessObjectsCheck* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
+    char* value1 = reinterpret_cast<char*&>(self->pProcess);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
         (*reinterpret_cast<void (***)(char*, uint32_t)>((value1 + 0x8)))[0]((value1 + 0x8), 1);
@@ -1584,6 +1584,19 @@ extern "C" ArchiveCacheEvent* ArchiveCacheEvent_ctor(ArchiveCacheEvent* self)
 
 // @f4 0x140d6b0d0  game/misc/TextureManager.cpp:1451
 namespace ns_ProcessObjectsLocal_ctor {
+struct ProcessObjectsLocal
+{
+    char pad0[0x10];
+    char* pPlayer3d; // +0x10
+    char* pPlayer3d1stPerson; // +0x18
+    unsigned int uiWantState; // +0x20
+    char pad24[0xC];
+    char* pRoot; // +0x30
+    char pad38[0x18];
+    char Undo; // +0x50
+    char Wait; // +0x51
+};
+
 void BSTextureStreamer_TextureModifyBatch_ctor(char*);
 extern char ProcessObjectsLocal_vftable_TextureUpdateStage[];
 extern char ProcessObjectsLocal_vftable_BSShaderProperty[];
@@ -1591,16 +1604,17 @@ extern char ProcessObjectsLocal_vftable_BSShaderProperty[];
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* ProcessObjectsLocal_ctor(char* self, char* apRoot, bool aUndo, bool aWait)
 {
+    ProcessObjectsLocal* pThis = reinterpret_cast<ProcessObjectsLocal*>(self);
     *reinterpret_cast<char**>((self + 0x24)) = reinterpret_cast<char*>(0x1000000);
-    *reinterpret_cast<char**>((self + 0x10)) = 0;
-    *reinterpret_cast<char**>((self + 0x18)) = 0;
-    *reinterpret_cast<uint32_t*>((self + 0x20)) = 0;
+    pThis->pPlayer3d = 0;
+    pThis->pPlayer3d1stPerson = 0;
+    pThis->uiWantState = 0;
     *reinterpret_cast<char**>(((self + 0x38) - 0x38)) = ProcessObjectsLocal_vftable_TextureUpdateStage;
     *reinterpret_cast<char**>(((self + 0x38) - 0x30)) = ProcessObjectsLocal_vftable_BSShaderProperty;
     BSTextureStreamer_TextureModifyBatch_ctor((self + 0x38));
-    *((self + 0x50)) = aUndo;
-    *((self + 0x51)) = aWait;
-    *reinterpret_cast<char**>((self + 0x30)) = apRoot;
+    pThis->Undo = aUndo;
+    pThis->Wait = aWait;
+    pThis->pRoot = apRoot;
     return self;
 }
 }   // namespace ns_ProcessObjectsLocal_ctor
