@@ -3296,7 +3296,7 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
 {
     struct { __int64 q[38]; } id;
     Preset* morphPreset;
-    layout::TESNPC* v1026;
+    layout::TESNPC* npc;
     unsigned int presetMaskID;
     TESRace* formRace;
     Entry* tintingTemplateEntryByID;
@@ -3372,10 +3372,10 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(lambda_ba125011* self, Group* a
     unsigned int v1339;
     morphPreset = TESNPC_GetMorphPreset((__int64)(self->arNPC), (__int64)(apGroup), (int)(0));
     if (morphPreset == (__int64)0) goto LCopy;
-    v1026 = self->arNPC;
+    npc = self->arNPC;
     presetMaskID = (unsigned int)(apGroup->usPresetMaskID);
-    formRace = v1026->pFormRace;
-    tintingTemplateEntryByID = TESRace_GetTintingTemplateEntryByID((__int64)(formRace), (int)(presetMaskID), (__int64)(v1026));
+    formRace = npc->pFormRace;
+    tintingTemplateEntryByID = TESRace_GetTintingTemplateEntryByID((__int64)(formRace), (int)(presetMaskID), (__int64)(npc));
     if (tintingTemplateEntryByID == (__int64)0) goto LCopy;
     entryType = BGSCharacterTint_GetEntryType((int)(tintingTemplateEntryByID->eSlot));
     if (entryType != (unsigned int)0) goto LCopy;

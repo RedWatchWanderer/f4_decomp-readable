@@ -63,7 +63,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
     unsigned int v1097;
     __int64 v1098;
     unsigned char v1103;
-    __int64 v1115;
+    __int64 morphSliderValues;
     __int64 v1116;
     unsigned int v1117;
     __int64 table;
@@ -125,14 +125,14 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                 noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1098, v1093, (int)(v1097), v1096, v1095, v1094);
             }
         } else {
-        v1115 = *(__int64*)((char*)(self) + 760);
-        if (v1115 != (__int64)0) {
+        morphSliderValues = *(__int64*)((char*)(self) + 760);
+        if (morphSliderValues != (__int64)0) {
             v1116 = (__int64)&auiSliderID;
             v1117 = (unsigned int)0;
             BSCRC32_GenerateCRC_2((void *)(v1116), auiSliderID, (int)(v1117));
-            table = *(__int64*)((char*)(v1115) + 40);
+            table = *(__int64*)((char*)(morphSliderValues) + 40);
             if (table != (__int64)0) {
-                size = (unsigned int)(*(int*)((char*)(v1115) + 12));
+                size = (unsigned int)(*(int*)((char*)(morphSliderValues) + 12));
                 v1133 = (unsigned int)(auiSliderID);
                 v1134 = size - (unsigned int)1;
                 v1135 = v1134 & v1133;
@@ -145,17 +145,17 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                     if (*(int*)((char*)(v1137)) != (int)(v1005)) {
                         v1139 = v1137;
                         v1137 = *(__int64*)((char*)(v1137) + 8);
-                        if (v1137 != *(__int64*)((char*)(v1115) + 24)) goto LocalL;
+                        if (v1137 != *(__int64*)((char*)(morphSliderValues) + 24)) goto LocalL;
                         return;
                     } else {
                       v1143 = *(__int64*)((char*)(v1137) + 8);
-                      terminator = *(__int64*)((char*)(v1115) + 24);
+                      terminator = *(__int64*)((char*)(morphSliderValues) + 24);
                       if (v1143 == terminator) {
                           if (v1139 != (__int64)0) {
                               *(__int64*)((char*)(v1139) + 8) = terminator;
                           }
                           *(__int64*)((char*)(v1137) + 8) = v1138;
-                          *(int*)((char*)(v1115) + 16) += 1;
+                          *(int*)((char*)(morphSliderValues) + 16) += 1;
                           return;
                       }
                       v1148 = (unsigned int)(16);
@@ -164,7 +164,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                       v1150 = v1148;
                       memcpy_s((void*)(v1137), (unsigned __int64)(v1150), (const void*)(v1149), (unsigned __int64)(v1148));
                       *(__int64*)((char*)(v1143) + 8) = v1138;
-                      *(int*)((char*)(v1115) + 16) += 1;
+                      *(int*)((char*)(morphSliderValues) + 16) += 1;
                     }
                 }
             }
