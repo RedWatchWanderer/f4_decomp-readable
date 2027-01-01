@@ -659,8 +659,8 @@ bool CombatGroup::CheckMemberTargetIntersection() const
 {
     // Q14: both sizes are read into locals before the tests (the game loads both sizes before its first test).
     const unsigned int uiMembers = MemberArray.size;
-    const unsigned int uiTargets = TargetArray.size;
-    if (uiMembers == 0 || uiTargets == 0 || (uiMembers == 1 && uiTargets == uiMembers))
+    const unsigned int uitargetCount = TargetArray.size;
+    if (uiMembers == 0 || uitargetCount == 0 || (uiMembers == 1 && uitargetCount == uiMembers))
         return false;
 
     MemoryManager::AutoScrapBuffer memberLocationBuffer(MemberArray.size * sizeof(NiPoint3), 8);

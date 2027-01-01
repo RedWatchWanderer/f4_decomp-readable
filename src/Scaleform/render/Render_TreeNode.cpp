@@ -2369,11 +2369,12 @@ const char* TreeNode::GetRendererString() const {
 }   // namespace ns_Scaleform_Render_TreeNode_GetRendererString
 
 // @f4 0x1421ce100  Scaleform/render/Render_TreeNode.cpp:317
-extern void Scaleform_Render_StateBag_GetState(uint64_t, uint64_t);
+struct State;
+extern const State* Scaleform_Render_StateBag_GetState(uint64_t, uint64_t);
 
-void Scaleform_Render_TreeNode_GetState(uint64_t self,uint32_t state)
+const State* Scaleform_Render_TreeNode_GetState(uint64_t self,uint32_t state)
 {
-  Scaleform_Render_StateBag_GetState((uint64_t)(*(int64_t *)
+  return Scaleform_Render_StateBag_GetState((uint64_t)(*(int64_t *)
                  (*(int64_t *)((self & 0xfffffffffffff000) + 0x20) + 0x28 +
                  ((int64_t)((self - (self & 0xfffffffffffff000)) - 0x38) / 0x38 &
                  0xffffffffU) * 8) + 0x40), (uint64_t)(state));

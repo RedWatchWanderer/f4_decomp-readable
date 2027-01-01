@@ -1016,13 +1016,8 @@ bool TESQuestStage_lambda_fcf00974_helper_func_cdecl(void* const& aHandle)
 namespace ns_ClearArray_TESQuestStageItem_BSTArrayHeapAllocator {
 struct Record;
 struct RecordArray;
-struct MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 void TESCondition_dtor(Record* record);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSTArrayHeapAllocator_Deallocate(RecordArray* array);
 
 struct RecordArray
@@ -1065,9 +1060,7 @@ void RecordArray::ClearArray_TESQuestStageItem_BSTArrayHeapAllocator(bool abFree
         if (record)
         {
             TESCondition_dtor(record);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, record, false);
+            MemoryManager::Instance().Deallocate(record, false);
         }
     }
 
@@ -1132,18 +1125,6 @@ namespace ns_BSTArray_ForEach_TESQuestStageItem {
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class Item;
 
 void TESCondition_dtor(Item* item);
@@ -1165,7 +1146,7 @@ uint32_t BSTArray_ForEach_TESQuestStageItem(ItemArray* items)
         if (item)
         {
             TESCondition_dtor(item);
-            GetMemoryManager().Deallocate(item, false);
+            MemoryManager::Instance().Deallocate(item, false);
         }
     }
     return BSContainer::Continue;
@@ -1321,11 +1302,9 @@ int BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76(BST
 uint32_t BSStorage_Read_unsigned_char(char* self, char* arkValue)
 {
     uint8_t out1;
-    char* value1 = *reinterpret_cast<char**>(self);
     uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &out1);
     if (eresult == BSStorageDefs::NONE) {
-        uint8_t value3 = out1;
-        *arkValue = value3;
+        *arkValue = out1;
     }
     return eresult;
 }
@@ -1475,22 +1454,14 @@ void REFREventCallbacks_ConcreteEventCallbackFactory_dtor_StageItemFinishedCallb
 
 // @f4 0x1405fa4c0  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_TESQuestStageItem_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void TESCondition_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_ArrayElementDeleter_TESQuestStageItem_operator_call(void* apArg1, void* apThing)
 {
     if (apThing != 0)
     {
         TESCondition_dtor(apThing, apThing);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -1524,10 +1495,6 @@ namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dto
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
 extern const void* const REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback[];
 void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteEventCallbackFactoryOfStageItemFinishedCallback; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteEventCallbackFactoryOfStageItemFinishedCallback(void* object, uint32_t flags) {
@@ -1535,10 +1502,7 @@ void* DeleteConcreteEventCallbackFactoryOfStageItemFinishedCallback(void* object
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1546,13 +1510,7 @@ void* DeleteConcreteEventCallbackFactoryOfStageItemFinishedCallback(void* object
 
 // @f4 0x1405fa5b0
 namespace ns_StageItemFinishedCallback_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void REFREventCallbacks_IEventCallback_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* StageItemFinishedCallback_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1560,9 +1518,7 @@ void* StageItemFinishedCallback_scalar_deleting_dtor(void* object, uint32_t flag
     REFREventCallbacks_IEventCallback_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1570,13 +1526,7 @@ void* StageItemFinishedCallback_scalar_deleting_dtor(void* object, uint32_t flag
 
 // @f4 0x1405fa610
 namespace ns_TESQuestStageItem_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESCondition_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESQuestStageItem_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1584,9 +1534,7 @@ void* TESQuestStageItem_scalar_deleting_dtor(void* object, uint32_t flags)
     TESCondition_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1603,23 +1551,7 @@ template void BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405fa750  shared/tesforms/world/TESObjectREFR_Events.h:100
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_StageItemFinishedCallback {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern const void* const StageItemFinishedCallback_vftable[];
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apuiInitFence);
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 namespace REFREventCallbacks {
 
@@ -1643,7 +1575,7 @@ struct StageItemFinishedCallback : public IEventCallback {
     uint64_t unk10;
 
     static void* operator new(size_t auiSize) {
-        return MemoryManager::GetSingleton()->Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
     static void operator delete(void*) {}
 
@@ -1840,8 +1772,7 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
         L_46: ;
         value5 = 0;
     }
-    int result3 = BGSNumericIDIndex_GetNumericID(&formIDIndex);
-    uiQuestFormID = result3;
+    uiQuestFormID = BGSNumericIDIndex_GetNumericID(&formIDIndex);
     if (value5 != 0)
     {
         result4 = akStorage->Read(2, &tmp2);
@@ -2251,11 +2182,6 @@ void atexit_StageItemFinishedCallback_sCallbackTypeC() { BSFixedString_dtor(&Sta
 namespace ns_atexit_LogEntryS {
 struct MemoryPool;
 
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);
-
-extern MemoryPool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern void* LogEntryS;
 
 void atexit_LogEntryS()
@@ -2263,9 +2189,7 @@ void atexit_LogEntryS()
     void* object = LogEntryS;
     if (object != NULL)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
         LogEntryS = NULL;
     }
 }

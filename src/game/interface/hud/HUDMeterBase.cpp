@@ -13,6 +13,7 @@
 #include "BSTEventSink.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x140a4e2c0  game/interface/hud/HUDMeterBase.cpp:35
 class GFxObjectInterface;
@@ -224,9 +225,9 @@ HUDMeter* HUDMeter_ctor(HUDMeter* apThis)
 	apThis->pVtable = HUDMeter_vftable_BSGFxDisplayObject;
 	apThis->fOldPercent = 0x42c80000;
 	apThis->pVtable50 = HUDMeter_vftable_BSTEventSink;
-	unsigned int v0 = iHUDElementDisplayTime_uValue_str;
+	unsigned int hudElementDisplayTime = iHUDElementDisplayTime_uValue_str;
 	apThis->bForceVisible = 0;
-	apThis->uiDisplayTime = v0;
+	apThis->uiDisplayTime = hudElementDisplayTime;
 	return apThis;
 }
 
@@ -436,44 +437,28 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
 
 // @f4 0x140a4ebb0
 namespace ns_HUDMeter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDMeterBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDMeterBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_HUDMeter_scalar_deleting_dtor
 
 // @f4 0x140a4ec10
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDMeterBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDMeterBase_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDMeterBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

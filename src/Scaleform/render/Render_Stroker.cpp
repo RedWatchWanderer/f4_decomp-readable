@@ -2253,8 +2253,8 @@ struct StrokeSorter
 
 uint32_t Scaleform_Render_StrokeSorter_IsClosed(uint64_t self, uint64_t pathIdx)
 {
-    const uint64_t value1 = reinterpret_cast<Scaleform::Render::StrokeSorter*>(self)->OutPaths_Pages;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((static_cast<uint64_t>(static_cast<uint32_t>(pathIdx)) >> 4) * 8));
+    const uint64_t pages =reinterpret_cast<Scaleform::Render::StrokeSorter*>(self)->OutPaths_Pages;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pages + ((static_cast<uint64_t>(static_cast<uint32_t>(pathIdx)) >> 4) * 8));
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(pathIdx) & 15)) * 8) + 0x4);
     return ((value3 >> 0x1d) & 1);
 }

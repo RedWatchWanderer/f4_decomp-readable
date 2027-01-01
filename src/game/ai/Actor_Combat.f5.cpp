@@ -817,8 +817,8 @@ unsigned int Actor::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, B
     unsigned int uiUsedCount = uiSelectedCount - uiAmmoCount;
     if (buseAmmo && (int)uiUsedCount > 0)
     {
-        float fAmmoHealth = pammo->cFormType == AMMO_ID ? (float)static_cast<TESAmmo*>(pammo)->data_uiHealth : 0.0f;   // kFormType
-        if (fAmmoHealth > 0.0f)
+        float fhealthPerAmmo = pammo->cFormType == AMMO_ID ? (float)static_cast<TESAmmo*>(pammo)->data_uiHealth : 0.0f;   // kFormType
+        if (fhealthPerAmmo > 0.0f)
         {
             const BGSInventoryItem* pammoInvItem = GetInventoryItem(pammo);
             if (pammoInvItem)
@@ -834,7 +834,7 @@ unsigned int Actor::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, B
                     float fprevAmmoHealth = pEquippedStack->spExtra->GetHealthPerc();
                     if (fprevAmmoHealth < 0.0f)
                         fprevAmmoHealth = 1.0f;
-                    float fHealthPerAmmo = 1.0f / (fammoHealthMult * fAmmoHealth);
+                    float fHealthPerAmmo = 1.0f / (fammoHealthMult * fhealthPerAmmo);
                     float fupdatedAmmoHealth = fprevAmmoHealth - (float)(uiCurrentCount - uiAmmoCount) * fHealthPerAmmo;
                     if (fupdatedAmmoHealth > fHealthPerAmmo)
                     {

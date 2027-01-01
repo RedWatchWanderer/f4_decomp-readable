@@ -572,15 +572,12 @@ void BSFixedStringCS_ctor_2(char*, void*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 SubtitleInfo* SubtitleInfo_ctor_SubtitleManager(SubtitleInfo* self, SubtitleInfo* p1)
 {
-    uint32_t v1 = p1->hSpeaker.iBits;
-    self->hSpeaker.iBits = v1;
+    self->hSpeaker.iBits = p1->hSpeaker.iBits;
     BSFixedStringCS_ctor_2((reinterpret_cast<char*>(&self->strSubtitleText)), (&p1->strSubtitleText));
-    TESTopicInfo* v3 = p1->pTopicInfo;
-    self->pTopicInfo = v3;
-    uint32_t v4 = p1->ePriority;
-    self->ePriority = v4;
-    uint32_t v5 = *reinterpret_cast<uint32_t*>(&p1->fDistFromPlayer);
-    *reinterpret_cast<uint32_t*>(&self->fDistFromPlayer) = v5;
+    self->pTopicInfo = p1->pTopicInfo;
+    uint32_t priority = p1->ePriority;
+    self->ePriority = priority;
+    *reinterpret_cast<uint32_t*>(&self->fDistFromPlayer) = *reinterpret_cast<uint32_t*>(&p1->fDistFromPlayer);
     return self;
 }
 }   // namespace ns_SubtitleInfo_ctor_SubtitleManager
@@ -590,8 +587,7 @@ uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
 uint64_t SubtitleInfo_ctor_BSPointerHandle(uint64_t self, uint64_t ahSpeaker, uint64_t arSubtitleText, uint64_t apTopicInfo, uint64_t aePriority, float afDistFromPlayer)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahSpeaker);
-    *reinterpret_cast<uint32_t*>((self + 8) - 0x8) = value1;
+    *reinterpret_cast<uint32_t*>((self + 8) - 0x8) = *reinterpret_cast<const uint32_t*>(ahSpeaker);
     BSFixedStringCS_ctor_2((self + 8), arSubtitleText);
     reinterpret_cast<uint64_t&>(reinterpret_cast<SubtitleInfo*>(self)->pTopicInfo) = apTopicInfo;
     reinterpret_cast<SubtitleInfo*>(self)->fDistFromPlayer = afDistFromPlayer;

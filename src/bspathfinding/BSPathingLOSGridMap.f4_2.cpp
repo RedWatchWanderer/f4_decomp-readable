@@ -112,9 +112,9 @@ bool BSPathingLOSGrid::SetLocationSeen(const BSPathingLocation& arLocation, bool
         spmesh->GetGridIndicesForTriangle(arLocation.GetTriangleIndex(), gridCells);
         const unsigned int gridSize = LOSGridCells.GetSize();
         for (unsigned int index = 0, count = gridCells.GetSize(); index < count; ++index) {
-            const unsigned int cellIndex = gridCells[index];
-            if (cellIndex < gridSize) {
-                if (LOSGridCells[cellIndex]->SetLocationSeen(arLocation, abSeen))
+            const unsigned int iindex = gridCells[index];
+            if (iindex < gridSize) {
+                if (LOSGridCells[iindex]->SetLocationSeen(arLocation, abSeen))
                     changed = true;
             }
         }
@@ -125,13 +125,8 @@ bool BSPathingLOSGrid::SetLocationSeen(const BSPathingLocation& arLocation, bool
 
 // @f4 0x14251ebe0  bspathfinding/BSPathingLOSGridMap.cpp:654
 namespace ns_BSPathingStream_Trait_BSPathingLOSGrid_Read {
-void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct BSPathingLOSGridArray {
     BSPathingLOSGridArray()
@@ -154,10 +149,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     virtual void Slot0();
@@ -180,10 +172,6 @@ bool BSPathingStream_Trait_BSPathingLOSGrid_Read(void* arStream, BSPathingLOSGri
 // @f4 0x14251ee20  bspathfinding/bspathingstreamhelper.h:289
 namespace ns_BSPathingStream_Trait_Read_BSPathingLOSGrid {
 class BSPathingLOSGrid;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData, unsigned int aInitialValue);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
@@ -211,9 +199,7 @@ public:
   virtual ~BSPathingLOSGrid();
   virtual bool Read(BSPathingStreamRead &arStream);
   static void *operator new(size_t bytes) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    return MemoryManager::Instance().Allocate(bytes, 0, false);
   }
   GridArray Cells;
   BSNavmeshInfo* pNavMeshInfo;

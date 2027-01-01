@@ -20,7 +20,7 @@
 #include "types/PathingCell.h"
 #include "shared/ScatterEntry.h"
 #include "types/TESObjectCELL.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "enums/BSCRC32.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell.h"
@@ -281,12 +281,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint64_t PathingCell_GetWorldSpace(PathingCell* self)
 {
-    const uint32_t value1 = self->Info.WorldSpaceID;
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_Pathing;
-    TESForm* pform = Pathing_GetFormByNumericID(value2, value1);
+    TESForm* pform = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, self->Info.WorldSpaceID);
     if (pform != 0) {
-        const uint8_t value4 = pform->cFormType;
-        return (value4 == 0x4a) ? reinterpret_cast<uint64_t>(pform) : static_cast<uint64_t>(0);
+        return (pform->cFormType == 0x4a) ? reinterpret_cast<uint64_t>(pform) : static_cast<uint64_t>(0);
     }
     return reinterpret_cast<uint64_t>(pform);
 }
@@ -485,10 +482,9 @@ TESObjectCELL* PathingCell_GetCell();
 unsigned char PathingCell_QAttached()
 {
 	TESObjectCELL* pcell = PathingCell_GetCell();
-	TESObjectCELL* v0 = pcell;
-	if (v0)
+	if (pcell)
 	{
-	if (v0->cCellState == 8)
+	if (pcell->cCellState == 8)
 	{
 	return 1;
 	}
@@ -950,13 +946,7 @@ void BSTScatterTableBase_dtor_BSPathingCell(layout::BSTScatterTableBase_unsigned
 
 // @f4 0x140777050
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingCell {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingCell_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingCell(PolymorphicObject* object, uint32_t flags)
@@ -965,12 +955,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingCell(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -979,13 +964,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingCell(PolymorphicObject* ob
 
 // @f4 0x1407770a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingCell {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingCell_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingCell(PolymorphicObject* object, uint32_t flags)
@@ -994,12 +973,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingCell(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1008,13 +982,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingCell(PolymorphicObject* ob
 
 // @f4 0x1407770f0
 namespace ns_BSTDerivedCreator_PathingCell_BSPathingCell_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingCell_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTDerivedCreator_PathingCell_BSPathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1023,12 +991,7 @@ void* BSTDerivedCreator_PathingCell_BSPathingCell_scalar_deleting_dtor(Polymorph
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1038,12 +1001,6 @@ void* BSTDerivedCreator_PathingCell_BSPathingCell_scalar_deleting_dtor(Polymorph
 // @f4 0x140777140
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingCell {
 class HeapManager;
-
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void MemoryManager_Deallocate(HeapManager* manager, void* block, bool aligned);
 
 // A small heap object whose teardown only clears the pointer at +0x10.
 struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr {
@@ -1059,9 +1016,7 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* BSTScatterTabl
 {
     pNext = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1078,21 +1033,12 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (IBSTCreator<BSPathingCell> vtable slot 0, the scalar deleting destructor)
 IBSTCreator<BSPathingCell>* IBSTCreator_BSPathingCell_ScalarDeletingDestructor(IBSTCreator<BSPathingCell>* creator, uint32_t flags)
 {
     creator->IBSTCreator<BSPathingCell>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1100,13 +1046,7 @@ IBSTCreator<BSPathingCell>* IBSTCreator_BSPathingCell_ScalarDeletingDestructor(I
 
 // @f4 0x1407771e0
 namespace ns_BSPathingCell_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSPathingCell_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSPathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1115,12 +1055,7 @@ void* BSPathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1129,13 +1064,7 @@ void* BSPathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
 // @f4 0x140777230
 namespace ns_PathingCell_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSPathingCell_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* PathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1144,12 +1073,7 @@ void* PathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1158,11 +1082,6 @@ void* PathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags
 
 // @f4 0x1407772b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingCell_BSPathingCell_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class BSPathingCell {
 public:
     BSPathingCell() : refCount(0) {}
@@ -1180,9 +1099,7 @@ class PathingCell : public BSPathingCell {
 public:
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     PathingCell() {}
     virtual ~PathingCell();
@@ -1262,9 +1179,9 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* BSTScatterTabl
     BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

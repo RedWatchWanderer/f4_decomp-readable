@@ -1413,13 +1413,13 @@ const TextKeyMap::KeyMapEntry* TextKeyMap::FindFirstEntry(unsigned int keyCode) 
 
 // @f4 0x1422f7de0  Scaleform/gfx/GFx_Loader.h:984
 namespace ns_Scaleform_GFx_Clipboard_GetAvailableFormats {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class Clipboard {
 public:
     virtual int Scaleform_GFx_Clipboard_GetAvailableFormats();
 };
 
-int BGSActionData::Scaleform_GFx_Clipboard_GetAvailableFormats() {
+int Clipboard::Scaleform_GFx_Clipboard_GetAvailableFormats() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_GetAvailableFormats
@@ -1474,13 +1474,13 @@ __int64 Scaleform_GFx_Clipboard_GetStyledText(Clipboard* p)
 
 // @f4 0x1422f7e30  Scaleform/gfx/GFx_Loader.h:983
 namespace ns_Scaleform_GFx_Clipboard_GetSupportedFormats {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class Clipboard {
 public:
     virtual int Scaleform_GFx_Clipboard_GetSupportedFormats();
 };
 
-int BGSActionData::Scaleform_GFx_Clipboard_GetSupportedFormats() {
+int Clipboard::Scaleform_GFx_Clipboard_GetSupportedFormats() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_GetSupportedFormats

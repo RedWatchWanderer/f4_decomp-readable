@@ -40,6 +40,8 @@
 #include "types/BSInputEventQueue.h"
 #include "enums/BSContainer.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "TESObjectREFR.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1409e6e20  game/interface/BuildABot.cpp:671
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -598,40 +600,14 @@ void BuildABot::SetEnable(bool abEnabled) {
 
 // @f4 0x1409e89c0  game/interface/BuildABot.cpp:1488
 namespace ns_BuildABot_VATSHighlightUtils_SetHightlightedAvObject {
-class MemoryManager;
-
-// The game's heap and its initialization state (no symbols yet).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-	static MemoryManager& GetSingleton()
-	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-		{
-			UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-		}
-		return MemoryManager_Instance_cbuffer;
-	}
-
-	void* Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAligned);
-	void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-	static void UpdateInitState(char* apMemory, unsigned int* apState);
-};
-
-
 class VatsEffectTarget
 {
 public:
 	VatsEffectTarget(NiAVObject* apObject);
 	~VatsEffectTarget();
 
-	void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
-	void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+	void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
+	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	volatile long uiRefCount;
 	unsigned char pad04[0xa8 - 4];
@@ -1293,7 +1269,6 @@ void DetachMod3d(NiAVObject *ap3d,
 namespace ns_BuildABot_SwapMods {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BGSInventoryList;
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
@@ -1325,13 +1300,6 @@ public:
 };
 
 
-class ExtraDataList {
-public:
-    void* pVTable;
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
-
 namespace BGSMod {
     namespace Attachment {
         class Mod : public TESForm {};
@@ -1345,7 +1313,6 @@ public:
 };
 
 
-class TESBoundObject;
 struct OBJ_REFR {
     NiPoint3 Angle;
     float fAnglePad;
@@ -1632,30 +1599,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& aCRC, unsigned __int64 aData, unsigned int auiSeed);
 }
 
-class TESObjectREFR : public TESForm
-{
-public:
-    virtual void Predestroy(); virtual void PreModelLoaderQueueing(); virtual void Unk_04c(); virtual void Unk_04d();
-    virtual void IsTalking(); virtual void ForceEditorLocation(); virtual void Update3DPosition(); virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef();
-    virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene(); virtual void SetCurrentScene();
-    virtual void UpdateInDialogue(); virtual void GetExclusiveBranch(); virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue(); virtual void SetActorCause();
-    virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter(); virtual void GetActorHeightOrRefBound(); virtual void GetStartingAngle();
-    virtual void GetStartingLocation(); virtual void SetStartingPosition(); virtual void UpdateRefLight(); virtual void RemoveItem();
-    virtual void AddWornOutfitImpl(); virtual void AddWornItem(); virtual void Unk_070(); virtual void Unk_071();
-    virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent(); virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag(); virtual void ClearAll3DUpdateFlags(); virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation(); virtual void GetMagicCaster(); virtual void GetMagicTarget();
-    virtual void IsChild(); virtual void GetTemplateActorBase(); virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode(); virtual void ClampToGround(); virtual void DetachHavok(); virtual void InitHavok();
-    virtual void Load3D(); virtual void Release3DRelatedData(); virtual void Set3D(); virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach(); virtual void Unk_08b();
-    virtual NiAVObject* Get3D() const;   // slot 140 (+0x460)  src: PC_PDB_2019 0x140405e50
-};
-
-
 class BGSObjectInstanceExtra
 {
 public:
@@ -1826,9 +1769,7 @@ int lambda_7de3b4a761200dacb87051375312a49a::operator()(const ModAndIndex& arMod
 
 // @f4 0x1409ecf00  game/interface/BuildABot.cpp:2130
 namespace ns_BuildABot_QueuePreviewMod {
-class BaseExtraList;
 class TBO_InstanceData;
-class ActorValueInfo;
 
 
 class BSAutoReadLock {
@@ -1842,11 +1783,6 @@ public:
 };
 
 class BSAutoReadLock;
-class BaseExtraList {
-public:
-  BSExtraData *GetExtraData(unsigned char acType) const;
-  char data[0x18];
-};
 
 class ExtraDataList {
 public:
@@ -1876,12 +1812,6 @@ public:
       DeleteThis();
   }
   unsigned refCount;
-};
-
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
-  virtual float GetActorValue(const ActorValueInfo &arActorValue) const;
 };
 
 class BSTEventSinkPad {

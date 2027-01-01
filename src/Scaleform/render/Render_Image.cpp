@@ -2375,10 +2375,10 @@ void ImageData::Clear()
     (&RawPlaneCount)[0] = 1;
     if (pPalette != 0)
     {
-        void* value3 = pPalette;
+        void* oldPalette = pPalette;
         if (_InterlockedDecrement((long*)&pPalette->RefCount) == 0)
         {
-            Scaleform_Memory_pGlobalHeap->Free(value3);
+            Scaleform_Memory_pGlobalHeap->Free(oldPalette);
         }
     }
     pPalette = 0;
@@ -2405,8 +2405,8 @@ uint8_t * Scaleform_Render_RawImage_Create(uint32_t, uint32_t, uint8_t *, uint32
 
 uint8_t * Scaleform_Render_Image_Create(uint32_t format,uint32_t mipLevels,uint8_t *size,uint32_t use, uint8_t *pheap,uint8_t *pmanager,uint8_t *pupdateSync)
 {
-    char v1;
-    uint32_t v2;
+    char canCreateTextureCurrentThread;
+    uint32_t textureUseCaps;
     uint8_t *self;
     uint8_t *create;
 
@@ -2425,13 +2425,13 @@ uint8_t * Scaleform_Render_Image_Create(uint32_t format,uint32_t mipLevels,uint8
         return (uint8_t *)0x0;
     }
     if (pmanager != nullptr) {
-        v1 = ((Scaleform::Render::TextureManager *)pmanager)->CanCreateTextureCurrentThread();
-        if (v1 == '\0') {
+        canCreateTextureCurrentThread = ((Scaleform::Render::TextureManager *)pmanager)->CanCreateTextureCurrentThread();
+        if (canCreateTextureCurrentThread == '\0') {
             pmanager = nullptr;
         }
         else {
-            v2 = ((Scaleform::Render::TextureManager *)pmanager)->GetTextureUseCaps(format);
-            if (((((v2 >> 8 & 1) != 0) && (((v2 ^ use) & 0xc0) == 0)) && (self = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint64_t, uint32_t))(*(int64_t *)pheap + 0x50))(pheap,0x38,0), self != nullptr)) && (create = (uint8_t *)Scaleform_Render_TextureImage_ctor(self,format,size,use,(uint8_t *)0x0,pupdateSync), create != nullptr)) goto LAB;
+            textureUseCaps = ((Scaleform::Render::TextureManager *)pmanager)->GetTextureUseCaps(format);
+            if (((((textureUseCaps >> 8 & 1) != 0) && (((textureUseCaps ^ use) & 0xc0) == 0)) && (self = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint64_t, uint32_t))(*(int64_t *)pheap + 0x50))(pheap,0x38,0), self != nullptr)) && (create = (uint8_t *)Scaleform_Render_TextureImage_ctor(self,format,size,use,(uint8_t *)0x0,pupdateSync), create != nullptr)) goto LAB;
         }
     }
     create = Scaleform_Render_RawImage_Create(format,mipLevels,size,use,pheap,pupdateSync);
@@ -2442,12 +2442,12 @@ LAB:
     if (pmanager == nullptr) {
         return create;
     }
-    int64_t v4 = (int64_t)((Scaleform::Render::TextureManager *)pmanager)->CreateTexture(format, mipLevels, size, use, (Scaleform::Render::ImageBase *)create, nullptr);
-    if (v4 == 0) {
+    int64_t texture = (int64_t)((Scaleform::Render::TextureManager *)pmanager)->CreateTexture(format, mipLevels, size, use, (Scaleform::Render::ImageBase *)create, nullptr);
+    if (texture == 0) {
         (*(void (**)(uint8_t *))(*(int64_t *)create + 0x10))(create);
         return (uint8_t *)0x0;
     }
-    *(int64_t *)(create + 0x10) = v4;
+    *(int64_t *)(create + 0x10) = texture;
     return create;
 }
 
@@ -2566,10 +2566,10 @@ template <class T> class Matrix2x4;
 enum ImageFormat {
     Image_None = 0,
     Image_DXT1 = 50,
-    Image_First16ByteDXT = 51,
+    Image_DXT3 = 51,
     Image_BC7 = 53,
     Image_ATCICA = 64,
-    Image_Last16ByteBlock = 65,
+    Image_ATCICI = 65,
     Image_Y8_U2_V2 = 200,
     Image_Y8_U2_V2_A8 = 201,
     ImageFormat_Mask = 0xfff,
@@ -2640,8 +2640,8 @@ static inline size_t levelSize(ImageFormat format, unsigned long width, unsigned
     int base = format & ImageFormat_Mask;
     if (base == Image_DXT1)
         return blockCount(width) * blockCount(height) * 8;
-    if ((base >= Image_First16ByteDXT && base <= Image_BC7) || base == Image_ATCICA ||
-        base == Image_Last16ByteBlock)
+    if ((base >= Image_DXT3 && base <= Image_BC7) || base == Image_ATCICA ||
+        base == Image_ATCICI)
         return blockCount(width) * blockCount(height) * 16;
     return ImageData::GetFormatPitch(format, width, plane) * height;
 }
@@ -2880,14 +2880,14 @@ namespace Scaleform {
 
 struct AtomicOpsRawBase {};
 
-struct AtomicOpsRaw_8ByteImpl : AtomicOpsRawBase {
+struct AtomicOps : AtomicOpsRawBase {
     static __int64 Exchange_NoSync(__int64 volatile* p, __int64 val);
 };
 
 } // namespace Scaleform
 
 // src: PC_PDB_2019 0x142139f80
-__int64 Scaleform::AtomicOpsRaw_8ByteImpl::Exchange_NoSync(__int64 volatile* p, __int64 val)
+__int64 Scaleform::AtomicOps::Exchange_NoSync(__int64 volatile* p, __int64 val)
 {
     return _InterlockedExchange64(p, val);
 }
@@ -3268,8 +3268,8 @@ unsigned int LocalFn(int fmt) {
 namespace ns_Scaleform_Render_ImageBase_GetFormatNoConv {
 uint32_t Scaleform_Render_ImageBase_GetFormatNoConv(int64_t *self)
 {
-  uint32_t value1 = (uint32_t)(((Scaleform::Render::ImageBase *)self)->GetFormat());
-  return value1 & 0xffefffff;
+  uint32_t format = (uint32_t)(((Scaleform::Render::ImageBase *)self)->GetFormat());
+  return format & 0xffefffff;
 }
 }   // namespace ns_Scaleform_Render_ImageBase_GetFormatNoConv
 
@@ -3770,15 +3770,15 @@ unsigned char SubImage::GetMatrixInverse(Object4* mat) const
         {
             return result;
         }
-        Object3* value2 = this->pInverseMatrix;
+        Object3* inverseMatrix = this->pInverseMatrix;
         mat->M[0][0] = this->pInverseMatrix->m0;
-        mat->M[0][1] = value2->m4;
-        mat->M[0][2] = value2->m8;
-        mat->M[0][3] = value2->mc;
-        mat->M[1][0] = value2->m10;
-        mat->M[1][1] = value2->m14;
-        mat->M[1][2] = value2->m18;
-        mat->M[1][3] = value2->m1c;
+        mat->M[0][1] = inverseMatrix->m4;
+        mat->M[0][2] = inverseMatrix->m8;
+        mat->M[0][3] = inverseMatrix->mc;
+        mat->M[1][0] = inverseMatrix->m10;
+        mat->M[1][1] = inverseMatrix->m14;
+        mat->M[1][2] = inverseMatrix->m18;
+        mat->M[1][3] = inverseMatrix->m1c;
     }
     if (this->pInverseMatrix != 0 && result != 0)
     {
@@ -3829,7 +3829,7 @@ namespace Scaleform
             Image_DXT3 = 51,
             Image_BC7 = 53,  // 51..53: 16-byte blocks
             Image_ATCICA = 64,  // 64..65: 16-byte blocks too
-            Image_BC_Last16 = 65,
+            Image_ATCICI = 65,
             Image_Y8_U2_V2 = 200,
             Image_Y8_U2_V2_A8 = 201,
             ImageFormat_Mask = 0xfff
@@ -3893,7 +3893,7 @@ namespace Scaleform
                 unsigned fmt = format & ImageFormat_Mask;
                 if (fmt == Image_DXT1)
                     return Alg::Max(1u, (sz.Width + 3) / 4) * Alg::Max(1u, (sz.Height + 3) / 4) * 8;
-                if ((fmt >= Image_DXT3 && fmt <= Image_BC7) || (fmt >= Image_ATCICA && fmt <= Image_BC_Last16))
+                if ((fmt >= Image_DXT3 && fmt <= Image_BC7) || (fmt >= Image_ATCICA && fmt <= Image_ATCICI))
                     return Alg::Max(1u, (sz.Width + 3) / 4) * Alg::Max(1u, (sz.Height + 3) / 4) * 16;
                 return GetFormatPitch(format, sz.Width, plane) * sz.Height;
             }
@@ -4063,11 +4063,11 @@ namespace Scaleform
         enum ImageFormat
         {
             Image_DXT1 = 50,
-            Image_DXT3 = 51,
-            Image_DXT5 = 52,
-            Image_BC4 = 53,
+            Image_DXT3,
+            Image_DXT5,
+            Image_BC7 = 53,
             Image_ATCICA = 64,
-            Image_BC7 = 65,
+            Image_ATCICI,
             ImageFormat_Mask = 0xFFF
         };
 
@@ -4085,7 +4085,7 @@ namespace Scaleform
             const unsigned fmt = format & ImageFormat_Mask;
             if (fmt == Image_DXT1)
                 return Alg::Max<UInt32>((sz.Width + 3) / 4, 1) * Alg::Max<UInt32>((sz.Height + 3) / 4, 1) * 8;
-            else if (fmt == Image_DXT3 || fmt == Image_DXT5 || fmt == Image_BC4 || fmt == Image_ATCICA || fmt == Image_BC7)
+            else if (fmt == Image_DXT3 || fmt == Image_DXT5 || fmt == Image_BC7 || fmt == Image_ATCICA || fmt == Image_ATCICI)
                 return Alg::Max<UInt32>((sz.Width + 3) / 4, 1) * Alg::Max<UInt32>((sz.Height + 3) / 4, 1) * 16;
             return GetFormatPitch(format, sz.Width, plane) * sz.Height;
         }
@@ -4294,9 +4294,9 @@ extern void Scaleform_Render_ImageData_GetPixelInScanline(uint64_t, uint64_t, ui
 
 uint32_t * Scaleform_Render_ImageData_GetPixel(layout::Render_ImageData* argument1,uint32_t *argument2,uint32_t argument3,uint32_t argument4)
 {
-  layout::Render_ImagePlane* value1 = argument1->pPlanes;
-  if ((argument3 < static_cast<uint32_t>(value1->Width)) && (argument4 < static_cast<uint32_t>(value1->Height))) {
-    Scaleform_Render_ImageData_GetPixelInScanline((uint64_t)(argument1), (uint64_t)(argument2), value1->Pitch * (uint64_t)argument4 + reinterpret_cast<int64_t>(value1->pData), argument3);
+  layout::Render_ImagePlane* planes = argument1->pPlanes;
+  if ((argument3 < static_cast<uint32_t>(planes->Width)) && (argument4 < static_cast<uint32_t>(planes->Height))) {
+    Scaleform_Render_ImageData_GetPixelInScanline((uint64_t)(argument1), (uint64_t)(argument2), planes->Pitch * (uint64_t)argument4 + reinterpret_cast<int64_t>(planes->pData), argument3);
     return argument2;
   }
   *argument2 = 0;
@@ -7220,9 +7220,9 @@ void Scaleform_Render_ImageData_SetPlane(layout::Render_ImageData* self,uint32_t
 {
   uint32_t *value2 = (uint32_t *)((uint64_t)plane * 0x20 + reinterpret_cast<int64_t>(self->pPlanes));
   *value2 = sz->Width;
-  uint32_t value1 = sz->Height;
+  uint32_t height = sz->Height;
   *(uint64_t *)(value2 + 2) = pitch;
-  value2[1] = value1;
+  value2[1] = height;
   *(uint64_t *)(value2 + 4) = dataSize;
   *(uint64_t *)(value2 + 6) = pdata;
 }
@@ -7872,11 +7872,11 @@ public:
     // The byte sink the typed writers funnel into.
     virtual void Write(const void* pData, unsigned int size);
 
-    void WriteUInt32(unsigned int v);
+    void WriteSInt32(unsigned int v);
 };
 }
 
-void Scaleform::File::WriteUInt32(unsigned int v)
+void Scaleform::File::WriteSInt32(unsigned int v)
 {
     unsigned int value = v;
     Write(&value, sizeof(value));

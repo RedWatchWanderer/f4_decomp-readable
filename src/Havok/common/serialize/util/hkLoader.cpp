@@ -227,18 +227,17 @@ void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(hkLoader* apArg1, void* file
     unsigned char tmp2[8];
     hkIstream_ctor_char(&fileIn, filename, expectedClass, finish);
     hkBool* result2 = hkIstream_isOk(&fileIn, tmp2);
-    void* value5;
+    void* result;
     if (result2->m_bool != 0)
     {
-        void* result3 = apArg1->load(fileIn.m_streamReader, expectedClass, finish);
-        value5 = result3;
+        result = apArg1->load(fileIn.m_streamReader, expectedClass, finish);
     }
     else
     {
-        value5 = 0;
+        result = 0;
     }
     hkIstream_dtor(&fileIn);
-    return value5;
+    return result;
 }
 }   // namespace ns_hkLoader_load_char_hkClass_hkTypeInfoRegistry
 

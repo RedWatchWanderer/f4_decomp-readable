@@ -316,18 +316,9 @@ void bhkThreadMemoryRouter_SetMainInit()
 
 // @f4 0x141dd65c0  bshavok/bhkMemory.cpp:194
 namespace ns_bhkMemoryAllocator_blockAlloc {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_Allocate(void*, uint64_t, uint32_t, bool);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void bhkMemoryAllocator_blockAlloc(void*, int32_t ainBytes)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Allocate(MemoryManager_Instance_cbuffer, ainBytes, 16, true);
+    MemoryManager::Instance().Allocate(ainBytes, 16, true);
 }
 }   // namespace ns_bhkMemoryAllocator_blockAlloc
 
@@ -347,11 +338,7 @@ unsigned int MemoryManager_Size(void*, unsigned __int64);
 
 unsigned __int64 bhkMemoryAllocator_bufAlloc(void*, Arg1* aiReqNumInOut)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(aiReqNumInOut->u0, 0x10, true);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(aiReqNumInOut->u0, 0x10, true);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -365,10 +352,6 @@ unsigned __int64 bhkMemoryAllocator_bufAlloc(void*, Arg1* aiReqNumInOut)
 // @f4 0x141dd66a0  bshavok/bhkMemory.cpp:175
 namespace ns_bhkMemoryAllocator_blockAllocBatch {
 class bhkMemoryAllocator;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alignment, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 extern "C" void bhkMemoryAllocator_blockAllocBatch(bhkMemoryAllocator* self, void** apPtrsOut, int aiNumPtrs, int32_t aiBlockSize)
 {
@@ -379,10 +362,7 @@ extern "C" void bhkMemoryAllocator_blockAllocBatch(bhkMemoryAllocator* self, voi
     int64_t sz = aiBlockSize;
     do {
         --n;
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, static_cast<uint64_t>(sz), 0x10U, true);
+        void* p = MemoryManager::Instance().Allocate(static_cast<uint64_t>(sz), 0x10U, true);
         *apPtrsOut = p;
         ++apPtrsOut;
     } while (n != 0);
@@ -391,20 +371,9 @@ extern "C" void bhkMemoryAllocator_blockAllocBatch(bhkMemoryAllocator* self, voi
 
 // @f4 0x141dd6720  bshavok/bhkMemory.cpp:213
 namespace ns_bhkMemoryAllocator_blockFree {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void bhkMemoryAllocator_blockFree(void*, void* apPtr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, true);
+    MemoryManager::Instance().Deallocate(apPtr, true);
 }
 }   // namespace ns_bhkMemoryAllocator_blockFree
 
@@ -1043,63 +1012,36 @@ void* hkThreadMemory_scalar_deleting_dtor(hkThreadMemory* apArg1)
 
 // @f4 0x141dd6cf0  bshavok/bhkMemory.cpp:32
 namespace ns_bhkLifoAllocator_blockAlloc {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 void ScrapHeap_Allocate(void*, uint64_t, uint32_t);
 
 void bhkLifoAllocator_blockAlloc(void*, int32_t ainBytes)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), ainBytes, 16);
+    ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), ainBytes, 16);
 }
 }   // namespace ns_bhkLifoAllocator_blockAlloc
 
 // @f4 0x141dd6d40  bshavok/bhkMemory.cpp:34
 namespace ns_bhkLifoAllocator_blockFree {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
 class bhkLifoAllocator {
 public:
     void blockFree(void* block, int32_t blockSize);
 };
 
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 // src: RTTI and modding community, BlockFree.
 void bhkLifoAllocator::blockFree(void* p, int32_t)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, p);
 }
 }   // namespace ns_bhkLifoAllocator_blockFree
 
 // @f4 0x141dd6da0  bshavok/bhkMemory.cpp:38
 namespace ns_bhkLifoAllocator_getAllocatedSize {
-extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-
 extern "C" void bhkLifoAllocator_getAllocatedSize(void* self, void* apPtr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* heap = MemoryManager::Instance().GetThreadScrapHeap();
     void** vtable = *reinterpret_cast<void***>(heap);
     typedef void (*Func)(void*, void*);
     Func func = reinterpret_cast<Func>(vtable[1]);

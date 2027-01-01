@@ -6,23 +6,9 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c36ab0  gamebryo/corelibs/nianimation/NiBSplineCompColorInterpolator.cpp:128
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
 
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -50,7 +36,7 @@ public:
      }
     virtual ~NiBSplineCompColorInterpolator();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::GetSingleton()->Allocate(n,0,false); }
+    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
     float m_afCompScalars[2];
 };
 static_assert(sizeof(NiBSplineCompColorInterpolator) == 80, "class layout");

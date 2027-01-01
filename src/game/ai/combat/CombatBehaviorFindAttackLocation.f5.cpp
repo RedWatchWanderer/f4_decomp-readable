@@ -243,7 +243,7 @@ public:
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult();
   virtual void GetPathRequest();
-  virtual CombatPathingRequest *GetPathingRequest();
+  virtual CombatPathingRequest *GetRequest();
   void AddAvoidNode(const BSPathingAvoidNode &arAvoidNode);
 };
 extern void CombatPath_SetSearchRadius(CombatPath *, float);
@@ -356,13 +356,13 @@ void CombatBehaviorFindAttackLocation::Enter() {
   if (pController->pActiveAimController && pController->pCombatState->GetTargetLastSuspectedLocation(targetLocation) &&
       CombatController_CheckMovement_NiPoint3(pController, targetLocation,
                     pController->pCombatInventory->GetMaxRange())) {
-    NiPointer<CombatAimController> spAim(pController->pActiveAimController->Clone());
-    spAim->Flags |= 2;
-    spAim->ClearAim();
+    NiPointer<CombatAimController> spaimController(pController->pActiveAimController->Clone());
+    spaimController->Flags |= 2;
+    spaimController->ClearAim();
     CombatRange maximumRange(0.0f, pController->pCombatInventory->GetMaxRange());
     CombatRange optimalRange(0.0f, Min(pController->pCombatInventory->GetClampedOptimalMaxRange(),
                                        pController->pCombatInventory->GetMaxRange()));
-    CombatPathingGoalPolicyFindAttackLocation findAttackLocationGoal(spAim, optimalRange, maximumRange);
+    CombatPathingGoalPolicyFindAttackLocation findAttackLocationGoal(spaimController, optimalRange, maximumRange);
     CombatPathDestinationLocation findAttackLocationDestination(targetLocation, sptarget.pObject->GetSpace(),
                                                                 CombatPath_SMALL_RADIUS);
     CombatFlagsT<__int64> parameters;
@@ -374,7 +374,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     spPath = pPath;
     CombatPath *pCurrentPath = spPath;
     CombatPath_SetSearchRadius(pCurrentPath, CombatAIFormulas::CalcFindAttackLocationSearchDistance(spattacker.pObject));
-    spPath->GetPathingRequest()->Flags |= 0x10;
+    spPath->GetRequest()->Flags |= 0x10;
     float fAvoidCost = fCombatFindAttackLocationAvoidTargetCost.uValue.f;
     float fAvoidRadius = fCombatFindAttackLocationAvoidTargetRadius.uValue.f;
     spPath->AddAvoidNode(BSPathingAvoidNode(targetLocation, sptarget.pObject->GetRadius() + fAvoidRadius, fAvoidCost));

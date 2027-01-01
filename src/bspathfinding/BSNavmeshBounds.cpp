@@ -29,27 +29,17 @@ template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x142510190  bspathfinding/BSNavmeshBounds.cpp:57
 namespace ns_BSNavmeshBounds_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 
 extern "C" void BSNavmeshBounds_dtor(BSNavmeshBounds* self)
 {
     if (self->pTriangles != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+        void* heap = MemoryManager::Instance().GetThreadScrapHeap();
         ScrapHeap_Deallocate(heap, self->pTriangles);
     }
     if (self->pVertices != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+        void* heap = MemoryManager::Instance().GetThreadScrapHeap();
         ScrapHeap_Deallocate(heap, self->pVertices);
     }
 }
@@ -57,19 +47,6 @@ extern "C" void BSNavmeshBounds_dtor(BSNavmeshBounds* self)
 
 // @f4 0x142510220  bspathfinding/BSNavmeshBounds.cpp:370
 namespace ns_BSNavmeshBounds_Read {
-class MemoryManager {
-public:
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-inline MemoryManager &GetManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer;
-}
-
 class BSPathingStreamRead {
 public:
   virtual void Unk00();
@@ -111,11 +88,11 @@ void BSNavmeshBounds::Read(BSPathingStreamRead &aStream) {
   BoundingBoxMin.Read(aStream);
   BoundingBoxMax.Read(aStream);
   if (pTriangles) {
-    GetManager().GetThreadScrapHeap()->Deallocate(pTriangles);
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pTriangles);
     pTriangles = 0;
   }
   if (pVertices) {
-    GetManager().GetThreadScrapHeap()->Deallocate(pVertices);
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pVertices);
     pVertices = 0;
   }
   unsigned uisize = 0;
@@ -124,7 +101,7 @@ void BSNavmeshBounds::Read(BSPathingStreamRead &aStream) {
   if (uiNumTriangles) {
     unsigned bytes = uiNumTriangles * unsigned(sizeof(*pTriangles));
     pTriangles = static_cast<NavMeshBoundsTriangle *>(
-        GetManager().GetThreadScrapHeap()->Allocate(bytes, 8));
+        MemoryManager::Instance().GetThreadScrapHeap()->Allocate(bytes, 8));
     for (unsigned short i = 0; i < uiNumTriangles; ++i)
       pTriangles[i].Read(aStream);
   }
@@ -133,7 +110,7 @@ void BSNavmeshBounds::Read(BSPathingStreamRead &aStream) {
   if (uiNumVertices) {
     unsigned bytes = uiNumVertices * unsigned(sizeof(*pVertices));
     pVertices = static_cast<NiPoint3 *>(
-        GetManager().GetThreadScrapHeap()->Allocate(bytes, 8));
+        MemoryManager::Instance().GetThreadScrapHeap()->Allocate(bytes, 8));
     for (unsigned short i = 0; i < uiNumVertices; ++i)
       pVertices[i].Read(aStream);
   }
@@ -220,10 +197,6 @@ struct BSNavmeshBounds
     void Clear();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 void ScrapHeap_Deallocate(void*, void*);
 
 void BSNavmeshBounds::Clear()
@@ -236,22 +209,14 @@ void BSNavmeshBounds::Clear()
     (&BoundingBoxMax_z)[0] = 0x7f7fffff;
     if (pTriangles != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* result2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+        void* result2 = MemoryManager::Instance().GetThreadScrapHeap();
         ScrapHeap_Deallocate(result2, pTriangles);
         pTriangles = 0;
     }
     uiNumTriangles = 0;
     if (pVertices != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* result5 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+        void* result5 = MemoryManager::Instance().GetThreadScrapHeap();
         ScrapHeap_Deallocate(result5, pVertices);
         pVertices = 0;
     }
@@ -262,16 +227,6 @@ void BSNavmeshBounds::Clear()
 // @f4 0x142510bf0  bspathfinding/BSNavmeshBounds.cpp:223
 namespace ns_BSNavmeshBounds_CopyTo {
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
 void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t size, uint32_t alignment);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
@@ -291,14 +246,6 @@ struct BSNavmeshBounds
     void CopyTo(BSNavmeshBounds* dest) const;
 };
 
-static inline ScrapHeap* GetScrapHeap()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
-}
-
 void BSNavmeshBounds::CopyTo(BSNavmeshBounds* apDestBounds) const
 {
     apDestBounds->BoundingBoxMin_x = BoundingBoxMin_x;
@@ -309,25 +256,25 @@ void BSNavmeshBounds::CopyTo(BSNavmeshBounds* apDestBounds) const
     apDestBounds->BoundingBoxMax_z = BoundingBoxMax_z;
 
     if (apDestBounds->pVertices) {
-        ScrapHeap_Deallocate(GetScrapHeap(), apDestBounds->pVertices);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), apDestBounds->pVertices);
         apDestBounds->pVertices = 0;
     }
     if (apDestBounds->pTriangles) {
-        ScrapHeap_Deallocate(GetScrapHeap(), apDestBounds->pTriangles);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), apDestBounds->pTriangles);
         apDestBounds->pTriangles = 0;
     }
 
     apDestBounds->uiNumTriangles = uiNumTriangles;
     if (uiNumTriangles) {
         uint32_t size = uiNumTriangles * 6;
-        apDestBounds->pTriangles = ScrapHeap_Allocate(GetScrapHeap(), size, 8);
+        apDestBounds->pTriangles = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
         memcpy_s(apDestBounds->pTriangles, size, pTriangles, size);
     }
 
     apDestBounds->uiNumVertices = uiNumVertices;
     if (uiNumVertices) {
         uint32_t size = uiNumTriangles * 12;
-        apDestBounds->pVertices = ScrapHeap_Allocate(GetScrapHeap(), size, 8);
+        apDestBounds->pVertices = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
         memcpy_s(apDestBounds->pVertices, size, pVertices, size);
     }
 }
@@ -427,25 +374,14 @@ BSCompressedNavmeshBounds* BSCompressedNavmeshBounds_ctor(BSCompressedNavmeshBou
 
 // @f4 0x142510ea0  bspathfinding/BSNavmeshBounds.cpp:1046
 namespace ns_BSCompressedNavmeshBounds_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* owner, void* lock);
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-
 // src: reasoned name — frees the two owned blocks.
 void BSCompressedNavmeshBounds_dtor(BSCompressedNavmeshBounds* self)
 {
-    MemoryManager* manager = (MemoryManager*)MemoryManager_Instance_cbuffer;
-
     void* block = self->pTriangles;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    manager->Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 
     void* second = self->pVertices;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    manager->Deallocate(second, false);
+    MemoryManager::Instance().Deallocate(second, false);
 }
 }   // namespace ns_BSCompressedNavmeshBounds_dtor
 
@@ -519,15 +455,9 @@ void BSCompressedNavmeshBounds_ToBSNavmeshBounds(BSCompressedNavmeshBounds* pack
 
 // @f4 0x1425113c0  bspathfinding/BSNavmeshBounds.cpp:1191
 namespace ns_BSCompressedNavmeshBounds_CopyTo {
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t*, int*);
-
 static inline void* AllocateArray(uint64_t size)
 {
-    if ((*&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<uint64_t*>(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)), reinterpret_cast<int*>(reinterpret_cast<uint32_t*>(&MemoryManager_Instance_uiinitFence)));
-    return (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct Element {
@@ -613,26 +543,9 @@ extern "C" BSNavmeshInfoPathBase_BSScrapArrayAllocator_ctor_Struct* EditorNavMes
 // @f4 0x1425115c0  bspathfinding/BSNavmeshBounds.cpp:452
 namespace ns_EditorNavMeshBounds_Clear {
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern uint32_t MemoryManager_Instance_uiinitFence;
     void BSTArrayBase_dtor(BSTArrayBase* base);
 }
 
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* initFence);
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -674,14 +587,14 @@ void EditorNavMeshBounds::Clear() {
     for (uint32_t i = 0; i < vertexCount; ++i) {
         EditorNavMeshBoundsVertex* vertex = Vertices[i];
         vertex->~EditorNavMeshBoundsVertex();
-        MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(vertex);
+        MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(vertex);
     }
     Vertices.Clear();
 
     const uint32_t triangleCount = Triangles.size;
     for (uint32_t i = 0; i < triangleCount; ++i) {
         EditorNavMeshBoundsTriangle* triangle = Triangles[i];
-        MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(triangle);
+        MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(triangle);
     }
     Triangles.Clear();
 }
@@ -905,24 +818,14 @@ public:
     static void ScrapFree(void* apMemory);
 };
 
-// The memory manager and its init state.  src: f4decomp_symbols.json
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void* MemoryManager::ScrapAlloc(size_t auiSize, size_t auiAlignment)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.GetThreadScrapHeap()->Allocate(auiSize, auiAlignment);
+    return ::MemoryManager::Instance().GetThreadScrapHeap()->Allocate(auiSize, auiAlignment);
 }
 
 inline void MemoryManager::ScrapFree(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.GetThreadScrapHeap()->Deallocate(apMemory);
+    ::MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(apMemory);
 }
 
 
@@ -1530,7 +1433,6 @@ void EditorNavMeshBounds::RemoveTriangle(EditorNavMeshBoundsTriangle* apTriangle
 // @f4 0x1425131b0  bspathfinding/BSNavmeshBounds.cpp:802
 namespace ns_EditorNavMeshBounds_RemoveVertex {
 struct EditorNavMeshBoundsVertex;
-class ScrapHeap;
 struct EditorNavMeshBounds {
     void EditorNavMeshBounds_RemoveVertex(EditorNavMeshBoundsVertex* value);
 
@@ -1561,26 +1463,6 @@ void EditorNavMeshBounds::EditorNavMeshBounds_RemoveVertex(EditorNavMeshBoundsVe
 // @f4 0x142513240  bspathfinding/BSNavmeshBounds.cpp:1000
 namespace ns_EditorNavMeshBounds_AddNewTri {
 
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    ScrapHeap* GetThreadScrapHeap();
-
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-protected:
-    static void UpdateInitState(char* object, uint32_t* state);
-};
-
 template <class T>
 class BSScrapArray {
 public:
@@ -1610,7 +1492,7 @@ struct EditorNavMeshBoundsVertex {
 struct EditorNavMeshBoundsTriangle {
     static void* operator new(size_t size)
     {
-        return MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(size, 8);
+        return MemoryManager::Instance().GetThreadScrapHeap()->Allocate(size, 8);
     }
 
     EditorNavMeshBoundsVertex* Vertices[3];
@@ -2147,26 +2029,6 @@ namespace ns_EditorNavMeshBoundsVertex_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x142513a50
 // BSPathfinding/BSNavmeshBounds.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
 
@@ -2209,7 +2071,7 @@ void* EditorNavMeshBoundsVertex_scalar_deleting_dtor(EditorNavMeshBoundsVertex* 
 {
     p->EditorNavMeshBoundsVertex::~EditorNavMeshBoundsVertex();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_EditorNavMeshBoundsVertex_scalar_deleting_dtor

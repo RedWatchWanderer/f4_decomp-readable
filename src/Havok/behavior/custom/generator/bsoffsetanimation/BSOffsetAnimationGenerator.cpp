@@ -207,11 +207,11 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSOffsetAnimationGenerator_cloneNode
 
 // @f4 0x141f6ff60  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:117
-void GetNumberOfChildren();
+int GetNumberOfChildren();
 
-void BSOffsetAnimationGenerator_getMaxNumChildren(void)
+int BSOffsetAnimationGenerator_getMaxNumChildren(void)
 {
-    GetNumberOfChildren();
+    return GetNumberOfChildren();
 }
 
 // @f4 0x141f6ff70  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:126
@@ -410,13 +410,13 @@ void BSOffsetAnimationGenerator_generate(BSOffsetAnimationGenerator* apArg1, voi
         hkbGeneratorOutputUtils_copyGeneratorOutput(apActiveChildrenOutput->m0, arOutput, result);
     }
     BSOffsetAnimationGeneratorUtils_generateInternal(apArg1, &apArg1->mb8, &apArg1->mc8, apActiveChildrenOutput, arOutput);
-    Object* result4 = TlsGetValue(hkMonitorStream_m_instance);
-    if (result4->m8 < result4->m18)
+    Object* monitorStream = TlsGetValue(hkMonitorStream_m_instance);
+    if (monitorStream->m8 < monitorStream->m18)
     {
-        Object2* value6 = result4->m8;
-        result4->m8->m0 = "Et";
+        Object2* value6 = monitorStream->m8;
+        monitorStream->m8->m0 = "Et";
         value6->m8 = (int)__rdtsc();
-        result4->m8 = (Object2*)&value6->m10;
+        monitorStream->m8 = (Object2*)&value6->m10;
     }
 }
 }   // namespace ns_BSOffsetAnimationGenerator_generate

@@ -17,6 +17,7 @@
 #include "enums/BSVisit.h"
 #include "types/NiStream.h"
 #include "layout/BSShaderAccumulator.h"
+#include "MemoryManager.h"
 
 // @f4 0x1427ca350  bsshader/shaders/BSEffectShaderProperty.cpp:323
 namespace ns_BSEffectShaderProperty_CreateClone {
@@ -393,11 +394,11 @@ void BSEffectShaderProperty_SaveBinary(BSEffectShaderProperty* self, NiStream& k
 }   // namespace ns_BSEffectShaderProperty_SaveBinary
 
 // @f4 0x1427ca9d0  bsshader/shaders/BSEffectShaderProperty.cpp:185
-void BSShaderProperty_IsEqual();
+bool BSShaderProperty_IsEqual();
 
-void BSEffectShaderProperty_IsEqual(void)
+bool BSEffectShaderProperty_IsEqual(void)
 {
-    BSShaderProperty_IsEqual();
+    return BSShaderProperty_IsEqual();
 }
 
 // @f4 0x1427ca9e0  bsshader/shaders/BSEffectShaderProperty.cpp:38
@@ -881,7 +882,7 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
     bstripparticles = false;
   else
     bstripparticles = apGeom->GetRTTI() == &BSStripParticleSystem_ms_RTTI;
-  bool particleTexture = false;
+  bool bindexedtexcoord = false;
   bool bmultblend = false;
   bool bmultblenddecal = false;
   bool additive = false;
@@ -911,7 +912,7 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
     bRGBfalloff = false;
   }
   if (apGeom && apGeom->IsParticlesGeom())
-    particleTexture =
+    bindexedtexcoord =
         static_cast<EffectParticles *>(apGeom)->particleData->count > 0;
   if (apAlpha) {
     unsigned dest = (apAlpha->m_uFlags >> 5) & 15;
@@ -926,13 +927,13 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderPropert
       bmultblend = true;
   }
   if (!btexcoord)
-    particleTexture = false;
+    bindexedtexcoord = false;
   unsigned uitechnique = 0;
   if (bvertexcolors)
     uitechnique |= 1;
   if (btexcoord)
     uitechnique |= 4;
-  if (particleTexture)
+  if (bindexedtexcoord)
     uitechnique |= 8;
   if (bskinned)
     uitechnique |= 2;
@@ -1149,23 +1150,23 @@ int DoSetColor_operator_call(DoSetColor* visitor, TraversalNode* node);
 int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, DoSetColor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoSetColor_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoSetColor_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoSetColor(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoSetColor(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x1427cbd60  bsmain/bsnodevisitation.h:394
@@ -1177,23 +1178,23 @@ int DoSetColorAlpha_operator_call(DoSetColorAlpha* visitor, TraversalNode* node)
 int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObject, DoSetColorAlpha* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoSetColorAlpha_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoSetColorAlpha_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x1427cbe60  bsshader/shaders/BSEffectShaderProperty.cpp:814
@@ -1226,7 +1227,6 @@ uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
     if (callResult221 != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
         if (value301 != 0) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
             if (callResult451 == reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI)) {
                 const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
@@ -1238,14 +1238,10 @@ uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
                     }
                     const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg1);
                     const uint64_t value961 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
-                    const uint32_t value1001 = *reinterpret_cast<const uint32_t*>(value931);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x48) = value1001;
-                    const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(value931 + 0x4);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x4c) = value1051;
-                    const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(value931 + 0x8);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x50) = value1111;
-                    const uint32_t value1171 = *reinterpret_cast<const uint32_t*>(value931 + 0xc);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x54) = value1171;
+                    *reinterpret_cast<uint32_t*>(value961 + 0x48) = *reinterpret_cast<const uint32_t*>(value931);
+                    *reinterpret_cast<uint32_t*>(value961 + 0x4c) = *reinterpret_cast<const uint32_t*>(value931 + 0x4);
+                    *reinterpret_cast<uint32_t*>(value961 + 0x50) = *reinterpret_cast<const uint32_t*>(value931 + 0x8);
+                    *reinterpret_cast<uint32_t*>(value961 + 0x54) = *reinterpret_cast<const uint32_t*>(value931 + 0xc);
                 }
             }
         }
@@ -1284,7 +1280,6 @@ uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
     if (callResult221 != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
         if (value301 != 0) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
             if (callResult451 == reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI)) {
                 const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
@@ -1295,8 +1290,7 @@ uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
                         BSShaderProperty_SetMaterial(pprop, value721, 1);
                     }
                     const uint64_t value931 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
-                    const uint32_t value971 = *reinterpret_cast<const uint32_t*>(arg1);
-                    *reinterpret_cast<uint32_t*>(value931 + 0x54) = value971;
+                    *reinterpret_cast<uint32_t*>(value931 + 0x54) = *reinterpret_cast<const uint32_t*>(arg1);
                 }
             }
         }
@@ -1307,13 +1301,6 @@ uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
 
 // @f4 0x1427cbf70
 namespace ns_BSEffectShaderProperty_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BSShaderProperty_dtor(void* object);
 
@@ -1330,9 +1317,7 @@ void* BSEffectShaderProperty::BSEffectShaderProperty_scalar_deleting_dtor(unsign
 {
 	this->BSEffectShaderProperty::~BSEffectShaderProperty();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

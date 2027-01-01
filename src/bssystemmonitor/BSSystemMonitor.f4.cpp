@@ -92,15 +92,15 @@ void BSSystemMonitor::SendScreenshot(unsigned aWidth, unsigned aHeight,
   unsigned __int64 size = aWidth * aHeight * 4;
   unsigned __int64 offset = 0;
   while (size) {
-    unsigned __int64 chunk = size > 0x1000 ? 0x1000 : size;
-    BSSystemMonitorMessageScreenshotData msg(offset, chunk);
-    memcpy_s(msg.DataA, 0x1000, (char *)apData + offset, chunk);
+    unsigned __int64 toCopy = size > 0x1000 ? 0x1000 : size;
+    BSSystemMonitorMessageScreenshotData msg(offset, toCopy);
+    memcpy_s(msg.DataA, 0x1000, (char *)apData + offset, toCopy);
     lockSend(SocketSendLock);
     unsigned written;
     Socket.Send(written, &msg, msg.size);
     SocketSendLock.Unlock();
-    offset += chunk;
-    size -= chunk;
+    offset += toCopy;
+    size -= toCopy;
   }
 }
 }   // namespace ns_BSSystemMonitor_SendScreenshot

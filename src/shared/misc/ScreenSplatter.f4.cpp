@@ -162,10 +162,6 @@ void ScreenSplatter::Update() {
 // @f4 0x1401e4d30  shared/misc/ScreenSplatter.cpp:201
 namespace ns_ScreenSplatter_Activate {
 extern BSFixedString BSSplatterExtraData_sTag;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 class NiExtraData {
 public:
     virtual ~NiExtraData();
@@ -183,9 +179,7 @@ public:
     virtual ~BSSplatterExtraData();
     BSSplatterExtraData(const BSSplatterData& value) : NiExtraData(BSSplatterExtraData_sTag), data(value) {}
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 class NiObjectNET {};
@@ -247,10 +241,6 @@ void ScreenSplatter::Activate(unsigned auiCount, float afDuration, ScreenSplatte
 
 // @f4 0x1401e4f10  shared/misc/ScreenSplatter.cpp:238
 namespace ns_ScreenSplatter_Init {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 extern __declspec(thread) unsigned etMemContextS;
 struct AutoMemContext {
     unsigned previous;
@@ -265,9 +255,7 @@ public:
     unsigned char objectState[0x60 - 12];
     NiPoint3 translate;
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 16, true);
+        return MemoryManager::Instance().Allocate(size, 16, true);
     }
 };
 class NiCamera : public NiAVObject {

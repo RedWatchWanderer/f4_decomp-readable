@@ -3197,24 +3197,14 @@ public:
 void Workshop_lambda_292d6e88_operator_call(lambda_292d6e88* self, layout::TESObjectREFR* apEndPoint)
 {
     if (apEndPoint != 0) {
-        layout::TESObjectREFR* value131 = self->arConnection;
-        const uint32_t value161 = value131->iFormID;
-        const uint32_t value191 = apEndPoint->iFormID;
-        if (value191 == value161) {
-            const uint64_t value241 = reinterpret_cast<uint64_t>(self->pwire);
-            ExtraDataList* value281 = value131->spExtraList.pPtr;
-            const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value241);
+        if (apEndPoint->iFormID == self->arConnection->iFormID) {
+            const uint64_t value351 = *reinterpret_cast<const uint64_t*>(self->pwire);
             const uint32_t value381 = *reinterpret_cast<const uint32_t*>(value351 + 0x14);
-            const uint64_t callResult411 = ExtraDataList_IsPowerLink(value281, value381);
+            const uint64_t callResult411 = ExtraDataList_IsPowerLink(self->arConnection->spExtraList.pPtr, value381);
             if (static_cast<uint8_t>(callResult411) == 0) {
-                const uint64_t value501 = reinterpret_cast<uint64_t>(self->pwire);
-                layout::TESObjectREFR* value541 = self->arConnection;
-                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value501);
-                ExtraDataList* value631 = value541->spExtraList.pPtr;
-                ExtraDataList_AddPowerLink(value631, value601, 0);
-                layout::TESObjectREFR* value751 = self->arConnection;
-                const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value751);
-                reinterpret_cast<DispatchInterface_56*>(value751)->AddChange(0x200);
+                ExtraDataList* extraList = self->arConnection->spExtraList.pPtr;
+                ExtraDataList_AddPowerLink(extraList, *reinterpret_cast<const uint64_t*>(self->pwire), 0);
+                reinterpret_cast<DispatchInterface_56*>(self->arConnection)->AddChange(0x200);
             }
         }
     }

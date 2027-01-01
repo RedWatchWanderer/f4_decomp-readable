@@ -153,19 +153,6 @@ void Float4History::BSDecomposeVectorModifier_update()
 }
 
 // @f4 0x141f650a0  Havok/behavior/custom/modifier/bsdecomposevector/BSDecomposeVectorModifier.cpp:48
-struct BSDecomposeVectorModifier
-{
-    char pad0[0x30];
-    unsigned __int64 m_userData; // +0x30
-    char pad38[0x18];
-    uint8_t m_enable; // +0x50
-    char pad51[0x1F];
-    uint32_t m_x; // +0x70
-    uint32_t m_y; // +0x74
-    uint32_t m_z; // +0x78
-    uint32_t m_w; // +0x7C
-};
-
 uint64_t hkbNode_ctor();
 
 extern unsigned char hkbModifier_vftable[];
@@ -173,24 +160,18 @@ extern unsigned char BSDecomposeVectorModifier_vftable[];
 
 uint64_t BSDecomposeVectorModifier_ctor_2(uint64_t self, uint64_t mod)
 {
-    BSDecomposeVectorModifier* pBSDecomposeVectorModifier = reinterpret_cast<BSDecomposeVectorModifier*>(mod);
-    BSDecomposeVectorModifier* pThis = reinterpret_cast<BSDecomposeVectorModifier*>(self);
     hkbNode_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkbModifier_vftable);
-    const uint8_t value3 = pBSDecomposeVectorModifier->m_enable;
-    pThis->m_enable = static_cast<uint8_t>(static_cast<uint32_t>(value3));
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(mod + 0x50);
+    *reinterpret_cast<uint8_t*>(self + 0x50) = static_cast<uint8_t>(static_cast<uint32_t>(value3));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSDecomposeVectorModifier_vftable);
-    const __m128 value6 = _mm_load_ps(reinterpret_cast<const float*>(mod + 0x60));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x60), value6);
-    const uint32_t value8 = pBSDecomposeVectorModifier->m_x;
-    pThis->m_x = value8;
-    const uint32_t value10 = pBSDecomposeVectorModifier->m_y;
-    pThis->m_y = value10;
-    const uint32_t value12 = pBSDecomposeVectorModifier->m_z;
-    pThis->m_z = value12;
-    const uint32_t value14 = pBSDecomposeVectorModifier->m_w;
-    pThis->m_userData = (pThis->m_userData | 2);
-    pThis->m_w = value14;
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x60), _mm_load_ps(reinterpret_cast<const float*>(mod + 0x60)));
+    *reinterpret_cast<uint32_t*>(self + 0x70) = *reinterpret_cast<const uint32_t*>(mod + 0x70);
+    *reinterpret_cast<uint32_t*>(self + 0x74) = *reinterpret_cast<const uint32_t*>(mod + 0x74);
+    *reinterpret_cast<uint32_t*>(self + 0x78) = *reinterpret_cast<const uint32_t*>(mod + 0x78);
+    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(mod + 0x7c);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) | 2);
+    *reinterpret_cast<uint32_t*>(self + 0x7c) = value14;
     return self;
 }
 

@@ -110,8 +110,7 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
         {
             void* result4 = BSFixedString_QString(&arRolloverParams->m8);
             ButtonHintData_SetButtonVisible(&m3e0, 1);
-            void* result6 = BSFixedStringCS_ctor_char(&tmp, result4);
-            ButtonHintData_SetButtonText(&m3e0, result6);
+            ButtonHintData_SetButtonText(&m3e0, BSFixedStringCS_ctor_char(&tmp, result4));
             BSFixedStringCS_dtor(&tmp);
             ButtonHintData_SetButtonDisabled(&m3e0, (arRolloverParams->ActivateButtonEnabled == 0));
         }
@@ -134,8 +133,7 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
         {
             void* result19 = BSFixedString_QString(&arRolloverParams->m10);
             ButtonHintData_SetButtonVisible(&m478, 1);
-            void* result21 = BSFixedStringCS_ctor_char(&tmp, result19);
-            ButtonHintData_SetButtonText(&m478, result21);
+            ButtonHintData_SetButtonText(&m478, BSFixedStringCS_ctor_char(&tmp, result19));
             BSFixedStringCS_dtor(&tmp);
             ButtonHintData_SetButtonDisabled(&m478, (arRolloverParams->SecondaryButtonEnabled == 0));
         }
@@ -144,8 +142,7 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
             if (arRolloverParams->Holotape != 0)
             {
                 ButtonHintData_SetButtonVisible(&m478, 1);
-                void* result26 = BSFixedStringCS_ctor_char(&tmp, "$PLAY");
-                ButtonHintData_SetButtonText(&m478, result26);
+                ButtonHintData_SetButtonText(&m478, BSFixedStringCS_ctor_char(&tmp, "$PLAY"));
                 BSFixedStringCS_dtor(&tmp);
                 ButtonHintData_SetButtonDisabled(&m478, (arRolloverParams->ActivateButtonEnabled == 0));
             }
@@ -154,13 +151,13 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
                 ButtonHintData_SetButtonVisible(&m478, 0);
             }
         }
-        uint8_t value35 = arRolloverParams->Legendary;
+        uint8_t legendary = arRolloverParams->Legendary;
         BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &m280);
-        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, value35);
+        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, legendary);
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
-        uint8_t value39 = arRolloverParams->TaggedForSearch;
+        uint8_t taggedForSearch = arRolloverParams->TaggedForSearch;
         BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &m330);
-        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, value39);
+        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, taggedForSearch);
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
     }
     BSGFxObject_Invoke(&m8, "AdjustRolloverPositions", 0);
@@ -1671,18 +1668,15 @@ uint64_t ShowRolloverParameters_operator_assign();
 BSTOptional_ShowRolloverParameters* BSTOptional_ShowRolloverParameters_operator_assign(BSTOptional_ShowRolloverParameters* self, BSTOptional_ShowRolloverParameters* arRHS)
 {
     if (arRHS != self) {
-        const uint8_t value141 = arRHS->hasValue;
-        if (value141 != 0) {
-            const uint8_t value201 = self->hasValue;
-            if (value201 != 0) {
+        if (arRHS->hasValue != 0) {
+            if (self->hasValue != 0) {
                 ShowRolloverParameters_operator_assign();
             } else {
                 ShowRolloverParameters_ctor_HUDRollover();
                 self->hasValue = true;
             }
         } else {
-            const uint8_t value581 = self->hasValue;
-            if (value581 != 0) {
+            if (self->hasValue != 0) {
                 BSFixedString_dtor((reinterpret_cast<uint64_t>(self) + 16));
                 BSFixedString_dtor(reinterpret_cast<uint64_t>(self) + 0x8);
                 BSFixedString_dtor(reinterpret_cast<uint64_t>(self));
@@ -1732,12 +1726,6 @@ ShowRolloverParameters* ShowRolloverParameters_operator_assign(ShowRolloverParam
 
 // @f4 0x140ab4040
 namespace ns_BSTEventSink_HUDRolloverStateEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class HUDRolloverStateEvent;
 
 // src: RTTI (BSTEventSink<HUDRolloverStateEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1755,9 +1743,7 @@ void* BSTEventSink<HUDRolloverStateEvent>::BSTEventSink_HUDRolloverStateEvent_sc
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1765,12 +1751,6 @@ void* BSTEventSink<HUDRolloverStateEvent>::BSTEventSink_HUDRolloverStateEvent_sc
 
 // @f4 0x140ab4090
 namespace ns_BSTEventSink_MultiActivateUseRolloverEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class MultiActivateUseRolloverEvent;
 
 // src: RTTI (BSTEventSink<MultiActivateUseRolloverEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1788,9 +1768,7 @@ void* BSTEventSink<MultiActivateUseRolloverEvent>::BSTEventSink_MultiActivateUse
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1798,22 +1776,14 @@ void* BSTEventSink<MultiActivateUseRolloverEvent>::BSTEventSink_MultiActivateUse
 
 // @f4 0x140ab40e0
 namespace ns_BSTValueEventSink_HUDRolloverStateEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSink_HUDRolloverStateEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSink_HUDRolloverStateEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSink_HUDRolloverStateEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1821,12 +1791,6 @@ void* BSTValueEventSink_HUDRolloverStateEvent_scalar_deleting_dtor(void* apArg1,
 
 // @f4 0x140ab4140
 namespace ns_BSTValueEventSink_MultiActivateUseRolloverEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -1875,10 +1839,7 @@ BSTValueEventSink<MultiActivateUseRolloverEvent>* BSTValueEventSink_MultiActivat
 {
     sink->BSTValueEventSink<MultiActivateUseRolloverEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -1889,10 +1850,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDRolloverStateEve
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventHUDRolloverStateEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDRolloverStateEvent(void* object, uint32_t flags) {
@@ -1900,10 +1857,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDRolloverStateEvent(v
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1913,16 +1867,11 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDRolloverStateEvent(v
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
 class RolloverEventSource;
 class RolloverEventListeners;
-class MemoryManager;
 
 extern RolloverEventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_dtor(RolloverEventListeners* listeners);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* pointer, bool aligned);
 
 // src: RTTI (MultiActivateUseRolloverEvent source) and the clearing of its global registration.
 RolloverEventSource* DestroyMultiActivateRolloverSource(RolloverEventSource* source, uint32_t flags)
@@ -1933,10 +1882,7 @@ RolloverEventSource* DestroyMultiActivateRolloverSource(RolloverEventSource* sou
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = nullptr;
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, source, false);
+        MemoryManager::Instance().Deallocate(source, false);
     }
     return source;
 }
@@ -1946,12 +1892,6 @@ RolloverEventSource* DestroyMultiActivateRolloverSource(RolloverEventSource* sou
 namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_scalar_deleting_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;
@@ -1975,11 +1915,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_HUDRolloverStateE
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1990,10 +1926,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_MultiActivateUseRol
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_MultiActivateUseRolloverEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfMultiActivateUseRolloverEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfMultiActivateUseRolloverEvent(void* object, uint32_t flags) {
@@ -2001,10 +1933,7 @@ void* DeleteEventSourceOfMultiActivateUseRolloverEvent(void* object, uint32_t fl
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2012,22 +1941,14 @@ void* DeleteEventSourceOfMultiActivateUseRolloverEvent(void* object, uint32_t fl
 
 // @f4 0x140ab4390
 namespace ns_HUDRollover_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDRollover_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDRollover_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDRollover_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2045,10 +1966,6 @@ struct ShowRolloverParameters
     void* ActivateButtonTextSecondary; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 void* ShowRolloverParameters_scalar_deleting_dtor(ShowRolloverParameters* apArg1, int apArg2)
@@ -2058,11 +1975,7 @@ void* ShowRolloverParameters_scalar_deleting_dtor(ShowRolloverParameters* apArg1
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

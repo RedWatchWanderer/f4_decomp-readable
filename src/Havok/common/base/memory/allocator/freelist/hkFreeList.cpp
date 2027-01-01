@@ -98,7 +98,7 @@ void hkFreeList::freeAllMemory()
 void hkFreeList_freeAll(uint64_t *self)
 {
   int64_t value2;
-  uint64_t value3;
+  uint64_t oldActiveBlocks;
 
   self[0xd] = self[0xc];
   int64_t *value1 = (int64_t *)self[3];
@@ -110,12 +110,12 @@ void hkFreeList_freeAll(uint64_t *self)
       value2 = *value1;
     }
     *value1 = self[4];
-    value3 = self[3];
+    oldActiveBlocks = self[3];
     self[3] = 0;
     self[8] = 0;
     self[9] = 0;
     self[2] = 0;
-    self[4] = value3;
+    self[4] = oldActiveBlocks;
   }
 }
 
@@ -572,11 +572,11 @@ void* hkFreeList_bestBlockSize(void* base, uint64_t index)
 // @f4 0x1419e93c0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:175
 int hkFreeList_calcNumBlocks(layout::hkFreeList_Block* blocks)
 {
-  int value1 = 0;
+  int result = 0;
   for (; blocks != 0; blocks = blocks->m_next) {
-    ++value1;
+    ++result;
   }
-  return value1;
+  return result;
 }
 
 // @f4 0x1419e93f0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:980
@@ -761,17 +761,17 @@ int64_t hkFreeList_calcNumFreeElements(uint64_t *self)
 {
   uint64_t *value1;
 
-  int64_t value2 = 0;
+  int64_t result = 0;
   for (value1 = (uint64_t *)*self; value1 != nullptr; value1 = (uint64_t *)*value1)
   {
-    ++value2;
+    ++result;
   }
-  value2 += (self[9] - self[8]) / self[1];
+  result += (self[9] - self[8]) / self[1];
   for (value1 = (uint64_t *)self[4]; value1 != nullptr;
       value1 = (uint64_t *)*value1) {
-    value2 += value1[3];
+    result += value1[3];
   }
-  return value2;
+  return result;
 }
 
 // @f4 0x1419e9690  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:528
@@ -809,11 +809,11 @@ unsigned __int64 hkFreeList::_calcTotalNumElements() const
 // @f4 0x1419e96d0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:486
 int64_t hkFreeList_calcTotalNumElements(layout::hkFreeList_Block* cur)
 {
-  int64_t value1 = 0;
+  int64_t result = 0;
   for (; cur != 0; cur = cur->m_next) {
-    value1 += cur->m_numElements;
+    result += cur->m_numElements;
   }
-  return value1;
+  return result;
 }
 
 // @f4 0x1419e9700  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:243

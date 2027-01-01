@@ -92,8 +92,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 uint64_t hclSimClothData_createInstance(uint64_t self, uint64_t initTransform)
 {
-    const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
-    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
+    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(hkMemoryRouter_s_memoryRouter)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->blockAlloc(0x1e0);
     if (callResult2 != 0) {

@@ -16,7 +16,7 @@
 #include "types/CombatAttackData.h"
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/BGSLoadGameBuffer.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "shared/IBSTCreator.h"
 
 // @f4 0x141164d70  game/ai/combat/CombatBehaviorMelee.cpp:203
@@ -212,11 +212,6 @@ uint32_t BSTArray_Add_CombatAttackData_BGSAttackData(ItemArray_141169130* self, 
 
 // @f4 0x14116b9b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatMeleeDebugData_CombatObjectBase_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 extern long NiRefObject_ms_uiObjects;
 
 class NiRefObject {
@@ -275,10 +270,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x14116b9b0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Derived), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
     return new (storage) Derived;
 }
 

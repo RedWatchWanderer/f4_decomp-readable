@@ -355,9 +355,9 @@ void* Scaleform_Render_D3D1x_Texture_ctor(Texture* apArg1, void* __restrict pman
     (&sub->m8)[0] = ptexture;
     apArg1->pTextures->m10 = 0;
     auto t1 = apArg1->pTextures;
-    int value3 = size->Height;
+    int height = size->Height;
     apArg1->pTextures->m0 = size->Width;
-    (t1)->m4 = value3;
+    (t1)->m4 = height;
     (&apArg1->pTextures->m18)[0] = 0;
     return apArg1;
 }
@@ -723,10 +723,10 @@ void TextureManager::Scaleform_Render_D3D1x_TextureManager_dtor()
     Scaleform_Render_ImageData_freePlanes(&md8);
     if (MappedTexture0_Data_pPalette != 0)
     {
-        void* value8 = MappedTexture0_Data_pPalette;
+        void* oldPalette = MappedTexture0_Data_pPalette;
         if (_InterlockedDecrement((long*)&MappedTexture0_Data_pPalette->RefCount) == 0)
         {
-            Scaleform_Memory_pGlobalHeap->Free(value8);
+            Scaleform_Memory_pGlobalHeap->Free(oldPalette);
         }
     }
     Scaleform_Render_TextureManager_dtor(this);
@@ -2081,8 +2081,8 @@ int Scaleform_Render_Texture_GetPlaneCount(int64_t *self)
   if ((*(uint8_t *)((int64_t)self + 0x3e) & 2) == 0) {
     value3 = (uint32_t)*(uint8_t *)((int64_t)self + 0x3c);
   }
-  uint32_t value1 = (uint32_t)(((Scaleform::Render::Texture *)self)->GetFormat());
-  int formatPlaneCount = (int)Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(value1));
+  uint32_t format = (uint32_t)(((Scaleform::Render::Texture *)self)->GetFormat());
+  int formatPlaneCount = (int)Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(format));
   return formatPlaneCount * value3;
 }
 }   // namespace ns_Scaleform_Render_Texture_GetPlaneCount
@@ -2093,8 +2093,8 @@ extern void Scaleform_Render_ImageData_GetFormatPlaneCount(uint64_t);
 
 void Scaleform_Render_TextureFormat_GetPlaneCount(int64_t *self)
 {
-  uint32_t value1 = (uint32_t)(((Scaleform::Render::TextureFormat *)self)->GetImageFormat());
-  Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(value1));
+  uint32_t imageFormat = (uint32_t)(((Scaleform::Render::TextureFormat *)self)->GetImageFormat());
+  Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(imageFormat));
 }
 }   // namespace ns_Scaleform_Render_TextureFormat_GetPlaneCount
 
@@ -2148,13 +2148,13 @@ void* Scaleform_Render_D3D1x_TextureFormat_GetScanlineUncopyFn(TextureFormat* ap
 
 // @f4 0x142143be0  Scaleform/render/Render_Image.h:1852
 namespace ns_Scaleform_Render_TextureFormat_GetScanlineUncopyFn {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class TextureFormat {
 public:
     virtual int Scaleform_Render_TextureFormat_GetScanlineUncopyFn();
 };
 
-int BGSActionData::Scaleform_Render_TextureFormat_GetScanlineUncopyFn() {
+int TextureFormat::Scaleform_Render_TextureFormat_GetScanlineUncopyFn() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_TextureFormat_GetScanlineUncopyFn

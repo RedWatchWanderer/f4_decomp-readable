@@ -94,10 +94,8 @@ uint64_t TESRegionDataWeather_ctor_TESRegionData(uint64_t self, const TESRegionD
     TESRegionData_ctor_2();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESRegionDataWeather_vftable);
     TESWeatherList_ctor(self + 0x10);
-    const uint8_t value4 = aData->bOverride;
-    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    const uint8_t value6 = aData->cPriority;
-    *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(aData->bOverride));
+    *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(aData->cPriority));
     const uint64_t callResult3 = reinterpret_cast<TESRegionDataWeather*>(reinterpret_cast<uint64_t>(aData))->GetID();
     if (static_cast<uint32_t>(callResult3) != 3) {
         return self;
@@ -156,21 +154,14 @@ struct TESRegionDataWeather
 	Member10_Object k10;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* TESRegionDataWeather_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void TESRegionData_ctor_2(Result1*, TESRegionDataWeather*);
 void TESWeatherList_ctor(void*);
 void TESWeatherList_CopyComponent(void*, void*, unsigned int);
 
 Result1* TESRegionDataWeather_Copy(TESRegionDataWeather* apThis)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* pdata = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
+	Result1* pdata = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
 	if (pdata)
 	{
 	TESRegionData_ctor_2(pdata, apThis);
@@ -243,15 +234,9 @@ void TESRegionDataWeather_dtor(void* param) {
 // @f4 0x140290cc0
 namespace ns_TESRegionDataWeather_scalar_deleting_dtor {
 class TESRegionDataWeather;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void TESWeatherList_dtor(TESWeatherList* weather);
 void TESRegionData_dtor(TESRegionDataWeather* regionData);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 
 class TESRegionDataWeather
@@ -272,9 +257,7 @@ TESRegionDataWeather* TESRegionDataWeather_scalar_deleting_dtor(TESRegionDataWea
     regionData->TESRegionDataWeather::~TESRegionDataWeather();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, regionData, false);
+        MemoryManager::Instance().Deallocate(regionData, false);
     }
     return regionData;
 }

@@ -453,8 +453,7 @@ void LightEffect_Finish(LightEffect* apThis)
 	if (u582)
 	{
 	Result1* ptargetActor = MagicTarget_GetTargetAsActor(u582);
-	Result1* v1 = ptargetActor;
-	if (v1)
+	if (ptargetActor)
 	{
 	LightEffect_AttachBestLightEffect(&ptargetActor->k110);
 	}
@@ -591,7 +590,7 @@ void LightEffect_DetachLight(__int64 obj, __int64 unused, __int64 unused2, unsig
     __int64 ptargetActor;
     __int64 pnode;
     __int64 ptr;
-    __int64 ptr2;
+    __int64 oldPointLight;
     unsigned int value5;
     int interlockedDecrement;
     __int64 value = *(__int64 *)&((fields::LightEffect *)obj)->pTarget;
@@ -613,12 +612,12 @@ void LightEffect_DetachLight(__int64 obj, __int64 unused, __int64 unused2, unsig
         if (ptargetActor != 0) {
             TaskQueueInterface_QueueAddOrRemoveLight(*(__int64*)TaskQueueInterface_pInstance, ptargetActor, 0, 1);
         }
-        ptr2 = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
-        if (ptr2 != 0) {
+        oldPointLight = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
+        if (oldPointLight != 0) {
             *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject = 0;
-            interlockedDecrement = _InterlockedDecrement((long*)(ptr2 + 8));
+            interlockedDecrement = _InterlockedDecrement((long*)(oldPointLight + 8));
             if (interlockedDecrement == 0) {
-                ((NiRefObject*)ptr2)->DeleteThis();
+                ((NiRefObject*)oldPointLight)->DeleteThis();
             }
         }
         value5 = (unsigned int)*(int*)LightEffect_iLightCount - 1;

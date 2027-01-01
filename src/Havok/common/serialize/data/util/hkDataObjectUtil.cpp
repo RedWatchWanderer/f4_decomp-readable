@@ -51,9 +51,9 @@ extern void hkDataObjectUtil_toObjectWithRegistry(uint64_t, uint64_t, uint64_t, 
 void hkDataObjectUtil_toObject(uint64_t src,uint32_t destroyOnCopy)
 {
   int64_t *value1 = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-  uint64_t value2 = (uint64_t)((hkBuiltinTypeRegistry *)hkSingleton_hkBuiltinTypeRegistry_s_instance)->getTypeInfoRegistry();
-  uint64_t value3 = (uint64_t)((hkBuiltinTypeRegistry *)value1)->getClassNameRegistry();
-  hkDataObjectUtil_toObjectWithRegistry(src, value3, value2, (uint64_t)(destroyOnCopy));
+  uint64_t typeInfoRegistry = (uint64_t)((hkBuiltinTypeRegistry *)hkSingleton_hkBuiltinTypeRegistry_s_instance)->getTypeInfoRegistry();
+  uint64_t classNameRegistry = (uint64_t)((hkBuiltinTypeRegistry *)value1)->getClassNameRegistry();
+  hkDataObjectUtil_toObjectWithRegistry(src, classNameRegistry, typeInfoRegistry, (uint64_t)(destroyOnCopy));
 }
 }   // namespace ns_hkDataObjectUtil_toObject
 

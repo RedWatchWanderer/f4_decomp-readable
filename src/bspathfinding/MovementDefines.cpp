@@ -69,15 +69,12 @@ extern "C" void Movement_TypeData_Write(TypeData* self, Vtbl** arStream)
     float* p = self->DefaultData;
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
-            Vtbl* v2 = *arStream;
-            v2->unk08(arStream, *p);
+            (*arStream)->unk08(arStream, *p);
             ++p;
         }
     }
-    Vtbl* v3 = *arStream;
-    v3->unk08(arStream, self->fFloatHeight);
-    Vtbl* v4 = *arStream;
-    v4->unk08(arStream, self->fFlightAngleGain);
+    (*arStream)->unk08(arStream, self->fFloatHeight);
+    (*arStream)->unk08(arStream, self->fFlightAngleGain);
 }
 
 // @f4 0x14255acb0  bspathfinding/MovementDefines.cpp:163

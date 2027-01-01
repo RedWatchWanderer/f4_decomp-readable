@@ -700,10 +700,6 @@ TESRegion* TESForm_DefaultFormIDResolver_TESRegion_operator_call(Context* contex
 // @f4 0x14049f0c0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -725,10 +721,7 @@ ConcreteFormFactory<BGSAcousticSpace, 19>* ConcreteFormFactory_BGSAcousticSpace_
 {
     object->ConcreteFormFactory<BGSAcousticSpace, 19>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -738,10 +731,6 @@ ConcreteFormFactory<BGSAcousticSpace, 19>* ConcreteFormFactory_BGSAcousticSpace_
 // @f4 0x14049f130
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -763,10 +752,7 @@ ConcreteFormFactory<BGSAcousticSpace, 19>* ConcreteObjectFormFactory_BGSAcoustic
 {
     object->ConcreteFormFactory<BGSAcousticSpace, 19>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -775,13 +761,6 @@ ConcreteFormFactory<BGSAcousticSpace, 19>* ConcreteObjectFormFactory_BGSAcoustic
 
 // @f4 0x14049f1a0
 namespace ns_BGSAcousticSpace_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void TESBoundObject_dtor(void* object);
 
@@ -798,9 +777,7 @@ void* BGSAcousticSpace::BGSAcousticSpace_scalar_deleting_dtor(unsigned int flags
 {
 	this->BGSAcousticSpace::~BGSAcousticSpace();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -808,10 +785,6 @@ void* BGSAcousticSpace::BGSAcousticSpace_scalar_deleting_dtor(unsigned int flags
 
 // @f4 0x14049f200  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 extern const void* BGSAcousticSpace_vftable[];
 
 class TESFileArray;
@@ -858,9 +831,7 @@ public:
 template <>
 BGSAcousticSpace* ConcreteFormFactory<BGSAcousticSpace, 0x13>::DoCreate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BGSAcousticSpace* form = static_cast<BGSAcousticSpace*>(MemoryManager_Instance_cbuffer.Allocate(0x88, 0, false));
+    BGSAcousticSpace* form = static_cast<BGSAcousticSpace*>(MemoryManager::Instance().Allocate(0x88, 0, false));
     if (form)
     {
         form->TESBoundObject_ctor();

@@ -1820,26 +1820,6 @@ RefCell42a* NiPointer_NiTimeController_operator_assign(RefCell42a* self, RefCoun
 
 // @f4 0x140144c70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSOpenCloseForm {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<TESObjectREFR*, bool>: one slot of the hash table.
 struct BSTScatterTableEntry_TESObjectREFR_ptr_bool {
     void* Key;
@@ -1855,7 +1835,7 @@ BSTScatterTableEntry_TESObjectREFR_ptr_bool* BSTScatterTableEntry_TESObjectREFR_
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1863,13 +1843,7 @@ BSTScatterTableEntry_TESObjectREFR_ptr_bool* BSTScatterTableEntry_TESObjectREFR_
 
 // @f4 0x140144cc0
 namespace ns_BSAutoCloseController_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSAutoCloseController_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSAutoCloseController_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1877,9 +1851,7 @@ void* BSAutoCloseController_scalar_deleting_dtor(void* object, uint32_t flags)
     BSAutoCloseController_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1889,11 +1861,6 @@ void* BSAutoCloseController_scalar_deleting_dtor(void* object, uint32_t flags)
 template BSTScatterTableEntry<TESObjectREFR const*, bool, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const*, bool, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140144dc0  bscore/BSTScatterTable.h:1666
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR const*, bool, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESObjectREFR const*, bool, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140144e00  shared/formcomponents/BGSOpenCloseForm.cpp:340

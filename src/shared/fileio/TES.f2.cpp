@@ -637,13 +637,13 @@ TESLandTexture* TES::GetLandTexture(const NiPoint3& aCoord)
     if (!ptestcell) {
         return 0;
     }
-    TESLandTexture* pTex = ptestcell->GetLand()->GetMainTexture(aCoord);
-    if (pTex) {
-        poptData->pGetLandTexLastTex = pTex;
+    TESLandTexture* prettex = ptestcell->GetLand()->GetMainTexture(aCoord);
+    if (prettex) {
+        poptData->pGetLandTexLastTex = prettex;
         poptData->iGetLandTexLastX = ishiftedx;
         poptData->iGetLandTexLastY = ishiftedy;
     }
-    return pTex;
+    return prettex;
 }
 }   // namespace ns_TES_GetLandTexture
 
@@ -2801,10 +2801,10 @@ float NiPoint3::UnitizeGetLength()
     float length = sqrtf(x * x + y * y + z * z);
     if (length > 0.000001f)
     {
-        float scale = 1.0f / length;
-        x *= scale;
-        y *= scale;
-        z *= scale;
+        float fRecip = 1.0f / length;
+        x *= fRecip;
+        y *= fRecip;
+        z *= fRecip;
         return length;
     }
     x = 0.0f;

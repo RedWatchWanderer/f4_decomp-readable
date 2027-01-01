@@ -53,20 +53,18 @@ extern unsigned char BSAttachTechniques_AttachTechniqueInput_vftable[];
 void BSAttachTechniques_AttachTechniqueInput_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAttachTechniques_AttachTechniqueInput_vftable);
-    const uint64_t value231 = reinterpret_cast<BSAttachTechniques::AttachTechniqueInput*>(self)->spAttaching;
-    if (value231 != 0) {
-        const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
+    const uint64_t oldAttaching =reinterpret_cast<BSAttachTechniques::AttachTechniqueInput*>(self)->spAttaching;
+    if (oldAttaching != 0) {
+        const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAttaching)->value));
         if (atomicValue321 == 0) {
-            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value231);
-            reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldAttaching)->DeleteThis();
         }
     }
-    const uint64_t value441 = reinterpret_cast<BSAttachTechniques::AttachTechniqueInput*>(self)->spRoot;
-    if (value441 != 0) {
-        const uint32_t atomicValue531 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value441)->value));
+    const uint64_t oldRoot =reinterpret_cast<BSAttachTechniques::AttachTechniqueInput*>(self)->spRoot;
+    if (oldRoot != 0) {
+        const uint32_t atomicValue531 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldRoot)->value));
         if (atomicValue531 == 0) {
-            const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value441);
-            reinterpret_cast<DispatchInterface_3e*>(value441)->DeleteThis();
+            reinterpret_cast<DispatchInterface_3e*>(oldRoot)->DeleteThis();
         }
     }
 }
@@ -74,17 +72,6 @@ void BSAttachTechniques_AttachTechniqueInput_dtor(uint64_t self)
 
 // @f4 0x141cc0a90  bsmain/BSAttachTechniques.cpp:30
 namespace ns_BSAttachTechniques_AttachTechniqueInput_Clear {
-namespace BSAttachTechniques
-{
-struct AttachTechniqueInput
-{
-    char pad0[0x8];
-    uint64_t spRoot; // +0x8
-    uint64_t spAttaching; // +0x10
-    unsigned int uiAttachPoint; // +0x18
-};
-}
-
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -102,26 +89,23 @@ public:
 
 void BSAttachTechniques_AttachTechniqueInput_Clear(uint64_t self)
 {
-    BSAttachTechniques::AttachTechniqueInput* pThis = reinterpret_cast<BSAttachTechniques::AttachTechniqueInput*>(self);
-    const uint64_t value181 = pThis->spRoot;
-    if (value181 != 0) {
-        pThis->spRoot = static_cast<uint64_t>(0);
-        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
+    const uint64_t oldRoot = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldRoot != 0) {
+        *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldRoot)->value));
         if (atomicValue331 == 0) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value181);
-            reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldRoot)->DeleteThis();
         }
     }
-    const uint64_t value451 = pThis->spAttaching;
-    if (value451 != 0) {
-        pThis->spAttaching = static_cast<uint64_t>(0);
-        const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value451)->value));
+    const uint64_t oldAttaching = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (oldAttaching != 0) {
+        *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+        const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAttaching)->value));
         if (atomicValue581 == 0) {
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value451);
-            reinterpret_cast<DispatchInterface_43*>(value451)->DeleteThis();
+            reinterpret_cast<DispatchInterface_43*>(oldAttaching)->DeleteThis();
         }
     }
-    pThis->uiAttachPoint = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
 }
 }   // namespace ns_BSAttachTechniques_AttachTechniqueInput_Clear
 

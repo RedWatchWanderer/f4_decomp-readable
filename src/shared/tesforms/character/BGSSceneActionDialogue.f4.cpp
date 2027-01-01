@@ -1896,14 +1896,14 @@ public:
 };
 
 // A scene action in which an actor answers the player.  src: PC_PDB_2019 BGSSceneActionNPCResponseDialogue
-class BGSSceneActionNPCResponseDialogue : public BGSSceneActionConversationBase {
+class BGSSceneActionDialogue : public BGSSceneActionConversationBase {
 public:
     virtual void InitLoadGame(BGSScene* apParentScene, BGSLoadFormBuffer*);
 };
 
 // Restarts the conversation callback of the speaking actor of an action still running.
 // src: PC_PDB_2019 0x14059a380
-void BGSSceneActionNPCResponseDialogue::InitLoadGame(BGSScene* apParentScene, BGSLoadFormBuffer*)
+void BGSSceneActionDialogue::InitLoadGame(BGSScene* apParentScene, BGSLoadFormBuffer*)
 {
     if (bActive && !bActionComplete) {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(apParentScene->pParentQuest->GetAliasedRef(iActorID));

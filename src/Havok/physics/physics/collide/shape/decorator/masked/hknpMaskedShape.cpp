@@ -769,13 +769,13 @@ class hknpMaskedShape : public hknpDecoratorShape
 public:
     virtual void castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const;
     char pad38[8];
-    const hknpShapeKeyMask* m_maskWrapper; // +0x40
+    const hknpShapeKeyMask* m_mask; // +0x40
 };
 
 void hknpMaskedShape::castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const
 {
     hknpShapeQueryInfo maskedTargetShapeInfo(targetShapeInfo);
-    maskedTargetShapeInfo.m_shapeKeyMask = m_maskWrapper;
+    maskedTargetShapeInfo.m_shapeKeyMask = m_mask;
     m_coreShape->castRayImpl(queryContext, query, targetShapeFilterData, maskedTargetShapeInfo, collector);
 }
 }   // namespace ns_hknpMaskedShape_castRayImpl
@@ -1111,12 +1111,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpMaskedShape_MaskWrapper_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

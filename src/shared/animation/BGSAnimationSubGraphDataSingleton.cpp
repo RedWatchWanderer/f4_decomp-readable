@@ -39,6 +39,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
 
 template <class T0, class T1, unsigned int T2> class BSTObjectArena;
 
@@ -1189,22 +1190,22 @@ bool RaceSubGraphData::AddData(unsigned int aAddingRaceFormIDC, const Role& areR
     if (areRole == BGSAnimationSubGraphDataSingleton::ROLE_2 && arTargetKeywordA.empty()) {
         bshouldInsert = false;
     }
-    SubGraphDataArray& rArray = SubGraphDataArrayA[(areRole * 2) | static_cast<unsigned int>(abFirst)];
+    SubGraphDataArray& subGraphDataArray = SubGraphDataArrayA[(areRole * 2) | static_cast<unsigned int>(abFirst)];
     unsigned int i = 0;
     if (bshouldInsert) {
-        const unsigned int uiCount = rArray.size;
+        const unsigned int uiCount = subGraphDataArray.size;
         for (; bshouldInsert && i < uiCount; ++i) {
-            SubGraphData* data = rArray.buffer();
+            SubGraphData* data = subGraphDataArray.buffer();
             if (CompareArraysIgnoreOrder(arActorKeywordA, data[i].ActorKeywordA) &&
                 CompareArraysIgnoreOrder(arTargetKeywordA, data[i].TargetKeywordA)) {
                 bshouldInsert = false;
             }
         }
         if (bshouldInsert) {
-            unsigned int uiIndex = BSTArray_Add_SubGraphData(&rArray, areRole, arActorKeywordA, arTargetKeywordA, arGraphName, arAnimationPathA);
-            rArray[uiIndex].uiOrder = uiIndex;
-            rArray[uiIndex].OwnedRaceIndex = GetOrCreateAddingRaceIndex(aAddingRaceFormIDC);
-            rArray[uiIndex].bFirst = abFirst;
+            unsigned int uiIndex = BSTArray_Add_SubGraphData(&subGraphDataArray, areRole, arActorKeywordA, arTargetKeywordA, arGraphName, arAnimationPathA);
+            subGraphDataArray[uiIndex].uiOrder = uiIndex;
+            subGraphDataArray[uiIndex].OwnedRaceIndex = GetOrCreateAddingRaceIndex(aAddingRaceFormIDC);
+            subGraphDataArray[uiIndex].bFirst = abFirst;
             for (const BGSKeyword* keyword : arActorKeywordA) {
                 TESForm_SetInGameFormFlags(const_cast<BGSKeyword*>(keyword), 1, true);
             }
@@ -1308,7 +1309,7 @@ private:
 void RaceSubGraphData::RemoveData(uint32_t aAddingRaceFormIDC, const SubGraphData& arData)
 {
     const uint32_t uiInvalid = uint32_t(-1);
-    SubGraphDataArray& rArray = SubGraphDataArrayA[uint32_t(arData.eRole) * 2 | uint32_t(arData.bFirst)];
+    SubGraphDataArray& subGraphDataArray = SubGraphDataArrayA[uint32_t(arData.eRole) * 2 | uint32_t(arData.bFirst)];
     uint32_t uiEntry = 0;
     uint32_t uiRaceIndex = uiInvalid;
     const uint32_t uiRaceCount = OwnedRaceA.size;
@@ -1318,23 +1319,23 @@ void RaceSubGraphData::RemoveData(uint32_t aAddingRaceFormIDC, const SubGraphDat
         if (OwnedRaceA[i] == aAddingRaceFormIDC)
             uiRaceIndex = i;
     }
-    uint32_t uiDataIndex = uiInvalid;
+    uint32_t uimatch = uiInvalid;
     if (uiRaceIndex < OwnedRaceA.size) {
-        const uint32_t uiDataCount = rArray.size;
+        const uint32_t uiDataCount = subGraphDataArray.size;
         const ArrayEqualFunctor<const BGSKeyword*, const BGSKeyword*> Equal;
         // Q14: the loop condition goes through a lambda: written in the for statement itself it compiles to another loop
-        auto Searching = [&]() -> bool { return uiEntry < uiDataCount && uiDataIndex == uiInvalid; };
+        auto Searching = [&]() -> bool { return uiEntry < uiDataCount && uimatch == uiInvalid; };
         for (; Searching(); ++uiEntry) {
-            const SubGraphData& rEntry = rArray[uiEntry];
+            const SubGraphData& rEntry = subGraphDataArray[uiEntry];
             // Q14: the entry is indexed again in the first two tests instead of going through rEntry: that is the code the original has
-            if (rArray[uiEntry].OwnedRaceIndex == uiRaceIndex &&
-                CompareArraysIgnoreOrder(arData.ActorKeywordA, rArray[uiEntry].ActorKeywordA, Equal) &&
+            if (subGraphDataArray[uiEntry].OwnedRaceIndex == uiRaceIndex &&
+                CompareArraysIgnoreOrder(arData.ActorKeywordA, subGraphDataArray[uiEntry].ActorKeywordA, Equal) &&
                 CompareArraysIgnoreOrder(arData.TargetKeywordA, rEntry.TargetKeywordA, Equal)) {
-                uiDataIndex = uiEntry;
+                uimatch = uiEntry;
             }
         }
-        if (uiDataIndex != uiInvalid)
-            rArray.Remove(uiDataIndex, uiDataCount);
+        if (uimatch != uiInvalid)
+            subGraphDataArray.Remove(uimatch, uiDataCount);
     }
 }
 }   // namespace ns_RaceSubGraphData_RemoveData
@@ -1723,14 +1724,14 @@ namespace
         const BGSKeyword* const* keywordEnd = arKeywordA.end();
         while (keyword != keywordEnd)
         {
-            const BGSKeyword* pKeyword = *keyword;
-            if (pKeyword->IsType(BGSKeyword::kAnimArchetype))
+            const BGSKeyword* pkeyword = *keyword;
+            if (pkeyword->IsType(BGSKeyword::kAnimArchetype))
             {
                 rank |= 2;
                 ++keyword;
                 continue;
             }
-            if (pKeyword->IsType(BGSKeyword::kAnimGender))
+            if (pkeyword->IsType(BGSKeyword::kAnimGender))
                 rank |= 1;
             ++keyword;
         }
@@ -3566,26 +3567,6 @@ void IRaceSubGraphDataFunctor_operator_call(__int64 a0)
 
 // @f4 0x140035510
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSAnimationSubGraphDataSingleton {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, uint>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_unsigned_int {
     uint32_t Key;
@@ -3601,7 +3582,7 @@ BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableEntry_unsigned_in
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3609,20 +3590,13 @@ BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableEntry_unsigned_in
 
 // @f4 0x140035560
 namespace ns_RaceSubGraphData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void RaceSubGraphData_dtor(void* object);
 
 void* RaceSubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     RaceSubGraphData_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3630,20 +3604,13 @@ void* RaceSubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 
 // @f4 0x1400355c0
 namespace ns_SubGraphData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void SubGraphData_dtor(void* object);
 
 void* SubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     SubGraphData_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4171,8 +4138,8 @@ uint64_t BSScrapArrayAllocator::QBuffer() const
 // @f4 0x140036320  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:85
 bool RaceSubGraphData_QInUse(uint64_t self)
 {
-    const uint8_t value1 = reinterpret_cast<fields::RaceSubGraphData*>(self)->ucUseCount;
-    return value1 > static_cast<uint8_t>(0);
+    const uint8_t useCount =reinterpret_cast<fields::RaceSubGraphData*>(self)->ucUseCount;
+    return useCount > static_cast<uint8_t>(0);
 }
 
 // @f4 0x140036330  bscore/bstsingleton.h:81

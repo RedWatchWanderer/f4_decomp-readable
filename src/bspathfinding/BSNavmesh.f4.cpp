@@ -1658,17 +1658,17 @@ public:
 void BSNavmesh::ClearPortal(unsigned short aTriangle, int aEdgeIndex)
 {
     AutoMemContext memContext(MC_NM_DATA);
-    BSTSmartPointer<BSNavmesh> spOtherMesh;
+    BSTSmartPointer<BSNavmesh> potherMesh;
     unsigned short usotherTri = 0xFFFF;
     int iotherEdge = -1;
 
     BSNavmesh* pOtherMesh = nullptr;
     if (GetMatchingEdge(aTriangle, aEdgeIndex, pOtherMesh, usotherTri, iotherEdge))
     {
-        spOtherMesh = pOtherMesh;
-        spOtherMesh->SetEmptyEdgeExtraInfo(usotherTri, iotherEdge);
-        BSNavmeshTriangle* pOtherTriangles = static_cast<BSNavmeshTriangle*>(spOtherMesh->Triangles.data);
-        spOtherMesh->DeleteExtraEdgeInfo(pOtherTriangles[usotherTri].Triangles[iotherEdge]);
+        potherMesh = pOtherMesh;
+        potherMesh->SetEmptyEdgeExtraInfo(usotherTri, iotherEdge);
+        BSNavmeshTriangle* pOtherTriangles = static_cast<BSNavmeshTriangle*>(potherMesh->Triangles.data);
+        potherMesh->DeleteExtraEdgeInfo(pOtherTriangles[usotherTri].Triangles[iotherEdge]);
     }
 
     SetEmptyEdgeExtraInfo(aTriangle, aEdgeIndex);

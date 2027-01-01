@@ -96,14 +96,14 @@ void MergeFaceGenCoord(const FR2MatrixVTC<float> (&arCopyFromCoord1)[2][2], cons
         for (int esymm = 0; esymm < 2; ++esymm) {
             const FR2MatrixVTC<float>& a = arCopyFromCoord1[etype][esymm];
             unsigned irows = a.rows;
-            unsigned cols = a.cols;
+            unsigned icols = a.cols;
             if (irows == 0)
-                cols = 0;
-            else if (cols == 0)
+                icols = 0;
+            else if (icols == 0)
                 irows = 0;
             FR2MatrixVTC<float>& to = arCopyToCoord[etype][esymm];
-            to.resize(irows, cols);
-            if (irows == 0 || cols == 0)
+            to.resize(irows, icols);
+            if (irows == 0 || icols == 0)
                 continue;
             if (etype == 1 && abNoTextureMerge) {
                 to = a;
@@ -116,7 +116,7 @@ void MergeFaceGenCoord(const FR2MatrixVTC<float> (&arCopyFromCoord1)[2][2], cons
                 }
             } else {
                 to.data.clear();
-                for (unsigned i = 0; i < irows * cols; ++i)
+                for (unsigned i = 0; i < irows * icols; ++i)
                     to.data.push_back(a.data._Myfirst[i] + arCopyFromCoord2[etype][esymm].data._Myfirst[i]);
                 if (afClampVal > 0.0f) {
                     float scale = sqrtf(arCopyToCoord[etype][esymm].lengthSqr() / (float)irows);

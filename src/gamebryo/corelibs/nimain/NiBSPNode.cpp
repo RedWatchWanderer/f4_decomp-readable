@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "types/NiRTTI.h"
 #include "types/NiPlane.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bd05b0  gamebryo/corelibs/nimain/NiBSPNode.cpp:83
 namespace ns_NiBSPNode_CreateClone {
@@ -306,7 +307,6 @@ extern "C" NiBSPNode* NiBSPNode_ctor(NiBSPNode* self)
 // @f4 0x141bd0ca0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiNode_dtor(void*, int);
 
@@ -315,11 +315,7 @@ void* NiBSPNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

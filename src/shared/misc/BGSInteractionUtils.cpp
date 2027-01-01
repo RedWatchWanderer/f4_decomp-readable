@@ -50,6 +50,7 @@
 #include "layout/BSTArray_CollectQualifyingSubgraphsHelperData.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -149,17 +150,6 @@ uint32_t Callback::BGSInteractionUtils_lambda_8070c6ed_operator_call(void* a_key
 
 // @f4 0x140198e10  shared/misc/BGSInteractionUtils.cpp:360
 namespace ns_InteractionUtils_InteractionData_ctor {
-namespace InteractionUtils
-{
-struct InteractionData
-{
-    char pad0[0x20];
-    uint64_t Identifier; // +0x20
-    char pad28[0x8];
-    uint64_t rIdleToPlay; // +0x30
-};
-}
-
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
@@ -169,10 +159,9 @@ uint64_t InteractionUtils_InteractionData_ctor(uint64_t self, uint64_t arIdleToP
     *reinterpret_cast<uint64_t*>((self + 0x18) - 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
     BSTArrayBase_ctor((self + 0x18));
-    const uint64_t value5 = arIdentifierC->ulIdentifier;
-    reinterpret_cast<InteractionUtils::InteractionData*>(self)->Identifier = value5;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = arIdentifierC->ulIdentifier;
     BSFixedString_ctor_2(self + 0x28, arDynamicAnimationFilenameC);
-    reinterpret_cast<InteractionUtils::InteractionData*>(self)->rIdleToPlay = arIdleToPlayC;
+    *reinterpret_cast<uint64_t*>(self + 0x30) = arIdleToPlayC;
     return self;
 }
 }   // namespace ns_InteractionUtils_InteractionData_ctor
@@ -1128,30 +1117,18 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
 {
     struct { __int64 q[11]; } lframe;
     __int64 v1010;
-    TESRace* v1011;
     __int64 v1012;
-    __int64 v1013;
-    unsigned int v1014;
-    unsigned int v1015;
     bool v1016;
     __int64 v1030;
     __int64 v1031;
-    unsigned int v1032;
     unsigned int v1033;
     __int64 v1034;
     __int64 v1035;
     __int64 v1049;
     __int64 v1063;
-    unsigned int v1064;
     __int64 v1065;
     __int64 v1066;
-    unsigned int v1067;
-    __int64 v1081;
-    __int64 v1082;
-    unsigned int v1083;
-    TESRace* v1084;
     unsigned char v1089;
-    unsigned int v1098;
     __int64 v1099;
     __int64 v1100;
     __int64 v1101;
@@ -1169,27 +1146,15 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
     __int64 v1137;
     __int64 v1138;
     __int64 v1152;
-    __int64 v1166;
-    __int64 v1180;
     __int64 v1194;
     unsigned int v1195;
     __int64 v1196;
     __int64 v1197;
     __int64 v1211;
-    __int64 v1225;
-    __int64 v1239;
-    __int64 v1253;
-    __int64 v1255;
-    __int64 v1256;
-    __int64 v1257;
     __int64 v_l40;
     __int64 v_w_rsp;
     v1010 = (unsigned int)0;
-    v1011 = arRace;
     v1012 = (__int64)&lframe + (__int64)80;
-    v1013 = apActionRefr;
-    v1014 = (unsigned int)(auiAction);
-    v1015 = (unsigned int)(aeSex);
     v1016 = false;
     *(__int64*)((char*)((__int64)&lframe) + 56) = v1010;
     *(__int64*)((char*)((__int64)&lframe) + 64) = v1010;
@@ -1197,41 +1162,33 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
     BSTArrayBase_ctor(v1012);
     v1030 = (__int64)&lframe + (__int64)56;
     v1031 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    v1032 = (unsigned int)(v1010) + (unsigned int)32;
     v1033 = (unsigned int)(v1010) + (unsigned int)16;
     v1034 = (__int64)&lframe + (__int64)8;
     v1035 = (__int64)&lframe + (__int64)80;
     *(__int64*)((char*)((__int64)&lframe) + 16) = v1030;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1031;
-    BSTArrayBase_InitialReserve(v1035, v1034, (int)(v1033), (int)(v1032));
+    BSTArrayBase_InitialReserve(v1035, v1034, (int)(v1033), (int)((unsigned int)(v1010) + (unsigned int)32));
     v1049 = (__int64)&lframe + (__int64)48;
     *(__int64*)((char*)((__int64)&lframe) + 24) = v1010;
     *(__int64*)((char*)((__int64)&lframe) + 32) = v1010;
     *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1010));
     BSTArrayBase_ctor(v1049);
     v1063 = (__int64)&lframe + (__int64)24;
-    v1064 = (unsigned int)(32);
     v1065 = (__int64)&lframe + (__int64)8;
     v1066 = (__int64)&lframe + (__int64)48;
-    v1067 = v1064;
     *(__int64*)((char*)((__int64)&lframe) + 16) = v1063;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1031;
-    BSTArrayBase_InitialReserve(v1066, v1065, (int)(v1067), (int)(v1064));
-    v1081 = arSubGraphIDA;
-    v1082 = (__int64)&lframe + (__int64)56;
-    v1083 = v1015;
-    v1084 = v1011;
-    v1089 = CreateIdleRootArray((__int64)(v1084), (int)(v1083), v1081, v1082);
+    BSTArrayBase_InitialReserve(v1066, v1065, (int)(32), (int)(32));
+    v1089 = CreateIdleRootArray((__int64)(arRace), (int)(aeSex), arSubGraphIDA, (__int64)&lframe + (__int64)56);
     if (v1089 != (unsigned char)0) {
-        v1098 = (unsigned int)(static_cast<int>(v1011->iFormID));
         v1099 = (__int64)&lframe;
         v1100 = (__int64)&lframe + (__int64)56;
-        *(int*)((char*)((__int64)&lframe)) = (int)(v1098);
+        *(int*)((char*)((__int64)&lframe)) = (int)(arRace->iFormID);
         v1101 = (__int64)&lframe + (__int64)24;
-        v1102 = v1013;
+        v1102 = apActionRefr;
         v1103 = apFilter;
         v1104 = apInteractionRefr;
-        v1105 = v1014;
+        v1105 = (unsigned int)(auiAction);
         v1110 = CollectQualifyingIdlesForBehaviors(v1100, v1099, (int)(v1105), v1102, v1104, v1103, (unsigned char)(false), v1101);
         if (v1110 != (unsigned char)0) {
             v1119 = arEntryDataA;
@@ -1255,12 +1212,10 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
                 v1137 = v1137 - (__int64)1;
             } while (v1137 != (__int64)0);
         }
-        v1166 = (__int64)&lframe + (__int64)24;
-        BSScrapArrayAllocator_Deallocate(v1166);
+        BSScrapArrayAllocator_Deallocate((__int64)&lframe + (__int64)24);
         *(int*)((char*)((__int64)&lframe) + 48) = (int)((unsigned int)(v1010));
     }
-    v1180 = (__int64)&lframe + (__int64)48;
-    BSTArrayBase_dtor(v1180);
+    BSTArrayBase_dtor((__int64)&lframe + (__int64)48);
     v1194 = *(__int64*)((char*)((__int64)&lframe) + 64);
     if (v1194 != (__int64)0) {
         v1195 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 80));
@@ -1275,17 +1230,11 @@ int GetIdlesAndCreateInteractionData(TESRace* arRace, int aeSex, int auiAction, 
                 v1196 = v1196 - (__int64)1;
             } while (v1196 != (__int64)0);
         }
-        v1225 = (__int64)&lframe + (__int64)56;
-        BSScrapArrayAllocator_Deallocate(v1225);
+        BSScrapArrayAllocator_Deallocate((__int64)&lframe + (__int64)56);
         *(int*)((char*)((__int64)&lframe) + 80) = (int)((unsigned int)(v1010));
     }
-    v1239 = (__int64)&lframe + (__int64)80;
-    BSTArrayBase_dtor(v1239);
-    v1253 = (__int64)&v_l40;
-    v1255 = *(__int64*)((char*)(v1253) + 48);
-    v1256 = *(__int64*)((char*)(v1253) + 56);
-    v1257 = *(__int64*)((char*)(v1253) + 64);
-    v_w_rsp = v1253;
+    BSTArrayBase_dtor((__int64)&lframe + (__int64)80);
+    v_w_rsp = (__int64)&v_l40;
     return (int)(v1016);
 }
 
@@ -3375,9 +3324,9 @@ void BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(C
 CollectQualifyingSubgraphsHelperData* CollectQualifyingSubgraphsHelperData_ctor(CollectQualifyingSubgraphsHelperData* apThis, const SubgraphIdentifier& arIdentifier, unsigned __int64 arActorKeywordA, unsigned int auiMatchedKeywords)
 {
 	BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(apThis, arActorKeywordA);
-	unsigned __int64 v0 = arIdentifier.ulIdentifier;
+	unsigned __int64 identifier = arIdentifier.ulIdentifier;
 	apThis->uiMatchedKeywords = auiMatchedKeywords;
-	apThis->Identifier = v0;
+	apThis->Identifier = identifier;
 	return apThis;
 }
 }   // namespace ns_CollectQualifyingSubgraphsHelperData_ctor
@@ -4077,23 +4026,13 @@ void Cls::hknpSphereShape_operator_delete(uint64_t nbytes)
 
 // @f4 0x1401a0ef0
 namespace ns_BGSBehaviorRootData_scalar_deleting_dtor {
-struct MemoryManager;
 struct BGSBehaviorRootData;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
 void BSFixedString_dtor(void* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t alignment);
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct BGSBehaviorRootData
@@ -4119,10 +4058,6 @@ BGSBehaviorRootData* BGSBehaviorRootData::BGSBehaviorRootData_scalar_deleting_dt
 
 // @f4 0x1401a0f60
 namespace ns_CollectQualifyingIdlesHelperData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void* CollectQualifyingIdlesHelperData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4131,11 +4066,7 @@ void* CollectQualifyingIdlesHelperData_scalar_deleting_dtor(void* apArg1, int ap
     BSFixedString_dtor((char*)apArg1 + 8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4153,10 +4084,6 @@ struct CollectQualifyingSubgraphsHelperData
     int ActorKeywordA_iSize; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, CollectQualifyingSubgraphsHelperData*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSScrapArrayAllocator_Deallocate(CollectQualifyingSubgraphsHelperData*, int);
 
@@ -4170,24 +4097,15 @@ CollectQualifyingSubgraphsHelperData* CollectQualifyingSubgraphsHelperData_scala
     BSTArrayBase_dtor(&apArg1->ActorKeywordA_iSize);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_CollectQualifyingSubgraphsHelperData_scalar_deleting_dtor
 
 // @f4 0x1401a1040
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void IAnimationEventDataForEachFunctor_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* InteractionCombatDataCollectFunctor_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4195,22 +4113,14 @@ void* InteractionCombatDataCollectFunctor_scalar_deleting_dtor(void* object, uin
     IAnimationEventDataForEachFunctor_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x1401a10a0
 namespace ns_InteractionUtils_InteractionData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void InteractionUtils_InteractionData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* InteractionUtils_InteractionData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4218,9 +4128,7 @@ void* InteractionUtils_InteractionData_scalar_deleting_dtor(void* object, uint32
     InteractionUtils_InteractionData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4230,26 +4138,6 @@ void* InteractionUtils_InteractionData_scalar_deleting_dtor(void* object, uint32
 namespace ns_InteractionUtils_MarkerData_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x1401a1100
 // Shared/misc/BGSInteractionUtils.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
@@ -4295,20 +4183,14 @@ void* InteractionUtils_MarkerData_scalar_deleting_dtor(InteractionUtils::MarkerD
 {
     p->InteractionUtils::MarkerData::~MarkerData();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_InteractionUtils_MarkerData_scalar_deleting_dtor
 
 // @f4 0x1401a1180
 namespace ns_AnimationSystemUtils_UtilsClipData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void AnimationSystemUtils_UtilsClipData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* AnimationSystemUtils_UtilsClipData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4316,9 +4198,7 @@ void* AnimationSystemUtils_UtilsClipData_scalar_deleting_dtor(void* object, uint
     AnimationSystemUtils_UtilsClipData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5867,8 +5747,7 @@ extern "C" void hkMxRealf_4_setSelect(hkMxRealf_4_setSelect_Struct* self, const 
 {
     __m128 v0 = mask->unk00;
     __m128 v1 = _mm_and_ps(trueValue->unk00, v0);
-    __m128 v2 = _mm_andnot_ps(v0, falseValue->unk00);
-    v1 = _mm_or_ps(v1, v2);
+    v1 = _mm_or_ps(v1, _mm_andnot_ps(v0, falseValue->unk00));
     _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v1);
 
     __m128 v3 = mask->unk10;
@@ -5904,8 +5783,7 @@ extern "C" void hkMxVectorf_4_setSelect(hkMxRealf_4_setSelect_Struct* self, cons
 {
     __m128 v0 = mask->unk00;
     __m128 v1 = _mm_and_ps(trueValue->unk00, v0);
-    __m128 v2 = _mm_andnot_ps(v0, falseValue->unk00);
-    v1 = _mm_or_ps(v1, v2);
+    v1 = _mm_or_ps(v1, _mm_andnot_ps(v0, falseValue->unk00));
     _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v1);
 
     __m128 v3 = mask->unk10;

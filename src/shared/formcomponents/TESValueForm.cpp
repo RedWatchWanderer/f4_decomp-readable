@@ -285,16 +285,16 @@ void TESValueForm_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     BGSSaveFormBuffer* pBGSSaveFormBuffer = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer);
     const uint32_t value61 = reinterpret_cast<const uint32_t&>(pBGSSaveFormBuffer->Header.iChangeFlags);
     if ((static_cast<uint8_t>((value61 >> 1)) & 1) != 0) {
-        const uint32_t value231 = reinterpret_cast<TESValueForm*>(self)->iValue;
-        const uint32_t value311 = pBGSSaveFormBuffer->iBufferPosition;
-        const uint32_t value371 = pBGSSaveFormBuffer->iBufferSize;
-        if (!((value311 + 4) <= value371)) {
-            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value311 + 4));
+        const uint32_t value231 =reinterpret_cast<TESValueForm*>(self)->iValue;
+        const uint32_t bufferPosition = pBGSSaveFormBuffer->iBufferPosition;
+        const uint32_t bufferSize = pBGSSaveFormBuffer->iBufferSize;
+        if (!((bufferPosition + 4) <= bufferSize)) {
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));
         }
-        const uint32_t value521 = pBGSSaveFormBuffer->iBufferPosition;
-        const uint64_t value551 = reinterpret_cast<const uint64_t&>(pBGSSaveFormBuffer->Buffer);
-        *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value521) + value551) = value231;
-        pBGSSaveFormBuffer->iBufferPosition = (value311 + 4);
+        const uint32_t oldBufferPosition = pBGSSaveFormBuffer->iBufferPosition;
+        const uint64_t buffer =reinterpret_cast<const uint64_t&>(pBGSSaveFormBuffer->Buffer);
+        *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(oldBufferPosition) + buffer) = value231;
+        pBGSSaveFormBuffer->iBufferPosition = (bufferPosition + 4);
     }
 }
 
@@ -479,22 +479,13 @@ struct BaseFormComponent
 
 
 extern const void* BaseFormComponent_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BaseFormComponent* TESValueForm_scalar_deleting_dtor(BaseFormComponent* component, uint8_t deletionFlags)
 {
     component->vtable = BaseFormComponent_vftable;
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, component, false);
+        MemoryManager::Instance().Deallocate(component, false);
     }
     return component;
 }

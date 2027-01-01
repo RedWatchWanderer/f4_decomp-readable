@@ -7,7 +7,7 @@ class OurReader {
 public:
     typedef char Char;
     typedef const Char* Location;
-    enum TokenType { tokenEndOfStream=0, tokenObjectBegin, tokenObjectEnd, tokenArrayBegin, tokenArrayEnd, tokenString, tokenNumber, tokenTrue, tokenFalse, tokenNull, tokenNaN, tokenPosInf, tokenNegInf, tokenArraySeparator, tokenMemberSeparator, tokenComment, tokenError };
+    enum TokenType { tokenEndOfStream, tokenObjectBegin, tokenObjectEnd, tokenArrayBegin, tokenArrayEnd, tokenString, tokenNumber, tokenTrue, tokenFalse, tokenNull, tokenArraySeparator, tokenMemberSeparator, tokenComment, tokenError };
     class Token { public: TokenType type_; Location start_; Location end_; };
     class ErrorInfo { public: Token token_; std::string message_; Location extra_; };
 };

@@ -9,6 +9,7 @@
 #include "types/ScrapHeap.h"
 #include "types/Main.h"
 #include "enums/WARNING_TYPES.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ced6f0  game/savegame/BGSSaveLoadManager.cpp:1603
 namespace ns_BGSSaveLoadManager_DoLoadGame {
@@ -17,7 +18,6 @@ extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char *, vo
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-class MemoryManager;
 class BGSSaveLoadFile;
 class BGSSaveLoadManager;
 class PlayerCharacter;
@@ -25,12 +25,6 @@ class IMessageBoxCallback;
 struct SavefileMetadata;
 struct BSStringT_char_1;
 class BSScrapArrayAllocator;
-
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
 
 extern void PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(void *self, bool, bool);
 extern void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(void *self);
@@ -83,15 +77,6 @@ extern char BSUtilities_pPersonalPath[];
 extern const char *sLocalSavePath_uValue_str;
 extern const char *sSaveGameContentIsMissing_uValue_str;
 extern const void *LoadGameMissingContentCallBack_vftable[];
-
-class MemoryManager {
-public:
-  static MemoryManager *GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
-};
 
 struct MemoryContextScope {
   explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
@@ -218,13 +203,13 @@ struct LoadGameMissingContentCallBack {
   const void *const *vtable;
   unsigned refCount;
   LoadGameMissingContentCallBack() : refCount(0) { vtable = LoadGameMissingContentCallBack_vftable; }
-  static void *operator new(size_t size) { return MemoryManager_Allocate(MemoryManager::GetSingleton(), size, 0, false); }
+  static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 
 class BGSSaveLoadFile {
 public:
   char pSaveFileName[MAX_PATH];
-  static void operator delete(void *p) { MemoryManager_Deallocate(MemoryManager::GetSingleton(), p, false); }
+  static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
   ~BGSSaveLoadFile() { BGSSaveLoadFile_dtor(this); }
 };
 
@@ -348,7 +333,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
           MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", ptext ? ptext : "",
                         reinterpret_cast<IMessageBoxCallback *>(pcallback), WARN_SAVELOAD, false, false);
           if (ptext)
-            MemoryManager_Deallocate(MemoryManager::GetSingleton(), ptext, false);
+            MemoryManager::Instance().Deallocate(ptext, false);
         }
       } else {
         bresult = false;
@@ -395,26 +380,6 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
 
 // @f4 0x140cee030  game/savegame/BGSSaveLoadManager.cpp:1813
 namespace ns_BGSSaveLoadManager_Quickload {
-class MemoryManager
-{
-public:
-	void Deallocate(void* apMemory, bool abAligned);
-	static MemoryManager& GetSingleton();
-
-protected:
-	static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -440,7 +405,7 @@ public:
 	~BGSSaveLoadFileEntry();
 	bool IsQuicksave();
 
-	static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	char* pFileName;
 };
@@ -605,22 +570,8 @@ extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char *);
 
 extern char BSUtilities_pPersonalPath[];
 extern const char *sLocalSavePath_uValue_str;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern unsigned NiFile_ms_iSeekSet, NiFile_ms_iSeekCur;
 extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-class MemoryManager;
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-class MemoryManager {
-public:
-  static MemoryManager *GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
-};
 class NiFile {
 public:
   enum OpenMode { ReadOnly, WriteOnly };
@@ -641,7 +592,7 @@ public:
   size_t position;
   char fileState[0x1a0];
   static void *operator new(size_t size) {
-    return MemoryManager_Allocate(MemoryManager::GetSingleton(), size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   size_t Read(void *buffer, size_t size) {
     size_t n = ReadData(buffer, size);
@@ -686,8 +637,8 @@ void BGSSaveLoadManager::ConvertSaveGames() {
         BSFile *pnewFile =
             new BSFile(pnewSavePath, NiFile::WriteOnly, 0x200000, false);
         pnewFile->Open(false, false);
-        void *buffer =
-            MemoryManager_Allocate(MemoryManager::GetSingleton(), 0xaa000, 0, false);
+        void *pbuffer =
+            MemoryManager::Instance().Allocate(0xaa000, 0, false);
         size_t remaining = data.nFileSizeLow;
         pfile->Seek(0xd000, NiFile_ms_iSeekSet);
         remaining -= 0xd000;
@@ -696,9 +647,9 @@ void BGSSaveLoadManager::ConvertSaveGames() {
           unsigned bytes = 0xaa000;
           if (first)
             bytes -= 0x1000;
-          size_t n = pfile->Read(buffer, bytes);
+          size_t n = pfile->Read(pbuffer, bytes);
           if (n)
-            pnewFile->Write(buffer, n);
+            pnewFile->Write(pbuffer, n);
           unsigned ibytesToSkip = first ? 0x4000 : 0x2000;
           pfile->Seek(ibytesToSkip, NiFile_ms_iSeekCur);
           remaining -= n + ibytesToSkip;
@@ -706,7 +657,7 @@ void BGSSaveLoadManager::ConvertSaveGames() {
         }
         delete pnewFile;
         delete pfile;
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), buffer, false);
+        MemoryManager::Instance().Deallocate(pbuffer, false);
         DeleteFileA(poldSavePath);
       }
     } while (FindNextFileA(handle, &data));

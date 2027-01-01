@@ -767,11 +767,6 @@ void MiscStatManager_IMiscStatVisitorWrapper_operator_call(Object* apThis, Arg1*
 // @f4 0x1401e1d50
 namespace ns_MiscStat_scalar_deleting_dtor {
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // A pair of interned strings.
 struct MiscStat
 {
@@ -789,9 +784,7 @@ MiscStat* MiscStat::MiscStat_scalar_deleting_dtor(unsigned int a_flags)
 	strID.~BSFixedString();
 	if (a_flags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1059,9 +1052,8 @@ void atexit_MiscStatsA()
         if (MiscStatsA_iSize != 0)
         {
             void* value = MiscStatsA;
-            int value2 = MiscStatsA_iSize;
             void* cur = value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)MiscStatsA_iSize;
             do
             {
                 BSFixedString_dtor((uint8_t*)cur + 8);

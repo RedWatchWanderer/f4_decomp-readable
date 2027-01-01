@@ -103,17 +103,8 @@ HighActorCuller::~HighActorCuller()
 
 // @f4 0x140e92d30  game/ai/HighActorCuller.cpp:52
 namespace ns_HighActorCuller_Init {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned int, bool);
 extern __declspec(thread) unsigned etMemContextS;
 
-inline MemoryManager *getMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-  return &MemoryManager_Instance_cbuffer;
-}
 class NiRefObject {
 public:
   virtual ~NiRefObject();
@@ -126,7 +117,7 @@ public:
   }
   void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
   static void *operator new(size_t size) throw() {
-    return MemoryManager_Allocate(getMemoryManager(), size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 class BSMultiBoundShape : public NiRefObject {
@@ -147,7 +138,7 @@ class BSMultiBoundNode : public NiRefObject {
 public:
   BSMultiBoundNode();
   static void *operator new(size_t size) throw() {
-    return MemoryManager_Allocate(getMemoryManager(), size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
   char sceneNodeData[304];
   NiPointer<BSMultiBound> spMultiBound;

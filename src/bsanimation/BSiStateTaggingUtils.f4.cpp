@@ -124,15 +124,15 @@ hkbGenerator* iStateTaggingFunctor::CheckStateInfo(hkbStateMachine& arStateMachi
         pstateGenerator = rstateInfo->m_generator;
         if (pstateGenerator && pstateGenerator->m_type == hkbNode::NODE_TYPE_STATE_TAGGING_GENERATOR) {
             BSiStateTaggingGenerator* taggingGenerator = static_cast<BSiStateTaggingGenerator*>(pstateGenerator);
-            bool needsListener = true;
+            bool bokToAdd = true;
             for (int ilistener = 0;
-                 ilistener < rstateInfo->m_listeners.getSize() && needsListener;
+                 ilistener < rstateInfo->m_listeners.getSize() && bokToAdd;
                  ++ilistener) {
                 hkbStateListener* listener = rstateInfo->m_listeners[ilistener];
-                needsListener = !listener || listener->getClassType() != &BSiStateTaggingGenerator_staticClass();
+                bokToAdd = !listener || listener->getClassType() != &BSiStateTaggingGenerator_staticClass();
             }
 
-            if (needsListener) {
+            if (bokToAdd) {
                 hkRefPtr<hkbStateListener> splistener;
                 splistener.setAndDontIncrementRefCount(
                     new BSiStateTaggingStateListener(taggingGenerator->iEnterStateTag,

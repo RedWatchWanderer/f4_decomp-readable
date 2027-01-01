@@ -102,10 +102,10 @@ extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(void* a1, 
 // src: reasoned name
 float TESHavokUtilities_GetSceneGraphMass(void* apObject)
 {
-    float value = 0.0f;
-    void* record = &value;
+    float fmass = 0.0f;
+    void* record = &fmass;
     BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(apObject, &record);
-    return value;
+    return fmass;
 }
 
 // @f4 0x14063b8a0  shared/havok/TEShavokUtilities.cpp:111
@@ -292,10 +292,9 @@ Result0* BGSMaterialType_GetMaterialFromID(unsigned int);
 float TESHavokUtilities_GetMaterialBuoyancy(unsigned int aeMaterial)
 {
 	Result0* pmat = BGSMaterialType_GetMaterialFromID(aeMaterial);
-	Result0* v0 = pmat;
-	if (v0)
+	if (pmat)
 	{
-	return v0->fBuoyancy;
+	return pmat->fBuoyancy;
 	}
 	return 0.0f;
 }
@@ -1866,7 +1865,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -2309,7 +2308,7 @@ void hknpCastShapeFuncs_castShapeConvex_TEShavokUtilities(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -2409,8 +2408,8 @@ uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(lambda_499c6ed8* self, 
     if (apColObj != 0) {
         NiAVObject* value91 = apColObj->m_pkSceneObject;
         if (value91 != 0) {
-            const uint8_t value181 = *reinterpret_cast<const uint8_t*>(&value91->m_uFlags);
-            if ((value181 & 1) == 0) {
+            const uint8_t flags = *reinterpret_cast<const uint8_t*>(&value91->m_uFlags);
+            if ((flags & 1) == 0) {
                 const uint64_t value321 = reinterpret_cast<uint64_t>(self->fmass);
                 const float callResult381 = bhkNPCollisionObject_GetMass(apColObj);
                 const float value431 = *reinterpret_cast<const float*>(value321);

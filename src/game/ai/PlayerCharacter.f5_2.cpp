@@ -3714,9 +3714,9 @@ effects:
         }
         else
         {
-            NiAVObject* pObject = Get3D(false);
-            if (pObject)
-                EnableLightEffects(pObject->IsNode(), abShow, false);
+            NiAVObject* p3d = Get3D(false);
+            if (p3d)
+                EnableLightEffects(p3d->IsNode(), abShow, false);
             if (sp1stPerson3D)
                 EnableLightEffects(sp1stPerson3D, abShow, false);
         }
@@ -4073,7 +4073,7 @@ void PlayerCharacter::UpdateActor3DPosition()
 
     if (p3D)
     {
-        float fBlend = 1.0f;
+        float fblendPercent = 1.0f;
         float fLooking = GetLooking();
         if (IsBlendingOutFirstPersonOffset())
         {
@@ -4086,11 +4086,11 @@ void PlayerCharacter::UpdateActor3DPosition()
             }
             else
             {
-                fBlend = 1.0f - hkbBlendCurveUtils::evaluateBlendCurve(0, fTimeBlendingOutFirstPersonOffset / fSecondsToBlendOut1stPersonRotationOffset_uValue_str);
+                fblendPercent = 1.0f - hkbBlendCurveUtils::evaluateBlendCurve(0, fTimeBlendingOutFirstPersonOffset / fSecondsToBlendOut1stPersonRotationOffset_uValue_str);
                 if (bBlendInFirstPersonRotation)
-                    fBlend = 1.0f - fBlend;
+                    fblendPercent = 1.0f - fblendPercent;
             }
-            fLooking *= fBlend;
+            fLooking *= fblendPercent;
         }
 
         NiMatrix3 firstPersonRot;
@@ -4143,7 +4143,7 @@ void PlayerCharacter::UpdateActor3DPosition()
             kOffset.y += geometryOffset.y;
             kOffset.x += geometryOffset.x;
             if (IsBlendingOutFirstPersonOffset())
-                kTranslate += fBlend * kOffset;
+                kTranslate += fblendPercent * kOffset;
             else
                 kTranslate += kOffset;
         }
@@ -4371,10 +4371,10 @@ bool CalculateGrenadeTrajectory(NiPoint3 &arStartLocation, NiPoint3 &arEndLocati
                 float firstParameter = arTrajectory.LastParameter();
                 float traveled = 0.0f;
                 for (unsigned i = 1; i <= uisegmentCount && traveled < limit; ++i) {
-                    float x = float(i) * step;
+                    float fdistance = float(i) * step;
                     float z =
-                        i == uisegmentCount ? dz : x * tangent - (x * gravity * x) / (cosine * speedSq * cosine * 2.0f);
-                    arTrajectory.AddSamplePoint(NiPoint3(x, 0.0f, z));
+                        i == uisegmentCount ? dz : fdistance * tangent - (fdistance * gravity * fdistance) / (cosine * speedSq * cosine * 2.0f);
+                    arTrajectory.AddSamplePoint(NiPoint3(fdistance, 0.0f, z));
                     traveled = arTrajectory.LastParameter() - firstParameter;
                 }
                 float sine, cosine2;

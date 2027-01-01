@@ -388,22 +388,16 @@ extern float NiPoint3_ZERO_z;
 
 void ActorCause::Invalidate()
 {
-	unsigned int v0 = BSUntypedPointerHandle_21_5_hNull;
-	hActor = v0;
+	hActor = BSUntypedPointerHandle_21_5_hNull;
 	kOrigin_x = NiPoint3_ZERO;
 	kOrigin_y = NiPoint3_ZERO_y;
-	float v1 = NiPoint3_ZERO_z;
-	kOrigin_z = v1;
+	kOrigin_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_ActorCause_Invalidate
 
 // @f4 0x140699cc0  shared/ai/ActorCause.cpp:135
 namespace ns_ActorCause_DecRefCount {
 extern "C" void ActorCause_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct ActorCause {
     uint8_t unk00[0x14];
@@ -414,10 +408,7 @@ extern "C" void ActorCause_DecRefCount(ActorCause* self)
 {
     if (_InterlockedDecrement(&self->iRefCount) == 0 && self != nullptr) {
         ActorCause_dtor(self);
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 }
 }   // namespace ns_ActorCause_DecRefCount
@@ -796,15 +787,11 @@ struct Object
     unsigned char m10; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char iActorCauseIDCounter[];
 void* BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void*, Object*);
 Object* ActorCause_ctor(void*);
 int BGSLoadGameBuffer_LoadVariableSizedValue(void*);
 void* BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 class ActorCause
 {
@@ -822,16 +809,11 @@ void ActorCause::LoadActorCausesList(BGSLoadGameBuffer* apLoadGameBuffer)
         unsigned __int64 cur = (unsigned int)result2;
         do
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
+            void* memory = MemoryManager::Instance().Allocate(0 + 0x18, 0, false);
             Object* value8;
-            if (result4 != 0)
+            if (memory != 0)
             {
-                Object* result5 = ActorCause_ctor(result4);
-                value8 = result5;
+                value8 = ActorCause_ctor(memory);
             }
             else
             {
@@ -850,20 +832,13 @@ void ActorCause::LoadActorCausesList(BGSLoadGameBuffer* apLoadGameBuffer)
 namespace ns_ActorCause_InitLoadActorCausesList {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class MemoryManager;
 class BGSLoadGameBuffer;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
 
 class ActorCause {
 public:
   ~ActorCause() throw();
   static void operator delete(void *apMem) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), apMem, false);
+    MemoryManager::Instance().Deallocate(apMem, false);
   }
   static void InitLoadActorCausesList(BGSLoadGameBuffer *);
 
@@ -980,10 +955,7 @@ struct Arg2
 	unsigned char u0;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void ActorCause_dtor(ActorCause*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 unsigned int ActorCause_lambda_f3fb1d81_operator_call(void*, ActorCause* apCause, Arg2* arbShouldDelete)
 {
@@ -991,11 +963,7 @@ unsigned int ActorCause_lambda_f3fb1d81_operator_call(void*, ActorCause* apCause
 	{
 	apCause->iActorCauseID = 0xffffffff;
 	ActorCause_dtor(apCause);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(apCause, false);
+	MemoryManager::Instance().Deallocate(apCause, false);
 	arbShouldDelete->u0 = 1;
 	return BSContainer::Continue;
 	}
@@ -1105,11 +1073,7 @@ bool ActorCause_lambda_e748ae03_helper_func_cdecl(ManagedObject* const& object)
 // @f4 0x14069a740  bscore/BSTArray.h:648
 namespace ns_BSTArray_ConditionalRemove_ActorCause {
 extern "C" {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 void ActorCause_dtor(void* p);
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
 }
 
 struct ActorCause {
@@ -1176,10 +1140,7 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
         if (p->iRefCount <= 0) {
             p->iActorCauseID = -1;
             ActorCause_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
             uint32_t idx = static_cast<uint32_t>(it - Data());
             if (abRemoveFast) {
                 it = RemoveFastAt(idx);
@@ -1237,12 +1198,7 @@ template BSTArray<ActorCause*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14069aac0
 namespace ns_ActorCause_scalar_deleting_dtor {
-extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
-extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
-
 void ActorCause_dtor(void* self);
-void MemoryManager_UpdateInitState(void* lock, void* state);
-void MemoryManager_Deallocate(void* lock, void* data, unsigned int flags);
 
 // Notifies the object, then optionally registers it with the guarded pool;
 // hands back the same pointer.
@@ -1251,10 +1207,7 @@ void* ActorCause_scalar_deleting_dtor(void* self, unsigned int flags)
     ActorCause_dtor(self);
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;

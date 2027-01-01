@@ -8,23 +8,12 @@
 #include "types/NiTextKey.h"
 #include "types/BSAnimNote.h"
 #include "types/BSGrabIKNote.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c485a0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:51
 namespace ns_BSGrabIKNote_CreateObject {
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
-extern char MemoryManager_Instance_cbuffer[];
 extern BSFixedString BSFurnitureMarkerNode_TagS, BSFixedString_QEmptyString_empty;
-class MemoryManager {
-public:
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-public:
-    static MemoryManager* GetInstance() {
-        if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(uint64_t, unsigned int, bool);
-};
 class NiObject { protected: NiObject(); public: virtual ~NiObject(); uint64_t refCount; };
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
@@ -53,7 +42,7 @@ public:
 NiObject* BSGrabIKNote::CreateObject()
 {
     AllocationCategory category(0x74);
-    void* memory = MemoryManager::GetInstance()->Allocate(sizeof(BSGrabIKNote), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(BSGrabIKNote), 0, false);
     return memory ? new(memory) BSGrabIKNote : 0;
 }
 }   // namespace ns_BSGrabIKNote_CreateObject

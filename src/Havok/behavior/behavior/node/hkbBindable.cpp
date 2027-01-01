@@ -259,14 +259,13 @@ extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
 void hkbBindable_CacheBindablesCollector_collectBindable(int64_t self,int64_t bindable)
 {
-  int64_t value1 = *(int64_t *)(self + 8);
-  fields::hkbBindable* pHkbBindable = reinterpret_cast<fields::hkbBindable*>(value1);
-  if ((bindable != value1) && (*(int64_t *)&((fields::hkbBindable *)bindable)->m_variableBindingSet_m_pntr != 0)) {
-    if (pHkbBindable->m_cachedBindables_m_size == (pHkbBindable->m_cachedBindables_m_capacityAndFlags & 0x3fffffff)) {
-      hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(value1 + 0x18), (uint64_t)(8));
+  int64_t rootBindable = *(int64_t *)(self + 8);
+  if ((bindable != rootBindable) && (*(int64_t *)&((fields::hkbBindable *)bindable)->m_variableBindingSet_m_pntr != 0)) {
+    if (*(uint32_t *)(rootBindable + 0x20) == (*(uint32_t *)(rootBindable + 0x24) & 0x3fffffff)) {
+      hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(rootBindable + 0x18), (uint64_t)(8));
     }
-    *(int64_t *)(reinterpret_cast<int64_t&>(pHkbBindable->m_cachedBindables_m_data) + (int64_t)pHkbBindable->m_cachedBindables_m_size * 8) = bindable;
-    ++pHkbBindable->m_cachedBindables_m_size;
+    *(int64_t *)(*(int64_t *)(rootBindable + 0x18) + (int64_t)*(int *)(rootBindable + 0x20) * 8) = bindable;
+    ++*(int *)(rootBindable + 0x20);
   }
 }
 
@@ -307,11 +306,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbBindableCollector_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkbBindableCollector_operator_delete
@@ -349,12 +348,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkbBindable_CacheBindablesCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkbBindableCollector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -368,12 +367,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkbBindableCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkbBindableCollector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }

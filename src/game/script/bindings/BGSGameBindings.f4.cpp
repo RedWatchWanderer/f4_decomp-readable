@@ -38,6 +38,7 @@
 #include "types/TESFaction.h"
 #include "types/TESWeather.h"
 #include "enums/BSContainer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413c00e0  game/script/bindings/BGSGameBindings.cpp:213
 namespace ns_GameScript_st_Game_AdvanceSkill {
@@ -269,7 +270,7 @@ extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedP
 namespace GameScript
 {
 // src: PC_PDB_2019 0x1413c0490
-TESObjectREFR* st_Game_FindRandomReferenceOfType(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, TESForm* arg1, float arg2, float arg3, float arg4, float arg5)
+TESObjectREFR* st_Game_FindClosestReferenceOfType(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, TESForm* arg1, float arg2, float arg3, float arg4, float arg5)
 {
     TESObjectREFR* result = 0;
     if (arg1 && arg1->IsBoundObject())
@@ -543,23 +544,6 @@ int BGSGameBindings_lambda_94d793a7_operator_call(void* apUnused, TESWorldSpace*
 
 // @f4 0x1413c1b90  game/script/bindings/BGSGameBindings.cpp:937
 namespace ns_GameScript_latentST_Game_PlayBink {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
-class MemoryManager {
-public:
-    void* Allocate(unsigned __int64 size, unsigned int alignment, bool aligned);
-    static MemoryManager* GetInstance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return (MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-protected:
-    static void UpdateInitState(char* manager, unsigned int* state);
-};
-
 namespace BSScript {
 class IVirtualMachine;
 }
@@ -609,7 +593,7 @@ GameScript::DelayFunctor* CreatePlayBinkFunctor(void* apMemory, const BSFixedStr
 // src: PC_PDB_2019 0x1413c1b90
 bool GameScript_latentST_Game_PlayBink(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, const BSFixedString& arg1, bool arg2, bool arg3, bool arg4, bool arg5, bool arg6)
 {
-    void* memory = MemoryManager::GetInstance()->Allocate(0x30, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
     GameScript::DelayFunctor* functor;
     if (memory)
         functor = GameScript_PlayBinkFunctor_ctor::CreatePlayBinkFunctor(memory, arg1, arg2, arg3, arg4, arg5, arg6, apVM, auiStackID);
@@ -671,8 +655,6 @@ struct IVirtualMachine {
 };
 
 extern "C" {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
@@ -682,15 +664,6 @@ void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-}
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
 }
 
 struct ObjPtr {
@@ -700,7 +673,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager_Deallocate(GetMemMgr(), p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -810,8 +783,6 @@ struct IVirtualMachine {
 };
 
 extern "C" {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
@@ -821,15 +792,6 @@ void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-}
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
 }
 
 struct ObjPtr {
@@ -839,7 +801,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager_Deallocate(GetMemMgr(), p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

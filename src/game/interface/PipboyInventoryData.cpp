@@ -218,7 +218,7 @@ namespace PipboyInventoryUtils
 bool MatchesSlot(TESObjectARMO const* apArmor, unsigned int aSlot)
 {
     unsigned int uifilledSlots = apArmor != nullptr ? apArmor->GetFilledSlots() : 0;
-    bool result = false;
+    bool bmatch = false;
 
     if (aSlot < 9)
     {
@@ -232,35 +232,35 @@ bool MatchesSlot(TESObjectARMO const* apArmor, unsigned int aSlot)
             }
             return true;
         case 1:
-            result = (uifilledSlots & 0x4000) != 0;
+            bmatch = (uifilledSlots & 0x4000) != 0;
             break;
         case 2:
-            result = (uifilledSlots & 0x8000) != 0;
+            bmatch = (uifilledSlots & 0x8000) != 0;
             break;
         case 3:
-            result = (uifilledSlots & 0x1000) != 0;
+            bmatch = (uifilledSlots & 0x1000) != 0;
             break;
         case 4:
-            result = (uifilledSlots & 0x2000) != 0;
+            bmatch = (uifilledSlots & 0x2000) != 0;
             break;
         case 5:
-            result = (uifilledSlots & 0x800) != 0;
+            bmatch = (uifilledSlots & 0x800) != 0;
             break;
         case 6:
-            result = (uifilledSlots & 0x10001) != 0;
+            bmatch = (uifilledSlots & 0x10001) != 0;
             break;
         case 7:
-            result = (uifilledSlots & 0x20000) != 0;
+            bmatch = (uifilledSlots & 0x20000) != 0;
             break;
         case 8:
-            result = (uifilledSlots & 0xC0000) == 0xC0000;
+            bmatch = (uifilledSlots & 0xC0000) == 0xC0000;
             break;
         default:
-            result = false;
+            bmatch = false;
             break;
         }
     }
-    return result;
+    return bmatch;
 }
 }   // namespace PipboyInventoryUtils
 }   // namespace ns_PipboyInventoryUtils_MatchesSlot
@@ -471,9 +471,7 @@ void PipboyInventoryUtils_IsVaultSuit()
 {
     char* pkeyForm = BGSKeywordForm_GetFormAsKeywordFormConst();
     if (pkeyForm != 0) {
-        char* value2 = VaultSuit_DO_pForm;
-        char* value3 = *reinterpret_cast<char**>((pkeyForm + 0x8));
-        (*reinterpret_cast<void (***)(char*, char*, uint32_t)>((pkeyForm + 0x8)))[1]((pkeyForm + 0x8), value2, 0);
+        (*reinterpret_cast<void (***)(char*, char*, uint32_t)>((pkeyForm + 0x8)))[1]((pkeyForm + 0x8), VaultSuit_DO_pForm, 0);
     }
 }
 }   // namespace ns_PipboyInventoryUtils_IsVaultSuit
@@ -704,46 +702,46 @@ enum InventoryFilter {
 
 // src: PC_PDB_2019 0x140c0b610
 int GetFilterFlag(const BGSInventoryItem* apInventoryItem, const BGSInventoryItem::Stack* apStack) {
-    int filter;
+    int ifilterFlag;
     const TESBoundObject* pobj = apInventoryItem->pObject;
     switch (pobj->GetFormType()) {
     case WEAP_ID:
-        filter = kWeapon;
+        ifilterFlag = kWeapon;
         break;
     case AMMO_ID:
-        filter = kAmmo;
+        ifilterFlag = kAmmo;
         break;
     case ARMO_ID:
-        filter = kArmor;
+        ifilterFlag = kArmor;
         break;
     case INGR_ID:
     case ALCH_ID:
-        filter = kAid;
+        ifilterFlag = kAid;
         break;
     case NOTE_ID:
-        filter = kMisc | kNote;
+        ifilterFlag = kMisc | kNote;
         break;
     case MISC_ID: {
         const TESObjectMISC* pmisc = pobj->AsMisc();
         if (pmisc->IsLooseMod())
-            filter = kMod;
+            ifilterFlag = kMod;
         else if ((!apStack || !apStack->spExtra->HasQuestObjectAlias()) && pmisc->HasComponents())
-            filter = kJunk;
+            ifilterFlag = kJunk;
         else
-            filter = kMisc;
+            ifilterFlag = kMisc;
         break;
     }
     case BOOK_ID:
-        filter = kMisc | kBook;
+        ifilterFlag = kMisc | kBook;
         break;
     default:
-        filter = kMisc;
+        ifilterFlag = kMisc;
         break;
     }
 
     if (apStack && apStack->spExtra->GetQuickkeyIndex() != ExtraDataList::kNoQuickkey)
-        filter |= kFavorite;
-    return filter;
+        ifilterFlag |= kFavorite;
+    return ifilterFlag;
 }
 }
 }   // namespace ns_PipboyInventoryUtils_GetFilterFlag
@@ -858,12 +856,6 @@ C0B7D0_Data::C0B7D0_Data(PipboyThrottleManager& arThrottleManager, PipboyObject&
 
 // @f4 0x140c0bf80  game/interface/PipboyInventoryData.cpp:524
 namespace ns_PipboyInventoryData_DoClearData {
-struct PipboyInventoryData
-{
-    char pad0[0xE8];
-    char* rInventoryObject; // +0xE8
-};
-
 void PipboyInventoryData_ClearAllItems(char*);
 void PipboyObject_Clear(char*);
 
@@ -871,8 +863,7 @@ void PipboyObject_Clear(char*);
 void PipboyInventoryData_DoClearData(char* self)
 {
     PipboyInventoryData_ClearAllItems(self);
-    char* value2 = reinterpret_cast<PipboyInventoryData*>(self)->rInventoryObject;
-    PipboyObject_Clear(value2);
+    PipboyObject_Clear(*reinterpret_cast<char**>((self + 0xE8)));
 }
 }   // namespace ns_PipboyInventoryData_DoClearData
 
@@ -1399,13 +1390,12 @@ extern uint32_t hPlayer;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent(char* self, char* arEvent)
 {
-    uint32_t value1 = hPlayer;
     uint32_t value2 = *reinterpret_cast<uint32_t*>(arEvent);
-    if (value2 == value1) {
-        char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
-        if (value3 != 0) {
-            uint32_t result5 = reinterpret_cast<BGSPerkEntry*>(value3)->GetType();
-            if (result5 != 1) {
+    if (value2 == hPlayer) {
+        char* perkEntry = *reinterpret_cast<char**>((arEvent + 0x8));
+        if (perkEntry != 0) {
+            uint32_t type = reinterpret_cast<BGSPerkEntry*>(perkEntry)->GetType();
+            if (type != 1) {
                 PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), WEAP_ID);
                 PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), ARMO_ID);
                 PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), ALCH_ID);
@@ -1424,9 +1414,8 @@ extern uint32_t hPlayer;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_ProcessEvent_PerkValueChangedEvent(char* self, char* arEvent)
 {
-    uint32_t value1 = hPlayer;
     uint32_t value2 = *reinterpret_cast<uint32_t*>((arEvent + 0x4));
-    if (value2 == value1) {
+    if (value2 == hPlayer) {
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), WEAP_ID);
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), ARMO_ID);
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), ALCH_ID);
@@ -1445,8 +1434,7 @@ void PipboyInventoryData_RepopulateItem(char*, char*);
 uint32_t PipboyInventoryData_ProcessEvent_InventoryInterface(char* self, char* rEvent)
 {
     PipboyDataGroup_LockDataGroup((self - 0xC0));
-    char* value2 = *reinterpret_cast<char**>(rEvent);
-    PipboyInventoryData_RepopulateItem((self - 0xC0), value2);
+    PipboyInventoryData_RepopulateItem((self - 0xC0), *reinterpret_cast<char**>(rEvent));
     PipboyDataGroup_UnlockDataGroup((self - 0xC0));
     return Continue;
 }
@@ -1977,13 +1965,8 @@ public:
 };
 } // namespace InventoryInterface
 extern TESObjectREFR *pPlayer;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
 static __forceinline void *Allocate(size_t bytes) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer.Allocate(bytes, 0, false);
+  return MemoryManager::Instance().Allocate(bytes, 0, false);
 }
 struct StackEntry {
   PipboyObject *pLinkedObject;
@@ -2353,10 +2336,10 @@ void ForEachComponent(BSTArray<ComponentEntry>* apComponents, const F& arFunctor
 class PipboyInventoryData
 {
 public:
-    void AddComponents(const BGSInventoryItem* apInventoryItem);
+    void RemoveComponents(const BGSInventoryItem* apInventoryItem);
 };
 
-void PipboyInventoryData::AddComponents(const BGSInventoryItem* apInventoryItem)
+void PipboyInventoryData::RemoveComponents(const BGSInventoryItem* apInventoryItem)
 {
     if (apInventoryItem->pObject->formType == 0x23)
     {
@@ -2455,14 +2438,14 @@ void* PipboyInventoryData_AddItemCardInfoEntry_float(PipboyInventoryData* apThis
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+    Object* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
     Object* value8;
-    if (result5 != 0)
+    if (memory != 0)
     {
-        PipboyValue_ctor(result5, cardInfoEntry);
-        result5->m0 = PipboyPrimitiveValue_float_vftable;
-        result5->m18 = aValue;
-        value8 = result5;
+        PipboyValue_ctor(memory, cardInfoEntry);
+        memory->m0 = PipboyPrimitiveValue_float_vftable;
+        memory->m18 = aValue;
+        value8 = memory;
     }
     else
     {
@@ -2563,19 +2546,17 @@ void PipboyInventoryData_PopulatePaperDollSection(uint64_t self, BGSInventoryIte
     if (apInventoryItem == 0) {
         return;
     } else {
-        TESBoundObject* value101 = apInventoryItem->pObject;
-        if (value101 == 0) {
+        if (apInventoryItem->pObject == 0) {
             return;
         } else {
-            const uint8_t value211 = value101->cFormType;
-            if (value211 != 0x1d) {
+            if (apInventoryItem->pObject->cFormType != 0x1d) {
                 return;
             } else {
                 const uint64_t callResult471 = PipboyObject_CreateMember_PipboyArray(apItemEntry, reinterpret_cast<uintptr_t>(PipboyInventoryData_PaperdollKeySC));
                 uint32_t uislotIdx = 0;
                 for (;;) {
-                    TESBoundObject* value641 = apInventoryItem->pObject;
-                    const uint64_t callResult691 = PipboyInventoryUtils_MatchesSlot(reinterpret_cast<uint64_t>(value641), uislotIdx);
+                    TESBoundObject* inventoryItem = apInventoryItem->pObject;
+                    const uint64_t callResult691 = PipboyInventoryUtils_MatchesSlot(reinterpret_cast<uint64_t>(inventoryItem), uislotIdx);
                     PipboyArray_CreateElement_bool(callResult471, static_cast<uint32_t>(static_cast<uint8_t>(callResult691)));
                     uislotIdx = (uislotIdx + 1);
                     if (uislotIdx < 9) {
@@ -3508,29 +3489,9 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int&, unsigned __int64, unsigned int);
 }
 
-class MemoryManager {
-public:
-    void Deallocate(void*, bool);
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 inline void FreeInventoryStorage(void* storage)
 {
-    MemoryManager::GetSingleton().Deallocate(storage, false);
+    MemoryManager::Instance().Deallocate(storage, false);
 }
 
 
@@ -4693,9 +4654,6 @@ extern void PipboyObject_CreateMember_bool_PipboyInventoryData(PipboyObject* apT
 extern void PipboyObject_AddMember(PipboyObject* apThis, const BSFixedStringCS& arName, PipboyValue* apValue);  // PipboyObject::AddMember
 extern void PipboyValue_ctor(PipboyValue* apThis, PipboyObject* apParent);  // PipboyValue::PipboyValue
 extern BSFixedStringCS* BSFixedStringCS_QEmptyString();  // BSFixedStringCS::QEmptyString
-extern void* MemoryManager_Allocate(char* apBuffer, unsigned int aSize, unsigned int aFlags, bool abFlag);  // MemoryManager::Allocate
-extern void MemoryManager_Deallocate(char* apBuffer, void* apBlock, unsigned int aFlags);  // MemoryManager::Deallocate
-extern void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence);  // MemoryManager::UpdateInitState
 extern int atexit_atonexit(void (*pFunc)(void));  // atexit
 extern void atexit_BSFixedStringCS_QEmptyString_empty();  // atexit destructor of the shared empty string
 extern void BSFixedStringCS_ctor(BSFixedStringCS* apString);  // BSFixedStringCS::BSFixedStringCS
@@ -4707,8 +4665,6 @@ extern void BSFixedStringCS_operator_assign_2(BSFixedStringCS* apDest, const BSF
 // Globals
 // ---------------------------------------------------------------------------
 extern const unsigned char PipboyPrimitiveValue_bool_vftable[];   // vtable of the bool pipboy value
-extern char MemoryManager_Instance_cbuffer[];                  // the memory manager's buffer
-extern unsigned int MemoryManager_Instance_uiinitFence;            // its one-time init state
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;         // the shared empty fixed string
 extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;            // its one-time init guard
 class PlayerCharacter;
@@ -4810,11 +4766,7 @@ ForEachResult PipboyInventoryData_lambda_5333a19a_operator_call(ItemCardContext*
 			PipboyObject_CreateMember_float_PipboyInventoryData(pEntry, PipboyInventoryData_DurationKeySC, duration);
 		}
 
-		if (MemoryManager_Instance_uiinitFence != 2)
-		{
-			MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		}
-		PipboyPrimitiveValueBool* pPercentValue = (PipboyPrimitiveValueBool*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+		PipboyPrimitiveValueBool* pPercentValue = (PipboyPrimitiveValueBool*)MemoryManager::Instance().Allocate(0x20, 0, false);
 		if (pPercentValue != nullptr)
 		{
 			PipboyValue_ctor((PipboyValue*)pPercentValue, pEntry);
@@ -4827,11 +4779,7 @@ ForEachResult PipboyInventoryData_lambda_5333a19a_operator_call(ItemCardContext*
 		}
 		PipboyObject_AddMember(pEntry, PipboyInventoryData_ShowAsPercentKeySC, (PipboyValue*)pPercentValue);
 
-		if (MemoryManager_Instance_uiinitFence != 2)
-		{
-			MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		}
-		PipboyPrimitiveValueBool* pDurationValue = (PipboyPrimitiveValueBool*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+		PipboyPrimitiveValueBool* pDurationValue = (PipboyPrimitiveValueBool*)MemoryManager::Instance().Allocate(0x20, 0, false);
 		if (pDurationValue != nullptr)
 		{
 			PipboyValue_ctor((PipboyValue*)pDurationValue, pEntry);
@@ -4857,21 +4805,13 @@ ForEachResult PipboyInventoryData_lambda_5333a19a_operator_call(ItemCardContext*
 	char* pDescriptionText = effectDescription.pString;
 	if (pDescriptionText != nullptr)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-		{
-			MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		}
-		MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pDescriptionText, 0);
+		MemoryManager::Instance().Deallocate(pDescriptionText, false);
 		effectDescription.pString = nullptr;
 	}
 
 	if (pAbbrevText != nullptr)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-		{
-			MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		}
-		MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pAbbrevText, 0);
+		MemoryManager::Instance().Deallocate(pAbbrevText, false);
 	}
 
 	BSFixedStringCS_dtor(&entryText);
@@ -5104,10 +5044,9 @@ void PipboyArray_CreateElement_unsigned_int(char*, uint32_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_lambda_88d973a9_operator_call(char* self, char* apItementry)
 {
-    uint32_t result1 = PipboyValue_GetId(apItementry);
-    char* value2 = *reinterpret_cast<char**>(self);
-    char* value3 = *reinterpret_cast<char**>(value2);
-    PipboyArray_CreateElement_unsigned_int(value3, result1);
+    uint32_t id = PipboyValue_GetId(apItementry);
+    char* value3 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
+    PipboyArray_CreateElement_unsigned_int(value3, id);
     return BSContainer::Continue;
 }
 }   // namespace ns_PipboyInventoryData_lambda_88d973a9_operator_call
@@ -5540,55 +5479,41 @@ struct Result1
 	unsigned int u18;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PipboyPrimitiveValue_unsigned_int_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyValue_ctor(Result1*, unsigned __int64);
 void PipboyArray_AddElement(unsigned __int64, Result1*);
 
 Result1* PipboyArray_CreateElement_unsigned_int(unsigned __int64 auiArg0, unsigned int aValue)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
-	Result1* v0;
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* result;
 	if (r1)
 	{
 	PipboyValue_ctor(r1, auiArg0);
 	r1->u18 = aValue;
 	r1->pVtable = PipboyPrimitiveValue_unsigned_int_vftable;
-	v0 = r1;
+	result = r1;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	PipboyArray_AddElement(auiArg0, v0);
-	return v0;
+	PipboyArray_AddElement(auiArg0, result);
+	return result;
 }
 }   // namespace ns_PipboyArray_CreateElement_unsigned_int
 
 // @f4 0x140c152f0  game/interface/PipboyArray.h:125
 namespace ns_PipboyArray_CreateElement_PipboyObject {
-struct MemoryManager;
 struct PipboyArray;
 struct MenuView;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 extern MenuView* PipboyObject_ctor(void*, PipboyArray*);
 extern void PipboyArray_AddElement(PipboyArray*, MenuView*);
 
 static inline void* AllocateView()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x98, 0, false);
+    return MemoryManager::Instance().Allocate(0x98, 0, false);
 }
 
 MenuView* PipboyArray_CreateElement_PipboyObject(PipboyArray* menu)
@@ -5611,34 +5536,27 @@ struct Result1
 	unsigned char u18;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PipboyPrimitiveValue_bool_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyValue_ctor(Result1*, unsigned __int64);
 void PipboyArray_AddElement(unsigned __int64, Result1*);
 
 Result1* PipboyArray_CreateElement_bool(unsigned __int64 auiArg0, unsigned char aValue)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
-	Result1* v0;
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* result;
 	if (r1)
 	{
 	PipboyValue_ctor(r1, auiArg0);
 	r1->u18 = aValue;
 	r1->pVtable = PipboyPrimitiveValue_bool_vftable;
-	v0 = r1;
+	result = r1;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	PipboyArray_AddElement(auiArg0, v0);
-	return v0;
+	PipboyArray_AddElement(auiArg0, result);
+	return result;
 }
 }   // namespace ns_PipboyArray_CreateElement_bool
 
@@ -5653,24 +5571,15 @@ struct PipboyPrimitiveValue_unsigned_int
     uint32_t Value;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const char PipboyPrimitiveValue_unsigned_int_vftable[];
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void PipboyValue_ctor(PipboyPrimitiveValue_unsigned_int* value, PipboyArray* parent);
 void PipboyArray_SetElement(PipboyArray* array, uint32_t index, PipboyPrimitiveValue_unsigned_int* value);
 void PipboyArray_InsertElement(PipboyArray* array, PipboyPrimitiveValue_unsigned_int* value, uint32_t index);
 
 inline void* AllocateValue(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 PipboyPrimitiveValue_unsigned_int* PipboyArray_CreateElementAt_unsigned_int(PipboyArray* array, uint32_t aiIndex, uint32_t aValue, bool abReplace)
@@ -5700,12 +5609,8 @@ PipboyPrimitiveValue_unsigned_int* PipboyArray_CreateElementAt_unsigned_int(Pipb
 
 // @f4 0x140c154b0  game/interface/PipboyObject.h:163
 namespace ns_PipboyObject_CreateMember_int {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
 extern "C" void PipboyValue_ctor(void* self, void* src);
 extern "C" void PipboyObject_AddMember(void* self, void* a, void* b);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* PipboyPrimitiveValue_int_vftable;
 
 struct PipboyPrimitiveValue {
@@ -5717,10 +5622,7 @@ struct PipboyPrimitiveValue {
 
 extern "C" void* PipboyObject_CreateMember_int(void* self, void* arName, int32_t* aValue)
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
     PipboyPrimitiveValue* obj;
     if (mem != nullptr) {
         int32_t v = *aValue;
@@ -5753,35 +5655,28 @@ struct Result1
 	unsigned int u18;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PipboyPrimitiveValue_unsigned_int_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyValue_ctor(Result1*, unsigned __int64);
 void PipboyObject_AddMember(unsigned __int64, unsigned __int64, Result1*);
 
 Result1* PipboyObject_CreateMember_unsigned_int(unsigned __int64 auiArg0, unsigned __int64 arName, Arg2* aValue)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
-	Result1* v1;
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* result;
 	if (r1)
 	{
 	unsigned int v0 = aValue->u0;
 	PipboyValue_ctor(r1, auiArg0);
 	r1->u18 = v0;
 	r1->pVtable = PipboyPrimitiveValue_unsigned_int_vftable;
-	v1 = r1;
+	result = r1;
 	}
 	else
 	{
-	v1 = 0;
+	result = 0;
 	}
-	PipboyObject_AddMember(auiArg0, arName, v1);
-	return v1;
+	PipboyObject_AddMember(auiArg0, arName, result);
+	return result;
 }
 }   // namespace ns_PipboyObject_CreateMember_unsigned_int
 
@@ -5819,19 +5714,9 @@ PipboyValue* PipboyValue_ctor(PipboyValue* self, PipboyDataGroup* owner);
 void PipboyObject_AddMember(PipboyDataGroup* group, const BSFixedString* name, PipboyValue* value);
 }
 
-extern "C" {
-
-extern MemoryManager MemoryManager_Instance_cbuffer;      // the allocator object
-extern unsigned int MemoryManager_Instance_uiinitFence;       // its one-time-init state: 2 means done
-void MemoryManager_UpdateInitState(MemoryManager* self, unsigned int* state);
-}
-
 PipboyValue* PipboyObject_CreateMember_float_PipboyInventoryData(PipboyDataGroup* group, const BSFixedString* arName, const float* aValue)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* block = MemoryManager_Instance_cbuffer.Allocate(sizeof(PipboyValue), 0, false);
+    void* block = MemoryManager::Instance().Allocate(sizeof(PipboyValue), 0, false);
     PipboyValue* value;
     if (block != 0)
     {
@@ -5853,12 +5738,6 @@ PipboyValue* PipboyObject_CreateMember_float_PipboyInventoryData(PipboyDataGroup
 
 // @f4 0x140c156a0  game/interface/PipboyObject.h:163
 namespace ns_PipboyObject_CreateMember_BSFixedStringCS {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
-
 class StrBase_BSFixedStringCS_dtor
 {
 public:
@@ -5904,9 +5783,7 @@ void PipboyObject_AddMember(uint64_t id, Registry* registry, PipboyValue* value)
 
 PipboyValue* PipboyObject_CreateMember_BSFixedStringCS(uint64_t id, Registry* arName, const StrArg_BSFixedStringCS_ctor_2* aValue)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
     PipboyValue* value = memory ? new (memory) PipboyPrimitiveValue<BSFixedStringCS>(id, *aValue) : 0;
     PipboyObject_AddMember(id, arName, value);
     return value;
@@ -5915,12 +5792,8 @@ PipboyValue* PipboyObject_CreateMember_BSFixedStringCS(uint64_t id, Registry* ar
 
 // @f4 0x140c15760  game/interface/PipboyObject.h:163
 namespace ns_PipboyObject_CreateMember_bool_PipboyInventoryData {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
 extern "C" void PipboyValue_ctor(void* self, void* src);
 extern "C" void PipboyObject_AddMember(void* self, void* a, void* b);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* PipboyPrimitiveValue_bool_vftable;
 
 struct PipboyPrimitiveValue_bool {
@@ -5932,10 +5805,7 @@ struct PipboyPrimitiveValue_bool {
 
 extern "C" void* PipboyObject_CreateMember_bool_PipboyInventoryData(void* self, void* arName, uint8_t* aValue)
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
     PipboyPrimitiveValue_bool* obj = static_cast<PipboyPrimitiveValue_bool*>(mem);
     if (obj != nullptr) {
         uint8_t val = *aValue;
@@ -7172,26 +7042,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
 
 // @f4 0x140c16830  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_ENUM_FORM_ID {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -7480,26 +7331,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_fd9100b3(void* arFunc, BSTArray_BS
 
 // @f4 0x140c16d30  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_3d2fbbf5 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -7682,26 +7514,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const ForEachStackFunc
 
 // @f4 0x140c16e00  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_f61abdd6 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -8647,8 +8460,7 @@ void InventoryInterface_Handle_ctor_TESBoundObject(char*, uint32_t*, TESBoundObj
 char* PipboyInventoryData_StackEntry_ctor(char* self, char* ahItemOwner, TESBoundObject* apObject)
 {
     *reinterpret_cast<char**>(self) = 0;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
-    uint32_t    out1 = value1;
+    uint32_t    out1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
     InventoryInterface_Handle_ctor_TESBoundObject((self + 0x8), &out1, apObject);
     return self;
 }
@@ -8663,11 +8475,7 @@ template BSTArray<ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocat
 
 // @f4 0x140c18840  bscore/bstlist.inl:138
 namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_dtor(layout::BSTList_StackEntry* apArg1)
 {
@@ -8675,11 +8483,7 @@ void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_dtor(layout::BS
     void* obj = apArg1->pList;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         apArg1->pList = nullptr;
     }
 }
@@ -8739,11 +8543,7 @@ void PipboyPrimitiveValue<BSFixedStringCS>::PipboyPrimitiveValue_BSFixedStringCS
 namespace ns_PipboyInventoryData_ItemEntry_dtor {
 struct ItemEntry { layout::BSTList_StackEntry StackEntries; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void PipboyInventoryData_ItemEntry_dtor(ItemEntry* apArg1)
 {
@@ -8751,11 +8551,7 @@ void PipboyInventoryData_ItemEntry_dtor(ItemEntry* apArg1)
     void* obj = apArg1->StackEntries.pList;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         apArg1->StackEntries.pList = nullptr;
     }
 }
@@ -8767,7 +8563,6 @@ char* PipboyPrimitiveValue_int_operator_assign(char* self, uint32_t aValue)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x18));
     if (value1 != aValue) {
-        char* value2 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<uint32_t*>((self + 0x18)) = aValue;
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
@@ -8780,7 +8575,6 @@ char* PipboyPrimitiveValue_unsigned_int_operator_assign(char* self, uint32_t aVa
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x18));
     if (value1 != aValue) {
-        char* value2 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<uint32_t*>((self + 0x18)) = aValue;
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
@@ -8799,7 +8593,6 @@ char* PipboyPrimitiveValue_BSFixedStringCS_operator_assign(char* self, char* aVa
     char* value2 = *reinterpret_cast<char**>((self + 0x18));
     if (value2 != value1) {
         BSFixedStringCS_operator_assign((self + 0x18));
-        char* value4 = *reinterpret_cast<char**>(self);
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
     BSFixedStringCS_dtor(aValue);
@@ -8858,10 +8651,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSInventoryItem(void** self, uint32_t flags) {
@@ -8876,20 +8666,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSInventoryItem(void** self, ui
 namespace ns_PipboyPrimitiveValue_int_scalar_deleting_dtor {
 extern const void* const PipboyPrimitiveValue_int_vftable[];
 void PipboyValue_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI PipboyPrimitiveValueInt; REASONED destroys the object and conditionally releases its storage.
 void* DeletePipboyPrimitiveValueInt(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_int_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8899,20 +8682,13 @@ void* DeletePipboyPrimitiveValueInt(void* object, uint32_t flags) {
 namespace ns_PipboyPrimitiveValue_unsigned_int_scalar_deleting_dtor {
 extern const void* const PipboyPrimitiveValue_unsigned_int_vftable[];
 void PipboyValue_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI PipboyPrimitiveValueUnsignedInt; REASONED destroys the object and conditionally releases its storage.
 void* DeletePipboyPrimitiveValueUnsignedInt(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_unsigned_int_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8920,12 +8696,6 @@ void* DeletePipboyPrimitiveValueUnsignedInt(void* object, uint32_t flags) {
 
 // @f4 0x140c19320
 namespace ns_PipboyPrimitiveValue_float_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 class PipboyValue;
 void PipboyValue_dtor(PipboyValue* value) throw();
 
@@ -8953,9 +8723,7 @@ PipboyPrimitiveValue<float>* PipboyPrimitiveValue<float>::PipboyPrimitiveValue_f
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -8966,11 +8734,6 @@ namespace ns_PipboyPrimitiveValue_BSFixedStringCS_scalar_deleting_dtor {
 
 void BSFixedStringCS_dtor(void* p);
 void PipboyValue_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, int c);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 template <class T>
 class PipboyPrimitiveValue {
@@ -8990,9 +8753,7 @@ PipboyPrimitiveValue<T>::PipboyPrimitiveValue(int arg) {
     BSFixedStringCS_dtor(&Value);
     PipboyValue_dtor(this);
     if (arg & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 
@@ -9003,20 +8764,13 @@ template class PipboyPrimitiveValue<BSFixedStringCS>;
 namespace ns_PipboyPrimitiveValue_bool_scalar_deleting_dtor {
 extern const void* const PipboyPrimitiveValue_bool_vftable[];
 void PipboyValue_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI PipboyPrimitiveValueBool; REASONED destroys the object and conditionally releases its storage.
 void* DeletePipboyPrimitiveValueBool(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_bool_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9046,9 +8800,9 @@ void* PipboyInventoryData_ItemEntry_scalar_deleting_dtor(ItemEntry* apArg1, int 
         void* value4 = apArg1->StackEntries;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value2 = apArg1->StackEntries;
+            void* stackEntries = apArg1->StackEntries;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            value4 = value2;
+            value4 = stackEntries;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value4, 0);
         apArg1->StackEntries = 0;
@@ -9056,11 +8810,7 @@ void* PipboyInventoryData_ItemEntry_scalar_deleting_dtor(ItemEntry* apArg1, int 
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9068,11 +8818,6 @@ void* PipboyInventoryData_ItemEntry_scalar_deleting_dtor(ItemEntry* apArg1, int 
 
 // @f4 0x140c194f0
 namespace ns_PipboyInventoryData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class PipboyInventoryData;
 
 void PipboyInventoryData_dtor(PipboyInventoryData* object);  // PipboyInventoryData's destructor
@@ -9083,10 +8828,7 @@ void* ScalarDeletingDestructor(PipboyInventoryData* object, unsigned int flags)
 {
     PipboyInventoryData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9094,10 +8836,6 @@ void* ScalarDeletingDestructor(PipboyInventoryData* object, unsigned int flags)
 
 // @f4 0x140c19550
 namespace ns_PipboyInventoryData_StackEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void InventoryInterface_Handle_dtor(void*, int);
 
 void* PipboyInventoryData_StackEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -9105,11 +8843,7 @@ void* PipboyInventoryData_StackEntry_scalar_deleting_dtor(void* apArg1, int apAr
     InventoryInterface_Handle_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9135,12 +8869,6 @@ template unsigned int BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEve
 namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_AddBack {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
 namespace BSGraphics {
 namespace RenderTargetManager {
     struct TargetHandle;
@@ -9149,10 +8877,7 @@ namespace RenderTargetManager {
 
 struct BSTListHeapAllocator {
     static void* Allocate(uint64_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -9212,20 +8937,9 @@ template unsigned int BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEve
 
 // @f4 0x140c19970  bscore/bstlist.inl:1306
 namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSTListHeapAllocator_PipboyInventoryData_StackEntry_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false);
+    return MemoryManager::Instance().Allocate(24, 0, false);
 }
 }   // namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Allocate
 
@@ -9262,12 +8976,6 @@ struct BSTList_PipboyInventoryData_StackEntry_ptr_BSTListHeapAllocator
     BSTListNode_PipboyInventoryData_StackEntry_ptr* pList;
 };
 
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);
-
-extern MemoryPool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear(BSTList_PipboyInventoryData_StackEntry_ptr_BSTListHeapAllocator* owner)
 {
     if (owner->pList != NULL)
@@ -9276,9 +8984,7 @@ void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear(BSTList_P
         while (pcurrent != owner->pList)
         {
             BSTListNode_PipboyInventoryData_StackEntry_ptr* pnext = pcurrent->pNext;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, 0);
+            MemoryManager::Instance().Deallocate(pcurrent, false);
             pcurrent = pnext;
         }
         owner->pList->pPrev = owner->pList;
@@ -9322,17 +9028,6 @@ namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_CreateN
 // null). The list's own fields are not used. The list, its node and the value are private stand-ins in own words;
 // MemoryManager::Allocate is bound by name.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct NodeValue
 {
     void* data;
@@ -9351,7 +9046,7 @@ struct NodeList
 
 BSTListNode_PipboyInventoryData_StackEntry_ptr* NodeList::BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_CreateNode(const NodeValue& aP0)
 {
-    BSTListNode_PipboyInventoryData_StackEntry_ptr* node = static_cast<BSTListNode_PipboyInventoryData_StackEntry_ptr*>(GetMemoryManager().Allocate(sizeof(BSTListNode_PipboyInventoryData_StackEntry_ptr), 0, false));
+    BSTListNode_PipboyInventoryData_StackEntry_ptr* node = static_cast<BSTListNode_PipboyInventoryData_StackEntry_ptr*>(MemoryManager::Instance().Allocate(sizeof(BSTListNode_PipboyInventoryData_StackEntry_ptr), 0, false));
     if (node)
         new (&node->Data) NodeValue(aP0);
     return node;
@@ -9360,20 +9055,9 @@ BSTListNode_PipboyInventoryData_StackEntry_ptr* NodeList::BSTList_PipboyInventor
 
 // @f4 0x140c19ec0  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTListHeapAllocator_PipboyInventoryData_StackEntry_Deallocate(void*, void* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apNode, false);
+    MemoryManager::Instance().Deallocate(apNode, false);
 }
 }   // namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Deallocate
 
@@ -9383,19 +9067,10 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<ns_BSTScatterTab
 
 // @f4 0x140c19f40  bscore/bstlist.inl:1077
 namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList(layout::BSTList_StackEntry* apArg1)
 {
     void* lValue = apArg1->pList;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
+    MemoryManager::Instance().Deallocate(lValue, false);
     apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList
@@ -10092,8 +9767,7 @@ void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 void PipboyPrimitiveValue_bool_SerializeChanges(char* self, char* arSerializer)
 {
     PipboyValue_SerializeChanges(self);
-    char* value2 = *reinterpret_cast<char**>(arSerializer);
-    BSByteBuffer_Write(value2, (self + 0x18), 1);
+    BSByteBuffer_Write(*reinterpret_cast<char**>(arSerializer), (self + 0x18), 1);
 }
 }   // namespace ns_PipboyPrimitiveValue_bool_SerializeChanges
 

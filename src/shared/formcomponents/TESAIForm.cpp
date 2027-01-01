@@ -11,7 +11,7 @@
 #include "shared/Member18_Object.h"
 #include "BaseFormComponent.h"
 #include "Setting.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "types/PackageList.h"
 #include "types/TESPackage.h"
 
@@ -858,14 +858,14 @@ struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
-    void HasPackage(TESPackage* apPack);
+    bool HasPackage(TESPackage* apPack);
 };
 
-void PackageList_HasPackage(void*, TESPackage*);
+bool PackageList_HasPackage(void*, TESPackage*);
 
-void TESAIForm::HasPackage(TESPackage* apPack)
+bool TESAIForm::HasPackage(TESPackage* apPack)
 {
-    PackageList_HasPackage(&m18, apPack);
+    return PackageList_HasPackage(&m18, apPack);
 }
 }   // namespace ns_TESAIForm_HasPackage
 
@@ -1153,15 +1153,11 @@ bool TESAIForm_lambda_62660755_helper_func_cdecl(void* const& item)
 
 // @f4 0x14014d1b0
 namespace ns_TESAIForm_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const TESAIForm_vftable[];
 extern const void* const BaseFormComponent_vftable[];
 
 void PackageList_FreePackageList(PackageList* packages);
 void PackageList_dtor(PackageList* packages);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 
 struct TESAIForm
@@ -1182,9 +1178,7 @@ TESAIForm* TESAIForm::TESAIForm_scalar_deleting_dtor(uint32_t deleteFlags)
     dispatch = BaseFormComponent_vftable;
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

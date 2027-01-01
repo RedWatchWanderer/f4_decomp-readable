@@ -1839,14 +1839,12 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 uint32_t BGSInventoryList_lambda_90944fee_operator_call(uint64_t self, uint64_t arItem)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arItem);
     if (value3 == value2) {
-        const uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        outputValue1 = value4;
+        outputValue1 = BSUntypedPointerHandle_21_5_hNull;
         BGSInventoryItem_FindAndWriteStackData(arItem, value6, value5, 0, reinterpret_cast<uintptr_t>(&outputValue1));
         return BSContainer::Stop;
     }
@@ -3943,26 +3941,7 @@ int Holder::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_SaveGameFunc
 
 // @f4 0x1401afe20  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_367b5fb1 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -4103,26 +4082,7 @@ uint32_t BGSInventoryItem::ForEachStack(const Functor& arFunctor) const
 
 // @f4 0x1401aff00  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_ed0f6f7e {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -4436,13 +4396,7 @@ int SaveGameFunctor_operator_call(void* apArg1, void* arItem)
 
 // @f4 0x1401b05c0
 namespace ns_BGSInventoryItem_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSInventoryItem_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSInventoryItem_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4450,9 +4404,7 @@ void* BGSInventoryItem_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSInventoryItem_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4880,13 +4832,10 @@ void RemoveQuestAliasFunctor_WriteDataImpl(RemoveQuestAliasFunctor* apThis, unsi
 	BGSRefAlias* p103 = apThis->rRefAlias;
 	if ((unsigned char)(p103->uiFlags >> 0x11) & 1)
 	{
-	unsigned int v2 = p103->uiFlags >> 0x11;
 	unsigned __int64 displayName = BGSRefAlias_QDisplayName(p103);
 	if (displayName)
 	{
-	unsigned __int64 v3 = displayName;
 	unsigned __int64 displayName2 = BGSRefAlias_QDisplayName(p103);
-	unsigned __int64 v4 = displayName2;
 	ExtraDataList_ClearMatchingTextData(arStack->spExtra, displayName2, p103->pOwningQuest, arBaseObj);
 	}
 	}

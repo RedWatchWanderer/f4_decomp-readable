@@ -310,15 +310,13 @@ extern unsigned char pTempEffectFactoriesA[];
 
 uint64_t BSTempEffect_CreateEffectForLoadGame(uint32_t aeType)
 {
-    const uint8_t value101 = bTempEffectFactoriesInitialized;
-    if (value101 == 0) {
+    if (bTempEffectFactoriesInitialized == 0) {
         memset_2(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x60));
         bTempEffectFactoriesInitialized = 1;
     }
     if (!(static_cast<uint8_t>(aeType) >= 12)) {
         const uint64_t value571 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(aeType))) * 8));
         if (value571 != 0) {
-            const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value571);
             return reinterpret_cast<ITempEffectFactory*>(value571)->Create();
         } else {
             return static_cast<uint64_t>(0);
@@ -634,15 +632,11 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ITempEffectFactory_vftable[];
 extern uint8_t ConcreteTempEffectFactory_BSTempEffect_1_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char bTempEffectFactoriesInitialized;
 extern unsigned char pTempEffectFactoriesA[];
 extern void* pTempEffectFactoriesA_1;
-void* MemoryManager_Deallocate(void*, Object*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* memset_2(void*, int, int);
 
 Object* ConcreteTempEffectFactory_BSTempEffect_1_scalar_deleting_dtor(Object* __restrict apArg1, int apArg2)
@@ -657,11 +651,7 @@ Object* ConcreteTempEffectFactory_BSTempEffect_1_scalar_deleting_dtor(Object* __
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 0x1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -682,12 +672,8 @@ extern char pTempEffectFactoriesA[0x60];
 extern void* pTempEffectFactoriesA_4;
 
 // Registration state and the manager it registers with.  src: data references
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 
 // Manager helpers.  src: call sites
-void MemoryManager_UpdateInitState(void* manager, void* state);
-void MemoryManager_Deallocate(void* manager, void* factory, void* reserved);
 
 // Construct a temporary-effect factory.  The concrete vtable is written before
 // the guarded static setup so the clear cannot be discarded, and the interface
@@ -701,10 +687,7 @@ void* ConcreteTempEffectFactory_BSTempEffect_5_scalar_deleting_dtor(void** self,
     pTempEffectFactoriesA_4 = 0;
     *self = ITempEffectFactory_vftable;
     if (registerFactory & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -725,12 +708,8 @@ extern char pTempEffectFactoriesA[0x60];
 extern void* pTempEffectFactoriesA_5;
 
 // Registration state and the manager it registers with.  src: data references
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 
 // Manager helpers.  src: call sites
-void MemoryManager_UpdateInitState(void* manager, void* state);
-void MemoryManager_Deallocate(void* manager, void* factory, void* reserved);
 
 // Construct a temporary-effect factory.  The concrete vtable is written before
 // the guarded static setup so the clear cannot be discarded, and the interface
@@ -744,10 +723,7 @@ void* ConcreteTempEffectFactory_BSTempEffect_5_scalar_deleting_dtor(void** self,
     pTempEffectFactoriesA_5 = 0;
     *self = ITempEffectFactory_vftable;
     if (registerFactory & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -758,12 +734,9 @@ namespace ns_ConcreteTempEffectFactory_BSTempEffect_7_scalar_deleting_dtor {
 extern uint8_t bTempEffectFactoriesInitialized;
 extern uint8_t pTempEffectFactoriesA[0x60];
 extern void* pTempEffectFactoriesA_7;
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 extern const void* const ConcreteTempEffectFactory_BSTempEffect_7_vftable[];
 extern const void* const ITempEffectFactory_vftable[];
 
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 void memset_2(void* dest, uint32_t value, size_t count);
 
 struct EffectFactory {
@@ -783,9 +756,7 @@ EffectFactory* ConcreteTempEffectFactory_BSTempEffect_7_scalar_deleting_dtor(Eff
     object->vtable = ITempEffectFactory_vftable;
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -808,12 +779,8 @@ struct BSTempEffect
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTempEffect_scalar_deleting_dtor(BSTempEffect* apArg1, unsigned char apArg2)
 {
@@ -825,11 +792,7 @@ void* BSTempEffect_scalar_deleting_dtor(BSTempEffect* apArg1, unsigned char apAr
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -839,9 +802,6 @@ void* BSTempEffect_scalar_deleting_dtor(BSTempEffect* apArg1, unsigned char apAr
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_1_Create {
 // The temporary effect's virtual table.
 extern const void* const BSTempEffect_vftable[];
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 
 struct BSTempEffect
 {
@@ -857,16 +817,11 @@ struct BSTempEffect
     int uiEffectID;                 // 0x28
 };
 
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
 void NiObject_ctor(BSTempEffect* effect);
 
 BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_1_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    BSTempEffect* effect = (BSTempEffect*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+    BSTempEffect* effect = (BSTempEffect*)MemoryManager::Instance().Allocate(0x30, 0, false);
     if (effect)
     {
         NiObject_ctor(effect);
@@ -901,19 +856,12 @@ struct BSTempEffect
 	unsigned int uiEffectID;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSTempEffect_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void NiObject_ctor(BSTempEffect*);
 
 BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_4_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	BSTempEffect* r1 = static_cast<BSTempEffect*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
+	BSTempEffect* r1 = static_cast<BSTempEffect*>(MemoryManager::Instance().Allocate(0x30, 0, false));
 	if (r1)
 	{
 	NiObject_ctor(r1);
@@ -946,19 +894,12 @@ struct BSTempEffect
 	unsigned int uiEffectID;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSTempEffect_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void NiObject_ctor(BSTempEffect*);
 
 BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_5_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	BSTempEffect* r1 = static_cast<BSTempEffect*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
+	BSTempEffect* r1 = static_cast<BSTempEffect*>(MemoryManager::Instance().Allocate(0x30, 0, false));
 	if (r1)
 	{
 	NiObject_ctor(r1);
@@ -978,12 +919,8 @@ BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_5_Create()
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_7_Create {
 struct HeapManager;
 
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern const void* BSTempEffect_vftable[];
 
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
 void NiObject_ctor(void* object);
 
 // A temporary effect: an NiObject followed by its own state.
@@ -1001,9 +938,7 @@ struct BSTempEffect
 
 BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_7_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTempEffect* effect = static_cast<BSTempEffect*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSTempEffect), 0, false));
+    BSTempEffect* effect = static_cast<BSTempEffect*>(MemoryManager::Instance().Allocate(sizeof(BSTempEffect), 0, false));
     if (effect)
     {
         NiObject_ctor(effect);
@@ -1054,8 +989,7 @@ extern unsigned char pTempEffectFactoriesA[];
 
 void InitializeFactories_BSTempEffect()
 {
-    const uint8_t value1 = bTempEffectFactoriesInitialized;
-    if (value1 != 0) {
+    if (bTempEffectFactoriesInitialized != 0) {
         return;
     }
     memset_2(reinterpret_cast<uintptr_t>(pTempEffectFactoriesA), 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x60));

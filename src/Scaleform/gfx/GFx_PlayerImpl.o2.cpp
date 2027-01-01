@@ -483,8 +483,7 @@ uint8_t Scaleform_GFx_MovieImpl_SetControllerFocusGroup(layout::MovieImpl* self,
     if (!(static_cast<uint32_t>(controllerIdx) >= 16)) {
         if (!(static_cast<uint32_t>(focusGroupIndex) >= 16)) {
             *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(static_cast<uint32_t>(controllerIdx)) + reinterpret_cast<uint64_t>(self) + 0x2f54) = static_cast<uint8_t>(focusGroupIndex);
-            const uint32_t value2 = self->FocusGroupsCnt;
-            if (!(static_cast<uint32_t>(focusGroupIndex) < value2)) {
+            if (!(static_cast<uint32_t>(focusGroupIndex) < self->FocusGroupsCnt)) {
                 self->FocusGroupsCnt = static_cast<uint32_t>(focusGroupIndex + 0x1);
                 return 1;
             }
@@ -763,10 +762,10 @@ struct MovieImpl {
     char pad48[0x2F40];
     Viewport* pIMECandidateListStyle;  // +0x2F88
 
-    void SetViewport(const Viewport& vp);
+    void SetIMECandidateListStyle(const Viewport& vp);
 };
 
-void MovieImpl::SetViewport(const Viewport& st) {
+void MovieImpl::SetIMECandidateListStyle(const Viewport& st) {
     if (!pIMECandidateListStyle) {
         pIMECandidateListStyle = new (pHeap) Viewport(st);
     } else {
@@ -2344,8 +2343,7 @@ void Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
 // @f4 0x14210a830  Scaleform/gfx/GFx_PlayerImpl.cpp:2237
 void Scaleform_GFx_MovieImpl_StopDragCharacter(layout::MovieImpl* self, uint64_t ch)
 {
-    layout::InteractiveObject* value1 = self->CurrentDragStates[0].pCharacter;
-    if (reinterpret_cast<uint64_t>(value1) == ch) {
+    if (reinterpret_cast<uint64_t>(self->CurrentDragStates[0].pCharacter) == ch) {
         self->CurrentDragStates[0].MouseIndex = 0xffffffffu;
         self->CurrentDragStates[0].pCharacter = nullptr;
         self->CurrentDragStates[0].pTopmostEntity = nullptr;
@@ -3064,16 +3062,16 @@ void Scaleform_Render_Matrix3x4_float_ViewLH(uint64_t self, Scaleform_Render_Poi
         float value3;
     };
     LocalHelperState1 localState1;
-    const float value201 = lookAtPt->x;
-    const float value301 = lookAtPt->y;
-    const float value361 = eyePt->x;
-    const float value581 = eyePt->y;
-    const float value631 = lookAtPt->z;
-    const float value731 = eyePt->z;
-    const float callResult1031 = sqrtf_2(((((value201 - value361) * (value201 - value361)) + ((value301 - value581) * (value301 - value581))) + ((value631 - value731) * (value631 - value731))), ((value301 - value581) * (value301 - value581)), ((value631 - value731) * (value631 - value731)));
-    localState1.value1 = ((value201 - value361) / callResult1031);
-    localState1.value2 = ((value301 - value581) / callResult1031);
-    localState1.value3 = ((value631 - value731) / callResult1031);
+    const float lookAtPtX = lookAtPt->x;
+    const float lookAtPtY = lookAtPt->y;
+    const float eyePtX = eyePt->x;
+    const float eyePtY = eyePt->y;
+    const float lookAtPtZ = lookAtPt->z;
+    const float eyePtZ = eyePt->z;
+    const float callResult1031 = sqrtf_2(((((lookAtPtX - eyePtX) * (lookAtPtX - eyePtX)) + ((lookAtPtY - eyePtY) * (lookAtPtY - eyePtY))) + ((lookAtPtZ - eyePtZ) * (lookAtPtZ - eyePtZ))), ((lookAtPtY - eyePtY) * (lookAtPtY - eyePtY)), ((lookAtPtZ - eyePtZ) * (lookAtPtZ - eyePtZ)));
+    localState1.value1 = ((lookAtPtX - eyePtX) / callResult1031);
+    localState1.value2 = ((lookAtPtY - eyePtY) / callResult1031);
+    localState1.value3 = ((lookAtPtZ - eyePtZ) / callResult1031);
     Scaleform_Render_Matrix3x4_float_View(self, eyePt, reinterpret_cast<uintptr_t>(&localState1), upVec);
 }
 }   // namespace ns_Scaleform_Render_Matrix3x4_float_ViewLH
@@ -3093,16 +3091,16 @@ void Scaleform_Render_Matrix3x4_float_ViewRH(uint64_t self, Scaleform_Render_Poi
         float value3;
     };
     LocalHelperState1 localState1;
-    const float value201 = eyePt->x;
-    const float value291 = eyePt->y;
-    const float value341 = lookAtPt->x;
-    const float value571 = lookAtPt->y;
-    const float value631 = eyePt->z;
-    const float value731 = lookAtPt->z;
-    const float callResult1031 = sqrtf_2(((((value201 - value341) * (value201 - value341)) + ((value291 - value571) * (value291 - value571))) + ((value631 - value731) * (value631 - value731))), ((value291 - value571) * (value291 - value571)), ((value631 - value731) * (value631 - value731)));
-    localState1.value1 = ((value201 - value341) / callResult1031);
-    localState1.value2 = ((value291 - value571) / callResult1031);
-    localState1.value3 = ((value631 - value731) / callResult1031);
+    const float eyePtX = eyePt->x;
+    const float eyePtY = eyePt->y;
+    const float lookAtPtX = lookAtPt->x;
+    const float lookAtPtY = lookAtPt->y;
+    const float eyePtZ = eyePt->z;
+    const float lookAtPtZ = lookAtPt->z;
+    const float callResult1031 = sqrtf_2(((((eyePtX - lookAtPtX) * (eyePtX - lookAtPtX)) + ((eyePtY - lookAtPtY) * (eyePtY - lookAtPtY))) + ((eyePtZ - lookAtPtZ) * (eyePtZ - lookAtPtZ))), ((eyePtY - lookAtPtY) * (eyePtY - lookAtPtY)), ((eyePtZ - lookAtPtZ) * (eyePtZ - lookAtPtZ)));
+    localState1.value1 = ((eyePtX - lookAtPtX) / callResult1031);
+    localState1.value2 = ((eyePtY - lookAtPtY) / callResult1031);
+    localState1.value3 = ((eyePtZ - lookAtPtZ) / callResult1031);
     Scaleform_Render_Matrix3x4_float_View(self, eyePt, reinterpret_cast<uintptr_t>(&localState1), upVec);
 }
 }   // namespace ns_Scaleform_Render_Matrix3x4_float_ViewRH

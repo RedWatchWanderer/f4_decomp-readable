@@ -1326,9 +1326,9 @@ void Scaleform::GFx::Loader::SetResourceLib(Scaleform::GFx::ResourceLib * plib)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)plib;
-    int64_t v1;
+    int64_t weakLib;
     struct { int64_t v; } w_v2;
-    int64_t v3;
+    int64_t oldWeakResourceLib;
 
     if (*(int64_t *)(self + 8) != 0) {
         if (a1 != nullptr) {
@@ -1338,16 +1338,16 @@ void Scaleform::GFx::Loader::SetResourceLib(Scaleform::GFx::ResourceLib * plib)
             ((Scaleform::RefCountVImpl *)(*(int64_t *)(self + 0x10)))->Release();
         }
         *(uint8_t **)(self + 0x10) = a1;
-        v1 = *(int64_t *)(a1 + 0x10);
+        weakLib = *(int64_t *)(a1 + 0x10);
         w_v2.v = *(int64_t *)(self + 8);
-        if (v1 != 0) {
-            ((Scaleform::RefCountVImpl *)((uint8_t *)(v1)))->AddRef();
+        if (weakLib != 0) {
+            ((Scaleform::RefCountVImpl *)((uint8_t *)(weakLib)))->AddRef();
         }
-        v3 = *(int64_t *)(w_v2.v + 0x28);
-        if (v3 != 0) {
-            ((Scaleform::RefCountVImpl *)(v3))->Release();
+        oldWeakResourceLib = *(int64_t *)(w_v2.v + 0x28);
+        if (oldWeakResourceLib != 0) {
+            ((Scaleform::RefCountVImpl *)(oldWeakResourceLib))->Release();
         }
-        *(int64_t *)(w_v2.v + 0x28) = v1;
+        *(int64_t *)(w_v2.v + 0x28) = weakLib;
     }
 }
 }   // namespace ns_Scaleform_GFx_Loader_SetResourceLib

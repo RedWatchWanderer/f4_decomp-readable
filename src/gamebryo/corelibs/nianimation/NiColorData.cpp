@@ -226,16 +226,14 @@ uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, 
 
 void NiColorData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (value1 <= 0) {
+    const uint32_t numKeys = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    if (numKeys <= 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    uint64_t pkKeys = value2;
+    uint64_t pkKeys = *reinterpret_cast<const uint64_t*>(self + 0x18);
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(3, value3, reinterpret_cast<uintptr_t>(&pkKeys), self + 0x10, fStartTime, fEndTime);
-    const uint64_t value6 = pkKeys;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = pkKeys;
 }
 
 // @f4 0x141c1e980  gamebryo/corelibs/nianimation/NiColorData.cpp:80
@@ -300,12 +298,9 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
     }
     if (m_uiNumKeys != 0)
     {
-        int value2 = m_uiNumKeys;
-        void* value3 = m_pkKeys;
-        int value4 = m_eType;
         pkNewKeys = 0;
         uiNewNumKeys = 0;
-        NiAnimationKey_CopySequence(3, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiAnimationKey_CopySequence(3, m_eType, m_pkKeys, m_uiNumKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiColorData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m_pObject != (void*)value8)

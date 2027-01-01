@@ -290,8 +290,7 @@ uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t);
 
 uint8_t PathingStreamLoadGame_DoReadNumericID_bool(PathingStreamLoadGame* self, uint64_t arRetID, uint64_t arbSavedNonNull)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->apLoadGameBuffer);
-    const uint64_t callResult1 = BGSLoadGameBuffer_LoadFormID(value1);
+    const uint64_t callResult1 = BGSLoadGameBuffer_LoadFormID(reinterpret_cast<uint64_t>(self->apLoadGameBuffer));
     *reinterpret_cast<uint8_t*>(arbSavedNonNull) = static_cast<uint8_t>(callResult1);
     return 1;
 }
@@ -772,10 +771,9 @@ bool PathingStreamSaveGame::PathingStreamSaveGame_DoWrite_float(float aFloat)
 void BGSSaveGameBuffer_SaveFormID(char*, void*, uint32_t);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
-uint8_t PathingStreamSaveGame_DoWriteNumericID(PathingStreamSaveGame* self, void* arRetID)
+uint8_t PathingStreamSaveGame_DoWriteNumericID(char* self, void* arRetID)
 {
-    char* v1 = reinterpret_cast<char*&>(self->apSaveGameBuffer);
-    BGSSaveGameBuffer_SaveFormID(v1, arRetID, 0);
+    BGSSaveGameBuffer_SaveFormID(*reinterpret_cast<char**>((self + 0x8)), arRetID, 0);
     return 1;
 }
 
@@ -783,11 +781,10 @@ uint8_t PathingStreamSaveGame_DoWriteNumericID(PathingStreamSaveGame* self, void
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t BGSSaveGameBuffer_SaveString(uint64_t, uint64_t, uint32_t);
 
-uint8_t PathingStreamSaveGame_DoWrite_BSFixedString(PathingStreamSaveGame* self, uint64_t arText)
+uint8_t PathingStreamSaveGame_DoWrite_BSFixedString(uint64_t self, uint64_t arText)
 {
     const uint64_t callResult1 = BSFixedString_QString(arText);
-    const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->apSaveGameBuffer);
-    BGSSaveGameBuffer_SaveString(value2, callResult1, 0);
+    BGSSaveGameBuffer_SaveString(*reinterpret_cast<const uint64_t*>(self + 0x8), callResult1, 0);
     return 1;
 }
 
@@ -1003,11 +1000,6 @@ uint32_t BSTArray_Add_IMovementPlayIdleResult(BSTArray* array, IMovementPlayIdle
 // @f4 0x140f40690  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BSPathingSolution {
 extern "C" void BSPathingSolution_dtor(void* object);
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-extern "C" void MemoryManager_Deallocate(void* manager, void* object, bool unk);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 // A reference-counted object.  src: PDB 1.10.155 (name)
 struct BSPathingSolution
@@ -1034,9 +1026,7 @@ struct BSTSmartPointer_BSPathingSolution
             if (_InterlockedDecrement(&object->uiRefCount) == 0)
             {
                 BSPathingSolution_dtor(object);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+                MemoryManager::Instance().Deallocate(object, false);
             }
         }
     }
@@ -1182,10 +1172,8 @@ public:
 
 uint64_t BSTTuple_ctor_IMovementPlayIdleResult(uint64_t self, uint64_t arFirst, uint64_t arSecond)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arFirst);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arSecond);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
+    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(arFirst);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(arSecond);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arSecond);
     if (value5 == 0) {
         return self;
@@ -1255,12 +1243,12 @@ template <>
 const IdleResultPtr& IdleResultPtr::operator=(const IdleResultPtr& aRhs) {
     IMovementPlayIdleResult* next = aRhs.pPtr;
     if (next != pPtr) {
-        IMovementPlayIdleResult* previous = pPtr;
+        IMovementPlayIdleResult* ptmp = pPtr;
         if (next)
             next->SelectIdleResultIncRef();
         pPtr = next;
-        if (previous && previous->SelectIdleResultDecRef() == 0)
-            delete previous;
+        if (ptmp && ptmp->SelectIdleResultDecRef() == 0)
+            delete ptmp;
     }
     return *this;
 }
@@ -1268,21 +1256,13 @@ const IdleResultPtr& IdleResultPtr::operator=(const IdleResultPtr& aRhs) {
 
 // @f4 0x140f40d90
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1290,12 +1270,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution(OwnedObject* o
 
 // @f4 0x140f40de0
 namespace ns_PathingStreamLoadGame_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSPathingStreamRead, vtable slot 0 is its scalar deleting destructor)
 class BSPathingStreamRead
 {
@@ -1309,9 +1283,7 @@ void* BSPathingStreamRead::PathingStreamLoadGame_scalar_deleting_dtor(unsigned i
 {
 	this->BSPathingStreamRead::~BSPathingStreamRead();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1319,13 +1291,6 @@ void* BSPathingStreamRead::PathingStreamLoadGame_scalar_deleting_dtor(unsigned i
 
 // @f4 0x140f40e30
 namespace ns_PathingStreamSaveGame_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSPathingStreamWrite, vtable slot 0 is its scalar deleting destructor)
 class BSPathingStreamWrite
 {
@@ -1339,9 +1304,7 @@ void* BSPathingStreamWrite::PathingStreamSaveGame_scalar_deleting_dtor(unsigned 
 {
 	this->BSPathingStreamWrite::~BSPathingStreamWrite();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

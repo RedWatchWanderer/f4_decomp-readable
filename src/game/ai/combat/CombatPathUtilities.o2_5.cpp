@@ -102,11 +102,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -129,10 +125,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -216,11 +209,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -243,10 +232,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -334,11 +320,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -362,10 +344,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -451,11 +430,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -479,10 +454,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -577,11 +549,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -605,10 +573,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -695,11 +660,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -723,10 +684,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -812,11 +770,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -840,10 +794,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -936,11 +887,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -964,10 +911,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -1053,11 +997,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -1081,10 +1021,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -1176,11 +1113,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -1204,10 +1137,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -1293,11 +1223,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -1321,10 +1247,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -1413,11 +1336,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -1441,10 +1360,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -1539,11 +1455,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -1567,10 +1479,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -1601,17 +1510,6 @@ public:
 
 
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -1622,7 +1520,7 @@ public:
     void Destroy()
     {
         BSPathingSolution_dtor();
-        GetMemoryManager().Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     volatile long m_refCount;   // 00
@@ -1888,11 +1786,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -1916,10 +1810,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -2001,11 +1892,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -2029,10 +1916,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -2120,11 +2004,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -2148,10 +2028,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -2231,11 +2108,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -2258,10 +2131,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -2341,11 +2211,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -2368,10 +2234,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -2455,11 +2318,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -2483,10 +2342,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -2568,11 +2424,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -2596,10 +2448,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -2690,11 +2539,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -2718,10 +2563,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -2804,11 +2646,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -2832,10 +2670,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -2917,11 +2752,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -2945,10 +2776,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -3037,11 +2865,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -3065,10 +2889,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -3150,11 +2971,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -3178,10 +2995,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -3269,11 +3083,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -3297,10 +3107,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -3382,11 +3189,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -3410,10 +3213,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -3498,11 +3298,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -3526,10 +3322,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -3620,11 +3413,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -3648,10 +3437,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eInternalState == 7) {
@@ -3682,17 +3468,6 @@ public:
 
 
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -3703,7 +3478,7 @@ public:
     void Destroy()
     {
         BSPathingSolution_dtor();
-        GetMemoryManager().Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     volatile long m_refCount;   // 00
@@ -3886,8 +3661,6 @@ template class CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoa
 
 // @f4 0x141231400  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 
@@ -3920,8 +3693,6 @@ extern "C" {
     void CombatPathManager_QueueRequest(void* manager, CombatPath* path, void* request);
     void CombatPathManager_SetPath(void* manager, CombatPath* path, void* request, void* solution);
     void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(CombatPathRequestFlight* req, BGSLoadGameBuffer* buffer);
-    void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool zero);
-    void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);
     void BSPathingSolution_dtor(BSPathingSolution* solution);
 }
 
@@ -3961,11 +3732,7 @@ void CombatPathT_LoadGame_CombatPath_CombatPathRequestFlight_CombatPathDestinati
         if (solToRelease != nullptr && _InterlockedDecrement(&solToRelease->refCount) == 0)
         {
             BSPathingSolution_dtor(solToRelease);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, solToRelease, false);
+            MemoryManager::Instance().Deallocate(solToRelease, false);
         }
 
         PathingStreamLoadGame_dtor(&stream);
@@ -4048,11 +3815,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -4076,10 +3839,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -4160,11 +3920,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -4188,10 +3944,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -4264,11 +4017,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -4291,10 +4040,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -4367,11 +4113,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -4394,10 +4136,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -4474,11 +4213,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -4502,10 +4237,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -4580,11 +4312,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -4608,10 +4336,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -4695,11 +4420,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -4723,10 +4444,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -4802,11 +4520,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -4830,10 +4544,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -4908,11 +4619,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -4936,10 +4643,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -5021,11 +4725,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -5049,10 +4749,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -5127,11 +4824,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -5155,10 +4848,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -5239,11 +4929,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -5267,10 +4953,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -5345,11 +5028,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -5373,10 +5052,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -5454,11 +5130,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -5482,10 +5154,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -5569,11 +5238,7 @@ void PathingStreamLoadGame_dtor(TempObj* obj);
 void CombatPathManager_SetPath(void* mgr, CombatPathT* self, BSPathingRequest** sp, long** ptr);
 void CombatPathManager_QueueRequest(void* mgr, CombatPathT* self, BSPathingRequest** sp);
 void BSPathingSolution_dtor(long* ptr);
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
@@ -5597,10 +5262,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
         long* p = sppath;
         if (p && _InterlockedDecrement(p) == 0) {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
     } else if (eState == 7) {
@@ -6688,6 +6350,7 @@ uint8_t CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestStandard_Com
 
 // @f4 0x141233910  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
+struct CombatPath;
 struct PathRegistry;
 
 struct BSPathingRequest {
@@ -6713,7 +6376,7 @@ struct DestinationReference {
     }
 };
 
-struct CombatCoveredPath {
+struct CombatPathT {
     unsigned char pathState[0xb0];
     DestinationReference spRequest;
 
@@ -6722,12 +6385,12 @@ struct CombatCoveredPath {
 
 extern PathRegistry* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-bool CombatPathManager_QueuePath(PathRegistry* registry, CombatCoveredPath* path, DestinationReference* destination);
+bool CombatPathManager_QueuePath(PathRegistry* registry, CombatPath* path, DestinationReference* destination);
 
-bool CombatCoveredPath::CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef()
+bool CombatPathT::CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef()
 {
     DestinationReference destination(spRequest);
-    const bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &destination);
+    const bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, reinterpret_cast<CombatPath*>(this), &destination);
     destination.Release();
     return result;
 }
@@ -7245,7 +6908,7 @@ public:
     virtual void v9();
     virtual void v10();
     virtual void DoWriteNumericID();
-    virtual void Write(SharedRef* ref);
+    virtual void DoWritePathingRequest(SharedRef* ref);
 
     char pad08[8];
 };
@@ -7281,7 +6944,7 @@ void CombatPathRequestGeneric::CombatPathRequestGeneric_SaveGame_CombatPathingGo
             _InterlockedIncrement(&ref.ptr->uiRefCount);
         }
         WriterBase& base = writer;
-        base.Write(&ref);
+        base.DoWritePathingRequest(&ref);
         CombatPathingRequest* p = ref.ptr;
         if (p) {
             if (_InterlockedDecrement(&p->uiRefCount) == 0) {
@@ -7303,12 +6966,8 @@ void CombatPathDestinationFollowActor_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(uint8_t* self, void* arg)
@@ -7326,10 +6985,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -7342,12 +6998,8 @@ void CombatPathRequestFlyingAttack_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack(uint8_t* self, void* arg)
@@ -7364,10 +7016,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestF
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -7380,12 +7029,8 @@ void CombatPathRequestHover_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover(uint8_t* self, void* arg)
@@ -7402,10 +7047,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestH
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -7419,12 +7061,8 @@ void CombatPathDestinationLocation_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding(uint8_t* self, void* arg)
@@ -7442,10 +7080,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestL
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -7459,12 +7094,8 @@ void CombatPathDestinationLocation_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit(uint8_t* self, void* arg)
@@ -7482,10 +7113,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestO
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -7499,12 +7127,8 @@ void CombatPathDestinationLocations_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatPathUtilities(uint8_t* self, void* arg)
@@ -7522,10 +7146,7 @@ void CombatPathT_SaveGame_CombatPathUtilities(uint8_t* self, void* arg)
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -7539,12 +7160,8 @@ void CombatPathDestinationRefs_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(uint8_t* self, void* arg)
@@ -7562,10 +7179,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestW
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -7579,12 +7193,8 @@ void CombatPathDestinationFollowActor_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(uint8_t* self, void* arg)
@@ -7602,10 +7212,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -7618,12 +7225,8 @@ void CombatPathRequestFlyingAttack_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestFlyingAttack(uint8_t* self, void* arg)
@@ -7640,10 +7243,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestFlyingAttack(uint8_
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -7653,7 +7253,6 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestFlyingAttack(uint8_
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
 struct BGSSaveGameBuffer;
 struct PathRegistry;
-struct MemoryManager;
 struct CombatPathT;
 struct PathRoot;
 struct PathEntry;
@@ -7694,8 +7293,6 @@ struct CombatPathT {
 
 extern "C" {
     extern PathRegistry* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-    extern MemoryManager MemoryManager_Instance_cbuffer;
-    extern int32_t MemoryManager_Instance_uiinitFence;
     void CombatSharedPathT_CombatPath_SaveGame(CombatPathT*, BGSSaveGameBuffer*);
     void CombatPathRequestHover_SaveGame(const CombatPathRequestHover* snapshot, BGSSaveGameBuffer* buffer);
 
@@ -7703,8 +7300,6 @@ extern "C" {
     void PathingStreamSaveGame_dtor(PathSaveStream*);
     void CombatPathManager_GetPath(PathRegistry*, CombatPathT*, BSTSmartPointer_BSPathingSolution*);
     void BSPathingSolution_dtor(BSPathingSolution*);
-    void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-    void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestHover(CombatPathT* path, BGSSaveGameBuffer* apSaveGameBuffer)
@@ -7722,9 +7317,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestHover(CombatPathT* 
         BSPathingSolution* retained = saved.pPtr;
         if (retained && _InterlockedDecrement(&retained->uiRefCount) == 0) {
             BSPathingSolution_dtor(retained);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, retained, false);
+            MemoryManager::Instance().Deallocate(retained, false);
         }
         PathingStreamSaveGame_dtor(&stream);
     }
@@ -7739,12 +7332,8 @@ void CombatPathDestinationLocation_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestLanding_CombatPathDestinationLocation(uint8_t* self, void* arg)
@@ -7762,10 +7351,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestLanding_CombatPathD
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -7798,8 +7384,6 @@ struct PathingStreamSaveGame {
 };
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void CombatSharedPathT_CombatPath_SaveGame(SharedOrbitPath* path, BGSSaveFormBuffer* buffer);
 void CombatPathRequestOrbit_SaveGame(CombatPathRequestOrbit* request, BGSSaveFormBuffer* buffer);
@@ -7808,8 +7392,6 @@ void PathingStreamSaveGame_ctor(PathingStreamSaveGame* stream, BGSSaveFormBuffer
 void PathingStreamSaveGame_dtor(PathingStreamSaveGame* stream);
 void CombatPathManager_GetPath(CombatPathManager* manager, SharedOrbitPath* path, BSPathingSolution** result);
 void BSPathingSolution_dtor(BSPathingSolution* path);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: RTTI (owning path specialization) and the PathingStreamSaveGame writer.
 template <>
@@ -7832,10 +7414,7 @@ void SharedOrbitPath::Save(BGSSaveFormBuffer* apSaveGameBuffer)
         BSPathingSolution* retained = sppath;
         if (retained && _InterlockedDecrement(&retained->uiRefCount) == 0) {
             BSPathingSolution_dtor(retained);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, retained, false);
+            MemoryManager::Instance().Deallocate(retained, false);
         }
 
         PathingStreamSaveGame_dtor(&stream);
@@ -7847,7 +7426,6 @@ void SharedOrbitPath::Save(BGSSaveFormBuffer* apSaveGameBuffer)
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 struct BGSSaveGameBuffer;
 struct PathRegistry;
-struct MemoryManager;
 struct CombatPathT;
 struct PathNode;
 struct PathEntry;
@@ -7894,8 +7472,6 @@ struct CombatPathT {
 
 extern "C" {
     extern PathRegistry* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-    extern MemoryManager MemoryManager_Instance_cbuffer;
-    extern int32_t MemoryManager_Instance_uiinitFence;
     void CombatSharedPathT_CombatPath_SaveGame(CombatPathT*, BGSSaveGameBuffer*);
     void CombatPathRequestWeightedMultiGoal_SaveGame(PathGoal*, BGSSaveGameBuffer*);
     void CombatPathDestinationLocations_SaveGame(PathSettings*, BGSSaveGameBuffer*);
@@ -7903,8 +7479,6 @@ extern "C" {
     void PathingStreamSaveGame_dtor(PathSaveStream*);
     void CombatPathManager_GetPath(PathRegistry*, CombatPathT*, BSTSmartPointer_BSPathingSolution*);
     void BSPathingSolution_dtor(BSPathingSolution*);
-    void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-    void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal(CombatPathT* path, BGSSaveGameBuffer* apSaveGameBuffer)
@@ -7922,9 +7496,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestWeighted
         BSPathingSolution* retained = saved.pPtr;
         if (retained && _InterlockedDecrement(&retained->uiRefCount) == 0) {
             BSPathingSolution_dtor(retained);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, retained, false);
+            MemoryManager::Instance().Deallocate(retained, false);
         }
         PathingStreamSaveGame_dtor(&stream);
     }
@@ -7939,12 +7511,8 @@ void CombatPathDestinationRefs_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(uint8_t* self, void* arg)
@@ -7962,10 +7530,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestWeightedMultiGoal_C
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -7979,12 +7544,8 @@ void CombatPathDestinationFollowActor_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(uint8_t* self, void* arg)
@@ -8002,10 +7563,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathi
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8018,12 +7576,8 @@ void CombatPathRequestFlyingAttack_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone(uint8_t* self, void* arg)
@@ -8040,10 +7594,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestFlyingAttack_Combat
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8056,12 +7607,8 @@ void CombatPathRequestHover_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone(uint8_t* self, void* arg)
@@ -8078,10 +7625,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestHover_CombatPathDes
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8095,12 +7639,8 @@ void CombatPathDestinationLocation_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestLanding(uint8_t* self, void* arg)
@@ -8118,10 +7658,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestLanding(uint8_t* se
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8135,12 +7672,8 @@ void CombatPathDestinationLocation_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestOrbit(uint8_t* self, void* arg)
@@ -8158,10 +7691,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestOrbit(uint8_t* self
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8175,12 +7705,8 @@ void CombatPathDestinationLocations_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(uint8_t* self, void* arg)
@@ -8198,10 +7724,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_C
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8215,12 +7738,8 @@ void CombatPathDestinationRefs_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(uint8_t* self, void* arg)
@@ -8238,10 +7757,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_C
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8255,12 +7771,8 @@ void CombatPathDestinationFollowActor_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFollow_CombatPathDestinationFollowActor(uint8_t* self, void* arg)
@@ -8278,10 +7790,7 @@ void CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFollow_CombatPathDes
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8289,11 +7798,7 @@ void CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFollow_CombatPathDes
 
 // @f4 0x141237560  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
-
-class BSPathingStreamWrite;
+class BGSSaveGameBuffer;
 
 class BSPathingRequest {
 public:
@@ -8326,9 +7831,7 @@ struct BSTSmartPointer_BSPathingSolution {
         PathingSolution* current = pPtr;
         if (current && _InterlockedDecrement(&current->uiRefCount) == 0) {
             current->BSPathingSolution_dtor();
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(current, false);
+            MemoryManager::Instance().Deallocate(current, false);
         }
     }
 };
@@ -8336,7 +7839,7 @@ struct BSTSmartPointer_BSPathingSolution {
 // Stack image of a PathingStreamSaveGame: built and destroyed by its out-of-line constructor and destructor.
 struct PathingStreamSaveGameData {
     const void* const* vtable;
-    BSPathingStreamWrite* stream;
+    BGSSaveGameBuffer* stream;
 };
 
 class PathingStreamSaveGame {
@@ -8357,7 +7860,7 @@ public:
     virtual bool DoWritePathingSolution(BSTSmartPointer_BSPathingSolution& solution);
 };
 
-PathingStreamSaveGame* PathingStreamSaveGame_ctor(PathingStreamSaveGameData* saver, BSPathingStreamWrite* stream);
+PathingStreamSaveGame* PathingStreamSaveGame_ctor(PathingStreamSaveGameData* saver, BGSSaveGameBuffer* apBuffer);
 void PathingStreamSaveGame_dtor(PathingStreamSaveGameData* saver);
 
 class CombatPath;
@@ -8370,12 +7873,12 @@ public:
 extern PathingManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 struct CombatPathDestination {
-    void CombatPathDestinationActor_SaveGame(BSPathingStreamWrite* stream);
+    void CombatPathDestinationActor_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 };
 
 class CombatPath {
 public:
-    void CombatPath_SaveGame(BSPathingStreamWrite* stream);
+    void CombatPath_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -8393,7 +7896,7 @@ public:
 template <class PathBase, class Request, class Destination>
 class CombatPathT : public PathBase {
 public:
-    void SaveGame(BSPathingStreamWrite* stream);
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 
     CombatPathDestination destination;
     uint64_t unk48;
@@ -8407,7 +7910,7 @@ public:
 };
 
 template <>
-void CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationActor>::SaveGame(BSPathingStreamWrite* apSaveGameBuffer)
+void CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationActor>::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPath_SaveGame(apSaveGameBuffer);
     {
@@ -8444,12 +7947,8 @@ void CombatPathRequestFlyingAttack_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatPathRequestFlyingAttack_CombatPathDestinationNone(uint8_t* self, void* arg)
@@ -8466,10 +7965,7 @@ void CombatPathT_SaveGame_CombatPathRequestFlyingAttack_CombatPathDestinationNon
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8482,12 +7978,8 @@ void CombatPathRequestHover_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatPathRequestHover_CombatPathDestinationNone(uint8_t* self, void* arg)
@@ -8504,10 +7996,7 @@ void CombatPathT_SaveGame_CombatPathRequestHover_CombatPathDestinationNone(uint8
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8521,12 +8010,8 @@ void CombatPathDestinationLocation_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation(uint8_t* self, void* arg)
@@ -8544,10 +8029,7 @@ void CombatPathT_SaveGame_CombatPath_CombatPathRequestLanding_CombatPathDestinat
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8561,12 +8043,8 @@ void CombatPathDestinationLocation_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation(uint8_t* self, void* arg)
@@ -8584,10 +8062,7 @@ void CombatPathT_SaveGame_CombatPath_CombatPathRequestOrbit_CombatPathDestinatio
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8601,12 +8076,8 @@ void CombatPathDestinationLocations_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(uint8_t* self, void* arg)
@@ -8624,10 +8095,7 @@ void CombatPathT_SaveGame_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPa
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -8641,12 +8109,8 @@ void CombatPathDestinationRefs_SaveGame(void* p, void* arg);
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(uint8_t* self, void* arg)
@@ -8664,10 +8128,7 @@ void CombatPathT_SaveGame_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPa
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -10936,14 +10397,11 @@ bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFollow(char*
         if (result2 != 0) {
             CombatPathingGoalPolicyFollow_operator_assign(result2, (self + 0x168));
         }
-        char* result5 = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
-        if (result5 != 0) {
-            char* value6 = *reinterpret_cast<char**>((self + 0x1D0));
-            *reinterpret_cast<char**>(result5) = value6;
-            char* value7 = *reinterpret_cast<char**>((self + 0x1D8));
-            *reinterpret_cast<char**>((result5 + 0x8)) = value7;
-            char* value8 = *reinterpret_cast<char**>((self + 0x1E0));
-            *reinterpret_cast<char**>((result5 + 0x10)) = value8;
+        char* searchPolicy = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
+        if (searchPolicy != 0) {
+            *reinterpret_cast<char**>(searchPolicy) = *reinterpret_cast<char**>((self + 0x1D0));
+            *reinterpret_cast<char**>((searchPolicy + 0x8)) = *reinterpret_cast<char**>((self + 0x1D8));
+            *reinterpret_cast<char**>((searchPolicy + 0x10)) = *reinterpret_cast<char**>((self + 0x1E0));
         }
     }
     return bresult;

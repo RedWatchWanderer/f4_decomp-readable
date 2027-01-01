@@ -282,11 +282,11 @@ bool bhkCharacterController::CheckInsideOfObject() {
   for (unsigned i = 0; i < colA.base.size && !inside; ++i) {
     if (!colA[i])
       continue;
-    bool testLayer = true;
+    bool bcheck = true;
     switch (static_cast<int>(colA[i]->m_collisionFilterInfo & 0x7f)) {
     case 2:
     case 10:
-      testLayer = (colA[i]->m_flags & 5) != 0;
+      bcheck = (colA[i]->m_flags & 5) != 0;
       break;
     case 4:
     case 5:
@@ -303,10 +303,10 @@ bool bhkCharacterController::CheckInsideOfObject() {
     case 29:
     case 30:
     case 32:
-      testLayer = false;
+      bcheck = false;
       break;
     }
-    if (!testLayer)
+    if (!bcheck)
       continue;
     hkVector4f from, to;
     hkVector4f_setTransformedInversePos_hkTransformf(&from, colA[i]->m_transform, worldStart);

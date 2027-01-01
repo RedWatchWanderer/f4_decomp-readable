@@ -99,7 +99,7 @@ void hkbScriptAssetLoader::clearEntries()
     uint8_t *self = (uint8_t *)this;
     uint8_t *v1;
     uint64_t _Var2;
-    uint8_t * v3;
+    uint8_t * memoryRouter;
     char *key;
 
     uint8_t *this_00 = self + 0x18;
@@ -122,8 +122,8 @@ void hkbScriptAssetLoader::clearEntries()
         }
         *(uint64_t *)(_Var2 + 8) = 0;
         *(uint32_t *)(_Var2 + 0x14) = 0x80000000;
-        v3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        (*(hkMemoryAllocator **)((int64_t)v3 + 0x58))->blockFree((void *)_Var2, 0x20);
+        memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        (*(hkMemoryAllocator **)((int64_t)memoryRouter + 0x58))->blockFree((void *)_Var2, 0x20);
         v1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext(this_00,v1);
         hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(this_00,&home_8,v1);
     }
@@ -278,8 +278,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbScriptAssetLoader_ScriptEntry_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x20);
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_new
 
@@ -290,11 +290,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbScriptAssetLoader_ScriptEntry_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_delete

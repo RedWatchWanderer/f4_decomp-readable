@@ -15,6 +15,7 @@
 #include "BSTArray.inl"
 #include "NiPointer.h"
 #include "shared/BSTTuple.h"
+#include "MemoryManager.h"
 
 // @f4 0x140109010  bsresource/bsresourcestreamer.h:365
 // A 64-byte node of the pool; nodes are chained through next.
@@ -242,12 +243,8 @@ template void BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::Clear(b
 // @f4 0x140109950  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_BGSDistantObjectBlock {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSResource_EntryBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
 void BSResource_REntryCache_Destroy_BGSDistantObjectBlock(void* unused, void* apEntry)
@@ -257,21 +254,14 @@ void BSResource_REntryCache_Destroy_BGSDistantObjectBlock(void* unused, void* ap
 
     BSResource_EntryBase_dtor(apEntry);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
+    MemoryManager::Instance().Deallocate(apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BGSDistantObjectBlock
 
 // @f4 0x1401099a0  bsresource/bsresourceentrycache.h:796
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSResource_EntryBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
 void BSResource_REntryCache_Destroy_BGSDistantTreeBlock(void* unused, void* object)
@@ -281,34 +271,21 @@ void BSResource_REntryCache_Destroy_BGSDistantTreeBlock(void* unused, void* obje
 
     BSResource_EntryBase_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 
 // @f4 0x1401099f0  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_BGSTerrainChunk {
 struct Resource;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSResource_EntryBase_dtor(Resource* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void BSResource_REntryCache_Destroy_BGSTerrainChunk(void*, Resource* apEntry)
 {
     if (apEntry)
     {
         BSResource_EntryBase_dtor(apEntry);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
+        MemoryManager::Instance().Deallocate(apEntry, false);
     }
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BGSTerrainChunk
@@ -350,7 +327,7 @@ void AddCellGrassTask_Finish()
 
 // @f4 0x140109b30  bsmain/BSUtilities.h:163
 namespace ns_FloatToInt {
-int FloatToIntTruncate(float afFloat)
+int FloatToInt(float afFloat)
 {
     return (int)afFloat;
 }

@@ -449,10 +449,9 @@ void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
 MaskStackEntry* Scaleform_Render_HAL_MaskStackEntry_ctor(MaskStackEntry* apThis, Scaleform_Render_HAL_MaskStackEntry* apArg1)
 {
-	unsigned __int64 v0 = apArg1->pPrimitive;
-	if (v0)
+	if (apArg1->pPrimitive)
 	{
-	Scaleform_RefCountImpl_AddRef(v0);
+	Scaleform_RefCountImpl_AddRef(apArg1->pPrimitive);
 	}
 	apThis->pPrimitive = apArg1->pPrimitive;
 	apThis->OldViewportValid = apArg1->OldViewportValid;
@@ -1028,49 +1027,40 @@ uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 struct PrimitiveFillData {
     uint32_t Type;
     uint32_t SolidColor;
-    uint8_t FillModes_0;
-    uint8_t FillModes_1;
+    uint8_t field8;
+    uint8_t field9;
     uint8_t unknowna[6];
-    uint64_t Textures_0;
-    uint64_t Textures_1;
+    uint64_t field10;
+    uint64_t field18;
     uint64_t pFormat;
 };
 
 uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const PrimitiveFillData* src)
 {
-    const uint32_t value101 = src->Type;
-    *reinterpret_cast<uint32_t*>(self) = value101;
-    const uint32_t value201 = src->SolidColor;
-    *reinterpret_cast<uint32_t*>(self + 0x4) = value201;
+    *reinterpret_cast<uint32_t*>(self) = src->Type;
+    *reinterpret_cast<uint32_t*>(self + 0x4) = src->SolidColor;
     *reinterpret_cast<uint16_t*>(self + 0x8) = static_cast<uint16_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
-    const uint64_t value401 = src->pFormat;
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value401;
-    const uint8_t value481 = src->FillModes_0;
-    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value481));
-    const uint8_t value551 = src->FillModes_1;
-    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value551));
-    const uint64_t value621 = src->Textures_0;
-    if (value621 != 0) {
-        Scaleform_RefCountImpl_AddRef(value621);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = src->pFormat;
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(src->field8));
+    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(src->field9));
+    if (src->field10 != 0) {
+        Scaleform_RefCountImpl_AddRef(src->field10);
     }
     const uint64_t value761 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (value761 != 0) {
         Scaleform_RefCountImpl_Release(value761);
     }
-    const uint64_t value901 = src->Textures_0;
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value901;
-    const uint64_t value981 = src->Textures_1;
-    if (value981 != 0) {
-        Scaleform_RefCountImpl_AddRef(value981);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = src->field10;
+    if (src->field18 != 0) {
+        Scaleform_RefCountImpl_AddRef(src->field18);
     }
     const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (value1121 != 0) {
         Scaleform_RefCountImpl_Release(value1121);
     }
-    const uint64_t value1261 = src->Textures_1;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value1261;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = src->field18;
     return self;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_HAL
@@ -1223,28 +1213,20 @@ struct ObservedLayout1 {
 
 uint64_t Scaleform_Render_HAL_FilterStackEntry_operator_assign(ObservedLayout1* typed1, const Scaleform::Render::HAL::FilterStackEntry* typed2)
 {
-    const uint64_t value131 = typed2->pPrimitive;
-    if (value131 != 0) {
-        Scaleform_RefCountImpl_AddRef(value131);
+    if (typed2->pPrimitive != 0) {
+        Scaleform_RefCountImpl_AddRef(typed2->pPrimitive);
     }
-    const uint64_t value291 = typed1->pPrimitive;
-    if (value291 != 0) {
-        Scaleform_RefCountImpl_Release(value291);
+    if (typed1->pPrimitive != 0) {
+        Scaleform_RefCountImpl_Release(typed1->pPrimitive);
     }
-    const uint64_t value421 = typed2->pPrimitive;
-    typed1->pPrimitive = value421;
-    const uint64_t value481 = typed2->pRenderTarget;
-    if (value481 != 0) {
-        const uint64_t value571 = *reinterpret_cast<const uint64_t*>(value481);
-        reinterpret_cast<RenderBuffer*>(value481)->AddRef();
+    typed1->pPrimitive = typed2->pPrimitive;
+    if (typed2->pRenderTarget != 0) {
+        reinterpret_cast<RenderBuffer*>(typed2->pRenderTarget)->AddRef();
     }
-    const uint64_t value631 = typed1->pRenderTarget;
-    if (value631 != 0) {
-        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value631);
-        reinterpret_cast<DispatchInterface_4b*>(value631)->Release();
+    if (typed1->pRenderTarget != 0) {
+        reinterpret_cast<DispatchInterface_4b*>(typed1->pRenderTarget)->Release();
     }
-    const uint64_t value781 = typed2->pRenderTarget;
-    typed1->pRenderTarget = value781;
+    typed1->pRenderTarget = typed2->pRenderTarget;
     return reinterpret_cast<uintptr_t>(typed1);
 }
 }   // namespace ns_Scaleform_Render_HAL_FilterStackEntry_operator_assign
@@ -2566,15 +2548,13 @@ void Scaleform_RefCountImpl_Release(unsigned __int64);
 
 void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Destruct(FilterStackEntry* p)
 {
-	RenderBuffer* v0 = p->pRenderTarget;
-	if (v0)
+	if (p->pRenderTarget)
 	{
-	v0->Release();
+	p->pRenderTarget->Release();
 	}
-	unsigned __int64 v1 = p->pPrimitive;
-	if (v1)
+	if (p->pPrimitive)
 	{
-	Scaleform_RefCountImpl_Release(v1);
+	Scaleform_RefCountImpl_Release(p->pPrimitive);
 	return;
 	}
 }
@@ -2626,7 +2606,6 @@ void Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value1 = i;
     localState1.value2 = data;
     reinterpret_cast<DispatchInterface_16*>(self)->Draw(reinterpret_cast<uintptr_t>(&localState1));
@@ -3538,10 +3517,10 @@ uint64_t Scaleform_ArrayData_Resize_UserDataState(uint64_t, uint64_t);
 
 uint64_t Scaleform_ArrayBase_Pop_UserDataState(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t size = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (value1 * 8) - 0x8);
-    Scaleform_ArrayData_Resize_UserDataState(self, (value1 - 1));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (size * 8) - 0x8);
+    Scaleform_ArrayData_Resize_UserDataState(self, (size - 1));
     return value3;
 }
 }   // namespace ns_Scaleform_ArrayBase_Pop_UserDataState
@@ -4423,41 +4402,24 @@ uint64_t Scaleform_ArrayData_PushBack_Matrix4x4(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_HAL_PushProj3D(HAL* self, uint64_t m)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(m);
     MatrixState* value2 = self->Matrices.pObject;
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][0]) = value1;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(m + 0x4);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][1]) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(m + 0x8);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][2]) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(m + 0xc);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][3]) = value8;
-    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(m + 0x10);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][0]) = value10;
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(m + 0x14);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][1]) = value12;
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(m + 0x18);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][2]) = value14;
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(m + 0x1c);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][3]) = value16;
-    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(m + 0x20);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][0]) = value18;
-    const uint32_t value20 = *reinterpret_cast<const uint32_t*>(m + 0x24);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][1]) = value20;
-    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(m + 0x28);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][2]) = value22;
-    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(m + 0x2c);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][3]) = value24;
-    const uint32_t value26 = *reinterpret_cast<const uint32_t*>(m + 0x30);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][0]) = value26;
-    const uint32_t value28 = *reinterpret_cast<const uint32_t*>(m + 0x34);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][1]) = value28;
-    const uint32_t value30 = *reinterpret_cast<const uint32_t*>(m + 0x38);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][2]) = value30;
-    const uint32_t value32 = *reinterpret_cast<const uint32_t*>(m + 0x3c);
-    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][3]) = value32;
-    MatrixState* value34 = self->Matrices.pObject;
-    value34->UVPOChanged = true;
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][0]) = *reinterpret_cast<const uint32_t*>(m);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][1]) = *reinterpret_cast<const uint32_t*>(m + 0x4);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][2]) = *reinterpret_cast<const uint32_t*>(m + 0x8);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[0][3]) = *reinterpret_cast<const uint32_t*>(m + 0xc);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][0]) = *reinterpret_cast<const uint32_t*>(m + 0x10);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][1]) = *reinterpret_cast<const uint32_t*>(m + 0x14);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][2]) = *reinterpret_cast<const uint32_t*>(m + 0x18);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[1][3]) = *reinterpret_cast<const uint32_t*>(m + 0x1c);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][0]) = *reinterpret_cast<const uint32_t*>(m + 0x20);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][1]) = *reinterpret_cast<const uint32_t*>(m + 0x24);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][2]) = *reinterpret_cast<const uint32_t*>(m + 0x28);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[2][3]) = *reinterpret_cast<const uint32_t*>(m + 0x2c);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][0]) = *reinterpret_cast<const uint32_t*>(m + 0x30);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][1]) = *reinterpret_cast<const uint32_t*>(m + 0x34);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][2]) = *reinterpret_cast<const uint32_t*>(m + 0x38);
+    *reinterpret_cast<uint32_t*>(&value2->Proj3D.M[3][3]) = *reinterpret_cast<const uint32_t*>(m + 0x3c);
+    self->Matrices.pObject->UVPOChanged = true;
     Scaleform_ArrayData_PushBack_Matrix4x4((reinterpret_cast<uint64_t>(self) + 0x208), m, reinterpret_cast<uint64_t>(value2));
 }
 }   // namespace ns_Scaleform_Render_HAL_PushProj3D
@@ -7222,9 +7184,9 @@ void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_Render_HAL_initMatrices(HAL* apThis)
 {
 	Local8 kLocal8;
-	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
+	MemoryHeap* globalHeap = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x41;
-	unsigned __int64 r0 = v0->AllocAutoHeap(apThis, 0x2c0, &kLocal8);
+	unsigned __int64 r0 = globalHeap->AllocAutoHeap(apThis, 0x2c0, &kLocal8);
 	unsigned __int64 v1;
 	if (r0)
 	{

@@ -90,8 +90,6 @@ extern unsigned char CellSpaceListener[];  // CellSpaceListener
 extern unsigned char PlayerOPMMgr_TheHotloadRefresher[];  // PlayerOPMMgr::TheHotloadRefresher
 extern unsigned char MenuModeHandler_MenuListener[];  // MenuModeHandler::MenuListener
 extern unsigned char CatPrefApplier[];  // CatPrefApplier
-extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager buffer
-extern unsigned int MemoryManager_Instance_uiinitFence;     // MemoryManager init fence
 extern void* CurrentRegionSounds_pTable;            // CurrentRegionSounds table
 extern unsigned int CurrentRegionSounds_uiSize;     // CurrentRegionSounds size
 extern unsigned int CurrentRegionSounds_uiFree;     // CurrentRegionSounds free count
@@ -102,8 +100,6 @@ extern "C" void BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(void* sel
 extern "C" void BSTEventSource_MenuModeCounterChangedEvent_UnregisterSink(void* self, void* sink);
 extern "C" void TESObjectREFR_Events_UnregisterForLoadGame(void* self);
 extern "C" void BGSSoundCategoryUtils_AddRemoveVolumeChangedSink(void* sink, bool add);
-extern "C" void MemoryManager_UpdateInitState(void* buffer, unsigned int* fence);
-extern "C" void MemoryManager_Deallocate(void* buffer, void* ptr, bool flag);
 
 // One slot of the region-sound scatter table.  // src: PDB 1.10.155
 struct RegionSoundEntry
@@ -160,9 +156,7 @@ void KillSDM()
                     void* sound = cursor[-1];
                     if (sound != nullptr)
                     {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, sound, false);
+                        MemoryManager::Instance().Deallocate(sound, false);
                     }
                     *cursor = nullptr;
                 }
@@ -2856,7 +2850,7 @@ BGSSoundCategory* BGSAudio_QMasterSoundCategory();
 
 namespace BGSAudio
 {
-    float QPipboyRadioMinFrequency();
+    float QDefaultSpeedOfSound();
     BGSReverbParameters* QPlayerVoiceHelmetReverb();
     void RegisterAllKeywordMappings();
 }
@@ -2955,7 +2949,7 @@ namespace
         if (akEvent.eStage == MainStatus::StageEvent::STAGE_DATA_LOADED)
         {
             ESMLoaded = true;
-            BSAudioManager_QInstance()->SetSpeedOfSound(BGSAudio::QPipboyRadioMinFrequency());
+            BSAudioManager_QInstance()->SetSpeedOfSound(BGSAudio::QDefaultSpeedOfSound());
             BGSSoundCategory* pNonDialog = BGSAudio_QNonDialogVoiceSoundCategory();
             NonDialogSubCategory_pNonDialogVoiceCategory = pNonDialog ? &pNonDialog->kSoundCategory : 0;
             BGSReverbParameters* pReverb = BGSAudio::QPlayerVoiceHelmetReverb();

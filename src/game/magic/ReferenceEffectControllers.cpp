@@ -739,9 +739,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool OwnedController_EffectShouldFaceTarget(OwnedController* self)
 {
-    uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    uint32_t value2 = self->hFacingTarget.iBits;
-    bool value3 = value2 != value1;
+    bool value3 = self->hFacingTarget.iBits != BSUntypedPointerHandle_21_5_hNull;
     return value3;
 }
 }   // namespace ns_OwnedController_EffectShouldFaceTarget
@@ -782,15 +780,15 @@ bool OwnedController_GetManagerHandlesSaveLoad(const OwnedController*)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* OwnedController_GetAttachRoot(char* self)
 {
-    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<OwnedController*>(self)->spAttachRootOverride);
-    if (value1 == 0) {
-        char* result3 = reinterpret_cast<char*>(reinterpret_cast<OwnedController*>(self)->GetTargetReference());
-        if (result3 != 0) {
-            return reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(result3)->Get3D());
+    char* attachRootOverride =reinterpret_cast<char*&>(reinterpret_cast<OwnedController*>(self)->spAttachRootOverride);
+    if (attachRootOverride == 0) {
+        char* targetReference = reinterpret_cast<char*>(reinterpret_cast<OwnedController*>(self)->GetTargetReference());
+        if (targetReference != 0) {
+            return reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(targetReference)->Get3D());
         }
-        return result3;
+        return targetReference;
     }
-    return value1;
+    return attachRootOverride;
 }
 
 // @f4 0x140c7d3a0  game/magic/ReferenceEffectControllers.cpp:250
@@ -1007,15 +1005,15 @@ void OwnedCameraEffectController_LoadGame(char* self, char* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (self + 0x28), 1, 1);
     OwnedController_LoadGame(self, apLoadGameBuffer);
-    char* value3 = Main_spWeatherRoot;
-    char* value4 = reinterpret_cast<char*&>(reinterpret_cast<OwnedCameraEffectController*>(self)->spAttachRootOverride);
-    if (value4 != value3) {
-        if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+    char* weatherRoot = Main_spWeatherRoot;
+    char* oldAttachRootOverride =reinterpret_cast<char*&>(reinterpret_cast<OwnedCameraEffectController*>(self)->spAttachRootOverride);
+    if (oldAttachRootOverride != weatherRoot) {
+        if (weatherRoot != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((weatherRoot + 0x8)));
         }
-        reinterpret_cast<char*&>(reinterpret_cast<OwnedCameraEffectController*>(self)->spAttachRootOverride) = value3;
-        if (value4 != 0) {
-            reinterpret_cast<NiRefObject*>(value4)->DecRefCount();
+reinterpret_cast<char*&>(reinterpret_cast<OwnedCameraEffectController*>(self)->spAttachRootOverride) = weatherRoot;
+        if (oldAttachRootOverride != 0) {
+            reinterpret_cast<NiRefObject*>(oldAttachRootOverride)->DecRefCount();
         }
     }
 }
@@ -1142,22 +1140,18 @@ uint64_t EffectSetting_IsHitEffectArtScaleOverridden(uint64_t);
 
 float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReferenceEffectController* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pEffect);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
-    if ((static_cast<uint8_t>((value2 >> 12)) & 1) != 0) {
-        const uint64_t callResult1 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(value1));
+    const uint64_t effect = reinterpret_cast<uint64_t>(self->pEffect);
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(effect + 0x84);
+    if ((static_cast<uint8_t>((flags >> 12)) & 1) != 0) {
+        const uint64_t callResult1 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(effect));
         const uint64_t callResult2 = EffectSetting_IsHitEffectArtScaleOverridden(callResult1);
         if (static_cast<uint8_t>(callResult2) == 0) {
-            const uint64_t value5 = reinterpret_cast<uint64_t>(self->pEffect);
-            layout::EffectSetting* callResult3 = ActiveEffect_QEffectSetting(value5);
-            const float value7 = callResult3->data.fDualCastScale;
-            return value7;
+            layout::EffectSetting* callResult3 = ActiveEffect_QEffectSetting(reinterpret_cast<uint64_t>(self->pEffect));
+            return callResult3->data.fDualCastScale;
         }
-        const float value5 = 1.0f;
-        return value5;
+        return 1.0f;
     }
-    const float value3 = 1.0f;
-    return value3;
+    return 1.0f;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetScale
 
@@ -1204,8 +1198,8 @@ void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControlle
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* ActiveEffectReferenceEffectController_GetSourcePosition(ActiveEffectReferenceEffectController* self)
 {
-    layout::ActiveEffect* value1 = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
-    NiNode* value2 = value1->spSourceNode.m_pObject;
+    layout::ActiveEffect* effect = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
+    NiNode* value2 = effect->spSourceNode.m_pObject;
     return (reinterpret_cast<char*>(&value2->m_kWorld.m_Translate));
 }
 
@@ -1461,11 +1455,10 @@ void BSSimpleList_ReferenceEffect_Remove(layout::BSSimpleList_ReferenceEffect*, 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ActiveEffectReferenceEffectController_RemoveHitEffect(ActiveEffectReferenceEffectController* self, uint64_t apHitEffect)
 {
-    layout::ActiveEffect* value1 = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
+    layout::ActiveEffect* effect = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
     uint64_t out1 = apHitEffect;
-    layout::BSSimpleList_ReferenceEffect* value2 = value1->pHitEffects;
-    if (value2 != 0) {
-        BSSimpleList_ReferenceEffect_Remove(value2, &out1, 0, 0);
+    if (effect->pHitEffects != 0) {
+        BSSimpleList_ReferenceEffect_Remove(effect->pHitEffects, &out1, 0, 0);
     }
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_RemoveHitEffect
@@ -2302,10 +2295,9 @@ unsigned char WeaponEnchantmentController_IsReadyForAttach(const WeaponEnchantme
 	if (p282)
 	{
 	Result0* r0 = p282->IsNode();
-	Result0* v1 = r0;
-	if (v1)
+	if (r0)
 	{
-	if (v1->u134)
+	if (r0->u134)
 	{
 	return 1;
 	}
@@ -2418,11 +2410,11 @@ void* SkyEffectController_GetTargetReference()
 }   // namespace ns_SkyEffectController_GetTargetReference
 
 // @f4 0x140c7e250  game/magic/ReferenceEffectControllers.cpp:832
-void Sky_GetCurrentEffectArt();
+BGSArtObject* Sky_GetCurrentEffectArt();
 
-void SkyEffectController_GetHitEffectArt(void)
+BGSArtObject* SkyEffectController_GetHitEffectArt(void)
 {
-    Sky_GetCurrentEffectArt();
+    return Sky_GetCurrentEffectArt();
 }
 
 // @f4 0x140c7e260  game/magic/ReferenceEffectControllers.cpp:855
@@ -2738,11 +2730,6 @@ bool BGSLoadGameBuffer_LoadFormID_TESEffectShader(Reader* reader, TESEffectShade
 
 // @f4 0x140c7e860
 namespace ns_WeaponEnchantmentController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVReferenceEffectController@@)
 class ReferenceEffectController {
 public:
@@ -2761,10 +2748,7 @@ void* ScalarDeletingDestructor(WeaponEnchantmentController* object, unsigned int
 {
     object->WeaponEnchantmentController::~WeaponEnchantmentController();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

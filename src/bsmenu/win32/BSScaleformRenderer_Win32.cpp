@@ -1143,13 +1143,13 @@ extern "C" {
 }
 
 void Scaleform_Render_D3D1x_HALInitParams_dtor(void* self) {
-    void* ptr1 = ((Scaleform::Render::D3D1x::HALInitParams*)self)->pRenderBufferManager;
-    if (ptr1 != nullptr) {
-        Scaleform_RefCountImpl_Release(ptr1);
+    void* oldRenderBufferManager = ((Scaleform::Render::D3D1x::HALInitParams*)self)->pRenderBufferManager;
+    if (oldRenderBufferManager != nullptr) {
+        Scaleform_RefCountImpl_Release(oldRenderBufferManager);
     }
-    void* ptr2 = ((Scaleform::Render::D3D1x::HALInitParams*)self)->pTextureManager;
-    if (ptr2 != nullptr) {
-        Scaleform_RefCountImpl_Release(ptr2);
+    void* oldTextureManager = ((Scaleform::Render::D3D1x::HALInitParams*)self)->pTextureManager;
+    if (oldTextureManager != nullptr) {
+        Scaleform_RefCountImpl_Release(oldTextureManager);
     }
 }
 
@@ -1196,16 +1196,15 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_Render_ImageData_dtor(layout::Render_ImageData* self)
 {
     const uint64_t callResult1 = Scaleform_Render_ImageData_freePlanes();
-    layout::Render_Palette* value2 = self->pPalette.pObject;
-    if (value2 == 0) {
+    layout::Render_Palette* oldPalette = self->pPalette.pObject;
+    if (oldPalette == 0) {
         return callResult1;
     }
-    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2)->fetch_sub(1) - 1;
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(oldPalette)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return callResult1;
     }
-    const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    return reinterpret_cast<MemoryHeap*>(value4)->Free(reinterpret_cast<uint64_t>(value2));
+    return reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(oldPalette));
 }
 }   // namespace ns_Scaleform_Render_ImageData_dtor
 
@@ -2040,13 +2039,13 @@ void * Object20::Scaleform_Render_RenderBuffer_GetRenderTargetData()
 
 // @f4 0x14204ede0  Scaleform/src/render/Render_Image.h:1136
 namespace ns_Scaleform_Render_TextureManager_GetTextureFormatSupport {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// `anonymous namespace'::BSScaleformTextureManager virtual slot 2: returns zero.
+class TextureManager {
 public:
     virtual int Scaleform_Render_TextureManager_GetTextureFormatSupport();
 };
 
-int BGSActionData::Scaleform_Render_TextureManager_GetTextureFormatSupport() {
+int TextureManager::Scaleform_Render_TextureManager_GetTextureFormatSupport() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_TextureManager_GetTextureFormatSupport

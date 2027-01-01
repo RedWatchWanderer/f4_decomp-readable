@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "types/BGSTransform.h"
+#include "MemoryManager.h"
 
 // @f4 0x1400549e0  shared/formcomponents/BGSPreviewTransform.cpp:35
 class BGSPreviewTransform;
@@ -45,9 +46,9 @@ extern "C" void TESFile_GetChunkData_uint(void* a, uint32_t* out, uint32_t n);
 void BGSPreviewTransform_Load(BGSPreviewTransform* self, TESFile* apFile)
 {
     if (apFile) {
-        uint32_t out = 0;
-        TESFile_GetChunkData_uint(apFile, &out, 4);
-        self->pTransform = reinterpret_cast<BGSTransform*>(out);
+        uint32_t uitempint = 0;
+        TESFile_GetChunkData_uint(apFile, &uitempint, 4);
+        self->pTransform = reinterpret_cast<BGSTransform*>(uitempint);
     }
 }
 }   // namespace ns_BGSPreviewTransform_Load
@@ -64,16 +65,15 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 void BGSPreviewTransform_InitComponent(uint64_t self, uint64_t apForm)
 {
     uint32_t outputValue1;
-    const uint64_t value61 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSPreviewTransform*>(self)->pTransform);
-    if (value61 != 0) {
+    const uint64_t oldTransform =reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSPreviewTransform*>(self)->pTransform);
+    if (oldTransform != 0) {
         if (apForm != 0) {
             const uint32_t value241 = *reinterpret_cast<const uint32_t*>(self + 0x8);
             outputValue1 = value241;
             if (value241 != 0) {
                 const uint64_t callResult411 = TESForm_GetFile(apForm, (static_cast<uint32_t>(apForm) | 0xffffffffu));
                 TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult411);
-                const uint32_t value591 = outputValue1;
-                const uint64_t callResult631 = TESForm_GetFormByNumericID(value591);
+                const uint64_t callResult631 = TESForm_GetFormByNumericID(outputValue1);
                 const uint64_t callResult951 = RTDynamicCast(callResult631, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSTransform_RTTI_Type_Descriptor), 0);
                 reinterpret_cast<uint64_t&>(reinterpret_cast<BGSPreviewTransform*>(self)->pTransform) = callResult951;
             }
@@ -220,11 +220,6 @@ void* TESForm_DefaultFormIDResolver_BGSTransform_operator_call(void* a, uint32_t
 // @f4 0x140054cb0
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 namespace ns_BGSPreviewTransform_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BaseFormComponent_DESTRUCTOR_DECLARED
 #define BaseFormComponent_DESTRUCTOR_DECLARED
 class BaseFormComponent {
@@ -237,10 +232,7 @@ BaseFormComponent* BGSPreviewTransform_scalar_deleting_dtor(BaseFormComponent* o
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

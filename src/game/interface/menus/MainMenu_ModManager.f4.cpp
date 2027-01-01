@@ -405,31 +405,6 @@ void DeleteFilesUsingManifest(const char* strManifestFilename)
 // @f4 0x140b64fa0  game/interface/menus/MainMenu_ModManager.cpp:1148
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_FinishInitModManager {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -628,8 +603,8 @@ namespace ModManager {
             kFreed = 3,
         };
 
-        static void* operator new[](size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete[](void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete[](void* block) { MemoryManager::Instance().Deallocate(block, false); }
         DownloadedTextureData() : _Usage(kFreed), _UserCount(0), _CurrAge(0) {}
 
         BSScaleformExternalTexture _SFTexture;  // +00
@@ -695,10 +670,6 @@ void ModManager::FinishInitModManager()
 
 // @f4 0x140b65210  game/interface/menus/MainMenu_ModManager.cpp:1195
 namespace ns_ModManager_PopulateEmail {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
-
 // Heap string: buffer, length, capacity.
 struct BSStringT
 {
@@ -780,10 +751,7 @@ void ModManager_PopulateEmail(const char* apString)
     ModManager_strDefaultEmail.sLen = text.sLen;
     ModManager_strDefaultEmail.sMaxLen = text.sMaxLen;
     if (old) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(old, false);
+        MemoryManager::Instance().Deallocate(old, false);
     }
 
     Scaleform::GFx::Value tempVal;
@@ -1895,31 +1863,6 @@ void ModManager::PopulateDetailedInfo(Scaleform::GFx::Value& arModEntry)
 
 // @f4 0x140b689c0  game/interface/menus/MainMenu_ModManager.cpp:1922
 namespace ns_ModManager_SubscribeToMod {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -2029,8 +1972,8 @@ namespace ModManager {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned (the stores)
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
         AsyncModRequest(uint64_t handle, ASYNC_REQUEST_TYPE type, uint32_t timeout, const char* contentId)
             : _ID(handle), _Type(type), _Result(timeout), _AffectedContentID(contentId)
@@ -2073,31 +2016,6 @@ void ModManager::SubscribeToMod(Scaleform::GFx::Value& arModEntry)
 
 // @f4 0x140b68be0  game/interface/menus/MainMenu_ModManager.cpp:1937
 namespace ns_ModManager_UnsubscribeFromMod {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -2207,8 +2125,8 @@ namespace ModManager {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned (the stores)
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
         AsyncModRequest(uint64_t handle, ASYNC_REQUEST_TYPE type, uint32_t timeout, const char* contentId)
             : _ID(handle), _Type(type), _Result(timeout), _AffectedContentID(contentId)
@@ -2251,31 +2169,6 @@ void ModManager::UnsubscribeFromMod(Scaleform::GFx::Value& arModEntry)
 
 // @f4 0x140b68e00  game/interface/menus/MainMenu_ModManager.cpp:1952
 namespace ns_ModManager_FollowMod {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -2385,8 +2278,8 @@ namespace ModManager {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned (the stores)
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
         AsyncModRequest(uint64_t handle, ASYNC_REQUEST_TYPE type, uint32_t timeout, const char* contentId)
             : _ID(handle), _Type(type), _Result(timeout), _AffectedContentID(contentId)
@@ -2429,31 +2322,6 @@ void ModManager::FollowMod(Scaleform::GFx::Value& arModEntry)
 
 // @f4 0x140b69020  game/interface/menus/MainMenu_ModManager.cpp:1967
 namespace ns_ModManager_UnfollowMod {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -2563,8 +2431,8 @@ namespace ModManager {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned (the stores)
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
         AsyncModRequest(uint64_t handle, ASYNC_REQUEST_TYPE type, uint32_t timeout, const char* contentId)
             : _ID(handle), _Type(type), _Result(timeout), _AffectedContentID(contentId)
@@ -2608,31 +2476,6 @@ void ModManager::UnfollowMod(Scaleform::GFx::Value& arModEntry)
 // @f4 0x140b69240  game/interface/menus/MainMenu_ModManager.cpp:1982
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_RateMod {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -2823,8 +2666,8 @@ namespace ModManager {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: PC_PDB_2019
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId)
             : _ID(handle), _Type(type), _Result(BSPlatform::BNET_NONE), _AffectedContentID(contentId)
         {
@@ -2968,31 +2811,6 @@ void ModManager::RateMod(Scaleform::GFx::Value& arModEntry, float aNewRating)
 // @f4 0x140b69500  game/interface/menus/MainMenu_ModManager.cpp:2061
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_ReportMod {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -3151,8 +2969,8 @@ namespace ModManager {
     // Reports the mod when the user answers yes.  src: PC_PDB_2019 (class name); layout src: reasoned (0x30 bytes)
     class ReportMod_ConfirmCallback : public IMessageBoxCallback {
     public:
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         // src: PC_PDB_2019 (bound name)
         ReportMod_ConfirmCallback(Scaleform::GFx::Value& mod);
         uint8_t pad08[0x28];
@@ -3622,31 +3440,6 @@ void ModManager::InstallMod_NonBNet(Scaleform::GFx::Value& arModEntry)
 // @f4 0x140b6a9d0  game/interface/menus/MainMenu_ModManager.cpp:3763
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_DeleteMod {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -3810,8 +3603,8 @@ namespace ModManager {
     // (0x30 bytes: the answer, then the mod's movie object)
     class DeleteMod_ConfirmCallback : public IMessageBoxCallback {
     public:
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         DeleteMod_ConfirmCallback(Scaleform::GFx::Value& mod) : mod(mod) {}
         Scaleform::GFx::Value mod;
     };
@@ -4044,31 +3837,6 @@ void ModManager::DoDeleteMod(Scaleform::GFx::Value& arModEntry)
 // @f4 0x140b6ae80  game/interface/menus/MainMenu_ModManager.cpp:3787
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_DeleteModFromLibrary {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -4232,8 +4000,8 @@ namespace ModManager {
     // (0x30 bytes: the answer, then the mod's movie object)
     class DeleteLibraryMod_ConfirmCallback : public IMessageBoxCallback {
     public:
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         DeleteLibraryMod_ConfirmCallback(Scaleform::GFx::Value& mod) : mod(mod) {}
         Scaleform::GFx::Value mod;
     };
@@ -4398,31 +4166,6 @@ void ModManager::RemoveFromNeedsUpdateCategory(Scaleform::GFx::Value& arModEntry
 // @f4 0x140b6bac0  game/interface/menus/MainMenu_ModManager.cpp:2216
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_PopulateEULA {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -4667,8 +4410,8 @@ namespace ModManager {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name and layout)
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
             : _ID(handle), _Type(type), _Result(0x145), _AffectedContentID(contentId)
         {
@@ -5445,31 +5188,6 @@ void ModManager_LoadThumbnail(Scaleform::GFx::Value& arDataObj)
 // @f4 0x140b6d420  game/interface/menus/MainMenu_ModManager.cpp:2477
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_LoadDetailedImage {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -5648,8 +5366,8 @@ namespace ModManager {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: PC_PDB_2019
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId)
             : _ID(handle), _Type(type), _Result(BSPlatform::BNET_NONE), _AffectedContentID(contentId)
         {
@@ -5990,31 +5708,6 @@ void ModManager::UnregisterImage(Scaleform::GFx::Value& arDataObj)
 // @f4 0x140b6ddf0  game/interface/menus/MainMenu_ModManager.cpp:4292
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_CloseModManager {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -6239,8 +5932,8 @@ namespace ModManager {
     // reasoned (0x10 bytes)
     class ModsChanged_ConfirmResetCallback : public IMessageBoxCallback {
     public:
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         ModsChanged_ConfirmResetCallback() : uiRefCount(0) {}
         int uiRefCount;
     };
@@ -7017,31 +6710,6 @@ bool ProcessAuthResult()
 // @f4 0x140b6f350  game/interface/menus/MainMenu_ModManager.cpp:979
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_SteamAuthLoginCallback {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -7212,8 +6880,8 @@ namespace ModManager {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
             : _ID(handle), _Type(type), _Result(BSPlatform::BNET_NONE), _AffectedContentID(contentId)
         {
@@ -7260,31 +6928,6 @@ void ModManager::SteamAuthLoginCallback(int result)
 // @f4 0x140b6f470  game/interface/menus/MainMenu_ModManager.cpp:1002
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_SteamAuthLinkCallback {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -7454,8 +7097,8 @@ namespace ModManager {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
             : _ID(handle), _Type(type), _Result(BSPlatform::BNET_NONE), _AffectedContentID(contentId)
         {
@@ -8079,31 +7722,6 @@ DeleteLibraryMod_ConfirmCallback::DeleteLibraryMod_ConfirmCallback(const Scalefo
 // @f4 0x140b77410  game/interface/menus/MainMenu_ModManager.cpp:698
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_SavedGFxValueRequest_ctor {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 

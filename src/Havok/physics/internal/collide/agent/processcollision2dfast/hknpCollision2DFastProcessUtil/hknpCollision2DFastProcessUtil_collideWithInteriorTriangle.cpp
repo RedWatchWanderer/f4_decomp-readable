@@ -14,6 +14,11 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 #include "hknpSolverInfo.h"
+#include "types/hkPackedUnitVector8.h"
+#include "types/hknpCdBodyBase.h"
+#include "types/hknpCollisionCacheDestructReason.h"
+#include "types/hknpContactSolverType.h"
+#include "types/hknpInplaceTriangleShape.h"
 
 class hknpShapeSignals;
 
@@ -45,7 +50,6 @@ struct hknpBodyIdBaseDiscriminant;
 class hknpBodyQuality;
 struct hknpBodyQualityIdBaseDiscriminant;
 struct hknpCdBody;
-struct hknpCdBodyBase;
 class hknpCollisionDetector;
 class hknpCollisionFilter;
 class hknpCommandGrid;
@@ -73,7 +77,6 @@ class hknpSolverStepInfo;
 class hknpSpaceSplitter;
 struct hknpSpaceSplitterData;
 class hknpSurfaceVelocity;
-class hknpTriangleShape;
 class hknpWeldingModifier;
 class hknpWorld;
 
@@ -140,18 +143,6 @@ namespace hkBlockStreamBase
         LinkedRange* m_next;
     };
 }
-
-struct hknpContactSolverType
-{
-    enum Enum : int;
-};
-
-class hknpInplaceTriangleShape
-{
-public:
-    // src: PC_PDB_2019 hknpSimulationThreadContext triangle prototypes at 0x50 and 0x140
-    __declspec(align(16)) hkUint8 m_buffer[240];
-};
 
 class hknpSimulationThreadContext
 {
@@ -419,16 +410,6 @@ public:
     hkSimdFloat32 m_collisionTolerance;
 };
 
-struct hknpCdBodyBase
-{
-    const hknpBody* m_body;
-    const hknpBodyQuality* m_quality;
-    const hknpMotion* m_motion;
-    const hknpShape* m_rootShape;
-    const hknpMaterial* m_material;
-    hkUint32 m_shapeKey;
-};
-
 struct hknpCdBody : public hknpCdBodyBase
 {
     const hknpShape* m_leafShape;
@@ -492,11 +473,6 @@ public:
     hkVector4f m_angularVelocity;
     hkVector4f m_previousStepLinearVelocity;
     hkVector4f m_previousStepAngularVelocity;
-};
-
-struct hkPackedUnitVector8
-{
-    hkUint32 m_packed;
 };
 
 namespace hkcdGsk
@@ -600,15 +576,6 @@ template<int V0> struct hknpPaddedManifold : public hknpManifoldBase
 
 struct hknpManifold : public hknpPaddedManifold<0>
 {
-};
-
-struct hknpCollisionCacheDestructReason
-{
-    enum Enum
-    {
-        OBJECTS_TOO_FAR = 1,
-        CACHE_DISABLED = 4
-    };
 };
 
 struct hknpManifoldSolverInfo

@@ -206,13 +206,13 @@ void MovementPlannerArbiter_dtor(MovementPlannerArbiter* self)
 namespace ns_MovementPlannerArbiter_GetPipelineStage {
 extern char IMovementPlannerAgent_StageString;
 
-class BGSProcedureRangeExecState
+class MovementPlannerArbiter
 {
 public:
     const void* MovementPlannerArbiter_GetPipelineStage() const;
 };
 
-const void* BGSProcedureRangeExecState::MovementPlannerArbiter_GetPipelineStage() const
+const void* MovementPlannerArbiter::MovementPlannerArbiter_GetPipelineStage() const
 {
     return &IMovementPlannerAgent_StageString;
 }
@@ -1920,13 +1920,6 @@ template void InstantiateVtable<MovementPlannerArbiter>();
 
 // @f4 0x14253e0b0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerArbiter {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1942,9 +1935,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1952,13 +1943,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 
 // @f4 0x14253e100
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerArbiter {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1974,9 +1958,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1984,13 +1966,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x14253e150
 namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementPlannerArbiter {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2006,9 +1981,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2024,12 +1997,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -2037,10 +2004,7 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPlannerArbiter_ScalarDel
 {
     creator->IBSTCreator<MovementArbiter>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -2050,16 +2014,10 @@ namespace ns_IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPlannerAgen
 // The event sink's virtual table.
 extern const void* const IMovementAgentDataTracker_vftable_IMovementPlannerAgent[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct TriggerEnterEventSink
 {
     const void* const* vtable; // 0x00
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, TriggerEnterEventSink* object, int mode);
 
 void* IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPlannerAgent(TriggerEnterEventSink* sink, uint32_t flags)
 {
@@ -2067,9 +2025,7 @@ void* IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPlannerAgent(Trigg
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sink, 0);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -2078,18 +2034,11 @@ void* IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPlannerAgent(Trigg
 // @f4 0x14253e240
 namespace ns_MovementAgentNullTracker_scalar_deleting_dtor_IMovementPlannerAgent {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t IMovementAgentDataTracker_vftable_IMovementPlannerAgent[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* MovementAgentNullTracker_scalar_deleting_dtor_IMovementPlannerAgent(void** self, uint32_t flags) {
@@ -2104,18 +2053,11 @@ void* MovementAgentNullTracker_scalar_deleting_dtor_IMovementPlannerAgent(void**
 // @f4 0x14253e290
 namespace ns_VisitReturnData_scalar_deleting_dtor_BSTSmartPointer {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t WeightedModifierVisitor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* VisitReturnData_scalar_deleting_dtor_BSTSmartPointer(void** self, uint32_t flags) {
@@ -2129,12 +2071,6 @@ void* VisitReturnData_scalar_deleting_dtor_BSTSmartPointer(void** self, uint32_t
 
 // @f4 0x14253e2e0
 namespace ns_VisitReturnData_scalar_deleting_dtor_MovementVector {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class MovementVector;
 
 // src: RTTI (WeightedModifierVisitor<MovementVector>, vtable slot 0 is its scalar deleting destructor)
@@ -2152,9 +2088,7 @@ void* WeightedModifierVisitor<MovementVector>::VisitReturnData_scalar_deleting_d
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2162,12 +2096,6 @@ void* WeightedModifierVisitor<MovementVector>::VisitReturnData_scalar_deleting_d
 
 // @f4 0x14253e330
 namespace ns_VisitReturnData_scalar_deleting_dtor_NiPoint3 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class NiPoint3;
 
 // src: RTTI (WeightedModifierVisitor<NiPoint3>, vtable slot 0 is its scalar deleting destructor)
@@ -2185,9 +2113,7 @@ void* WeightedModifierVisitor<NiPoint3>::VisitReturnData_scalar_deleting_dtor_Ni
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2197,14 +2123,6 @@ void* WeightedModifierVisitor<NiPoint3>::VisitReturnData_scalar_deleting_dtor_Ni
 namespace ns_WeightedModifierVisitor_scalar_deleting_dtor {
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const WeightedModifierVisitor_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct EventSink {
@@ -2219,11 +2137,7 @@ EventSink* EventSink::WeightedModifierVisitor_scalar_deleting_dtor(uint32_t flag
     vftable = WeightedModifierVisitor_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2231,12 +2145,6 @@ EventSink* EventSink::WeightedModifierVisitor_scalar_deleting_dtor(uint32_t flag
 
 // @f4 0x14253e3d0
 namespace ns_WeightedModifierVisitor_MovementVector_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class MovementVector;
 
 // src: RTTI (WeightedModifierVisitor<MovementVector>, vtable slot 0 is its scalar deleting destructor)
@@ -2254,9 +2162,7 @@ void* WeightedModifierVisitor<MovementVector>::WeightedModifierVisitor_MovementV
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2264,12 +2170,6 @@ void* WeightedModifierVisitor<MovementVector>::WeightedModifierVisitor_MovementV
 
 // @f4 0x14253e420
 namespace ns_WeightedModifierVisitor_NiPoint3_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class NiPoint3;
 
 // src: RTTI (WeightedModifierVisitor<NiPoint3>, vtable slot 0 is its scalar deleting destructor)
@@ -2287,9 +2187,7 @@ void* WeightedModifierVisitor<NiPoint3>::WeightedModifierVisitor_NiPoint3_scalar
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2297,12 +2195,6 @@ void* WeightedModifierVisitor<NiPoint3>::WeightedModifierVisitor_NiPoint3_scalar
 
 // @f4 0x14253e470
 namespace ns_IMovementPlannerSetArbitration_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -2319,9 +2211,7 @@ void* IMovementPlannerSetArbitration::IMovementPlannerSetArbitration_scalar_dele
 {
 	this->IMovementPlannerSetArbitration::~IMovementPlannerSetArbitration();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2329,11 +2219,6 @@ void* IMovementPlannerSetArbitration::IMovementPlannerSetArbitration_scalar_dele
 
 // @f4 0x14253e4d0
 namespace ns_MovementPlannerAgent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // MovementPlannerAgent (src: RTTI)
 struct MovementPlannerAgent {
     const void* const* vtable;
@@ -2356,9 +2241,7 @@ MovementPlannerAgent* MovementPlannerAgent_ScalarDeletingDestructor(MovementPlan
     IPipelineStageInterface_dtor(&object->vtableIMovementPlannerAgent);
     MovementAgent_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2382,11 +2265,6 @@ struct IMovementParameters
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* MovementPlannerAgentReturnDataSmallDelta_scalar_deleting_dtor(MovementPlannerAgentReturnDataSmallDelta* apArg1, int apArg2)
 {
     if (apArg1->spParameters_Value != 0)
@@ -2399,11 +2277,7 @@ void* MovementPlannerAgentReturnDataSmallDelta_scalar_deleting_dtor(MovementPlan
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2411,10 +2285,6 @@ void* MovementPlannerAgentReturnDataSmallDelta_scalar_deleting_dtor(MovementPlan
 
 // @f4 0x14253e5c0
 namespace ns_MovementPlannerArbiter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementPlannerArbiter_dtor(void*, int);
 
 void* MovementPlannerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2422,11 +2292,7 @@ void* MovementPlannerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementPlannerArbiter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2678,28 +2544,19 @@ void BSTArray::Clear(bool abFreeMemory)
 
 // @f4 0x14253e940  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Create {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementArbiter;
 
 class MovementPlannerArbiter;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementArbiter* MovementPlannerArbiter_ctor(void* memory);  // MovementPlannerArbiter's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter>'s vtable, shared by the factory classes built on it). Makes a new MovementPlannerArbiter on the
 // engine heap for this creator.
 MovementArbiter* Create(BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x70, 0, false);
     if (memory) {
         return MovementPlannerArbiter_ctor(memory);
     }

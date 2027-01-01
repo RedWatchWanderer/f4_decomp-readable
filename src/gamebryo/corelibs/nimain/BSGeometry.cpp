@@ -416,8 +416,8 @@ void BSGeometry_SaveBinary(layout::BSGeometry* self, NiStream* kStream)
 {
     NiAVObject_SaveBinary();
     NiBound_SaveBinary(reinterpret_cast<uint64_t>(&self->kModelBound), kStream);
-    layout::BSSkin_Instance* value4 = self->spSkinInstance.m_pObject;
-    reinterpret_cast<DispatchInterface141bb0b20_31*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value4));
+    layout::BSSkin_Instance* skinInstance = self->spSkinInstance.m_pObject;
+    reinterpret_cast<DispatchInterface141bb0b20_31*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(skinInstance));
     NiProperty* value7 = self->spProperties[1].m_pObject;
     reinterpret_cast<DispatchInterface141bb0b20_41*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
     NiProperty* value10 = self->spProperties[0].m_pObject;
@@ -1725,10 +1725,6 @@ void NiStreamSaveBinary<uint64_t>(NiStream& kStream, uint64_t& value)
 }   // namespace ns_NiStreamSaveBinary_unsigned_int64
 
 // @f4 0x141bb1830
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSGeometry_dtor(void*, int);
 
 void* BSGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1736,11 +1732,7 @@ void* BSGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGeometry_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

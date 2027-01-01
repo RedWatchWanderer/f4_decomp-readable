@@ -67,8 +67,7 @@ uint64_t Json_Value_removeMember_basic_string(uint64_t arg1, uint64_t arg2, uint
         const uint64_t callResult1 = Json_Value_removeMember_jsoncpp(arg1, arg2, arg3, arg4, 0);
         return arg2;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg3);
-    const uint64_t callResult1 = Json_Value_removeMember_jsoncpp(arg1, arg2, value2, arg4, 0);
+    const uint64_t callResult1 = Json_Value_removeMember_jsoncpp(arg1, arg2, *reinterpret_cast<const uint64_t*>(arg3), arg4, 0);
     return arg2;
 }
 

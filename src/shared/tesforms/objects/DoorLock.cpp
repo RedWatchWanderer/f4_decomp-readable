@@ -31,6 +31,7 @@
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
 #include "types/GatherKeysFunctor.h"
+#include "MemoryManager.h"
 
 // @f4 0x14030a220  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -434,11 +435,6 @@ ActorLockData* InitializeFields0And8And10And18And20(ActorLockData* fields) {
 
 // @f4 0x14030afc0  shared/tesforms/objects/DoorLock.cpp:467
 namespace ns_ActorLockData_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct ActorLockData {
     uint8_t unk00[0x18];
     void* pOtherKeysA;
@@ -447,42 +443,13 @@ struct ActorLockData {
 extern "C" void ActorLockData_dtor(ActorLockData* self)
 {
     void* p = self->pOtherKeysA;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
     self->pOtherKeysA = nullptr;
 }
 }   // namespace ns_ActorLockData_dtor
 
 // @f4 0x14030b020  shared/tesforms/objects/DoorLock.cpp:473
 namespace ns_ActorLockData_operator_assign {
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // One 8-byte entry of the lock data array.
 struct ActorLockEntry {
     static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
@@ -949,10 +916,9 @@ uint64_t GatherKeysFunctor_ctor(uint64_t self)
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
     localState1.value2 = self;
     BSTArrayBase_InitialReserve(self + 0x18, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(8) - 0x6), 8);
-    reinterpret_cast<GatherKeysFunctor*>(self)->bHasLockpick = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x28) = 0;
     const uint64_t callResult3 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(callResult3 + 0x40);
-    reinterpret_cast<uint64_t&>(reinterpret_cast<GatherKeysFunctor*>(self)->pLockpick) = value10;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = *reinterpret_cast<const uint64_t*>(callResult3 + 0x40);
     return self;
 }
 }   // namespace ns_GatherKeysFunctor_ctor

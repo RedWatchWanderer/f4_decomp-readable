@@ -1233,11 +1233,6 @@ bool PatrolPackage_lambda_11577cf9_helper_func_cdecl(ManagedObject* const& aHand
 
 // @f4 0x140f58870
 namespace ns_PatrolActorPackageData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class PatrolActorPackageData;
 
 void PatrolActorPackageData_dtor(PatrolActorPackageData* object);  // PatrolActorPackageData's destructor
@@ -1248,10 +1243,7 @@ void* ScalarDeletingDestructor(PatrolActorPackageData* object, unsigned int flag
 {
     PatrolActorPackageData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

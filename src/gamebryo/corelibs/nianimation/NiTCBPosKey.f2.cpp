@@ -34,22 +34,22 @@ extern int NiPosKey_ms_iSampleSize;
 extern float NiPosKey_ms_fSampleDelta;
 
 float NiTCBPosKey_ComputeMaxCurvature(const CubicPositionKey *pkKeys, unsigned uiNumKeys) {
-    float maximum = 0.0f;
+    float fMaxCurvature = 0.0f;
     for (unsigned i = 0; i < uiNumKeys - 1; ++i) {
         const CubicPositionKey &key = pkKeys[i];
         CurvePoint velocity, acceleration, normal;
         for (int uiJ = 0; uiJ <= NiPosKey_ms_iSampleSize; ++uiJ) {
-            float t = uiJ * NiPosKey_ms_fSampleDelta;
-            velocity = key.outgoing + (key.quadratic * 2.0f + key.cubic * (3.0f * t)) * t;
-            acceleration = key.quadratic * 2.0f + key.cubic * (6.0f * t);
+            float fTime = uiJ * NiPosKey_ms_fSampleDelta;
+            velocity = key.outgoing + (key.quadratic * 2.0f + key.cubic * (3.0f * fTime)) * fTime;
+            acceleration = key.quadratic * 2.0f + key.cubic * (6.0f * fTime);
             normal = velocity.cross(acceleration);
             float speedSquared = velocity.squaredLength();
             float value = sqrtf(normal.squaredLength()) / speedSquared;
-            if (value > maximum)
-                maximum = value;
+            if (value > fMaxCurvature)
+                fMaxCurvature = value;
         }
     }
-    return maximum;
+    return fMaxCurvature;
 }
 
 // @f4 0x141c53920  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:37

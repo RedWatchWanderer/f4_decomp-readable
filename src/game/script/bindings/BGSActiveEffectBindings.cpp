@@ -26,6 +26,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x141384750  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActiveEffectBindings_lambda_3917b636_operator_call {
@@ -321,12 +322,7 @@ struct ParameterList {
     unsigned short totalCount;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, size_t, bool) throw();
 
 typedef Actor* (*ActorGetter)(PapyrusVM*, unsigned, ActiveEffect*);
 typedef EffectSetting* (*EffectGetter)(PapyrusVM*, unsigned, ActiveEffect*);
@@ -366,9 +362,7 @@ struct NativeFunctionBase {
     unsigned uiUserFlags;
     const char* sDocString;
     static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*);
     NativeFunctionBase(const char* name, const char* object, bool isStatic, unsigned arity) throw() {
@@ -660,10 +654,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -674,9 +664,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
@@ -1081,10 +1069,6 @@ NativeFunction* BSScript_NativeFunction0_ActiveEffect_void_ctor(NativeFunction* 
 namespace ns_BSScript_NativeFunction0_ActiveEffect_Actor_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -1092,9 +1076,7 @@ Obj* BSScript_NativeFunction0_ActiveEffect_Actor_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1104,10 +1086,6 @@ Obj* BSScript_NativeFunction0_ActiveEffect_Actor_scalar_deleting_dtor(Obj* self,
 namespace ns_BSScript_NativeFunction0_ActiveEffect_EffectSetting_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -1115,9 +1093,7 @@ Obj* BSScript_NativeFunction0_ActiveEffect_EffectSetting_scalar_deleting_dtor(Ob
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1127,10 +1103,6 @@ Obj* BSScript_NativeFunction0_ActiveEffect_EffectSetting_scalar_deleting_dtor(Ob
 namespace ns_BSScript_NativeFunction0_ActiveEffect_void_scalar_deleting_dtor {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -1138,9 +1110,7 @@ Obj* BSScript_NativeFunction0_ActiveEffect_void_scalar_deleting_dtor(Obj* self, 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1680,7 +1650,8 @@ Variable* BSScript_TypeTraits_Actor_QTypeInfo(Variable* out, void* source)
 
 // @f4 0x141386100  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_ActiveEffect_TypeMatches {
-struct ScriptVariable;
+struct TypeInfo;
+struct Variable;
 struct BSScript_Object;
 
 struct IObjectHandlePolicy
@@ -1691,16 +1662,16 @@ struct IObjectHandlePolicy
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
-uint32_t BSScript_TypeInfo_GetRawType(const ScriptVariable* value);
-BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptVariable* value);
+uint32_t BSScript_TypeInfo_GetRawType(const TypeInfo* value);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const Variable* value);
 uint64_t BSScript_Object_GetHandle(const BSScript_Object* object);
 
-inline bool IsObject(const ScriptVariable* value)
+inline bool IsObject(const Variable* value)
 {
-    return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
+    return BSScript_TypeInfo_GetRawType(reinterpret_cast<const TypeInfo*>(value)) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
-bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
+bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const Variable* akVar, BSScript::IVirtualMachine&)
 {
     const bool bisObj = IsObject(akVar);
     if (bisObj)

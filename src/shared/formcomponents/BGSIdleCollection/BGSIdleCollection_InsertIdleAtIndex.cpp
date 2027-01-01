@@ -1,19 +1,11 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 inline void *operator new[](size_t aSize) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer.Allocate(aSize, 0, false);
+  return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 inline void operator delete[](void *apMem) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(apMem, false);
+  MemoryManager::Instance().Deallocate(apMem, false);
 }
 
 extern __declspec(thread) unsigned etMemContextS;

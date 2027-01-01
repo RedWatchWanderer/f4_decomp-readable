@@ -40,16 +40,15 @@ unsigned __int64 Scaleform_HashSetBase_findIndexCore_MeshCacheItem(Scaleform_Has
 
 unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Scaleform_HashSetBase* apThis, MeshContent* key, Arg2* pval)
 {
-	Type2_0* v0 = apThis->pTable;
-	if (v0)
+	Type2_0* table = apThis->pTable;
+	if (table)
 	{
-	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_MeshCacheItem(apThis, key, (unsigned __int64)key->HashKey & v0->SizeMask);
+	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_MeshCacheItem(apThis, key, (unsigned __int64)key->HashKey & table->SizeMask);
 	if ((__int64)r0 >= 0)
 	{
 	if (pval)
 	{
-	unsigned __int64 v1 = r0 * 3;
-	pval->u0 = v0->a20[v1];
+	pval->u0 = table->a20[r0 * 3];
 	}
 	return 1;
 	}
@@ -480,10 +479,10 @@ namespace Render {
 
 enum MeshCacheListType
 {
-    MCL_Uncached = -1,
+    MCL_Uncached,
     MCL_InFlight,
-    MCL_PrevFrame,
     MCL_ThisFrame,
+    MCL_PrevFrame,
     MCL_LRUTail,
     MCL_PendingFree,
     MCL_ItemCount

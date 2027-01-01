@@ -24,16 +24,6 @@ public:
   unsigned iChangeFlags;
   bool HasChange(unsigned bit) const { return ((iChangeFlags >> bit) & 1) != 0; }
 };
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-inline MemoryManager *SpellMemory() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 extern void operator_delete_array(void *);
 extern void *operator_new_array(size_t);
 enum FormAllocation { formArray };
@@ -42,10 +32,10 @@ inline void *operator new[](size_t bytes, FormAllocation) {
 }
 enum SpellAllocation { spellArray };
 inline void *operator new[](size_t bytes, SpellAllocation) {
-  return MemoryManager_Allocate(SpellMemory(), bytes, 0, false);
+  return MemoryManager::Instance().Allocate(bytes, 0, false);
 }
 inline void FreeSpellArray(void *block) {
-  MemoryManager_Deallocate(SpellMemory(), block, false);
+  MemoryManager::Instance().Deallocate(block, false);
 }
 class TESSpellList : public BaseFormComponent {
 public:

@@ -342,7 +342,7 @@ bool CombatManager::ShouldPlayCombatMusic() const
     bool bplayCombatMusic = false;
     bool bmusicPlaying = -FLT_MAX != fCombatMusicStartedTimeStamp.fTimeStamp;
     float fnearbyThreatRatio = 0.0f;
-    bool bPlayerDetected = false;
+    bool bnearbyGroupDetected = false;
     for (unsigned int i = 0; i < CombatGroups.m_usSize; ++i)
     {
         if (bplayCombatMusic)
@@ -385,8 +385,8 @@ bool CombatManager::ShouldPlayCombatMusic() const
             }
             else if (pgroup->FindMemberNearActor(pPlayer, fCombatMusicNearCombatInnerRadius_uValue_str) != nullptr)
             {
-                if (!bPlayerDetected)
-                    bPlayerDetected = CombatGroup_ForEachMemberT_lambda_92949aaf(pgroup, PlayerDetectedCapture(), nullptr) == BSContainer::Stop;
+                if (!bnearbyGroupDetected)
+                    bnearbyGroupDetected = CombatGroup_ForEachMemberT_lambda_92949aaf(pgroup, PlayerDetectedCapture(), nullptr) == BSContainer::Stop;
                 float fplayerCombatStrength = 0.0f;
                 float fgroupCombatStrength = 0.0f;
                 float fTotalHealth = CalculatePlayerCombatStrength(pgroup, false, fgroupCombatStrength, fplayerCombatStrength); // Q14: total health returned by the member walk, kept for the bytes (the PDB lists no such local)
@@ -397,7 +397,7 @@ bool CombatManager::ShouldPlayCombatMusic() const
                 else
                     fContribution = 0.0f;
                 fnearbyThreatRatio += fContribution;
-                if (bPlayerDetected && fnearbyThreatRatio > 1.0f)
+                if (bnearbyGroupDetected && fnearbyThreatRatio > 1.0f)
                     bplayCombatMusic = true;
             }
         }
@@ -755,9 +755,7 @@ void CombatManager::Revert(BGSLoadGameBuffer*) {
 
 uint8_t CombatManager_QCombatMusicStarted(CombatManager* self)
 {
-    const float value1 = -FLT_MAX;
-    const float value81 = self->fCombatMusicStartedTimeStamp.fTimeStamp;
-    if (value1 != value81) {
+    if (-FLT_MAX != self->fCombatMusicStartedTimeStamp.fTimeStamp) {
         return 1;
     } else {
         return 0;

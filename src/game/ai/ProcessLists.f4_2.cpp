@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "shared/BGSSaveLoadScrapBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x140f0fdb0  game/ai/ProcessLists.cpp:5129
 namespace ns_ProcessLists_LoadTempEffects {
@@ -200,16 +201,6 @@ void ProcessLists::LoadTempEffects(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // @f4 0x140f1aa10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_PackageLocationsAwaitingPaths {
-class MemoryManager { public: static MemoryManager* GetSingleton(); };
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired);
-inline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 extern void BSTArrayBase_dtor(BSTArrayBase* self);
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -236,7 +227,7 @@ struct PathMessages {
     long refCount;
     MessageArray messages;
     static void operator delete(void* ptr) {
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
     }
 };
 

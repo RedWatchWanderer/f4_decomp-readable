@@ -39,20 +39,20 @@ int BGSFootstepManager_ProcessEvent(void* self, uint32_t* arEvent)
 // @f4 0x140e8f4d0  game/ai/BGSFootstepManager.cpp:99
 namespace ns_BGSFootstepManager_IsFootstepEvent {
 extern char ValidFootstepTags[];
-void BSTSetBase_GetIsElement_BSFixedString(void*, unsigned __int64);
+bool BSTSetBase_GetIsElement_BSFixedString(void*, unsigned __int64);
 
-void BGSFootstepManager_IsFootstepEvent(void*, unsigned __int64 arEvtC)
+bool BGSFootstepManager_IsFootstepEvent(void*, unsigned __int64 arEvtC)
 {
-	BSTSetBase_GetIsElement_BSFixedString(ValidFootstepTags, arEvtC + 8);
+	return BSTSetBase_GetIsElement_BSFixedString(ValidFootstepTags, arEvtC + 8);
 }
 }   // namespace ns_BGSFootstepManager_IsFootstepEvent
 
 // @f4 0x140e8f4f0  game/ai/BGSFootstepManager.cpp:107
 namespace ns_BGSFootstepManager_IsValidMidairFootstep {
 extern uint8_t ValidMidairTags;
-void* BSTSetBase_GetIsElement_BSFixedString(void*);
+bool BSTSetBase_GetIsElement_BSFixedString(void*);
 
-void* BGSFootstepManager_IsValidMidairFootstep(void) {
+bool BGSFootstepManager_IsValidMidairFootstep(void) {
     return BSTSetBase_GetIsElement_BSFixedString(&ValidMidairTags);
 }
 }   // namespace ns_BGSFootstepManager_IsValidMidairFootstep
@@ -85,8 +85,8 @@ extern unsigned char ValidFootstepTags_at_8[];
 
 uint32_t BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl(uint64_t apForm)
 {
-    const uint32_t value41 = reinterpret_cast<TESForm*>(apForm)->iFormFlags;
-    if ((static_cast<uint8_t>((value41 >> 5)) & 1) == 0) {
+    const uint32_t formFlags =reinterpret_cast<TESForm*>(apForm)->iFormFlags;
+    if ((static_cast<uint8_t>((formFlags >> 5)) & 1) == 0) {
         const uint64_t callResult261 = BSFixedString_QLength(apForm + 0x20);
         if (static_cast<uint32_t>(callResult261) != 0) {
             BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), apForm + 0x20, apForm + 0x20);
@@ -323,10 +323,6 @@ void BSTEventSource_BGSFootstepEvent_dtor(BSTEventSource_BGSFootstepEvent* objec
 }   // namespace ns_BSTEventSource_BGSFootstepEvent_dtor
 
 // @f4 0x140e8fdb0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class BGSFootstepManager;
 
@@ -338,10 +334,7 @@ void* ScalarDeletingDestructor(BGSFootstepManager* object, unsigned int flags)
 {
     BGSFootstepManager_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -1275,21 +1275,21 @@ struct hkbContext
 };
 
 hkbStateMachine* hkbBehaviorGraph_getNodeTemplate(ScriptRuntime* runtime, hkbStateMachine* frame);
-void hkbBehaviorGraph_setStateOfStateMachine(ScriptRuntime* runtime, hkbBehaviorGraph* stack, hkbStateMachine* frame,
+void hkbBehaviorGraph_setStateOfStateMachine(ScriptRuntime* runtime, hkbBehaviorGraph* plocalGraph, hkbStateMachine* frame,
                    uint32_t instruction, hkbContext* invocation,
                    bool allowCallbacks, bool allowTasks, bool resume);
 
 void BShkbUtils_SetStateOfStateMachine(hkbContext* arContext, hkbStateMachine* arStateMachine, int aiStateIDActivate)
 {
     ScriptRuntime* prootGraph = arContext->m_rootBehavior;
-    hkbBehaviorGraph* stack = arContext->m_behavior;
+    hkbBehaviorGraph* plocalGraph = arContext->m_behavior;
     if (!prootGraph)
         prootGraph = arContext->m_character->m_behaviorGraph;
 
     arContext->m_behavior = 0;
     hkbStateMachine* ptemplate = hkbBehaviorGraph_getNodeTemplate(prootGraph, arStateMachine);
-    hkbBehaviorGraph_setStateOfStateMachine(prootGraph, stack, ptemplate, aiStateIDActivate, arContext, true, true, true);
-    arContext->m_behavior = stack;
+    hkbBehaviorGraph_setStateOfStateMachine(prootGraph, plocalGraph, ptemplate, aiStateIDActivate, arContext, true, true, true);
+    arContext->m_behavior = plocalGraph;
     arContext->m_eventTriggeredTransition = false;
 }
 }   // namespace ns_BShkbUtils_SetStateOfStateMachine
@@ -3033,26 +3033,7 @@ int Find_LoadedBehavior_ArrayEqualFunctor_LoadedBehavior(SegmentedPointerArray* 
 
 // @f4 0x1417095e0  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_BShkbUtils {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -4744,46 +4725,23 @@ hkbAnimationBindingWithTriggers_Trigger::hkbAnimationBindingWithTriggers_Trigger
 
 // @f4 0x14170bb60  bsanimation/bsanimationgraphdata.h:67
 namespace ns_AnimationGraphData_WeightedClipData_ctor_BShkbUtils {
-namespace AnimationGraphData
-{
-struct WeightedClipData
-{
-    uint64_t ulIdentifier; // +0x0
-    char pad8[0x10];
-    uint32_t fPlaybackSpeed; // +0x18
-    uint32_t fWeight; // +0x1C
-    uint32_t fMotionWeight; // +0x20
-    uint32_t fTime; // +0x24
-    uint8_t bMirroredAnimation; // +0x28
-    uint8_t bClipInvalid; // +0x29
-    uint8_t bDynamicallyLoaded; // +0x2A
-};
-}
-
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t AnimationGraphData_WeightedClipData_ctor_BShkbUtils(uint64_t self, uint64_t arCopyClip)
 {
-    AnimationGraphData::WeightedClipData* pWeightedClipData = reinterpret_cast<AnimationGraphData::WeightedClipData*>(arCopyClip);
-    AnimationGraphData::WeightedClipData* pThis = reinterpret_cast<AnimationGraphData::WeightedClipData*>(self);
-    const uint64_t value1 = pWeightedClipData->ulIdentifier;
-    reinterpret_cast<uint64_t&>(pThis->ulIdentifier) = value1;
+    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(arCopyClip);
     BSFixedString_ctor_2((self + 8), (arCopyClip + 8));
     BSFixedString_ctor_2(self + 0x10, arCopyClip + 0x10);
-    const uint32_t value5 = pWeightedClipData->fPlaybackSpeed;
-    reinterpret_cast<uint32_t&>(pThis->fPlaybackSpeed) = value5;
-    const uint32_t value7 = pWeightedClipData->fWeight;
-    reinterpret_cast<uint32_t&>(pThis->fWeight) = value7;
-    const uint32_t value9 = pWeightedClipData->fMotionWeight;
-    reinterpret_cast<uint32_t&>(pThis->fMotionWeight) = value9;
-    const uint32_t value11 = pWeightedClipData->fTime;
-    reinterpret_cast<uint32_t&>(pThis->fTime) = value11;
-    const uint8_t value13 = pWeightedClipData->bMirroredAnimation;
-    pThis->bMirroredAnimation = static_cast<uint8_t>(static_cast<uint32_t>(value13));
-    const uint8_t value15 = pWeightedClipData->bClipInvalid;
-    pThis->bClipInvalid = static_cast<uint8_t>(static_cast<uint32_t>(value15));
-    const uint8_t value17 = pWeightedClipData->bDynamicallyLoaded;
-    pThis->bDynamicallyLoaded = static_cast<uint8_t>(static_cast<uint32_t>(value17));
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x18);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x1c);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x24);
+    const uint8_t mirroredAnimation = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x28);
+    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(mirroredAnimation));
+    const uint8_t clipInvalid = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x29);
+    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(clipInvalid));
+    const uint8_t dynamicallyLoaded = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x2a);
+    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(dynamicallyLoaded));
     return self;
 }
 }   // namespace ns_AnimationGraphData_WeightedClipData_ctor_BShkbUtils
@@ -5747,10 +5705,6 @@ bool CompileExpressionFunctor_operator_call_hkbStateMachine(void* unused, hkbCon
 }   // namespace ns_CompileExpressionFunctor_operator_call_hkbStateMachine
 
 // @f4 0x14170cee0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTTuple_BSFixedString_int_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5758,11 +5712,7 @@ void* BSTTuple_BSFixedString_int_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5830,11 +5780,6 @@ void* DeleteBSResourceAssetLoader(void* object, uint32_t flags) {
 
 // @f4 0x14170d010
 namespace ns_ClipAddingFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGraphInspectionFunctor@BShkbUtils@@)
 namespace BShkbUtils {
     class GraphInspectionFunctor {
@@ -5855,10 +5800,7 @@ void* ScalarDeletingDestructor(ClipAddingFunctor* object, unsigned int flags)
 {
     object->ClipAddingFunctor::~ClipAddingFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5866,11 +5808,6 @@ void* ScalarDeletingDestructor(ClipAddingFunctor* object, unsigned int flags)
 
 // @f4 0x14170d060
 namespace ns_CompileExpressionFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGraphInspectionFunctor@BShkbUtils@@)
 namespace BShkbUtils {
     class GraphInspectionFunctor {
@@ -5891,10 +5828,7 @@ void* ScalarDeletingDestructor(CompileExpressionFunctor* object, unsigned int fl
 {
     object->CompileExpressionFunctor::~CompileExpressionFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5965,8 +5899,6 @@ namespace BSResource
 }
 
 class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 class MemoryManager
 {
@@ -5975,11 +5907,7 @@ public:
 
     static void Free(void* apObject, bool abFlag)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(apObject, abFlag);
+        ::MemoryManager::Instance().Deallocate(apObject, abFlag);
     }
 
 protected:
@@ -6095,12 +6023,10 @@ uint32_t BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add(BSTObject
 {
     const uint64_t callResult1 = BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = self->Size;
-        return (value2 - 1);
+        return (self->Size - 1);
     }
     LoadedBehavior_ctor_BSLoadedBehavior_2(callResult1, arElem);
-    const uint32_t value3 = self->Size;
-    return (value3 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add
 
@@ -6141,12 +6067,10 @@ uint32_t BSTObjectArena_Add_AnimationGraphData(BSTObjectArena* self, uint64_t am
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_AnimationGraphData();
     if (callResult1 == 0) {
-        const uint32_t value2 = self->Size;
-        return (value2 - 1);
+        return (self->Size - 1);
     }
     AnimationGraphData_WeightedClipData_ctor_BShkbUtils(callResult1, amValue);
-    const uint32_t value3 = self->Size;
-    return (value3 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_AnimationGraphData
 
@@ -7676,7 +7600,7 @@ void* BSTObjectArenaScrapAlloc_Allocate(PoolAllocator* allocator, uint32_t size)
 
 // A growing pool of 48-byte items, allocated 32 at a time; emptied blocks are kept for reuse.
 struct BSTObjectArena {
-    PoolItem* Allocate();
+    PoolItem* Reserve();
 
     PoolAllocator allocator;
     void* pHead;
@@ -7690,7 +7614,7 @@ struct BSTObjectArena {
 
 // src: reasoned name (hands out the next free item of the arena)
 // Returns the next unused item, starting a new block when the current one is full.
-PoolItem* BSTObjectArena::Allocate()
+PoolItem* BSTObjectArena::Reserve()
 {
     if (!pCurr || pCurrAddPos == pCurr->items + 32) {
         PoolBlock* pallocAddr;

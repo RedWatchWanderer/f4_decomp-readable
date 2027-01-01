@@ -53,23 +53,16 @@ namespace ns_hkMatrix3d_isApproximatelyEqualSimd {
 // Havok/Common/Base/Math/Matrix/hkMatrix3d.cpp
 
 
-class hkMatrix3d
-{
-public:
-	bool isApproximatelyEqualSimd(const hkMatrix3d& t, const hkSimdDouble64& sZ) const;
-
-	hkVector4d m_col0;
-	hkVector4d m_col1;
-	hkVector4d m_col2;
-};
-
 static __forceinline __m128d hkAbsDouble(__m128d v)
 {
 	return _mm_castsi128_pd(_mm_srli_epi64(_mm_slli_epi64(_mm_castpd_si128(v), 1), 1));
 }
 
+}   // namespace ns_hkMatrix3d_isApproximatelyEqualSimd
+
 bool hkMatrix3d::isApproximatelyEqualSimd(const hkMatrix3d& t, const hkSimdDouble64& sZ) const
 {
+    using namespace ns_hkMatrix3d_isApproximatelyEqualSimd;
 	hkVector4d d0;
 	hkVector4d d1;
 	hkVector4d d2;
@@ -88,7 +81,7 @@ bool hkMatrix3d::isApproximatelyEqualSimd(const hkMatrix3d& t, const hkSimdDoubl
 	const int maskZW = _mm_movemask_pd(_mm_cmple_pd(maxDiff.m_quad.zw, sZ.m_real));
 	return ((maskXY | (maskZW << 2)) & 7) == 7;
 }
-}   // namespace ns_hkMatrix3d_isApproximatelyEqualSimd
+
 
 // @f4 0x141ab0c40  Havok/common/base/math/matrix/hkMatrix3d.cpp:165
 // src: PC_PDB_2019 0x141ab0c40
@@ -160,17 +153,7 @@ void transpose(hkMatrix3d* self)
 }
 
 // @f4 0x141ab1730  Havok/common/base/math/matrix/hkMatrix3d.cpp:68
-namespace ns_hkMatrix3d_setMul {
 
-
-struct hkMatrix3d
-{
-    hkVector4d m_col0;
-    hkVector4d m_col1;
-    hkVector4d m_col2;
-
-    void setMul(const hkMatrix3d& aTb, const hkMatrix3d& bTc);  // src: PC_PDB_2019 0x141ab1730
-};
 
 void hkMatrix3d::setMul(const hkMatrix3d& aTb, const hkMatrix3d& bTc)
 {
@@ -200,7 +183,7 @@ void hkMatrix3d::setMul(const hkMatrix3d& aTb, const hkMatrix3d& bTc)
         }
     }
 }
-}   // namespace ns_hkMatrix3d_setMul
+
 
 // @f4 0x141ab1e00  Havok/common/base/math/matrix/hkMatrix3d.cpp:74
 namespace ns_hkMatrix3d_changeBasis {
@@ -234,19 +217,7 @@ void hkMatrix3d::changeBasis(void* r)
 }   // namespace ns_hkMatrix3d_changeBasis
 
 // @f4 0x141ab1f20  Havok/common/base/math/matrix/hkMatrix3d.cpp:235
-namespace ns_hkMatrix3d_mul {
 
-
-class hkMatrix3d
-{
-public:
-	void setMul(const hkMatrix3d& a, const hkMatrix3d& b);
-	void mul(const hkMatrix3d& a);
-
-	hkVector4d m_col0;
-	hkVector4d m_col1;
-	hkVector4d m_col2;
-};
 
 // src: PC_PDB_2019 0x141ab1f20
 void hkMatrix3d::mul(const hkMatrix3d& a)
@@ -255,7 +226,7 @@ void hkMatrix3d::mul(const hkMatrix3d& a)
 	temp.setMul(*this, a);
 	*this = temp;
 }
-}   // namespace ns_hkMatrix3d_mul
+
 
 // @f4 0x141ab1ff0  Havok/common/base/math/matrix/hkMatrix3d.cpp:14
 namespace ns_hkMatrix3d_isOk {

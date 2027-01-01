@@ -16,19 +16,19 @@
 
 // @f4 0x140c62790  game/magic/LockEffect.cpp:49
 namespace ns_LockEffect_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of LockEffect.  src: RTTI
 extern const void* const LockEffect_vftable[];
 
-struct CombatInventoryItem {
+struct LockEffect {
     const void* const* vftable;
 
-    CombatInventoryItem* LockEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+    LockEffect* LockEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ActiveEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
+void ActiveEffect_ctor(LockEffect* self, Actor*, MagicItem*, EffectItem*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::LockEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+// src: RTTI - LockEffect constructor.
+LockEffect* LockEffect::LockEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ActiveEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = LockEffect_vftable;
@@ -77,7 +77,7 @@ void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
 }   // namespace ns_LockEffect_Instantiate
 
 // @f4 0x140c62880  game/magic/LockEffect.cpp:55
-struct Lock{char cBaseLevel;unsigned char field01;unsigned short field02;unsigned field04;void* pKey;unsigned char cFlags;void REFR_LOCK_SetLocked(bool);};struct Parent{Lock* TESObjectREFR_GetLock();Lock* TESObjectREFR_AddLock();void TESObjectREFR_AddLockChange();};struct Target{virtual void v0();virtual void v1();virtual Parent* GetTargetStatsObject();virtual bool MagicTargetIsActor();};struct Effect{void* field0;void* field8;void* field10;void* HitEffectController_pEffect;void* field20;void* field28;void* field30;void* field38;void* spSourceNode;void* pSpell;void* pEffect;Target* pTarget;void ActiveEffect_Dispel(bool);float ActiveEffect_GetMagnitude();void LockEffect_Start();};void Effect::LockEffect_Start(){Parent* parent=pTarget->GetTargetStatsObject();if(!parent || pTarget->MagicTargetIsActor())return;Lock* lock=parent->TESObjectREFR_GetLock();if(lock && (!(lock->cFlags&2)||(lock->cFlags&1))){ActiveEffect_Dispel(false);return;}lock=parent->TESObjectREFR_AddLock();lock->cBaseLevel=(char)ActiveEffect_GetMagnitude();lock->pKey=0;lock->cFlags=2;lock->REFR_LOCK_SetLocked(true);parent->TESObjectREFR_AddLockChange();}
+struct Lock{char cBaseLevel;unsigned char field01;unsigned short field02;unsigned field04;void* pKey;unsigned char cFlags;void REFR_LOCK_SetLocked(bool);};struct Parent{Lock* TESObjectREFR_GetLock();Lock* TESObjectREFR_AddLock();void TESObjectREFR_AddLockChange();};struct Target{virtual void v0();virtual void v1();virtual Parent* GetTargetStatsObject();virtual bool MagicTargetIsActor();};struct Effect{void* field0;void* field8;void* field10;void* HitEffectController_pEffect;void* field20;void* field28;void* field30;void* field38;void* spSourceNode;void* pSpell;void* pEffect;Target* pTarget;void ActiveEffect_Dispel(bool);float ActiveEffect_GetMagnitude();void LockEffect_Start();};void Effect::LockEffect_Start(){Parent* ptarget=pTarget->GetTargetStatsObject();if(!ptarget || pTarget->MagicTargetIsActor())return;Lock* plock=ptarget->TESObjectREFR_GetLock();if(plock && (!(plock->cFlags&2)||(plock->cFlags&1))){ActiveEffect_Dispel(false);return;}plock=ptarget->TESObjectREFR_AddLock();plock->cBaseLevel=(char)ActiveEffect_GetMagnitude();plock->pKey=0;plock->cFlags=2;plock->REFR_LOCK_SetLocked(true);ptarget->TESObjectREFR_AddLockChange();}
 
 // @f4 0x140c62930  game/magic/LockEffect.cpp:35
 namespace ns_CheckLockEffectTarget {
@@ -216,10 +216,7 @@ void* ScalarDeletingDestructor(LockEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

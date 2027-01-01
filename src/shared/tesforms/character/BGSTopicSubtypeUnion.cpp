@@ -133,9 +133,9 @@ uint32_t BGSTopicSubtypeUnion_SetTopic(BGSTopicSubtypeUnion* self, TESTopic* apT
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + 0x4) = 0;
         return 0;
     }
-    const uint32_t value2 = apTopic->iFormID;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + 0x4) = value2;
-    return value2;
+    const uint32_t formID = apTopic->iFormID;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + 0x4) = formID;
+    return formID;
 }
 
 // @f4 0x1405a0f70  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:67
@@ -374,8 +374,7 @@ void BGSTopicSubtypeUnion_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self, 4, 4, 0);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
     if (value2 == 0) {
-        const uint32_t value3 = reinterpret_cast<BGSTopicSubtypeUnion*>(self)->uiSpecificTopicID;
-        BGSSaveGameBuffer_SaveFormID(apSaveGameBuffer, value3, 0);
+        BGSSaveGameBuffer_SaveFormID(apSaveGameBuffer, *reinterpret_cast<const uint32_t*>(self + 0x4), 0);
         return;
     }
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self + 0x4, 4, 4, 0);

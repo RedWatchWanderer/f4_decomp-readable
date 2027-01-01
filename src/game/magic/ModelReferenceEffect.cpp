@@ -528,7 +528,7 @@ protected:
 
 private:
     RefAttachTechniqueInput HitEffectArtData;
-    BGSLoadGameSubBuffer LoadedDataSubBuffer;
+    BGSLoadGameSubBuffer HitEffectArtData_TechniqueSuffix;
     BGSArtObject* pArtObject;
     NiPointer<BGSArtObjectCloneTask> spCloneTask;
     NiPointer<NiAVObject> spArtObject3D;
@@ -1600,8 +1600,8 @@ bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, BSTS
             Object5* value5 = (Object5*)sptarget;
             BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->pPtr->m68, &sptarget->m38);
             NiRefObject* sub = (NiRefObject*)&value5->m20;
-            long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result4 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }
@@ -1643,13 +1643,10 @@ struct ModelReferenceEffect {
 };
 
 extern "C" {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BGSLoadFormBuffer_vftable[];
 extern void* AnimationStreamLoadGame_vftable[];
 }
 
-void MemoryManager_UpdateInitState(void* allocator, void* state);
 void BGSLoadGameBuffer_ctor(LoadBuffer* buffer);
 void BGSLoadFormData_ctor(BGSLoadFormData* sub);
 void BGSLoadGameSubBuffer_CreateLoadFormData(void** slot, LoadBuffer* buffer, int flags);
@@ -1683,9 +1680,7 @@ void ModelReferenceEffect::RestoreLoadedAnimationData()
     }
 
     void* oldBuffer = *bufferSlot;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, false);
+    MemoryManager::Instance().Deallocate(oldBuffer, false);
     *bufferSlot = 0;
 }
 }   // namespace ns_ModelReferenceEffect_RestoreLoadedAnimationData
@@ -2024,13 +2019,9 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ITempEffectFactory_vftable[];
 extern unsigned char ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ConcreteTempEffectFactory_ModelReferenceEffect_9_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
@@ -2039,11 +2030,7 @@ void* ConcreteTempEffectFactory_ModelReferenceEffect_9_scalar_deleting_dtor(Obje
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2051,11 +2038,6 @@ void* ConcreteTempEffectFactory_ModelReferenceEffect_9_scalar_deleting_dtor(Obje
 
 // @f4 0x140c76bf0
 namespace ns_ModelReferenceEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ModelReferenceEffect;
 
 void ModelReferenceEffect_dtor(ModelReferenceEffect* object);  // ModelReferenceEffect's destructor
@@ -2066,10 +2048,7 @@ void* ScalarDeletingDestructor(ModelReferenceEffect* object, unsigned int flags)
 {
     ModelReferenceEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2077,19 +2056,11 @@ void* ScalarDeletingDestructor(ModelReferenceEffect* object, unsigned int flags)
 
 // @f4 0x140c76c50  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_ModelReferenceEffect_9_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void ModelReferenceEffect_ctor(void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void ConcreteTempEffectFactory_ModelReferenceEffect_9_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 216, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(216, 0, false);
     if (result != 0) {
         ModelReferenceEffect_ctor(result);
     }
@@ -2101,9 +2072,8 @@ namespace ns_ReferenceEffect_GetClearWhenCellIsUnloaded {
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ReferenceEffect_GetClearWhenCellIsUnloaded(ReferenceEffect* self)
 {
-    ReferenceEffectController* value1 = self->pController;
-    if (value1 != 0) {
-        return value1->GetClearWhenCellIsUnloaded();
+    if (self->pController != 0) {
+        return self->pController->GetClearWhenCellIsUnloaded();
     }
     return true;
 }
@@ -2113,9 +2083,8 @@ bool ReferenceEffect_GetClearWhenCellIsUnloaded(ReferenceEffect* self)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ReferenceEffect_GetManagerHandlesSaveLoad(ReferenceEffect* self)
 {
-    ReferenceEffectController* value1 = self->pController;
-    if (value1 != 0) {
-        return value1->GetManagerHandlesSaveLoad();
+    if (self->pController != 0) {
+        return self->pController->GetManagerHandlesSaveLoad();
     }
     return true;
 }

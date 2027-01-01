@@ -402,11 +402,6 @@ uint32_t VATSCameraState_lambda_553c362c_operator_call(Functor* self, Form** arE
 
 // @f4 0x1412575a0
 namespace ns_VATSCameraState_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-
 struct VATSCameraState
 {
 	void** pVtable;
@@ -424,9 +419,7 @@ VATSCameraState* VATSCameraState_scalar_deleting_dtor(VATSCameraState* apThis, u
 	apThis->pVtable = BSInputEventUser_vftable;
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

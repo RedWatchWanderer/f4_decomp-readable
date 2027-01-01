@@ -401,7 +401,7 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
 {
     Scaleform_MemoryHeapMH* value2;
     Object3* value8;
-    Object4* result7;
+    Object4* grEq;
     Object5* sub;
     void* value24;
 
@@ -428,8 +428,8 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
     {
         value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
         ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
-        result7 = Scaleform_RadixTree_FindGrEq_HeapMH((uint8_t*)Scaleform_HeapMH_GlobalRootMH + 0x48, ptr);
-        sub = (Object5*)(((uintptr_t)result7->pHeap) & 0xfffffffffffffffc);
+        grEq = Scaleform_RadixTree_FindGrEq_HeapMH((uint8_t*)Scaleform_HeapMH_GlobalRootMH + 0x48, ptr);
+        sub = (Object5*)(((uintptr_t)grEq->pHeap) & 0xfffffffffffffffc);
         ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
 
         if (sub->mc0 != 0)
@@ -437,7 +437,7 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
             ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&sub->m98);
             value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
             ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
-            Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, result7, ptr, true);
+            Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, grEq, ptr, true);
             ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
             ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&sub->m98);
         }
@@ -445,7 +445,7 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
         {
             value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
             ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
-            Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, result7, ptr, true);
+            Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, grEq, ptr, true);
             ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
         }
         value24 = sub;
@@ -484,27 +484,6 @@ extern "C" void Scaleform_MemoryHeapMH_FreeSysDirect(void* a, void* ptr, void* s
 }   // namespace ns_Scaleform_MemoryHeapMH_FreeSysDirect
 
 // @f4 0x142039d10  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:184
-namespace Scaleform
-{
-namespace HeapMH
-{
-struct AllocEngineMH
-{
-    char pad0[0x230];
-    unsigned __int64 Footprint; // +0x230
-};
-}
-}
-
-namespace Scaleform
-{
-struct MemoryHeapMH
-{
-    char pad0[0xC8];
-    uint64_t pEngine; // +0xC8
-};
-}
-
 class CriticalSectionGuard {
     CRITICAL_SECTION* lock_;
 public:
@@ -515,9 +494,8 @@ public:
 uint64_t Scaleform_MemoryHeapMH_GetFootprint(uint64_t self)
 {
     CriticalSectionGuard lockGuard(reinterpret_cast<CRITICAL_SECTION*>(self + 0x98));
-    const uint64_t value291 = reinterpret_cast<Scaleform::MemoryHeapMH*>(self)->pEngine;
-    const uint64_t value391 = reinterpret_cast<Scaleform::HeapMH::AllocEngineMH*>(value291)->Footprint;
-    return value391;
+    const uint64_t engine = *reinterpret_cast<const uint64_t*>(self + 0xc8);
+    return *reinterpret_cast<const uint64_t*>(engine + 0x230);
 }
 
 // @f4 0x142039da0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:1036

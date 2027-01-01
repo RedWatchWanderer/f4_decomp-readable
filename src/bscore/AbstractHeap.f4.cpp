@@ -142,8 +142,8 @@ void *AbstractHeap::BaseAllocate(size_t auiSize, size_t auiAlignment, bool abSpl
             do {
                 for (HeapBlockFreeHead *root = HeapBlockFreeHead_TreeSearch(*trees, auiSize); root && !entry;
                      root = HeapBlockFreeHead_GetSuccessor(root)) {
-                    size_t best = size_t(-1);
-                    for (HeapBlock *pblock = root; pblock && best; pblock = pblock->pNextFree) {
+                    size_t uibestScore = size_t(-1);
+                    for (HeapBlock *pblock = root; pblock && uibestScore; pblock = pblock->pNextFree) {
                         char *data, *blockEnd, *start;
                         this->addresses(pblock, auiAlignment, data, blockEnd, start);
                         char *end = start + auiSize;
@@ -156,8 +156,8 @@ void *AbstractHeap::BaseAllocate(size_t auiSize, size_t auiAlignment, bool abSpl
                             waste = (start - sizeof(HeapBlock)) - data;
                         if (pblock == root)
                             ++waste;
-                        if (waste < best) {
-                            best = waste;
+                        if (waste < uibestScore) {
+                            uibestScore = waste;
                             entry = pblock;
                         }
                     }

@@ -567,15 +567,12 @@ uint64_t DoorTeleportData_GetTeleportSpace();
 
 uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t self, BGSWorldLocation* arOutTeleportWorld)
 {
-    DoorTeleportData* pThis = reinterpret_cast<DoorTeleportData*>(self);
     const uint64_t callResult1 = DoorTeleportData_GetTeleportSpace();
-    const uint32_t value2 = reinterpret_cast<const uint32_t&>(pThis->position.x);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xc);
     arOutTeleportWorld->pSpace = reinterpret_cast<TESForm*>(callResult1);
     *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.x) = value2;
-    const uint32_t value5 = reinterpret_cast<const uint32_t&>(pThis->position.y);
-    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.y) = value5;
-    const uint32_t value7 = reinterpret_cast<const uint32_t&>(pThis->position.z);
-    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.z) = value7;
+    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.y) = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.z) = *reinterpret_cast<const uint32_t*>(self + 0x14);
     return callResult1;
 }
 
@@ -718,12 +715,12 @@ void DoorTeleportData_SetConnectedCellsPublic(uint64_t self, uint64_t apDoorRef,
                 TESObjectCELL_SetWarnToLeave(callResult311, 0);
             }
         }
-        const uint64_t value791 = reinterpret_cast<const uint64_t&>(reinterpret_cast<TESObjectREFR*>(apDoorRef)->pParentCell);
-        if (value791 != 0) {
-            const uint64_t callResult941 = TESObjectCELL_GetOwner(value791);
+        const uint64_t parentCell =reinterpret_cast<const uint64_t&>(reinterpret_cast<TESObjectREFR*>(apDoorRef)->pParentCell);
+        if (parentCell != 0) {
+            const uint64_t callResult941 = TESObjectCELL_GetOwner(parentCell);
             if (callResult941 != 0) {
-                TESObjectCELL_SetTempPublic(value791, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abIsPublic))));
-                TESObjectCELL_SetWarnToLeave(value791, 0);
+                TESObjectCELL_SetTempPublic(parentCell, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abIsPublic))));
+                TESObjectCELL_SetWarnToLeave(parentCell, 0);
             }
         }
     }

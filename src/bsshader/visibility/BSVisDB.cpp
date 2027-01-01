@@ -53,13 +53,8 @@ void* BSPrecomputedVisibility_BSVisDB_NameContext_ctor(char* apThis, const char*
 namespace ns_BSPrecomputedVisibility_BSVisDB_DBTraits_Create {
 // BSPrecomputedVisibility::BSVisDB::DBTraits::Create  // src: PDB 1.10.155
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" __declspec(thread) int etMemContextS;
 
-extern void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned int align, bool aligned) throw(); // MemoryManager::Allocate
-extern void MemoryManager_Deallocate(void* cbuffer, void* p, bool freeMem) throw(); // MemoryManager::Deallocate
-extern void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence) throw(); // MemoryManager::UpdateInitState
 extern unsigned int BSIOStreamTraits_Read(void* traits, void* buffer, unsigned int size) throw(); // BSIOStreamTraits::Read
 extern void BSIStream_ctor_BSTSmartPointer(void* instream, void* arspStream, bool a3) throw(); // BSIStream::BSIStream
 extern void BSIStream_dtor(void* instream) throw(); // BSIStream::~BSIStream
@@ -103,26 +98,15 @@ void BSPrecomputedVisibility_BSVisDB_DBTraits_Create(
             void* cellVisData = nullptr;
             unsigned int uisize = instream.spStream != nullptr ? instream.spStream->uiTotalSize : 0;
 
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-
-            void* tome = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uisize, 0x10, true);
+            void* tome = MemoryManager::Instance().Allocate(uisize, 0x10, true);
 
             if (BSIOStreamTraits_Read(&instream.spStream, tome, uisize) == uisize) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-
-                void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x10, 0, false);
+                void* mem = MemoryManager::Instance().Allocate(0x10, 0, false);
                 cellVisData = mem != nullptr ? BSPrecomputedVisibility_CellVisibilityData_ctor(mem) : nullptr;
                 BSTSmartPointer_operator_assign_BSVisDB(arpResult, cellVisData);
                 BSPrecomputedVisibility_CellVisibilityData_SetUmbraTome(*arpResult, tome);
             } else {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, tome, true);
+                MemoryManager::Instance().Deallocate(tome, true);
             }
         }
         BSIStream_dtor(&instream);
@@ -135,10 +119,6 @@ void BSPrecomputedVisibility_BSVisDB_DBTraits_Create(
 // @f4 0x1427b66c0  bsshader/visibility/BSVisDB.cpp:53
 namespace ns_BSPrecomputedVisibility_BSVisDB_DBTraits_Destroy {
 extern "C" void BSPrecomputedVisibility_CellVisibilityData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
     volatile long uiRefCount;
@@ -155,10 +135,7 @@ extern "C" void BSPrecomputedVisibility_BSVisDB_DBTraits_Destroy(RefCounted** ar
         return;
     }
     BSPrecomputedVisibility_CellVisibilityData_dtor(obj);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+    MemoryManager::Instance().Deallocate(obj, false);
 }
 }   // namespace ns_BSPrecomputedVisibility_BSVisDB_DBTraits_Destroy
 
@@ -1169,14 +1146,10 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
 
 extern uint32_t BSResource_REntryCache_deadbeef_BSPrecomputedVisibility;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern BSResource::Entry* BSResource_REntryCache_Create_BSPrecomputedVisibility(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_BSPrecomputedVisibility(void* self);
 extern BSResource::Entry** BSResource_REntryCache_Search_BSPrecomputedVisibility(void* self, const BSResource::ID& arID, void* sentinel);
-extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
-extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
 extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
@@ -1308,10 +1281,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            Entry* e = (Entry*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Entry), 0, false);
+            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -1347,9 +1317,6 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
 // @f4 0x1427b6f50  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_fdd9da55 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
@@ -1398,9 +1365,7 @@ public:
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct DAP {};
@@ -2407,9 +2372,7 @@ void BSFixedString_ctor_2(void*, void*);
 
 void* BSResource_EntryDBTraits_CArgs_ctor_BSPrecomputedVisibility_BSVisDB_BSVisDB(void* apArg1, void* arRhs)
 {
-    void* ptr1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    void* ptr2 = reinterpret_cast<uint8_t*>(arRhs) + 8;
-    BSFixedString_ctor_2(ptr1, ptr2);
+    BSFixedString_ctor_2(reinterpret_cast<uint8_t*>(apArg1) + 8, reinterpret_cast<uint8_t*>(arRhs) + 8);
     return apArg1;
 }
 
@@ -2654,13 +2617,7 @@ struct ResourcePointer
     ResourcePointer& BSTSmartPointer_operator_assign_BSVisDB(BSPrecomputedVisibility_CellVisibilityData* replacement);
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSPrecomputedVisibility_CellVisibilityData_dtor(BSPrecomputedVisibility_CellVisibilityData* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, uint32_t options);
 
 ResourcePointer& ResourcePointer::BSTSmartPointer_operator_assign_BSVisDB(BSPrecomputedVisibility_CellVisibilityData* apRhs)
 {
@@ -2676,11 +2633,7 @@ ResourcePointer& ResourcePointer::BSTSmartPointer_operator_assign_BSVisDB(BSPrec
         if (previous && !_InterlockedDecrement(&previous->uiRefCount))
         {
             BSPrecomputedVisibility_CellVisibilityData_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return *this;
@@ -2692,9 +2645,7 @@ void BSFixedString_operator_assign(void*, void*);
 
 void* BSResource_EntryDBTraits_CArgs_operator_assign_BSPrecomputedVisibility(void* apArg1, void* arRhs)
 {
-    void* ptr1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    void* ptr2 = reinterpret_cast<uint8_t*>(arRhs) + 8;
-    BSFixedString_operator_assign(ptr1, ptr2);
+    BSFixedString_operator_assign(reinterpret_cast<uint8_t*>(apArg1) + 8, reinterpret_cast<uint8_t*>(arRhs) + 8);
     return apArg1;
 }
 
@@ -2702,12 +2653,6 @@ void* BSResource_EntryDBTraits_CArgs_operator_assign_BSPrecomputedVisibility(voi
 namespace ns_BSResource_EntryDB_scalar_deleting_dtor_BSPrecomputedVisibility {
 // The engine heap manager (an incomplete type: only its address is taken).
 struct HeapManager;
-
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void MemoryManager_Deallocate(HeapManager* manager, void* block, bool aligned);
 
 struct PooledObject
 {
@@ -2722,19 +2667,13 @@ PooledObject* PooledObject::BSResource_EntryDB_scalar_deleting_dtor_BSPrecompute
 {
     BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_dtor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
 }   // namespace ns_BSResource_EntryDB_scalar_deleting_dtor_BSPrecomputedVisibility
 
 // @f4 0x1427b8720
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSPrecomputedVisibility(void* apArg1, int apArg2)
@@ -2742,11 +2681,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSPrecomputedVisibilit
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3368,7 +3303,6 @@ void BSTObjectArena::BSTObjectArena_ClearFront_BSPrecomputedVisibility(bool abFr
 
 // @f4 0x1427b90e0  bsresource/bsresourceentrycache.h:770
 namespace ns_BSResource_REntryCache_Create_BSPrecomputedVisibility {
-struct MemoryManager;
 struct Triple
 {
     uint32_t uiFile;
@@ -3395,20 +3329,12 @@ struct ExtendedRecord
     EntryStorage entries;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 ID* BSResource_EntryBase_ctor_BSResourceEntryDB(ID* header, const Triple& coordinates);
 
 ExtendedRecord* BSResource_REntryCache_Create_BSPrecomputedVisibility(const void*, const Triple& arID)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
     ExtendedRecord* record = static_cast<ExtendedRecord*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ExtendedRecord), 0, false));
+        MemoryManager::Instance().Allocate(sizeof(ExtendedRecord), 0, false));
     if (record)
     {
         BSResource_EntryBase_ctor_BSResourceEntryDB(&record->header, arID);

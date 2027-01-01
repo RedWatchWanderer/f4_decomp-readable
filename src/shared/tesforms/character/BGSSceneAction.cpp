@@ -27,6 +27,7 @@
 #include "types/BSInputEnableLayer.h"
 #include "shared/BGSSceneAction.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "MemoryManager.h"
 
 // @f4 0x140597410  shared/tesforms/character/BGSSceneAction.cpp:29
 namespace ns_BGSSceneAction_CreateAction {
@@ -218,9 +219,9 @@ bool BGSSceneAction::Load(TESFile* apFile)
         case CHUNK_NAM0:
             break;
         case CHUNK_ALID: {
-            uint32_t actorID;
-            result = apFile->GetChunkData(&actorID, 4);
-            iActorID = actorID;
+            uint32_t iid;
+            result = apFile->GetChunkData(&iid, 4);
+            iActorID = iid;
             break;
         }
         case CHUNK_FNAM:
@@ -352,11 +353,11 @@ extern void BGSLoadGameBuffer_LoadDataEndian(void* a3, uint8_t* out, uint32_t a,
 
 // src: reasoned from disassembly
 void BGSSceneAction_LoadGame(Obj* obj, int unused, void* apLoadGameBuffer) {
-    uint8_t v;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &v, 1, 1);
-    obj->bit0 = v;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &v, 1, 1);
-    obj->bit1 = v;
+    uint8_t btemp;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &btemp, 1, 1);
+    obj->bit0 = btemp;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &btemp, 1, 1);
+    obj->bit1 = btemp;
 }
 
 // @f4 0x140597830  shared/tesforms/character/BGSSceneAction.cpp:212
@@ -1084,14 +1085,6 @@ BGSSceneActionPackage::~BGSSceneActionPackage() {
 
 // @f4 0x140598080
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneActionDialogue {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA
 {
     void* Key;
@@ -1106,9 +1099,7 @@ BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* BSTScatterTableEntry_BG
     pNext = 0;
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1116,13 +1107,7 @@ BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* BSTScatterTableEntry_BG
 
 // @f4 0x1405980d0
 namespace ns_BGSSceneActionDialogue_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSSceneActionDialogue_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSSceneActionDialogue_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1130,9 +1115,7 @@ void* BGSSceneActionDialogue_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSSceneActionDialogue_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1143,14 +1126,10 @@ namespace ns_BGSSceneActionNPCResponseDialogue_scalar_deleting_dtor {
 // Unnamed engine helpers called by this routine.
 extern "C" void BSTArrayBase_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, int);
 
 // Engine globals: the base-class vtable and the scene-action registration lists.
 extern "C" {
 extern void* BGSSceneAction_vftable;   // src: RTTI, BGSSceneAction vtable
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct BGSSceneActionNPCResponseDialogue {
@@ -1169,10 +1148,7 @@ void* BGSSceneActionNPCResponseDialogue_scalar_deleting_dtor(BGSSceneActionNPCRe
     BSTArrayHeapAllocator_dtor(&self->items);
     self->vtable = &BGSSceneAction_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1191,11 +1167,7 @@ struct BGSSceneActionPackage
     int PackagesA_iSize; // +0x38
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSSceneAction_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BGSSceneActionPackage*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1212,11 +1184,7 @@ BGSSceneActionPackage* BGSSceneActionPackage_scalar_deleting_dtor(BGSSceneAction
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1224,13 +1192,7 @@ BGSSceneActionPackage* BGSSceneActionPackage_scalar_deleting_dtor(BGSSceneAction
 
 // @f4 0x140598250
 namespace ns_BGSSceneActionRadio_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSSceneAction_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSSceneActionRadio_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1239,12 +1201,7 @@ void* BGSSceneActionRadio_scalar_deleting_dtor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

@@ -299,18 +299,12 @@ struct Item {
 extern Item* SparseFullNameMap_pTable;
 extern uint64_t SparseFullNameMap_uiSize;
 extern uint32_t SparseFullNameMap_uiLastFree;
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLocalizedString(void*, void*);
 void BSFixedStringCS_dtor(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 static inline void FreeMemory(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void TESFullName_ClearSparseFullNames()
@@ -525,10 +519,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESForm_BGSLocalizedStrin
 
 // @f4 0x140159e30  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESForm_BGSLocalizedString {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 struct BGSLocalizedString {
     uint64_t StringData;
 };
@@ -569,10 +559,7 @@ void BSTScatterTableBase_KillTable_TESForm_BGSLocalizedString(HashMap* map, Hash
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* block = map->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(block, false);
+            MemoryManager::Instance().Deallocate(block, false);
             map->capacity = 0;
             map->entries = 0;
         }
@@ -736,16 +723,9 @@ void* BGSLocalizedString_ctor_TESFullName(void* apThis)
 namespace ns_BSTScatterTableBase_dtor_TESForm_BGSLocalizedString {
 struct StringEntry;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
-
 inline void ReleaseStorage(void* storage)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+    MemoryManager::Instance().Deallocate(storage, false);
 }
 
 struct BGSLocalizedString
@@ -817,11 +797,7 @@ struct BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString
     void* pNext;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 void BSFixedStringCS_dtor(FixedString* name);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* BSTScatterTableEntry_scalar_deleting_dtor_TESForm_BGSLocalizedString(BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* binding, uint32_t flags)
 {
@@ -829,9 +805,7 @@ BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* BSTScatterTableEntry_scalar
     BSFixedStringCS_dtor(&binding->Value);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, binding, false);
+        MemoryManager::Instance().Deallocate(binding, false);
     }
     return binding;
 }
@@ -839,26 +813,6 @@ BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* BSTScatterTableEntry_scalar
 
 // @f4 0x14015a490  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BGSLocalizedString {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<TESForm*, BGSLocalizedString>: one slot of the hash table.
 struct TESFormBGSLocalizedStringEntry {
     void* key;
@@ -875,7 +829,7 @@ struct TESFormBGSLocalizedStringEntryAllocator {
 // Allocates the entry block for count entries.
 void* TESFormBGSLocalizedStringEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TESForm_BGSLocalizedString(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(TESFormBGSLocalizedStringEntry), 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * sizeof(TESFormBGSLocalizedStringEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BGSLocalizedString
 
@@ -894,21 +848,9 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString(
 
 // @f4 0x14015a550  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BGSLocalizedString {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 void BSTScatterTableHeapAllocator_Deallocate_TESForm_BGSLocalizedString(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BGSLocalizedString
 
@@ -1048,9 +990,9 @@ BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* BSTScatterTableKernel::BSTS
 {
     BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1117,11 +1059,6 @@ void* BSTScatterTableEntry_QValue_TESForm_BGSLocalizedString(UnkObject* self) {
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -1141,10 +1078,7 @@ void BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -1164,10 +1098,7 @@ void BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString(unsigned char* table)
                 BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString

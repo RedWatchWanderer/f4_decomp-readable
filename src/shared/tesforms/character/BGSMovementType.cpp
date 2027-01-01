@@ -24,6 +24,7 @@
 #include "layout/BSTScatterTableKernel_BSFixedString_BGSMovementType.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "MemoryManager.h"
 
 // @f4 0x14056c7c0  shared/tesforms/character/BGSMovementType.cpp:48
 namespace ns_BGSMovementType_ctor {
@@ -956,10 +957,6 @@ ConcreteFormFactory<BGSMovementType, 131>::~ConcreteFormFactory()
 
 // @f4 0x14056d850
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSMovementType {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSMovementType(void* apArg1, int apArg2)
@@ -968,11 +965,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSMovementType(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -980,11 +973,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSMovementType(void* apArg1, in
 
 // @f4 0x14056d8b0
 namespace ns_ConcreteFormFactory_BGSMovementType_131_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void IFormFactory_dtor(void* factory);
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 
@@ -1012,11 +1000,7 @@ MovementTypeFactory* MovementTypeFactory::ConcreteFormFactory_BGSMovementType_13
     this->ConcreteFormFactory::~ConcreteFormFactory();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1024,11 +1008,6 @@ MovementTypeFactory* MovementTypeFactory::ConcreteFormFactory_BGSMovementType_13
 
 // @f4 0x14056d920
 namespace ns_ConcreteObjectFormFactory_BGSMovementType_131_91_5_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSMovementType (form type 0x83).
 struct BGSMovementTypeFormFactory {
     const void* vtable;
@@ -1045,9 +1024,7 @@ BGSMovementTypeFormFactory* ConcreteObjectFormFactory_BGSMovementType_ScalarDele
     IFormFactory_UnregisterFormFactory(0x83);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -1055,13 +1032,7 @@ BGSMovementTypeFormFactory* ConcreteObjectFormFactory_BGSMovementType_ScalarDele
 
 // @f4 0x14056d990
 namespace ns_BGSMovementType_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSMovementType_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSMovementType_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1069,9 +1040,7 @@ void* BGSMovementType_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMovementType_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1087,14 +1056,9 @@ template void BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKern
 
 // @f4 0x14056da90  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMovementType_131_Create {
-class MemoryManager;
 class BGSMovementType;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSMovementType* BGSMovementType_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1111,12 +1075,9 @@ public:
 BGSMovementType* ConcreteFormFactory<BGSMovementType, static_cast<ENUM_FORM_ID>(131)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0xa0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BGSMovementType_ctor(storage);
     }

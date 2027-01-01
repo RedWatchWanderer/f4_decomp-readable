@@ -529,9 +529,9 @@ extern unsigned int AIProcess_eCurrentGameMonth;
 
 void AIProcess::ComputeLastTimeProcessed()
 {
-	float v0 = AIProcess_fCurrentGameHour;
+	float currentGameHour = AIProcess_fCurrentGameHour;
 	fTimeAdjustmentsMade = 0;
-	fHourLastProcessed = v0;
+	fHourLastProcessed = currentGameHour;
 	unsigned int v1 = AIProcess_cCurrentGameDay;
 	iDateLastProcessed = (((AIProcess_iCurrentGameYear << 4) | AIProcess_eCurrentGameMonth) << 9) | v1;
 }
@@ -1645,9 +1645,9 @@ extern float AITimer_fTimer;
 
 void AIProcess::SetCombatDelayTimer(float afvalue)
 {
-	float v0 = AITimer_fTimer;
+	float timer = AITimer_fTimer;
 	fCombatDelayTimer_fTargetTime = afvalue;
-	fCombatDelayTimer_fStartTime = v0;
+	fCombatDelayTimer_fStartTime = timer;
 }
 }   // namespace ns_AIProcess_SetCombatDelayTimer
 
@@ -1974,7 +1974,7 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
     bool v1;
     int v2;
     int v3;
-    uint8_t *v5;
+    uint8_t *commandPackage;
 
     uint8_t *this_00 = (uint8_t *)AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
     if (this_00 == nullptr) {
@@ -2025,8 +2025,8 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
             if (v1) {
                 ((TESObjectREFR *)(a1))->SetCurrentSceneActionComplete((SCENE_ACTION_TYPE)(1));
             }
-            v5 = ((uint8_t *)(((AIProcess *)(self))->GetCommandPackage()));
-            if (this_00 != v5) {
+            commandPackage = ((uint8_t *)(((AIProcess *)(self))->GetCommandPackage()));
+            if (this_00 != commandPackage) {
                 if ((self[0xde] & 0x20) != 0) {
                     return;
                 }
@@ -2516,16 +2516,8 @@ uint32_t AIProcess::AIProcess_GetPackageIdleDone() const
 
 // @f4 0x140e2ae10  game/ai/AIProcess.cpp:2052
 namespace ns_AIProcess_ClearAcquireList {
-struct MemoryManager {
-  void UpdateInitState(unsigned *);
-  void Deallocate(void *, bool);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 inline void FreeStorage(void *object) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(object, false);
+  MemoryManager::Instance().Deallocate(object, false);
 }
 struct ExtraDataList {
   long uiRefCount;
@@ -2628,17 +2620,10 @@ void AIProcess_SetFollower(uint8_t* fields, bool abFlag) {
 
 // @f4 0x140e2b400  game/ai/AIProcess.cpp:2089
 namespace ns_AIProcess_ClearObjectFromAcquireList_TESObjectREFR {
-struct MemoryManager {
-  void UpdateInitState(unsigned *);
-  void Deallocate(void *, bool);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence, BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(unsigned *, TESObjectREFR *);
 inline void FreeStorage(void *object) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(object, false);
+  MemoryManager::Instance().Deallocate(object, false);
 }
 struct ExtraDataList {
   long uiRefCount;
@@ -3309,12 +3294,10 @@ void AIProcess_ModTrackedDamage(layout::AIProcess* self, uint64_t apAggressor, f
     if (apAggressor == 0) {
         return;
     }
-    const uint64_t value1 = TESObjectREFR_pPlayerRefr;
-    if (apAggressor != value1) {
+    if (apAggressor != TESObjectREFR_pPlayerRefr) {
         return;
     }
-    const float value2 = self->fTrackedDamage;
-    self->fTrackedDamage = (afAmount + value2);
+    self->fTrackedDamage = (afAmount + self->fTrackedDamage);
 }
 }   // namespace ns_AIProcess_ModTrackedDamage
 
@@ -3765,7 +3748,7 @@ public:
 // src: PC_PDB_2019 0x140e2cc80
 bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
 {
-    bool result = true;
+    bool bresult = true;
 
     if (apActor != nullptr)
     {
@@ -3775,11 +3758,11 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
             if (UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QMultiActivateMenu()))
             {
                 Actor_StopMoving(apActor, 1.0f);
-                result = false;
+                bresult = false;
             }
         }
 
-        if (result)
+        if (bresult)
         {
             if (apActor != TESObjectREFR_pPlayerRefr)
             {
@@ -3788,14 +3771,14 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
                     if (TESPackage_QInterruptOverrideType(apPackage) != PIO_COMBAT)
                     {
                         int packType = (int)((LocalTESPackage*)apPackage)->kind;
-                        result = ((packType - 0x1a) == 0) || ((packType - 0x1a) == 0x10);
+                        bresult = ((packType - 0x1a) == 0) || ((packType - 0x1a) == 0x10);
                     }
                 }
             }
         }
     }
 
-    return result;
+    return bresult;
 }
 }   // namespace ns_AIProcess_CanProcessPackage
 
@@ -3917,8 +3900,8 @@ void AIProcess::ResetTarget(Actor* apActor)
                     value10 = (Object5*)value9;
                 }
                 NiRefObject* sub = (NiRefObject*)&value10->m20;
-                long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result6 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }
@@ -4316,21 +4299,21 @@ void AIProcess::SortObjectListByType()
         if (!bSwappedItems)
             break;
         bSwappedItems = false;
-        BSSimpleList_ObjectstoAcquire_ptr* scan = current;
+        BSSimpleList_ObjectstoAcquire_ptr* pSecond = current;
         if (current != NULL)
         {
             do
             {
                 ObjectstoAcquire* pFirstData = current->m_item;
-                ObjectstoAcquire* pSecondData = scan->m_item;
+                ObjectstoAcquire* pSecondData = pSecond->m_item;
                 if (pFirstData->eType > pSecondData->eType)
                 {
                     current->m_item = pSecondData;
                     bSwappedItems = true;
-                    scan->m_item = pFirstData;
+                    pSecond->m_item = pFirstData;
                 }
-                scan = scan->m_pkNext;
-            } while (scan != NULL);
+                pSecond = pSecond->m_pkNext;
+            } while (pSecond != NULL);
             current = current->m_pkNext;
         }
         --count;
@@ -4555,38 +4538,25 @@ void* AIProcess_ProcessFollow_MiddleHigh(void*, void*, int, int);
 void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
 {
     Object5* value22;
-    void* value2;
-    void* result2;
-    void* result3;
-    void* result4;
     Object3* ptarg;
     void* value7;
-    void* result5;
     void* value9;
     int result6;
     unsigned char result7;
-    void* result8;
-    void* result9;
     float result10;
-    void* result11;
-    void* result12;
-    void* result13;
-    void* result14;
     NiRefObject* sub2;
-    long result15;
-    void* result16;
+    long oldRefCount;
     Object2* sptarget = 0;
     void* result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
     if (sptarget == 0)
     {
-        value2 = sptarget;
-        result2 = AIProcess_SetTargetForPackage(this, apActor);
-        result3 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
+        AIProcess_SetTargetForPackage(this, apActor);
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
         if (sptarget != 0)
         {
             goto L_7d;
         }
-        result4 = AIProcess_AddToProcedureIndexRunning(this, apActor, 0 + 1);
+        AIProcess_AddToProcedureIndexRunning(this, apActor, 0 + 1);
     }
     else
     {
@@ -4596,7 +4566,7 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
         if (ptarg->pCurrentProcess != 0 && ptarg->pCurrentProcess->bEndAlarmOnActor != 0)
         {
             value7 = sptarget;
-            result5 = Actor_StopAlarmOnActor(apActor);
+            Actor_StopAlarmOnActor(apActor);
             value21 = value7;
         }
         else
@@ -4608,8 +4578,8 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
                 result7 = Actor_IsAlarmed(apActor);
                 if (result7 == 0)
                 {
-                    result8 = AIProcess_AddToProcedureIndexRunning(this, apActor, 2);
-                    result9 = Actor_RemoveFleeTarget(ptarg, apActor);
+                    AIProcess_AddToProcedureIndexRunning(this, apActor, 2);
+                    Actor_RemoveFleeTarget(ptarg, apActor);
                 }
             }
             result10 = TESObjectREFR_GetDistanceSqFromReference(apActor, value9, 0, 0, 1);
@@ -4618,33 +4588,31 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
             {
                 if (pHigh != 0)
                 {
-                    result11 = AIProcess_ProcessFollow_High(this, apActor, 0, emovemode, 1);
+                    AIProcess_ProcessFollow_High(this, apActor, 0, emovemode, 1);
                     value22 = (Object5*)value9;
                     goto L_140;
                 }
                 if (pMiddleHigh != 0)
                 {
-                    result12 = AIProcess_ProcessFollow_MiddleHigh(this, apActor, 0, emovemode);
+                    AIProcess_ProcessFollow_MiddleHigh(this, apActor, 0, emovemode);
                     value22 = (Object5*)value9;
                     goto L_140;
                 }
-                result13 = AIProcess_ProcessFollow_Low(this, apActor);
-                value19 = result13;
+                value19 = AIProcess_ProcessFollow_Low(this, apActor);
             }
             else
             {
-                result14 = AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
-                value19 = result14;
+                value19 = AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
             }
             value21 = value9;
         }
         value22 = (Object5*)value21;
         L_140: ;
         sub2 = (NiRefObject*)&value22->m20;
-        result15 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-        if (((result15 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
-            result16 = sub2->DeleteThis();
+            sub2->DeleteThis();
         }
     }
 }
@@ -7077,11 +7045,6 @@ void BSScrapArray_ObjectstoAcquire_dtor(void* apArg1)
 
 // @f4 0x140e33720  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_ObjectstoAcquire_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_ObjectstoAcquire_dtor(ListNode* list)
 {
@@ -7091,9 +7054,7 @@ void BSSimpleList_ObjectstoAcquire_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ObjectstoAcquire_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -7177,16 +7138,15 @@ void ExtraDataList_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ObjectstoAcquire_dtor(ObjectstoAcquire* self)
 {
-    char* value1 = reinterpret_cast<char*&>(self->spExtra);
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    char* oldExtra =reinterpret_cast<char*&>(self->spExtra);
+    if (oldExtra != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldExtra));
         if (interlockedDecrement == 0) {
-            ExtraDataList_dtor(value1);
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            ExtraDataList_dtor(oldExtra);
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager_Instance_cbuffer.Deallocate(oldExtra, false);
         }
         return;
     }
@@ -7383,20 +7343,10 @@ bool SearchEquippedItemsFunctor_operator_call(void* unused, EquippedItem* arItem
 
 // @f4 0x140e33d70
 namespace ns_BSSimpleList_ObjectstoAcquire_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct ReleasedObject;
@@ -7421,11 +7371,6 @@ ReleasedObject* ReleasedObject::BSSimpleList_ObjectstoAcquire_scalar_deleting_dt
 
 // @f4 0x140e33dd0
 namespace ns_BGSVisitProceduresInitActorAnimPose_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIVisitProcedures@@)
 class IVisitProcedures {
 public:
@@ -7446,10 +7391,7 @@ void* BGSVisitProceduresInitActorAnimPose::ScalarDeletingDestructor(unsigned int
 {
     this->BGSVisitProceduresInitActorAnimPose::~BGSVisitProceduresInitActorAnimPose();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7457,11 +7399,6 @@ void* BGSVisitProceduresInitActorAnimPose::ScalarDeletingDestructor(unsigned int
 
 // @f4 0x140e33e20
 namespace ns_BGSVisitProceduresProcess_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIVisitProcedures@@)
 class IVisitProcedures {
 public:
@@ -7482,10 +7419,7 @@ void* BGSVisitProceduresProcess::ScalarDeletingDestructor(unsigned int flags)
 {
     this->BGSVisitProceduresProcess::~BGSVisitProceduresProcess();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7498,12 +7432,7 @@ namespace ns_ObjectstoAcquire_scalar_deleting_dtor {
 
 extern "C" long _InterlockedDecrement(volatile long *Addend);
 
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
 void ExtraDataList_dtor(void *block);
-void MemoryManager_UpdateInitState(void *heap, int32_t *state);
-void MemoryManager_Deallocate(void *heap, void *block, bool aligned);
 
 // The heap-tracked block held by the owner; its first word is a ref count.
 struct ExtraDataList
@@ -7526,15 +7455,11 @@ ObjectstoAcquire* ReleaseOwner(ObjectstoAcquire* self, uint32_t flags)
     if (block) {
         if (_InterlockedDecrement(&block->uiRefCount) == 0) {
             ExtraDataList_dtor(block);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+            MemoryManager::Instance().Deallocate(block, false);
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -7584,12 +7509,6 @@ uint32_t BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Add(ScrapEntryArray* se
 
 // @f4 0x140e33fc0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_ObjectstoAcquire_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_ObjectstoAcquire_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -7606,10 +7525,7 @@ void BSSimpleList_ObjectstoAcquire_AddHead(ValueChainNode* head, void** item, Va
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -7628,19 +7544,13 @@ template unsigned int BSTArray<ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocato
 
 // @f4 0x140e340b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apFence) throw();
-
 struct ExtraDataList
 {
     volatile long uiRefCount;
 
     static void operator delete(void* p) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 void ClearEmbeddedList(ExtraDataList* p) throw();
@@ -7743,9 +7653,8 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_Clear(BSTArray_EquippedItem* ap
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->Item_spInstanceData;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m18 != 0)
@@ -7782,11 +7691,6 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_Clear(BSTArray_EquippedItem* ap
 
 // @f4 0x140e34200  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_DestructItems {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 struct ExtraDataList {
     long uiRefCount;
 };
@@ -7802,9 +7706,7 @@ struct ObjectstoAcquire {
         ExtraDataList* old = records;
         if (old && !_InterlockedDecrement(&old->uiRefCount)) {
             ExtraDataList_dtor(old);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
+            MemoryManager::Instance().Deallocate(old, false);
         }
     }
 };
@@ -8115,18 +8017,8 @@ struct BSSimpleList_ObjectstoAcquire_ptr   // the members used here
     BSSimpleList_ObjectstoAcquire_ptr* m_pkNext;   // 0x08
 };
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSSimpleList_ObjectstoAcquire_RemoveAll(BSSimpleList_ObjectstoAcquire_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {

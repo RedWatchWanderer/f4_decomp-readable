@@ -62,7 +62,7 @@ public:
 class ActorValueOwner {
 public:
     virtual void v0();
-    virtual float GetValue(const ActorValueInfo& a);
+    virtual float GetActorValue(const ActorValueInfo& a);
 };
 
 class TESObjectREFR {
@@ -376,7 +376,7 @@ int CombatBehaviorFlee_lambda_074c1d2b_operator_call(FleeToAllyLambda* self, TES
             pally = arRef.cFormType == 0x41 ? (Actor*)&arRef : 0;
             if (!pally->IsFleeing()) {
                 const ActorValueInfo& rAV = *BSTSingletonImplicit<ActorValue>::QInstance().pTarget;
-                if (pally->owner.GetValue(rAV) > 0.0f) {
+                if (pally->owner.GetActorValue(rAV) > 0.0f) {
                     BGSWorldLocation allyWorldLoc = pally->GetWorldLocation();
                     float fsquaredDistance = self->attackerWorldLoc->GetDistanceSquared(allyWorldLoc);
                     if (fsquaredDistance >= fCombatFleeAllyDistanceMin_uValue_str * fCombatFleeAllyDistanceMin_uValue_str && fsquaredDistance <= fCombatFleeAllyDistanceMax_uValue_str * fCombatFleeAllyDistanceMax_uValue_str) {

@@ -164,9 +164,8 @@ float hknpDummyShape_calcAabb(__int64 obj, __int64 value, __int64 obj2)
     __m128 value2 = _mm_load_ss((float*)(obj + 0x14));
     __m128 value3 = *(__m128*)obj2;
     __m128 value4 = _mm_shuffle_ps(value2, value2, 0);
-    __m128 value5 = value4;
     __m128 value6 = _mm_sub_ps(value3, value4);
-    __m128 value7 = _mm_add_ps(value5, reinterpret_cast<__m128&>(reinterpret_cast<hkAabb*>(obj2)->m_max));
+    __m128 value7 = _mm_add_ps(value4, reinterpret_cast<__m128&>(reinterpret_cast<hkAabb *>(obj2)->m_max));
     *(__m128*)obj2 = value6;
     reinterpret_cast<__m128&>(reinterpret_cast<hkAabb*>(obj2)->m_max) = value7;
     return _mm_cvtss_f32(value7);

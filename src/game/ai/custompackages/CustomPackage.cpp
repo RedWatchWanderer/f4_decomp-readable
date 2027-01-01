@@ -582,11 +582,6 @@ uint32_t CustomPackage_lambda_f1ff24dc_operator_call(Functor* self, Form** arEqu
 
 // @f4 0x140f52790
 namespace ns_CustomActorPackageData_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-
 struct CustomActorPackageData
 {
 	void** pVtable;
@@ -605,9 +600,7 @@ CustomActorPackageData* CustomActorPackageData_scalar_deleting_dtor(CustomActorP
 	ActorPackageData_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

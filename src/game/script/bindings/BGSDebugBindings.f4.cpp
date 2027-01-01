@@ -34,6 +34,7 @@
 #include "types/PositionPlayerEvent.h"
 #include "BSTSingletonSDM.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413b9130  game/script/bindings/BGSDebugBindings.cpp:51
 namespace ns_GameScript_st_Debug_CenterOnCell {
@@ -177,21 +178,6 @@ namespace ns_GameScript_st_Debug_DumpAliasData {
 // GameScript::`anonymous namespace'::st_Debug_DumpAliasData (Game/Script/Bindings/BGSDebugBindings.cpp): the native
 // behind Debug.DumpAliasData: writes the quest's header line and every alias to the AliasDump log (opened on first use).
 
-// src: PC_PDB_2019 (MemoryManager, only what operator new uses)
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-
-    friend class BSLog;
-};
-
-extern unsigned int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern MemoryManager MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
 // src: PC_PDB_2019 (BSLog, reduced)
 class BSLog
 {
@@ -201,9 +187,7 @@ public:
 
     static void* operator new(size_t auiSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
     static void operator delete(void* apBlock);
 
@@ -3011,7 +2995,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetFullName() const; // 0x1d0
+    virtual const char* GetFormEditorID() const; // 0x1d0
 
     unsigned int GetFormID() const { return iFormID; }
 
@@ -3186,7 +3170,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         {
             NiPointer<TESObjectREFR> hobj = LookupRefByHandle(rkParent->GetAliasedRef(apAlias->uiAliasID));
             if (hobj)
-                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, hobj->GetFullName(), hobj->GetFormID());
+                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, hobj->GetFormEditorID(), hobj->GetFormID());
             else
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> NONE", (const char*)apAlias->AliasName);
         }
@@ -3194,7 +3178,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         {
             BGSLocation* ploc = rkParent->GetAliasedLoc(apAlias->uiAliasID);
             if (ploc)
-                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, ploc->GetFullName(), ploc->GetFormID());
+                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, ploc->GetFormEditorID(), ploc->GetFormID());
             else
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> NONE", (const char*)apAlias->AliasName);
         }

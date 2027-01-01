@@ -13,27 +13,10 @@
 #include "types/TESFaction.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/ACTOR_BASE_DATA.h"
+#include "MemoryManager.h"
 
 // @f4 0x140148280  shared/formcomponents/TESActorBaseData.cpp:703
 namespace ns_TESActorBaseData_CopyComponent {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
-
 enum MEM_CONTEXT { kActorBaseDataContext = 0x62 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -157,7 +140,7 @@ void TESActorBaseData::CopyComponent(BaseFormComponent* apCopyFC)
     if (pCopy->ppTemplateFormA) {
         if (!ppTemplateFormA) {
             ppTemplateFormA = static_cast<TESForm**>(
-                MemoryManager::GetSingleton().Allocate(kTemplateCount * sizeof(TESForm*), 0, false));
+                MemoryManager::Instance().Allocate(kTemplateCount * sizeof(TESForm*), 0, false));
         }
         for (unsigned int index = 0; index < kTemplateCount; ++index)
             ppTemplateFormA[index] = pCopy->ppTemplateFormA[index];

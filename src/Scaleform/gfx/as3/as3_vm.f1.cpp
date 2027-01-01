@@ -3195,7 +3195,8 @@ public:
 
 }}
 
-class LoadQueueEntryMT : public LoadQueueEntry
+// The original class is not known: the object is bigger than a LoadQueueEntryMT (0x28 bytes).
+class UnknownObject_0x40 : public LoadQueueEntry
 {
 public:
     char pad28[8];
@@ -3212,7 +3213,7 @@ public:
 // src: PC_PDB_2019 0x1420c0270
 void MovieRoot::ProcessLoadBinaryMT(LoadQueueEntry* pentry, LoadStates*, const ArrayPOD<unsigned char, 2, ArrayDefaultPolicy>& data, unsigned __int64 fileLen, bool succeeded)
 {
-    LoadQueueEntryMT* entry = (LoadQueueEntryMT*)pentry;
+    UnknownObject_0x40* entry = (UnknownObject_0x40*)pentry;
     if (!succeeded)
     {
         char buf[1024];
@@ -3341,8 +3342,7 @@ void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* pentry,
         Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary(pentry->m30);
     }
     Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteOpenEvent(pentry->m30);
-    unsigned int value15 = (unsigned int)fileLen;
-    Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteProgressEvent(pentry->m30, value15, value15);
+    Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteProgressEvent(pentry->m30, (unsigned int)fileLen, (unsigned int)fileLen);
     Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteCompleteEvent(pentry->m30);
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT
@@ -4709,14 +4709,14 @@ extern uint64_t security_cookie;
 
 void Scaleform_Render_ShapeDataInterface_SkipPathData(int64_t *self,uint64_t pos)
 {
-  int value1;
+  int edge;
   uint8_t buffer48 [32];
   uint8_t coords [24];
 
   uint64_t frame10 = security_cookie ^ (uint64_t)buffer48;
   do {
-    value1 = ((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)coords);
-  } while (value1 != 0);
+    edge = ((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)coords);
+  } while (edge != 0);
 }
 }   // namespace ns_Scaleform_Render_ShapeDataInterface_SkipPathData
 

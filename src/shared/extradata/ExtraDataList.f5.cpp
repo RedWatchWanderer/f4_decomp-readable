@@ -247,28 +247,11 @@ struct MemoryContextTracker {
 
 class BSExtraData;
 
-class MemoryManager {
-    friend class BSExtraData;
-
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-// The memory manager's storage and its initialisation fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 class BSExtraData {
 public:
     static void* operator new(size_t auiSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
     static void operator delete(void*) {}
 

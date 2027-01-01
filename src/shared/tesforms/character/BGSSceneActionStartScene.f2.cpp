@@ -11,12 +11,11 @@ extern float fAIInDialogueModeWithPlayerDistance_uValue_str;
 
 float BGSScene_GetMaxDialogueDistance(uint64_t self)
 {
-    const uint64_t value41 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSScene*>(self)->pTemplateScene);
-    const float callResult181 = BGSScene_GetMaxDialogueDistanceRaw((value41 != 0) ? value41 : self);
+    const uint64_t templateScene =reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSScene*>(self)->pTemplateScene);
+    const float callResult181 = BGSScene_GetMaxDialogueDistanceRaw((templateScene != 0) ? templateScene : self);
     if (callResult181 != _mm_cvtss_f32(_mm_setzero_ps())) {
         return callResult181;
     } else {
-        const float value311 = fAIInDialogueModeWithPlayerDistance_uValue_str;
-        return value311;
+        return fAIInDialogueModeWithPlayerDistance_uValue_str;
     }
 }

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 // addr: 0x140295fc0
 // src: PC_PDB_2019 0x140295fc0
 // src: public symbol name, PC_PDB_2019 0x140295fc0
@@ -26,19 +27,9 @@ struct LocalBSSimpleList
     }
 };
 
-extern "C"
-{
-    void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
-    void* MemoryManager_Allocate(char* cbuffer, unsigned long long size, unsigned int align, bool unk);
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
-}
-
 inline void* operator new(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // TESRegionObjectList

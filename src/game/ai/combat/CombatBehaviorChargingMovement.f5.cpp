@@ -2346,8 +2346,8 @@ void CombatBehaviorSideswipe::Update()
 
         if (spattacker.pObject)
         {
-            const unsigned int eAttackState = spattacker.pObject->eAttackState;
-            if (eAttackState != 0 && eAttackState != 4)
+            const unsigned int estate = spattacker.pObject->eAttackState;
+            if (estate != 0 && estate != 4)
             {
                 const NiPointer<BGSAttackData>& spattackData =
                     spattacker.pObject->GetCurrentAttackData();

@@ -6,31 +6,10 @@
 #include "shared/NiQuaternion.h"
 #include "NiObjectNET.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c26520  gamebryo/corelibs/nianimation/NiTransformController.cpp:34
 namespace ns_NiTransformController_CreatePoseInterpolator {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAlignedBlock);
-    void Deallocate(void* pvMemory, bool bAlignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-
 // src: PC_PDB_2019 (class and member names)
 class NiQuaternion {
 public:
@@ -80,8 +59,8 @@ class NiInterpolator {
 public:
     virtual ~NiInterpolator();
 
-    static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
+    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
+    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     uint8_t unk08[0x18 - 0x08];
 };
@@ -116,23 +95,6 @@ NiInterpolator* NiTransformController::CreatePoseInterpolator(unsigned short usI
 
 // @f4 0x141c26960  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:52
 namespace ns_NiBlendAccumTransformInterpolator_ctor_bool {
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;      // NiQuatTransform::INVALID_TRANSLATE
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;  // NiQuatTransform::INVALID_ROTATE
 extern const float NiQuatTransform_INVALID_SCALE;         // NiQuatTransform::INVALID_SCALE
@@ -170,7 +132,7 @@ public:
     class AccumArrayItem {
     public:
         AccumArrayItem();
-        static void* operator new[](size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
+        static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
         unsigned char data[0x80];
     };
 

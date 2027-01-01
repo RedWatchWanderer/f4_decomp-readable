@@ -4540,14 +4540,14 @@ void RenderNotify::ReleaseAllContextData()
     Object2* sub = (Object2*)&m8;
     if (sub->m8 != sub)
     {
-        void* value2;
+        void* context;
         ContextLock* value3;
         do
         {
-            value2 = m10->m10;
+            context = m10->m10;
             value3 = m10->m10->m70;
             EnterCriticalSection(&m10->m10->m70->m10);
-            Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(value2);
+            Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(context);
             LeaveCriticalSection(&value3->m10);
         } while (sub->m8 != sub);
     }
@@ -5253,10 +5253,10 @@ extern void Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(uint64
 
 void Scaleform_Render_ContextImpl_Context_ShutdownRendering(int64_t self)
 {
-  int64_t value1 = *(int64_t *)(self + 0x70);
-  EnterCriticalSection((void *)(value1 + 0x10));
+  int64_t captureLock = *(int64_t *)(self + 0x70);
+  EnterCriticalSection((void *)(captureLock + 0x10));
   Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock((uint64_t)(self));
-                     LeaveCriticalSection((void *)(value1 + 0x10));
+                     LeaveCriticalSection((void *)(captureLock + 0x10));
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_ShutdownRendering
 
@@ -6629,8 +6629,7 @@ void Context::shutdownRendering_NoLock()
                     value9 = (Object5*)cur->m10;
                     if (cur->m10 != 0)
                     {
-                        void* value5 = &cur->m10->m50;
-                        Object5* cur2 = (Object5*)value5;
+                        Object5* cur2 = (Object5*)&cur->m10->m50;
                         __int64 cur3 = 0x48;
                         do
                         {

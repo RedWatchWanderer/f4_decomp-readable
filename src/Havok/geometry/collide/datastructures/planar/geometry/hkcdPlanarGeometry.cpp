@@ -840,16 +840,16 @@ static inline void HkRemoveReference(void* p)
 void hkcdPlanarGeometry::copyVerticesCacheFrom(Object5* other)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkcdPlanarGeometry_VertexStorage* result2 = result->m58->blockAlloc(0x20);
+    hkcdPlanarGeometry_VertexStorage* memory = result->m58->blockAlloc(0x20);
     hkcdPlanarGeometry_VertexStorage* value4;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        result2->m_memSizeAndRefCount = 0xffff0001;
-        result2->m_data = 0;
-        result2->m_size = 0;
-        result2->m_capacityAndFlags = 0x80000000;
-        result2->m0 = hkcdPlanarGeometry_VertexStorage_vftable;
-        value4 = result2;
+        memory->m_memSizeAndRefCount = 0xffff0001;
+        memory->m_data = 0;
+        memory->m_size = 0;
+        memory->m_capacityAndFlags = 0x80000000;
+        memory->m0 = hkcdPlanarGeometry_VertexStorage_vftable;
+        value4 = memory;
     }
     else
     {
@@ -2035,11 +2035,11 @@ void hkFindUniquePositionsUtil_dtor(hkFindUniquePositionsUtil* apArg1)
     apArg1->m_entries_m_capacityAndFlags = 0x80000000;
     hkMapBase_clearAndDeallocate_uint64(&apArg1->m10, &hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(&apArg1->m10);
-    int value5 = apArg1->m_positions_m_capacityAndFlags;
+    int oldPositionsCapacityAndFlags = apArg1->m_positions_m_capacityAndFlags;
     apArg1->m_positions_m_size = 0;
-    if (value5 >= 0)
+    if (oldPositionsCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_positions_m_data, (value5 & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_positions_m_data, (oldPositionsCapacityAndFlags & 0x3fffffff) * 0x10);
     }
     apArg1->m_positions_m_data = 0;
     apArg1->m_positions_m_capacityAndFlags = 0x80000000;
@@ -2053,8 +2053,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x30);
 }
 }   // namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_new
 
@@ -2225,8 +2225,8 @@ void* hkcdPlanarGeometry_VertexStorage_scalar_deleting_dtor(VertexStorage* apArg
         {
             value3 = apArg1->ma;
         }
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, value3);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value3);
     }
     return apArg1;
 }
@@ -2863,7 +2863,7 @@ protected:
 };
 }
 
-class hkcdConvexCellsCollection : public hkcdPlanarGeometryPrimitives::Collection<28> {
+class hkcdPlanarGeometryPolygonCollection : public hkcdPlanarGeometryPrimitives::Collection<28> {
 public:
     struct CellIdDiscriminant;
     typedef hkHandle<unsigned, 0, CellIdDiscriminant> CellId;
@@ -2871,7 +2871,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141f1d680
-void hkcdConvexCellsCollection::freeCell(CellId polyId)
+void hkcdPlanarGeometryPolygonCollection::freeCell(CellId polyId)
 {
     const unsigned first = polyId.value();
     unsigned end = first;

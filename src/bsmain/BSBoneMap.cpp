@@ -25,7 +25,7 @@
 // @f4 0x141cdd430  bsmain/BSBoneMap.cpp:158
 namespace ns_BSBoneMap_CreateClone {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-extern void* BSBoneMap_TagS[];extern void* BSBoneMap_vftable[];extern void* BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];struct Clone;struct BSBoneMap{void* vtable;void* field08;void* m_kName;void* field18;unsigned field20;float x,y,z;void* field30;void* field38;void* field40;void NiExtraData_ctor_BSFixedString(void*);void NiExtraData_CopyMembers(BSBoneMap*,Clone*);BSBoneMap* BSBoneMap_CreateClone(Clone&);};BSBoneMap* BSBoneMap::BSBoneMap_CreateClone(Clone& arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSBoneMap* result=(BSBoneMap*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x48,0,false);if(result){result->NiExtraData_ctor_BSFixedString(BSBoneMap_TagS);result->vtable=BSBoneMap_vftable;result->x=0;result->y=0;result->z=0;result->field30=BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;result->field40=0;}else result=0;NiExtraData_CopyMembers(result,&arCloneData);return result;}
+extern void* BSBoneMap_TagS[];extern void* BSBoneMap_vftable[];extern void* BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];struct Clone;struct BSBoneMap{void* vtable;void* field08;void* m_kName;void* field18;unsigned field20;float x,y,z;void* field30;void* field38;void* field40;void NiExtraData_ctor_BSFixedString(void*);void NiExtraData_CopyMembers(BSBoneMap*,Clone*);BSBoneMap* BSBoneMap_CreateClone(Clone&);};BSBoneMap* BSBoneMap::BSBoneMap_CreateClone(Clone& arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSBoneMap* pobj=(BSBoneMap*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x48,0,false);if(pobj){pobj->NiExtraData_ctor_BSFixedString(BSBoneMap_TagS);pobj->vtable=BSBoneMap_vftable;pobj->x=0;pobj->y=0;pobj->z=0;pobj->field30=BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;pobj->field40=0;}else pobj=0;NiExtraData_CopyMembers(pobj,&arCloneData);return pobj;}
 }   // namespace ns_BSBoneMap_CreateClone
 
 // @f4 0x141cdd4f0  bsmain/BSBoneMap.cpp:182
@@ -237,11 +237,7 @@ bool BSBoneMap::IsEqual(NiObject* apObject)
 
 // @f4 0x141cdd680  bsmain/BSBoneMap.cpp:278
 namespace ns_BSBoneMap_CreateObject {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern const char BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 extern BSFixedString BSBoneMap_TagS;
 
@@ -264,9 +260,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static NiObject* CreateObject();
@@ -388,14 +382,14 @@ struct BSBoneMap
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
-    void GetBone();
+    bool GetBone();
 };
 
-void BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(void*);
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(void*);
 
-void BSBoneMap::GetBone()
+bool BSBoneMap::GetBone()
 {
-    BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(&m20);
+    return BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(&m20);
 }
 }   // namespace ns_BSBoneMap_GetBone
 
@@ -527,15 +521,11 @@ void BSBoneMap_RefreshMap(BSBoneMap* table, NiAVObject* ap3D)
 namespace ns_BSBoneMap_Create {
 class NiAVObject;
 extern "C" void* NiObjectNET_GetExtraData(void* self, void* name);
-extern "C" void MemoryManager_UpdateInitState(void* owner, void* lock);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t flags, bool a4);
 extern "C" void* BSBoneMap_ctor_NiAVObject(void* entry, void* self);
 extern "C" bool NiObjectNET_AddExtraData(void* self, void* name, void* entry);
 extern "C" void BSBoneMap_RefreshMap(void* entry, void* self);
 
 extern "C" uint8_t BSBoneMap_TagS[];
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name — adds the object to the named table, creating the entry on demand.
 void BSBoneMap_Create(NiAVObject* ap3D)
@@ -550,10 +540,7 @@ void BSBoneMap_Create(NiAVObject* ap3D)
         return;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* created = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
+    void* created = MemoryManager::Instance().Allocate(0x48, 0, false);
     if (created)
         created = BSBoneMap_ctor_NiAVObject(created, ap3D);
 
@@ -664,23 +651,23 @@ int FillBoneMapFunctor_operator_call(TraversalVisitor* visitor, TraversalNode* n
 int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = FillBoneMapFunctor_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = FillBoneMapFunctor_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141cdde70  bsmain/BSBoneMap.cpp:231
@@ -767,17 +754,11 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
 {
     __int64 v1004;
     FillBoneMapFunctor* v1005;
-    __int64 v1007;
     __int64 v1012;
-    BSTHashMap_BSFixedString* v1021;
-    __int64 v1022;
     __int64 v1023;
     unsigned char niAVObject;
-    __int64 v1037;
     __int64 v1038;
-    BSTHashMap_BSFixedString* v1039;
     __int64 v1040;
-    unsigned int v1041;
     __int64 v1042;
     unsigned int v1056;
 #ifdef __clang__
@@ -787,10 +768,7 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
 #endif
     __int64 v1057;
     __int64 v1058;
-    __int64 v1059;
     __int64 v1060;
-    unsigned int v1061;
-    __int64 v1062;
     unsigned char noOpPreviousValueFunctor;
     __int64 v1076;
     __int64 v1090;
@@ -805,31 +783,22 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
     v1004 = apObject;
     v1005 = a0;
     if (apObject != (__int64)0) {
-        v1007 = apObject;
-        v1012 = (__int64)((NiAVObject *)v1007)->IsGeometry();
+        v1012 = (__int64)((NiAVObject *)apObject)->IsGeometry();
         if (v1012 == (__int64)0) {
             if ((unsigned char)v1005->bTest != (unsigned char)(v1012)) {
-                v1021 = v1005->rBoneMap;
-                v1022 = v1004 + (__int64)16;
-                v1023 = reinterpret_cast<__int64>(v1021) + (__int64)8;
-                niAVObject = BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(v1023, v1022);
+                v1023 = reinterpret_cast<__int64>(v1005->rBoneMap) + (__int64)8;
+                niAVObject = BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(v1023, v1004 + (__int64)16);
                 if (niAVObject != (unsigned char)0) goto LocalL;
             }
-            v1037 = *(__int64*)((char*)(v1004) + 16);
             v1038 = v1004 + (__int64)16;
-            v1039 = v1005->rBoneMap;
             v1040 = (__int64)((char*)&v_lh3 + 0x18);
-            v1041 = (unsigned int)0;
-            v1042 = reinterpret_cast<__int64>(v1039) + (__int64)8;
-            BSCRC32_GenerateCRC_uint64(v1040, v1037, (int)(v1041));
+            v1042 = reinterpret_cast<__int64>(v1005->rBoneMap) + (__int64)8;
+            BSCRC32_GenerateCRC_uint64(v1040, *(__int64*)((char*)(v1004) + 16), (int)(0));
             v1056 = *(unsigned int*)((char*)&v_lh3 + 0x18);
             v1057 = *(__int64*)((char*)(v1042) + 32);
             v1058 = (__int64)&v_lh2;
-            v1059 = v1038;
             v1060 = (__int64)&apObject;
-            v1061 = v1056;
-            v1062 = v1042;
-            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(v1062, v1057, (int)(v1061), v1059, v1060, v1058);
+            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(v1042, v1057, (int)(v1056), v1038, v1060, v1058);
             if (noOpPreviousValueFunctor == (unsigned char)0) {
                 do {
                     v1076 = v1042;
@@ -854,7 +823,6 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
 // @f4 0x141cde010
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSBoneMap_dtor(void*, int);
 
@@ -863,11 +831,7 @@ void* BSBoneMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSBoneMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

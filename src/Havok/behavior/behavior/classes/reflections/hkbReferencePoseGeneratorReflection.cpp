@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de5df0  Havok/behavior/behavior/classes/reflections/hkbReferencePoseGeneratorReflection.cpp:69
 // Same code as 0x1414d8440 (matched).
@@ -40,12 +41,6 @@ namespace ns_getVtablehkbReferencePoseGenerator {
 // finish-loaded flag clear and reports the first word of it, which is the type's
 // virtual table pointer.
 
-class hkFinishLoadedObjectFlag
-{
-public:
-	int m_flag;
-};
-
 class hkbReferencePoseGenerator
 {
 public:
@@ -57,7 +52,7 @@ public:
 void* getVtablehkbReferencePoseGenerator()
 {
 	hkFinishLoadedObjectFlag flag;
-	flag.m_flag = 0;
+	flag.m_finishing = 0;
 	hkbReferencePoseGenerator u(flag);
 	return *(void**)(&u);
 }

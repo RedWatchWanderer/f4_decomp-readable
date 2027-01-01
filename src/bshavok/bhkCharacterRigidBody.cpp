@@ -117,16 +117,16 @@ void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t self)
     if (value1 == 0) {
         return;
     }
-    const uint8_t value2 = pThis->m_subscribedToWorld;
-    if (value2 != 0) {
+    const uint8_t oldSubscribedToWorld = pThis->m_subscribedToWorld;
+    if (oldSubscribedToWorld != 0) {
         return;
     }
     hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody((value1 + 0x578), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPreCollideSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
     const uint64_t value4 = pThis->m_world;
     hkSignal1_subscribe_hknpBSCharacterRigidBody((value4 + 0x590), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPostSolveSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
-    const uint32_t value6 = pThis->m_bodyId;
+    const uint32_t bodyId = pThis->m_bodyId;
     const uint64_t value7 = pThis->m_world;
-    const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, hknpEventType::MANIFOLD_PROCESSED, value6);
+    const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, hknpEventType::MANIFOLD_PROCESSED, bodyId);
     hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(callResult3, self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_vcall_32), reinterpret_cast<uintptr_t>("hknpBSCharacterRigidBody manifold processed"));
     pThis->m_subscribedToWorld = 1;
 }
@@ -153,16 +153,16 @@ void hknpBSCharacterRigidBody_removeWorldSubscriptions(uint64_t self)
     if (value1 == 0) {
         return;
     }
-    const uint8_t value2 = pThis->m_subscribedToWorld;
-    if (value2 == 0) {
+    const uint8_t oldSubscribedToWorld = pThis->m_subscribedToWorld;
+    if (oldSubscribedToWorld == 0) {
         return;
     }
     hkSignal_unsubscribeAll((value1 + 0x578), self);
     const uint64_t value4 = pThis->m_world;
     hkSignal_unsubscribeAll((value4 + 0x590), self);
-    const uint32_t value6 = pThis->m_bodyId;
+    const uint32_t bodyId = pThis->m_bodyId;
     const uint64_t value7 = pThis->m_world;
-    const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, hknpEventType::MANIFOLD_PROCESSED, value6);
+    const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, hknpEventType::MANIFOLD_PROCESSED, bodyId);
     hkSignal_unsubscribeAll(callResult3, self);
     pThis->m_subscribedToWorld = 0;
 }

@@ -1690,11 +1690,12 @@ namespace hkbInternal
 
 // @f4 0x141a4fe50  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:229
 namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName {
-void hkbInternal_hks_SimpleCompilerState_getSourceName();
+struct InternString;
+InternString* hkbInternal_hks_SimpleCompilerState_getSourceName();
 
-void hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName(void)
+InternString* hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName(void)
 {
-    hkbInternal_hks_SimpleCompilerState_getSourceName();
+    return hkbInternal_hks_SimpleCompilerState_getSourceName();
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName
 
@@ -6671,7 +6672,7 @@ static __forceinline uint32_t stringHash_inline(const char* str, size_t len) {
 
 // Hashes and interns a length-delimited string and pushes it onto the Lua stack.
 // src: PC_PDB_2019 0x141a529d0
-void lua_pushlstring_forceinlined(lua_State* s, const char* str, size_t l) {
+void hksi_lua_pushlstring_forceinlined(lua_State* s, const char* str, size_t l) {
     HksObj obj = hkbInternal_hks_obj_newlstringhashed(s, str, l, stringHash_inline(str, l));
     HksObj* top = s->top;
     *top = obj;
@@ -12433,14 +12434,14 @@ union ResumeData_Entry {
 
 class GarbageCollector {
 public:
-    void markClosure_resume(ResumeData_Entry* resumeState, uint64_t depthCount);
+    void markCClosure_resume(ResumeData_Entry* resumeState, uint64_t depthCount);
 
 private:
     void markCClosure_common(cclosure* closure, VisitData* visitData, uint64_t depthCount);   // src: PDB
 };
 
 // src: PC_PDB_2019 0x141a566d0
-void GarbageCollector::markClosure_resume(ResumeData_Entry* resumeState, uint64_t depthCount)
+void GarbageCollector::markCClosure_resume(ResumeData_Entry* resumeState, uint64_t depthCount)
 {
     VisitData visitData;
     visitData.zero = 0;

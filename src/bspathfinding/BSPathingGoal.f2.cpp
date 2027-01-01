@@ -113,17 +113,12 @@ void BSPathingGoal::ComputeTargetAngle(const NiPoint3& arLocation, const NiPoint
 // @f4 0x142503940  bspathfinding/BSPathingGoal.cpp:49
 void BSPathingGoal_SetPointToFace(BSPathingGoal* self, uint64_t arPoint, float afTolerance)
 {
-    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arPoint);
     self->Location.uiClientData = (self->Location.uiClientData & 0xfb);
     self->Location.uiClientData = (self->Location.uiClientData | 8);
-    const float value81 = 1.17549435e-38f;
-    const uint32_t value151 = reinterpret_cast<const uint32_t&>(pNiPoint3->x);
-    *reinterpret_cast<uint32_t*>(&self->TargetPoint.x) = value151;
-    const uint32_t value191 = reinterpret_cast<const uint32_t&>(pNiPoint3->y);
-    *reinterpret_cast<uint32_t*>(&self->TargetPoint.y) = value191;
-    const uint32_t value251 = reinterpret_cast<const uint32_t&>(pNiPoint3->z);
-    *reinterpret_cast<uint32_t*>(&self->TargetPoint.z) = value251;
-    if (afTolerance != value81) {
+    *reinterpret_cast<uint32_t*>(&self->TargetPoint.x) = *reinterpret_cast<const uint32_t*>(arPoint);
+    *reinterpret_cast<uint32_t*>(&self->TargetPoint.y) = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
+    *reinterpret_cast<uint32_t*>(&self->TargetPoint.z) = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
+    if (afTolerance != 1.17549435e-38f) {
         self->fTargetAngleTolerance = afTolerance;
     }
 }

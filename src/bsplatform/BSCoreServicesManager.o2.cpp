@@ -49,9 +49,6 @@ uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t
 namespace ns_BSPlatform_BSCoreServicesManager_dtor {
 struct TriggerEnterEventSink;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct BSCoreServicesManager
 {
     uint64_t pParent;
@@ -60,9 +57,6 @@ struct BSCoreServicesManager
     void* sCachedMotdMessage_pString;
 };
 
-void MemoryManager_UpdateInitState(uint64_t*, int*);
-void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
-
 void BSPlatform_BSCoreServicesManager_dtor(BSCoreServicesManager* object)
 {
     uint32_t* countSlot = &object->iMotdProductId;
@@ -70,9 +64,7 @@ void BSPlatform_BSCoreServicesManager_dtor(BSCoreServicesManager* object)
     void* payload = object->sCachedMotdMessage_pString;
     if (payload != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)payload, false);
+        MemoryManager::Instance().Deallocate((TriggerEnterEventSink*)payload, false);
         object->sCachedMotdMessage_pString = 0;
     }
 }
@@ -129,15 +121,11 @@ namespace ns_BSPlatform_BSCoreServicesManager_GetMOTDAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_char[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSCoreServicesManager_OnGetMOTD();
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -232,8 +220,7 @@ struct BSAsyncRequestBase {
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
     __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_char; return std::move(arCb); }
@@ -318,15 +305,11 @@ namespace ns_BSPlatform_BSCoreServicesManager_GetExternalServerStatusAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSExternalServerStatusInfo[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSCoreServicesManager_OnGetExternalServerStatus();
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -421,8 +404,7 @@ struct BSAsyncRequestBase {
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
     __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSExternalServerStatusInfo; return std::move(arCb); }
@@ -476,10 +458,6 @@ typedef unsigned long long uint64_t;
 
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* cbuffer, uint32_t* fence);
-void* MemoryManager_Allocate(void* cbuffer, uint64_t size, uint32_t align, bool zero);
 extern "C" uint8_t std_Func_impl_vftable_lambda_b868380e[];
 
 struct FuncImpl { void* vtable; uint64_t a, b, c; };
@@ -487,8 +465,7 @@ struct FuncBase { ~FuncBase(); uint8_t pad[0x18]; FuncImpl* impl; };
 struct Func : FuncBase { __forceinline Func(const void* lambda); };
 
 Func::Func(const void* lambda) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    FuncImpl* p = (FuncImpl*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_b868380e;
     p->a = *(const uint64_t*)lambda;
@@ -512,10 +489,6 @@ typedef unsigned long long uint64_t;
 
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* cbuffer, uint32_t* fence);
-void* MemoryManager_Allocate(void* cbuffer, uint64_t size, uint32_t align, bool zero);
 extern "C" uint8_t std_Func_impl_vftable_lambda_d63480f7[];
 
 struct FuncImpl { void* vtable; uint64_t a, b, c; };
@@ -523,8 +496,7 @@ struct FuncBase { ~FuncBase(); uint8_t pad[0x18]; FuncImpl* impl; };
 struct Func : FuncBase { __forceinline Func(const void* lambda); };
 
 Func::Func(const void* lambda) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    FuncImpl* p = (FuncImpl*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_d63480f7;
     p->a = *(const uint64_t*)lambda;
@@ -1508,65 +1480,45 @@ void* bnet_impl_UniquePtrFactory_StaticCast_Status_ExtServerStatusResult_BSCoreS
 
 // @f4 0x1425db720  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_b868380e {
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* mm, int* state);
 static inline void* Alloc32(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
+    return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_b868380e(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_b868380e
 
 // @f4 0x1425db790  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_d63480f7 {
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* mm, int* state);
 static inline void* Alloc32(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(n * 32, 0, false);
+    return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_d63480f7(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_d63480f7
 
 // @f4 0x1425db850  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_lambda_b868380e {
-// Shared engine heap manager and its one-time setup guard.
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 // Vtable of the callback implementation class.
 extern char std_Func_impl_vftable_lambda_b868380e;
-
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_b868380e(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_b868380e;
@@ -1577,21 +1529,13 @@ void std_Func_class_Do_alloc_lambda_b868380e(CallbackOwner* owner, const Callbac
 }   // namespace ns_std_Func_class_Do_alloc_lambda_b868380e
 
 // @f4 0x1425db8d0  VC/functional:516
-// Shared engine heap manager and its one-time setup guard.
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 // Vtable of the callback implementation class.
 extern char std_Func_impl_vftable_lambda_d63480f7;
-
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_BSExternalServerStatusInfo(CallbackOwner* owner, const CallbackCapture* capture)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_d63480f7;
@@ -1602,21 +1546,13 @@ void std_Func_class_Do_alloc_BSExternalServerStatusInfo(CallbackOwner* owner, co
 
 // @f4 0x1425db950  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_b868380e {
-// Shared engine heap manager and its one-time setup guard.
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 // Vtable of the callback implementation class.
 extern char std_Func_impl_vftable_lambda_b868380e;
-
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_b868380e(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_b868380e;
@@ -1628,21 +1564,13 @@ void std_Func_class_Reset_lambda_b868380e(CallbackOwner* owner, const CallbackCa
 
 // @f4 0x1425db9d0  VC/functional:516
 namespace ns_std_Func_class_Reset_lambda_d63480f7 {
-// Shared engine heap manager and its one-time setup guard.
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 // Vtable of the callback implementation class.
 extern char std_Func_impl_vftable_lambda_d63480f7;
-
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_d63480f7(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_d63480f7;
@@ -1654,21 +1582,13 @@ void std_Func_class_Reset_lambda_d63480f7(CallbackOwner* owner, const CallbackCa
 
 // @f4 0x1425dba50  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_lambda_b868380e {
-// Shared engine heap manager and its one-time setup guard.
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 // Vtable of the callback implementation class.
 extern char std_Func_impl_vftable_lambda_b868380e;
-
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-void* MemoryManager_Allocate(void* heap, uint64_t size, unsigned int flags, bool zeroed);
 
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_b868380e(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_b868380e;
@@ -1683,12 +1603,7 @@ namespace ns_std_Func_class_Reset_alloc_BSExternalServerStatusInfo {
 // src: PDB 1.10.155
 // std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Reset_alloc<<lambda_d63480f72a49d2082d1e27bc3155bb9a>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> > >
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const unsigned char std_Func_impl_vftable_lambda_d63480f7[];
-
-extern void *MemoryManager_Allocate(void *manager, unsigned int size, unsigned int alignment, unsigned int zeroed); // src: PDB 1.10.155 MemoryManager::Allocate
-extern void MemoryManager_UpdateInitState(void *cbuffer, unsigned int *fence); // src: PDB 1.10.155 MemoryManager::UpdateInitState
 
 namespace std {
 	__declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -1712,11 +1627,7 @@ struct LambdaVal {
 
 void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(std__Func_class *func, LambdaVal *_Val, void *_Ax) // src: PDB 1.10.155
 {
-	if (MemoryManager_Instance_uiinitFence != 2) {
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-
-	FuncImpl *impl = (FuncImpl *)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+	FuncImpl *impl = (FuncImpl *)MemoryManager::Instance().Allocate(0x20, 0, false);
 	if (impl == nullptr) {
 		std::_Xbad_alloc();
 		__debugbreak();

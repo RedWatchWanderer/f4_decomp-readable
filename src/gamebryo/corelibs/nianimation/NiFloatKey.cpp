@@ -30,8 +30,7 @@ extern uint64_t NiAnimationKey_ms_fillderived;
 
 uint32_t NiFloatKey_RegisterLoader()
 {
-    const uint8_t value1 = bRegistered_NiFloatKey;
-    if (value1 != 0) {
+    if (bRegistered_NiFloatKey != 0) {
         return 0;
     }
     bRegistered_NiFloatKey = 1;
@@ -99,9 +98,9 @@ public:
 uint64_t NiFloatKey_LoadBinary(uint64_t self, NiStream* stream)
 {
     NiAnimationKey_LoadBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(self + 0x4, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t istr = reinterpret_cast<uint64_t>(stream->m_pkIstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(self + 0x4, 4);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
     return callResult2;
 }
 }   // namespace ns_NiFloatKey_LoadBinary
@@ -130,9 +129,9 @@ public:
 uint64_t NiFloatKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 {
     NiAnimationKey_SaveBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(pkKey + 0x4, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t ostr = reinterpret_cast<uint64_t>(stream->m_pkOstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(pkKey + 0x4, 4);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult2);
     return callResult2;
 }
 }   // namespace ns_NiFloatKey_SaveBinary

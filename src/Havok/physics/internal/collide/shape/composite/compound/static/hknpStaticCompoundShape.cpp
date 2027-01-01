@@ -51307,12 +51307,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpCompoundShapeKeyMask_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -51326,12 +51326,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpShapeKeyMask_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -53903,22 +53903,14 @@ void hkcdDynamicTree_Tree_SAHTask_init(SlotStore* self, void* payload, int flags
 }
 
 // @f4 0x1415731b0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:378
-struct hknpCollisionQueryCollector
-{
-    char pad0[0x8];
-    int m_hints; // +0x8
-};
-
 void hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCompoundShapeInternals(uint64_t self, uint64_t transform, uint64_t scale, uint64_t invScale, uint64_t childCollector)
 {
-    const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(scale));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), value1);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), _mm_load_ps(reinterpret_cast<const float*>(scale)));
     const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(invScale));
     *reinterpret_cast<uint64_t*>(self + 0x48) = childCollector;
     *reinterpret_cast<uint64_t*>(self + 0x40) = transform;
     _mm_store_ps(reinterpret_cast<float*>(self + 0x30), value3);
-    const uint32_t value7 = reinterpret_cast<hknpCollisionQueryCollector*>(childCollector)->m_hints;
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value7;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(childCollector + 0x8);
     const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(childCollector + 0x10));
     _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
 }
@@ -54286,20 +54278,14 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ClosestPoints
 }   // namespace ns_hknpCompoundShapeInternals_ClosestPointsToConvexQuery_1_initialize
 
 // @f4 0x141573400  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:671
-struct hknpShapeQueryInfo
-{
-    char pad0[0x28];
-    uint64_t m_shapeKeyMask; // +0x28
-};
-
 void hknpCompoundShapeInternals_RayCast_1_initialize(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
 {
-  uint64_t value1 = reinterpret_cast<hknpShapeQueryInfo*>(targetShapeInfo)->m_shapeKeyMask;
+  uint64_t shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
   self[3] = query;
-  self[1] = value1;
+  self[1] = shapeKeyMask;
   self[2] = queryContext;
   self[6] = targetShapeFilterData;
   self[5] = targetShapeInfo;
@@ -54311,11 +54297,11 @@ void hknpCompoundShapeInternals_RayCast_1_initialize(uint64_t *self,int64_t quer
 void hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInternals(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
 {
-  uint64_t value1 = reinterpret_cast<uint64_t&>(reinterpret_cast<hknpShapeQueryInfo*>(targetShapeInfo)->m_shapeKeyMask);
+  uint64_t shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
   self[3] = query;
-  self[1] = value1;
+  self[1] = shapeKeyMask;
   self[2] = queryContext;
   self[6] = targetShapeFilterData;
   self[5] = targetShapeInfo;

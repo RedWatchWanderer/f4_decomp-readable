@@ -564,14 +564,14 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                     CombatTargetMap_GetUnreservedAngle(BSTSingletonSDMBase_pinstanceS_CombatTargetMap, uiTargetID, ActorHandle(apSearch->spRequest->hActor),
                                   currentReservation.fAngle, currentReservationUnreservedAngle);
                 }
-                float fdistance;
+                float fmodifiedDistance;
                 if (fheightOffset > 0.0f)
-                    fdistance = sqrtf(fDistance * fDistance - fheightOffset * fheightOffset);
+                    fmodifiedDistance = sqrtf(fDistance * fDistance - fheightOffset * fheightOffset);
                 else
-                    fdistance = fDistance;
-                float fwidth = CombatTargetLocationSearch_CalculateActorWidth(fActorSize, fdistance);
-                float fsearchDistance = fActorSize + fdistance;
-                float fminDistance = fCombatTargetLocationMinDistanceMult.Float() * fdistance;
+                    fmodifiedDistance = fDistance;
+                float fwidth = CombatTargetLocationSearch_CalculateActorWidth(fActorSize, fmodifiedDistance);
+                float fsearchDistance = fActorSize + fmodifiedDistance;
+                float fminDistance = fCombatTargetLocationMinDistanceMult.Float() * fmodifiedDistance;
                 const NiPoint3& rstartLocation = apSearch->spRequest->Start.Location.Location;
                 float fmovementAngle;
                 unsigned int uiangleCount = angleArray.size;
@@ -598,7 +598,7 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                     PathingLocation intersection;
                     float fgoalDistance;
                     if (CombatUtilities_CheckNavmeshLineOfSight_2(targetPathingLocation, point, intersection)) {
-                        fgoalDistance = fdistance;
+                        fgoalDistance = fmodifiedDistance;
                     } else {
                         NiPoint3 delta(intersection.Location - targetPathingLocation.Location);
                         float fdistanceSquared = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
@@ -656,7 +656,7 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                                 const float fGoalAngle = goalVec.GetUnclampedZAngleFromVector();
                                 if (pGoals[uiclosestIndex].Angle.CheckAngle(fGoalAngle, fwidthMult)) {
                                     goalVec.Unitize();
-                                    PathingLocation goalLocation(goalVec * fdistance + TargetLocation,
+                                    PathingLocation goalLocation(goalVec * fmodifiedDistance + TargetLocation,
                                                                  PathingLocation(closestTriangleLocation));
                                     goalLocation.ResolveNavMeshLocation(filter);
                                     GoalLocationArray[uiclosestIndex].Location = goalLocation.Location;

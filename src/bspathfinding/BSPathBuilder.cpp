@@ -289,11 +289,7 @@ struct BSPathingRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSPathBuilder_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_ctor(void*, void*, void*);
 void* BSPathingLocation_operator_assign(void*, void*);
 void* BSPathingLocation_ResolveNavMeshLocation(void*);
@@ -314,14 +310,10 @@ BSPathBuilder::BSPathBuilder(BSTSmartPointer_BSPathingRequest* aspRequest, BSTSm
     {
         _InterlockedIncrement((long*)&aspSolution->pPtr->uiRefCount);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result3 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* threadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     BSPathingRequest* value6 = this->spRequest_pPtr;
     this->bPathUpdate = 0;
-    this->pScrapHeap = result3;
+    this->pScrapHeap = threadScrapHeap;
     BSPathingLocation_ClearTriangleData(&value6->m10);
     BSPathingLocation_ClearTriangleData(this->spRequest_pPtr->Goal_Location);
     BSPathingLocation_operator_assign(&this->m8, &this->spRequest_pPtr->m10);
@@ -332,13 +324,9 @@ BSPathBuilder::BSPathBuilder(BSTSmartPointer_BSPathingRequest* aspRequest, BSTSm
 // @f4 0x1425206a0  bspathfinding/BSPathBuilder.cpp:210
 namespace ns_BSPathBuilder_dtor {
 extern "C" void BSPathingSolution_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void BSPathingLocation_dtor(void* self);
 extern "C" void* BSPathBuilder_vftable;
 extern "C" void* IPathBuilder_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
     volatile long refCount;
@@ -364,10 +352,7 @@ extern "C" void BSPathBuilder_dtor(BSPathBuilder* self)
     if (rsi != nullptr) {
         if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rsi)->refCount) == 0) {
             BSPathingSolution_dtor(rsi);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rsi, false);
+            MemoryManager::Instance().Deallocate(rsi, false);
         }
     }
     void* rcx = self->spRequest;
@@ -541,7 +526,6 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
         return BSPathing_UPDATE_DETAILED_PATH_RESULT::NO_CHANGE;
     }
     BSPathingSolution* value = spSolution;
-    int value5 = 0;
     int cur2 = 0;
     if (value->VirtualPathingNodes_iSize > (unsigned int)cur2)
     {
@@ -565,9 +549,8 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
     int value11 = inewLastLoadedNodeIndex;
     if (inewFirstLoadedNodeIndex <= inewLastLoadedNodeIndex)
     {
-        int value6 = inewFirstLoadedNodeIndex;
         int value7 = inewLastLoadedNodeIndex;
-        int i = value6;
+        int i = inewFirstLoadedNodeIndex;
         do
         {
             void* value9;
@@ -1522,39 +1505,27 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
     __int64 v1014;
     __int64 v1028;
     __int64 v1029;
-    unsigned int v1030;
     unsigned int v1031;
     __int64 v1032;
     __int64 v1033;
     __int64 v1047;
     __int64 v1049;
-    float v1057;
-    __int64 v1063;
     __int64 v1064;
     __int64 v1065;
-    __int64 v1066;
     float v1067;
     unsigned int v1081;
     __int64 v1082;
     __int64 v1083;
-    unsigned int v1084;
     __int64 v1085;
     unsigned int v1086;
-    __int64 v1087;
-    unsigned int v1088;
     __int64 v1102;
-    unsigned int v1103;
+    unsigned int size;
     __int64 v1104;
     int v_lh1;
     __int64 v1105;
     __int64 v1106;
-    __int64 v1107;
     __int64 v1108;
     __int64 v1109;
-    __int64 v1110;
-    __int64 v1111;
-    __int64 v1126;
-    __int64 v1140;
     __int64 t18;
     __int64 t19;
     __int64 t25;
@@ -1569,42 +1540,34 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
         v1028 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         *(__int64*)((char*)((__int64)&lframe)) = v1028;
         v1029 = (__int64)&lframe + (__int64)16;
-        v1030 = (unsigned int)(v1013) + (unsigned int)8;
         v1031 = (unsigned int)(v1013) + (unsigned int)32;
         v1032 = (__int64)&lframe;
         v1033 = (__int64)&lframe + (__int64)40;
         *(__int64*)((char*)((__int64)&lframe) + 8) = v1029;
-        BSTArrayBase_InitialReserve(v1033, v1032, (int)(v1031), (int)(v1030));
+        BSTArrayBase_InitialReserve(v1033, v1032, (int)(v1031), (int)((unsigned int)(v1013) + (unsigned int)8));
         v1047 = *(__int64*)BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
         (*(__int64*)((char*)(v1047)));
         v1049 = *(__int64*)BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        v1057 = ((BSPathingCellManager*)(v1047))->s0();
-        v1063 = (__int64)&lframe + (__int64)16;
         v1064 = arOrigin;
         v1065 = arOriginInfo;
-        v1066 = v1049;
-        v1067 = v1057;
-        BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(v1066, v1065, v1064, v1067, v1063);
+        v1067 = ((BSPathingCellManager*)(v1047))->s0();
+        BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(v1049, v1065, v1064, v1067, (__int64)&lframe + (__int64)16);
         v1081 = (unsigned int)(v1013);
         if ((unsigned int)*(int*)((char*)((__int64)&lframe) + 40) > (unsigned int)(v1013)) {
             do {
                 v1082 = *(__int64*)((char*)((__int64)&lframe) + 24);
                 v1083 = v1081;
-                v1084 = (unsigned int)0;
                 v1085 = *(__int64*)((char*)(v1082) + (v1083)*8);
                 v1086 = (unsigned int)(*(int*)((char*)(v1085)));
-                v1087 = (__int64)&v_lh1;
-                v1088 = v1086;
-                BSCRC32_GenerateCRC_2(v1087, (int)(v1088), (int)(v1084));
+                BSCRC32_GenerateCRC_2((__int64)&v_lh1, (int)(v1086), (int)(0));
                 v1102 = *(__int64*)((char*)(aspLoadedNavmeshes) + 40);
                 if (v1102 != (__int64)0) {
-                    v1103 = (unsigned int)(*(int*)((char*)(aspLoadedNavmeshes) + 12));
+                    size = (unsigned int)(*(int*)((char*)(aspLoadedNavmeshes) + 12));
                     v1104 = (unsigned int)(v_lh1);
-                    v1105 = v1103 - (unsigned int)1;
+                    v1105 = size - (unsigned int)1;
                     v1106 = v1105 & v1104;
                     t18 = v1106 << 1;
-                    v1107 = v1106 + t18;
-                    t19 = v1107 << 3;
+                    t19 = (v1106 + t18) << 3;
                     v1108 = v1102 + t19;
                     if (v1108 != (__int64)0 && *(__int64*)((char*)(v1108) + 16) != v1013) {
                         for (;;) {
@@ -1613,10 +1576,8 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
                                 if (v1108 != (__int64)0 && v1108 != *(__int64*)((char*)(aspLoadedNavmeshes) + 24)) continue;
                             } else {
                                 v1109 = *(__int64*)((char*)((__int64)&lframe) + 24);
-                                v1110 = arOutAllowedMeshesA;
                                 t25 = v1083 << 3;
-                                v1111 = v1109 + t25;
-                                AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(v1110, v1111);
+                                AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(arOutAllowedMeshesA, v1109 + t25);
                             }
                             break;
                         }
@@ -1626,12 +1587,10 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
             } while (v1081 < (unsigned int)*(int*)((char*)((__int64)&lframe) + 40));
         }
         if (*(__int64*)((char*)((__int64)&lframe) + 24) != v1013) {
-            v1126 = (__int64)&lframe + (__int64)16;
-            BSScrapArrayAllocator_Deallocate(v1126);
+            BSScrapArrayAllocator_Deallocate((__int64)&lframe + (__int64)16);
             *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1013));
         }
-        v1140 = (__int64)&lframe + (__int64)40;
-        v1008 = BSTArrayBase_dtor(v1140);
+        v1008 = BSTArrayBase_dtor((__int64)&lframe + (__int64)40);
     }
 }
 }   // namespace ns_AddConnectedPreferredMeshes
@@ -1645,20 +1604,20 @@ void UseAllLoadedNavmeshes(uint64_t, uint64_t);
 
 void SetAllowedNavmeshArray(short aiPass,int64_t arOutAllowedMeshesA,uint64_t arPathSoFar,uint32_t auiFirstLoadedVirtualNode, uint64_t arStartLocation,uint32_t auiLastLoadedVirtualNode,uint64_t arEndLocation,uint64_t aspLoadedNavmeshes)
 {
-  uint32_t value1;
+  uint32_t size;
   int64_t value2;
   int64_t value3;
 
   if (aiPass == 0) {
     AddLoadedPathMeshes((uint64_t)(arOutAllowedMeshesA), arPathSoFar, auiFirstLoadedVirtualNode, auiLastLoadedVirtualNode, aspLoadedNavmeshes);
-    value1 = *(uint32_t *)(arOutAllowedMeshesA + 0x18);
-    if (value1 == 0) {
+    size = *(uint32_t *)(arOutAllowedMeshesA + 0x18);
+    if (size == 0) {
       UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), aspLoadedNavmeshes);
       return;
     }
-    if (value1 <= uSmallNavmeshInfoPathSC_uValue_str) {
+    if (size <= uSmallNavmeshInfoPathSC_uValue_str) {
       value2 = **(int64_t **)(arOutAllowedMeshesA + 8);
-      value3 = (*(int64_t **)(arOutAllowedMeshesA + 8))[value1 - 1];
+      value3 = (*(int64_t **)(arOutAllowedMeshesA + 8))[size - 1];
       if ((value2 != 0) && (value3 != 0)) {
         AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value2), arStartLocation, aspLoadedNavmeshes);
         AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value3), arEndLocation, aspLoadedNavmeshes);
@@ -2567,12 +2526,6 @@ void BSTScatterTableBase_dtor_BSNavmesh(BSTScatterTableBase* map)
 
 // @f4 0x142528e00
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_BSPathingRequest {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IPathBuilderFactoryBase, vtable slot 0 is its scalar deleting destructor)
 class IPathBuilderFactoryBase
 {
@@ -2586,9 +2539,7 @@ void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dt
 {
 	this->IPathBuilderFactoryBase::~IPathBuilderFactoryBase();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2596,11 +2547,6 @@ void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dt
 
 // @f4 0x142528e50
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmesh {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*, int);
 
 struct BSNavmesh {
@@ -2625,10 +2571,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSNav
         }
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2636,10 +2579,6 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSNav
 
 // @f4 0x142528ed0
 namespace ns_BSPathBuilder_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathBuilder_dtor(void*, int);
 
 void* BSPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2647,11 +2586,7 @@ void* BSPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2662,16 +2597,10 @@ namespace ns_CheckLineOfSightTriangleFlagFiltersAdapter_scalar_deleting_dtor {
 // The event sink's virtual table.
 extern const void* const BSPathing_CheckLineOfSightFilter_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct CheckLineOfSightTriangleFlagFiltersAdapter
 {
     const void* const* vtable; // 0x00
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, CheckLineOfSightTriangleFlagFiltersAdapter* object, int mode);
 
 void* CheckLineOfSightTriangleFlagFiltersAdapter_scalar_deleting_dtor(CheckLineOfSightTriangleFlagFiltersAdapter* sink, uint32_t flags)
 {
@@ -2679,9 +2608,7 @@ void* CheckLineOfSightTriangleFlagFiltersAdapter_scalar_deleting_dtor(CheckLineO
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sink, 0);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -2689,10 +2616,6 @@ void* CheckLineOfSightTriangleFlagFiltersAdapter_scalar_deleting_dtor(CheckLineO
 
 // @f4 0x142528f80
 namespace ns_BSPathBuilder_ApplyMeanderSettings_NodeLocationData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingLocation_dtor(void*, int);
 
 void* BSPathBuilder_ApplyMeanderSettings_NodeLocationData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2700,11 +2623,7 @@ void* BSPathBuilder_ApplyMeanderSettings_NodeLocationData_scalar_deleting_dtor(v
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2762,7 +2681,6 @@ struct BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings {
     float fAmplitude;
     float fDistance;
 };
-class ScrapHeap;
 
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings(void)'::`5'::WaveSettings, BSScrapArrayAllocator>
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettingsArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -2788,7 +2706,6 @@ template unsigned int BSTArray<bool, BSScrapArrayAllocator>::Add(bool&&);
 // @f4 0x142529200  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NodeData {
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeData;  // `BSPathBuilder::ApplyMeanderSettings(void)'::`5'::NodeData
-class ScrapHeap;
 
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings(void)'::`5'::NodeData, BSScrapArrayAllocator>
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -2815,7 +2732,6 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_VirtualNodeSegment::
 // @f4 0x142529280  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_WaveSettings {
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings;  // `BSPathBuilder::ApplyMeanderSettings(void)'::`5'::WaveSettings
-class ScrapHeap;
 
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings(void)'::`5'::WaveSettings, BSScrapArrayAllocator>
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettingsArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -2846,9 +2762,6 @@ struct HeapPath
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned*) throw();
 void BSPathingSolution_dtor(HeapPath*) throw();
 uint32_t BSPathingRequest_GetClassType() throw();
 
@@ -2886,9 +2799,7 @@ bool Factory::AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingReque
     if (heap && _InterlockedDecrement(&heap->uiRefCount) == 0)
     {
         BSPathingSolution_dtor(heap);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(heap, false);
+        MemoryManager::Instance().Deallocate(heap, false);
     }
     return bret;
 }
@@ -2896,10 +2807,6 @@ bool Factory::AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingReque
 
 // @f4 0x142529420  bspathfinding/BSPathBuilder.cpp:181
 namespace ns_PathBuilderBSPathingRequest_BuildPath {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned*) throw();
-
 struct BSPathingSolution
 {
     volatile long uiRefCount;
@@ -2930,9 +2837,7 @@ BSPathBuilder::~BSPathBuilder() throw()
     if (heap && _InterlockedDecrement(&heap->uiRefCount) == 0)
     {
         BSPathingSolution_dtor(heap);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(heap, false);
+        MemoryManager::Instance().Deallocate(heap, false);
     }
     BSPathingRequest* r = request;
     if (r && _InterlockedDecrement(&r->references) == 0)
@@ -3002,22 +2907,22 @@ bool CheckLineOfSightTriangleFlagFiltersAdapter::CanCrossEdge(const BSFastNavmes
 
 // @f4 0x142529530  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_NodeData {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_NodeData(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_NodeData(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_NodeData(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -3077,22 +2982,22 @@ template void BSTArray<ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArray
 
 // @f4 0x142529600  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_WaveSettings {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_WaveSettings(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_WaveSettings(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_WaveSettings(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -3110,7 +3015,6 @@ struct BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData {
 
     uint8_t bytes[64];
 };
-class ScrapHeap;
 
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings(void)'::`41'::NodeLocationData, BSScrapArrayAllocator>
 struct BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -3227,7 +3131,6 @@ struct BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData {
 
     uint8_t bytes[64];
 };
-class ScrapHeap;
 
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings(void)'::`41'::NodeLocationData, BSScrapArrayAllocator>
 struct BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -3383,11 +3286,11 @@ uint32_t BSTArray_InsertUninitialized_BSPathBuilder(char* self, uint32_t aiIndex
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* buffer = *reinterpret_cast<char**>((self + 0x8));
     out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, buffer, allocSize, aiIndex, 0x10);
     return result3;
 }
 

@@ -4,28 +4,11 @@
 #include <new>
 #include "shared/BSTAtomicValue.h"
 #include "BSNonReentrantSpinLock.h"
-
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
+#include "MemoryManager.h"
 
 struct ID3D11Buffer;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-inline void* operator new[](size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
+inline void* operator new[](size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
 class BSThread
 {

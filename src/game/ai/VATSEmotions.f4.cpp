@@ -68,7 +68,6 @@ public:
 };
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // Member name inferred.
 
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};

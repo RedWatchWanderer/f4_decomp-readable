@@ -6,6 +6,7 @@
 #include <string.h>
 #include "shared/PolymorphicObject.h"
 #include "BaseFormComponent.h"
+#include "MemoryManager.h"
 
 // @f4 0x14015af70  shared/formcomponents/TESImageSpaceModifiableForm.cpp:31
 extern void* TESImageSpaceModifiableForm_vftable[];
@@ -122,16 +123,10 @@ void TESImageSpaceModifiableForm_InitComponent(Object* obj, TESForm* apOwner)
 }
 
 // @f4 0x14015b040  shared/formcomponents/TESImageSpaceModifiableForm.cpp:95
-class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* pFormImageSpaceModifying;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* apCopyFC){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(apCopyFC);if(other)pFormImageSpaceModifying=other->pFormImageSpaceModifying;}
+class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* pFormImageSpaceModifying;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* apCopyFC){TESImageSpaceModifiableForm* pcopy=dynamic_cast<TESImageSpaceModifiableForm*>(apCopyFC);if(pcopy)pFormImageSpaceModifying=pcopy->pFormImageSpaceModifying;}
 
 // @f4 0x14015b090
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BaseFormComponent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESImageSpaceModifiableForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -140,12 +135,7 @@ void* TESImageSpaceModifiableForm_scalar_deleting_dtor(PolymorphicObject* object
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

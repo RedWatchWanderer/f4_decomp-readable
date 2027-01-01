@@ -13,6 +13,7 @@
 #include "types/BGSKeyword.h"
 #include "types/MiddleHighProcessData.h"
 #include "types/TaskQueueInterface.h"
+#include "types/BSFurnitureMarker.h"
 
 struct ActionQueue;
 class ActionInput {
@@ -74,12 +75,6 @@ public:
         : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BSFurnitureMarker {
-public:
-    NiPoint3 Position;
-    BGSKeyword* pActorMustHaveKeyword;
-    float Heading;
-};
 class TESIdleForm {
 public:
     char idleData[0x50];

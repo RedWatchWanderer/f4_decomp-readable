@@ -463,11 +463,7 @@ bool BGSIdleCollection_lambda_b04e91e7_helper_func_cdecl(ManagedObject* const& o
 extern "C" {
     extern char BGSIdleCollection_vftable[];
     extern char BaseFormComponent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void BGSIdleCollection_ClearDataComponent(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct BGSIdleCollection_scalar_deleting_dtor {
@@ -482,9 +478,7 @@ BGSIdleCollection_scalar_deleting_dtor::BGSIdleCollection_scalar_deleting_dtor(i
     BGSIdleCollection_ClearDataComponent(this);
     vptr = BaseFormComponent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 

@@ -3385,8 +3385,7 @@ void BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript(BSTScatterTableDefaul
         if (interlockedDecrement == 0) {
             BSScript_BoundScript_ClearProperties(value1);
             BSFixedString_dtor((value1 + 0x8));
-            int value5 = MemoryManager_Instance_uiinitFence;
-            if (value5 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -3449,8 +3448,7 @@ void BSTScatterTableDefaultKVStorage_dtor_PackageFragments(char* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             GameScript_FragmentSystem_PackageFragments_dtor(value1);
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -3729,8 +3727,7 @@ void BSTScatterTableEntry_dtor_BSScript_BoundScript(char* self)
         if (interlockedDecrement == 0) {
             BSScript_BoundScript_ClearProperties(value1);
             BSFixedString_dtor((value1 + 0x8));
-            int value5 = MemoryManager_Instance_uiinitFence;
-            if (value5 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);

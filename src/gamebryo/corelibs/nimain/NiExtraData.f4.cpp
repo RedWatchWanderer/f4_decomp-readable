@@ -19,9 +19,6 @@
 
 // @f4 0x141b96520  gamebryo/corelibs/nimain/NiExtraData.cpp:321
 namespace ns_NiExtraData_CreateObject {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* mgr, uint32_t* state);
 extern void NiObject_ctor(void* obj);
 extern void BSFixedString_ctor(void* str);
 
@@ -51,10 +48,7 @@ public:
 
 NiObject* NiExtraData::CreateObject() {
     AutoMemContext ctx(0x3c);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Instance_cbuffer.Allocate(sizeof(NiExtraData), 0, false);
+    void* mem = MemoryManager::Instance().Allocate(sizeof(NiExtraData), 0, false);
     if (mem) {
         return new (mem) NiExtraData();
     }

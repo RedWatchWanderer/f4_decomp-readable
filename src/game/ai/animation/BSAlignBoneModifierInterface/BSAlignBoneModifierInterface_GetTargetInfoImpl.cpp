@@ -20,24 +20,16 @@
 #include "shared/BGSEquipIndex.h"
 #include "types/BSIAlignBoneModifierSingleton.h"
 #include "types/NiExtraDataContainer.h"
-class NiAVObject;
-class NiNode;
+#include "NiAVObject.h"
+#include "NiObjectNET.h"
+#include "shared/NiQuaternion.h"
+#include "types/NiNode.h"
 class TBO_InstanceData;
 class AIProcess;
-class BipedAnim;
 template<class TPointerTarget, template<class> class TRefManager> class BSTSmartPointer;
 template<class TPointerTarget> struct BSTSmartPointerIntrusiveRefCount;
 extern BSFixedString WeaponForeGripTargetRootC;   // WeaponForeGripTargetRootC
 extern BSFixedString WeaponGripTargetRootC;       // WeaponGripTargetRootC
-class NiQuaternion
-{
-public:
-    void ToRotation(NiMatrix3& kRotation) const;
-    float m_fW;   // 0x0
-    float m_fX;   // 0x4
-    float m_fY;   // 0x8
-    float m_fZ;   // 0xc
-};
 namespace BSConnectPoint {
     class Parent
     {
@@ -85,29 +77,6 @@ namespace BSConnectPoint {
         unsigned int uiParentCount;   // 0x28
     };
 }
-class NiNode;
-class NiTimeController;
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    virtual void DeleteThis();
-    virtual void* GetRTTI() const;
-    virtual const NiNode* IsNode() const;
-    virtual NiNode* IsNode();
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-    uint64_t unk08;   // 0x8
-    BSFixedString m_kName;   // 0x10
-    NiTimeController* m_spControllers;   // 0x18
-    NiExtraDataContainer* pExtra;   // 0x20
-};
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;   // 0x28
-    NiTransform m_kLocal;   // 0x30
-    NiTransform m_kWorld;   // 0x70
-};
 template<class T> class NiTObjectArrayStandIn
 {
 public:
@@ -117,18 +86,6 @@ public:
     unsigned short m_usSize;   // 0x12
     unsigned short m_usESize;   // 0x14
     unsigned short m_usGrowBy;   // 0x16
-};
-class NiNode : public NiAVObject
-{
-public:
-    uint64_t unkB0;   // 0xb0
-    uint64_t unkB8;   // 0xb8
-    NiTransform m_kPreviousWorld;   // 0xc0
-    uint64_t m_spCollisionObject_m_pObject;   // 0x100
-    uint64_t m_uFlags_Flags;   // 0x108
-    uint64_t uiUserData;   // 0x110
-    uint64_t unk118;   // 0x118
-    NiTObjectArrayStandIn<NiAVObject*> m_kChildren;   // 0x120
 };
 class BSUtilities
 {

@@ -13,6 +13,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0, class T1> class BSPointerHandle;
@@ -630,14 +631,13 @@ void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiA
 	unsigned int uint = TESQuest_GetAliasIndex_uint(this, auiAliasID);
 	if (uint != 0xffffffff)
 	{
-	unsigned int v0 = uint;
-	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
+	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(uint)];
 	if (v1)
 	{
 	Result1* r1 = v1->QType();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_1a7bc838(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), arFunc);
+	BSTArray_ForEach_lambda_1a7bc838(hAliasedHandlesA_pBuffer + (((unsigned __int64)uint * 3) * 8), arFunc);
 	}
 	}
 	}
@@ -688,14 +688,13 @@ void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiA
 	unsigned int uint = TESQuest_GetAliasIndex_uint(this, auiAliasID);
 	if (uint != 0xffffffff)
 	{
-	unsigned int v0 = uint;
-	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
+	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(uint)];
 	if (v1)
 	{
 	Result1* r1 = v1->QType();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_d437f942(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), arFunc);
+	BSTArray_ForEach_lambda_d437f942(hAliasedHandlesA_pBuffer + (((unsigned __int64)uint * 3) * 8), arFunc);
 	}
 	}
 	}
@@ -782,13 +781,6 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_ctor_BSPointerHandle_TESObjectREFR
 
 // @f4 0x1402ac8d0
 namespace ns_BGSRefCollectionAlias_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BGSRefAlias_dtor(void* object);
 
@@ -805,9 +797,7 @@ void* BGSRefCollectionAlias::BGSRefCollectionAlias_scalar_deleting_dtor(unsigned
 {
 	this->BGSRefCollectionAlias::~BGSRefCollectionAlias();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

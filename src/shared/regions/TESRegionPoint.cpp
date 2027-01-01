@@ -323,14 +323,9 @@ bool TESRegionPoint_operator_ne_NiPoint3(V2* a, V2* aNP3)
 }   // namespace ns_TESRegionPoint_operator_ne_NiPoint3
 
 // @f4 0x140296ab0  shared/regions/TESRegionPoint.cpp:183
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
 
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct IdPair {
@@ -361,9 +356,9 @@ float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* apOther) const
 {
     if (!apOther)
         return -1.0f;
-    float dx = Point_x - apOther->Point_x;
+    float fxDiff = Point_x - apOther->Point_x;
     float fyDiff = Point_y - apOther->Point_y;
-    return fyDiff * fyDiff + dx * dx;
+    return fyDiff * fyDiff + fxDiff * fxDiff;
 }
 
 // @f4 0x140296c10  shared/regions/TESRegionPoint.cpp:260

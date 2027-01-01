@@ -995,9 +995,8 @@ void ActorValueStorage_ClearBaseValues(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ClearCachedActorValues(Actor* self, uint8_t abResetBaseValues)
 {
-    AIProcess* value1 = self->pCurrentProcess;
-    if (value1 != 0) {
-        AIProcess_ClearCachedActorValues(value1);
+    if (self->pCurrentProcess != 0) {
+        AIProcess_ClearCachedActorValues(self->pCurrentProcess);
     }
     if (abResetBaseValues != 0) {
         ActorValueStorage_ClearBaseValues((reinterpret_cast<char*>(&self->AVStorage)));
@@ -1323,11 +1322,9 @@ void Actor_APModifiedCallback(unsigned __int64 apActor, unsigned __int64 arInfo,
 {
 	Actor_CheckActorValueDamaged_float();
 	unsigned __int64 notifyOfActorValueChanged = Actor_NotifyOfActorValueChanged(apActor, arInfo);
-	unsigned __int64 v0 = notifyOfActorValueChanged;
 	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(apActor);
 	if (actorInPowerArmor)
 	{
-	unsigned __int64 v1 = actorInPowerArmor;
 	PowerArmor_HandleActionPointsModified(apActor, afOriginalValue, afDelta);
 	}
 }
@@ -1460,10 +1457,8 @@ extern char* pPlayer;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ExperienceModifiedCallback(char* apActor, char* arInfo, float afOriginalValue, float afDelta, Actor*)
 {
-    char* value1 = TESObjectREFR_pPlayerRefr;
-    if (apActor == value1) {
-        char* value2 = pPlayer;
-        PlayerCharacter_OnExperienceModified(value2, afOriginalValue, afDelta);
+    if (apActor == TESObjectREFR_pPlayerRefr) {
+        PlayerCharacter_OnExperienceModified(pPlayer, afOriginalValue, afDelta);
     }
     Actor_NotifyOfActorValueChanged(apActor, arInfo);
 }
@@ -2141,19 +2136,14 @@ uint64_t CachedValues_SetActorValueDirty(uint64_t);
 
 void Actor_SetCachedActorValueDirty(Actor* self, layout::ActorValueInfo* arInfo)
 {
-    AIProcess* value131 = self->pCurrentProcess;
-    if (value131 != 0) {
-        CachedValues* value281 = value131->pCachedValues;
-        if (value281 != 0) {
-            const uint32_t value371 = arInfo->uFlags;
-            if ((static_cast<uint8_t>((value371 >> 4)) & 1) != 0) {
-                CachedValues_SetActorValueDirty(reinterpret_cast<uint64_t>(value281));
+    if (self->pCurrentProcess != 0) {
+        CachedValues* cachedValues = self->pCurrentProcess->pCachedValues;
+        if (cachedValues != 0) {
+            if ((static_cast<uint8_t>((arInfo->uFlags >> 4)) & 1) != 0) {
+                CachedValues_SetActorValueDirty(reinterpret_cast<uint64_t>(cachedValues));
             }
-            const uint32_t value551 = arInfo->uFlags;
-            if ((static_cast<uint8_t>((value551 >> 5)) & 1) != 0) {
-                AIProcess* value681 = self->pCurrentProcess;
-                CachedValues* value781 = value681->pCachedValues;
-                CachedValues_SetPermanentActorValueDirty(value781, arInfo);
+            if ((static_cast<uint8_t>((arInfo->uFlags >> 5)) & 1) != 0) {
+                CachedValues_SetPermanentActorValueDirty(self->pCurrentProcess->pCachedValues, arInfo);
             }
         }
     }
@@ -2550,8 +2540,7 @@ uint32_t Actor_ActorValueOwner_lambda_c2498440_operator_call(char* self, char* a
 {
     char* value1 = *reinterpret_cast<char**>(aspGraph);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        float value3 = *reinterpret_cast<float*>(value2);
+        float value3 = *reinterpret_cast<float*>(*reinterpret_cast<char**>(self));
         BShkbAnimationGraph_SetVariableImpl_float(value1, FixedStrings_strReloadSpeedMult, value3);
     }
     return 1;
@@ -3397,18 +3386,11 @@ uint64_t CachedValues_SetPermanentActorValueDirty(CachedValues*, ActorValueInfo*
 
 uint32_t Actor_ActorValueOwner_lambda_14b1c3db_operator_call(lambda_14b1c3db* self, ActorValueInfo* arInfo)
 {
-    const uint32_t value101 = arInfo->uFlags;
-    if ((static_cast<uint8_t>((value101 >> 15)) & 1) != 0) {
-        Actor* value291 = self->__this;
-        AIProcess* value321 = value291->pCurrentProcess;
-        if (value321 != 0) {
-            CachedValues* value441 = value321->pCachedValues;
-            if (value441 != 0) {
-                CachedValues_SetActorValueDirty(value441, arInfo);
-                Actor* value611 = self->__this;
-                AIProcess* value671 = value611->pCurrentProcess;
-                CachedValues* value741 = value671->pCachedValues;
-                CachedValues_SetPermanentActorValueDirty(value741, arInfo);
+    if ((static_cast<uint8_t>((arInfo->uFlags >> 15)) & 1) != 0) {
+        if (self->__this->pCurrentProcess != 0) {
+            if (self->__this->pCurrentProcess->pCachedValues != 0) {
+                CachedValues_SetActorValueDirty(self->__this->pCurrentProcess->pCachedValues, arInfo);
+                CachedValues_SetPermanentActorValueDirty(self->__this->pCurrentProcess->pCachedValues, arInfo);
             }
         }
         Actor* value831 = self->__this;
@@ -3429,22 +3411,16 @@ uint64_t CachedValues_SetActorValueDirty(CachedValues*, ActorValueInfo*);
 
 uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(lambda_2af2606a* self, ActorValueInfo* arInfo)
 {
-    Actor* value131 = self->__this;
-    ActorValueStorage_RemoveBaseActorValue((reinterpret_cast<uint64_t>(value131) + 0x338));
+    ActorValueStorage_RemoveBaseActorValue((reinterpret_cast<uint64_t>(self->__this) + 0x338));
     Actor* value311 = self->__this;
-    AIProcess* value341 = value311->pCurrentProcess;
-    if (value341 != 0) {
-        CachedValues* value461 = value341->pCachedValues;
-        if (value461 != 0) {
-            const uint32_t value551 = arInfo->uFlags;
-            if ((static_cast<uint8_t>((value551 >> 4)) & 1) != 0) {
-                CachedValues_SetActorValueDirty(value461, arInfo);
+    if (value311->pCurrentProcess != 0) {
+        CachedValues* cachedValues = value311->pCurrentProcess->pCachedValues;
+        if (cachedValues != 0) {
+            if ((static_cast<uint8_t>((arInfo->uFlags >> 4)) & 1) != 0) {
+                CachedValues_SetActorValueDirty(cachedValues, arInfo);
             }
-            const uint32_t value761 = arInfo->uFlags;
-            if ((static_cast<uint8_t>((value761 >> 5)) & 1) != 0) {
-                AIProcess* value891 = value311->pCurrentProcess;
-                CachedValues* value991 = value891->pCachedValues;
-                CachedValues_SetPermanentActorValueDirty(value991, arInfo);
+            if ((static_cast<uint8_t>((arInfo->uFlags >> 5)) & 1) != 0) {
+                CachedValues_SetPermanentActorValueDirty(value311->pCurrentProcess->pCachedValues, arInfo);
             }
         }
     }
@@ -5409,14 +5385,14 @@ struct Actor
 {
     uint8_t pad0[0x338];
     unsigned char m8; // +0x8
-    void GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult);
+    bool GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult);
 };
 
-void ActorValueStorage_GetBaseValueAt(void*, const ActorValueInfo&, float&);
+bool ActorValueStorage_GetBaseValueAt(void*, const ActorValueInfo&, float&);
 
-void Actor::GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult)
+bool Actor::GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult)
 {
-    ActorValueStorage_GetBaseValueAt(&m8, arInfo, arResult);
+    return ActorValueStorage_GetBaseValueAt(&m8, arInfo, arResult);
 }
 }   // namespace ns_Actor_GetBaseActorValueDirect
 

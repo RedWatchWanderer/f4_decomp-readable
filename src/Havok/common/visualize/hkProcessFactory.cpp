@@ -118,19 +118,19 @@ extern uint64_t hkProcessFactory_createProcess_int(uint64_t, uint32_t, uint64_t)
 
 uint64_t hkProcessFactory_createProcess_char(int64_t self,uint64_t processName,uint64_t contexts)
 {
-  uint64_t value3;
+  uint64_t result;
 
   uint64_t criticalSection = *(uint64_t *)&((fields::hkProcessFactory *)self)->m_criticalSection;
   EnterCriticalSection((void *)(criticalSection));
   int processId = (int)hkProcessFactory_getProcessId((uint64_t)(self), processName);
   if (processId < 0) {
-    value3 = 0;
+    result = 0;
   }
   else {
-    value3 = hkProcessFactory_createProcess_int((uint64_t)(self), (uint32_t)(processId), contexts);
+    result = hkProcessFactory_createProcess_int((uint64_t)(self), (uint32_t)(processId), contexts);
   }
   LeaveCriticalSection((void *)(criticalSection));
-  return value3;
+  return result;
 }
 }   // namespace ns_hkProcessFactory_createProcess_char
 

@@ -24,19 +24,10 @@ namespace ns_DetectionManager_RunDetection {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern __declspec(thread) unsigned etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern float BSPrecisionTimer_fFrequencyMS, BSPrecisionTimer_fFrequencyMSRecip, AITimer_fTimer;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *);
 extern void ScrapHeap_SetKeepPages(ScrapHeap *);
 extern void ScrapHeap_ClearKeepPages(ScrapHeap *);
 extern __int64 BSPrecisionTimer_GetTimer();
-static inline ScrapHeap *GetThreadScrapHeap() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_GetThreadScrapHeap(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer));
-}
 
 typedef volatile long InterlockedCount;
 
@@ -156,7 +147,7 @@ public:
 // src: PC_PDB_2019 0x140f5fba0
 void DetectionManager::RunDetection() {
   MemoryContext context(112);
-  ScrapHeap_SetKeepPages(GetThreadScrapHeap());
+  ScrapHeap_SetKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
   __int64 start = BSPrecisionTimer_GetTimer();
   __int64 budget = static_cast<__int64>(BSPrecisionTimer_fFrequencyMS * 2.0f);
   if (DetectionStateCache.size < 128)
@@ -208,7 +199,7 @@ void DetectionManager::RunDetection() {
       bdone = BSPrecisionTimer_GetTimer() - start > budget;
     }
   }
-  ScrapHeap_ClearKeepPages(GetThreadScrapHeap());
+  ScrapHeap_ClearKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
 }
 }   // namespace ns_DetectionManager_RunDetection
 

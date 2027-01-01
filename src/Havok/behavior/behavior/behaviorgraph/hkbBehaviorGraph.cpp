@@ -113,14 +113,13 @@ extern void hkbSyncVariableSetup_setCharacterSetup(uint64_t, uint64_t);
 
 void hkbBehaviorGraph_requestUpdateActiveNodes(int64_t self,int64_t *context,uint64_t nodeClone,char ifThisIsTrue)
 {
-  hkbContext* pHkbContext = reinterpret_cast<hkbContext*>(context);
-  int64_t value1;
+  hkbContext* pHkbContext = reinterpret_cast<hkbContext*>(context);  int64_t oldSyncVariableSetup;
   int64_t value2;
   uint8_t buffer58 [80];
 
   if (ifThisIsTrue != '\0') {
-    value1 = pHkbContext->m_syncVariableSetup;
-    if (value1 == 0) {
+    oldSyncVariableSetup = pHkbContext->m_syncVariableSetup;
+    if (oldSyncVariableSetup == 0) {
       hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), *(uint64_t *)(*context + 0x78));
       value2 = pHkbContext->m_rootBehavior;
       if (value2 == 0) {
@@ -132,7 +131,7 @@ void hkbBehaviorGraph_requestUpdateActiveNodes(int64_t self,int64_t *context,uin
     }
     hkbBehaviorGraph_requestUpdateActiveNodesInternal((uint64_t)(self), (uint64_t)(context), nodeClone, (uint64_t)(0));
     *(uint8_t *)&((fields::hkbBehaviorGraph *)self)->m_updateActiveNodes_m_bool = 1;
-    pHkbContext->m_syncVariableSetup = value1;
+    pHkbContext->m_syncVariableSetup = oldSyncVariableSetup;
   }
 }
 
@@ -1064,8 +1063,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkPseudoRandomGenerator_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(8);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(8);
 }
 }   // namespace ns_hkPseudoRandomGenerator_operator_new
 
@@ -1136,8 +1135,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbNodeInfo_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x40);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x40);
 }
 }   // namespace ns_hkbNodeInfo_operator_new
 
@@ -1611,11 +1610,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkPseudoRandomGenerator_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkPseudoRandomGenerator_operator_delete
@@ -1627,11 +1626,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkRefVariant_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkRefVariant_operator_delete
@@ -2042,13 +2041,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkPointerMap_scalar_deleting_dtor_hkbStateMachine(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2064,13 +2063,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkPointerMap_int_short_hkContainerHeapAllocator_scalar_deleting_dtor(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2086,13 +2085,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkPointerMap_scalar_deleting_dtor_hkbNode(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2108,13 +2107,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkPointerMap_scalar_deleting_dtor_hkbStateListener(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -4125,12 +4124,11 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
 void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, rootBehavior);
-    void* result2 = result->m58->blockAlloc(0x1b0);
+    void* memory = result->m58->blockAlloc(0x1b0);
     void* value5;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = hkbBehaviorGraph_ctor(result2, apArg1);
-        value5 = result3;
+        value5 = hkbBehaviorGraph_ctor(memory, apArg1);
     }
     else
     {
@@ -4247,20 +4245,19 @@ void hkbBehaviorGraph::updateSync(const hkbContext& context)
     if (this->m_syncInfo == 0)
     {
         void* value3 = result->m78;
-        Object5* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* result3 = result2->m58->blockAlloc(0xa8);
-        void* value7 = result3;
-        if (result3 != 0)
+        Object5* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        void* memory = memoryRouter->m58->blockAlloc(0xa8);
+        void* value7 = memory;
+        if (memory != 0)
         {
-            void* result4 = hkbGeneratorSyncInfo_ctor(result3);
-            value7 = result4;
+            value7 = hkbGeneratorSyncInfo_ctor(memory);
         }
         this->m_syncInfo = (hkbGeneratorSyncInfo*)value7;
         value8 = value3;
     }
-    hkbGeneratorSyncInfo* value9 = this->m_syncInfo;
+    hkbGeneratorSyncInfo* syncInfo = this->m_syncInfo;
     hkString_memCpy(this->m_syncInfo, value8, 0xa8);
-    value9->m_isMirrored = 0;
+    syncInfo->m_isMirrored = 0;
 }
 }   // namespace ns_hkbBehaviorGraph_updateSync
 

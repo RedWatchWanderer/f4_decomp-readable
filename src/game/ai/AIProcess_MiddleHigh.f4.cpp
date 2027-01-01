@@ -114,8 +114,8 @@
 
 // @f4 0x140e6e8c0  game/ai/AIProcess_MiddleHigh.cpp:677
 namespace ns_EquippedItem_LoadGame {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
+struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
+inline void* Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}
 TESForm* TESForm_GetFormByNumericID(unsigned);
 class BGSLoadFormBuffer{public:void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);};class EquippedItem;
 struct Instance{void* pObject;void* spInstanceData;void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(BGSLoadFormBuffer*);};struct Index{unsigned uiIndex;void BGSEquipIndex_LoadGame(BGSLoadFormBuffer*);};
@@ -427,7 +427,7 @@ public:
     virtual void GetBehaviorRootNameReplacement(); virtual void GetBehaviorRootData(); virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation();
     virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData(); virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving();
     virtual void ShouldPerformRevert(); virtual void UpdateAnimation(); virtual void CollectPickNodes(); virtual void vfunc508();
-    virtual const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const;
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const;
 
     unsigned long long SourceFiles;
     unsigned long long unk010;
@@ -686,8 +686,8 @@ void EquippedWeaponData::GenerateFireLocationData(
         arWeapon.pObject->IsRangedWeapon())
     {
         NiPoint3 fireLocationOffset = NiPoint3::ZERO;
-        BGSEquipIndex equipIdx = aEquipIndex; // Q14: local copy keeps equip index in register across GetCurrentBiped/GetVisualsRace
-        const BSTSmartPointer<BipedAnim>& spBiped = arActor.GetCurrentBiped();
+        BGSEquipIndex equipIdx = aEquipIndex; // Q14: local copy keeps equip index in register across GetBiped/GetVisualsRace
+        const BSTSmartPointer<BipedAnim>& spBiped = arActor.GetBiped();
         const BSFixedString& weaponBoneName = ActorUtils::GetWeaponBoneName(*arActor.GetVisualsRace(), equipIdx);
         NiAVObject* pWeaponNode = spBiped ? BSUtilities::GetObjectByName(spBiped->pRoot, weaponBoneName, true, true) : 0;
         NiAVObject* pFire = pFireNode;
@@ -733,21 +733,14 @@ static_assert(sizeof(BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPo
 
 // @f4 0x140e6f170  game/ai/AIProcess_MiddleHigh.cpp:793
 namespace ns_EquippedWeaponData_PreloadWeapon {
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_HIGH = 0, IO_TASK_PRIORITY_MID = 3 };
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL, IO_TASK_PRIORITY_MID = 3 };
 
 class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   void QueueMe();
 
@@ -838,7 +831,7 @@ public:
 // src: PC_PDB_2019 0x140e6f170
 void EquippedWeaponData::PreloadWeapon(Actor *apActor, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon) {
   if (arWeapon.pObject) {
-    IO_TASK_PRIORITY ePriority = apActor == TESObjectREFR_pPlayerRefr ? IO_TASK_PRIORITY_HIGH : IO_TASK_PRIORITY_MID;
+    IO_TASK_PRIORITY ePriority = apActor == TESObjectREFR_pPlayerRefr ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_MID;
     spWeaponPreload = new QueuedFile(ePriority, 0, true);
     BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> queued(ePriority, spWeaponPreload.ptr);
     arWeapon.pObject->preloadable.QueueModelsImpl(queued, ePriority, spWeaponPreload.ptr, arWeapon.spInstanceData);
@@ -1636,33 +1629,6 @@ void AIProcess::ClearTarget_MiddleHigh()
 // @f4 0x140e708a0  game/ai/AIProcess_MiddleHigh.cpp:1653
 namespace ns_AIProcess_ResolveEquipmentQueue {
 // Runs the queued equip and unequip requests of an actor whose files have finished loading.
-
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 
 // An object form together with its instance data.  src: PC_PDB_2019 (class name)
 class BGSObjectInstance {
@@ -2891,19 +2857,12 @@ void AIProcess::ClearKnockState(Actor& arActor, bool aQueryMobilityForKnockState
 namespace ns_AIProcess_QueueBodyPartData {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_MID = 3 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
-
 class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   void QueueMe();
 
@@ -5212,10 +5171,10 @@ bool AIProcess::CalculateMountPosition(Actor& arRider, Actor& arMount, float fXO
             {
                 BSScrapArray<InteractionUtils::InteractionData> entryData(9);
                 EVENT_COLLECT_FILTER filter;
-                TESRace* pRace = arRider.GetVisualsRace();
-                if (pRace)
+                TESRace* priderRace = arRider.GetVisualsRace();
+                if (priderRace)
                 {
-                    InteractionUtils::CollectInteractionData(*pRace, arRider.GetAnimationSex(),
+                    InteractionUtils::CollectInteractionData(*priderRace, arRider.GetAnimationSex(),
                                                              &arRider == TESObjectREFR::GetPlayerReference() && TESFurniture::IsFirstOnly(arMount),
                                                              BGSAnimationSubGraphDataSingleton::SGR_FURNITURE, 0x8a,
                                                              &arRider, arMount, &filter, entryData);
@@ -5916,23 +5875,6 @@ void AIProcess::RefreshClothExtraDataCache(const Actor& actor) {
 
 // @f4 0x140e797c0  game/ai/AIProcess_MiddleHigh.cpp:6305
 namespace ns_AIProcess_AddPerkEntry {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
-
 class BGSPerkEntry {
 public:
     enum PERK_ENTRY_TYPE { kQuest, kAbility, kEntryPoint };
@@ -5971,7 +5913,7 @@ public:
     AIPerkData();
     static void* operator new(size_t size) throw()
     {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     enum { kEntryPointCount = 158 };
     BSTArray<BGSPerkEntry*> PerkEntryArrays[kEntryPointCount];
@@ -7082,20 +7024,20 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
     bool advance = true;
     if (TESObjectREFR_GetRefPersists(apActor)) {
         CheckforNewPackage(apActor, true);
-        TESPackage* package = AIProcess_GetPackageThatIsRunning_2(this);
+        TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(this);
         ResetTarget(apActor);
-        if (package && package->ePROCEDURE_TYPE != kNoProcedureList && !package->IsWaiting() &&
-            CanProcessPackage(apActor, package)) {
+        if (pPack && pPack->ePROCEDURE_TYPE != kNoProcedureList && !pPack->IsWaiting() &&
+            CanProcessPackage(apActor, pPack)) {
             while (advance) {
-                const PACKAGE_PROCEDURE_TYPE procedureType = package->ePROCEDURE_TYPE;
+                const PACKAGE_PROCEDURE_TYPE procedureType = pPack->ePROCEDURE_TYPE;
                 const int procedureIndex = GetProcedureIndexRunning();
                 switch (Procedure_Action[procedureType][procedureIndex]) {
                 case kTravel: {
                     TESObjectREFR* location = nullptr;
                     NiPointer<TESObjectREFR> spgeneric;
                     ObjectRefHandleManager::GetSmartPointer(hGenericLocation, spgeneric);
-                    if (package->pPackLoc)
-                        location = package->pPackLoc->GetLocReference();
+                    if (pPack->pPackLoc)
+                        location = pPack->pPackLoc->GetLocReference();
                     TESObjectREFR* resolvedLocation = spgeneric.get();
                     const RetainedReference retainedLocation(resolvedLocation);
                     if (resolvedLocation && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this))
@@ -7174,7 +7116,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                     } else {
                         const unsigned int locationRadius = CurrentPackage_pPackage->GetLocationRadius(apActor);
                         const int targetRadius = locationRadius >= 1 ? 0 : 400;
-                        if (package->IsActorAtRefTarget(apActor, targetRadius))
+                        if (pPack->IsActorAtRefTarget(apActor, targetRadius))
                             AddToProcedureIndexRunning(apActor, 1);
                     }
                     advance = false;
@@ -7193,7 +7135,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                     if (!reference) {
                         AddToProcedureIndexRunning(apActor, 1);
                     } else {
-                        if (reference->AsActor() && reference != pPlayer && package->PackData_cPackType == TESPackage::kEscortPackage)
+                        if (reference->AsActor() && reference != pPlayer && pPack->PackData_cPackType == TESPackage::kEscortPackage)
                             CreateFollowforEscort(apActor, CurrentPackage_pPackage);
                     }
                     ProcessActivateOneHour(apActor);
@@ -7255,24 +7197,24 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                 }
 
                 if (apActor->GetCurrentProcessType() == kMiddleHighProcess) {
-                    const PACKAGE_PROCEDURE_TYPE finishedType = package->ePROCEDURE_TYPE;
+                    const PACKAGE_PROCEDURE_TYPE finishedType = pPack->ePROCEDURE_TYPE;
                     const int finishedIndex = GetProcedureIndexRunning();
                     if (Procedure_Action[finishedType][finishedIndex] != kDone)
                         goto refreshPackage;
-                    if (package->ePROCEDURE_TYPE == kTravelOnly) {
-                        package = AIProcess_GetPackageThatIsRunning_2(this);
-                        if (!package->IsActorAtLocation(apActor, false, -1.0f, false)) {
+                    if (pPack->ePROCEDURE_TYPE == kTravelOnly) {
+                        pPack = AIProcess_GetPackageThatIsRunning_2(this);
+                        if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false)) {
                             AddToProcedureIndexRunning(apActor, -1);
                             return;
                         }
-                    } else if (package->ePROCEDURE_TYPE == kTravelThenAcquire || package->PackData_cPackType == TESPackage::kEatPackage ||
-                               package->PackData_cPackType == TESPackage::kSleepPackage) {
+                    } else if (pPack->ePROCEDURE_TYPE == kTravelThenAcquire || pPack->PackData_cPackType == TESPackage::kEatPackage ||
+                               pPack->PackData_cPackType == TESPackage::kSleepPackage) {
                         AddToProcedureIndexRunning(apActor, -1);
                         return;
                     }
-                    if (package->GetOncePerDay())
-                        apActor->SetRunOnceExtraPackage(package, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
-                    if (!package->packSched_PSData_iDuration) {
+                    if (pPack->GetOncePerDay())
+                        apActor->SetRunOnceExtraPackage(pPack, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
+                    if (!pPack->packSched_PSData_iDuration) {
                         ClearTarget();
                         if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) && !AIProcess_ContinuingPackageforPC(reinterpret_cast<const uint8_t* const*>(this))) {
                             ClearRunOncePackage(*apActor);
@@ -7310,7 +7252,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                     }
                 }
             refreshPackage:
-                package = AIProcess_GetPackageThatIsRunning_2(this);
+                pPack = AIProcess_GetPackageThatIsRunning_2(this);
             }
         }
     }

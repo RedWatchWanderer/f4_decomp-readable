@@ -7,6 +7,7 @@
 #include "shared/NiFrustum.h"
 #include "types/BSFadeNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428d9510  bsshader/BSShadowFrustumLight.cpp:62
 namespace ns_BSShadowFrustumLight_dtor {
@@ -65,14 +66,12 @@ uint64_t BSShadowFrustumLight_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(value191 + 0x40) = 0;
         const uint32_t atomicValue431 = reinterpret_cast<std::atomic<uint32_t>*>(value261 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue431 == 0) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value261);
             reinterpret_cast<NiRefObject*>(value261)->DeleteThis();
         }
     }
     const uint64_t value551 = pThis->lShadowMapData_pBuffer;
     const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value551 + 0xe0);
     if (value621 != 0) {
-        const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value621);
         reinterpret_cast<BSCullingProcess*>(value621)->Invoke(1);
     }
     const uint64_t value881 = pThis->lShadowMapData_pBuffer;
@@ -328,11 +327,10 @@ extern unsigned char BSGraphics_gRenderTargetManager[];
 
 void BSShadowFrustumLight_Render(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    const uint64_t shadowMapDataBuffer = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t callResult1 = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(reinterpret_cast<uintptr_t>(BSGraphics_gRenderTargetManager));
-    *reinterpret_cast<uint32_t*>(value1 + 0x50) = static_cast<uint32_t>(callResult1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x198);
-    BSShadowLight_RenderShadowMap(self, value4);
+    *reinterpret_cast<uint32_t*>(shadowMapDataBuffer + 0x50) = static_cast<uint32_t>(callResult1);
+    BSShadowLight_RenderShadowMap(self, *reinterpret_cast<const uint64_t*>(self + 0x198));
 }
 
 // @f4 0x1428d96a0  bsshader/BSShadowFrustumLight.cpp:324
@@ -397,7 +395,7 @@ class NiLight : public NiAVObject
 {
 public:
     char pad120[0x138 - 0x120];
-    float m_fRadius;
+    float m_kSpec_r;
 };
 
 // src: PC_PDB_2019 0x141bac520
@@ -451,7 +449,7 @@ void BSShadowFrustumLight::SetLight(NiLight* apLight)
     BSLight::SetLight(apLight);
     NiCamera* pcam = pShadowMapData->spCamera;
     NiFrustum kfrustum = pcam->m_kViewFrustum;
-    kfrustum.m_fFar = apLight->m_fRadius;
+    kfrustum.m_fFar = apLight->m_kSpec_r;
     kfrustum.m_fNear = fNearClip;
     pcam->SetViewFrustum(kfrustum);
     pcam->m_Translate = spLight->m_Translate;
@@ -611,14 +609,6 @@ void Owner::BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7(Handler*** target)
 
 // @f4 0x1428da6a0
 namespace ns_BSShadowFrustumLight_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 struct BSShadowFrustumLight
 {
     void BSShadowFrustumLight_dtor();
@@ -630,9 +620,7 @@ BSShadowFrustumLight* BSShadowFrustumLight::BSShadowFrustumLight_scalar_deleting
     BSShadowFrustumLight_dtor();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, true);
+        MemoryManager::Instance().Deallocate(this, true);
     }
     return this;
 }

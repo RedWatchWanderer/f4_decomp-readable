@@ -990,10 +990,9 @@ void* Scaleform_Render_ArrayReserveLH_Mov_GetAllocSize(void* p)
 // @f4 0x142478230  Scaleform/render/render_containers.h:1301
 uint64_t Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value1 <= 2)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        return value2;
+    const uint64_t size = *reinterpret_cast<const uint64_t*>(self);
+    if (!(size <= 2)) {
+        return *reinterpret_cast<const uint64_t*>(self + 0x8);
     }
     return self + 0x8;
 }
@@ -2509,8 +2508,6 @@ void* png_malloc_warn(Object* apArg1, void* apArg2)
 {
     void* value6;
     void* result;
-    void* result2;
-    void* result3;
     if (apArg1 == 0)
     {
         return 0;
@@ -2527,15 +2524,14 @@ void* png_malloc_warn(Object* apArg1, void* apArg2)
         }
         else
         {
-            result2 = malloc_2(apArg2);
-            value4 = result2;
+            value4 = malloc_2(apArg2);
         }
         if (!(value4 == 0 && (apArg1->m158 & 0x100000) == 0))
         {
             value6 = value4;
             goto L_6d;
         }
-        result3 = png_error(apArg1, "Out of Memory");
+        png_error(apArg1, "Out of Memory");
         __debugbreak();
     }
     value6 = 0;

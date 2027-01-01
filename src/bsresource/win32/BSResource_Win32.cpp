@@ -6,6 +6,7 @@
 #include <windows.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x141b87fa0  bsresource/win32/BSResource_Win32.cpp:96
 namespace ns_BSResource_GetModulePath {
@@ -124,14 +125,10 @@ extern "C" void BSResource_Private_UnregisterDefaultLocations()
 
 // @f4 0x141b881d0  bsresource/win32/BSResource_Win32.cpp:28
 namespace ns_BSResource_DefaultLocationData_ctor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 extern const void* const BSResource_DefaultLocationData_vftable[];
 extern const void* const BSResource_LooseFileLocation_vftable[];
 
-extern "C" void MemoryManager_UpdateInitState(void*, int*);
-extern "C" void* MemoryManager_Allocate(void*, size_t, uint32_t, bool);
 extern "C" void BSResource_GetModulePath(char*, uint32_t);
 extern "C" void BSAddTrailingSlash(char*, uint32_t);
 extern "C" void BSFixedString_ctor_char(void*, const char*);
@@ -197,10 +194,7 @@ BSResource::A0x88e34fa2::DefaultLocationData::DefaultLocationData()
     BSResource_GetModulePath(ptempPathA, 0x104);
     BSAddTrailingSlash(ptempPathA, 0x104);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    LooseFileLocation* module = (LooseFileLocation*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    LooseFileLocation* module = (LooseFileLocation*)MemoryManager::Instance().Allocate(0x20, 0, false);
     const void* const* looseVtable = BSResource_LooseFileLocation_vftable;
     LooseFileLocation* moduleResult;
     if (module)
@@ -218,10 +212,7 @@ BSResource::A0x88e34fa2::DefaultLocationData::DefaultLocationData()
     }
     pExeLocation = moduleResult;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    CacheDrive* cache = (CacheDrive*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, false);
+    CacheDrive* cache = (CacheDrive*)MemoryManager::Instance().Allocate(0x30, 0, false);
     CacheDrive* cacheResult;
     if (cache)
     {
@@ -236,10 +227,7 @@ BSResource::A0x88e34fa2::DefaultLocationData::DefaultLocationData()
     GetCurrentDirectoryA(0x103, ptempPathA);
     BSAddTrailingSlash(ptempPathA, 0x104);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    LooseFileLocation* current = (LooseFileLocation*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    LooseFileLocation* current = (LooseFileLocation*)MemoryManager::Instance().Allocate(0x20, 0, false);
     if (current)
     {
         current->bMounted = zero;
@@ -317,12 +305,12 @@ extern "C" void BSResource_DefaultLocationData_dtor(DefaultLocationData* self)
 namespace ns_BSResource_DefaultLocationData_scalar_deleting_dtor {
 // Reference: saved FNV niobbroot.cpp owned-polymorphic-child deleting destructor. Target adds three owned children and singleton reset.
 struct Child {virtual ~Child();};
-struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
+extern void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 extern const unsigned char BSResource_DefaultLocationData_vftable[];
 namespace BSResource {
 // src: RTTI DefaultLocationData in anonymous namespace under BSResource. Explicit ABI view avoids assigning a new anonymous-namespace hash.
 struct DefaultLocationData {const void* vtable;void* field8;Child* pExeLocation;Child* pWorkingDirLocation;Child* pCacheDriveLocation;DefaultLocationData* BSResource_DefaultLocationData_scalar_deleting_dtor(unsigned);};
-DefaultLocationData* DefaultLocationData::BSResource_DefaultLocationData_scalar_deleting_dtor(unsigned flags){vtable=BSResource_DefaultLocationData_vftable;delete pExeLocation;delete pWorkingDirLocation;delete pCacheDriveLocation;BSTSingletonSDMBase_pinstanceS_DefaultLocationData=0;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+DefaultLocationData* DefaultLocationData::BSResource_DefaultLocationData_scalar_deleting_dtor(unsigned flags){vtable=BSResource_DefaultLocationData_vftable;delete pExeLocation;delete pWorkingDirLocation;delete pCacheDriveLocation;BSTSingletonSDMBase_pinstanceS_DefaultLocationData=0;if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }
 }   // namespace ns_BSResource_DefaultLocationData_scalar_deleting_dtor
 

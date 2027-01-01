@@ -71,13 +71,13 @@ void PipboyRadioController::SetRadioStation(float afStation, bool abTemporary)
         float base = 1.0f;
         currentPos = base - currentPos;
 
-        float weight = (BGSAudio_QPipboyRadioMaxFrequency() - target) / (BGSAudio_QPipboyRadioMaxFrequency() - BGSAudio_QPipboyRadioMinFrequency());
-        weight = base - weight;
+        float fnewRatio = (BGSAudio_QPipboyRadioMaxFrequency() - target) / (BGSAudio_QPipboyRadioMaxFrequency() - BGSAudio_QPipboyRadioMinFrequency());
+        fnewRatio = base - fnewRatio;
 
         RadioManager_TunePlayerRadio(target, abTemporary);
 
         RadioHolder* holder = pPlayer;
-        IAnimationGraphManagerHolder_SetGraphVariable_float((uint8_t*)holder + 0x48, strRadioTuneVar, weight);
+        IAnimationGraphManagerHolder_SetGraphVariable_float((uint8_t*)holder + 0x48, strRadioTuneVar, fnewRatio);
         RadioNode* node = ((RadioHolderVtbl*)pPlayer->vtbl)->GetBiped(pPlayer, true);
         if (node->entries != 0)
         {
@@ -87,14 +87,14 @@ void PipboyRadioController::SetRadioStation(float afStation, bool abTemporary)
             int index = TESObjectREFR_GetPipboyObject(holder2);
             RadioEntry* entry = (RadioEntry*)(entriesBase + 0x10 + (int64_t)index * 0x58);
             if (entry != 0 && entry->graphHolder != 0)
-                IAnimationGraphManagerHolder_SetGraphVariable_float(entry->graphHolder, strRadioTuneVar, weight);
+                IAnimationGraphManagerHolder_SetGraphVariable_float(entry->graphHolder, strRadioTuneVar, fnewRatio);
         }
 
         float step = fRadioStaticBurstFreq_uValue_str;
         if (step != 0.0f)
         {
             float scale = base / step;
-            if ((int)(scale * weight) != (int)(scale * currentPos))
+            if ((int)(scale * fnewRatio) != (int)(scale * currentPos))
                 UIUtils_PlayPipboySound("UIPipBoyRadioStaticBurst");
         }
     }

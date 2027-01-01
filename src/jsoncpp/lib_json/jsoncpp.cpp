@@ -2544,8 +2544,7 @@ uint64_t std_Deque_alloc_ctor_OurReader(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = callResult1;
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint64_t*>(value10) = self;
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(self)) = self;
     return self;
 }
 
@@ -2567,8 +2566,7 @@ uint64_t std_Deque_alloc_ctor_Reader(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = callResult1;
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint64_t*>(value10) = self;
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(self)) = self;
     return self;
 }
 }   // namespace ns_std_Deque_alloc_ctor_Reader
@@ -3263,8 +3261,7 @@ uint64_t std_deque_Json_Value_std_allocator_Json_Value_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = callResult1;
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
-    reinterpret_cast<uint64_t&>(reinterpret_cast<std::_Container_proxy*>(value10)->_Mycont) = self;
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(self)) = self;
     return self;
 }
 
@@ -3286,8 +3283,7 @@ uint64_t std_deque_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = callResult1;
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
-    reinterpret_cast<uint64_t&>(reinterpret_cast<std::_Container_proxy*>(value10)->_Mycont) = self;
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(self)) = self;
     return self;
 }
 }   // namespace ns_std_deque_ctor
@@ -3309,8 +3305,7 @@ uint64_t std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_cto
     *reinterpret_cast<uint64_t*>(self) = callResult1;
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
-    reinterpret_cast<uint64_t&>(reinterpret_cast<std::_Container_proxy*>(value10)->_Mycont) = self;
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(self)) = self;
     return self;
 }
 
@@ -8861,8 +8856,7 @@ void std_vector_Destroy_Reader(uint64_t self, uint64_t _First, uint64_t _Last)
         for (;;) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1);
             if (!(value321 < 16)) {
-                const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1 - 0x18);
-                operator_delete_BGSAIWorldLocation(value381);
+                operator_delete_BGSAIWorldLocation(*reinterpret_cast<const uint64_t*>(loopValue1 - 0x18));
             }
             *reinterpret_cast<uint64_t*>(loopValue1) = 15;
             *reinterpret_cast<uint64_t*>(loopValue1 - 0x8) = static_cast<uint64_t>(0);
@@ -8890,8 +8884,7 @@ void std_vector_Destroy_basic_string(uint64_t self, uint64_t _First, uint64_t _L
         for (;;) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x18);
             if (!(value321 < 16)) {
-                const uint64_t value391 = *reinterpret_cast<const uint64_t*>(loopValue1);
-                operator_delete_BGSAIWorldLocation(value391);
+                operator_delete_BGSAIWorldLocation(*reinterpret_cast<const uint64_t*>(loopValue1));
             }
             *reinterpret_cast<uint64_t*>(loopValue1 + 0x18) = 15;
             *reinterpret_cast<uint64_t*>(loopValue1 + 0x10) = static_cast<uint64_t>(0);

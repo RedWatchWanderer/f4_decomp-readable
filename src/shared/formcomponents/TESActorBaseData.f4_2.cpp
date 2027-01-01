@@ -7,6 +7,7 @@
 #include "types/ACTOR_BASE_DATA.h"
 #include "types/BGSKeyword.h"
 #include "types/ScrapHeap.h"
+#include "MemoryManager.h"
 
 // @f4 0x140148170  shared/formcomponents/TESActorBaseData.cpp:130
 namespace ns_TESActorBaseData_dtor {
@@ -74,26 +75,6 @@ TESActorBaseData::~TESActorBaseData()
 namespace ns_CALCED_OBJECT_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x14014b8a0
 // Shared/FormComponents/TESActorBaseData.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
@@ -170,7 +151,7 @@ void* CALCED_OBJECT_scalar_deleting_dtor(CALCED_OBJECT* p, unsigned int uiFlags)
 {
     p->CALCED_OBJECT::~CALCED_OBJECT();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_CALCED_OBJECT_scalar_deleting_dtor

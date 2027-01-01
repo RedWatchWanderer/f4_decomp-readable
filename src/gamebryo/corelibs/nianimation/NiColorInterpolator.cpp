@@ -435,25 +435,18 @@ public:
 
 void NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
-    NiColorInterpolator* pThis = reinterpret_cast<NiColorInterpolator*>(self);
-    NiColorA* pNiColorA = reinterpret_cast<NiColorA*>(kPoseValue);
-    const uint64_t value131 = reinterpret_cast<const uint64_t&>(pThis->m_spColorData);
-    if (value131 != 0) {
-        reinterpret_cast<uint64_t&>(pThis->m_spColorData) = 0;
-        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+    const uint64_t oldColorData = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldColorData != 0) {
+        *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
+        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColorData)->value));
         if (atomicValue331 == 0) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface141c1f260_2a*>(value131)->DeleteThis();
+            reinterpret_cast<DispatchInterface141c1f260_2a*>(oldColorData)->DeleteThis();
         }
     }
-    const uint32_t value451 = reinterpret_cast<const uint32_t&>(pNiColorA->r);
-    reinterpret_cast<uint32_t&>(pThis->m_kColorValue.r) = value451;
-    const uint32_t value501 = reinterpret_cast<const uint32_t&>(pNiColorA->g);
-    reinterpret_cast<uint32_t&>(pThis->m_kColorValue.g) = value501;
-    const uint32_t value561 = reinterpret_cast<const uint32_t&>(pNiColorA->b);
-    reinterpret_cast<uint32_t&>(pThis->m_kColorValue.b) = value561;
-    const uint32_t value621 = reinterpret_cast<const uint32_t&>(pNiColorA->a);
-    reinterpret_cast<uint32_t&>(pThis->m_kColorValue.a) = value621;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kPoseValue);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
 }
 
 // @f4 0x141c1f2c0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:41

@@ -19,17 +19,6 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer;
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 template <class T, class R>
 class BSTSmartPointer {
 public:
@@ -44,7 +33,7 @@ public:
         T* ptr = pPtr;
         if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0) {
             ptr->~T();
-            GetMemoryManager().Deallocate(ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
         }
     }
 

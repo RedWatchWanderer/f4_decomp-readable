@@ -236,29 +236,15 @@ uint64_t BSScript_MemoryPage_ctor(uint64_t self, uint64_t auiSizeInBytes)
 // @f4 0x14271d6d0  bsscript/BSScriptMemoryPagePolicy.h:47
 namespace ns_BSScript_MemoryPage_operator_new {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-
 // Allocates base + extra bytes on the engine heap.
 void* BSScript_MemoryPage_operator_new(size_t auiObjectSize, uint32_t auiPageSizeInBytes)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiObjectSize + auiPageSizeInBytes, 0, false);
+    return MemoryManager::Instance().Allocate(auiObjectSize + auiPageSizeInBytes, 0, false);
 }
 }   // namespace ns_BSScript_MemoryPage_operator_new
 
 // @f4 0x14271d720  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_MemoryPage {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Replaces the held block, freeing the old one on the engine heap.
 void** BSTSmartPointer_operator_assign_MemoryPage(layout::BSTSmartPointer_MemoryPage* holder, void* apRhs)
 {
@@ -266,10 +252,7 @@ void** BSTSmartPointer_operator_assign_MemoryPage(layout::BSTSmartPointer_Memory
     if (apRhs != old) {
         holder->pPtr = reinterpret_cast<layout::BSScript_MemoryPage*>(apRhs);
         if (old) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(old, false);
+            MemoryManager::Instance().Deallocate(old, false);
         }
     }
     return reinterpret_cast<void**>(holder);
@@ -278,12 +261,6 @@ void** BSTSmartPointer_operator_assign_MemoryPage(layout::BSTSmartPointer_Memory
 
 // @f4 0x14271d7d0
 namespace ns_BSScript_IMemoryPagePolicy_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 namespace BSScript
 {
     class IMemoryPagePolicy
@@ -299,9 +276,7 @@ BSScript::IMemoryPagePolicy* BSScript_IMemoryPagePolicy_scalar_deleting_dtor(BSS
     policy->BSScript::IMemoryPagePolicy::~IMemoryPagePolicy();
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, policy, false);
+        MemoryManager::Instance().Deallocate(policy, false);
     }
     return policy;
 }
@@ -313,14 +288,10 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_IMemoryPagePolicy_vftable[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSScript_SimpleAllocMemoryPagePolicy_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -334,12 +305,6 @@ void* BSScript_SimpleAllocMemoryPagePolicy_scalar_deleting_dtor(void** self, uin
 // @f4 0x14271d880  bsscript/BSScriptMemoryPagePolicy.h:134
 namespace ns_BSScript_IMemoryPagePolicy_CreatePage {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
-void MemoryManager_Deallocate(void* manager, void* mem, bool aligned) throw();
 
 struct ScopedMemoryContext
 {
@@ -358,9 +323,7 @@ struct SizedBuffer
 bool BSScript_IMemoryPagePolicy_CreatePage(uint32_t uiSizeInBytes, SizedBuffer** apNewPage) throw()
 {
     ScopedMemoryContext scope(0x12);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    SizedBuffer* mem = (SizedBuffer*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uiSizeInBytes + 4, 0, false);
+    SizedBuffer* mem = (SizedBuffer*)MemoryManager::Instance().Allocate((size_t)uiSizeInBytes + 4, 0, false);
     SizedBuffer* buf;
     if (mem)
     {
@@ -378,9 +341,7 @@ bool BSScript_IMemoryPagePolicy_CreatePage(uint32_t uiSizeInBytes, SizedBuffer**
         *apNewPage = buf;
         if (old)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
+            MemoryManager::Instance().Deallocate(old, false);
         }
     }
     return *apNewPage != 0;

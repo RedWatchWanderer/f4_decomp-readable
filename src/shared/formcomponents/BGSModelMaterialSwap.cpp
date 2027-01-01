@@ -59,18 +59,16 @@ uint64_t BGSModelMaterialSwap_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSModelMaterialSwap_vftable);
     TESModel_ClearDataComponent();
-    const uint8_t value481 = TESDataHandler_bSaveLoad;
-    if (value481 == 0) {
-        const uint64_t value541 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSModelMaterialSwap*>(self)->pSwapForm);
-        if (value541 != 0) {
-            const uint32_t value631 = reinterpret_cast<::BGSMaterialSwap*>(value541)->iFormFlags;
-            if ((static_cast<uint8_t>((value631 >> 14)) & 1) != 0) {
-                const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value541);
-                delete reinterpret_cast<BGSMaterialSwap*>(value541);
+    if (TESDataHandler_bSaveLoad == 0) {
+        const uint64_t oldSwapForm = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        if (oldSwapForm != 0) {
+            const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(oldSwapForm + 0x10);
+            if ((static_cast<uint8_t>((formFlags >> 14)) & 1) != 0) {
+                delete reinterpret_cast<BGSMaterialSwap*>(oldSwapForm);
             }
         }
     }
-    reinterpret_cast<uint64_t&>(reinterpret_cast<BGSModelMaterialSwap*>(self)->pSwapForm) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
     return TESModel_dtor(self);
 }
 }   // namespace ns_BGSModelMaterialSwap_dtor
@@ -103,14 +101,12 @@ extern __declspec(thread) uint8_t TESDataHandler_bSaveLoad;
 void BGSModelMaterialSwap_ClearDataComponent(BGSModelMaterialSwap* self)
 {
     TESModel_ClearDataComponent();
-    const uint8_t value381 = TESDataHandler_bSaveLoad;
-    if (value381 == 0) {
-        const uint64_t value441 = reinterpret_cast<uint64_t>(self->pSwapForm);
-        if (value441 != 0) {
-            const uint32_t value531 = *reinterpret_cast<const uint32_t*>(value441 + 0x10);
-            if ((static_cast<uint8_t>((value531 >> 14)) & 1) != 0) {
-                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value441);
-                delete reinterpret_cast<BGSMaterialSwap*>(value441);
+    if (TESDataHandler_bSaveLoad == 0) {
+        const uint64_t oldSwapForm = reinterpret_cast<uint64_t>(self->pSwapForm);
+        if (oldSwapForm != 0) {
+            const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(oldSwapForm + 0x10);
+            if ((static_cast<uint8_t>((formFlags >> 14)) & 1) != 0) {
+                delete reinterpret_cast<BGSMaterialSwap*>(oldSwapForm);
             }
         }
     }
@@ -196,7 +192,7 @@ public:
     virtual void vf18();
     virtual void vf20();
     virtual void IsSwitchNode();
-    virtual NiNode* IsNode();
+    virtual NiNode* IsFadeNode();
 
     uint64_t unk008, m_kName, m_spControllers, pExtra;
     uint64_t m_pkParent, unk030, unk038, unk040;
@@ -300,7 +296,7 @@ void BGSModelMaterialSwap::SwapMaterials(
     if (!pbaseswap && apBaseSwap)
         pbaseswap = apBaseSwap->pSwapForm;
 
-    if (!pbaseswap && !ap3D->GetAppCulledOrFlag() && ap3D->IsNode() && !apRequestOnlyTask)
+    if (!pbaseswap && !ap3D->GetAppCulledOrFlag() && ap3D->IsFadeNode() && !apRequestOnlyTask)
         IRendererResourceManager_pInstance->ApplyMaterials(ap3D);
 
     BGSModelMaterialSwap::Apply(ap3D, pbaseswap, fbaseColorRemappingIndex, fcolorRemappingIndexOverride, apRequestOnlyTask);
@@ -830,20 +826,13 @@ public:
     void* BGSModelMaterialSwap_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BGSModelMaterialSwap_dtor(void* object);
 
 void* BGSModelMaterialSwap::BGSModelMaterialSwap_scalar_deleting_dtor(unsigned int flags)
 {
     BGSModelMaterialSwap_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -997,14 +986,14 @@ class Iface {
 public:
     virtual void a() {}
     virtual void b() {}
-    virtual Node* getParent() { return 0; }
+    virtual Node* GetRTTI() { return 0; }
 };
 
 bool NiObject_IsKindOf_BGSModelMaterialSwap_2(Iface* pkRTTI, Iface* pkObject)
 {
     if (!pkObject)
         return false;
-    Node* p = pkObject->getParent();
+    Node* p = pkObject->GetRTTI();
     while (p) {
         if ((Iface*)p == pkRTTI)
             return true;

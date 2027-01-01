@@ -31,6 +31,7 @@
 #include "types/GenerateNodeForArcParameters.h"
 #include "enums/ANGLE_DIRECTION.h"
 #include "types/WaterPathPathingNodeGenerator.h"
+#include "MemoryManager.h"
 
 // @f4 0x142557b50  bspathfinding/BSPathingNodeGenerator.cpp:506
 namespace ns_GroundPathRayValidator_ctor {
@@ -424,11 +425,10 @@ void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t a
     LocalHelperState2 nodeAndTangentFunctor;
     waterModifier.value1 = self + 0x20;
     waterModifier.value2 = self + 0x2c;
-    const uint64_t value3 = reinterpret_cast<const uint64_t&>(reinterpret_cast<WaterPathPathingNodeGenerator*>(self)->rOutNodes);
-    nodeAndTangentFunctor.value1 = value3;
+    nodeAndTangentFunctor.value1 =reinterpret_cast<const uint64_t&>(reinterpret_cast<WaterPathPathingNodeGenerator*>(self)->rOutNodes);
     nodeAndTangentFunctor.value2 = reinterpret_cast<uintptr_t>(&waterModifier);
-    const uint64_t value6 = reinterpret_cast<const uint64_t&>(reinterpret_cast<WaterPathPathingNodeGenerator*>(self)->rArcParameters);
-    GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, value6, reinterpret_cast<uintptr_t>(&nodeAndTangentFunctor));
+    const uint64_t arcParameters =reinterpret_cast<const uint64_t&>(reinterpret_cast<WaterPathPathingNodeGenerator*>(self)->rArcParameters);
+    GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, arcParameters, reinterpret_cast<uintptr_t>(&nodeAndTangentFunctor));
 }
 
 // @f4 0x142558790  bspathfinding/BSPathingNodeGenerator.cpp:50
@@ -1415,13 +1415,6 @@ void AllocatorArray::PathSmootherAddNodeForWaterPath_dtor()
 
 // @f4 0x14255a7c0
 namespace ns_GroundPathPathingNodeGenerator_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IPathingNodeGenerator, vtable slot 0 is its scalar deleting destructor)
 class IPathingNodeGenerator
 {
@@ -1435,9 +1428,7 @@ void* IPathingNodeGenerator::GroundPathPathingNodeGenerator_scalar_deleting_dtor
 {
 	this->IPathingNodeGenerator::~IPathingNodeGenerator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1445,13 +1436,6 @@ void* IPathingNodeGenerator::GroundPathPathingNodeGenerator_scalar_deleting_dtor
 
 // @f4 0x14255a810
 namespace ns_GroundPathRayValidator_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISmoothingRayValidator, vtable slot 0 is its scalar deleting destructor)
 class ISmoothingRayValidator
 {
@@ -1465,9 +1449,7 @@ void* ISmoothingRayValidator::GroundPathRayValidator_scalar_deleting_dtor(unsign
 {
 	this->ISmoothingRayValidator::~ISmoothingRayValidator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1475,13 +1457,6 @@ void* ISmoothingRayValidator::GroundPathRayValidator_scalar_deleting_dtor(unsign
 
 // @f4 0x14255a860
 namespace ns_IPathingNodeGenerator_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IPathingNodeGenerator, vtable slot 0 is its scalar deleting destructor)
 class IPathingNodeGenerator
 {
@@ -1495,9 +1470,7 @@ void* IPathingNodeGenerator::IPathingNodeGenerator_scalar_deleting_dtor(unsigned
 {
 	this->IPathingNodeGenerator::~IPathingNodeGenerator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1505,13 +1478,6 @@ void* IPathingNodeGenerator::IPathingNodeGenerator_scalar_deleting_dtor(unsigned
 
 // @f4 0x14255a8b0
 namespace ns_ISmoothingRayValidator_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISmoothingRayValidator, vtable slot 0 is its scalar deleting destructor)
 class ISmoothingRayValidator
 {
@@ -1525,9 +1491,7 @@ void* ISmoothingRayValidator::ISmoothingRayValidator_scalar_deleting_dtor(unsign
 {
 	this->ISmoothingRayValidator::~ISmoothingRayValidator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1535,13 +1499,6 @@ void* ISmoothingRayValidator::ISmoothingRayValidator_scalar_deleting_dtor(unsign
 
 // @f4 0x14255a900
 namespace ns_WaterPathPathingNodeGenerator_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IPathingNodeGenerator, vtable slot 0 is its scalar deleting destructor)
 class IPathingNodeGenerator
 {
@@ -1555,9 +1512,7 @@ void* IPathingNodeGenerator::WaterPathPathingNodeGenerator_scalar_deleting_dtor(
 {
 	this->IPathingNodeGenerator::~IPathingNodeGenerator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1565,13 +1520,6 @@ void* IPathingNodeGenerator::WaterPathPathingNodeGenerator_scalar_deleting_dtor(
 
 // @f4 0x14255a950
 namespace ns_WaterPathRayValidator_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISmoothingRayValidator, vtable slot 0 is its scalar deleting destructor)
 class ISmoothingRayValidator
 {
@@ -1585,9 +1533,7 @@ void* ISmoothingRayValidator::WaterPathRayValidator_scalar_deleting_dtor(unsigne
 {
 	this->ISmoothingRayValidator::~ISmoothingRayValidator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1645,10 +1591,10 @@ int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(BSTArray_BSF
 {
     StackObj30 tmp;
     int value = apArg1->uiAllocSize;
-    void* value2 = apArg1->pBuffer;
+    void* buffer = apArg1->pBuffer;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m18, &tmp, value2, value, aiIndex, 0x28);
+    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m18, &tmp, buffer, value, aiIndex, 0x28);
     if (bres != 0 && ((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8);

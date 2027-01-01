@@ -316,11 +316,11 @@ void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream& aStream)
 }   // namespace ns_BSFurnitureMarkerNode_SaveBinary
 
 // @f4 0x141cc6be0  bsmain/BSFurnitureMarker.cpp:192
-void NiExtraData_IsEqual();
+bool NiExtraData_IsEqual();
 
-void BSFurnitureMarkerNode_IsEqual(void)
+bool BSFurnitureMarkerNode_IsEqual(void)
 {
-    NiExtraData_IsEqual();
+    return NiExtraData_IsEqual();
 }
 
 // @f4 0x141cc6d00  bsmain/BSFurnitureMarker.cpp:252
@@ -425,11 +425,6 @@ void BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::ConstructItems<const BS
 
 // @f4 0x141cc7040
 namespace ns_BSFurnitureMarkerNode_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Stand-ins for destructors that have no shared declaration yet.
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {
@@ -474,9 +469,7 @@ public:
 
     static void operator delete(void* memory) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     LocalBSTArray<void*> MarkersA;   // 0x18

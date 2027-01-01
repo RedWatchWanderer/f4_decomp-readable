@@ -18,7 +18,7 @@
 #include "shared/Resource.h"
 #include "shared/ResourceSlot.h"
 #include "BaseFormComponent.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "types/TESShout.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/ScrapHeap.h"
@@ -87,12 +87,8 @@ struct TESSpellList
 
 extern const char BaseFormComponent_vftable;
 extern const char TESSpellList_vftable;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void TESSpellList_SpellData_dtor(TESSpellList_SpellData* data);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void TESSpellList_dtor(TESSpellList* list)
 {
@@ -101,9 +97,7 @@ void TESSpellList_dtor(TESSpellList* list)
     if (data)
     {
         TESSpellList_SpellData_dtor(data);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+        MemoryManager::Instance().Deallocate(data, false);
         list->pSpellData = 0;
     }
     list->dispatch = &BaseFormComponent_vftable;
@@ -119,10 +113,6 @@ void TESSpellList_InitializeDataComponent()
 // @f4 0x140166890  shared/formcomponents/TESSpellList.cpp:59
 namespace ns_TESSpellList_ClearDataComponent {
 extern "C" void TESSpellList_SpellData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct TESSpellList {
     uint64_t unk00;
@@ -134,10 +124,7 @@ extern "C" void TESSpellList_ClearDataComponent(TESSpellList* self)
     void* p = self->pSpellData;
     if (p != nullptr) {
         TESSpellList_SpellData_dtor(p);
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+        MemoryManager::Instance().Deallocate(p, false);
         self->pSpellData = nullptr;
     }
 }
@@ -146,10 +133,6 @@ extern "C" void TESSpellList_ClearDataComponent(TESSpellList* self)
 // @f4 0x140167220  shared/formcomponents/TESSpellList.cpp:67
 namespace ns_TESSpellList_FreeSpellList {
 extern "C" void TESSpellList_SpellData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 
 extern "C" void TESSpellList_FreeSpellList(TESSpellList* self)
@@ -157,10 +140,7 @@ extern "C" void TESSpellList_FreeSpellList(TESSpellList* self)
     void* p = self->pSpellData;
     if (p != nullptr) {
         TESSpellList_SpellData_dtor(p);
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+        MemoryManager::Instance().Deallocate(p, false);
         self->pSpellData = nullptr;
     }
 }
@@ -758,12 +738,6 @@ template BSTArray<TESShout*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140168b20  shared/formcomponents/TESSpellList.h:181
 namespace ns_TESSpellList_SpellData_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct SpellData {
     void* pSpellsA;
     void* pLevSpellsA;
@@ -773,34 +747,19 @@ struct SpellData {
 extern "C" void TESSpellList_SpellData_dtor(SpellData* self)
 {
     void* p0 = self->pSpellsA;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p0, false);
+    MemoryManager::Instance().Deallocate(p0, false);
 
     void* p1 = self->pLevSpellsA;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p1, false);
+    MemoryManager::Instance().Deallocate(p1, false);
 
     void* p2 = self->pShoutsA;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p2, false);
+    MemoryManager::Instance().Deallocate(p2, false);
 }
 }   // namespace ns_TESSpellList_SpellData_dtor
 
 // @f4 0x140168c00
 namespace ns_TESSpellList_SpellData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESSpellList_SpellData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESSpellList_SpellData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -808,9 +767,7 @@ void* TESSpellList_SpellData_scalar_deleting_dtor(void* object, uint32_t flags)
     TESSpellList_SpellData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -818,13 +775,7 @@ void* TESSpellList_SpellData_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140168c60
 namespace ns_TESSpellList_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESSpellList_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESSpellList_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -832,9 +783,7 @@ void* TESSpellList_scalar_deleting_dtor(void* object, uint32_t flags)
     TESSpellList_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -148,20 +148,6 @@ namespace ns_BGSTextureSet_ClearData {
 // The thread's current memory context (the TLS slot AutoMemContext switches).
 extern __declspec(thread) int etMemContextS;
 
-// MemoryManager's singleton storage and its init fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState(char*, unsigned int*), protected static in the game.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 // The empty string in .rdata.
 
 enum MEM_CONTEXT
@@ -187,7 +173,7 @@ class DecalData
 {
 public:
 	~DecalData();
-	void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class BGSTextureSet
@@ -227,33 +213,6 @@ struct ScopedMemoryContext {
 
     uint32_t previous;
 };
-
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
-
 
 // A scene graph node.  src: PC_PDB_2019 (class name)
 class NiAVObject : public NiRefObject {
@@ -385,30 +344,6 @@ void BGSTextureSet::BGSTextureSet_SetBGSTextureFilename(int aeType, const char* 
 namespace ns_BGSTextureSet_CreateShaderTextureSet {
 // Builds a renderer texture set from the texture paths of a texture set form.
 
-// The engine heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // Current memory context of this thread.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -433,7 +368,7 @@ public:
 // src: PC_PDB_2019 (class name)
 class NiMemObject {
 public:
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 
 // src: PC_PDB_2019 (class name)
@@ -686,12 +621,7 @@ template <class T> struct BSTSmartPointer {
 };
 
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT };
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize,
-                           unsigned auiAlignment, bool abAlignmentRequired);
 extern void QueuedFile_QueueMe(QueuedFile *self);
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern __declspec(thread) unsigned ModelLoader_uiTextureLoadLevel;
 namespace BSTextureDB {
 class QueuedHandles : public QueuedFile {
@@ -700,9 +630,7 @@ class QueuedHandles : public QueuedFile {
 public:
   QueuedHandles(IO_TASK_PRIORITY, QueuedFile *);
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size,
+    return MemoryManager::Instance().Allocate(size,
                          0, false);
   }
 };
@@ -774,24 +702,6 @@ void BGSTextureSet::QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile *apP
 // @f4 0x1404c4020  shared/tesforms/gameplay/BGSTextureSet.cpp:533
 namespace ns_BGSTextureSet_CreateNullTextureSet {
 extern __declspec(thread) uint32_t etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 class MemoryContext
 {
@@ -829,7 +739,7 @@ void BGSTextureSet::CreateNullTextureSet()
     MemoryContext memoryContext(0x62);
     if (!BGSTextureSet_pNullTextureSet) {
         const size_t textureSetSize = 0x350;
-        if (void* storage = MemoryManager::GetSingleton()->Allocate(textureSetSize, 0, false))
+        if (void* storage = MemoryManager::Instance().Allocate(textureSetSize, 0, false))
             BGSTextureSet_pNullTextureSet = ::new (storage) BGSTextureSet;
         else
             BGSTextureSet_pNullTextureSet = nullptr;

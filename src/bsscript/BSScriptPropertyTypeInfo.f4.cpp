@@ -50,7 +50,7 @@ void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *arkFunctio
 {
     BSScript::PropertyTypeInfo* pThis = reinterpret_cast<BSScript::PropertyTypeInfo*>(self);
     int *v1;
-    uint32_t v3;
+    uint32_t autoVarIndex;
     uint64_t *v4;
     struct { uint64_t v; } w_v5;
     bool v8;
@@ -80,13 +80,13 @@ void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *arkFunctio
             v6 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x30, 0, false))));
             if (v6 != nullptr) {
                 w_v5.v = pThis->kType;
-                v3 = pThis->uiAutoVarIndex;
+                autoVarIndex = pThis->uiAutoVarIndex;
                 *(uint32_t *)(v6 + 1) = 0;
                 *v6 = (uint64_t)(&BSScript_Internal_AutoPropGetFunction_vftable);
                 BSFixedString_ctor_2((uint8_t *)(v6 + 2),self);
                 BSFixedString_ctor_2((uint8_t *)(v6 + 3),self + 8);
                 v6[4] = w_v5.v;
-                *(uint32_t *)(v6 + 5) = v3;
+                *(uint32_t *)(v6 + 5) = autoVarIndex;
             }
             else {
                 v6 = nullptr;
@@ -152,7 +152,7 @@ void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *arkFunctio
 {
     BSScript::PropertyTypeInfo* pThis = reinterpret_cast<BSScript::PropertyTypeInfo*>(self);
     int *v1;
-    uint32_t v3;
+    uint32_t autoVarIndex;
     uint64_t *v4;
     struct { uint64_t v; } w_v5;
     bool v8;
@@ -182,13 +182,13 @@ void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *arkFunctio
             v6 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x30, 0, false))));
             if (v6 != nullptr) {
                 w_v5.v = pThis->kType;
-                v3 = pThis->uiAutoVarIndex;
+                autoVarIndex = pThis->uiAutoVarIndex;
                 *(uint32_t *)(v6 + 1) = 0;
                 *v6 = (uint64_t)(&BSScript_Internal_AutoPropSetFunction_vftable);
                 BSFixedString_ctor_2((uint8_t *)(v6 + 2),self);
                 BSFixedString_ctor_2((uint8_t *)(v6 + 3),self + 8);
                 v6[4] = w_v5.v;
-                *(uint32_t *)(v6 + 5) = v3;
+                *(uint32_t *)(v6 + 5) = autoVarIndex;
             }
             else {
                 v6 = nullptr;

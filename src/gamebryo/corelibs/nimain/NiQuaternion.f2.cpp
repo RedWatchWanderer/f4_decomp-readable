@@ -52,16 +52,16 @@ void NiQuaternion::Slerp(float t, const NiQuaternion& p, const NiQuaternion& q)
 
     float fCos = Dot(p, q);
     fCos *= ATTENUATION;
-    float fT;
+    float fTPrime;
     if (t <= 0.5f)
-        fT = CounterWarp(t, fCos);
+        fTPrime = CounterWarp(t, fCos);
     else
-        fT = 1.0f - CounterWarp(1.0f - t, fCos);
+        fTPrime = 1.0f - CounterWarp(1.0f - t, fCos);
 
-    m_fW = p.m_fW + (q.m_fW - p.m_fW) * fT;
-    m_fX = p.m_fX + (q.m_fX - p.m_fX) * fT;
-    m_fY = p.m_fY + (q.m_fY - p.m_fY) * fT;
-    m_fZ = p.m_fZ + (q.m_fZ - p.m_fZ) * fT;
+    m_fW = p.m_fW + (q.m_fW - p.m_fW) * fTPrime;
+    m_fX = p.m_fX + (q.m_fX - p.m_fX) * fTPrime;
+    m_fY = p.m_fY + (q.m_fY - p.m_fY) * fTPrime;
+    m_fZ = p.m_fZ + (q.m_fZ - p.m_fZ) * fTPrime;
     Normalize();
 }
 }   // namespace ns_NiQuaternion_Slerp

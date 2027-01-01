@@ -179,9 +179,9 @@ Function::~Function()
         {
             if ((this->VTableTraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = this->VTableTraits;
+                void* oldVTableTraits = this->VTableTraits;
                 --this->VTableTraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldVTableTraits);
             }
         }
     }
@@ -195,9 +195,9 @@ Function::~Function()
         {
             if ((this->MethodIndTraits->RefCount & 0x3fffff) != 0)
             {
-                void* value5 = this->MethodIndTraits;
+                void* oldMethodIndTraits = this->MethodIndTraits;
                 --this->MethodIndTraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value5);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldMethodIndTraits);
             }
         }
     }
@@ -211,9 +211,9 @@ Function::~Function()
         {
             if ((this->ThunkFunctionTraits->RefCount & 0x3fffff) != 0)
             {
-                void* value8 = this->ThunkFunctionTraits;
+                void* oldThunkFunctionTraits = this->ThunkFunctionTraits;
                 --this->ThunkFunctionTraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value8);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldThunkFunctionTraits);
             }
         }
     }
@@ -227,9 +227,9 @@ Function::~Function()
         {
             if ((this->ThunkTraits->RefCount & 0x3fffff) != 0)
             {
-                void* value11 = this->ThunkTraits;
+                void* oldThunkTraits = this->ThunkTraits;
                 --this->ThunkTraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value11);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldThunkTraits);
             }
         }
     }
@@ -243,9 +243,9 @@ Function::~Function()
         }
         if ((this->ITraits->RefCount & 0x3fffff) != 0)
         {
-            void* value13 = this->ITraits;
+            void* oldITraits = this->ITraits;
             --this->ITraits->RefCount;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value13);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits);
         }
     }
     Scaleform_GFx_AS3_Traits_dtor(this);
@@ -300,9 +300,9 @@ Function::~Function()
         {
             if ((this->GOS->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = this->GOS;
+                void* oldGos = this->GOS;
                 --this->GOS->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldGos);
             }
         }
     }
@@ -316,9 +316,9 @@ Function::~Function()
         }
         if ((this->File->RefCount & 0x3fffff) != 0)
         {
-            void* value4 = this->File;
+            void* oldFile = this->File;
             --this->File->RefCount;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value4);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldFile);
         }
     }
     Scaleform_GFx_AS3_InstanceTraits_CTraits_dtor(this);
@@ -391,16 +391,16 @@ void Scaleform_GFx_AS3_Instances_FunctionAOT_dtor(uint64_t *self)
 {
   Scaleform_ArrayDataBase_dtor_Value_AllocatorDH((uint64_t)(self + 10));
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Instances_FunctionBase_vftable);
-  uint64_t value1 = self[8];
-  if (value1 != 0) {
-    if ((value1 & 1) != 0) {
-      self[8] = value1 - 1;
+  uint64_t oldPrototype = self[8];
+  if (oldPrototype != 0) {
+    if ((oldPrototype & 1) != 0) {
+      self[8] = oldPrototype - 1;
       Scaleform_GFx_AS3_Instance_dtor((uint64_t)(self));
       return;
     }
-    if ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) != 0) {
-      --*(uint32_t *)(value1 + 0x20);
-      Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
+    if ((*(uint32_t *)(oldPrototype + 0x20) & 0x3fffff) != 0) {
+      --*(uint32_t *)(oldPrototype + 0x20);
+      Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)oldPrototype);
     }
   }
   Scaleform_GFx_AS3_Instance_dtor((uint64_t)(self));
@@ -882,10 +882,10 @@ void Scaleform_GFx_AS3_Instances_fl_Namespace_dtor(Namespace* apArg1)
     {
         Scaleform_RefCountImpl_Release(apArg1->pFactory);
     }
-    void* value7 = apArg1->Uri;
+    void* oldUri = apArg1->Uri;
     if (--apArg1->Uri->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value7);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldUri);
     }
     Scaleform_GFx_AS3_GASRefCountBase_dtor(apArg1);
 }
@@ -1260,16 +1260,16 @@ void Scaleform_GFx_AS3_Instances_fl_QName_dtor(QName* apArg1)
         {
             if ((apArg1->Ns->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->Ns;
+                void* oldNs = apArg1->Ns;
                 --apArg1->Ns->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldNs);
             }
         }
     }
-    void* value4 = apArg1->LocalName;
+    void* oldLocalName = apArg1->LocalName;
     if (--apArg1->LocalName->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value4);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldLocalName);
     }
     Scaleform_GFx_AS3_Instance_dtor(apArg1);
 }
@@ -2127,9 +2127,9 @@ void Scaleform_GFx_AS3_ClassTraits_UserDefined_dtor(UserDefined* apArg1)
         {
             if ((apArg1->File->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->File;
+                void* oldFile = apArg1->File;
                 --apArg1->File->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldFile);
             }
         }
     }
@@ -2143,9 +2143,9 @@ void Scaleform_GFx_AS3_ClassTraits_UserDefined_dtor(UserDefined* apArg1)
         }
         if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
         {
-            void* value4 = apArg1->ITraits;
+            void* oldITraits = apArg1->ITraits;
             --apArg1->ITraits->RefCount;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value4);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits);
         }
     }
     Scaleform_GFx_AS3_Traits_dtor(apArg1);
@@ -2842,9 +2842,9 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_dtor(XMLList* apArg1)
         {
             if ((apArg1->TargetNamespace->RefCount & 0x3fffff) != 0)
             {
-                void* value5 = apArg1->TargetNamespace;
+                void* oldTargetNamespace = apArg1->TargetNamespace;
                 --apArg1->TargetNamespace->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value5);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldTargetNamespace);
             }
         }
     }
@@ -2858,9 +2858,9 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_dtor(XMLList* apArg1)
         }
         if ((apArg1->TargetObject->RefCount & 0x3fffff) != 0)
         {
-            void* value7 = apArg1->TargetObject;
+            void* oldTargetObject = apArg1->TargetObject;
             --apArg1->TargetObject->RefCount;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value7);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldTargetObject);
         }
     }
     Scaleform_GFx_AS3_Instance_dtor(apArg1);
@@ -6258,9 +6258,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_ArgumentError_scalar_deleting_dtor(Argume
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -6324,9 +6324,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_Array_scalar_deleting_dtor(Array* apArg1,
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -6619,9 +6619,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_Boolean_scalar_deleting_dtor(Boolean* apA
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -7159,9 +7159,9 @@ void* Scaleform_GFx_AS3_ClassTraits_ClassClass_scalar_deleting_dtor(ClassClass* 
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -7303,9 +7303,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_Date_scalar_deleting_dtor(Date* apArg1, i
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -7487,9 +7487,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_DefinitionError_scalar_deleting_dtor(Defi
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -7553,9 +7553,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_Domain_scalar_deleting_dtor(Domain* apArg
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -7747,9 +7747,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_Error_scalar_deleting_dtor(Error* apArg1,
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -7947,9 +7947,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_EvalError_scalar_deleting_dtor(EvalError*
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -8160,9 +8160,9 @@ void* Scaleform_GFx_AS3_Instances_FunctionAOT_scalar_deleting_dtor(FunctionAOT* 
         {
             if ((apArg1->Prototype->RefCount & 0x3fffff) != 0)
             {
-                void* value3 = apArg1->Prototype;
+                void* oldPrototype = apArg1->Prototype;
                 apArg1->Prototype->RefCount = (&apArg1->Prototype->RefCount)[0] - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value3);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldPrototype);
             }
         }
     }
@@ -8229,9 +8229,9 @@ void* Scaleform_GFx_AS3_Instances_FunctionBase_scalar_deleting_dtor(FunctionBase
         {
             if ((apArg1->Prototype->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->Prototype;
+                void* oldPrototype = apArg1->Prototype;
                 --apArg1->Prototype->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldPrototype, apArg2);
             }
         }
     }
@@ -8408,9 +8408,9 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObjectScript_scalar_deleting_dto
         {
             if ((apArg1->File->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->File;
+                void* oldFile = apArg1->File;
                 --apArg1->File->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldFile, apArg2);
             }
         }
     }
@@ -8978,9 +8978,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_Number_scalar_deleting_dtor(Number* apArg
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -9114,9 +9114,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_Object_scalar_deleting_dtor(Object* apArg
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -9285,9 +9285,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_QName_scalar_deleting_dtor(QName* apArg1,
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -9747,9 +9747,9 @@ void* Scaleform_GFx_AS3_Instances_fl_RegExp_scalar_deleting_dtor(RegExp* apArg1,
 {
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_RegExp_vftable;
     pcre_free(apArg1->CompRegExp, apArg2);
-    void* value2 = apArg1->Pattern;
+    void* pattern = apArg1->Pattern;
     apArg1->CompRegExp = 0;
-    Object2* sub = (Object2*)(((unsigned __int64)value2) & 0xfffffffffffffffc);
+    Object2* sub = (Object2*)(((unsigned __int64)pattern) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
         Scaleform_Memory_pGlobalHeap->Free(sub);
@@ -9814,9 +9814,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_SecurityError_scalar_deleting_dtor(Securi
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -10026,9 +10026,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_SyntaxError_scalar_deleting_dtor(SyntaxEr
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -10165,9 +10165,9 @@ void* Scaleform_GFx_AS3_Instances_ThunkFunction_scalar_deleting_dtor(ThunkFuncti
         {
             if ((apArg1->Prototype->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->Prototype;
+                void* oldPrototype = apArg1->Prototype;
                 --apArg1->Prototype->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldPrototype, apArg2);
             }
         }
     }
@@ -10234,9 +10234,9 @@ void* TypeErrorTraits_ScalarDeletingDestructor(Scaleform_GFx_AS3_ClassTraits_fl_
         {
             if ((self->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = self->ITraits;
+                void* oldITraits = self->ITraits;
                 --self->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, flags);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, flags);
             }
         }
     }
@@ -10300,9 +10300,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_URIError_scalar_deleting_dtor(URIError* a
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -10366,9 +10366,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_UninitializedError_scalar_deleting_dtor(U
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -10685,9 +10685,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_VerifyError_scalar_deleting_dtor(VerifyEr
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -10754,9 +10754,9 @@ void* XMLClassTraits_VectorDeletingDestructor(Scaleform_GFx_AS3_ClassTraits_fl_X
         {
             if ((self->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = self->ITraits;
+                void* oldITraits = self->ITraits;
                 --self->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, flags);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, flags);
             }
         }
     }
@@ -10902,16 +10902,16 @@ void* Scaleform_GFx_AS3_Instances_fl_XML_scalar_deleting_dtor(XML* apArg1, int a
         {
             if ((apArg1->Parent->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->Parent;
+                void* oldParent = apArg1->Parent;
                 --apArg1->Parent->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldParent, apArg2);
             }
         }
     }
-    void* value4 = apArg1->Text;
+    void* oldText = apArg1->Text;
     if (--apArg1->Text->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value4);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldText);
     }
     Scaleform_GFx_AS3_Instance_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -11020,16 +11020,16 @@ void* Scaleform_GFx_AS3_Instances_fl_XMLComment_scalar_deleting_dtor(XMLComment*
         {
             if ((apArg1->Parent->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->Parent;
+                void* oldParent = apArg1->Parent;
                 --apArg1->Parent->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldParent, apArg2);
             }
         }
     }
-    void* value4 = apArg1->Text;
+    void* oldText = apArg1->Text;
     if (--apArg1->Text->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value4);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldText);
     }
     Scaleform_GFx_AS3_Instance_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -11126,9 +11126,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_XMLList_scalar_deleting_dtor(XMLList* apA
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -11406,9 +11406,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_int_scalar_deleting_dtor(int_* apArg1, in
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -11542,9 +11542,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_uint_scalar_deleting_dtor(uint* apArg1, i
         {
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
-                void* value2 = apArg1->ITraits;
+                void* oldITraits = apArg1->ITraits;
                 --apArg1->ITraits->RefCount;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value2, apArg2);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
     }
@@ -11682,7 +11682,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 struct Traits
@@ -11738,7 +11738,7 @@ void Array::AS3Constructor(unsigned int argc, const Value* argv)
         if (bad)
         {
             VM& vm = *pTraits->pVM;
-            vm.ThrowSecurityError(VM::Error(VM::eArrayIndexNotIntegerError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eArrayIndexNotIntegerError, vm));
             return;
         }
         SA.Resize((unsigned int)(int64_t)num);
@@ -13947,10 +13947,10 @@ void Scaleform_GFx_AS3_Instances_fl_Array_AS3concat(__int64 obj, __int64 value, 
 {
     __int64 value5;
     __int64 ptr2;
-    __int64 value3 = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Array*>(obj)->pTraits;
-    __int64 alloc = Scaleform_GFx_AS3_Traits_Alloc(value3);
+    __int64 traits = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Array *>(obj)->pTraits;
+    __int64 alloc = Scaleform_GFx_AS3_Traits_Alloc(traits);
     if (alloc != 0) {
-        value5 = Scaleform_GFx_AS3_Instances_fl_Array_ctor(alloc, value3);
+        value5 = Scaleform_GFx_AS3_Instances_fl_Array_ctor(alloc, traits);
     } else {
         value5 = 0;
     }
@@ -14104,7 +14104,7 @@ namespace Scaleform
 						virtual void Unk18();
 						virtual void Unk19();
 						virtual void Unk1A();
-						virtual Boolean3 EqualsXML(const XML& other) const;  // D8
+						virtual Boolean3 EqualsInternal(const XML& other) const;  // D8
 					};
 
 					class XMLList
@@ -14124,7 +14124,7 @@ namespace Scaleform
 							const XML& other = *reinterpret_cast<XML*>(value.GetObject());
 							const size_t size = List_Data_Size;
 							for (size_t i = 0; i < size && !result; ++i) {
-								if (List_Data_Data[i]->EqualsXML(other) == true3)
+								if (List_Data_Data[i]->EqualsInternal(other) == true3)
 									result = true;
 							}
 						}
@@ -15394,8 +15394,8 @@ void Date::AS3getUTCSeconds(double& result)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3hasComplexContent {
 void Scaleform_GFx_AS3_Instances_fl_XML_AS3hasComplexContent(int64_t *self,uint64_t result)
 {
-  char value1 = (char)(((Scaleform::GFx::AS3::Instances::fl::XML *)self)->HasSimpleContent());
-  *(bool *)result = value1 == '\0';
+  char hasSimpleContent = (char)(((Scaleform::GFx::AS3::Instances::fl::XML *)self)->HasSimpleContent());
+  *(bool *)result = hasSimpleContent == '\0';
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3hasComplexContent
 
@@ -16718,8 +16718,8 @@ extern void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList_SetPtr
 void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3normalize(XMLList* self,uint64_t result)
 {
   Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList_SetPtr(result, (uint64_t)(self));
-  uint64_t value1 = self->List.Data.Size;
-  for (uint64_t index = 0; index < value1; ++index) {
+  uint64_t size = self->List.Data.Size;
+  for (uint64_t index = 0; index < size; ++index) {
     ((Callback0V)(*(uint64_t *)(**(int64_t **)(reinterpret_cast<int64_t>(self->List.Data.Data) + index * 8) + 0x170)))();
   }
 }
@@ -22334,12 +22334,12 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(uint64_t
 
 void Scaleform_ArrayBase_Append_uint64(layout::ArrayBase_ArrayDataDH_Value* self,uint64_t other,int64_t count)
 {
-  int64_t value1;
+  int64_t size;
 
   if (count != 0) {
-    value1 = self->Data.Size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH((uint64_t)(self), (uint64_t)(self->Data.pHeap), (uint64_t)(count + value1));
-    Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_ConstructArray((uint64_t)(value1 * 0x20 + reinterpret_cast<int64_t>(self->Data.Data)), (uint64_t)(count), other);
+    size = self->Data.Size;
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH((uint64_t)(self), (uint64_t)(self->Data.pHeap), (uint64_t)(count + size));
+    Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_ConstructArray((uint64_t)(size * 0x20 + reinterpret_cast<int64_t>(self->Data.Data)), (uint64_t)(count), other);
   }
 }
 

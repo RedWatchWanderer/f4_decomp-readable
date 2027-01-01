@@ -17,6 +17,7 @@
 #include "enums/Json.h"
 #include "enums/BGSJSONUtil_DataType.h"
 #include "layout/BSTBTreePolicy_Value_Value.h"
+#include "MemoryManager.h"
 
 // @f4 0x14296ecf0  bsdiag/JSONMetaData.cpp:128
 namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData {
@@ -791,14 +792,11 @@ void* BGSJSONUtil_AddSpinnerData(void* arValue, float afMin, float afMax, float 
     JsonTemp temp;
     Json_Value_ctor_ValueType(&wip, Json::nullValue);
     void* result2 = Json_Value_ctor_double(&temp, (double)afMin);
-    void* result3 = Json_Value_operator_index_char_jsoncpp(&wip, MIN_JSON_NAME);
-    Json_Value_operator_assign(result3, result2);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(&wip, MIN_JSON_NAME), result2);
     void* result5 = Json_Value_ctor_double(&temp, (double)afMax);
-    void* result6 = Json_Value_operator_index_char_jsoncpp(&wip, MAX_JSON_NAME);
-    Json_Value_operator_assign(result6, result5);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(&wip, MAX_JSON_NAME), result5);
     void* result8 = Json_Value_ctor_double(&temp, (double)afStep);
-    void* result9 = Json_Value_operator_index_char_jsoncpp(&wip, STEP_JSON_NAME);
-    Json_Value_operator_assign(result9, result8);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(&wip, STEP_JSON_NAME), result8);
     void* result11 = Json_Value_ctor_uint(&temp, auiPrec);
     void* result12 = Json_Value_operator_index_char_jsoncpp(&wip, PRECISION_JSON_NAME);
     Json_Value_operator_assign(result12, result11);
@@ -1922,12 +1920,6 @@ void BSTBTreePolicy_dtor_Json(BSTBTreePolicy* self)
 // BSTScrapSet_Entry_scalar_deleting_dtor_Json: deleting destructor of a pooled object with nothing to tear down: returns
 // the block to the small-block pool when bit 0 of a_flags asks for it.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
 struct TrivialPooled
 {
     TrivialPooled* BSTScrapSet_Entry_scalar_deleting_dtor_Json(unsigned int a_flags);
@@ -1936,10 +1928,7 @@ struct TrivialPooled
 TrivialPooled* TrivialPooled::BSTScrapSet_Entry_scalar_deleting_dtor_Json(unsigned int a_flags)
 {
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

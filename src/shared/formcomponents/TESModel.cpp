@@ -158,19 +158,6 @@ namespace ns_TESModel_ClearDataComponent {
 // The allocation context of the current thread.  src: reasoned
 extern __declspec(thread) int32_t etMemContextS;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
-
-// Returns the heap, setting it up on first use.
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // Sets the thread's allocation context until it is restored.  src: reasoned
 struct MemoryContextScope {
     MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
@@ -199,16 +186,16 @@ void TESModel::ClearDataComponent()
 {
     MemoryContextScope scope(0x62);
     void* a = pTexturesA;
-    GetMemoryManager().Deallocate(a, false);
+    MemoryManager::Instance().Deallocate(a, false);
     void* b = pAddonsA;
     pTexturesA = 0;
     uiNumTextures = 0;
     uiNumTexturesSRGB = 0;
-    GetMemoryManager().Deallocate(b, false);
+    MemoryManager::Instance().Deallocate(b, false);
     void* c = pMaterialsA;
     pAddonsA = 0;
     uiNumAddons = 0;
-    GetMemoryManager().Deallocate(c, false);
+    MemoryManager::Instance().Deallocate(c, false);
     pMaterialsA = 0;
     NumMaterials = 0;
     scope.Restore();
@@ -245,12 +232,11 @@ void TESModelRDT::TESModel_CopyComponent(BaseFormComponent* apCopyFC)
 // @f4 0x14015ffd0  shared/formcomponents/TESModel.cpp:345
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
-void TESModel_LoadFlags(TESModel* apModel, uint64_t apFile)
+void TESModel_LoadFlags(uint64_t apModel, uint64_t apFile)
 {
-    uint8_t outputValue1;
-    TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&outputValue1), 1);
-    const uint8_t value2 = outputValue1;
-    apModel->cFlags = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+    uint8_t cflags;
+    TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&cflags), 1);
+    *reinterpret_cast<uint8_t*>(apModel + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(cflags));
 }
 
 // @f4 0x140160010  shared/formcomponents/TESModel.cpp:122
@@ -1111,14 +1097,10 @@ extern uint8_t BaseFormComponent_vftable[];
 void TESModel_ClearDataComponent(void* ptr);
 void BSFixedString_dtor(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* TESModel_scalar_deleting_dtor(void** self, uint32_t flags) {

@@ -25,7 +25,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/BGSDialogueBranch.h"
 #include "types/BGSKeyword.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "Actor.h"
 #include "types/BSFixedStringCS.h"
 #include "types/TESFullName.h"
@@ -134,25 +134,6 @@ TESTopic::TESTopic(DIALOGUE_TYPE type)
 
 // @f4 0x140618a50  shared/tesforms/character/TESTopic.cpp:484
 namespace ns_TESTopic_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -280,7 +261,7 @@ public:
     {
         void operator delete(void* apMemory)
         {
-            MemoryManager::GetSingleton().Deallocate(apMemory, false);
+            MemoryManager::Instance().Deallocate(apMemory, false);
         }
     };
 
@@ -315,7 +296,7 @@ TESTopic::~TESTopic()
         }
     }
     TESTopicInfo** ppInfos = pTopicInfosA;
-    MemoryManager::GetSingleton().Deallocate(ppInfos, false);
+    MemoryManager::Instance().Deallocate(ppInfos, false);
     pTopicInfosA = 0;
     uiNumTopicInfos = 0;
     uiTopicInfoAllocSize = 0;
@@ -413,8 +394,6 @@ struct BGSVoiceType {
 };
 
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern Actor* pPlayer;
 extern bool bUseSeparatePlayerAddressTitle_uValue_str;
 extern const char* TESResponse_sFileTypeGame_uValue_str;
@@ -426,8 +405,6 @@ extern const char* sDefaultPlayerAddressFileMiss_uValue_str;
 extern void DialogueItem_InsertResponse(DialogueItem*, DialogueResponse*);
 extern DialogueResponse* DialogueResponse_ctor(void*);
 extern void* operator_new(size_t);
-extern void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 extern int BSsprintf_char_uint64(char*, size_t, const char*, ...);
 extern BGSVoiceType* TESObjectREFR_GetVoiceType(const TESObjectREFR*);
 extern TESNPC* Actor_GetNPC(const Actor*);
@@ -461,10 +438,7 @@ struct AllocationContextScope {
 };
 
 static inline void* AllocateDialogueMemory(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 static inline void SetResponseText(DialogueResponse* apResponse, const BSFixedStringCS& arText) {
@@ -780,17 +754,8 @@ bool TESTopic::TESTopic_SetFormEditorID(const char* apEditorID)
 // @f4 0x14061ad70  shared/tesforms/character/TESTopic.cpp:2053
 namespace ns_TESTopic_InitSDM {
 class BSString;
-class MemoryManager;
 class TESTopic;
 int FormatBSString(BSString *, char const *, ...);
-class MemoryManager {
-    friend class TESTopic;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 class TESTopic {
 public:
     static void InitSDM();
@@ -798,8 +763,6 @@ public:
 
 extern uint8_t SettingT_GameSettingCollection_vftable;
 extern uint8_t pTopicTypeData;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * SettingT_GameSettingCollection_pCollection;
 extern __declspec(thread) uint32_t etMemContextS;
 uint64_t GameSettingCollection_ctor(uint8_t *);
@@ -830,16 +793,10 @@ void TESTopic::InitSDM()
         csettingName.f0 = 0;
         csettingName.f1 = 0;
         FormatBSString((BSString *)((uint8_t *)&csettingName.f0), "sTopicSubtypeText%s%s", table[idx * 2], prefix);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        uint8_t *self = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
+        uint8_t *self = ((uint8_t *)(MemoryManager::Instance().Allocate(8, 0, false)));
         char *str = csettingName.f0;
         e->fs = self ? BSFixedString_ctor_char(self,str ? str : (char *)"") : 0;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        obj = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+        obj = ((uint8_t *)(MemoryManager::Instance().Allocate(0x18, 0, false)));
         if (obj != 0) {
             char *q = ((char *)(((BSFixedString *)(e->fs))->QString()));
             uint64_t pf = e->prefix;
@@ -849,10 +806,7 @@ void TESTopic::InitSDM()
             MemoryContextScope ctx1(99);
             uint8_t *coll = SettingT_GameSettingCollection_pCollection;
             if (coll == 0) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                }
-                uint8_t *mem = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x138, 0, false)));
+                uint8_t *mem = ((uint8_t *)(MemoryManager::Instance().Allocate(0x138, 0, false)));
                 SettingT_GameSettingCollection_pCollection = mem ? (uint8_t *)GameSettingCollection_ctor(mem) : 0;
                 coll = SettingT_GameSettingCollection_pCollection;
             }
@@ -862,10 +816,7 @@ void TESTopic::InitSDM()
         }
         e->obj = obj;
         if (str != 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(str), false);
+            MemoryManager::Instance().Deallocate((void *)(str), false);
             csettingName.f0 = 0;
         }
         ++e;

@@ -78,10 +78,6 @@ public:
   void DestructItems(unsigned aiStartIndex, unsigned aiCount);
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 namespace BSGraphics {
 class StructuredBuffer;
 class Renderer {
@@ -96,9 +92,7 @@ public:
   struct ID {
     unsigned value;
     static void *operator new[](size_t n) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), n,
+      return MemoryManager::Instance().Allocate(n,
                            0, false);
     }
   };

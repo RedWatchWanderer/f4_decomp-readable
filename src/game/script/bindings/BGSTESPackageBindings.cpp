@@ -20,6 +20,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -337,14 +338,8 @@ uint32_t BGSTESPackageBindings_lambda_fcadbb6b_operator_call(Functor* self, Form
 
 // @f4 0x141448820
 namespace ns_BSScript_NativeFunction0_TESPackage_TESQuest_scalar_deleting_dtor {
-struct MemoryManager;
 struct NativePackageFunction;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
 void BSScript_NF_util_NativeFunctionBase_dtor(NativePackageFunction* function);
 
 struct NativePackageFunction
@@ -357,11 +352,7 @@ NativePackageFunction* NativePackageFunction::BSScript_NativeFunction0_TESPackag
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -369,10 +360,6 @@ NativePackageFunction* NativePackageFunction::BSScript_NativeFunction0_TESPackag
 
 // @f4 0x141448880
 namespace ns_BSScript_NativeFunction0_TESPackage_TESPackage_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESPackage_TESPackage_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -380,11 +367,7 @@ void* BSScript_NativeFunction0_TESPackage_TESPackage_scalar_deleting_dtor(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -606,7 +589,8 @@ template bool NativeFunction0<TESPackage, const TESPackage*>::MarshallAndDispatc
 
 // @f4 0x141448bd0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESPackage_TypeMatches {
-struct ScriptVariable;
+struct TypeInfo;
+struct Variable;
 struct BSScript_Object;
 
 struct IObjectHandlePolicy
@@ -617,16 +601,16 @@ struct IObjectHandlePolicy
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
-uint32_t BSScript_TypeInfo_GetRawType(const ScriptVariable* value);
-BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptVariable* value);
+uint32_t BSScript_TypeInfo_GetRawType(const TypeInfo* value);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const Variable* value);
 uint64_t BSScript_Object_GetHandle(const BSScript_Object* object);
 
-inline bool IsScriptObject(const ScriptVariable* value)
+inline bool IsScriptObject(const Variable* value)
 {
-    return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
+    return BSScript_TypeInfo_GetRawType(reinterpret_cast<const TypeInfo*>(value)) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
-bool BSScript_TypeTraits_TESPackage_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
+bool BSScript_TypeTraits_TESPackage_TypeMatches(const Variable* akVar, BSScript::IVirtualMachine&)
 {
     const bool bisObj = IsScriptObject(akVar);
     if (bisObj)

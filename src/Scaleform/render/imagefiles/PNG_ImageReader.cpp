@@ -150,23 +150,6 @@ extern "C" void Scaleform_Render_PNG_LibPNGInput_dtor(LibPNGInput* self)
 
 // @f4 0x142421360
 namespace ns_Scaleform_Render_PNG_MemoryBufferImage_dtor {
-namespace Scaleform
-{
-namespace Render
-{
-namespace PNG
-{
-struct MemoryBufferImage
-{
-    char pad0[0x38];
-    uint64_t FileData_Data_Data; // +0x38
-    char pad40[0x10];
-    uint64_t FilePath; // +0x50
-};
-}
-}
-}
-
 class DispatchInterface_32 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -205,16 +188,12 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_Render_PNG_MemoryBufferImage_dtor(uint64_t self)
 {
-    const uint64_t value61 = reinterpret_cast<Scaleform::Render::PNG::MemoryBufferImage*>(self)->FilePath;
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue171 = reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
     if (atomicValue171 == 0) {
-        const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<MemoryHeap*>(value231)->Free((value61 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value61 & 0xfffffffffffffffcULL));
     }
-    const uint64_t value361 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value431 = reinterpret_cast<Scaleform::Render::PNG::MemoryBufferImage*>(self)->FileData_Data_Data;
-    reinterpret_cast<DispatchInterface_32*>(value361)->Free(value431);
+    reinterpret_cast<DispatchInterface_32*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x38));
     return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_Render_PNG_MemoryBufferImage_dtor

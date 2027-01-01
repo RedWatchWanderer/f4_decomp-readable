@@ -41,15 +41,12 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
     __int64 v1038;
     __int64 v1043;
     __int64 noOpPreviousValueFunctor;
-    __int64 v1057;
     __int64 v1071;
     unsigned char noOpPreviousValueFunctor2;
     __int64 settingEventHandlers2;
-    __int64 v1112;
     __int64 v1126;
     unsigned int v1127;
     unsigned int v1128;
-    unsigned int v1129;
     __int64 v1130;
     __int64 v1131;
     __int64 v1132;
@@ -57,7 +54,6 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
     __int64 v1134;
     __int64 v1138;
     __int64 v1139;
-    __int64 v1144;
     __int64 t26;
     __int64 t27;
     if (pSetting == 0) return;
@@ -75,8 +71,7 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
             noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1038, v1037, &pSetting, &apFn, (__int64)&v_lh2);
             if ((unsigned char)(noOpPreviousValueFunctor) == (unsigned char)0) {
                 do {
-                    v1057 = v1043;
-                    BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator(v1057);
+                    BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator(v1043);
                     v1071 = *(__int64*)((char*)(v1043) + 32);
                     noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1071, v1037, &pSetting, &apFn, (__int64)&v_lh2);
                 } while (noOpPreviousValueFunctor2 == (unsigned char)0);
@@ -86,14 +81,12 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
         return;
     }
     settingEventHandlers2 = SettingHandlerMap_QSettingEventHandlers();
-    v1112 = settingEventHandlers2;
     BSCRC32_GenerateCRC_uint64((uint32_t*)&pSetting, (uint64_t)v1006, 0);
-    v1126 = *(__int64*)((char*)(v1112) + 40);
+    v1126 = *(__int64*)((char*)(settingEventHandlers2) + 40);
     if (v1126 != (__int64)0) {
-        v1127 = *(unsigned int*)((char*)(v1112) + 12);
+        v1127 = *(unsigned int*)((char*)(settingEventHandlers2) + 12);
         v1128 = *(uint32_t*)&pSetting;
-        v1129 = v1127 - (unsigned int)1;
-        v1130 = (__int64)(v1129 & v1128);
+        v1130 = (__int64)((v1127 - (unsigned int)1) & v1128);
         t26 = v1130 << 1;
         v1131 = v1130 + t26;
         t27 = v1131 << 3;
@@ -104,24 +97,23 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
             while (*(__int64*)((char*)(v1132)) != (__int64)v1006) {
                 v1134 = v1132;
                 v1132 = *(__int64*)((char*)(v1132) + 16);
-                if (v1132 != *(__int64*)((char*)(v1112) + 24)) continue;
+                if (v1132 != *(__int64*)((char*)(settingEventHandlers2) + 24)) continue;
                 return;
             }
             v1138 = *(__int64*)((char*)(v1132) + 16);
-            v1139 = *(__int64*)((char*)(v1112) + 24);
+            v1139 = *(__int64*)((char*)(settingEventHandlers2) + 24);
             if (v1138 == v1139) {
                 if (v1134 != (__int64)0) {
                     *(__int64*)((char*)(v1134) + 16) = v1139;
                 }
                 *(__int64*)((char*)(v1132) + 16) = v1133;
-                *(int*)((char*)(v1112) + 16) += 1;
+                *(int*)((char*)(settingEventHandlers2) + 16) += 1;
                 return;
             }
-            v1144 = v1138;
             *(__int64*)((char*)(v1132) + 16) = v1133;
-            memcpy_s((void*)v1132, 24, (const void*)v1144, 24);
+            memcpy_s((void*)v1132, 24, (const void*)v1138, 24);
             *(__int64*)((char*)(v1138) + 16) = v1133;
-            *(int*)((char*)(v1112) + 16) += 1;
+            *(int*)((char*)(settingEventHandlers2) + 16) += 1;
         }
     }
 }
@@ -269,11 +261,7 @@ void SettingUpdated(const Setting& arSetting) {
 
 // @f4 0x141c91ef0  bsmain/Setting.cpp:31
 namespace ns_Setting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* Setting_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct Setting {
     void* vtable;
@@ -286,21 +274,13 @@ extern "C" void Setting_dtor(Setting* self)
     char* name = self->pKey;
     self->vtable = &Setting_vftable;
     if (name != nullptr && *name == 'S') {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, name, false);
+        MemoryManager::Instance().Deallocate(name, false);
     }
 }
 }   // namespace ns_Setting_dtor
 
 // @f4 0x141c91f50  bsmain/Setting.cpp:181
 namespace ns_Setting_operator_assign_char {
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* manager, unsigned* state);
-void* MemoryManager_Allocate(uint64_t* manager, size_t size, unsigned alignment, bool aligned);
 void SettingHandlerMap_SettingUpdated(const Setting& setting);
 void operator_delete_array(const char* buffer);
 
@@ -313,12 +293,10 @@ Setting& Setting_operator_assign_char(Setting* setting, const char* apString)
         char* existing = const_cast<char*>(setting->uValue.str);
         if (!existing || strcmp(apString, existing) != 0)
         {
-            const size_t valueSize = strlen(apString) + 1;
-            if (key[0] != 'S' || !existing || valueSize > strlen(existing) + 1)
+            const size_t ilen = strlen(apString) + 1;
+            if (key[0] != 'S' || !existing || ilen > strlen(existing) + 1)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                char* pstr = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, valueSize + ikeyLen, 0, false));
+                char* pstr = static_cast<char*>(MemoryManager::Instance().Allocate(ilen + ikeyLen, 0, false));
                 if (pstr)
                 {
                     char* cp = pstr + ikeyLen;
@@ -572,10 +550,6 @@ template bool BSTDefaultScatterTable<Setting const*, void (__cdecl*)(Setting con
 
 // @f4 0x141c925a0  bscore/BSTScatterTable.h:962
 struct PoolAllocator;
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 template void BSTDefaultScatterTable<Setting const*, void (__cdecl*)(Setting const&)>::TableBase::KillTable(void (&)(const Setting* const&, void (* const&)(const Setting&)), bool);
 
 // @f4 0x141c92660  bscore/BSTScatterTable.h:438
@@ -589,12 +563,6 @@ template BSTDefaultScatterTable<Setting const*, void (__cdecl*)(Setting const&)>
 
 // @f4 0x141c92ae0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Setting_BSTScatterTableDefaultKVStorage {
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 // Heap object allocated from the MemoryManager; its destructor clears one pointer.
 class BSTScatterTableEntry_Setting_ptr_void_Setting
 {
@@ -603,9 +571,7 @@ public:
 
     void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 
     void* Key;    // 00

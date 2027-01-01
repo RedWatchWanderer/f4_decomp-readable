@@ -1332,11 +1332,6 @@ EnhanceWeaponEffect* EnhanceWeaponEffect_ctor(EnhanceWeaponEffect* apThis, Actor
 
 // @f4 0x140d23880
 namespace ns_BSTEventSink_ActorInventoryEvent_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 struct ActorInventoryEvent;
 
 template <class Event>
@@ -1354,9 +1349,7 @@ BSTEventSink<ActorInventoryEvent>::BSTEventSink_ActorInventoryEvent_scalar_delet
     this->BSTEventSink::~BSTEventSink();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1364,10 +1357,6 @@ BSTEventSink<ActorInventoryEvent>::BSTEventSink_ActorInventoryEvent_scalar_delet
 
 // @f4 0x140d238d0
 namespace ns_EnhanceWeaponEffect_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct EnhanceWeaponEffect
 {
 	char pad00[0xb8];
@@ -1382,9 +1371,7 @@ EnhanceWeaponEffect* EnhanceWeaponEffect_scalar_deleting_dtor(EnhanceWeaponEffec
 	ActiveEffect_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -1586,25 +1573,24 @@ void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
     void* value5 = 0;
     if ((ActiveEffect_QEffectSetting(this))->data_pAssociatedForm != 0)
     {
-        void* value4 = 0;
+        void* associatedForm = 0;
         if ((ActiveEffect_QEffectSetting(this))->data_pAssociatedForm->cFormType == 0x18)
         {
             EffectSetting* result3 = ActiveEffect_QEffectSetting(this);
-            value4 = result3->data_pAssociatedForm;
-            value5 = value4;
+            associatedForm = result3->data_pAssociatedForm;
+            value5 = associatedForm;
         }
     }
-    void* value6 = this->pTarget;
     void* penchantment = value5;
-    if (value6 && value5 != 0)
+    if (this->pTarget && value5 != 0)
     {
-        Actor* result4 = MagicTarget_GetTargetAsActor(value6);
-        ptargetActor = result4;
-        if (result4 != 0)
+        Actor* targetAsActor = MagicTarget_GetTargetAsActor(this->pTarget);
+        ptargetActor = targetAsActor;
+        if (targetAsActor != 0)
         {
             tmp3.ptargetActor = &ptargetActor;
             tmp3.penchantment = &penchantment;
-            AIProcess_ForEachEquippedWeapon_lambda_83504d80(result4->pCurrentProcess, &tmp3);
+            AIProcess_ForEachEquippedWeapon_lambda_83504d80(targetAsActor->pCurrentProcess, &tmp3);
         }
     }
 }
@@ -1761,15 +1747,11 @@ layout::EffectSetting* ActiveEffect_QEffectSetting(uint64_t);
 uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t self)
 {
     layout::EffectSetting* callResult91 = ActiveEffect_QEffectSetting(self);
-    TESForm* value141 = callResult91->data.pAssociatedForm;
-    if (value141 != 0) {
+    if (callResult91->data.pAssociatedForm != 0) {
         layout::EffectSetting* callResult241 = ActiveEffect_QEffectSetting(self);
-        TESForm* value291 = callResult241->data.pAssociatedForm;
-        const uint8_t value331 = value291->cFormType;
-        if (value331 == 0x18) {
+        if (callResult241->data.pAssociatedForm->cFormType == 0x18) {
             layout::EffectSetting* callResult421 = ActiveEffect_QEffectSetting(self);
-            TESForm* value471 = callResult421->data.pAssociatedForm;
-            return reinterpret_cast<uint64_t>(value471);
+            return reinterpret_cast<uint64_t>(callResult421->data.pAssociatedForm);
         } else {
             return static_cast<uint64_t>(0);
         }
@@ -2040,19 +2022,18 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
     if ((&result->data_pAssociatedForm)[0] != 0)
     {
         EffectSetting* result2 = ActiveEffect_QEffectSetting(this);
-        void* value4 = 0;
+        void* associatedForm = 0;
         if (result2->data_pAssociatedForm->cFormType == 0x18)
         {
             EffectSetting* result3 = ActiveEffect_QEffectSetting(this);
-            value4 = result3->data_pAssociatedForm;
-            value5 = value4;
+            associatedForm = result3->data_pAssociatedForm;
+            value5 = associatedForm;
         }
     }
-    void* value6 = pTarget;
     void* penchantment = value5;
-    if (value6 != 0 && value5)
+    if (pTarget != 0 && value5)
     {
-        Actor* result4 = MagicTarget_GetTargetAsActor(value6);
+        Actor* result4 = MagicTarget_GetTargetAsActor(pTarget);
         ptargetActor = result4;
         if (result4 != 0)
         {

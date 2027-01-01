@@ -153,28 +153,6 @@ void TESPackage::SetNeverRun(TESObjectREFR* pref, bool abVal)
 
 // @f4 0x140718a60  shared/ai/Package.cpp:1776
 namespace ns_TESPackage_SetPackageTarget {
-class MemoryManager
-{
-public:
-	void* Allocate(size_t aSize, uint32_t aAlignment, bool abAligned);
-	void Deallocate(void* apMemory, bool abAligned);
-
-	static MemoryManager& GetSingleton();
-
-protected:
-	static void UpdateInitState(char* apBuffer, uint32_t* apInitFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 class TESPackageData;
 class PackageLocation;
 
@@ -186,8 +164,8 @@ public:
 
 	void Copy(PackageTarget* apOther);
 
-	static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
-	static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+	static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
+	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	uint8_t eTargType;
 	TESForm* pObject;
@@ -1649,7 +1627,7 @@ public:
 
 class TESPackage {
 public:
-    TESObjectCELL* GetLocationCell(Actor* actor);
+    TESObjectCELL* GetSecondLocationCell(Actor* actor);
 
     uint8_t pad00[0x24];
     uint8_t PackData_cPackType;
@@ -1671,7 +1649,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 TESObjectCELL* TESObjectREFR_GetPackageStartLocationInteriorCell(Actor* actor);
 
 // src: reasoned name (TESPackage from RTTI; resolves PackageLocation cell for an actor)
-TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor) {
+TESObjectCELL* TESPackage::GetSecondLocationCell(Actor* apActor) {
     TESObjectCELL* result = 0;
     PackageLocation* pLoc = TESPackage_GetPackageSecondLocation(this);
     if (!pLoc || PackageLocation_GetLocType(pLoc) == PLT_CURRLOC) {

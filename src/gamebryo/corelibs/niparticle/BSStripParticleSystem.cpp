@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c629b0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:77
 void NiParticleSystem_LoadBinary();
@@ -38,22 +39,18 @@ void BSStripParticleSystem_SaveBinary(void)
 }
 
 // @f4 0x141c629f0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:97
-void NiParticleSystem_IsEqual();
+bool NiParticleSystem_IsEqual();
 
-void BSStripParticleSystem_IsEqual(void)
+bool BSStripParticleSystem_IsEqual(void)
 {
-    NiParticleSystem_IsEqual();
+    return NiParticleSystem_IsEqual();
 }
 
 // @f4 0x141c62ac0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:33
 extern "C" {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern const unsigned char BSStripParticleSystem_vftable[];
 }
 
-extern "C" void MemoryManager_UpdateInitState(void* aBuffer, void* aState);
-extern "C" void* MemoryManager_Allocate(void* aBuffer, unsigned __int64 aSize, unsigned int aAlign, bool aClear);
 extern "C" void* BSStripPSysData_ctor_ushort(void* aData, unsigned short aMaxParticles, bool aHasColors,
                               unsigned short aMaxSegments, float aStartCapSize, float aEndCapSize,
                               bool aDoZPrePass);
@@ -64,10 +61,7 @@ void* BSStripParticleSystem__BSStripParticleSystem(void* aThis, unsigned short a
                     unsigned short aMaxSegments, float aStartCapSize, float aEndCapSize,
                     bool aDoZPrePass, bool aWorldSpace)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd0, 0, false);
+    void* data = MemoryManager::Instance().Allocate(0xd0, 0, false);
     if (data != nullptr)
         data = BSStripPSysData_ctor_ushort(data, aMaxParticles, aHasColors, aMaxSegments,
                              aStartCapSize, aEndCapSize, aDoZPrePass);
@@ -194,10 +188,6 @@ struct BSStripParticleSystem
     unsigned char m170; // +0x170
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiParticles_dtor(void*);
 void* NiTPointerListBase_RemoveAll_NiPSysModifier(void*, int);
 
@@ -207,11 +197,7 @@ void* BSStripParticleSystem_scalar_deleting_dtor(BSStripParticleSystem* apArg1, 
     NiParticles_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

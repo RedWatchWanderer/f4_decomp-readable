@@ -3125,7 +3125,6 @@ void bnet_CallbackWrapper_Call_helper_2(__int64 obj, __int64 unused, __int64 unu
 {
     *(__int64*)((char*)*(__int64*)((char*)*(__int64*)obj + 0x148) + 0x18) = value;
     __int64 ptr = *(__int64*)obj;
-    __int64 value2 = obj2 + 24;
     __int64 ptr2 = *(__int64*)(ptr + 0x148);
     *(int*)(ptr2 + 0x20) = (unsigned int)*(int*)obj2;
     unsigned int value3 = *(int*)(obj2 + 4);
@@ -3133,12 +3132,11 @@ void bnet_CallbackWrapper_Call_helper_2(__int64 obj, __int64 unused, __int64 unu
     *(int*)(ptr2 + 0x24) = value3;
     *(__int64*)(ptr3 + 8) = 0;
     *(unsigned char*)(ptr3 + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_char_512_0_uint64(ptr3, value2, *(__int64*)(obj2 + 0x10));
+    bnet_impl_detail_FixedString_Append_char_512_0_uint64(ptr3, obj2 + 24, *(__int64*)(obj2 + 0x10));
     __int64 ptr4 = ptr2 + 568;
-    __int64 value4 = obj2 + 552;
     *(__int64*)(ptr4 + 8) = 0;
     *(unsigned char*)(ptr4 + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_char_512_0_uint64(ptr4, value4, *(__int64*)(obj2 + 0x220));
+    bnet_impl_detail_FixedString_Append_char_512_0_uint64(ptr4, obj2 + 552, *(__int64*)(obj2 + 0x220));
     __int64 ptr5 = *(__int64*)obj;
     *(float*)(ptr5 + 0x160) = *(float*)(ptr5 + 0x164) + *(float*)(ptr5 + 0x160);
     _InterlockedExchangeAdd((long*)((char*)*(__int64*)obj + 0x168), (long)(int)((unsigned int)ptr5 | -1));
@@ -4264,10 +4262,9 @@ extern "C" void std_Alloc_destroy_Fn_AssociatedMedia(std_Alloc_destroy_Fn_Associ
         param_r8->unk100 = 0;
     }
 
-    uint64_t ptr2 = param_r8->unk08;
-    if (ptr2 != 0)
+    if (param_r8->unk08 != 0)
     {
-        bnet_impl_detail_ToValue_ctor_helper_address(reinterpret_cast<void*>(ptr2));
+        bnet_impl_detail_ToValue_ctor_helper_address(reinterpret_cast<void*>(param_r8->unk08));
         param_r8->unk08 = 0;
         param_r8->unk10 = 0;
         param_r8->unk18 = 0;

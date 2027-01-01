@@ -6,17 +6,8 @@
 
 class TESBoundObject;
 
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,
-                          unsigned int *apuiInitFence) throw();
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 inline void *AllocateFromHeap(unsigned __int64 aSize) throw() {
-  if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  }
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)
-      ->Allocate(aSize, 0, false);
+  return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
 // A reference count for objects held by BSTSmartPointer.

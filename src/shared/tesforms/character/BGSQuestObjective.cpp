@@ -158,8 +158,7 @@ uint64_t QuestTargetArray_ctor(QuestTargetArray* self)
 {
     BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor();
     const uint64_t callResult2 = GetTickCount64();
-    const uint32_t value3 = uQuestTargetRepathInterval_uValue_str;
-    self->uiNextRepath = (static_cast<uint64_t>((value3 * 0x3e8)) + callResult2);
+    self->uiNextRepath = (static_cast<uint64_t>((uQuestTargetRepathInterval_uValue_str * 0x3e8)) + callResult2);
     return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_QuestTargetArray_ctor
@@ -171,10 +170,8 @@ extern uint32_t uQuestTargetRepathInterval_uValue_str;
 uint8_t QuestTargetArray_CheckRepath(QuestTargetArray* self)
 {
     const uint64_t uinow = GetTickCount64();
-    const uint64_t value2 = self->uiNextRepath;
-    if (!(uinow < value2)) {
-        const uint32_t value3 = uQuestTargetRepathInterval_uValue_str;
-        self->uiNextRepath = (static_cast<uint64_t>((value3 * 0x3e8)) + uinow);
+    if (!(uinow < self->uiNextRepath)) {
+        self->uiNextRepath = (static_cast<uint64_t>((uQuestTargetRepathInterval_uValue_str * 0x3e8)) + uinow);
         return 1;
     }
     return 0;
@@ -245,7 +242,6 @@ void BGSQuestObjective::InitializeData()
 {
 	usIndex = 0;
 	unsigned __int64 setString = BGSLocalizedString_SetString(this, "");
-	unsigned __int64 v0 = setString;
 	u1e = 0;
 	pOwnerQuest = 0;
 	uiFlags = 0;
@@ -333,15 +329,9 @@ void BGSQuestObjective_Load(Target* target, Reader* reader)
 
 // @f4 0x140577650  shared/tesforms/character/BGSQuestObjective.cpp:174
 namespace ns_BGSQuestObjective_RemoveTarget {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct TESQuestTarget {
@@ -363,11 +353,11 @@ void BGSQuestObjective::BGSQuestObjective_RemoveTarget(TESQuestTarget* apTarget)
 {
     if (uiNumTargets == 0)
         return;
-    bool notFound = true;
+    bool bcontinue = true;
     uint32_t uistartHere = 0;
-    for (uistartHere = 0; uistartHere < uiNumTargets && notFound; ++uistartHere)
-        notFound = apTarget != pTargetsA[uistartHere];
-    if (!notFound) {
+    for (uistartHere = 0; uistartHere < uiNumTargets && bcontinue; ++uistartHere)
+        bcontinue = apTarget != pTargetsA[uistartHere];
+    if (!bcontinue) {
         for (; uistartHere < uiNumTargets; ++uistartHere)
             pTargetsA[uistartHere - 1] = pTargetsA[uistartHere];
         if (apTarget) {
@@ -385,11 +375,7 @@ void BGSQuestObjective::BGSQuestObjective_RemoveTarget(TESQuestTarget* apTarget)
 // @f4 0x140577760  shared/tesforms/character/BGSQuestObjective.cpp:161
 namespace ns_BGSQuestObjective_ClearTargetList {
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void TESQuestTarget_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSQuestObjective_ClearTargetList(BGSQuestObjective* apThis)
 {
@@ -401,19 +387,11 @@ void BGSQuestObjective_ClearTargetList(BGSQuestObjective* apThis)
             if (target != 0)
             {
                 TESQuestTarget_dtor(target);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, target, 0);
+                MemoryManager::Instance().Deallocate(target, false);
             }
         }
         void* targets = apThis->pTargetsA;
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, targets, 0);
+        MemoryManager::Instance().Deallocate(targets, false);
         apThis->pTargetsA = 0;
         apThis->uiNumTargets = 0;
     }
@@ -1641,13 +1619,8 @@ uint32_t TargetListUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_call(C8
 }
 
 // @f4 0x140578d80
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void TESQuestTarget_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESQuestTarget_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1655,9 +1628,7 @@ void* TESQuestTarget_scalar_deleting_dtor(void* object, uint32_t flags)
     TESQuestTarget_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

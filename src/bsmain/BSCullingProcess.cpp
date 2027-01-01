@@ -2022,9 +2022,9 @@ void BSCullingProcess_AppendNonAccum(BSCullingProcess*)
 namespace ns_BSCullingProcess_PushCullMode {
 void BSCullingProcess_PushCullMode(BSCullingProcess* self, uint64_t aeType)
 {
-    const uint32_t value1 = self->iCTStackIndex;
-    const uint32_t value2 = self->kCullMode;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 4) + 0x15c) = value2;
+    const uint32_t oldCtStackIndex = self->iCTStackIndex;
+    const uint32_t oldCullMode = self->kCullMode;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(oldCtStackIndex) * 4) + 0x15c) = oldCullMode;
     self->iCTStackIndex = (self->iCTStackIndex + 1);
     self->kCullMode = static_cast<uint32_t>(aeType);
 }
@@ -2272,9 +2272,8 @@ uint8_t BSCullingProcess_lambda_b7c0f22d_operator_call(uint64_t self, uint64_t a
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arData + 0x18);
     if ((value1 & 1) == 0) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData + 0x18);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
         BSCullingGroup_AddP1(value4, value6, arData, (static_cast<uint8_t>((value2 >> 2)) & 1), (static_cast<uint8_t>((value2 >> 4)) & 1), (static_cast<uint8_t>((value2 >> 3)) & 1), value5);
         return 1;
@@ -2342,19 +2341,16 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 
 void CullingJob_KillSDM()
 {
-    const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_BatchCull;
-    if (value41 != 0) {
-        CullingJob_BatchCull_dtor(value41);
+    if (BSTSingletonSDMBase_pinstanceS_BatchCull != 0) {
+        CullingJob_BatchCull_dtor(BSTSingletonSDMBase_pinstanceS_BatchCull);
         BSTSingletonSDMBase_pinstanceS_BatchCull = 0;
     }
-    const uint64_t value321 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
-    if (value321 != 0) {
-        ScrapHeap_dtor((value321 + 8));
+    if (BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap != 0) {
+        ScrapHeap_dtor((BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap + 8));
         BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     }
-    const uint64_t value641 = BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
-    if (value641 != 0) {
-        ScrapHeap_dtor((value641 + 8));
+    if (BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap != 0) {
+        ScrapHeap_dtor((BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap + 8));
         BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
     }
 }
@@ -2908,11 +2904,9 @@ BatchCull* CullingJob_BatchCull_ctor(BatchCull* apArg1)
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp.m8 = sub2;
     BSTArrayBase_InitialReserve(&sub2->m10, &tmp, 0x100, 0x28);
-    void* result7 = CreateEventA(0, 0 + 1, 0, 0);
     BSEventFlag* sub3 = (BSEventFlag*)&apArg1->m38;
-    sub3->hEvent = result7;
-    void* result8 = BSFixedString_ctor_char(&tmp2, "BatchCull");
-    BSJobs_JobList_ctor(&apArg1->m40, result8, 0, 4, 0x4000, 0x800, 0, sub3, 1);
+    sub3->hEvent = CreateEventA(0, 0 + 1, 0, 0);
+    BSJobs_JobList_ctor(&apArg1->m40, BSFixedString_ctor_char(&tmp2, "BatchCull"), 0, 4, 0x4000, 0x800, 0, sub3, 1);
     BSFixedString_dtor(&tmp2);
     apArg1->SubGroupAllocLock = 0;
     return apArg1;
@@ -3197,18 +3191,8 @@ NiPointer_NiAccumulator* NiPointer_NiAccumulator_operator_assign_BSCullingProces
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_bool {
 struct BSTScatterTableEntry_NiAVObject_ptr_bool { char pad00[0x10]; BSTScatterTableEntry_NiAVObject_ptr_bool* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_bool(BSTScatterTableEntry_NiAVObject_ptr_bool* self, uint32_t flags) {
@@ -3224,9 +3208,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_bool(BSTScatterTableE
 namespace ns_BSCullingProcess_scalar_deleting_dtor {
 // The culling process's virtual table.
 extern const void* const BSCullingProcess_vftable[];
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 
 struct CullingSubobject
 {
@@ -3302,8 +3283,6 @@ struct NiAccumulator
 
 void BSTScatterTableBase_dtor_NiAVObject_bool(CullingSubobject* subobject);
 void NiCullingProcess_dtor(BSCullingProcess* object);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, BSCullingProcess* object, int mode);
 
 void* BSCullingProcess_scalar_deleting_dtor(BSCullingProcess* object, uint32_t flags)
 {
@@ -3321,9 +3300,7 @@ void* BSCullingProcess_scalar_deleting_dtor(BSCullingProcess* object, uint32_t f
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3331,10 +3308,6 @@ void* BSCullingProcess_scalar_deleting_dtor(BSCullingProcess* object, uint32_t f
 
 // @f4 0x141cd05f0
 namespace ns_CullingJob_BatchCull_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void CullingJob_BatchCull_dtor(void*, int);
 
 void* CullingJob_BatchCull_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3342,11 +3315,7 @@ void* CullingJob_BatchCull_scalar_deleting_dtor(void* apArg1, int apArg2)
     CullingJob_BatchCull_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3354,9 +3323,6 @@ void* CullingJob_BatchCull_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141cd0650
 namespace ns_CullingJob_BatchCull_BatchParam_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -3381,9 +3347,7 @@ BatchParam* CullingJob_BatchCull_BatchParam_scalar_deleting_dtor(BatchParam* apT
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -3393,15 +3357,6 @@ BatchParam* CullingJob_BatchCull_BatchParam_scalar_deleting_dtor(BatchParam* apT
 namespace ns_CullerArenaScrapHeap_scalar_deleting_dtor {
 // Deleting destructor of a singleton: destroys the member at +0x08, clears the singleton pointer and, when bit 0 of
 // the flags is set, frees the object to the game heap; returns the object.
-
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 struct ScrapHeap
 {
@@ -3423,9 +3378,7 @@ CullerArenaScrapHeap* CullerArenaScrapHeap::CullerArenaScrapHeap_scalar_deleting
 	unk08.ScrapHeap_dtor();
 	BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
 	if (a_flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -3433,10 +3386,6 @@ CullerArenaScrapHeap* CullerArenaScrapHeap::CullerArenaScrapHeap_scalar_deleting
 
 // @f4 0x141cd0730
 extern "C" void ScrapHeap_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint64_t BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 
 extern "C" void* CullingJob_SubGroupScrapHeap_scalar_deleting_dtor(void* self, uint32_t flags)
@@ -3444,10 +3393,7 @@ extern "C" void* CullingJob_SubGroupScrapHeap_scalar_deleting_dtor(void* self, u
     ScrapHeap_dtor(static_cast<uint8_t*>(self) + 8);
     BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -4891,13 +4837,13 @@ namespace ns_BSCullingProcess_GetRTTI {
 class NiRTTI;
 extern char BSCullingProcess_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class BSCullingProcess
 {
 public:
     const void* BSCullingProcess_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSCullingProcess_GetRTTI() const
+const void* BSCullingProcess::BSCullingProcess_GetRTTI() const
 {
     return &BSCullingProcess_ms_RTTI;
 }
@@ -5669,8 +5615,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
     uint64_t result;
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
-    Page* value231 = self->pCurr;
-    if (value131 == value231) {
+    if (value131 == self->pCurr) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -5679,13 +5624,12 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
         self->pCurrHeadPos = reinterpret_cast<char*>(pnext);
     }
     if (static_cast<uint8_t>(abFreeMemory) != 0) {
-        const uint64_t value601 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
-        const uint64_t callResult671 = CullingJob_SubGroupScrapHeap_Deallocate(value601, value131);
+        const uint64_t subGroupScrapHeap = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
+        const uint64_t callResult671 = CullingJob_SubGroupScrapHeap_Deallocate(subGroupScrapHeap, value131);
         self->pHead = pnext;
         result = callResult671;
     } else {
-        Page* value861 = self->pAvail;
-        value131->pNext = value861;
+        value131->pNext = self->pAvail;
         Page* value971 = self->pHead;
         self->pHead = pnext;
         self->pAvail = value971;

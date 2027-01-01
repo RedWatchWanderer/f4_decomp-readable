@@ -410,11 +410,11 @@ void BSTempEffectWeaponBlood_dtor(BSTempEffectWeaponBlood* apArg1)
     }
     if (apArg1->spWeapon != 0)
     {
-        NiAVObject* value4 = apArg1->spWeapon;
+        NiAVObject* oldWeapon = apArg1->spWeapon;
         long count1 = _InterlockedDecrement((long*)&apArg1->spWeapon->m_uiRefCount);
         if (count1 == 0)
         {
-            value4->DeleteThis();
+            oldWeapon->DeleteThis();
         }
     }
     BSTempEffect_dtor(apArg1);
@@ -490,26 +490,7 @@ template bool BSTDefaultScatterTable<NiAVObject*, NiPointer<BSTempEffectWeaponBl
 
 // @f4 0x1407396b0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BSTempEffectWeaponBlood {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -654,18 +635,8 @@ RefCell42a* NiPointer_BSTempEffectWeaponBlood_operator_assign_2(RefCell42a* self
 
 // @f4 0x140739f50
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTempEffectWeaponBlood {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSTempEffectWeaponBlood(void** self, uint32_t flags) {
@@ -682,22 +653,14 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTempEffectWeaponBlood(void** s
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTempEffectWeaponBlood
 
 // @f4 0x140739fc0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTempEffectWeaponBlood_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTempEffectWeaponBlood_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTempEffectWeaponBlood_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

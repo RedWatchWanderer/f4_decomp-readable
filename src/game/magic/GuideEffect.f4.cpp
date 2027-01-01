@@ -30,6 +30,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/ClosestQuestTarget.h"
 #include "types/ActiveEffect.h"
+#include "MemoryManager.h"
 
 // @f4 0x140c5daf0  game/magic/GuideEffect.cpp:117
 namespace ns_FindNearestObjective {
@@ -379,25 +380,6 @@ void GuideEffect::Finish()
 
 // @f4 0x140c5f210  game/magic/GuideEffect.cpp:164
 namespace ns_GuideEffect_Instantiate {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t uiSize, uint32_t uiAlignment, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 // The thread's memory-context guard (the name is a guess): files the allocations made in its scope under one context.
 class MemoryContextScope
 {
@@ -418,7 +400,7 @@ public:
     ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
     virtual ~ActiveEffect();
 
-    static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
+    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
     uint64_t uiUnknown08;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown

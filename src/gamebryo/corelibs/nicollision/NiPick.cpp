@@ -541,19 +541,12 @@ void NiPick_Results_dtor(Results* self)
 // @f4 0x141bdbdf0
 namespace ns_NiTArray_scalar_deleting_dtor_NiPick {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_vftable[];
 void NiBSScrapAdapter_DeallocateFromScrap(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTArray_scalar_deleting_dtor_NiPick(void** self, uint32_t flags) {
@@ -568,19 +561,12 @@ void* NiTArray_scalar_deleting_dtor_NiPick(void** self, uint32_t flags) {
 
 // @f4 0x141bdbe60
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_vftable[];
 void NiBSScrapAdapter_DeallocateFromScrap(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTScrapArray_NiPick_Record_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -620,11 +606,6 @@ struct NiAVObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* NiPick_Record_scalar_deleting_dtor(Record* apArg1, int apArg2)
 {
     if (apArg1->m_spProxyParent != 0)
@@ -646,11 +627,7 @@ void* NiPick_Record_scalar_deleting_dtor(Record* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -658,11 +635,6 @@ void* NiPick_Record_scalar_deleting_dtor(Record* apArg1, int apArg2)
 
 // @f4 0x141bdbf60
 namespace ns_NiPick_Results_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace NiPick {
     class Results;
 }
@@ -675,10 +647,7 @@ void* ScalarDeletingDestructor(NiPick::Results* object, unsigned int flags)
 {
     NiPick_Results_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -794,18 +763,16 @@ void NiPick_Record_Initialize(NiPick_Record* typed1, uint64_t pObject)
         if (value131 != 0) {
             const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
             if (atomicValue381 == 0) {
-                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value131);
                 reinterpret_cast<DispatchInterface_2f*>(value131)->DeleteThis();
             }
         }
     }
-    const uint64_t value501 = typed1->m_spProxyParent;
-    if (value501 != 0) {
+    const uint64_t oldProxyParent = typed1->m_spProxyParent;
+    if (oldProxyParent != 0) {
         typed1->m_spProxyParent = 0;
-        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
+        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldProxyParent)->value));
         if (atomicValue671 == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value501);
-            reinterpret_cast<DispatchInterface_4c*>(value501)->DeleteThis();
+            reinterpret_cast<DispatchInterface_4c*>(oldProxyParent)->DeleteThis();
         }
     }
 }

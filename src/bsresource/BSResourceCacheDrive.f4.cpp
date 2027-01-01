@@ -11,15 +11,16 @@
 #include <cstring>
 #include <string.h>
 #include "enums/BSResource.h"
+#include "MemoryManager.h"
 
 // @f4 0x141b887e0  bsresource/BSResourceCacheDrive.cpp:688
 namespace ns_BSResource_CacheDrive_RegisterTask {
 // src: checked FO4 owned-reference replacement reference. Target worker wait/start flow, count50, constructor and virtual slots recovered independently.
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct CacheDrive;struct Request;struct Task{virtual void v0();virtual void OnBeginInitial(unsigned,void*);};
 struct Impl{virtual ~Impl();void* CriticalSection_CriticalSection_DebugInfo;void* field10;void* CriticalSection_CriticalSection_OwningThread;void* CriticalSection_CriticalSection_LockSemaphore;void* CriticalSection_CriticalSection_SpinCount;void* m_ThreadHandle;void* m_ParentHandle;void* field40;void* field48;long uiRefCount;unsigned field54;void* rOwner;HANDLE ExitSema;Task* spTask;unsigned uiState,uiInitialTargetPriority;void* field78;void* PauseEvent;void* BlockingMutex;void* field90;Impl(CacheDrive*,Request*,unsigned);void BSThread_Initialize(unsigned,const char*);};
 struct CacheDrive{void* field0;void* field8;Impl* spImpl;void* field18;void* pPartitions;unsigned uiNumPartitions;unsigned char bAsyncSupported;bool bAvailable;bool BSResource_CacheDrive_RegisterTask(Request*,unsigned);};
-bool CacheDrive::BSResource_CacheDrive_RegisterTask(Request* arspTask,unsigned auiPriority){if(spImpl)WaitForSingleObject(spImpl->ExitSema,INFINITE);if(bAvailable){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Impl),0,false);Impl* result=memory?new(memory)Impl(this,arspTask,auiPriority):0;Impl* old=spImpl;if(result!=old){if(result)_InterlockedIncrement(&result->uiRefCount);spImpl=result;if(old&&_InterlockedExchangeAdd(&old->uiRefCount,-1)-1==0)delete old;}Impl* p=spImpl;p->BSThread_Initialize(0x4000,"BSResource::CacheDrive thread");if(p->uiInitialTargetPriority!=0xffffffffu)p->spTask->OnBeginInitial(p->uiInitialTargetPriority,&p->field78);}return bAvailable;}
+bool CacheDrive::BSResource_CacheDrive_RegisterTask(Request* arspTask,unsigned auiPriority){if(spImpl)WaitForSingleObject(spImpl->ExitSema,INFINITE);if(bAvailable){void* memory=MemoryManager::Instance().Allocate(sizeof(Impl),0,false);Impl* result=memory?new(memory)Impl(this,arspTask,auiPriority):0;Impl* old=spImpl;if(result!=old){if(result)_InterlockedIncrement(&result->uiRefCount);spImpl=result;if(old&&_InterlockedExchangeAdd(&old->uiRefCount,-1)-1==0)delete old;}Impl* p=spImpl;p->BSThread_Initialize(0x4000,"BSResource::CacheDrive thread");if(p->uiInitialTargetPriority!=0xffffffffu)p->spTask->OnBeginInitial(p->uiInitialTargetPriority,&p->field78);}return bAvailable;}
 }   // namespace ns_BSResource_CacheDrive_RegisterTask
 
 // @f4 0x141b88d20  bsresource/BSResourceCacheDrive.cpp:1493

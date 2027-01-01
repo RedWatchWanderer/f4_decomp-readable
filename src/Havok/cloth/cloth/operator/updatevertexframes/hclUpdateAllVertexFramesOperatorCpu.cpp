@@ -142,16 +142,16 @@ extern "C" uint8_t* hclUpdateAllVertexFramesOperator_spuSupported(Cls* self, uin
 
 // @f4 0x141e27f70  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:40
 namespace ns_hclUpdateAllVertexFramesOperator_getBufferUsage {
-struct hclBufferUsage;
+struct hclBufferUsageTracker;
 
-void hclBufferUsageTracker_flagTrianglesRead(hclBufferUsage* usage, uint32_t bufferIndex);
-void hclBufferUsageTracker_flagAllVerticesRead(hclBufferUsage* usage, uint32_t bufferIndex, uint32_t component);
-void hclBufferUsageTracker_flagAllVerticesWritten(hclBufferUsage* usage, uint32_t bufferIndex, uint32_t component);
+void hclBufferUsageTracker_flagTrianglesRead(hclBufferUsageTracker* usage, uint32_t bufferIndex);
+void hclBufferUsageTracker_flagAllVerticesRead(hclBufferUsageTracker* usage, uint32_t bufferIndex, uint32_t component);
+void hclBufferUsageTracker_flagAllVerticesWritten(hclBufferUsageTracker* usage, uint32_t bufferIndex, uint32_t component);
 
 // src: RTTI (class name)
 class hclUpdateAllVertexFramesOperator {
 public:
-    void registerBufferUsage(hclBufferUsage* usage) const;
+    void registerBufferUsage(hclBufferUsageTracker* usage) const;
 
     char base[0x80];
     uint32_t m_bufferIdx;
@@ -162,7 +162,7 @@ public:
 };
 
 // src: reasoned name (virtual slot 7: declares which buffer components the operator reads and writes)
-void hclUpdateAllVertexFramesOperator::registerBufferUsage(hclBufferUsage* tracker) const
+void hclUpdateAllVertexFramesOperator::registerBufferUsage(hclBufferUsageTracker* tracker) const
 {
     if (m_updateNormals) {
         hclBufferUsageTracker_flagTrianglesRead(tracker, m_bufferIdx);

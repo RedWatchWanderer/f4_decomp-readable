@@ -3,25 +3,8 @@
 #include <string>
 #include <stdio.h>
 #include "types/FutBinaryFileC.h"
+#include "MemoryManager.h"
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
 enum MEM_CONTEXT
 {
 };
@@ -42,7 +25,7 @@ public:
 
 inline void operator delete(void* memory)
 {
-    MemoryManager::GetSingleton().Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 namespace BSResource { class Stream; }
@@ -82,7 +65,7 @@ TRI::TriData* CreateTRIData(StreamPtr& arspStream, const char* apNameText,
     TRI::TriData* presult = 0;
     BSResourceFaceGenBinaryFile facegenFile(arID);
     if (facegenFile.openForRead(apNameText, arspStream)) {
-        void* memory = MemoryManager::GetSingleton().Allocate(96, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(96, 0, false);
         presult = new (memory) TRI::TriData(facegenFile, apNameText, arArgs);
     }
     return presult;

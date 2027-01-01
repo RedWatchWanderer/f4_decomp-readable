@@ -432,8 +432,7 @@ uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arRider, uint64_t ar
             BSTArray_ForEach_lambda_6e953b57(callResult451 + 0x18, reinterpret_cast<uintptr_t>(&localState1));
         }
     }
-    const uint64_t value841 = pseatKeyword;
-    return value841;
+    return pseatKeyword;
 }
 }   // namespace ns_PassengerInteraction_DetermineSeatKeyword
 
@@ -1196,8 +1195,8 @@ void PassengerInteraction_AssignInteractionImpl(PassengerInteraction* apArg1, BS
         }
         value7->AddChange(0x80000000);
         NiRefObject* sub = (NiRefObject*)&value7->m20;
-        long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -1313,8 +1312,8 @@ void PassengerInteraction::BeginMountState()
         if (tmp2 != 0)
         {
             NiRefObject* sub = (NiRefObject*)&tmp2->m20;
-            long result8 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-            if (0 == ((result8) & 0x3ff))
+            long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+            if (0 == ((refCount) & 0x3ff))
             {
                 sub->DeleteThis();
             }
@@ -2957,30 +2956,30 @@ uint32_t PassengerInteraction_lambda_1f95e83f_operator_call(Visitor* visitor, Ni
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_1f95e83f(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = PassengerInteraction_lambda_1f95e83f_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = PassengerInteraction_lambda_1f95e83f_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_1f95e83f(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_1f95e83f(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_1f95e83f
 
@@ -3100,19 +3099,9 @@ void BSTScatterTableBase_dtor_RefrInteraction(BSTScatterTableBase* owner) {
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PassengerInteraction {
 class RefrInteraction;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
-
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Destroys the creator and releases its storage when requested.
@@ -3138,12 +3127,6 @@ template class IBSTCreator<RefrInteraction>;
 
 // @f4 0x1409c7f80
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PassengerInteraction {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class RefrInteraction;
 
 // src: RTTI (IBSTCreator<RefrInteraction>, vtable slot 0 is its scalar deleting destructor)
@@ -3161,9 +3144,7 @@ void* IBSTCreator<RefrInteraction>::AutoRegisterFactory_scalar_deleting_dtor_Pas
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -3181,12 +3162,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<PassengerInteraction, RefrInteraction>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -3194,10 +3169,7 @@ IBSTCreator<RefrInteraction>* BSTDerivedCreator_PassengerInteraction_ScalarDelet
 {
     creator->IBSTCreator<RefrInteraction>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -3205,21 +3177,13 @@ IBSTCreator<RefrInteraction>* BSTDerivedCreator_PassengerInteraction_ScalarDelet
 
 // @f4 0x1409c8020
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_RefrInteraction {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_RefrInteraction(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3237,21 +3201,12 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (IBSTCreator<RefrInteraction> vtable slot 0, the scalar deleting destructor)
 IBSTCreator<RefrInteraction>* IBSTCreator_RefrInteraction_ScalarDeletingDestructor(IBSTCreator<RefrInteraction>* creator, uint32_t flags)
 {
     creator->IBSTCreator<RefrInteraction>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -3259,22 +3214,14 @@ IBSTCreator<RefrInteraction>* IBSTCreator_RefrInteraction_ScalarDeletingDestruct
 
 // @f4 0x1409c80c0
 namespace ns_PassengerInteraction_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void RefrInteraction_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PassengerInteraction_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     RefrInteraction_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3291,19 +3238,12 @@ struct Result1
 	unsigned __int64 u20;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PassengerInteraction_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void RefrInteraction_ctor(Result1*);
 
 Result1* BSTDerivedCreator_PassengerInteraction_RefrInteraction_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x28, 0, false));
 	if (r1)
 	{
 	RefrInteraction_ctor(r1);
@@ -3352,9 +3292,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }

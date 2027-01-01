@@ -2985,7 +2985,7 @@ public:
     virtual void GetRefDistanceSqFrom();
     virtual void IsRefAt();
     virtual void GetOrientation();
-    virtual const NiPoint3& GetPosition() const;
+    virtual const NiPoint3& GetLocationCoord() const;
     virtual TESObjectCELL* GetParentCell() const;
     virtual TESWorldSpace* GetWorldSpace() const;
     virtual void GetOuterBoundRadius();
@@ -3058,7 +3058,7 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
 
     const IAIWorldLocation* warnFrom = apData->pWarnFromLoc;
     if (warnFrom) {
-        CopyPosition(location, warnFrom->GetPosition());
+        CopyPosition(location, warnFrom->GetLocationCoord());
         pcell = warnFrom->GetParentCell();
         pworldspace = warnFrom->GetWorldSpace();
         fguardRadius = warnFrom->GetRadius();

@@ -14,6 +14,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
 
 // @f4 0x14270a430  bsscript/BSScriptErrorLogger.cpp:101
 namespace ns_BSScript_ErrorLogger_GetThreadWarningCount {
@@ -131,26 +132,6 @@ uint32_t ErrorLogger::BSScript_ErrorLogger_GetThreadWarningCount()
 
 // @f4 0x14270a780  bsscript/BSScriptErrorLogger.cpp:188
 namespace ns_BSScript_ErrorLogger_Reset {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-
 template<class K, class V> struct BSTScatterTableDefaultKVStorage {
     K key;
     V value;
@@ -243,7 +224,7 @@ void BSScript::ErrorLogger::Reset()
             }
         }
         void* memory = table.pTable;
-        MemoryManager::GetSingleton().Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
         table.uiSize = 0;
         table.pTable = 0;
     } else {

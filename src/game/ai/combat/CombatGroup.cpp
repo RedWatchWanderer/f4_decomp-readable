@@ -942,22 +942,16 @@ extern unsigned char pCombatSearchLocationScoreArray[];
 
 float CombatSearchLocation_GetScore(const CombatSearchLocation* self)
 {
-    const float value1 = self->fTimeStamp.fTimeStamp;
-    const float value2 = -FLT_MAX;
-    if (!(!(value1 > value2))) {
-        const float value3 = FLT_MAX;
-        if (!(value1 >= value3)) {
-            const int32_t value4 = self->eType;
-            const float value5 = AITimer_fTimer;
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pCombatSearchLocationScoreArray) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8));
+    if (!(!(self->fTimeStamp.fTimeStamp > -FLT_MAX))) {
+        if (!(self->fTimeStamp.fTimeStamp >= FLT_MAX)) {
+            const int32_t type = self->eType;
+            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pCombatSearchLocationScoreArray) + (static_cast<uint64_t>(static_cast<int64_t>(type)) * 8));
             const float value7 = *reinterpret_cast<const float*>(value6 + 0x8);
-            return (value7 - (value5 - value1));
+            return (value7 - (AITimer_fTimer - self->fTimeStamp.fTimeStamp));
         }
-        const float value4 = -1.0f;
-        return value4;
+        return -1.0f;
     }
-    const float value3 = -1.0f;
-    return value3;
+    return -1.0f;
 }
 }   // namespace ns_CombatSearchLocation_GetScore
 
@@ -1115,41 +1109,39 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
         __int64 unused;
         __int64 second;
     } spmember;
-    unsigned int value2;
+    unsigned int ownerHandleBits;
     __int64 value3;
     __int64 value4;
     int value5;
     unsigned int value6;
-    __int64 value7;
     __int64 value8;
     int value9;
     __int64 ptr;
     __int64 ptr2;
-    __int64 value10;
+    __int64 detectionState;
     int enewPriority = 0;
     if (*(__int64 *)&((fields::CombatGroupDetectionListener *)obj)->pCombatGroup != 0) {
-        value2 = *(int *)&((fields::ActorKnowledge *)apKnowledge)->hOwner_iBits;
+        ownerHandleBits = *(int *)&((fields::ActorKnowledge *)apKnowledge)->hOwner_iBits;
         value3 = (__int64)&value5;
         value4 = (__int64)&spmember;
         (&spmember.first)[0] = 0;
-        value5 = value2;
+        value5 = ownerHandleBits;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(value3, value4);
         auto t3 = apKnowledge;
         value6 = *(int*)(t3 + 0x14);
         auto* fieldPtr1 = &spmember.second;
-        value7 = (__int64)fieldPtr1;
         value8 = (__int64)&value9;
         value9 = value6;
         spmember.second = 0;
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(value8, value7);
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(value8, (__int64)fieldPtr1);
         ptr = (&spmember.first)[0];
         ptr2 = spmember.second;
         if (ptr != 0) {
             if (ptr2 == 0) goto done;
-            value10 = (&*(__int64 *)&((fields::ActorKnowledge *)apKnowledge)->spDetectionState_m_pObject)[0];
-            if (value10 != 0) {
+            detectionState = (&*(__int64 *)&((fields::ActorKnowledge *)apKnowledge)->spDetectionState_m_pObject)[0];
+            if (detectionState != 0) {
                 auto t2 = obj;
-                enewPriority = CombatGroup_UpdateDetection(*(__int64*)(t2 + 0x10), ptr, ptr2, value10);
+                enewPriority = CombatGroup_UpdateDetection(*(__int64*)(t2 + 0x10), ptr, ptr2, detectionState);
             }
         }
         if (ptr2 != 0) {
@@ -1360,13 +1352,8 @@ uint32_t CombatCluster_GetObjectType()
 // @f4 0x141025660  game/ai/combat/CombatGroup.cpp:649
 namespace ns_CombatGroup_ctor {
 struct Heap;
-extern Heap MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(Heap *, int *);
-extern void *MemoryManager_Allocate(Heap *, size_t, unsigned, bool);
 static inline void *allocate(size_t size) {
-  if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,size,0,false);
+  return MemoryManager::Instance().Allocate(size,0,false);
 }
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
@@ -2067,9 +2054,9 @@ void CombatGroup::RemoveAllMembers()
         do
         {
             (&spmember.spObject)[0] = 0;
-            void* __restrict value4;
-            value4 = MemberArray_pBuffer;
-            auto t1 = (uint8_t*)value4;
+            void* __restrict buffer;
+            buffer = MemberArray_pBuffer;
+            auto t1 = (uint8_t*)buffer;
             tmp2 = (*(uint32_t*)(cur2 + t1));
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&tmp2, &spmember);
             value11 = spmember.spObject;
@@ -5074,11 +5061,11 @@ void CombatGroup::AddSearchDoor(TESObjectREFR* apDoor)
     void* result = CombatGroup_GetCombatSearchDoor(this, apDoor);
     if (result == 0)
     {
-        DoorTeleportData* result2 = TESObjectREFR_GetTeleport(apDoor);
-        int value3 = result2->hLinkedDoor;
+        DoorTeleportData* teleport = TESObjectREFR_GetTeleport(apDoor);
+        int linkedDoorHandle = teleport->hLinkedDoor;
         splinkedDoor = 0;
-        tmp2 = value3;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &splinkedDoor, value3);
+        tmp2 = linkedDoorHandle;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &splinkedDoor, linkedDoorHandle);
         if (splinkedDoor != 0)
         {
             _InterlockedIncrement((long*)&splinkedDoor->m28);
@@ -5089,8 +5076,8 @@ void CombatGroup::AddSearchDoor(TESObjectREFR* apDoor)
         if (value5 != 0)
         {
             NiRefObject* sub = (NiRefObject*)&value5->m20;
-            long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result5 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }
@@ -7345,7 +7332,6 @@ unsigned int CombatGroup_lambda_abdbd35d_operator_call(Object* apThis, Arg1* apM
 	unsigned __int64 u3282 = apMember->pCombatController;
 	if (u3282)
 	{
-	unsigned __int64 v1 = canMove;
 	unsigned char f242 = CombatController_CheckMovement_BGSWorldLocation(u3282, apThis->searchLocation, apThis->searchLocation->fRadius);
 	unsigned __int64 v2 = f242;
 	if ((unsigned char)v2)
@@ -7377,17 +7363,17 @@ extern float fCombatClusterDistanceMultSingleCluster_uValue_str;
 
 float CombatGroup_lambda_fb071d15_operator_call(void* self, ClusterMember* arClusterMember1, ClusterMember* arClusterMember2)
 {
-    float scale;
+    float fmult;
     if (arClusterMember1->link == arClusterMember2->link)
-        scale = arClusterMember1->link ? fCombatClusterDistanceMultSharedCluster_uValue_str : fCombatClusterDistanceMultDefault_uValue_str;
+        fmult = arClusterMember1->link ? fCombatClusterDistanceMultSharedCluster_uValue_str : fCombatClusterDistanceMultDefault_uValue_str;
     else if (arClusterMember1->link && arClusterMember2->link)
-        scale = fCombatClusterDistanceMultDoubleCluster_uValue_str;
+        fmult = fCombatClusterDistanceMultDoubleCluster_uValue_str;
     else
-        scale = fCombatClusterDistanceMultSingleCluster_uValue_str;
+        fmult = fCombatClusterDistanceMultSingleCluster_uValue_str;
     float dx = arClusterMember1->x - arClusterMember2->x;
     float dy = arClusterMember1->y - arClusterMember2->y;
     float dz = arClusterMember1->z - arClusterMember2->z;
-    return (dy * dy + dx * dx + dz * dz) * scale * scale;
+    return (dy * dy + dx * dx + dz * dz) * fmult * fmult;
 }
 }   // namespace ns_CombatGroup_lambda_fb071d15_operator_call
 
@@ -8301,7 +8287,7 @@ unsigned int BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_Add_CombatCl
 
 // @f4 0x141032ef0  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_ClusterMember {
-struct NiPoint4 {
+struct NiPoint3A {
     union {
         __m128 v;
         struct {
@@ -8312,7 +8298,7 @@ struct NiPoint4 {
         };
     };
 
-    NiPoint4(const NiPoint4& other) : v(other.v) {}
+    NiPoint3A(const NiPoint3A& other) : v(other.v) {}
 };
 
 // One queued entry: two object pointers and a location.
@@ -8321,7 +8307,7 @@ struct LocationEntry {
     void* second;
     NiPoint3 location;
 
-    LocationEntry(void* a, void* b, const NiPoint4& point) : first(a), second(b)
+    LocationEntry(void* a, void* b, const NiPoint3A& point) : first(a), second(b)
     {
         location.x = point.x;
         location.y = point.y;
@@ -8333,16 +8319,16 @@ struct LocationEntryScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 
-    uint32_t Add(void* first, void* second, const NiPoint4& point);
+    uint32_t Add(void* first, void* second, const NiPoint3A& point);
 };
 
 // src: reasoned name (BSScrapArray emplace_back: appends one slot, builds the entry in it and returns its index)
-uint32_t LocationEntryScrapArray::Add(void* aP0, void* aP1, const NiPoint4& aP2)
+uint32_t LocationEntryScrapArray::Add(void* aP0, void* aP1, const NiPoint3A& aP2)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
     uint32_t iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(LocationEntry));
     if (iindex != 0xFFFFFFFF) {
-        NiPoint4 location = aP2;
+        NiPoint3A location = aP2;
         new (static_cast<LocationEntry*>(allocator.data) + iindex) LocationEntry(aP0, aP1, location);
     }
     return iindex;
@@ -13011,7 +12997,7 @@ void CombatEventSource_NotifyInternal_CombatActorKilledEvent(void* controller, c
 }
 
 struct Actor;
-struct CombatSuppressiveFireRequest;    // src: PDB 1.10.155
+struct CombatActorKilledEvent;    // src: PDB 1.10.155
 
 struct BSTArray_CombatMember {            // src: PDB 1.10.155 (BSTArray shape)
     CombatMember* pBuffer;
@@ -13072,7 +13058,7 @@ void CombatGroup::NotifyMembers(const T& arEvent, Actor* apIgnoreMember) const  
 }
 
 // Instantiate the specialization the game uses.
-template void CombatGroup::NotifyMembers<CombatSuppressiveFireRequest>(const CombatSuppressiveFireRequest& arEvent, Actor* apIgnoreMember) const;
+template void CombatGroup::NotifyMembers<CombatActorKilledEvent>(const CombatActorKilledEvent& arEvent, Actor* apIgnoreMember) const;
 }   // namespace ns_CombatGroup_NotifyMembers_CombatActorKilledEvent
 
 // @f4 0x141037830  game/ai/combat/CombatGroup.h:582
@@ -13087,7 +13073,7 @@ void CombatEventSource_NotifyInternal_CombatGroupMergedEvent(void* controller, c
 }
 
 struct Actor;
-struct CombatSuppressiveFireRequest;    // src: PDB 1.10.155
+struct CombatGroupMergedEvent;    // src: PDB 1.10.155
 
 struct BSTArray_CombatMember {            // src: PDB 1.10.155 (BSTArray shape)
     CombatMember* pBuffer;
@@ -13148,7 +13134,7 @@ void CombatGroup::NotifyMembers(const T& arEvent, Actor* apIgnoreMember) const  
 }
 
 // Instantiate the specialization the game uses.
-template void CombatGroup::NotifyMembers<CombatSuppressiveFireRequest>(const CombatSuppressiveFireRequest& arEvent, Actor* apIgnoreMember) const;
+template void CombatGroup::NotifyMembers<CombatGroupMergedEvent>(const CombatGroupMergedEvent& arEvent, Actor* apIgnoreMember) const;
 }   // namespace ns_CombatGroup_NotifyMembers_CombatGroupMergedEvent
 
 // @f4 0x1410378f0  bscore/bstarrayalg.inl:99
@@ -13900,10 +13886,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 BSPrecisionTimer* BSPrecisionTimer_ctor(BSPrecisionTimer* apThis, float afTarget)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = timer;
-	apThis->iStartTime = v0;
-	float v1 = BSPrecisionTimer_fFrequencyMS * afTarget;
-	apThis->iTargetTime = (__int64)(v1);
+	apThis->iStartTime = timer;
+	apThis->iTargetTime = (__int64)(BSPrecisionTimer_fFrequencyMS * afTarget);
 	return apThis;
 }
 
@@ -15367,11 +15351,6 @@ int BSTSetBase_SetForEachConstShimFunctor_lambda_9fd29d7d_operator_call(Outer* o
 
 // @f4 0x141039e60
 namespace ns_AutoRegisterCombatObject_CombatCluster_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCluster;
 
 class CombatObjectBase;
@@ -15429,10 +15408,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCluster>* object, 
 {
     object->AutoRegisterCombatObject<CombatCluster>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15440,11 +15416,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCluster>* object, 
 
 // @f4 0x141039eb0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatCluster {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCluster;
 
 class CombatObjectBase;
@@ -15493,10 +15464,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCluster, BSTCreateFacto
 {
     object->AutoRegisterCreator<CombatCluster, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15504,11 +15472,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCluster, BSTCreateFacto
 
 // @f4 0x141039f00
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatCluster {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCluster;
 
 class CombatObjectBase;
@@ -15548,10 +15511,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatClust
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatCluster, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15559,11 +15519,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatClust
 
 // @f4 0x141039f50
 namespace ns_BSTDerivedCreator_CombatCluster_CombatObjectBase_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCluster;
 
 class CombatObjectBase;
@@ -15592,10 +15547,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCluster, CombatObjectBase
 {
     object->BSTDerivedCreator<CombatCluster, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15605,18 +15557,8 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCluster, CombatObjectBase
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy {
 struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy(BSTScatterTableEntry* self, uint32_t flags) {
@@ -15630,10 +15572,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_Actor_BSUntypedP
 
 // @f4 0x141039ff0
 namespace ns_BSTSet_scalar_deleting_dtor_Actor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_Actor(void*, int);
 
 void* BSTSet_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
@@ -15641,11 +15579,7 @@ void* BSTSet_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_Actor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15653,11 +15587,6 @@ void* BSTSet_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
 
 // @f4 0x14103a050
 namespace ns_CombatBlackboardKey_scalar_deleting_dtor_Actor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 struct BSTScatterTableDefaultHashPolicy;
@@ -15678,10 +15607,7 @@ void* ScalarDeletingDestructor(CombatBlackboardKey<BSTSet<BSPointerHandle<Actor,
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15689,11 +15615,6 @@ void* ScalarDeletingDestructor(CombatBlackboardKey<BSTSet<BSPointerHandle<Actor,
 
 // @f4 0x14103a0b0
 namespace ns_CombatBlackboardMember_scalar_deleting_dtor_Actor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 struct BSTScatterTableDefaultHashPolicy;
@@ -15716,10 +15637,7 @@ void* ScalarDeletingDestructor(CombatBlackboardMember<CombatBlackboardMemberBase
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15727,18 +15645,8 @@ void* ScalarDeletingDestructor(CombatBlackboardMember<CombatBlackboardMemberBase
 
 // @f4 0x14103a110
 namespace ns_NiPointer_CombatCluster_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_CombatCluster_scalar_deleting_dtor(layout::NiPointer_CombatCluster* self, uint32_t flags) {
@@ -15757,9 +15665,6 @@ void* NiPointer_CombatCluster_scalar_deleting_dtor(layout::NiPointer_CombatClust
 namespace ns_CombatCluster_scalar_deleting_dtor {
 // CombatCluster::`scalar deleting destructor'  // src: PDB 1.10.155
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 // A CombatCluster begins with its NiRefObject base (vftable + reference
 // count), then its member array.  // src: PDB 1.10.155
 struct CombatCluster
@@ -15775,8 +15680,6 @@ void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocator); // Deal
 void BSTArrayBase_dtor(BSTArrayBase* base);                // ~BSTArrayBase
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // ~BSTArrayHeapAllocator
 void CombatObjectBase_dtor(CombatCluster* obj);               // ~CombatObjectBase
-void MemoryManager_UpdateInitState(void* cbuffer, void* fence);       // UpdateInitState
-void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool release); // Deallocate
 
 CombatCluster* CombatCluster_scalar_deleting_dtor(CombatCluster* cluster, unsigned int flags)
 {
@@ -15789,9 +15692,7 @@ CombatCluster* CombatCluster_scalar_deleting_dtor(CombatCluster* cluster, unsign
     CombatObjectBase_dtor(cluster);
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cluster, false);
+        MemoryManager::Instance().Deallocate(cluster, false);
     }
     return cluster;
 }
@@ -15801,20 +15702,13 @@ CombatCluster* CombatCluster_scalar_deleting_dtor(CombatCluster* cluster, unsign
 namespace ns_CombatGroupDetectionListener_scalar_deleting_dtor {
 extern volatile long NiRefObject_ms_uiObjects;
 extern const void* const NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI CombatGroupDetectionListener; REASONED destroys the object and conditionally releases its storage.
 void* DeleteCombatGroupDetectionListener(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15836,12 +15730,8 @@ struct CombatMember : CombatActor {
 };
 
 // Callees
-void __fastcall MemoryManager_UpdateInitState(char* a1, unsigned int* a2);
-void __fastcall MemoryManager_Deallocate(void* a1, void* a2, int a3);
 
 // Globals
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // CombatMember scalar deleting destructor // src: PDB 1.10.155
 CombatMember* __fastcall CombatMember_scalar_deleting_dtor(CombatMember* a_this, int a_flags) {
@@ -15853,10 +15743,7 @@ CombatMember* __fastcall CombatMember_scalar_deleting_dtor(CombatMember* a_this,
         }
     }
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, a_this, 0);
+        MemoryManager::Instance().Deallocate(a_this, false);
     }
     return a_this;
 }
@@ -15940,8 +15827,7 @@ unsigned int BSTArray_CombatMember_BSTArrayHeapAllocator_Add(Object* apThis, Com
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = iindex;
-	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	ploc->u0 = amValue->hActor;
@@ -15956,7 +15842,7 @@ unsigned int BSTArray_CombatMember_BSTArrayHeapAllocator_Add(Object* apThis, Com
 	}
 	ploc->p10 = p102;
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_Add
 
@@ -16639,25 +16525,16 @@ template void BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::Tab
 // @f4 0x14103b430  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatCluster_CombatObjectBase_Create {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCluster;
 
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatCluster_ctor(void* memory);  // CombatCluster's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatCluster, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatCluster on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatCluster, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xa0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xa0, 0, false);
     if (memory) {
         return CombatCluster_ctor(memory);
     }

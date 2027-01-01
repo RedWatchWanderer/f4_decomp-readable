@@ -77,8 +77,8 @@ void VertibirdMenu_OnBeginFastTravel()
 {
     void* value = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (UI_GetMenuOpen_BSFixedString(value, InterfaceStrings_QVertibirdMenu()) == 0) {
-        void* value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        UIMessageQueue_AddMessage(value2, InterfaceStrings_QVertibirdMenu(), UIMT_SHOW);
+        void* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+        UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QVertibirdMenu(), UIMT_SHOW);
     }
 }
 }   // namespace ns_VertibirdMenu_OnBeginFastTravel

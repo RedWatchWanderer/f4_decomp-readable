@@ -41,6 +41,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "types/TESObjectARMA.h"
 
 // @f4 0x14032dd10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -233,8 +234,6 @@ TESObjectARMA::TESObjectARMA()
 
 // @f4 0x14032e080  shared/tesforms/objects/TESObjectARMA.cpp:65
 namespace ns_TESObjectARMA_InitializeData {
-class BGSTextureSet;
-class BGSArtObject;
 class BSScaleModifierMap;
 
 
@@ -247,15 +246,6 @@ public:
             this->size = 0;
         }
     }
-};
-
-class BGSModelMaterialSwap {
-public:
-    virtual ~BGSModelMaterialSwap();
-    virtual void Unused08();
-    virtual void InitializeDataComponent();
-
-    char pad08[0x38];
 };
 
 class TESObjectARMA {
@@ -351,11 +341,6 @@ void TESObjectARMA_ClearData(uint64_t self)
 
 // @f4 0x14032eb00  shared/tesforms/objects/TESObjectARMA.cpp:657
 namespace ns_TESObjectARMA_UseModel {
-class TESRace {
-public:
-    unsigned char pad00[0x608];
-    TESRace* pArmorParentRace;
-};
 
 struct BSTArray_TESRace_ptr {
     TESRace** pBuffer;
@@ -975,29 +960,21 @@ void* TESObjectARMA_GetBipedTESModel(char* self, int aSex)
 // @f4 0x14032f0e0  shared/tesforms/objects/TESObjectARMA.cpp:507
 namespace ns_TESObjectARMA_GetBipedTESModel1stPerson {
 
-struct TESModel {
-    const void* dispatch;
-    BSFixedString cModel;
-    uint64_t modelData[6];
-};
+class TESModel;
 
 uint32_t BSFixedString_QLength(const BSFixedString*);
 
-struct TESObjectARMA {
-    uint8_t formData[0x150];
-    TESModel bipedModel1stPerson[2];
+}   // namespace ns_TESObjectARMA_GetBipedTESModel1stPerson
 
-    TESModel* TESObjectARMA_GetBipedTESModel1stPerson(int32_t index);
-};
-
-TESModel* TESObjectARMA::TESObjectARMA_GetBipedTESModel1stPerson(int32_t aSex)
+TESModel* TESObjectARMA::GetBipedTESModel1stPerson(SEX aSex)
 {
+    using namespace ns_TESObjectARMA_GetBipedTESModel1stPerson;
     if (aSex == SEX_FEMALE && !BSFixedString_QLength(&bipedModel1stPerson[1].cModel)) {
         aSex = SEX_MALE;
     }
     return &bipedModel1stPerson[aSex];
 }
-}   // namespace ns_TESObjectARMA_GetBipedTESModel1stPerson
+
 
 // @f4 0x14032f130  shared/tesforms/objects/TESObjectARMA.cpp:522
 namespace ns_TESObjectARMA_GetBipedModel {
@@ -1017,22 +994,13 @@ struct BGSModelMaterialSwap
 };
 
 
-struct BGSBipedObjectForm
-{
-    char pad00[0x10];
-};
-
-struct TESObjectARMA : TESObject, TESRaceForm, BGSBipedObjectForm
-{
-    char pad40[0x10];
-    BGSModelMaterialSwap bipedModel[3];
-
-    const char* GetBipedModel(SEX aeSex);
-};
+}   // namespace ns_TESObjectARMA_GetBipedModel
 
 // src: PC_PDB_2019 0x14032f130
 const char* TESObjectARMA::GetBipedModel(SEX aeSex)
 {
+    using namespace ns_TESObjectARMA_GetBipedModel;
+    using ns_TESObjectARMA_GetBipedModel::BGSModelMaterialSwap;
     int index = (int)aeSex;
     if (aeSex == SEX_FEMALE)
     {
@@ -1046,7 +1014,7 @@ const char* TESObjectARMA::GetBipedModel(SEX aeSex)
         return model->vtbl->getModel(model);
     return "";
 }
-}   // namespace ns_TESObjectARMA_GetBipedModel
+
 
 // @f4 0x14032f190  shared/tesforms/objects/TESObjectARMA.cpp:532
 namespace ns_TESObjectARMA_GetFacebonesTESModel {
@@ -1160,22 +1128,6 @@ public:
     uint8_t unk_2d[0x13];
 };
 
-// Model swap slot paired with each model, also one per gender.
-class BGSModelMaterialSwap
-{
-public:
-    virtual void Unk_00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent() throw();
-    virtual void Unk_28();
-    virtual void Unk_30();
-    virtual void GetModel();
-    virtual void SetModelName(const char* name);
-    uint8_t unk_08[0x38];
-};
-
 class TESObjectARMA
 {
 public:
@@ -1211,12 +1163,12 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
     {
         if (!faceBonesFile[0])
             TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);
-        bipedModelFacebones[aSex].SetModelName(faceBonesFile);
+        bipedModelFacebones[aSex].SetModel(faceBonesFile);
         model->cFlags |= 1;
     }
     else
     {
-        bipedModelFacebones[aSex].SetModelName("");
+        bipedModelFacebones[aSex].SetModel("");
         model->cFlags &= ~1;
     }
 }
@@ -1389,29 +1341,11 @@ namespace ns_TESObjectARMA_UpdateRangeValues {
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 bool TESModelDB_ExistsIn(const char* path);
 
-struct BGSModelMaterialSwap {
-    virtual void v0();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void v5();
-    virtual void v6();
-    virtual const char* GetModel();
-    char pad[0x38];
-};
+}   // namespace ns_TESObjectARMA_UpdateRangeValues
 
-struct TESObjectARMA {
-    char pad0[0x42];
-    uint8_t data_cModelRange[2];
-    char pad1[0x50 - 0x44];
-    BGSModelMaterialSwap bipedModel[2];
-
-    void TESObjectARMA_UpdateRangeValues();
-};
-
-void TESObjectARMA::TESObjectARMA_UpdateRangeValues()
+void TESObjectARMA::UpdateRangeValues()
 {
+    using namespace ns_TESObjectARMA_UpdateRangeValues;
     for (int n = 0; n < 2; ++n) {
         int idx = n & 1;
         uint8_t cvalue = 0;
@@ -1429,10 +1363,10 @@ void TESObjectARMA::TESObjectARMA_UpdateRangeValues()
                 }
             }
         }
-        data_cModelRange[idx] = cvalue;
+        data.cModelRange[idx] = cvalue;
     }
 }
-}   // namespace ns_TESObjectARMA_UpdateRangeValues
+
 
 // @f4 0x14032f910  shared/tesforms/objects/TESObjectARMA.cpp:739
 namespace ns_TESObjectARMA_GetTextureCount {
@@ -1742,10 +1676,6 @@ ConcreteFormFactory<TESObjectARMA, 105>::~ConcreteFormFactory()
 // @f4 0x140330290
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1767,10 +1697,7 @@ ConcreteFormFactory<TESObjectARMA, 105>* ConcreteFormFactory_TESObjectARMA_105_s
 {
     object->ConcreteFormFactory<TESObjectARMA, 105>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1780,10 +1707,6 @@ ConcreteFormFactory<TESObjectARMA, 105>* ConcreteFormFactory_TESObjectARMA_105_s
 // @f4 0x140330300
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1805,10 +1728,7 @@ ConcreteFormFactory<TESObjectARMA, 105>* ConcreteObjectFormFactory_TESObjectARMA
 {
     object->ConcreteFormFactory<TESObjectARMA, 105>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1817,13 +1737,7 @@ ConcreteFormFactory<TESObjectARMA, 105>* ConcreteObjectFormFactory_TESObjectARMA
 
 // @f4 0x140330370
 namespace ns_TESObjectARMA_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectARMA_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectARMA_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1831,9 +1745,7 @@ void* TESObjectARMA_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectARMA_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1857,14 +1769,9 @@ template void BSTArray<TESRace*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140330540  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_Create {
-class MemoryManager;
 class TESObjectARMA;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectARMA* TESObjectARMA_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1881,12 +1788,9 @@ public:
 TESObjectARMA* ConcreteFormFactory<TESObjectARMA, static_cast<ENUM_FORM_ID>(105)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x228;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESObjectARMA_ctor(storage);
     }

@@ -2220,17 +2220,17 @@ uint8_t * Scaleform_GFx_LoaderImpl_CreateMovie_LoadState(uint8_t *pls,uint8_t *p
     if (pmd != nullptr) {
         ((Scaleform::GFx::LoadStates *)(pls))->SetRelativePathForDataDef((Scaleform::GFx::MovieDataDef *)(pmd));
     }
-    uint8_t *v3 = nullptr;
+    uint8_t *result = nullptr;
     uint8_t *pbp = nullptr;
     uint8_t *createMovieDefImpl = Scaleform_GFx_LoaderImpl_CreateMovieDefImpl(pls,pmd,loadConstants,&pbp,false,(uint8_t *)0x0, memoryArena);
     w_v1.v = pbp;
     if (createMovieDefImpl != nullptr) {
-        v3 = ((uint8_t *)(Scaleform::GFx::LoaderImpl::BindMovieAndWait((Scaleform::GFx::MovieDefImpl *)(createMovieDefImpl), (Scaleform::GFx::MovieBindProcess *)(pbp), (Scaleform::GFx::LoadStates *)(pls), loadConstants, (Scaleform::GFx::LoaderImpl::LoadStackItem *)((uint8_t *)0x0))));
+        result = ((uint8_t *)(Scaleform::GFx::LoaderImpl::BindMovieAndWait((Scaleform::GFx::MovieDefImpl *)(createMovieDefImpl), (Scaleform::GFx::MovieBindProcess *)(pbp), (Scaleform::GFx::LoadStates *)(pls), loadConstants, (Scaleform::GFx::LoaderImpl::LoadStackItem *)((uint8_t *)0x0))));
     }
     if (w_v1.v != nullptr) {
         ((Scaleform::RefCountVImpl *)(w_v1.v))->Release();
     }
-    return v3;
+    return result;
 }
 }   // namespace ns_Scaleform_GFx_LoaderImpl_CreateMovie_LoadState_MovieDataDef
 

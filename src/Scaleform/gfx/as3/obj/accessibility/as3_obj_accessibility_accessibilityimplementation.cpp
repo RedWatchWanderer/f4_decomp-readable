@@ -563,16 +563,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_vftable[];
 
-struct CombatInventoryItem {
+struct Accessibility {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    Accessibility* Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(Accessibility* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+Accessibility* Accessibility::Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_vftable;
@@ -1392,15 +1392,15 @@ void* AccessibilityProperties_ScalarDeletingDestructor(AccessibilityProperties* 
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(value);
     }
-    void* value3 = self->name;
+    void* oldName = self->name;
     if (--self->name->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value3);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldName);
     }
-    void* value5 = self->description;
+    void* oldDescription = self->description;
     if (--self->description->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value5);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldDescription);
     }
     Scaleform_GFx_AS3_Instance_dtor(self);
     if ((flags & 1) != 0)

@@ -270,10 +270,10 @@ bool SearchAllStateMachineChildrenFunctor::operator()(const hkbContext& arContex
     }
     for (int i = 0; i < inumStates; ++i) {
         hkbStateMachine::StateInfo* rstateInfo = arStateMachine.m_states_m_data[i];
-        hkbGenerator* generator = CheckStateInfo(arStateMachine, i);
-        if (generator) {
+        hkbGenerator* pstateGenerator = CheckStateInfo(arStateMachine, i);
+        if (pstateGenerator) {
             StateRecursionData data;
-            data.pStateGenerator = generator;
+            data.pStateGenerator = pstateGenerator;
             data.pLocalBehavior = plocalBehavior;
             data.iStateIDToActivate = rstateInfo->m_stateId;
             data.usUserData = arRecursionParams.usUserData;

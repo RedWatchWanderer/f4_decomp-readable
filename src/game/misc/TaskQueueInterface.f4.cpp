@@ -3624,20 +3624,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
     return spref;
 }
 
-extern "C" char MemoryManager_Instance_cbuffer[];            // cbuffer: the storage of the heap
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence: 2 once the heap is set up
-
-// src: PC_PDB_2019 0x141b0f450 (MemoryManager::UpdateInitState)
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-// src: reasoned name (the heap, set up on first use)
-inline MemoryManager& GetHeapManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 // src: PC_PDB_2019 (DamageImpactData; 0x40 bytes at the start of HitData)
 // src: modding-community layout (location, normal and velocity as 16-byte vectors, then the collision object)
 class __declspec(align(16)) DamageImpactData
@@ -3659,7 +3645,7 @@ public:
     HitData(const HitData& arHitData);
 
     // Hit data is allocated from the game heap.
-    void* operator new(size_t aSize) { return GetHeapManager().Allocate(aSize, 0, false); }
+    void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     DamageImpactData ImpactData;                       // 00
     BSPointerHandle<Actor> hAggressor;                 // 40

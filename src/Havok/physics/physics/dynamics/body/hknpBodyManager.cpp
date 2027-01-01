@@ -2640,8 +2640,8 @@ uint64_t hkMapBase_findKey_ushort(hkMapBase*, uint32_t);
 uint64_t hkMapBase_hasKey_ushort(hkMapBase* arg1, uint64_t arg2, uint64_t key)
 {
     const uint64_t callResult1 = hkMapBase_findKey_ushort(arg1, static_cast<uint32_t>(static_cast<uint16_t>(key)));
-    const uint32_t value2 = arg1->m_hashMod;
-    *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)) <= static_cast<int32_t>(value2));
+    const uint32_t hashMod = arg1->m_hashMod;
+    *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)) <= static_cast<int32_t>(hashMod));
     return arg2;
 }
 }   // namespace ns_hkMapBase_hasKey_ushort

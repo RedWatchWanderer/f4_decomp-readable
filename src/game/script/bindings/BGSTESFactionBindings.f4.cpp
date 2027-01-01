@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "Actor.h"
 #include "types/TESFaction.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413ea350  game/script/bindings/BGSTESFactionBindings.cpp:275
 namespace ns_GameScript_mem_Faction_SendAssaultAlarm {
@@ -142,21 +143,6 @@ namespace ns_GameScript_latentMem_Faction_SendPlayerToJail {
 // GameScript::`anonymous namespace'::latentMem_Faction_SendPlayerToJail: the latent native behind
 // Faction.SendPlayerToJail: queues a SendPlayerToJailFunctor (faction, flags, VM, stack) to run after the render.
 
-// src: PC_PDB_2019 (MemoryManager, only what operator new uses)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
-extern unsigned int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern MemoryManager MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 struct BSIntrusiveRefCounted
 {
@@ -201,15 +187,6 @@ public:
     T* pPtr;
 };
 
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
-
 namespace GameScript
 {
     // src: PC_PDB_2019 (DelayFunctor: refcounted, remembers the VM stack it answers)
@@ -221,7 +198,7 @@ namespace GameScript
 
         static void* operator new(size_t auiSize)
         {
-            return MemoryManager::GetSingleton().Allocate(auiSize, 0, false);
+            return MemoryManager::Instance().Allocate(auiSize, 0, false);
         }
         static void operator delete(void* apBlock);
 

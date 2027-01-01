@@ -1637,8 +1637,8 @@ extern "C" uint32_t BSTArray_Add_BSTransformDeltaEvent(void* arr, void* graph);
 void BSAnimationGraphManager::TargetFunc(AnimationSystemUtils_GetEventSourcePointersFunctor* arFunctor) {
     MemTagGuard tag(0x73);
     LockGuard guard(&slUpdateLock);
-    for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
-        void* graph = spGraphA.Data()[i];
+    for (uint32_t uigraph = 0; uigraph < spGraphA.iSize; ++uigraph) {
+        void* graph = spGraphA.Data()[uigraph];
         if (graph) {
             BSTArray_Add_BSTransformDeltaEvent(arFunctor->rEventSourceA, graph);
             arFunctor->bSuccessful = 1;

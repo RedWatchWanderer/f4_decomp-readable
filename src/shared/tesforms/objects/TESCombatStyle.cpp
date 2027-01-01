@@ -21,6 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/TESCombatStyle.h"
+#include "MemoryManager.h"
 
 // @f4 0x14030e920  shared/tesforms/objects/TESCombatStyle.h:196
 // Returns the float stored at offset 0x20 of the object.
@@ -1275,7 +1276,7 @@ public:
     virtual void vfn03();
     virtual void vfn04();
     virtual void vfn05();
-    virtual void Print(int column, int lines, const char* format, ...);
+    virtual void PrintLine(int column, int lines, const char* format, ...);
 };
 
 // The combat style form: its name and its dueling/flanking flag.
@@ -1371,44 +1372,44 @@ extern uint32_t uiFlightMemberCount;
 // Prints a combat style's settings, group by group, to the debug text output.
 void TESCombatStyle_DisplayDebugText(StyleForm* style, IDebugText* output)
 {
-    output->Print(0, 1, "COMBAT STYLE: %s", style->GetFormEditorID());
+    output->PrintLine(0, 1, "COMBAT STYLE: %s", style->GetFormEditorID());
     output->SkipLine(0, 1);
     output->SkipLine(2, 2);
     output->SkipLine(1, 2);
 
-    output->Print(0, 1, "General:");
+    output->PrintLine(0, 1, "General:");
     for (uint32_t i = 0; i < uiGeneralMemberCount; ++i)
-        output->Print(0, 1, "%s: %.2f", GeneralMembers[i].name, GeneralMembers[i].get(style));
+        output->PrintLine(0, 1, "%s: %.2f", GeneralMembers[i].name, GeneralMembers[i].get(style));
     output->SkipLine(0, 1);
 
-    output->Print(0, 1, "Melee:");
+    output->PrintLine(0, 1, "Melee:");
     for (uint32_t i = 0; i < uiMeleeMemberCount; ++i)
-        output->Print(0, 1, "%s: %.2f", MeleeMembers[i].name, MeleeMembers[i].get(style));
+        output->PrintLine(0, 1, "%s: %.2f", MeleeMembers[i].name, MeleeMembers[i].get(style));
     output->SkipLine(0, 1);
 
-    output->Print(0, 1, "Ranged:");
+    output->PrintLine(0, 1, "Ranged:");
     for (uint32_t i = 0; i < uiRangedMemberCount; ++i)
-        output->Print(0, 1, "%s: %.2f", RangedMembers[i].name, RangedMembers[i].get(style));
+        output->PrintLine(0, 1, "%s: %.2f", RangedMembers[i].name, RangedMembers[i].get(style));
     output->SkipLine(0, 1);
 
-    output->Print(2, 1, "Close Range( %s ):", (style->flags & 1) ? "Dueling" : "Flanking");
+    output->PrintLine(2, 1, "Close Range( %s ):", (style->flags & 1) ? "Dueling" : "Flanking");
     for (uint32_t i = 0; i < uiCloseRangeMemberCount; ++i)
-        output->Print(2, 1, "%s: %.2f", CloseRangeMembers[i].name, CloseRangeMembers[i].get(style));
+        output->PrintLine(2, 1, "%s: %.2f", CloseRangeMembers[i].name, CloseRangeMembers[i].get(style));
     output->SkipLine(2, 1);
 
-    output->Print(2, 1, "Long Range:");
+    output->PrintLine(2, 1, "Long Range:");
     for (uint32_t i = 0; i < uiLongRangeMemberCount; ++i)
-        output->Print(2, 1, "%s: %.2f", LongRangeMembers[i].name, LongRangeMembers[i].get(style));
+        output->PrintLine(2, 1, "%s: %.2f", LongRangeMembers[i].name, LongRangeMembers[i].get(style));
     output->SkipLine(2, 1);
 
-    output->Print(2, 1, "Cover:");
+    output->PrintLine(2, 1, "Cover:");
     for (uint32_t i = 0; i < uiCoverMemberCount; ++i)
-        output->Print(2, 1, "%s: %.2f", CoverMembers[i].name, CoverMembers[i].get(style));
+        output->PrintLine(2, 1, "%s: %.2f", CoverMembers[i].name, CoverMembers[i].get(style));
     output->SkipLine(2, 1);
 
-    output->Print(2, 1, "Flight:");
+    output->PrintLine(2, 1, "Flight:");
     for (uint32_t i = 0; i < uiFlightMemberCount; ++i)
-        output->Print(2, 1, "%s: %.2f", FlightMembers[i].name, FlightMembers[i].get(style));
+        output->PrintLine(2, 1, "%s: %.2f", FlightMembers[i].name, FlightMembers[i].get(style));
     output->SkipLine(2, 1);
 }
 
@@ -1560,10 +1561,6 @@ ConcreteFormFactory<TESCombatStyle, 83>::~ConcreteFormFactory()
 // @f4 0x14030fbd0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESCombatStyle_83_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1585,10 +1582,7 @@ ConcreteFormFactory<TESCombatStyle, 83>* ConcreteFormFactory_TESCombatStyle_83_s
 {
     object->ConcreteFormFactory<TESCombatStyle, 83>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1598,10 +1592,6 @@ ConcreteFormFactory<TESCombatStyle, 83>* ConcreteFormFactory_TESCombatStyle_83_s
 // @f4 0x14030fc40
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESCombatStyle_83_25_4_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1623,10 +1613,7 @@ ConcreteFormFactory<TESCombatStyle, 83>* ConcreteObjectFormFactory_TESCombatStyl
 {
     object->ConcreteFormFactory<TESCombatStyle, 83>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1635,13 +1622,6 @@ ConcreteFormFactory<TESCombatStyle, 83>* ConcreteObjectFormFactory_TESCombatStyl
 
 // @f4 0x14030fcb0
 namespace ns_TESCombatStyle_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void TESForm_dtor(void* object);
 
@@ -1658,9 +1638,7 @@ void* TESCombatStyle::TESCombatStyle_scalar_deleting_dtor(unsigned int flags)
 {
 	this->TESCombatStyle::~TESCombatStyle();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1668,14 +1646,9 @@ void* TESCombatStyle::TESCombatStyle_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x14030fd10  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESCombatStyle_83_Create {
-class MemoryManager;
 class TESCombatStyle;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESCombatStyle* TESCombatStyle_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1691,12 +1664,9 @@ public:
 TESCombatStyle* ConcreteFormFactory<TESCombatStyle, static_cast<ENUM_FORM_ID>(83)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0xe8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESCombatStyle_ctor(storage);
     }

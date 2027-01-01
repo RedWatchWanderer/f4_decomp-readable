@@ -21,6 +21,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x1402c9b20  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:27
 namespace ns_BGSAudioEffectChain_ctor {
@@ -607,18 +608,6 @@ ConcreteFormFactory<BGSAudioEffectChain, 149>::ConcreteFormFactory(const char* n
 
 // @f4 0x1402ca6e0  bssystem/BSMemStorage.h:79
 namespace ns_BSMemStorageAllocated_BSMemStorageScrapAllocator_dtor {
-class ScrapHeap;
-
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state) throw();
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* memory) throw();
 
 class BSMemStorageScrapAllocator
@@ -637,9 +626,7 @@ public:
 
 inline void FreeScrap(void* memory) throw()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, memory);
 }
 
@@ -766,12 +753,7 @@ struct BSMemStorageAllocated_BSMemStorageScrapAllocator
     void* pBuffer; // +0x30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSMemStorageAllocated_BSMemStorageScrapAllocator_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void* MemoryManager_Deallocate(void*, BSMemStorageAllocated_BSMemStorageScrapAllocator*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Deallocate(void*, void*);
 void* BSMemStorage_dtor(BSMemStorageAllocated_BSMemStorageScrapAllocator*);
 
@@ -779,20 +761,12 @@ BSMemStorageAllocated_BSMemStorageScrapAllocator* BSMemStorageAllocated_BSMemSto
 {
     void* value = apArg1->pBuffer;
     apArg1->m0 = BSMemStorageAllocated_BSMemStorageScrapAllocator_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(result2, value);
+    void* threadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    ScrapHeap_Deallocate(threadScrapHeap, value);
     BSMemStorage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -800,26 +774,6 @@ BSMemStorageAllocated_BSMemStorageScrapAllocator* BSMemStorageAllocated_BSMemSto
 
 // @f4 0x1402caa30
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSIAudioEffectParameters {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, IBSTCreator<BSIAudioEffectParameters>*>: one slot of the hash table.
 struct BSTScatterTableEntry {
     uint32_t Key;
@@ -835,7 +789,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -844,10 +798,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 // @f4 0x1402caa80
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -869,10 +819,7 @@ ConcreteFormFactory<BGSAudioEffectChain, 149>* ConcreteFormFactory_BGSAudioEffec
 {
     object->ConcreteFormFactory<BGSAudioEffectChain, 149>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -882,10 +829,6 @@ ConcreteFormFactory<BGSAudioEffectChain, 149>* ConcreteFormFactory_BGSAudioEffec
 // @f4 0x1402caaf0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSAudioEffectChain {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -907,10 +850,7 @@ ConcreteFormFactory<BGSAudioEffectChain, 149>* ConcreteObjectFormFactory_scalar_
 {
     object->ConcreteFormFactory<BGSAudioEffectChain, 149>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -919,13 +859,7 @@ ConcreteFormFactory<BGSAudioEffectChain, 149>* ConcreteObjectFormFactory_scalar_
 
 // @f4 0x1402cab60
 namespace ns_BGSAudioEffectChain_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSAudioEffectChain_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSAudioEffectChain_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -933,9 +867,7 @@ void* BGSAudioEffectChain_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSAudioEffectChain_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -944,25 +876,15 @@ void* BGSAudioEffectChain_scalar_deleting_dtor(void* object, uint32_t flags)
 // @f4 0x1402cabc0
 namespace ns_BSIAudioEffectChain_scalar_deleting_dtor {
 struct BSIAudioEffectChain;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSIAudioEffectChain_dtor(BSIAudioEffectChain* chain);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BSIAudioEffectChain* BSIAudioEffectChain_scalar_deleting_dtor(BSIAudioEffectChain* chain, uint32_t deletionFlags)
 {
     BSIAudioEffectChain_dtor(chain);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, chain, false);
+        MemoryManager::Instance().Deallocate(chain, false);
     }
     return chain;
 }
@@ -975,7 +897,6 @@ template unsigned int BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>
 template unsigned int BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402cacc0  bssystem/BSMemStorage.h:97
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -988,10 +909,7 @@ extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignmen
 
 void* BSMemStorageScrapAllocator_Allocate(size_t auiBufferSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     return ScrapHeap_Allocate(heap, auiBufferSize, 8);
 }
 
@@ -1075,21 +993,12 @@ void BSTCreateFactoryManager<uint32_t, BSIAudioEffectParameters, 3>::Destroy(uin
 
 // @f4 0x1402cae70  bssystem/BSMemStorage.h:102
 namespace ns_BSMemStorageScrapAllocator_Destroy {
-class MemoryManager;
-class ScrapHeap;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializationState);
-ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* allocation);
 
 // src: thread scrap heap lookup followed by deallocation through the returned heap.
 void FreeThreadScrapAllocation(void* apBuffer)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, apBuffer);
 }
 }   // namespace ns_BSMemStorageScrapAllocator_Destroy

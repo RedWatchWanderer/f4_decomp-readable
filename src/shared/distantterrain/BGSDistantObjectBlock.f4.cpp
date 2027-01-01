@@ -50,22 +50,12 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = uiPrevious; }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-
 struct HeapObject {
   static void *operator new(size_t auiSize) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiSize, 0, false);
   }
   static void operator delete(void *apMem) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apMem, false);
+    MemoryManager::Instance().Deallocate(apMem, false);
   }
 };
 
@@ -853,7 +843,7 @@ private:
 
 namespace BSCoreMessage
 {
-void Assert(const char* format, ...);
+void Warning(const char* format, ...);
 }
 
 
@@ -892,10 +882,10 @@ void BGSDistantObjectBlock::UpdateToggles()
                         const bool disabled = pform->IsDisabled();
                         pmesh->SetAppCulled(disabled);
                     } else {
-                        BSCoreMessage::Assert("LOD toggle parent %x is invalid. Regenerate object LOD.", id);
+                        BSCoreMessage::Warning("LOD toggle parent %x is invalid. Regenerate object LOD.", id);
                     }
                 } else {
-                    BSCoreMessage::Assert("LOD toggle parent %x could not be found. Regenerate object LOD.", id);
+                    BSCoreMessage::Warning("LOD toggle parent %x could not be found. Regenerate object LOD.", id);
                 }
             }
             root = spNode;

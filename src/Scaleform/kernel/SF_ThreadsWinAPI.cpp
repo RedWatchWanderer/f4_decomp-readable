@@ -2343,9 +2343,9 @@ extern "C" __declspec(dllimport) int __stdcall ResetEvent(void *);
 void Scaleform_WaitConditionImpl_ReleaseEvent(WaitConditionImpl* self,EventPoolEntry* pevent)
 {
   ResetEvent(pevent->hEvent);
-  EventPoolEntry* value1 = self->pFreeEventList;
+  EventPoolEntry* oldFreeEventList = self->pFreeEventList;
   pevent->pPrev = nullptr;
-  pevent->pNext = value1;
+  pevent->pNext = oldFreeEventList;
   self->pFreeEventList = pevent;
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_ReleaseEvent

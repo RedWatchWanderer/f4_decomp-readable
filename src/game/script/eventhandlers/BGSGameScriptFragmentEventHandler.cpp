@@ -278,11 +278,11 @@ void GameScript_FragmentEventHandler_dtor(char* self)
     *reinterpret_cast<char**>((self + 0x28)) = GameScript_FragmentEventHandler_vftable_TESSceneEvent;
     *reinterpret_cast<char**>((self + 0x30)) = GameScript_FragmentEventHandler_vftable_TESScenePhaseEvent;
     *reinterpret_cast<char**>((self + 0x38)) = GameScript_FragmentEventHandler_vftable_TESTopicInfoEvent;
-    char* value1 = reinterpret_cast<GameScript::FragmentEventHandler*>(self)->spVM;
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* oldVm =reinterpret_cast<GameScript::FragmentEventHandler*>(self)->spVM;
+    if (oldVm != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldVm + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<BSScript::IVirtualMachine*>(value1);
+            delete reinterpret_cast<BSScript::IVirtualMachine*>(oldVm);
         }
     }
     *reinterpret_cast<char**>((self + 0x38)) = BSTEventSink_TESTopicInfoEvent_vftable;
@@ -3387,8 +3387,8 @@ struct ScriptArrayCallbackImpl_099db766 {
 void ThreadScrapFunction_099db766_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
-    void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_099db766));
-    function->impl = new (block) ScriptArrayCallbackImpl_099db766(*_Val);
+    void* _Vptr = allocator.allocate(sizeof(ScriptArrayCallbackImpl_099db766));
+    function->impl = new (_Vptr) ScriptArrayCallbackImpl_099db766(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_099db766
 
@@ -3558,8 +3558,8 @@ struct std__Func_class
 void std__Func_class::_Do_alloc(const Lambda672a9e28& _Val, BSTThreadScrapSTLAllocator<void> _Ax)
 {
     BSTThreadScrapSTLAllocator<Lambda672a9e28FuncImpl> al = _Ax;
-    Lambda672a9e28FuncImpl* ptr = al.allocate(1);
-    _Impl = ::new (ptr) Lambda672a9e28FuncImpl(_Val);
+    Lambda672a9e28FuncImpl* _Vptr = al.allocate(1);
+    _Impl = ::new (_Vptr) Lambda672a9e28FuncImpl(_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_672a9e28
 
@@ -3784,12 +3784,12 @@ struct std__Func_class {
 void std_Func_class_Do_alloc_SingleActorArgument(std__Func_class* function, GameScript::SingleActorArgument& _Val, std::BSTThreadScrapSTLAllocator<void> _Ax)
 {
     std::BSTThreadScrapSTLAllocator<void> allocator;
-    void* block = allocator.allocate(0x20);
+    void* _Vptr = allocator.allocate(0x20);
     void* result;
-    if (block) {
-        result = block;
-        *reinterpret_cast<const void**>(block) = &std_Func_impl_vftable_SingleActorArgument;
-        GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(reinterpret_cast<uint8_t*>(block) + 8, &_Val);
+    if (_Vptr) {
+        result = _Vptr;
+        *reinterpret_cast<const void**>(_Vptr) = &std_Func_impl_vftable_SingleActorArgument;
+        GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(reinterpret_cast<uint8_t*>(_Vptr) + 8, &_Val);
     } else {
         result = 0;
     }
@@ -3868,8 +3868,8 @@ struct ScriptArrayCallbackFunction_30dce0 {
 void std_Func_class_Do_alloc_TopicInfoEventArguments(ScriptArrayCallbackFunction_30dce0* function, const TopicInfoEventArguments& _Val)
 {
     ThreadScrapSTLAllocator_30dce0 allocator;
-    void* block = allocator.allocate(sizeof(TopicInfoEventArgumentsFunctionImpl));
-    function->impl = block ? new (block) TopicInfoEventArgumentsFunctionImpl(_Val) : 0;
+    void* _Vptr = allocator.allocate(sizeof(TopicInfoEventArgumentsFunctionImpl));
+    function->impl = _Vptr ? new (_Vptr) TopicInfoEventArgumentsFunctionImpl(_Val) : 0;
 }
 }   // namespace ns_std_Func_class_Do_alloc_TopicInfoEventArguments
 
@@ -4781,10 +4781,10 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 1);
     {
-        uint32_t v0 = src._Object_TheValue;
+        uint32_t theValue = src._Object_TheValue;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
-            tmp.value = v0;
+            tmp.value = theValue;
         }
         tmp.Swap(arArgs.pBuffer[0]);
     }
@@ -7989,16 +7989,16 @@ void* std_Func_impl_Get_TopicInfoEventArguments(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_TopicInfoEventArguments
 
 // @f4 0x141311510  VC/functional:515
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_BSTSmartPointer_Object();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_BSTSmartPointer_Object()
+bool std___Func_class::std_Func_class_Local_BSTSmartPointer_Object()
 {
     return _Impl == this;
 }

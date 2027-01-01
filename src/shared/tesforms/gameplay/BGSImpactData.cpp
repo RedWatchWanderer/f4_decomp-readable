@@ -919,10 +919,6 @@ BGSHazard* TESForm_DefaultFormIDResolver_BGSHazard_operator_call(Context* contex
 // @f4 0x1404ac460
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSImpactData_103_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -944,10 +940,7 @@ ConcreteFormFactory<BGSImpactData, 103>* ConcreteFormFactory_BGSImpactData_103_s
 {
     object->ConcreteFormFactory<BGSImpactData, 103>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -957,10 +950,6 @@ ConcreteFormFactory<BGSImpactData, 103>* ConcreteFormFactory_BGSImpactData_103_s
 // @f4 0x1404ac4d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -982,10 +971,7 @@ ConcreteFormFactory<BGSImpactData, 103>* ConcreteObjectFormFactory_BGSImpactData
 {
     object->ConcreteFormFactory<BGSImpactData, 103>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -994,19 +980,6 @@ ConcreteFormFactory<BGSImpactData, 103>* ConcreteObjectFormFactory_BGSImpactData
 
 // @f4 0x1404ac540
 namespace ns_BGSImpactData_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// Returns the memory manager, initialising it on first use.
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 void DecalData_dtor(void* member);
 
 // The form base of BGSImpactData; its destructor runs out of line.  src: RTTI
@@ -1043,7 +1016,7 @@ public:
 BGSImpactData* BGSImpactData_scalar_deleting_dtor(BGSImpactData* data, uint32_t flags) {
     data->~BGSImpactData();
     if (flags & 1) {
-        GetMemoryManager().Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
     return data;
 }
@@ -1052,18 +1025,12 @@ BGSImpactData* BGSImpactData_scalar_deleting_dtor(BGSImpactData* data, uint32_t 
 // @f4 0x1404ac5e0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSImpactData_103_Create {
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void* MemoryManager_Allocate(Cache* cache, int size, int a3, int a4);
 void BGSImpactData_ctor(void* entry);
 
 // Allocates a 0xC0-byte cache entry and hands it to the initializer.
 void ConcreteFormFactory_BGSImpactData_103_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* entry = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xc0, 0, 0);
+    void* entry = MemoryManager::Instance().Allocate(0xc0, 0, false);
     if (entry)
         BGSImpactData_ctor(entry);
 }

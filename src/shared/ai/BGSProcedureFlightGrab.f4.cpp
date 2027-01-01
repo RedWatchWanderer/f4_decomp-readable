@@ -545,7 +545,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void v08b();
-    virtual void* GetCombatGroup();
+    virtual void* Get3D();
     virtual void GetFullyLoaded3D();
     virtual void Is3rdPersonVisible();
     virtual void PopulateGraphProjectsToLoad();
@@ -791,7 +791,7 @@ void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext& arContext) const
     if (sptarget) {
         if (ractor->DoesFly()) {
 
-    if (state.bStartFlight && ractor->GetCombatGroup()) {
+    if (state.bStartFlight && ractor->Get3D()) {
         state.bStartFlight = false;
         ractor->StartFlight((FLY_STATE)FLY_STATE_CRUISING);
         state.spRequest.reset();
@@ -1028,7 +1028,7 @@ class MovementControllerNPC : public BSIntrusiveRefCounted {
 public:
     virtual void RegisterInterface();
     virtual void unk10();
-    virtual IMovementQueryPathingState* QueryInterface(BSPathingInterfaceID* apID);
+    virtual IMovementQueryPathingState* GetInterface(BSPathingInterfaceID* apID);
 };
 
 enum FLY_STATE {
@@ -1181,7 +1181,7 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
                 spController = ractor->QMovementControllerNPC();
                 TESObjectREFR* pTargetRef = sptarget;
                 if (spController) {
-                    IMovementQueryPathingState* pqueryPathingState = spController->QueryInterface(&IMovementQueryPathingState_TypeString);
+                    IMovementQueryPathingState* pqueryPathingState = spController->GetInterface(&IMovementQueryPathingState_TypeString);
                     if (pqueryPathingState) {
                         BSTSmartPointer<BSPathingRequest> sprequest;
                         pqueryPathingState->GetCurrentRequest(sprequest);
@@ -1217,10 +1217,6 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
 
 // @f4 0x1406da1b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Create {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -1249,9 +1245,7 @@ class BGSProcedureBase
 public:
     void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     void operator delete(void* memory);
 

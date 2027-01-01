@@ -7,8 +7,6 @@
 
 // @f4 0x141b47f50  bssystem/BSBasicStreamer.cpp:34
 namespace ns_BSStreamer_ScrapAllocator_Allocate {
-struct ScrapHeap;
-
 // The game's memory manager; hands out per-thread scrap heaps.
 struct MemoryManager
 {
@@ -49,11 +47,7 @@ void ScrapAllocator::BSStreamer_ScrapAllocator_Allocate()
 
 // @f4 0x141b47fb0  bssystem/BSBasicStreamer.cpp:43
 namespace ns_BSStreamer_ScrapAllocator_Free {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void ScrapHeap_Deallocate(void* self, void* ptr);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct ScrapAllocator {
     void* BufferA;
@@ -64,10 +58,7 @@ extern "C" void BSStreamer_ScrapAllocator_Free(ScrapAllocator* self)
     if (self->BufferA == nullptr) {
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* p = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* p = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(p, self->BufferA);
 }
 }   // namespace ns_BSStreamer_ScrapAllocator_Free

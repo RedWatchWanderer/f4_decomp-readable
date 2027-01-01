@@ -1620,9 +1620,9 @@ extern void* IAnimationGraphManagerLoadingTask_vftable_QueuedFile[];
 extern void* IAnimationGraphManagerLoadingTask_vftable_BSResource[];
 
 enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_LOW = 0,
     IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2
+    IO_TASK_PRIORITY_HIGH,
+    IO_TASK_PRIORITY_LOW = 4
 };
 
 struct QueuedFile;
@@ -2047,13 +2047,13 @@ void BSAnimationGraphManager::ForEachAnimationGraph(SetGraphVariableFunctor* arF
     LockHolder holder(this);
     BSSpinLock_Lock(holder.lock, nullptr);
 
-    for (unsigned int i = 0; i < spGraphA.iSize; ++i)
+    for (unsigned int uigraph = 0; uigraph < spGraphA.iSize; ++uigraph)
     {
         void** buffer = &spGraphA.buffer.internal[0];
         if (!(spGraphA.flags & 0x80000000u))
             buffer = spGraphA.buffer.pExternal;
 
-        void* graph = buffer[i];
+        void* graph = buffer[uigraph];
         if (graph != nullptr)
         {
             arFunctor->bSuccessful = BShkbAnimationGraph_SetVariableImpl_NiQuaternion(graph, &arFunctor->VariableName, &arFunctor->Variable) || arFunctor->bSuccessful;
@@ -2134,13 +2134,13 @@ struct BSAnimationGraphManager {       // src: PDB 1.10.155
         LockHolder holder(&slUpdateLock);
         BSSpinLock_Lock(holder.lock, nullptr);
 
-        for (unsigned int i = 0; i < spGraphA.iSize; ++i)
+        for (unsigned int uigraph = 0; uigraph < spGraphA.iSize; ++uigraph)
         {
             void** buffer = &spGraphA.buffer.internal[0];
             if (!(spGraphA.flags & 0x80000000u))
                 buffer = spGraphA.buffer.pExternal;
 
-            void* graph = buffer[i];
+            void* graph = buffer[uigraph];
             if (graph != nullptr)
             {
                 arFunctor.bSuccessful = BShkbAnimationGraph_SetVariableImpl_bool(graph, &arFunctor.VariableName, arFunctor.Variable) || arFunctor.bSuccessful;
@@ -3521,11 +3521,6 @@ struct BSTSmartPointer_BSAnimationGraphChannel {
     BSAnimationGraphChannel* pPtr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: BSTSmartPointer<BSAnimationGraphChannel,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
@@ -3536,10 +3531,7 @@ BSTSmartPointer_BSAnimationGraphChannel* BSTSmartPointer_scalar_deleting_dtor_BS
         delete object;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -3561,11 +3553,6 @@ struct BSTSmartPointer_BShkbAnimationGraph {
     BShkbAnimationGraph* pPtr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
@@ -3576,10 +3563,7 @@ BSTSmartPointer_BShkbAnimationGraph* BSTSmartPointer_scalar_deleting_dtor_BShkbA
         delete object;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -3587,13 +3571,7 @@ BSTSmartPointer_BShkbAnimationGraph* BSTSmartPointer_scalar_deleting_dtor_BShkbA
 
 // @f4 0x140820a50
 namespace ns_IAnimationGraphManagerHolder_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IAnimationGraphManagerHolder_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IAnimationGraphManagerHolder_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3602,12 +3580,7 @@ void* IAnimationGraphManagerHolder_scalar_deleting_dtor(PolymorphicObject* objec
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3633,13 +3606,9 @@ struct Object2
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IAnimationGraphManagerLoadingTask_vftable_QueuedFile[];
 extern unsigned char IAnimationGraphManagerLoadingTask_vftable_BSResource[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BShkbHkxDB_QueuedHandles_dtor(void*, int, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* IAnimationGraphManagerLoadingTask_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
@@ -3660,11 +3629,7 @@ void* IAnimationGraphManagerLoadingTask_scalar_deleting_dtor(Object* apArg1, int
     BShkbHkxDB_QueuedHandles_dtor(apArg1, apArg2, cur);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3684,16 +3649,13 @@ uint32_t BSTObjectArena_Add_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount
 {
     char* result1 = BSTObjectArena_Reserve_BShkbAnimationGraph();
     if (result1 != 0) {
-        BShkbAnimationGraph* value2 = arElem->pPtr;
-        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value2);
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(arElem->pPtr);
         BShkbAnimationGraph* value3 = arElem->pPtr;
         if (value3 != 0) {
             long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->uiRefCount));
         }
     }
-    uint32_t value6 = self->Size;
-    uint32_t value7 = value6 - 1;
-    return value7;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount
 

@@ -12,12 +12,10 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
     unsigned int result;
     __int64 ptr2;
     __int64 ptr3;
-    __int64 value4;
-    __int64 ptr4;
+    __int64 nodeData;
     __int64 ptr5;
-    __int64 value5;
+    __int64 interiorCell;
     __int64 ptr6;
-    __int64 value6;
     __int64 value3 = value + 80;
     if (BSTBTreePolicy_GetAtImpl_ParentSpaceNode(value3, (__int64)&aiKey, arpRetNode) != 0) {
         ptr = *(__int64*)arpRetNode;
@@ -38,28 +36,26 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
             result = (unsigned int)0 + 1;
         }
     } else {
-        value4 = *(__int64*)arHelper;
-        ptr4 = *(__int64*)(arHelper + 8);
-        ptr5 = BSTObjectArena_Reserve_ParentSpaceNode(value4);
+        nodeData = *(__int64*)(arHelper + 8);
+        ptr5 = BSTObjectArena_Reserve_ParentSpaceNode(*(__int64*)arHelper);
         if (ptr5 != 0) {
             *(__int64*)ptr5 = 0;
-            *(__int64*)(ptr5 + 8) = *(__int64*)ptr4;
-            *(__int64*)(ptr5 + 0x10) = *(__int64*)(ptr4 + 8);
-            value5 = *(__int64*)(ptr4 + 0x10);
+            *(__int64*)(ptr5 + 8) = *(__int64*)nodeData;
+            *(__int64*)(ptr5 + 0x10) = *(__int64*)(nodeData + 8);
+            interiorCell = *(__int64*)(nodeData + 0x10);
             *(__int64*)(ptr5 + 0x38) = 0;
             *(__int64*)(ptr5 + 0x40) = 0;
             *(__int64*)(ptr5 + 0x48) = 0;
             *(__int64*)(ptr5 + 0x50) = 0;
-            *(__int64*)(ptr5 + 0x18) = value5;
+            *(__int64*)(ptr5 + 0x18) = interiorCell;
         } else {
             ptr5 = 0;
         }
         *(__int64*)arpRetNode = ptr5;
         *(__int64*)(ptr5 + 0x38) = aiKey;
         ptr6 = *(__int64*)arpRetNode;
-        value6 = value3;
         *(float*)ptr6 = afCost;
-        BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(value6, (__int64)&aiKey, arpRetNode);
+        BSTBTreePolicy_SetAtImpl_uint64_AStarNode_ParentSpaceNode_TeleportDoorSearch_2(value3, (__int64)&aiKey, arpRetNode);
         result = 0;
     }
     return result;

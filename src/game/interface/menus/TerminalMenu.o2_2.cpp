@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "MemoryManager.h"
 
 // @f4 0x142a8c1a0  game/interface/menus/TerminalMenu.cpp:180
 namespace ns_init_TerminalRunResultsCallback_RunCallbackCS {
@@ -474,10 +475,8 @@ void atexit_HackingGame_AllWordsMap()
                     void* value8 = cur2->m0;
                     if (cur2->m10 != 0)
                     {
-                        void* value4 = cur2->m0;
-                        int value5 = cur2->m10;
-                        void* cur3 = value4;
-                        unsigned __int64 cur4 = (unsigned int)value5;
+                        void* cur3 = cur2->m0;
+                        unsigned __int64 cur4 = (unsigned int)cur2->m10;
                         do
                         {
                             BSFixedStringCS_dtor(cur3);
@@ -680,22 +679,14 @@ void atexit_TerminalMenuUtils_strBackLevel() { BSFixedString_dtor(&TerminalMenuU
 
 // @f4 0x142bd1130
 namespace ns_atexit_HackingGame_strGameBoard {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* HackingGame_strGameBoard;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_HackingGame_strGameBoard()
 {
     void* rbx = HackingGame_strGameBoard;
     if (rbx != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        MemoryManager::Instance().Deallocate(rbx, false);
         HackingGame_strGameBoard = 0;
     }
 }

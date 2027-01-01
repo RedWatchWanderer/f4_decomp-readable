@@ -198,11 +198,10 @@ hclCopyVerticesOperator* hclCopyVerticesOperator_scalar_deleting_dtor(hclCopyVer
 	apThis->pVtable = hkBaseObject_vftable;
 	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned short v0 = apThis->ua;
 	unsigned int v1 = 0x38;
-	if (v0 != 0xffff)
+	if (apThis->ua != 0xffff)
 	{
-	v1 = v0;
+	v1 = apThis->ua;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v1);

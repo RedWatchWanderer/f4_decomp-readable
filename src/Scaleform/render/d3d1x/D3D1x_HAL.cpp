@@ -2511,8 +2511,7 @@ void Scaleform_Render_HAL_dtor(HAL* apArg1)
     Scaleform_Memory_pGlobalHeap->Free(apArg1->m2d8);
     if (apArg1->m2b0 != 0)
     {
-        void* value2 = apArg1->m2b0;
-        Object3* cur = (Object3*)value2;
+        Object3* cur = (Object3*)apArg1->m2b0;
         void* value4;
         do
         {
@@ -7074,13 +7073,13 @@ unsigned int Scaleform::Render::PrimitiveBatch::GetMeshIndex() const
 
 // @f4 0x14214ce40  Scaleform/kernel/sf_array.h:64
 namespace ns_Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ArrayConstPolicy {
 public:
     virtual int Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity();
 };
 
-int BGSActionData::Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity() {
+int ArrayConstPolicy::Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity() {
     return 0;
 }
 }   // namespace ns_Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity
@@ -7236,26 +7235,26 @@ void* BlurFilterImpl::Scaleform_Render_BlurFilterImpl_GetParams()
 
 // @f4 0x14214cf60  Scaleform/render/render_profiler.h:244
 namespace ns_Scaleform_Render_ProfileViews_GetProfileFlag {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ProfileViews {
 public:
     virtual int Scaleform_Render_ProfileViews_GetProfileFlag(unsigned int flag);
 };
 
-int BGSActionData::Scaleform_Render_ProfileViews_GetProfileFlag(unsigned int flag) {
+int ProfileViews::Scaleform_Render_ProfileViews_GetProfileFlag(unsigned int flag) {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetProfileFlag
 
 // @f4 0x14214cf70  Scaleform/render/render_profiler.h:241
 namespace ns_Scaleform_Render_ProfileViews_GetProfileMode {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ProfileViews {
 public:
     virtual int Scaleform_Render_ProfileViews_GetProfileMode();
 };
 
-int BGSActionData::Scaleform_Render_ProfileViews_GetProfileMode() {
+int ProfileViews::Scaleform_Render_ProfileViews_GetProfileMode() {
     return Scaleform::Render::Profile_None;
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetProfileMode
@@ -7727,26 +7726,26 @@ void* Scaleform_Render_D3D1x_HAL_GetRenderSync(HAL* apArg1)
 
 // @f4 0x14214d1c0  Scaleform/render/Render_HAL.h:622
 namespace ns_Scaleform_Render_HAL_GetRenderSync {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class HAL {
 public:
     virtual int Scaleform_Render_HAL_GetRenderSync();
 };
 
-int BGSActionData::Scaleform_Render_HAL_GetRenderSync() {
+int HAL::Scaleform_Render_HAL_GetRenderSync() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_HAL_GetRenderSync
 
 // @f4 0x14214d1d0  Scaleform/render/render_shader.h:366
 namespace ns_Scaleform_Render_StaticShaderManager_GetShaderVersion {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class StaticShaderManager {
 public:
     virtual int Scaleform_Render_StaticShaderManager_GetShaderVersion();
 };
 
-int BGSActionData::Scaleform_Render_StaticShaderManager_GetShaderVersion() {
+int StaticShaderManager::Scaleform_Render_StaticShaderManager_GetShaderVersion() {
     return Scaleform::Render::D3D1x::ShaderDesc::ShaderVersion_D3D1xFL91;
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_GetShaderVersion
@@ -7919,13 +7918,13 @@ int Scaleform_Render_RenderTarget_GetStatus()
 
 // @f4 0x14214d270  Scaleform/render/render_buffer.h:241
 namespace ns_Scaleform_Render_DepthStencilBuffer_GetSurface {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DepthStencilBuffer {
 public:
     virtual int Scaleform_Render_DepthStencilBuffer_GetSurface();
 };
 
-int BGSActionData::Scaleform_Render_DepthStencilBuffer_GetSurface() {
+int DepthStencilBuffer::Scaleform_Render_DepthStencilBuffer_GetSurface() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_DepthStencilBuffer_GetSurface
@@ -7969,13 +7968,13 @@ Texture* PrimitiveFill::GetTexture(unsigned int index) const
 
 // @f4 0x14214d290  Scaleform/render/render_buffer.h:192
 namespace ns_Scaleform_Render_RenderTarget_GetTexture {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class RenderTarget {
 public:
     virtual int Scaleform_Render_RenderTarget_GetTexture();
 };
 
-int BGSActionData::Scaleform_Render_RenderTarget_GetTexture() {
+int RenderTarget::Scaleform_Render_RenderTarget_GetTexture() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_RenderTarget_GetTexture
@@ -12430,9 +12429,9 @@ bool Scaleform_Render_D3D1x_HAL_ShutdownHAL(HAL* apArg1)
         Scaleform_Render_D3D1x_ShaderManager_Reset(&apArg1->m358);
         Scaleform_Render_D3D1x_MeshCache_Reset(&apArg1->m386a8);
         apArg1->pDeviceContext->Release();
-        ID3D11Device* value21 = apArg1->pDevice;
+        ID3D11Device* oldDevice = apArg1->pDevice;
         apArg1->pDeviceContext = 0;
-        value21->Release();
+        oldDevice->Release();
         apArg1->pDevice = 0;
     }
     return true;
@@ -14073,11 +14072,9 @@ struct PrimitiveBatch
 unsigned __int64 HAL::setVertexArray(PrimitiveBatch* pbatch, Object* pmeshBase)
 {
     int value = pmeshBase->m68;
-    Object5* value2 = pmeshBase->m60;
-    ID3D11DeviceContext* value3 = this->pDeviceContext;
     void* pb = pmeshBase->m58->m40;
     unsigned int offset = value;
-    value3->IASetIndexBuffer(value2->m40, 0 + 0x39, 0);
+    this->pDeviceContext->IASetIndexBuffer(pmeshBase->m60->m40, 0 + 0x39, 0);
     this->pDeviceContext->IASetVertexBuffers(0, 0 + 1, &pb, pbatch->pFormat, &offset);
     return pmeshBase->m78 >> 1;
 }

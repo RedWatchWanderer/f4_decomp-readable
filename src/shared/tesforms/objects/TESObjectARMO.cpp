@@ -440,8 +440,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             void* value4;
             if (result2 != 0)
             {
-                void* result3 = BGSKeywordForm_ctor(result2);
-                value4 = result3;
+                value4 = BGSKeywordForm_ctor(result2);
             }
             else
             {
@@ -491,18 +490,14 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             Object7* value16 = apArg1->pEnchantments;
             if (apArg1->pEnchantments->m0 != 0)
             {
-                Object7* value14 = apArg1->pEnchantments;
+                Object7* enchantments = apArg1->pEnchantments;
                 BSTArrayHeapAllocator_Deallocate(apArg1->pEnchantments);
-                value14->m10 = 0;
-                value16 = value14;
+                enchantments->m10 = 0;
+                value16 = enchantments;
             }
             BSTArrayBase_dtor(&value16->m10);
             BSTArrayHeapAllocator_dtor(value16);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value16, 0);
+            MemoryManager::Instance().Deallocate(value16, false);
             value21 = value16;
         }
         apArg1->pEnchantments = 0;
@@ -539,10 +534,10 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             Object9* value31 = apArg1->pMaterialSwapA;
             if (apArg1->pMaterialSwapA->m0 != 0)
             {
-                Object9* value29 = apArg1->pMaterialSwapA;
+                Object9* materialSwap = apArg1->pMaterialSwapA;
                 BSTArrayHeapAllocator_Deallocate(apArg1->pMaterialSwapA);
-                value29->m10 = 0;
-                value31 = value29;
+                materialSwap->m10 = 0;
+                value31 = materialSwap;
             }
             BSTArrayBase_dtor(&value31->m10);
             BSTArrayHeapAllocator_dtor(value31);
@@ -568,8 +563,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             void* value40 = 0;
             if (result27 != 0)
             {
-                void* result28 = BGSBlockBashData_ctor(result27);
-                value40 = result28;
+                value40 = BGSBlockBashData_ctor(result27);
             }
             apArg1->pBlockBashData = (BGSBlockBashData*)value40;
             value41 = value40;
@@ -708,11 +702,7 @@ void* TESObjectARMO_InstanceData_GetKeywordData(InstanceData* self) {
 
 // @f4 0x140331240  shared/tesforms/objects/TESObjectARMO.cpp:699
 namespace ns_TESObjectARMO_InstanceData_CreateKeywordData {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
 extern "C" void* BGSKeywordForm_ctor(void* self);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct InstanceData {
     void* vtable;
@@ -730,11 +720,7 @@ extern "C" void TESObjectARMO_InstanceData_CreateKeywordData(InstanceData* self)
     VFunc func = reinterpret_cast<VFunc>(vtbl[2]);
     func(self);
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
     if (mem != nullptr) {
         self->pKeywords = BGSKeywordForm_ctor(mem);
     } else {
@@ -781,11 +767,7 @@ void* TESObjectARMO_InstanceData_GetBlockBashData(InstanceData* self) {
 
 // @f4 0x1403312f0  shared/tesforms/objects/TESObjectARMO.cpp:720
 namespace ns_TESObjectARMO_InstanceData_CreateBlockBashData {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
 extern "C" void* BGSBlockBashData_ctor(void* ptr);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct InstanceData {
     void* vtable;
@@ -796,10 +778,7 @@ struct InstanceData {
 extern "C" void TESObjectARMO_InstanceData_CreateBlockBashData(InstanceData* self)
 {
     reinterpret_cast<TBO_InstanceData*>(self)->DeleteBlockBashData();
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    void* mem = MemoryManager::Instance().Allocate(0x18, 0, false);
     if (mem != nullptr) {
         self->pBlockBashData = BGSBlockBashData_ctor(mem);
     } else {
@@ -838,12 +817,8 @@ void* TESObjectARMO_InstanceData_GetEnchantmentArray(InstanceData* self) {
 
 // @f4 0x1403313a0  shared/tesforms/objects/TESObjectARMO.cpp:741
 namespace ns_TESObjectARMO_InstanceData_CreateEnchantmentArray {
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, uint8_t flag);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct InstanceData {
     void* vtable;
@@ -858,11 +833,7 @@ extern "C" void TESObjectARMO_InstanceData_CreateEnchantmentArray(InstanceData* 
     VFunc func = reinterpret_cast<VFunc>(vtbl[8]);
     func(self);
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    void* mem = MemoryManager::Instance().Allocate(0x18, 0, false);
     if (mem != nullptr) {
         BSTArrayHeapAllocator_ctor(mem);
         BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(mem) + 0x10);
@@ -878,10 +849,6 @@ namespace ns_TESObjectARMO_InstanceData_DeleteEnchantmentArray {
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct InstanceData {
     uint64_t unk00;
@@ -906,10 +873,7 @@ extern "C" void TESObjectARMO_InstanceData_DeleteEnchantmentArray(InstanceData* 
         }
         BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(alloc) + 0x10);
         BSTArrayHeapAllocator_dtor(alloc);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, alloc, false);
+        MemoryManager::Instance().Deallocate(alloc, false);
         self->pEnchantments = nullptr;
     } else {
         self->pEnchantments = nullptr;
@@ -933,12 +897,8 @@ void* TESObjectARMO_InstanceData_GetMaterialSwapArray(InstanceData* self) {
 
 // @f4 0x1403314e0  shared/tesforms/objects/TESObjectARMO.cpp:762
 namespace ns_TESObjectARMO_InstanceData_CreateMaterialSwapArray {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct InstanceData {
     void* vtable;
@@ -949,10 +909,7 @@ struct InstanceData {
 extern "C" void TESObjectARMO_InstanceData_CreateMaterialSwapArray(InstanceData* self)
 {
     reinterpret_cast<TBO_InstanceData*>(self)->DeleteMaterialSwapArray();
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    void* mem = MemoryManager::Instance().Allocate(0x18, 0, false);
     if (mem != nullptr) {
         BSTArrayHeapAllocator_ctor(mem);
         BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(mem) + 0x10);
@@ -965,10 +922,6 @@ extern "C" void TESObjectARMO_InstanceData_CreateMaterialSwapArray(InstanceData*
 
 // @f4 0x140331570  shared/tesforms/objects/TESObjectARMO.cpp:769
 namespace ns_TESObjectARMO_InstanceData_DeleteMaterialSwapArray {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 
@@ -993,11 +946,7 @@ void TESObjectARMO_InstanceData_DeleteMaterialSwapArray(InstanceData* obj)
         }
         BSTArrayBase_dtor((uint8_t*)arr + 0x10);
         BSTArrayHeapAllocator_dtor(arr);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, arr, 0);
+        MemoryManager::Instance().Deallocate(arr, false);
         obj->pMaterialSwapA = nullptr;
     }
     else
@@ -1084,23 +1033,6 @@ float InstanceData::TESObjectARMO_InstanceData_GetColorRemappingIndex() const
 
 // @f4 0x140331650  shared/tesforms/objects/TESObjectARMO.cpp:806
 namespace ns_TESObjectARMO_CreateInstanceData {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-public:
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
-
 struct BSIntrusiveRefCounted {
     uint32_t uiRefCount;
     BSIntrusiveRefCounted() : uiRefCount(0) {}
@@ -1145,7 +1077,7 @@ public:
         const InstanceData& operator=(const InstanceData& arRhs);
 
         static void* operator new(size_t aSize) {
-            return MemoryManager::GetSingleton().Allocate(aSize, 0, false);
+            return MemoryManager::Instance().Allocate(aSize, 0, false);
         }
     };
 
@@ -1413,8 +1345,7 @@ uint64_t TESObjectARMO_CopyHelper(layout::TESObjectARMO*, uint64_t);
 void TESObjectARMO_Copy(layout::TESObjectARMO* self, TESForm* apCopy)
 {
     if (apCopy != 0) {
-        const uint8_t value151 = apCopy->cFormType;
-        if (value151 == 0x1d) {
+        if (apCopy->cFormType == 0x1d) {
             TESForm_CopyAllComponents();
             TESObjectARMO_CopyHelper(self, reinterpret_cast<uint64_t>(apCopy));
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apCopy) + 0x2c0);
@@ -2217,7 +2148,7 @@ struct BGSBipedObjectForm {
     virtual void a4();
     virtual void a5();
     virtual void a6();
-    virtual void target();
+    virtual void FillsBipedSlot();
 };
 struct TESObjectARMO {
     char m_pad_0[0x1e0];
@@ -2225,7 +2156,7 @@ struct TESObjectARMO {
     void GetShield();
 };
 
-void TESObjectARMO::GetShield() { m_base.target(); }
+void TESObjectARMO::GetShield() { m_base.FillsBipedSlot(); }
 }   // namespace ns_TESObjectARMO_GetShield
 
 // @f4 0x140332e80  shared/tesforms/objects/TESObjectARMO.cpp:493
@@ -2807,20 +2738,20 @@ struct InstanceData {
 
 extern "C" void ModfWeight(InstanceData* arData, void* arMod, void* apObj, uint8_t acRank)
 {
-    float xmm2;
+    float basedata;
     if (apObj != nullptr) {
         void* r = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
         if (r != nullptr) {
             void* r2 = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
-            xmm2 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r2) + 0x40);
+            basedata = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r2) + 0x40);
         } else {
-            xmm2 = 0.0f;
+            basedata = 0.0f;
         }
     } else {
-        xmm2 = 0.0f;
+        basedata = 0.0f;
     }
     float xmm1 = arData->fWeight;
-    float result = BGSMod_Property_Mod_StepValue_float(arMod, xmm1, xmm2, acRank);
+    float result = BGSMod_Property_Mod_StepValue_float(arMod, xmm1, basedata, acRank);
     arData->fWeight = result;
 }
 }   // namespace ns_ModfWeight
@@ -3209,13 +3140,13 @@ void ModusIndex(layout::TESObjectARMO_InstanceData* arData,uint64_t arMod,int64_
 
 {
   uint16_t value1;
-  int64_t value2;
+  int64_t baseInstanceData;
 
   if (apObj != nullptr) {
-    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
-    if (value2 != 0) {
-      value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
-      value1 = *(uint16_t *)(value2 + 0x56);
+    baseInstanceData = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
+    if (baseInstanceData != 0) {
+      baseInstanceData = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
+      value1 = *(uint16_t *)(baseInstanceData + 0x56);
       goto finish;
     }
   }
@@ -3939,9 +3870,8 @@ float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float, unsigned char)
 
 void BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData, unsigned char acRank)
 {
-    const float value1 = *reinterpret_cast<const float*>(arBaseData);
-    const float value2 = *reinterpret_cast<const float*>(arData);
-    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, value1, acRank);
+    const float baseData = *reinterpret_cast<const float*>(arBaseData);
+    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, *reinterpret_cast<const float*>(arData), baseData, acRank);
     *reinterpret_cast<float*>(arData) = callResult1;
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_float
@@ -4456,16 +4386,16 @@ int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void
     count = 0;
 
 scanLoop:
-    int result = 1;
+    int eres = 1;
     do
     {
         if (i >= count)
             break;
-        result = TESObjectARMO_lambda_f58185c5_operator_call(arFunctor, &entries[i]);
+        eres = TESObjectARMO_lambda_f58185c5_operator_call(arFunctor, &entries[i]);
         ++i;
-    } while (result == 1);
+    } while (eres == 1);
 
-    return result;
+    return eres;
 }
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_f58185c5
 
@@ -4670,13 +4600,8 @@ void BGSMod_Property_Bridge_TESObjectARMO_InstanceData_Entry::BGSMod_Property_Br
 
 // @f4 0x140334ef0
 namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_BGSMaterialSwap_ptr {
@@ -4695,9 +4620,7 @@ void* BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArr
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4705,13 +4628,8 @@ void* BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArr
 
 // @f4 0x140334f70
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_EnchantmentItem_ptr {
@@ -4730,9 +4648,7 @@ void* BSTArray_EnchantmentItem_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArr
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4741,15 +4657,9 @@ void* BSTArray_EnchantmentItem_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArr
 // @f4 0x140334ff0
 namespace ns_ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_scalar_deleting_dtor {
 class TESObjectARMO;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(void* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 template <class Form, uint8_t FormType>
 class ConcreteFormFactory
@@ -4769,9 +4679,7 @@ ArmorFormFactory* ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_scalar_del
     factory->ArmorFormFactory::~ArmorFormFactory();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -4780,10 +4688,6 @@ ArmorFormFactory* ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_scalar_del
 // @f4 0x140335060
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectARMO_29_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -4805,10 +4709,7 @@ ConcreteFormFactory<TESObjectARMO, 29>* ConcreteFormFactory_TESObjectARMO_29_sca
 {
     object->ConcreteFormFactory<TESObjectARMO, 29>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4819,10 +4720,6 @@ ConcreteFormFactory<TESObjectARMO, 29>* ConcreteFormFactory_TESObjectARMO_29_sca
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESObjectARMO_29_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfTESObjectARMO; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfTESObjectARMO(void* object, uint32_t flags) {
@@ -4830,10 +4727,7 @@ void* DeleteConcreteObjectFormFactoryOfTESObjectARMO(void* object, uint32_t flag
     IFormFactory_UnregisterFormFactory(29);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4842,13 +4736,9 @@ void* DeleteConcreteObjectFormFactoryOfTESObjectARMO(void* object, uint32_t flag
 namespace ns_TESObjectARMO_InstanceData_scalar_deleting_dtor {
 extern const unsigned char TESObjectARMO_InstanceData_vftable[];
 extern void (*TESObjectARMO_dtor_data)(void* thisPtr);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 extern void BGSTypedFormValuePair_Clear(void* pair);                        // BGSTypedFormValuePair::Clear  // src: PDB 1.10.155
 extern void TBO_InstanceData_dtor(void* instance);                    // TBO_InstanceData::~TBO_InstanceData  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);    // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void* cbuffer, void* block, bool zero); // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 struct BGSTypedFormValuePair  // src: PDB 1.10.155
 {
@@ -4889,9 +4779,7 @@ void* TESObjectARMO_InstanceData_scalar_deleting_dtor(InstanceData* self, int fl
     TBO_InstanceData_dtor(self);
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -4899,13 +4787,7 @@ void* TESObjectARMO_InstanceData_scalar_deleting_dtor(InstanceData* self, int fl
 
 // @f4 0x1403351e0
 namespace ns_TESObjectARMO_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectARMO_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectARMO_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4913,9 +4795,7 @@ void* TESObjectARMO_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectARMO_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5094,14 +4974,9 @@ template void BSTArray<ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocato
 
 // @f4 0x1403354a0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectARMO_29_Create {
-class MemoryManager;
 class TESObjectARMO;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectARMO* TESObjectARMO_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -5118,12 +4993,9 @@ public:
 TESObjectARMO* ConcreteFormFactory<TESObjectARMO, static_cast<ENUM_FORM_ID>(29)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x2e0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESObjectARMO_ctor(storage);
     }

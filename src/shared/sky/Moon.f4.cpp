@@ -13,9 +13,6 @@
 
 // @f4 0x1406473e0  shared/sky/Moon.cpp:266
 namespace ns_Moon_Init {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -38,9 +35,7 @@ public:
     unsigned __int64 m_uFlags;
     char children[48];
     static void *operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 16, true);
+        return MemoryManager::Instance().Allocate(size, 16, true);
     }
     static void operator delete(void *);
     void AttachChild(NiNode *child) {

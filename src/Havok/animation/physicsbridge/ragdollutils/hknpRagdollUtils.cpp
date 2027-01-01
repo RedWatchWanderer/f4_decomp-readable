@@ -136,7 +136,6 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
     unsigned int index2;
     unsigned char flag;
     __int64 index3;
-    __int64 ptr2;
     __int64 value2;
     __int64 value3;
     __int64 value4;
@@ -147,19 +146,17 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
     unsigned int result = 0;
     unsigned int index = 0;
     __int64 ptr = obj2;
-    fields::hknpPhysicsSystemData* pHknpPhysicsSystemData = reinterpret_cast<fields::hknpPhysicsSystemData*>(ptr);
     int value = result;
     if (((fields::hkaSkeleton *)obj)->m_bones_m_size > (int)result) {
         cursor = 0;
         do {
             index2 = 0;
             flag = 0;
-            if (pHknpPhysicsSystemData->m_bodyCinfos_m_size > (int)index2) {
+            if (*(int*)(ptr + 0x48) > (int)index2) {
                 index3 = 0;
                 do {
-                    ptr2 = reinterpret_cast<__int64&>(pHknpPhysicsSystemData->m_bodyCinfos_m_data);
                     value2 = *(__int64 *)&((fields::hkaSkeleton *)obj)->m_bones_m_data;
-                    value3 = *(__int64*)(ptr2 + index3 + 32);
+                    value3 = *(__int64*)(*(__int64*)(ptr + 0x40) + index3 + 32);
                     value4 = *(__int64*)(cursor + value2);
                     value5 = value3 & -2;
                     value6 = value4 & -2;
@@ -173,7 +170,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
                         if (flag != 0) {
                             hkErrStream_ctor((__int64)&locals, (__int64)&locals.second, 512);
                             value8 = (int)index2;
-                            hkOstream_operator_shl_hkStringPtr(hkOstream_operator_shl_char_2((__int64)&locals, (__int64)"Some bodies have duplicated names : "), ((value8 + (value8 << 1)) << 5) + reinterpret_cast<__int64&>(pHknpPhysicsSystemData->m_bodyCinfos_m_data) + 32);
+                            hkOstream_operator_shl_hkStringPtr(hkOstream_operator_shl_char_2((__int64)&locals, (__int64)"Some bodies have duplicated names : "), ((value8 + (value8 << 1)) << 5) + *(__int64*)(ptr + 0x40) + 32);
                             hkError_messageWarning((unsigned int)-1413834582, (__int64)&locals.second, (__int64)"RagdollUtils\\hknpRagdollUtils.cpp", 269);
                             hkErrStream_dtor((__int64)&locals);
                             goto done;
@@ -184,7 +181,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
                     done:
                     ++index2;
                     index3 += 96;
-                } while ((int)index2 < pHknpPhysicsSystemData->m_bodyCinfos_m_size);
+                } while ((int)index2 < *(int*)(ptr + 0x48));
                 result = value;
             }
             ++result;
@@ -793,8 +790,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpRagdollUtils_ConstraintTreeNode_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x30);
 }
 }   // namespace ns_hknpRagdollUtils_ConstraintTreeNode_operator_new
 
@@ -1254,13 +1251,13 @@ public:
     void hkQueue_hknpRagdollUtils_ConstraintTreeNode_releaseMemory();
 
     void** m_elem;      // 0x00
-    int m_head;         // 0x08
-    int m_capacity;     // 0x0c
+    int m_capacity;         // 0x08
+    int m_head;     // 0x0c
 };
 
 void hkQueue::hkQueue_hknpRagdollUtils_ConstraintTreeNode_releaseMemory()
 {
-    int n = m_head;
+    int n = m_capacity;
     if (n)
     {
         void** p = m_elem;

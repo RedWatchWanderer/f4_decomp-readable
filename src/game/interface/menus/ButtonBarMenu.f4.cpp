@@ -24,6 +24,7 @@
 #include "types/SaveLoadMessageStringData.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/SaveLoadMessageStringEvent.h"
+#include "MemoryManager.h"
 
 // @f4 0x140b05150  game/interface/menus/ButtonBarMenu.cpp:322
 namespace ns_ButtonHintData_SetButtonIcons {
@@ -431,24 +432,10 @@ private:
     BSSpinLock lock;
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void*, bool);
-
-protected:
-    static void UpdateInitState(char*, unsigned*);
-};
 class ButtonHintDataVector {
 public:
     ~ButtonHintDataVector();
-    static void operator delete(void* address) { MemoryManager::GetSingleton()->Deallocate(address, false); }
+    static void operator delete(void* address) { MemoryManager::Instance().Deallocate(address, false); }
 };
 
 class SWFToCodeFunctionHandler {
@@ -761,31 +748,6 @@ void ButtonBarMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 
 // @f4 0x140b06c00  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_BSGFxDisplayObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -880,8 +842,8 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 class BSGFxObject : public GFxValue {
 public:
     // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
@@ -1002,31 +964,6 @@ void BSGFxObject::make_unique_ptr<BSGFxDisplayObject, BSGFxShaderFXTarget, char[
 
 // @f4 0x140b06da0  bsmenu/components/BSGFxObject.h:85
 namespace ns_BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -1121,8 +1058,8 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 class BSGFxObject : public GFxValue {
 public:
     // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
@@ -1239,31 +1176,6 @@ void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value>(st
 
 // @f4 0x140b06e50  bsmenu/components/BSGFxObject.h:85
 namespace ns_BSGFxObject_make_unique_ptr_ButtonHintDataVector_Scaleform_GFx_Movie {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -1358,8 +1270,8 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 class BSGFxObject : public GFxValue {
 public:
     // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
@@ -1433,8 +1345,8 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 // The button hints of a menu.  src: PC_PDB_2019 (class name); size src: reasoned (the allocation)
 class ButtonHintDataVector {
 public:
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // src: PC_PDB_2019 (bound names)
     ButtonHintDataVector(Scaleform::GFx::Movie& movie);
@@ -1627,26 +1539,6 @@ namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140b07c90
 // Game/Interface/Menus/ButtonBarMenu.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class BSFixedStringCS
 {
 public:
@@ -1762,7 +1654,7 @@ void* BSTValueEventSink_SaveLoadMessageStringEvent_scalar_deleting_dtor(BSTValue
 {
     p->BSTValueEventSink<SaveLoadMessageStringEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_scalar_deleting_dtor

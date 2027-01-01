@@ -1,29 +1,10 @@
 // Functions of gamebryo/corelibs/nimain/NiColorExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141bd0fa0  gamebryo/corelibs/nimain/NiColorExtraData.cpp:64
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned int etMemContextS;
-
-class MemoryManager
-{
-public:
-    // The engine heap lives in a static buffer that is constructed on first use.
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
 
 // Sets the thread's memory context for the lifetime of the object.
 class ScopedMemoryContext
@@ -39,8 +20,8 @@ private:
 class NiMemObject
 {
 public:
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class NiColorA

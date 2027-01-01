@@ -21,12 +21,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<EjectShellCasingHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -34,10 +28,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_EjectShell
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -55,12 +46,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<EnableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -68,10 +53,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_EnableChar
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -79,11 +61,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_EnableChar
 
 // @f4 0x140f829f0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_EnableCharacterPitchHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -116,10 +93,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<EnableCharacterPitchHandler, IH
 {
     object->BSTDerivedCreator<EnableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -137,12 +111,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -150,10 +118,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_EnableColl
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -171,12 +136,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<EndSummonAnimationHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -184,10 +143,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_EndSummonA
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -205,12 +161,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -218,10 +168,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FaceEmotio
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -239,12 +186,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FlightActionEndHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -252,10 +193,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightActi
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -273,12 +211,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FlightActionEntryEndHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -286,10 +218,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightActi
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -307,12 +236,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FlightActionGrabHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -320,10 +243,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightActi
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -341,12 +261,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FlightActionHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -354,10 +268,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightActi
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -375,12 +286,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FlightActionReleaseHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -388,10 +293,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightActi
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -409,12 +311,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FlightCrashLandStartHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -422,10 +318,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightCras
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -443,12 +336,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FlightCruisingHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -456,10 +343,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightCrui
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -476,9 +360,6 @@ struct HeapPool
 	void MemoryManager_UpdateInitState(int32_t* a_initState);
 	void MemoryManager_Deallocate(void* a_memory, int32_t a_flags);
 };
-
-extern HeapPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 template <class T, class Arg>
 class IHandlerFunctor;  // src: RTTI
@@ -501,9 +382,7 @@ FlightHoveringHandlerCreator* FlightHoveringHandlerCreator::BSTDerivedCreator_sc
 {
 	this->IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::~IBSTCreator();
 	if (a_flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this, 0);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -521,12 +400,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -534,10 +407,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightLand
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -555,12 +425,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FlightLandHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -568,10 +432,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightLand
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -589,12 +450,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FlightLandingHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -602,10 +457,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightLand
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -623,12 +475,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<FlightPerchingHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -636,10 +482,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightPerc
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -647,11 +490,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightPerc
 
 // @f4 0x140f82ef0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_FlightTakeOffHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -684,10 +522,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<FlightTakeOffHandler, IHandlerF
 {
     object->BSTDerivedCreator<FlightTakeOffHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -705,12 +540,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<GetUpEndHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -718,10 +547,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_GetUpEndHa
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -739,12 +565,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<GetUpStartHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -752,10 +572,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_GetUpStart
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -768,22 +585,14 @@ struct Creator
     const void* const* vtable;
 };
 
-struct MemoryManager;
 extern const void* const IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 Creator* BSTDerivedCreator_scalar_deleting_dtor_GunDownStateChangeHandler(Creator* creator, uint32_t deletionFlags)
 {
     creator->vtable = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, false);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -801,12 +610,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<HeadTrackingOffHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -814,10 +617,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HeadTracki
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -835,12 +635,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<HeadTrackingOnHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -848,10 +642,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HeadTracki
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -869,12 +660,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<HeadTrackingRotationOffHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -882,10 +667,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HeadTracki
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -903,12 +685,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<HeadTrackingRotationOnHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -916,10 +692,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HeadTracki
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -937,12 +710,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<HitFrameHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -950,10 +717,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HitFrameHa
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -971,12 +735,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<HolotapeLoadedHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -984,10 +742,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HolotapeLo
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1005,12 +760,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<IdleDialogueEnterHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1018,10 +767,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_IdleDialog
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1038,20 +784,13 @@ struct FactoryCreator
 };
 
 extern const void* IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 FactoryCreator* FactoryCreator::BSTDerivedCreator_scalar_deleting_dtor_IdleDialogueExitHandler(uint32_t flags)
 {
     dispatch = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1069,12 +808,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<IdleFlavorHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1082,10 +815,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_IdleFlavor
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1103,12 +833,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<InterruptCastHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1116,10 +840,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_InterruptC
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1137,12 +858,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<JumpAnimEventHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1150,10 +865,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_JumpAnimEv
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1171,12 +883,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<KillActorHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1184,10 +890,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_KillActorH
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1196,18 +899,10 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_KillActorH
 // @f4 0x140f833f0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_KillMoveEndHandler {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 
@@ -1255,12 +950,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<KillMoveStartHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1268,10 +957,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_KillMoveSt
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1289,12 +975,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1302,10 +982,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_KnockdownH
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1323,12 +1000,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<KnockdownTargetHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1336,10 +1007,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_KnockdownT
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1357,12 +1025,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<LeftHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1370,10 +1032,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_LeftHandSp
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1391,12 +1050,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<LeftHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1404,10 +1057,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_LeftHandSp
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1425,12 +1075,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<LoopingActivateHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1438,10 +1082,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_LoopingAct
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1459,12 +1100,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MotionDrivenHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1472,10 +1107,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_MotionDriv
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1493,12 +1125,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MountDismountEndHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1506,10 +1132,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_MountDismo
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1527,12 +1150,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<NPCAttachHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1540,10 +1157,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_NPCAttachH
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1561,12 +1175,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<NPCDetachHandler, IHandlerFunctor<Actor, BSFixedString>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1574,10 +1182,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_NPCDetachH
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1585,11 +1190,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_NPCDetachH
 
 // @f4 0x140f83760
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PairedAttackDialogueHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -1622,10 +1222,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PairedAttackDialogueHandler, IH
 {
     object->BSTDerivedCreator<PairedAttackDialogueHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1633,11 +1230,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PairedAttackDialogueHandler, IH
 
 // @f4 0x140f837b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PairedStopHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -1670,10 +1262,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PairedStopHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<PairedStopHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1681,11 +1270,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PairedStopHandler, IHandlerFunc
 
 // @f4 0x140f83800
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PerformActivationHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -1718,10 +1302,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PerformActivationHandler, IHand
 {
     object->BSTDerivedCreator<PerformActivationHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1729,11 +1310,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PerformActivationHandler, IHand
 
 // @f4 0x140f83850
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PickNewIdleHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -1766,10 +1342,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PickNewIdleHandler, IHandlerFun
 {
     object->BSTDerivedCreator<PickNewIdleHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1777,11 +1350,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PickNewIdleHandler, IHandlerFun
 
 // @f4 0x140f838a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PipboyBootSequenceHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -1814,10 +1382,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PipboyBootSequenceHandler, IHan
 {
     object->BSTDerivedCreator<PipboyBootSequenceHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1825,11 +1390,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PipboyBootSequenceHandler, IHan
 
 // @f4 0x140f838f0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PitchOverrideEndHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -1862,10 +1422,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PitchOverrideEndHandler, IHandl
 {
     object->BSTDerivedCreator<PitchOverrideEndHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1873,11 +1430,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PitchOverrideEndHandler, IHandl
 
 // @f4 0x140f83940
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PitchOverrideStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -1910,10 +1462,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PitchOverrideStartHandler, IHan
 {
     object->BSTDerivedCreator<PitchOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1921,11 +1470,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PitchOverrideStartHandler, IHan
 
 // @f4 0x140f83990
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PlayerBedEnterHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -1958,10 +1502,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerBedEnterHandler, IHandler
 {
     object->BSTDerivedCreator<PlayerBedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1969,11 +1510,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerBedEnterHandler, IHandler
 
 // @f4 0x140f839e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PlayerChairEnterHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2006,10 +1542,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerChairEnterHandler, IHandl
 {
     object->BSTDerivedCreator<PlayerChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2017,11 +1550,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerChairEnterHandler, IHandl
 
 // @f4 0x140f83a30
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PlayerFastEquipSoundHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2054,10 +1582,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerFastEquipSoundHandler, IH
 {
     object->BSTDerivedCreator<PlayerFastEquipSoundHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2065,11 +1590,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerFastEquipSoundHandler, IH
 
 // @f4 0x140f83a80
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PlayerFurnitureExitHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2102,10 +1622,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerFurnitureExitHandler, IHa
 {
     object->BSTDerivedCreator<PlayerFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2113,11 +1630,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerFurnitureExitHandler, IHa
 
 // @f4 0x140f83ad0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PlayerSightedStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2150,10 +1662,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerSightedStateChangeHandler
 {
     object->BSTDerivedCreator<PlayerSightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2161,11 +1670,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerSightedStateChangeHandler
 
 // @f4 0x140f83b20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PlayerSneakStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2198,10 +1702,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerSneakStateChangeHandler, 
 {
     object->BSTDerivedCreator<PlayerSneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2209,11 +1710,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerSneakStateChangeHandler, 
 
 // @f4 0x140f83b70
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PlayerTerminalEnterHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2246,10 +1742,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerTerminalEnterHandler, IHa
 {
     object->BSTDerivedCreator<PlayerTerminalEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2257,11 +1750,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerTerminalEnterHandler, IHa
 
 // @f4 0x140f83bc0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_RagdollAndGetUpHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2294,10 +1782,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RagdollAndGetUpHandler, IHandle
 {
     object->BSTDerivedCreator<RagdollAndGetUpHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2305,11 +1790,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RagdollAndGetUpHandler, IHandle
 
 // @f4 0x140f83c10
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_RagdollStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2342,10 +1822,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RagdollStartHandler, IHandlerFu
 {
     object->BSTDerivedCreator<RagdollStartHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2353,11 +1830,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RagdollStartHandler, IHandlerFu
 
 // @f4 0x140f83c60
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ReadyStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2390,10 +1862,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReadyStateChangeHandler, IHandl
 {
     object->BSTDerivedCreator<ReadyStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2401,11 +1870,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReadyStateChangeHandler, IHandl
 
 // @f4 0x140f83cb0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_RecoilStopHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2438,10 +1902,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RecoilStopHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2449,11 +1910,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RecoilStopHandler, IHandlerFunc
 
 // @f4 0x140f83d00
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ReevaluateGraphStateHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2486,10 +1942,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReevaluateGraphStateHandler, IH
 {
     object->BSTDerivedCreator<ReevaluateGraphStateHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2497,11 +1950,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReevaluateGraphStateHandler, IH
 
 // @f4 0x140f83d50
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_RelaxedStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2534,10 +1982,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RelaxedStateChangeHandler, IHan
 {
     object->BSTDerivedCreator<RelaxedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2545,11 +1990,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RelaxedStateChangeHandler, IHan
 
 // @f4 0x140f83da0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ReloadCompleteHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2582,10 +2022,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReloadCompleteHandler, IHandler
 {
     object->BSTDerivedCreator<ReloadCompleteHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2593,11 +2030,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReloadCompleteHandler, IHandler
 
 // @f4 0x140f83df0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ReloadStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2630,10 +2062,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReloadStateChangeHandler, IHand
 {
     object->BSTDerivedCreator<ReloadStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2641,11 +2070,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReloadStateChangeHandler, IHand
 
 // @f4 0x140f83e40
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_RemoveRagdollHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2678,10 +2102,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RemoveRagdollHandler, IHandlerF
 {
     object->BSTDerivedCreator<RemoveRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2689,11 +2110,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RemoveRagdollHandler, IHandlerF
 
 // @f4 0x140f83e90
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_RightHandSpellCastHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2726,10 +2142,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RightHandSpellCastHandler, IHan
 {
     object->BSTDerivedCreator<RightHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2737,11 +2150,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RightHandSpellCastHandler, IHan
 
 // @f4 0x140f83ee0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_RightHandSpellFireHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2774,10 +2182,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RightHandSpellFireHandler, IHan
 {
     object->BSTDerivedCreator<RightHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2785,11 +2190,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RightHandSpellFireHandler, IHan
 
 // @f4 0x140f83f30
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_SandManKillHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2822,10 +2222,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SandManKillHandler, IHandlerFun
 {
     object->BSTDerivedCreator<SandManKillHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2833,11 +2230,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SandManKillHandler, IHandlerFun
 
 // @f4 0x140f83f80
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_SightedStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2870,10 +2262,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SightedStateChangeHandler, IHan
 {
     object->BSTDerivedCreator<SightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2881,11 +2270,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SightedStateChangeHandler, IHan
 
 // @f4 0x140f83fd0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_SneakStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2918,10 +2302,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SneakStateChangeHandler, IHandl
 {
     object->BSTDerivedCreator<SneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2929,11 +2310,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SneakStateChangeHandler, IHandl
 
 // @f4 0x140f84020
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_StaggeredStopHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -2966,10 +2342,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StaggeredStopHandler, IHandlerF
 {
     object->BSTDerivedCreator<StaggeredStopHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2977,11 +2350,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StaggeredStopHandler, IHandlerF
 
 // @f4 0x140f84070
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_StartFloatingHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3014,10 +2382,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StartFloatingHandler, IHandlerF
 {
     object->BSTDerivedCreator<StartFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3025,11 +2390,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StartFloatingHandler, IHandlerF
 
 // @f4 0x140f840c0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_StartPCapVoiceHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3062,10 +2422,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StartPCapVoiceHandler, IHandler
 {
     object->BSTDerivedCreator<StartPCapVoiceHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3073,11 +2430,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StartPCapVoiceHandler, IHandler
 
 // @f4 0x140f84110
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_StopFloatingHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3110,10 +2462,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StopFloatingHandler, IHandlerFu
 {
     object->BSTDerivedCreator<StopFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3121,11 +2470,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StopFloatingHandler, IHandlerFu
 
 // @f4 0x140f84160
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_StopMountCameraHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3158,10 +2502,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StopMountCameraHandler, IHandle
 {
     object->BSTDerivedCreator<StopMountCameraHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3169,11 +2510,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StopMountCameraHandler, IHandle
 
 // @f4 0x140f841b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_SyncDeferDeathHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3206,10 +2542,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SyncDeferDeathHandler, IHandler
 {
     object->BSTDerivedCreator<SyncDeferDeathHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3217,11 +2550,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SyncDeferDeathHandler, IHandler
 
 // @f4 0x140f84200
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_SyncEarlyExitHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3254,10 +2582,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SyncEarlyExitHandler, IHandlerF
 {
     object->BSTDerivedCreator<SyncEarlyExitHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3265,11 +2590,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SyncEarlyExitHandler, IHandlerF
 
 // @f4 0x140f84250
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_UncullBoneHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3302,10 +2622,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UncullBoneHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<UncullBoneHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3313,11 +2630,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UncullBoneHandler, IHandlerFunc
 
 // @f4 0x140f842a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_UncullFurnitureBoneHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3350,10 +2662,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UncullFurnitureBoneHandler, IHa
 {
     object->BSTDerivedCreator<UncullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3361,11 +2670,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UncullFurnitureBoneHandler, IHa
 
 // @f4 0x140f842f0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_UncullWeaponsHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3398,10 +2702,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UncullWeaponsHandler, IHandlerF
 {
     object->BSTDerivedCreator<UncullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3409,11 +2710,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UncullWeaponsHandler, IHandlerF
 
 // @f4 0x140f84340
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_UpdateSightedHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3446,10 +2742,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UpdateSightedHandler, IHandlerF
 {
     object->BSTDerivedCreator<UpdateSightedHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3457,11 +2750,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UpdateSightedHandler, IHandlerF
 
 // @f4 0x140f84390
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_UseStealthBoyHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3494,10 +2782,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UseStealthBoyHandler, IHandlerF
 {
     object->BSTDerivedCreator<UseStealthBoyHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3505,11 +2790,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UseStealthBoyHandler, IHandlerF
 
 // @f4 0x140f843e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_UseStimpakHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3542,10 +2822,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UseStimpakHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<UseStimpakHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3553,11 +2830,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UseStimpakHandler, IHandlerFunc
 
 // @f4 0x140f84430
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_VoiceSpellCastHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3590,10 +2862,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<VoiceSpellCastHandler, IHandler
 {
     object->BSTDerivedCreator<VoiceSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3601,11 +2870,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<VoiceSpellCastHandler, IHandler
 
 // @f4 0x140f84480
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_VoiceSpellFireHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3638,10 +2902,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<VoiceSpellFireHandler, IHandler
 {
     object->BSTDerivedCreator<VoiceSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3649,11 +2910,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<VoiceSpellFireHandler, IHandler
 
 // @f4 0x140f844d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_WeaponAttachHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3686,10 +2942,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponAttachHandler, IHandlerFu
 {
     object->BSTDerivedCreator<WeaponAttachHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3697,11 +2950,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponAttachHandler, IHandlerFu
 
 // @f4 0x140f84520
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_WeaponBeginDrawHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3734,10 +2982,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponBeginDrawHandler, IHandle
 {
     object->BSTDerivedCreator<WeaponBeginDrawHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3745,11 +2990,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponBeginDrawHandler, IHandle
 
 // @f4 0x140f84570
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_WeaponBeginSheatheHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3782,10 +3022,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponBeginSheatheHandler, IHan
 {
     object->BSTDerivedCreator<WeaponBeginSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3793,11 +3030,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponBeginSheatheHandler, IHan
 
 // @f4 0x140f845c0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_WeaponDetachHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3830,10 +3062,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponDetachHandler, IHandlerFu
 {
     object->BSTDerivedCreator<WeaponDetachHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3841,11 +3070,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponDetachHandler, IHandlerFu
 
 // @f4 0x140f84610
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_WeaponDrawHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3878,10 +3102,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponDrawHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3889,11 +3110,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponDrawHandler, IHandlerFunc
 
 // @f4 0x140f84660
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_WeaponFireHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3926,10 +3142,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponFireHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<WeaponFireHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3937,11 +3150,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponFireHandler, IHandlerFunc
 
 // @f4 0x140f846b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_WeaponSheatheHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -3974,10 +3182,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponSheatheHandler, IHandlerF
 {
     object->BSTDerivedCreator<WeaponSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3985,11 +3190,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponSheatheHandler, IHandlerF
 
 // @f4 0x140f84700
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_WeaponSwingHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4022,10 +3222,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponSwingHandler, IHandlerFun
 {
     object->BSTDerivedCreator<WeaponSwingHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4033,11 +3230,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponSwingHandler, IHandlerFun
 
 // @f4 0x140f84750
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ZeroPitchHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4070,10 +3262,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ZeroPitchHandler, IHandlerFunct
 {
     object->BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4081,11 +3270,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ZeroPitchHandler, IHandlerFunct
 
 // @f4 0x140f847a0
 namespace ns_IBSTCreator_IHandlerFunctor_Actor_BSFixedString_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4107,10 +3291,7 @@ void* ScalarDeletingDestructor(IBSTCreator<IHandlerFunctor<Actor, BSFixedString>
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4118,11 +3299,6 @@ void* ScalarDeletingDestructor(IBSTCreator<IHandlerFunctor<Actor, BSFixedString>
 
 // @f4 0x140f847f0
 namespace ns_IHandlerFunctor_Actor_BSFixedString_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4143,10 +3319,7 @@ void* ScalarDeletingDestructor(IHandlerFunctor<Actor, BSFixedString>* object, un
 {
     object->IHandlerFunctor<Actor, BSFixedString>::~IHandlerFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4154,11 +3327,6 @@ void* ScalarDeletingDestructor(IHandlerFunctor<Actor, BSFixedString>* object, un
 
 // @f4 0x140f84840
 namespace ns_ActionActivateDoneHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4185,10 +3353,7 @@ void* ScalarDeletingDestructor(ActionActivateDoneHandler* object, unsigned int f
 {
     object->ActionActivateDoneHandler::~ActionActivateDoneHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4196,11 +3361,6 @@ void* ScalarDeletingDestructor(ActionActivateDoneHandler* object, unsigned int f
 
 // @f4 0x140f84890
 namespace ns_AddRagdollHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4227,10 +3387,7 @@ void* ScalarDeletingDestructor(AddRagdollHandler* object, unsigned int flags)
 {
     object->AddRagdollHandler::~AddRagdollHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4238,11 +3395,6 @@ void* ScalarDeletingDestructor(AddRagdollHandler* object, unsigned int flags)
 
 // @f4 0x140f848e0
 namespace ns_AlertStateChangeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4269,10 +3421,7 @@ void* ScalarDeletingDestructor(AlertStateChangeHandler* object, unsigned int fla
 {
     object->AlertStateChangeHandler::~AlertStateChangeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4280,11 +3429,6 @@ void* ScalarDeletingDestructor(AlertStateChangeHandler* object, unsigned int fla
 
 // @f4 0x140f84930
 namespace ns_AllowRotationHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4311,10 +3455,7 @@ void* ScalarDeletingDestructor(AllowRotationHandler* object, unsigned int flags)
 {
     object->AllowRotationHandler::~AllowRotationHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4322,11 +3463,6 @@ void* ScalarDeletingDestructor(AllowRotationHandler* object, unsigned int flags)
 
 // @f4 0x140f84980
 namespace ns_AnimatedCameraDeltaStartHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4353,10 +3489,7 @@ void* ScalarDeletingDestructor(AnimatedCameraDeltaStartHandler* object, unsigned
 {
     object->AnimatedCameraDeltaStartHandler::~AnimatedCameraDeltaStartHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4364,11 +3497,6 @@ void* ScalarDeletingDestructor(AnimatedCameraDeltaStartHandler* object, unsigned
 
 // @f4 0x140f849d0
 namespace ns_AnimatedCameraEndHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4395,10 +3523,7 @@ void* ScalarDeletingDestructor(AnimatedCameraEndHandler* object, unsigned int fl
 {
     object->AnimatedCameraEndHandler::~AnimatedCameraEndHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4406,11 +3531,6 @@ void* ScalarDeletingDestructor(AnimatedCameraEndHandler* object, unsigned int fl
 
 // @f4 0x140f84a20
 namespace ns_AnimatedCameraStartHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4437,10 +3557,7 @@ void* ScalarDeletingDestructor(AnimatedCameraStartHandler* object, unsigned int 
 {
     object->AnimatedCameraStartHandler::~AnimatedCameraStartHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4448,11 +3565,6 @@ void* ScalarDeletingDestructor(AnimatedCameraStartHandler* object, unsigned int 
 
 // @f4 0x140f84a70
 namespace ns_AnimationDrivenHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4479,10 +3591,7 @@ void* ScalarDeletingDestructor(AnimationDrivenHandler* object, unsigned int flag
 {
     object->AnimationDrivenHandler::~AnimationDrivenHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4490,11 +3599,6 @@ void* ScalarDeletingDestructor(AnimationDrivenHandler* object, unsigned int flag
 
 // @f4 0x140f84ac0
 namespace ns_AnimationObjectDrawHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4521,10 +3625,7 @@ void* ScalarDeletingDestructor(AnimationObjectDrawHandler* object, unsigned int 
 {
     object->AnimationObjectDrawHandler::~AnimationObjectDrawHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4532,11 +3633,6 @@ void* ScalarDeletingDestructor(AnimationObjectDrawHandler* object, unsigned int 
 
 // @f4 0x140f84b10
 namespace ns_AnimationObjectLoadHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4563,10 +3659,7 @@ void* ScalarDeletingDestructor(AnimationObjectLoadHandler* object, unsigned int 
 {
     object->AnimationObjectLoadHandler::~AnimationObjectLoadHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4574,11 +3667,6 @@ void* ScalarDeletingDestructor(AnimationObjectLoadHandler* object, unsigned int 
 
 // @f4 0x140f84b60
 namespace ns_AnticipateAttackHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4605,10 +3693,7 @@ void* ScalarDeletingDestructor(AnticipateAttackHandler* object, unsigned int fla
 {
     object->AnticipateAttackHandler::~AnticipateAttackHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4616,11 +3701,6 @@ void* ScalarDeletingDestructor(AnticipateAttackHandler* object, unsigned int fla
 
 // @f4 0x140f84bb0
 namespace ns_ArrowAttachHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4647,10 +3727,7 @@ void* ScalarDeletingDestructor(ArrowAttachHandler* object, unsigned int flags)
 {
     object->ArrowAttachHandler::~ArrowAttachHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4658,11 +3735,6 @@ void* ScalarDeletingDestructor(ArrowAttachHandler* object, unsigned int flags)
 
 // @f4 0x140f84c00
 namespace ns_ArrowDetachHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4689,10 +3761,7 @@ void* ScalarDeletingDestructor(ArrowDetachHandler* object, unsigned int flags)
 {
     object->ArrowDetachHandler::~ArrowDetachHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4700,11 +3769,6 @@ void* ScalarDeletingDestructor(ArrowDetachHandler* object, unsigned int flags)
 
 // @f4 0x140f84c50
 namespace ns_AttachReferenceHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4731,10 +3795,7 @@ void* ScalarDeletingDestructor(AttachReferenceHandler* object, unsigned int flag
 {
     object->AttachReferenceHandler::~AttachReferenceHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4742,11 +3803,6 @@ void* ScalarDeletingDestructor(AttachReferenceHandler* object, unsigned int flag
 
 // @f4 0x140f84ca0
 namespace ns_AttackStateChangeHandler0_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4779,10 +3835,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler0* object, unsigned int f
 {
     object->AttackStateChangeHandler0::~AttackStateChangeHandler0();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4790,11 +3843,6 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler0* object, unsigned int f
 
 // @f4 0x140f84cf0
 namespace ns_AttackStateChangeHandler1_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4827,10 +3875,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler1* object, unsigned int f
 {
     object->AttackStateChangeHandler1::~AttackStateChangeHandler1();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4838,11 +3883,6 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler1* object, unsigned int f
 
 // @f4 0x140f84d40
 namespace ns_AttackStateChangeHandler2_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4875,10 +3915,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler2* object, unsigned int f
 {
     object->AttackStateChangeHandler2::~AttackStateChangeHandler2();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4886,11 +3923,6 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler2* object, unsigned int f
 
 // @f4 0x140f84d90
 namespace ns_AttackStateChangeHandler3_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4923,10 +3955,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler3* object, unsigned int f
 {
     object->AttackStateChangeHandler3::~AttackStateChangeHandler3();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4934,11 +3963,6 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler3* object, unsigned int f
 
 // @f4 0x140f84de0
 namespace ns_AttackStateChangeHandler4_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4971,10 +3995,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler4* object, unsigned int f
 {
     object->AttackStateChangeHandler4::~AttackStateChangeHandler4();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4982,11 +4003,6 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler4* object, unsigned int f
 
 // @f4 0x140f84e30
 namespace ns_AttackStateChangeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5013,10 +4029,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler* object, unsigned int fl
 {
     object->AttackStateChangeHandler::~AttackStateChangeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5024,11 +4037,6 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler* object, unsigned int fl
 
 // @f4 0x140f84e80
 namespace ns_AttackStopHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5055,10 +4063,7 @@ void* ScalarDeletingDestructor(AttackStopHandler* object, unsigned int flags)
 {
     object->AttackStopHandler::~AttackStopHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5066,11 +4071,6 @@ void* ScalarDeletingDestructor(AttackStopHandler* object, unsigned int flags)
 
 // @f4 0x140f84ed0
 namespace ns_AttackWinEndHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5097,10 +4097,7 @@ void* ScalarDeletingDestructor(AttackWinEndHandler* object, unsigned int flags)
 {
     object->AttackWinEndHandler::~AttackWinEndHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5108,11 +4105,6 @@ void* ScalarDeletingDestructor(AttackWinEndHandler* object, unsigned int flags)
 
 // @f4 0x140f84f20
 namespace ns_AttackWinStartHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5139,10 +4131,7 @@ void* ScalarDeletingDestructor(AttackWinStartHandler* object, unsigned int flags
 {
     object->AttackWinStartHandler::~AttackWinStartHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5150,11 +4139,6 @@ void* ScalarDeletingDestructor(AttackWinStartHandler* object, unsigned int flags
 
 // @f4 0x140f84f70
 namespace ns_AwakeSoundFadeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5181,10 +4165,7 @@ void* ScalarDeletingDestructor(AwakeSoundFadeHandler* object, unsigned int flags
 {
     object->AwakeSoundFadeHandler::~AwakeSoundFadeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5192,11 +4173,6 @@ void* ScalarDeletingDestructor(AwakeSoundFadeHandler* object, unsigned int flags
 
 // @f4 0x140f84fc0
 namespace ns_AwakeSoundPauseHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5223,10 +4199,7 @@ void* ScalarDeletingDestructor(AwakeSoundPauseHandler* object, unsigned int flag
 {
     object->AwakeSoundPauseHandler::~AwakeSoundPauseHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5234,11 +4207,6 @@ void* ScalarDeletingDestructor(AwakeSoundPauseHandler* object, unsigned int flag
 
 // @f4 0x140f85010
 namespace ns_AwakeSoundResumeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5265,10 +4233,7 @@ void* ScalarDeletingDestructor(AwakeSoundResumeHandler* object, unsigned int fla
 {
     object->AwakeSoundResumeHandler::~AwakeSoundResumeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5276,11 +4241,6 @@ void* ScalarDeletingDestructor(AwakeSoundResumeHandler* object, unsigned int fla
 
 // @f4 0x140f85060
 namespace ns_AwakeSoundStopHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5307,10 +4267,7 @@ void* ScalarDeletingDestructor(AwakeSoundStopHandler* object, unsigned int flags
 {
     object->AwakeSoundStopHandler::~AwakeSoundStopHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5318,11 +4275,6 @@ void* ScalarDeletingDestructor(AwakeSoundStopHandler* object, unsigned int flags
 
 // @f4 0x140f850b0
 namespace ns_BedEnterHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5349,10 +4301,7 @@ void* ScalarDeletingDestructor(BedEnterHandler* object, unsigned int flags)
 {
     object->BedEnterHandler::~BedEnterHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5360,11 +4309,6 @@ void* ScalarDeletingDestructor(BedEnterHandler* object, unsigned int flags)
 
 // @f4 0x140f85100
 namespace ns_BedFurnitureExitHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5391,10 +4335,7 @@ void* ScalarDeletingDestructor(BedFurnitureExitHandler* object, unsigned int fla
 {
     object->BedFurnitureExitHandler::~BedFurnitureExitHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5402,11 +4343,6 @@ void* ScalarDeletingDestructor(BedFurnitureExitHandler* object, unsigned int fla
 
 // @f4 0x140f85150
 namespace ns_BowDrawnHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5433,10 +4369,7 @@ void* ScalarDeletingDestructor(BowDrawnHandler* object, unsigned int flags)
 {
     object->BowDrawnHandler::~BowDrawnHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5444,11 +4377,6 @@ void* ScalarDeletingDestructor(BowDrawnHandler* object, unsigned int flags)
 
 // @f4 0x140f851a0
 namespace ns_BowReleaseHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5475,10 +4403,7 @@ void* ScalarDeletingDestructor(BowReleaseHandler* object, unsigned int flags)
 {
     object->BowReleaseHandler::~BowReleaseHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5486,11 +4411,6 @@ void* ScalarDeletingDestructor(BowReleaseHandler* object, unsigned int flags)
 
 // @f4 0x140f851f0
 namespace ns_BowZoomStartHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5517,10 +4437,7 @@ void* ScalarDeletingDestructor(BowZoomStartHandler* object, unsigned int flags)
 {
     object->BowZoomStartHandler::~BowZoomStartHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5528,11 +4445,6 @@ void* ScalarDeletingDestructor(BowZoomStartHandler* object, unsigned int flags)
 
 // @f4 0x140f85240
 namespace ns_BowZoomStopHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5559,10 +4471,7 @@ void* ScalarDeletingDestructor(BowZoomStopHandler* object, unsigned int flags)
 {
     object->BowZoomStopHandler::~BowZoomStopHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5570,11 +4479,6 @@ void* ScalarDeletingDestructor(BowZoomStopHandler* object, unsigned int flags)
 
 // @f4 0x140f85290
 namespace ns_CameraOverrideStartHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5601,10 +4505,7 @@ void* ScalarDeletingDestructor(CameraOverrideStartHandler* object, unsigned int 
 {
     object->CameraOverrideStartHandler::~CameraOverrideStartHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5612,11 +4513,6 @@ void* ScalarDeletingDestructor(CameraOverrideStartHandler* object, unsigned int 
 
 // @f4 0x140f852e0
 namespace ns_CameraOverrideStopHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5643,10 +4539,7 @@ void* ScalarDeletingDestructor(CameraOverrideStopHandler* object, unsigned int f
 {
     object->CameraOverrideStopHandler::~CameraOverrideStopHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5654,11 +4547,6 @@ void* ScalarDeletingDestructor(CameraOverrideStopHandler* object, unsigned int f
 
 // @f4 0x140f85330
 namespace ns_CameraShakeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5685,10 +4573,7 @@ void* ScalarDeletingDestructor(CameraShakeHandler* object, unsigned int flags)
 {
     object->CameraShakeHandler::~CameraShakeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5696,11 +4581,6 @@ void* ScalarDeletingDestructor(CameraShakeHandler* object, unsigned int flags)
 
 // @f4 0x140f85380
 namespace ns_ChairEnterHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5727,10 +4607,7 @@ void* ScalarDeletingDestructor(ChairEnterHandler* object, unsigned int flags)
 {
     object->ChairEnterHandler::~ChairEnterHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5738,11 +4615,6 @@ void* ScalarDeletingDestructor(ChairEnterHandler* object, unsigned int flags)
 
 // @f4 0x140f853d0
 namespace ns_ChairFurnitureExitHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5769,10 +4641,7 @@ void* ScalarDeletingDestructor(ChairFurnitureExitHandler* object, unsigned int f
 {
     object->ChairFurnitureExitHandler::~ChairFurnitureExitHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5780,11 +4649,6 @@ void* ScalarDeletingDestructor(ChairFurnitureExitHandler* object, unsigned int f
 
 // @f4 0x140f85420
 namespace ns_CullFurnitureBoneHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5811,10 +4675,7 @@ void* ScalarDeletingDestructor(CullFurnitureBoneHandler* object, unsigned int fl
 {
     object->CullFurnitureBoneHandler::~CullFurnitureBoneHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5822,11 +4683,6 @@ void* ScalarDeletingDestructor(CullFurnitureBoneHandler* object, unsigned int fl
 
 // @f4 0x140f85470
 namespace ns_CullWeaponsHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5853,10 +4709,7 @@ void* ScalarDeletingDestructor(CullWeaponsHandler* object, unsigned int flags)
 {
     object->CullWeaponsHandler::~CullWeaponsHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5864,11 +4717,6 @@ void* ScalarDeletingDestructor(CullWeaponsHandler* object, unsigned int flags)
 
 // @f4 0x140f854c0
 namespace ns_DeathEmoteHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5895,10 +4743,7 @@ void* ScalarDeletingDestructor(DeathEmoteHandler* object, unsigned int flags)
 {
     object->DeathEmoteHandler::~DeathEmoteHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5906,13 +4751,6 @@ void* ScalarDeletingDestructor(DeathEmoteHandler* object, unsigned int flags)
 
 // @f4 0x140f85510
 namespace ns_DeathStopHandler_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 class Actor;
 class BSFixedString;
 
@@ -5931,11 +4769,7 @@ IHandlerFunctor<Actor, BSFixedString>::DeathStopHandler_scalar_deleting_dtor(uin
     this->IHandlerFunctor::~IHandlerFunctor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5943,11 +4777,6 @@ IHandlerFunctor<Actor, BSFixedString>::DeathStopHandler_scalar_deleting_dtor(uin
 
 // @f4 0x140f85560
 namespace ns_DesyncInteractionHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -5974,10 +4803,7 @@ void* ScalarDeletingDestructor(DesyncInteractionHandler* object, unsigned int fl
 {
     object->DesyncInteractionHandler::~DesyncInteractionHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5985,11 +4811,6 @@ void* ScalarDeletingDestructor(DesyncInteractionHandler* object, unsigned int fl
 
 // @f4 0x140f855b0
 namespace ns_DisableCharacterBumperHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6016,10 +4837,7 @@ void* ScalarDeletingDestructor(DisableCharacterBumperHandler* object, unsigned i
 {
     object->DisableCharacterBumperHandler::~DisableCharacterBumperHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6027,11 +4845,6 @@ void* ScalarDeletingDestructor(DisableCharacterBumperHandler* object, unsigned i
 
 // @f4 0x140f85600
 namespace ns_DisableCharacterPitchHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6058,10 +4871,7 @@ void* ScalarDeletingDestructor(DisableCharacterPitchHandler* object, unsigned in
 {
     object->DisableCharacterPitchHandler::~DisableCharacterPitchHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6069,11 +4879,6 @@ void* ScalarDeletingDestructor(DisableCharacterPitchHandler* object, unsigned in
 
 // @f4 0x140f85650
 namespace ns_DisableCollisionHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6100,10 +4905,7 @@ void* ScalarDeletingDestructor(DisableCollisionHandler* object, unsigned int fla
 {
     object->DisableCollisionHandler::~DisableCollisionHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6111,11 +4913,6 @@ void* ScalarDeletingDestructor(DisableCollisionHandler* object, unsigned int fla
 
 // @f4 0x140f856a0
 namespace ns_DoNotInterruptAnimationHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6142,10 +4939,7 @@ void* ScalarDeletingDestructor(DoNotInterruptAnimationHandler* object, unsigned 
 {
     object->DoNotInterruptAnimationHandler::~DoNotInterruptAnimationHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6153,11 +4947,6 @@ void* ScalarDeletingDestructor(DoNotInterruptAnimationHandler* object, unsigned 
 
 // @f4 0x140f856f0
 namespace ns_EjectShellCasingHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6184,10 +4973,7 @@ void* ScalarDeletingDestructor(EjectShellCasingHandler* object, unsigned int fla
 {
     object->EjectShellCasingHandler::~EjectShellCasingHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6195,11 +4981,6 @@ void* ScalarDeletingDestructor(EjectShellCasingHandler* object, unsigned int fla
 
 // @f4 0x140f85740
 namespace ns_EnableCharacterBumperHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6226,10 +5007,7 @@ void* ScalarDeletingDestructor(EnableCharacterBumperHandler* object, unsigned in
 {
     object->EnableCharacterBumperHandler::~EnableCharacterBumperHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6237,11 +5015,6 @@ void* ScalarDeletingDestructor(EnableCharacterBumperHandler* object, unsigned in
 
 // @f4 0x140f85790
 namespace ns_EnableCharacterPitchHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6268,10 +5041,7 @@ void* ScalarDeletingDestructor(EnableCharacterPitchHandler* object, unsigned int
 {
     object->EnableCharacterPitchHandler::~EnableCharacterPitchHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6279,11 +5049,6 @@ void* ScalarDeletingDestructor(EnableCharacterPitchHandler* object, unsigned int
 
 // @f4 0x140f857e0
 namespace ns_EnableCollisionHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6310,10 +5075,7 @@ void* ScalarDeletingDestructor(EnableCollisionHandler* object, unsigned int flag
 {
     object->EnableCollisionHandler::~EnableCollisionHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6321,11 +5083,6 @@ void* ScalarDeletingDestructor(EnableCollisionHandler* object, unsigned int flag
 
 // @f4 0x140f85830
 namespace ns_EndSummonAnimationHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6352,10 +5109,7 @@ void* ScalarDeletingDestructor(EndSummonAnimationHandler* object, unsigned int f
 {
     object->EndSummonAnimationHandler::~EndSummonAnimationHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6363,11 +5117,6 @@ void* ScalarDeletingDestructor(EndSummonAnimationHandler* object, unsigned int f
 
 // @f4 0x140f85880
 namespace ns_FaceEmotionalIdleHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6394,10 +5143,7 @@ void* ScalarDeletingDestructor(FaceEmotionalIdleHandler* object, unsigned int fl
 {
     object->FaceEmotionalIdleHandler::~FaceEmotionalIdleHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6405,11 +5151,6 @@ void* ScalarDeletingDestructor(FaceEmotionalIdleHandler* object, unsigned int fl
 
 // @f4 0x140f858d0
 namespace ns_FlightActionEndHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6436,10 +5177,7 @@ void* ScalarDeletingDestructor(FlightActionEndHandler* object, unsigned int flag
 {
     object->FlightActionEndHandler::~FlightActionEndHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6447,11 +5185,6 @@ void* ScalarDeletingDestructor(FlightActionEndHandler* object, unsigned int flag
 
 // @f4 0x140f85920
 namespace ns_FlightActionEntryEndHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6478,10 +5211,7 @@ void* ScalarDeletingDestructor(FlightActionEntryEndHandler* object, unsigned int
 {
     object->FlightActionEntryEndHandler::~FlightActionEntryEndHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6489,11 +5219,6 @@ void* ScalarDeletingDestructor(FlightActionEntryEndHandler* object, unsigned int
 
 // @f4 0x140f85970
 namespace ns_FlightActionGrabHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6520,10 +5245,7 @@ void* ScalarDeletingDestructor(FlightActionGrabHandler* object, unsigned int fla
 {
     object->FlightActionGrabHandler::~FlightActionGrabHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6531,11 +5253,6 @@ void* ScalarDeletingDestructor(FlightActionGrabHandler* object, unsigned int fla
 
 // @f4 0x140f859c0
 namespace ns_FlightActionHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6562,10 +5279,7 @@ void* ScalarDeletingDestructor(FlightActionHandler* object, unsigned int flags)
 {
     object->FlightActionHandler::~FlightActionHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6573,11 +5287,6 @@ void* ScalarDeletingDestructor(FlightActionHandler* object, unsigned int flags)
 
 // @f4 0x140f85a10
 namespace ns_FlightActionReleaseHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6604,10 +5313,7 @@ void* ScalarDeletingDestructor(FlightActionReleaseHandler* object, unsigned int 
 {
     object->FlightActionReleaseHandler::~FlightActionReleaseHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6615,11 +5321,6 @@ void* ScalarDeletingDestructor(FlightActionReleaseHandler* object, unsigned int 
 
 // @f4 0x140f85a60
 namespace ns_FlightCrashLandStartHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6646,10 +5347,7 @@ void* ScalarDeletingDestructor(FlightCrashLandStartHandler* object, unsigned int
 {
     object->FlightCrashLandStartHandler::~FlightCrashLandStartHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6657,11 +5355,6 @@ void* ScalarDeletingDestructor(FlightCrashLandStartHandler* object, unsigned int
 
 // @f4 0x140f85ab0
 namespace ns_FlightCruisingHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6688,10 +5381,7 @@ void* ScalarDeletingDestructor(FlightCruisingHandler* object, unsigned int flags
 {
     object->FlightCruisingHandler::~FlightCruisingHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6699,11 +5389,6 @@ void* ScalarDeletingDestructor(FlightCruisingHandler* object, unsigned int flags
 
 // @f4 0x140f85b00
 namespace ns_FlightHoveringHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6730,10 +5415,7 @@ void* ScalarDeletingDestructor(FlightHoveringHandler* object, unsigned int flags
 {
     object->FlightHoveringHandler::~FlightHoveringHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6741,11 +5423,6 @@ void* ScalarDeletingDestructor(FlightHoveringHandler* object, unsigned int flags
 
 // @f4 0x140f85b50
 namespace ns_FlightLandEndHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6772,10 +5449,7 @@ void* ScalarDeletingDestructor(FlightLandEndHandler* object, unsigned int flags)
 {
     object->FlightLandEndHandler::~FlightLandEndHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6783,11 +5457,6 @@ void* ScalarDeletingDestructor(FlightLandEndHandler* object, unsigned int flags)
 
 // @f4 0x140f85ba0
 namespace ns_FlightLandHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6814,10 +5483,7 @@ void* ScalarDeletingDestructor(FlightLandHandler* object, unsigned int flags)
 {
     object->FlightLandHandler::~FlightLandHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6825,11 +5491,6 @@ void* ScalarDeletingDestructor(FlightLandHandler* object, unsigned int flags)
 
 // @f4 0x140f85bf0
 namespace ns_FlightLandingHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6856,10 +5517,7 @@ void* ScalarDeletingDestructor(FlightLandingHandler* object, unsigned int flags)
 {
     object->FlightLandingHandler::~FlightLandingHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6867,11 +5525,6 @@ void* ScalarDeletingDestructor(FlightLandingHandler* object, unsigned int flags)
 
 // @f4 0x140f85c40
 namespace ns_FlightPerchingHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6898,10 +5551,7 @@ void* ScalarDeletingDestructor(FlightPerchingHandler* object, unsigned int flags
 {
     object->FlightPerchingHandler::~FlightPerchingHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6909,11 +5559,6 @@ void* ScalarDeletingDestructor(FlightPerchingHandler* object, unsigned int flags
 
 // @f4 0x140f85c90
 namespace ns_FlightTakeOffHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6940,10 +5585,7 @@ void* ScalarDeletingDestructor(FlightTakeOffHandler* object, unsigned int flags)
 {
     object->FlightTakeOffHandler::~FlightTakeOffHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6951,11 +5593,6 @@ void* ScalarDeletingDestructor(FlightTakeOffHandler* object, unsigned int flags)
 
 // @f4 0x140f85ce0
 namespace ns_GetUpEndHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -6982,10 +5619,7 @@ void* ScalarDeletingDestructor(GetUpEndHandler* object, unsigned int flags)
 {
     object->GetUpEndHandler::~GetUpEndHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6993,11 +5627,6 @@ void* ScalarDeletingDestructor(GetUpEndHandler* object, unsigned int flags)
 
 // @f4 0x140f85d30
 namespace ns_GetUpStartHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7024,10 +5653,7 @@ void* ScalarDeletingDestructor(GetUpStartHandler* object, unsigned int flags)
 {
     object->GetUpStartHandler::~GetUpStartHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7035,11 +5661,6 @@ void* ScalarDeletingDestructor(GetUpStartHandler* object, unsigned int flags)
 
 // @f4 0x140f85d80
 namespace ns_GunDownStateChangeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7066,10 +5687,7 @@ void* ScalarDeletingDestructor(GunDownStateChangeHandler* object, unsigned int f
 {
     object->GunDownStateChangeHandler::~GunDownStateChangeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7077,11 +5695,6 @@ void* ScalarDeletingDestructor(GunDownStateChangeHandler* object, unsigned int f
 
 // @f4 0x140f85dd0
 namespace ns_HeadTrackingOffHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7108,10 +5721,7 @@ void* ScalarDeletingDestructor(HeadTrackingOffHandler* object, unsigned int flag
 {
     object->HeadTrackingOffHandler::~HeadTrackingOffHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7119,11 +5729,6 @@ void* ScalarDeletingDestructor(HeadTrackingOffHandler* object, unsigned int flag
 
 // @f4 0x140f85e20
 namespace ns_HeadTrackingOnHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7150,10 +5755,7 @@ void* ScalarDeletingDestructor(HeadTrackingOnHandler* object, unsigned int flags
 {
     object->HeadTrackingOnHandler::~HeadTrackingOnHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7161,11 +5763,6 @@ void* ScalarDeletingDestructor(HeadTrackingOnHandler* object, unsigned int flags
 
 // @f4 0x140f85e70
 namespace ns_HeadTrackingRotationOffHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7192,10 +5789,7 @@ void* ScalarDeletingDestructor(HeadTrackingRotationOffHandler* object, unsigned 
 {
     object->HeadTrackingRotationOffHandler::~HeadTrackingRotationOffHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7203,11 +5797,6 @@ void* ScalarDeletingDestructor(HeadTrackingRotationOffHandler* object, unsigned 
 
 // @f4 0x140f85ec0
 namespace ns_HeadTrackingRotationOnHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7234,10 +5823,7 @@ void* ScalarDeletingDestructor(HeadTrackingRotationOnHandler* object, unsigned i
 {
     object->HeadTrackingRotationOnHandler::~HeadTrackingRotationOnHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7245,11 +5831,6 @@ void* ScalarDeletingDestructor(HeadTrackingRotationOnHandler* object, unsigned i
 
 // @f4 0x140f85f10
 namespace ns_HitFrameHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7276,10 +5857,7 @@ void* ScalarDeletingDestructor(HitFrameHandler* object, unsigned int flags)
 {
     object->HitFrameHandler::~HitFrameHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7287,11 +5865,6 @@ void* ScalarDeletingDestructor(HitFrameHandler* object, unsigned int flags)
 
 // @f4 0x140f85f60
 namespace ns_HolotapeLoadedHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7318,10 +5891,7 @@ void* ScalarDeletingDestructor(HolotapeLoadedHandler* object, unsigned int flags
 {
     object->HolotapeLoadedHandler::~HolotapeLoadedHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7329,11 +5899,6 @@ void* ScalarDeletingDestructor(HolotapeLoadedHandler* object, unsigned int flags
 
 // @f4 0x140f85fb0
 namespace ns_IdleDialogueEnterHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7360,10 +5925,7 @@ void* ScalarDeletingDestructor(IdleDialogueEnterHandler* object, unsigned int fl
 {
     object->IdleDialogueEnterHandler::~IdleDialogueEnterHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7371,11 +5933,6 @@ void* ScalarDeletingDestructor(IdleDialogueEnterHandler* object, unsigned int fl
 
 // @f4 0x140f86000
 namespace ns_IdleDialogueExitHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7402,10 +5959,7 @@ void* ScalarDeletingDestructor(IdleDialogueExitHandler* object, unsigned int fla
 {
     object->IdleDialogueExitHandler::~IdleDialogueExitHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7413,11 +5967,6 @@ void* ScalarDeletingDestructor(IdleDialogueExitHandler* object, unsigned int fla
 
 // @f4 0x140f86050
 namespace ns_IdleFlavorHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7444,10 +5993,7 @@ void* ScalarDeletingDestructor(IdleFlavorHandler* object, unsigned int flags)
 {
     object->IdleFlavorHandler::~IdleFlavorHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7465,13 +6011,6 @@ struct IHandlerFunctor
     IHandlerFunctor* InterruptCastHandler_scalar_deleting_dtor(uint32_t flags);
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 template <>
 IHandlerFunctor<Actor, BSFixedString>*
 IHandlerFunctor<Actor, BSFixedString>::InterruptCastHandler_scalar_deleting_dtor(uint32_t flags)
@@ -7479,9 +6018,7 @@ IHandlerFunctor<Actor, BSFixedString>::InterruptCastHandler_scalar_deleting_dtor
     this->IHandlerFunctor::~IHandlerFunctor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7489,11 +6026,6 @@ IHandlerFunctor<Actor, BSFixedString>::InterruptCastHandler_scalar_deleting_dtor
 
 // @f4 0x140f860f0
 namespace ns_JumpAnimEventHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7520,10 +6052,7 @@ void* ScalarDeletingDestructor(JumpAnimEventHandler* object, unsigned int flags)
 {
     object->JumpAnimEventHandler::~JumpAnimEventHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7531,11 +6060,6 @@ void* ScalarDeletingDestructor(JumpAnimEventHandler* object, unsigned int flags)
 
 // @f4 0x140f86140
 namespace ns_KillActorHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7562,10 +6086,7 @@ void* ScalarDeletingDestructor(KillActorHandler* object, unsigned int flags)
 {
     object->KillActorHandler::~KillActorHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7573,11 +6094,6 @@ void* ScalarDeletingDestructor(KillActorHandler* object, unsigned int flags)
 
 // @f4 0x140f86190
 namespace ns_KillMoveEndHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7604,10 +6120,7 @@ void* ScalarDeletingDestructor(KillMoveEndHandler* object, unsigned int flags)
 {
     object->KillMoveEndHandler::~KillMoveEndHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7615,11 +6128,6 @@ void* ScalarDeletingDestructor(KillMoveEndHandler* object, unsigned int flags)
 
 // @f4 0x140f861e0
 namespace ns_KillMoveStartHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7646,10 +6154,7 @@ void* ScalarDeletingDestructor(KillMoveStartHandler* object, unsigned int flags)
 {
     object->KillMoveStartHandler::~KillMoveStartHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7657,11 +6162,6 @@ void* ScalarDeletingDestructor(KillMoveStartHandler* object, unsigned int flags)
 
 // @f4 0x140f86230
 namespace ns_KnockdownHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7688,10 +6188,7 @@ void* ScalarDeletingDestructor(KnockdownHandler* object, unsigned int flags)
 {
     object->KnockdownHandler::~KnockdownHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7699,11 +6196,6 @@ void* ScalarDeletingDestructor(KnockdownHandler* object, unsigned int flags)
 
 // @f4 0x140f86280
 namespace ns_KnockdownTargetHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7730,10 +6222,7 @@ void* ScalarDeletingDestructor(KnockdownTargetHandler* object, unsigned int flag
 {
     object->KnockdownTargetHandler::~KnockdownTargetHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7741,11 +6230,6 @@ void* ScalarDeletingDestructor(KnockdownTargetHandler* object, unsigned int flag
 
 // @f4 0x140f862d0
 namespace ns_LeftHandSpellCastHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7772,10 +6256,7 @@ void* ScalarDeletingDestructor(LeftHandSpellCastHandler* object, unsigned int fl
 {
     object->LeftHandSpellCastHandler::~LeftHandSpellCastHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7783,11 +6264,6 @@ void* ScalarDeletingDestructor(LeftHandSpellCastHandler* object, unsigned int fl
 
 // @f4 0x140f86320
 namespace ns_LeftHandSpellFireHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7814,10 +6290,7 @@ void* ScalarDeletingDestructor(LeftHandSpellFireHandler* object, unsigned int fl
 {
     object->LeftHandSpellFireHandler::~LeftHandSpellFireHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7825,11 +6298,6 @@ void* ScalarDeletingDestructor(LeftHandSpellFireHandler* object, unsigned int fl
 
 // @f4 0x140f86370
 namespace ns_LoopingActivateHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7856,10 +6324,7 @@ void* ScalarDeletingDestructor(LoopingActivateHandler* object, unsigned int flag
 {
     object->LoopingActivateHandler::~LoopingActivateHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7867,11 +6332,6 @@ void* ScalarDeletingDestructor(LoopingActivateHandler* object, unsigned int flag
 
 // @f4 0x140f863c0
 namespace ns_MotionDrivenHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7898,10 +6358,7 @@ void* ScalarDeletingDestructor(MotionDrivenHandler* object, unsigned int flags)
 {
     object->MotionDrivenHandler::~MotionDrivenHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7909,11 +6366,6 @@ void* ScalarDeletingDestructor(MotionDrivenHandler* object, unsigned int flags)
 
 // @f4 0x140f86410
 namespace ns_MountDismountEndHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7940,10 +6392,7 @@ void* ScalarDeletingDestructor(MountDismountEndHandler* object, unsigned int fla
 {
     object->MountDismountEndHandler::~MountDismountEndHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7951,11 +6400,6 @@ void* ScalarDeletingDestructor(MountDismountEndHandler* object, unsigned int fla
 
 // @f4 0x140f86460
 namespace ns_NPCAttachHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -7982,10 +6426,7 @@ void* ScalarDeletingDestructor(NPCAttachHandler* object, unsigned int flags)
 {
     object->NPCAttachHandler::~NPCAttachHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7993,11 +6434,6 @@ void* ScalarDeletingDestructor(NPCAttachHandler* object, unsigned int flags)
 
 // @f4 0x140f864b0
 namespace ns_NPCDetachHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8024,10 +6460,7 @@ void* ScalarDeletingDestructor(NPCDetachHandler* object, unsigned int flags)
 {
     object->NPCDetachHandler::~NPCDetachHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8035,11 +6468,6 @@ void* ScalarDeletingDestructor(NPCDetachHandler* object, unsigned int flags)
 
 // @f4 0x140f86500
 namespace ns_PairedAttackDialogueHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8066,10 +6494,7 @@ void* ScalarDeletingDestructor(PairedAttackDialogueHandler* object, unsigned int
 {
     object->PairedAttackDialogueHandler::~PairedAttackDialogueHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8077,11 +6502,6 @@ void* ScalarDeletingDestructor(PairedAttackDialogueHandler* object, unsigned int
 
 // @f4 0x140f86550
 namespace ns_PairedStopHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8108,10 +6528,7 @@ void* ScalarDeletingDestructor(PairedStopHandler* object, unsigned int flags)
 {
     object->PairedStopHandler::~PairedStopHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8119,11 +6536,6 @@ void* ScalarDeletingDestructor(PairedStopHandler* object, unsigned int flags)
 
 // @f4 0x140f865a0
 namespace ns_PerformActivationHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8150,10 +6562,7 @@ void* ScalarDeletingDestructor(PerformActivationHandler* object, unsigned int fl
 {
     object->PerformActivationHandler::~PerformActivationHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8161,11 +6570,6 @@ void* ScalarDeletingDestructor(PerformActivationHandler* object, unsigned int fl
 
 // @f4 0x140f865f0
 namespace ns_PickNewIdleHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8192,10 +6596,7 @@ void* ScalarDeletingDestructor(PickNewIdleHandler* object, unsigned int flags)
 {
     object->PickNewIdleHandler::~PickNewIdleHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8203,11 +6604,6 @@ void* ScalarDeletingDestructor(PickNewIdleHandler* object, unsigned int flags)
 
 // @f4 0x140f86640
 namespace ns_PipboyBootSequenceHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8234,10 +6630,7 @@ void* ScalarDeletingDestructor(PipboyBootSequenceHandler* object, unsigned int f
 {
     object->PipboyBootSequenceHandler::~PipboyBootSequenceHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8245,11 +6638,6 @@ void* ScalarDeletingDestructor(PipboyBootSequenceHandler* object, unsigned int f
 
 // @f4 0x140f86690
 namespace ns_PitchOverrideEndHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8276,10 +6664,7 @@ void* ScalarDeletingDestructor(PitchOverrideEndHandler* object, unsigned int fla
 {
     object->PitchOverrideEndHandler::~PitchOverrideEndHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8287,11 +6672,6 @@ void* ScalarDeletingDestructor(PitchOverrideEndHandler* object, unsigned int fla
 
 // @f4 0x140f866e0
 namespace ns_PitchOverrideStartHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8318,10 +6698,7 @@ void* ScalarDeletingDestructor(PitchOverrideStartHandler* object, unsigned int f
 {
     object->PitchOverrideStartHandler::~PitchOverrideStartHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8329,11 +6706,6 @@ void* ScalarDeletingDestructor(PitchOverrideStartHandler* object, unsigned int f
 
 // @f4 0x140f86730
 namespace ns_PlayerBedEnterHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8366,10 +6738,7 @@ void* ScalarDeletingDestructor(PlayerBedEnterHandler* object, unsigned int flags
 {
     object->PlayerBedEnterHandler::~PlayerBedEnterHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8377,11 +6746,6 @@ void* ScalarDeletingDestructor(PlayerBedEnterHandler* object, unsigned int flags
 
 // @f4 0x140f86780
 namespace ns_PlayerChairEnterHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8414,10 +6778,7 @@ void* ScalarDeletingDestructor(PlayerChairEnterHandler* object, unsigned int fla
 {
     object->PlayerChairEnterHandler::~PlayerChairEnterHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8425,11 +6786,6 @@ void* ScalarDeletingDestructor(PlayerChairEnterHandler* object, unsigned int fla
 
 // @f4 0x140f867d0
 namespace ns_PlayerFastEquipSoundHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8456,10 +6812,7 @@ void* ScalarDeletingDestructor(PlayerFastEquipSoundHandler* object, unsigned int
 {
     object->PlayerFastEquipSoundHandler::~PlayerFastEquipSoundHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8467,11 +6820,6 @@ void* ScalarDeletingDestructor(PlayerFastEquipSoundHandler* object, unsigned int
 
 // @f4 0x140f86820
 namespace ns_PlayerFurnitureExitHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8498,10 +6846,7 @@ void* ScalarDeletingDestructor(PlayerFurnitureExitHandler* object, unsigned int 
 {
     object->PlayerFurnitureExitHandler::~PlayerFurnitureExitHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8509,11 +6854,6 @@ void* ScalarDeletingDestructor(PlayerFurnitureExitHandler* object, unsigned int 
 
 // @f4 0x140f86870
 namespace ns_PlayerSightedStateChangeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8540,10 +6880,7 @@ void* ScalarDeletingDestructor(PlayerSightedStateChangeHandler* object, unsigned
 {
     object->PlayerSightedStateChangeHandler::~PlayerSightedStateChangeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8551,11 +6888,6 @@ void* ScalarDeletingDestructor(PlayerSightedStateChangeHandler* object, unsigned
 
 // @f4 0x140f868c0
 namespace ns_PlayerSneakStateChangeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8582,10 +6914,7 @@ void* ScalarDeletingDestructor(PlayerSneakStateChangeHandler* object, unsigned i
 {
     object->PlayerSneakStateChangeHandler::~PlayerSneakStateChangeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8593,11 +6922,6 @@ void* ScalarDeletingDestructor(PlayerSneakStateChangeHandler* object, unsigned i
 
 // @f4 0x140f86910
 namespace ns_PlayerTerminalEnterHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8624,10 +6948,7 @@ void* ScalarDeletingDestructor(PlayerTerminalEnterHandler* object, unsigned int 
 {
     object->PlayerTerminalEnterHandler::~PlayerTerminalEnterHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8635,11 +6956,6 @@ void* ScalarDeletingDestructor(PlayerTerminalEnterHandler* object, unsigned int 
 
 // @f4 0x140f86960
 namespace ns_RagdollAndGetUpHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8666,10 +6982,7 @@ void* ScalarDeletingDestructor(RagdollAndGetUpHandler* object, unsigned int flag
 {
     object->RagdollAndGetUpHandler::~RagdollAndGetUpHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8677,11 +6990,6 @@ void* ScalarDeletingDestructor(RagdollAndGetUpHandler* object, unsigned int flag
 
 // @f4 0x140f869b0
 namespace ns_RagdollStartHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8708,10 +7016,7 @@ void* ScalarDeletingDestructor(RagdollStartHandler* object, unsigned int flags)
 {
     object->RagdollStartHandler::~RagdollStartHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8719,11 +7024,6 @@ void* ScalarDeletingDestructor(RagdollStartHandler* object, unsigned int flags)
 
 // @f4 0x140f86a00
 namespace ns_ReadyStateChangeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8750,10 +7050,7 @@ void* ScalarDeletingDestructor(ReadyStateChangeHandler* object, unsigned int fla
 {
     object->ReadyStateChangeHandler::~ReadyStateChangeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8761,11 +7058,6 @@ void* ScalarDeletingDestructor(ReadyStateChangeHandler* object, unsigned int fla
 
 // @f4 0x140f86a50
 namespace ns_RecoilStopHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8792,10 +7084,7 @@ void* ScalarDeletingDestructor(RecoilStopHandler* object, unsigned int flags)
 {
     object->RecoilStopHandler::~RecoilStopHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8803,11 +7092,6 @@ void* ScalarDeletingDestructor(RecoilStopHandler* object, unsigned int flags)
 
 // @f4 0x140f86aa0
 namespace ns_ReevaluateGraphStateHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8834,10 +7118,7 @@ void* ScalarDeletingDestructor(ReevaluateGraphStateHandler* object, unsigned int
 {
     object->ReevaluateGraphStateHandler::~ReevaluateGraphStateHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8845,11 +7126,6 @@ void* ScalarDeletingDestructor(ReevaluateGraphStateHandler* object, unsigned int
 
 // @f4 0x140f86af0
 namespace ns_RelaxedStateChangeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8876,10 +7152,7 @@ void* ScalarDeletingDestructor(RelaxedStateChangeHandler* object, unsigned int f
 {
     object->RelaxedStateChangeHandler::~RelaxedStateChangeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8887,11 +7160,6 @@ void* ScalarDeletingDestructor(RelaxedStateChangeHandler* object, unsigned int f
 
 // @f4 0x140f86b40
 namespace ns_ReloadCompleteHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8918,10 +7186,7 @@ void* ScalarDeletingDestructor(ReloadCompleteHandler* object, unsigned int flags
 {
     object->ReloadCompleteHandler::~ReloadCompleteHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8929,11 +7194,6 @@ void* ScalarDeletingDestructor(ReloadCompleteHandler* object, unsigned int flags
 
 // @f4 0x140f86b90
 namespace ns_ReloadStateChangeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -8960,10 +7220,7 @@ void* ScalarDeletingDestructor(ReloadStateChangeHandler* object, unsigned int fl
 {
     object->ReloadStateChangeHandler::~ReloadStateChangeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8971,11 +7228,6 @@ void* ScalarDeletingDestructor(ReloadStateChangeHandler* object, unsigned int fl
 
 // @f4 0x140f86be0
 namespace ns_RemoveRagdollHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9002,10 +7254,7 @@ void* ScalarDeletingDestructor(RemoveRagdollHandler* object, unsigned int flags)
 {
     object->RemoveRagdollHandler::~RemoveRagdollHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9013,11 +7262,6 @@ void* ScalarDeletingDestructor(RemoveRagdollHandler* object, unsigned int flags)
 
 // @f4 0x140f86c30
 namespace ns_RightHandSpellCastHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9044,10 +7288,7 @@ void* ScalarDeletingDestructor(RightHandSpellCastHandler* object, unsigned int f
 {
     object->RightHandSpellCastHandler::~RightHandSpellCastHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9055,11 +7296,6 @@ void* ScalarDeletingDestructor(RightHandSpellCastHandler* object, unsigned int f
 
 // @f4 0x140f86c80
 namespace ns_RightHandSpellFireHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9086,10 +7322,7 @@ void* ScalarDeletingDestructor(RightHandSpellFireHandler* object, unsigned int f
 {
     object->RightHandSpellFireHandler::~RightHandSpellFireHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9097,11 +7330,6 @@ void* ScalarDeletingDestructor(RightHandSpellFireHandler* object, unsigned int f
 
 // @f4 0x140f86cd0
 namespace ns_SandManKillHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9128,10 +7356,7 @@ void* ScalarDeletingDestructor(SandManKillHandler* object, unsigned int flags)
 {
     object->SandManKillHandler::~SandManKillHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9139,11 +7364,6 @@ void* ScalarDeletingDestructor(SandManKillHandler* object, unsigned int flags)
 
 // @f4 0x140f86d20
 namespace ns_SightedStateChangeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9170,10 +7390,7 @@ void* ScalarDeletingDestructor(SightedStateChangeHandler* object, unsigned int f
 {
     object->SightedStateChangeHandler::~SightedStateChangeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9181,11 +7398,6 @@ void* ScalarDeletingDestructor(SightedStateChangeHandler* object, unsigned int f
 
 // @f4 0x140f86d70
 namespace ns_SneakStateChangeHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9212,10 +7424,7 @@ void* ScalarDeletingDestructor(SneakStateChangeHandler* object, unsigned int fla
 {
     object->SneakStateChangeHandler::~SneakStateChangeHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9223,11 +7432,6 @@ void* ScalarDeletingDestructor(SneakStateChangeHandler* object, unsigned int fla
 
 // @f4 0x140f86dc0
 namespace ns_StaggeredStopHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9254,10 +7458,7 @@ void* ScalarDeletingDestructor(StaggeredStopHandler* object, unsigned int flags)
 {
     object->StaggeredStopHandler::~StaggeredStopHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9265,11 +7466,6 @@ void* ScalarDeletingDestructor(StaggeredStopHandler* object, unsigned int flags)
 
 // @f4 0x140f86e10
 namespace ns_StartFloatingHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9296,10 +7492,7 @@ void* ScalarDeletingDestructor(StartFloatingHandler* object, unsigned int flags)
 {
     object->StartFloatingHandler::~StartFloatingHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9307,11 +7500,6 @@ void* ScalarDeletingDestructor(StartFloatingHandler* object, unsigned int flags)
 
 // @f4 0x140f86e60
 namespace ns_StartPCapVoiceHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9338,10 +7526,7 @@ void* ScalarDeletingDestructor(StartPCapVoiceHandler* object, unsigned int flags
 {
     object->StartPCapVoiceHandler::~StartPCapVoiceHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9351,19 +7536,10 @@ void* ScalarDeletingDestructor(StartPCapVoiceHandler* object, unsigned int flags
 namespace ns_StopFloatingHandler_scalar_deleting_dtor {
 class Actor;
 class BSFixedString;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
 
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 template<class Receiver, class Event>
@@ -9389,11 +7565,6 @@ template class IHandlerFunctor<Actor, BSFixedString>;
 
 // @f4 0x140f86f00
 namespace ns_StopMountCameraHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9420,10 +7591,7 @@ void* ScalarDeletingDestructor(StopMountCameraHandler* object, unsigned int flag
 {
     object->StopMountCameraHandler::~StopMountCameraHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9431,11 +7599,6 @@ void* ScalarDeletingDestructor(StopMountCameraHandler* object, unsigned int flag
 
 // @f4 0x140f86f50
 namespace ns_SyncDeferDeathHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9462,10 +7625,7 @@ void* ScalarDeletingDestructor(SyncDeferDeathHandler* object, unsigned int flags
 {
     object->SyncDeferDeathHandler::~SyncDeferDeathHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9473,11 +7633,6 @@ void* ScalarDeletingDestructor(SyncDeferDeathHandler* object, unsigned int flags
 
 // @f4 0x140f86fa0
 namespace ns_SyncEarlyExitHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9504,10 +7659,7 @@ void* ScalarDeletingDestructor(SyncEarlyExitHandler* object, unsigned int flags)
 {
     object->SyncEarlyExitHandler::~SyncEarlyExitHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9515,11 +7667,6 @@ void* ScalarDeletingDestructor(SyncEarlyExitHandler* object, unsigned int flags)
 
 // @f4 0x140f86ff0
 namespace ns_UncullBoneHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9546,10 +7693,7 @@ void* ScalarDeletingDestructor(UncullBoneHandler* object, unsigned int flags)
 {
     object->UncullBoneHandler::~UncullBoneHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9557,11 +7701,6 @@ void* ScalarDeletingDestructor(UncullBoneHandler* object, unsigned int flags)
 
 // @f4 0x140f87040
 namespace ns_UncullFurnitureBoneHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9588,10 +7727,7 @@ void* ScalarDeletingDestructor(UncullFurnitureBoneHandler* object, unsigned int 
 {
     object->UncullFurnitureBoneHandler::~UncullFurnitureBoneHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9599,11 +7735,6 @@ void* ScalarDeletingDestructor(UncullFurnitureBoneHandler* object, unsigned int 
 
 // @f4 0x140f87090
 namespace ns_UncullWeaponsHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9630,10 +7761,7 @@ void* ScalarDeletingDestructor(UncullWeaponsHandler* object, unsigned int flags)
 {
     object->UncullWeaponsHandler::~UncullWeaponsHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9641,11 +7769,6 @@ void* ScalarDeletingDestructor(UncullWeaponsHandler* object, unsigned int flags)
 
 // @f4 0x140f870e0
 namespace ns_UpdateSightedHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9672,10 +7795,7 @@ void* ScalarDeletingDestructor(UpdateSightedHandler* object, unsigned int flags)
 {
     object->UpdateSightedHandler::~UpdateSightedHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9683,11 +7803,6 @@ void* ScalarDeletingDestructor(UpdateSightedHandler* object, unsigned int flags)
 
 // @f4 0x140f87130
 namespace ns_UseStealthBoyHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9714,10 +7829,7 @@ void* ScalarDeletingDestructor(UseStealthBoyHandler* object, unsigned int flags)
 {
     object->UseStealthBoyHandler::~UseStealthBoyHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9725,11 +7837,6 @@ void* ScalarDeletingDestructor(UseStealthBoyHandler* object, unsigned int flags)
 
 // @f4 0x140f87180
 namespace ns_UseStimpakHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9756,10 +7863,7 @@ void* ScalarDeletingDestructor(UseStimpakHandler* object, unsigned int flags)
 {
     object->UseStimpakHandler::~UseStimpakHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9767,11 +7871,6 @@ void* ScalarDeletingDestructor(UseStimpakHandler* object, unsigned int flags)
 
 // @f4 0x140f871d0
 namespace ns_VoiceSpellCastHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9798,10 +7897,7 @@ void* ScalarDeletingDestructor(VoiceSpellCastHandler* object, unsigned int flags
 {
     object->VoiceSpellCastHandler::~VoiceSpellCastHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9809,11 +7905,6 @@ void* ScalarDeletingDestructor(VoiceSpellCastHandler* object, unsigned int flags
 
 // @f4 0x140f87220
 namespace ns_VoiceSpellFireHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9840,10 +7931,7 @@ void* ScalarDeletingDestructor(VoiceSpellFireHandler* object, unsigned int flags
 {
     object->VoiceSpellFireHandler::~VoiceSpellFireHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9851,11 +7939,6 @@ void* ScalarDeletingDestructor(VoiceSpellFireHandler* object, unsigned int flags
 
 // @f4 0x140f87270
 namespace ns_WeaponAttachHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9882,10 +7965,7 @@ void* ScalarDeletingDestructor(WeaponAttachHandler* object, unsigned int flags)
 {
     object->WeaponAttachHandler::~WeaponAttachHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9893,11 +7973,6 @@ void* ScalarDeletingDestructor(WeaponAttachHandler* object, unsigned int flags)
 
 // @f4 0x140f872c0
 namespace ns_WeaponBeginDrawHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9924,10 +7999,7 @@ void* ScalarDeletingDestructor(WeaponBeginDrawHandler* object, unsigned int flag
 {
     object->WeaponBeginDrawHandler::~WeaponBeginDrawHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9935,11 +8007,6 @@ void* ScalarDeletingDestructor(WeaponBeginDrawHandler* object, unsigned int flag
 
 // @f4 0x140f87310
 namespace ns_WeaponBeginSheatheHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -9966,10 +8033,7 @@ void* ScalarDeletingDestructor(WeaponBeginSheatheHandler* object, unsigned int f
 {
     object->WeaponBeginSheatheHandler::~WeaponBeginSheatheHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9977,11 +8041,6 @@ void* ScalarDeletingDestructor(WeaponBeginSheatheHandler* object, unsigned int f
 
 // @f4 0x140f87360
 namespace ns_WeaponDetachHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -10008,10 +8067,7 @@ void* ScalarDeletingDestructor(WeaponDetachHandler* object, unsigned int flags)
 {
     object->WeaponDetachHandler::~WeaponDetachHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -10019,11 +8075,6 @@ void* ScalarDeletingDestructor(WeaponDetachHandler* object, unsigned int flags)
 
 // @f4 0x140f873b0
 namespace ns_WeaponDrawHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -10050,10 +8101,7 @@ void* ScalarDeletingDestructor(WeaponDrawHandler* object, unsigned int flags)
 {
     object->WeaponDrawHandler::~WeaponDrawHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -10061,11 +8109,6 @@ void* ScalarDeletingDestructor(WeaponDrawHandler* object, unsigned int flags)
 
 // @f4 0x140f87400
 namespace ns_WeaponFireHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -10092,10 +8135,7 @@ void* ScalarDeletingDestructor(WeaponFireHandler* object, unsigned int flags)
 {
     object->WeaponFireHandler::~WeaponFireHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -10103,11 +8143,6 @@ void* ScalarDeletingDestructor(WeaponFireHandler* object, unsigned int flags)
 
 // @f4 0x140f87450
 namespace ns_WeaponSheatheHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -10134,10 +8169,7 @@ void* ScalarDeletingDestructor(WeaponSheatheHandler* object, unsigned int flags)
 {
     object->WeaponSheatheHandler::~WeaponSheatheHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -10145,11 +8177,6 @@ void* ScalarDeletingDestructor(WeaponSheatheHandler* object, unsigned int flags)
 
 // @f4 0x140f874a0
 namespace ns_WeaponSwingHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -10176,10 +8203,7 @@ void* ScalarDeletingDestructor(WeaponSwingHandler* object, unsigned int flags)
 {
     object->WeaponSwingHandler::~WeaponSwingHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -10187,30 +8211,19 @@ void* ScalarDeletingDestructor(WeaponSwingHandler* object, unsigned int flags)
 
 // @f4 0x140f874f0
 namespace ns_ZeroPitchHandler_scalar_deleting_dtor {
-struct MemoryManager;
-
 struct ZeroPitchHandler
 {
     const void* vtable;
 };
 
 extern const void* IHandlerFunctor_Actor_BSFixedString_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 ZeroPitchHandler* ZeroPitchHandler_scalar_deleting_dtor(ZeroPitchHandler* handler, uint32_t destructionFlags)
 {
     handler->vtable = IHandlerFunctor_Actor_BSFixedString_vftable;
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, handler, false);
+        MemoryManager::Instance().Deallocate(handler, false);
     }
     return handler;
 }
@@ -10243,12 +8256,7 @@ void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(EventBinding* bind
 
 // @f4 0x140f875b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ActionActivateDoneHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char ActionActivateDoneHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10258,10 +8266,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_ActionActivateDoneHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &ActionActivateDoneHandler_vftable;
@@ -10273,12 +8278,7 @@ Handler* BSTDerivedCreator_Create_ActionActivateDoneHandler()
 
 // @f4 0x140f87610  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AddRagdollHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AddRagdollHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10288,10 +8288,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AddRagdollHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AddRagdollHandler_vftable;
@@ -10303,21 +8300,9 @@ Handler* BSTDerivedCreator_Create_AddRagdollHandler()
 
 // @f4 0x140f87670  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AlertStateChangeHandler {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class AlertStateChangeHandler
@@ -10339,12 +8324,7 @@ AlertStateChangeHandler* BSTDerivedCreator_Create_AlertStateChangeHandler()
 
 // @f4 0x140f876d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AllowRotationHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AllowRotationHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10354,10 +8334,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AllowRotationHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AllowRotationHandler_vftable;
@@ -10369,12 +8346,7 @@ Handler* BSTDerivedCreator_Create_AllowRotationHandler()
 
 // @f4 0x140f87730  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimatedCameraDeltaStartHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AnimatedCameraDeltaStartHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10384,10 +8356,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimatedCameraDeltaStartHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimatedCameraDeltaStartHandler_vftable;
@@ -10399,12 +8368,7 @@ Handler* BSTDerivedCreator_Create_AnimatedCameraDeltaStartHandler()
 
 // @f4 0x140f87790  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimatedCameraEndHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AnimatedCameraEndHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10414,10 +8378,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimatedCameraEndHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimatedCameraEndHandler_vftable;
@@ -10429,12 +8390,7 @@ Handler* BSTDerivedCreator_Create_AnimatedCameraEndHandler()
 
 // @f4 0x140f877f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimatedCameraStartHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AnimatedCameraStartHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10444,10 +8400,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimatedCameraStartHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimatedCameraStartHandler_vftable;
@@ -10459,12 +8412,7 @@ Handler* BSTDerivedCreator_Create_AnimatedCameraStartHandler()
 
 // @f4 0x140f87850  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimationDrivenHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AnimationDrivenHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10474,10 +8422,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimationDrivenHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimationDrivenHandler_vftable;
@@ -10489,12 +8434,7 @@ Handler* BSTDerivedCreator_Create_AnimationDrivenHandler()
 
 // @f4 0x140f878b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimationObjectDrawHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AnimationObjectDrawHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10504,10 +8444,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimationObjectDrawHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimationObjectDrawHandler_vftable;
@@ -10519,12 +8456,7 @@ Handler* BSTDerivedCreator_Create_AnimationObjectDrawHandler()
 
 // @f4 0x140f87910  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimationObjectLoadHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AnimationObjectLoadHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10534,10 +8466,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimationObjectLoadHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimationObjectLoadHandler_vftable;
@@ -10549,12 +8478,7 @@ Handler* BSTDerivedCreator_Create_AnimationObjectLoadHandler()
 
 // @f4 0x140f87970  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnticipateAttackHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AnticipateAttackHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10564,10 +8488,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnticipateAttackHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnticipateAttackHandler_vftable;
@@ -10579,12 +8500,7 @@ Handler* BSTDerivedCreator_Create_AnticipateAttackHandler()
 
 // @f4 0x140f879d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ArrowAttachHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char ArrowAttachHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10594,10 +8510,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_ArrowAttachHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &ArrowAttachHandler_vftable;
@@ -10609,12 +8522,7 @@ Handler* BSTDerivedCreator_Create_ArrowAttachHandler()
 
 // @f4 0x140f87a30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ArrowDetachHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char ArrowDetachHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10624,10 +8532,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_ArrowDetachHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &ArrowDetachHandler_vftable;
@@ -10639,12 +8544,7 @@ Handler* BSTDerivedCreator_Create_ArrowDetachHandler()
 
 // @f4 0x140f87a90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttachReferenceHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AttachReferenceHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10654,10 +8554,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttachReferenceHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttachReferenceHandler_vftable;
@@ -10669,12 +8566,7 @@ Handler* BSTDerivedCreator_Create_AttachReferenceHandler()
 
 // @f4 0x140f87af0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler0 {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AttackStateChangeHandler0_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10684,10 +8576,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStateChangeHandler0()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStateChangeHandler0_vftable;
@@ -10699,12 +8588,7 @@ Handler* BSTDerivedCreator_Create_AttackStateChangeHandler0()
 
 // @f4 0x140f87b50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler1 {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AttackStateChangeHandler1_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10714,10 +8598,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStateChangeHandler1()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStateChangeHandler1_vftable;
@@ -10729,12 +8610,6 @@ Handler* BSTDerivedCreator_Create_AttackStateChangeHandler1()
 
 // @f4 0x140f87bb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler2 {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 struct AttackStateChangeHandler2
 {
     virtual ~AttackStateChangeHandler2();
@@ -10744,21 +8619,14 @@ struct AttackStateChangeHandler2
 
 AttackStateChangeHandler2* BSTDerivedCreator_Create_AttackStateChangeHandler2()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(AttackStateChangeHandler2), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(AttackStateChangeHandler2), 0, false);
     return memory ? new (memory) AttackStateChangeHandler2 : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler2
 
 // @f4 0x140f87c10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler3 {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AttackStateChangeHandler3_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10768,10 +8636,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStateChangeHandler3()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStateChangeHandler3_vftable;
@@ -10783,12 +8648,7 @@ Handler* BSTDerivedCreator_Create_AttackStateChangeHandler3()
 
 // @f4 0x140f87c70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler4 {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AttackStateChangeHandler4_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10798,10 +8658,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStateChangeHandler4()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStateChangeHandler4_vftable;
@@ -10813,12 +8670,7 @@ Handler* BSTDerivedCreator_Create_AttackStateChangeHandler4()
 
 // @f4 0x140f87cd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AttackStateChangeHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10828,10 +8680,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStateChangeHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStateChangeHandler_vftable;
@@ -10843,12 +8692,7 @@ Handler* BSTDerivedCreator_Create_AttackStateChangeHandler()
 
 // @f4 0x140f87d30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackStopHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AttackStopHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10858,10 +8702,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStopHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStopHandler_vftable;
@@ -10873,12 +8714,7 @@ Handler* BSTDerivedCreator_Create_AttackStopHandler()
 
 // @f4 0x140f87d90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackWinEndHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AttackWinEndHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10888,10 +8724,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackWinEndHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackWinEndHandler_vftable;
@@ -10903,12 +8736,7 @@ Handler* BSTDerivedCreator_Create_AttackWinEndHandler()
 
 // @f4 0x140f87df0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AttackWinStartHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AttackWinStartHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10918,10 +8746,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackWinStartHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackWinStartHandler_vftable;
@@ -10933,12 +8758,7 @@ Handler* BSTDerivedCreator_Create_AttackWinStartHandler()
 
 // @f4 0x140f87e50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AwakeSoundFadeHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AwakeSoundFadeHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10948,10 +8768,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AwakeSoundFadeHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AwakeSoundFadeHandler_vftable;
@@ -10963,12 +8780,7 @@ Handler* BSTDerivedCreator_Create_AwakeSoundFadeHandler()
 
 // @f4 0x140f87eb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AwakeSoundPauseHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AwakeSoundPauseHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -10978,10 +8790,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AwakeSoundPauseHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AwakeSoundPauseHandler_vftable;
@@ -10993,12 +8802,7 @@ Handler* BSTDerivedCreator_Create_AwakeSoundPauseHandler()
 
 // @f4 0x140f87f10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AwakeSoundResumeHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char AwakeSoundResumeHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -11008,10 +8812,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AwakeSoundResumeHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AwakeSoundResumeHandler_vftable;
@@ -11023,20 +8824,10 @@ Handler* BSTDerivedCreator_Create_AwakeSoundResumeHandler()
 
 // @f4 0x140f87f70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AwakeSoundStopHandler {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class Actor;
@@ -11079,12 +8870,7 @@ IHandlerFunctor<Actor, BSFixedString>* AwakeSoundStopHandlerCreator::BSTDerivedC
 
 // @f4 0x140f87fd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BedEnterHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char BedEnterHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -11094,10 +8880,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_BedEnterHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &BedEnterHandler_vftable;
@@ -11109,12 +8892,7 @@ Handler* BSTDerivedCreator_Create_BedEnterHandler()
 
 // @f4 0x140f88030  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BedFurnitureExitHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char BedFurnitureExitHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -11124,10 +8902,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_BedFurnitureExitHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &BedFurnitureExitHandler_vftable;
@@ -11139,12 +8914,7 @@ Handler* BSTDerivedCreator_Create_BedFurnitureExitHandler()
 
 // @f4 0x140f88090  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BowDrawnHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char BowDrawnHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -11154,10 +8924,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_BowDrawnHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &BowDrawnHandler_vftable;
@@ -11169,12 +8936,7 @@ Handler* BSTDerivedCreator_Create_BowDrawnHandler()
 
 // @f4 0x140f880f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BowReleaseHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char BowReleaseHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -11184,10 +8946,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_BowReleaseHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &BowReleaseHandler_vftable;
@@ -11199,17 +8958,9 @@ Handler* BSTDerivedCreator_Create_BowReleaseHandler()
 
 // @f4 0x140f88150  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BowZoomStartHandler {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct __declspec(novtable) CameraInputHandler
@@ -11235,12 +8986,7 @@ BowZoomStartHandler* BSTDerivedCreator_Create_BowZoomStartHandler()
 
 // @f4 0x140f881b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BowZoomStopHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char BowZoomStopHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -11250,10 +8996,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_BowZoomStopHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &BowZoomStopHandler_vftable;
@@ -11265,12 +9008,7 @@ Handler* BSTDerivedCreator_Create_BowZoomStopHandler()
 
 // @f4 0x140f88210  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CameraOverrideStartHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char CameraOverrideStartHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -11280,10 +9018,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_CameraOverrideStartHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &CameraOverrideStartHandler_vftable;
@@ -11295,12 +9030,7 @@ Handler* BSTDerivedCreator_Create_CameraOverrideStartHandler()
 
 // @f4 0x140f88270  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CameraOverrideStopHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char CameraOverrideStopHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -11310,10 +9040,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_CameraOverrideStopHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &CameraOverrideStopHandler_vftable;
@@ -11325,12 +9052,7 @@ Handler* BSTDerivedCreator_Create_CameraOverrideStopHandler()
 
 // @f4 0x140f882d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CameraShakeHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char CameraShakeHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -11340,10 +9062,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_CameraShakeHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &CameraShakeHandler_vftable;
@@ -11366,18 +9085,9 @@ public:
     ChairEnterHandler() : count(0) {}
 };
 
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void* MemoryManager_Allocate(MemoryPool* pool, uint32_t size, uint32_t flags, uint32_t reserved);
-
-extern MemoryPool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 ChairEnterHandler* BSTDerivedCreator_Create_ChairEnterHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ChairEnterHandler), 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(ChairEnterHandler), 0, false);
     if (memory != NULL)
         return new (memory) ChairEnterHandler();
     return NULL;
@@ -11387,18 +9097,11 @@ ChairEnterHandler* BSTDerivedCreator_Create_ChairEnterHandler()
 // @f4 0x140f88390  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ChairFurnitureExitHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t ChairFurnitureExitHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_ChairFurnitureExitHandler(void) {
@@ -11415,18 +9118,11 @@ void* BSTDerivedCreator_Create_ChairFurnitureExitHandler(void) {
 // @f4 0x140f883f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CullFurnitureBoneHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t CullFurnitureBoneHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_CullFurnitureBoneHandler(void) {
@@ -11443,18 +9139,11 @@ void* BSTDerivedCreator_Create_CullFurnitureBoneHandler(void) {
 // @f4 0x140f88450  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CullWeaponsHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t CullWeaponsHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_CullWeaponsHandler(void) {
@@ -11471,18 +9160,11 @@ void* BSTDerivedCreator_Create_CullWeaponsHandler(void) {
 // @f4 0x140f884b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DeathEmoteHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t DeathEmoteHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_DeathEmoteHandler(void) {
@@ -11499,18 +9181,11 @@ void* BSTDerivedCreator_Create_DeathEmoteHandler(void) {
 // @f4 0x140f88510  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DeathStopHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t DeathStopHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_DeathStopHandler(void) {
@@ -11527,18 +9202,11 @@ void* BSTDerivedCreator_Create_DeathStopHandler(void) {
 // @f4 0x140f88570  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DesyncInteractionHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t DesyncInteractionHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_DesyncInteractionHandler(void) {
@@ -11555,18 +9223,11 @@ void* BSTDerivedCreator_Create_DesyncInteractionHandler(void) {
 // @f4 0x140f885d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DisableCharacterBumperHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t DisableCharacterBumperHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_DisableCharacterBumperHandler(void) {
@@ -11583,18 +9244,11 @@ void* BSTDerivedCreator_Create_DisableCharacterBumperHandler(void) {
 // @f4 0x140f88630  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DisableCharacterPitchHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t DisableCharacterPitchHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_DisableCharacterPitchHandler(void) {
@@ -11611,18 +9265,11 @@ void* BSTDerivedCreator_Create_DisableCharacterPitchHandler(void) {
 // @f4 0x140f88690  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DisableCollisionHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t DisableCollisionHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_DisableCollisionHandler(void) {
@@ -11639,18 +9286,11 @@ void* BSTDerivedCreator_Create_DisableCollisionHandler(void) {
 // @f4 0x140f886f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_DoNotInterruptAnimationHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t DoNotInterruptAnimationHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_DoNotInterruptAnimationHandler(void) {
@@ -11667,18 +9307,11 @@ void* BSTDerivedCreator_Create_DoNotInterruptAnimationHandler(void) {
 // @f4 0x140f88750  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_EjectShellCasingHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t EjectShellCasingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_EjectShellCasingHandler(void) {
@@ -11695,18 +9328,11 @@ void* BSTDerivedCreator_Create_EjectShellCasingHandler(void) {
 // @f4 0x140f887b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_EnableCharacterBumperHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t EnableCharacterBumperHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_EnableCharacterBumperHandler(void) {
@@ -11723,18 +9349,11 @@ void* BSTDerivedCreator_Create_EnableCharacterBumperHandler(void) {
 // @f4 0x140f88810  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_EnableCharacterPitchHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t EnableCharacterPitchHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_EnableCharacterPitchHandler(void) {
@@ -11750,13 +9369,6 @@ void* BSTDerivedCreator_Create_EnableCharacterPitchHandler(void) {
 
 // @f4 0x140f88870  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_EnableCollisionHandler {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-// Initialises the heap the first time it is used.
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-
 template <class Owner, class Event>
 class IHandlerFunctor;
 
@@ -11787,9 +9399,7 @@ struct BSTDerivedCreator {
 template <>
 EnableCollisionHandler* BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BSFixedString> >::Create()  // src: RTTI
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(EnableCollisionHandler), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(EnableCollisionHandler), 0, false);
     return memory ? new (memory) EnableCollisionHandler() : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_EnableCollisionHandler
@@ -11797,18 +9407,11 @@ EnableCollisionHandler* BSTDerivedCreator<EnableCollisionHandler, IHandlerFuncto
 // @f4 0x140f888d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_EndSummonAnimationHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t EndSummonAnimationHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_EndSummonAnimationHandler(void) {
@@ -11824,20 +9427,6 @@ void* BSTDerivedCreator_Create_EndSummonAnimationHandler(void) {
 
 // @f4 0x140f88930  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FaceEmotionalIdleHandler {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 class Actor;
 class BSFixedString;
 
@@ -11849,7 +9438,7 @@ public:
 
     virtual void Unknown0() = 0;
 
-    void* operator new(size_t size) { return MemoryManager_Allocate(GetMemoryManager(), size, 0, false); }
+    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     uint32_t refCount;
 };
@@ -11881,18 +9470,11 @@ BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<Actor, BSFixedString
 // @f4 0x140f88990  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightActionEndHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t FlightActionEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_FlightActionEndHandler(void) {
@@ -11909,18 +9491,11 @@ void* BSTDerivedCreator_Create_FlightActionEndHandler(void) {
 // @f4 0x140f889f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightActionEntryEndHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t FlightActionEntryEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_FlightActionEntryEndHandler(void) {
@@ -11937,18 +9512,11 @@ void* BSTDerivedCreator_Create_FlightActionEntryEndHandler(void) {
 // @f4 0x140f88a50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightActionGrabHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t FlightActionGrabHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_FlightActionGrabHandler(void) {
@@ -11965,18 +9533,11 @@ void* BSTDerivedCreator_Create_FlightActionGrabHandler(void) {
 // @f4 0x140f88ab0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightActionHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t FlightActionHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_FlightActionHandler(void) {
@@ -11992,12 +9553,7 @@ void* BSTDerivedCreator_Create_FlightActionHandler(void) {
 
 // @f4 0x140f88b10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightActionReleaseHandler {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
 extern char FlightActionReleaseHandler_vftable;                 // ??_7FlightActionReleaseHandler@@6B@
-
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void* MemoryManager_Allocate(BSSpinLock*, int, int, int);
 
 // Allocated object: vtable + refcount (0x10 bytes).
 struct Handler {
@@ -12007,10 +9563,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_FlightActionReleaseHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Handler* p = (Handler*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
     if (p) {
         p->refcount = 0;
         p->vtbl = &FlightActionReleaseHandler_vftable;
@@ -12023,18 +9576,11 @@ Handler* BSTDerivedCreator_Create_FlightActionReleaseHandler()
 // @f4 0x140f88b70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightCrashLandStartHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t FlightCrashLandStartHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_FlightCrashLandStartHandler(void) {
@@ -12051,18 +9597,11 @@ void* BSTDerivedCreator_Create_FlightCrashLandStartHandler(void) {
 // @f4 0x140f88bd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightCruisingHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t FlightCruisingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_FlightCruisingHandler(void) {
@@ -12079,18 +9618,11 @@ void* BSTDerivedCreator_Create_FlightCruisingHandler(void) {
 // @f4 0x140f88c30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightHoveringHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t FlightHoveringHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_FlightHoveringHandler(void) {
@@ -12140,12 +9672,6 @@ void* BSTDerivedCreator_Create_FlightLandEndHandler()
 
 // @f4 0x140f88cf0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightLandHandler {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 class FlightLandHandler {
 public:
     virtual ~FlightLandHandler();
@@ -12157,10 +9683,7 @@ private:
 
 FlightLandHandler* BSTDerivedCreator_Create_FlightLandHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(FlightLandHandler), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(FlightLandHandler), 0, false);
     if (storage)
         return new (storage) FlightLandHandler;
     return nullptr;
@@ -12170,18 +9693,11 @@ FlightLandHandler* BSTDerivedCreator_Create_FlightLandHandler()
 // @f4 0x140f88d50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightLandingHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t FlightLandingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_FlightLandingHandler(void) {
@@ -12198,18 +9714,11 @@ void* BSTDerivedCreator_Create_FlightLandingHandler(void) {
 // @f4 0x140f88db0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightPerchingHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t FlightPerchingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_FlightPerchingHandler(void) {
@@ -12226,18 +9735,11 @@ void* BSTDerivedCreator_Create_FlightPerchingHandler(void) {
 // @f4 0x140f88e10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_FlightTakeOffHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t FlightTakeOffHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_FlightTakeOffHandler(void) {
@@ -12254,18 +9756,11 @@ void* BSTDerivedCreator_Create_FlightTakeOffHandler(void) {
 // @f4 0x140f88e70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_GetUpEndHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t GetUpEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_GetUpEndHandler(void) {
@@ -12282,18 +9777,11 @@ void* BSTDerivedCreator_Create_GetUpEndHandler(void) {
 // @f4 0x140f88ed0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_GetUpStartHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t GetUpStartHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_GetUpStartHandler(void) {
@@ -12310,18 +9798,11 @@ void* BSTDerivedCreator_Create_GetUpStartHandler(void) {
 // @f4 0x140f88f30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_GunDownStateChangeHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t GunDownStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_GunDownStateChangeHandler(void) {
@@ -12338,18 +9819,11 @@ void* BSTDerivedCreator_Create_GunDownStateChangeHandler(void) {
 // @f4 0x140f88f90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_HeadTrackingOffHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t HeadTrackingOffHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_HeadTrackingOffHandler(void) {
@@ -12368,10 +9842,6 @@ namespace ns_BSTDerivedCreator_Create_HeadTrackingOnHandler {
 // BSTDerivedCreator_Create_HeadTrackingOnHandler: virtual function slot 1 of ?$BSTDerivedCreator@VHeadTrackingOnHandler@@V?$IHandlerFunctor@VActor@@VBSFixedString@@.
 // Lazily initialises the shared heap, allocates an object, and stamps the HeadTrackingOnHandler vftable.
 // src: RTTI (??_7HeadTrackingOnHandler@@6B@ vftable reference)
-extern int32_t MemoryManager_Instance_uiinitFence;                 // global allocator initialisation state
-extern uint8_t MemoryManager_Instance_cbuffer;                 // global allocator storage
-extern void MemoryManager_UpdateInitState(void* a1, void* a2);
-extern void* MemoryManager_Allocate(void* allocator, size_t size, uint32_t a3, uint32_t a4);
 extern void* HeadTrackingOnHandler_vftable;                   // ??_7HeadTrackingOnHandler@@6B@
 
 // The handler is a 16-byte object: vtable pointer at +0x00, one dword at +0x08.
@@ -12382,10 +9852,7 @@ struct HeadTrackingOnHandler {
 
 void* BSTDerivedCreator_Create_HeadTrackingOnHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* object = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    void* object = MemoryManager::Instance().Allocate(0x10, 0, false);
     if (object) {
         HeadTrackingOnHandler* p = (HeadTrackingOnHandler*)object;
         p->vtable = &HeadTrackingOnHandler_vftable;
@@ -12399,18 +9866,11 @@ void* BSTDerivedCreator_Create_HeadTrackingOnHandler()
 // @f4 0x140f89050  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_HeadTrackingRotationOffHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t HeadTrackingRotationOffHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_HeadTrackingRotationOffHandler(void) {
@@ -12427,18 +9887,11 @@ void* BSTDerivedCreator_Create_HeadTrackingRotationOffHandler(void) {
 // @f4 0x140f890b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_HeadTrackingRotationOnHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t HeadTrackingRotationOnHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_HeadTrackingRotationOnHandler(void) {
@@ -12455,18 +9908,11 @@ void* BSTDerivedCreator_Create_HeadTrackingRotationOnHandler(void) {
 // @f4 0x140f89110  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_HitFrameHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t HitFrameHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_HitFrameHandler(void) {
@@ -12483,18 +9929,11 @@ void* BSTDerivedCreator_Create_HitFrameHandler(void) {
 // @f4 0x140f89170  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_HolotapeLoadedHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t HolotapeLoadedHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_HolotapeLoadedHandler(void) {
@@ -12511,18 +9950,11 @@ void* BSTDerivedCreator_Create_HolotapeLoadedHandler(void) {
 // @f4 0x140f891d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_IdleDialogueEnterHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t IdleDialogueEnterHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_IdleDialogueEnterHandler(void) {
@@ -12539,18 +9971,11 @@ void* BSTDerivedCreator_Create_IdleDialogueEnterHandler(void) {
 // @f4 0x140f89230  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_IdleDialogueExitHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t IdleDialogueExitHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_IdleDialogueExitHandler(void) {
@@ -12567,18 +9992,11 @@ void* BSTDerivedCreator_Create_IdleDialogueExitHandler(void) {
 // @f4 0x140f89290  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_IdleFlavorHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t IdleFlavorHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_IdleFlavorHandler(void) {
@@ -12595,18 +10013,11 @@ void* BSTDerivedCreator_Create_IdleFlavorHandler(void) {
 // @f4 0x140f892f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_InterruptCastHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t InterruptCastHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_InterruptCastHandler(void) {
@@ -12623,18 +10034,11 @@ void* BSTDerivedCreator_Create_InterruptCastHandler(void) {
 // @f4 0x140f89350  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_JumpAnimEventHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t JumpAnimEventHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_JumpAnimEventHandler(void) {
@@ -12651,18 +10055,11 @@ void* BSTDerivedCreator_Create_JumpAnimEventHandler(void) {
 // @f4 0x140f893b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_KillActorHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t KillActorHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_KillActorHandler(void) {
@@ -12679,18 +10076,11 @@ void* BSTDerivedCreator_Create_KillActorHandler(void) {
 // @f4 0x140f89410  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_KillMoveEndHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t KillMoveEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_KillMoveEndHandler(void) {
@@ -12707,18 +10097,11 @@ void* BSTDerivedCreator_Create_KillMoveEndHandler(void) {
 // @f4 0x140f89470  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_KillMoveStartHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t KillMoveStartHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_KillMoveStartHandler(void) {
@@ -12737,12 +10120,6 @@ namespace ns_BSTDerivedCreator_Create_KnockdownHandler {
 // vtable of KnockdownHandler (src: RTTI)
 extern const void* const KnockdownHandler_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // IHandlerFunctor<Actor, BSFixedString> subclass for knockdown animation events.
 struct KnockdownHandler {
     const void* const* vtable; // 00
@@ -12752,10 +10129,8 @@ struct KnockdownHandler {
 // src: RTTI BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedString>> (creates one handler)
 KnockdownHandler* CreateKnockdownHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     KnockdownHandler* handler =
-        static_cast<KnockdownHandler*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(KnockdownHandler), 0, false));
+        static_cast<KnockdownHandler*>(MemoryManager::Instance().Allocate(sizeof(KnockdownHandler), 0, false));
     if (handler) {
         handler->refCount = 0;
         handler->vtable = KnockdownHandler_vftable;
@@ -12768,18 +10143,11 @@ KnockdownHandler* CreateKnockdownHandler()
 // @f4 0x140f89530  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_KnockdownTargetHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t KnockdownTargetHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_KnockdownTargetHandler(void) {
@@ -12796,18 +10164,11 @@ void* BSTDerivedCreator_Create_KnockdownTargetHandler(void) {
 // @f4 0x140f89590  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_LeftHandSpellCastHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t LeftHandSpellCastHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_LeftHandSpellCastHandler(void) {
@@ -12824,18 +10185,11 @@ void* BSTDerivedCreator_Create_LeftHandSpellCastHandler(void) {
 // @f4 0x140f895f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_LeftHandSpellFireHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t LeftHandSpellFireHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_LeftHandSpellFireHandler(void) {
@@ -12852,18 +10206,11 @@ void* BSTDerivedCreator_Create_LeftHandSpellFireHandler(void) {
 // @f4 0x140f89650  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_LoopingActivateHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t LoopingActivateHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_LoopingActivateHandler(void) {
@@ -12880,18 +10227,11 @@ void* BSTDerivedCreator_Create_LoopingActivateHandler(void) {
 // @f4 0x140f896b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MotionDrivenHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MotionDrivenHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_MotionDrivenHandler(void) {
@@ -12908,18 +10248,11 @@ void* BSTDerivedCreator_Create_MotionDrivenHandler(void) {
 // @f4 0x140f89710  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MountDismountEndHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MountDismountEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_MountDismountEndHandler(void) {
@@ -12936,18 +10269,11 @@ void* BSTDerivedCreator_Create_MountDismountEndHandler(void) {
 // @f4 0x140f89770  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_NPCAttachHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NPCAttachHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_NPCAttachHandler(void) {
@@ -12964,18 +10290,11 @@ void* BSTDerivedCreator_Create_NPCAttachHandler(void) {
 // @f4 0x140f897d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_NPCDetachHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NPCDetachHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_NPCDetachHandler(void) {
@@ -12992,18 +10311,11 @@ void* BSTDerivedCreator_Create_NPCDetachHandler(void) {
 // @f4 0x140f89830  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PairedAttackDialogueHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PairedAttackDialogueHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PairedAttackDialogueHandler(void) {
@@ -13020,18 +10332,11 @@ void* BSTDerivedCreator_Create_PairedAttackDialogueHandler(void) {
 // @f4 0x140f89890  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PairedStopHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PairedStopHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PairedStopHandler(void) {
@@ -13048,18 +10353,11 @@ void* BSTDerivedCreator_Create_PairedStopHandler(void) {
 // @f4 0x140f898f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PerformActivationHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PerformActivationHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PerformActivationHandler(void) {
@@ -13076,18 +10374,11 @@ void* BSTDerivedCreator_Create_PerformActivationHandler(void) {
 // @f4 0x140f89950  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PickNewIdleHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PickNewIdleHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PickNewIdleHandler(void) {
@@ -13104,18 +10395,11 @@ void* BSTDerivedCreator_Create_PickNewIdleHandler(void) {
 // @f4 0x140f899b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PipboyBootSequenceHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PipboyBootSequenceHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PipboyBootSequenceHandler(void) {
@@ -13132,18 +10416,11 @@ void* BSTDerivedCreator_Create_PipboyBootSequenceHandler(void) {
 // @f4 0x140f89a10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PitchOverrideEndHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PitchOverrideEndHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PitchOverrideEndHandler(void) {
@@ -13160,18 +10437,11 @@ void* BSTDerivedCreator_Create_PitchOverrideEndHandler(void) {
 // @f4 0x140f89a70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PitchOverrideStartHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PitchOverrideStartHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PitchOverrideStartHandler(void) {
@@ -13188,18 +10458,11 @@ void* BSTDerivedCreator_Create_PitchOverrideStartHandler(void) {
 // @f4 0x140f89ad0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerBedEnterHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PlayerBedEnterHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PlayerBedEnterHandler(void) {
@@ -13216,18 +10479,11 @@ void* BSTDerivedCreator_Create_PlayerBedEnterHandler(void) {
 // @f4 0x140f89b30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerChairEnterHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PlayerChairEnterHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PlayerChairEnterHandler(void) {
@@ -13244,18 +10500,11 @@ void* BSTDerivedCreator_Create_PlayerChairEnterHandler(void) {
 // @f4 0x140f89b90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerFastEquipSoundHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PlayerFastEquipSoundHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PlayerFastEquipSoundHandler(void) {
@@ -13272,18 +10521,11 @@ void* BSTDerivedCreator_Create_PlayerFastEquipSoundHandler(void) {
 // @f4 0x140f89bf0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerFurnitureExitHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PlayerFurnitureExitHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PlayerFurnitureExitHandler(void) {
@@ -13300,18 +10542,11 @@ void* BSTDerivedCreator_Create_PlayerFurnitureExitHandler(void) {
 // @f4 0x140f89c50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerSightedStateChangeHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PlayerSightedStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PlayerSightedStateChangeHandler(void) {
@@ -13328,18 +10563,11 @@ void* BSTDerivedCreator_Create_PlayerSightedStateChangeHandler(void) {
 // @f4 0x140f89cb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_PlayerSneakStateChangeHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t PlayerSneakStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PlayerSneakStateChangeHandler(void) {
@@ -13363,10 +10591,7 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_PlayerTerminalEnterHandler(void) {
@@ -13382,18 +10607,11 @@ void* BSTDerivedCreator_Create_PlayerTerminalEnterHandler(void) {
 // @f4 0x140f89d70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RagdollAndGetUpHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t RagdollAndGetUpHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_RagdollAndGetUpHandler(void) {
@@ -13410,18 +10628,11 @@ void* BSTDerivedCreator_Create_RagdollAndGetUpHandler(void) {
 // @f4 0x140f89dd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RagdollStartHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t RagdollStartHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_RagdollStartHandler(void) {
@@ -13438,18 +10649,11 @@ void* BSTDerivedCreator_Create_RagdollStartHandler(void) {
 // @f4 0x140f89e30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ReadyStateChangeHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t ReadyStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_ReadyStateChangeHandler(void) {
@@ -13466,18 +10670,11 @@ void* BSTDerivedCreator_Create_ReadyStateChangeHandler(void) {
 // @f4 0x140f89e90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RecoilStopHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t RecoilStopHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_RecoilStopHandler(void) {
@@ -13494,18 +10691,11 @@ void* BSTDerivedCreator_Create_RecoilStopHandler(void) {
 // @f4 0x140f89ef0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ReevaluateGraphStateHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t ReevaluateGraphStateHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_ReevaluateGraphStateHandler(void) {
@@ -13522,18 +10712,11 @@ void* BSTDerivedCreator_Create_ReevaluateGraphStateHandler(void) {
 // @f4 0x140f89f50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RelaxedStateChangeHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t RelaxedStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_RelaxedStateChangeHandler(void) {
@@ -13550,18 +10733,11 @@ void* BSTDerivedCreator_Create_RelaxedStateChangeHandler(void) {
 // @f4 0x140f89fb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ReloadCompleteHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t ReloadCompleteHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_ReloadCompleteHandler(void) {
@@ -13578,18 +10754,11 @@ void* BSTDerivedCreator_Create_ReloadCompleteHandler(void) {
 // @f4 0x140f8a010  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ReloadStateChangeHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t ReloadStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_ReloadStateChangeHandler(void) {
@@ -13606,18 +10775,11 @@ void* BSTDerivedCreator_Create_ReloadStateChangeHandler(void) {
 // @f4 0x140f8a070  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RemoveRagdollHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t RemoveRagdollHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_RemoveRagdollHandler(void) {
@@ -13634,18 +10796,11 @@ void* BSTDerivedCreator_Create_RemoveRagdollHandler(void) {
 // @f4 0x140f8a0d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RightHandSpellCastHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t RightHandSpellCastHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_RightHandSpellCastHandler(void) {
@@ -13662,18 +10817,11 @@ void* BSTDerivedCreator_Create_RightHandSpellCastHandler(void) {
 // @f4 0x140f8a130  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_RightHandSpellFireHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t RightHandSpellFireHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_RightHandSpellFireHandler(void) {
@@ -13690,18 +10838,11 @@ void* BSTDerivedCreator_Create_RightHandSpellFireHandler(void) {
 // @f4 0x140f8a190  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_SandManKillHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t SandManKillHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_SandManKillHandler(void) {
@@ -13718,18 +10859,11 @@ void* BSTDerivedCreator_Create_SandManKillHandler(void) {
 // @f4 0x140f8a1f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_SightedStateChangeHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t SightedStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_SightedStateChangeHandler(void) {
@@ -13746,18 +10880,11 @@ void* BSTDerivedCreator_Create_SightedStateChangeHandler(void) {
 // @f4 0x140f8a250  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_SneakStateChangeHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t SneakStateChangeHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_SneakStateChangeHandler(void) {
@@ -13774,18 +10901,11 @@ void* BSTDerivedCreator_Create_SneakStateChangeHandler(void) {
 // @f4 0x140f8a2b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_StaggeredStopHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t StaggeredStopHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_StaggeredStopHandler(void) {
@@ -13802,18 +10922,11 @@ void* BSTDerivedCreator_Create_StaggeredStopHandler(void) {
 // @f4 0x140f8a310  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_StartFloatingHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t StartFloatingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_StartFloatingHandler(void) {
@@ -13830,18 +10943,11 @@ void* BSTDerivedCreator_Create_StartFloatingHandler(void) {
 // @f4 0x140f8a370  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_StartPCapVoiceHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t StartPCapVoiceHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_StartPCapVoiceHandler(void) {
@@ -13858,18 +10964,11 @@ void* BSTDerivedCreator_Create_StartPCapVoiceHandler(void) {
 // @f4 0x140f8a3d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_StopFloatingHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t StopFloatingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_StopFloatingHandler(void) {
@@ -13886,18 +10985,11 @@ void* BSTDerivedCreator_Create_StopFloatingHandler(void) {
 // @f4 0x140f8a430  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_StopMountCameraHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t StopMountCameraHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_StopMountCameraHandler(void) {
@@ -13914,18 +11006,11 @@ void* BSTDerivedCreator_Create_StopMountCameraHandler(void) {
 // @f4 0x140f8a490  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_SyncDeferDeathHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t SyncDeferDeathHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_SyncDeferDeathHandler(void) {
@@ -13976,18 +11061,11 @@ void* BSTDerivedCreator_Create_SyncEarlyExitHandler()
 // @f4 0x140f8a550  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UncullBoneHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t UncullBoneHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_UncullBoneHandler(void) {
@@ -14003,12 +11081,6 @@ void* BSTDerivedCreator_Create_UncullBoneHandler(void) {
 
 // @f4 0x140f8a5b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UncullFurnitureBoneHandler {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 class UncullFurnitureBoneHandler {
 public:
     virtual ~UncullFurnitureBoneHandler();
@@ -14020,9 +11092,7 @@ private:
 
 UncullFurnitureBoneHandler* BSTDerivedCreator_Create_UncullFurnitureBoneHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(UncullFurnitureBoneHandler), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(UncullFurnitureBoneHandler), 0, false);
     if (storage)
         return new (storage) UncullFurnitureBoneHandler;
     return 0;
@@ -14032,18 +11102,11 @@ UncullFurnitureBoneHandler* BSTDerivedCreator_Create_UncullFurnitureBoneHandler(
 // @f4 0x140f8a610  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UncullWeaponsHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t UncullWeaponsHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_UncullWeaponsHandler(void) {
@@ -14060,18 +11123,11 @@ void* BSTDerivedCreator_Create_UncullWeaponsHandler(void) {
 // @f4 0x140f8a670  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UpdateSightedHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t UpdateSightedHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_UpdateSightedHandler(void) {
@@ -14088,18 +11144,11 @@ void* BSTDerivedCreator_Create_UpdateSightedHandler(void) {
 // @f4 0x140f8a6d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UseStealthBoyHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t UseStealthBoyHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_UseStealthBoyHandler(void) {
@@ -14115,13 +11164,7 @@ void* BSTDerivedCreator_Create_UseStealthBoyHandler(void) {
 
 // @f4 0x140f8a730  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_UseStimpakHandler {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* UseStimpakHandler_vftable[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 struct UseStimpakHandler
 {
@@ -14137,10 +11180,7 @@ struct UseStimpakHandler
 
 UseStimpakHandler* BSTDerivedCreator_Create_UseStimpakHandler()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(UseStimpakHandler), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(UseStimpakHandler), 0, false);
     return new (storage) UseStimpakHandler;
 }
 }   // namespace ns_BSTDerivedCreator_Create_UseStimpakHandler
@@ -14148,18 +11188,11 @@ UseStimpakHandler* BSTDerivedCreator_Create_UseStimpakHandler()
 // @f4 0x140f8a790  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_VoiceSpellCastHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t VoiceSpellCastHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_VoiceSpellCastHandler(void) {
@@ -14186,18 +11219,10 @@ public:
 
 inline VoiceSpellFireHandler::VoiceSpellFireHandler() : flags(0) {}
 
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* heap, const void* level);
-void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, uint32_t flags);
-
 // Allocates a block from the engine heap (the debug check reports an unexpected heap state first).  src: reasoned name
 inline void* AllocBlock(uint32_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Factory entry for the voice-spell fire handler.  src: RTTI (??_7VoiceSpellFireHandler@@6B@)
@@ -14215,18 +11240,11 @@ VoiceSpellFireHandler* createFireHandler()
 // @f4 0x140f8a850  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponAttachHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t WeaponAttachHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_WeaponAttachHandler(void) {
@@ -14243,18 +11261,11 @@ void* BSTDerivedCreator_Create_WeaponAttachHandler(void) {
 // @f4 0x140f8a8b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponBeginDrawHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t WeaponBeginDrawHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_WeaponBeginDrawHandler(void) {
@@ -14271,18 +11282,11 @@ void* BSTDerivedCreator_Create_WeaponBeginDrawHandler(void) {
 // @f4 0x140f8a910  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponBeginSheatheHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t WeaponBeginSheatheHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_WeaponBeginSheatheHandler(void) {
@@ -14299,18 +11303,11 @@ void* BSTDerivedCreator_Create_WeaponBeginSheatheHandler(void) {
 // @f4 0x140f8a970  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponDetachHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t WeaponDetachHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_WeaponDetachHandler(void) {
@@ -14327,18 +11324,11 @@ void* BSTDerivedCreator_Create_WeaponDetachHandler(void) {
 // @f4 0x140f8a9d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponDrawHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t WeaponDrawHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_WeaponDrawHandler(void) {
@@ -14355,18 +11345,11 @@ void* BSTDerivedCreator_Create_WeaponDrawHandler(void) {
 // @f4 0x140f8aa30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponFireHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t WeaponFireHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_WeaponFireHandler(void) {
@@ -14383,18 +11366,11 @@ void* BSTDerivedCreator_Create_WeaponFireHandler(void) {
 // @f4 0x140f8aa90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponSheatheHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t WeaponSheatheHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_WeaponSheatheHandler(void) {
@@ -14411,18 +11387,11 @@ void* BSTDerivedCreator_Create_WeaponSheatheHandler(void) {
 // @f4 0x140f8aaf0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_WeaponSwingHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t WeaponSwingHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_WeaponSwingHandler(void) {
@@ -14439,18 +11408,11 @@ void* BSTDerivedCreator_Create_WeaponSwingHandler(void) {
 // @f4 0x140f8ab50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_ZeroPitchHandler {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t ZeroPitchHandler_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 void* BSTDerivedCreator_Create_ZeroPitchHandler(void) {
@@ -14466,11 +11428,6 @@ void* BSTDerivedCreator_Create_ZeroPitchHandler(void) {
 
 // @f4 0x140f8abb0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_ActionActivateDoneHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ActionActivateDoneHandler;
 
 class Actor;
@@ -14499,11 +11456,6 @@ void Destroy(BSTDerivedCreator<ActionActivateDoneHandler, IHandlerFunctor<Actor,
 
 // @f4 0x140f8abd0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AddRagdollHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class AddRagdollHandler;
@@ -14532,11 +11484,6 @@ void Destroy(BSTDerivedCreator<AddRagdollHandler, IHandlerFunctor<Actor, BSFixed
 
 // @f4 0x140f8abf0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AlertStateChangeHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class AlertStateChangeHandler;
@@ -14565,11 +11512,6 @@ void Destroy(BSTDerivedCreator<AlertStateChangeHandler, IHandlerFunctor<Actor, B
 
 // @f4 0x140f8ac10  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AllowRotationHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class AllowRotationHandler;
@@ -14598,11 +11540,6 @@ void Destroy(BSTDerivedCreator<AllowRotationHandler, IHandlerFunctor<Actor, BSFi
 
 // @f4 0x140f8ac30  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraDeltaStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class AnimatedCameraDeltaStartHandler;
@@ -14631,11 +11568,6 @@ void Destroy(BSTDerivedCreator<AnimatedCameraDeltaStartHandler, IHandlerFunctor<
 
 // @f4 0x140f8ac50  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraEndHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class AnimatedCameraEndHandler;
@@ -14664,11 +11596,6 @@ void Destroy(BSTDerivedCreator<AnimatedCameraEndHandler, IHandlerFunctor<Actor, 
 
 // @f4 0x140f8ac70  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimatedCameraStartHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class AnimatedCameraStartHandler;
@@ -14697,11 +11624,6 @@ void Destroy(BSTDerivedCreator<AnimatedCameraStartHandler, IHandlerFunctor<Actor
 
 // @f4 0x140f8ac90  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimationDrivenHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class AnimationDrivenHandler;
@@ -14730,11 +11652,6 @@ void Destroy(BSTDerivedCreator<AnimationDrivenHandler, IHandlerFunctor<Actor, BS
 
 // @f4 0x140f8acb0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimationObjectDrawHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class AnimationObjectDrawHandler;
@@ -14763,11 +11680,6 @@ void Destroy(BSTDerivedCreator<AnimationObjectDrawHandler, IHandlerFunctor<Actor
 
 // @f4 0x140f8acd0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnimationObjectLoadHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class AnimationObjectLoadHandler;
@@ -14796,11 +11708,6 @@ void Destroy(BSTDerivedCreator<AnimationObjectLoadHandler, IHandlerFunctor<Actor
 
 // @f4 0x140f8acf0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_AnticipateAttackHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class AnticipateAttackHandler;
@@ -14829,11 +11736,6 @@ void Destroy(BSTDerivedCreator<AnticipateAttackHandler, IHandlerFunctor<Actor, B
 
 // @f4 0x140f8ad10  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_ArrowAttachHandler {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class ArrowAttachHandler;

@@ -266,14 +266,14 @@ void BSScript_StructTypeInfo_ConstructInstanceVars(uint64_t, uint64_t);
 
 void BSScript_Struct_Reset(Struct* self)
 {
-  uint32_t value1;
+  uint32_t variablesSize;
   int64_t value2;
   uint64_t value3;
 
   if (self->bConstructed) {
-    value1 = self->pType.pPtr->VariablesA.iSize;
-    if (value1 != 0) {
-      value3 = (uint64_t)value1;
+    variablesSize = self->pType.pPtr->VariablesA.iSize;
+    if (variablesSize != 0) {
+      value3 = (uint64_t)variablesSize;
       value2 = reinterpret_cast<int64_t>(self) + 0x20;
       do {
         BSScript_Variable_Cleanup((uint64_t)(value2));
@@ -300,18 +300,16 @@ uint64_t BSScript_Variable_Cleanup(uint64_t);
 
 void BSScript_Struct_DestructVariables(Struct* self)
 {
-    const uint8_t value61 = self->bConstructed;
-    if (value61 == 0) {
+    if (self->bConstructed == 0) {
         return;
     } else {
-        layout::BSScript_StructTypeInfo* value151 = self->pType.pPtr;
-        const uint32_t value191 = value151->VariablesA.iSize;
-        if (value191 == 0) {
+        const uint32_t uicount = self->pType.pPtr->VariablesA.iSize;
+        if (uicount == 0) {
             self->bConstructed = false;
             return;
         } else {
             uint64_t loopValue1 = reinterpret_cast<uint64_t>(self) + 0x20;
-            uint64_t loopValue2 = static_cast<uint64_t>(value191);
+            uint64_t loopValue2 = static_cast<uint64_t>(uicount);
             for (;;) {
                 BSScript_Variable_Cleanup(loopValue1);
                 loopValue1 = (loopValue1 + 16);
@@ -329,35 +327,17 @@ void BSScript_Struct_DestructVariables(Struct* self)
 }   // namespace ns_BSScript_Struct_DestructVariables
 
 // @f4 0x14271c670  bsscript/BSScriptStruct.cpp:361
-namespace BSScript
-{
-struct StructTypeInfo
-{
-    char pad0[0x30];
-    unsigned int VariablesA_iSize; // +0x30
-};
-}
-
-namespace BSScript
-{
-struct Struct
-{
-    char pad0[0x10];
-    uint64_t pType; // +0x10
-};
-}
-
 uint64_t BSScript_Variable_ClearIfRefTo(uint64_t, uint64_t);
 
 void BSScript_Struct_ClearCircularRefsToSelf(uint64_t self)
 {
-    const uint64_t value61 = reinterpret_cast<BSScript::Struct*>(self)->pType;
-    const uint32_t value131 = reinterpret_cast<BSScript::StructTypeInfo*>(value61)->VariablesA_iSize;
-    if (value131 == 0) {
+    const uint64_t type = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint32_t variablesSize = *reinterpret_cast<const uint32_t*>(type + 0x30);
+    if (variablesSize == 0) {
         return;
     } else {
         uint64_t loopValue1 = self + 0x20;
-        uint64_t loopValue2 = static_cast<uint64_t>(value131);
+        uint64_t loopValue2 = static_cast<uint64_t>(variablesSize);
         for (;;) {
             BSScript_Variable_ClearIfRefTo(loopValue1, self);
             loopValue1 = (loopValue1 + 16);
@@ -514,11 +494,6 @@ namespace ns_std_Func_class_Do_alloc_lambda_7f4e4e03 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_7f4e4e03;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -526,10 +501,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -556,8 +528,8 @@ struct ScriptArrayCallbackImpl_7f4e4e03 {
 void ThreadScrapFunction_7f4e4e03_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda3* _Val)
 {
     ThreadScrapSTLAllocator allocator;
-    void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_7f4e4e03));
-    function->impl = new (block) ScriptArrayCallbackImpl_7f4e4e03(*_Val);
+    void* _Vptr = allocator.allocate(sizeof(ScriptArrayCallbackImpl_7f4e4e03));
+    function->impl = new (_Vptr) ScriptArrayCallbackImpl_7f4e4e03(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_7f4e4e03
 
@@ -566,11 +538,6 @@ namespace ns_std_Func_class_Reset_alloc_lambda_7f4e4e03 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_7f4e4e03;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object is built with.
@@ -578,10 +545,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -616,18 +580,11 @@ void ThreadScrapFunction_7f4e4e03_ResetAlloc(ScriptArrayCallbackFunction* functi
 // @f4 0x14271cf60
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_7f4e4e03 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSFixedString[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_7f4e4e03(void** self, uint32_t flags) {
@@ -644,11 +601,6 @@ namespace ns_std_Func_impl_Copy_lambda_7f4e4e03 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_7f4e4e03;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
@@ -656,10 +608,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -699,11 +648,6 @@ namespace ns_std_Func_impl_Delete_this_lambda_7f4e4e03 {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
 struct BSTThreadScrapSTLAllocator
@@ -714,9 +658,7 @@ struct BSTThreadScrapSTLAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), block);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), block);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -793,11 +735,6 @@ namespace ns_std_Func_impl_Move_lambda_7f4e4e03 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_7f4e4e03;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
@@ -805,10 +742,7 @@ struct ThreadScrapSTLAllocator {
     ThreadScrapSTLAllocator() : unused(0) {}
     void* allocate(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -853,48 +787,29 @@ void* std_Func_impl_Target_type_lambda_7f4e4e03()
 }
 
 // @f4 0x14271d1a0  bscore/bstscrapstlallocator.h:105
-class MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 class ScrapHeap;
 class ScrapAllocator;
 
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
 void* BSTThreadScrapSTLAllocator_allocate_lambda_7f4e4e03(ScrapAllocator*, size_t aiCount, const void*)
 {
     const size_t uiallocSizeC = aiCount * 40;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     return ScrapHeap_Allocate(heap, uiallocSizeC, 8);
 }
 
 // @f4 0x14271d1f0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_7f4e4e03 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
 class ScrapAllocator;
 
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSTThreadScrapSTLAllocator_deallocate_lambda_7f4e4e03(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, apPointer);
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_7f4e4e03
@@ -981,8 +896,7 @@ extern unsigned __int64 uiTerminatorLenC;
 
 void init_BSScript_uiTerminatorLenC()
 {
-	unsigned __int64 v0 = uiEllipsisLenC + 2;
-	uiTerminatorLenC = v0;
+	uiTerminatorLenC = uiEllipsisLenC + 2;
 }
 
 // @f4 0x142c078e0

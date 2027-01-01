@@ -53,21 +53,14 @@ struct FastTravelCommandResult
 	unsigned __int64 FailureMessage_pString;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PipboyCommandResult_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 
 void FastTravelCommandResult_dtor(FastTravelCommandResult* apThis)
 {
 	unsigned __int64 u182 = apThis->FailureMessage_pString;
 	if (u182)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
+	MemoryManager::Instance().Deallocate((void*)u182, false);
 	apThis->FailureMessage_pString = 0;
 	apThis->pVtable = PipboyCommandResult_vftable;
 	return;
@@ -78,22 +71,14 @@ void FastTravelCommandResult_dtor(FastTravelCommandResult* apThis)
 
 // @f4 0x1409f8ef0
 namespace ns_FastTravelCommandResult_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void FastTravelCommandResult_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* FastTravelCommandResult_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     FastTravelCommandResult_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -101,13 +86,6 @@ void* FastTravelCommandResult_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1409f8f50
 namespace ns_PipboyCommandResult_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (PipboyCommandResult, vtable slot 0 is its scalar deleting destructor)
 class PipboyCommandResult
 {
@@ -121,9 +99,7 @@ void* PipboyCommandResult::PipboyCommandResult_scalar_deleting_dtor(unsigned int
 {
 	this->PipboyCommandResult::~PipboyCommandResult();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

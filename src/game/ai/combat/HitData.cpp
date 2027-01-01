@@ -249,27 +249,27 @@ void HitData_dtor(HitData* apArg1)
     BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(apArg1->spVATSCommand);
     if (apArg1->Weapon_spInstanceData != 0)
     {
-        TBO_InstanceData* value4 = apArg1->Weapon_spInstanceData;
+        TBO_InstanceData* instanceData = apArg1->Weapon_spInstanceData;
         if (_InterlockedDecrement((long*)&apArg1->Weapon_spInstanceData->uiRefCount) == 0)
         {
-            value4->vf0(1);
+            instanceData->vf0(1);
         }
     }
     if (apArg1->spAttackData != 0)
     {
-        BGSAttackData* value6 = apArg1->spAttackData;
+        BGSAttackData* oldAttackData = apArg1->spAttackData;
         if (_InterlockedDecrement((long*)&apArg1->spAttackData->m_uiRefCount) == 0)
         {
-            value6->DeleteThis();
+            oldAttackData->DeleteThis();
         }
     }
     if (apArg1->ImpactData_spColObj != 0)
     {
-        bhkNPCollisionObject* value8 = apArg1->ImpactData_spColObj;
+        bhkNPCollisionObject* oldColObj = apArg1->ImpactData_spColObj;
         long count2 = _InterlockedDecrement((long*)&apArg1->ImpactData_spColObj->m_uiRefCount);
         if (count2 == 0)
         {
-            value8->DeleteThis();
+            oldColObj->DeleteThis();
         }
     }
 }
@@ -1746,15 +1746,12 @@ uint32_t HitData_lambda_591cfa57_operator_call(lambda_591cfa57* self, TESForm* a
 {
     if (apwForm != 0) {
         if (static_cast<uint32_t>(auiValue) != 0) {
-            const uint8_t value1 = apwForm->cFormType;
-            if (value1 == 12) {
-                const uint64_t value2 = reinterpret_cast<uint64_t>(self->afDamageMultiplier);
-                const uint64_t value3 = reinterpret_cast<uint64_t>(self->apTarget);
-                const uint64_t value4 = TaskQueueInterface_pInstance;
-                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
-                const float value6 = *reinterpret_cast<const float*>(value2);
+            if (apwForm->cFormType == 12) {
+                const uint64_t taskQueueInterface = TaskQueueInterface_pInstance;
+                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self->apTarget);
+                const float value6 = *reinterpret_cast<const float*>(self->afDamageMultiplier);
                 const uint64_t value7 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apwForm) + 0x20);
-                TaskQueueInterface_QueueUpdateDestructibleObject(value4, value5, (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(auiValue)))) * value6), value7, 0);
+                TaskQueueInterface_QueueUpdateDestructibleObject(taskQueueInterface, value5, (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(auiValue)))) * value6), value7, 0);
                 return BSContainer::Continue;
             }
             return BSContainer::Continue;

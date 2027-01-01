@@ -70,38 +70,31 @@ extern uint64_t IRendererResourceManager_pInstance;
 void NiParticles_CopyMembers(NiParticles* self, NiParticles* pDest)
 {
     BSGeometry_CopyMembers();
-    const uint16_t value2 = self->sFarFadeBegin;
-    const uint64_t value3 = reinterpret_cast<uint64_t>(pDest->pRendererData);
-    pDest->sFarFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(value2));
-    const uint16_t value5 = self->sFarFadeEnd;
-    pDest->sFarFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(value5));
-    const uint16_t value7 = self->sNearFadeBegin;
-    pDest->sNearFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(value7));
-    const uint16_t value9 = self->sNearFadeEnd;
-    pDest->sNearFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(value9));
-    if (value3 == 0) {
+    const uint64_t destRendererData = reinterpret_cast<uint64_t>(pDest->pRendererData);
+    pDest->sFarFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(self->sFarFadeBegin));
+    pDest->sFarFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(self->sFarFadeEnd));
+    pDest->sNearFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(self->sNearFadeBegin));
+    pDest->sNearFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(self->sNearFadeEnd));
+    if (destRendererData == 0) {
         const uint64_t value11 = reinterpret_cast<uint64_t>(self->pRendererData);
         if (value11 == 0) {
             return;
         }
         const uint64_t value12 = IRendererResourceManager_pInstance;
-        const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value12)->IncRefParticleShape(value11);
         const uint64_t value15 = reinterpret_cast<uint64_t>(self->pRendererData);
         const uint64_t callResult3 = BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), value15);
         return;
     }
     const uint64_t value11 = IRendererResourceManager_pInstance;
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value11);
-    const uint64_t callResult2 = reinterpret_cast<IRendererResourceManager*>(value11)->DecRefParticleShape(value3);
+    const uint64_t callResult2 = reinterpret_cast<IRendererResourceManager*>(value11)->DecRefParticleShape(destRendererData);
     const uint64_t value14 = reinterpret_cast<uint64_t>(self->pRendererData);
     if (value14 == 0) {
         return;
     }
     const uint64_t value15 = IRendererResourceManager_pInstance;
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value15)->IncRefParticleShape(value14);
-    const uint64_t value18 = reinterpret_cast<uint64_t>(self->pRendererData);
-    BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), value18);
+    BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), reinterpret_cast<uint64_t>(self->pRendererData));
 }
 }   // namespace ns_NiParticles_CopyMembers
 
@@ -497,7 +490,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
-    virtual uint64_t Read(void* destination, uint32_t size);
+    virtual uint64_t DoWrite(void* destination, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -536,22 +529,22 @@ void NiParticles_SaveBinary(Record_141bb6d80* record, Loader_141bb6d80* loader)
 {
     BSGeometry_SaveBinary(record, loader);
     Stream_141bb6d80* stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sFarFadeBegin, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sFarFadeBegin, 2);
     stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sFarFadeEnd, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sFarFadeEnd, 2);
     stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sNearFadeBegin, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sNearFadeBegin, 2);
     stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sNearFadeEnd, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sNearFadeEnd, 2);
     loader->SaveLinkID(record->m_spModelData);
 }
 
 // @f4 0x141bb6e50  gamebryo/corelibs/nimain/NiParticles.cpp:163
-void BSGeometry_IsEqual();
+bool BSGeometry_IsEqual();
 
-void NiParticles_IsEqual(void)
+bool NiParticles_IsEqual(void)
 {
-    BSGeometry_IsEqual();
+    return BSGeometry_IsEqual();
 }
 
 // @f4 0x141bb6e60  gamebryo/corelibs/nimain/NiParticles.cpp:86

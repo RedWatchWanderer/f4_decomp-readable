@@ -1236,19 +1236,6 @@ public:
     const char* pData;  // 00
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // Smart pointer that releases its object when the last reference goes away.
 struct BSTSmartPointer_AnimationSpeedContour
 {
@@ -1306,7 +1293,7 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_AnimationSpeedContour(BSTScat
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
-            GetMemoryManager().Deallocate(storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -1348,17 +1335,17 @@ void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void*
 
 void NiBinaryStream::LoadStringHelper_BSStaticStringT_260(void* arString)
 {
-    uint8_t length = 0;
-    m_uiAbsoluteCurrentPos += Read(&length, 1);
-    if (!length)
+    uint8_t ucsize = 0;
+    m_uiAbsoluteCurrentPos += Read(&ucsize, 1);
+    if (!ucsize)
     {
         BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, "");
         return;
     }
     ScrapBuffer stringBuffer;
-    MemoryManager_AutoScrapBuffer_ctor_uint64(&stringBuffer, length, 8);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&stringBuffer, ucsize, 8);
     char* preadString = (char*)stringBuffer.pPtr;
-    uint32_t n = length;
+    uint32_t n = ucsize;
     m_uiAbsoluteCurrentPos += Read(preadString, n);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, preadString);
     MemoryManager_AutoScrapBuffer_dtor(&stringBuffer);
@@ -1574,18 +1561,18 @@ struct Cls {
 
 extern "C" void SaveStringHelper_BSFixedString(Cls* arStream, void* arStringC)
 {
-    uint8_t flag;
+    uint8_t ucsize;
     if (BSFixedString_QLength(arStringC)) {
-        flag = static_cast<uint8_t>(BSFixedString_QLength(arStringC) + 1);
+        ucsize = static_cast<uint8_t>(BSFixedString_QLength(arStringC) + 1);
     } else {
-        flag = 0;
+        ucsize = 0;
     }
     void** vtbl = arStream->vtbl;
-    uint64_t r = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(&flag, 1);
+    uint64_t r = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(&ucsize, 1);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(arStream) + 8) += r;
-    if (flag != 0) {
+    if (ucsize != 0) {
         void* p = BSFixedString_QString(arStringC);
-        uint64_t r2 = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(p, flag);
+        uint64_t r2 = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(p, ucsize);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(arStream) + 8) += r2;
     }
 }
@@ -2086,10 +2073,6 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_AnimationSpeedInformation_2(RefO
 
 // @f4 0x1416edc40
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_AnimationSpeedContour {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_AnimationSpeedContour(void* apArg1, int apArg2)
@@ -2098,11 +2081,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_AnimationSpeedContou
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2111,11 +2090,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_AnimationSpeedContou
 // @f4 0x1416edca0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 void BSFixedString_dtor(FixedString* string);
 
 struct AnimationSpeedContour
@@ -2148,9 +2122,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     BSFixedString_dtor(&name);
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2158,18 +2130,9 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x1416edd20
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_AnimationSpeedContour {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
-
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct AnimationSpeedContour;
@@ -2209,22 +2172,14 @@ BSTSmartPointer_AnimationSpeedContour* BSTSmartPointer_AnimationSpeedContour::BS
 
 // @f4 0x1416edd90
 namespace ns_AnimationSpeedContour_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void AnimationSpeedContour_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* AnimationSpeedContour_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     AnimationSpeedContour_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2334,22 +2289,22 @@ template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<AnimationSpeedConto
 
 // @f4 0x1416edfb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_float_AnimationSpeedInformationTypes_RequestedSpeed(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_float_AnimationSpeedInformationTypes_RequestedSpeed(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_float_AnimationSpeedInformationTypes_RequestedSpeed(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

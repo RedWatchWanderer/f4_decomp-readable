@@ -385,7 +385,7 @@ public:
     hkUint8 m_mid[0x8];
     hkUint8 m_flags;
     hkUint8 m_tail[0x87];
-    hkUint8 m_selfTransitionMode;
+    hkUint8 m_toGeneratorSelfTranstitionMode;
 
     void getChildren(int flags, hkArray<hkbNodeChildInfo>** outPtr);
 };
@@ -414,7 +414,7 @@ void hkbTransitionEffect::getChildren(int flags, hkArray<hkbNodeChildInfo>** chi
 
     static_cast<hkChildArray*>(*childrenInfo)->setSizeExact(1);
     (**childrenInfo)[0].m_node = m_toGenerator;
-    (**childrenInfo)[0].m_isSync = (m_selfTransitionMode == 2);
+    (**childrenInfo)[0].m_isSync = (m_toGeneratorSelfTranstitionMode == 2);
 
     if (m_fromGenerator != m_toGenerator) {
         static_cast<hkChildArray*>(*childrenInfo)->setSizeExact(2);

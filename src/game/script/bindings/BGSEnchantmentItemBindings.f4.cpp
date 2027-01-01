@@ -2,26 +2,9 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x1413bf410  game/script/bindings/BGSEnchantmentItemBindings.cpp:27
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern unsigned int MemoryManager_Instance_uiinitFence;   // its initialisation state (2 = ready)
-
-class MemoryManager
-{
-public:
-	__forceinline static MemoryManager& GetSingleton()
-	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		return MemoryManager_Instance_cbuffer;
-	}
-	void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-	static void UpdateInitState(char* apManager, unsigned int* apState);
-};
 
 // Files the thread's allocations under one memory context until the scope ends.
 struct ScopedMemoryContext
@@ -128,7 +111,7 @@ namespace BSScript
 		public:
 			virtual ~NativeFunctionBase();
 
-			static void* operator new(size_t auiSize) throw() { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+			static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			static void operator delete(void*) {}
 
 		protected:

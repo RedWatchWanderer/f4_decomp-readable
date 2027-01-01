@@ -153,13 +153,7 @@ uint64_t Scaleform_Render_Math2D_LinePointDistance_float(float, float, float, fl
 
 void Scaleform_Render_Math2D_LinePointDistance_TessVertex(TessVertex* v1, TessVertex* v2, TessVertex* v)
 {
-    const float value1 = v->y;
-    const float value2 = v->x;
-    const float value3 = v2->y;
-    const float value4 = v2->x;
-    const float value5 = v1->x;
-    const float value6 = v1->y;
-    Scaleform_Render_Math2D_LinePointDistance_float(value5, value6, value4, value3, value2, value1);
+    Scaleform_Render_Math2D_LinePointDistance_float(v1->x, v1->y, v2->x, v2->y, v->x, v->y);
 }
 }   // namespace ns_Scaleform_Render_Math2D_LinePointDistance_TessVertex
 
@@ -2062,8 +2056,8 @@ uint32_t Scaleform_Render_Tessellator_GetMeshTriangleCount_Table::Scaleform_Rend
 // @f4 0x1423731f0  Scaleform/render/Render_Tessellator.h:285
 uint32_t Scaleform_Render_Tessellator_GetMeshVertexCount(uint64_t self, uint64_t meshIdx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x378);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((static_cast<uint64_t>(static_cast<uint32_t>(meshIdx)) >> 4) * 8));
+    const uint64_t pages = *reinterpret_cast<const uint64_t*>(self + 0x378);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pages + ((static_cast<uint64_t>(static_cast<uint32_t>(meshIdx)) >> 4) * 8));
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(meshIdx) & 15)) * 0x1c) + 0x18);
     return value3;
 }
@@ -7252,16 +7246,10 @@ struct OuterEdgeType { EdgeAAType* edge; };   // the members used here
 
 bool Scaleform_Render_Tessellator_cmpOuterEdges(OuterEdgeType* a, OuterEdgeType* b)
 {
-    EdgeAAType* value1 = a->edge;
-    EdgeAAType* value2 = b->edge;
-    MonoVertexType* value3 = value1->cntVer;
-    MonoVertexType* value4 = value2->cntVer;
-    if (value3 != value4) {
-        return reinterpret_cast<uint64_t>(value3) < reinterpret_cast<uint64_t>(value4);
+    if (a->edge->cntVer != b->edge->cntVer) {
+        return reinterpret_cast<uint64_t>(a->edge->cntVer) < reinterpret_cast<uint64_t>(b->edge->cntVer);
     }
-    MonoVertexType* value5 = value2->rayVer;
-    MonoVertexType* value6 = value1->rayVer;
-    return reinterpret_cast<uint64_t>(value6) < reinterpret_cast<uint64_t>(value5);
+    return reinterpret_cast<uint64_t>(a->edge->rayVer) < reinterpret_cast<uint64_t>(b->edge->rayVer);
 }
 }   // namespace ns_Scaleform_Render_Tessellator_cmpOuterEdges
 
@@ -13906,9 +13894,9 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
     if (value1 != 0xffffffffu) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x2f8);
         if (value1 == (value2 - 1)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x2f8);
-            if (value3 != 0) {
-                *reinterpret_cast<uint64_t*>(self + 0x2f8) = (value3 - 1);
+            const uint64_t monoVerticesSize = *reinterpret_cast<const uint64_t*>(self + 0x2f8);
+            if (monoVerticesSize != 0) {
+                *reinterpret_cast<uint64_t*>(self + 0x2f8) = (monoVerticesSize - 1);
                 const uint32_t value5 = *reinterpret_cast<const uint32_t*>(m + 0xc);
                 const uint32_t value6 = *reinterpret_cast<const uint32_t*>(m + 0x10);
                 *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;

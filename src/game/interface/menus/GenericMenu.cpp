@@ -77,19 +77,16 @@ void GenericMenu_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = GenericMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = GenericMenu_vftable_BSInputEventUser;
-    uint8_t value1 = GenericMenu_bSkipPipboyDefaultClose_S;
-    if (value1 == 0) {
-        char* result2 = HUDMode_QPipboy();
-        SendHUDMessage_PopHudMode(result2);
+    if (GenericMenu_bSkipPipboyDefaultClose_S == 0) {
+        SendHUDMessage_PopHudMode(HUDMode_QPipboy());
     }
-    char* value5 = reinterpret_cast<char*&>(reinterpret_cast<GenericMenu*>(self)->pCompiler);
-    if (value5 != 0) {
-        ScriptCompiler_dtor(value5);
-        int value7 = MemoryManager_Instance_uiinitFence;
-        if (value7 != 2) {
+    char* oldCompiler =reinterpret_cast<char*&>(reinterpret_cast<GenericMenu*>(self)->pCompiler);
+    if (oldCompiler != 0) {
+        ScriptCompiler_dtor(oldCompiler);
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(oldCompiler, false);
     }
     GameMenuBase_dtor(self);
 }
@@ -110,10 +107,8 @@ extern uint8_t GenericMenu_bRendersOnGeometry;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GenericMenu_PreDisplay(GenericMenu* self)
 {
-    uint8_t value1 = GenericMenu_bRendersOnGeometry;
-    if (value1 != 0) {
-        uint8_t value2 = self->bInitGeometry;
-        if (value2 == 0) {
+    if (GenericMenu_bRendersOnGeometry != 0) {
+        if (self->bInitGeometry == 0) {
             self->bInitGeometry = true;
         }
     }

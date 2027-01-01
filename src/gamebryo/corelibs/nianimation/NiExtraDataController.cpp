@@ -248,16 +248,14 @@ void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkT
         typed1->m_spExtraData = 0;
         const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
         if (atomicValue381 == 0) {
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value181);
             reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
         }
     }
     NiTimeController_SetTarget(reinterpret_cast<uintptr_t>(typed1), pkTarget);
-    const uint64_t value611 = typed1->m_pkTarget;
-    if (value611 == 0) {
+    if (typed1->m_pkTarget == 0) {
         return;
     } else {
-        const uint64_t callResult741 = NiObjectNET_GetExtraData(value611, reinterpret_cast<uintptr_t>(typed1) + 0x50);
+        const uint64_t callResult741 = NiObjectNET_GetExtraData(typed1->m_pkTarget, reinterpret_cast<uintptr_t>(typed1) + 0x50);
         const uint64_t value791 = typed1->m_spExtraData;
         if (value791 == callResult741) {
             return;
@@ -273,7 +271,6 @@ void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkT
                 if (atomicValue1061 != 0) {
                     return;
                 } else {
-                    const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(value791);
                     reinterpret_cast<DispatchInterface_73*>(value791)->DeleteThis();
                     return;
                 }
@@ -424,7 +421,7 @@ struct NiTimeController
     float weightedLastTime;
     float scaledTime;
     bool updateScaledTime;
-    NiObjectNET* target;
+    NiStream* target;
     NiTimeController* next;
 };
 
@@ -434,18 +431,18 @@ struct NiFloatExtraDataController : NiTimeController
     BSFixedString m_kExtraDataName;
     NiExtraData* m_spExtraData;
 
-    void NiExtraDataController_PostLinkObject(NiObjectNET* object);
+    void NiExtraDataController_PostLinkObject(NiStream* kStream);
 };
 
-void NiObject_PostLinkObject(NiTimeController* controller, NiObjectNET* object);
+void NiObject_PostLinkObject(NiTimeController* controller, NiStream* object);
 NiExtraData* NiObjectNET_GetExtraData(NiObjectNET* object, const BSFixedString* name);
 
-void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiObjectNET* kStream)
+void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiStream* kStream)
 {
     NiObject_PostLinkObject(this, kStream);
     if (target)
     {
-        NiExtraData* replacement = NiObjectNET_GetExtraData(target, &m_kExtraDataName);
+        NiExtraData* replacement = NiObjectNET_GetExtraData(reinterpret_cast<NiObjectNET*>(target), &m_kExtraDataName);
         NiExtraData* previous = m_spExtraData;
         if (previous != replacement)
         {
@@ -717,11 +714,7 @@ struct NiInterpolator
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiExtraDataController_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* NiTimeController_dtor(void*);
 
@@ -740,20 +733,16 @@ void* NiExtraDataController_scalar_deleting_dtor(NiExtraDataController* apArg1, 
     BSFixedString_dtor(&apArg1->m50);
     if (apArg1->m_spInterpolator != 0)
     {
-        NiInterpolator* value4 = apArg1->m_spInterpolator;
+        NiInterpolator* oldInterpolator = apArg1->m_spInterpolator;
         if (_InterlockedDecrement((long*)&apArg1->m_spInterpolator->m_uiRefCount) == 0)
         {
-            value4->DeleteThis();
+            oldInterpolator->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

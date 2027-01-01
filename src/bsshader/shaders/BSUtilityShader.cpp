@@ -16,6 +16,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/BSRenderPass.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428ba060  bsshader/shaders/BSUtilityShader.cpp:71
 namespace ns_BSUtilityShader_ctor {
@@ -1018,11 +1019,6 @@ bool BSUtilityShader_lambda_25792863_helper_func_cdecl(void* aHandle)
 
 // @f4 0x1428bcca0
 namespace ns_BSUtilityShader_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BSUtilityShader (src: RTTI)
 struct BSUtilityShader {
     const void* const* vtable;
@@ -1045,9 +1041,7 @@ BSUtilityShader* BSUtilityShader_ScalarDeletingDestructor(BSUtilityShader* objec
     BSUtilityShader_pInstance = 0;
     BSShader_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

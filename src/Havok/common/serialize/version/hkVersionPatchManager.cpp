@@ -137,8 +137,8 @@ hkVersionPatchManager::~hkVersionPatchManager() throw()
     if (value != 0)
     {
         hkVersionPatchManager_UidFromClassVersion_dtor(value);
-        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(value, 0x40);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(value, 0x40);
     }
 }
 }   // namespace ns_hkVersionPatchManager_dtor
@@ -210,14 +210,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
-    void getUid();
+    unsigned __int64 getUid();
 };
 
-void hkVersionPatchManager_UidFromClassVersion_get(void*);
+unsigned __int64 hkVersionPatchManager_UidFromClassVersion_get(void*);
 
-void hkVersionPatchManager::getUid()
+unsigned __int64 hkVersionPatchManager::getUid()
 {
-    hkVersionPatchManager_UidFromClassVersion_get(m_uidFromClassVersion);
+    return hkVersionPatchManager_UidFromClassVersion_get(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getUid
 
@@ -229,14 +229,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
-    void getClassName();
+    const char* getClassName();
 };
 
-void hkVersionPatchManager_UidFromClassVersion_getName(void*);
+const char* hkVersionPatchManager_UidFromClassVersion_getName(void*);
 
-void hkVersionPatchManager::getClassName()
+const char* hkVersionPatchManager::getClassName()
 {
-    hkVersionPatchManager_UidFromClassVersion_getName(m_uidFromClassVersion);
+    return hkVersionPatchManager_UidFromClassVersion_getName(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getClassName
 
@@ -248,14 +248,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
-    void getClassVersion();
+    int getClassVersion();
 };
 
-void hkVersionPatchManager_UidFromClassVersion_getVersion(void*);
+int hkVersionPatchManager_UidFromClassVersion_getVersion(void*);
 
-void hkVersionPatchManager::getClassVersion()
+int hkVersionPatchManager::getClassVersion()
 {
-    hkVersionPatchManager_UidFromClassVersion_getVersion(m_uidFromClassVersion);
+    return hkVersionPatchManager_UidFromClassVersion_getVersion(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getClassVersion
 
@@ -1352,8 +1352,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkVersionPatchManager_UidFromClassVersion_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x40);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x40);
 }
 }   // namespace ns_hkVersionPatchManager_UidFromClassVersion_operator_new
 
@@ -1409,11 +1409,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkVersionPatchManager_UidFromClassVersion_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x40);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x40);
   }
 }
 }   // namespace ns_hkVersionPatchManager_UidFromClassVersion_operator_delete

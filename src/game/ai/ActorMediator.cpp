@@ -15,6 +15,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x140e20ea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMediator_lambda_3917b636_operator_call {
@@ -412,13 +413,6 @@ bool ActorMediator_lambda_7b8d9b5c_helper_func_cdecl(void* apArg)
 
 // @f4 0x140e21550
 namespace ns_ActorMediator_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-
 // src: RTTI (vtable ??_7?$BSTEventSink@UBSAnimationGraphEvent@@@@6B@)
 template <class Event>
 class BSTEventSink
@@ -442,9 +436,7 @@ class ActorMediator : public Singleton, public BSTEventSink<BSAnimationGraphEven
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* ActorMediator_scalar_deleting_dtor(uint32_t flags);

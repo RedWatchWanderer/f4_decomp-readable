@@ -20,6 +20,7 @@
 #include "layout/BGSTalkingActivator.h"
 #include "layout/TESObjectREFR.h"
 #include "types/BGSSaveFormBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x140305d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTalkingActivator_lambda_3917b636_operator_call {
@@ -370,8 +371,7 @@ void BGSTalkingActivator_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     if ((static_cast<uint8_t>((value2 >> 0x17)) & 1) == 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x148);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value3, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x148), 0);
 }
 
 // @f4 0x1403063e0  shared/tesforms/objects/BGSTalkingActivator.cpp:227
@@ -389,14 +389,13 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 void BGSTalkingActivator_LoadGame(layout::BGSTalkingActivator* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESObjectACTI_LoadGame();
-    const uint32_t value2 = apLoadGameBuffer->iChangeFlags.iFlags;
-    if ((static_cast<uint8_t>((value2 >> 0x17)) & 1) == 0) {
+    const uint32_t flags = apLoadGameBuffer->iChangeFlags.iFlags;
+    if ((static_cast<uint8_t>((flags >> 0x17)) & 1) == 0) {
         return;
     }
     uint32_t outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(reinterpret_cast<uint64_t>(apLoadGameBuffer), reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value5 = outputValue1;
-    const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
+    const uint64_t callResult3 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), 0);
     self->pTempRef = reinterpret_cast<TESObjectREFR*>(callResult4);
 }
@@ -692,10 +691,6 @@ ConcreteFormFactory<BGSTalkingActivator, 28>::~ConcreteFormFactory()
 // @f4 0x1403069d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -717,10 +712,7 @@ ConcreteFormFactory<BGSTalkingActivator, 28>* ConcreteFormFactory_BGSTalkingActi
 {
     object->ConcreteFormFactory<BGSTalkingActivator, 28>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -733,15 +725,6 @@ namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSTalkingActivator 
 // base factory cleanup and frees the factory when asked to.
 
 class BGSTalkingActivator;  // src: RTTI
-
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void IFormFactory_UnregisterFormFactory(uint8_t a_formType) throw();
 
@@ -786,9 +769,7 @@ public:
 
 	static void operator delete(void* a_memory)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(a_memory, false);
+		MemoryManager::Instance().Deallocate(a_memory, false);
 	}
 
 	virtual void* Create();
@@ -799,13 +780,8 @@ template ConcreteObjectFormFactory<BGSTalkingActivator, 0x1C, 0x21, 0>::Concrete
 }   // namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSTalkingActivator
 
 // @f4 0x140306ab0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSTalkingActivator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSTalkingActivator_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -813,23 +789,16 @@ void* BGSTalkingActivator_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSTalkingActivator_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x140306b20  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_Create {
-class MemoryManager;
 class BGSTalkingActivator;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSTalkingActivator* BGSTalkingActivator_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -845,12 +814,9 @@ public:
 BGSTalkingActivator* ConcreteFormFactory<BGSTalkingActivator, static_cast<ENUM_FORM_ID>(28)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x158;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSTalkingActivator_ctor(storage);
     }

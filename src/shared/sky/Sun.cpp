@@ -8,6 +8,7 @@
 #include "shared/FixedString.h"
 #include "Setting.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "MemoryManager.h"
 
 // @f4 0x140659840  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -86,9 +87,9 @@ float Sun::GetSunOcclusionPercent()
     etMemContextS = 0x5a;
     if (spSunAccumulator != 0)
     {
-        float value3 = spSunAccumulator->fPercentSunOccludedStored;
+        float percentSunOccludedStored = spSunAccumulator->fPercentSunOccludedStored;
         etMemContextS = value;
-        return value3;
+        return percentSunOccludedStored;
     }
     etMemContextS = value;
     return 0.0f;
@@ -300,66 +301,66 @@ void Sun_dtor(Sun* apThis)
     }
     if (apThis->spSunAccumulator_m_pObject != 0)
     {
-        BSShaderAccumulator* value19 = apThis->spSunAccumulator_m_pObject;
+        BSShaderAccumulator* oldSunAccumulator = apThis->spSunAccumulator_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunAccumulator_m_pObject->m_uiRefCount) == 0)
         {
-            value19->DeleteThis();
+            oldSunAccumulator->DeleteThis();
         }
     }
     if (apThis->spCloudLight_m_pObject != 0)
     {
-        Object9* value21 = apThis->spCloudLight_m_pObject;
+        Object9* oldCloudLight = apThis->spCloudLight_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spCloudLight_m_pObject->m_uiRefCount) == 0)
         {
-            value21->DeleteThis();
+            oldCloudLight->DeleteThis();
         }
     }
     if (apThis->spLight_m_pObject != 0)
     {
-        NiDirectionalLight* value23 = apThis->spLight_m_pObject;
+        NiDirectionalLight* oldLight = apThis->spLight_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spLight_m_pObject->m_uiRefCount) == 0)
         {
-            value23->DeleteThis();
+            oldLight->DeleteThis();
         }
     }
     if (apThis->spSunGlare_m_pObject != 0)
     {
-        Object7* value25 = apThis->spSunGlare_m_pObject;
+        Object7* oldSunGlare = apThis->spSunGlare_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunGlare_m_pObject->m_uiRefCount) == 0)
         {
-            value25->DeleteThis();
+            oldSunGlare->DeleteThis();
         }
     }
     if (apThis->spSunQuery_m_pObject != 0)
     {
-        Object6* value27 = apThis->spSunQuery_m_pObject;
+        Object6* oldSunQuery = apThis->spSunQuery_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunQuery_m_pObject->m_uiRefCount) == 0)
         {
-            value27->DeleteThis();
+            oldSunQuery->DeleteThis();
         }
     }
     if (apThis->spSunBase_m_pObject != 0)
     {
-        BSTriShape* value29 = apThis->spSunBase_m_pObject;
+        BSTriShape* oldSunBase = apThis->spSunBase_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunBase_m_pObject->m_uiRefCount) == 0)
         {
-            value29->DeleteThis();
+            oldSunBase->DeleteThis();
         }
     }
     if (apThis->spSunGlareNode_m_pObject != 0)
     {
-        NiRefObject* value31 = apThis->spSunGlareNode_m_pObject;
+        NiRefObject* oldSunGlareNode = apThis->spSunGlareNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunGlareNode_m_pObject->m_uiRefCount) == 0)
         {
-            value31->DeleteThis();
+            oldSunGlareNode->DeleteThis();
         }
     }
     if (apThis->spSunBaseNode_m_pObject != 0)
     {
-        NiBillboardNode* value33 = apThis->spSunBaseNode_m_pObject;
+        NiBillboardNode* oldSunBaseNode = apThis->spSunBaseNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunBaseNode_m_pObject->m_uiRefCount) == 0)
         {
-            value33->DeleteThis();
+            oldSunBaseNode->DeleteThis();
         }
     }
     SkyObject_dtor(apThis);
@@ -685,13 +686,7 @@ RefCell42a* NiPointer_NiDirectionalLight_operator_assign(RefCell42a* self, NiDir
 
 // @f4 0x14065bef0
 namespace ns_Sun_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void Sun_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Sun_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -699,9 +694,7 @@ void* Sun_scalar_deleting_dtor(void* object, uint32_t flags)
     Sun_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

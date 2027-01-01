@@ -48,7 +48,7 @@ public:
   virtual void GetType(); virtual void Write(); virtual void Read(); virtual void FixupNumericID();
   virtual bool IsEqual(const BSTSmartPointer<BSPathingCell> &) const;
   virtual void GetSpace(); virtual void GetBhkWorld(); virtual void QValid();
-  virtual bool QLoaded() const; virtual void Slot10();
+  virtual bool QAttached() const; virtual void Slot10();
   virtual bool IsInSameSpace(const BSTSmartPointer<BSPathingCell> &) const;
 };
 class BSPathingLocation {
@@ -168,11 +168,11 @@ void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(const Movement
     spPath->GetPrevAndNextNodeIndex(fparameter, iprevNodeIndex, inextNodeIndex);
     enum LoadState { kInside, kBoundary, kOutside };
     LoadState state = kOutside;
-    int first = spPath->iFirstLoadedVirtualNodeIndex, last = spPath->iLastLoadedVirtualNodeIndex;
-    if (first != -1 && last != -1 && iprevNodeIndex >= first) {
-      if (inextNodeIndex < last)
+    int first = spPath->iFirstLoadedVirtualNodeIndex, ilastLoadedNodeIndex = spPath->iLastLoadedVirtualNodeIndex;
+    if (first != -1 && ilastLoadedNodeIndex != -1 && iprevNodeIndex >= first) {
+      if (inextNodeIndex < ilastLoadedNodeIndex)
         state = kInside;
-      else if (inextNodeIndex <= last + 1)
+      else if (inextNodeIndex <= ilastLoadedNodeIndex + 1)
         state = kBoundary;
     }
     const BSTSmartPointer<BSPathingCell> &prev = spPath->GetVirtualNode(iprevNodeIndex).Location.GetCell();
@@ -185,12 +185,12 @@ void MovementPathManagerAgentLoadedAreaMonitor::PathManagerUpdate(const Movement
         case kBoundary: {
           BSTSmartPointer<BSPathingCell> cell = spPath->GetVirtualNodeCount() > unsigned(inextNodeIndex + 1) ?
               spPath->GetVirtualNode(inextNodeIndex + 1).Location.GetCell() : BSTSmartPointer<BSPathingCell>();
-          if (cell.pObject && !actorCell->IsEqual(cell) && cell->QLoaded())
+          if (cell.pObject && !actorCell->IsEqual(cell) && cell->QAttached())
             arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
           break;
         }
         case kOutside:
-          if (actorCell.pObject && actorCell->QLoaded()) {
+          if (actorCell.pObject && actorCell->QAttached()) {
             spRequest->ActorAttributes.fRadius = pMovementState->DoGetPathingRadius();
             spRequest->ActorAttributes.fHeight = pMovementState->DoGetMovementHeight();
             arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;

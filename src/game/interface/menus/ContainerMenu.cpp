@@ -141,14 +141,6 @@ OpenContainerMenuEventData* OpenContainerMenuEventData::OpenContainerMenuEventDa
 }   // namespace ns_OpenContainerMenuEventData_ctor
 
 // @f4 0x1412636e0  game/interface/menus/ContainerMenu.cpp:77
-struct OpenContainerMenuMessage
-{
-    char pad0[0x18];
-    uint32_t OpenContainerData_hContainerRef; // +0x18
-    char pad1C[0x4];
-    char OpenContainerData_ContainerAnimatingOpen; // +0x20
-};
-
 void UIMessage_ctor(char*);
 extern char OpenContainerMenuMessage_vftable[];
 
@@ -157,12 +149,10 @@ char* OpenContainerMenuMessage_ctor(char* self, char* arOpenContainerData)
 {
     UIMessage_ctor(self);
     *reinterpret_cast<char**>(self) = OpenContainerMenuMessage_vftable;
-    uint32_t v2 = reinterpret_cast<uint32_t&>(reinterpret_cast<OpenContainerMenuEventData*>(arOpenContainerData)->hContainerRef);
-    reinterpret_cast<OpenContainerMenuMessage*>(self)->OpenContainerData_hContainerRef = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((arOpenContainerData + 0x4));
-    *reinterpret_cast<uint32_t*>((self + 0x1C)) = v3;
-    uint8_t v4 = reinterpret_cast<OpenContainerMenuEventData*>(arOpenContainerData)->ContainerAnimatingOpen;
-    reinterpret_cast<OpenContainerMenuMessage*>(self)->OpenContainerData_ContainerAnimatingOpen = v4;
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = *reinterpret_cast<uint32_t*>(arOpenContainerData);
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = *reinterpret_cast<uint32_t*>((arOpenContainerData + 0x4));
+    uint8_t v4 = *((arOpenContainerData + 0x8));
+    *((self + 0x20)) = v4;
     return self;
 }
 
@@ -332,16 +322,12 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* ExtraDataList_ctor(void*);
 void* BGSInventoryItem_ctor_ExtraDataList(void*, void*, void*, int);
 void* BGSInventoryItem_dtor(void*);
 void* PowerArmor_GetDefaultBatteryObject();
 void* TESObjectREFR_AddTemporaryInventoryItem(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void ContainerMenu::AddTempFusionCore()
 {
@@ -357,26 +343,21 @@ void ContainerMenu::AddTempFusionCore()
         void* value11 = 0;
         if (pfusionObject != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
+            void* memory = MemoryManager::Instance().Allocate(0 + 0x28, 0, false);
+            void* spnewExtra = 0;
+            if (memory != 0)
             {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                spnewExtra = ExtraDataList_ctor(memory);
             }
-            void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
-            void* value7 = 0;
-            if (result4 != 0)
-            {
-                void* result5 = ExtraDataList_ctor(result4);
-                value7 = result5;
-            }
-            BGSInventoryItem_ctor_ExtraDataList(newItem, pfusionObject, value7, 1);
+            BGSInventoryItem_ctor_ExtraDataList(newItem, pfusionObject, spnewExtra, 1);
             TESObjectREFR_AddTemporaryInventoryItem(value2, newItem);
             bAddedTempItems = 1;
             BGSInventoryItem_dtor(newItem);
-            value11 = value7;
+            value11 = spnewExtra;
         }
         NiRefObject* sub = (NiRefObject*)&value2->m20;
-        long result9 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result9 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -1868,12 +1849,6 @@ void BGSInventoryList::BGSInventoryList_ForEach_nsContainerMenu_BatteryCollector
 
 // @f4 0x1412685f0  shared/extradata/ExtraDataList.h:1110
 namespace ns_ExtraDataList_ForEachDroppedItem_lambda_6085cf3e {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
-
 typedef struct Node {
     uint32_t handle;
     uint32_t unk04;
@@ -1965,9 +1940,7 @@ void ExtraDataList_ForEachDroppedItem_ContainerMenu(void* extraDataList, Target*
                 (&plist->handle)[0] = (&next->handle)[0];
                 (&next->next)[0] = 0;
                 BSSimpleList_RemoveAll(next, 0, 0);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, next, 0);
+                MemoryManager::Instance().Deallocate(next, false);
             }
             else
             {
@@ -2470,19 +2443,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_48(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_48
@@ -2672,35 +2638,23 @@ static bool IsValid(const void* cur, const void* end)
 int nsContainerMenu_BatteryCollector_operator_call(BatteryCollector* a0, layout::BGSInventoryItem* arItem)
 {
     layout::BGSInventoryItem_Stack* v1004;
-    BatteryCollector* v1005;
-    const layout::BGSInventoryItem* v1006;
-    TESBoundObject* v1007;
+    TESBoundObject* currItem;
     unsigned char powerArmorBattery;
-    const layout::BGSInventoryItem* v1021;
-    unsigned int v1022;
-    unsigned int v1023;
-    TESBoundObject* v1024;
-    BatteryCollector* v1025;
+    unsigned int count;
 
     a0->pCurrItem = arItem;
     a0->uiStackID = 0;
     v1004 = arItem->spStackData.pPtr;
-    v1005 = a0;
     while (IsValid((const void*)v1004, 0))
     {
-        v1006 = v1005->pCurrItem;
-        v1007 = v1006->pObject;
-        powerArmorBattery = PowerArmor_IsPowerArmorBattery(v1007);
+        currItem = a0->pCurrItem->pObject;
+        powerArmorBattery = PowerArmor_IsPowerArmorBattery(currItem);
         if (powerArmorBattery != 0)
         {
-            v1021 = v1005->pCurrItem;
-            v1022 = v1005->uiStackID;
-            v1023 = v1004->uiCount;
-            v1024 = v1021->pObject;
-            v1025 = v1005;
-            BSTArray_Add_nsContainerMenu(reinterpret_cast<__int64>(v1025), (int)v1023, v1024, (int)v1022);
+            count = v1004->uiCount;
+            BSTArray_Add_nsContainerMenu(reinterpret_cast<__int64>(a0), (int)count, a0->pCurrItem->pObject, (int)a0->uiStackID);
         }
-        v1005->uiStackID += 1;
+        a0->uiStackID += 1;
         v1004 = v1004->spNextStack.pPtr;
     }
     return BSContainer::Continue;
@@ -2722,15 +2676,10 @@ void BSTArray_Add_nsContainerMenu(char*, uint32_t, TESBoundObject*, uint32_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t nsContainerMenu_BatteryCollector_operator_call_Stack(BatteryCollector* arg0, layout::BGSInventoryItem_Stack* arStack)
 {
-    const BGSInventoryItem* value1 = arg0->pCurrItem;
-    TESBoundObject* value2 = value1->pObject;
-    uint8_t result3 = PowerArmor_IsPowerArmorBattery(value2);
+    TESBoundObject* currItem = arg0->pCurrItem->pObject;
+    uint8_t result3 = PowerArmor_IsPowerArmorBattery(currItem);
     if (result3 != 0) {
-        const BGSInventoryItem* value4 = arg0->pCurrItem;
-        uint32_t value5 = arg0->uiStackID;
-        uint32_t value6 = arStack->uiCount;
-        TESBoundObject* value7 = value4->pObject;
-        BSTArray_Add_nsContainerMenu(reinterpret_cast<char*>(arg0), value6, value7, value5);
+        BSTArray_Add_nsContainerMenu(reinterpret_cast<char*>(arg0), arStack->uiCount, arg0->pCurrItem->pObject, arg0->uiStackID);
     }
     arg0->uiStackID += 1;
     return BSContainer::Continue;
@@ -2772,20 +2721,13 @@ extern char strTakeAllTheThings[];
 void nsContainerMenu_ConfirmTakeAllTheThingsCallback_operator_call(char* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        char* result1 = InterfaceStrings_QContainerMenu();
-        BSUIMessageData_SendUIStringMessage(result1, UIMT_USER_EVENT, strTakeAllTheThings);
+        BSUIMessageData_SendUIStringMessage(InterfaceStrings_QContainerMenu(), UIMT_USER_EVENT, strTakeAllTheThings);
     }
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value3, 0);
+    ContainerMenuBase_SetMessageBoxMode(*reinterpret_cast<char**>((arg0 + 0x10)), 0);
 }
 
 // @f4 0x141269790
 namespace ns_nsContainerMenu_CanPickPocketAliasChecker_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIAliasFunctor@TESObjectREFRDef@@)
 namespace TESObjectREFRDef {
     class IAliasFunctor {
@@ -2808,10 +2750,7 @@ void* ScalarDeletingDestructor(nsContainerMenu::CanPickPocketAliasChecker* objec
 {
     object->nsContainerMenu::CanPickPocketAliasChecker::~CanPickPocketAliasChecker();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2819,13 +2758,6 @@ void* ScalarDeletingDestructor(nsContainerMenu::CanPickPocketAliasChecker* objec
 
 // @f4 0x1412697e0
 namespace ns_nsContainerMenu_ConfirmTakeAllTheThingsCallback_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
@@ -2839,9 +2771,7 @@ void* IMessageBoxCallback::nsContainerMenu_ConfirmTakeAllTheThingsCallback_scala
 {
 	this->IMessageBoxCallback::~IMessageBoxCallback();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2872,13 +2802,6 @@ void *ContainerMenu::ContainerMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x141269870
 namespace ns_OpenContainerMenuMessage_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void UIMessage_dtor(void* object);
 
@@ -2895,9 +2818,7 @@ void* IUIMessageData::OpenContainerMenuMessage_scalar_deleting_dtor(unsigned int
 {
 	this->IUIMessageData::~IUIMessageData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

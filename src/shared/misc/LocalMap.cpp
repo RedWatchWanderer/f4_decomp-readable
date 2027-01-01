@@ -394,23 +394,13 @@ extern float fMapLocalHeight_G_uValue_str;
 
 void LocalMapCamera_SetExtents(LocalMapCamera* self, uint64_t arMaxExtent, uint64_t arMinExtent)
 {
-    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arMaxExtent);
-    NiPoint3* pNiPoint32 = reinterpret_cast<NiPoint3*>(arMinExtent);
-    const uint32_t value1 = reinterpret_cast<const uint32_t&>(pNiPoint3->x);
-    *reinterpret_cast<uint32_t*>(&self->MaxExtent.x) = value1;
-    const uint32_t value3 = reinterpret_cast<const uint32_t&>(pNiPoint3->y);
-    *reinterpret_cast<uint32_t*>(&self->MaxExtent.y) = value3;
-    const uint32_t value5 = reinterpret_cast<const uint32_t&>(pNiPoint3->z);
-    *reinterpret_cast<uint32_t*>(&self->MaxExtent.z) = value5;
-    const uint32_t value7 = reinterpret_cast<const uint32_t&>(pNiPoint32->x);
-    *reinterpret_cast<uint32_t*>(&self->MinExtent.x) = value7;
-    const uint32_t value9 = reinterpret_cast<const uint32_t&>(pNiPoint32->y);
-    *reinterpret_cast<uint32_t*>(&self->MinExtent.y) = value9;
-    const uint32_t value11 = reinterpret_cast<const uint32_t&>(pNiPoint32->z);
-    *reinterpret_cast<uint32_t*>(&self->MinExtent.z) = value11;
-    const float value13 = fMapLocalHeight_G_uValue_str;
-    const float value14 = self->MaxExtent.z;
-    self->MaxExtent.z = (value13 + value14);
+    *reinterpret_cast<uint32_t*>(&self->MaxExtent.x) = *reinterpret_cast<const uint32_t*>(arMaxExtent);
+    *reinterpret_cast<uint32_t*>(&self->MaxExtent.y) = *reinterpret_cast<const uint32_t*>(arMaxExtent + 0x4);
+    *reinterpret_cast<uint32_t*>(&self->MaxExtent.z) = *reinterpret_cast<const uint32_t*>(arMaxExtent + 0x8);
+    *reinterpret_cast<uint32_t*>(&self->MinExtent.x) = *reinterpret_cast<const uint32_t*>(arMinExtent);
+    *reinterpret_cast<uint32_t*>(&self->MinExtent.y) = *reinterpret_cast<const uint32_t*>(arMinExtent + 0x4);
+    *reinterpret_cast<uint32_t*>(&self->MinExtent.z) = *reinterpret_cast<const uint32_t*>(arMinExtent + 0x8);
+    self->MaxExtent.z = (fMapLocalHeight_G_uValue_str + self->MaxExtent.z);
 }
 }   // namespace ns_LocalMapCamera_SetExtents
 
@@ -1564,14 +1554,13 @@ void ScopedCull_dtor(ScopedCull* self)
 {
     NiAVObject* value131 = self->spObject.m_pObject;
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value131);
-    const uint8_t value201 = self->bOriginalState;
-    (*reinterpret_cast<const MemberCallback_17*>(value171 + 0x168))(reinterpret_cast<uint64_t>(value131), static_cast<uint32_t>(value201));
+    const uint8_t originalState = self->bOriginalState;
+    (*reinterpret_cast<const MemberCallback_17*>(value171 + 0x168))(reinterpret_cast<uint64_t>(value131), static_cast<uint32_t>(originalState));
     NiAVObject* value291 = self->spObject.m_pObject;
     if (value291 != 0) {
         self->spObject.m_pObject = nullptr;
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
         if (atomicValue461 == 0) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value291);
             reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
         }
     }
@@ -1579,7 +1568,6 @@ void ScopedCull_dtor(ScopedCull* self)
     if (value581 != 0) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
         if (atomicValue671 == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value581);
             reinterpret_cast<DispatchInterface_4c*>(value581)->DeleteThis();
         }
     }
@@ -1878,13 +1866,7 @@ BSContainer::ForEachResult AccumulateSceneFunctor::operator()(TESObjectCELL& arC
 
 // @f4 0x1401e00b0
 namespace ns_BSInputEventUser_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSInputEventUser_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSInputEventUser_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1893,12 +1875,7 @@ void* BSInputEventUser_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1907,13 +1884,7 @@ void* BSInputEventUser_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
 // @f4 0x1401e0100
 namespace ns_LocalMapCamera_DefaultState_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSInputEventUser_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* LocalMapCamera_DefaultState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1922,12 +1893,7 @@ void* LocalMapCamera_DefaultState_scalar_deleting_dtor(PolymorphicObject* object
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1963,12 +1929,8 @@ struct DefaultState
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char LocalMapCamera_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESCamera_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
 {
@@ -1984,20 +1946,16 @@ void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
     }
     if (apArg1->spDefaultState != 0)
     {
-        DefaultState* value3 = apArg1->spDefaultState;
+        DefaultState* defaultState = apArg1->spDefaultState;
         if (_InterlockedDecrement((long*)&apArg1->spDefaultState->uiRefCount) == 0)
         {
-            value3->vf0(1);
+            defaultState->vf0(1);
         }
     }
     TESCamera_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2005,13 +1963,7 @@ void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
 
 // @f4 0x1401e01f0
 namespace ns_TESCameraState_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSInputEventUser_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2020,12 +1972,7 @@ void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2366,12 +2313,10 @@ extern uint64_t BSGraphics_pDefaultContext;
 
 uint64_t BSGraphics_GetRendererShadowState()
 {
-    const uint64_t value241 = BSGraphics_pCurContext;
-    if (value241 != 0) {
-        return (value241 + 0x1b70);
+    if (BSGraphics_pCurContext != 0) {
+        return (BSGraphics_pCurContext + 0x1b70);
     } else {
-        const uint64_t value331 = BSGraphics_pDefaultContext;
-        return (value331 + 0x1b70);
+        return (BSGraphics_pDefaultContext + 0x1b70);
     }
 }
 }   // namespace ns_BSGraphics_GetRendererShadowState
@@ -2679,17 +2624,11 @@ float powf_2(float, float);
 
 uint64_t NiColor_Linearize(NiColor* arg1, uint64_t arg2)
 {
-    const float value1 = 2.2f;
-    const float value2 = arg1->r;
-    const float callResult1 = powf_2(value2, value1);
-    const float value4 = 2.2f;
+    const float callResult1 = powf_2(arg1->r, 2.2f);
     *reinterpret_cast<float*>(arg2) = callResult1;
-    const float value6 = arg1->g;
-    const float callResult2 = powf_2(value6, value4);
-    const float value8 = 2.2f;
+    const float callResult2 = powf_2(arg1->g, 2.2f);
     *reinterpret_cast<float*>(arg2 + 0x4) = callResult2;
-    const float value10 = arg1->b;
-    const float callResult3 = powf_2(value10, value8);
+    const float callResult3 = powf_2(arg1->b, 2.2f);
     *reinterpret_cast<float*>(arg2 + 0x8) = callResult3;
     return arg2;
 }
@@ -2730,22 +2669,15 @@ void NiMatrix3::MultiplyTranspose(const NiPoint3& arSrc, NiPoint3& arDest) const
 // @f4 0x1401e09a0  bsshader/BSDistantObjectInstanceRenderer.h:48
 namespace ns_BSDistantObjectInstanceRenderer_QInstance {
 class EffectManager;
-struct MemoryManager;
 
 extern EffectManager* BSDistantObjectInstanceRenderer_pInstance;
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 EffectManager* BSDistantObjectInstanceRenderer_ctor(void* memory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateEffectManager()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
+    return MemoryManager::Instance().Allocate(0x80, 0, false);
 }
 
 struct AllocationContextScope
@@ -2813,15 +2745,12 @@ extern "C" void TESCameraState_SaveGame(TESCameraState*, BGSSaveFormBuffer*)
 // @f4 0x1401e0e20  bsshader/shaders/BSEffectShaderProperty.h:213
 void BSEffectShaderProperty_SetBaseColor_NiColor(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
-    BSShaderMaterial* value1 = self->pMaterial;
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aBaseColor);
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value1) + 0x48) = value2;
-    BSShaderMaterial* value4 = self->pMaterial;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self->pMaterial) + 0x48) = value2;
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value4) + 0x4c) = value5;
-    BSShaderMaterial* value7 = self->pMaterial;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self->pMaterial) + 0x4c) = value5;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(value7) + 0x50) = value8;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self->pMaterial) + 0x50) = value8;
 }
 
 // @f4 0x1401e0e40  gamebryo/corelibs/nimain/NiCullingProcess.h:116
@@ -2932,8 +2861,7 @@ void BuildOverlayFunctor::SetExtents(const NiPoint3& aMin, Arg2* aMax)
 	minExtent_z = aMin.z;
 	maxExtent_x = aMax->x;
 	maxExtent_y = aMax->y;
-	unsigned int v0 = aMax->z;
-	maxExtent_z = v0;
+	maxExtent_z = aMax->z;
 }
 }   // namespace ns_BuildOverlayFunctor_SetExtents
 
@@ -3245,8 +3173,7 @@ void BSShaderAccumulator::SetSilhouetteColor(const NiColorA& aColor)
 	kSilhouetteColor_r = aColor.r;
 	kSilhouetteColor_g = aColor.g;
 	kSilhouetteColor_b = aColor.b;
-	unsigned int v0 = aColor.a;
-	kSilhouetteColor_a = v0;
+	kSilhouetteColor_a = aColor.a;
 }
 }   // namespace ns_BSShaderAccumulator_SetSilhouetteColor
 
@@ -3394,9 +3321,7 @@ extern float BackgroundColor_b;
 
 void init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const float value1 = 2.2f;
-    const float value2 = 0.5f;
-    const float powf = powf_2(value2, value1, arg3, arg4);
+    const float powf = powf_2(0.5f, 2.2f, arg3, arg4);
     BackgroundColor = powf;
     BackgroundColor_g = powf;
     BackgroundColor_b = powf;

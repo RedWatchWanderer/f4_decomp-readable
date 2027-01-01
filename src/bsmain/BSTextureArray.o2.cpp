@@ -313,7 +313,6 @@ unsigned int BSTArray_Add_BSTextureArray(Object* apThis, BSTextureArray::MasterT
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
 	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
-	unsigned int v2 = r0;
 	if (ploc)
 	{
 	ploc->u0 = apArg1->ID_uiFile;
@@ -324,7 +323,7 @@ unsigned int BSTArray_Add_BSTextureArray(Object* apThis, BSTextureArray::MasterT
 	ploc->u18 = apArg1->uiPriority;
 	ploc->u1c = apArg1->uiLastPrefetchFrame;
 	}
-	return v2;
+	return r0;
 }
 
 // @f4 0x141ce8f70  bscore/BSTArray.inl:602

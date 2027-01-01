@@ -3830,11 +3830,11 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(Reader* obj, __int64 obj2)
 {
     __int64 value3;
     unsigned int result;
-    __int64 value6;
-    layout::hkbInternal_lua_State* value7;
+    __int64 oldStringbuffer;
+    layout::hkbInternal_lua_State* state;
     __int64 value8;
     layout::hkbInternal_lua_State* ptr;
-    __int64 value9;
+    __int64 stringbuffer;
     __int64 value10;
     layout::hks_HksGlobal* value11;
     unsigned int value = hkbInternal_hks_BytecodeReader_Reader_readSize(obj, (__int64)&value3);
@@ -3845,25 +3845,25 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(Reader* obj, __int64 obj2)
         *(__int64*)obj2 = 0;
         return result;
     }
-    __int64 value5 = obj->m_stringbuffersize;
-    if ((unsigned __int64)value2 > (unsigned __int64)value5) {
-        value6 = reinterpret_cast<__int64>(obj->m_stringbuffer);
-        if (value6 != 0) {
-            hkbInternal_hks_MemoryManager_release(reinterpret_cast<__int64>(obj->m_state->m_global), value6, value5, hkbInternal::hks::Alloc_ByteCodeReader_Data);
+    __int64 oldStringbuffersize = obj->m_stringbuffersize;
+    if ((unsigned __int64)value2 > (unsigned __int64)oldStringbuffersize) {
+        oldStringbuffer = reinterpret_cast<__int64>(obj->m_stringbuffer);
+        if (oldStringbuffer != 0) {
+            hkbInternal_hks_MemoryManager_release(reinterpret_cast<__int64>(obj->m_state->m_global), oldStringbuffer, oldStringbuffersize, hkbInternal::hks::Alloc_ByteCodeReader_Data);
         }
-        value7 = obj->m_state;
+        state = obj->m_state;
         value8 = value2 + 16;
         obj->m_stringbuffersize = value8;
-        obj->m_stringbuffer = reinterpret_cast<char*>(hkbInternal_hks_getMemoryNoHeader(value7, value8, hkbInternal::hks::Alloc_ByteCodeReader_Data));
+        obj->m_stringbuffer = reinterpret_cast<char*>(hkbInternal_hks_getMemoryNoHeader(state, value8, hkbInternal::hks::Alloc_ByteCodeReader_Data));
     }
     if (value4 != 0) {
         if ((unsigned int)hkbInternal_hks_BytecodeReader_Reader_readBytes_1(obj, reinterpret_cast<__int64>(obj->m_stringbuffer), value2) != 0) {
             ptr = obj->m_state;
-            value9 = reinterpret_cast<__int64>(obj->m_stringbuffer);
+            stringbuffer = reinterpret_cast<__int64>(obj->m_stringbuffer);
             value10 = value2 - 1;
             value11 = ptr->m_global;
             value4 = 1;
-            *(__int64*)obj2 = hkbInternal_hks_StringTable_internPinned(reinterpret_cast<__int64>(&value11->m_stringTable), reinterpret_cast<__int64>(ptr), value9, value10);
+            *(__int64*)obj2 = hkbInternal_hks_StringTable_internPinned(reinterpret_cast<__int64>(&value11->m_stringTable), reinterpret_cast<__int64>(ptr), stringbuffer, value10);
         } else {
             value4 = 0;
         }
@@ -4161,27 +4161,27 @@ int OutOfMemoryError(lua_State* s, unsigned __int64 request)
 }   // namespace ns_hkbInternal_hks_OutOfMemoryError
 
 // @f4 0x141a1b390  Havok/script/vm/virtualmachine/memoryutils.cpp:172
-void hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
+void* hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
 
-void hkbInternal_hks_getMemory(void)
+void* hkbInternal_hks_getMemory(void)
 {
-    hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
+    return hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
 }
 
 // @f4 0x141a1b3a0  Havok/script/vm/virtualmachine/memoryutils.cpp:164
-void hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
+void* hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
 
-void hkbInternal_hks_getMemoryNoHeader(void)
+void* hkbInternal_hks_getMemoryNoHeader(void)
 {
-    hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
+    return hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
 }
 
 // @f4 0x141a1b3b0  Havok/script/vm/virtualmachine/memoryutils.cpp:156
-void hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
+void* hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
 
-void hkbInternal_hks_getMemoryNoSweep(void)
+void* hkbInternal_hks_getMemoryNoSweep(void)
 {
-    hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
+    return hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
 }
 
 // @f4 0x141a1b3c0  Havok/script/vm/virtualmachine/memoryutils.cpp:177
@@ -4209,10 +4209,8 @@ void hkbInternal_hks_getTableMemory(layout::hkbInternal_lua_State* obj, __int64 
     __int64 value14;
     __int64 value15;
     layout::hks_HksGlobal* value4 = obj->m_global;
-    __int64 value5 = value + value2 + value3;
-    __int64 value6 = reinterpret_cast<__int64>(&value4->m_collector);
-    __int64 value7 = value5;
-    hkbInternal_hks_GarbageCollector_checkStep(value6, obj, 3);
+    __int64 value7 = value + value2 + value3;
+    hkbInternal_hks_GarbageCollector_checkStep(reinterpret_cast<__int64>(&value4->m_collector), obj, 3);
     __int64 value8 = 0;
     again:
     unsigned int index = (unsigned int)value8;
@@ -10939,8 +10937,7 @@ void* hkbInternal_hks_CodeGenerator_dtor(CodeGenerator* apArg1)
     hkbInternal_hks_HksDynamicDestructVector_dtor_FunctionGenerationState_4(&apArg1->m560, value);
     if (apArg1->m_functionNameStack_m_firstNode->m_nextNode != 0)
     {
-        void* value3 = apArg1->m_functionNameStack_m_firstNode->m_nextNode;
-        Object5* cur = (Object5*)value3;
+        Object5* cur = (Object5*)apArg1->m_functionNameStack_m_firstNode->m_nextNode;
         void* value5;
         do
         {
@@ -10965,9 +10962,9 @@ void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
     __int64 ptr2;
     __int64 ptr3;
     __int64 cursor2;
-    __int64 value2 = *(__int64*)(obj + 0x7df0);
-    if (value2 != 0) {
-        ((Callback)value)(*(__int64*)(obj + 0x10), value2);
+    __int64 parseResult = *(__int64*)(obj + 0x7df0);
+    if (parseResult != 0) {
+        ((Callback)value)(*(__int64*)(obj + 0x10), parseResult);
         return;
     }
     if (*(__int64*)(obj + 0x7dd0) != 0) {
@@ -11073,10 +11070,9 @@ void hkbInternal_hks_CodeGenerator_onParseStart(CodeGenerator* apArg1)
     {
         hkbInternal_hks_CodeGenerator_FunctionGenerationState_ctor(result2, apArg1->m_state, apArg1, result);
     }
-    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    result4->m_flags = 2;
-    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_FunctionGenerationState_pushConstantsHash(result5);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* topFun = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    topFun->m_flags = 2;
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState_pushConstantsHash(hkbInternal_hks_CodeGenerator_getTopFun(apArg1));
     if (apArg1->m_settings__m_isHksGlobalMemoTestingMode != 0)
     {
         hkbInternal_hks_CodeGenerator_appendCodeABC(apArg1, 1 + 8, 0, 1, 0);
@@ -11242,14 +11238,14 @@ hkbInternal_hks_CodeGenerator_LoopState* hkbInternal_hks_HksDynamicVector_increm
 void hkbInternal_hks_CodeGenerator_onIfStart(void* apArg1)
 {
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_LoopState* result2 = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
-    if (result2 != 0)
+    hkbInternal_hks_CodeGenerator_LoopState* loopState = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
+    if (loopState != 0)
     {
-        result2->m_kind = 3;
-        result2->m_conditionalFalseJump = 0xffffffff;
+        loopState->m_kind = 3;
+        loopState->m_conditionalFalseJump = 0xffffffff;
     }
-    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    result3->m_loopStack_m_bufferCurrentPlace->m4 = 0xffffffff;
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* topFun = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    topFun->m_loopStack_m_bufferCurrentPlace->m4 = 0xffffffff;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onIfStart
 
@@ -11377,11 +11373,11 @@ void hkbInternal_hks_HksDynamicVector_decrement_LoopState(void*);
 void hkbInternal_hks_CodeGenerator_onIfEnd(void* apArg1)
 {
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    Object2* value2 = result->m_loopStack_m_bufferCurrentPlace;
+    Object2* bufferCurrentPlace = result->m_loopStack_m_bufferCurrentPlace;
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_concatJumpLists(apArg1, &result2->m_loopStack_m_bufferCurrentPlace->m4, value2->m8);
-    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_patchJumpsToHere(apArg1, result4->m_loopStack_m_bufferCurrentPlace->m4);
+    hkbInternal_hks_CodeGenerator_concatJumpLists(apArg1, &result2->m_loopStack_m_bufferCurrentPlace->m4, bufferCurrentPlace->m8);
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* topFun = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    hkbInternal_hks_CodeGenerator_patchJumpsToHere(apArg1, topFun->m_loopStack_m_bufferCurrentPlace->m4);
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result6 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_HksDynamicVector_decrement_LoopState(&result6->m1708);
 }
@@ -11411,11 +11407,11 @@ hkbInternal_hks_CodeGenerator_LoopState* hkbInternal_hks_HksDynamicVector_increm
 void hkbInternal_hks_CodeGenerator_onWhileStart()
 {
     Object* result = hkbInternal_hks_CodeGenerator_getTopFun();
-    hkbInternal_hks_CodeGenerator_LoopState* result2 = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
-    if (result2 != 0)
+    hkbInternal_hks_CodeGenerator_LoopState* loopState = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
+    if (loopState != 0)
     {
-        result2->m_kind = 1;
-        result2->m_conditionalFalseJump = 0xffffffff;
+        loopState->m_kind = 1;
+        loopState->m_conditionalFalseJump = 0xffffffff;
     }
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onWhileStart
@@ -12268,11 +12264,9 @@ void* hkbInternal_hks_HksDynamicVector_increment_ExpListEntry(void*);
 void hkbInternal_hks_CodeGenerator_onForListIterSourceStart(CodeGenerator* apArg1)
 {
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    Object4* value2 = result->m_loopStack_m_bufferCurrentPlace;
-    int result2 = apArg1->m_stateInterface->getCurrentLine();
-    value2->m4 = result2;
-    void* result3 = hkbInternal_hks_CodeGenerator_getExpStack(apArg1);
-    hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result3);
+    Object4* bufferCurrentPlace = result->m_loopStack_m_bufferCurrentPlace;
+    bufferCurrentPlace->m4 = apArg1->m_stateInterface->getCurrentLine();
+    hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(hkbInternal_hks_CodeGenerator_getExpStack(apArg1));
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     void* result6 = hkbInternal_hks_HksDynamicVector_increment_ExpListEntry(&result5->m17c0);
     if (result6 != 0)
@@ -12358,16 +12352,15 @@ hkbInternal_hks_CodeGenerator_LoopState* hkbInternal_hks_HksDynamicVector_increm
 void hkbInternal_hks_CodeGenerator_onRepeatStart(void* apArg1)
 {
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_LoopState* result2 = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
-    if (result2 != 0)
+    hkbInternal_hks_CodeGenerator_LoopState* loopState = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
+    if (loopState != 0)
     {
-        result2->m_kind = 2;
-        result2->m_conditionalFalseJump = 0xffffffff;
+        loopState->m_kind = 2;
+        loopState->m_conditionalFalseJump = 0xffffffff;
     }
-    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    Object3* value4 = result3->m_loopStack_m_bufferCurrentPlace;
-    int result4 = hkbInternal_hks_CodeGenerator_emitCurrentLabel(apArg1);
-    value4->m4 = result4;
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* topFun = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object3* bufferCurrentPlace = topFun->m_loopStack_m_bufferCurrentPlace;
+    bufferCurrentPlace->m4 = hkbInternal_hks_CodeGenerator_emitCurrentLabel(apArg1);
     hkbInternal_hks_CodeGenerator_enterBlock(apArg1, 1);
     hkbInternal_hks_CodeGenerator_enterBlock(apArg1, 0);
 }
@@ -12682,8 +12675,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionFirstName(CodeGenerator* apArg1, vo
         result->m0 = name;
         result->m_type = 0;
     }
-    void* result2 = hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
-    hkbInternal_hks_CodeGenerator_resolveVariable(apArg1, name, result2);
+    hkbInternal_hks_CodeGenerator_resolveVariable(apArg1, name, hkbInternal_hks_CodeGenerator_getTopExp(apArg1));
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionFirstName
 
@@ -12742,8 +12734,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionNeedsSelf(CodeGenerator* apArg1, vo
         result->m0 = name;
         result->m_type = 2;
     }
-    void* result2 = hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
-    hkbInternal_hks_CodeGenerator_generateField(apArg1, name, result2);
+    hkbInternal_hks_CodeGenerator_generateField(apArg1, name, hkbInternal_hks_CodeGenerator_getTopExp(apArg1));
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionNeedsSelf
 
@@ -12989,8 +12980,8 @@ hkbInternal_hks_CodeGenerator_FunctionGenerationState* hkbInternal_hks_CodeGener
 void hkbInternal_hks_CodeGenerator_onFunctionBodyEnd(CodeGenerator* apArg1)
 {
     int result = apArg1->m_stateInterface->getCurrentLine();
-    hkbInternal_hks_CodeGenerator_FunctionGenerationState* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    result2->m_lastLineDefined = result;
+    hkbInternal_hks_CodeGenerator_FunctionGenerationState* topFun = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    topFun->m_lastLineDefined = result;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionBodyEnd
 
@@ -13078,12 +13069,12 @@ void CodeGenerator::onLocalFunctionName(void* name)
         result->m8 = 0;
     }
     hkbInternal_hks_CodeGenerator_createLocalVariable_InternString(this, name, 0, hkbInternal::TIFUNCTION, 0);
-    void* result3 = hkbInternal_hks_CodeGenerator_getExpStack(this);
-    hkbInternal_hks_CodeGenerator_ExpDescription* result4 = hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result3);
+    void* expStack = hkbInternal_hks_CodeGenerator_getExpStack(this);
+    hkbInternal_hks_CodeGenerator_ExpDescription* result4 = hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(expStack);
     if (result4 != 0)
     {
-        hkbInternal_hks_CodeGenerator_FunctionGenerationState* result5 = hkbInternal_hks_CodeGenerator_getTopFun(this);
-        int value6 = result5->m_firstFreeReg;
+        hkbInternal_hks_CodeGenerator_FunctionGenerationState* topFun = hkbInternal_hks_CodeGenerator_getTopFun(this);
+        int firstFreeReg = topFun->m_firstFreeReg;
         result4->m_kind = 6;
         result4->m38 = -1;
         Object5* sub = (Object5*)&result4->m40;
@@ -13091,12 +13082,11 @@ void CodeGenerator::onLocalFunctionName(void* name)
         sub->m_currentPosition = ((uint8_t*)sub - 1);
         result4->m_inferredType = 9;
         result4->m_inferredProto = 0;
-        result4->m8 = value6;
+        result4->m8 = firstFreeReg;
     }
     hkbInternal_hks_CodeGenerator_growStack(this, 1);
     hkbInternal_hks_CodeGenerator_updateBlockVars(this, 1);
-    void* result8 = hkbInternal_hks_CodeGenerator_getExpStack(this);
-    hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result8);
+    hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(hkbInternal_hks_CodeGenerator_getExpStack(this));
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onLocalFunctionName
 
@@ -13269,16 +13259,15 @@ void hkbInternal_hks_CodeGenerator_onLocalDefEnd(CodeGenerator* apArg1)
     hkbInternal_hks_CodeGenerator_fixExpressionForAssignment(apArg1, result->m_localsLHSCount, apArg1->m_assignmentNumExpressions);
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_CodeGenerator_updateBlockVars(apArg1, result3->m_localsLHSCount);
-    void* result5 = hkbInternal_hks_CodeGenerator_getExpStack(apArg1);
-    hkbInternal_hks_HksDynamicVector_decrement_ExpDescription(result5);
+    hkbInternal_hks_HksDynamicVector_decrement_ExpDescription(hkbInternal_hks_CodeGenerator_getExpStack(apArg1));
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result7 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_HksDynamicVector_reset(result7->m_assignmentLHSTypes);
     if (apArg1->m_assignmentNumExpressions != 0)
     {
         hkbInternal_hks_CodeGenerator_FunctionGenerationState* result9 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-        void* value10 = result9->m_expListStack_m_bufferCurrentPlace;
+        void* oldBufferCurrentPlace = result9->m_expListStack_m_bufferCurrentPlace;
         hkbInternal_hks_HksDynamicVector_decrement_ExpListEntry(&result9->m17c0);
-        hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor(value10);
+        hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor(oldBufferCurrentPlace);
         return;
     }
 }

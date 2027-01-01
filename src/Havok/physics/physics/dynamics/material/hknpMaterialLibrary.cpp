@@ -629,11 +629,11 @@ void* hkFreeListArray_allocate_hknpMaterial(hkFreeListArray* apArg1, hknpMateria
     {
         hkFreeListArray_grow_hknpMaterial(apArg1, 8);
     }
-    int value2 = apArg1->m_firstFree;
-    Object2* sub = (Object2*)((uint8_t*)apArg1->m_elements_m_data + ((((unsigned __int64)(unsigned short)value2) * 5) << 4));
+    int oldFirstFree = apArg1->m_firstFree;
+    Object2* sub = (Object2*)((uint8_t*)apArg1->m_elements_m_data + ((((unsigned __int64)(unsigned short)oldFirstFree) * 5) << 4));
     apArg1->m_firstFree = sub->m8;
     hknpMaterial_ctor_2(sub, valueToCopy);
-    apArg2->m_value = value2;
+    apArg2->m_value = oldFirstFree;
     return apArg2;
 }
 }   // namespace ns_hkFreeListArray_allocate_hknpMaterial

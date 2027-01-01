@@ -73,11 +73,11 @@ void NiKeyframeManager_SaveBinary(void)
 
 // @f4 0x141c3b440  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:152
 namespace ns_NiKeyframeManager_IsEqual {
-void NiTimeController_IsEqual();
+bool NiTimeController_IsEqual();
 
-void NiKeyframeManager_IsEqual(void)
+bool NiKeyframeManager_IsEqual(void)
 {
-    NiTimeController_IsEqual();
+    return NiTimeController_IsEqual();
 }
 }   // namespace ns_NiKeyframeManager_IsEqual
 
@@ -399,8 +399,7 @@ uint64_t NiTMapBase_dtor_NiPointer(layout::NiTMapBase_NiTPointerAllocator_unsign
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_NiPointer);
     NiTMapBase_RemoveAll_NiPointer();
-    const uint64_t value3 = reinterpret_cast<uint64_t>(self->m_ppkHashTable);
-    return NiFree_NiMemoryDefines(value3);
+    return NiFree_NiMemoryDefines(reinterpret_cast<uint64_t>(self->m_ppkHashTable));
 }
 }   // namespace ns_NiTMapBase_dtor_NiPointer
 
@@ -536,10 +535,6 @@ RefCell42a* NiPointer_NiSequence_operator_assign_NiKeyframeManager_2(RefCell42a*
 void NiTMapBase_RemoveAll_NiPointer(void* map);
 void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTMapBase_vftable_NiPointer[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequence; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequence(layout::NiTMapBase_NiTPointerAllocator_unsigned_int64_char_NiSequence* object, uint32_t flags) {
@@ -547,10 +542,7 @@ void* DeleteNiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequen
     NiTMapBase_RemoveAll_NiPointer(object);
     NiFree_NiMemoryDefines(object->m_ppkHashTable);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -561,10 +553,6 @@ void NiTMapBase_RemoveAll_NiPointer(void* map);
 void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTPointerMap_char_NiPointer_NiSequence_vftable[];
 extern const void* const NiTMapBase_vftable_NiPointer[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTPointerMapCharConstNiPointerNiSequence; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTPointerMapCharConstNiPointerNiSequence(void* object, uint32_t flags) {
@@ -574,10 +562,7 @@ void* DeleteNiTPointerMapCharConstNiPointerNiSequence(void* object, uint32_t fla
     NiTMapBase_RemoveAll_NiPointer(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -585,10 +570,6 @@ void* DeleteNiTPointerMapCharConstNiPointerNiSequence(void* object, uint32_t fla
 
 // @f4 0x141c3bb40
 namespace ns_NiTStringPointerMap_NiPointer_NiSequence_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiTStringTemplateMap_dtor_NiPointer(void*, int);
 
 void* NiTStringPointerMap_NiPointer_NiSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -596,11 +577,7 @@ void* NiTStringPointerMap_NiPointer_NiSequence_scalar_deleting_dtor(void* apArg1
     NiTStringTemplateMap_dtor_NiPointer(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -608,10 +585,6 @@ void* NiTStringPointerMap_NiPointer_NiSequence_scalar_deleting_dtor(void* apArg1
 
 // @f4 0x141c3bba0
 namespace ns_NiTStringTemplateMap_scalar_deleting_dtor_NiPointer {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiTStringTemplateMap_dtor_NiPointer(void*, int);
 
 void* NiTStringTemplateMap_scalar_deleting_dtor_NiTPointerMap(void* apArg1, int apArg2)
@@ -619,11 +592,7 @@ void* NiTStringTemplateMap_scalar_deleting_dtor_NiTPointerMap(void* apArg1, int 
     NiTStringTemplateMap_dtor_NiPointer(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -632,19 +601,12 @@ void* NiTStringTemplateMap_scalar_deleting_dtor_NiTPointerMap(void* apArg1, int 
 // @f4 0x141c3bc00
 namespace ns_NiKeyframeManager_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void NiTStringTemplateMap_dtor_NiPointer(void* ptr);
 void NiTimeController_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiKeyframeManager_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

@@ -1115,11 +1115,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerResourceMap_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
 }
 }   // namespace ns_hkContainerResourceMap_operator_delete
@@ -1206,11 +1206,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkResourceMap_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkResourceMap_operator_delete
@@ -1456,12 +1456,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkResourceMap_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkResourceMap_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -2005,26 +2005,26 @@ int hkArrayBase_hkRefPtr_hkMemoryResourceHandle::hkArrayBase_hkRefPtr_hkMemoryRe
 
 // @f4 0x141efaff0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:135
 namespace ns_hkResourceContainer_getType {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkResourceContainer virtual slot 4: returns zero.
+class hkResourceContainer {
 public:
     virtual int hkResourceContainer_getType();
 };
 
-int BGSActionData::hkResourceContainer_getType() {
+int hkResourceContainer::hkResourceContainer_getType() {
     return hkResourceBase::TYPE_RESOURCE;
 }
 }   // namespace ns_hkResourceContainer_getType
 
 // @f4 0x141efb000  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:70
 namespace ns_hkResourceHandle_getType {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkResourceHandle virtual slot 4: returns zero.
+class hkResourceHandle {
 public:
     virtual int hkResourceHandle_getType();
 };
 
-int BGSActionData::hkResourceHandle_getType() {
+int hkResourceHandle::hkResourceHandle_getType() {
     return hkResourceBase::TYPE_RESOURCE;
 }
 }   // namespace ns_hkResourceHandle_getType

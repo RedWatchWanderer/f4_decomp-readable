@@ -377,24 +377,24 @@ float SegmentDistanceSquared(const LineSegment& arSegment1, const LineSegment& a
     const NiPoint3 baseVec = arSegment1.Start - arSegment2.Start;
     const float firstLengthSquared = arSegment1.fSquaredLength;
     const float secondLengthSquared = arSegment2.fSquaredLength;
-    const float uv = arSegment1.Vector.Dot(arSegment2.Vector);
-    const float fdenom = firstLengthSquared * secondLengthSquared - uv * uv;
+    const float fvectorDot = arSegment1.Vector.Dot(arSegment2.Vector);
+    const float fdenom = firstLengthSquared * secondLengthSquared - fvectorDot * fvectorDot;
     const float fsegment1BaseDot = arSegment1.Direction().Dot(baseVec);
     const float fsegment2BaseDot = arSegment2.Direction().Dot(baseVec);
-    float s = 0.0f;
+    float fsegment1Parameter = 0.0f;
     if (fdenom > 1.0e-4f)
-        s = ClampFraction((uv * fsegment2BaseDot - arSegment2.fSquaredLength * fsegment1BaseDot) / fdenom);
-    float t = s * uv + fsegment2BaseDot;
+        fsegment1Parameter = ClampFraction((fvectorDot * fsegment2BaseDot - arSegment2.fSquaredLength * fsegment1BaseDot) / fdenom);
+    float t = fsegment1Parameter * fvectorDot + fsegment2BaseDot;
     if (t < 0.0f) {
         t = 0.0f;
-        s = ClampFraction(-fsegment1BaseDot / firstLengthSquared);
+        fsegment1Parameter = ClampFraction(-fsegment1BaseDot / firstLengthSquared);
     } else if (t > secondLengthSquared) {
         t = 1.0f;
-        s = ClampFraction((uv - fsegment1BaseDot) / firstLengthSquared);
+        fsegment1Parameter = ClampFraction((fvectorDot - fsegment1BaseDot) / firstLengthSquared);
     } else {
         t /= secondLengthSquared;
     }
-    NiPoint3 closePoint1 = arSegment1.Start + arSegment1.Direction() * s;
+    NiPoint3 closePoint1 = arSegment1.Start + arSegment1.Direction() * fsegment1Parameter;
     NiPoint3 closePoint2 = arSegment2.Start + arSegment2.Direction() * t;
     NiPoint3 separation = closePoint1 - closePoint2;
     return separation.Dot(separation);
@@ -494,10 +494,10 @@ bool CalculateIntersection(const Line& arLine, const Sphere& arSphere, float& ar
     if (fdistSquared >= 0.0f) {
         float fdist = sqrtf(fdistSquared);
         fdist = fdist > 0.0001f ? fdist : 0.0001f;
-        float fInv = 1.0f / arLine.fSquaredLength;
-        float fT1 = (fdot - fdist) * fInv;
+        float fsquaredLengthInverse = 1.0f / arLine.fSquaredLength;
+        float fT1 = (fdot - fdist) * fsquaredLengthInverse;
         arfIntersection1 = fT1 > -FLT_MAX ? fT1 : -FLT_MAX;
-        float fT2 = (fdist + fdot) * fInv;
+        float fT2 = (fdist + fdot) * fsquaredLengthInverse;
         arfIntersection2 = fT2 < FLT_MAX ? fT2 : FLT_MAX;
         return true;
     }
@@ -545,11 +545,11 @@ bool CombatMathUtilities::CalculateIntersection(const LineSegment& arSegment, co
     if (CalculateDistanceSquared(arSegment, arSphere.Center) <= fRadiusSquared)
     {
         NiPoint3 startVec = arSphere.Center - arSegment.Start;
-        float fDot = startVec * arSegment.Vector;
+        float fdot = startVec * arSegment.Vector;
         float fsquaredLengthInverse = arSegment.fSquaredLength > 0.0f ? 1.0f / arSegment.fSquaredLength : FLT_MAX;
 
-        float fRoot = sqrtf((fDot * fDot * fsquaredLengthInverse - startVec * startVec + fRadiusSquared) * fsquaredLengthInverse);
-        float fdotNorm = fsquaredLengthInverse * fDot;
+        float fRoot = sqrtf((fdot * fdot * fsquaredLengthInverse - startVec * startVec + fRadiusSquared) * fsquaredLengthInverse);
+        float fdotNorm = fsquaredLengthInverse * fdot;
 
         float fNear = fdotNorm - fRoot;
         arfIntersection1 = fNear > 0.0f ? fNear : 0.0f;
@@ -910,9 +910,9 @@ bool Calculate2DIntersection(const LineSegment& arSegment1, const LineSegment& a
     {
         float dx = arSegment2.Start.x - arSegment1.Start.x;
         float dy = arSegment2.Start.y - arSegment1.Start.y;
-        float invCross = 1.0f / fcross;
-        float fposition1 = (arSegment2.Vector.y * dx - arSegment2.Vector.x * dy) * invCross;
-        float fposition2 = (arSegment1.Vector.y * dx - arSegment1.Vector.x * dy) * invCross;
+        float fcrossInverse = 1.0f / fcross;
+        float fposition1 = (arSegment2.Vector.y * dx - arSegment2.Vector.x * dy) * fcrossInverse;
+        float fposition2 = (arSegment1.Vector.y * dx - arSegment1.Vector.x * dy) * fcrossInverse;
         if (fposition1 >= 0.0f && fposition2 >= 0.0f && fposition1 <= 1.0f && fposition2 <= 1.0f)
         {
             arfIntersection = fposition1;
@@ -1157,28 +1157,28 @@ struct AABB
 
 bool CombatMathUtilities_CalculateIntersectionInternal(const LineSegment* arSegment, const AABB* arAABB, float* arfIntersection1, float* arfIntersection2)
 {
-    bool intersects = true;
+    bool bresult = true;
     for (uint32_t uiaxis = 0; uiaxis < 3; ++uiaxis)
     {
-        if (!intersects)
+        if (!bresult)
             break;
 
         const float direction = arSegment->Vector[uiaxis];
         if (direction != 0.0f)
         {
-            const float inverse = 1.0f / direction;
-            const float first = (arAABB->Min[uiaxis] - arSegment->Start[uiaxis]) * inverse;
-            const float fintersection2 = (arAABB->Max[uiaxis] - arSegment->Start[uiaxis]) * inverse;
-            const float entry = first < fintersection2 ? first : fintersection2;
+            const float fvectorInverse = 1.0f / direction;
+            const float fintersection1 = (arAABB->Min[uiaxis] - arSegment->Start[uiaxis]) * fvectorInverse;
+            const float fintersection2 = (arAABB->Max[uiaxis] - arSegment->Start[uiaxis]) * fvectorInverse;
+            const float entry = fintersection1 < fintersection2 ? fintersection1 : fintersection2;
             *arfIntersection1 = *arfIntersection1 > entry ? *arfIntersection1 : entry;
-            const float exit = first > fintersection2 ? first : fintersection2;
+            const float exit = fintersection1 > fintersection2 ? fintersection1 : fintersection2;
             *arfIntersection2 = !(*arfIntersection2 >= exit) ? *arfIntersection2 : exit;
-            intersects = *arfIntersection2 >= *arfIntersection1;
+            bresult = *arfIntersection2 >= *arfIntersection1;
         }
         else if (arSegment->Start[uiaxis] < arAABB->Min[uiaxis] || arSegment->Start[uiaxis] > arAABB->Max[uiaxis])
-            intersects = false;
+            bresult = false;
     }
-    return intersects;
+    return bresult;
 }
 }   // namespace ns_CombatMathUtilities_CalculateIntersectionInternal
 
@@ -1204,9 +1204,9 @@ namespace CombatMathUtilities
 // src: PC_PDB_2019 0x1408cb7c0
 NiPoint3 CombatMathUtilities::CalculateSupport(const Sphere& arSphere, const NiPoint3& arDirection)
 {
-    NiPoint3 kDir = arDirection;
-    kDir.Unitize();
-    return kDir * arSphere.fRadius + arSphere.Center;
+    NiPoint3 dir = arDirection;
+    dir.Unitize();
+    return dir * arSphere.fRadius + arSphere.Center;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Sphere
 

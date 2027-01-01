@@ -81,7 +81,7 @@ public:
     virtual void v18() {}
     virtual void v20() {}
     virtual void IsSwitchNode() {}
-    virtual NiNode* IsNode();
+    virtual NiNode* IsFadeNode();
     virtual void IsMultiBoundNode() {}
     virtual void IsGeometry() {}
     virtual void IsTriStrips() {}
@@ -152,7 +152,7 @@ NiAVObject* BSUtilities::GetObjectByName(NiAVObject* root, const BSFixedString& 
                 if (root->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
                     bool created = abDefer;
                     pret = (NiAVObject*)((BSFlattenedBoneTree*)root)->GetOrCreateBoneNode(aName, created);
-                } else if (!abDefer && root->IsNode() && ((NiNode*)root)->m_usCount > 0) {
+                } else if (!abDefer && root->IsFadeNode() && ((NiNode*)root)->m_usCount > 0) {
                     NiAVObject* pchild = ((NiNode*)root)->m_pChildren[0];
                     if (pchild && pchild->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
                         bool created = false;
@@ -346,7 +346,7 @@ extern "C" void* BSFixedString_QString(const BSFixedString* apName);
 // Returns the name of a texture object, or null when it is not one.
 void* BSUtilities_GetTextureName(NiTexture* apTexture)
 {
-	NiTexture* texture = nullptr;
+	NiTexture* psrctexture = nullptr;
 	if (apTexture != nullptr) {
 		const NiRTTI* rtti = apTexture->GetRTTI();
 		char isTexture;
@@ -361,12 +361,12 @@ void* BSUtilities_GetTextureName(NiTexture* apTexture)
 		}
 		isTexture = 0;
 	haveResult:
-		texture = isTexture ? apTexture : nullptr;
+		psrctexture = isTexture ? apTexture : nullptr;
 	}
 
-	if (texture == nullptr)
+	if (psrctexture == nullptr)
 		return nullptr;
-	return BSFixedString_QString(&texture->m_kName);
+	return BSFixedString_QString(&psrctexture->m_kName);
 }
 }   // namespace ns_BSUtilities_GetTextureName
 
@@ -425,14 +425,14 @@ void NiControllerSequence::BSUtilities_SetSequenceFileName(const char* apName)
 const char* BSUtilities::GetSequenceFileName(NiControllerSequence* apSequence)
 {
     const char* pname = apSequence->m_kName.QString();
-    const char* pResult = 0;
+    const char* pfname = 0;
     if (pname)
     {
-        pResult = strstr(pname, "_:");
-        if (pResult)
-            pResult += 2;
+        pfname = strstr(pname, "_:");
+        if (pfname)
+            pfname += 2;
     }
-    return pResult;
+    return pfname;
 }
 
 // @f4 0x141c944d0  bsmain/BSUtilities.cpp:645
@@ -447,10 +447,10 @@ void BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(void* apThis, bool** ap
 
 bool BSUtilities_HasParticleSystem(void* apObj)
 {
-	bool bResult = false;
-	bool* pResult = &bResult;
+	bool bresult = false;
+	bool* pResult = &bresult;
 	BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(apObj, &pResult);
-	return bResult;
+	return bresult;
 }
 
 // @f4 0x141c94510  bsmain/BSUtilities.cpp:695
@@ -787,8 +787,7 @@ extern unsigned char BSFlattenedBoneTree_ms_RTTI[];
 
 uint32_t BSUtilities_lambda_0df06984_operator_call(lambda_0df06984* self, uint64_t apObj)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pretVal);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self->pretVal);
     if (value2 != 0) {
         return BSVisit::Continue;
     }
@@ -799,8 +798,7 @@ uint32_t BSUtilities_lambda_0df06984_operator_call(lambda_0df06984* self, uint64
     if (callResult1 != reinterpret_cast<uintptr_t>(BSFlattenedBoneTree_ms_RTTI)) {
         return BSVisit::Continue;
     }
-    const uint64_t value5 = reinterpret_cast<uint64_t>(self->pretVal);
-    *reinterpret_cast<uint64_t*>(value5) = apObj;
+    *reinterpret_cast<uint64_t*>(self->pretVal) = apObj;
     return BSVisit::Continue;
 }
 }   // namespace ns_BSUtilities_lambda_0df06984_operator_call
@@ -873,30 +871,30 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* self, uint8_
 int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* apAVObject, uint8_t** visitor)
 {
     uint32_t i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         **visitor = (apAVObject->IsParticleSystem() != 0);
-        result = (**visitor != 0);
-        if (result == 2) {
-            result = 0;
+        econtrol = (**visitor != 0);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             void* pnode = apAVObject->IsNode();
             if (pnode) {
                 uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
                 if (icount != 0) {
                     do {
-                        if (result == 1) {
+                        if (econtrol == 1) {
                             break;
                         }
                         NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)pnode + 0x128) + (uint64_t)i * 8);
-                        result = BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(child, visitor);
+                        econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(child, visitor);
                         ++i;
                     } while (i < icount);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2
 
@@ -996,12 +994,10 @@ extern uint64_t BSGraphics_pDefaultContext;
 
 uint64_t BSGraphics_Renderer_QPosAdjust()
 {
-    const uint64_t value241 = BSGraphics_pCurContext;
-    if (value241 != 0) {
-        return (value241 + 0x2220);
+    if (BSGraphics_pCurContext != 0) {
+        return (BSGraphics_pCurContext + 0x2220);
     } else {
-        const uint64_t value331 = BSGraphics_pDefaultContext;
-        return (value331 + 0x2220);
+        return (BSGraphics_pDefaultContext + 0x2220);
     }
 }
 

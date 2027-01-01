@@ -686,9 +686,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(BSTScat
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -724,9 +724,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -762,9 +762,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(BSTSc
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -2679,7 +2679,7 @@ public:
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void Clear();
-    virtual const BSFixedString& GetName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 struct IBSTCreator_IProcedureTreeExecState {
@@ -2733,7 +2733,7 @@ void BGSProcedureTreeSimultaneousExecState::RecycleChildren()
     for (ChildInfo& child : ChildInfoA) {
         IProcedureTreeExecState* state = child.execState;
         if (state) {
-            const BSFixedString& name = state->GetName();
+            const BSFixedString& name = state->QType();
             IBSTCreator_IProcedureTreeExecState* creator = BSTFactoryManager_GetFactory_IProcedureTreeExecState(&BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), name);
             if (creator) {
                 creator->Destroy(state);

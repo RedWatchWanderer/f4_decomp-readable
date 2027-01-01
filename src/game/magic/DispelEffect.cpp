@@ -105,19 +105,19 @@ bool DispelEffect_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140c5c090  game/magic/DispelEffect.cpp:50
 namespace ns_DispelEffect_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of DispelEffect.  src: RTTI
 extern const void* const DispelEffect_vftable[];
 
-struct CombatInventoryItem {
+struct DispelEffect {
     const void* const* vftable;
 
-    CombatInventoryItem* DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+    DispelEffect* DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ActiveEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
+void ActiveEffect_ctor(DispelEffect* self, Actor*, MagicItem*, EffectItem*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+// src: RTTI - DispelEffect constructor.
+DispelEffect* DispelEffect::DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ActiveEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = DispelEffect_vftable;
@@ -179,10 +179,9 @@ extern char MagicTarget_RTTI_Type_Descriptor[];
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool CheckDispelEffectTarget(char* arArgs)
 {
-    char* value1 = reinterpret_cast<ActiveEffectFactory::CheckTargetArgs*>(arArgs)->pTarget;
-    char* result2 = RTDynamicCast(value1, 0, MagicTarget_RTTI_Type_Descriptor, Actor_RTTI_Type_Descriptor, 0);
-    bool value3 = result2 != 0;
-    return value3;
+    char* target =reinterpret_cast<ActiveEffectFactory::CheckTargetArgs*>(arArgs)->pTarget;
+    char* result2 = RTDynamicCast(target, 0, MagicTarget_RTTI_Type_Descriptor, Actor_RTTI_Type_Descriptor, 0);
+    return result2 != 0;
 }
 
 // @f4 0x140c5c370  bsmain/BSQueuedResourceCollection.h:216
@@ -495,11 +494,6 @@ int Ctx::DispelAppropriateEffectsVisitor_operator_call(BSTSmartPointer_ActiveEff
 
 // @f4 0x140c5c8d0
 namespace ns_DispelEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class DispelEffect;
 
 void ActiveEffect_dtor(DispelEffect* object);  // DispelEffect's destructor
@@ -510,10 +504,7 @@ void* ScalarDeletingDestructor(DispelEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

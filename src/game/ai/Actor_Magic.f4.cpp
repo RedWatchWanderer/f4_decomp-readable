@@ -488,17 +488,6 @@ struct CastPowerItem {
 
 class Actor;
 
-class MemoryManager {
-    friend class Actor;
-public:
-    void* Allocate(unsigned __int64 aSize, unsigned int aAlignment, bool aClear);
-protected:
-    static void UpdateInitState(char* aBuffer, unsigned int* aFence);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 class Actor {
 protected:
     void AddCastPower(SpellItem* apPower, float afTimeRemaining);
@@ -523,10 +512,7 @@ void Actor::AddCastPower(SpellItem* apPower, float afTimeRemaining)
 
         if (!found)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-
-            CastPowerItem* added = static_cast<CastPowerItem*>(MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false));
+            CastPowerItem* added = static_cast<CastPowerItem*>(MemoryManager::Instance().Allocate(0x18, 0, false));
             CastPowerItem* entry = nullptr;
             if (added)
             {
@@ -1175,9 +1161,9 @@ void Actor::PreloadPermanentMagic() {
     if (IsPermanentSpell(pspell))
       MagicItem_Preload(pspell);
   }
-  if (TESRace *race = pRace) {
+  if (TESRace *prace = pRace) {
     for (unsigned i = 0;; ++i) {
-      SpellData *data = race->pSpellData;
+      SpellData *data = prace->pSpellData;
       SpellItem *pspell = data ? data->GetSpell(i) : 0;
       if (!pspell)
         break;

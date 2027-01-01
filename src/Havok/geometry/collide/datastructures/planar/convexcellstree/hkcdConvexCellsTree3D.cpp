@@ -865,17 +865,17 @@ void* hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant
     HkAddReference(geom);
     apArg1->m_mesh = geom;
     Object3* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkcdPlanarGeometryPrimitives_Collection_28* result2 = result->m58->blockAlloc(0xd90);
+    hkcdPlanarGeometryPrimitives_Collection_28* memory = result->m58->blockAlloc(0xd90);
     hkcdPlanarGeometryPrimitives_Collection_28* value6;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        result2->m_memSizeAndRefCount = 0xffff0001;
-        result2->m_storage_m_data = 0;
-        result2->m_storage_m_size = 0;
-        result2->m_storage_m_capacityAndFlags = 0x80000000;
-        result2->m0 = hkcdConvexCellsCollection_vftable;
-        hkcdPlanarGeometryPrimitives_Collection_28_clear(result2);
-        value6 = result2;
+        memory->m_memSizeAndRefCount = 0xffff0001;
+        memory->m_storage_m_data = 0;
+        memory->m_storage_m_size = 0;
+        memory->m_storage_m_capacityAndFlags = 0x80000000;
+        memory->m0 = hkcdConvexCellsCollection_vftable;
+        hkcdPlanarGeometryPrimitives_Collection_28_clear(memory);
+        value6 = memory;
     }
     else
     {

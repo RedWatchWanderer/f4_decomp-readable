@@ -14,6 +14,7 @@
 #include "shared/Sink.h"
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413f1320  game/script/bindings/BGSTESImageSpaceModifierBindings.cpp:26
 namespace ns_GameScript_mem_ImageSpaceModifier_Apply {
@@ -116,12 +117,7 @@ struct ParameterList {
   unsigned short totalCount;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool) throw();
 
 namespace BSScript {
 struct StaticFunctionTag;
@@ -172,9 +168,7 @@ struct NativeFunctionBase {
   unsigned uiUserFlags;
   const char *sDocString;
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   static void operator delete(void *);
   NativeFunctionBase(const char *name, const char *object, bool isStatic,
@@ -357,10 +351,6 @@ NativeFunction* BSScript_NativeFunction1_TESImageSpaceModifier_void_float_ctor(N
 
 // @f4 0x1413f19e0
 namespace ns_BSScript_NativeFunction0_TESImageSpaceModifier_void_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESImageSpaceModifier_void_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -368,11 +358,7 @@ void* BSScript_NativeFunction0_TESImageSpaceModifier_void_scalar_deleting_dtor(v
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -380,10 +366,6 @@ void* BSScript_NativeFunction0_TESImageSpaceModifier_void_scalar_deleting_dtor(v
 
 // @f4 0x1413f1a40
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESImageSpaceModifier {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_TESImageSpaceModifier(void* apArg1, int apArg2)
@@ -391,11 +373,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESImageSpaceModifier(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -403,10 +381,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESImageSpaceModifier(void* 
 
 // @f4 0x1413f1aa0
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESImageSpaceModifier {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_TESImageSpaceModifier(void* apArg1, int apArg2)
@@ -414,11 +388,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESImageSpaceModifier(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -743,7 +713,7 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, u
 // @f4 0x1413f1ec0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub();
 
@@ -753,7 +723,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub()
 {
     return pStub != 0;
 }
@@ -762,7 +732,7 @@ bool TESFile::BSScript_NativeFunction0_TESImageSpaceModifier_void_HasStub()
 // @f4 0x1413f1ed0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub();
 
@@ -772,7 +742,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESImageSpaceModifier_void_float_HasStub()
 {
     return pStub != 0;
 }

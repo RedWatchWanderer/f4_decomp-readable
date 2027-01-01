@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
 #include "ENUM_FORM_ID.h"
+#include "types/Script.h"
 
 // @f4 0x1404d66a0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11106
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
@@ -64,7 +65,6 @@ public:
 class Actor;
 
 // src: PC_PDB_2019 TESForm, TESObjectREFR (the members this function reads)
-class TESFileArray;
 class TESObjectREFR {
 public:
     virtual ~TESObjectREFR();
@@ -101,12 +101,6 @@ extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 struct ConditionCheckParams {
     TESObjectREFR* pActionRef;
     TESObjectREFR* pTargetRef;
-};
-
-// A script.  src: PC_PDB_2019 Script
-class Script {
-public:
-    static bool IsLastHostileActorConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue);
 };
 
 // src: PC_PDB_2019 0x1404d66a0

@@ -94,11 +94,11 @@ void NiAmbientLight_SaveBinary(void)
 }
 
 // @f4 0x141bcfc00  gamebryo/corelibs/nimain/NiAmbientLight.cpp:70
-void NiLight_IsEqual();
+bool NiLight_IsEqual();
 
-void NiAmbientLight_IsEqual(void)
+bool NiAmbientLight_IsEqual(void)
 {
-    NiLight_IsEqual();
+    return NiLight_IsEqual();
 }
 
 // @f4 0x141bcfc10  gamebryo/corelibs/nimain/NiAmbientLight.cpp:41
@@ -154,19 +154,19 @@ NiAmbientLight* NiAmbientLight_CreateObject()
 
 // @f4 0x141bcfcc0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:23
 namespace ns_NiAmbientLight_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiAmbientLight.  src: RTTI
 extern const void* const NiAmbientLight_vftable[];
 
-struct CombatInventoryItem {
+struct NiAmbientLight {
     const void* const* vftable;
 
-    CombatInventoryItem* NiAmbientLight_ctor();
+    NiAmbientLight* NiAmbientLight_ctor();
 };
 // Base class constructor.
-void NiLight_ctor(CombatInventoryItem* item);
+void NiLight_ctor(NiAmbientLight* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiAmbientLight_ctor()
+// src: RTTI - NiAmbientLight constructor.
+NiAmbientLight* NiAmbientLight::NiAmbientLight_ctor()
 {
     NiLight_ctor(this);
     vftable = NiAmbientLight_vftable;
@@ -177,7 +177,6 @@ CombatInventoryItem* CombatInventoryItem::NiAmbientLight_ctor()
 // @f4 0x141bcfd10
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiLight_dtor(void*, int);
 
@@ -186,11 +185,7 @@ void* NiAmbientLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

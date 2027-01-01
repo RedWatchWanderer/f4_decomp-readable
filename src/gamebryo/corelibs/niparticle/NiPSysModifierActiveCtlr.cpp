@@ -15,6 +15,7 @@
 #include "NiObjectNET.h"
 #include "types/NiInterpolator.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c74e00  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:67
 namespace ns_NiPSysModifierActiveCtlr_CreateClone {
@@ -24,13 +25,9 @@ class NiCloningProcess;
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierBoolCtlr_ctor(void* self);
 void NiPSysModifierBoolCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysModifierActiveCtlr_vftable;  // NiPSysModifierActiveCtlr vtable
 
 
@@ -50,9 +47,7 @@ struct NiPSysModifierActiveCtlr
 NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysModifierActiveCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysModifierActiveCtlr), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysModifierActiveCtlr), 0, false);
 	NiPSysModifierActiveCtlr* clone;
 	if (memory) {
 		NiPSysModifierBoolCtlr_ctor(memory);
@@ -114,11 +109,11 @@ void NiPSysModifierActiveCtlr::SaveBinary(NiStream& kStream)
 }   // namespace ns_NiPSysModifierActiveCtlr_SaveBinary
 
 // @f4 0x141c74f20  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:102
-void NiPSysModifierBoolCtlr_IsEqual();
+bool NiPSysModifierBoolCtlr_IsEqual();
 
-void NiPSysModifierActiveCtlr_IsEqual(void)
+bool NiPSysModifierActiveCtlr_IsEqual(void)
 {
-    NiPSysModifierBoolCtlr_IsEqual();
+    return NiPSysModifierBoolCtlr_IsEqual();
 }
 
 // @f4 0x141c74fe0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:24
@@ -147,19 +142,19 @@ NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_cto
 
 // @f4 0x141c75010  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:28
 namespace ns_NiPSysModifierActiveCtlr_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysModifierActiveCtlr.  src: RTTI
 extern const void* const NiPSysModifierActiveCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysModifierActiveCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysModifierActiveCtlr_ctor();
+    NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierBoolCtlr_ctor(CombatInventoryItem* item);
+void NiPSysModifierBoolCtlr_ctor(NiPSysModifierActiveCtlr* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysModifierActiveCtlr_ctor()
+// src: RTTI - NiPSysModifierActiveCtlr constructor.
+NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_ctor()
 {
     NiPSysModifierBoolCtlr_ctor(this);
     vftable = NiPSysModifierActiveCtlr_vftable;
@@ -412,10 +407,6 @@ void NiPSysModifierBoolCtlr_dtor(void)
 }
 
 // @f4 0x141c75120
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
 void* NiPSysModifierActiveCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -423,11 +414,7 @@ void* NiPSysModifierActiveCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -2421,8 +2421,6 @@ void Actor::HandleFailedInteractionPackage()
 // @f4 0x140e0fbb0  game/ai/Actor_Interaction.cpp:472
 namespace ns_Actor_CreateAndAssignInteraction {
 extern __declspec(thread) uint32_t etMemContextS;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
@@ -2432,13 +2430,9 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 static __forceinline void* MemoryManagerAllocate(size_t size) throw()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 
@@ -2522,7 +2516,7 @@ public:
 
 namespace InteractionUtils
 {
-    const BGSKeyword* GetPassengerSeatKeyword() throw();
+    const BGSKeyword* GetPassengerMountKeyword() throw();
 }
 
 class Actor : public TESObjectREFR
@@ -2536,7 +2530,7 @@ void Actor::CreateAndAssignInteraction(Actor& arMount, BSTSmartPointer<RefrInter
 {
     ScopedMemoryContext scope(0x65);
     arspInteractionOut.reset();
-    const BGSKeyword* pPassengerKeyword = InteractionUtils::GetPassengerSeatKeyword();
+    const BGSKeyword* pPassengerKeyword = InteractionUtils::GetPassengerMountKeyword();
     if (arMount.HasKeyword(pPassengerKeyword, 0)) {
         void* pMemory = MemoryManagerAllocate(sizeof(PassengerInteraction));
         PassengerInteraction* pPassenger = pMemory ? PassengerInteraction_ctor(pMemory, this, &arMount) : 0;

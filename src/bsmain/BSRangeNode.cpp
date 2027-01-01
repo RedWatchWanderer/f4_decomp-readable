@@ -17,12 +17,6 @@
 
 // @f4 0x141cbfcc0  bsmain/BSRangeNode.cpp:66
 namespace ns_BSRangeNode_CreateClone {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class NiCloningProcess;
 
 // Stand-in for the BSRangeNode base class (constructor BSNiNode_ctor, copy helper BSNiNode_CopyMembers).
@@ -46,9 +40,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0x10, true);
+        return MemoryManager::Instance().Allocate(size, 0x10, true);
     }
     static void operator delete(void* memory);
 
@@ -125,18 +117,15 @@ void BSRangeNode_LoadBinary(BSRangeNode* self, NiStream* arStream)
     const uint64_t value2 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint8_t value6 = cval;
-    self->cMin = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+    self->cMin = static_cast<uint8_t>(static_cast<uint32_t>(cval));
     const uint64_t value8 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5c*>(value8)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult3);
-    const uint8_t value12 = cval;
-    self->cMax = static_cast<uint8_t>(static_cast<uint32_t>(value12));
+    self->cMax = static_cast<uint8_t>(static_cast<uint32_t>(cval));
     const uint64_t value14 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_86*>(value14)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult4);
-    const uint8_t value18 = cval;
-    BSRangeNode_SetCurrent(reinterpret_cast<uint64_t>(self), static_cast<uint32_t>(value18));
+    BSRangeNode_SetCurrent(reinterpret_cast<uint64_t>(self), static_cast<uint32_t>(cval));
 }
 }   // namespace ns_BSRangeNode_LoadBinary
 
@@ -227,10 +216,10 @@ class BSRangeNode : public NiNode
 public:
     virtual bool IsEqual(NiObject* object);
 
-    uint8_t cFlags;    // +0x140
-    uint8_t cMin;      // +0x141
-    uint8_t cMax;      // +0x142
-    uint8_t cCurrent;  // +0x143
+    uint8_t bEnabled;    // +0x140
+    uint8_t cCurrent;      // +0x141
+    uint8_t cMin;      // +0x142
+    uint8_t cMax;  // +0x143
 };
 
 // src: PC_PDB_2019 0x141cbff70
@@ -240,7 +229,7 @@ bool BSRangeNode::IsEqual(NiObject* apObject)
     if (bres)
     {
         BSRangeNode* node = static_cast<BSRangeNode*>(apObject);
-        bres = cMax == node->cMax && cCurrent == node->cCurrent && cMin == node->cMin;
+        bres = cMin == node->cMin && cMax == node->cMax && cCurrent == node->cCurrent;
     }
     return bres;
 }
@@ -257,19 +246,12 @@ struct Result1
 	unsigned int u140;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSRangeNode_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSNiNode_ctor(Result1*);
 
 Result1* BSRangeNode_CreateObject()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x150, 0x10, true));
 	if (r1)
 	{
 	BSNiNode_ctor(r1);
@@ -509,10 +491,6 @@ void BSRangeNode::ParseNameForRanges()
 }   // namespace ns_BSRangeNode_ParseNameForRanges
 
 // @f4 0x141cc02a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSNiNode_dtor(void*, int);
 
 void* BSRangeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -520,11 +498,7 @@ void* BSRangeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNiNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

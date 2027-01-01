@@ -31,19 +31,10 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "shared/NiColorA.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c80c40  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:88
 namespace ns_NiPSysCollider_CopyMembers {
-struct NiPSysCollider
-{
-    char pad0[0x10];
-    uint32_t m_fBounce; // +0x10
-    uint8_t m_bSpawnOnCollide; // +0x14
-    uint8_t m_bDieOnCollide; // +0x15
-    char pad16[0x22];
-    uint64_t m_spNext; // +0x38
-};
-
 uint64_t NiObject_CopyMembers();
 class NiObject {
 public:
@@ -87,30 +78,25 @@ public:
 
 void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
-    NiPSysCollider* pThis = reinterpret_cast<NiPSysCollider*>(self);
-    NiPSysCollider* pNiPSysCollider = reinterpret_cast<NiPSysCollider*>(pkDest);
     NiObject_CopyMembers();
-    const uint32_t value291 = pThis->m_fBounce;
-    pNiPSysCollider->m_fBounce = value291;
-    const uint8_t value351 = pThis->m_bSpawnOnCollide;
-    pNiPSysCollider->m_bSpawnOnCollide = static_cast<uint8_t>(static_cast<uint32_t>(value351));
-    const uint8_t value421 = pThis->m_bDieOnCollide;
-    pNiPSysCollider->m_bDieOnCollide = static_cast<uint8_t>(static_cast<uint32_t>(value421));
-    const uint64_t value491 = pThis->m_spNext;
-    if (value491 != 0) {
-        const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value491);
-        const uint64_t callResult641 = reinterpret_cast<NiObject*>(value491)->CreateClone(kCloning);
-        const uint64_t value701 = pNiPSysCollider->m_spNext;
-        if (value701 != callResult641) {
+    *reinterpret_cast<uint32_t*>(pkDest + 0x10) = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint8_t spawnOnCollide = *reinterpret_cast<const uint8_t*>(self + 0x14);
+    *reinterpret_cast<uint8_t*>(pkDest + 0x14) = static_cast<uint8_t>(static_cast<uint32_t>(spawnOnCollide));
+    const uint8_t dieOnCollide = *reinterpret_cast<const uint8_t*>(self + 0x15);
+    *reinterpret_cast<uint8_t*>(pkDest + 0x15) = static_cast<uint8_t>(static_cast<uint32_t>(dieOnCollide));
+    const uint64_t next = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    if (next != 0) {
+        const uint64_t callResult641 = reinterpret_cast<NiObject*>(next)->CreateClone(kCloning);
+        const uint64_t oldNext = *reinterpret_cast<const uint64_t*>(pkDest + 0x38);
+        if (oldNext != callResult641) {
             if (callResult641 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult641)->value);
             }
-            pNiPSysCollider->m_spNext = callResult641;
-            if (value701 != 0) {
-                const uint32_t atomicValue971 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));
+            *reinterpret_cast<uint64_t*>(pkDest + 0x38) = callResult641;
+            if (oldNext != 0) {
+                const uint32_t atomicValue971 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNext)->value));
                 if (atomicValue971 == 0) {
-                    const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(value701);
-                    reinterpret_cast<NiRefObject*>(value701)->DeleteThis();
+                    reinterpret_cast<NiRefObject*>(oldNext)->DeleteThis();
                 }
             }
         }
@@ -197,23 +183,22 @@ void NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
     const uint64_t callResult361 = NiStream_GetObjectFromLinkID(kStream);
     pThis->m_pkManager = callResult361;
     const uint64_t callResult481 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t value531 = pThis->m_spNext;
-    if (value531 == callResult481) {
+    const uint64_t oldNext = pThis->m_spNext;
+    if (oldNext == callResult481) {
         return;
     } else {
         if (callResult481 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult481)->value);
         }
         pThis->m_spNext = callResult481;
-        if (value531 == 0) {
+        if (oldNext == 0) {
             return;
         } else {
-            const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value531)->value));
+            const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNext)->value));
             if (atomicValue801 != 0) {
                 return;
             } else {
-                const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value531);
-                reinterpret_cast<NiRefObject*>(value531)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldNext)->DeleteThis();
                 return;
             }
         }
@@ -752,12 +737,8 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* NiPSysCollider_scalar_deleting_dtor(NiPSysCollider* apArg1, int apArg2)
 {
@@ -773,11 +754,7 @@ void* NiPSysCollider_scalar_deleting_dtor(NiPSysCollider* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

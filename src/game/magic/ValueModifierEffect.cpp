@@ -73,11 +73,9 @@ ValueModifierEffect* ValueModifierEffect_ctor(ValueModifierEffect* self, uint64_
     self->fLastAVDelta = 0.0f;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
     layout::EffectSetting* value4 = reinterpret_cast<layout::EffectSetting*>(apEffect->pEffectSetting);
-    layout::ActorValueInfo* value5 = value4->data.pPrimaryAV;
-    self->pWhichActorValue = reinterpret_cast<const ActorValueInfo*>(value5);
+    self->pWhichActorValue = reinterpret_cast<const ActorValueInfo*>(value4->data.pPrimaryAV);
     layout::EffectSetting* value7 = reinterpret_cast<layout::EffectSetting*>(apEffect->pEffectSetting);
-    const uint32_t value8 = value7->data.iFlags;
-    if ((static_cast<uint8_t>((value8 >> 10)) & 1) == 0) {
+    if ((static_cast<uint8_t>((value7->data.iFlags >> 10)) & 1) == 0) {
         return self;
     }
     self->fMagnitude = 1.0f;
@@ -97,10 +95,10 @@ uint64_t ValueModifierEffect_ctor_ActorValueInfo(uint64_t self, uint64_t apCaste
     ActiveEffect_ctor();
     reinterpret_cast<uint32_t&>(pThis->fLastAVDelta) = 0;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
-    reinterpret_cast<uint64_t&>(pThis->pWhichActorValue) = arActorValue;
-    const uint64_t value5 = reinterpret_cast<uint64_t>(apEffect->pEffectSetting);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x70);
-    if ((static_cast<uint8_t>((value6 >> 10)) & 1) == 0) {
+reinterpret_cast<uint64_t&>(pThis->pWhichActorValue) = arActorValue;
+    const uint64_t effectSetting = reinterpret_cast<uint64_t>(apEffect->pEffectSetting);
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(effectSetting + 0x70);
+    if ((static_cast<uint8_t>((flags >> 10)) & 1) == 0) {
         return self;
     }
     reinterpret_cast<uint32_t&>(pThis->fMagnitude) = 0x3f800000;
@@ -586,7 +584,7 @@ struct MagicItem {
 // src: PC_PDB_2019 0x140c8abe0 (ValueModifierEffect, fields read only)
 struct ValueModifierEffect {
     uint8_t pad00[0x48];        // src: reasoned
-    MagicItem* pTarget;  // src: reasoned
+    MagicItem* pSpell;  // src: reasoned
     uint8_t pad50[0x34];        // src: reasoned
     uint32_t uiFlags;           // src: reasoned
     bool GetFlag8() const { return (uiFlags >> 8) & 1; }  // src: reasoned
@@ -598,10 +596,10 @@ bool ValueModifierEffect::ValueModifierEffect_IsZeroDurationException() const {
     bool result = false;
     if (GetFlag8()) {
         result = true;
-    } else if (pTarget->vtbl->GetCastingType(pTarget) == 2) {
+    } else if (pSpell->vtbl->GetCastingType(pSpell) == 2) {
         result = true;
     } else {
-        switch (pTarget->vtbl->GetSpellType(pTarget)) {
+        switch (pSpell->vtbl->GetSpellType(pSpell)) {
         case 1:
         case 4:
             result = true;
@@ -1279,11 +1277,6 @@ PtrHolder* PtrHolder::BSPointerHandleSmartPointer_operator_assign_ValueModifierE
 
 // @f4 0x140c8bd00
 namespace ns_ValueModifierEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ValueModifierEffect;
 
 void ActiveEffect_dtor(ValueModifierEffect* object);  // ValueModifierEffect's destructor
@@ -1294,10 +1287,7 @@ void* ScalarDeletingDestructor(ValueModifierEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -261,17 +261,17 @@ struct WorldSpace
 
 bool TESObjectREFR::AiFormulas_GetInDetectionExterior()
 {
-    bool result = true;
+    bool bexterior = true;
     if (pParentCell)
     {
-        result = !pParentCell->loaded3D;
+        bexterior = !pParentCell->loaded3D;
     }
-    if (result)
+    if (bexterior)
     {
         WorldSpace* pworld = (WorldSpace*)GetWorldspace();
-        result = !pworld || !pworld->pLightingTemplate;
+        bexterior = !pworld || !pworld->pLightingTemplate;
     }
-    return result;
+    return bexterior;
 }
 }   // namespace ns_AiFormulas_GetInDetectionExterior
 
@@ -913,17 +913,17 @@ public:
 };
 unsigned int AiFormulas::GetIntelligenceLevel(unsigned int auiIntelligenceValue)
 {
-    unsigned int level = 0;
+    unsigned int eresult = 0;
     unsigned int i = 3;
     IntelligenceThreshold** entry = &pActorIntelligenceArray_3;
     do {
-        if (level != 0) return level;
+        if (eresult != 0) return eresult;
         IntelligenceThreshold* p = *entry;
-        if (auiIntelligenceValue >= p->threshold) level = i;
+        if (auiIntelligenceValue >= p->threshold) eresult = i;
         --entry;
         --i;
     } while (i != 0);
-    return level;
+    return eresult;
 }
 }   // namespace ns_AiFormulas_GetIntelligenceLevel
 

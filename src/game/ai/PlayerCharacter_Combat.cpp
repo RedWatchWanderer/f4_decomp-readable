@@ -1774,10 +1774,8 @@ void PlayerCharacter::ClearLastOneHandItems()
         Object4* value10 = (Object4*)sub->m0;
         if (sub->m10 != 0)
         {
-            void* value2 = &sub->m0->m8;
-            int value3 = sub->m10;
-            Object4* cur = (Object4*)value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            Object4* cur = (Object4*)&sub->m0->m8;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 if (cur->m18 != 0)

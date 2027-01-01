@@ -309,13 +309,13 @@ bool Scaleform_SysAllocPaged_FreeSysDirect()
 
 // @f4 0x14203ad10  Scaleform/kernel/sf_sysalloc.h:189
 namespace ns_Scaleform_SysAllocPaged_GetBase {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Scaleform::SysAllocPaged virtual slot 9: returns zero.
+class SysAllocPaged {
 public:
     virtual int Scaleform_SysAllocPaged_GetBase();
 };
 
-int BGSActionData::Scaleform_SysAllocPaged_GetBase() {
+int SysAllocPaged::Scaleform_SysAllocPaged_GetBase() {
     return 0;
 }
 }   // namespace ns_Scaleform_SysAllocPaged_GetBase
@@ -373,13 +373,13 @@ uint64_t Scaleform_SysAllocStatic_GetBase(Container* container)
 
 // @f4 0x14203ad60  Scaleform/kernel/sf_sysalloc.h:192
 namespace ns_Scaleform_SysAllocPaged_GetFootprint {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Scaleform::SysAllocPaged virtual slot 11: returns zero.
+class SysAllocPaged {
 public:
     virtual int Scaleform_SysAllocPaged_GetFootprint();
 };
 
-int BGSActionData::Scaleform_SysAllocPaged_GetFootprint() {
+int SysAllocPaged::Scaleform_SysAllocPaged_GetFootprint() {
     return 0;
 }
 }   // namespace ns_Scaleform_SysAllocPaged_GetFootprint
@@ -490,13 +490,13 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HeapPT_AllocLite_GetMi
 
 // @f4 0x14203adc0  Scaleform/kernel/sf_sysalloc.h:190
 namespace ns_Scaleform_SysAllocPaged_GetSize {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Scaleform::SysAllocPaged virtual slot 10: returns zero.
+class SysAllocPaged {
 public:
     virtual int Scaleform_SysAllocPaged_GetSize();
 };
 
-int BGSActionData::Scaleform_SysAllocPaged_GetSize() {
+int SysAllocPaged::Scaleform_SysAllocPaged_GetSize() {
     return 0;
 }
 }   // namespace ns_Scaleform_SysAllocPaged_GetSize
@@ -555,13 +555,13 @@ unsigned __int64 SysAllocStatic::GetSize() const
 
 // @f4 0x14203ae40  Scaleform/kernel/sf_sysalloc.h:193
 namespace ns_Scaleform_SysAllocPaged_GetUsedSpace {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Scaleform::SysAllocPaged virtual slot 12: returns zero.
+class SysAllocPaged {
 public:
     virtual int Scaleform_SysAllocPaged_GetUsedSpace();
 };
 
-int BGSActionData::Scaleform_SysAllocPaged_GetUsedSpace() {
+int SysAllocPaged::Scaleform_SysAllocPaged_GetUsedSpace() {
     return 0;
 }
 }   // namespace ns_Scaleform_SysAllocPaged_GetUsedSpace

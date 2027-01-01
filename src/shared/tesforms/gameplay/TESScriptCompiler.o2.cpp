@@ -28,26 +28,6 @@ public:
     unsigned int uiLength;
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-
 class ScriptCompileData
 {
 public:
@@ -83,7 +63,7 @@ ScriptCompileData::ScriptCompileData()
     uiLastLineNumber = 0;
     uiInputOffset = 0;
     uiOutputOffset = 0;
-    char* pBuffer = static_cast<char*>(MemoryManager::GetSingleton().Allocate(0x4000, 0, false));
+    char* pBuffer = static_cast<char*>(MemoryManager::Instance().Allocate(0x4000, 0, false));
     memset(pBuffer, 0, 0x4000);
     pOutput = pBuffer;
     memset(pBuffer, 0, 8);

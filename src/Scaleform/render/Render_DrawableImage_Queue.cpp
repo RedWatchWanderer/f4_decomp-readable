@@ -793,10 +793,10 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&context;
-    uint8_t *v1;
+    uint8_t *image;
     bool v3;
     uint32_t v4;
-    uint32_t v5;
+    uint32_t renderCaps;
 
     uint8_t v2 = (uint8_t)((**(vfunc_t **)(*(int64_t *)self + 0x18))(self));
     if ((v2 & 5) == 1) {
@@ -807,9 +807,9 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
         v4 = (*(uint32_t (**)(uint8_t *, uint64_t *))(*(int64_t *)self + 0x28))(self,&images.f0);
         v3 = ((Scaleform::Render::DrawableImage *)(*(uint8_t **)(self + 8)))->isMapped();
         if (!v3) {
-            v1 = *(uint8_t **)(self + 8);
-            v5 = ((::Scaleform::Render::DICommand *)self)->GetRenderCaps();
-            v3 = ((Scaleform::Render::DrawableImage *)(v1))->mapTextureRT((bool)((uint8_t)(v5 >> 5) & 1));
+            image = *(uint8_t **)(self + 8);
+            renderCaps = ((::Scaleform::Render::DICommand *)self)->GetRenderCaps();
+            v3 = ((Scaleform::Render::DrawableImage *)(image))->mapTextureRT((bool)((uint8_t)(renderCaps >> 5) & 1));
             if (!v3) {
                 return;
             }
@@ -818,12 +818,12 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
     }
     else {
         ((Scaleform::Render::DICommandQueue *)(*(uint8_t **)(*(int64_t *)(self + 8) + 0x50)))->updateCPUModifiedImagesRT();
-        v1 = *(uint8_t **)(self + 8);
-        ((Scaleform::Render::DrawableImage *)(v1))->unmapTextureRT();
+        image = *(uint8_t **)(self + 8);
+        ((Scaleform::Render::DrawableImage *)(image))->unmapTextureRT();
         ((::Scaleform::Render::DICommand *)self)->ExecuteHW(*(::Scaleform::Render::DICommandContext *)a1);
         v2 = ((::Scaleform::Render::DICommand *)self)->GetRenderCaps();
         if ((v2 & 10) == 2) {
-            ((Scaleform::Render::DrawableImage *)(v1))->addToGPUModifiedListRT();
+            ((Scaleform::Render::DrawableImage *)(image))->addToGPUModifiedListRT();
             return;
         }
     }

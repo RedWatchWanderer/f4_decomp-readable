@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c2c970  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:100
 void NiInterpolator_CopyMembers();
@@ -59,11 +60,11 @@ void NiKeyBasedInterpolator_SaveBinary(void)
 }
 
 // @f4 0x141c2c9c0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:129
-void NiInterpolator_IsEqual();
+bool NiInterpolator_IsEqual();
 
-void NiKeyBasedInterpolator_IsEqual(void)
+bool NiKeyBasedInterpolator_IsEqual(void)
 {
-    NiInterpolator_IsEqual();
+    return NiInterpolator_IsEqual();
 }
 
 // @f4 0x141c2c9d0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:30
@@ -380,19 +381,19 @@ uint32_t NiKeyBasedInterpolator_GetAnim(Iface* self, uint32_t* a, uint32_t* b, u
 
 // @f4 0x141c2cc50  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:26
 namespace ns_NiKeyBasedInterpolator_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiKeyBasedInterpolator.  src: RTTI
 extern const void* const NiKeyBasedInterpolator_vftable[];
 
-struct CombatInventoryItem {
+struct NiKeyBasedInterpolator {
     const void* const* vftable;
 
-    CombatInventoryItem* NiKeyBasedInterpolator_ctor();
+    NiKeyBasedInterpolator* NiKeyBasedInterpolator_ctor();
 };
 // Base class constructor.
-void NiInterpolator_ctor(CombatInventoryItem* item);
+void NiInterpolator_ctor(NiKeyBasedInterpolator* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiKeyBasedInterpolator_ctor()
+// src: RTTI - NiKeyBasedInterpolator constructor.
+NiKeyBasedInterpolator* NiKeyBasedInterpolator::NiKeyBasedInterpolator_ctor()
 {
     NiInterpolator_ctor(this);
     vftable = NiKeyBasedInterpolator_vftable;
@@ -511,18 +512,9 @@ void VertexSource::NiKeyBasedInterpolator_GetChannelTimeRange(uint16_t channel, 
 
 // @f4 0x141c2cef0
 namespace ns_NiKeyBasedInterpolator_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 inline void FreeAllocation(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    MemoryManager::Instance().Deallocate(allocation, false);
 }
 
 extern const void* NiKeyBasedInterpolator_vftable[];

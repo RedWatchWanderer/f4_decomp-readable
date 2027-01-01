@@ -162,9 +162,9 @@ extern void hkbInternal_hks_HksDynamicVector_decrement_ExpDescription(void);
 
 uint64_t hkbInternal_hks_HksDynamicVector_pop_ExpDescription(int64_t self)
 {
-  uint64_t value1 = *(uint64_t *)(self + 0x3b0);
+  uint64_t bufferCurrentPlace = *(uint64_t *)(self + 0x3b0);
   hkbInternal_hks_HksDynamicVector_decrement_ExpDescription();
-  return value1;
+  return bufferCurrentPlace;
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_pop_ExpDescription
 
@@ -5849,7 +5849,7 @@ void settable_event_outofline_string(lua_State* s, HksObject table, const HksObj
                    const HksObject* value, const hksInstruction* PC, unsigned int counter);
 
 // src: PC_PDB_2019 0x141a5ce60
-void settable_event(lua_State* s, HksObject table, const HksObject* key,
+void settable_event_string(lua_State* s, HksObject table, const HksObject* key,
                    const HksObject* value, const hksInstruction* PC, unsigned int counter)
 {
     if (getType(table) == HKS_TYPE_TABLE) {

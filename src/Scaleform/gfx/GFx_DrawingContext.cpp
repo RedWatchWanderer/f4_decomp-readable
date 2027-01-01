@@ -37,7 +37,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* allocate(uint32_t size, uint32_t flags);
+    virtual void* Alloc(uint32_t size, uint32_t flags);
 };
 
 struct Context
@@ -142,7 +142,7 @@ DrawingContext* Scaleform_GFx_DrawingContext_ctor(DrawingContext* target,
     target->unk10 = nullptr;
     target->unk18 = nullptr;
 
-    AllocatedObject* allocated = (AllocatedObject *)(wrapper->pHeap->allocate(0xa0, 0));
+    AllocatedObject* allocated = (AllocatedObject *)(wrapper->pHeap->Alloc(0xa0, 0));
     if (allocated) {
         Scaleform_Render_TreeNode_NodeData_ctor_EntryData(allocated, Scaleform::Render::ContextImpl::EntryData::ET_Container);
         allocated->vtable = Scaleform_Render_TreeContainer_NodeData_vftable;
@@ -265,10 +265,10 @@ void Scaleform_GFx_DrawingContext_dtor(DrawingContext* apArg1)
     }
     if (apArg1->pTreeContainer != 0)
     {
-        void* value8 = apArg1->pTreeContainer;
+        void* treeContainer = apArg1->pTreeContainer;
         if (--apArg1->pTreeContainer->m8 == 0)
         {
-            Scaleform_Render_ContextImpl_Entry_destroyHelper(value8);
+            Scaleform_Render_ContextImpl_Entry_destroyHelper(treeContainer);
         }
     }
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
@@ -3661,17 +3661,17 @@ void Scaleform_Render_ShapeDataPacked_StartPath_ArrayDH(Scaleform_Render_ShapeDa
     Scaleform_Render_ShapeDataPackedEncoder encoder;
     void* value = apArg1->pContainer;
     encoder.Multiplier = apArg1->Multiplier;
-    float value2 = apArg1->Multiplier;
+    float multiplier = apArg1->Multiplier;
     encoder.Encoder = value;
     Scaleform_Render_PathDataEncoder_WriteUInt15_ArrayDH(&encoder, type, type, leftStyle);
     Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH(&encoder, leftStyle);
     Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH(&encoder, rightStyle);
     Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH(&encoder, strokeStyle);
-    int x = (int)(value2 * startX);
+    int x = (int)(multiplier * startX);
     pos->LastX = x;
     pos->StartX = x;
     Scaleform_Render_PathDataEncoder_WriteSInt30_ArrayDH(&encoder, x);
-    int y = (int)(value2 * startY);
+    int y = (int)(multiplier * startY);
     pos->LastY = y;
     pos->StartY = y;
     Scaleform_Render_PathDataEncoder_WriteSInt30_ArrayDH(&encoder, y);

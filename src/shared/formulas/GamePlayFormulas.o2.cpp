@@ -229,9 +229,9 @@ extern "C" float GamePlayFormulas_GetActorWalkSpeed();
 
 float GamePlayFormulas_GetActorFlyWalkSpeed(float scalar)
 {
-    float val = GamePlayFormulas_GetActorWalkSpeed();
+    float flySpeed = GamePlayFormulas_GetActorWalkSpeed();
     float factor = fMoveFlyWalkMult_uValue_str;
-    return val * factor;
+    return flySpeed * factor;
 }
 
 // @f4 0x140663dd0  shared/formulas/GamePlayFormulas.cpp:708
@@ -241,9 +241,9 @@ extern "C" float GamePlayFormulas_GetActorRunSpeed();
 
 float GamePlayFormulas_GetActorFlyRunSpeed(float scalar)
 {
-    float val = GamePlayFormulas_GetActorRunSpeed();
+    float flySpeed = GamePlayFormulas_GetActorRunSpeed();
     float factor = fMoveFlyRunMult_uValue_str;
-    return val * factor;
+    return flySpeed * factor;
 }
 
 // @f4 0x140663e00  shared/formulas/GamePlayFormulas.cpp:584
@@ -777,18 +777,18 @@ extern float fPartialPickVeryHard_uValue_str;  // fPartialPickVeryHard
 float GamePlayFormulas_GetPartialPickAngle(float afPlayerSkill, unsigned int auiLockLevel)
 {
     float v2 = fLockpickSkillPartialPickMult_uValue_str * afPlayerSkill;
-    float v4 = v2 + fLockpickSkillPartialPickBase_uValue_str;
+    float fpartialPickSkillFactor = v2 + fLockpickSkillPartialPickBase_uValue_str;
     float f = 0.0f;
     if (auiLockLevel != 0)
     {
         switch (auiLockLevel)
         {
         case 1:
-            return fPartialPickAverage_uValue_str * v4;
+            return fPartialPickAverage_uValue_str * fpartialPickSkillFactor;
         case 2:
-            return fPartialPickHard_uValue_str * v4;
+            return fPartialPickHard_uValue_str * fpartialPickSkillFactor;
         case 3:
-            return fPartialPickVeryHard_uValue_str * v4;
+            return fPartialPickVeryHard_uValue_str * fpartialPickSkillFactor;
         default:
             break;
         }
@@ -797,7 +797,7 @@ float GamePlayFormulas_GetPartialPickAngle(float afPlayerSkill, unsigned int aui
     {
         f = fPartialPickEasy_uValue_str;
     }
-    return f * v4;
+    return f * fpartialPickSkillFactor;
 }
 
 // @f4 0x140664f20  shared/formulas/GamePlayFormulas.cpp:1507

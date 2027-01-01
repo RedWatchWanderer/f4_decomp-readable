@@ -558,7 +558,7 @@ private:
 float BGSChargenUtils::GetFacialMorphPresetValue(unsigned int auiRegionID, unsigned int& aruiActivePresetIndex) const
 {
     aruiActivePresetIndex = 0;
-    float value = 0.0f;
+    float fvalue = 0.0f;
     const void* region = FindRegion(auiRegionID);
     if (region) {
         const FacialMorphPresetArray* presets;
@@ -566,15 +566,15 @@ float BGSChargenUtils::GetFacialMorphPresetValue(unsigned int auiRegionID, unsig
             const unsigned int uipresetCount = presets->size;
             for (unsigned int i = 0; i < uipresetCount; ++i) {
                 const unsigned int sliderID = (*presets)[i].sliderID;
-                value = pTargetNPC->GetMorphSliderValue(sliderID);
-                if (value != 0.0f) {
+                fvalue = pTargetNPC->GetMorphSliderValue(sliderID);
+                if (fvalue != 0.0f) {
                     aruiActivePresetIndex = i;
                     break;
                 }
             }
         }
     }
-    return value;
+    return fvalue;
 }
 }   // namespace ns_BGSChargenUtils_GetFacialMorphPresetValue
 

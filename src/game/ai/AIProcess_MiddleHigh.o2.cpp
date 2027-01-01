@@ -153,7 +153,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* node, Tra
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = node->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; index < icount && result != 1; ++index) {
@@ -967,9 +967,8 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_dtor(BSTArray_EquippedItem* apA
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->Item_spInstanceData;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m18 != 0)
@@ -1524,24 +1523,6 @@ void* HitData_operator_assign(void* apThis)
 namespace ns_BSAutoQueuedResourceCollection_operator_mul_AnimationSystemUtils {
 // BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles>::operator*
 // src: PC_PDB_2019 0x140e8c610
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned) throw();
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence) throw();
-};
-
-extern char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-}
 
 enum IO_TASK_PRIORITY {};
 
@@ -1592,7 +1573,7 @@ template <> AnimationSystemUtils::TESModelAndAnimationHandles& BSAutoQueuedResou
 {
     if (!spResource)
     {
-        void* pMemory = MemoryManager::GetSingleton().Allocate(sizeof(AnimationSystemUtils::TESModelAndAnimationHandles), 0, false);
+        void* pMemory = MemoryManager::Instance().Allocate(sizeof(AnimationSystemUtils::TESModelAndAnimationHandles), 0, false);
         spResource = new (pMemory) AnimationSystemUtils::TESModelAndAnimationHandles(ePriority, pParent);
     }
     return *spResource;
@@ -1661,10 +1642,6 @@ extern "C" int32_t SetAmmoItemInfoFunctor_operator_call(void** self, void** arIt
 // @f4 0x140e8c940
 namespace ns_BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_NiPoint3 {
 extern void AnimationStanceFireLocationData_NiPoint3_dtor(void* member);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-extern void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 struct OwnedMember140e8 {
     void* vtable;
@@ -1676,9 +1653,7 @@ OwnedMember140e8* BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_
 {
     AnimationStanceFireLocationData_NiPoint3_dtor(obj->member);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
     }
     return obj;
 }
@@ -1707,11 +1682,6 @@ struct AIPerkData {
     ItemArray PerkEntryArrays[158];
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-
 void* AIPerkData_scalar_deleting_dtor(AIPerkData* object, uint32_t flags)
 {
     ItemArray* array = object->PerkEntryArrays + 158;
@@ -1720,9 +1690,7 @@ void* AIPerkData_scalar_deleting_dtor(AIPerkData* object, uint32_t flags)
     }
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1731,22 +1699,14 @@ void* AIPerkData_scalar_deleting_dtor(AIPerkData* object, uint32_t flags)
 
 // @f4 0x140e8ca50
 namespace ns_AimModel_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void AimModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* AimModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     AimModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1780,11 +1740,6 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* DeferredHideLimb_scalar_deleting_dtor(DeferredHideLimb* apArg1, int apArg2)
 {
     if (apArg1->spReplacementLimb_m_pObject != 0)
@@ -1798,19 +1753,15 @@ void* DeferredHideLimb_scalar_deleting_dtor(DeferredHideLimb* apArg1, int apArg2
     }
     if (apArg1->spDismemberedLimbRoot_m_pObject != 0)
     {
-        NiRefObject* value2 = apArg1->spDismemberedLimbRoot_m_pObject;
+        NiRefObject* oldDismemberedLimbRoot = apArg1->spDismemberedLimbRoot_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spDismemberedLimbRoot_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldDismemberedLimbRoot->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1828,10 +1779,6 @@ struct EditorDeadClothCacheExtraData
     int ClothCache_iSize; // +0x28
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, EditorDeadClothCacheExtraData*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1849,11 +1796,7 @@ EditorDeadClothCacheExtraData* EditorDeadClothCacheExtraData_scalar_deleting_dto
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1863,10 +1806,6 @@ EditorDeadClothCacheExtraData* EditorDeadClothCacheExtraData_scalar_deleting_dto
 namespace ns_EquippedItemData_scalar_deleting_dtor {
 extern char NiRefObject_vftable;
 extern long NiRefObject_ms_uiObjects;
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class EquippedItemData {
@@ -1881,10 +1820,7 @@ EquippedItemData* EquippedItemData::EquippedItemData_scalar_deleting_dtor(int fl
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1892,11 +1828,6 @@ EquippedItemData* EquippedItemData::EquippedItemData_scalar_deleting_dtor(int fl
 
 // @f4 0x140e8cc30
 namespace ns_EquippedWeaponData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class EquippedWeaponData;
 
 void EquippedWeaponData_dtor(EquippedWeaponData* object);  // EquippedWeaponData's destructor
@@ -1907,10 +1838,7 @@ void* ScalarDeletingDestructor(EquippedWeaponData* object, unsigned int flags)
 {
     EquippedWeaponData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1935,11 +1863,6 @@ struct QueuedFile
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* QueuedItem_scalar_deleting_dtor(QueuedItem* apArg1, int apArg2)
 {
     if (apArg1->spQueuedFiles_m_pObject != 0)
@@ -1952,11 +1875,7 @@ void* QueuedItem_scalar_deleting_dtor(QueuedItem* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1964,10 +1883,6 @@ void* QueuedItem_scalar_deleting_dtor(QueuedItem* apArg1, int apArg2)
 
 // @f4 0x140e8cd00
 namespace ns_SubGraphIdleRootData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* SubGraphIdleRootData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1975,11 +1890,7 @@ void* SubGraphIdleRootData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3649,27 +3560,13 @@ void init_bhkConvert_vHk2BSScaleSC_AIProcess_MiddleHigh()
 
 // @f4 0x142bdf960
 namespace ns_atexit_MiddleHighProcessData_DoorRefListCrime {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct BSSimpleList_TESObjectREFR_ptr;
 void BSSimpleList_TESObjectREFR_dtor(BSSimpleList_TESObjectREFR_ptr* node);
 
 // A node of a singly linked list, freed through the engine's heap.
 struct BSSimpleList_TESObjectREFR_ptr {
     ~BSSimpleList_TESObjectREFR_ptr() { BSSimpleList_TESObjectREFR_dtor(this); }
-    void operator delete(void* block) { MemoryManager_Deallocate(GetMemoryManager(), block, false); }
+    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     void* m_item;
     BSSimpleList_TESObjectREFR_ptr* m_pkNext;

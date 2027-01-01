@@ -34,31 +34,12 @@
 
 // @f4 0x140306f60  shared/tesforms/objects/BGSTerminal.cpp:641
 namespace ns_BGSTerminal_MenuItem_ctor_2 {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(unsigned __int64 stSize, unsigned int uiAlignment, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 class BSFixedStringCS
 {
 public:
     BSFixedStringCS(const BSFixedStringCS& arString);
 
-    void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
+    void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     void operator delete(void* pMemory);
 
     const char* pString;
@@ -168,10 +149,7 @@ BGSTerminal::MenuItem::MenuItem(const MenuItem& arSourceItem) :
 // @f4 0x1403071f0  shared/tesforms/objects/BGSTerminal.cpp:743
 namespace ns_BGSTerminal_MenuItem_SetDisplayResult_TESTexture {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 
 struct ScopedMemoryContext_1403071f0
 {
@@ -211,9 +189,7 @@ public:
 void BGSTerminal::MenuItem::SetDisplayResult(const TESTexture* apTexture)
 {
     ClearExistingResult();
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
     unSelectionResult = memory ? new (memory) TESTexture : 0;
     if (apTexture)
     {

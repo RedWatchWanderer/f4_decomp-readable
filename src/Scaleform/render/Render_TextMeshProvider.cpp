@@ -846,16 +846,13 @@ uint64_t Scaleform_Render_Fence_Release(layout::Render_Fence*);
 
 layout::Ptr_Fence* Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider(layout::Ptr_Fence* self, layout::Ptr_Fence* src)
 {
-    layout::Render_Fence* value101 = src->pObject;
-    if (value101 != 0) {
-        value101->RefCount = (value101->RefCount + 1);
+    if (src->pObject != 0) {
+        src->pObject->RefCount = (src->pObject->RefCount + 1);
     }
-    layout::Render_Fence* value281 = self->pObject;
-    if (value281 != 0) {
-        Scaleform_Render_Fence_Release(value281);
+    if (self->pObject != 0) {
+        Scaleform_Render_Fence_Release(self->pObject);
     }
-    layout::Render_Fence* value411 = src->pObject;
-    self->pObject = value411;
+    self->pObject = src->pObject;
     return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider
@@ -1027,10 +1024,10 @@ struct TextMeshProvider { char pad00[0x18]; layout::Render_GlyphCache* pCache; u
 
 void Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self)
 {
-    const uint32_t value1 = self->Flags;
-    if ((static_cast<uint8_t>(value1) & 6) == 0) {
+    const uint32_t flags = self->Flags;
+    if ((static_cast<uint8_t>(flags) & 6) == 0) {
         layout::Render_GlyphCache* value2 = self->pCache;
-        self->Flags = (value1 | 2);
+        self->Flags = (flags | 2);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x8) = value4;
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10) = reinterpret_cast<uint64_t>(value2) + 0x1238;
@@ -3598,12 +3595,11 @@ uint64_t Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(u
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(Scaleform_ArrayDataBase* self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = self->Size;
-    if (!(newSize >= value1)) {
+    const uint64_t oldSize = self->Size;
+    if (!(newSize >= oldSize)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->Data);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(((newSize << 6) + value2), (value1 - newSize));
-        const uint64_t value4 = self->Policy.Capacity;
-        if (!(newSize >= (value4 >> 1))) {
+        const uint64_t callResult1 = Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(((newSize << 6) + value2), (oldSize - newSize));
+        if (!(newSize >= (self->Policy.Capacity >> 1))) {
             Scaleform_ArrayDataBase_Reserve_TextMeshLayer(self, pheapAddr, newSize);
             self->Size = newSize;
             return;
@@ -3611,8 +3607,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(Scaleform_ArrayData
         self->Size = newSize;
         return;
     }
-    const uint64_t value2 = self->Policy.Capacity;
-    if (!(newSize <= value2)) {
+    if (!(newSize <= self->Policy.Capacity)) {
         const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TextMeshLayer(self, pheapAddr, ((newSize >> 2) + newSize));
         self->Size = newSize;
         return;

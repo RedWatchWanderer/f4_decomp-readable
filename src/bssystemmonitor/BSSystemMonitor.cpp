@@ -31,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 // @f4 0x142924b50
 struct Bounds {
@@ -1577,19 +1578,19 @@ ModelInfo* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor(ModelInfo* o
 
 // @f4 0x142928b70
 namespace ns_BSSystemMonitor_SocketThread_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSSystemMonitor::SocketThread.  src: RTTI
 extern const void* const BSSystemMonitor_SocketThread_vftable[];
 
-struct CombatInventoryItem {
+struct SocketThread {
     const void* const* vftable;
 
-    CombatInventoryItem* BSSystemMonitor_SocketThread_ctor();
+    SocketThread* BSSystemMonitor_SocketThread_ctor();
 };
 // Base class constructor.
-void BSThread_ctor(CombatInventoryItem* item);
+void BSThread_ctor(SocketThread* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSSystemMonitor_SocketThread_ctor()
+// src: RTTI - BSSystemMonitor::SocketThread constructor.
+SocketThread* SocketThread::BSSystemMonitor_SocketThread_ctor()
 {
     BSThread_ctor(this);
     vftable = BSSystemMonitor_SocketThread_vftable;
@@ -1884,10 +1885,6 @@ int SendModelInfoFunctor::operator()(const BSResource_ID& arId, const BSResource
 
 // @f4 0x142929100
 namespace ns_BSSystemMonitor_MemOpsThread_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSThread_dtor(void*, int);
 
 void* BSSystemMonitor_MemOpsThread_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1895,11 +1892,7 @@ void* BSSystemMonitor_MemOpsThread_scalar_deleting_dtor(void* apArg1, int apArg2
     BSThread_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1907,10 +1900,6 @@ void* BSSystemMonitor_MemOpsThread_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142929160
 namespace ns_BSSystemMonitor_SocketThread_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSThread_dtor(void*, int);
 
 void* BSSystemMonitor_SocketThread_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1918,11 +1907,7 @@ void* BSSystemMonitor_SocketThread_scalar_deleting_dtor(void* apArg1, int apArg2
     BSThread_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -294,7 +294,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
             if (bsprinting && !bCanRun) {
                 pThis->DoSprintAction(false);
             } else {
-                bool bStart = false;
+                bool bcanSprint = false;
                 MovementMaxSpeeds maxSpeeds;
                 if (pMovementController->DoGetCurrentMaxSpeeds(maxSpeeds) && pThis->pRegisterInterface) {
                     IMovementMotionDrivenControl* pActive =
@@ -325,7 +325,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                                         float fdistToPathThresholdSqr = pMovementController->DoGetPathingRadius() * fSprintDistToPathThresholdRadiusMultSC.uValue.f;
                                         fdistToPathThresholdSqr *= fdistToPathThresholdSqr;
                                         if (tangentOnPath.x == 0.0f && tangentOnPath.y == 0.0f) {
-                                            bStart = true;
+                                            bcanSprint = true;
                                         } else {
                                             float feulerDelta = tangentOnPath.GetZAngleFromVector() - euler.z;
                                             if (feulerDelta > 3.1415927f)
@@ -334,21 +334,21 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                                                 feulerDelta = fmodf(feulerDelta - -3.1415927f, 6.2831855f) + 3.1415927f;
                                             if (spactor->IsRunning() && fDistSq < fdistToPathThresholdSqr &&
                                                 fabsf(feulerDelta) < fSprintAngleToPathThresholdSC.uValue.f * 0.017453292f)
-                                                bStart = true;
+                                                bcanSprint = true;
                                         }
                                     } else {
-                                        bStart = true;
+                                        bcanSprint = true;
                                     }
                                 }
                             } else {
-                                bStart = arUpdateData.rUpdateData.fCurrentSpeed + 5.0f >= maxSpeeds.Speeds[2][3];
+                                bcanSprint = arUpdateData.rUpdateData.fCurrentSpeed + 5.0f >= maxSpeeds.Speeds[2][3];
                             }
                         }
                     }
                 }
 
                 if (bsprinting) {
-                    if (!bStart)
+                    if (!bcanSprint)
                         pThis->DoSprintAction(false);
                     const float fSprint = maxSpeeds.Speeds[6][3];
                     const float fRun = maxSpeeds.Speeds[4][3];
@@ -357,7 +357,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                     rData.fSpeedD8 = fSprint;
                     rData.fSpeedD4 = 0.0f;
                     rData.fSpeedDC = fSprintAccelerationMultSC.uValue.f * fSprint;
-                } else if (bStart) {
+                } else if (bcanSprint) {
                     pThis->DoSprintAction(true);
                 }
             }

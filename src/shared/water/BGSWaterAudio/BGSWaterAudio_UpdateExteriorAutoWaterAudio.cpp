@@ -8,22 +8,14 @@
 #include <new>
 #include "types/TESObjectLAND.h"
 #include "BSSoundHandle.h"
+#include "types/COORD_DATA.h"
+#include "types/TES.h"
+#include "types/TESWorldSpace.h"
 
 class BGSWaterAudio : public BSTSingletonSDM<BGSWaterAudio, BSTSingletonSDMOpStaticBuffer> {
 public:
     void UpdateExteriorAutoWaterAudio();
 };
-
-struct COORD_DATA {
-    float Cellpoint_x, Cellpoint_y, Blockpoint_x, Blockpoint_y;
-    int Block_x, Block_y, iBlock;
-    float Tilepoint_x, Tilepoint_y;
-    int Tile_x, Tile_y, iShape;
-    NiPoint3 Vertcoord;
-    int iVertidx, iTrivertidx[3];
-    bool bTriright, bTriupper;
-};
-
 
 class BSISoundDescriptor {
 public:
@@ -52,16 +44,6 @@ public:
     bool IsPointInCellExterior(const NiPoint3&);
     TESObjectLAND* GetLand();
     float GetExteriorWaterHeight();
-};
-class TESWorldSpace {
-public:
-    TESObjectCELL* GetCellFromWorldCoord(const NiPoint3&) const;
-};
-class TES {
-public:
-    char worldData[0x58];
-    TESObjectCELL* pInteriorCell;
-    TESWorldSpace* GetWorldSpace() const;
 };
 
 

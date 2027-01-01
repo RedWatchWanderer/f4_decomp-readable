@@ -992,35 +992,18 @@ uint64_t BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(uint64_t, uint64_t);
 void TESLeveledList_AddKeywordChancesToInstanceFilter(TESLeveledList* self, uint64_t arFilter)
 {
     uint64_t outputValue1 = arFilter;
-    const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->pKeywordChanceA);
-    BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), value2);
+    const uint64_t keywordChance =reinterpret_cast<const uint64_t&>(self->pKeywordChanceA);
+    BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), keywordChance);
 }
 
 // @f4 0x14015c850  shared/formcomponents/TESLeveledList.cpp:282
 namespace ns_TESLeveledList_AppendPointerToScriptAddedList {
 struct LEVELED_OBJECT;
-class MemoryManager  // src: RTTI
-{
-public:
-	void UpdateInitState(int32_t* a_state);  // initialize
-	void* Allocate(size_t a_size, uint32_t a_alignment, bool a_aligned);
-	void Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
 
 struct ListItem
 {
-	static void* operator new[](size_t a_size) { return GetMemoryManager().Allocate(a_size, 0, false); }
-	static void operator delete[](void* a_memory) { GetMemoryManager().Deallocate(a_memory, false); }
+	static void* operator new[](size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+	static void operator delete[](void* a_memory) { MemoryManager::Instance().Deallocate(a_memory, false); }
 
 	void* item;
 };
@@ -1254,11 +1237,11 @@ void TESLeveledList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (ucScriptListCount > 0)
             TESLeveledList_RemoveAllScriptAddedLeveledObjects(this);
 
-        uint8_t remaining = 0;
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &remaining, sizeof(remaining), sizeof(remaining));
-        while (remaining != 0)
+        uint8_t ucarraycount = 0;
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ucarraycount, sizeof(ucarraycount), sizeof(ucarraycount));
+        while (ucarraycount != 0)
         {
-            --remaining;
+            --ucarraycount;
             uint16_t uscount = 0;
             uint16_t uslevel = 0;
             uint32_t formId = 0;
@@ -1568,9 +1551,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_TESLeveledList_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x14015df70  bscore/bstarrayalg.inl:495
@@ -2010,11 +1993,6 @@ bool IsInArray_unsigned_char_BSScrapArrayAllocator_unsigned_char(uint8_t* arr, c
 // @f4 0x14015e6c0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_KillTable_TESLeveledList {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
@@ -2034,10 +2012,7 @@ void BSTScatterTableBase_KillTable_TESLeveledList(unsigned char* table, void (*a
         }
         if (abFreeMemory) {
             unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             counts.capacity = 0;
             entries = nullptr;
         }
@@ -2302,22 +2277,6 @@ Unknown* Unknown::BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocato
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_TESLeveledList
 
 // @f4 0x14015ec30  shared/formcomponents/TESLeveledList.h:94
-struct CALCED_OBJECT
-{
-    uint64_t pObject; // +0x0
-    uint64_t pOverrideName; // +0x8
-    int iCount; // +0x10
-    char pad14[0x1C];
-    unsigned int InstanceFilter_uiLevelOverride; // +0x30
-    unsigned char InstanceFilter_cTierStartLevel; // +0x34
-    unsigned char InstanceFilter_cAltLevelsPerTier; // +0x35
-    uint8_t InstanceFilter_bEpic; // +0x36
-    char pad37[0x1];
-    uint64_t InstanceFilter_KeywordChanceA_pScrapHeap; // +0x38
-    uint64_t InstanceFilter_KeywordChanceA_pBuffer; // +0x40
-    unsigned int InstanceFilter_KeywordChanceA_uiAllocSize; // +0x48
-};
-
 uint64_t ContainerItemExtra_ctor(uint64_t);
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t ContainerItemExtra_Copy(uint64_t, uint64_t);
@@ -2325,32 +2284,26 @@ uint64_t BSTArray_CopyTo_BGSKeyword_uint(uint64_t, uint64_t);
 
 uint64_t CALCED_OBJECT_ctor(uint64_t self, uint64_t arCopy)
 {
-    CALCED_OBJECT* pThis = reinterpret_cast<CALCED_OBJECT*>(self);
-    CALCED_OBJECT* pCALCED_OBJECT = reinterpret_cast<CALCED_OBJECT*>(arCopy);
     ContainerItemExtra_ctor((self + 0x18));
-    pThis->InstanceFilter_uiLevelOverride = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
     *reinterpret_cast<uint16_t*>(self + 0x34) = static_cast<uint16_t>(0);
-    pThis->InstanceFilter_bEpic = static_cast<uint8_t>(0);
-    pThis->InstanceFilter_KeywordChanceA_pScrapHeap = static_cast<uint64_t>(0);
-    pThis->InstanceFilter_KeywordChanceA_pBuffer = static_cast<uint64_t>(0);
-    pThis->InstanceFilter_KeywordChanceA_uiAllocSize = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x36) = static_cast<uint8_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
     BSTArrayBase_ctor(self + 0x50);
-    const uint64_t value9 = pCALCED_OBJECT->pObject;
-    pThis->pObject = value9;
-    const uint64_t value11 = pCALCED_OBJECT->pOverrideName;
-    pThis->pOverrideName = value11;
-    const uint32_t value13 = pCALCED_OBJECT->iCount;
-    pThis->iCount = value13;
+    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(arCopy);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(arCopy + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = *reinterpret_cast<const uint32_t*>(arCopy + 0x10);
     ContainerItemExtra_Copy(self + 0x18, arCopy + 0x18);
-    const uint32_t value16 = pCALCED_OBJECT->InstanceFilter_uiLevelOverride;
-    pThis->InstanceFilter_uiLevelOverride = value16;
-    const uint8_t value18 = pCALCED_OBJECT->InstanceFilter_cTierStartLevel;
-    pThis->InstanceFilter_cTierStartLevel = static_cast<uint8_t>(static_cast<uint32_t>(value18));
-    const uint8_t value20 = pCALCED_OBJECT->InstanceFilter_cAltLevelsPerTier;
-    pThis->InstanceFilter_cAltLevelsPerTier = static_cast<uint8_t>(static_cast<uint32_t>(value20));
+    *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(arCopy + 0x30);
+    const uint8_t tierStartLevel = *reinterpret_cast<const uint8_t*>(arCopy + 0x34);
+    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(tierStartLevel));
+    const uint8_t altLevelsPerTier = *reinterpret_cast<const uint8_t*>(arCopy + 0x35);
+    *reinterpret_cast<uint8_t*>(self + 0x35) = static_cast<uint8_t>(static_cast<uint32_t>(altLevelsPerTier));
     BSTArray_CopyTo_BGSKeyword_uint(arCopy + 0x38, self + 0x38);
-    const uint8_t value23 = pCALCED_OBJECT->InstanceFilter_bEpic;
-    pThis->InstanceFilter_bEpic = static_cast<uint8_t>(static_cast<uint32_t>(value23));
+    const uint8_t epic = *reinterpret_cast<const uint8_t*>(arCopy + 0x36);
+    *reinterpret_cast<uint8_t*>(self + 0x36) = static_cast<uint8_t>(static_cast<uint32_t>(epic));
     return self;
 }
 
@@ -2528,10 +2481,6 @@ struct Collection {
 };
 
 void BSTScatterTableKernel_NoOpFunctor_TESLeveledList(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
 void BSTScatterTableBase_dtor_TESLeveledList(Collection* object)
@@ -2546,9 +2495,7 @@ void BSTScatterTableBase_dtor_TESLeveledList(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+        MemoryManager::Instance().Deallocate(memory, false);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -2563,26 +2510,6 @@ void BSTScatterTableBase_dtor_TESLeveledList(Collection* object)
 
 // @f4 0x14015f000
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESLeveledList {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<TESLeveledList*, TESGlobal*>: one slot of the hash table.
 struct BSTScatterTableEntry_TESLeveledList_ptr_TESGlobal_ptr {
     void* Key;
@@ -2598,7 +2525,7 @@ BSTScatterTableEntry_TESLeveledList_ptr_TESGlobal_ptr* BSTScatterTableEntry_TESL
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2610,11 +2537,7 @@ BSTScatterTableEntry_TESLeveledList_ptr_TESGlobal_ptr* BSTScatterTableEntry_TESL
 extern "C" {
     extern char TESLeveledList_vftable[];
     extern char BaseFormComponent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void TESLeveledList_ClearDataComponent(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct TESLeveledList_scalar_deleting_dtor {
@@ -2629,9 +2552,7 @@ TESLeveledList_scalar_deleting_dtor::TESLeveledList_scalar_deleting_dtor(int fla
     TESLeveledList_ClearDataComponent(this);
     vptr = BaseFormComponent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 
@@ -2694,26 +2615,6 @@ template unsigned int BSTArray<ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_A
 
 // @f4 0x14015f2c0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESLeveledList {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<TESLeveledList*, TESGlobal*>: one slot of the hash table.
 struct TESLeveledListTESGlobalEntry {
     void* key;
@@ -2730,7 +2631,7 @@ struct TESLeveledListTESGlobalEntryAllocator {
 // Allocates the entry block for count entries.
 void* TESLeveledListTESGlobalEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TESLeveledList(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(TESLeveledListTESGlobalEntry), 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * sizeof(TESLeveledListTESGlobalEntry), 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESLeveledList
 
@@ -2739,20 +2640,9 @@ template void BSTArray<unsigned char, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14015f370  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESLeveledList {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_TESLeveledList(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESLeveledList
 
@@ -2857,9 +2747,9 @@ BSTScatterTableEntry_TESLeveledList_ptr_TESGlobal_ptr* BSTScatterTableKernel::BS
 {
     BSTScatterTableEntry_TESLeveledList_ptr_TESGlobal_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -3035,30 +2925,16 @@ void* BSTScatterTableEntry_QValue_TESLeveledList(UnkObject* self) {
 // @f4 0x14015f710  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESLeveledList {
 // src: modding community
-struct MemoryManager;
 // src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 // src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 // src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 
 // src: reasoned
 struct RecordChunkMapTag;
@@ -3103,9 +2979,7 @@ void BSTScatterTable<uint64_t, uint64_t, RecordChunkMapTag>::Grow() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(Entry),
+        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(Entry),
             0,
             false));
     capacity = uinewsize;
@@ -3133,7 +3007,7 @@ void BSTScatterTable<uint64_t, uint64_t, RecordChunkMapTag>::Grow() {
             }
             ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESLeveledList

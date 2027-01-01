@@ -552,10 +552,6 @@ namespace ns_TESObjectREFR_SetRadioIgnoreDistance {
 // The list calls are declared throw(): the game was built without exception
 // unwinding, so the lock guards need no unwind state.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 void BSReadWriteLock_LockForWrite(void* lock);
@@ -649,9 +645,7 @@ void TESObjectREFR::TESObjectREFR_SetRadioIgnoreDistance(bool abVal)
 {
 	ExtraRadioData* data = static_cast<ExtraRadioData*>(spExtraList->GetByType(0x64));
 	if (!data) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		ExtraRadioData* memory = (ExtraRadioData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ExtraRadioData), 0, false);
+		ExtraRadioData* memory = (ExtraRadioData*)MemoryManager::Instance().Allocate(sizeof(ExtraRadioData), 0, false);
 		if (memory)
 			data = new (memory) ExtraRadioData();
 		else
@@ -743,10 +737,6 @@ namespace ns_TESObjectREFR_SetRadioMinWeakSignalDistance {
 // The list calls are declared throw(): the game was built without exception
 // unwinding, so the lock guards need no unwind state.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 void BSReadWriteLock_LockForWrite(void* lock);
@@ -848,9 +838,7 @@ void TESObjectREFR::TESObjectREFR_SetRadioMinWeakSignalDistance(float afVal)
 {
 	ExtraRadioData* data = static_cast<ExtraRadioData*>(spExtraList->GetByType(0x64));
 	if (!data) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		ExtraRadioData* memory = (ExtraRadioData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ExtraRadioData), 0, false);
+		ExtraRadioData* memory = (ExtraRadioData*)MemoryManager::Instance().Allocate(sizeof(ExtraRadioData), 0, false);
 		if (memory)
 			data = new (memory) ExtraRadioData();
 		else
@@ -868,10 +856,6 @@ namespace ns_TESObjectREFR_SetRadioMaxWeakSignalDistance {
 // The list calls are declared throw(): the game was built without exception
 // unwinding, so the lock guards need no unwind state.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 void BSReadWriteLock_LockForWrite(void* lock);
@@ -973,9 +957,7 @@ void TESObjectREFR::TESObjectREFR_SetRadioMaxWeakSignalDistance(float afVal)
 {
 	ExtraRadioData* data = static_cast<ExtraRadioData*>(spExtraList->GetByType(0x64));
 	if (!data) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		ExtraRadioData* memory = (ExtraRadioData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ExtraRadioData), 0, false);
+		ExtraRadioData* memory = (ExtraRadioData*)MemoryManager::Instance().Allocate(sizeof(ExtraRadioData), 0, false);
 		if (memory)
 			data = new (memory) ExtraRadioData();
 		else
@@ -1878,10 +1860,9 @@ void ExtraDataList_GetOwnerFaction(unsigned __int64);
 
 void TESObjectREFR::GetOwner()
 {
-	unsigned __int64 u1002 = ExtraDataList_GetOwnerAsNPC(spExtraList);
-	if (!u1002)
+	unsigned __int64 powner = ExtraDataList_GetOwnerAsNPC(spExtraList);
+	if (!powner)
 	{
-	unsigned __int64 v0 = u1002;
 	ExtraDataList_GetOwnerFaction(spExtraList);
 	return;
 	}
@@ -2917,16 +2898,16 @@ struct TESObjectREFR
 	unsigned __int64 data_pObjectReference;
 	char pade8[0x18];
 	unsigned __int64 spExtraList;
-    void GetValue();
+    int GetValue();
 };
 
 unsigned __int64 ExtraDataList_GetInstanceData(unsigned __int64);
-void TESValueForm_GetFormValue(unsigned __int64, unsigned __int64);
+int TESValueForm_GetFormValue(unsigned __int64, unsigned __int64);
 
-void TESObjectREFR::GetValue()
+int TESObjectREFR::GetValue()
 {
 	unsigned __int64 u1002 = ExtraDataList_GetInstanceData(spExtraList);
-	TESValueForm_GetFormValue(data_pObjectReference, u1002);
+	return TESValueForm_GetFormValue(data_pObjectReference, u1002);
 }
 }   // namespace ns_TESObjectREFR_GetValue
 
@@ -2944,11 +2925,11 @@ float GetActorWidthOrRefDiameter(const TESObjectREFR* reference)
 }   // namespace ns_TESObjectREFR_GetActorWidthOrRefDiameter
 
 // @f4 0x14047fb10  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1306
-void TESObjectREFR_GetModelBoundHeight();
+float TESObjectREFR_GetModelBoundHeight();
 
-void TESObjectREFR_GetActorHeightOrRefBound(void)
+float TESObjectREFR_GetActorHeightOrRefBound(void)
 {
-    TESObjectREFR_GetModelBoundHeight();
+    return TESObjectREFR_GetModelBoundHeight();
 }
 
 // @f4 0x14047fb20  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1711
@@ -2978,24 +2959,17 @@ public:
     unsigned __int64 AddTeleport();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 unsigned __int64 ExtraDataList_GetTeleport(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 DoorTeleportData_ctor(unsigned __int64);
 void ExtraDataList_SetTeleportPtr(unsigned __int64, unsigned __int64);
 
 unsigned __int64 TESObjectREFR::AddTeleport()
 {
 	unsigned __int64 u1002 = ExtraDataList_GetTeleport(spExtraList);
-	unsigned __int64 v1 = u1002;
+	unsigned __int64 result = u1002;
 	if (!u1002)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x28, 0, false);
 	unsigned __int64 v0;
 	if (r2)
 	{
@@ -3008,9 +2982,9 @@ unsigned __int64 TESObjectREFR::AddTeleport()
 	}
 	ExtraDataList_SetTeleportPtr(spExtraList, v0);
 	AddChange(0x20000);
-	v1 = v0;
+	result = v0;
 	}
-	return v1;
+	return result;
 }
 }   // namespace ns_TESObjectREFR_AddTeleport
 
@@ -3217,8 +3191,7 @@ uint64_t MapMarkerData_GetLocationName(uint64_t);
 
 uint64_t TESObjectREFR_GetMapMarkerName(TESObjectREFR* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->spExtraList.pPtr);
-    const uint64_t callResult1 = ExtraDataList_GetMapMarkerData(value1);
+    const uint64_t callResult1 = ExtraDataList_GetMapMarkerData(reinterpret_cast<uint64_t>(self->spExtraList.pPtr));
     if (callResult1 != 0) {
         return MapMarkerData_GetLocationName(callResult1);
     }
@@ -3556,19 +3529,15 @@ uint64_t TESForm_ForceChange(uint64_t, uint32_t);
 
 void TESObjectREFR_SetLeveledCreature(layout::TESObjectREFR* self, uint64_t apOriginalBase, uint64_t appTemplateA)
 {
-    TESBoundObject* value151 = self->data.pObjectReference;
-    const uint8_t value281 = value151->cFormType;
-    if (value281 != 0x2d) {
+    if (self->data.pObjectReference->cFormType != 0x2d) {
         return;
     } else {
         if ((apOriginalBase == 0) || (appTemplateA == 0)) {
-            const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self);
             reinterpret_cast<DispatchInterface_43*>(self)->RemoveChange(0x40000);
         } else {
             TESForm_ForceChange(reinterpret_cast<uint64_t>(self), 0x40000);
         }
-        ExtraDataList* value701 = self->spExtraList.pPtr;
-        ExtraDataList_SetLeveledCreature(value701, apOriginalBase, appTemplateA);
+        ExtraDataList_SetLeveledCreature(self->spExtraList.pPtr, apOriginalBase, appTemplateA);
         return;
     }
 }
@@ -3838,18 +3807,14 @@ extern uint64_t pRoomMarker;
 
 uint64_t TESObjectREFR_GetMultiBoundData(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
-    const uint64_t value2 = pBoundMarker;
-    if (value1 != value2) {
-        const uint64_t value3 = pRoomMarker;
-        if (value1 != value3) {
+    const uint64_t objectReference = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    if (objectReference != pBoundMarker) {
+        if (objectReference != pRoomMarker) {
             return static_cast<uint64_t>(0);
         }
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x100);
-        return ExtraDataList_GetMultiBoundData(value4, value1, arg3, arg4);
+        return ExtraDataList_GetMultiBoundData(*reinterpret_cast<const uint64_t*>(self + 0x100), objectReference, arg3, arg4);
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x100);
-    return ExtraDataList_GetMultiBoundData(value3, value1, arg3, arg4);
+    return ExtraDataList_GetMultiBoundData(*reinterpret_cast<const uint64_t*>(self + 0x100), objectReference, arg3, arg4);
 }
 
 // @f4 0x140480850  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2423
@@ -3908,7 +3873,7 @@ void* TESObjectREFR_GetMultiBound(BSPointerHandle_TESObjectREFR* ahRef)
     int tmp2;
     Object* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
-    void* value9 = 0;
+    void* result = 0;
     Object4* value10 = (Object4*)spref;
     if (spref->me0 == pBoundMarker || spref->me0 == pRoomMarker)
     {
@@ -3929,16 +3894,16 @@ void* TESObjectREFR_GetMultiBound(BSPointerHandle_TESObjectREFR* ahRef)
             value7 = value6;
             value8 = value2;
         }
-        value9 = value7;
+        result = value7;
         value10 = (Object4*)value8;
     }
     NiRefObject* sub = (NiRefObject*)&value10->m20;
-    long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-    if (((result5 - 1) & 0x3ff) == 0)
+    long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+    if (((oldRefCount - 1) & 0x3ff) == 0)
     {
         sub->DeleteThis();
     }
-    return value9;
+    return result;
 }
 }   // namespace ns_TESObjectREFR_GetMultiBound
 
@@ -4253,11 +4218,9 @@ uint64_t TESForm_GetFormComponent_2(uint64_t, uint32_t);
 
 uint64_t TESObjectREFR_GetBaseLocationRefType(const TESObjectREFR* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->data.pObjectReference);
-    const uint64_t callResult1 = TESForm_GetFormComponent_2(value1, 0x524c4643);
+    const uint64_t callResult1 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(self->data.pObjectReference), 0x524c4643);
     if (callResult1 != 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
-        return value3;
+        return *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
     }
     return callResult1;
 }
@@ -4465,15 +4428,15 @@ namespace ns_TESObjectREFR_GetEmittanceSource {
 struct TESObjectREFR {
     uint8_t unk000[0x100];
     ExtraDataList* spExtraList;
-    void GetEmittanceSource();
+    TESForm* GetEmittanceSource();
 };
 
-void ExtraDataList_GetEmittanceSource(void* object);
+TESForm* ExtraDataList_GetEmittanceSource(void* object);
 
 // Forwards the object held at +0x100 to the shared helper.
-void TESObjectREFR::GetEmittanceSource()
+TESForm* TESObjectREFR::GetEmittanceSource()
 {
-    ExtraDataList_GetEmittanceSource(spExtraList);
+    return ExtraDataList_GetEmittanceSource(spExtraList);
 }
 }   // namespace ns_TESObjectREFR_GetEmittanceSource
 
@@ -4842,8 +4805,8 @@ void TESObjectREFR::SetAcousticParent(BSPointerHandle_TESObjectREFR aParentSpace
         if (value5 != 0)
         {
             NiRefObject* sub = (NiRefObject*)&value5->m20;
-            long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result3 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }
@@ -5696,8 +5659,7 @@ void TESObjectREFR::AttachAllChildRef3D()
                             }
                             else
                             {
-                                void* result8 = value7->Get3D();
-                                AttachRef3DToParent3D(this, pattachnode, value7, result8);
+                                AttachRef3DToParent3D(this, pattachnode, value7, value7->Get3D());
                                 if (value7->pLoadedData != 0)
                                 {
                                     value7->pLoadedData->iFlags |= 0x2000;
@@ -5716,8 +5678,8 @@ void TESObjectREFR::AttachAllChildRef3D()
                     if (value16 != 0)
                     {
                         NiRefObject* sub = (NiRefObject*)&value16->m20;
-                        long result12 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                        if (((result12 - 1) & 0x3ff) == 0)
+                        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                        if (((oldRefCount - 1) & 0x3ff) == 0)
                         {
                             sub->DeleteThis();
                         }
@@ -6084,20 +6046,15 @@ void TESObjectREFR_SetDroppedItemData(layout::TESObjectREFR* apDropper, layout::
     uint32_t outputValue2;
     if (apDroppedItem != 0) {
         if (apDropper != 0) {
-            const uint64_t value301 = TESObjectREFR_pPlayerRefr;
-            if (reinterpret_cast<uint64_t>(apDropper) != value301) {
+            if (reinterpret_cast<uint64_t>(apDropper) != TESObjectREFR_pPlayerRefr) {
                 const uint64_t callResult421 = TESObjectREFR_GetRefPersists(apDroppedItem);
                 if (static_cast<uint8_t>(callResult421) == 0) {
                     const uint64_t callResult541 = TESObjectREFR_GetQuestObject(apDroppedItem);
                     if (static_cast<uint8_t>(callResult541) == 0) {
-                        ExtraDataList* value631 = apDropper->spExtraList.pPtr;
-                        ExtraDataList_AddDroppedItem(value631, apDroppedItem);
+                        ExtraDataList_AddDroppedItem(apDropper->spExtraList.pPtr, apDroppedItem);
                         TESObjectREFR_GetHandle(apDropper, reinterpret_cast<uintptr_t>(&hdroppedRef));
-                        const uint32_t value911 = hdroppedRef;
-                        ExtraDataList* value951 = apDroppedItem->spExtraList.pPtr;
-                        outputValue2 = value911;
-                        ExtraDataList_SetItemDropper(value951, reinterpret_cast<uintptr_t>(&outputValue2));
-                        const uint64_t value1161 = *reinterpret_cast<const uint64_t*>(apDroppedItem);
+                        outputValue2 = hdroppedRef;
+                        ExtraDataList_SetItemDropper(apDroppedItem->spExtraList.pPtr, reinterpret_cast<uintptr_t>(&outputValue2));
                         reinterpret_cast<TESForm*>(apDroppedItem)->AddChange(0x80000000u);
                     }
                 }
@@ -6336,16 +6293,15 @@ int TESObjectREFR_ExtraData_lambda_d6da41d1_operator_call(Object* apArg1, int ai
         Object4* value6 = (Object4*)spuser;
         if (spuser->mb8 != 0)
         {
-            uint8_t value5 = spuser->mb8->m44;
-            if (((uint8_t)(value5 - 4) & 0xfb) == 0)
+            if (((uint8_t)(spuser->mb8->m44 - 4) & 0xfb) == 0)
             {
                 tmp = huser;
                 TaskQueueInterface_QueueStopInteractingQuick(TaskQueueInterface_pInstance, &tmp, 1, 0);
             }
         }
         NiRefObject* sub = (NiRefObject*)&value6->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -6851,11 +6807,9 @@ uint64_t TESObjectREFR_ExtraData_lambda_62b214dc_operator_call(lambda_62b214dc* 
         const uint64_t value461 = reinterpret_cast<uint64_t>(self->bvalid);
         *reinterpret_cast<uint8_t*>(value461) = static_cast<uint8_t>(((value401 & 0xffffffffffffff00ULL) | static_cast<uint8_t>(static_cast<uint32_t>(callResult351) == value441)));
     } else {
-        const uint64_t value561 = reinterpret_cast<uint64_t>(self->bvalid);
-        *reinterpret_cast<uint8_t*>(value561) = 0;
+        *reinterpret_cast<uint8_t*>(self->bvalid) = 0;
     }
-    const uint64_t value621 = reinterpret_cast<uint64_t>(self->bvalid);
-    const uint8_t value721 = *reinterpret_cast<const uint8_t*>(value621);
+    const uint8_t value721 = *reinterpret_cast<const uint8_t*>(self->bvalid);
     return static_cast<uint8_t>(value721 != static_cast<uint8_t>(0));
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_62b214dc_operator_call
@@ -7000,25 +6954,17 @@ int TESObjectREFR_ExtraData_lambda_39d903ad_operator_call(void* apArg1)
 
 // @f4 0x1404848d0  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectREFR_ExtraData_lambda_24564d09_operator_call {
-class MemoryManager;
 class BSXFlags;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BSXFlags* BSXFlags_ctor(void* storage);
 
 // src: RTTI identifies the constructed type.
 BSXFlags* TESObjectREFR_ExtraData_lambda_24564d09_operator_call()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -7028,23 +6974,14 @@ BSXFlags* TESObjectREFR_ExtraData_lambda_24564d09_operator_call()
 
 // @f4 0x140484930  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectREFR_ExtraData_lambda_24564d09_helper_func_cdecl {
-struct MemoryManager;
 class BSXFlags;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 BSXFlags* BSXFlags_ctor(void* storage);
 
 BSXFlags* TESObjectREFR_ExtraData_lambda_24564d09_helper_func_cdecl()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t flagsSize = 0x20;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, flagsSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(flagsSize, 0, false);
     return storage ? BSXFlags_ctor(storage) : 0;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_24564d09_helper_func_cdecl
@@ -7119,26 +7056,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 
 // @f4 0x140484f50  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_22e5717a {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -7349,24 +7267,12 @@ struct SubMap {
     uint64_t lock;
 };
 
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" SubMap* NiExtraDataContainer_ctor(void* ptr, uint32_t arg);
 extern "C" void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(SubMap* sub);
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock);
 extern "C" void NiExtraDataContainer_GetOrCreate_lambda_24564d09(SubMap* sub, void* a2, void* a3);
 extern "C" __declspec(thread) uint32_t etMemContextS;
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
 
 struct AutoWriteLock {
     void* lock;
@@ -7403,14 +7309,14 @@ struct NiObjectNET {
 void NiObjectNET::Dispatch(void* arKey, void* arFunc) {
     AutoTag tag(0x3c);
     if (!pExtra) {
-        void* mem = MemoryManager_Allocate(GetMemMgr(), sizeof(SubMap), 0, false);
+        void* mem = MemoryManager::Instance().Allocate(sizeof(SubMap), 0, false);
         SubMap* created = mem ? NiExtraDataContainer_ctor(mem, 1) : NULL;
         if (_InterlockedCompareExchange64(reinterpret_cast<long long*>(&pExtra), reinterpret_cast<long long>(created), 0) != 0 && created) {
             {
                 AutoWriteLock guard(&created->lock);
             }
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(created);
-            MemoryManager_Deallocate(GetMemMgr(), created, false);
+            MemoryManager::Instance().Deallocate(created, false);
         }
     }
     NiExtraDataContainer_GetOrCreate_lambda_24564d09(pExtra, arKey, arFunc);
@@ -7638,11 +7544,6 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_bd2b512d(NiAVObject* apAVObject
 // @f4 0x140485a80  bscore/bstscraphashmap.h:61
 namespace ns_BSTDefaultScrapScatterTable_unsigned_int_bool_ctor {
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_bool_BSTScatterTableScrapAllocator[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* cbuffer);
 
 struct ScatterEntry;
 
@@ -7675,9 +7576,7 @@ BSTDefaultScrapScatterTable_unsigned_int_bool::BSTDefaultScrapScatterTable_unsig
     uiSize = 0;
     uiFree = 0;
     uiLastFree = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    pThreadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     pTable = nullptr;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_unsigned_int_bool_ctor
@@ -7806,26 +7705,6 @@ RefCell42a* NiPointer_BSXFlags_operator_assign(RefCell42a* self, BSXFlags* apObj
 
 // @f4 0x140486250
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESObjectREFR_ExtraData {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<TESObjectREFR*, bool>: one slot of the hash table.
 struct BSTScatterTableEntry_TESObjectREFR_ptr_bool {
     void* Key;
@@ -7841,7 +7720,7 @@ BSTScatterTableEntry_TESObjectREFR_ptr_bool* BSTScatterTableEntry_TESObjectREFR_
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -8196,10 +8075,6 @@ struct BSSimpleList_TESObjectREFR_ptr
 
 typedef void (*NodeDisposer)(BSSimpleList_TESObjectREFR_ptr* node, void* context);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 void BSSimpleList_TESObjectREFR_RemoveAll(BSSimpleList_TESObjectREFR_ptr* head, NodeDisposer dispose, void* context);
 
 void BSSimpleList_TESObjectREFR_RemoveHead(BSSimpleList_TESObjectREFR_ptr* head, NodeDisposer apDeallocateFn, void* apArg)
@@ -8214,9 +8089,7 @@ void BSSimpleList_TESObjectREFR_RemoveHead(BSSimpleList_TESObjectREFR_ptr* head,
             return apDeallocateFn(pkNext, apArg);
 
         BSSimpleList_TESObjectREFR_RemoveAll(pkNext, 0, 0);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
+        return MemoryManager::Instance().Deallocate(pkNext, false);
     }
     head->m_item = 0;
 }

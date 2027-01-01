@@ -211,19 +211,14 @@ extern FixedText PipboySpecialData_SpecialNameKeySC;
 extern FixedText PipboySpecialData_SpecialValueKeySC;
 extern FixedText PipboySpecialData_SpecialModifierKeySC;
 extern FixedText PipboySpecialData_SpecialDescriptionKeySC;
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
 
 struct BSStringT_char_1;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1* buffer, const char* text, uint32_t length);
 bool Scaleform_GFx_Value_ObjectInterface_GetElement(void* objInterface, void* data, uint32_t index, Value* out);
 
 static inline void HeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct BSStringT_char_1

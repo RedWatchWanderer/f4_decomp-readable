@@ -947,7 +947,7 @@ namespace ns_hkbLuaBase_hklua_hkbGetBoneIndex {
 namespace hkbInternal {
 struct lua_State;
 int lua_isnumber(lua_State* L, int idx);
-int lua_isthread(lua_State* L, int idx);
+int lua_isstring(lua_State* L, int idx);
 int luaL_checkinteger(lua_State* L, int idx);
 const char* luaL_checklstring(lua_State* L, int idx, unsigned __int64* len);
 void lua_pushinteger(lua_State* L, int n);
@@ -974,7 +974,7 @@ private:
 int hkbLuaBase::hklua_hkbGetBoneIndex(hkbInternal::lua_State* L)
 {
     checkNumArgs(L, 1, "getBoneName");
-    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isthread(L, 1),
+    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isstring(L, 1),
                 "Expected name or number for bone identifier");
     if (hkbInternal::lua_isnumber(L, 1))
     {
@@ -1938,7 +1938,7 @@ namespace hkbInternal
 {
     struct lua_State;
     const char* luaL_checklstring(lua_State*, int, unsigned __int64*);
-    const char* lua_tolstring(lua_State*, int, unsigned __int64*);
+    const char* lua_toboolean(lua_State*, int, unsigned __int64*);
 }
 
 class hkbContext;
@@ -2023,7 +2023,7 @@ int hkbLuaBase::hklua_hkbSetVariable(hkbInternal::lua_State* L)
     if (nArgs == 3)
     {
         typedef int (*CheckFn)(hkbInternal::lua_State*, int);
-        CheckFn check = reinterpret_cast<CheckFn>(&hkbInternal::lua_tolstring);
+        CheckFn check = reinterpret_cast<CheckFn>(&hkbInternal::lua_toboolean);
         hasValue = check(L, 3) != 0;
     }
     setVariableValueInternal(L, variableId, value, 2, hasValue, *behavior);
@@ -2296,7 +2296,7 @@ namespace hkbInternal {
     void lua_getglobal(lua_State* L, const char* name);
     int lua_isnil(lua_State* L, int n);
     void lua_pop(lua_State* L, int n);
-    lua_State* lua_tothread(lua_State* L, int idx);
+    lua_State* lua_topointer(lua_State* L, int idx);
 }
 
 class hkbLuaBase {
@@ -2312,7 +2312,7 @@ private:
 const hkbLuaBase::LuaOptions* hkbLuaBase::getOptions(hkbInternal::lua_State* L) {
     hkbInternal::lua_getglobal(L, "hkbSelf");
     hklua_error(L, !hkbInternal::lua_isnil(L, 1), "The Behavior Context is not available from this callback.");
-    const LuaOptions* options = (const LuaOptions*)hkbInternal::lua_tothread(L, -1);
+    const LuaOptions* options = (const LuaOptions*)hkbInternal::lua_topointer(L, -1);
     hkbInternal::lua_pop(L, 1);
     return options;
 }
@@ -2367,7 +2367,7 @@ float lua_State::accessTimestep(hkbInternal::lua_State* L, const LuaOptions* opt
 namespace ns_hkbLuaBase_accessContext {
 
 class hkbBehaviorGraph;
-class hkbContext;
+class LuaOptions;
 
 namespace hkbInternal
 {
@@ -2377,11 +2377,11 @@ struct lua_State;
 class hkbLuaBase
 {
     static int hklua_error(hkbInternal::lua_State* L, bool a2, const char* a3, ...);
-    static const hkbBehaviorGraph* accessBehavior(hkbInternal::lua_State* L, const hkbContext* context);
+    static const hkbBehaviorGraph* accessContext(hkbInternal::lua_State* L, const LuaOptions* options);
 };
 
 // src: PC_PDB_2019 0x1419fb1b0
-const hkbBehaviorGraph* hkbLuaBase::accessBehavior(hkbInternal::lua_State* L, const hkbContext* options)
+const hkbBehaviorGraph* hkbLuaBase::accessContext(hkbInternal::lua_State* L, const LuaOptions* options)
 {
     const hkbBehaviorGraph* behavior = *reinterpret_cast<const hkbBehaviorGraph* const*>(reinterpret_cast<const char*>(options) + 0x10);
     hklua_error(L, behavior != 0, "The Behavior Context is not available from this callback.");
@@ -2960,7 +2960,7 @@ namespace ns_hkbLuaBase_checkBoneIndexInternal {
 namespace hkbInternal {
 struct lua_State;
 int lua_isnumber(lua_State* L, int idx);
-int lua_isthread(lua_State* L, int idx);
+int lua_isstring(lua_State* L, int idx);
 int lua_tointeger(lua_State* L, int idx);
 const char* lua_tostring(lua_State* L, int idx);
 int luaL_error(lua_State* L, const char* fmt, ...);
@@ -2987,7 +2987,7 @@ int hkbLuaBase::checkBoneIndexInternal(hkbInternal::lua_State* L, int i, const h
     {
         boneIndex = hkbInternal::lua_tointeger(L, i);
     }
-    else if (hkbInternal::lua_isthread(L, i))
+    else if (hkbInternal::lua_isstring(L, i))
     {
         const char* name = hkbInternal::lua_tostring(L, i);
         boneIndex = getBoneIndexFromNameInternal(skeleton, name);
@@ -4059,9 +4059,8 @@ int hkbLuaBase_hkVector4_setRotatedDir(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setRotatedDir");
     void* result2 = hkbLuaBase_hkVector4_check(L, 3);
-    void* result3 = hkbLuaBase_hkQuaternion_check(L, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
-    hkVector4f_setRotatedDir_hkQuaternionf(result4, result3, result2);
+    void* quaternion = hkbLuaBase_hkQuaternion_check(L, 2);
+    hkVector4f_setRotatedDir_hkQuaternionf(hkbLuaBase_hkVector4_check(L, 1), quaternion, result2);
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_setRotatedDir
@@ -4077,9 +4076,8 @@ int hkbLuaBase_hkVector4_setRotatedInverseDir(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setRotatedInverseDir");
     void* result2 = hkbLuaBase_hkVector4_check(L, 3);
-    void* result3 = hkbLuaBase_hkQuaternion_check(L, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
-    hkVector4f_setRotatedInverseDir_hkQuaternionf(result4, result3, result2);
+    void* quaternion = hkbLuaBase_hkQuaternion_check(L, 2);
+    hkVector4f_setRotatedInverseDir_hkQuaternionf(hkbLuaBase_hkVector4_check(L, 1), quaternion, result2);
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_setRotatedInverseDir
@@ -4095,9 +4093,8 @@ int hkbLuaBase_hkVector4_setTransformedPos(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setTransformedPos");
     void* result2 = hkbLuaBase_hkVector4_check(L, 3);
-    void* result3 = hkbLuaBase_hkQsTransform_check(L, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
-    hkVector4f_setTransformedPos_hkQsTransformf(result4, result3, result2);
+    void* transform = hkbLuaBase_hkQsTransform_check(L, 2);
+    hkVector4f_setTransformedPos_hkQsTransformf(hkbLuaBase_hkVector4_check(L, 1), transform, result2);
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_setTransformedPos
@@ -4113,9 +4110,8 @@ int hkbLuaBase_hkVector4_setTransformedInversePos(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setTransformedInversePos");
     void* result2 = hkbLuaBase_hkVector4_check(L, 3);
-    void* result3 = hkbLuaBase_hkQsTransform_check(L, 2);
-    void* result4 = hkbLuaBase_hkVector4_check(L, 1);
-    hkVector4f_setTransformedInversePos_hkQsTransformf(result4, result3, result2);
+    void* transform = hkbLuaBase_hkQsTransform_check(L, 2);
+    hkVector4f_setTransformedInversePos_hkQsTransformf(hkbLuaBase_hkVector4_check(L, 1), transform, result2);
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_setTransformedInversePos
@@ -4226,12 +4222,9 @@ int hkbLuaBase_hkVector4_dot4(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 2, "hkVector4:dot4");
     __m128 value4 = _mm_mul_ps(((Object*)(hkbLuaBase_hkVector4_check(L, 2)))->m0, ((Object*)(hkbLuaBase_hkVector4_check(L, 1)))->m0);
-    __m128 value5 = _mm_shuffle_ps(value4, value4, 0x4e);
-    __m128 value6 = _mm_add_ps(value5, value4);
-    __m128 value7 = _mm_shuffle_ps(value6, value6, 0xb1);
+    __m128 value6 = _mm_add_ps(_mm_shuffle_ps(value4, value4, 0x4e), value4);
     {
-      __m128 value8 = _mm_add_ps(value6, value7);
-      hkbLuaBase_hkReal_push(L, _mm_cvtss_f32(value8));
+      hkbLuaBase_hkReal_push(L, _mm_cvtss_f32(_mm_add_ps(value6, _mm_shuffle_ps(value6, value6, 0xb1))));
     }
     return 1;
 }
@@ -5120,13 +5113,13 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void* hkbLuaBase_hkVector4_push(void* L, const hkVector4f& vv)
 {
     Object5* result = hkbInternal_lua_newuserdata(L, 8);
-    Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object4* result3 = result2->m58->blockAlloc(0x10);
-    if (result3 != 0)
+    Object* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object4* memory = memoryRouter->m58->blockAlloc(0x10);
+    if (memory != 0)
     {
-        result3->m0 = vv.m_quad;
+        memory->m0 = vv.m_quad;
     }
-    result->m0 = result3;
+    result->m0 = memory;
     hkbInternal_luaL_getmetatable(L, "Havok.hkVector4");
     hkbInternal_lua_setmetatable(L, 0xfffffffe);
     return result->m0;
@@ -5232,11 +5225,11 @@ void* hkbLuaBase_hkVector4_check(void* L, int i)
 }   // namespace ns_hkbLuaBase_hkVector4_check
 
 // @f4 0x1419fe060  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:214
-void hkbLuaBase_isUserData(void*, void*, const char*);
+bool hkbLuaBase_isUserData(void*, void*, const char*);
 
-void hkbLuaBase_hkVector4_isType(void* apArg1, void* apArg2)
+bool hkbLuaBase_hkVector4_isType(void* apArg1, void* apArg2)
 {
-    hkbLuaBase_isUserData(apArg1, apArg2, "Havok.hkVector4");
+    return hkbLuaBase_isUserData(apArg1, apArg2, "Havok.hkVector4");
 }
 
 // @f4 0x1419fe080  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:219
@@ -5247,12 +5240,12 @@ extern uint64_t hkbLuaBase_hkVector4_check(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hkVector4_gc(uint64_t L)
 {
-  int64_t value2;
+  int64_t memoryRouter;
 
   int64_t check = hkbLuaBase_hkVector4_check(L, (uint64_t)(1));
   if (check != 0) {
-    value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)check, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)check, 0x10);
   }
   return 0;
 }
@@ -6041,8 +6034,7 @@ int hkbLuaBase_hkQuaternion_removeAxisComponent(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 2, "hkQuaternion:removeAxisComponent");
     void* result2 = hkbLuaBase_hkVector4_check(L, 2);
-    void* result3 = hkbLuaBase_hkQuaternion_check(L, 1);
-    hkQuaternionf_removeAxisComponent(result3, result2);
+    hkQuaternionf_removeAxisComponent(hkbLuaBase_hkQuaternion_check(L, 1), result2);
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_removeAxisComponent
@@ -6292,13 +6284,13 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void* hkbLuaBase_hkQuaternion_push(void* L, const hkQuaternionf& vv)
 {
     Object5* result = hkbInternal_lua_newuserdata(L, 8);
-    Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object4* result3 = result2->m58->blockAlloc(0x10);
-    if (result3 != 0)
+    Object* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object4* memory = memoryRouter->m58->blockAlloc(0x10);
+    if (memory != 0)
     {
-        result3->m0 = vv.m_vec;
+        memory->m0 = vv.m_vec;
     }
-    result->m0 = result3;
+    result->m0 = memory;
     hkbInternal_luaL_getmetatable(L, "Havok.hkQuaternion");
     hkbInternal_lua_setmetatable(L, 0xfffffffe);
     return result->m0;
@@ -6390,11 +6382,11 @@ Quaternion* hkbLuaBase_hkQuaternion_check(void* L, int i)
 
 // @f4 0x1419ff160  Havok/behavior/behavior/generator/script/lua/hkbluaquaternion.cxx:165
 namespace ns_hkbLuaBase_hkQuaternion_isType {
-void hkbLuaBase_isUserData(void*, void*, const char*);
+bool hkbLuaBase_isUserData(void*, void*, const char*);
 
-void hkbLuaBase_hkQuaternion_isType(void* L, void* i)
+bool hkbLuaBase_hkQuaternion_isType(void* L, void* i)
 {
-    hkbLuaBase_isUserData(L, i, "Havok.hkQuaternion");
+    return hkbLuaBase_isUserData(L, i, "Havok.hkQuaternion");
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_isType
 
@@ -6406,12 +6398,12 @@ extern uint64_t hkbLuaBase_hkQuaternion_check(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hkQuaternion_gc(uint64_t L)
 {
-  int64_t value2;
+  int64_t memoryRouter;
 
   int64_t check = hkbLuaBase_hkQuaternion_check(L, (uint64_t)(1));
   if (check != 0) {
-    value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)check, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)check, 0x10);
   }
   return 0;
 }
@@ -6720,12 +6712,12 @@ int hkbLuaBase_hkQsTransform_set(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 4, "hkQsTransform:set");
     Object* result2 = hkbLuaBase_hkVector4_check(L, 4);
-    Object3* result3 = hkbLuaBase_hkQuaternion_check(L, 3);
+    Object3* quaternion = hkbLuaBase_hkQuaternion_check(L, 3);
     Object* result4 = hkbLuaBase_hkVector4_check(L, 2);
-    Object2* result5 = hkbLuaBase_hkQsTransform_check(L, 1);
-    result5->m0 = result4->m0;
-    result5->m10 = result3->m0;
-    result5->m20 = result2->m0;
+    Object2* transform = hkbLuaBase_hkQsTransform_check(L, 1);
+    transform->m0 = result4->m0;
+    transform->m10 = quaternion->m0;
+    transform->m20 = result2->m0;
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkQsTransform_set
@@ -7508,11 +7500,11 @@ QsTransform* hkbLuaBase_hkQsTransform_check(void* L, int i)
 
 // @f4 0x141a00fc0  Havok/behavior/behavior/generator/script/lua/hkbluaqstransform.cxx:190
 namespace ns_hkbLuaBase_hkQsTransform_isType {
-void hkbLuaBase_isUserData(void*, void*, const char*);
+bool hkbLuaBase_isUserData(void*, void*, const char*);
 
-void hkbLuaBase_hkQsTransform_isType(void* L, void* i)
+bool hkbLuaBase_hkQsTransform_isType(void* L, void* i)
 {
-    hkbLuaBase_isUserData(L, i, "Havok.hkQsTransform");
+    return hkbLuaBase_isUserData(L, i, "Havok.hkQsTransform");
 }
 }   // namespace ns_hkbLuaBase_hkQsTransform_isType
 
@@ -7524,12 +7516,12 @@ extern uint64_t hkbLuaBase_hkQsTransform_check(uint64_t, uint64_t);
 
 uint64_t hkbLuaBase_hkQsTransform_gc(uint64_t L)
 {
-  int64_t value2;
+  int64_t memoryRouter;
 
   int64_t check = hkbLuaBase_hkQsTransform_check(L, (uint64_t)(1));
   if (check != 0) {
-    value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)check, 0x30);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)check, 0x30);
   }
   return 0;
 }
@@ -8190,8 +8182,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkQsTransformf_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x30);
 }
 }   // namespace ns_hkQsTransformf_operator_new
 

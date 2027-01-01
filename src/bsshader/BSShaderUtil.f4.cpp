@@ -745,10 +745,6 @@ struct NiBinaryExtraData {
 extern const char NiBinaryExtraData_vftable[], BSEffectShaderProperty_ms_RTTI[], BSLightingShaderProperty_ms_RTTI[];
 extern BSFixedString UndoTintExtraTag;
 extern NiPointer<RefObject> BSGraphics_gState_pDefaultTextureBlack_m_pObject, BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 extern void *operator_new(size_t);
 extern void NiExtraData_ctor(NiBinaryExtraData *);
 extern NiBinaryExtraData *NiObjectNET_GetExtraData(BSGeometry *, const BSFixedString &);
@@ -765,9 +761,7 @@ __forceinline NiBinaryExtraData::NiBinaryExtraData(BSShaderProperty *property) {
   vtable = NiBinaryExtraData_vftable;
 }
 static inline void *allocateObject(size_t size) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+  return MemoryManager::Instance().Allocate(size, 0, false);
 }
 class BSShaderUtil {
 public:
@@ -832,11 +826,6 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
 
 // @f4 0x142822560  bsshader/BSShaderUtil.cpp:4073
 namespace ns_BSShaderUtil_AddNoLightingPropertyRecurse {
-extern char MemoryManager_Instance_cbuffer;   // cbuffer
-extern int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-void MemoryManager_UpdateInitState(void* manager, int* state);   // MemoryManager::UpdateInitState
-
 class NiNode;
 class BSGeometry;
 
@@ -891,9 +880,7 @@ void BSShaderUtil::AddNoLightingPropertyRecurse(NiAVObject* apObject)
     BSGeometry* pgeom = apObject->IsGeometry();
     if (pgeom && !pgeom->shaderProperty)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x88, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x88, 0, false);
         BSEffectShaderProperty* pshaderProperty = memory ? new (memory) BSEffectShaderProperty() : 0;
         pgeom->AttachProperty((NiShadeProperty*)pshaderProperty);
     }

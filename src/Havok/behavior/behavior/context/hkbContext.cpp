@@ -253,24 +253,16 @@ extern "C" void hkbContext_dtor(hkbContext* self)
 }   // namespace ns_hkbContext_dtor
 
 // @f4 0x141720620  Havok/behavior/behavior/context/hkbContext.cpp:98
-struct hkbWorld
-{
-    char pad0[0xF0];
-    uint64_t m_attachmentManager; // +0xF0
-    uint64_t m_physicsInterface; // +0xF8
-};
-
 uint64_t hkbContext_getPhysicsInterface(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value1 == 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value3 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::hkbCharacter*>(value2)->m_world);
-        if (value3 != 0) {
-            const uint64_t value4 = reinterpret_cast<hkbWorld*>(value3)->m_physicsInterface;
-            return value4;
+        const uint64_t character = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t world = *reinterpret_cast<const uint64_t*>(character + 0xa0);
+        if (world != 0) {
+            return *reinterpret_cast<const uint64_t*>(world + 0xf8);
         }
-        return value3;
+        return world;
     }
     return value1;
 }
@@ -312,17 +304,16 @@ void* hkbContext::getWorldUpWS() const
 // @f4 0x141720680  Havok/behavior/behavior/context/hkbContext.cpp:136
 uint64_t hkbContext_getAttachmentManager(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    if (value1 == 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value3 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::hkbCharacter*>(value2)->m_world);
-        if (value3 != 0) {
-            const uint64_t value4 = reinterpret_cast<hkbWorld*>(value3)->m_attachmentManager;
-            return value4;
+    const uint64_t attachmentManager = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    if (attachmentManager == 0) {
+        const uint64_t character = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t world = *reinterpret_cast<const uint64_t*>(character + 0xa0);
+        if (world != 0) {
+            return *reinterpret_cast<const uint64_t*>(world + 0xf0);
         }
-        return value3;
+        return world;
     }
-    return value1;
+    return attachmentManager;
 }
 
 // @f4 0x1417206b0  Havok/behavior/behavior/context/hkbContext.cpp:89
@@ -404,7 +395,7 @@ void hkbContext::setPhysicsInterface(hkbPhysicsInterface* physicsInterface)
 
 // @f4 0x141720750  Havok/behavior/behavior/context/hkbContext.cpp:157
 namespace ns_hkbContext_isActive {
-class hkbEventQueue;
+class hkbBehaviorGraph;
 
 class hkbBindable : public hkReferencedObject
 {
@@ -459,8 +450,8 @@ public:
 
 private:
     hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
     hkbBehaviorGraph* m_behavior;
-    hkbEventQueue* m_eventQueue;
     hkPointerMap<hkbNode*, hkbNode*>* m_nodeToCloneMap;
 };
 
@@ -470,7 +461,7 @@ bool hkbContext::isActive(hkbNode* node) const
     if (m_nodeToCloneMap)
         return m_nodeToCloneMap->hasKey(node);
 
-    const hkbBehaviorGraph* behavior = m_behavior ? m_behavior : m_character->m_behaviorGraph;
+    const hkbBehaviorGraph* behavior = m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph;
     return behavior->isActive(node);
 }
 }   // namespace ns_hkbContext_isActive

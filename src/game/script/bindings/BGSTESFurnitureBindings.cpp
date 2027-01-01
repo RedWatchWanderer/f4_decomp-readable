@@ -9,6 +9,7 @@
 #include "shared/Sink.h"
 #include "BSFixedString.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413f0220  game/script/bindings/BGSTESFurnitureBindings.cpp:20
 struct Holder {
@@ -118,10 +119,6 @@ void BSScript_Internal_BindCObject_TESForm_BGSTESFurnitureBindings(Owner* owner,
 }
 
 // @f4 0x1413f0790
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESFurniture_TESForm_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -129,11 +126,7 @@ void* BSScript_NativeFunction0_TESFurniture_TESForm_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

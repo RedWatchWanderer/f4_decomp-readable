@@ -24,7 +24,6 @@ uint64_t hclPlaneShape_ctor_hkVector4f(uint64_t self, uint64_t planeeq)
     reinterpret_cast<hclPlaneShape*>(self)->m_memSizeAndRefCount = 0xffff0001u;
     reinterpret_cast<hclPlaneShape*>(self)->m_type = 1;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hclPlaneShape_vftable);
-    const __m128 value4 = _mm_load_ps(reinterpret_cast<const float*>(planeeq));
-    _mm_storeu_ps(reinterpret_cast<float*>(self + 0x20), value4);
+    _mm_storeu_ps(reinterpret_cast<float*>(self + 0x20), _mm_load_ps(reinterpret_cast<const float*>(planeeq)));
     return self;
 }

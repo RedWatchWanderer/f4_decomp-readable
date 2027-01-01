@@ -193,8 +193,7 @@ bool bhkCollisionQuery_CancelQuery(const bhkCollisionQueryResultHandle& arReques
         bcancelled = true;
     }
 
-    uint64_t value3 = arRequestHandle.ullData;
-    uint8_t type2 = (uint8_t)((value3 >> 0x3d) & 7);
+    uint8_t type2 = (uint8_t)((arRequestHandle.ullData >> 0x3d) & 7);
     if (type2 == 1 && ullrequestHandleID >= ullShapeCastRequestedBegin && ullrequestHandleID <= ullShapeCastRequestedEnd)
     {
         uint8_t low = (uint8_t)ullrequestHandleID;
@@ -851,13 +850,13 @@ struct bhkCollisionQueryResult {
 // Answers whether any item of the array is active (+0x58).
 bool bhkCollisionQueryResult::HasHit() const
 {
-    bool found = false;
+    bool bfoundHit = false;
     if (uiResultSize && pCollisionResultA) {
-        for (uint32_t ui = 0; ui < uiResultSize && !found; ++ui) {
-            found = pCollisionResultA[ui].m_queryType != 0;
+        for (uint32_t ui = 0; ui < uiResultSize && !bfoundHit; ++ui) {
+            bfoundHit = pCollisionResultA[ui].m_queryType != 0;
         }
     }
-    return found;
+    return bfoundHit;
 }
 }   // namespace ns_bhkCollisionQueryResult_HasHit
 

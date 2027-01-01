@@ -948,7 +948,7 @@ namespace hks {
 
 class HksCharacterBuffer {
 public:
-    void getDataLen() const;
+    void pop() const;
 private:
     void* m_state;                      // 0x00
     char* m_buffer;                     // 0x08
@@ -960,7 +960,7 @@ private:
 } // namespace hkbInternal
 
 // src: PC_PDB_2019 0x141a1e700
-void hkbInternal::hks::HksCharacterBuffer::getDataLen() const
+void hkbInternal::hks::HksCharacterBuffer::pop() const
 {
     --m_dataLen;
 }

@@ -620,7 +620,7 @@ __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(Scaleform_HashSetBase* o
 {
     __int64 ptr3;
     __int64 ptr4;
-    __int64 value3;
+    __int64 length;
     __int64 result;
     TableType* ptr = obj->pTable;
     __int64 ptr2 = ((value + 1) << 4) + reinterpret_cast<__int64>(ptr);
@@ -632,10 +632,10 @@ __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(Scaleform_HashSetBase* o
                 ptr4 = *(__int64*)(ptr2 + 8);
                 ptr3 = (unsigned int)*(int*)(ptr4 + 0x1c) & ptr->SizeMask;
                 if (ptr3 == value) {
-                    value3 = obj2->Length;
+                    length = obj2->Length;
                     ptr3 = (unsigned int)*(int*)(ptr4 + 0x20);
-                    if (ptr3 == value3) {
-                        ptr3 = strncmp_2(*(__int64*)ptr4, reinterpret_cast<__int64>(obj2->pStr), value3, reinterpret_cast<__int64>(ptr));
+                    if (ptr3 == length) {
+                        ptr3 = strncmp_2(*(__int64*)ptr4, reinterpret_cast<__int64>(obj2->pStr), length, reinterpret_cast<__int64>(ptr));
                         if ((unsigned int)ptr3 == 0) {
                             result = value2;
                             return result;
@@ -1068,13 +1068,13 @@ bool Scaleform_GFx_ASString_operator_lt(Scaleform_GFx_ASString* apArg1, Object2*
         return false;
     }
     int value = str->pNode->Size;
-    int value2 = apArg1->pNode->Size;
+    int nodeSize = apArg1->pNode->Size;
     int result = memcmp_2(apArg1->pNode->pData, str->pNode->pData, (apArg1->pNode->Size < str->pNode->Size ? apArg1->pNode->Size : str->pNode->Size));
     if (result != 0)
     {
         return (result < 0);
     }
-    return ((unsigned int)value2 < (unsigned int)value);
+    return ((unsigned int)nodeSize < (unsigned int)value);
 }
 }   // namespace ns_Scaleform_GFx_ASString_operator_lt
 
@@ -1295,7 +1295,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* DestroyArena(unsigned __int64, int);
+    virtual void* Alloc(unsigned __int64, int);
 };
 
 void Scaleform_GFx_ASStringManager_AllocateTextBuffers(ASStringManager*, unsigned __int64);
@@ -1319,7 +1319,7 @@ void* ASStringManager::AllocTextBuffer(unsigned __int64 length)
     }
     else
     {
-        return pHeap->DestroyArena(length + 1, 0);
+        return pHeap->Alloc(length + 1, 0);
     }
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_AllocTextBuffer
@@ -1484,10 +1484,10 @@ void Scaleform_GFx_ASString_Append(Scaleform_GFx_ASString* apArg1, ASString* str
     auto t1 = apArg1->pNode->pManager;
     Object5* result = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(t1, apArg1->pNode->pData, apArg1->pNode->Size, str->pNode->pData, str->pNode->Size);
     ++result->RefCount;
-    void* value2 = apArg1->pNode;
+    void* oldNode = apArg1->pNode;
     if (--apArg1->pNode->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value2);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldNode);
     }
     apArg1->pNode = (Scaleform_GFx_ASStringNode*)result;
 }
@@ -1529,10 +1529,10 @@ void ASString::Append(void* str, uint64_t len)
     void* hoist0 = pNode->pManager;
     Object3* result = (Object3*)(Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64(hoist0, pNode->pData, pNode->Size, str, len));
     ++result->RefCount;
-    void* value2 = pNode;
+    void* oldNode = pNode;
     if (--pNode->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value2);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldNode);
         pNode = (ASStringNode*)result;
         return;
     }
@@ -3146,13 +3146,12 @@ extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_ASConstString_GetLength(ASConstString* self)
 {
-  layout::ASStringNode* value2 = self->pNode;
-  uint32_t value1 = value2->Size;
-  if ((static_cast<uint32_t>(value2->HashFlags) & 0x8000000) != 0) {
-    return (uint64_t)value1;
+  uint32_t nodeSize = self->pNode->Size;
+  if ((static_cast<uint32_t>(self->pNode->HashFlags) & 0x8000000) != 0) {
+    return (uint64_t)nodeSize;
   }
-  uint64_t length = Scaleform_UTF8Util_GetLength((uint64_t)(value2->pData), (uint64_t)value1);
-  if ((uint32_t)length == value1) {
+  uint64_t length = Scaleform_UTF8Util_GetLength((uint64_t)(self->pNode->pData), (uint64_t)nodeSize);
+  if ((uint32_t)length == nodeSize) {
     self->pNode->HashFlags |= 0x8000000;
   }
   return length;

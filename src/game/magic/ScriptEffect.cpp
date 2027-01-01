@@ -93,25 +93,16 @@ void ScriptEffect_dtor(void** apThis)
 
 // @f4 0x140c7ec10  game/magic/ScriptEffect.cpp:57
 namespace ns_ScriptEffect_ClearTargetImpl {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void ScriptLocals_dtor(char*);
 void ActiveEffect_ClearTargetImpl(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ScriptEffect_ClearTargetImpl(char* self)
 {
-    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<ScriptEffect*>(self)->pEffectLocals);
-    if (value1 != 0) {
-        ScriptLocals_dtor(value1);
-        int value3 = MemoryManager_Instance_uiinitFence;
-        if (value3 != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+    char* oldEffectLocals =reinterpret_cast<char*&>(reinterpret_cast<ScriptEffect*>(self)->pEffectLocals);
+    if (oldEffectLocals != 0) {
+        ScriptLocals_dtor(oldEffectLocals);
+        MemoryManager::Instance().Deallocate(oldEffectLocals, false);
     }
     ActiveEffect_ClearTargetImpl(self);
 }
@@ -162,24 +153,20 @@ void ScriptLocals_dtor(ScriptLocals*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ScriptEffect_Finish(ScriptEffect* self)
 {
-    Script* value1 = self->pScript;
-    if (value1 != 0) {
-        MagicTarget* value2 = self->pTarget;
-        if (value2 != 0) {
-            ScriptLocals* value4 = self->pEffectLocals;
-            char* result5 = reinterpret_cast<char*>(value2->GetTargetStatsObject());
-            Script* value6 = self->pScript;
-            Script_RunScriptEffectFinish(value6, result5, value4);
+    if (self->pScript != 0) {
+        if (self->pTarget != 0) {
+            ScriptLocals* effectLocals = self->pEffectLocals;
+            char* targetStatsObject = reinterpret_cast<char*>(self->pTarget->GetTargetStatsObject());
+            Script_RunScriptEffectFinish(self->pScript, targetStatsObject, effectLocals);
         }
     }
-    ScriptLocals* value8 = self->pEffectLocals;
-    if (value8 != 0) {
-        ScriptLocals_dtor(value8);
-        int value10 = MemoryManager_Instance_uiinitFence;
-        if (value10 != 2) {
+    ScriptLocals* oldEffectLocals = self->pEffectLocals;
+    if (oldEffectLocals != 0) {
+        ScriptLocals_dtor(oldEffectLocals);
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value8), false);
+        MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldEffectLocals), false);
         self->pEffectLocals = nullptr;
     }
 }
@@ -622,8 +609,7 @@ ScriptedRefEffect* ScriptedRefEffect_ctor(ScriptedRefEffect* self, char* apCaste
 {
     ActiveEffect_ctor();
     *reinterpret_cast<char**>(self) = ScriptEffect_vftable;
-    char* result2 = EffectItem_GetScript(apEffect);
-    self->pScript = reinterpret_cast<Script*>(result2);
+    self->pScript = reinterpret_cast<Script*>(EffectItem_GetScript(apEffect));
     self->pEffectLocals = nullptr;
     *reinterpret_cast<char**>(self) = ScriptedRefEffect_vftable;
     return self;
@@ -779,10 +765,6 @@ namespace ns_ScriptEffect_scalar_deleting_dtor {
 void ActiveEffect_ClearTarget(void* object);
 extern const void* const ScriptEffect_vftable[];
 void ActiveEffect_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ScriptEffect; REASONED destroys the object and conditionally releases its storage.
 void* DeleteScriptEffect(void* object, uint32_t flags) {
@@ -790,10 +772,7 @@ void* DeleteScriptEffect(void* object, uint32_t flags) {
     ActiveEffect_ClearTarget(object);
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -806,7 +785,6 @@ void ActiveEffect_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ScriptedRefEffect; REASONED destroys the object and conditionally releases its storage.
 void* DeleteScriptedRefEffect(void* object, uint32_t flags) {
@@ -814,10 +792,7 @@ void* DeleteScriptedRefEffect(void* object, uint32_t flags) {
     ActiveEffect_ClearTarget(object);
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -11,12 +11,6 @@
 
 // @f4 0x1427d38b0  bsshader/BSLeafAnimNode.cpp:152
 namespace ns_BSLeafAnimNode_CreateClone {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiCloningProcess;
 
 // src: RTTI (.?AVBSLeafAnimNode@@); the fields this function copies
@@ -30,10 +24,7 @@ void BSFadeNode_CopyMembers(BSLeafAnimNode* object, BSLeafAnimNode* clone, NiClo
 // src: RTTI (slot 26 of BSLeafAnimNode's vtable) and Gamebryo (CreateClone): a new BSLeafAnimNode on the engine heap (0x1e0 bytes, 16-byte aligned) with the base members copied.
 BSLeafAnimNode* CreateClone(BSLeafAnimNode* object, NiCloningProcess& arCloneData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1e0, 0x10, true);
+    void* memory = MemoryManager::Instance().Allocate(0x1e0, 0x10, true);
     BSLeafAnimNode* pNode = memory ? static_cast<BSLeafAnimNode*>(BSLeafAnimNode_ctor(memory)) : 0;
     BSFadeNode_CopyMembers(object, pNode, arCloneData);
     return pNode;
@@ -84,33 +75,26 @@ void BSLeafAnimNode_SaveBinary(void)
 }
 
 // @f4 0x1427d39a0  bsshader/BSLeafAnimNode.cpp:116
-void NiNode_IsEqual();
+bool NiNode_IsEqual();
 
-void BSLeafAnimNode_IsEqual(void)
+bool BSLeafAnimNode_IsEqual(void)
 {
-    NiNode_IsEqual();
+    return NiNode_IsEqual();
 }
 
 // @f4 0x1427d39b0  bsshader/BSLeafAnimNode.cpp:62
 namespace ns_BSLeafAnimNode_CreateObject {
-struct MemoryManager;
 class BSLeafAnimNode;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 BSLeafAnimNode* BSLeafAnimNode_ctor(BSLeafAnimNode* node);
 
 BSLeafAnimNode* BSLeafAnimNode_CreateObject()
 {
     const size_t nodeSize = 0x1e0;
     const uint32_t nodeAlignment = 16;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     BSLeafAnimNode* node = static_cast<BSLeafAnimNode*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, nodeSize, nodeAlignment, true));
+        MemoryManager::Instance().Allocate(nodeSize, nodeAlignment, true));
     if (node)
         node = BSLeafAnimNode_ctor(node);
     return node;
@@ -265,18 +249,11 @@ float BSLeafAnimNode_GetAdjustedAmplitude(Object* object)
 
 // @f4 0x1427d3be0  bsshader/BSLeafAnimNode.cpp:65
 namespace ns_CreateNS_BSLeafAnimNode_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void BSLeafAnimNode_ctor(void* object);
 
 void CreateNS_BSLeafAnimNode_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* slot = MemoryManager_Instance_cbuffer.Allocate(0x1e0, 0x10, true);
+    void* slot = MemoryManager::Instance().Allocate(0x1e0, 0x10, true);
     if (slot != NULL)
         BSLeafAnimNode_ctor(slot);
 }
@@ -286,20 +263,13 @@ void CreateNS_BSLeafAnimNode_Create()
 namespace ns_BSLeafAnimNode_scalar_deleting_dtor {
 extern const void* const BSLeafAnimNode_vftable[];
 void BSFadeNode_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSLeafAnimNode; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSLeafAnimNode(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSLeafAnimNode_vftable;
     BSFadeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

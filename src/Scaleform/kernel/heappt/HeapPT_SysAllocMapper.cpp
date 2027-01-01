@@ -315,13 +315,13 @@ public:
     unsigned __int64 SegmSize;     // 32
     unsigned __int64 Granularity;  // 40
     unsigned __int64 Footprint;    // 48
-    virtual unsigned __int64 GetUsedSpace() const;
+    virtual unsigned __int64 GetFootprint() const;
 };
 
 } // namespace Scaleform
 
 // src: PC_PDB_2019 0x1422ef400
-unsigned __int64 Scaleform::SysAllocMapper::GetUsedSpace() const {
+unsigned __int64 Scaleform::SysAllocMapper::GetFootprint() const {
     return Footprint;
 }
 }   // namespace ns_Scaleform_SysAllocMapper_GetFootprint

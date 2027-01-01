@@ -462,8 +462,8 @@ uint64_t BGSBodyPart_InitItem(uint64_t, uint64_t);
 
 void BGSBodyPartData_InitItemImpl(uint64_t self)
 {
-    const uint32_t value61 = reinterpret_cast<fields::BGSBodyPartData*>(self)->iFormFlags;
-    if ((static_cast<uint8_t>((value61 >> 3)) & 1) != 0) {
+    const uint32_t formFlags =reinterpret_cast<fields::BGSBodyPartData*>(self)->iFormFlags;
+    if ((static_cast<uint8_t>((formFlags >> 3)) & 1) != 0) {
         return;
     } else {
         uint64_t loopValue1 = self + 0x58;
@@ -487,11 +487,6 @@ void BGSBodyPartData_InitItemImpl(uint64_t self)
 
 // @f4 0x14055f570  shared/tesforms/character/BGSBodyPartData.cpp:262
 namespace ns_BGSBodyPartData_ClearParts {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 struct Entry;
 void BGSBodyPart_dtor(Entry* entry);
 
@@ -511,9 +506,7 @@ void BGSBodyPartData::BGSBodyPartData_ClearParts()
         if (entry)
         {
             BGSBodyPart_dtor(entry);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(entry, false);
+            MemoryManager::Instance().Deallocate(entry, false);
         }
         pPartArray[i] = 0;
     }
@@ -652,13 +645,7 @@ struct BGSBodyPartData
     void AddBodyPart(BGSBodyPart* data);
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BGSBodyPart_dtor(BGSBodyPart* data);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void BGSBodyPartData::AddBodyPart(BGSBodyPart* apPart)
 {
@@ -671,11 +658,7 @@ void BGSBodyPartData::AddBodyPart(BGSBodyPart* apPart)
             if (previous)
             {
                 BGSBodyPart_dtor(previous);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, false);
+                MemoryManager::Instance().Deallocate(previous, false);
             }
             pPartArray[iindex] = apPart;
         }
@@ -783,13 +766,10 @@ class BGSBodyPartData : public TESForm
 };
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BGSBodyPartData* BGSBodyPartData_pDefaultBodyPartData;
 extern BGSBodyPartData* BGSBodyPartData_pPlayerBodyPartData;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 BGSBodyPartData* BGSBodyPartData_ctor(void* memory);
 void TESDataHandler_AddFormToDataHandler(TESDataHandler* handler, TESForm* form);
@@ -799,10 +779,7 @@ void BGSBodyPartData_GenerateDefaultBodyPartData()
 {
     BGSBodyPartData_pDefaultBodyPartData = dynamic_cast<BGSBodyPartData*>(TESForm_GetFormByNumericID(0x1D));
     if (!BGSBodyPartData_pDefaultBodyPartData) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Instance_cbuffer.Allocate(0x150, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x150, 0, false);
         BGSBodyPartData_pDefaultBodyPartData = memory ? BGSBodyPartData_ctor(memory) : 0;
         BGSBodyPartData_pDefaultBodyPartData->SetFormID(0x1D, true);
         BGSBodyPartData_pDefaultBodyPartData->SetFormEditorID("DefaultBodyPartData");
@@ -812,10 +789,7 @@ void BGSBodyPartData_GenerateDefaultBodyPartData()
 
     BGSBodyPartData_pPlayerBodyPartData = dynamic_cast<BGSBodyPartData*>(TESForm_GetFormByNumericID(0x1C));
     if (!BGSBodyPartData_pPlayerBodyPartData) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Instance_cbuffer.Allocate(0x150, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x150, 0, false);
         BGSBodyPartData_pPlayerBodyPartData = memory ? BGSBodyPartData_ctor(memory) : 0;
         BGSBodyPartData_pPlayerBodyPartData->SetFormID(0x1C, true);
         BGSBodyPartData_pPlayerBodyPartData->SetFormEditorID("PlayerBodyPartData");
@@ -1085,11 +1059,6 @@ void* BGSBodyPartDefs_HitReactionData_operator_assign(void* apArg1, void* apArg2
 
 // @f4 0x14055fff0
 namespace ns_ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSBodyPartData (form type 0x60).
 struct BGSBodyPartDataFormFactory {
     const void* vtable;
@@ -1106,9 +1075,7 @@ BGSBodyPartDataFormFactory* ConcreteObjectFormFactory_BGSBodyPartData_ScalarDele
     IFormFactory_UnregisterFormFactory(0x60);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -1116,13 +1083,7 @@ BGSBodyPartDataFormFactory* ConcreteObjectFormFactory_BGSBodyPartData_ScalarDele
 
 // @f4 0x140560060
 namespace ns_BGSBodyPart_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSBodyPart_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSBodyPart_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1130,9 +1091,7 @@ void* BGSBodyPart_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSBodyPart_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1140,13 +1099,7 @@ void* BGSBodyPart_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1405600c0
 namespace ns_BGSBodyPartData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSBodyPartData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSBodyPartData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1154,9 +1107,7 @@ void* BGSBodyPartData_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSBodyPartData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1170,7 +1121,6 @@ enum class ENUM_FORM_ID : int;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSBodyPartData* BGSBodyPartData_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1187,12 +1137,9 @@ public:
 BGSBodyPartData* ConcreteFormFactory<BGSBodyPartData, static_cast<ENUM_FORM_ID>(96)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x150;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BGSBodyPartData_ctor(storage);
     }

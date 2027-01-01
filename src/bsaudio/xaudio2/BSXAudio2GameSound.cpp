@@ -751,9 +751,9 @@ public:
 // src: PC_PDB_2019 0x141afbf50
 void BSXAudio2GameSound::SeekForClone(const BSGameSound& arSrcSound) {
     const BSXAudio2GameSound& original = static_cast<const BSXAudio2GameSound&>(arSrcSound);
-    const uint32_t originalSample = original.GetCurrentPlaybackSamples();
-    uint32_t dstSampleOffset = originalSample;
-    if (!originalSample && static_cast<uint8_t>((uiStateFlags >> kPlaying) & 1) &&
+    const uint32_t srcSampleOffset = original.GetCurrentPlaybackSamples();
+    uint32_t dstSampleOffset = srcSampleOffset;
+    if (!srcSampleOffset && static_cast<uint8_t>((uiStateFlags >> kPlaying) & 1) &&
         !static_cast<uint8_t>((uiStateFlags >> kResumeFromCursor) & 1)) {
         dstSampleOffset = spSource->GetTotalSamples();
     } else if (original.UsesLoopPoints() && UsesLoopPoints() && original.spSource && spSource) {
@@ -764,13 +764,13 @@ void BSXAudio2GameSound::SeekForClone(const BSGameSound& arSrcSound) {
         uint32_t dstLoopEnd = 0;
         spSource->GetLoopPoints(dstLoopBegin, dstLoopEnd);
 
-        if (originalSample >= srcLoopBegin && originalSample < srcLoopEnd) {
+        if (srcSampleOffset >= srcLoopBegin && srcSampleOffset < srcLoopEnd) {
             const uint32_t lastLoopSample = dstLoopEnd - 2;
             const uint32_t cloneLoopLength = dstLoopEnd - dstLoopBegin;
-            const float fraction = static_cast<float>(originalSample - srcLoopBegin) / static_cast<float>(srcLoopEnd - srcLoopBegin);
+            const float fraction = static_cast<float>(srcSampleOffset - srcLoopBegin) / static_cast<float>(srcLoopEnd - srcLoopBegin);
             const uint32_t remapped = dstLoopBegin + static_cast<uint32_t>(fraction * static_cast<float>(cloneLoopLength));
             dstSampleOffset = remapped < lastLoopSample ? remapped : lastLoopSample;
-        } else if (originalSample >= srcLoopEnd) {
+        } else if (srcSampleOffset >= srcLoopEnd) {
             dstSampleOffset += dstLoopEnd - srcLoopEnd;
         }
     }
@@ -1056,27 +1056,16 @@ BSEventNotifyControl BSXAudio2GameSound::ProcessEvent(const BSXAudio2StreamEvent
 
 // @f4 0x141afc4f0  bsaudio/xaudio2/BSXAudio2GameSound.cpp:1654
 namespace ns_BSXAudio2GameSound_ClearDefaultOutputMatrices {
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 pDefaultMonoOutputMatrix;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 pDefaultStereoOutputMatrix;
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSXAudio2GameSound_ClearDefaultOutputMatrices()
 {
-	unsigned __int64 v0 = pDefaultMonoOutputMatrix;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
-	unsigned __int64 v1 = pDefaultStereoOutputMatrix;
+	unsigned __int64 oldDefaultMonoOutputMatrix = pDefaultMonoOutputMatrix;
+	MemoryManager::Instance().Deallocate((void*)oldDefaultMonoOutputMatrix, false);
+	unsigned __int64 oldDefaultStereoOutputMatrix = pDefaultStereoOutputMatrix;
 	pDefaultMonoOutputMatrix = 0;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager::Instance().Deallocate((void*)oldDefaultStereoOutputMatrix, false);
 	pDefaultStereoOutputMatrix = 0;
 }
 }   // namespace ns_BSXAudio2GameSound_ClearDefaultOutputMatrices
@@ -1547,20 +1536,20 @@ void BSXAudio2GameSound::StartSyncedPlaybackImpl(
     iSeekSampleOffset = uibossPlaybackSamples;
     if (spSource->IsStreaming()) {
       bool submit = false;
-      unsigned offset = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
+      unsigned uidataOffsetForSample = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
       BSScrapArray<BSXAudio2DataSrc::StreamPacket *> activePacketA;
       spStreamState->GetActivePackets(activePacketA);
-      if (!activePacketA.empty() && offset < activePacketA[0]->uiOffset) {
+      if (!activePacketA.empty() && uidataOffsetForSample < activePacketA[0]->uiOffset) {
         uibossPlaybackSamples =
             spSource->GetSampleIndexForDataOffset(activePacketA[0]->uiOffset);
         spSource->AlignForFormat(uibossPlaybackSamples, false);
         iSeekSampleOffset = uibossPlaybackSamples;
-        offset = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
+        uidataOffsetForSample = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
         submit = true;
       }
       for (auto packet : activePacketA) {
-        submit = submit || (offset >= packet->uiOffset &&
-                            offset < packet->uiOffset + packet->uiSize);
+        submit = submit || (uidataOffsetForSample >= packet->uiOffset &&
+                            uidataOffsetForSample < packet->uiOffset + packet->uiSize);
         if (submit)
           SubmitStreamPacket(*packet);
       }
@@ -2165,14 +2154,7 @@ template BSTDefaultScrapScatterTable<unsigned int, float>::TableBase::~BSTScatte
 
 // @f4 0x141aff990  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_BSXAudio2StreamState {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSXAudio2StreamState_dtor(BSXAudio2StreamState* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* buffer, bool aligned);
 
 struct BSTSmartPointer_BSXAudio2StreamState
 {
@@ -2187,9 +2169,7 @@ void BSTSmartPointer_BSXAudio2StreamState::BSTSmartPointer_dtor_BSXAudio2StreamS
     if (held && !_InterlockedDecrement(&held->uiRefCount))
     {
         BSXAudio2StreamState_dtor(held);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, held, false);
+        MemoryManager::Instance().Deallocate(held, false);
     }
 }
 }   // namespace ns_BSTSmartPointer_dtor_BSXAudio2StreamState
@@ -2235,11 +2215,6 @@ struct BSXAudio2StreamState
     volatile long uiRefCount;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 void BSXAudio2StreamState_dtor(BSXAudio2StreamState* resource);
 
 struct BSTSmartPointer_BSXAudio2StreamState
@@ -2261,9 +2236,7 @@ BSTSmartPointer_BSXAudio2StreamState& BSTSmartPointer_BSXAudio2StreamState::BSTS
         if (previous && !_InterlockedDecrement(&previous->uiRefCount))
         {
             BSXAudio2StreamState_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return *this;
@@ -2272,19 +2245,12 @@ BSTSmartPointer_BSXAudio2StreamState& BSTSmartPointer_BSXAudio2StreamState::BSTS
 
 // @f4 0x141affab0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2 {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct BSXAudio2StreamState {
     ~BSXAudio2StreamState() throw();
     volatile long uiRefCount;
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -2313,8 +2279,7 @@ uint64_t BSXAudio2GameSound_lambda_f37815d3_operator_call(uint64_t, uint64_t, ui
 
 uint64_t BSIAudioEffectVisitor_operator_call(uint64_t self, uint64_t apParams, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
     return BSXAudio2GameSound_lambda_f37815d3_operator_call(value2, apParams, arg3, arg4);
 }
 
@@ -2351,11 +2316,6 @@ BSXAudio2GameSound::~BSXAudio2GameSound()
 
 // @f4 0x141affc90
 namespace ns_BSTEventSink_BSXAudio2StreamEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct BSXAudio2StreamEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -2373,10 +2333,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSXAudio2StreamEvent>* object, unsig
 {
     object->BSTEventSink<BSXAudio2StreamEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2384,22 +2341,14 @@ void* ScalarDeletingDestructor(BSTEventSink<BSXAudio2StreamEvent>* object, unsig
 
 // @f4 0x141affce0
 namespace ns_BSXAudio2GameSound_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSXAudio2GameSound_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSXAudio2GameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSXAudio2GameSound_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2407,22 +2356,14 @@ void* BSXAudio2GameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141affd40
 namespace ns_BSXAudio2StreamState_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSXAudio2StreamState_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSXAudio2StreamState_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSXAudio2StreamState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2727,13 +2668,13 @@ int BSXAudio2DataSrc::QDPDSPacketCount() { return RiffData_uiDPDSPackets; }
 // @f4 0x141b003e0  bsaudio/BSGameSound.h:145
 namespace ns_BSGameSound_QDebugIDCString {
 
-class BGSProcedureRangeExecState
+class BSGameSound
 {
 public:
     const char* BSGameSound_QDebugIDCString() const;
 };
 
-const char* BGSProcedureRangeExecState::BSGameSound_QDebugIDCString() const
+const char* BSGameSound::BSGameSound_QDebugIDCString() const
 {
     return "";
 }
@@ -2904,8 +2845,7 @@ unsigned char BSXAudio2GameSound::QStreamDriver()
 {
 	if (spStreamState)
 	{
-	unsigned int v0 = uiStateFlags >> 0x12;
-	if ((unsigned char)(v0) & 1)
+	if ((unsigned char)(uiStateFlags >> 0x12) & 1)
 	{
 	return 1;
 	}
@@ -2962,25 +2902,16 @@ template void BSTDefaultScrapScatterTable<unsigned int, float>::TableBase::Rehas
 
 // @f4 0x141b005d0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSXAudio2StreamState_Release {
-struct MemoryManager;
-
 struct BSXAudio2StreamState
 {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSXAudio2StreamState_dtor(BSXAudio2StreamState* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, uint32_t alignment);
 
 inline void FreeResource(BSXAudio2StreamState* resource)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, 0);
+    MemoryManager::Instance().Deallocate(resource, false);
 }
 
 void BSTSmartPointerIntrusiveRefCount_BSXAudio2StreamState_Release(BSXAudio2StreamState* apPtr)

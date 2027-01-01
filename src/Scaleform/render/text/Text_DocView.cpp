@@ -1185,8 +1185,7 @@ void* Scaleform_Render_Text_ParagraphFormatter_ctor(ParagraphFormatter* apArg1, 
     void* value4;
     if (!pdoc->pDocument->pTextAllocator)
     {
-        void* result2 = Scaleform_Memory_pGlobalHeap->GetAllocHeap(pdoc->pDocument);
-        value4 = result2;
+        value4 = Scaleform_Memory_pGlobalHeap->GetAllocHeap(pdoc->pDocument);
     }
     else
     {
@@ -1483,17 +1482,17 @@ DocView::~DocView()
     void* value5 = this->pImageSubstitutor;
     if (this->pImageSubstitutor != 0)
     {
-        void* value2 = this->pImageSubstitutor;
+        void* oldImageSubstitutor = this->pImageSubstitutor;
         Scaleform_ArrayDataBase_dtor_DocView(this->pImageSubstitutor);
-        Scaleform_Memory_pGlobalHeap->Free(value2);
-        value5 = value2;
+        Scaleform_Memory_pGlobalHeap->Free(oldImageSubstitutor);
+        value5 = oldImageSubstitutor;
     }
-    Object3* value6 = this->pHighlight;
+    Object3* oldHighlight = this->pHighlight;
     this->pImageSubstitutor = 0;
-    if (value6 != 0)
+    if (oldHighlight != 0)
     {
-        Scaleform_Memory_pGlobalHeap->Free(value6->HighlightManager_Highlighters_Data_Data);
-        Scaleform_Memory_pGlobalHeap->Free(value6);
+        Scaleform_Memory_pGlobalHeap->Free(oldHighlight->HighlightManager_Highlighters_Data_Data);
+        Scaleform_Memory_pGlobalHeap->Free(oldHighlight);
     }
     if (this->pLog != 0)
     {
@@ -1769,13 +1768,13 @@ void Scaleform_Render_Text_RightToLeftIterator_dtor(RightToLeftIterator* self)
 {
   int *value1;
 
-  layout::Text_TextFormat* value2 = self->PlaceHolder.pFormat.pObject;
-  if (value2 != 0) {
-    value1 = (int *)(reinterpret_cast<int64_t>(value2) + 8);
+  layout::Text_TextFormat* oldFormat = self->PlaceHolder.pFormat.pObject;
+  if (oldFormat != 0) {
+    value1 = (int *)(reinterpret_cast<int64_t>(oldFormat) + 8);
     --*value1;
     if (*value1 == 0) {
-      Scaleform_Render_Text_TextFormat_dtor((uint64_t)(value2));
-                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)value2);
+      Scaleform_Render_Text_TextFormat_dtor((uint64_t)(oldFormat));
+                     ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free((void *)oldFormat);
       return;
     }
   }
@@ -3034,8 +3033,8 @@ bool DocView::AddHighlight(void* pdesc)
         }
         pHighlight = value4;
     }
-    void* result3 = Scaleform_Render_Text_Highlighter_CreateNewHighlighter(pHighlight, pdesc);
-    return (result3 != 0);
+    void* newHighlighter = Scaleform_Render_Text_Highlighter_CreateNewHighlighter(pHighlight, pdesc);
+    return (newHighlighter != 0);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_AddHighlight
 
@@ -4768,20 +4767,21 @@ uint32_t Scaleform_Render_Text_LineBuffer_Line_GetAlignment(Scaleform::Render::T
 
 // @f4 0x142288700  Scaleform/render/text/Text_DocView.h:317
 namespace ns_Scaleform_Render_Text_DocView_GetAllocator {
+struct Allocator;
 struct DocView;
 
 struct DocView
 {
     uint8_t pad0[0x10];
     void* pDocument; // +0x10
-    void GetAllocator();
+    Allocator* GetAllocator();
 };
 
-void Scaleform_Render_Text_StyledText_GetAllocator(void*);
+Allocator* Scaleform_Render_Text_StyledText_GetAllocator(void*);
 
-void DocView::GetAllocator()
+Allocator* DocView::GetAllocator()
 {
-    Scaleform_Render_Text_StyledText_GetAllocator(pDocument);
+    return Scaleform_Render_Text_StyledText_GetAllocator(pDocument);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetAllocator
 
@@ -7646,11 +7646,11 @@ float Scaleform_Render_Text_DocView_GetTextHeight(layout::Text_DocView* self)
     Scaleform_Render_Text_DocView_Format();
     self->RTFlags &= 0xfc;
   }
-  float value1 = 0.0;
+  float result = 0.0;
   if (self->TextHeight != 0) {
-    value1 = (float)self->TextHeight;
+    result = (float)self->TextHeight;
   }
-  return value1;
+  return result;
 }
 
 // @f4 0x14228a7b0  Scaleform/render/text/Text_DocView.cpp:2731
@@ -7662,11 +7662,11 @@ float Scaleform_Render_Text_DocView_GetTextWidth(layout::Text_DocView* self)
     Scaleform_Render_Text_DocView_Format();
     self->RTFlags &= 0xfc;
   }
-  float value1 = 0.0;
+  float result = 0.0;
   if (self->TextWidth != 0) {
-    value1 = (float)self->TextWidth;
+    result = (float)self->TextWidth;
   }
-  return value1;
+  return result;
 }
 
 // @f4 0x14228a800  Scaleform/render/text/Text_DocView.cpp:2720

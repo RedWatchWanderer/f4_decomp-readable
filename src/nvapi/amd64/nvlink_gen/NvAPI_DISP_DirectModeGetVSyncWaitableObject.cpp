@@ -5,7 +5,7 @@
 enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_NO_IMPLEMENTATION = -3 };
 enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
 
-struct NvDisplayHandle__;
+struct _NV_DIRECT_MODE_DISPLAY_HANDLE;
 struct _NV_HDCP_INFO_V2;
 
 extern int g_module_numApiInUse[];
@@ -16,12 +16,12 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_DISP_DirectModeGetVSyncWaitableObject(NvDisplayHandle__* phNvDisplay, _NV_HDCP_INFO_V2* phEvent)
+_NvAPI_Status NvAPI_DISP_DirectModeGetVSyncWaitableObject(_NV_DIRECT_MODE_DISPLAY_HANDLE* phNvDisplay, _NV_HDCP_INFO_V2* phEvent)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
     unsigned __int64 callStart;
-    _NvAPI_Status (*cast)(NvDisplayHandle__*, _NV_HDCP_INFO_V2*);
+    _NvAPI_Status (*cast)(_NV_DIRECT_MODE_DISPLAY_HANDLE*, _NV_HDCP_INFO_V2*);
 
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] + 1;
     retCode = ValidateModuleHandle(nvapiModuleId);
@@ -35,7 +35,7 @@ _NvAPI_Status NvAPI_DISP_DirectModeGetVSyncWaitableObject(NvDisplayHandle__* phN
         g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
         return NVAPI_NO_IMPLEMENTATION;
     }
-    cast = (_NvAPI_Status (*)(NvDisplayHandle__*, _NV_HDCP_INFO_V2*))nvapi_vtbl_270;
+    cast = (_NvAPI_Status (*)(_NV_DIRECT_MODE_DISPLAY_HANDLE*, _NV_HDCP_INFO_V2*))nvapi_vtbl_270;
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0xF64D320F, &callStart);

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "shared/CombatMember.h"
+#include "MemoryManager.h"
 
 class BSTSmartPointerIntrusiveRefCount;
 class CombatCluster;
@@ -49,8 +50,6 @@ public:
   static BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > CreateHandle(T *);
 };
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern const float NiPoint3_ZERO;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
@@ -73,17 +72,6 @@ __forceinline void LoadHandle(BGSLoadGameBuffer *buf, BSPointerHandle<T, BSUntyp
   out = MakeHandle<T>(form);
 }
 
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-class MemoryManager {
-public:
-  void *Allocate(size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
-  static MemoryManager &GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
-};
-
 class PathingStreamLoadGame {
 public:
   PathingStreamLoadGame(BGSLoadGameBuffer *buf);
@@ -99,7 +87,7 @@ public:
   char pad[0x80 - 8];
   volatile long iRefCount;
   static void *operator new(size_t size) {
-    return MemoryManager::GetSingleton().Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 

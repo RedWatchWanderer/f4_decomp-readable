@@ -1398,29 +1398,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // src: PC_PDB_2019 (bound name)
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: PC_PDB_2019 (cbuffer, uiinitFence)
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
@@ -1474,7 +1451,7 @@ struct BSTHashMap {
     }
 
     // Frees a block of entries.  src: reasoned (BSTScatterTableHeapAllocator)
-    static void Deallocate(Entry* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     uint8_t pad00[0xc];
     uint32_t uiSize;     // +0C

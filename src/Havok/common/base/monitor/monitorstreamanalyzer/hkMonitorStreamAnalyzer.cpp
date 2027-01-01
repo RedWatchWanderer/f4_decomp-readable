@@ -365,12 +365,9 @@ __int64 hkMonitorStreamAnalyzer_captureFrameDetails(__int64 obj, __int64 obj2, _
     }
     __int64 value7 = *(int*)(ptr + 8);
     __int64 ptr2 = *(__int64*)ptr + ((value7 + (value7 << 2)) << 3);
-    unsigned int value8 = (unsigned int)value7 + 1;
-    __int64 value9 = ptr2;
-    *(int*)(ptr + 8) = value8;
-    hkStringPtr_operator_assign(value9, info);
+    *(int*)(ptr + 8) = (unsigned int)value7 + 1;
+    hkStringPtr_operator_assign(ptr2, info);
     unsigned int value10 = *(int*)(info + 8);
-    unsigned int value11 = value4;
     *(int*)(ptr2 + 8) = value10;
     *(int*)(ptr2 + 0xc) = (unsigned int)*(int*)(info + 0xc);
     *(int*)(ptr2 + 0x10) = (unsigned int)*(int*)(info + 0x10);
@@ -382,11 +379,10 @@ __int64 hkMonitorStreamAnalyzer_captureFrameDetails(__int64 obj, __int64 obj2, _
     unsigned int value12 = *(int*)(obj + 0x18);
     *(int*)(ptr2 + 0x20) = value12;
     *(int*)(ptr2 + 0x24) = value12 + value4;
-    __int64 value13 = *(int*)(obj + 0x18);
-    unsigned int value14 = (unsigned int)value13 + value4;
-    __int64 value15 = value13 + *(__int64*)(obj + 0x10);
-    *(int*)(obj + 0x18) = value14;
-    hkString_memCpy(value15, monitorStreamBegin, value11);
+    __int64 size = *(int*)(obj + 0x18);
+    __int64 value15 = size + *(__int64*)(obj + 0x10);
+    *(int*)(obj + 0x18) = (unsigned int)size + value4;
+    hkString_memCpy(value15, monitorStreamBegin, value4);
     *(unsigned char*)obj2 = 1;
     return obj2;
 }
@@ -2474,8 +2470,8 @@ extern void hkMemoryRouter_easyFree(uint64_t, uint64_t);
 
 void hkDeallocate_int(uint64_t ptr)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  hkMemoryRouter_easyFree(*(uint64_t *)(value1 + 0x58), ptr);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_easyFree(*(uint64_t *)(memoryRouter + 0x58), ptr);
 }
 }   // namespace ns_hkDeallocate_int
 
@@ -3232,8 +3228,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMonitorStreamAnalyzer_Node_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x98);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x98);
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_Node_operator_new
 
@@ -3244,8 +3240,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMonitorStreamAnalyzerPrintByTypeInfo_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x60))->blockAlloc(0xb8);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x60))->blockAlloc(0xb8);
 }
 }   // namespace ns_hkMonitorStreamAnalyzerPrintByTypeInfo_operator_new
 
@@ -5395,17 +5391,11 @@ static __forceinline void Help_2(__int64 v1004, __int64& v1024)
 
 __int64 Indenter_right(Indenter* self)
 {
-    unsigned int v1006;
     unsigned int v1005;
 
-    __int64 v1008;
-    unsigned int v1009;
 
     __int64 v1024;
-    unsigned int v1026;
     unsigned int v1025;
-    __int64 v1027;
-    unsigned int v1028;
 
     __int64 v1044;
     __int64 v1004;
@@ -5417,13 +5407,8 @@ __int64 Indenter_right(Indenter* self)
         *(unsigned char*)(a0_in1->m_indent.m_data + (__int64)(a0_in1->m_indent.m_size) - 1) = (unsigned char)32;
         v1005_in1 = (unsigned int)(a0_in1->m_indent.m_capacityAndFlags);
     }
-    v1006 = v1005 & 1073741823;
-    if (self->m_indent.m_size == (int)(v1006)) {
-        Indenter* v1007;
-        v1007 = self;
-        v1008 = (__int64)hkContainerDebugAllocator_s_alloc;
-        v1009 = (unsigned int)(1);
-        hkArrayUtil_reserveMore(v1008, (__int64)(v1007), (int)(v1009));
+    if (self->m_indent.m_size == (int)(v1005 & 1073741823)) {
+        hkArrayUtil_reserveMore((__int64)hkContainerDebugAllocator_s_alloc, (__int64)(self), (int)(1));
     }
     {
         __int64 v1004_in1 = v1004;
@@ -5437,13 +5422,8 @@ __int64 Indenter_right(Indenter* self)
     *(int*)((char*)(v1004) + 8) += (unsigned int)1;
     auto t1 = *(int*)((char*)(v1004) + 12);
     v1025 = (unsigned int)(t1);
-    v1026 = v1025 & (unsigned int)1073741823;
-    if (*(int*)((char*)(v1004) + 8) == (int)(v1026)) {
-        __int64 v1029;
-        v1027 = (__int64)hkContainerDebugAllocator_s_alloc;
-        v1028 = (unsigned int)(1);
-        v1029 = v1004;
-        hkArrayUtil_reserveMore(v1027, v1029, (int)(v1028));
+    if (*(int*)((char*)(v1004) + 8) == (int)(v1025 & (unsigned int)1073741823)) {
+        hkArrayUtil_reserveMore((__int64)hkContainerDebugAllocator_s_alloc, v1004, (int)(1));
     }
     __int64 v1043;
     Help_1(v1043, v1004, v1044);

@@ -49,6 +49,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 // @f4 0x141cf5110  bsmain/BSProceduralLightningController.cpp:498
 namespace ns_BSProceduralLightningController_CreateClone {
@@ -691,8 +692,7 @@ unsigned char BSProceduralLightningController_TargetIsRequiredType(const BSProce
 	if (p382)
 	{
 	unsigned __int64 r0 = p382->IsNode();
-	unsigned __int64 v1 = r0;
-	if (v1)
+	if (r0)
 	{
 	return 1;
 	}
@@ -887,11 +887,7 @@ void BSProceduralLightningController_SynchronizePoseInterpolator(BSProceduralLig
 // @f4 0x141cf5f50  bsmain/BSProceduralLightningController.cpp:744
 namespace ns_BSProceduralLightningController_CreateBlendInterpolator {
 class BSProceduralLightningController;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 void* AllocateDefaultAlignedBytes(size_t size);
 
 void* NiBlendFloatInterpolator_ctor_bool(void* memory, uint8_t flag, float value, uint8_t flag2);
@@ -908,9 +904,7 @@ void* BSProceduralLightningController_CreateBlendInterpolator(const BSProcedural
                     return NiBlendFloatInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
             }
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
             if (memory)
                 return NiBlendBoolInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
         }
@@ -1000,33 +994,24 @@ struct NiProperty {
 
 void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arCloning)
 {
-    __int64 v1005;
-    __int64 v1006;
     __int64 v1020;
     __int64 v1021;
     __int64 v1022;
-    __int64 v1024;
-    __int64 v1038;
-    unsigned int v1039;
-    __int64 v1040;
-    __int64 v1054;
-    unsigned int v1055;
+    __int64 cloneMapTable;
+    unsigned int cloneMapSize;
     __int64 v1056;
     int v_lh0;
     __int64 v1057;
     __int64 v1058;
-    __int64 v1059;
     __int64 v1060;
     __int64 v1065;
-    __int64 v1066;
+    __int64 target;
     __int64 v1072;
     __int64 v1081;
     __int64 v1082;
     __int64 v1088;
     __int64 v1097;
     __int64 v1098;
-    __int64 v1113;
-    __int64 v1114;
     __int64 t9;
     __int64 t10;
     __int64 t28;
@@ -1035,49 +1020,42 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
     int t39;
     __int64 t43;
     int t45;
-    v1005 = arCloning;
-    v1006 = self;
     NiTimeController_ProcessClone();
-    v1020 = v1006 + (__int64)296;
+    v1020 = self + (__int64)296;
     v1021 = (unsigned int)(9);
     do {
         v1022 = *(__int64*)((char*)(v1020));
         if (v1022 != (__int64)0) {
             (*(__int64*)((char*)(v1022)));
-            v1024 = v1005;
-            ((vc0*)(v1022))->ProcessClone(v1024);
+            ((vc0*)(v1022))->ProcessClone(arCloning);
         }
         v1020 = v1020 + (__int64)8;
         v1021 = v1021 - (__int64)1;
     } while (v1021 != (__int64)0);
-    v1038 = (__int64)&v_lh0;
-    v1039 = (unsigned int)0;
-    v1040 = v1006;
-    BSCRC32_GenerateCRC_uint64(v1038, v1040, (int)(v1039));
-    v1054 = *(__int64*)((char*)(v1005) + 40);
-    if (v1054 != (__int64)0) {
-        v1055 = (unsigned int)(*(int*)((char*)(v1005) + 12));
+    BSCRC32_GenerateCRC_uint64((__int64)&v_lh0, self, (int)(0));
+    cloneMapTable = *(__int64*)((char*)(arCloning) + 40);
+    if (cloneMapTable != (__int64)0) {
+        cloneMapSize = (unsigned int)(*(int*)((char*)(arCloning) + 12));
         v1056 = (unsigned int)(v_lh0);
-        v1057 = v1055 - (unsigned int)1;
+        v1057 = cloneMapSize - (unsigned int)1;
         v1058 = v1057 & v1056;
         t9 = v1058 << 1;
-        v1059 = v1058 + t9;
-        t10 = v1059 << 3;
-        v1060 = v1054 + t10;
+        t10 = (v1058 + t9) << 3;
+        v1060 = cloneMapTable + t10;
         if (v1060 != (__int64)0 && *(__int64*)((char*)(v1060) + 16) != v1021) {
-            while (*(__int64*)((char*)(v1060)) != v1006) {
+            while (*(__int64*)((char*)(v1060)) != self) {
                 v1060 = *(__int64*)((char*)(v1060) + 16);
                 if (v1060 == (__int64)0) return;
-                if (v1060 != *(__int64*)((char*)(v1005) + 24)) continue;
+                if (v1060 != *(__int64*)((char*)(arCloning) + 24)) continue;
                 return;
             }
             if (hold16(v1060).p != (__int64)0) {
                 v1065 = *(__int64*)((char*)(v1060) + 8);
                 if (v1065 != (__int64)0 && *(__int64*)((char*)(v1065) + 56) != (__int64)0) {
-                    v1066 = *(__int64*)((char*)(v1006) + 56);
-                    if (v1066 != (__int64)0) {
-                        (*(__int64*)((char*)(v1066)));
-                        v1072 = ((vc1*)(v1066))->IsNode(v1054);
+                    target = *(__int64*)((char*)(self) + 56);
+                    if (target != (__int64)0) {
+                        (*(__int64*)((char*)(target)));
+                        v1072 = ((vc1*)(target))->IsNode(cloneMapTable);
                         if (v1072 != (__int64)0 && *(unsigned short*)((char*)(v1072) + 306) > (unsigned short)0) {
                             v1081 = *(__int64*)((char*)(v1072) + 296);
                             v1082 = *(__int64*)((char*)(v1081));
@@ -1110,9 +1088,7 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
                                         t43 = (__int64)&*(int*)((char*)(v1097) + 8);
                                         t45 = (int)_InterlockedDecrement((long*)(t43));
                                         if (t45 == 0) {
-                                            v1113 = *(__int64*)((char*)(v1097));
-                                            v1114 = v1097;
-                                            reinterpret_cast<NiProperty*>(v1114)->DeleteThis();
+                                            reinterpret_cast<NiProperty*>(v1097)->DeleteThis();
                                         }
                                     }
                                 }
@@ -1294,7 +1270,7 @@ struct NiInterpolator
     virtual void pad148();
     virtual void pad150();
     virtual void pad158();
-    virtual bool GetValue(float fTime, uint32_t index, float& fValue);
+    virtual bool Update(float fTime, uint32_t index, float& fValue);
 };
 
 class BSProceduralLightningController
@@ -1316,11 +1292,11 @@ public:
 void BSProceduralLightningController::UpdateGenerationParams(float afScaledTime)
 {
     float finterpolatorVal = 0.0f;
-    if (interp0 && interp0->GetValue(afScaledTime, 0, finterpolatorVal))
+    if (interp0 && interp0->Update(afScaledTime, 0, finterpolatorVal))
         GenParams_usSubdivisions = (uint16_t)(int64_t)finterpolatorVal;
-    if (interp1 && interp1->GetValue(afScaledTime, 0, finterpolatorVal))
+    if (interp1 && interp1->Update(afScaledTime, 0, finterpolatorVal))
         GenParams_usNumBranches = (uint16_t)(int64_t)finterpolatorVal;
-    if (interp2 && interp2->GetValue(afScaledTime, 0, finterpolatorVal))
+    if (interp2 && interp2->Update(afScaledTime, 0, finterpolatorVal))
         GenParams_usNumBranchesVar = (uint16_t)(int64_t)finterpolatorVal;
 }
 }   // namespace ns_BSProceduralLightningController_UpdateGenerationParams
@@ -1419,8 +1395,7 @@ uint64_t BSTEventSource_BSProceduralGeomEvent_Notify(uint64_t, uint64_t);
 
 void BSProceduralLightningController_SendGeomEvent(uint64_t self)
 {
-    const uint64_t value1 = reinterpret_cast<BSProceduralLightningController*>(self)->spShape;
-    uint64_t geomEvent = value1;
+    uint64_t geomEvent =reinterpret_cast<BSProceduralLightningController*>(self)->spShape;
     BSTEventSource_BSProceduralGeomEvent_Notify((self + 0x48), reinterpret_cast<uintptr_t>(&geomEvent));
 }
 }   // namespace ns_BSProceduralLightningController_SendGeomEvent
@@ -1483,12 +1458,7 @@ void* BSProceduralLightningController::BSProceduralLightningController_GetProper
 
 // @f4 0x141cf6510  bsmain/BSProceduralLightningController.cpp:447
 namespace ns_BSProceduralLightningController_AddTasklet {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_Jobber;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for the created object; its constructor is BSProceduralLightningTasklet_ctor.
 class BSProceduralLightningTasklet
@@ -1499,9 +1469,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory);
 
@@ -1666,53 +1634,6 @@ template BSTEventSource<BSProceduralGeomEvent>::BSTEventSource();
 
 // @f4 0x141cf68e0  bsmain/BSProceduralLightningController.cpp:70
 namespace ns_BSProceduralLightningTasklet_ctor {
-namespace BSProceduralGeometry
-{
-namespace Lightning
-{
-struct ProcessParams
-{
-    uint32_t fLength; // +0x0
-    uint32_t fLengthVar; // +0x4
-    uint32_t fWidth; // +0x8
-    uint32_t fChildWidthMultiplier; // +0xC
-    uint32_t fArcOffset; // +0x10
-    uint32_t fAnimatedArcScale; // +0x14
-};
-}
-}
-
-namespace BSProceduralGeometry
-{
-namespace Lightning
-{
-struct GenerationParams
-{
-    char pad0[0x4];
-    unsigned short usNumBranchesVar; // +0x4
-};
-}
-}
-
-struct BSProceduralLightningTasklet
-{
-    char pad0[0x90];
-    uint64_t spShape; // +0x90
-    char pad98[0x4];
-    unsigned short GenParams_usNumBranchesVar; // +0x9C
-    char pad9E[0x2];
-    uint32_t ProcParams_fLength; // +0xA0
-    uint32_t ProcParams_fLengthVar; // +0xA4
-    uint32_t ProcParams_fWidth; // +0xA8
-    uint32_t ProcParams_fChildWidthMultiplier; // +0xAC
-    uint32_t ProcParams_fArcOffset; // +0xB0
-    uint32_t ProcParams_fAnimatedArcScale; // +0xB4
-    char padB8[0x3];
-    uint8_t ProcParams_bGenerateRandomArcs; // +0xBB
-    unsigned int uiRefCount; // +0xBC
-    uint8_t bComplete; // +0xC0
-};
-
 uint64_t BSTaskJobber_Task_ctor();
 uint64_t BSProceduralGeometry_Lightning_Instance_ctor(uint64_t);
 
@@ -1720,33 +1641,24 @@ extern unsigned char BSProceduralLightningTasklet_vftable[];
 
 uint64_t BSProceduralLightningTasklet_ctor(uint64_t self, uint64_t arGenParams, uint64_t arProcParams)
 {
-    BSProceduralLightningTasklet* pThis = reinterpret_cast<BSProceduralLightningTasklet*>(self);
-    BSProceduralGeometry::Lightning::ProcessParams* pProcessParams = reinterpret_cast<BSProceduralGeometry::Lightning::ProcessParams*>(arProcParams);
     BSTaskJobber_Task_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSProceduralLightningTasklet_vftable);
     BSProceduralGeometry_Lightning_Instance_ctor(self + 0x20);
-    pThis->spShape = static_cast<uint64_t>(0);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arGenParams);
-    *reinterpret_cast<uint32_t*>(self + 0x98) = value5;
-    const uint16_t value7 = reinterpret_cast<BSProceduralGeometry::Lightning::GenerationParams*>(arGenParams)->usNumBranchesVar;
-    pThis->GenParams_usNumBranchesVar = static_cast<uint16_t>(static_cast<uint32_t>(value7));
-    const uint32_t value9 = pProcessParams->fLength;
-    pThis->ProcParams_fLength = value9;
-    const uint32_t value11 = pProcessParams->fLengthVar;
-    pThis->ProcParams_fLengthVar = value11;
-    const uint32_t value13 = pProcessParams->fWidth;
-    pThis->ProcParams_fWidth = value13;
-    const uint32_t value15 = pProcessParams->fChildWidthMultiplier;
-    pThis->ProcParams_fChildWidthMultiplier = value15;
-    const uint32_t value17 = pProcessParams->fArcOffset;
-    pThis->ProcParams_fArcOffset = value17;
-    const uint32_t value19 = pProcessParams->fAnimatedArcScale;
-    pThis->ProcParams_fAnimatedArcScale = value19;
+    *reinterpret_cast<uint64_t*>(self + 0x90) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x98) = *reinterpret_cast<const uint32_t*>(arGenParams);
+    const uint16_t numBranchesVar = *reinterpret_cast<const uint16_t*>(arGenParams + 0x4);
+    *reinterpret_cast<uint16_t*>(self + 0x9c) = static_cast<uint16_t>(static_cast<uint32_t>(numBranchesVar));
+    *reinterpret_cast<uint32_t*>(self + 0xa0) = *reinterpret_cast<const uint32_t*>(arProcParams);
+    *reinterpret_cast<uint32_t*>(self + 0xa4) = *reinterpret_cast<const uint32_t*>(arProcParams + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0xa8) = *reinterpret_cast<const uint32_t*>(arProcParams + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0xac) = *reinterpret_cast<const uint32_t*>(arProcParams + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0xb0) = *reinterpret_cast<const uint32_t*>(arProcParams + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0xb4) = *reinterpret_cast<const uint32_t*>(arProcParams + 0x14);
     const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arProcParams + 0x18);
-    pThis->uiRefCount = 0;
+    *reinterpret_cast<uint32_t*>(self + 0xbc) = 0;
     *reinterpret_cast<uint32_t*>(self + 0xb8) = value21;
-    pThis->ProcParams_bGenerateRandomArcs = 1;
-    pThis->bComplete = static_cast<uint8_t>(0);
+    *reinterpret_cast<uint8_t*>(self + 0xbb) = 1;
+    *reinterpret_cast<uint8_t*>(self + 0xc0) = static_cast<uint8_t>(0);
     return self;
 }
 }   // namespace ns_BSProceduralLightningTasklet_ctor
@@ -1961,10 +1873,6 @@ OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningContro
 
 // @f4 0x141cf6e60
 namespace ns_BSProceduralLightningController_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSProceduralLightningController_dtor(void*, int);
 
 void* BSProceduralLightningController_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1972,11 +1880,7 @@ void* BSProceduralLightningController_scalar_deleting_dtor(void* apArg1, int apA
     BSProceduralLightningController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1984,10 +1888,6 @@ void* BSProceduralLightningController_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x141cf6ec0
 namespace ns_BSProceduralLightningTasklet_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSProceduralLightningTasklet_dtor(void*, int);
 
 void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1995,11 +1895,7 @@ void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2
     BSProceduralLightningTasklet_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2007,11 +1903,7 @@ void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x141cf6f20
 namespace ns_Jobber_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_Jobber;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTaskJobber_dtor(void*, int);
 
 void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2020,11 +1912,7 @@ void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTaskJobber_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

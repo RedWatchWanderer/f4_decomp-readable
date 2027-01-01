@@ -16,6 +16,7 @@
 #include "BSTSingletonSDM.h"
 #include "shared/SmartPtr.h"
 #include "shared/RefObj.h"
+#include "MemoryManager.h"
 
 // @f4 0x14133fb80  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:69
 namespace ns_GameScript_Internal_LatentPathingCallback_ResumeLatent {
@@ -1098,30 +1099,6 @@ bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t a
 namespace ns_BSTScatterTableBase_dtor_LatentPathingCallback {
 // Destroys the scatter table that maps latent pathing requests to their script callbacks: releases every used
 // entry, returns the entry block to the engine heap and empties the table.
-
-// The engine heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f6b0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // src: PC_PDB_2019 (class name)
 class BSIntrusiveRefCounted {

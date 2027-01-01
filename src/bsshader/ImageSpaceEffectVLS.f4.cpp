@@ -8,6 +8,7 @@
 #include "types/ImageSpaceManager.h"
 #include "NiPoint4.h"
 #include "enums/BSGraphics.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428d7df0  bsshader/ImageSpaceEffectVLS.cpp:275
 namespace ns_ImageSpaceEffectVLSLight_Render {
@@ -161,26 +162,6 @@ void ImageSpaceEffectVLSLight::Render(BSTriShape* apGeometry, ImageSpaceEffectPa
 
 // @f4 0x1428d8960  bsshader/ImageSpaceEffectVLS.cpp:419
 namespace ns_ImageSpaceEffectVLS_Setup {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // src: PC_PDB_2019 (class name)
 class NiTexture;
 class ImageSpaceTexture {
@@ -215,7 +196,7 @@ namespace BSGraphics {
 class ImageSpaceShaderParam {
 public:
     ImageSpaceShaderParam();
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     void ResizeConstantGroup(int aiGroup, int aiCount);
 
@@ -263,7 +244,7 @@ public:
 
 extern int iRadialBlurLevel_uValue_str;   // index of the first optional image-space shader
 
-inline void* ImageSpaceTexture::operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+inline void* ImageSpaceTexture::operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceEffectVLS : public ImageSpaceEffect {

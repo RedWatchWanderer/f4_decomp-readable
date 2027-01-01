@@ -364,11 +364,11 @@ void hknpExternMeshShape_castRayImpl(hknpExternMeshShape* apThis, hknpCollisionQ
     emsQuery.m_targetShape = apThis;
     hknpExternMeshShapeData* bvData = apThis->m_boundingVolumeData;
     emsQuery.m_targetShapeInfo = targetShapeInfo;
-    void* value2 = queryContext->m_shapeTagCodec;
+    void* shapeTagCodec = queryContext->m_shapeTagCodec;
     emsQuery.m_targetShapeFilterData = targetShapeFilterData;
     emsQuery.m_query = query;
     emsQuery.m_queryContext = queryContext;
-    emsQuery.m_shapeTagCodec = value2;
+    emsQuery.m_shapeTagCodec = shapeTagCodec;
     emsQuery.m_collector = collector;
     __m128 value3 = _mm_cmple_ps(bvData->m_simdTree_m_nodes_m_data->m70, bvData->m_simdTree_m_nodes_m_data->m80);
     if (_mm_movemask_ps(value3) != 0)
@@ -5151,11 +5151,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -5550,11 +5550,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -7000,11 +7000,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -7645,11 +7645,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -9305,11 +9305,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -9684,11 +9684,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -10093,11 +10093,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -10471,11 +10471,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -17709,8 +17709,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpExternMeshShapeBuildContext_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x58);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x58);
 }
 }   // namespace ns_hknpExternMeshShapeBuildContext_operator_new
 
@@ -17751,11 +17751,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdSimdTree_BuildContext_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x30);
   }
 }
 }   // namespace ns_hkcdSimdTree_BuildContext_operator_delete
@@ -17767,11 +17767,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x40);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x40);
   }
 }
 }   // namespace ns_hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32
@@ -19193,9 +19193,9 @@ extern void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(v
 void hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint(DynamicStorage* self,DynamicStorage* other)
 {
   hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap();
-  uint32_t value1 = self->m_firstFree;
+  uint32_t oldFirstFree = self->m_firstFree;
   self->m_firstFree = other->m_firstFree;
-  other->m_firstFree = value1;
+  other->m_firstFree = oldFirstFree;
 }
 }   // namespace ns_hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint
 
@@ -19569,11 +19569,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -20956,7 +20956,7 @@ class hknpShapeKeyMask;
 class hkRefCountedProperties;
 class hknpCollisionQueryCollector;
 struct hknpCollisionQueryType { enum Enum { SHAPE_CAST = 2 }; };
-struct hknpCollisionDispatchType { enum Enum { CONVEX = 0 }; };
+struct hknpCollisionDispatchType { enum Enum { CONVEX = 1 }; };
 extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 template<class T> class hkRelArray {
@@ -21687,11 +21687,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -22698,7 +22698,7 @@ class hknpShapeKeyMask;
 class hkRefCountedProperties;
 class hknpCollisionQueryCollector;
 struct hknpCollisionQueryType { enum Enum { SHAPE_CAST = 2 }; };
-struct hknpCollisionDispatchType { enum Enum { CONVEX = 0 }; };
+struct hknpCollisionDispatchType { enum Enum { CONVEX = 1 }; };
 extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 template<class T> class hkRelArray {

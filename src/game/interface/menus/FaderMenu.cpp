@@ -71,28 +71,21 @@ uint64_t FaderMenu_dtor(const FaderMenu* typed1)
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xf8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_SWFToCodeFunctionHandler);
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xe8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_BSInputEventUser);
     BSTValueEventSource_FaderMenuDisplayState_dtor((reinterpret_cast<uintptr_t>(typed1) + 0xf8));
-    const uint64_t value491 = typed1->m_FadeCallback;
-    if (value491 != 0) {
-        const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value491);
-        reinterpret_cast<IFadeDoneCallback*>(value491)->OnFadeComplete();
+    if (typed1->m_FadeCallback != 0) {
+        reinterpret_cast<IFadeDoneCallback*>(typed1->m_FadeCallback)->OnFadeComplete();
     }
-    const uint64_t value671 = typed1->m_FadeCallback;
-    if (value671 != 0) {
-        const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value671)->value));
+    const uint64_t oldFadeCallback = typed1->m_FadeCallback;
+    if (oldFadeCallback != 0) {
+        const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldFadeCallback)->value));
         if (atomicValue791 == 0) {
-            const uint64_t value851 = *reinterpret_cast<const uint64_t*>(value671);
-            delete reinterpret_cast<DispatchInterface_5d*>(value671);
+            delete reinterpret_cast<DispatchInterface_5d*>(oldFadeCallback);
         }
     }
-    const uint64_t value951 = typed1->LoadingIcon;
-    if (value951 != 0) {
-        const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value951);
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value951);
+    if (typed1->LoadingIcon != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(typed1->LoadingIcon);
     }
-    const uint64_t value1171 = typed1->FadeRect_mc;
-    if (value1171 != 0) {
-        const uint64_t value1291 = *reinterpret_cast<const uint64_t*>(value1171);
-        delete reinterpret_cast<DispatchInterface_89*>(value1171);
+    if (typed1->FadeRect_mc != 0) {
+        delete reinterpret_cast<DispatchInterface_89*>(typed1->FadeRect_mc);
     }
     return GameMenuBase_dtor(reinterpret_cast<uintptr_t>(typed1));
 }
@@ -763,10 +756,6 @@ template void InstantiateVtable<FaderMenu>();
 }   // namespace ns_FaderMenu_vector_deleting_dtor
 
 // @f4 0x14126e580
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class FaderMenuDisplayState;
 
@@ -787,32 +776,21 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<FaderMenuDispla
 {
     object->BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x14126e5d0
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_FaderMenuDisplayState_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_FaderMenuDisplayState_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_FaderMenuDisplayState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

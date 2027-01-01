@@ -306,14 +306,14 @@ struct hkbStateMachine
 // Returns the ID of the first slot whose name matches, or -1.
 int32_t hkbStateMachine::FindStateIDByName(const NameKey* arStateName)
 {
-    int32_t id = -1;
-    for (int32_t i = 0; i < m_states_m_size && id == -1; ++i)
+    int32_t ireturnVal = -1;
+    for (int32_t i = 0; i < m_states_m_size && ireturnVal == -1; ++i)
     {
         hkbStateMachine_StateInfo* rStateInfo = m_states_m_data[i];
         if (operator_eq_BSFixedString_char(arStateName, rStateInfo->m_name & ~(uintptr_t)1))
-            id = rStateInfo->m_stateId;
+            ireturnVal = rStateInfo->m_stateId;
     }
-    return id;
+    return ireturnVal;
 }
 }   // namespace ns_FindStateIDByName
 
@@ -342,7 +342,7 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,hkbStateMachine* arStateMachine,
 {
     int64_t v1;
     bool v2;
-    uint8_t *v3;
+    uint8_t *graph;
     int64_t v4;
     int64_t index2;
     int64_t identifierToTest;
@@ -358,14 +358,14 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,hkbStateMachine* arStateMachine,
         home_20 = arStateName;
         do {
             if (v7 != -1) break;
-            v3 = ((uint8_t *)(BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(*(hkbBehaviorGraph const *)(arRootBehavior))));
+            graph = ((uint8_t *)(BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(*(hkbBehaviorGraph const *)(arRootBehavior))));
             v1 = *(int64_t *)(index2 + reinterpret_cast<int64_t>(arStateMachine->m_states.m_data));
             v4 = *(int64_t *)(v1 + 0x58);
             if ((v4 == 0) || (*(char *)(v4 + 0x43) != '\x01')) {
                 v4 = 0;
             }
             SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifierToTest);
-            if (!((((v3 == nullptr) || (v4 == 0)) || (v2 = ((BSBehaviorGraphSwapSingleton *)(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton))->GetSubGraphID(*(BShkbAnimationGraph *)(v3), *(uint64_t *)(v4 + 0x30), *(SubgraphIdentifier *)((uint8_t *)&identifierToTest)), !v2)) || (identifierToTest != static_cast<int64_t>(home_18->ulIdentifier)))) {
+            if (!((((graph == nullptr) || (v4 == 0)) || (v2 = ((BSBehaviorGraphSwapSingleton *)(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton))->GetSubGraphID(*(BShkbAnimationGraph *)(graph), *(uint64_t *)(v4 + 0x30), *(SubgraphIdentifier *)((uint8_t *)&identifierToTest)), !v2)) || (identifierToTest != static_cast<int64_t>(home_18->ulIdentifier)))) {
                 v7 = *(int *)(v1 + 0x68);
             }
             else {
@@ -1073,10 +1073,10 @@ struct hkbCharacter {
 class hkbContext {
 public:
     hkbCharacter* m_character;
-    hkbBehaviorGraph* m_behavior;
+    hkbBehaviorGraph* m_rootBehavior;
 
     __forceinline hkbBehaviorGraph* getBehavior() const {
-        return m_behavior ? m_behavior : m_character->m_behaviorGraph;
+        return m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph;
     }
 };
 
@@ -2125,16 +2125,15 @@ uint64_t BSTArray_ctor_BShkbAnimationGraph(uint64_t, uint64_t);
 uint64_t BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils(uint64_t self, uint64_t arOtherPair)
 {
     BSFixedString_ctor_2();
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x8);
-    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x9);
-    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    const uint8_t value6 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0xa);
-    *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0xc) = value8;
-    const uint8_t value10 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x10);
-    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value10));
+    const uint8_t prevLookAtTarget = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x8);
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(prevLookAtTarget));
+    const uint8_t targetOutsideLimitsPrev = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x9);
+    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(targetOutsideLimitsPrev));
+    const uint8_t useCustomRefPose = *reinterpret_cast<const uint8_t*>(arOtherPair + 0xa);
+    *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(useCustomRefPose));
+    *reinterpret_cast<uint32_t*>(self + 0xc) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0xc);
+    const uint8_t snapToTarget = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x10);
+    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(snapToTarget));
     BSTArray_ctor_BShkbAnimationGraph(self + 0x18, arOtherPair + 0x18);
     BSTArray_ctor_BShkbAnimationGraph(self + 0x38, arOtherPair + 0x38);
     return self;
@@ -2524,56 +2523,29 @@ ClipGeneratorSaveData* BShkbUtils_ClipGeneratorSaveData_ctor_BSFixedString(ClipG
 
 // @f4 0x141731a30
 namespace ns_BShkbUtils_SavedActiveTransitionInfo_ctor_BShkbSaveLoadUtils {
-namespace BShkbUtils
-{
-struct SavedActiveTransitionInfo
-{
-    uint64_t StateMachineTransitionHeldIdentifier; // +0x0
-    char pad8[0x8];
-    uint64_t FromStateIdentifier; // +0x10
-    char pad18[0x8];
-    uint64_t ToStateIdentifier; // +0x20
-    char pad28[0x10];
-    int iToStateID; // +0x38
-    uint32_t TimeInTransition; // +0x3C
-    short sStateMachineTransitionHeldID; // +0x40
-    unsigned short usTransitionIndex; // +0x42
-    short sFromStateIndex; // +0x44
-    uint8_t bGlobalTransition; // +0x46
-    uint8_t bApplySelfTransition; // +0x47
-};
-}
-
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t BShkbUtils_SavedActiveTransitionInfo_ctor(uint64_t self, uint64_t arg2)
 {
-    BShkbUtils::SavedActiveTransitionInfo* pOther = reinterpret_cast<BShkbUtils::SavedActiveTransitionInfo*>(arg2);
-    BShkbUtils::SavedActiveTransitionInfo* pThis = reinterpret_cast<BShkbUtils::SavedActiveTransitionInfo*>(self);
-    const uint64_t value1 = pOther->StateMachineTransitionHeldIdentifier;
-    reinterpret_cast<uint64_t&>(pThis->StateMachineTransitionHeldIdentifier) = value1;
+    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(arg2);
     BSFixedString_ctor_2((self + 8), (arg2 + 8));
-    const uint64_t value4 = pOther->FromStateIdentifier;
-    reinterpret_cast<uint64_t&>(pThis->FromStateIdentifier) = value4;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
     BSFixedString_ctor_2(self + 0x18, arg2 + 0x18);
-    const uint64_t value7 = pOther->ToStateIdentifier;
-    reinterpret_cast<uint64_t&>(pThis->ToStateIdentifier) = value7;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
     BSFixedString_ctor_2(self + 0x28, arg2 + 0x28);
     BSFixedString_ctor_2(self + 0x30, arg2 + 0x30);
-    const uint32_t value11 = pOther->iToStateID;
-    pThis->iToStateID = value11;
-    const uint32_t value13 = pOther->TimeInTransition;
-    reinterpret_cast<uint32_t&>(pThis->TimeInTransition) = value13;
-    const uint16_t value15 = pOther->sStateMachineTransitionHeldID;
-    pThis->sStateMachineTransitionHeldID = static_cast<uint16_t>(static_cast<uint32_t>(value15));
-    const uint16_t value17 = pOther->usTransitionIndex;
-    pThis->usTransitionIndex = static_cast<uint16_t>(static_cast<uint32_t>(value17));
-    const uint16_t value19 = pOther->sFromStateIndex;
-    pThis->sFromStateIndex = static_cast<uint16_t>(static_cast<uint32_t>(value19));
-    const uint8_t value21 = pOther->bGlobalTransition;
-    pThis->bGlobalTransition = static_cast<uint8_t>(static_cast<uint32_t>(value21));
-    const uint8_t value23 = pOther->bApplySelfTransition;
-    pThis->bApplySelfTransition = static_cast<uint8_t>(static_cast<uint32_t>(value23));
+    *reinterpret_cast<uint32_t*>(self + 0x38) = *reinterpret_cast<const uint32_t*>(arg2 + 0x38);
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x3c);
+    const uint16_t stateMachineTransitionHeldID = *reinterpret_cast<const uint16_t*>(arg2 + 0x40);
+    *reinterpret_cast<uint16_t*>(self + 0x40) = static_cast<uint16_t>(static_cast<uint32_t>(stateMachineTransitionHeldID));
+    const uint16_t transitionIndex = *reinterpret_cast<const uint16_t*>(arg2 + 0x42);
+    *reinterpret_cast<uint16_t*>(self + 0x42) = static_cast<uint16_t>(static_cast<uint32_t>(transitionIndex));
+    const uint16_t value19 = *reinterpret_cast<const uint16_t*>(arg2 + 0x44);
+    *reinterpret_cast<uint16_t*>(self + 0x44) = static_cast<uint16_t>(static_cast<uint32_t>(value19));
+    const uint8_t globalTransition = *reinterpret_cast<const uint8_t*>(arg2 + 0x46);
+    *reinterpret_cast<uint8_t*>(self + 0x46) = static_cast<uint8_t>(static_cast<uint32_t>(globalTransition));
+    const uint8_t applySelfTransition = *reinterpret_cast<const uint8_t*>(arg2 + 0x47);
+    *reinterpret_cast<uint8_t*>(self + 0x47) = static_cast<uint8_t>(static_cast<uint32_t>(applySelfTransition));
     return self;
 }
 }   // namespace ns_BShkbUtils_SavedActiveTransitionInfo_ctor_BShkbSaveLoadUtils
@@ -2687,12 +2659,12 @@ uint64_t BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils(uint64_t
     BShkbUtils::SavedIntervalTransitionInfo* pThis = reinterpret_cast<BShkbUtils::SavedIntervalTransitionInfo*>(self);
     BSFixedString_ctor_2(self, arg2);
     BSFixedString_ctor_2(self + 0x8, arg2 + 0x8);
-    const uint8_t value341 = pOther->bWildcardTransition;
-    pThis->bWildcardTransition = static_cast<uint8_t>(static_cast<uint32_t>(value341));
-    const uint8_t value411 = pOther->bInsideInitiateInterval;
-    pThis->bInsideInitiateInterval = static_cast<uint8_t>(static_cast<uint32_t>(value411));
-    const uint8_t value481 = pOther->bInsideTriggerInterval;
-    pThis->bInsideTriggerInterval = static_cast<uint8_t>(static_cast<uint32_t>(value481));
+    const uint8_t wildcardTransition = pOther->bWildcardTransition;
+    pThis->bWildcardTransition = static_cast<uint8_t>(static_cast<uint32_t>(wildcardTransition));
+    const uint8_t insideInitiateInterval = pOther->bInsideInitiateInterval;
+    pThis->bInsideInitiateInterval = static_cast<uint8_t>(static_cast<uint32_t>(insideInitiateInterval));
+    const uint8_t insideTriggerInterval = pOther->bInsideTriggerInterval;
+    pThis->bInsideTriggerInterval = static_cast<uint8_t>(static_cast<uint32_t>(insideTriggerInterval));
     return self;
 }
 }   // namespace ns_BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils
@@ -2950,11 +2922,6 @@ void* hkbStateMachine_ActiveTransitionInfo_scalar_deleting_dtor(void* p, uint32_
 
 // @f4 0x1417337a0
 namespace ns_SaveDataRestoreFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGraphInspectionFunctor@BShkbUtils@@)
 namespace BShkbUtils {
     class GraphInspectionFunctor {
@@ -2975,10 +2942,7 @@ void* ScalarDeletingDestructor(SaveDataRestoreFunctor* object, unsigned int flag
 {
     object->SaveDataRestoreFunctor::~SaveDataRestoreFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3423,7 +3387,7 @@ PoolBlock* BSTObjectArena_Reserve_SavedDirectAtModifierData(BSTObjectArena* pool
 namespace ns_BSTObjectArena_Reserve_SavedLayerGeneratorData {
 // src: PC_PDB_2019 0x1417340b0
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3436,7 +3400,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedLayerGeneratorData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedLayerGeneratorData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0x200;
     const uint32_t elem = 0x10;
@@ -3485,7 +3449,7 @@ void* BSTObjectArena_Reserve_SavedLayerGeneratorData(BSTObjectArenaScrapAlloc* s
 namespace ns_BSTObjectArena_Reserve_SavedLookAtModifierData {
 // src: PC_PDB_2019 0x141734140
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3498,7 +3462,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedLookAtModifierData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedLookAtModifierData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0xb00;
     const uint32_t elem = 0x58;
@@ -3623,7 +3587,7 @@ template class BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedManualSel
 namespace ns_BSTObjectArena_Reserve_SavedPoseMatchingGenData {
 // src: PC_PDB_2019 0x141734260
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3636,7 +3600,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedPoseMatchingGenData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedPoseMatchingGenData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0x400;
     const uint32_t elem = 0x20;
@@ -3685,7 +3649,7 @@ void* BSTObjectArena_Reserve_SavedPoseMatchingGenData(BSTObjectArenaScrapAlloc* 
 namespace ns_BSTObjectArena_Reserve_SavedStateMachineData {
 // src: PC_PDB_2019 0x1417342f0
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3698,7 +3662,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedStateMachineData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedStateMachineData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0x500;
     const uint32_t elem = 0x28;
@@ -3747,7 +3711,7 @@ void* BSTObjectArena_Reserve_SavedStateMachineData(BSTObjectArenaScrapAlloc* sel
 namespace ns_BSTObjectArena_Reserve_SavedTweenerModifierData {
 // src: PC_PDB_2019 0x141734380
 
-class BSTObjectArenaScrapAlloc
+class BSTObjectArena
 {
 public:
     void* Allocate(uint32_t bytes) const;
@@ -3760,7 +3724,7 @@ public:
     uint32_t Size;     // +0x38
 };
 
-void* BSTObjectArena_Reserve_SavedTweenerModifierData(BSTObjectArenaScrapAlloc* self)
+void* BSTObjectArena_Reserve_SavedTweenerModifierData(BSTObjectArena* self)
 {{
     const uint32_t stride = 0xe00;
     const uint32_t elem = 0x70;

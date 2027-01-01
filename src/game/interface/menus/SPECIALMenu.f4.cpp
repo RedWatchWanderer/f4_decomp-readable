@@ -607,10 +607,6 @@ struct Value;
 struct TESForm;
 struct BSStringT_char_1;
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void Scaleform_GFx_Value_operator_assign(void* target);
 void Scaleform_GFx_Movie_CreateObject(void* movie, Value* result, const char* className, const Value* args, uint32_t argCount);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value* val, void* data);
@@ -620,10 +616,7 @@ const char* ActorValueInfo_GetActorValueName(TESForm* form);
 void TESDescription_GetDescription(void* description, BSStringT_char_1* out, TESForm* parent);
 
 static inline void HeapFree(void* mem) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(mem, false);
+    MemoryManager::Instance().Deallocate(mem, false);
 }
 
 struct ActorValueList {
@@ -787,26 +780,6 @@ void SPECIALMenu::InitMenu(Value* arDataArray) {
 
 // @f4 0x140bba210  game/interface/menus/SPECIALMenu.cpp:506
 namespace ns_SPECIALMenu_ConfirmReset {
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace Scaleform { namespace GFx {
 
 class Value
@@ -878,7 +851,7 @@ public:
     virtual ~IMessageBoxCallback();
     virtual void operator()(unsigned char buttonIndex) = 0;
 
-    void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     void operator delete(void* memory);
 };
 

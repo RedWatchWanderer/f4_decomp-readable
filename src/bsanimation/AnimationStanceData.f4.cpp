@@ -7,10 +7,6 @@
 #include "types/AnimationBoneTransform.h"
 
 // @f4 0x1416b0b30  bssystem/bstcreatefactory.h:110
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator&);
 extern void BSTArrayBase_ctor(BSTArrayBase&);
 
@@ -48,8 +44,6 @@ template<>
 // src: PC_PDB_2019 0x1416b0b30
 IAnimationStanceData* BSTDerivedCreator<BoneStanceData, IAnimationStanceData>::Create() const
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BoneStanceData), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(BoneStanceData), 0, false);
     return new (storage) BoneStanceData;
 }

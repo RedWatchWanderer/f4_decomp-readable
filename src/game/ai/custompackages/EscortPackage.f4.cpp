@@ -16,13 +16,9 @@ class TESObjectREFR;
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void * aHandle, void * spSmartPointerOut);
 extern bool Actor_IsFollowing_2(Actor *self, class Actor * apLeader);
 extern void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(void *self, void * apDeallocateFn, void * apArg);
-extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void * apMem, bool abAlignmentRequired);
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const void * aHandle, void * spSmartPointerOut);
 extern bool TESObjectREFR_GetIsOfType(TESObjectREFR *self, class TESBoundObject * apObj);
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 class TESObjectREFR {
 public:
     char formHeader[16];
@@ -55,9 +51,7 @@ typedef BSSimpleList<ActorHandle> ActorList;
 static inline void DestroyNode(ActorList* node) {
     node->m_pkNext = 0;
     BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(node, 0, 0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), node, false);
+    MemoryManager::Instance().Deallocate(node, false);
 }
 class EscortActorPackageData {
     void* vtable;

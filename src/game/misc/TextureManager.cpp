@@ -82,11 +82,7 @@ bool TextureManager_lambda_4b841932_operator_call(void* context, ManagedObject* 
 
 // @f4 0x140d69810  game/misc/TextureManager.cpp:1555
 namespace ns_ProcessObjectsCheck_ctor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
 extern "C" void BSTextureStreamer_TextureModifyBatch_ctor(void* self);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* ProcessObjectsLocal_vftable_TextureUpdateStage[];
 extern "C" void* ProcessObjectsLocal_vftable_BSShaderProperty[];
 
@@ -107,10 +103,7 @@ struct ProcessObjectsCheck {
 
 extern "C" ProcessObjectsCheck* ProcessObjectsCheck_ctor(ProcessObjectsCheck* self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    ProcessObjectsLocal* obj = static_cast<ProcessObjectsLocal*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, false, false));
+    ProcessObjectsLocal* obj = static_cast<ProcessObjectsLocal*>(MemoryManager::Instance().Allocate(0x58, false, false));
     void* zero = nullptr;
     if (obj != nullptr) {
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x10) = zero;
@@ -135,10 +128,9 @@ extern "C" ProcessObjectsCheck* ProcessObjectsCheck_ctor(ProcessObjectsCheck* se
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ProcessObjectsCheck_dtor(ProcessObjectsCheck* self)
 {
-    char* value1 = reinterpret_cast<char*&>(self->pProcess);
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
-        (*reinterpret_cast<void (***)(char*, uint32_t)>((value1 + 0x8)))[0]((value1 + 0x8), 1);
+    char* process =reinterpret_cast<char*&>(self->pProcess);
+    if (process != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>((process + 0x8)))[0]((process + 0x8), 1);
     }
 }
 
@@ -201,8 +193,7 @@ bool ProcessObjectsCheck::CheckFinished() {
 void ProcessObjectsCheck_Run(ProcessObjectsCheck* self)
 {
     self->bRunning = true;
-    ProcessObjectsLocal* value1 = self->pProcess;
-    value1->Run();
+    self->pProcess->Run();
 }
 
 // @f4 0x140d69940  game/misc/TextureManager.cpp:1571
@@ -1403,26 +1394,7 @@ extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode* self, lambda_5c1
 
 // @f4 0x140d6acd0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_a5847fce {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -1947,11 +1919,6 @@ int ProcessObjectsLocal::ProcessObjectsLocal_operator_call(NiTexture* apTexture)
 
 // @f4 0x140d6b710
 namespace ns_BSTEventSink_BSResource_CacheEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSResource {
     class CacheEvent;
 }
@@ -1971,10 +1938,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSResource::CacheEvent>* object, uns
 {
     object->BSTEventSink<BSResource::CacheEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1989,14 +1953,10 @@ struct ArchiveCacheEvent
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_BSResource_CacheEvent_vftable[];
 extern unsigned char ArchiveCacheEvent_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;
 void* BSTEventSource_BSResource_CacheEvent_UnregisterSink(void*, void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSResource_QCacheEventSource(ArchiveCacheEvent*, int);
 
 void* ArchiveCacheEvent_scalar_deleting_dtor(ArchiveCacheEvent* apArg1, int apArg2)
@@ -2008,11 +1968,7 @@ void* ArchiveCacheEvent_scalar_deleting_dtor(ArchiveCacheEvent* apArg1, int apAr
     apArg1->m0 = BSTEventSink_BSResource_CacheEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2020,12 +1976,6 @@ void* ArchiveCacheEvent_scalar_deleting_dtor(ArchiveCacheEvent* apArg1, int apAr
 
 // @f4 0x140d6b7e0
 namespace ns_CellDetachWatcher_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct CellAttachDetachEvent;
 
 // src: RTTI (BSTEventSink<CellAttachDetachEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -2043,9 +1993,7 @@ void* BSTEventSink<CellAttachDetachEvent>::CellDetachWatcher_scalar_deleting_dto
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2053,11 +2001,6 @@ void* BSTEventSink<CellAttachDetachEvent>::CellDetachWatcher_scalar_deleting_dto
 
 // @f4 0x140d6b830
 namespace ns_BSShaderProperty_ForEachVisitor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVForEachVisitor@BSShaderProperty@@)
 class BSShaderProperty {
 public:
@@ -2073,10 +2016,7 @@ void* ScalarDeletingDestructor(BSShaderProperty::ForEachVisitor* object, unsigne
 {
     object->BSShaderProperty::ForEachVisitor::~ForEachVisitor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2088,22 +2028,13 @@ namespace ns_ProcessObjects1_scalar_deleting_dtor {
 extern const void* const ProcessObjects_vftable[];
 extern const void* const BSShaderProperty_ForEachVisitor_vftable[];
 
-// MemoryManager pool, its init state, lazy init and Deallocate
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI: scalar deleting destructor of ProcessObjects (vtable slot 0)
 ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, uint32_t flags)
 {
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2115,22 +2046,13 @@ namespace ns_ProcessObjects2_scalar_deleting_dtor {
 extern const void* const ProcessObjects_vftable[];
 extern const void* const BSShaderProperty_ForEachVisitor_vftable[];
 
-// MemoryManager pool, its init state, lazy init and Deallocate
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI: scalar deleting destructor of ProcessObjects (vtable slot 0)
 ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, uint32_t flags)
 {
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2142,22 +2064,13 @@ namespace ns_ProcessObjects3_scalar_deleting_dtor {
 extern const void* const ProcessObjects_vftable[];
 extern const void* const BSShaderProperty_ForEachVisitor_vftable[];
 
-// MemoryManager pool, its init state, lazy init and Deallocate
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI: scalar deleting destructor of ProcessObjects (vtable slot 0)
 ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, uint32_t flags)
 {
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2169,22 +2082,13 @@ namespace ns_ProcessObjects4_scalar_deleting_dtor {
 extern const void* const ProcessObjects_vftable[];
 extern const void* const BSShaderProperty_ForEachVisitor_vftable[];
 
-// MemoryManager pool, its init state, lazy init and Deallocate
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI: scalar deleting destructor of ProcessObjects (vtable slot 0)
 ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, uint32_t flags)
 {
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2192,11 +2096,6 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
 
 // @f4 0x140d6ba00
 namespace ns_ProcessObjects_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 extern char BSShaderProperty_ForEachVisitor_vftable[];
 extern char ProcessObjects_vftable[];
 
@@ -2206,11 +2105,7 @@ char* ProcessObjects_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = ProcessObjects_vftable;
     *reinterpret_cast<char**>((arg0 + 0x8)) = BSShaderProperty_ForEachVisitor_vftable;
     if ((arg1 & 1) != 0) {
-        int value1 = MemoryManager_Instance_uiinitFence;
-        if (value1 != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
+        MemoryManager::Instance().Deallocate(arg0, false);
     }
     return arg0;
 }
@@ -2222,22 +2117,13 @@ namespace ns_ProcessObjectsDecals_scalar_deleting_dtor {
 extern const void* const ProcessObjects_vftable[];
 extern const void* const BSShaderProperty_ForEachVisitor_vftable[];
 
-// MemoryManager pool, its init state, lazy init and Deallocate
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI: scalar deleting destructor of ProcessObjects (vtable slot 0)
 ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, uint32_t flags)
 {
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2249,22 +2135,13 @@ namespace ns_ProcessObjectsDetached_scalar_deleting_dtor {
 extern const void* const ProcessObjects_vftable[];
 extern const void* const BSShaderProperty_ForEachVisitor_vftable[];
 
-// MemoryManager pool, its init state, lazy init and Deallocate
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI: scalar deleting destructor of ProcessObjects (vtable slot 0)
 ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, uint32_t flags)
 {
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2276,22 +2153,13 @@ namespace ns_ProcessObjectsGrass_scalar_deleting_dtor {
 extern const void* const ProcessObjects_vftable[];
 extern const void* const BSShaderProperty_ForEachVisitor_vftable[];
 
-// MemoryManager pool, its init state, lazy init and Deallocate
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI: scalar deleting destructor of ProcessObjects (vtable slot 0)
 ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, uint32_t flags)
 {
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2303,22 +2171,13 @@ namespace ns_ProcessObjectsLOD_scalar_deleting_dtor {
 extern const void* const ProcessObjects_vftable[];
 extern const void* const BSShaderProperty_ForEachVisitor_vftable[];
 
-// MemoryManager pool, its init state, lazy init and Deallocate
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI: scalar deleting destructor of ProcessObjects (vtable slot 0)
 ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, uint32_t flags)
 {
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2326,11 +2185,6 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
 
 // @f4 0x140d6bbe0
 namespace ns_ProcessObjectsLocal_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // ProcessObjects (src: RTTI)
 struct ProcessObjects {
     const void* const* vtable;
@@ -2352,9 +2206,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->vtable08 = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2936,11 +2788,10 @@ extern uint64_t BSShaderManager_St;
 
 uint64_t ProcessObjects2_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = BSShaderManager_St;
-    if (value1 != 0) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
+    if (BSShaderManager_St != 0) {
+        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(BSShaderManager_St + 0x132);
         if (!(value2 <= 8)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x128);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x40);
             return ProcessObjects_UpdateRec(self, value4, arg3, arg4);
         }
@@ -2958,11 +2809,10 @@ extern uint64_t BSShaderManager_St;
 
 uint64_t ProcessObjects3_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = BSShaderManager_St;
-    if (value1 != 0) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
+    if (BSShaderManager_St != 0) {
+        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(BSShaderManager_St + 0x132);
         if (!(value2 <= 9)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x128);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x48);
             return ProcessObjects_UpdateRec(self, value4, arg3, arg4);
         }

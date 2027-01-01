@@ -1847,10 +1847,6 @@ struct ScriptContext {
   ~ScriptContext() { etMemContextS = previous; }
 };
 extern ArgMethods std_Func_impl_vftable_lambda_0bc23d5b;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_GetThreadScrapHeap(void *);
 extern void *ScrapHeap_Allocate(void *, size_t, size_t);
 namespace GameScript {
 class InventoryEventHandler;
@@ -1869,9 +1865,7 @@ struct ActorArguments : ArgImpl {
   ActorArguments(const ActorCapture &c, Allocator a = Allocator())
       : ArgImpl(&std_Func_impl_vftable_lambda_0bc23d5b), capture(c), allocator(a) {}
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+    return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
   }
 };
 namespace GameScript {
@@ -2044,30 +2038,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiVal, unsigned int auiStart = 0);
 }
 
-extern "C"
-{
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
-class MemoryManager
-{
-protected:
-    static void UpdateInitState(char* apInstance, unsigned int* apInitState);
-
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
-
 template <typename T>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -2119,7 +2089,7 @@ namespace GameScript
                 if (_InterlockedDecrement(&m_refCount) == 0)
                 {
                     this->~InventoryFilter();
-                    MemoryManager::GetSingleton()->Deallocate(this, false);
+                    MemoryManager::Instance().Deallocate(this, false);
                 }
             }
 
@@ -2310,8 +2280,6 @@ struct IVirtualMachine {
 };
 
 extern "C" {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
@@ -2321,15 +2289,6 @@ void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-}
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
 }
 
 struct ObjPtr {
@@ -2339,7 +2298,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager_Deallocate(GetMemMgr(), p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

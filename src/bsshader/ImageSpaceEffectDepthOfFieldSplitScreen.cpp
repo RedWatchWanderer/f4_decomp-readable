@@ -8,6 +8,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
 #include "enums/ImageSpaceEffectDepthOfFieldSplitScreen_DepthOfFieldMode.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428d1810  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:50
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_dtor {
@@ -214,12 +215,7 @@ struct PassArray {
 struct ImageSpaceEffectDepthOfFieldSplitScreen {
     PassArray& Passes() { return *reinterpret_cast<PassArray*>(reinterpret_cast<char*>(this) + 0x30); }
 };
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern float fDownSample1024[];
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
-void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 ShaderPass* ImageSpaceShaderParam_ctor(void*);
 void ImageSpaceShaderParam_SetBlurClearMode(ShaderPass*);
 void ImageSpaceShaderParam_SetPixelConstant_3(ShaderPass*,unsigned,const float*,unsigned);
@@ -230,8 +226,7 @@ void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectDepthOfFieldSplitScreen*,u
 void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffectDepthOfFieldSplitScreen*,unsigned,unsigned,unsigned,unsigned,unsigned);
 void ImageSpaceEffect_SetEffectInputs_3(ImageSpaceEffectDepthOfFieldSplitScreen*,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
 static inline ShaderPass* NewPass() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,0x90,0,false);
+    void* storage = MemoryManager::Instance().Allocate(0x90,0,false);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageSpaceEffectDepthOfFieldSplitScreen* effect, ImageSpaceManager* apManager) {
@@ -348,10 +343,10 @@ void ImageSpaceTexture_GetDimensions(Texture* texture, int32_t* width, int32_t* 
 void ImageSpaceEffect_SetEffect(ImageEffect* effect, uint32_t slot, Stage* stage, ImageSpaceShaderParam* setup, uint32_t flags);
 
 bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, const ImageSpaceEffectParam*) {
-    const float nearPlane = BSShaderManager_spCamera->nearPlane;
+    const float fnear = BSShaderManager_spCamera->nearPlane;
     const float ffar = BSShaderManager_spCamera->farPlane;
-    const float ffar_near = ffar - nearPlane;
-    const float ffarnear = ffar * nearPlane;
+    const float ffar_near = ffar - fnear;
+    const float ffarnear = ffar * fnear;
     ImageManager* manager = ImageSpaceManager_pInstance;
     float fstrength = manager->strength;
     float fdepth = manager->distance;
@@ -364,7 +359,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
     ImageSpaceShaderParam* pass = effect->passes.entries[3];
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, fdepth - (fdepth - frange), (frange + fdepth) - fdepth, fdepth, fRenderDepthMaxDepth_uValue_str);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, fstrength, fblurfront, fblurback, fnosky);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, nearPlane, ffar_near, ffarnear);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, fnear, ffar_near, ffarnear);
     {
         ImageSpaceShaderParam* blur = effect->passes.entries[1];
         uint32_t kernel = settings >> 3;
@@ -387,7 +382,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
     pass = effect->passes.entries[4];
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, fdepth - (fdepth - frange), (frange + fdepth) - fdepth, fdepth, fRenderDepthMaxDepth_uValue_str);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, fstrength, fblurfront, fblurback, fnosky);
-    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, nearPlane, ffar_near, ffarnear);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, fnear, ffar_near, ffarnear);
     const NiColorA uwfogcolor = {
         BSWaterShaderProperty_WaterColorMult.r * BSWaterShader_kUnderwaterFogColor.r, BSWaterShaderProperty_WaterColorMult.g * BSWaterShader_kUnderwaterFogColor.g,
         BSWaterShaderProperty_WaterColorMult.b * BSWaterShader_kUnderwaterFogColor.b, BSWaterShaderProperty_WaterColorMult.a * BSWaterShader_kUnderwaterFogColor.a
@@ -694,10 +689,6 @@ void ImageSpaceEffectDepthOfFieldSplitScreen::ReturnTextures()
 }
 
 // @f4 0x1428d2f40
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectDepthOfFieldSplitScreen_dtor(void*, int);
 
 void* ImageSpaceEffectDepthOfFieldSplitScreen_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -705,11 +696,7 @@ void* ImageSpaceEffectDepthOfFieldSplitScreen_scalar_deleting_dtor(void* apArg1,
     ImageSpaceEffectDepthOfFieldSplitScreen_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -3083,11 +3083,11 @@ struct QueuedObject
 // qsort comparison of the queued objects of ShadowSceneNode::UpdateQueuedObjectLightingStart: highest value first.
 int CompareLightLum(const void* left, const void* right)
 {
-    float leftPriority = static_cast<const QueuedObject*>(left)->priority;
+    float fp1 = static_cast<const QueuedObject*>(left)->priority;
     float fp2 = static_cast<const QueuedObject*>(right)->priority;
-    if (leftPriority > fp2)
+    if (fp1 > fp2)
         return -1;
-    return fp2 > leftPriority;
+    return fp2 > fp1;
 }
 
 // @f4 0x142814180  bsmain/BSQueuedResourceCollection.h:216
@@ -3810,58 +3810,25 @@ void BSTArray_NiPointer_BSLight::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocato
 
 // @f4 0x142816c70  bsshader/BSLight.h:205
 namespace ns_BSLight_operator_new {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSLight_operator_new(size_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 }   // namespace ns_BSLight_operator_new
 
 // @f4 0x142816cc0  bsshader/BSShadowDirectionalLight.h:32
 namespace ns_BSShadowDirectionalLight_operator_new {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSShadowDirectionalLight_operator_new(size_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 }   // namespace ns_BSShadowDirectionalLight_operator_new
 
 // @f4 0x142816d10  bsshader/ShadowSceneNode.h:83
 namespace ns_BSDeferredDecal_BSDFDecal_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSDeferredDecal_BSDFDecal_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_operator_delete
 
@@ -3886,18 +3853,8 @@ OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef**
 namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor {
 struct NiPointer_BSDeferredDecal_BSDFDecal { layout::BSDeferredDecal_BSDFDecal* m_pObject; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor(NiPointer_BSDeferredDecal_BSDFDecal* self, uint32_t flags) {
@@ -3914,18 +3871,8 @@ void* NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor(NiPointer_BSDefer
 
 // @f4 0x142816fd0
 namespace ns_NiPointer_BSLight_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_BSLight_scalar_deleting_dtor(layout::NiPointer_BSLight* self, uint32_t flags) {
@@ -3943,7 +3890,6 @@ void* NiPointer_BSLight_scalar_deleting_dtor(layout::NiPointer_BSLight* self, ui
 // @f4 0x142817040
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSDeferredDecal_BSDFDecal_dtor(void*, int);
 
@@ -3952,21 +3898,13 @@ void* BSDeferredDecal_BSDFDecal_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSDeferredDecal_BSDFDecal_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
 
 // @f4 0x1428170a0
 namespace ns_ShadowSceneNode_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void ShadowSceneNode_dtor(void*, int);
 
 void* ShadowSceneNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3974,11 +3912,7 @@ void* ShadowSceneNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     ShadowSceneNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

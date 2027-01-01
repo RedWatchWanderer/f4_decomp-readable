@@ -979,21 +979,21 @@ template hkArrayBase<hkProcessContext*>& hkArrayBase<hkProcessContext*>::copyFro
 // @f4 0x141a78300  Havok/common/visualize/hkServerProcessHandler.h:50
 class hkProcessFactory;
 extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
-void hkProcessFactory_getProcessId(void*);
+int hkProcessFactory_getProcessId(void*);
 
-void hkServerProcessHandler_getProcessId()
+int hkServerProcessHandler_getProcessId()
 {
-    hkProcessFactory_getProcessId(hkSingleton_hkProcessFactory_s_instance);
+    return hkProcessFactory_getProcessId(hkSingleton_hkProcessFactory_s_instance);
 }
 
 // @f4 0x141a78310  Havok/common/visualize/hkServerProcessHandler.h:51
 class hkProcessFactory;
 extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
-void hkProcessFactory_getProcessName(void*);
+const char* hkProcessFactory_getProcessName(void*);
 
-void hkServerProcessHandler_getProcessName()
+const char* hkServerProcessHandler_getProcessName()
 {
-    hkProcessFactory_getProcessName(hkSingleton_hkProcessFactory_s_instance);
+    return hkProcessFactory_getProcessName(hkSingleton_hkProcessFactory_s_instance);
 }
 
 // @f4 0x141a78320  Havok/common/visualize/hkServerProcessHandler.h:59

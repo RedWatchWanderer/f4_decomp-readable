@@ -76,10 +76,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class Unknown_Ref {
 public:
@@ -98,10 +94,7 @@ public:
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            MemoryManager::Instance().Deallocate(held, false);
         }
     }
 
@@ -167,17 +160,6 @@ extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_256019cf_vftable[];
 
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 class BSFixedString
 {
 public:
@@ -200,7 +182,7 @@ namespace BSScript
         void IncRef();
         uint32_t DecRef();
 
-        static void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     };
 
     class ICachedErrorMessage

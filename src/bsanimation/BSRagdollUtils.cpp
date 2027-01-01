@@ -25,6 +25,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTScrapHashMap.h"
+#include "MemoryManager.h"
 
 // @f4 0x141734a60  bsanimation/BSRagdollUtils.cpp:26
 namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor {
@@ -128,11 +129,11 @@ namespace ns_hkbnpSerializedRagdollInterface_setSkeleton {
 class hkbnpSerializedRagdollInterface
 {
 public:
-    virtual void setPoseWorldSpace(hkQsTransformf const* pose);
+    virtual void setSkeleton(hkaSkeleton const* pose);
 };
 
 // src: PC_PDB_2019 0x141734c70
-void hkbnpSerializedRagdollInterface::setPoseWorldSpace(hkQsTransformf const* pose)
+void hkbnpSerializedRagdollInterface::setSkeleton(hkaSkeleton const* pose)
 {
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_setSkeleton
@@ -157,11 +158,11 @@ namespace ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace {
 class hkbnpSerializedRagdollInterface
 {
 public:
-    virtual void removeFromWorld() const;
+    virtual void setPoseWorldSpace() const;
 };
 
 // src: PC_PDB_2019 0x141734c90
-void hkbnpSerializedRagdollInterface::removeFromWorld() const
+void hkbnpSerializedRagdollInterface::setPoseWorldSpace() const
 {
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace
@@ -658,8 +659,8 @@ void* hkbnpRagdollSkeletonRemapData_scalar_deleting_dtor(hkbnpRagdollSkeletonRem
         {
             value2 = apArg1->ma;
         }
-        Object2* result2 = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        result2->m58->blockFree(apArg1, value2);
+        Object2* memoryRouter = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        memoryRouter->m58->blockFree(apArg1, value2);
         value5 = value2;
     }
     return apArg1;
@@ -728,33 +729,6 @@ template BSTDefaultScatterTable<short, short>::TableEntry* BSTDefaultScatterTabl
 namespace ns_BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator {
 struct BSTScatterTableDefaultKVStorage {};
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // src: PC_PDB_2019
 namespace BSCRC32 {

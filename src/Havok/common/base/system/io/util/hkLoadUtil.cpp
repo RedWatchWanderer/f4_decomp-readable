@@ -142,8 +142,8 @@ extern void hkLoadUtil_toArray_hkArrayBase(uint64_t, uint64_t, uint64_t);
 
 void hkLoadUtil_toArray_hkContainerTempAllocator(uint64_t self,uint64_t out)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  hkLoadUtil_toArray_hkArrayBase(self, out, *(uint64_t *)(value1 + 0x50));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkLoadUtil_toArray_hkArrayBase(self, out, *(uint64_t *)(memoryRouter + 0x50));
 }
 }   // namespace ns_hkLoadUtil_toArray_hkContainerTempAllocator
 
@@ -155,8 +155,8 @@ extern void hkLoadUtil_toArray_hkArrayBase(uint64_t, uint64_t, uint64_t);
 
 void hkLoadUtil_toArray_hkContainerHeapAllocator(uint64_t self,uint64_t out)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  hkLoadUtil_toArray_hkArrayBase(self, out, *(uint64_t *)(value1 + 0x58));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkLoadUtil_toArray_hkArrayBase(self, out, *(uint64_t *)(memoryRouter + 0x58));
 }
 }   // namespace ns_hkLoadUtil_toArray_hkContainerHeapAllocator
 

@@ -1156,23 +1156,23 @@ int BGSAttachTechniques_lambda_588fdbb5_operator_call(TraversalVisitor* visitor,
 int BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BGSAttachTechniques_lambda_588fdbb5_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BGSAttachTechniques_lambda_588fdbb5_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5
 
@@ -1188,23 +1188,23 @@ int BGSParticleArrayAttach_AttachNodeVisitor_operator_call(BGSParticleArrayAttac
 int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* apAVObject, BGSParticleArrayAttach::AttachNodeVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BGSParticleArrayAttach_AttachNodeVisitor_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BGSParticleArrayAttach_AttachNodeVisitor_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor
 
@@ -1219,23 +1219,23 @@ int BGSParticleArrayAttach_EmitterVisitor_operator_call(BGSParticleArrayAttach::
 int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, BGSParticleArrayAttach::EmitterVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (node) {
-        result = BGSParticleArrayAttach_EmitterVisitor_operator_call(visitor, node);
-        if (result == 2) {
-            result = 0;
+        econtrol = BGSParticleArrayAttach_EmitterVisitor_operator_call(visitor, node);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = node->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x140173470  bscore/BSTArray.inl:43
@@ -1437,8 +1437,8 @@ uint32_t BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_operator_call(Atta
 {
     const uint64_t pname = reinterpret_cast<uint64_t>(reinterpret_cast<BGSKeyword*>(apKeyword)->GetFormEditorID());
     if (pname != 0) {
-        const uint32_t value331 = arg1->uiLen;
-        const uint32_t callResult461 = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname), reinterpret_cast<const char*>(arg1), static_cast<size_t>(value331)));
+        const uint32_t len = arg1->uiLen;
+        const uint32_t callResult461 = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname), reinterpret_cast<const char*>(arg1), static_cast<size_t>(len)));
         if (callResult461 == 0) {
             arg1->pResult = reinterpret_cast<char*>(pname);
             return callResult461;
@@ -1564,13 +1564,7 @@ int EmitterVisitor::BGSParticleArrayAttach_EmitterVisitor_operator_call(NiAVObje
 
 // @f4 0x140174150
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1578,9 +1572,7 @@ void* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_scalar_deleting_dtor(v
     BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1588,9 +1580,6 @@ void* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_scalar_deleting_dtor(v
 
 // @f4 0x1401741b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTArray {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -1617,9 +1606,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTAr
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -1627,10 +1614,6 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTAr
 
 // @f4 0x140174220
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSAttachTechniques {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSAttachTechniques(void* apArg1, int apArg2)
@@ -1639,11 +1622,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSAttachTechniques(void* apArg1,
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1651,18 +1630,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSAttachTechniques(void* apArg1,
 
 // @f4 0x140174280
 namespace ns_NiPointer_NiAVObject_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_NiAVObject_scalar_deleting_dtor(layout::NiPointer_NiAVObject* self, uint32_t flags) {
@@ -1679,13 +1648,7 @@ void* NiPointer_NiAVObject_scalar_deleting_dtor(layout::NiPointer_NiAVObject* se
 
 // @f4 0x1401742f0
 namespace ns_BGSHavokGeometryAttach_ActionPolicy_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSHavokGeometryAttach_ActionPolicy_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSHavokGeometryAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1694,12 +1657,7 @@ void* BGSHavokGeometryAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1708,13 +1666,7 @@ void* BGSHavokGeometryAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject
 
 // @f4 0x140174340
 namespace ns_BGSMultiTechniqueAttach_ActionPolicy_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSMultiTechniqueAttach_ActionPolicy_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSMultiTechniqueAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1723,12 +1675,7 @@ void* BGSMultiTechniqueAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1737,13 +1684,7 @@ void* BGSMultiTechniqueAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObjec
 
 // @f4 0x140174390
 namespace ns_BGSNamedNodeAttach_ActionPolicy_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSNamedNodeAttach_ActionPolicy_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSNamedNodeAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1752,12 +1693,7 @@ void* BGSNamedNodeAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1766,13 +1702,7 @@ void* BGSNamedNodeAttach_ActionPolicy_scalar_deleting_dtor(PolymorphicObject* ob
 
 // @f4 0x1401743e0
 namespace ns_BGSHavokGeometryAttach_AttachPolicy_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSHavokGeometryAttach_ActionPolicy_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSHavokGeometryAttach_AttachPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1781,12 +1711,7 @@ void* BGSHavokGeometryAttach_AttachPolicy_scalar_deleting_dtor(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1795,13 +1720,6 @@ void* BGSHavokGeometryAttach_AttachPolicy_scalar_deleting_dtor(PolymorphicObject
 
 // @f4 0x140174430
 namespace ns_BGSMultiTechniqueAttach_AttachPolicy_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 namespace BGSMultiTechniqueAttach
 {
     class ActionPolicy
@@ -1817,9 +1735,7 @@ BGSMultiTechniqueAttach::ActionPolicy* BGSMultiTechniqueAttach::ActionPolicy::BG
     this->ActionPolicy::~ActionPolicy();
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1827,13 +1743,7 @@ BGSMultiTechniqueAttach::ActionPolicy* BGSMultiTechniqueAttach::ActionPolicy::BG
 
 // @f4 0x140174480
 namespace ns_BGSNamedNodeAttach_AttachPolicy_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSNamedNodeAttach_ActionPolicy_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSNamedNodeAttach_AttachPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1842,12 +1752,7 @@ void* BGSNamedNodeAttach_AttachPolicy_scalar_deleting_dtor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1856,14 +1761,6 @@ void* BGSNamedNodeAttach_AttachPolicy_scalar_deleting_dtor(PolymorphicObject* ob
 
 // @f4 0x1401744d0
 namespace ns_BGSAttachTechniquesUtil_AttachTechniquesFunctor_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 class BGSAttachTechniquesUtil
 {
 public:
@@ -1885,10 +1782,7 @@ BGSAttachTechniquesUtil::AttachTechniquesFunctor* BGSAttachTechniquesUtil_Attach
     functor->BGSAttachTechniquesUtil::ProcessTechniquesFunctor::~ProcessTechniquesFunctor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, functor, false);
+        MemoryManager::Instance().Deallocate(functor, false);
     }
     return functor;
 }
@@ -1896,13 +1790,7 @@ BGSAttachTechniquesUtil::AttachTechniquesFunctor* BGSAttachTechniquesUtil_Attach
 
 // @f4 0x140174520
 namespace ns_BGSHavokGeometryAttach_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSAttachTechniques_BSAttachTechnique_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSHavokGeometryAttach_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1910,9 +1798,7 @@ void* BGSHavokGeometryAttach_scalar_deleting_dtor(void* object, uint32_t flags)
     BSAttachTechniques_BSAttachTechnique_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1922,10 +1808,6 @@ void* BGSHavokGeometryAttach_scalar_deleting_dtor(void* object, uint32_t flags)
 namespace ns_BGSMultiTechniqueAttach_scalar_deleting_dtor {
 extern "C" void BSTScatterTableBase_dtor_NiAVObject_BSTArray(void *holder);
 extern "C" void BSAttachTechniques_BSAttachTechnique_dtor(void *self);
-extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
-extern "C" void MemoryManager_Deallocate(void *pool, void *item, unsigned int mode);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 
 // Stand-in for the object this unit builds: its two parts are set up by the calls below, so no table of its own here.
 // Original: BGSMultiTechniqueAttach::scalar deleting destructor. src: reasoned name - it registers itself with the same pool and the same mode bit as BSExtraData does.
@@ -1941,23 +1823,14 @@ ExtraDataStub::ExtraDataStub(unsigned int mode)
     BSAttachTechniques_BSAttachTechnique_dtor(this);
 
     if (mode & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_BGSMultiTechniqueAttach_scalar_deleting_dtor
 
 // @f4 0x1401745f0
 namespace ns_BGSNamedNodeAttach_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSAttachTechniques_BSAttachTechnique_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSNamedNodeAttach_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1965,9 +1838,7 @@ void* BGSNamedNodeAttach_scalar_deleting_dtor(void* object, uint32_t flags)
     BSAttachTechniques_BSAttachTechnique_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1975,13 +1846,7 @@ void* BGSNamedNodeAttach_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140174650
 namespace ns_BGSParticleArrayAttach_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSAttachTechniques_BSAttachTechnique_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSParticleArrayAttach_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1989,9 +1854,7 @@ void* BGSParticleArrayAttach_scalar_deleting_dtor(void* object, uint32_t flags)
     BSAttachTechniques_BSAttachTechnique_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1999,13 +1862,7 @@ void* BGSParticleArrayAttach_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1401746b0
 namespace ns_BSAttachTechniques_BSAttachTechnique_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSAttachTechniques_BSAttachTechnique_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSAttachTechniques_BSAttachTechnique_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2013,9 +1870,7 @@ void* BSAttachTechniques_BSAttachTechnique_scalar_deleting_dtor(void* object, ui
     BSAttachTechniques_BSAttachTechnique_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2023,13 +1878,7 @@ void* BSAttachTechniques_BSAttachTechnique_scalar_deleting_dtor(void* object, ui
 
 // @f4 0x140174710
 namespace ns_BGSParticleArrayAttach_ClearEmitterPolicy_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSParticleArrayAttach_EmitterPolicy_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSParticleArrayAttach_ClearEmitterPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2038,12 +1887,7 @@ void* BGSParticleArrayAttach_ClearEmitterPolicy_scalar_deleting_dtor(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2057,14 +1901,7 @@ namespace CollectEmitterPolicy
     class BGSParticleArrayAttach;
 }
 
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BGSParticleArrayAttach_CollectEmitterPolicy_dtor(CollectEmitterPolicy::BGSParticleArrayAttach* attachment);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 CollectEmitterPolicy::BGSParticleArrayAttach* BGSParticleArrayAttach_CollectEmitterPolicy_scalar_deleting_dtor(
     CollectEmitterPolicy::BGSParticleArrayAttach* attachment, uint32_t deleteFlags)
@@ -2072,9 +1909,7 @@ CollectEmitterPolicy::BGSParticleArrayAttach* BGSParticleArrayAttach_CollectEmit
     BGSParticleArrayAttach_CollectEmitterPolicy_dtor(attachment);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, attachment, false);
+        MemoryManager::Instance().Deallocate(attachment, false);
     }
     return attachment;
 }
@@ -2082,13 +1917,7 @@ CollectEmitterPolicy::BGSParticleArrayAttach* BGSParticleArrayAttach_CollectEmit
 
 // @f4 0x1401747c0
 namespace ns_BGSHavokGeometryAttach_DetachPolicy_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSHavokGeometryAttach_ActionPolicy_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSHavokGeometryAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2097,12 +1926,7 @@ void* BGSHavokGeometryAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2111,13 +1935,7 @@ void* BGSHavokGeometryAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject
 
 // @f4 0x140174810
 namespace ns_BGSMultiTechniqueAttach_DetachPolicy_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSMultiTechniqueAttach_ActionPolicy_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSMultiTechniqueAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2126,12 +1944,7 @@ void* BGSMultiTechniqueAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2140,13 +1953,7 @@ void* BGSMultiTechniqueAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObjec
 
 // @f4 0x140174860
 namespace ns_BGSNamedNodeAttach_DetachPolicy_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSNamedNodeAttach_ActionPolicy_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSNamedNodeAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2155,12 +1962,7 @@ void* BGSNamedNodeAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2169,13 +1971,7 @@ void* BGSNamedNodeAttach_DetachPolicy_scalar_deleting_dtor(PolymorphicObject* ob
 
 // @f4 0x1401748b0
 namespace ns_BGSAttachTechniquesUtil_DetachTechniquesFunctor_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSAttachTechniquesUtil_ProcessTechniquesFunctor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSAttachTechniquesUtil_DetachTechniquesFunctor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2184,12 +1980,7 @@ void* BGSAttachTechniquesUtil_DetachTechniquesFunctor_scalar_deleting_dtor(Polym
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2198,28 +1989,19 @@ void* BGSAttachTechniquesUtil_DetachTechniquesFunctor_scalar_deleting_dtor(Polym
 
 // @f4 0x140174900
 namespace ns_BGSParticleArrayAttach_EmitterPolicy_scalar_deleting_dtor {
-struct MemoryManager;
-
 struct EmitterPolicy
 {
     const void* dispatch;
 };
 
 extern const void* const BGSParticleArrayAttach_EmitterPolicy_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 EmitterPolicy* BGSParticleArrayAttach_EmitterPolicy_scalar_deleting_dtor(EmitterPolicy* policy, uint32_t deletionFlags)
 {
     policy->dispatch = BGSParticleArrayAttach_EmitterPolicy_vftable;
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, policy, false);
+        MemoryManager::Instance().Deallocate(policy, false);
     }
     return policy;
 }
@@ -2227,13 +2009,7 @@ EmitterPolicy* BGSParticleArrayAttach_EmitterPolicy_scalar_deleting_dtor(Emitter
 
 // @f4 0x140174950
 namespace ns_BGSAttachTechniquesUtil_ProcessTechniquesFunctor_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSAttachTechniquesUtil_ProcessTechniquesFunctor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSAttachTechniquesUtil_ProcessTechniquesFunctor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2242,12 +2018,7 @@ void* BGSAttachTechniquesUtil_ProcessTechniquesFunctor_scalar_deleting_dtor(Poly
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2431,8 +2202,6 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiAVOb
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 namespace BSAttachTechniques { class BSAttachTechnique; }
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSAttachTechniques::BSAttachTechnique*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BSAttachTechniques::BSAttachTechnique*, BSTScatterTableDefaultKVStorage>*) const;
 
@@ -2686,25 +2455,14 @@ namespace BSAttachTechniques { class BSAttachTechnique; }
 template void BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::NoOpFunctor(const BSFixedString&, BSAttachTechniques::BSAttachTechnique* const&);
 
 // @f4 0x140175620  shared/misc/BGSAttachTechniques.cpp:704
-struct RefAttachTechniqueInput
-{
-    char pad0[0x10];
-    uint64_t spAttaching; // +0x10
-    char pad18[0x18];
-    uint64_t pHavokWorld; // +0x30
-    unsigned int uiCollisionGroup; // +0x38
-};
-
 uint64_t bhkWorld_AddObjects(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint8_t, uint64_t);
 
 uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arData)
 {
-    RefAttachTechniqueInput* pRefAttachTechniqueInput = reinterpret_cast<RefAttachTechniqueInput*>(arData);
-    const uint64_t value1 = pRefAttachTechniqueInput->pHavokWorld;
-    if (value1 != 0) {
-        const uint32_t value2 = pRefAttachTechniqueInput->uiCollisionGroup;
-        const uint64_t value3 = pRefAttachTechniqueInput->spAttaching;
-        bhkWorld_AddObjects(value1, value3, 1, 0, value2, 0, 0);
+    const uint64_t havokWorld = *reinterpret_cast<const uint64_t*>(arData + 0x30);
+    if (havokWorld != 0) {
+        const uint64_t attaching = *reinterpret_cast<const uint64_t*>(arData + 0x10);
+        bhkWorld_AddObjects(havokWorld, attaching, 1, 0, *reinterpret_cast<const uint32_t*>(arData + 0x38), 0, 0);
         return 1;
     }
     return 0;
@@ -2712,14 +2470,8 @@ uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arDa
 
 // @f4 0x140175660  shared/misc/BGSAttachTechniques.cpp:1084
 namespace ns_BGSMultiTechniqueAttach_AttachPolicy_Process {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*) throw();
-
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct OwnerInfo;
@@ -3260,26 +3012,6 @@ namespace BSAttachTechniques
     BSAttachTechnique* GetTechnique(BSFixedString& arTag);
 }
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
 {
@@ -3351,7 +3083,7 @@ void BGSMultiTechniqueAttach::Shutdown()
             }
         }
         void* pMemory = table.pTable;
-        MemoryManager::GetSingleton().Deallocate(pMemory, false);
+        MemoryManager::Instance().Deallocate(pMemory, false);
         table.uiSize = 0;
         table.pTable = 0;
     }

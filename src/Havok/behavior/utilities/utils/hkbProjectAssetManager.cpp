@@ -835,7 +835,7 @@ public:
 class hkbScriptAssetLoader : public hkReferencedObject {
 public:
   virtual void loadScripts();
-  virtual void clear();
+  virtual void clearEntries();
 };
 class hkbCharacter;
 class hkbProjectAssetManager : public hkReferencedObject {
@@ -898,7 +898,7 @@ void hkbProjectAssetManager::clearAssets() {
        m_projectDependencies.valid(it); it = m_projectDependencies.getNext(it))
     delete reinterpret_cast<ProjectDependencies *>(
         m_projectDependencies.getValue(it));
-  m_scriptLoader->clear();
+  m_scriptLoader->clearEntries();
 }
 }   // namespace ns_hkbProjectAssetManager_clearAssets
 
@@ -1044,13 +1044,12 @@ void hkbProjectAssetManager::init(hkbAssetLoader* assetLoader, hkbPhysicsInterfa
     }
     this->m_behaviorAssetLoader_m_pntr = assetLoader;
     hkbProjectAssetManager_setPhysicsInterface(this, physicsInterface);
-    Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result3 = result2->m58->blockAlloc(0x30);
+    Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* memory = memoryRouter->m58->blockAlloc(0x30);
     void* value6;
-    if (result3 != 0)
+    if (memory != 0)
     {
-        void* result4 = hkbScriptAssetLoader_ctor(result3);
-        value6 = result4;
+        value6 = hkbScriptAssetLoader_ctor(memory);
     }
     else
     {
@@ -1793,8 +1792,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbProjectAssetManager_AnimationBindingSetInfo_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x18);
 }
 }   // namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_operator_new
 
@@ -1805,8 +1804,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbProjectAssetManager_CharacterInfo_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x18);
 }
 }   // namespace ns_hkbProjectAssetManager_CharacterInfo_operator_new
 

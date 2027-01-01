@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include <new>
 #include "shared/BSBitReader.h"
+#include "MemoryManager.h"
 
 class BSFixedString {
 public:
@@ -17,17 +18,6 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer;
 
-class MemoryManager {
-public:
-    void Deallocate(void* apMem, bool abAligned);
-protected:
-    template <class T, class R> friend class BSTSmartPointer;
-    static void UpdateInitState(char* apBuffer, unsigned int* auiInitFence);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 template <class T, class R>
 class BSTSmartPointer {
 public:
@@ -37,9 +27,7 @@ public:
         T* ptr = pPtr;
         if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0) {
             ptr->~T();
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
         }
     }
 

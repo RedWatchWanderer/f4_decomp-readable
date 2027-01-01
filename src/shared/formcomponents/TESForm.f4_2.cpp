@@ -6,21 +6,9 @@
 
 // @f4 0x1401556a0  shared/formcomponents/TESForm.cpp:6762
 namespace ns_BGSTypedFormValuePair_Load {
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 class MemoryManager
 {
 public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
 
     void* Allocate(uint64_t auiSize, uint32_t auiAlignment, bool abAligned);
 
@@ -48,7 +36,7 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
+    static void* operator new(size_t stSize) { return ::MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSTArray()
@@ -188,10 +176,6 @@ extern TESFile *TESFile_GetIndexFile(TESFile *, unsigned);
 extern void TESFile_AdjustFormIDFileIndex(const TESFile *, unsigned &);
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 extern __declspec(thread) unsigned etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
 namespace BGSTypedFormValuePair {
@@ -248,9 +232,7 @@ public:
     BSTArrayHeapAllocator_dtor(this);
   }
   static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 namespace BGSTypedFormValuePair {

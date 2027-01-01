@@ -42,15 +42,9 @@ public:
     uint32_t m_actualChunkSize;          // +0x2b8
 };
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
 static inline void* HeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1823,7 +1817,7 @@ public:
     virtual void TESForm_v12();
     virtual void TESForm_v13();
     virtual void TESForm_v14();
-    virtual void SetDelete(bool abDeleted);
+    virtual void Revert(bool abDeleted);
 
     char pad08[0x1a - 0x08];
     uint8_t formType;
@@ -2061,7 +2055,7 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
     uint32_t iid = GetForcedAlias();
     if (iid != 0xffffffff && pscene->pParentQuest)
         pscene->pParentQuest->ForceRefIntoAlias(iid, apRef);
-    pscene->SetDelete(false);
+    pscene->Revert(false);
     pscene->CompleteAllActions(GetSceneStartPhaseIndex());
     pscene->SetSceneActive(true);
     pscene->iStartPhase = GetSceneStartPhaseIndex();

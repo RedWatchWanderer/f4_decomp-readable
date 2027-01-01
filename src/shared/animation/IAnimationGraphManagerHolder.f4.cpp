@@ -50,7 +50,6 @@ void IAnimationGraphManagerHolder::GetAnimationGraphProjectName(BSFixedString & 
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&arProjectName;
-    uint8_t *v1;
 
     uint8_t *spmanager = nullptr;
     MemoryContextScope ctx0(0x73);
@@ -60,8 +59,7 @@ void IAnimationGraphManagerHolder::GetAnimationGraphProjectName(BSFixedString & 
         BSAnimationGraphManager_VisitActiveGraph_GetNameFunctor (spmanager,(uint8_t *)&getNameFunctor);
     }
     if (spmanager != nullptr) {
-        v1 = spmanager + 8;
-        decref_14(v1, spmanager);
+        decref_14(spmanager + 8, spmanager);
     }
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphProjectName
@@ -1112,8 +1110,8 @@ struct ContextScope {
 void BSAnimationGraphManager::ForEachAnimationGraph(AnimationSystemUtils_SetGraphVariableFunctor_int* arFunctor) {
     ContextScope scope;
     LockGuard guard(&slUpdateLock);
-    for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
-        GraphObject* graph = spGraphA.begin()[i];
+    for (uint32_t uigraph = 0; uigraph < spGraphA.iSize; ++uigraph) {
+        GraphObject* graph = spGraphA.begin()[uigraph];
         if (graph) {
             bool result = BShkbAnimationGraph_SetVariableImpl_int(graph, arFunctor, arFunctor->Variable);
             arFunctor->bSuccessful = result || arFunctor->bSuccessful;
@@ -1170,8 +1168,8 @@ extern "C" bool BShkbAnimationGraph_SetVariableImpl_float(void* graph, void* nam
 void BSAnimationGraphManager::TargetFunc(AnimationSystemUtils_SetGraphVariableFunctor_float* arFunctor) {
     MemTagGuard tag(0x73);
     LockGuard guard(&slUpdateLock);
-    for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
-        void* graph = spGraphA.Data()[i];
+    for (uint32_t uigraph = 0; uigraph < spGraphA.iSize; ++uigraph) {
+        void* graph = spGraphA.Data()[uigraph];
         if (graph) {
             bool ok = BShkbAnimationGraph_SetVariableImpl_float(graph, arFunctor, arFunctor->Variable);
             arFunctor->bSuccessful = ok || arFunctor->bSuccessful;

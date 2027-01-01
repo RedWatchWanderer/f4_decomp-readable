@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "MemoryManager.h"
 
 // @f4 0x14256a2e0  bspathfinding/MovementArbitrationVectorAdd.cpp:24
 struct MovementArbitrationVectorAdd
@@ -34,13 +35,6 @@ void MovementArbitrationVectorAdd_dtor(void* self)
 
 // @f4 0x14256a520
 namespace ns_MovementArbitrationScheme_MovementVector_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class MovementVector;
 
 // src: RTTI (MovementArbitrationScheme<MovementVector>, vtable slot 0 is its scalar deleting destructor)
@@ -58,9 +52,7 @@ void* MovementArbitrationScheme<MovementVector>::MovementArbitrationScheme_Movem
 {
 	this->MovementArbitrationScheme::~MovementArbitrationScheme();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -68,13 +60,6 @@ void* MovementArbitrationScheme<MovementVector>::MovementArbitrationScheme_Movem
 
 // @f4 0x14256a570
 namespace ns_MovementArbitrationVectorAdd_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class MovementVector;
 
 // src: RTTI (MovementArbitrationScheme<MovementVector>, vtable slot 0 is its scalar deleting destructor)
@@ -92,9 +77,7 @@ void* MovementArbitrationScheme<MovementVector>::MovementArbitrationVectorAdd_sc
 {
 	this->MovementArbitrationScheme::~MovementArbitrationScheme();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

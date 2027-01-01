@@ -75,28 +75,19 @@ unsigned int Json_Value_asUInt(unsigned __int64);
 void ToggleQuestActiveStatusCommand_Init(ToggleQuestActiveStatusCommand* apThis, unsigned __int64 arParams)
 {
 	unsigned __int64 jsoncpp = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
-	unsigned __int64 v0 = jsoncpp;
-	unsigned int asUInt = Json_Value_asUInt(v0);
+	unsigned int asUInt = Json_Value_asUInt(jsoncpp);
 	apThis->uiQuestId = asUInt;
-	unsigned __int64 v1 = asUInt;
 	unsigned __int64 jsoncpp2 = Json_Value_operator_index_uint_jsoncpp(arParams, 1);
-	unsigned __int64 v2 = jsoncpp2;
-	unsigned int asUInt2 = Json_Value_asUInt(v2);
+	unsigned int asUInt2 = Json_Value_asUInt(jsoncpp2);
 	apThis->uiInstanceId = asUInt2;
-	unsigned __int64 v3 = asUInt2;
 	unsigned __int64 jsoncpp3 = Json_Value_operator_index_uint_jsoncpp(arParams, 2);
-	unsigned __int64 v4 = jsoncpp3;
-	unsigned int asUInt3 = Json_Value_asUInt(v4);
+	unsigned int asUInt3 = Json_Value_asUInt(jsoncpp3);
 	unsigned __int64 v5 = asUInt3;
 	apThis->eQuestType = (unsigned int)v5;
 }
 
 // @f4 0x1409fb790  game/interface/companionapp/commands/ToggleQuestActiveStatusCommand.cpp:49
 namespace ns_ToggleQuestActiveStatusCommand_DoValidate {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 class TESQuest
 {
 public:
@@ -148,9 +139,7 @@ PipboyCommandResult* ToggleQuestActiveStatusCommand::DoValidate()
 				success = false;
 		}
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+	void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
 	if (memory)
 		return static_cast<PipboyCommandResult*>(memory)->PipboyCommandResult_ctor(uiId, success, false);
 	return 0;
@@ -161,20 +150,13 @@ PipboyCommandResult* ToggleQuestActiveStatusCommand::DoValidate()
 namespace ns_ToggleQuestActiveStatusCommand_DoExecute {
 
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void QuestMenuUtils_ToggleQuestActiveStatus(unsigned int, unsigned int, unsigned int);
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, unsigned int);
 
 void ToggleQuestActiveStatusCommand_DoExecute(ToggleQuestActiveStatusCommand* apThis)
 {
 	QuestMenuUtils_ToggleQuestActiveStatus(apThis->uiQuestId, apThis->uiInstanceId, apThis->eQuestType);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
 	if (r2)
 	{
 	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
@@ -184,22 +166,14 @@ void ToggleQuestActiveStatusCommand_DoExecute(ToggleQuestActiveStatusCommand* ap
 }   // namespace ns_ToggleQuestActiveStatusCommand_DoExecute
 
 // @f4 0x1409fb8d0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ToggleQuestActiveStatusCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

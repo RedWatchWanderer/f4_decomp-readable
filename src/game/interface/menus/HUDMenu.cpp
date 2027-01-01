@@ -551,10 +551,8 @@ HUDMenu::~HUDMenu()
         void* value11 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value6 = sub->m10;
-            void* value7 = sub->m0;
-            void* cur = value7;
-            unsigned __int64 cur2 = (unsigned int)value6;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
@@ -714,7 +712,6 @@ uint32_t HUDMenu_ProcessEvent_RequestHUDModesEvent(char* self, char* arEvent)
 {
     char* v1 = *reinterpret_cast<char**>(arEvent);
     char* v2 = *reinterpret_cast<char**>((v1 + 0xE8));
-    char* v3 = *reinterpret_cast<char**>(v2);
     (*reinterpret_cast<void (***)(char*, char*, char*)>(v2))[5](v2, (self + 0x118), self);
     return Continue;
 }
@@ -738,8 +735,7 @@ void HUDMenu_UpdateHUDOpacity(char* self)
 {
     layout::Interface3D_Renderer* pHUDRenderer = Interface3D_Renderer_GetByName((self + 0x48));
     if (pHUDRenderer != 0) {
-        float value2 = fHUDOpacity_uValue_str;
-        pHUDRenderer->OpacityAlpha = value2;
+        pHUDRenderer->OpacityAlpha = fHUDOpacity_uValue_str;
     }
 }
 }   // namespace ns_HUDMenu_UpdateHUDOpacity
@@ -1114,9 +1110,8 @@ void PowerArmorHUDMenu_dtor(char* self)
     *reinterpret_cast<char**>(self) = PowerArmorHUDMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = PowerArmorHUDMenu_vftable_BSInputEventUser;
     *reinterpret_cast<char**>((self + 0xE0)) = PowerArmorHUDMenu_vftable;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
-    if (value1 != 0) {
-        BSTEventSource_HUDModeEvent_UnregisterSink((value1 + 0x10), (self + 0xE0));
+    if (BSTSingletonSDMBase_pinstanceS_HUDModeEvent != 0) {
+        BSTEventSource_HUDModeEvent_UnregisterSink((BSTSingletonSDMBase_pinstanceS_HUDModeEvent + 0x10), (self + 0xE0));
     }
     char* value4 = reinterpret_cast<PowerArmorHUDMenu*>(self)->spPowerArmorCompass;
     if (value4 != 0) {
@@ -1153,9 +1148,7 @@ extern "C" void PowerArmorHUDMenu_AdvanceMovie(PowerArmorHUDMenu_AdvanceMovie_Se
 uint32_t PowerArmorHUDMenu_ProcessEvent(char* self, char* arEvent)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x8));
-    char* v2 = *reinterpret_cast<char**>(arEvent);
-    char* v3 = *reinterpret_cast<char**>(v1);
-    (*reinterpret_cast<void (***)(char*, char*)>(v1))[5](v1, v2);
+    (*reinterpret_cast<void (***)(char*, char*)>(v1))[5](v1, *reinterpret_cast<char**>(arEvent));
     return Continue;
 }
 
@@ -1314,28 +1307,11 @@ void atexit_atonexit(__int64);
 
 void PowerArmorGeometry_dtor(__int64 obj)
 {
-    unsigned int value2;
     unsigned int value4;
-    __int64 value5;
-    unsigned int value7;
     unsigned int value9;
-    __int64 value10;
     unsigned int value17;
     __int64 count;
     __int64 value18;
-    __int64 value19;
-    __int64 value26;
-    __int64 value27;
-    __int64 value29;
-    __int64 value30;
-    __int64 value32;
-    __int64 value33;
-    __int64 value35;
-    __int64 value36;
-    __int64 value38;
-    __int64 value39;
-    __int64 value41;
-    __int64 value42;
     __int64 ptr5;
     int interlockedDecrement;
     __int64 ptr6;
@@ -1348,8 +1324,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     unsigned int value = *(int*)S47_HUDMenu;
     unsigned char flag = (unsigned char)((unsigned char)value & 1);
     if (flag == 0) {
-        value2 = value | 1;
-        *(int*)S47_HUDMenu = value2;
+        *(int*)S47_HUDMenu = value | 1;
         BSFixedString_ctor_char((__int64)PowerArmorRendererStr, (__int64)"PowerArmorRenderer");
         atexit_atonexit((__int64)atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr_address);
     }
@@ -1359,14 +1334,12 @@ void PowerArmorGeometry_dtor(__int64 obj)
         value3 = Interface3D_Renderer_Create((__int64)PowerArmorRendererStr, value4, (float)0, 0);
         if (value3 == 0) goto done;
     }
-    value5 = value3;
-    Interface3D_Renderer_Release(value5);
+    Interface3D_Renderer_Release(value3);
     done:
     unsigned int value6 = *(int*)S48_HUDMenu;
     unsigned char flag2 = (unsigned char)((unsigned char)value6 & 1);
     if (flag2 == 0) {
-        value7 = value6 | 1;
-        *(int*)S48_HUDMenu = value7;
+        *(int*)S48_HUDMenu = value6 | 1;
         BSFixedString_ctor_char((__int64)HUDRainRendererStr, (__int64)"HUDRainRenderer");
         atexit_atonexit((__int64)atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr_address);
     }
@@ -1376,17 +1349,12 @@ void PowerArmorGeometry_dtor(__int64 obj)
         value8 = Interface3D_Renderer_Create((__int64)HUDRainRendererStr, value9, (float)0, 0);
         if (value8 == 0) goto done2;
     }
-    value10 = value8;
-    Interface3D_Renderer_Release(value10);
+    Interface3D_Renderer_Release(value8);
     done2:
     __int64 eventSource = PreloadPowerArmor_QEventSource();
-    __int64 value12 = obj + 24;
-    __int64 value13 = eventSource;
-    BSTEventSource_PreloadPowerArmor_Event_UnregisterSink(value13, value12);
+    BSTEventSource_PreloadPowerArmor_Event_UnregisterSink(eventSource, obj + 24);
     __int64 eventSource2 = ExitPowerArmor_QEventSource();
-    __int64 value15 = obj + 32;
-    __int64 value16 = eventSource2;
-    BSTEventSource_ExitPowerArmor_Event_UnregisterSink(value16, value15);
+    BSTEventSource_ExitPowerArmor_Event_UnregisterSink(eventSource2, obj + 32);
     __int64 ptr = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spdbHUDRain_m_pObject;
     if (ptr != 0) {
         ptr5 = (__int64)(int*)(ptr + 8);
@@ -1409,44 +1377,36 @@ void PowerArmorGeometry_dtor(__int64 obj)
                 --count;
             } while (count != 0);
         }
-        value19 = ptr2;
-        BSTArrayHeapAllocator_Deallocate(value19);
+        BSTArrayHeapAllocator_Deallocate(ptr2);
         *(int*)(ptr2 + 0x10) = 0;
     }
-    __int64 value20 = ptr2 + 16;
-    BSTArrayBase_dtor(value20);
-    __int64 value21 = ptr2;
-    BSTArrayHeapAllocator_dtor(value21);
-    __int64 value22 = obj + 296;
-    BSTArray_Clear_NiNode(value22, 1);
-    __int64 value23 = obj + 312;
-    BSTArrayBase_dtor(value23);
-    __int64 value24 = obj + 296;
-    BSTArrayHeapAllocator_dtor(value24);
-    __int64 ptr3 = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPipboyPAGlass_m_pObject;
-    if (ptr3 != 0) {
-        ptr6 = (__int64)(int*)(ptr3 + 8);
+    BSTArrayBase_dtor(ptr2 + 16);
+    BSTArrayHeapAllocator_dtor(ptr2);
+    BSTArray_Clear_NiNode(obj + 296, 1);
+    BSTArrayBase_dtor(obj + 312);
+    BSTArrayHeapAllocator_dtor(obj + 296);
+    __int64 oldPipboyPAGlass = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPipboyPAGlass_m_pObject;
+    if (oldPipboyPAGlass != 0) {
+        ptr6 = (__int64)(int*)(oldPipboyPAGlass + 8);
         interlockedDecrement2 = _InterlockedDecrement((long*)ptr6);
         if (interlockedDecrement2 == 0) {
-            *(__int64*)ptr3;
-            ((VObject2*)ptr3)->DeleteThis();
+            *(__int64*)oldPipboyPAGlass;
+            ((VObject2*)oldPipboyPAGlass)->DeleteThis();
         }
     }
-    __int64 ptr4 = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPADashDials_m_pObject;
-    if (ptr4 != 0) {
-        ptr7 = (__int64)(int*)(ptr4 + 8);
+    __int64 oldPaDashDials = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPADashDials_m_pObject;
+    if (oldPaDashDials != 0) {
+        ptr7 = (__int64)(int*)(oldPaDashDials + 8);
         interlockedDecrement3 = _InterlockedDecrement((long*)ptr7);
         if (interlockedDecrement3 == 0) {
-            *(__int64*)ptr4;
-            ((VObject3*)ptr4)->DeleteThis();
+            *(__int64*)oldPaDashDials;
+            ((VObject3*)oldPaDashDials)->DeleteThis();
         }
     }
     *(__int64*)(obj + 0xc0) = (__int64)BSTValueEventSink_CurrentRadiationSourceCount_vftable;
     __int64 value25 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
     if (value25 != 0) {
-        value26 = obj + 192;
-        value27 = value25 + 16;
-        BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(value27, value26);
+        BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(value25 + 16, obj + 192);
     }
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadiationSourceCount_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadiationSourceCount_EventDataStruct_OptionalValue_hasValue = 0;
@@ -1455,9 +1415,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     *(__int64*)(obj + 0xa0) = (__int64)BSTValueEventSink_CurrentRadsPercentOfLethal_vftable;
     __int64 value28 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
     if (value28 != 0) {
-        value29 = obj + 160;
-        value30 = value28 + 16;
-        BSTEventSource_CurrentRadsPercentOfLethal_UnregisterSink(value30, value29);
+        BSTEventSource_CurrentRadsPercentOfLethal_UnregisterSink(value28 + 16, obj + 160);
     }
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadsPercentOfLethal_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadsPercentOfLethal_EventDataStruct_OptionalValue_hasValue = 0;
@@ -1466,9 +1424,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     *(__int64*)(obj + 0x80) = (__int64)BSTValueEventSink_CurrentRadsDisplayMagnitude_vftable;
     __int64 value31 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
     if (value31 != 0) {
-        value32 = obj + 128;
-        value33 = value31 + 16;
-        BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(value33, value32);
+        BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(value31 + 16, obj + 128);
     }
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadsCount_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->RadsCount_EventDataStruct_OptionalValue_hasValue = 0;
@@ -1477,9 +1433,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     *(__int64*)(obj + 0x68) = (__int64)BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
     __int64 value34 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
     if (value34 != 0) {
-        value35 = obj + 104;
-        value36 = value34 + 16;
-        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(value36, value35);
+        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(value34 + 16, obj + 104);
     }
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->PlayerReloaded_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->PlayerReloaded_EventDataStruct_OptionalValue_hasValue = 0;
@@ -1488,9 +1442,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     *(__int64*)(obj + 0x48) = (__int64)BSTValueEventSink_PlayerAmmoCountEvent_vftable;
     __int64 value37 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
     if (value37 != 0) {
-        value38 = obj + 72;
-        value39 = value37 + 16;
-        BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(value39, value38);
+        BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(value37 + 16, obj + 72);
     }
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->NextAmmoCount_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->NextAmmoCount_EventDataStruct_OptionalValue_hasValue = 0;
@@ -1499,9 +1451,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     *(__int64*)(obj + 0x30) = (__int64)BSTValueEventSink_PipboyLightEvent_vftable;
     __int64 value40 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
     if (value40 != 0) {
-        value41 = obj + 48;
-        value42 = value40 + 16;
-        BSTEventSource_PipboyLightEvent_UnregisterSink(value42, value41);
+        BSTEventSource_PipboyLightEvent_UnregisterSink(value40 + 16, obj + 48);
     }
     if (*(unsigned char *)&((fields::PowerArmorGeometry *)obj)->PipboySpotLightEvent_EventDataStruct_OptionalValue_hasValue != 0) {
         *(unsigned char *)&((fields::PowerArmorGeometry *)obj)->PipboySpotLightEvent_EventDataStruct_OptionalValue_hasValue = 0;
@@ -1684,10 +1634,8 @@ unsigned __int64 PowerArmor_GetPowerArmorRace();
 unsigned char PowerArmorGeometry::GetPowerArmorShouldBeVisible()
 {
 	unsigned __int64 r0 = pPlayer->GetVisualsRace();
-	unsigned __int64 v0 = r0;
 	unsigned __int64 powerArmorRace = PowerArmor_GetPowerArmorRace();
-	unsigned __int64 v1 = powerArmorRace;
-	if (v0 == v1)
+	if (r0 == powerArmorRace)
 	{
 	if (ValidHUDModes_bCanBeVisible)
 	{
@@ -2873,8 +2821,7 @@ void BSTValueEventSink_PipboyLightEvent_ctor(void*);
 HUDFlashLightWidget* HUDFlashLightWidget_ctor(HUDFlashLightWidget* apThis, unsigned __int64 arFlashObject, unsigned __int64 apMemberName)
 {
 	unsigned __int64 flashLightWidgetModesA = nsHUDModes_QFlashLightWidgetModesA();
-	unsigned __int64 v0 = flashLightWidgetModesA;
-	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, v0);
+	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, flashLightWidgetModesA);
 	apThis->pVtable = HUDFlashLightWidget_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDFlashLightWidget_vftable_BSTEventSink;
 	BSTValueEventSink_PipboyLightEvent_ctor(&apThis->ShowPipboyLightIndicator);
@@ -4003,11 +3950,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* FlashHitIndicator_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -4046,10 +3989,7 @@ struct HUDMenu {
 
 void HUDMenu::AddItem(void* apMemberName) {
     void* ownerSub = &pFilterHolder->unk08;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xf8, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0xf8, 0, false);
     ItemBase* item = mem ? FlashHitIndicator_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4108,11 +4048,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* FlashVaultBoyCondition_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -4151,10 +4087,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_FlashVaultBoyCondition(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x168, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x168, 0, false);
     ItemBase* item = mem ? FlashVaultBoyCondition_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4185,12 +4118,6 @@ void HUDMenu::HUDMenu_AddHUDObject_FlashVaultBoyCondition(void* apMemberName) {
 
 // @f4 0x14127e6e0  game/interface/menus/HUDMenu.h:116
 namespace ns_HUDMenu_AddHUDObject_HUDActionPointMeter {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, bool aligned);
-
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -4236,10 +4163,7 @@ struct HUDMenu {
 void HUDMenu::AddHUDObject(void* apMemberName)
 {
     void* parentField = pFilterHolder->field_08;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x4e0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x4e0, 0, false);
     HUDComponentBase* indicator = memory ? HUDActionPointMeter_ctor(memory, parentField, apMemberName) : 0;
 
     IndicatorArray& list = HUDObjectsA;
@@ -4293,11 +4217,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDActiveEffectsDisplay_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -4336,10 +4256,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDActiveEffectsDisplay(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x218, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x218, 0, false);
     ItemBase* item = mem ? HUDActiveEffectsDisplay_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4398,11 +4315,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDAmmoCounter_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -4441,10 +4354,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDAmmoCounter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x230, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x230, 0, false);
     ItemBase* item = mem ? HUDAmmoCounter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4503,11 +4413,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDCompass_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -4546,10 +4452,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDCompass(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x588, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x588, 0, false);
     ItemBase* item = mem ? HUDCompass_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4608,11 +4511,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDCriticalMeter_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -4651,10 +4550,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDCriticalMeter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x3e0, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x3e0, 0, false);
     ItemBase* item = mem ? HUDCriticalMeter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4713,11 +4609,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDCrosshair_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -4756,10 +4648,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDCrosshair(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x630, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x630, 0, false);
     ItemBase* item = mem ? HUDCrosshair_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4818,11 +4707,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDEnemyHealthMeter_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -4861,10 +4746,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDEnemyHealthMeter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x4d0, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x4d0, 0, false);
     ItemBase* item = mem ? HUDEnemyHealthMeter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -4923,11 +4805,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDExperienceMeter_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -4966,10 +4844,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDExperienceMeter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x3e8, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x3e8, 0, false);
     ItemBase* item = mem ? HUDExperienceMeter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5028,11 +4903,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDExplosiveAmmoCounter_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -5071,10 +4942,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDExplosiveAmmoCounter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1b0, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x1b0, 0, false);
     ItemBase* item = mem ? HUDExplosiveAmmoCounter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5133,11 +5001,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDFatigueWarning_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -5176,10 +5040,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDFatigueWarning(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x288, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x288, 0, false);
     ItemBase* item = mem ? HUDFatigueWarning_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5210,15 +5071,10 @@ void HUDMenu::HUDMenu_AddHUDObject_HUDFatigueWarning(void* apMemberName) {
 
 // @f4 0x14127f4a0  game/interface/menus/HUDMenu.h:116
 namespace ns_HUDMenu_AddHUDObject_HUDFlashLightWidget {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 extern uint64_t HUDFlashLightWidget_vftable_BSGFxDisplayObject;
 extern uint64_t HUDFlashLightWidget_vftable_BSTEventSink;
 extern uint64_t BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable;
 extern uint64_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 
 struct InitParams {
     uint8_t unk00;
@@ -5297,11 +5153,8 @@ void HUDMenu::AddHUDObject(char const* apMemberName)
     uint64_t* pValue = &pFilterHolder->pObjectInterface;
     const char* objectName = apMemberName;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     Widget* widget =
-        (Widget*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x110, 0, false);
+        (Widget*)MemoryManager::Instance().Allocate(0x110, 0, false);
     if (widget)
     {
         const InitParams& params = nsHUDModes_QFlashLightWidgetModesA();
@@ -5375,11 +5228,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDFloatingQuestMarkers_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -5418,10 +5267,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDFloatingQuestMarkers(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x118, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x118, 0, false);
     ItemBase* item = mem ? HUDFloatingQuestMarkers_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5480,11 +5326,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDMessages_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -5523,10 +5365,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDMessages(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1e0, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x1e0, 0, false);
     ItemBase* item = mem ? HUDMessages_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5585,11 +5424,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDObjectiveUpdates_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -5628,10 +5463,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDObjectiveUpdates(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x270, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x270, 0, false);
     ItemBase* item = mem ? HUDObjectiveUpdates_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5690,11 +5522,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDPerkVaultBoy_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -5733,10 +5561,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDPerkVaultBoy(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x150, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x150, 0, false);
     ItemBase* item = mem ? HUDPerkVaultBoy_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5795,11 +5620,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDPlayerHealthMeter_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -5838,10 +5659,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDPlayerHealthMeter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x4f0, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x4f0, 0, false);
     ItemBase* item = mem ? HUDPlayerHealthMeter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -5900,11 +5718,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDPowerArmorLowBatterWarningText_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -5943,10 +5757,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDPowerArmorLowBatterWarningText(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x158, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x158, 0, false);
     ItemBase* item = mem ? HUDPowerArmorLowBatterWarningText_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6005,11 +5816,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDQuestUpdates_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -6048,10 +5855,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDQuestUpdates(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x288, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x288, 0, false);
     ItemBase* item = mem ? HUDQuestUpdates_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6110,11 +5914,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDQuestVaultBoy_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -6153,10 +5953,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDQuestVaultBoy(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x128, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x128, 0, false);
     ItemBase* item = mem ? HUDQuestVaultBoy_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6215,11 +6012,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDQuickContainer_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -6258,10 +6051,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDQuickContainer(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x7f8, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x7f8, 0, false);
     ItemBase* item = mem ? HUDQuickContainer_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6320,11 +6110,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDRadiationMeter_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -6363,10 +6149,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDRadiationMeter(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x360, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x360, 0, false);
     ItemBase* item = mem ? HUDRadiationMeter_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6425,11 +6208,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDRollover_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -6468,10 +6247,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDRollover(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x5a8, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x5a8, 0, false);
     ItemBase* item = mem ? HUDRollover_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6530,11 +6306,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDSubtitleText_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -6573,10 +6345,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDSubtitleText(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x2d0, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x2d0, 0, false);
     ItemBase* item = mem ? HUDSubtitleText_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -6635,11 +6404,7 @@ struct BSTArray {
 };
 
 extern "C" {
-void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool zero);
 ItemBase* HUDTutorialText_ctor(void* mem, void* ownerSub, void* arg);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
 struct HUDMenu {
@@ -6678,10 +6443,7 @@ struct HUDMenu {
 
 void HUDMenu::HUDMenu_AddHUDObject_HUDTutorialText(void* apMemberName) {
     void* ownerSub = &pFilterHolder->sub;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x120, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x120, 0, false);
     ItemBase* item = mem ? HUDTutorialText_ctor(mem, ownerSub, apMemberName) : 0;
 
     BSTSmallArray<ItemBase*, 256>* smallArr = &HUDObjectsA;
@@ -9341,12 +9103,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
 
 // @f4 0x141283cf0
 namespace ns_BSTEventSink_CurrentRadiationSourceCount_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct CurrentRadiationSourceCount;
 
 // src: RTTI (BSTEventSink<CurrentRadiationSourceCount>, vtable slot 0 is its scalar deleting destructor)
@@ -9364,9 +9120,7 @@ void* BSTEventSink<CurrentRadiationSourceCount>::BSTEventSink_CurrentRadiationSo
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -9374,11 +9128,6 @@ void* BSTEventSink<CurrentRadiationSourceCount>::BSTEventSink_CurrentRadiationSo
 
 // @f4 0x141283d40
 namespace ns_BSTEventSink_ExitPowerArmor_Event_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace ExitPowerArmor {
     struct Event;
 }
@@ -9398,10 +9147,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ExitPowerArmor::Event>* object, unsi
 {
     object->BSTEventSink<ExitPowerArmor::Event>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9409,11 +9155,6 @@ void* ScalarDeletingDestructor(BSTEventSink<ExitPowerArmor::Event>* object, unsi
 
 // @f4 0x141283d90
 namespace ns_BSTEventSink_PreloadPowerArmor_Event_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace PreloadPowerArmor {
     struct Event;
 }
@@ -9433,10 +9174,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PreloadPowerArmor::Event>* object, u
 {
     object->BSTEventSink<PreloadPowerArmor::Event>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9444,12 +9182,6 @@ void* ScalarDeletingDestructor(BSTEventSink<PreloadPowerArmor::Event>* object, u
 
 // @f4 0x141283de0
 namespace ns_BSTEventSink_PowerArmorLightData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct PowerArmorLightData;
 
 // src: RTTI (BSTEventSink<PowerArmorLightData>, vtable slot 0 is its scalar deleting destructor)
@@ -9467,9 +9199,7 @@ void* BSTEventSink<PowerArmorLightData>::BSTEventSink_PowerArmorLightData_scalar
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -9477,12 +9207,6 @@ void* BSTEventSink<PowerArmorLightData>::BSTEventSink_PowerArmorLightData_scalar
 
 // @f4 0x141283e30
 namespace ns_BSTEventSink_RequestHUDModesEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct RequestHUDModesEvent;
 
 // src: RTTI (BSTEventSink<RequestHUDModesEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -9500,9 +9224,7 @@ void* BSTEventSink<RequestHUDModesEvent>::BSTEventSink_RequestHUDModesEvent_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -9510,12 +9232,6 @@ void* BSTEventSink<RequestHUDModesEvent>::BSTEventSink_RequestHUDModesEvent_scal
 
 // @f4 0x141283e80
 namespace ns_BSTEventSink_DirectionalHitIndicatorResultEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class DirectionalHitIndicatorResultEvent;
 
 // src: RTTI (BSTEventSink<DirectionalHitIndicatorResultEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -9533,9 +9249,7 @@ void* BSTEventSink<DirectionalHitIndicatorResultEvent>::BSTEventSink_Directional
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -9543,12 +9257,6 @@ void* BSTEventSink<DirectionalHitIndicatorResultEvent>::BSTEventSink_Directional
 
 // @f4 0x141283ed0
 namespace ns_BSTEventSink_ExplosiveIndicatorResultEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class ExplosiveIndicatorResultEvent;
 
 // src: RTTI (BSTEventSink<ExplosiveIndicatorResultEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -9566,9 +9274,7 @@ void* BSTEventSink<ExplosiveIndicatorResultEvent>::BSTEventSink_ExplosiveIndicat
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -9576,12 +9282,6 @@ void* BSTEventSink<ExplosiveIndicatorResultEvent>::BSTEventSink_ExplosiveIndicat
 
 // @f4 0x141283f20
 namespace ns_BSTEventSink_PipboyLightEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class PipboyLightEvent;
 
 // src: RTTI (BSTEventSink<PipboyLightEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -9599,9 +9299,7 @@ void* BSTEventSink<PipboyLightEvent>::BSTEventSink_PipboyLightEvent_scalar_delet
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -9613,10 +9311,6 @@ extern const void* const BSTValueEventSink_CurrentRadiationSourceCount_vftable[]
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
 void BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(void* source, void* sink);
 extern const void* const BSTEventSink_CurrentRadiationSourceCount_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTValueEventSinkOfCurrentRadiationSourceCount; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSTValueEventSinkOfCurrentRadiationSourceCount(void* object, uint32_t flags) {
@@ -9630,10 +9324,7 @@ void* DeleteBSTValueEventSinkOfCurrentRadiationSourceCount(void* object, uint32_
     }
     *static_cast<const void* const**>(object) = BSTEventSink_CurrentRadiationSourceCount_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9641,22 +9332,14 @@ void* DeleteBSTValueEventSinkOfCurrentRadiationSourceCount(void* object, uint32_
 
 // @f4 0x141284000
 namespace ns_BSTValueEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(void* apArg1, int apArg2)
 {
     BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9664,22 +9347,14 @@ void* BSTValueEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(
 
 // @f4 0x141284060
 namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSink_ExplosiveIndicatorResultEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9691,10 +9366,6 @@ extern const void* const BSTValueEventSink_PipboyLightEvent_vftable[];
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
 void BSTEventSource_PipboyLightEvent_UnregisterSink(void* source, void* sink);
 extern const void* const BSTEventSink_PipboyLightEvent_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTValueEventSinkOfPipboyLightEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTValueEventSinkOfPipboyLightEvent(void* object, uint32_t flags) {
@@ -9708,10 +9379,7 @@ void* DeleteBSTValueEventSinkOfPipboyLightEvent(void* object, uint32_t flags) {
     }
     *static_cast<const void* const**>(object) = BSTEventSink_PipboyLightEvent_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9721,12 +9389,6 @@ void* DeleteBSTValueEventSinkOfPipboyLightEvent(void* object, uint32_t flags) {
 namespace ns_BSTGlobalEvent_EventSource_PowerArmorLightData_scalar_deleting_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
@@ -9750,11 +9412,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_PowerArmorLightDa
     BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -9765,10 +9423,6 @@ namespace ns_BSTGlobalEvent_EventSource_RequestHUDModesEvent_scalar_deleting_dto
 extern void* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_RequestHUDModesEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfRequestHUDModesEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfRequestHUDModesEvent(void* object, uint32_t flags) {
@@ -9776,10 +9430,7 @@ void* DeleteEventSourceOfRequestHUDModesEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9790,10 +9441,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PipboyLightEvent {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_PipboyLightEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventPipboyLightEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPipboyLightEvent(void* object, uint32_t flags) {
@@ -9801,10 +9448,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPipboyLightEvent(void* 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -9818,19 +9462,12 @@ struct std_unique_ptr_HUDComponentBase
     HUDComponentBase* _Myptr;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 std_unique_ptr_HUDComponentBase* std_unique_ptr_scalar_deleting_dtor_HUDComponentBase(std_unique_ptr_HUDComponentBase* owner, uint32_t deletionFlags)
 {
     delete owner->_Myptr;
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, owner, false);
+        MemoryManager::Instance().Deallocate(owner, false);
     }
     return owner;
 }
@@ -9838,10 +9475,6 @@ std_unique_ptr_HUDComponentBase* std_unique_ptr_scalar_deleting_dtor_HUDComponen
 
 // @f4 0x141284310
 namespace ns_DirectionalHitIndicators_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Memberf8
 {
 	char data[0x18];
@@ -9869,9 +9502,7 @@ DirectionalHitIndicators* DirectionalHitIndicators_scalar_deleting_dtor(Directio
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -9879,24 +9510,6 @@ DirectionalHitIndicators* DirectionalHitIndicators_scalar_deleting_dtor(Directio
 
 // @f4 0x141284380
 namespace ns_ExplosiveIndicators_scalar_deleting_dtor {
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state) throw();  // one-time singleton setup
-	void Deallocate(void* a_block, bool a_aligned) throw();
-
-	static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern int32_t MemoryManager_Instance_uiinitFence;        // its init state (2 = ready)
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
-
 struct IndicatorList
 {
 	~IndicatorList() { BSTArray_dtor_FlashExplosiveIndicators(); }
@@ -9936,29 +9549,21 @@ ExplosiveIndicators* ExplosiveIndicators::ExplosiveIndicators_scalar_deleting_dt
 {
 	this->~ExplosiveIndicators();
 	if (a_flags & 1)
-		MemoryManager::GetSingleton().Deallocate(this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	return this;
 }
 }   // namespace ns_ExplosiveIndicators_scalar_deleting_dtor
 
 // @f4 0x1412843f0
 namespace ns_HUDFlashLightWidget_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDFlashLightWidget_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDFlashLightWidget_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDFlashLightWidget_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -9967,10 +9572,6 @@ void* HUDFlashLightWidget_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141284450
 namespace ns_HUDLocationText_scalar_deleting_dtor {
 class HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 
 // Pooled string handle; its destructor releases the pool entry.
 struct BSFixedString
@@ -10005,9 +9606,7 @@ HUDLocationText* HUDLocationText::HUDLocationText_scalar_deleting_dtor(uint32_t 
     HUDComponentBase_dtor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -10038,22 +9637,14 @@ void *HUDMenu::HUDMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x141284500
 namespace ns_HUDPowerArmorLowBatterWarningText_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDPowerArmorLowBatterWarningText_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDPowerArmorLowBatterWarningText_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDPowerArmorLowBatterWarningText_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10061,22 +9652,14 @@ void* HUDPowerArmorLowBatterWarningText_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x141284560
 namespace ns_HUDStealthMeter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDComponentBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDStealthMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDComponentBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10094,15 +9677,9 @@ public:
 
 extern const unsigned char PowerArmorHUDUtils_MainStatusHandler_vftable[];  // MainStatusHandler vtable // src: RTTI
 extern const unsigned char BSTEventSink_MainStatus_StageEvent_vftable[];  // BSTEventSink<MainStatus::StageEvent> vtable // src: RTTI
-extern unsigned char MemoryManager_Instance_cbuffer[];        // memory manager instance buffer
-extern unsigned MemoryManager_Instance_uiinitFence;               // init fence
 
 // MainStatus::UnregisterForStageEvents // src: PDB 1.10.155
 void MainStatus_UnregisterForStageEvents(PowerArmorHUDUtils::MainStatusHandler* handler);
-// MemoryManager::UpdateInitState // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(unsigned char* initState, unsigned* initFence);
-// MemoryManager::Deallocate // src: PDB 1.10.155
-void* MemoryManager_Deallocate(unsigned char* memory, void* memoryBlock, bool zeroFill);
 
 // Scalar deleting destructor (virtual slot 0): restores the handler vtable, unregisters the sink from the
 // main-status stage events, drops back to the base vtable, and frees the handler through the memory manager
@@ -10113,10 +9690,7 @@ PowerArmorHUDUtils::MainStatusHandler* PowerArmorHUDUtils_MainStatusHandler_scal
     MainStatus_UnregisterForStageEvents(handler);
     handler->vftable = (void*)BSTEventSink_MainStatus_StageEvent_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, handler, false);
+        MemoryManager::Instance().Deallocate(handler, false);
     }
     return handler;
 }
@@ -10124,22 +9698,14 @@ PowerArmorHUDUtils::MainStatusHandler* PowerArmorHUDUtils_MainStatusHandler_scal
 
 // @f4 0x141284630
 namespace ns_PowerArmorGeometry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PowerArmorGeometry_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PowerArmorGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PowerArmorGeometry_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

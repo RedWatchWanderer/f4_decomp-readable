@@ -11,6 +11,7 @@
 #include "types/NiPlane.h"
 #include "types/BSShaderMaterial.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x142889dc0  bsshader/shaders/BSWaterShaderMaterial.cpp:65
 namespace ns_BSWaterShaderMaterial_ctor {
@@ -299,12 +300,6 @@ unsigned int BSWaterShaderMaterial::ComputeCRC32(unsigned int auiUnique, bool aC
 
 // @f4 0x14288a540  bsshader/shaders/BSWaterShaderMaterial.cpp:84
 namespace ns_BSWaterShaderMaterial_Create {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class BSWaterShaderMaterial {
     char unknown[0x168];
 
@@ -313,10 +308,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     BSWaterShaderMaterial* BSWaterShaderMaterial_Create();
@@ -405,9 +397,9 @@ void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint
 // Returns the checksum of the 0xCC-byte object, continuing from seed.
 uint32_t BSCRC32_CRC_BSWaterShaderMaterial(const void* aData, uint32_t aInitialValue, void* unused)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(&result, aData, 0xCC, aInitialValue);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(&uiCRC, aData, 0xCC, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x14288aab0
@@ -475,14 +467,6 @@ Databuffer* BSWaterShaderMaterial_ComputeCRC32_Databuffer_ctor(Databuffer* apThi
 
 // @f4 0x14288ab40
 namespace ns_BSWaterShaderMaterial_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 class BSWaterShaderMaterial {
 public:
     BSWaterShaderMaterial* BSWaterShaderMaterial_scalar_deleting_dtor(uint32_t destructionFlags);
@@ -495,9 +479,7 @@ BSWaterShaderMaterial* BSWaterShaderMaterial::BSWaterShaderMaterial_scalar_delet
     BSWaterShaderMaterial_dtor(this);
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

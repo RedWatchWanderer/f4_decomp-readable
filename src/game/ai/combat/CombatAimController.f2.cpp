@@ -995,15 +995,15 @@ struct CombatProjectileAimController {
   float fFireTime;
   bool usesOwnDelay() const { return ((Flags >> 10) & 1) != 0; }
 };
-struct CombatTarget;
+struct TESObjectREFR;
 extern const float real_7f7fffff;
 extern float appTimer_fDelta, CombatUtilities_fWorldGravity, fCombatAimDeltaThreshold_uValue_str;
 extern unsigned iCombatAimMaxIterations_uValue_str;
 extern float CombatUtilities_FindAngleOfProjectile(float, float, float, float, bool);
 extern float CombatUtilities_ComputeProjectileTime_float(float, float, float);
-extern void CombatUtilities_CalculateAnticipatedLocation(CombatTarget *, float, NiPoint3 &);
+extern void CombatUtilities_CalculateAnticipatedLocation(TESObjectREFR *, float, NiPoint3 &);
 void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimController *state, const NiPoint3 &arFireLocation,
-                   CombatTarget *arTarget, const NiPoint3 &arTargetLocationOffset, bool abAnticipateTargetLocation,
+                   TESObjectREFR *arTarget, const NiPoint3 &arTargetLocationOffset, bool abAnticipateTargetLocation,
                    NiPoint3 &arTargetLocation, NiPoint3 &arAimLocation, float &arfImpactTime) {
   arTargetLocation += arTargetLocationOffset;
   arAimLocation = arTargetLocation;

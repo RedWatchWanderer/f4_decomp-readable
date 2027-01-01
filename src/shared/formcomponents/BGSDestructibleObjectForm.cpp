@@ -60,11 +60,11 @@ public:
 
 uint64_t DestructibleObjectStage_dtor(uint64_t self)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<DestructibleObjectStage*>(self)->pReplacementModel);
-    if (value1 == 0) {
+    const uint64_t replacementModel =reinterpret_cast<const uint64_t&>(reinterpret_cast<DestructibleObjectStage*>(self)->pReplacementModel);
+    if (replacementModel == 0) {
         return BSFixedString_dtor(self + 0x28);
     }
-    delete reinterpret_cast<BGSModelMaterialSwap*>(value1);
+    delete reinterpret_cast<BGSModelMaterialSwap*>(replacementModel);
     return BSFixedString_dtor(self + 0x28);
 }
 }   // namespace ns_DestructibleObjectStage_dtor
@@ -75,14 +75,9 @@ namespace ns_DestructibleObjectStage_Copy {
 // src: reasoned name
 
 extern "C" {
-    void MemoryManager_UpdateInitState(void* manager, void* state);
-    void* MemoryManager_Allocate(void* manager, uint32_t size, uint32_t count, uint32_t flags);
     void* BGSModelMaterialSwap_ctor(void* block);
     void BSFixedString_operator_assign(void* dst, void* src);
 }
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 
 struct BGSModelMaterialSwap {
     virtual ~BGSModelMaterialSwap();
@@ -128,9 +123,7 @@ void DestructibleObjectStage::Copy(DestructibleObjectStage* apCopy)
     }
 
     if (apCopy->pReplacementModel) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, 0);
+        void* block = MemoryManager::Instance().Allocate(0x40, 0, false);
         BGSModelMaterialSwap* clone = nullptr;
         if (block)
             clone = static_cast<BGSModelMaterialSwap*>(BGSModelMaterialSwap_ctor(block));
@@ -189,14 +182,8 @@ public:
     void* pData;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 static inline void HeapFree(void* memory) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class BGSModelMaterialSwap {
@@ -337,18 +324,11 @@ void BGSDestructibleObjectForm_InitializeDataComponent(BGSDestructibleObjectForm
 // @f4 0x1401395d0  shared/formcomponents/BGSDestructibleObjectForm.cpp:198
 namespace ns_BGSDestructibleObjectForm_ClearDataComponent {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void DestructibleObjectData_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BGSDestructibleObjectForm_ClearDataComponent(BGSDestructibleObjectForm* self) {
@@ -365,12 +345,6 @@ void BGSDestructibleObjectForm_ClearDataComponent(BGSDestructibleObjectForm* sel
 
 // @f4 0x140139950  shared/formcomponents/BGSDestructibleObjectForm.cpp:2083
 namespace ns_BGSDestructibleObjectForm_CopyComponent {
-// MemoryManager bootstrap state and the shared allocator buffer.  src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* pBuffer, unsigned int* pFence);                       // MemoryManager::UpdateInitState
-void* MemoryManager_Allocate(void* pBuffer, size_t uiSize, unsigned int uiAlign, bool bZeroed); // MemoryManager::Allocate
-void MemoryManager_Deallocate(void* pBuffer, void* pBlock, bool bAligned);                // MemoryManager::Deallocate
 void BSFixedString_dtor(void* pSelf);                                              // BSFixedString::~BSFixedString
 void DestructibleObjectData_dtor(void* pSelf);                                              // DestructibleObjectData::~DestructibleObjectData
 void** BGSDestructibleObjectForm_AllocateStages(void* pSelf, unsigned __int8 ucCount);                   // BGSDestructibleObjectForm::AllocateStages
@@ -431,9 +405,7 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* apCopyFC)
     {
         if (this->pData == nullptr)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            DestructibleObjectData* pData = (DestructibleObjectData*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
+            DestructibleObjectData* pData = (DestructibleObjectData*)MemoryManager::Instance().Allocate(0x28, 0, false);
             if (pData != nullptr)
             {
                 pData->iHealth = 0;
@@ -460,15 +432,11 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* apCopyFC)
                     if (pStage->pReplacementModel != nullptr)
                         delete pStage->pReplacementModel;
                     BSFixedString_dtor(&pStage->cSequenceName);
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pStage, false);
+                    MemoryManager::Instance().Deallocate(pStage, false);
                 }
             }
             DestructibleObjectStage** ppStages = this->pData->pStagesArray;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ppStages, false);
+            MemoryManager::Instance().Deallocate(ppStages, false);
             this->pData->pStagesArray = nullptr;
         }
 
@@ -493,9 +461,7 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* apCopyFC)
         if (pOldData != nullptr)
         {
             DestructibleObjectData_dtor(pOldData);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pOldData, false);
+            MemoryManager::Instance().Deallocate(pOldData, false);
         }
         this->pData = nullptr;
     }
@@ -591,16 +557,6 @@ void BGSDestructibleObjectForm::SortStages()
 
 // @f4 0x14013a090  shared/formcomponents/BGSDestructibleObjectForm.cpp:2379
 namespace ns_BGSDestructibleObjectForm_AddStage {
-// Engine heap; the state word reaches 2 once it is set up.
-struct MemoryManager
-{
-    void UpdateInitState(int* initState);              // finishes setting the heap up
-    void Deallocate(void* block, bool aligned);  // frees a block
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int           MemoryManager_Instance_uiinitFence;
-
 struct DestructibleObjectStage
 {
     uint8_t cModelDamageStage;
@@ -628,28 +584,25 @@ struct BGSDestructibleObjectForm
 void BGSDestructibleObjectForm::BGSDestructibleObjectForm_AddStage(DestructibleObjectStage* apNewStage)
 {
     uint8_t cnewStagesCount = pData->cNumStages + 1;
-    DestructibleObjectStage** newItems = BGSDestructibleObjectForm_AllocateStages(cnewStagesCount);
+    DestructibleObjectStage** pnewStages = BGSDestructibleObjectForm_AllocateStages(cnewStagesCount);
 
-    uint32_t written = 0;
-    bool inserted = false;
+    uint32_t uinewStageCounter = 0;
+    bool binserted = false;
     for (uint32_t index = 0; index < pData->cNumStages; ++index) {
-        if (apNewStage->cHealthPercentage > pData->pStagesArray[index]->cHealthPercentage && !inserted) {
-            newItems[written++] = apNewStage;
-            inserted = true;
+        if (apNewStage->cHealthPercentage > pData->pStagesArray[index]->cHealthPercentage && !binserted) {
+            pnewStages[uinewStageCounter++] = apNewStage;
+            binserted = true;
         }
-        newItems[written++] = pData->pStagesArray[index];
+        pnewStages[uinewStageCounter++] = pData->pStagesArray[index];
     }
-    if (!inserted) {
-        newItems[written] = apNewStage;
+    if (!binserted) {
+        pnewStages[uinewStageCounter] = apNewStage;
     }
 
     DestructibleObjectStage** oldItems = pData->pStagesArray;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(oldItems, false);
+    MemoryManager::Instance().Deallocate(oldItems, false);
     pData->cNumStages = cnewStagesCount;
-    pData->pStagesArray = newItems;
+    pData->pStagesArray = pnewStages;
 }
 }   // namespace ns_BGSDestructibleObjectForm_AddStage
 
@@ -700,28 +653,6 @@ public:
     DestructibleObjectStage** pStagesArray;      // 0x08
 };
 
-extern "C"
-{
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
-class MemoryManager
-{
-public:
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* apMemory, bool abUnk);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apuiFence);
-};
-
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
@@ -757,13 +688,13 @@ void BGSDestructibleObjectForm::RemoveStage(unsigned int aiIndex)
                 if (pStage->pReplacementModel)
                     pStage->pReplacementModel->Destroy(1);
                 pStage->cSequenceName.~BSFixedString();
-                MemoryManager::GetSingleton()->Deallocate(pStage, false);
+                MemoryManager::Instance().Deallocate(pStage, false);
             }
         }
     }
 
     DestructibleObjectStage** ppOldStages = this->pData->pStagesArray;
-    MemoryManager::GetSingleton()->Deallocate(ppOldStages, false);
+    MemoryManager::Instance().Deallocate(ppOldStages, false);
     this->pData->cNumStages = cnewStagesCount;
     this->pData->pStagesArray = pnewStages;
 }
@@ -794,10 +725,8 @@ uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 {
     BGSDestructibleObjectForm* pdestruct = BGSDestructibleObjectForm_GetDestructionForm();
     if (pdestruct != 0) {
-        DestructibleObjectData* value2 = pdestruct->pData;
-        if (value2 != 0) {
-            const uint32_t value3 = value2->iHealth;
-            return value3;
+        if (pdestruct->pData != 0) {
+            return pdestruct->pData->iHealth;
         }
         return 0;
     }
@@ -973,7 +902,7 @@ public:
     virtual void unknown000();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
-    virtual float ClearDataComponent(uint64_t value);
+    virtual float GetBaseActorValue(uint64_t value);
 };
 
 struct TESObjectREFR
@@ -1000,7 +929,7 @@ int64_t BGSDestructibleObjectForm_GetMaxHealth(BGSDestructibleObjectForm* contex
         if (selected != NULL)
         {
             Manager* manager = BSTSingletonImplicit_ActorValue_QInstance();
-            return (int64_t)selected->unknown058.ClearDataComponent(manager->unknown0d8);
+            return (int64_t)selected->unknown058.GetBaseActorValue(manager->unknown0d8);
         }
     }
     return *context->pData;
@@ -1467,13 +1396,9 @@ struct QueuedFile
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char Destructible_PreloadedModelLock[];
 extern "C" __declspec(dllimport) void* __stdcall EnterCriticalSection(void*);
 void* BGSDestructibleObjectForm_QueueFiles(BGSDestructibleObjectForm*, void*, int, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 Object3* QueuedFile_ctor(void*, int, int, unsigned char);
 int QueuedFile_GetChildCount(void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
@@ -1485,16 +1410,11 @@ void BGSDestructibleObjectForm::PreloadReplacementModels(TESBoundObject* apObjec
         EnterCriticalSection(Destructible_PreloadedModelLock);
         if (pData->spPreloadedReplacementModels == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
+            void* memory = MemoryManager::Instance().Allocate(0 + 0x60, 0, false);
+            Object3* value5 = (Object3*)memory;
+            if (memory != 0)
             {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x60, 0, 0);
-            Object3* value5 = (Object3*)result3;
-            if (result3 != 0)
-            {
-                Object3* result4 = QueuedFile_ctor(result3, 0 + 5, 0, 1);
-                value5 = result4;
+                value5 = QueuedFile_ctor(memory, 0 + 5, 0, 1);
             }
             if ((void*)pData->spPreloadedReplacementModels != value5)
             {
@@ -1503,10 +1423,10 @@ void BGSDestructibleObjectForm::PreloadReplacementModels(TESBoundObject* apObjec
                 if (value5 != 0)
                 {
                     void* pData2 = pData;
-                    void* value7 = pData->spPreloadedReplacementModels;
+                    void* preloadedReplacementModels = pData->spPreloadedReplacementModels;
                     _InterlockedIncrement((long*)&value5->m30);
                     value8 = (DestructibleObjectData*)pData2;
-                    value9 = (QueuedFile*)value7;
+                    value9 = (QueuedFile*)preloadedReplacementModels;
                 }
                 value8->spPreloadedReplacementModels = (QueuedFile*)value5;
                 if (value9 != 0)
@@ -1651,11 +1571,6 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(uint8_t acCur
 namespace ns_BGSDestructibleObjectForm_ClearStages {
 // The manager's singleton storage and its initialisation state.
 // src: reasoned name (the object passed to every allocation in this unit)
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-
-// Finishes the manager's one-time initialisation.  src: traced callee
-extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
 
 // A pooled block header: a flag byte, then the payload pointer.  src: PDB 1.10.155 (name)
 struct DestructibleObjectData {
@@ -1682,10 +1597,7 @@ void BGSDestructibleObjectForm::ClearStages()
     pData->cNumStages = 0;
     void* payload = pData->pStagesArray;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(payload, false);
+    MemoryManager::Instance().Deallocate(payload, false);
     pData->pStagesArray = NULL;
 }
 }   // namespace ns_BGSDestructibleObjectForm_ClearStages
@@ -2528,10 +2440,6 @@ void NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntyp
 void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTMap_vftable_uint[];
 extern const void* const NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTMapBSPointerHandleTESObjectREFRBSUntypedPointerHandle215UnsignedInt; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTMapBSPointerHandleTESObjectREFRBSUntypedPointerHandle215UnsignedInt(void* object, uint32_t flags) {
@@ -2541,10 +2449,7 @@ void* DeleteNiTMapBSPointerHandleTESObjectREFRBSUntypedPointerHandle215UnsignedI
     NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2558,14 +2463,8 @@ template <class Object, class Handle> class BSPointerHandle;
 template <class Key, class Value> class NiTMapItem;
 template <class Item> class DFALL;
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(void* map);
 void NiFree_NiMemoryDefines(void* buckets);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 template <class Allocator, class Key, class Value>
 class NiTMapBase
@@ -2592,9 +2491,7 @@ ReferenceMap* NiTMapBase_scalar_deleting_dtor_BSPointerHandle(ReferenceMap* map,
     map->ReferenceMap::~ReferenceMap();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, map, false);
+        MemoryManager::Instance().Deallocate(map, false);
     }
     return map;
 }
@@ -2607,11 +2504,7 @@ namespace ns_BGSDestructibleObjectForm_scalar_deleting_dtor {
 extern "C" {
     extern char BGSDestructibleObjectForm_vftable[];
     extern char BaseFormComponent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void BGSDestructibleObjectForm_ClearDataComponent(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct BGSDestructibleObjectForm_scalar_deleting_dtor {
@@ -2626,29 +2519,20 @@ BGSDestructibleObjectForm_scalar_deleting_dtor::BGSDestructibleObjectForm_scalar
     BGSDestructibleObjectForm_ClearDataComponent(this);
     vptr = BaseFormComponent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_BGSDestructibleObjectForm_scalar_deleting_dtor
 
 // @f4 0x14013e590
 namespace ns_DestructibleObjectData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void DestructibleObjectData_dtor(void* object);
 
 void* DestructibleObjectData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     DestructibleObjectData_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2671,10 +2555,6 @@ struct BGSModelMaterialSwap
     virtual ~BGSModelMaterialSwap();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 void* DestructibleObjectStage_scalar_deleting_dtor(DestructibleObjectStage* apArg1, int apArg2)
@@ -2686,11 +2566,7 @@ void* DestructibleObjectStage_scalar_deleting_dtor(DestructibleObjectStage* apAr
     BSFixedString_dtor(&apArg1->cSequenceName);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2742,11 +2618,6 @@ void NiTMapBase_ClearValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerH
 
 // @f4 0x14013e810  shared/formcomponents/BGSDestructibleObjectForm.h:338
 namespace ns_BGSDestructibleObjectForm_CreateData {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 class QueuedFile;
 struct DestructibleObjectData
 {
@@ -2754,9 +2625,7 @@ struct DestructibleObjectData
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     uint32_t iHealth;         // 0x00
@@ -2785,27 +2654,14 @@ void BGSDestructibleObjectForm::BGSDestructibleObjectForm_CreateData()
 
 // @f4 0x14013e890  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_Deallocate_uint {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 void DFALL_Deallocate_uint(void*, void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }   // namespace ns_DFALL_Deallocate_uint
 
 // @f4 0x14013e8d0  gamebryo/corelibs/nimain/nitmap.inl:33
 namespace ns_NiTMap_DeleteItem_uint {
-struct MemoryManager;
 struct AllocationOwner;
 
 struct NiTMapItem
@@ -2815,18 +2671,10 @@ struct NiTMapItem
     uint32_t m_val;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 void NiTMap_DeleteItem_uint(AllocationOwner*, NiTMapItem* pkItem)
 {
     pkItem->m_val = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkItem, false);
+    return MemoryManager::Instance().Deallocate(pkItem, false);
 }
 }   // namespace ns_NiTMap_DeleteItem_uint
 
@@ -3114,7 +2962,6 @@ bool NiTMapBase::NiTMapBase_RemoveAt_DFALL(const BSPointerHandle_TESObjectREFR& 
 
 // @f4 0x14013f040  shared/formcomponents/BGSDestructibleObjectForm.h:339
 namespace ns_BGSDestructibleObjectForm_RemoveData {
-struct MemoryManager;
 struct DestructibleObjectData;
 
 struct BGSDestructibleObjectForm
@@ -3124,18 +2971,11 @@ struct BGSDestructibleObjectForm
     void RemoveData();
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void DestructibleObjectData_dtor(DestructibleObjectData* record);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 inline void FreeRecordMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 void BGSDestructibleObjectForm::RemoveData()

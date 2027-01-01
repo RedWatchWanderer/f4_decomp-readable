@@ -468,21 +468,21 @@ void BGSProcedurePatrol::ProcessHigh(BGSProcessContext &arContext) const {
           bool brepeatableC = GetParamBool(arContext, 2);
           float fRadiusPadding = fAIPatrolHysteresisWidth_uValue_str;
           BGSAIWorldLocationRefRadius tempDest(spref, rexecState->GetPatrolPointRadius() + fRadiusPadding, 180.0f);
-          bool bTravel = true;
+          bool bstartTravelToRef = true;
           if (spref && tempDest.IsRefAt(ractor)) {
             if (!rexecState->spBuildingNextPathQueue) {
               CreateQueueAndBuildPathToNextAndPathToFuture(arContext, brepeatableC);
-              bTravel = rexecState->IsBuildQueueEmpty();
+              bstartTravelToRef = rexecState->IsBuildQueueEmpty();
             } else if (UpdateBuildQueue(arContext, *spref, brepeatableC) && !rexecState->spNextPath) {
-              bTravel = false;
+              bstartTravelToRef = false;
             }
-            if (bTravel && !rexecState->spNextPath && ShouldPathThroughReference(arContext, *spref)) {
+            if (bstartTravelToRef && !rexecState->spNextPath && ShouldPathThroughReference(arContext, *spref)) {
               rexecState->pPatrolData->SetNextReferenceForPatrol(brepeatableC, true);
               BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                   ppatrolData->GetCurrentReference(), spref);
             }
           }
-          if (bTravel) {
+          if (bstartTravelToRef) {
             if (rexecState->spNextPath) {
               StartUsingQueuedBuiltPath(arContext, brideHorse);
               ClearBuildQueueAndRequests(arContext);
@@ -1962,9 +1962,6 @@ public:
     PatrolActorPackageData();
 };
 
-extern "C" void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" __declspec(thread) unsigned int etMemContextS;
 
 class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState> {
@@ -2006,9 +2003,7 @@ BGSProcedurePatrolExecState::BGSProcedurePatrolExecState()
     struct Saved { unsigned int value; } saved;
     saved.value = etMemContextS;
     etMemContextS = 0x70;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* raw = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(0x40, 0, false);
+    void* raw = MemoryManager::Instance().Allocate(0x40, 0, false);
     PatrolActorPackageData* data = nullptr;
     if (raw)
         data = new (raw) PatrolActorPackageData();

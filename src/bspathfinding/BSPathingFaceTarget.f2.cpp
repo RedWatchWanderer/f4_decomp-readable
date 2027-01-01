@@ -82,13 +82,13 @@ void BSPathingFaceTarget::ComputeTargetAngle(const NiPoint3A &arSourceLocationC,
             }
             const unsigned &type = eType;
             if (type == FacePoint) {
-                float pitch = -NiASin(vec.z / length);
+                float fangleC = -NiASin(vec.z / length);
                 if (abAllowRoll) {
-                    arRetAngle.x = fabsf(cosf(fsourceZOffsetC)) * pitch;
-                    arRetAngle.y = fabsf(sinf(fsourceZOffsetC)) * pitch;
+                    arRetAngle.x = fabsf(cosf(fsourceZOffsetC)) * fangleC;
+                    arRetAngle.y = fabsf(sinf(fsourceZOffsetC)) * fangleC;
                     BSWrap(arRetAngle.y, -3.14159265f, pi);
                 } else {
-                    arRetAngle.x = pitch;
+                    arRetAngle.x = fangleC;
                 }
                 BSWrap(arRetAngle.x, -3.14159265f, pi);
             }

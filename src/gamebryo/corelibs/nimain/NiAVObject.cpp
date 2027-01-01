@@ -45,6 +45,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiUpdateData.h"
 #include "layout/NiPointer_NiCollisionObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141ba3730  gamebryo/corelibs/nimain/NiAVObject.cpp:442
 // src: PC_PDB_2019 0x141ba3730 (declaration types; members are read and written at byte offsets)
@@ -248,7 +249,7 @@ struct Target_141ba3950 : NiRefObject_141ba3950
     virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36();
     virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot40(); virtual void Slot41();
     virtual void Slot42();
-    virtual void Apply(uint32_t value, uint32_t flag);
+    virtual void Convert(uint32_t value, uint32_t flag);
 };
 
 struct Node_141ba3950
@@ -284,7 +285,7 @@ void Obj_141ba3950::NiAVObject_LinkObject(Node_141ba3950* src)
             old->DeleteThis();
     }
     if (m_spCollisionObject)
-        m_spCollisionObject->Apply(src->m_uiNifFileVersion, 0);
+        m_spCollisionObject->Convert(src->m_uiNifFileVersion, 0);
 }
 
 // @f4 0x141ba39d0  gamebryo/corelibs/nimain/NiAVObject.cpp:549
@@ -583,16 +584,13 @@ void NiAVObject_SetAppCulled(NiAVObject* apArg1, bool bAppCulled)
         (*(__int64*)&apArg1->m108) |= 0x20000000;
         if ((&apArg1->m_pkParent)[0] != 0)
         {
-            void* value4 = apArg1->m_pkParent;
-            Object2* cur = (Object2*)value4;
-            unsigned __int64 value6;
+            Object2* cur = (Object2*)apArg1->m_pkParent;
             do
             {
                 if (((uint8_t)(cur->m108 >> 29) & 1) != 0)
                 {
                     return;
                 }
-                value6 = cur->m108 >> 0x1d;
                 cur->m108 |= 0x20000000;
                 cur = (Object2*)cur->m28;
             } while (cur != 0);
@@ -1920,11 +1918,11 @@ public:
 // whether any controller has flag 0x100 set).
 bool NiObjectNET::HasControllerWithFlag100() const
 {
-    bool found = false;
-    for (NiTimeController* pcontroller = m_spControllers; pcontroller && !found; pcontroller = pcontroller->m_spNext) {
-        found = (pcontroller->m_uFlags & 0x100) != 0;
+    bool bupdateNode = false;
+    for (NiTimeController* pcontroller = m_spControllers; pcontroller && !bupdateNode; pcontroller = pcontroller->m_spNext) {
+        bupdateNode = (pcontroller->m_uFlags & 0x100) != 0;
     }
-    return found;
+    return bupdateNode;
 }
 }   // namespace ns_NiAVObject_ShouldMandatoryUpdate
 
@@ -1962,10 +1960,6 @@ extern "C" bool NiAVObject_HasTransformController(Node_141ba4990* self)
 }
 
 // @f4 0x141ba4a10
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiAVObject_dtor(void*, int);
 
 void* NiAVObject_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1973,11 +1967,7 @@ void* NiAVObject_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiAVObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

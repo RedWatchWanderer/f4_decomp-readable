@@ -5,16 +5,16 @@
 // @f4 0x1416dc4c0  Havok/common/base/system/io/writer/hkStreamWriter.cpp:12
 namespace ns_hkStreamWriter_seekTellSupported {
 // src: PC_PDB_2019 0x1416dc4c0
-// hkStreamWriter::isBuffered - reports false by default.
+// hkStreamWriter::seekTellSupported - reports false by default.
 
 
 class hkStreamWriter
 {
 public:
-	virtual hkBool isBuffered() const;
+	virtual hkBool seekTellSupported() const;
 };
 
-hkBool hkStreamWriter::isBuffered() const
+hkBool hkStreamWriter::seekTellSupported() const
 {
 	return hkBool(false);
 }

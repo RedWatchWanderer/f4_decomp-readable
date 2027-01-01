@@ -180,24 +180,23 @@ void NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
 {
     NiMeshPSysData* pNiMeshPSysData = reinterpret_cast<NiMeshPSysData*>(pkDest);
     NiPSysData_CopyMembers();
-    const uint64_t value291 = reinterpret_cast<NiMeshPSysData*>(self)->m_spParticleMeshes;
-    const uint64_t callResult421 = reinterpret_cast<NiNode*>(value291)->CreateClone(kCloning);
-    const uint64_t value481 = pNiMeshPSysData->m_spParticleMeshes;
-    if (value481 != callResult421) {
+    const uint64_t particleMeshes =reinterpret_cast<NiMeshPSysData*>(self)->m_spParticleMeshes;
+    const uint64_t callResult421 = reinterpret_cast<NiNode*>(particleMeshes)->CreateClone(kCloning);
+    const uint64_t oldParticleMeshes = pNiMeshPSysData->m_spParticleMeshes;
+    if (oldParticleMeshes != callResult421) {
         if (callResult421 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult421)->value);
         }
         pNiMeshPSysData->m_spParticleMeshes = callResult421;
-        if (value481 != 0) {
-            const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
+        if (oldParticleMeshes != 0) {
+            const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldParticleMeshes)->value));
             if (atomicValue811 == 0) {
-                const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value481);
-                reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldParticleMeshes)->DeleteThis();
             }
         }
     }
-    const uint8_t value931 = reinterpret_cast<NiMeshPSysData*>(self)->m_bFillPoolsOnLoad;
-    pNiMeshPSysData->m_bFillPoolsOnLoad = static_cast<uint8_t>(static_cast<uint32_t>(value931));
+    const uint8_t fillPoolsOnLoad =reinterpret_cast<NiMeshPSysData*>(self)->m_bFillPoolsOnLoad;
+    pNiMeshPSysData->m_bFillPoolsOnLoad = static_cast<uint8_t>(static_cast<uint32_t>(fillPoolsOnLoad));
 }
 }   // namespace ns_NiMeshPSysData_CopyMembers
 
@@ -207,17 +206,10 @@ class NiMeshPSysData;
 class NiStream;
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-
 class NiMemObject {
 public:
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -357,23 +349,22 @@ void NiMeshPSysData_LinkObject(NiMeshPSysData* self, uint64_t kStream)
 {
     NiPSysData_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
-    NiNode* value291 = self->m_spParticleMeshes.m_pObject;
-    if (reinterpret_cast<uint64_t>(value291) == callResult241) {
+    NiNode* oldParticleMeshes = self->m_spParticleMeshes.m_pObject;
+    if (reinterpret_cast<uint64_t>(oldParticleMeshes) == callResult241) {
         return;
     } else {
         if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         self->m_spParticleMeshes.m_pObject = reinterpret_cast<NiNode*>(callResult241);
-        if (value291 == 0) {
+        if (oldParticleMeshes == 0) {
             return;
         } else {
-            const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
+            const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldParticleMeshes)->value));
             if (atomicValue621 != 0) {
                 return;
             } else {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
-                reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldParticleMeshes)->DeleteThis();
                 return;
             }
         }
@@ -696,8 +687,8 @@ void ResetMeshes(NiMeshPSysData* data)
 // @f4 0x141c66d50  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:170
 uint64_t NiMeshPSysData_GetPool(uint64_t self, uint64_t auiPool)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0xd2);
-    if (!(static_cast<uint32_t>(auiPool) >= static_cast<uint32_t>(value1))) {
+    const uint16_t poolsSize = *reinterpret_cast<const uint16_t*>(self + 0xd2);
+    if (!(static_cast<uint32_t>(auiPool) >= static_cast<uint32_t>(poolsSize))) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xc8);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiPool)) * 8));
         return value3;
@@ -875,9 +866,6 @@ NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject__ptr* ConstructNiTPrimitiv
 
 // @f4 0x141c671b0
 namespace ns_NiTArray_scalar_deleting_dtor_NiTObjectArray {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiTObjectArray;
 
 struct NiTArray {
@@ -886,8 +874,6 @@ struct NiTArray {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_scalar_deleting_dtor_NiTObjectArray(NiTArray* self, uint32_t flags)
@@ -897,12 +883,7 @@ void* NiTArray_scalar_deleting_dtor_NiTObjectArray(NiTArray* self, uint32_t flag
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -915,15 +896,9 @@ namespace ns_NiTPrimitiveArray_scalar_deleting_dtor_NiTObjectArray {
 // virtual slot 0 of the array vtable // src: PDB 1.10.155 (NiMeshPSysData.obj)
 
 extern const unsigned char NiTArray_vftable_NiTObjectArray[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // _NiFree // src: PDB 1.10.155
 void NiFree_NiMemoryDefines(void* pMem);
-// MemoryManager::UpdateInitState // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned int* uiinitFence);
-// MemoryManager::Deallocate // src: PDB 1.10.155
-void MemoryManager_Deallocate(unsigned char* cbuffer, void* pMem, int a3);
 
 // NiTObjectArray<NiPointer<NiAVObject>>: one block of the mesh particle-system pool // src: PDB 1.10.155
 class NiTObjectArray_NiPointerNiAVObject;
@@ -940,10 +915,7 @@ void* NiTPrimitiveArray_scalar_deleting_dtor_NiTObjectArray(NiTPrimitiveArray_Ni
     pThis->__vftable = NiTArray_vftable_NiTObjectArray;
     NiFree_NiMemoryDefines(pThis->m_pBase);
     if ((a2 & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pThis, 0);
+        MemoryManager::Instance().Deallocate(pThis, false);
     }
     return pThis;
 }
@@ -952,8 +924,6 @@ void* NiTPrimitiveArray_scalar_deleting_dtor_NiTObjectArray(NiTPrimitiveArray_Ni
 // @f4 0x141c67290
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiMeshPSysData_dtor(void*, int);
 
 void* NiMeshPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -961,11 +931,7 @@ void* NiMeshPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiMeshPSysData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

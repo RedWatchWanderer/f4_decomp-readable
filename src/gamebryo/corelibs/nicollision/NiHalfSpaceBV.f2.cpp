@@ -611,13 +611,13 @@ bool FindHalfSpaceHalfSpaceContact(float fTime, const CollisionHalfSpace& kABV0,
     const CollisionPlane& b = kABV1.plane;
     float fDot = a.normal.Dot(b.normal);
     if (fDot > -0.999999f) {
-        float inverse = 1.0f / (1.0f - fDot * fDot);
-        float fU0 = (a.constant - fDot * b.constant) * inverse;
-        float weightB = (b.constant - fDot * a.constant) * inverse;
+        float fFactor = 1.0f / (1.0f - fDot * fDot);
+        float fU0 = (a.constant - fDot * b.constant) * fFactor;
+        float fU1 = (b.constant - fDot * a.constant) * fFactor;
         fIntrTime = 0.0f;
         kIntrPt = a.normal;
         kIntrPt *= fU0;
-        kIntrPt += b.normal * weightB;
+        kIntrPt += b.normal * fU1;
         if (bCalcNormals) {
             kNormal0 = a.normal;
             kNormal0 *= -1.0f;

@@ -6,6 +6,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 #include "types/NiPSysEmitterPlanarAngleVarCtlr.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c714e0  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:61
 namespace ns_NiPSysEmitterPlanarAngleVarCtlr_CreateClone {
@@ -14,13 +15,9 @@ namespace ns_NiPSysEmitterPlanarAngleVarCtlr_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterPlanarAngleVarCtlr_vftable;  // NiPSysEmitterPlanarAngleVarCtlr vtable
 
 
@@ -40,9 +37,7 @@ struct NiPSysEmitterPlanarAngleVarCtlr
 NiObject* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(NiPSysEmitterPlanarAngleVarCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterPlanarAngleVarCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysEmitterPlanarAngleVarCtlr), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysEmitterPlanarAngleVarCtlr), 0, false);
 	NiPSysEmitterPlanarAngleVarCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -89,11 +84,11 @@ void NiPSysEmitterPlanarAngleVarCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c71600  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysEmitterPlanarAngleVarCtlr_IsEqual(void)
+bool NiPSysEmitterPlanarAngleVarCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c716c0  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:25
@@ -268,10 +263,6 @@ void NiPSysEmitterPlanarAngleVarCtlr_dtor(void)
 }
 
 // @f4 0x141c71800
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
 void* NiPSysEmitterPlanarAngleVarCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -279,11 +270,7 @@ void* NiPSysEmitterPlanarAngleVarCtlr_scalar_deleting_dtor(void* apArg1, int apA
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

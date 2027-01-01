@@ -146,9 +146,8 @@ void CursorMenu_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = CursorMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = CursorMenu_vftable_BSInputEventUser;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-    if (value1 != 0) {
-        MenuCursor_UnregisterCursor(value1);
+    if (BSTSingletonSDMBase_pinstanceS_MenuCursor != 0) {
+        MenuCursor_UnregisterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     }
     char* value4 = reinterpret_cast<char*&>(reinterpret_cast<CursorMenu*>(self)->pCursor_mc);
     if (value4 != 0) {
@@ -358,25 +357,20 @@ extern uint32_t UserEvents_QCursor_local_static_guard;
 void CursorMenu_RefreshInputContext()
 {
     for (;;) {
-        char* value1 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-        uint8_t result2 = ControlMap_PopInputContext(value1, ::UserEvents::ICI_CURSOR);
+        uint8_t result2 = ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, ::UserEvents::ICI_CURSOR);
         if (result2 == 0) {
             break;
         }
         continue;
     }
-    uint32_t value3 = UserEvents_QCursor_local_static_guard;
-    if ((value3 & 1) == 0) {
-        uint32_t value4 = value3 | 1;
-        UserEvents_QCursor_local_static_guard = value4;
+    if ((UserEvents_QCursor_local_static_guard & 1) == 0) {
+        UserEvents_QCursor_local_static_guard = UserEvents_QCursor_local_static_guard | 1;
         BSFixedString_ctor_char(UserEvents_QCursor_CursorStr, "Cursor");
         atexit_atonexit(atexit_UserEvents_QCursor_CursorStr);
     }
-    char* value8 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-    uint8_t result9 = ControlMap_IsEventDefined(value8, UserEvents_QCursor_CursorStr);
+    uint8_t result9 = ControlMap_IsEventDefined(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents_QCursor_CursorStr);
     if (result9 == 0) {
-        char* value10 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-        ControlMap_PushInputContext(value10, ::UserEvents::ICI_CURSOR);
+        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, ::UserEvents::ICI_CURSOR);
     }
 }
 

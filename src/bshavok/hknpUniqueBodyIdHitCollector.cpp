@@ -44,19 +44,19 @@ void hknpAllHitsCollector_addHit(hknpUniqueBodyIdHitCollector* container);
 void hknpUniqueBodyIdHitCollector_addHit(hknpUniqueBodyIdHitCollector* container, Query* arHit)
 {
     int64_t count = container->m_hits_m_size;
-    bool found = false;
+    bool bbodyFound = false;
     int64_t i = 0;
     if (count > 0)
     {
         do
         {
-            if (found)
+            if (bbodyFound)
                 return;
-            found = container->m_hits_m_data[i].m_hitBodyInfo_m_bodyId == arHit->m_hitBodyInfo_m_bodyId;
+            bbodyFound = container->m_hits_m_data[i].m_hitBodyInfo_m_bodyId == arHit->m_hitBodyInfo_m_bodyId;
             ++i;
         } while (i < count);
     }
-    if (!found)
+    if (!bbodyFound)
         hknpAllHitsCollector_addHit(container);
 }
 }   // namespace ns_hknpUniqueBodyIdHitCollector_addHit
@@ -537,8 +537,8 @@ void* hknpClosestUniqueBodyIdHitCollector_scalar_deleting_dtor(void* apArg1, int
     hknpUniqueBodyIdHitCollector_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0 && apArg1 != 0)
     {
-        Object* result2 = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        result2->m58->blockFree(apArg1, 0x410);
+        Object* memoryRouter = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        memoryRouter->m58->blockFree(apArg1, 0x410);
     }
     return apArg1;
 }

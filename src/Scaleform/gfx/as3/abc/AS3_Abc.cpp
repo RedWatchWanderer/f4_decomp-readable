@@ -684,8 +684,8 @@ void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(layout::Abc_MethodBodyTable* sel
 {
   uint64_t *value2;
 
-  uint64_t value1 = self->Info.Data.Size;
-  for (uint64_t index = 0; index < value1; ++index) {
+  uint64_t size = self->Info.Data.Size;
+  for (uint64_t index = 0; index < size; ++index) {
     value2 = *(uint64_t **)(reinterpret_cast<int64_t>(self->Info.Data.Data) + index * 8);
     if (value2 != nullptr) {
       Scaleform_Memory_pGlobalHeap->Free((void *)value2[8]);

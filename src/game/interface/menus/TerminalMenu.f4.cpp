@@ -34,26 +34,6 @@
 
 // @f4 0x140bc6dd0  game/interface/menus/TerminalMenu.cpp:1326
 namespace ns_TerminalMenu_ctor {
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(uint64_t size, uint32_t alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-};
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(void* base);
 
@@ -224,7 +204,7 @@ public:
     TerminalRunResultsCallback() : terminalHandle(0xFFFFFFFF), menu(nullptr) {}
     virtual ~TerminalRunResultsCallback();
 
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     uint32_t terminalHandle;  // 10
     void* menu;               // 18
@@ -1266,29 +1246,18 @@ public:
         void* buffer;
     };
 
-    static MemoryManager& Instance();
     void Deallocate(void* memory, bool aligned);
 
 protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class DynamicMemoryManagementPol {
 public:
     static void Free(void* memory)
     {
         if (memory)
-            MemoryManager::Instance().Deallocate(memory, false);
+            ::MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 

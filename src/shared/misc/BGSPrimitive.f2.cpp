@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "types/BSFadeNode.h"
 #include "types/BSMultiBoundShape.h"
+#include "MemoryManager.h"
 
 // @f4 0x1401bbf60  shared/misc/BGSPrimitive.cpp:180
 namespace ns_BGSPrimitive_CreateSphere {
@@ -22,29 +23,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton() throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned) throw();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence) throw();
-};
-
-
-
-
 class BGSPrimitiveSphere;
 
 // src: PC_PDB_2019 (BGSPrimitive)
@@ -58,7 +36,7 @@ public:
         SPHERE = 2
     };
 
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) throw();
 
     BGSPrimitive() {}

@@ -162,16 +162,16 @@ struct Entry {
 
 extern Entry* pActionPointsMap[];
 
-void ActionPoints_AdjustActionPoints(int32_t index, float scale, uint32_t a, uint32_t b);
+float ActionPoints_AdjustActionPoints(int32_t index, float scale, uint32_t a, uint32_t b);
 
-void ActionPoints_GetActionPoints(int32_t aeAction, bool abVATS, bool abSpecialAttack)
+float ActionPoints_GetActionPoints(int32_t aeAction, bool abVATS, bool abSpecialAttack)
 {
     float scale = 0.0f;
     if ((uint32_t)aeAction <= ActionPoints::ACTION_SIGHTED_ENTER)
     {
         scale = pActionPointsMap[aeAction]->scale;
     }
-    ActionPoints_AdjustActionPoints(aeAction, scale, abVATS, abSpecialAttack);
+    return ActionPoints_AdjustActionPoints(aeAction, scale, abVATS, abSpecialAttack);
 }
 }   // namespace ns_ActionPoints_GetActionPoints
 

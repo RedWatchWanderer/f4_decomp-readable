@@ -252,20 +252,6 @@ void FileImageSource::Scaleform_Render_FileImageSource_dtor()
 
 // @f4 0x142423430  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:184
 namespace ns_Scaleform_Render_ImageScanlineBufferImpl_dtor {
-namespace Scaleform
-{
-namespace Render
-{
-struct ImageScanlineBufferImpl
-{
-    char pad0[0x10];
-    uint64_t pReadScanline; // +0x10
-    char pad18[0x20];
-    uint8_t BuffersAllocated; // +0x38
-};
-}
-}
-
 class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
@@ -287,13 +273,11 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_ImageScanlineBufferImpl_dtor(uint64_t self)
 {
-    const uint8_t value1 = reinterpret_cast<Scaleform::Render::ImageScanlineBufferImpl*>(self)->BuffersAllocated;
-    if (value1 == 0) {
+    const uint8_t buffersAllocated = *reinterpret_cast<const uint8_t*>(self + 0x38);
+    if (buffersAllocated == 0) {
         return;
     }
-    const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value3 = reinterpret_cast<Scaleform::Render::ImageScanlineBufferImpl*>(self)->pReadScanline;
-    reinterpret_cast<MemoryHeap*>(value2)->Free(value3);
+    reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x10));
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_dtor
 

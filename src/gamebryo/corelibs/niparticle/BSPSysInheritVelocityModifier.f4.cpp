@@ -8,26 +8,10 @@
 #include "NiAVObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiPSysModifier.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c5c6a0  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:96
 namespace ns_BSPSysInheritVelocityModifier_CreateClone {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
-
 extern __declspec(thread) unsigned int etMemContextS;
 class MemoryContext {
 public:
@@ -41,7 +25,7 @@ class BSPSysInheritVelocityModifier : public NiPSysModifier {
 public:
     BSPSysInheritVelocityModifier();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::GetSingleton()->Allocate(n,0,false); }
+    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
     NiAVObject* pEmitter;
     NiPoint3 PreviousPosition;
     NiPoint3 CurrentVelocity;
@@ -66,27 +50,7 @@ NiObject* BSPSysInheritVelocityModifier::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141c5ca10  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:128
 namespace ns_BSPSysInheritVelocityModifier_CreateObject {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -112,7 +76,7 @@ public:
 NiObject* BSPSysInheritVelocityModifier::CreateObject()
 {
     MemoryContextScope context(62);
-    void* memory = GetMemoryManager().Allocate(0x60, 0, false);  // sizeof(BSPSysInheritVelocityModifier)
+    void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);  // sizeof(BSPSysInheritVelocityModifier)
     if (memory) {
         return static_cast<BSPSysInheritVelocityModifier*>(memory)->BSPSysInheritVelocityModifier_ctor();
     }

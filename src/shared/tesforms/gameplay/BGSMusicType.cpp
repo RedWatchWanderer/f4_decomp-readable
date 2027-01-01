@@ -17,6 +17,7 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "layout/BSIMusicType.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -39,7 +40,7 @@ struct BSIMusicTrack
     virtual void ReservedSlot5();
     virtual void ReservedSlot6();
     virtual void ReservedSlot7();
-    virtual MusicStatus GetStatus();
+    virtual MusicStatus GetMusicStatus();
 };
 
 struct BGSMusicType
@@ -72,7 +73,7 @@ void BGSMusicType::BGSMusicType_DoUpdate()
     }
 
     if (status != MusicStopping && status != MusicStopped &&
-        tracks[currentTrack]->GetStatus() == MusicStopped)
+        tracks[currentTrack]->GetMusicStatus() == MusicStopped)
     {
         if ((reinterpret_cast<const uint8_t&>(uiFlags) & repeatFlag) == 0)
         {
@@ -86,7 +87,7 @@ void BGSMusicType::BGSMusicType_DoUpdate()
     }
     else if (status == MusicStopping)
     {
-        status = tracks[currentTrack]->GetStatus();
+        status = tracks[currentTrack]->GetMusicStatus();
     }
 
     tracks[currentTrack]->DoUpdate();
@@ -240,7 +241,7 @@ public:
     virtual void Unk006();
     virtual void Unk007();
     virtual void Unk008();
-    virtual void Run(void* value); // 0x48
+    virtual void DoSetDuckingAttenuation(void* value); // 0x48
 };
 
 // Reasoned: runs the item at the cursor (0x14) when it is in range (items at 0x30, count at 0x40).
@@ -259,7 +260,7 @@ struct BGSMusicType_DoApplyDuckingAttenuation_List
 void BGSMusicType_DoApplyDuckingAttenuation_List::BGSMusicType_DoApplyDuckingAttenuation(void* value)
 {
     if (cursor < count)
-        items[cursor]->Run(value);
+        items[cursor]->DoSetDuckingAttenuation(value);
 }
 
 // @f4 0x1404bb800  shared/tesforms/gameplay/BGSMusicType.cpp:119
@@ -794,7 +795,7 @@ private:
 void BGSMusicType::InitItemImpl() {
     if (!IsInitialized()) {
         uint32_t tmpID = 0;
-        uint32_t retained = 0;
+        uint32_t uitrackIndex = 0;
         uint32_t uibadTracks = 0;
         MusicTrackEntry* entry = nullptr;
         MusicTrackEntry* end;
@@ -810,14 +811,14 @@ void BGSMusicType::InitItemImpl() {
             tmpID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(track));
             if ((!tmpID || (track = ResolveTrack(tmpID))) &&
                 track->GetFormType() == MUST_ID) {
-                tracks[retained].track = track;
-                ++retained;
+                tracks[uitrackIndex].track = track;
+                ++uitrackIndex;
             } else {
                 ++uibadTracks;
             }
         }
         if (uibadTracks)
-            tracks.Remove(retained, uibadTracks);
+            tracks.Remove(uitrackIndex, uibadTracks);
         TESForm_SetInitialized(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
     }
 }
@@ -1101,12 +1102,6 @@ namespace ns_ConcreteFormFactory_BGSMusicType_113_scalar_deleting_dtor {
 // destructor). Unregisters the factory for form type 0x71, runs the factory base teardown, then
 // returns the object to its pool when bit 0 of a_flags asks for it.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
 void IFormFactory_UnregisterFormFactory(unsigned char a_formType);
 void IFormFactory_dtor(void* a_factory);
 
@@ -1130,10 +1125,7 @@ ConcreteFormFactory<T, FORM_TYPE>* ConcreteFormFactory<T, FORM_TYPE>::ConcreteFo
 {
     this->ConcreteFormFactory::~ConcreteFormFactory();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1146,10 +1138,6 @@ namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_scalar_deleting_dto
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSMusicType_113_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfBGSMusicType; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfBGSMusicType(void* object, uint32_t flags) {
@@ -1157,10 +1145,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSMusicType(void* object, uint32_t flags
     IFormFactory_UnregisterFormFactory(113);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1168,13 +1153,6 @@ void* DeleteConcreteObjectFormFactoryOfBGSMusicType(void* object, uint32_t flags
 
 // @f4 0x1404bc2e0
 namespace ns_BGSMusicType_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 struct BGSMusicType
 {
     void BGSMusicType_dtor();
@@ -1186,9 +1164,7 @@ BGSMusicType* BGSMusicType::BGSMusicType_scalar_deleting_dtor(uint32_t flags)
     BGSMusicType_dtor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1196,13 +1172,7 @@ BGSMusicType* BGSMusicType::BGSMusicType_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x1404bc340
 namespace ns_BSIMusicType_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSIMusicType_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSIMusicType_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1210,9 +1180,7 @@ void* BSIMusicType_scalar_deleting_dtor(void* object, uint32_t flags)
     BSIMusicType_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

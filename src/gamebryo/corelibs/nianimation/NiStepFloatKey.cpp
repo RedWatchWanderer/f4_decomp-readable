@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <stdint.h>
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141c50c80  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:23
 namespace ns_NiStepFloatKey_RegisterLoader {
@@ -107,21 +108,13 @@ void NiStepFloatKey_Copy(unsigned* pkNewKey, const unsigned* pkOrigKey)
 }   // namespace ns_NiStepFloatKey_Copy
 
 // @f4 0x141c50fe0  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:77
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void NiStepFloatKey_DeleteArray(void* apArg1)
 {
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        MemoryManager::Instance().Deallocate(rbx, false);
     }
 }
 
@@ -170,10 +163,6 @@ void* NiStepFloatKeyautoloader_ctor(NiStepFloatKeyautoloader* apArg1)
 }   // namespace ns_NiStepFloatKeyautoloader_ctor
 
 // @f4 0x141c51260
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NiStepFloatKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
@@ -181,21 +170,13 @@ void* NiStepFloatKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     {
         if ((apArg2 & 1) != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (void*)((uintptr_t)apArg1 - 4), 0);
+            MemoryManager::Instance().Deallocate((void*)((uintptr_t)apArg1 - 4), false);
         }
         return (void*)((uintptr_t)apArg1 - 4);
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

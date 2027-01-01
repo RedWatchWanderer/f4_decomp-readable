@@ -29,6 +29,7 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 // @f4 0x140aa08d0  game/interface/InventoryUserUIInterface.h:74
 namespace ns_InventoryUserUIInterfaceEntry_AddStackID {
@@ -1112,11 +1113,6 @@ void BSTArray<StackEntry, BSScrapArrayAllocator>::DestructItems(unsigned aiStart
 
 // @f4 0x140aa1be0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MultiActivateManager {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct Cls {
     uint32_t flags;
     uint32_t unk04;
@@ -1152,10 +1148,7 @@ extern "C" void BSTArray_DestructItems_MultiActivateManager(Cls* self, uint32_t 
         }
         void* ptr = elem->unk00;
         if (ptr != nullptr) {
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
             elem->unk00 = nullptr;
         }
         elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) + 0x20);

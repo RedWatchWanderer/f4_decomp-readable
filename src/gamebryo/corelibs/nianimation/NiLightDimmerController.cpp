@@ -145,19 +145,19 @@ void* Create_NiLightDimmerController()
 
 // @f4 0x141c3cb20  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:25
 namespace ns_NiLightDimmerController_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiLightDimmerController.  src: RTTI
 extern const void* const NiLightDimmerController_vftable[];
 
-struct CombatInventoryItem {
+struct NiLightDimmerController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiLightDimmerController_ctor();
+    NiLightDimmerController* NiLightDimmerController_ctor();
 };
 // Base class constructor.
-void NiFloatInterpController_ctor(CombatInventoryItem* item);
+void NiFloatInterpController_ctor(NiLightDimmerController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiLightDimmerController_ctor()
+// src: RTTI - NiLightDimmerController constructor.
+NiLightDimmerController* NiLightDimmerController::NiLightDimmerController_ctor()
 {
     NiFloatInterpController_ctor(this);
     vftable = NiLightDimmerController_vftable;
@@ -323,9 +323,6 @@ void NiFloatInterpController_dtor(NiFloatInterpController* container)
 
 // @f4 0x141c3cce0
 namespace ns_NiLightDimmerController_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -354,9 +351,7 @@ NiLightDimmerController* NiLightDimmerController_scalar_deleting_dtor(NiLightDim
 	NiTimeController_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

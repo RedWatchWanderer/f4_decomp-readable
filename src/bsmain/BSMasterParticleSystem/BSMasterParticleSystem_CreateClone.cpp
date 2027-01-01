@@ -1,10 +1,11 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "MemoryManager.h"
 // src: PC_PDB_2019 0x141cf9cb0
 extern __declspec(thread) int etMemContextS;
 struct MemoryCategory{int old;MemoryCategory():old(etMemContextS){etMemContextS=0x3b;}~MemoryCategory(){etMemContextS=old;}};
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void*MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-inline void*operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}
+struct Heap{void MemoryManager_UpdateInitState(int*);void*MemoryManager_Allocate(size_t,unsigned,bool);};
+inline void*operator new(size_t n){return MemoryManager::Instance().Allocate(n,16,true);}
 class NiCloningProcess;
 class NiObject{public:virtual void slot0();unsigned references;unsigned unk0c;void NiNode_CopyMembers(NiObject*,NiCloningProcess&);};
 class NiTimeController;

@@ -523,21 +523,17 @@ extern uint32_t UserEvents_QCancel_local_static_guard;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool LockpickingMenu_OnButtonEventRelease(char* self, BSFixedString* arEventName)
 {
-    uint32_t value1 = UserEvents_QCancel_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        UserEvents_QCancel_local_static_guard = value2;
+    if ((UserEvents_QCancel_local_static_guard & 1) == 0) {
+        UserEvents_QCancel_local_static_guard = UserEvents_QCancel_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QCancel_CancelStr, "Cancel");
         atexit_atonexit(atexit_UserEvents_QCancel_CancelStr);
     }
-    char* value6 = UserEvents_QCancel_CancelStr;
-    char* value7 = reinterpret_cast<char*&>(arEventName->pData);
-    if (value7 == value6) {
-        char* value8 = uiUnlockDoorDelayTimer;
-        if (value8 == 0) {
-            char* value9 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-            char* result10 = InterfaceStrings_QLockpickingMenu(value6);
-            UIMessageQueue_AddMessage(value9, result10, UIMT_HIDE);
+    char* eventName =reinterpret_cast<char*&>(arEventName->pData);
+    if (eventName == UserEvents_QCancel_CancelStr) {
+        if (uiUnlockDoorDelayTimer == 0) {
+            char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+            char* lockpickingMenuName = InterfaceStrings_QLockpickingMenu(UserEvents_QCancel_CancelStr);
+            UIMessageQueue_AddMessage(uiMessageQueue, lockpickingMenuName, UIMT_HIDE);
             return true;
         }
         return false;
@@ -661,8 +657,7 @@ void LockpickingMenu_ResetLock(LockpickingMenu* self)
     self->bTurningLock = false;
     LockpickingMenu_PlayPickIntroAnimation(value1);
     LockpickingMenu_UpdateAnimations(self);
-    float value4 = self->fPickAngle;
-    LockpickingMenu_RotateLockpickModel(self, value4);
+    LockpickingMenu_RotateLockpickModel(self, self->fPickAngle);
     LockpickingMenu_SendLockInfoToMenu(self);
 }
 }   // namespace ns_LockpickingMenu_ResetLock
@@ -1440,10 +1435,10 @@ struct State
 
 bool BSGraphics_State_GetWideScreen(uint64_t self)
 {
-    const uint32_t value1 = reinterpret_cast<BSGraphics::State*>(self)->uiBackBufferWidth;
-    const uint32_t value2 = reinterpret_cast<BSGraphics::State*>(self)->uiBackBufferHeight;
+    const uint32_t backBufferWidth =reinterpret_cast<BSGraphics::State*>(self)->uiBackBufferWidth;
+    const uint32_t backBufferHeight =reinterpret_cast<BSGraphics::State*>(self)->uiBackBufferHeight;
     const float value3 = 1.3333334f;
-    return (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value1))) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value2)))) > value3;
+    return (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(backBufferWidth))) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(backBufferHeight)))) > value3;
 }
 
 // @f4 0x14129f6b0  bscore/BSTArray.inl:1478

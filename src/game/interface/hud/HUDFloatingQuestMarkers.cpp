@@ -108,8 +108,7 @@ void HUDComponentBase_SetWidgetDisplayEnabled(HUDFloatingQuestMarkers*, unsigned
 HUDFloatingQuestMarkers* HUDFloatingQuestMarkers_ctor(HUDFloatingQuestMarkers* apThis, unsigned __int64 arFlashObject, unsigned __int64 apMemberName)
 {
 	unsigned __int64 fQMModesA = nsHUDModes_QFQMModesA();
-	unsigned __int64 v0 = fQMModesA;
-	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, v0);
+	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, fQMModesA);
 	apThis->pVtable = HUDFloatingQuestMarkers_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDFloatingQuestMarkers_vftable_BSTEventSink;
 	BSTArrayHeapAllocator_ctor(&apThis->FloatingQuestMarkersA);
@@ -561,15 +560,11 @@ uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker
 // @f4 0x140a37890  bsmenu/components/BSGFxDisplayObject.h:72
 namespace ns_BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers {
 // Globals used by the function.
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;            // MemoryManager init fence
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];         // MemoryManager instance
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];   // allocator functor vtable
 extern "C" const unsigned char HUDFloatingQuestMarkers_QuestMarker_vftable_BSGFxDisplayObject[];   // QuestMarker display-object vtable
 extern "C" const unsigned char HUDFloatingQuestMarkers_QuestMarker_vftable_BSTEventSink[];   // QuestMarker event-sink vtable
 
 // Callees.  src: PDB 1.10.155
-void MemoryManager_UpdateInitState(unsigned char* instance, unsigned int* pFence);            // MemoryManager::UpdateInitState
-void* MemoryManager_Allocate(unsigned char* instance, uint32_t size, uint32_t align, bool zeroed);  // MemoryManager::Allocate
 void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject(void* object, void* parent, const void* arInit);           // BSGFxShaderFXTarget::BSGFxShaderFXTarget
 void HUDMarkerData_ctor(void* markerData);                                        // HUDMarkerData::HUDMarkerData
 void BSFixedStringCS_ctor(void* string);                                            // BSFixedStringCS::BSFixedStringCS
@@ -594,10 +589,7 @@ struct QuestMarker {
 // BSGFxDisplayObject::AddChild<...>  src: PDB 1.10.155
 QuestMarker* BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers(void* parent, BSTArray<QuestMarker*, BSTArrayHeapAllocator>* arArray, const void* arInit)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    QuestMarker* marker = (QuestMarker*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xF8, 0, false);
+    QuestMarker* marker = (QuestMarker*)MemoryManager::Instance().Allocate(0xF8, 0, false);
     if (marker != nullptr)
     {
         BSGFxShaderFXTarget_ctor_BSGFxDisplayObject(marker, parent, arInit);
@@ -804,11 +796,6 @@ struct std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker {
     QuestMarker* _Myptr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
 std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker* std_unique_ptr_scalar_deleting_dtor_HUDFloatingQuestMarkers(std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker* holder, uint32_t flags)
@@ -817,10 +804,7 @@ std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker* std_unique_ptr_scalar_deleti
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -828,11 +812,6 @@ std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker* std_unique_ptr_scalar_deleti
 
 // @f4 0x140a37fe0
 namespace ns_HUDFloatingQuestMarkers_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (HUDFloatingQuestMarkers), seen only as the member destroyed at +0xf8.
 struct HUDFloatingQuestMarkers {
     char unk000[0xf8];
@@ -849,10 +828,7 @@ void* HUDFloatingQuestMarkers_scalar_deleting_dtor(HUDFloatingQuestMarkers* obje
     BSTArray_dtor_HUDFloatingQuestMarkers(object->FloatingQuestMarkersA_pBuffer);
     HUDComponentBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -860,11 +836,6 @@ void* HUDFloatingQuestMarkers_scalar_deleting_dtor(HUDFloatingQuestMarkers* obje
 
 // @f4 0x140a38050
 namespace ns_HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (HUDFloatingQuestMarkers::QuestMarker), seen only as the member destroyed at +0xe8.
 struct QuestMarker {
     char unk000[0xe8];
@@ -881,10 +852,7 @@ void* HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor(QuestMarker* obje
     BSFixedStringCS_dtor(object->MajorFrameLabel);
     BSGFxShaderFXTarget_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

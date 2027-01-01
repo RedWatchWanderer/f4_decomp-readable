@@ -27,9 +27,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -75,17 +72,12 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -202,9 +194,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -232,9 +222,6 @@ class HashSetBase
 public:
     template<class CRef>
     void Set(void* pmemAddr, const CRef& key);
-    struct ConstIterator
-    {
-    };
 private:
     struct TableType
     {
@@ -337,13 +324,7 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -658,18 +639,9 @@ namespace ClassTraits
 {
     class Traits;
 }
-struct TypeInfo
-{
-};
-struct ClassInfo
-{
-};
 namespace Abc
 {
     typedef SInt32 SInd;
-    class MiInd
-    {
-    };
     class MbiInd
     {
     };

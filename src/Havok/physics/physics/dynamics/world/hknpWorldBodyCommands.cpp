@@ -1317,9 +1317,8 @@ void hknpWorld::applyBodyLinearImpulse(hknpBodyId bodyId, const void* linearImpu
         }
         auto t1 = (&value5->m68)[0];
         hknpThreadSafetyCheck_acquireWriteAccess(check);
-        __int64 value8 = (__int64)t1;
         auto t3 = (uint8_t*)m_motionManager_m_motions_m_data;
-        Object3* value10 = (Object3*)(t3 + (value8 << 7));
+        Object3* value10 = (Object3*)(t3 + ((__int64)t1 << 7));
         hknpThreadSafetyCheck_releaseWriteAccess(check);
         __m128i xmm0 = _mm_castpd_si128(_mm_load_sd(&value10->m_inverseInertia));
         __m128i xmm1 = _mm_setzero_si128();
@@ -4174,7 +4173,7 @@ public:
     virtual void deleteThisReferencedObject();
     virtual void getType();
     virtual void calcSize();
-    virtual void Prepare(void* arg);
+    virtual void calcAabb(void* arg);
 };
 
 struct hknpBody
@@ -4187,8 +4186,7 @@ extern "C" __m128 g_vectorfConstants_18_m128_f32_0;
 
 void hknpMotionUtil_calcStaticBodyAabb(hknpBody* body, const __m128* collisionTolance, __m128* aabbOut)
 {
-    hkAabb* pHkAabb = reinterpret_cast<hkAabb*>(aabbOut);
-    body->m_shape->Prepare(body);
+    hkAabb* pHkAabb = reinterpret_cast<hkAabb*>(aabbOut);    body->m_shape->calcAabb(body);
     __m128 delta = _mm_mul_ps(*collisionTolance, g_vectorfConstants_18_m128_f32_0);
     __m128 upper = _mm_add_ps(pHkAabb->m_max, delta);
     __m128 lower = _mm_sub_ps(pHkAabb->m_min, delta);

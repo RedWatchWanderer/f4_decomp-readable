@@ -217,8 +217,7 @@ void MiscStatManager_SetStat(uint32_t, char*, char*, uint32_t, uint8_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t MiscStatManager_RevertStatVisitor_Visit(char* self, char* arStatID, char* arDisplayName, uint32_t aeType)
 {
-    char* result1 = BSFixedString_QString(arDisplayName);
-    MiscStatManager_SetStat(aeType, arStatID, result1, 0, 0x1);
+    MiscStatManager_SetStat(aeType, arStatID, BSFixedString_QString(arDisplayName), 0, 0x1);
     return 1;
 }
 

@@ -836,10 +836,10 @@ void NiPoint3::Unitize()
 {
     float length = sqrtf(x * x + y * y + z * z);
     if (length > 0.000001f) {
-        float inverse = 1.0f / length;
-        x *= inverse;
-        y *= inverse;
-        z *= inverse;
+        float fRecip = 1.0f / length;
+        x *= fRecip;
+        y *= fRecip;
+        z *= fRecip;
     } else {
         x = 0.0f;
         y = 0.0f;

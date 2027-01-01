@@ -6,22 +6,13 @@
 #include "types/NiQuatTransform.h"
 #include "types/NiInterpController.h"
 
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);  // MemoryManager::UpdateInitState
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void* NiMalloc_uint64(unsigned __int64 stSizeInBytes);  // NiMalloc
-
-static __forceinline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 class NiMemObject {
 public:
-    static void* operator new(unsigned __int64 stSize) { return GetMemoryManager().Allocate(stSize, 0, false); }
+    static void* operator new(unsigned __int64 stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 };
-inline void* operator new[](unsigned __int64 stSize) { return GetMemoryManager().Allocate(stSize, 0, false); }
+inline void* operator new[](unsigned __int64 stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
 
 

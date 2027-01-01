@@ -142,10 +142,10 @@ extern "C" BSGeometry* TESObjectLAND_GetGeometry_NiPoint3(TESObjectLAND* self, c
 BSGeometry* TES::GetLandGeometry(const NiPoint3& acoord)
 {
     float fx = acoord.x;
-    int cx = WorldToCellCoord(fx);
+    int icellX = WorldToCellCoord(fx);
     float fy = acoord.y;
     int icellY = WorldToCellCoord(fy);
-    TESObjectCELL* ptestcell = TES_GetGridCellCell(this, cx, icellY);
+    TESObjectCELL* ptestcell = TES_GetGridCellCell(this, icellX, icellY);
     if (ptestcell) {
         uint32_t k = ptestcell->cCellState;
         if (k < 3 || k > 8) return nullptr;

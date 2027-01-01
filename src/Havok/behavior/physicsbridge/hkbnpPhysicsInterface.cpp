@@ -1800,7 +1800,7 @@ hkbRagdollInterface * hkbnpPhysicsInterface::createRagdollInterface(hkbCharacter
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)__formal;
     uint8_t * a2 = (uint8_t *)&rootContainer;
-    uint8_t * v3;
+    uint8_t * memoryRouter;
     uint8_t *this_00;
     uint8_t *hkbnpPhysicsInterface2;
 
@@ -1808,8 +1808,8 @@ hkbRagdollInterface * hkbnpPhysicsInterface::createRagdollInterface(hkbCharacter
     uint8_t *v2 = ((uint8_t *)(((hkRootLevelContainer *)(a2))->findObjectByType((char const *)(v1), (void const *)((uint8_t *)0x0))));
     if (v2 != nullptr) {
         hknpRagdollUtils::optimizeInertias((hknpPhysicsSystemData *)(v2), 1.5f);
-        v3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        this_00 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)v3 + 0x58) + 8))(*(int64_t **)((int64_t)v3 + 0x58),0x60);
+        memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        this_00 = (uint8_t *)(**(vfunc_t **)(**(int64_t **)((int64_t)memoryRouter + 0x58) + 8))(*(int64_t **)((int64_t)memoryRouter + 0x58),0x60);
         if (this_00 != nullptr) {
             hkbnpPhysicsInterface2 = (uint8_t *)hkbnpRagdollInterface_ctor_hkbnpPhysicsInterface(this_00,self,v2);
             return (hkbRagdollInterface *)(hkbnpPhysicsInterface2);
@@ -5126,8 +5126,7 @@ void hkObjectResource::stealContents()
 {
     void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->getTypeInfoRegistry();
     Object3* value2 = m0;
-    void* result2 = hkLocalFrame_staticClass();
-    void* result3 = hkClass_getName(result2);
+    void* result3 = hkClass_getName(hkLocalFrame_staticClass());
     ((void (*)(void*, void*, void*))value2->m48)(this, result3, result);
 }
 }   // namespace ns_hkObjectResource_stealContents_hkLocalFrame
@@ -5384,10 +5383,8 @@ Cinfo* hknpCharacterRigidBodyCinfo_ctor_hkbnpPhysicsInterface(Cinfo* self, const
     self->m_collisionFilterInfo = src->m_collisionFilterInfo;
     self->m_shape = src->m_shape;
     self->m_world = src->m_world;
-    __m128 v0 = _mm_load_ps((const float*)&src->m_position[0]);
-    _mm_storeu_ps((float*)&self->m_position[0], v0);
-    __m128 v1 = _mm_load_ps((const float*)&src->m_orientation[0]);
-    _mm_storeu_ps((float*)&self->m_orientation[0], v1);
+    _mm_storeu_ps((float*)&self->m_position[0], _mm_load_ps((const float*)&src->m_position[0]));
+    _mm_storeu_ps((float*)&self->m_orientation[0], _mm_load_ps((const float*)&src->m_orientation[0]));
     self->m_mass = src->m_mass;
     self->m_dynamicFriction = src->m_dynamicFriction;
     self->m_staticFriction = src->m_staticFriction;
@@ -5395,8 +5392,7 @@ Cinfo* hknpCharacterRigidBodyCinfo_ctor_hkbnpPhysicsInterface(Cinfo* self, const
     self->m_reservedBodyId = src->m_reservedBodyId;
     self->m_additionMode = src->m_additionMode;
     self->m_additionFlags = src->m_additionFlags;
-    __m128 v2 = _mm_load_ps((const float*)&src->m_up[0]);
-    _mm_storeu_ps((float*)&self->m_up[0], v2);
+    _mm_storeu_ps((float*)&self->m_up[0], _mm_load_ps((const float*)&src->m_up[0]));
     self->m_maxSlope = src->m_maxSlope;
     self->m_maxForce = src->m_maxForce;
     self->m_maxSpeedForSimplexSolver = src->m_maxSpeedForSimplexSolver;
@@ -5577,8 +5573,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSignal3_MemberSlot_operator_new_hknpBodyCinfo(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x28);
 }
 }   // namespace ns_hkSignal3_MemberSlot_operator_new_hknpBodyCinfo
 
@@ -5589,8 +5585,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSignal2_MemberSlot_operator_new_hkHandle_hkbnpPhysicsInterface(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x28);
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hkHandle_hkbnpPhysicsInterface
 
@@ -5601,8 +5597,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSignal2_MemberSlot_operator_new_hknpBodyId_hkbnpPhysicsInterface(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x28);
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpBodyId_hkbnpPhysicsInterface
 
@@ -6610,7 +6606,6 @@ public:
 void hknpStepInput_calcNumberOfThreads(hknpStepInput* self, uint64_t threadPool)
 {
     if (threadPool != 0) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(threadPool);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(threadPool)->getNumThreads();
         self->m_numSpuThreads = 0;
         self->m_numCpuThreads = (static_cast<uint32_t>(callResult1) + 1);

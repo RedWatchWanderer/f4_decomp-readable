@@ -43,7 +43,7 @@ namespace
 
     int SortFunctor::operator()(const NiAVObject* apFirst, const NiAVObject* apSecond) const
     {
-        int iResult = 0;
+        int iret = 0;
         if (apFirst != apSecond)
         {
             if (apFirst)
@@ -54,20 +54,20 @@ namespace
                     float fsecondDist = SquaredLength(apSecond->m_kWorld.m_Translate - kCameraLoc);
                     if (!NearlyEqual(ffirstDist, fsecondDist))
                     {
-                        iResult = ffirstDist > fsecondDist ? 1 : -1;
+                        iret = ffirstDist > fsecondDist ? 1 : -1;
                     }
                 }
                 else
                 {
-                    iResult = -1;
+                    iret = -1;
                 }
             }
             else if (apSecond)
             {
-                iResult = 1;
+                iret = 1;
             }
         }
-        return iResult;
+        return iret;
     }
 }
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

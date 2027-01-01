@@ -416,8 +416,8 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
             value14 = (Object6*)value12;
         }
         NiRefObject* sub2 = (NiRefObject*)&value14->m20;
-        long result5 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub2->DeleteThis();
         }
@@ -689,7 +689,7 @@ uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call
     uint8_t *v2;
     uint8_t *this_00;
     bool v4;
-    int v5;
+    int procedureIndexRunning;
 
     bool bstop = false;
     if (((apPackage != nullptr) && (v2 = *(uint8_t **)(self + 8), v2 != nullptr)) && (*(int64_t *)(v2 + 0x300) != 0)) {
@@ -710,8 +710,8 @@ uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call
                 ((AIProcess *)(this_00))->SetCommandType((COMMAND_TYPE)(0));
             }
             v1 = *(int *)(apPackage + 0xc0);
-            v5 = ((AIProcess *)(this_00))->GetProcedureIndexRunning();
-            if (*(int *)((&Procedure_Action)[v1] + (int64_t)v5 * 4) == 0x37) {
+            procedureIndexRunning = ((AIProcess *)(this_00))->GetProcedureIndexRunning();
+            if (*(int *)((&Procedure_Action)[v1] + (int64_t)procedureIndexRunning * 4) == 0x37) {
                 ((TESObjectREFR *)(*(uint8_t **)(self + 8)))->SetCurrentSceneActionComplete((SCENE_ACTION_TYPE)(1));
                 bstop = true;
             }

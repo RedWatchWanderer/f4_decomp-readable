@@ -594,25 +594,6 @@ void BSScript::ObjectTypeInfo::FindOrCreatePropertyGroupForMerge(PropertyGroupIn
 
 // @f4 0x1426f7b60  bsscript/BSScriptObjectTypeInfo.cpp:458
 namespace ns_BSScriptObjectTypeInfo_lambda_dfe4d123_operator_call {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* apMem, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 extern BSFixedString sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo;   // sUngroupedPropertyGroupNameC
 
 // A private BSTArray: the shared header has the base types only.
@@ -641,7 +622,7 @@ struct BSTSmartPointerIntrusiveRefCount
         if (_InterlockedDecrement(&apObject->iRefCount) == 0)
         {
             apObject->~T();
-            MemoryManager::GetSingleton().Deallocate(apObject, false);
+            MemoryManager::Instance().Deallocate(apObject, false);
         }
     }
 };

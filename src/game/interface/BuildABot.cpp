@@ -1644,8 +1644,7 @@ uint32_t BuildABot_lambda_f618be34_operator_call(uint64_t self, uint64_t apForm)
     if (callResult2 == 0) {
         return 1;
     }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6);
+    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
     const uint64_t callResult3 = BuildABot_CanModBePlacedAtIdx(apForm, static_cast<uint32_t>(value7));
     if (static_cast<uint8_t>(callResult3) == 0) {
         return 1;
@@ -1847,18 +1846,8 @@ int BuildABot_lambda_8f819832_operator_call(LambdaCtx* ctx, BSConnectPoint_Child
 
 // @f4 0x1409e9960  game/interface/BuildABot.cpp:261
 namespace ns_BuildABot_lambda_f1e3f634_operator_call {
-class MemoryManager;
 uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *a1,int64_t *a2);
-class MemoryManager {
-    friend uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *a1,int64_t *a2);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 uint8_t BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(int64_t, char * *);
 
 void BSFixedString_dtor(uint8_t *);
@@ -1897,10 +1886,7 @@ uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *self,int64_t *apParen
         if (_InterlockedDecrement((long *)&*v1) == 0) {
             BSFixedString_dtor((uint8_t *)(v1 + 4));
             BSFixedString_dtor((uint8_t *)(v1 + 2));
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v1)), false);
+            MemoryManager::Instance().Deallocate((void *)((uint8_t *)(v1)), false);
         }
     }
     return BSContainer::Continue;
@@ -1990,13 +1976,9 @@ struct Node {
     int SelectedModIdx;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* RobotWorkBench_TorsoKeyword_pForm;
 extern void* RobotWorkBench_LegsKeyword_pForm;
 void* BGSKeyword_GetTypedKeywordByIndex(int, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 void* BGSConstructibleObject_FindRecipe(void*);
 Node* BuildABot_ModTreeNode_ctor(void*);
 Node* BuildABot_ModTreeNode_AddChild(Node*, void*, uint8_t, bool);
@@ -2008,9 +1990,7 @@ int BuildABot_lambda_c0f20f60_operator_call(Holder* holder, BSTTuple_BGSMod_Atta
     {
         if (*holder->prootNode == nullptr)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+            void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
             *holder->prootNode = memory != nullptr ? BuildABot_ModTreeNode_ctor(memory) : nullptr;
         }
         if (BGSConstructibleObject_FindRecipe(arModAndIdx->First) != nullptr)
@@ -2601,17 +2581,16 @@ void UpdateRobot3D(Actor& arRobot)
             BuildABot_AnimLoadFormBuffer_Buffer_uiSize = 0;
             BuildABot_AnimLoadFormBuffer_iBufferSize = 0;
             BGSSaveFormBuffer_ctor(&saveFormBuffer);
-            int value4 = arRobot.cFormType;
-            int value5 = arRobot.iFormID;
-            unsigned char result4 = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
-            BGSSaveFormBuffer_SetHeader(&saveFormBuffer, value5, 0x10000000, value4, result4);
+            int formType = arRobot.cFormType;
+            int formID = arRobot.iFormID;
+            unsigned char minorVersion = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
+            BGSSaveFormBuffer_SetHeader(&saveFormBuffer, formID, 0x10000000, formType, minorVersion);
             saveStream.m0 = AnimationStreamSaveGame_vftable;
             saveFormBuffer.pForm = &arRobot;
             saveStream.apSaveGameBuffer = &saveFormBuffer;
             IAnimationGraphManagerHolder_SaveAnimationGraphManager(&arRobot.m48, &saveStream, 1);
             BGSLoadGameBuffer_CopyBuffer(BuildABot_AnimLoadFormBuffer, saveFormBuffer.Buffer, saveFormBuffer.iBufferPosition);
-            unsigned char result8 = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
-            BuildABot_AnimLoadFormBuffer_cVersion = result8;
+            BuildABot_AnimLoadFormBuffer_cVersion = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
             AnimationStreamSaveGame_dtor(&saveStream);
             BGSSaveGameBuffer_dtor(&saveFormBuffer);
         }
@@ -3200,9 +3179,9 @@ int BuildABot_lambda_f060e465_operator_call(Object2* apArg1, TESForm* apArg2)
     {
         int value2 = apArg1->ui->m0;
         tmp = apArg2->iFormID;
-        int value3 = apArg2->iFormID;
+        int formID = apArg2->iFormID;
         tmp2 = value2;
-        BSCRC32_GenerateCRC_2(&tmp3, value3, 0);
+        BSCRC32_GenerateCRC_2(&tmp3, formID, 0);
         int value4 = tmp3;
         if ((BSTScatterTableKernel_SetAt_uchar_NoOpPreviousValueFunctor(BuildABot_AssignedModToIndexMap_at_8, BuildABot_AssignedModToIndexMap_pTable, tmp3, &tmp, &tmp2, &tmp4)) == 0)
         {
@@ -4475,21 +4454,19 @@ uint32_t BuildABot_lambda_0180d530_operator_call(lambda_0180d530* self, layout::
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arEquippedItem->pEquipSlot);
-    if (value1 == 0) {
+    const uint64_t equipSlot = reinterpret_cast<uint64_t>(arEquippedItem->pEquipSlot);
+    if (equipSlot == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x38);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(equipSlot + 0x38);
     if ((static_cast<uint8_t>((value2 >> 2)) & 1) == 0) {
         return BSContainer::Continue;
     }
-    TESForm* value3 = arEquippedItem->Item.pObject;
-    const uint64_t callResult1 = BGSKeywordForm_GetFormAsKeywordForm(value3);
+    const uint64_t callResult1 = BGSKeywordForm_GetFormAsKeywordForm(arEquippedItem->Item.pObject);
     if (callResult1 == 0) {
         return BSContainer::Continue;
     }
-    TBO_InstanceData* value5 = arEquippedItem->Item.spInstanceData.pPtr;
-    const uint64_t callResult2 = BGSKeywordForm_GetInstanceKeywordData(callResult1, value5);
+    const uint64_t callResult2 = BGSKeywordForm_GetInstanceKeywordData(callResult1, arEquippedItem->Item.spInstanceData.pPtr);
     if (callResult2 == 0) {
         return BSContainer::Continue;
     }
@@ -4497,8 +4474,7 @@ uint32_t BuildABot_lambda_0180d530_operator_call(lambda_0180d530* self, layout::
     if ((callResult2 + 8) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value8 = reinterpret_cast<uint64_t>(self->hasEquippedWeapWithHint);
-    localState1.value1 = value8;
+    localState1.value1 = reinterpret_cast<uint64_t>(self->hasEquippedWeapWithHint);
     localState1.value2 = reinterpret_cast<uintptr_t>(&pkeywordBase);
     uint64_t localState3 = reinterpret_cast<uintptr_t>(&localState1);
     BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5(reinterpret_cast<uintptr_t>(BuildABot_EquipWeapFirstKeywords_at_8), reinterpret_cast<uintptr_t>(&localState3));
@@ -5224,41 +5200,30 @@ layout::Attachment_Mod* BGSObjectInstanceExtra_GetModFromID(int);
 int BuildABot_lambda_ad5a55a4_operator_call(lambda_ad5a55a4* self, layout::BGSMod_ObjectIndexData* arData)
 {
     int ret_p2;
-    lambda_ad5a55a4* v1004;
-    unsigned int v1005;
-    layout::BGSMod_ObjectIndexData* v1006;
     unsigned int v1007;
     layout::Attachment_Mod* modFromID;
-    __int64 v1022;
     const lambda_c19da631* v1021;
 
-    unsigned int v1023;
+    unsigned int formFlags;
 
     __int64 v1025;
     __int64 v1026;
     unsigned int v1027;
 
     __int64 v1029;
-    unsigned int v1030;
     unsigned int v1032;
     {
-      unsigned int v1024;
     unsigned char t5;
-    v1004 = self;
-    v1005 = (unsigned int)(static_cast<int>(arData->uiObjectID));
-    v1006 = arData;
     v1007 = (unsigned int)(1);
-    modFromID = BGSObjectInstanceExtra_GetModFromID((int)(v1005));
+    modFromID = BGSObjectInstanceExtra_GetModFromID((int)(arData->uiObjectID));
 
         if (modFromID != (__int64)0) {
           __int64 v1028;
-            v1021 = v1004->arFunctor;
-            if (v1006->bDisabled == (unsigned char)0) {
-                v1022 = (__int64)(v1021->abIgnoreCollections);
-                if (*(unsigned char*)((char*)(v1022)) != (unsigned char)0) {
-                    v1023 = (unsigned int)(static_cast<int>(modFromID->iFormFlags));
-                    v1024 = v1023 >> (unsigned char)7;
-                    t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(v1024));
+            v1021 = self->arFunctor;
+            if (arData->bDisabled == (unsigned char)0) {
+                if (*(unsigned char*)((char*)(v1021->abIgnoreCollections)) != (unsigned char)0) {
+                    formFlags = (unsigned int)(static_cast<int>(modFromID->iFormFlags));
+                    t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(formFlags >> (unsigned char)7));
                     if (t5 != (unsigned char)0) {
                         ;
         v1032 = v1007;
@@ -5273,14 +5238,13 @@ int BuildABot_lambda_ad5a55a4_operator_call(lambda_ad5a55a4* self, layout::BGSMo
                 if (reinterpret_cast<__int64>(modFromID) == *(__int64*)((char*)(v1025))) {
                     v1026 = *(__int64*)((char*)(v1025) + 8);
                     v1027 = (unsigned int)(*(unsigned char*)((char*)(v1026)));
-                    if (v1006->ucIndex == (unsigned char)(v1027)) {
+                    if (arData->ucIndex == (unsigned char)(v1027)) {
                         v1028 = (*(__int64*)((char*)(v1025) + 16));
                         *(unsigned char*)((char*)(v1028)) = (unsigned char)(v1007);
                     }
                 }
                 v1029 = *(__int64*)((char*)(v1025) + 16);
-                v1030 = (unsigned int)0;
-                v1007 = (unsigned char)(*(unsigned char*)((char*)(v1029)) == (unsigned char)(v1030));
+                v1007 = (unsigned char)(*(unsigned char*)((char*)(v1029)) == (unsigned char)(0));
             }
         }
     } while (0);
@@ -5454,12 +5418,7 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BuildABot_ModTreeNode_dtor(Element* element);
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_BuildABot_ModTreeNode_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -5467,9 +5426,7 @@ void ClearArray_BuildABot_ModTreeNode_BSTArrayHeapAllocator(ElementList* arArray
     for (Element* element : *arArray) {
         if (element) {
             BuildABot_ModTreeNode_dtor(element);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
+            MemoryManager::Instance().Deallocate(element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -5852,18 +5809,6 @@ namespace ns_BSTArray_ForEach_BuildABot_ModTreeNode {
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class Item;
 
 void BuildABot_ModTreeNode_dtor(Item* item);
@@ -5885,7 +5830,7 @@ uint32_t BSTArray_ForEach_BuildABot_ModTreeNode(ItemArray* items)
         if (item)
         {
             BuildABot_ModTreeNode_dtor(item);
-            GetMemoryManager().Deallocate(item, false);
+            MemoryManager::Instance().Deallocate(item, false);
         }
     }
     return BSContainer::Continue;
@@ -7601,26 +7546,7 @@ void BSTScatterTableBase_ForEachImpl_BGSMod(BSTScatterTableBase* table, ShimFunc
 
 // @f4 0x1409f00d0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -7914,26 +7840,7 @@ void Unknown::BSTScatterTableBase_ForEachImpl_lambda_a2667641(Unknown_Func& aFun
 
 // @f4 0x1409f02e0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BSGeometry {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -8118,9 +8025,9 @@ public:
 void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 {
     for (auto& pForm : ArrayOfForms) {
-        TESForm* pListForm = pForm;
-        if (pListForm && pListForm->cFormType == OMOD_ID) {
-            BuildABot_ModExclusionA.Add(Unknown_Tuple((*arFunc.apExclusionMod)->iFormID, pListForm->iFormID));
+        TESForm* pform = pForm;
+        if (pform && pform->cFormType == OMOD_ID) {
+            BuildABot_ModExclusionA.Add(Unknown_Tuple((*arFunc.apExclusionMod)->iFormID, pform->iFormID));
         }
     }
 }
@@ -8389,9 +8296,9 @@ public:
 void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 {
     for (auto& pForm : ArrayOfForms) {
-        TESForm* pListForm = pForm;
-        if (pListForm && pListForm->cFormType == OMOD_ID) {
-            BuildABot_ModExclusionA.Add(Unknown_Tuple((*arFunc.pexclusionListItem)->iFormID, pListForm->iFormID));
+        TESForm* pform = pForm;
+        if (pform && pform->cFormType == OMOD_ID) {
+            BuildABot_ModExclusionA.Add(Unknown_Tuple((*arFunc.pexclusionListItem)->iFormID, pform->iFormID));
         }
     }
 }
@@ -9081,10 +8988,6 @@ template void BSTSet<BGSMod::Attachment::Mod const*>::TableBase::KillTable(void 
 
 // @f4 0x1409f1120  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_NiPointer_BSGeometry {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 class NiRefObject
 {
 public:
@@ -9137,9 +9040,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_BSGeometry(Fun
         if (abFreeMemory)
         {
             BSTScatterTableEntry* memory = pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+            MemoryManager::Instance().Deallocate(memory, false);
             uiSize = 0;
             pTable = 0;
         }
@@ -9464,27 +9365,27 @@ struct TraversalVisitor;
 
 int BuildABot_lambda_0d46497f_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
-// Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
+// Visit a node, then its children in order, stopping early on a econtrol of 1; a econtrol of 2 skips the node.
 int BSVisit_TraverseScenegraphAVObjects_lambda_0d46497f(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BuildABot_lambda_0d46497f_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BuildABot_lambda_0d46497f_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_0d46497f(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_0d46497f(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_0d46497f
 
@@ -10156,22 +10057,14 @@ void BuildABot_ModTreeNode_dtor(ModTreeNode* owner)
 
 // @f4 0x1409f3510  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_BuildABot_ModTreeNode_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BuildABot_ModTreeNode_dtor(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_ArrayElementDeleter_BuildABot_ModTreeNode_operator_call(void* apArg1, void* apThing)
 {
     if (apThing != 0)
     {
         BuildABot_ModTreeNode_dtor(apThing, apThing);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -10222,18 +10115,14 @@ bool BSTSetBase_SetForEachConstShimFunctor_lambda_a2667641_operator_call(uint64_
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(akKey);
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61);
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(value151);
+    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value61));
     const uint64_t callResult311 = reinterpret_cast<BGSKeywordForm*>((value181 + 0x158))->GetFormComponentType(value91, 0);
     if (static_cast<uint8_t>(callResult311) != 0) {
-        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value61);
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value61 + 0x8);
-        BSTArray_TESBoundObject_BSScrapArrayAllocator_Insert(value411, 0, value381);
-        const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value61 + 0x10);
-        *reinterpret_cast<uint8_t*>(value521) = 1;
+        BSTArray_TESBoundObject_BSScrapArrayAllocator_Insert(value411, 0, *reinterpret_cast<const uint64_t*>(value61));
+        *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(value61 + 0x10)) = 1;
     }
-    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value61 + 0x10);
-    const uint8_t value651 = *reinterpret_cast<const uint8_t*>(value591);
+    const uint8_t value651 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(value61 + 0x10));
     return value651 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_a2667641_operator_call
@@ -10329,18 +10218,8 @@ int32_t BuildABot_ChangeRegistrationForTransformDelta::BuildABot_ChangeRegistrat
 
 // @f4 0x1409f3750
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uchar_BSTScatterTableDefaultKVStorage {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_uchar_BSTScatterTableDefaultKVStorage(void** self, uint32_t flags) {
@@ -10356,18 +10235,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_uchar_BSTScatterTableDefaultKVSt
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSKeyword_BuildABot {
 struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeyword_BuildABot(BSTScatterTableEntry* self, uint32_t flags) {
@@ -10381,12 +10250,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeyword_BuildABot(BSTScatterT
 
 // @f4 0x1409f37f0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-extern void MemoryManager_UpdateInitState(void*, void*);
-extern void MemoryManager_Deallocate(void*, void*, void*);
-
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -10400,10 +10263,7 @@ Cls* Cls::BSTScatterTableEntry_scalar_deleting_dtor_BGSMod_Attachment_Mod_BSTSet
 {
     pNext = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -10411,9 +10271,6 @@ Cls* Cls::BSTScatterTableEntry_scalar_deleting_dtor_BGSMod_Attachment_Mod_BSTSet
 
 // @f4 0x1409f3840
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_BSGeometry {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -10439,9 +10296,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_BSGeom
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -10463,11 +10318,6 @@ struct NiPointer {
     NiRefObject* m_pObject;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: NiPointer<BSFadeNode>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
@@ -10478,10 +10328,7 @@ NiPointer* NiPointer_BSFadeNode_scalar_deleting_dtor(NiPointer* holder, uint32_t
         object->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -10490,10 +10337,6 @@ NiPointer* NiPointer_BSFadeNode_scalar_deleting_dtor(NiPointer* holder, uint32_t
 // @f4 0x1409f3920
 namespace ns_BSInputEventSingleUser_scalar_deleting_dtor {
 extern "C" void* BSInputEventUser_vftable;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct BSInputEventUser {
     uint8_t unk00[0x10];
@@ -10504,10 +10347,7 @@ extern "C" BSInputEventUser* BSInputEventSingleUser_scalar_deleting_dtor(BSInput
 {
     self->vtable = &BSInputEventUser_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -10517,10 +10357,6 @@ extern "C" BSInputEventUser* BSInputEventSingleUser_scalar_deleting_dtor(BSInput
 namespace ns_BuildABot_InputHandler_scalar_deleting_dtor {
 extern "C" void* BuildABot_InputHandler_vftable_BSInputEventReceiver;
 extern "C" void* BSInputEventUser_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 struct InputHandler {
     void* vtable;
@@ -10533,10 +10369,7 @@ extern "C" InputHandler* BuildABot_InputHandler_scalar_deleting_dtor(InputHandle
     self->vtable = &BuildABot_InputHandler_vftable_BSInputEventReceiver;
     self->vtable10 = &BSInputEventUser_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -10544,22 +10377,14 @@ extern "C" InputHandler* BuildABot_InputHandler_scalar_deleting_dtor(InputHandle
 
 // @f4 0x1409f39d0
 namespace ns_BuildABot_ModTreeNode_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BuildABot_ModTreeNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BuildABot_ModTreeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BuildABot_ModTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -10616,12 +10441,7 @@ namespace BGSMod { namespace Attachment { class Mod; } }
 template unsigned int BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1409f3e70  bscore/BSTScatterTable.h:1665
-class MemoryManager;
 class ArrayAllocator;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 template BSTScatterTableEntry<unsigned int, unsigned char, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned char, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1409f3ec0  bscore/BSTScatterTable.h:1665
@@ -12101,13 +11921,9 @@ void atexit_BuildABot_inputHandler()
 
 // @f4 0x142bc7170
 namespace ns_atexit_BuildABot_spInputLayer {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 class BSInputEnableLayer;
 extern BSInputEnableLayer* BuildABot_spInputLayer;
 
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 uint32_t BSInputEnableLayer_DecRef(void*);
 
 void atexit_BuildABot_spInputLayer()
@@ -12115,10 +11931,7 @@ void atexit_BuildABot_spInputLayer()
     void* value = BuildABot_spInputLayer;
     if (value != 0) {
         if (BSInputEnableLayer_DecRef(value) == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
     }
 }

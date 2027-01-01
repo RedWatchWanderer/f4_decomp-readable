@@ -107,11 +107,6 @@ void BSScrapArray_BSScript_Variable_dtor(BSScrapArray_BSScript_Variable* object)
 
 // @f4 0x140549c70  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESQuestStageItem_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_TESQuestStageItem_dtor(ListNode* list)
 {
@@ -121,9 +116,7 @@ void BSSimpleList_TESQuestStageItem_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESQuestStageItem_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -395,12 +388,6 @@ struct ResourceTable
     }
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 void BSTScatterTableBase_dtor_NiObjectNET(ResourceTable* table)
 {
     BSTScatterTableEntry* entry = table->entries;
@@ -413,9 +400,7 @@ void BSTScatterTableBase_dtor_NiObjectNET(ResourceTable* table)
         }
 
         BSTScatterTableEntry* storage = table->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
         table->capacity = 0;
         table->available = 0;
         table->entries = 0;
@@ -434,12 +419,8 @@ template BSTSet<BSFixedString>::TableBase::~BSTScatterTableBase();
 // @f4 0x14054a460  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_PropertyGroupInfo {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSScript_PropertyGroupInfo_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -454,10 +435,7 @@ void BSTSmartPointer_dtor_PropertyGroupInfo(RefCountedBlock** slot)
 
     BSScript_PropertyGroupInfo_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_dtor_PropertyGroupInfo
 
@@ -1147,9 +1125,8 @@ Functor::~Functor()
     p = f->Functor__Impl;
     if (p)
     {
-        void** v2 = p->vtbl;
         bool heap = (p != (FnImpl*)f);
-        ((void(*)(FnImpl*, bool))v2[4])(p, heap);
+        ((void(*)(FnImpl*, bool))p->vtbl[4])(p, heap);
         f->Functor__Impl = nullptr;
     }
     vptr = (void**)TESObjectREFRDef_IAliasFunctor_vftable;
@@ -1324,11 +1301,6 @@ RefCountedPtr& RefCountedPtr::BSTSmartPointer_operator_assign_BSScript_IFunction
 namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScriptFunctions_Console {
 class ScrapHeap;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name. A heap object with an intrusive reference count at +0.
 class BSScript_PropertyGroupInfo {
 public:
@@ -1358,10 +1330,7 @@ BSTSmartPointer_BSScript_PropertyGroupInfo& BSTSmartPointer_BSScript_PropertyGro
         pPtr = incoming;
         if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0) {
             ptmp->BSScript_PropertyGroupInfo_dtor();
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
+            MemoryManager::Instance().Deallocate(ptmp, false);
         }
     }
     return *this;
@@ -2510,11 +2479,6 @@ void std_basic_stringstream_vector_deleting_dtor(void* p)
 
 // @f4 0x14054c650
 namespace ns_BSPointerHandleSmartPointer_scalar_deleting_dtor_Actor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
 struct Actor {
@@ -2540,10 +2504,7 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2551,10 +2512,6 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
 
 // @f4 0x14054c6d0
 namespace ns_BSSimpleList_TESQuestStageItem_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_TESQuestStageItem_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -2569,10 +2526,7 @@ Cls* Cls::BSSimpleList_TESQuestStageItem_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESQuestStageItem_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2580,10 +2534,6 @@ Cls* Cls::BSSimpleList_TESQuestStageItem_scalar_deleting_dtor(int flags)
 
 // @f4 0x14054c730
 namespace ns_BSTHashMap_scalar_deleting_dtor_char {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableBase_dtor_NiObjectNET(void*, int);
 
 void* BSTHashMap_scalar_deleting_dtor_char(void* apArg1, int apArg2)
@@ -2591,11 +2541,7 @@ void* BSTHashMap_scalar_deleting_dtor_char(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_NiObjectNET((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2605,18 +2551,8 @@ void* BSTHashMap_scalar_deleting_dtor_char(void* apArg1, int apArg2)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiObjectNET {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiObjectNET(BSTScatterTableEntry* self, uint32_t flags) {
@@ -2637,12 +2573,7 @@ struct BSTScatterTableEntry
     void* pNext;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSFixedString_dtor(FixedString* name);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTSetKeyValuePolicy(BSTScatterTableEntry* record, uint32_t flags)
 {
@@ -2651,11 +2582,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BS
     const uint32_t releaseStorage = 1;
     if (flags & releaseStorage)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, record, false);
+        MemoryManager::Instance().Deallocate(record, false);
     }
     return record;
 }
@@ -2668,10 +2595,6 @@ namespace ns_BSTSmartPointer_scalar_deleting_dtor_PropertyGroupInfo {
 
 extern "C" {
 void BSScript_PropertyGroupInfo_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* tracker, void* state);
-void MemoryManager_Deallocate(void* tracker, void* ptr, void* tag);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 }
 
 extern "C" long _InterlockedDecrement(volatile long* value);
@@ -2691,17 +2614,11 @@ BSTSmartPointer_BSScript_PropertyGroupInfo* BSTSmartPointer_BSScript_PropertyGro
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0) {
             BSScript_PropertyGroupInfo_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2712,18 +2629,11 @@ namespace ns_BSResource_Entry_scalar_deleting_dtor_NiTexture {
 struct Entry { char pad00[0x20]; layout::NiPointer_NiTexture Data; };   // the members used here
 
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSResource_EntryBase_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSResource_Entry_scalar_deleting_dtor_NiTexture(Entry* self, uint32_t flags) {
@@ -2741,13 +2651,7 @@ void* BSResource_Entry_scalar_deleting_dtor_NiTexture(Entry* self, uint32_t flag
 
 // @f4 0x14054c950
 namespace ns_std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_float {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_uint;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_float(PolymorphicObject* object, uint32_t flags)
@@ -2756,12 +2660,7 @@ void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_float(Polymor
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2770,13 +2669,7 @@ void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_float(Polymor
 
 // @f4 0x14054c9a0
 namespace ns_std_Func_base_scalar_deleting_dtor_Interface3D {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_Interface3D;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, uint32_t flags)
@@ -2785,12 +2678,7 @@ void* std_Func_base_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2799,13 +2687,7 @@ void* std_Func_base_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, 
 
 // @f4 0x14054c9f0
 namespace ns_std_Func_base_scalar_deleting_dtor_char {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_char;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_char(PolymorphicObject* object, uint32_t flags)
@@ -2814,12 +2696,7 @@ void* std_Func_base_scalar_deleting_dtor_char(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2828,13 +2705,7 @@ void* std_Func_base_scalar_deleting_dtor_char(PolymorphicObject* object, uint32_
 
 // @f4 0x14054ca40
 namespace ns_std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console(PolymorphicObject* object, uint32_t flags)
@@ -2843,12 +2714,7 @@ void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2857,13 +2723,7 @@ void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console(PolymorphicO
 
 // @f4 0x14054ca90
 namespace ns_std_Func_base_scalar_deleting_dtor_BSScrapArray {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSScrapArray;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_BSScrapArray(PolymorphicObject* object, uint32_t flags)
@@ -2872,12 +2732,7 @@ void* std_Func_base_scalar_deleting_dtor_BSScrapArray(PolymorphicObject* object,
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2886,13 +2741,7 @@ void* std_Func_base_scalar_deleting_dtor_BSScrapArray(PolymorphicObject* object,
 
 // @f4 0x14054cae0
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_fun_BSScrapArray {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSScrapArray;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_Callable_fun_BSScrapArray(PolymorphicObject* object, uint32_t flags)
@@ -2901,12 +2750,7 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_fun_BSScrapArray(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2915,13 +2759,7 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_fun_BSScrapArray(PolymorphicOb
 
 // @f4 0x14054cb30
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_13e98d26 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_uint;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_13e98d26(PolymorphicObject* object, uint32_t flags)
@@ -2930,12 +2768,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_13e98d26(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2960,13 +2793,6 @@ class Object;
 typedef std::_Func_base<BSContainer::ForEachResult, BSScript::Object *,
     std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> FuncBase;
 
-// The engine scratch-heap the function object was allocated from.
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void *heap, void *lock);
-void MemoryManager_Deallocate(void *heap, void *memory, char aligned);
-
 // src: RTTI (the std::function implementation object)
 struct FuncImpl : FuncBase {
     FuncImpl *std_Func_impl_scalar_deleting_dtor_lambda_2d6b8ee0(unsigned char dealloc);
@@ -2976,9 +2802,7 @@ FuncImpl *FuncImpl::std_Func_impl_scalar_deleting_dtor_lambda_2d6b8ee0(unsigned 
 {
     this->FuncImpl::~FuncImpl();
     if (dealloc & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2986,13 +2810,7 @@ FuncImpl *FuncImpl::std_Func_impl_scalar_deleting_dtor_lambda_2d6b8ee0(unsigned 
 
 // @f4 0x14054cbd0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_3265f8f8 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSScrapArray;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_3265f8f8(PolymorphicObject* object, uint32_t flags)
@@ -3001,12 +2819,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_3265f8f8(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3015,13 +2828,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_3265f8f8(PolymorphicObject* obje
 
 // @f4 0x14054cc20
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_37beb9fc {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_uint;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_37beb9fc(PolymorphicObject* object, uint32_t flags)
@@ -3030,12 +2837,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_37beb9fc(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3044,13 +2846,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_37beb9fc(PolymorphicObject* obje
 
 // @f4 0x14054cc70
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_48efb91e {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_uint;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_48efb91e(PolymorphicObject* object, uint32_t flags)
@@ -3059,12 +2855,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_48efb91e(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3073,13 +2864,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_48efb91e(PolymorphicObject* obje
 
 // @f4 0x14054ccc0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_4ebcbf81 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_ForEachResult;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_4ebcbf81(PolymorphicObject* object, uint32_t flags)
@@ -3088,12 +2873,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_4ebcbf81(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3102,13 +2882,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_4ebcbf81(PolymorphicObject* obje
 
 // @f4 0x14054cd10
 namespace ns_std_Func_impl_scalar_deleting_dtor_Interface3D {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_Interface3D;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, uint32_t flags)
@@ -3117,12 +2891,7 @@ void* std_Func_impl_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3131,13 +2900,7 @@ void* std_Func_impl_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, 
 
 // @f4 0x14054cd60
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_8011a55e {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_uint;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_8011a55e(PolymorphicObject* object, uint32_t flags)
@@ -3146,12 +2909,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_8011a55e(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3160,13 +2918,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_8011a55e(PolymorphicObject* obje
 
 // @f4 0x14054cdb0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_80b87164 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_uint;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_80b87164(PolymorphicObject* object, uint32_t flags)
@@ -3175,12 +2927,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_80b87164(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3189,26 +2936,19 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_80b87164(PolymorphicObject* obje
 
 // @f4 0x14054ce00
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_8698aa50 {
-struct MemoryManager;
 struct CallableBase
 {
     const void* vtable;
 };
 
 extern const void* std_Func_base_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 CallableBase* std_Func_impl_scalar_deleting_dtor_lambda_8698aa50(CallableBase* callable, uint32_t flags)
 {
     callable->vtable = std_Func_base_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, callable, false);
+        MemoryManager::Instance().Deallocate(callable, false);
     }
     return callable;
 }
@@ -3216,13 +2956,7 @@ CallableBase* std_Func_impl_scalar_deleting_dtor_lambda_8698aa50(CallableBase* c
 
 // @f4 0x14054ce50
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_9ef11ac1 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_uint;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_9ef11ac1(PolymorphicObject* object, uint32_t flags)
@@ -3231,12 +2965,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_9ef11ac1(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3247,13 +2976,8 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_9ef11ac1(PolymorphicObject* obje
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_a268fc89 {
 struct HeapManager;
 
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 // std::_Func_base<BSContainer::ForEachResult, unsigned int, float, ...> vtable.  src: RTTI
 extern const void* std_Func_base_vftable_BSContainer_uint[];
-
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 
 // A std::function target holding a BSContainer::ForEach lambda, allocated from the scrap heap.  src: RTTI
 struct ForEachFunctionImpl {
@@ -3266,10 +2990,7 @@ struct ForEachFunctionImpl {
 ForEachFunctionImpl* ForEachFunctionImpl::std_Func_impl_scalar_deleting_dtor_lambda_a268fc89(uint32_t flags) {
     vtable = std_Func_base_vftable_BSContainer_uint;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3277,13 +2998,7 @@ ForEachFunctionImpl* ForEachFunctionImpl::std_Func_impl_scalar_deleting_dtor_lam
 
 // @f4 0x14054cef0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_b0b33eca {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_uint;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_b0b33eca(PolymorphicObject* object, uint32_t flags)
@@ -3292,12 +3007,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_b0b33eca(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3306,18 +3016,9 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_b0b33eca(PolymorphicObject* obje
 
 // @f4 0x14054cf40
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_ba9be308 {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 inline void FreeAllocation(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    MemoryManager::Instance().Deallocate(allocation, false);
 }
 
 extern const void* std_Func_base_vftable_BSContainer_ForEachResult[];
@@ -3339,13 +3040,7 @@ ScriptObjectVisitorFunction* ScriptObjectVisitorFunction::std_Func_impl_scalar_d
 
 // @f4 0x14054cf90
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_bddc1f6b {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_char;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_bddc1f6b(PolymorphicObject* object, uint32_t flags)
@@ -3354,12 +3049,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_bddc1f6b(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3368,13 +3058,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_bddc1f6b(PolymorphicObject* obje
 
 // @f4 0x14054cfe0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_beab7441 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_uint;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_beab7441(PolymorphicObject* object, uint32_t flags)
@@ -3383,12 +3067,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_beab7441(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3397,13 +3076,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_beab7441(PolymorphicObject* obje
 
 // @f4 0x14054d030
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_d628282d {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_ForEachResult;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_d628282d(PolymorphicObject* object, uint32_t flags)
@@ -3412,12 +3085,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_d628282d(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3426,13 +3094,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_d628282d(PolymorphicObject* obje
 
 // @f4 0x14054d080
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_de5fa4cf {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_ForEachResult;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_de5fa4cf(PolymorphicObject* object, uint32_t flags)
@@ -3441,12 +3103,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_de5fa4cf(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3455,13 +3112,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_de5fa4cf(PolymorphicObject* obje
 
 // @f4 0x14054d0d0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_e6a7dd07 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_ForEachResult;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_e6a7dd07(PolymorphicObject* object, uint32_t flags)
@@ -3470,12 +3121,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_e6a7dd07(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3484,13 +3130,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_e6a7dd07(PolymorphicObject* obje
 
 // @f4 0x14054d120
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_eea0087e {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_Func_base_vftable_BSContainer_uint;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_impl_scalar_deleting_dtor_lambda_eea0087e(PolymorphicObject* object, uint32_t flags)
@@ -3499,12 +3139,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_eea0087e(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3530,12 +3165,8 @@ struct IVirtualMachine
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char std_Func_base_vftable_BSContainer_ForEachResult[];
 extern unsigned char std_Func_impl_vftable_SetPapyrusVarFunctor[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
 void* std_Func_impl_scalar_deleting_dtor_SetPapyrusVarFunctor(Object* apArg1, int apArg2)
@@ -3544,20 +3175,16 @@ void* std_Func_impl_scalar_deleting_dtor_SetPapyrusVarFunctor(Object* apArg1, in
     BSFixedString_dtor(&apArg1->_Callee__Object_strVar, apArg2);
     if (apArg1->_Callee__Object_pvm != 0)
     {
-        IVirtualMachine* value2 = apArg1->_Callee__Object_pvm;
+        IVirtualMachine* pvm = apArg1->_Callee__Object_pvm;
         if (_InterlockedDecrement((long*)&apArg1->_Callee__Object_pvm->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            pvm->vf0(1);
         }
     }
     apArg1->m0 = std_Func_base_vftable_BSContainer_ForEachResult;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3571,12 +3198,8 @@ struct StringBufObject
 };
 
 extern "C" void* std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable[];
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 extern "C" void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Tidy(StringBufObject* object);
-void MemoryManager_UpdateInitState(void*, int*);
-void MemoryManager_Deallocate(void*, void*, bool);
 extern "C" __declspec(dllimport) void imp_1_basic_streambuf_DU_char_traits_D_std_std_UEAA_XZ(void* object);
 
 StringBufObject* std_basic_stringbuf_scalar_deleting_dtor(StringBufObject* object, int flags)
@@ -3587,10 +3210,7 @@ StringBufObject* std_basic_stringbuf_scalar_deleting_dtor(StringBufObject* objec
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3631,10 +3251,6 @@ void* __stdcall stringstream_scalar_deleting_destructor(void* self, unsigned int
 
 // @f4 0x14054d2f0
 namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSInputEnableManager_ActiveDisableLayerInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3642,11 +3258,7 @@ void* BSInputEnableManager_ActiveDisableLayerInfo_scalar_deleting_dtor(void* apA
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3654,9 +3266,6 @@ void* BSInputEnableManager_ActiveDisableLayerInfo_scalar_deleting_dtor(void* apA
 
 // @f4 0x14054d350
 namespace ns_BSStream_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -3687,9 +3296,7 @@ BSStream* BSStream_scalar_deleting_dtor(BSStream* apThis, unsigned int auiFlags)
 	NiStream_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -3697,13 +3304,7 @@ BSStream* BSStream_scalar_deleting_dtor(BSStream* apThis, unsigned int auiFlags)
 
 // @f4 0x14054d3d0
 namespace ns_ConsoleData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void ConsoleData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ConsoleData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3711,9 +3312,7 @@ void* ConsoleData_scalar_deleting_dtor(void* object, uint32_t flags)
     ConsoleData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3721,13 +3320,7 @@ void* ConsoleData_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14054d430
 namespace ns_ForceReloadLoadingTask_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void IAnimationGraphManagerLoadingTask_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ForceReloadLoadingTask_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3735,9 +3328,7 @@ void* ForceReloadLoadingTask_scalar_deleting_dtor(void* object, uint32_t flags)
     IAnimationGraphManagerLoadingTask_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3817,18 +3408,7 @@ struct HandleEntry
     unsigned int NextBusy;
 };
 
-class MemoryManager
-{
-    friend void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BShkbHkxDB(HandleEntry* apThis, unsigned int auiFlags);
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-public:
-    void Deallocate(void* apMem, bool abArg);
-};
-
 extern "C" AnimDB* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
 void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BShkbHkxDB(HandleEntry* apThis, unsigned int auiFlags)
 {
@@ -3849,9 +3429,7 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BShkbHkxDB(Han
     }
 
     if (auiFlags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -3859,13 +3437,6 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BShkbHkxDB(Han
 
 // @f4 0x14054d540
 namespace ns_IUIMessageData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void UIMessage_dtor(void* object);
 
@@ -3882,9 +3453,7 @@ void* IUIMessageData::IUIMessageData_scalar_deleting_dtor(unsigned int flags)
 {
 	this->IUIMessageData::~IUIMessageData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -3892,13 +3461,7 @@ void* IUIMessageData::IUIMessageData_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x14054d5a0
 namespace ns_Script_ResetDialogueFlags_MobDialogueFlagResetter_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char MobIterOperator_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* Script_ResetDialogueFlags_MobDialogueFlagResetter_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3907,12 +3470,7 @@ void* Script_ResetDialogueFlags_MobDialogueFlagResetter_scalar_deleting_dtor(Pol
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3921,13 +3479,7 @@ void* Script_ResetDialogueFlags_MobDialogueFlagResetter_scalar_deleting_dtor(Pol
 
 // @f4 0x14054d5f0
 namespace ns_MobIterOperator_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char MobIterOperator_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* MobIterOperator_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3936,12 +3488,7 @@ void* MobIterOperator_scalar_deleting_dtor(PolymorphicObject* object, uint32_t f
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3955,7 +3502,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 
 void OutputInfoStream_dtor(void* object);
 void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* OutputInfoStream_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3963,22 +3509,14 @@ void* OutputInfoStream_scalar_deleting_dtor(void* object, uint32_t flags)
     OutputInfoStream_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x14054d6a0
 namespace ns_PrintPapyrusObjectsOnAliasToConsole_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void PrintPapyrusObjectsOnAliasToConsole_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* PrintPapyrusObjectsOnAliasToConsole_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3986,9 +3524,7 @@ void* PrintPapyrusObjectsOnAliasToConsole_scalar_deleting_dtor(void* object, uin
     PrintPapyrusObjectsOnAliasToConsole_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3996,13 +3532,7 @@ void* PrintPapyrusObjectsOnAliasToConsole_scalar_deleting_dtor(void* object, uin
 
 // @f4 0x14054d700
 namespace ns_BSScript_PropertyGroupInfo_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSScript_PropertyGroupInfo_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSScript_PropertyGroupInfo_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4010,9 +3540,7 @@ void* BSScript_PropertyGroupInfo_scalar_deleting_dtor(void* object, uint32_t fla
     BSScript_PropertyGroupInfo_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4020,13 +3548,7 @@ void* BSScript_PropertyGroupInfo_scalar_deleting_dtor(void* object, uint32_t fla
 
 // @f4 0x14054d760
 namespace ns_Script_ModifyFaceGen_ReplaceHeadTask_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSFaceGenPendingHeadData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Script_ModifyFaceGen_ReplaceHeadTask_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4034,9 +3556,7 @@ void* Script_ModifyFaceGen_ReplaceHeadTask_scalar_deleting_dtor(void* object, ui
     BSFaceGenPendingHeadData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4044,13 +3564,7 @@ void* Script_ModifyFaceGen_ReplaceHeadTask_scalar_deleting_dtor(void* object, ui
 
 // @f4 0x14054d7c0
 namespace ns_BSScript_Variable_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSScript_Variable_Cleanup(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSScript_Variable_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4058,9 +3572,7 @@ void* BSScript_Variable_scalar_deleting_dtor(void* object, uint32_t flags)
     BSScript_Variable_Cleanup(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4450,22 +3962,22 @@ template void BSTArray<BSTriShape*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14054df50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -4476,22 +3988,22 @@ void NiCamera::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool 
 
 // @f4 0x14054df80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_float_BSPointerHandle_TESObjectREFR {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_BSTTuple_float(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSTTuple_float(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_BSTTuple_float(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -4558,10 +4070,6 @@ public:
 struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
 void BSScript_PropertyGroupInfo_dtor(BSScript_PropertyGroupInfo* element);
-extern void MemoryManager_UpdateInitState(unsigned char* heap, int* state);
-extern void MemoryManager_Deallocate(unsigned char* heap, void* block, void* flags);
-extern unsigned char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSTArray_Clear_TESScriptFunctions_Console(ElementArray* self, bool abFreeMemory)
 {
@@ -4575,10 +4083,7 @@ void BSTArray_Clear_TESScriptFunctions_Console(ElementArray* self, bool abFreeMe
                 if (element != nullptr) {
                     if (_InterlockedDecrement(&element->uiRefCount) == 0) {
                         BSScript_PropertyGroupInfo_dtor(element);
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, nullptr);
+                        MemoryManager::Instance().Deallocate(element, false);
                     }
                 }
                 ++items;
@@ -4919,20 +4424,9 @@ TaggedValue BSScript_TypeTraits_bool_CreateVarFromValue(bool akValue) {
 
 // @f4 0x14054e6f0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObjectNET {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_NiObjectNET(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObjectNET
 
@@ -4942,10 +4436,6 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, B
 // @f4 0x14054e7f0  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_NiTexture {
 extern "C" void BSResource_EntryBase_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSResource_Entry {
     uint8_t unk00[0x20];
@@ -4962,10 +4452,7 @@ extern "C" void BSResource_REntryCache_Destroy_NiTexture(void* self, BSResource_
         reinterpret_cast<NiRefObject*>(rc)->DecRefCount();
     }
     BSResource_EntryBase_dtor(apEntry);
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apEntry, false);
+    MemoryManager::Instance().Deallocate(apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_NiTexture
 
@@ -5101,23 +4588,6 @@ void BSTArray::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandl
 
 // @f4 0x14054e9a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_TESScriptFunctions_Console {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct BSScript_PropertyGroupInfo;
 void BSScript_PropertyGroupInfo_dtor(BSScript_PropertyGroupInfo* data);
 
@@ -5125,7 +4595,7 @@ void BSScript_PropertyGroupInfo_dtor(BSScript_PropertyGroupInfo* data);
 struct BSScript_PropertyGroupInfo {
     ~BSScript_PropertyGroupInfo() { BSScript_PropertyGroupInfo_dtor(this); }
 
-    void operator delete(void* block) { MemoryManager_Deallocate(GetMemoryManager(), block, false); }
+    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     void DecRef()
     {
@@ -5497,13 +4967,13 @@ struct Variable
     void BSScript_Variable_FromFloat(float value);
 
     uint64_t unk00;
-    uint64_t VarType; // 0x08
+    uint64_t uiValue; // 0x08
 };
 
 void Variable::BSScript_Variable_FromFloat(float afValue)
 {
     if (BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::FLOAT)
-        VarType = *(uint32_t*)&afValue;
+        uiValue = *(uint32_t*)&afValue;
 }
 }   // namespace ns_BSScript_Variable_FromFloat
 
@@ -5606,9 +5076,8 @@ uint64_t BGSTerrainManager_GetLODLandRoot()
 // @f4 0x14054f040  bscore/BSTArray.inl:546
 uint64_t BSTArray_GetLast_BSPointerHandle(layout::BSTArray_BSPointerHandle_TESObjectREFR* self)
 {
-    const uint32_t value1 = self->iSize;
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pBuffer);
-    return value2 + (static_cast<uint64_t>((value1 - 1)) * 4);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(self->pBuffer);
+    return buffer + (static_cast<uint64_t>((self->iSize - 1)) * 4);
 }
 
 // @f4 0x14054f050  gamebryo/corelibs/nimain/NiTexture.inl:35
@@ -6035,18 +5504,11 @@ bool BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialSetup(BSTArray* sel
 // @f4 0x14054f690  bsmain/BSStream.h:139
 namespace ns_BSStream_KillObjectRefMap {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSTScatterTableBase_dtor_NiObjectNET(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSStream_KillObjectRefMap(void** self) {
@@ -6184,7 +5646,7 @@ float BSGraphics_RenderTargetManager_QDecreaseSpeed(layout::BSGraphics_RenderTar
 
 // @f4 0x14054f960  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSInputEnableManager {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_BSInputEnableManager();
 
@@ -6193,7 +5655,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_BSInputEnableManager()
+bool BSTObjectArena::BSTObjectArena_QEmpty_BSInputEnableManager()
 {
     return Size == 0;
 }
@@ -7008,8 +6470,7 @@ extern __declspec(thread) uint64_t Script_pScopeRef;
 
 uint64_t Script_QScopeRef()
 {
-    const uint64_t value241 = Script_pScopeRef;
-    return value241;
+    return Script_pScopeRef;
 }
 
 // @f4 0x14054ffc0  shared/tesforms/gameplay/BGSListForm.h:122
@@ -7593,28 +7054,18 @@ template void BSTSet<BSFixedString>::TableBase::Rehash();
 
 // @f4 0x140550620  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_PropertyGroupInfo_Release {
-class MemoryManager;
-
 struct PropertyGroupInfo {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void BSScript_PropertyGroupInfo_dtor(PropertyGroupInfo* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(PropertyGroupInfo* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSScript_PropertyGroupInfo_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_PropertyGroupInfo_Release
@@ -7819,10 +7270,6 @@ void BSResource::EntryDBBase<TextureEntryDBTraits>::ReleaseEntry(EntryType* apEn
 
 // @f4 0x140550860  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESQuestStageItem_RemoveAll {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
-
 struct BSSimpleList_TESQuestStageItem_ptr
 {
     void* m_item;      // 00
@@ -7841,10 +7288,7 @@ void BSSimpleList_TESQuestStageItem_ptr::BSSimpleList_TESQuestStageItem_RemoveAl
             apDeallocateFn(m_pkNext, apArg);
         } else if (BSSimpleList_TESQuestStageItem_ptr* doomed = m_pkNext) {
             doomed->BSSimpleList_TESQuestStageItem_RemoveAll(0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(doomed, false);
+            MemoryManager::Instance().Deallocate(doomed, false);
         }
         m_pkNext = pkSave;
     }
@@ -8069,8 +7513,8 @@ public:
 
 void NiStream::SaveLinkID(const NiObject* pkObject)
 {
-    uint32_t linkID = GetLinkIDFromObject(pkObject);
-    m_pkOstr->Write(&linkID, sizeof(linkID));
+    uint32_t uiLinkID = GetLinkIDFromObject(pkObject);
+    m_pkOstr->Write(&uiLinkID, sizeof(uiLinkID));
 }
 
 // @f4 0x140550b70  bssystem/BSSystemFile.h:133
@@ -8462,9 +7906,7 @@ extern uint8_t bEnableWetnessMaterials_uValue_str;
 
 void ShadowSceneNode_SetWetnessLevel(uint64_t self, float afWetnessLevel)
 {
-    const uint8_t value1 = bEnableWetnessMaterials_uValue_str;
-    if (value1 != 0) {
-        reinterpret_cast<fields::ShadowSceneNode*>(self)->fWorldWetnessLevel = afWetnessLevel;
+    if (bEnableWetnessMaterials_uValue_str != 0) {reinterpret_cast<fields::ShadowSceneNode*>(self)->fWorldWetnessLevel = afWetnessLevel;
         return;
     }
     reinterpret_cast<fields::ShadowSceneNode*>(self)->fWorldWetnessLevel = _mm_cvtss_f32(_mm_setzero_ps());

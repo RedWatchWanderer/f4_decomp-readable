@@ -203,12 +203,12 @@ uint64_t Scaleform_Render_MeshKeySet_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshKeySet_vftable);
     Scaleform_Render_MeshKeySet_DestroyAllKeys();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (value3 == 0) {
+    const uint64_t oldManager = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (oldManager == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
         return reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
     }
-    Scaleform_RefCountImpl_Release(value3);
+    Scaleform_RefCountImpl_Release(oldManager);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
 }
@@ -418,18 +418,6 @@ void Scaleform_Ptr_Scaleform_Render_MeshProvider::Scaleform_Ptr_Scaleform_Render
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear
 
 // @f4 0x14236ddf0  Scaleform/render/Render_Primitive.h:283
-namespace Scaleform
-{
-namespace Render
-{
-struct MeshBase
-{
-    char pad0[0x58];
-    uint64_t pProvider; // +0x58
-};
-}
-}
-
 class DispatchInterface_15 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -439,14 +427,13 @@ public:
 
 void Scaleform_Render_MeshBase_ClearProvider(uint64_t self)
 {
-    Scaleform::Render::MeshBase* pThis = reinterpret_cast<Scaleform::Render::MeshBase*>(self);
-    const uint64_t value1 = pThis->pProvider;
-    if (value1 == 0) {
-        pThis->pProvider = 0;
+    const uint64_t oldProvider = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    if (oldProvider == 0) {
+        *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
         return;
     }
-    reinterpret_cast<DispatchInterface_15*>(value1)->Release();
-    pThis->pProvider = 0;
+    reinterpret_cast<DispatchInterface_15*>(oldProvider)->Release();
+    *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
 }
 
 // @f4 0x14236de40  Scaleform/render/Render_MeshKey.cpp:344

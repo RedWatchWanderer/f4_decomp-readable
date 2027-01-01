@@ -515,14 +515,14 @@ void BShkbAnimationGraph::BShkbAnimationGraph_GenerateHavokBones()
     hkbContext context(&m1c8, pPhysicsWorld != 0 ? pPhysicsWorld->spBehaviorInterface : 0, 0);
     if (pOutput != 0)
     {
-        hkbGeneratorOutput* value4 = pOutput;
-        for (int i = 0; i < value4->m_tracks->m4; i++)
+        hkbGeneratorOutput* output = pOutput;
+        for (int i = 0; i < output->m_tracks->m4; i++)
         {
-            value4->getTrack(i).m_onFraction = 0;
-            value4->getTrack(i).m_flags &= 0xfc;
-            if ((value4->getTrack(i).m_flags & 0xc) != 0)
+            output->getTrack(i).m_onFraction = 0;
+            output->getTrack(i).m_flags &= 0xfc;
+            if ((output->getTrack(i).m_flags & 0xc) != 0)
             {
-                value4->getTrack(i).m_numData = 0;
+                output->getTrack(i).m_numData = 0;
             }
         }
         SetNumData(pOutput, usNumBones, CharacterInstance_m_setup->m_animationSkeleton);
@@ -4435,26 +4435,6 @@ bool BShkbAnimationGraph::RemoveRagdollFromPhysicsWorldImpl()
 
 // @f4 0x1416271b0  bsanimation/BShkbAnimationGraph.cpp:3809
 namespace ns_BShkbAnimationGraph_InitRagdollImpl {
-// MemoryManager singleton storage (cbuffer, initialized data) and its init fence (uiinitFence, bss).
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
 // hkString::memCpy: the symbol map names this address hkString::memSet, but its body forwards to memcpy.
 void hkString_memCpy(void* dst, const void* src, int n);
 
@@ -4614,7 +4594,7 @@ public:
     }
     ~BShkbAutoScrapTracks() {
         if (!bBorrowedMemory) {
-            MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(pScrapTracks);
+            MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pScrapTracks);
         }
     }
 
@@ -5491,7 +5471,7 @@ public:
   virtual void v12();
   virtual void v13();
   virtual void v14();
-  virtual void ReadString(BSFixedString &);
+  virtual void ReadImpl(BSFixedString &);
 };
 
 typedef ScatterTable ScrapHashMap;
@@ -5503,7 +5483,7 @@ void ReadNodeData(IAnimationStreamRead &arReadFrom, ScrapHashMap &arDataMap,
   BSFixedString readDataName;
   for (unsigned i = 0; i < auiNumItems; ++i) {
     float readData;
-    arReadFrom.ReadString(readDataName);
+    arReadFrom.ReadImpl(readDataName);
     arReadFrom.ReadFloat(readData);
     float oldValue;
     arDataMap.find(readDataName, oldValue);

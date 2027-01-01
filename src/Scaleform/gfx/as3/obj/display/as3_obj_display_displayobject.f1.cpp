@@ -19,7 +19,7 @@ extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingle
 
 void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(layout::fl_display_Loader* self,uint64_t url)
 {
-  layout::fl_display_LoaderInfo* value1;
+  layout::fl_display_LoaderInfo* contentLoaderInfo;
   uint8_t buffer448 [32];
   uint64_t buffer428 [2];
   uint8_t buffer418 [1024];
@@ -27,10 +27,10 @@ void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(layout::fl_
   uint64_t frame18 = security_cookie ^ (uint64_t)buffer448;
   if (self->pContentLoaderInfo.pObject != 0) {
     Scaleform_SFsprintf((uint64_t)(buffer418), (uint64_t)(0x400), (uint64_t)("Error reading %s"), url);
-    value1 = self->pContentLoaderInfo.pObject;
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject((uint64_t)(value1), (uint64_t)(buffer428), (uint64_t)(buffer418));
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(buffer428[0] + 0x50, (uint64_t)(value1));
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent((uint64_t)(value1), buffer428[0], (uint64_t)(0));
+    contentLoaderInfo = self->pContentLoaderInfo.pObject;
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject((uint64_t)(contentLoaderInfo), (uint64_t)(buffer428), (uint64_t)(buffer418));
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(buffer428[0] + 0x50, (uint64_t)(contentLoaderInfo));
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent((uint64_t)(contentLoaderInfo), buffer428[0], (uint64_t)(0));
     uint64_t last = buffer428[0];
     if (((last != 0) && ((last & 1) == 0)) &&
        ((*(uint32_t *)(last + 0x20) & 0x3fffff) != 0)) {
@@ -2863,7 +2863,7 @@ class BitmapData
 {
 public:
     uint8_t pad00[0x48];
-    ImageBase* pImageResource;
+    ImageBase* pImage;
     uint8_t pad50[8];
     uint32_t Width;
     uint32_t Height;
@@ -2885,9 +2885,9 @@ public:
 void Scaleform::GFx::AS3::Instances::fl_display::BitmapData::widthGet(long& result)
 {
     uint8_t local[16];
-    if (pImageResource != nullptr)
+    if (pImage != nullptr)
     {
-        Scaleform_GFx_ImageSize* size = pImageResource->GetRect(local);
+        Scaleform_GFx_ImageSize* size = pImage->GetRect(local);
         result = static_cast<long>(size->right - size->left);
     }
     else

@@ -33,8 +33,6 @@ extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *self);
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self);
 extern bool BaseExtraList_RemoveExtra_uchar(BaseExtraList *self, unsigned char acType);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *self);
-extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
-extern void * MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern class BSExtraData * BaseExtraList_AddExtra(BaseExtraList *self, class BSExtraData * apExtra);
 extern class TESContainer * TESObjectREFR_HasContainer(TESObjectREFR const *self);
 extern class BGSInventoryItem & BGSInventoryItem_GetScratchItem();
@@ -240,8 +238,6 @@ __forceinline void ForEachItem(TESObjectREFR& ref, const F& visit) {
         VisitContainer(container, v);
     }
 }
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 namespace PowerArmor {
 // src: PC_PDB_2019 0x1409cf570
 void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dUpdate, BGSInventoryItem* apTempItemToAdd, bool abHideCore) {
@@ -261,8 +257,7 @@ void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dU
     }
     arFurniture.spExtraList->Remove(0x35);
     if (arFurniture.pInventoryList && arFurniture.pInventoryList->DataA.size) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* mem = MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), sizeof(BGSObjectInstanceExtra), 0, false);
+        void* mem = MemoryManager::Instance().Allocate(sizeof(BGSObjectInstanceExtra), 0, false);
         BGSObjectInstanceExtra* pfurnitureInstanceExtra = mem ? new(mem) BGSObjectInstanceExtra : 0;
         arFurniture.spExtraList->Add(pfurnitureInstanceExtra);
         BGSInventoryItem* ppreviewItem = 0;

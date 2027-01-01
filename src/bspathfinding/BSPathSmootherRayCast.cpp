@@ -301,19 +301,19 @@ extern unsigned char IPathSmootherRayCast_vftable[];
 uint64_t PathSmootherRayCastUseTrianglePath_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathSmootherRayCastUseTrianglePath_vftable);
-    const uint64_t value2 = reinterpret_cast<const uint64_t&>(reinterpret_cast<PathSmootherRayCastUseTrianglePath*>(self)->Params.spActorLockData);
-    if (value2 == 0) {
+    const uint64_t actorLockData =reinterpret_cast<const uint64_t&>(reinterpret_cast<PathSmootherRayCastUseTrianglePath*>(self)->Params.spActorLockData);
+    if (actorLockData == 0) {
         const uint64_t callResult1 = BSTScatterTableBase_dtor_BSNavmeshTriangle(self + 0x18);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
         return reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
     }
-    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(actorLockData + 0x8)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         const uint64_t callResult1 = BSTScatterTableBase_dtor_BSNavmeshTriangle(self + 0x18);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
         return reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
     }
-    const uint64_t callResult1 = reinterpret_cast<BSPathingLockData*>(value2)->Invoke(1);
+    const uint64_t callResult1 = reinterpret_cast<BSPathingLockData*>(actorLockData)->Invoke(1);
     BSTScatterTableBase_dtor_BSNavmeshTriangle(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
     return reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
@@ -782,13 +782,13 @@ bool CheckArcAgainstNavMesh(TraceFn arRayCheckFunctor, const BSFastNavmeshEdgeLo
     currentStartLocation = arEntryLocation;
     currentStartLocation.edge.iEdgeIndex = -1;
     BSFastNavmeshEdgeLocation currentEndLocation;
-    unsigned steps = 0;
+    unsigned icount = 0;
     float frayEndThreshold = BSNavmeshRaycast_fEpsilonSC * BSNavmeshRaycast_fEpsilonSC;
-    while (arArc.WithinRange(currentGoalAngle) && steps < uiArccastAngleCountC) {
+    while (arArc.WithinRange(currentGoalAngle) && icount < uiArccastAngleCountC) {
         currentStartLocation.edge.iEdgeIndex = -1;
         if (!arRayCheckFunctor(currentStartLocation, currentGoalLoc, currentEndLocation)) {
             arReturnLocation = currentEndLocation;
-            steps = uiArccastAngleCountC;
+            icount = uiArccastAngleCountC;
         } else {
             NiPoint3 goalDelta = currentGoalLoc - currentEndLocation.Location;
             if (goalDelta.SqrXYLength() > frayEndThreshold) {
@@ -804,20 +804,20 @@ bool CheckArcAgainstNavMesh(TraceFn arRayCheckFunctor, const BSFastNavmeshEdgeLo
             currentGoalAngle.fSin = ns;
             currentGoalLoc.x = nc * radius + sphereCenter.x;
             currentGoalLoc.y = ns * radius + sphereCenter.y;
-            ++steps;
+            ++icount;
         }
     }
-    bool result;
-    if (steps == uiArccastAngleCountC) {
-        result = false;
+    bool bresult;
+    if (icount == uiArccastAngleCountC) {
+        bresult = false;
         arReturnLocation = currentEndLocation;
     } else {
         NiPoint3 lastGoalLoc = PointOnCircle(sphereCenter, radius, arArc.End);
         currentStartLocation.edge.iEdgeIndex = -1;
-        result = arRayCheckFunctor(currentStartLocation, lastGoalLoc, currentEndLocation);
+        bresult = arRayCheckFunctor(currentStartLocation, lastGoalLoc, currentEndLocation);
         arReturnLocation = currentEndLocation;
     }
-    return result;
+    return bresult;
 }
 }   // namespace ns_CheckArcAgainstNavMesh
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -995,18 +995,9 @@ bool EdgeFilterFunctor::operator()(const BSFastNavmeshEdgeLocation& arSource,
 }   // namespace ns_EdgeFilterFunctor_operator_call
 
 // @f4 0x14252d7d0
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshTriangle(void** self, uint32_t flags) {
@@ -1036,12 +1027,8 @@ struct BSPathingLockData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IPathSmootherRayCast_vftable[];
 extern unsigned char PathSmootherRayCastUsePreferredTris_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor(PathSmootherRayCastUsePreferredTris* apArg1, int apArg2)
 {
@@ -1057,11 +1044,7 @@ void* PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor(PathSmootherRayCa
     apArg1->m0 = IPathSmootherRayCast_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1088,12 +1071,8 @@ struct BSPathingLockData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IPathSmootherRayCast_vftable[];
 extern unsigned char PathSmootherRayCastUseTrianglePath_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTScatterTableBase_dtor_BSNavmeshTriangle(void*);
 
 void* PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor(PathSmootherRayCastUseTrianglePath* apArg1, int apArg2)
@@ -1111,11 +1090,7 @@ void* PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor(PathSmootherRayCas
     apArg1->m0 = IPathSmootherRayCast_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1301,7 +1276,6 @@ extern unsigned int uiArccastAngleCountC;
 void init_uiArccastAngleCountC()
 {
 	unsigned __int64 v0 = (__int64)(TWOPI_BSPathSmootherRayCast / fArccastAngleIncC);
-	float v1 = TWOPI_BSPathSmootherRayCast / fArccastAngleIncC;
 	uiArccastAngleCountC = (unsigned int)(v0);
 }
 }   // namespace ns_init_uiArccastAngleCountC

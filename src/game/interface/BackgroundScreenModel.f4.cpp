@@ -16,10 +16,6 @@ namespace ns_BackgroundScreenModel_InitModels {
 extern "C" float fUIBackgroundModel_TranslateX_uValue_str;
 extern "C" float fUIBackgroundModel_TranslateY_uValue_str;
 extern "C" float fUIBackgroundModel_TranslateZ_uValue_str;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(char* pInitState, unsigned int* pInitFence);
 
 struct NiMatrix3
 {
@@ -52,9 +48,7 @@ public:
     NiNode(unsigned int auiFlags);  // 0x141b98920
     static void* operator new(size_t stSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<char*>(MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(stSize, 0x10, true);
+        return MemoryManager::Instance().Allocate(stSize, 0x10, true);
     }
     static void operator delete(void*) {}
     char m_kPad[0x140 - 0x3C - sizeof(NiTransform)];

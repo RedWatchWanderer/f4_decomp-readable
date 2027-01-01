@@ -382,7 +382,7 @@ public:
     char pad1[0x8];
     hkbBehaviorGraphX *m_graph;
     char pad2[0x30];
-    void *m_world;
+    void *m_characterLuaState;
     hkStringPtr getName() const;
     void deactivateInternal(const hkbContext *context);
 };
@@ -390,7 +390,7 @@ public:
 // src: PC_PDB_2019 0x14198d1a0
 void hkbCharacter::deactivateInternal(const hkbContext *context)
 {
-    if (m_world) {
+    if (m_characterLuaState) {
         hkbLuaBase::LuaOptions options(context);
         options.m_script = m_setup->m_data->m_stringData->m_luaScriptOnCharacterDeactivated.cString();
         options.m_rootPath = m_graph->m_stringData->m_scriptsPath.cString();

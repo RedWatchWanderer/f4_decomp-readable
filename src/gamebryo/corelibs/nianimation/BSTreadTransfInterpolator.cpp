@@ -158,11 +158,11 @@ void BSTreadTransfInterpolator::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSTreadTransfInterpolator_SaveBinary
 
 // @f4 0x141c49d80  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:128
-void NiKeyBasedInterpolator_IsEqual();
+bool NiKeyBasedInterpolator_IsEqual();
 
-void BSTreadTransfInterpolator_IsEqual(void)
+bool BSTreadTransfInterpolator_IsEqual(void)
 {
-    NiKeyBasedInterpolator_IsEqual();
+    return NiKeyBasedInterpolator_IsEqual();
 }
 
 // @f4 0x141c4a170  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:31
@@ -659,7 +659,6 @@ BSTreadTransfInterpolator::LinkInfo::LinkInfo()
 // @f4 0x141c4a660
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTreadTransfInterpolator_dtor(void*, int);
 
@@ -668,11 +667,7 @@ void* BSTreadTransfInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTreadTransfInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

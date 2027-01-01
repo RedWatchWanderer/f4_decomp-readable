@@ -3501,17 +3501,15 @@ void std_vector_clear_MediaImageFile(void* a1);
 
 void bnet_impl_FixedVector_clear_MediaImageFile(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_MediaImageFile();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_clear_MediaImageFile(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_clear_MediaImageFile(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -5074,12 +5072,10 @@ struct bnet_impl_FixedVector_capacity_JsonSubString_8_Target
 
 extern "C" int64_t bnet_impl_FixedVector_capacity_JsonSubString_8(bnet_impl_FixedVector_capacity_JsonSubString_8_Target* self)
 {
-    void* ptr00 = self->ptr00;
-    void* ptr08 = self->ptr08;
 
-    if (ptr00 != ptr08)
+    if (self->ptr00 != self->ptr08)
     {
-        int64_t res = static_cast<int64_t>(self->unk10 - reinterpret_cast<uintptr_t>(ptr00));
+        int64_t res = static_cast<int64_t>(self->unk10 - reinterpret_cast<uintptr_t>(self->ptr00));
         return res >> 4;
     }
 
@@ -5442,17 +5438,15 @@ void std_vector_clear_FixedString_128(void* a1);
 
 void bnet_impl_FixedVector_clear_128_8(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_128_8();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_clear_FixedString_128(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_clear_FixedString_128(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -5670,17 +5664,15 @@ void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_clear(void*
 
 void bnet_impl_FixedVector_clear_UgcAuthor(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_UgcAuthor();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_clear(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_clear(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -6228,17 +6220,15 @@ void std_vector_clear_NetworkLoop(void* a1);
 
 void bnet_impl_FixedVector_clear_NetworkLoop(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_NetworkLoop();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_clear_NetworkLoop(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_clear_NetworkLoop(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -8188,17 +8178,15 @@ void std_vector_clear_32_0(void* a1);
 
 void bnet_impl_FixedVector_clear_32_0(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_32_0();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_clear_32_0(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_clear_32_0(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -10097,17 +10085,15 @@ void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear(void* a
 
 void bnet_impl_FixedVector_clear_CdpChunk(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_CdpChunk();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -10535,12 +10521,10 @@ struct bnet_impl_FixedVector_capacity_uchar_Target
 
 extern "C" uintptr_t bnet_impl_FixedVector_capacity_uchar(bnet_impl_FixedVector_capacity_uchar_Target* self)
 {
-    void* ptr00 = self->ptr00;
-    void* ptr08 = self->ptr08;
 
-    if (ptr00 != ptr08)
+    if (self->ptr00 != self->ptr08)
     {
-        return self->unk10 - reinterpret_cast<uintptr_t>(ptr00);
+        return self->unk10 - reinterpret_cast<uintptr_t>(self->ptr00);
     }
 
     return 0x20;
