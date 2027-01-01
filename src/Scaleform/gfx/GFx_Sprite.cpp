@@ -1713,14 +1713,14 @@ struct MovieDataDef
 {
     uint8_t pad0[0x40];
     void* pData; // +0x40
-    void GetInitActionListSize();
+    unsigned int GetInitActionListSize();
 };
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(void*);
+unsigned int Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(void*);
 
-void MovieDataDef::GetInitActionListSize()
+unsigned int MovieDataDef::GetInitActionListSize()
 {
-    Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(pData);
+    return Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(pData);
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_GetInitActionListSize
 

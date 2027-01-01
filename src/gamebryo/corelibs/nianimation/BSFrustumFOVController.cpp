@@ -96,11 +96,11 @@ void BSFrustumFOVController_SaveBinary(void)
 }
 
 // @f4 0x141c4a840  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:106
-void NiFloatInterpController_IsEqual();
+bool NiFloatInterpController_IsEqual();
 
-void BSFrustumFOVController_IsEqual(void)
+bool BSFrustumFOVController_IsEqual(void)
 {
-    NiFloatInterpController_IsEqual();
+    return NiFloatInterpController_IsEqual();
 }
 
 // @f4 0x141c4a850  gamebryo/corelibs/nianimation/BSFrustumFOVController.cpp:82

@@ -155,11 +155,11 @@ void NiRollController_SaveBinary(void)
 }
 
 // @f4 0x141c44190  gamebryo/corelibs/nianimation/NiRollController.cpp:84
-void NiFloatController_IsEqual();
+bool NiFloatController_IsEqual();
 
-void NiRollController_IsEqual(void)
+bool NiRollController_IsEqual(void)
 {
-    NiFloatController_IsEqual();
+    return NiFloatController_IsEqual();
 }
 
 // @f4 0x141c441a0  gamebryo/corelibs/nianimation/NiRollController.cpp:61

@@ -803,14 +803,14 @@ struct BGSSaveLoadGame
 {
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
-    void HasReferenceChangedCells();
+    bool HasReferenceChangedCells();
 };
 
-void BGSSaveLoadReferencesMap_GetMovedReference(void*);
+bool BGSSaveLoadReferencesMap_GetMovedReference(void*);
 
-void BGSSaveLoadGame::HasReferenceChangedCells()
+bool BGSSaveLoadGame::HasReferenceChangedCells()
 {
-    BGSSaveLoadReferencesMap_GetMovedReference(&me0);
+    return BGSSaveLoadReferencesMap_GetMovedReference(&me0);
 }
 }   // namespace ns_BGSSaveLoadGame_HasReferenceChangedCells
 

@@ -2808,11 +2808,11 @@ void hkDataClassNative_getName(const hkDataClassNative* apArg1)
 }   // namespace ns_hkDataClassNative_getName
 
 // @f4 0x1417dad70  Havok/common/base/container/stringmap/hkstringmap.h:155
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
+Dummy* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 
-void hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getNext(void)
+Dummy* hkStringMap_hkDataClassNative_hkContainerHeapAllocator_getNext(void)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
+    return hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 }
 
 // @f4 0x1417dad80  Havok/common/serialize/data/native/hkDataObjectNative.cpp:525

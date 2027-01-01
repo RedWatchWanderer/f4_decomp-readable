@@ -1090,11 +1090,12 @@ void hknpBSWorld_rebuildBodyCollisionCaches(void* a_first, void* bodyId, Less a_
 }   // namespace ns_hknpBSWorld_rebuildBodyCollisionCaches
 
 // @f4 0x141d6d880  bshavok/bhkWorld.cpp:3346
-void hknpWorld_getActionManager();
+struct hknpActionManager;
+hknpActionManager* hknpWorld_getActionManager();
 
-void hknpBSWorld_getActionManager(void)
+hknpActionManager* hknpBSWorld_getActionManager(void)
 {
-    hknpWorld_getActionManager();
+    return hknpWorld_getActionManager();
 }
 
 // @f4 0x141d6d890  bshavok/bhkWorld.cpp:3381

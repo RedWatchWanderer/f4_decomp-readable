@@ -93,11 +93,11 @@ void NiPSysAirFieldSpreadCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c69c20  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:97
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysAirFieldSpreadCtlr_IsEqual(void)
+bool NiPSysAirFieldSpreadCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c69ce0  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:26

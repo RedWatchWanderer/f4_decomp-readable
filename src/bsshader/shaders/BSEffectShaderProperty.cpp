@@ -393,11 +393,11 @@ void BSEffectShaderProperty_SaveBinary(BSEffectShaderProperty* self, NiStream& k
 }   // namespace ns_BSEffectShaderProperty_SaveBinary
 
 // @f4 0x1427ca9d0  bsshader/shaders/BSEffectShaderProperty.cpp:185
-void BSShaderProperty_IsEqual();
+bool BSShaderProperty_IsEqual();
 
-void BSEffectShaderProperty_IsEqual(void)
+bool BSEffectShaderProperty_IsEqual(void)
 {
-    BSShaderProperty_IsEqual();
+    return BSShaderProperty_IsEqual();
 }
 
 // @f4 0x1427ca9e0  bsshader/shaders/BSEffectShaderProperty.cpp:38

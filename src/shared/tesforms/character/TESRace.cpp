@@ -964,20 +964,21 @@ TESRace* TESRace_GetSoundTagComponent(TESRace* self) { return (TESRace*)(self + 
 
 // @f4 0x1406029b0  shared/tesforms/character/TESRace.cpp:3847
 namespace ns_TESRace_GetSoundForTag {
+struct BGSSoundDescriptorForm;
 struct TESRace;
 
 struct TESRace
 {
     uint8_t pad0[0x380];
     unsigned char m8; // +0x8
-    void GetSoundForTag();
+    BGSSoundDescriptorForm* GetSoundForTag();
 };
 
-void BGSSoundTagComponent_LookupTag(void*);
+BGSSoundDescriptorForm* BGSSoundTagComponent_LookupTag(void*);
 
-void TESRace::GetSoundForTag()
+BGSSoundDescriptorForm* TESRace::GetSoundForTag()
 {
-    BGSSoundTagComponent_LookupTag(&m8);
+    return BGSSoundTagComponent_LookupTag(&m8);
 }
 }   // namespace ns_TESRace_GetSoundForTag
 

@@ -88,11 +88,11 @@ void NiPSysGravityStrengthCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c73630  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysGravityStrengthCtlr_IsEqual(void)
+bool NiPSysGravityStrengthCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c736f0  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:25

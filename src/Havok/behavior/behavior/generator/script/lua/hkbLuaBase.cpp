@@ -5232,11 +5232,11 @@ void* hkbLuaBase_hkVector4_check(void* L, int i)
 }   // namespace ns_hkbLuaBase_hkVector4_check
 
 // @f4 0x1419fe060  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:214
-void hkbLuaBase_isUserData(void*, void*, const char*);
+bool hkbLuaBase_isUserData(void*, void*, const char*);
 
-void hkbLuaBase_hkVector4_isType(void* apArg1, void* apArg2)
+bool hkbLuaBase_hkVector4_isType(void* apArg1, void* apArg2)
 {
-    hkbLuaBase_isUserData(apArg1, apArg2, "Havok.hkVector4");
+    return hkbLuaBase_isUserData(apArg1, apArg2, "Havok.hkVector4");
 }
 
 // @f4 0x1419fe080  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:219
@@ -6390,11 +6390,11 @@ Quaternion* hkbLuaBase_hkQuaternion_check(void* L, int i)
 
 // @f4 0x1419ff160  Havok/behavior/behavior/generator/script/lua/hkbluaquaternion.cxx:165
 namespace ns_hkbLuaBase_hkQuaternion_isType {
-void hkbLuaBase_isUserData(void*, void*, const char*);
+bool hkbLuaBase_isUserData(void*, void*, const char*);
 
-void hkbLuaBase_hkQuaternion_isType(void* L, void* i)
+bool hkbLuaBase_hkQuaternion_isType(void* L, void* i)
 {
-    hkbLuaBase_isUserData(L, i, "Havok.hkQuaternion");
+    return hkbLuaBase_isUserData(L, i, "Havok.hkQuaternion");
 }
 }   // namespace ns_hkbLuaBase_hkQuaternion_isType
 
@@ -7508,11 +7508,11 @@ QsTransform* hkbLuaBase_hkQsTransform_check(void* L, int i)
 
 // @f4 0x141a00fc0  Havok/behavior/behavior/generator/script/lua/hkbluaqstransform.cxx:190
 namespace ns_hkbLuaBase_hkQsTransform_isType {
-void hkbLuaBase_isUserData(void*, void*, const char*);
+bool hkbLuaBase_isUserData(void*, void*, const char*);
 
-void hkbLuaBase_hkQsTransform_isType(void* L, void* i)
+bool hkbLuaBase_hkQsTransform_isType(void* L, void* i)
 {
-    hkbLuaBase_isUserData(L, i, "Havok.hkQsTransform");
+    return hkbLuaBase_isUserData(L, i, "Havok.hkQsTransform");
 }
 }   // namespace ns_hkbLuaBase_hkQsTransform_isType
 

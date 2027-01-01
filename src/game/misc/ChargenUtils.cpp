@@ -12555,24 +12555,24 @@ struct Entry
 {
     uint8_t pad0[0x8];
     void* Name; // +0x8
-    void QName();
+    const char* QName();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void Entry::QName()
+const char* Entry::QName()
 {
-    BGSLocalizedString_QString(&Name);
+    return BGSLocalizedString_QString(&Name);
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_QName
 
 // @f4 0x140cba040  shared/tesforms/character/BGSCharacterTint.h:436
 namespace ns_BGSCharacterTint_Template_Group_QName {
-void BGSLocalizedString_QString();
+const char* BGSLocalizedString_QString();
 
-void BGSCharacterTint_Template_Group_QName(void)
+const char* BGSCharacterTint_Template_Group_QName(void)
 {
-    BGSLocalizedString_QString();
+    return BGSLocalizedString_QString();
 }
 }   // namespace ns_BGSCharacterTint_Template_Group_QName
 

@@ -51,11 +51,11 @@ void NiPoint3InterpController_SaveBinary(void)
 }
 
 // @f4 0x141c56190  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:109
-void NiSingleInterpController_IsEqual();
+bool NiSingleInterpController_IsEqual();
 
-void NiPoint3InterpController_IsEqual(void)
+bool NiPoint3InterpController_IsEqual(void)
 {
-    NiSingleInterpController_IsEqual();
+    return NiSingleInterpController_IsEqual();
 }
 
 // @f4 0x141c561a0  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:32

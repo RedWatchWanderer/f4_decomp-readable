@@ -484,11 +484,11 @@ bool BSPathing::FindIntersectingOpenEdges(const BSTSmartPointer<BSNavmesh, BSTSm
 }   // namespace ns_BSPathing_FindIntersectingOpenEdges
 
 // @f4 0x14248ddb0  bspathfinding/BSPathfind.cpp:896
-void BSPathing_ComputeApproximatePathingDistance(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+bool BSPathing_ComputeApproximatePathingDistance(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void BSPathing_CanCreatePath(unsigned __int64 auiArg0, unsigned __int64 aStartLocation, unsigned __int64 aGoalLocation, unsigned __int64 apAvoidNodeArray)
+bool BSPathing_CanCreatePath(unsigned __int64 auiArg0, unsigned __int64 aStartLocation, unsigned __int64 aGoalLocation, unsigned __int64 apAvoidNodeArray)
 {
-	BSPathing_ComputeApproximatePathingDistance(auiArg0, aStartLocation, aGoalLocation, apAvoidNodeArray, 0, 0);
+	return BSPathing_ComputeApproximatePathingDistance(auiArg0, aStartLocation, aGoalLocation, apAvoidNodeArray, 0, 0);
 }
 
 // @f4 0x14248ddd0  bspathfinding/BSPathfind.cpp:956

@@ -2418,11 +2418,11 @@ void* SkyEffectController_GetTargetReference()
 }   // namespace ns_SkyEffectController_GetTargetReference
 
 // @f4 0x140c7e250  game/magic/ReferenceEffectControllers.cpp:832
-void Sky_GetCurrentEffectArt();
+BGSArtObject* Sky_GetCurrentEffectArt();
 
-void SkyEffectController_GetHitEffectArt(void)
+BGSArtObject* SkyEffectController_GetHitEffectArt(void)
 {
-    Sky_GetCurrentEffectArt();
+    return Sky_GetCurrentEffectArt();
 }
 
 // @f4 0x140c7e260  game/magic/ReferenceEffectControllers.cpp:855

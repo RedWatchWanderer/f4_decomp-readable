@@ -4567,11 +4567,11 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyWithdraw_CombatP
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
 
 // @f4 0x140872850  game/ai/combat/CombatPathBuilder.h:123
-void CombatPathBuilder_GetTargetRadius();
+float CombatPathBuilder_GetTargetRadius();
 
-void CombatPathBuilder_GetGoalRadius(void)
+float CombatPathBuilder_GetGoalRadius(void)
 {
-    CombatPathBuilder_GetTargetRadius();
+    return CombatPathBuilder_GetTargetRadius();
 }
 
 // @f4 0x140872860  game/ai/combat/CombatPathingPolicy.h:39

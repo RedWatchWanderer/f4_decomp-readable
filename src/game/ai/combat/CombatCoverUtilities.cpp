@@ -19942,7 +19942,7 @@ template class CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPath
 // @f4 0x14101e800  game/ai/combat/CombatCoverUtilities.h:179
 namespace ns_CombatCoverEdge_GetHeading {
 // Applies the vector.  src: reasoned name
-extern "C" void NiPoint3_GetZAngleFromVector(void* aVec);
+extern "C" float NiPoint3_GetZAngleFromVector(void* aVec);
 
 // The vector.  src: PDB 1.10.155 (name)
 struct NiPoint3
@@ -19959,18 +19959,18 @@ struct CombatCoverEdge
     float Normal_x;   // 0x30
     float Normal_y;   // 0x34
     float Normal_z;   // 0x38
-    void GetHeading();
+    float GetHeading();
 };
 
 // Applies the negated position.
 // src: PDB 1.10.155 (name)
-void CombatCoverEdge::GetHeading()
+float CombatCoverEdge::GetHeading()
 {
     NiPoint3 v;
     v.x = -Normal_x;
     v.y = -Normal_y;
     v.z = -Normal_z;
-    NiPoint3_GetZAngleFromVector(&v);
+    return NiPoint3_GetZAngleFromVector(&v);
 }
 }   // namespace ns_CombatCoverEdge_GetHeading
 

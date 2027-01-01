@@ -64,11 +64,11 @@ void BSWArray_SaveBinary(void)
 }
 
 // @f4 0x141cfcd70  bsmain/BSWArray.cpp:104
-void NiIntegersExtraData_IsEqual();
+bool NiIntegersExtraData_IsEqual();
 
-void BSWArray_IsEqual(void)
+bool BSWArray_IsEqual(void)
 {
-    NiIntegersExtraData_IsEqual();
+    return NiIntegersExtraData_IsEqual();
 }
 
 // @f4 0x141cfcd80  bsmain/BSWArray.cpp:113

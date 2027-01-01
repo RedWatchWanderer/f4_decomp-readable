@@ -487,20 +487,21 @@ HAL* Renderer2DImpl::GetHAL() const { return pHal; }
 
 // @f4 0x1421422f0  Scaleform/render/Renderer2D.cpp:49
 namespace ns_Scaleform_Render_Renderer2D_GetMeshCacheConfig {
+struct MeshCacheConfig;
 struct Renderer2D;
 
 struct Renderer2D
 {
     uint8_t pad0[0x10];
     void* pImpl; // +0x10
-    void GetMeshCacheConfig();
+    MeshCacheConfig* GetMeshCacheConfig();
 };
 
-void Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig(void*);
+MeshCacheConfig* Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig(void*);
 
-void Renderer2D::GetMeshCacheConfig()
+MeshCacheConfig* Renderer2D::GetMeshCacheConfig()
 {
-    Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig(pImpl);
+    return Scaleform_Render_Renderer2DImpl_GetMeshCacheConfig(pImpl);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_GetMeshCacheConfig
 

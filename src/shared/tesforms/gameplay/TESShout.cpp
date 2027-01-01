@@ -1493,14 +1493,14 @@ struct TESWordOfPower
 {
     uint8_t pad0[0x30];
     void* Translation; // +0x30
-    void GetTranslation();
+    const char* GetTranslation();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void TESWordOfPower::GetTranslation()
+const char* TESWordOfPower::GetTranslation()
 {
-    BGSLocalizedString_QString(&Translation);
+    return BGSLocalizedString_QString(&Translation);
 }
 }   // namespace ns_TESWordOfPower_GetTranslation
 

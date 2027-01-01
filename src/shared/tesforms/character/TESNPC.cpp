@@ -5909,14 +5909,14 @@ struct TESNPC
 {
 	char pad00[0x2e9];
 	unsigned char ucSoundLevel;
-    void GetSoundLevelValue();
+    int GetSoundLevelValue();
 };
 
-void AiFormulas_GetSoundLevelValue(unsigned int, float);
+int AiFormulas_GetSoundLevelValue(unsigned int, float);
 
-void TESNPC::GetSoundLevelValue()
+int TESNPC::GetSoundLevelValue()
 {
-	AiFormulas_GetSoundLevelValue(ucSoundLevel, 1.0f);
+	return AiFormulas_GetSoundLevelValue(ucSoundLevel, 1.0f);
 }
 }   // namespace ns_TESNPC_GetSoundLevelValue
 

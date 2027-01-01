@@ -4783,11 +4783,11 @@ void mem_ObjectReference_FanMotorOn(BSScript::IVirtualMachine*, unsigned int, TE
 // @f4 0x141403630  game/script/bindings/BGSTESObjectREFRBindings.cpp:3877
 // Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsFanMotorOn
 
-void BGSMotorAction_IsOn(void*, void*, void*);
+bool BGSMotorAction_IsOn(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_IsFanMotorOn(void* apVM, void* auiStackID, void* apSelf)
+bool GameScript_mem_ObjectReference_IsFanMotorOn(void* apVM, void* auiStackID, void* apSelf)
 {
-    BGSMotorAction_IsOn(apSelf, auiStackID, apSelf);
+    return BGSMotorAction_IsOn(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x141403640  game/script/bindings/BGSTESObjectREFRBindings.cpp:3894
@@ -4826,11 +4826,11 @@ void GameScript_mem_ObjectReference_ConveyorBeltOn(void*, void*, void* apSelf, b
 // @f4 0x1414036c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:3919
 // Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsConveyorBeltOn
 
-void BGSConveyorBelt_IsOn(void*, void*, void*);
+bool BGSConveyorBelt_IsOn(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_IsConveyorBeltOn(void* apVM, void* auiStackID, void* apSelf)
+bool GameScript_mem_ObjectReference_IsConveyorBeltOn(void* apVM, void* auiStackID, void* apSelf)
 {
-    BGSConveyorBelt_IsOn(apSelf, auiStackID, apSelf);
+    return BGSConveyorBelt_IsOn(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x1414036d0  game/script/bindings/BGSTESObjectREFRBindings.cpp:3932
@@ -5190,11 +5190,11 @@ bool GameScript_mem_ObjectReference_CanFastTravelToMarker(char* apVM, uint32_t a
 // @f4 0x141403f90  game/script/bindings/BGSTESObjectREFRBindings.cpp:4202
 // Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_CanProduceForWorkshop
 
-void Workshop_CanProduce(void*, void*, void*);
+bool Workshop_CanProduce(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_CanProduceForWorkshop(void* apVM, void* auiStackID, void* apSelf)
+bool GameScript_mem_ObjectReference_CanProduceForWorkshop(void* apVM, void* auiStackID, void* apSelf)
 {
-    Workshop_CanProduce(apSelf, auiStackID, apSelf);
+    return Workshop_CanProduce(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x141403fa0  game/script/bindings/BGSTESObjectREFRBindings.cpp:4213
@@ -8419,11 +8419,11 @@ bool mem_ObjectReference_IsActivateChild(BSScript::IVirtualMachine*, unsigned in
 // @f4 0x141408be0  game/script/bindings/BGSTESObjectREFRBindings.cpp:6181
 // Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsActivationBlocked
 
-void TESObjectREFR_IsActivationBlocked(void*, void*, void*);
+bool TESObjectREFR_IsActivationBlocked(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_IsActivationBlocked(void* apVM, void* auiStackID, void* apSelf)
+bool GameScript_mem_ObjectReference_IsActivationBlocked(void* apVM, void* auiStackID, void* apSelf)
 {
-    TESObjectREFR_IsActivationBlocked(apSelf, auiStackID, apSelf);
+    return TESObjectREFR_IsActivationBlocked(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x141408bf0  game/script/bindings/BGSTESObjectREFRBindings.cpp:6211
@@ -8714,11 +8714,11 @@ bool mem_ObjectReference_IsOwnedBy(BSScript::IVirtualMachine*, unsigned int, TES
 // @f4 0x141408f30  game/script/bindings/BGSTESObjectREFRBindings.cpp:6351
 // Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsPowered
 
-void Workshop_IsPowered(void*, void*, void*);
+bool Workshop_IsPowered(void*, void*, void*);
 
-void GameScript_mem_ObjectReference_IsPowered(void* apVM, void* auiStackID, void* apSelf)
+bool GameScript_mem_ObjectReference_IsPowered(void* apVM, void* auiStackID, void* apSelf)
 {
-    Workshop_IsPowered(apSelf, auiStackID, apSelf);
+    return Workshop_IsPowered(apSelf, auiStackID, apSelf);
 }
 
 // @f4 0x141408f40  game/script/bindings/BGSTESObjectREFRBindings.cpp:6363
@@ -12341,21 +12341,21 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetWorldSpace_Obje
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetWorldSpace_ObjectReference_GetWorldSpace
 
 // @f4 0x141416340  game/script/bindings/BGSTESObjectREFRBindings.cpp:9351
-void TESObjectREFR_HasEffectKeyword(void*, void*);
+bool TESObjectREFR_HasEffectKeyword(void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_HasEffectKeyword_ObjectReference_HasEffectKeyword(void*, void*, void* apSelf, void* value)
+bool GameScript_BindTESObjectREFRToScript_mem_ObjectReference_HasEffectKeyword_ObjectReference_HasEffectKeyword(void*, void*, void* apSelf, void* value)
 {
-    TESObjectREFR_HasEffectKeyword(apSelf, value);
+    return TESObjectREFR_HasEffectKeyword(apSelf, value);
 }
 
 // @f4 0x141416360  game/script/bindings/BGSTESObjectREFRBindings.cpp:9363
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_IsCreated::ObjectReference_IsCreated
 
-void TESForm_IsCreated(void*, void*, void*);
+bool TESForm_IsCreated(void*, void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsCreated_ObjectReference_IsCreated(void* apArg1, void* apArg2, void* apSelf)
+bool GameScript_BindTESObjectREFRToScript_mem_ObjectReference_IsCreated_ObjectReference_IsCreated(void* apArg1, void* apArg2, void* apSelf)
 {
-    TESForm_IsCreated(apSelf, apArg2, apSelf);
+    return TESForm_IsCreated(apSelf, apArg2, apSelf);
 }
 
 // @f4 0x141416370  game/script/bindings/BGSTESObjectREFRBindings.cpp:9364

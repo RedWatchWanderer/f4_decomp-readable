@@ -79,11 +79,11 @@ BGSSaveGameBuffer::~BGSSaveGameBuffer() throw()
 namespace ns_BGSSaveGameBuffer_GetVersion {
 class BGSSaveLoadManager;
 extern BGSSaveLoadManager* pSaveLoadManager;
-void BGSSaveLoadManager_GetMinorVersion(void*);
+unsigned char BGSSaveLoadManager_GetMinorVersion(void*);
 
-void BGSSaveGameBuffer_GetVersion()
+unsigned char BGSSaveGameBuffer_GetVersion()
 {
-    BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
+    return BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
 }
 }   // namespace ns_BGSSaveGameBuffer_GetVersion
 

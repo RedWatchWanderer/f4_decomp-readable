@@ -283,11 +283,11 @@ void NiSequence_SaveBinary(void)
 }
 
 // @f4 0x141c44f40  gamebryo/corelibs/nianimation/NiSequence.cpp:194
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void NiSequence_IsEqual(void)
+bool NiSequence_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141c44f50  gamebryo/corelibs/nianimation/NiSequence.cpp:148

@@ -6694,14 +6694,14 @@ struct TESTexture
 {
     uint8_t pad0[0x8];
     void* TextureName; // +0x8
-    void GetTextureName();
+    const char* GetTextureName();
 };
 
-void* BSFixedString_QString(void*);
+const char* BSFixedString_QString(void*);
 
-void TESTexture::GetTextureName()
+const char* TESTexture::GetTextureName()
 {
-    BSFixedString_QString(&TextureName);
+    return BSFixedString_QString(&TextureName);
 }
 }   // namespace ns_TESTexture_GetTextureName_ExtraDataList
 

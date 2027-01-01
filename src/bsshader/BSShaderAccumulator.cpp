@@ -2761,14 +2761,14 @@ struct BSShaderAccumulator
 {
     uint8_t pad0[0xc8];
     unsigned char mc8; // +0xc8
-    void QPassesWithinRange();
+    bool QPassesWithinRange();
 };
 
-void BSBatchRenderer_QPassesWithinRange(void*);
+bool BSBatchRenderer_QPassesWithinRange(void*);
 
-void BSShaderAccumulator::QPassesWithinRange()
+bool BSShaderAccumulator::QPassesWithinRange()
 {
-    BSBatchRenderer_QPassesWithinRange(&mc8);
+    return BSBatchRenderer_QPassesWithinRange(&mc8);
 }
 }   // namespace ns_BSShaderAccumulator_QPassesWithinRange
 

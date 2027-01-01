@@ -3456,14 +3456,14 @@ struct BSPathingGoal
 {
 	char pad00[0x10];
 	Member10_Object k10;
-    void GetGoalAngleToFace(float afOnFailureValue);
+    float GetGoalAngleToFace(float afOnFailureValue);
 };
 
-void BSPathingGoal_GetZAngle(BSPathingGoal*, void*, float);
+float BSPathingGoal_GetZAngle(BSPathingGoal*, void*, float);
 
-void BSPathingGoal::GetGoalAngleToFace(float afOnFailureValue)
+float BSPathingGoal::GetGoalAngleToFace(float afOnFailureValue)
 {
-	BSPathingGoal_GetZAngle(this, &k10, afOnFailureValue);
+	return BSPathingGoal_GetZAngle(this, &k10, afOnFailureValue);
 }
 
 // @f4 0x1406e08d0  bspathfinding/BSPathingRequest.h:174
@@ -3523,11 +3523,11 @@ CombatGroup_GetMember_Id CombatGroup_GetMember_Table::CombatGroup_GetMember(uint
 }
 
 // @f4 0x1406e0900  game/ai/ActorState.h:100
-void ActorState_DoGetMoveMode();
+unsigned short ActorState_DoGetMoveMode();
 
-void ActorState_GetMoveMode(void)
+unsigned short ActorState_GetMoveMode(void)
 {
-    ActorState_DoGetMoveMode();
+    return ActorState_DoGetMoveMode();
 }
 
 // @f4 0x1406e0910  shared/ai/BGSProcedure.h:354

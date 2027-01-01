@@ -468,11 +468,11 @@ const NiRTTI* BSMergeInstancedTriShape_GetRTTI(const BSMergeInstancedTriShape*)
 }   // namespace ns_BSMergeInstancedTriShape_GetRTTI
 
 // @f4 0x141cd83e0  bsmain/BSMergeInstancedTriShape.h:89
-void BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
+unsigned int BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
 
-void BSMergeInstancedTriShape_GetRenderableTris(void)
+unsigned int BSMergeInstancedTriShape_GetRenderableTris(void)
 {
-    BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
+    return BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
 }
 
 // @f4 0x141cd83f0  bsmain/BSMergeInstancedTriShape.h:73

@@ -8411,11 +8411,11 @@ int64_t BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_GetIndex(BSTArray
 
 // @f4 0x1403dafb0  bscore/bstscrapset.h:56
 namespace ns_BSTScrapSet_GetIsElement {
-void BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle();
+bool BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle();
 
-void BSTScrapSet_GetIsElement(void)
+bool BSTScrapSet_GetIsElement(void)
 {
-    BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle();
+    return BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle();
 }
 }   // namespace ns_BSTScrapSet_GetIsElement
 

@@ -56,11 +56,11 @@ void BSMultiTargetTreadTransfController_SaveBinary(void)
 }
 
 // @f4 0x141c1a770  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:113
-void NiInterpController_IsEqual();
+bool NiInterpController_IsEqual();
 
-void BSMultiTargetTreadTransfController_IsEqual(void)
+bool BSMultiTargetTreadTransfController_IsEqual(void)
 {
-    NiInterpController_IsEqual();
+    return NiInterpController_IsEqual();
 }
 
 // @f4 0x141c1a840  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:124

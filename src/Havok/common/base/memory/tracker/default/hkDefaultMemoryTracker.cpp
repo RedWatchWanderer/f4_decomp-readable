@@ -1054,11 +1054,11 @@ template Dummy* hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAll
 }   // namespace ns_hkCachedHashMap_getNext
 
 // @f4 0x141ac44e0  Havok/common/base/container/stringmap/hkstringmap.h:155
-void hkCachedHashMap_getNext();
+Dummy* hkCachedHashMap_getNext();
 
-void hkStringMap_getNext(void)
+Dummy* hkStringMap_getNext(void)
 {
-    hkCachedHashMap_getNext();
+    return hkCachedHashMap_getNext();
 }
 
 // @f4 0x141ac44f0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:225

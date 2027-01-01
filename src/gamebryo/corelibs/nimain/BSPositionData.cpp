@@ -103,11 +103,11 @@ void BSPositionData::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSPositionData_SaveBinary
 
 // @f4 0x141baa350  gamebryo/corelibs/nimain/BSPositionData.cpp:134
-void NiExtraData_IsEqual();
+bool NiExtraData_IsEqual();
 
-void BSPositionData_IsEqual(void)
+bool BSPositionData_IsEqual(void)
 {
-    NiExtraData_IsEqual();
+    return NiExtraData_IsEqual();
 }
 
 // @f4 0x141baa360  gamebryo/corelibs/nimain/BSPositionData.cpp:143

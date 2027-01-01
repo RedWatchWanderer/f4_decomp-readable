@@ -388,14 +388,14 @@ struct BSBoneMap
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
-    void GetBone();
+    bool GetBone();
 };
 
-void BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(void*);
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(void*);
 
-void BSBoneMap::GetBone()
+bool BSBoneMap::GetBone()
 {
-    BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(&m20);
+    return BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(&m20);
 }
 }   // namespace ns_BSBoneMap_GetBone
 

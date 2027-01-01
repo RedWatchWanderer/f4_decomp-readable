@@ -3965,11 +3965,11 @@ void Projectile_CleanUpPointersOnDisable(Projectile* self)
 
 // @f4 0x140fd0840  game/ai/combat/Projectile.cpp:667
 namespace ns_Projectile_GetMagicCaster {
-void Projectile_DetermineMagicCaster();
+MagicCaster* Projectile_DetermineMagicCaster();
 
-void Projectile_GetMagicCaster(void)
+MagicCaster* Projectile_GetMagicCaster(void)
 {
-    Projectile_DetermineMagicCaster();
+    return Projectile_DetermineMagicCaster();
 }
 }   // namespace ns_Projectile_GetMagicCaster
 

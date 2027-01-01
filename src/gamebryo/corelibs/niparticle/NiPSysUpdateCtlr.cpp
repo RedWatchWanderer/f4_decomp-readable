@@ -40,11 +40,11 @@ void NiPSysUpdateCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c67660  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:144
-void NiTimeController_IsEqual();
+bool NiTimeController_IsEqual();
 
-void NiPSysUpdateCtlr_IsEqual(void)
+bool NiPSysUpdateCtlr_IsEqual(void)
 {
-    NiTimeController_IsEqual();
+    return NiTimeController_IsEqual();
 }
 
 // @f4 0x141c67720  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:25

@@ -7819,11 +7819,11 @@ uint8_t PlayerCharacter_ShouldFollowerSupressIdleChatter_Object::PlayerCharacter
 }
 
 // @f4 0x140df4000  game/ai/Actor.h:1004
-void Actor_IsEquipReady();
+bool Actor_IsEquipReady();
 
-void Actor_ShouldHandleEquipNow(void)
+bool Actor_ShouldHandleEquipNow(void)
 {
-    Actor_IsEquipReady();
+    return Actor_IsEquipReady();
 }
 
 // @f4 0x140df4010  game/misc/ActorUtils.h:134

@@ -81,11 +81,11 @@ void BSDamageStage_SaveBinary(void)
 }
 
 // @f4 0x141cc0890  bsmain/BSDamageStage.cpp:121
-void BSRangeNode_IsEqual();
+bool BSRangeNode_IsEqual();
 
-void BSDamageStage_IsEqual(void)
+bool BSDamageStage_IsEqual(void)
 {
-    BSRangeNode_IsEqual();
+    return BSRangeNode_IsEqual();
 }
 
 // @f4 0x141cc08a0  bsmain/BSDamageStage.cpp:132

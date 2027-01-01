@@ -89,11 +89,11 @@ void NiPSysEmitterPlanarAngleVarCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c71600  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysEmitterPlanarAngleVarCtlr_IsEqual(void)
+bool NiPSysEmitterPlanarAngleVarCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c716c0  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:25

@@ -4149,27 +4149,27 @@ int OutOfMemoryError(lua_State* s, unsigned __int64 request)
 }   // namespace ns_hkbInternal_hks_OutOfMemoryError
 
 // @f4 0x141a1b390  Havok/script/vm/virtualmachine/memoryutils.cpp:172
-void hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
+void* hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
 
-void hkbInternal_hks_getMemory(void)
+void* hkbInternal_hks_getMemory(void)
 {
-    hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
+    return hkbInternal_hks_getMemoryGeneric_hkbInternal_hks_getMemoryAllocator_1();
 }
 
 // @f4 0x141a1b3a0  Havok/script/vm/virtualmachine/memoryutils.cpp:164
-void hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
+void* hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
 
-void hkbInternal_hks_getMemoryNoHeader(void)
+void* hkbInternal_hks_getMemoryNoHeader(void)
 {
-    hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
+    return hkbInternal_hks_getMemoryGeneric_getMemoryNoHeaderAllocator_1();
 }
 
 // @f4 0x141a1b3b0  Havok/script/vm/virtualmachine/memoryutils.cpp:156
-void hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
+void* hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
 
-void hkbInternal_hks_getMemoryNoSweep(void)
+void* hkbInternal_hks_getMemoryNoSweep(void)
 {
-    hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
+    return hkbInternal_hks_getMemoryGeneric_getMemoryNoSweepAllocator();
 }
 
 // @f4 0x141a1b3c0  Havok/script/vm/virtualmachine/memoryutils.cpp:177

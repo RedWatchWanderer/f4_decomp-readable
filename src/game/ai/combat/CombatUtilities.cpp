@@ -3472,11 +3472,11 @@ float CombatUtilities::CalculateBoundDistanceSquared(const TESObjectREFR& arRef,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1410b72a0  game/ai/combat/CombatUtilities.cpp:2738
-void CombatUtilities_IsActorMovingAway_NiPoint3(unsigned __int64, unsigned __int64);
+bool CombatUtilities_IsActorMovingAway_NiPoint3(unsigned __int64, unsigned __int64);
 
-void CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+bool CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	CombatUtilities_IsActorMovingAway_NiPoint3(auiArg0, auiArg1 + 0xd0);
+	return CombatUtilities_IsActorMovingAway_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
 
 // @f4 0x1410b72c0  game/ai/combat/CombatUtilities.cpp:2712
@@ -3778,11 +3778,11 @@ bool CombatUtilities::IsActorMovingAway(Actor* apActor, const NiPoint3& arLocati
 }   // namespace ns_CombatUtilities_IsActorMovingAway_NiPoint3
 
 // @f4 0x1410b73a0  game/ai/combat/CombatUtilities.cpp:2775
-void CombatUtilities_IsActorMovingToward_NiPoint3(unsigned __int64, unsigned __int64);
+bool CombatUtilities_IsActorMovingToward_NiPoint3(unsigned __int64, unsigned __int64);
 
-void CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+bool CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	CombatUtilities_IsActorMovingToward_NiPoint3(auiArg0, auiArg1 + 0xd0);
+	return CombatUtilities_IsActorMovingToward_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
 
 // @f4 0x1410b73c0  game/ai/combat/CombatUtilities.cpp:2748

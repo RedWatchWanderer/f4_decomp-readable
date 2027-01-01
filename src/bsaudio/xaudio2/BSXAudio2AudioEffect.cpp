@@ -848,30 +848,30 @@ class BSCXAPOWrapper;
 template bool BSTDefaultScatterTable<unsigned int, BSCXAPOWrapper* (__cdecl*)(void)>::TableBase::GetAtImpl(const unsigned int&, BSCXAPOWrapper*(*&)(void)) const;
 
 // @f4 0x141b04810  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:288
-void BSAudioEffects_BSDelayEffectParams_GetKeyS();
+unsigned int BSAudioEffects_BSDelayEffectParams_GetKeyS();
 
-void BSDelayEffect_XAPO_GetKey(void)
+unsigned int BSDelayEffect_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSDelayEffectParams_GetKeyS();
+    return BSAudioEffects_BSDelayEffectParams_GetKeyS();
 }
 
 // @f4 0x141b04820  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:59
 namespace ns_BSOverdrive_XAPO_GetKey {
-void BSAudioEffects_BSOverdriveParams_GetKeyS();
+unsigned int BSAudioEffects_BSOverdriveParams_GetKeyS();
 
-void BSOverdrive_XAPO_GetKey(void)
+unsigned int BSOverdrive_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSOverdriveParams_GetKeyS();
+    return BSAudioEffects_BSOverdriveParams_GetKeyS();
 }
 }   // namespace ns_BSOverdrive_XAPO_GetKey
 
 // @f4 0x141b04830  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:167
 namespace ns_BSStateVariableFilter_XAPO_GetKey {
-void BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
+unsigned int BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
 
-void BSStateVariableFilter_XAPO_GetKey(void)
+unsigned int BSStateVariableFilter_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
+    return BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_GetKey
 

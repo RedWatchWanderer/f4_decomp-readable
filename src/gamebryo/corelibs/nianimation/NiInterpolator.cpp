@@ -71,11 +71,11 @@ void NiInterpolator_SaveBinary(void)
 }
 
 // @f4 0x141c2bd10  gamebryo/corelibs/nianimation/NiInterpolator.cpp:263
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void NiInterpolator_IsEqual(void)
+bool NiInterpolator_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141c2bd20  gamebryo/corelibs/nianimation/NiInterpolator.cpp:45

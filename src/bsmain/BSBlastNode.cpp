@@ -81,11 +81,11 @@ void BSBlastNode_SaveBinary(void)
 }
 
 // @f4 0x141cc0430  bsmain/BSBlastNode.cpp:120
-void BSRangeNode_IsEqual();
+bool BSRangeNode_IsEqual();
 
-void BSBlastNode_IsEqual(void)
+bool BSBlastNode_IsEqual(void)
 {
-    BSRangeNode_IsEqual();
+    return BSRangeNode_IsEqual();
 }
 
 // @f4 0x141cc0440  bsmain/BSBlastNode.cpp:131

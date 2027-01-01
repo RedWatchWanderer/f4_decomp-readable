@@ -1199,11 +1199,11 @@ unsigned char TESActorBaseData::GetIsBleedoutOverridden() const
 }
 
 // @f4 0x1405cfe80  bscore/bstscrapset.h:56
-void QContainsKeyImpl();
+bool QContainsKeyImpl();
 
-void BSTScrapSet_BGSCharacterMorph_Group_GetIsElement(void)
+bool BSTScrapSet_BGSCharacterMorph_Group_GetIsElement(void)
 {
-    QContainsKeyImpl();
+    return QContainsKeyImpl();
 }
 
 // @f4 0x1405cfef0  shared/tesforms/character/BGSHeadPart.h:126

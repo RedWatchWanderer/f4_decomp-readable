@@ -86,11 +86,11 @@ void NiVisController_SaveBinary(void)
 }
 
 // @f4 0x141c25e60  gamebryo/corelibs/nianimation/NiVisController.cpp:105
-void NiBoolInterpController_IsEqual();
+bool NiBoolInterpController_IsEqual();
 
-void NiVisController_IsEqual(void)
+bool NiVisController_IsEqual(void)
 {
-    NiBoolInterpController_IsEqual();
+    return NiBoolInterpController_IsEqual();
 }
 
 // @f4 0x141c25e70  gamebryo/corelibs/nianimation/NiVisController.cpp:82

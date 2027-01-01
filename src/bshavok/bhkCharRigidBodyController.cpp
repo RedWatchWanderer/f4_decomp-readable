@@ -1492,11 +1492,11 @@ void* bhkCharRigidBodyController_GetBodyIdImpl(void* apArg1, void* apArg2)
 }
 
 // @f4 0x141dcadf0  bshavok/bhkCharRigidBodyController.cpp:331
-void bhkNPCollisionObject_GetBody();
+const hknpBody* bhkNPCollisionObject_GetBody();
 
-void bhkCharRigidBodyController_GetBodyImpl(void)
+const hknpBody* bhkCharRigidBodyController_GetBodyImpl(void)
 {
-    bhkNPCollisionObject_GetBody();
+    return bhkNPCollisionObject_GetBody();
 }
 
 // @f4 0x141dcae00  bshavok/bhkCharRigidBodyController.cpp:342

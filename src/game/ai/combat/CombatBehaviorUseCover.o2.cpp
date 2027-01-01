@@ -2821,14 +2821,14 @@ struct CombatCoverLocation
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
-    void GetCoverEdgeOffset(const NiPoint3& arLocation);
+    float GetCoverEdgeOffset(const NiPoint3& arLocation);
 };
 
-void CombatCoverEdge_GetOffset(void*, const NiPoint3&);
+float CombatCoverEdge_GetOffset(void*, const NiPoint3&);
 
-void CombatCoverLocation::GetCoverEdgeOffset(const NiPoint3& arLocation)
+float CombatCoverLocation::GetCoverEdgeOffset(const NiPoint3& arLocation)
 {
-    CombatCoverEdge_GetOffset(&m10, arLocation);
+    return CombatCoverEdge_GetOffset(&m10, arLocation);
 }
 }   // namespace ns_CombatCoverLocation_GetCoverEdgeOffset
 

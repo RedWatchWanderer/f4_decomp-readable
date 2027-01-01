@@ -13809,11 +13809,11 @@ template bool BSTArray<ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocat
 namespace ns_ProcessListMovementInterface_IsPlayerWaiting {
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
-void PlayerCharacter_IsSleepingorResting(void*);
+bool PlayerCharacter_IsSleepingorResting(void*);
 
-void ProcessListMovementInterface_IsPlayerWaiting()
+bool ProcessListMovementInterface_IsPlayerWaiting()
 {
-    PlayerCharacter_IsSleepingorResting(pPlayer);
+    return PlayerCharacter_IsSleepingorResting(pPlayer);
 }
 }   // namespace ns_ProcessListMovementInterface_IsPlayerWaiting
 

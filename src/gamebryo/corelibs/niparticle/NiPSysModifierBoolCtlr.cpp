@@ -55,11 +55,11 @@ void NiPSysModifierBoolCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c80930  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:149
-void NiPSysModifierCtlr_IsEqual();
+bool NiPSysModifierCtlr_IsEqual();
 
-void NiPSysModifierBoolCtlr_IsEqual(void)
+bool NiPSysModifierBoolCtlr_IsEqual(void)
 {
-    NiPSysModifierCtlr_IsEqual();
+    return NiPSysModifierCtlr_IsEqual();
 }
 
 // @f4 0x141c80940  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:73

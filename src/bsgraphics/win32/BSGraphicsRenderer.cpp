@@ -8801,11 +8801,11 @@ unsigned int BSGraphics::Renderer::GetTextureDataSize(const Texture* apTexture)
 }   // namespace ns_BSGraphics_Renderer_GetTextureDataSize
 
 // @f4 0x141d0f7e0  bsgraphics/win32/BSGraphicsRenderer.cpp:5306
-void BSGraphics_Renderer_GetTextureDataSize();
+unsigned int BSGraphics_Renderer_GetTextureDataSize();
 
-void BSGraphics_Renderer_GetTextureTotalSize(void)
+unsigned int BSGraphics_Renderer_GetTextureTotalSize(void)
 {
-    BSGraphics_Renderer_GetTextureDataSize();
+    return BSGraphics_Renderer_GetTextureDataSize();
 }
 
 // @f4 0x141d0f7f0  bsgraphics/win32/BSGraphicsRenderer.cpp:5261

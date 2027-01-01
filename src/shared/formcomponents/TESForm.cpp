@@ -1846,11 +1846,11 @@ void* TESForm_GetRevertFile(PointerArrayHolder* holder)
 }
 
 // @f4 0x1401536f0  shared/formcomponents/TESForm.cpp:2112
-void TESFileContainer_GetMaster(unsigned __int64, unsigned int);
+TESFile* TESFileContainer_GetMaster(unsigned __int64, unsigned int);
 
-void TESForm_GetOwnerMaster(unsigned __int64 auiArg0)
+TESFile* TESForm_GetOwnerMaster(unsigned __int64 auiArg0)
 {
-	TESFileContainer_GetMaster(auiArg0 + 8, 0);
+	return TESFileContainer_GetMaster(auiArg0 + 8, 0);
 }
 
 // @f4 0x1401537f0  shared/formcomponents/TESForm.cpp:4554
@@ -2420,14 +2420,14 @@ struct TESForm
 {
 	char pad00[0x14];
 	unsigned int iFormID;
-    void IsCreated();
+    bool IsCreated();
 };
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-void TESDataHandler_IsFormIDCreated(void* apThis, unsigned int auiID);
+bool TESDataHandler_IsFormIDCreated(void* apThis, unsigned int auiID);
 
-void TESForm::IsCreated()
+bool TESForm::IsCreated()
 {
-	TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID);
+	return TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID);
 }
 }   // namespace ns_TESForm_IsCreated
 

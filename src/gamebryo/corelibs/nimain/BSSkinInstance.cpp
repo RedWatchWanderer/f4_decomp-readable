@@ -351,11 +351,11 @@ void BoneData::SaveBinary(NiStream& arStream)
 
 // @f4 0x141bb2760  gamebryo/corelibs/nimain/BSSkinInstance.cpp:119
 namespace ns_BSSkin_BoneData_IsEqual {
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSSkin_BoneData_IsEqual(void)
+bool BSSkin_BoneData_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 }   // namespace ns_BSSkin_BoneData_IsEqual
 
@@ -1081,11 +1081,11 @@ void BSSkin_Instance_SaveBinary(Instance* node, NiStream& saver)
 
 // @f4 0x141bb2e10  gamebryo/corelibs/nimain/BSSkinInstance.cpp:877
 namespace ns_BSSkin_Instance_IsEqual {
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSSkin_Instance_IsEqual(void)
+bool BSSkin_Instance_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 }   // namespace ns_BSSkin_Instance_IsEqual
 

@@ -88,11 +88,11 @@ void NiPSysEmitterDeclinationVarCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c70760  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysEmitterDeclinationVarCtlr_IsEqual(void)
+bool NiPSysEmitterDeclinationVarCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c70820  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:25

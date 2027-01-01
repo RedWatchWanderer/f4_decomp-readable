@@ -1822,20 +1822,21 @@ void* DrawTextManager::GetDisplayHandle()
 
 // @f4 0x1422eb970  Scaleform/gfx/GFx_DrawText.cpp:350
 namespace ns_Scaleform_GFx_DrawTextImpl_GetDocView {
+struct DocView;
 struct DrawTextImpl;
 
 struct DrawTextImpl
 {
     uint8_t pad0[0x18];
     void* pTextNode; // +0x18
-    void GetDocView();
+    DocView* GetDocView();
 };
 
-void Scaleform_Render_TreeText_GetDocView(void*);
+DocView* Scaleform_Render_TreeText_GetDocView(void*);
 
-void DrawTextImpl::GetDocView()
+DocView* DrawTextImpl::GetDocView()
 {
-    Scaleform_Render_TreeText_GetDocView(pTextNode);
+    return Scaleform_Render_TreeText_GetDocView(pTextNode);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetDocView
 
@@ -2168,14 +2169,14 @@ struct DrawTextManagerImpl
 {
     uint8_t pad0[0x70];
     unsigned char RenderContext[0x110]; // +0x70
-    void IsShutdownRenderingComplete();
+    bool IsShutdownRenderingComplete();
 };
 
-void Scaleform_Render_ContextImpl_Context_IsShutdownComplete(void*);
+bool Scaleform_Render_ContextImpl_Context_IsShutdownComplete(void*);
 
-void DrawTextManagerImpl::IsShutdownRenderingComplete()
+bool DrawTextManagerImpl::IsShutdownRenderingComplete()
 {
-    Scaleform_Render_ContextImpl_Context_IsShutdownComplete(RenderContext);
+    return Scaleform_Render_ContextImpl_Context_IsShutdownComplete(RenderContext);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_IsShutdownRenderingComplete
 

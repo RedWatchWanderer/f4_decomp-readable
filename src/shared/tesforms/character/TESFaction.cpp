@@ -1272,14 +1272,14 @@ struct TESFaction
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
-    void GetFactionReaction();
+    int GetFactionReaction();
 };
 
-void TESReactionForm_GetReaction(void*);
+int TESReactionForm_GetReaction(void*);
 
-void TESFaction::GetFactionReaction()
+int TESFaction::GetFactionReaction()
 {
-    TESReactionForm_GetReaction(&m30);
+    return TESReactionForm_GetReaction(&m30);
 }
 }   // namespace ns_TESFaction_GetFactionReaction
 

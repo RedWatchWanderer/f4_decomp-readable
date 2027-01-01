@@ -108,11 +108,11 @@ void NiTriShape_SaveBinary(void)
 }
 
 // @f4 0x141bc9dc0  gamebryo/corelibs/nimain/NiTriShape.cpp:161
-void NiTriBasedGeom_IsEqual();
+bool NiTriBasedGeom_IsEqual();
 
-void NiTriShape_IsEqual(void)
+bool NiTriShape_IsEqual(void)
 {
-    NiTriBasedGeom_IsEqual();
+    return NiTriBasedGeom_IsEqual();
 }
 
 // @f4 0x141bc9dd0  gamebryo/corelibs/nimain/NiTriShape.cpp:138

@@ -7261,14 +7261,14 @@ struct CheckNavmeshPathFilter
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
-    void CanCrossEdge();
+    bool CanCrossEdge();
 };
 
-void CombatPathingSearchPolicyStandard_CanCrossEdge(void*);
+bool CombatPathingSearchPolicyStandard_CanCrossEdge(void*);
 
-void CheckNavmeshPathFilter::CanCrossEdge()
+bool CheckNavmeshPathFilter::CanCrossEdge()
 {
-    CombatPathingSearchPolicyStandard_CanCrossEdge(&m8);
+    return CombatPathingSearchPolicyStandard_CanCrossEdge(&m8);
 }
 }   // namespace ns_CheckNavmeshPathFilter_CanCrossEdge
 
@@ -8183,11 +8183,11 @@ uint16_t BSPathingRequest::BSPathingRequest_GetRetryCount()
 
 // @f4 0x1411ebbd0  game/ai/combat/CombatPathUtilities.h:286
 namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType {
-void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
+unsigned int CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
 
-void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType(void)
+unsigned int CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType(void)
 {
-    CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
+    return CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
 }
 }   // namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType
 

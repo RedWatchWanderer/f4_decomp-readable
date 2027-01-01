@@ -5262,14 +5262,14 @@ struct Mod
 {
     uint8_t pad0[0xb0];
     unsigned char mb0; // +0xb0
-    void HasFilterKeyword(BGSKeyword* apKeyword);
+    bool HasFilterKeyword(BGSKeyword* apKeyword);
 };
 
-void BGSTypedKeywordValueArray_4_HasKeyword(void*, BGSKeyword*);
+bool BGSTypedKeywordValueArray_4_HasKeyword(void*, BGSKeyword*);
 
-void Mod::HasFilterKeyword(BGSKeyword* apKeyword)
+bool Mod::HasFilterKeyword(BGSKeyword* apKeyword)
 {
-    BGSTypedKeywordValueArray_4_HasKeyword(&mb0, apKeyword);
+    return BGSTypedKeywordValueArray_4_HasKeyword(&mb0, apKeyword);
 }
 }   // namespace ns_BGSMod_Attachment_Mod_HasFilterKeyword
 

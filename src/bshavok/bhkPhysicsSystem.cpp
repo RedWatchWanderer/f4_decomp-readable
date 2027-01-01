@@ -148,11 +148,11 @@ void bhkPhysicsSystem_SaveBinary(bhkPhysicsSystem* apThis, unsigned __int64 arSt
 
 // @f4 0x141d83820  bshavok/bhkPhysicsSystem.cpp:353
 namespace ns_bhkPhysicsSystem_IsEqual {
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void bhkPhysicsSystem_IsEqual(void)
+bool bhkPhysicsSystem_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 }   // namespace ns_bhkPhysicsSystem_IsEqual
 
@@ -808,11 +808,11 @@ void bhkRagdollSystem_SaveBinary(bhkRagdollSystem* apThis, unsigned __int64 arSt
 
 // @f4 0x141d85010  bshavok/bhkPhysicsSystem.cpp:700
 namespace ns_bhkRagdollSystem_IsEqual {
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void bhkRagdollSystem_IsEqual(void)
+bool bhkRagdollSystem_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 }   // namespace ns_bhkRagdollSystem_IsEqual
 

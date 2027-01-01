@@ -73715,7 +73715,7 @@
 },
 {
 "address":"0x14073dab0",
-"symbol":"?GetParentCell@NavMesh@ns_NavMesh_GetParentCell@@QEAAXXZ",
+"symbol":"?GetParentCell@NavMesh@ns_NavMesh_GetParentCell@@QEAAPEAUTESObjectCELL@2@XZ",
 "size":19
 },
 {
@@ -75299,7 +75299,7 @@
 "?PathingDoor_QDoor@LocalPathingDoor@@QEBA?AULocalBSPointerHandle@@XZ":"0x1407789b0",
 "?PathingDoor_QDoor@LocalPathingDoor@ns_NavMesh_CreateDoorConnectionsFromNavmesh@@QEBA?AULocalBSPointerHandle@2@XZ":"0x1407789b0",
 "?Pathing_GetCell@CellStore@ns_NavMesh_CheckNavMeshAgainstNeighbors@@QEAAPEAUCell@2@PEAUCellHandle@2@@Z":"0x14076c840",
-"?Pathing_GetCell@ns_NavMesh_GetParentCell@@YAX_KPEAX@Z":"0x14076c840",
+"?Pathing_GetCell@ns_NavMesh_GetParentCell@@YAPEAUTESObjectCELL@1@_KPEAX@Z":"0x14076c840",
 "?Pathing_GetCell@ns_NavMesh_GetParentSpace@@YA_K_K0@Z":"0x14076c840",
 "?Pathing_GetCell@ns_NavMesh_GetSaveParentCell@@YAX_KPEAX@Z":"0x14076c840",
 "?Pathing_GetPathingCell_TESObjectCELL@ns_NavMesh_SetParentCell@@YAX_K0PEAX@Z":"0x14076c130",
@@ -118879,7 +118879,7 @@
 },
 {
 "address":"0x14028c1b0",
-"symbol":"?GetRandomWeather@TESRegionDataWeather@ns_TESRegionDataWeather_GetRandomWeather@@QEAAXXZ",
+"symbol":"?GetRandomWeather@TESRegionDataWeather@ns_TESRegionDataWeather_GetRandomWeather@@QEAAPEAVTESWeather@@XZ",
 "size":9
 },
 {
@@ -118899,7 +118899,7 @@
 },
 {
 "address":"0x14028c1f0",
-"symbol":"?GetWeatherOfType@TESRegionDataWeather@ns_TESRegionDataWeather_GetWeatherOfType@@QEAAXI@Z",
+"symbol":"?GetWeatherOfType@TESRegionDataWeather@ns_TESRegionDataWeather_GetWeatherOfType@@QEAAPEAVTESWeather@@I@Z",
 "size":9
 },
 {
@@ -119412,10 +119412,10 @@
 "?TESRegion_vftable@ns_TESRegion_dtor@@3QBEB":"0x142c69de8",
 "?TESTexture_LoadTextureChunk@ns_TESRegionDataLandscape_LoadRegionDataLandscape@@YAXPEAURegionIcon@1@PEAUTESFile@1@@Z":"0x140169570",
 "?TESTexture_ctor@ns_TESRegionDataLandscape_ctor@@YAPEAUObject2@1@PEAX@Z":"0x140169080",
-"?TESWeatherList_GetRandomWeather@ns_TESRegionDataWeather_GetRandomWeather@@YAXPEAX@Z":"0x14048f660",
+"?TESWeatherList_GetRandomWeather@ns_TESRegionDataWeather_GetRandomWeather@@YAPEAVTESWeather@@PEAX@Z":"0x14048f660",
 "?TESWeatherList_GetRandomWeather@ns_TESRegion_SelectWeather@@YAPEAXPEAX@Z":"0x14048f660",
 "?TESWeatherList_GetRandomWeather@ns_TESRegion_SetCurrentWeather@@YAPEAXPEAX@Z":"0x14048f660",
-"?TESWeatherList_GetWeatherOfType@ns_TESRegionDataWeather_GetWeatherOfType@@YAXPEAXI@Z":"0x14048f730",
+"?TESWeatherList_GetWeatherOfType@ns_TESRegionDataWeather_GetWeatherOfType@@YAPEAVTESWeather@@PEAXI@Z":"0x14048f730",
 "?TESWeatherList_UsesWeather@ns_TESRegion_SetCurrentWeather@@YA_NPEAX0@Z":"0x14048f7a0",
 "?TESWorldSpace_SetHasBorderRegion@ns_TESRegion_Load@@YAX_K_N@Z":"0x140493220",
 "?TeleportPath_Clear@ns_BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Create@@YAXPEAX@Z":"0x140780110",
@@ -127977,7 +127977,7 @@
 },
 {
 "address":"0x140658560",
-"symbol":"?GetWeatherOfType@TESClimate@ns_TESClimate_GetWeatherOfType@@QEAAXI@Z",
+"symbol":"?GetWeatherOfType@TESClimate@ns_TESClimate_GetWeatherOfType@@QEAAPEAVTESWeather@@I@Z",
 "size":9
 },
 {
@@ -128698,7 +128698,7 @@
 "?TESRegion_GetWeatherOfType@ns_Sky_FindWeatherOfType@@YAHPEAXI@Z":"0x14028b730",
 "?TESWeatherList_GetWeatherOfType@ns_Sky_FindWeatherOfType@@YAHPEAUSubTarget@1@I@Z":"0x14048f730",
 "?TESWeatherList_GetWeatherOfType@ns_Sky_FindWeatherOfType@@YAHPEAUTESWeatherList@1@I@Z":"0x14048f730",
-"?TESWeatherList_GetWeatherOfType@ns_TESClimate_GetWeatherOfType@@YAXPEAXI@Z":"0x14048f730",
+"?TESWeatherList_GetWeatherOfType@ns_TESClimate_GetWeatherOfType@@YAPEAVTESWeather@@PEAXI@Z":"0x14048f730",
 "?TempLoadGameBuffer_vftable@@3DA":"0x142cc0150",
 "?TempLoadGameBuffer_vftable@ns_TempLoadGameBuffer_ctor@@3DA":"0x142cc0150",
 "?Update@SkyObject@ns_SkyObject_Update@@UEAAXXZ":"0x140658cd0",
@@ -153696,7 +153696,7 @@
 },
 {
 "address":"0x140563950",
-"symbol":"?QText@BGSEntryPointFunctionDataText@ns_BGSEntryPointFunctionDataText_QText@@QEAAXXZ",
+"symbol":"?QText@BGSEntryPointFunctionDataText@ns_BGSEntryPointFunctionDataText_QText@@QEAAPEBDXZ",
 "size":9
 },
 {
@@ -153881,7 +153881,7 @@
 "?BGSKeyword_pTypedKeywordsA@ns_init_BGSKeyword_pTypedKeywordsA@@3PAEA":"0x1459da3c0",
 "?BGSLocAlias_Type@ns_atexit_BGSLocAlias_Type@@3DA":"0x1459da588",
 "?BGSLocAlias_Type@ns_init_BGSLocAlias_Type@@3PAEA":"0x1459da588",
-"?BGSLocalizedString_QString@ns_BGSEntryPointFunctionDataText_QText@@YAXPEAX@Z":"0x1401b2e10",
+"?BGSLocalizedString_QString@ns_BGSEntryPointFunctionDataText_QText@@YAPEBDPEAX@Z":"0x1401b2e10",
 "?BGSLocalizedString_SetString@ns_BGSEntryPointFunctionDataActivateChoice_ctor@@YAXPEAXPEBD@Z":"0x1401b2e60",
 "?BGSLocalizedString_ctor@ns_BGSEntryPointFunctionDataActivateChoice_ctor@@YAXPEAX@Z":"0x1401b2cf0",
 "?BGSLocalizedString_ctor@ns_BGSEntryPointFunctionDataText_ctor@@YAXPEAX@Z":"0x1401b2cf0",
@@ -156853,7 +156853,7 @@
 },
 {
 "address":"0x140568f60",
-"symbol":"?BGSKeyword_GetDisplayName@@YAXXZ",
+"symbol":"?BGSKeyword_GetDisplayName@@YAPEBDXZ",
 "size":5
 },
 {
@@ -157524,7 +157524,7 @@
 "?TESForm_ctor@ns_ConcreteFormFactory_BGSKeyword_4_Create@@YAXPEAVBGSKeyword@1@@Z":"0x140151e30",
 "?TESForm_dtor@ns_BGSKeyword_dtor@@YA_K_K@Z":"0x140152030",
 "?TESForm_dtor@ns_BGSKeyword_scalar_deleting_dtor@@YAPEAXPEAX@Z":"0x140152030",
-"?TESFullName_GetFullName_TESForm@@YAXXZ":"0x1401599b0",
+"?TESFullName_GetFullName_TESForm@@YAPEBDXZ":"0x1401599b0",
 "?TESFullName_GetFullName_TESForm@ns_BGSKeyword_GetDisplayName@@YAXXZ":"0x1401599b0",
 "?TESObject_ClearRequesterHandle@ns_BGSIdleMarker_UnClone3D@@YAXXZ":"0x140323630",
 "?TESQuest_GetObjective@ns_BGSInstancedQuestObjective_LoadGame@@YA_K_KI@Z":"0x1405d5fc0",
@@ -187519,7 +187519,7 @@
 },
 {
 "address":"0x1405a5970",
-"symbol":"?GetFactionReaction@TESFaction@ns_TESFaction_GetFactionReaction@@QEAAXXZ",
+"symbol":"?GetFactionReaction@TESFaction@ns_TESFaction_GetFactionReaction@@QEAAHXZ",
 "size":9
 },
 {
@@ -188552,7 +188552,7 @@
 "?TESQuest_ReservedFormMap_at_8@ns_atexit_TESQuest_ReservedFormMap@@3DA":"0x143715a28",
 "?TESQuest_pLocationsTestCharacter@ns_atexit_TESQuest_pLocationsTestCharacter@@3V?$NiPointer@VReferenceObject@ns_atexit_TESQuest_pLocationsTestCharacter@@@@A":"0x1459dafe8",
 "?TESReactionForm_GetFactionCombatRelation@ns_ReactionsFunctor_operator_call@@YAIPEAUFormStates@1@PEBUStateKey@1@@Z":"0x140165ba0",
-"?TESReactionForm_GetReaction@ns_TESFaction_GetFactionReaction@@YAXPEAX@Z":"0x1401659e0",
+"?TESReactionForm_GetReaction@ns_TESFaction_GetFactionReaction@@YAHPEAX@Z":"0x1401659e0",
 "?TESReactionForm_LoadGame@ns_TESFaction_LoadGame@@YAXPEAXPEAUArg1@1@@Z":"0x140165e20",
 "?TESReactionForm_LoadGame@ns_TESFaction_LoadGame@@YAXPEAXPEAUBGSLoadFormBuffer@1@@Z":"0x140165e20",
 "?TESReactionForm_SaveGame@ns_TESFaction_SaveGame@@YAXPEAXPEAUBGSSaveFormBuffer@1@@Z":"0x140165d30",
@@ -192077,7 +192077,7 @@
 },
 {
 "address":"0x1405ba140",
-"symbol":"?GetSoundLevelValue@TESNPC@ns_TESNPC_GetSoundLevelValue@@QEAAXXZ",
+"symbol":"?GetSoundLevelValue@TESNPC@ns_TESNPC_GetSoundLevelValue@@QEAAHXZ",
 "size":20
 },
 {
@@ -193730,7 +193730,7 @@
 "?AddNpcsToListFunctor_operator_call@ns_TESDataHandler_ForEachFormOfType_AddNpcsToListFunctor@@YAHPEAX0@Z":"0x1405cd170",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
 "?AddUnique@BSScrapArrayOfPointers@ns_TESNPCHelper_MergeHeadPartsFunctor_operator_call@@QEAAIAEBQEAX@Z":"0x1405c4410",
-"?AiFormulas_GetSoundLevelValue@ns_TESNPC_GetSoundLevelValue@@YAXIM@Z":"0x14065cb60",
+"?AiFormulas_GetSoundLevelValue@ns_TESNPC_GetSoundLevelValue@@YAHIM@Z":"0x14065cb60",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Allocate@MemoryManager@ns_TESNPC_InstanceData_operator_assign@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Allocate@MemoryManager@ns_TESNPC_SetFacialBoneRegionTransform@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
@@ -196485,7 +196485,7 @@
 },
 {
 "address":"0x1405cfe80",
-"symbol":"?BSTScrapSet_BGSCharacterMorph_Group_GetIsElement@@YAXXZ",
+"symbol":"?BSTScrapSet_BGSCharacterMorph_Group_GetIsElement@@YA_NXZ",
 "size":5
 },
 {
@@ -198228,7 +198228,7 @@
 "?PronounRefSubTag@ns_init_PronounRefSubTag@@3VBSFixedString@1@A":"0x1459daf00",
 "?PronounSubTag@ns_atexit_PronounSubTag@@3DA":"0x1459daee0",
 "?PronounSubTag@ns_init_PronounSubTag@@3VBSFixedString@1@A":"0x1459daee0",
-"?QContainsKeyImpl@@YAXXZ":"0x1405d0b70",
+"?QContainsKeyImpl@@YA_NXZ":"0x1405d0b70",
 "?REFREventCallbacks_ConcreteEventCallbackFactory_vftable_ScenePhaseResultsCallBack@ns_atexit_sScenPhaseResultsCallbackFactory@@3PAEA":"0x142cb7de0",
 "?REFREventCallbacks_ConcreteEventCallbackFactory_vftable_ScenePhaseResultsCallBack@ns_init_sScenPhaseResultsCallbackFactory@@3PAPEAXA":"0x142cb7de0",
 "?REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback@ns_init_sQuestStageCallbackFactory@@3PAPEAXA":"0x142cbbd30",
@@ -199517,7 +199517,7 @@
 },
 {
 "address":"0x1405d5760",
-"symbol":"?TESQuest_GetRevertFile@ns_TESQuest_GetRevertFile@@YAXXZ",
+"symbol":"?TESQuest_GetRevertFile@ns_TESQuest_GetRevertFile@@YAPEAVTESFile@@XZ",
 "size":5
 },
 {
@@ -202242,7 +202242,7 @@
 "?TESQuest_GetAliasIndex_uint@ns_TESQuest_StoreRefHandleInAlias@@YAIPEAUContext@1@PEAXPEAI@Z":"0x1405e2ba0",
 "?TESQuest_GetAliasIndex_uint@ns_TESQuest_StoreRefHandleInAlias@@YAIPEAUTESQuest@1@PEAXPEAI@Z":"0x1405e2ba0",
 "?TESQuest_GetAllMatchingInfosFunctor_operator_call@ns_BSTArray_ForEach_GetAllMatchingInfosFunctor@@YAIPEAUContext@1@PEAUItem@1@@Z":"0x1405dd970",
-"?TESQuest_GetQuestDataFile@ns_TESQuest_GetRevertFile@@YAXXZ":"0x1405d5770",
+"?TESQuest_GetQuestDataFile@ns_TESQuest_GetRevertFile@@YAPEAVTESFile@@XZ":"0x1405d5770",
 "?TESQuest_GetStage@ns_TESQuest_GetJournalTextForStageItem@@YAPEAXPEAVDD850Owner@1@G@Z":"0x1405d7f80",
 "?TESQuest_IsFormReserved@ns_TESQuest_CanRefBeAlias_SpecialRefData@@YAI_K@Z":"0x1405dbd90",
 "?TESQuest_LoadAllChildData@ns_TESQuest_SetWantDormant@@YA_KPEAUTESQuest@layout@@@Z":"0x1405de200",
@@ -209233,7 +209233,7 @@
 },
 {
 "address":"0x1406029b0",
-"symbol":"?GetSoundForTag@TESRace@ns_TESRace_GetSoundForTag@@QEAAXXZ",
+"symbol":"?GetSoundForTag@TESRace@ns_TESRace_GetSoundForTag@@QEAAPEAUBGSSoundDescriptorForm@2@XZ",
 "size":12
 },
 {
@@ -211301,7 +211301,7 @@
 "?BGSPropertySheet_SetPropertyValue@ns_TESRace_lambda_2bb257a6_operator_call@@YAXPEAXPEAUTarget@1@M@Z":"0x140054d90",
 "?BGSPropertySheet_SetPropertyValue@ns_TESRace_lambda_883289dd_operator_call@@YAX_K0M@Z":"0x140054d90",
 "?BGSSkinForm_ctor@ns_TESRace_ctor@@YAXPEAVBGSSkinForm@1@@Z":"0x1401471d0",
-"?BGSSoundTagComponent_LookupTag@ns_TESRace_GetSoundForTag@@YAXPEAX@Z":"0x140055050",
+"?BGSSoundTagComponent_LookupTag@ns_TESRace_GetSoundForTag@@YAPEAUBGSSoundDescriptorForm@1@PEAX@Z":"0x140055050",
 "?BGSTextureModel_vftable@ns_BGSTextureModel_ctor@@3DA":"0x142cbbfd8",
 "?BGSTextureSet_QueueTextureSet@ns_BGSBodyPartData_ForEachPart_lambda_d1f4dbee@@YAXPEAXI00@Z":"0x1404c3d90",
 "?BGSTextureSet_QueueTextureSet@ns_TESRace_QueueModelsImpl@@YAXPEAUBGSTextureSet@1@W4TaskPriority@1@PEAUQueuedFile@1@PEBUInstanceData@1@@Z":"0x1404c3d90",
@@ -213699,7 +213699,7 @@
 },
 {
 "address":"0x1406123a0",
-"symbol":"?TESResponse_GetResponseText@@YAXXZ",
+"symbol":"?TESResponse_GetResponseText@@YAPEBDXZ",
 "size":5
 },
 {
@@ -213714,7 +213714,7 @@
 },
 {
 "address":"0x140612630",
-"symbol":"?GetAnimFaceArchType@TESResponse@ns_TESResponse_GetAnimFaceArchType@@QEAAXXZ",
+"symbol":"?GetAnimFaceArchType@TESResponse@ns_TESResponse_GetAnimFaceArchType@@QEAAPEAVBGSKeyword@@XZ",
 "size":14
 },
 {
@@ -214836,10 +214836,10 @@
 "?BGSKeyword_GetIndexForTypedKeyword@ns_TESResponse_Copy@@YA_K_K0@Z":"0x140568ff0",
 "?BGSKeyword_GetIndexForTypedKeyword@ns_TESResponse_SetAnimFaceArchType@@YAG_KI@Z":"0x140568ff0",
 "?BGSKeyword_GetTypedKeywordByIndex@ns_TESResponse_Copy@@YA_K_K0@Z":"0x140569070",
-"?BGSKeyword_GetTypedKeywordByIndex@ns_TESResponse_GetAnimFaceArchType@@YAXII@Z":"0x140569070",
+"?BGSKeyword_GetTypedKeywordByIndex@ns_TESResponse_GetAnimFaceArchType@@YAPEAVBGSKeyword@@II@Z":"0x140569070",
 "?BGSLocalizedStringIL_LoadChunk@@YAXXZ":"0x1401b37a0",
 "?BGSLocalizedStringIL_LoadChunk@ns_TESResponse_LoadResponseText@@YAXXZ":"0x1401b37a0",
-"?BGSLocalizedStringIL_QString@@YAXXZ":"0x1401b3880",
+"?BGSLocalizedStringIL_QString@@YAPEBDXZ":"0x1401b3880",
 "?BGSLocalizedStringIL_QString@ns_TESResponse_GetResponseText@@YAXXZ":"0x1401b3880",
 "?BSCRC32_GenerateCRC_uint64@ns_BSCRC32_CRC_TESResponse_BSIntToType@@YAXPEAUHandle@1@PEAUKey@1@H@Z":"0x141b10830",
 "?BSCRC32_GenerateCRC_uint64@ns_BSTScatterTableBase_RemoveImpl_TESResponse_uint@@YAXPEAIPEAXI@Z":"0x141b10830",

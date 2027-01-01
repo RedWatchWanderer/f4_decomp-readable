@@ -818,42 +818,42 @@ extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
 // @f4 0x140cdad10  game/savegame/BGSSaveLoadFile.cpp:298
 namespace ns_BGSSaveLoadFileEntry_IsExitsave {
 class BGSSaveLoadFileEntry;
-void BGSSaveLoadManager_IsSaveFileNameExitsave(void*);
+bool BGSSaveLoadManager_IsSaveFileNameExitsave(void*);
 
-void BGSSaveLoadFileEntry_IsExitsave(BGSSaveLoadFileEntry* apArg1)
+bool BGSSaveLoadFileEntry_IsExitsave(BGSSaveLoadFileEntry* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameExitsave(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameExitsave(*(void**)apArg1);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsExitsave
 
 // @f4 0x140cdad20  game/savegame/BGSSaveLoadFile.cpp:303
 namespace ns_BGSSaveLoadFileEntry_IsQuicksave {
 class BGSSaveLoadFileEntry;
-void BGSSaveLoadManager_IsSaveFileNameQuicksave(void*);
+bool BGSSaveLoadManager_IsSaveFileNameQuicksave(void*);
 
-void BGSSaveLoadFileEntry_IsQuicksave(BGSSaveLoadFileEntry* apArg1)
+bool BGSSaveLoadFileEntry_IsQuicksave(BGSSaveLoadFileEntry* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameQuicksave(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameQuicksave(*(void**)apArg1);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsQuicksave
 
 // @f4 0x140cdad30  game/savegame/BGSSaveLoadFile.cpp:308
 namespace ns_BGSSaveLoadFileEntry_IsAutosave {
 class BGSSaveLoadFileEntry;
-void BGSSaveLoadManager_IsSaveFileNameAutosave(void*);
+bool BGSSaveLoadManager_IsSaveFileNameAutosave(void*);
 
-void BGSSaveLoadFileEntry_IsAutosave(BGSSaveLoadFileEntry* apArg1)
+bool BGSSaveLoadFileEntry_IsAutosave(BGSSaveLoadFileEntry* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameAutosave(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameAutosave(*(void**)apArg1);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsAutosave
 
 // @f4 0x140cdad40  game/savegame/BGSSaveLoadFile.cpp:313
-void BGSSaveLoadManager_IsSaveFileNameModded(void*);
+bool BGSSaveLoadManager_IsSaveFileNameModded(void*);
 
-void BGSSaveLoadFileEntry_IsModded(void* apArg1)
+bool BGSSaveLoadFileEntry_IsModded(void* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameModded(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameModded(*(void**)apArg1);
 }
 
 // @f4 0x140cdad50  game/savegame/BGSSaveLoadFile.cpp:318

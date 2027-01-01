@@ -1429,14 +1429,14 @@ struct EffectSetting
 {
     uint8_t pad0[0x198];
     void* strMagicItemDescription; // +0x8
-    void QMagicItemDescription();
+    const char* QMagicItemDescription();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void EffectSetting::QMagicItemDescription()
+const char* EffectSetting::QMagicItemDescription()
 {
-    BGSLocalizedString_QString(&strMagicItemDescription);
+    return BGSLocalizedString_QString(&strMagicItemDescription);
 }
 }   // namespace ns_EffectSetting_QMagicItemDescription
 

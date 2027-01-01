@@ -2864,14 +2864,14 @@ struct BGSEntryPointFunctionDataText
 {
     uint8_t pad0[0x18];
     void* cText; // +0x18
-    void QText();
+    const char* QText();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void BGSEntryPointFunctionDataText::QText()
+const char* BGSEntryPointFunctionDataText::QText()
 {
-    BGSLocalizedString_QString(&cText);
+    return BGSLocalizedString_QString(&cText);
 }
 }   // namespace ns_BGSEntryPointFunctionDataText_QText
 

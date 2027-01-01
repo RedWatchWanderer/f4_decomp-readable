@@ -2803,11 +2803,11 @@ bool BSNavmesh_IsPointInsideNavmesh_FindTriangleForLocationFilter(BSNavmesh* a, 
 
 // @f4 0x1424b3180  bspathfinding/BSNavmesh.cpp:2270
 extern unsigned __int64 BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-void BSNavmesh_IsPointInsideTriangle_FindTriangleForLocationFilter(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+bool BSNavmesh_IsPointInsideTriangle_FindTriangleForLocationFilter(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void BSNavmesh_IsPointInsideTriangle(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+bool BSNavmesh_IsPointInsideTriangle(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	BSNavmesh_IsPointInsideTriangle_FindTriangleForLocationFilter(auiArg0, auiArg1, auiArg2, BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8, auiArg3);
+	return BSNavmesh_IsPointInsideTriangle_FindTriangleForLocationFilter(auiArg0, auiArg1, auiArg2, BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8, auiArg3);
 }
 
 // @f4 0x1424b31b0  bspathfinding/BSNavmesh.cpp:2282
@@ -3909,14 +3909,14 @@ struct BSNavmesh
 {
     uint8_t pad0[0xd0];
     unsigned char md0; // +0xd0
-    void GetGridIndex();
+    unsigned int GetGridIndex();
 };
 
-void BSNavmeshGrid_GetGridIndex(void*);
+unsigned int BSNavmeshGrid_GetGridIndex(void*);
 
-void BSNavmesh::GetGridIndex()
+unsigned int BSNavmesh::GetGridIndex()
 {
-    BSNavmeshGrid_GetGridIndex(&md0);
+    return BSNavmeshGrid_GetGridIndex(&md0);
 }
 }   // namespace ns_BSNavmesh_GetGridIndex
 
@@ -9373,11 +9373,11 @@ int BSNavmeshGrid_GetGridSize(const BSNavmeshGrid* value)
 
 // @f4 0x1424bfd50  bscore/bstscrapset.h:56
 namespace ns_BSTScrapSet_unsigned_short_GetIsElement {
-void BSTBTreePolicy_QContainsKeyImpl_ushort();
+bool BSTBTreePolicy_QContainsKeyImpl_ushort();
 
-void BSTScrapSet_unsigned_short_GetIsElement(void)
+bool BSTScrapSet_unsigned_short_GetIsElement(void)
 {
-    BSTBTreePolicy_QContainsKeyImpl_ushort();
+    return BSTBTreePolicy_QContainsKeyImpl_ushort();
 }
 }   // namespace ns_BSTScrapSet_unsigned_short_GetIsElement
 

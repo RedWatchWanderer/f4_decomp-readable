@@ -418,11 +418,11 @@ void SaveBinary(BSAnimNotes* notes, NiStream& arStream)
 }   // namespace ns_BSAnimNotes_SaveBinary
 
 // @f4 0x141c480c0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:292
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSAnimNotes_IsEqual(void)
+bool BSAnimNotes_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141c480d0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:165

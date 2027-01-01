@@ -90,11 +90,11 @@ void NiPSysFieldMagnitudeCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c72110  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysFieldMagnitudeCtlr_IsEqual(void)
+bool NiPSysFieldMagnitudeCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c721d0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:25

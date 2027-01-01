@@ -479,11 +479,11 @@ void Children::SaveBinary(NiStream& stream)
 }   // namespace ns_BSConnectPoint_Children_SaveBinary
 
 // @f4 0x141d66960  bshavok/BSConnectPoint.cpp:333
-void NiExtraData_IsEqual();
+bool NiExtraData_IsEqual();
 
-void BSConnectPoint_Children_IsEqual(void)
+bool BSConnectPoint_Children_IsEqual(void)
 {
-    NiExtraData_IsEqual();
+    return NiExtraData_IsEqual();
 }
 
 // @f4 0x141d66970  bshavok/BSConnectPoint.cpp:342
@@ -1046,11 +1046,11 @@ void Parents::BSConnectPoint_Parents_SaveBinary(NiStream& arStream) {
 }   // namespace ns_BSConnectPoint_Parents_SaveBinary
 
 // @f4 0x141d67790  bshavok/BSConnectPoint.cpp:1063
-void NiExtraData_IsEqual();
+bool NiExtraData_IsEqual();
 
-void BSConnectPoint_Parents_IsEqual(void)
+bool BSConnectPoint_Parents_IsEqual(void)
 {
-    NiExtraData_IsEqual();
+    return NiExtraData_IsEqual();
 }
 
 // @f4 0x141d67870  bshavok/BSConnectPoint.cpp:945

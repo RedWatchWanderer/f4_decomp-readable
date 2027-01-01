@@ -96,11 +96,11 @@ void NiPSysAirFieldInheritVelocityCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c67f60  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:97
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysAirFieldInheritVelocityCtlr_IsEqual(void)
+bool NiPSysAirFieldInheritVelocityCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c68020  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:26

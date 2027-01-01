@@ -67,11 +67,11 @@ void BSRotAccumTransfInterpolator::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSRotAccumTransfInterpolator_SaveBinary
 
 // @f4 0x141c49310  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:109
-void NiTransformInterpolator_IsEqual();
+bool NiTransformInterpolator_IsEqual();
 
-void BSRotAccumTransfInterpolator_IsEqual(void)
+bool BSRotAccumTransfInterpolator_IsEqual(void)
 {
-    NiTransformInterpolator_IsEqual();
+    return NiTransformInterpolator_IsEqual();
 }
 
 // @f4 0x141c49320  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:54

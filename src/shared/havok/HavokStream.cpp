@@ -2253,11 +2253,11 @@ int hkArrayBase_HavokError_hkFileLine_getSize(Owner* p) { return p->m_size; }
 
 // @f4 0x1406357c0  Havok/common/base/container/pointermap/hkpointermap.h:185
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault {
-void hkMapBase_getWithDefault_uint64(unsigned __int64, unsigned __int64, unsigned __int64);
+unsigned __int64 hkMapBase_getWithDefault_uint64(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int64 auiArg0, unsigned int key, unsigned int def)
+int hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int64 auiArg0, unsigned int key, unsigned int def)
 {
-	hkMapBase_getWithDefault_uint64(auiArg0, (int)(key), (int)(def));
+	return hkMapBase_getWithDefault_uint64(auiArg0, (int)(key), (int)(def));
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault
 

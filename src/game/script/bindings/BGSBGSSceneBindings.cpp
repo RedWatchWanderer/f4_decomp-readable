@@ -450,11 +450,11 @@ unsigned __int64 GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_
 }   // namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest
 
 // @f4 0x1413b5fe0  game/script/bindings/BGSBGSSceneBindings.cpp:73
-void BGSScene_GetSceneActionComplete(void*, unsigned);
+bool BGSScene_GetSceneActionComplete(void*, unsigned);
 
-void GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete(void*, void*, void* apSelf, unsigned value)
+bool GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete(void*, void*, void* apSelf, unsigned value)
 {
-    BGSScene_GetSceneActionComplete(apSelf, value);
+    return BGSScene_GetSceneActionComplete(apSelf, value);
 }
 
 // @f4 0x1413b6000  game/script/bindings/BGSBGSSceneBindings.cpp:74

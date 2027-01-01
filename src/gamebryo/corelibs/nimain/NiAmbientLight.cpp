@@ -94,11 +94,11 @@ void NiAmbientLight_SaveBinary(void)
 }
 
 // @f4 0x141bcfc00  gamebryo/corelibs/nimain/NiAmbientLight.cpp:70
-void NiLight_IsEqual();
+bool NiLight_IsEqual();
 
-void NiAmbientLight_IsEqual(void)
+bool NiAmbientLight_IsEqual(void)
 {
-    NiLight_IsEqual();
+    return NiLight_IsEqual();
 }
 
 // @f4 0x141bcfc10  gamebryo/corelibs/nimain/NiAmbientLight.cpp:41

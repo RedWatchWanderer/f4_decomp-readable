@@ -158,11 +158,11 @@ void BSTreadTransfInterpolator::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSTreadTransfInterpolator_SaveBinary
 
 // @f4 0x141c49d80  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:128
-void NiKeyBasedInterpolator_IsEqual();
+bool NiKeyBasedInterpolator_IsEqual();
 
-void BSTreadTransfInterpolator_IsEqual(void)
+bool BSTreadTransfInterpolator_IsEqual(void)
 {
-    NiKeyBasedInterpolator_IsEqual();
+    return NiKeyBasedInterpolator_IsEqual();
 }
 
 // @f4 0x141c4a170  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:31

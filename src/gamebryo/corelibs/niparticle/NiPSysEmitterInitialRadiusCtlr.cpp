@@ -89,11 +89,11 @@ void NiPSysEmitterInitialRadiusCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c70b00  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
+bool NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c70bc0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:25

@@ -48,11 +48,11 @@ void NiTriBasedGeom_SaveBinary(void)
 }
 
 // @f4 0x141bc9b40  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:78
-void NiGeometry_IsEqual();
+bool NiGeometry_IsEqual();
 
-void NiTriBasedGeom_IsEqual(void)
+bool NiTriBasedGeom_IsEqual(void)
 {
-    NiGeometry_IsEqual();
+    return NiGeometry_IsEqual();
 }
 
 // @f4 0x141bc9b50  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:35

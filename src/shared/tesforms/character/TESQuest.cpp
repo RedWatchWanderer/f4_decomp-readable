@@ -1047,11 +1047,11 @@ bool TESQuest::LoadPartial(TESFile* apFile)
 
 // @f4 0x1405d5760  shared/tesforms/character/TESQuest.cpp:6242
 namespace ns_TESQuest_GetRevertFile {
-void TESQuest_GetQuestDataFile();
+TESFile* TESQuest_GetQuestDataFile();
 
-void TESQuest_GetRevertFile(void)
+TESFile* TESQuest_GetRevertFile(void)
 {
-    TESQuest_GetQuestDataFile();
+    return TESQuest_GetQuestDataFile();
 }
 }   // namespace ns_TESQuest_GetRevertFile
 

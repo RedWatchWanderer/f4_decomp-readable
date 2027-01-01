@@ -86,11 +86,11 @@ void NiLightRadiusController_SaveBinary(void)
 }
 
 // @f4 0x141c3ce90  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:107
-void NiFloatInterpController_IsEqual();
+bool NiFloatInterpController_IsEqual();
 
-void NiLightRadiusController_IsEqual(void)
+bool NiLightRadiusController_IsEqual(void)
 {
-    NiFloatInterpController_IsEqual();
+    return NiFloatInterpController_IsEqual();
 }
 
 // @f4 0x141c3cea0  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:15

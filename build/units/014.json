@@ -27049,7 +27049,7 @@
 },
 {
 "address":"0x1420a18b0",
-"symbol":"?Scaleform_GFx_AS3_AvmButton_GetAbsolutePath@@YAXXZ",
+"symbol":"?Scaleform_GFx_AS3_AvmButton_GetAbsolutePath@@YAPEBDXZ",
 "size":5
 },
 {
@@ -27064,7 +27064,7 @@
 },
 {
 "address":"0x1420a1950",
-"symbol":"?Scaleform_GFx_AS3_AvmDisplayObjContainer_GetAbsolutePath@@YAXXZ",
+"symbol":"?Scaleform_GFx_AS3_AvmDisplayObjContainer_GetAbsolutePath@@YAPEBDXZ",
 "size":5
 },
 {
@@ -27079,7 +27079,7 @@
 },
 {
 "address":"0x1420a1970",
-"symbol":"?Scaleform_GFx_AS3_AvmInteractiveObj_GetAbsolutePath@@YAXXZ",
+"symbol":"?Scaleform_GFx_AS3_AvmInteractiveObj_GetAbsolutePath@@YAPEBDXZ",
 "size":5
 },
 {
@@ -27109,7 +27109,7 @@
 },
 {
 "address":"0x1420a19c0",
-"symbol":"?Scaleform_GFx_AS3_AvmTextField_GetAbsolutePath@@YAXXZ",
+"symbol":"?Scaleform_GFx_AS3_AvmTextField_GetAbsolutePath@@YAPEBDXZ",
 "size":5
 },
 {
@@ -28142,7 +28142,7 @@
 "?Scaleform_GFx_AS3_AvmDisplayObjContainer_GetCursorType@?$CursorAdapter@UCursorProvider@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_GetCursorType_AS3_All_2@@@AS3@GFx@Scaleform@ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_GetCursorType_AS3_All_2@@UEBAIXZ":"0x1420a3da0",
 "?Scaleform_GFx_AS3_AvmDisplayObjContainer_RemoveChild@@YAPEAXXZ":"0x1420c70e0",
 "?Scaleform_GFx_AS3_AvmDisplayObjContainer_RemoveChild@ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_DetachChild@@YAPEAXXZ":"0x1420c70e0",
-"?Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath@@YAXXZ":"0x1420a18d0",
+"?Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath@@YAPEBDXZ":"0x1420a18d0",
 "?Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath@ns_Scaleform_GFx_AS3_AvmButton_GetAbsolutePath_AS3_All@@YAXXZ":"0x1420a18d0",
 "?Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath@ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_GetAbsolutePath_AS3_All@@YAXXZ":"0x1420a18d0",
 "?Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath@ns_Scaleform_GFx_AS3_AvmInteractiveObj_GetAbsolutePath_AS3_All@@YAXXZ":"0x1420a18d0",

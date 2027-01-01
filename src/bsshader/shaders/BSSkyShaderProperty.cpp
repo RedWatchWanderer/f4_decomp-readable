@@ -183,11 +183,11 @@ void BSSkyShaderProperty::SaveBinary(NiStream& kStream)
 }   // namespace ns_BSSkyShaderProperty_SaveBinary
 
 // @f4 0x14287c110  bsshader/shaders/BSSkyShaderProperty.cpp:56
-void BSShaderProperty_IsEqual();
+bool BSShaderProperty_IsEqual();
 
-void BSSkyShaderProperty_IsEqual(void)
+bool BSSkyShaderProperty_IsEqual(void)
 {
-    BSShaderProperty_IsEqual();
+    return BSShaderProperty_IsEqual();
 }
 
 // @f4 0x14287c120  bsshader/shaders/BSSkyShaderProperty.cpp:19

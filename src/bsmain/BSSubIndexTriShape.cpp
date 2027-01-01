@@ -256,11 +256,11 @@ void BSSubIndexTriShape_SaveBinary(BSSubIndexTriShape* apThis, unsigned __int64 
 }   // namespace ns_BSSubIndexTriShape_SaveBinary
 
 // @f4 0x141cd4e40  bsmain/BSSubIndexTriShape.cpp:169
-void BSTriShape_IsEqual();
+bool BSTriShape_IsEqual();
 
-void BSSubIndexTriShape_IsEqual(void)
+bool BSSubIndexTriShape_IsEqual(void)
 {
-    BSTriShape_IsEqual();
+    return BSTriShape_IsEqual();
 }
 
 // @f4 0x141cd4e50  bsmain/BSSubIndexTriShape.cpp:128

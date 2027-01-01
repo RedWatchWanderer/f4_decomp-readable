@@ -142,11 +142,11 @@ void NiMeshParticleSystem_SaveBinary(void)
 }
 
 // @f4 0x141c613b0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:245
-void NiParticleSystem_IsEqual();
+bool NiParticleSystem_IsEqual();
 
-void NiMeshParticleSystem_IsEqual(void)
+bool NiMeshParticleSystem_IsEqual(void)
 {
-    NiParticleSystem_IsEqual();
+    return NiParticleSystem_IsEqual();
 }
 
 // @f4 0x141c61480  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:37

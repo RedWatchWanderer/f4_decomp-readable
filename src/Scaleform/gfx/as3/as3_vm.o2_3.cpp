@@ -14143,11 +14143,11 @@ Value GetAbsObject(unsigned __int64 addr) {
 }   // namespace ns_Scaleform_GFx_AS3_GetAbsObject
 
 // @f4 0x1420a18b0  Scaleform/gfx/as3/as3_avmbutton.h:81
-void Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+const char* Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 
-void Scaleform_GFx_AS3_AvmButton_GetAbsolutePath(void)
+const char* Scaleform_GFx_AS3_AvmButton_GetAbsolutePath(void)
 {
-    Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+    return Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 }
 
 // @f4 0x1420a18b8
@@ -14223,11 +14223,11 @@ template void InstantiateVtable<Scaleform::GFx::AS3::AvmButton>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_GetAbsolutePath_AS3_All_3
 
 // @f4 0x1420a1950  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:110
-void Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+const char* Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 
-void Scaleform_GFx_AS3_AvmDisplayObjContainer_GetAbsolutePath(void)
+const char* Scaleform_GFx_AS3_AvmDisplayObjContainer_GetAbsolutePath(void)
 {
-    Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+    return Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 }
 
 // @f4 0x1420a1958
@@ -14303,11 +14303,11 @@ template void InstantiateVtable<Scaleform::GFx::AS3::AvmInteractiveObj>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_GetAbsolutePath_AS3_All_3
 
 // @f4 0x1420a1970  Scaleform/gfx/as3/as3_avminteractiveobj.h:86
-void Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+const char* Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 
-void Scaleform_GFx_AS3_AvmInteractiveObj_GetAbsolutePath(void)
+const char* Scaleform_GFx_AS3_AvmInteractiveObj_GetAbsolutePath(void)
 {
-    Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+    return Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 }
 
 // @f4 0x1420a1978
@@ -14479,11 +14479,11 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_GetAbsolutePath_AS3_All_4
 
 // @f4 0x1420a19c0  Scaleform/gfx/as3/as3_avmtextfield.h:119
-void Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+const char* Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 
-void Scaleform_GFx_AS3_AvmTextField_GetAbsolutePath(void)
+const char* Scaleform_GFx_AS3_AvmTextField_GetAbsolutePath(void)
 {
-    Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
+    return Scaleform_GFx_AS3_AvmDisplayObj_GetAbsolutePath();
 }
 
 // @f4 0x1420a19c8

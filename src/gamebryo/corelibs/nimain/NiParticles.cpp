@@ -547,11 +547,11 @@ void NiParticles_SaveBinary(Record_141bb6d80* record, Loader_141bb6d80* loader)
 }
 
 // @f4 0x141bb6e50  gamebryo/corelibs/nimain/NiParticles.cpp:163
-void BSGeometry_IsEqual();
+bool BSGeometry_IsEqual();
 
-void NiParticles_IsEqual(void)
+bool NiParticles_IsEqual(void)
 {
-    BSGeometry_IsEqual();
+    return BSGeometry_IsEqual();
 }
 
 // @f4 0x141bb6e60  gamebryo/corelibs/nimain/NiParticles.cpp:86

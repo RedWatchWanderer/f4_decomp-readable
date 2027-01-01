@@ -2917,16 +2917,16 @@ struct TESObjectREFR
 	unsigned __int64 data_pObjectReference;
 	char pade8[0x18];
 	unsigned __int64 spExtraList;
-    void GetValue();
+    int GetValue();
 };
 
 unsigned __int64 ExtraDataList_GetInstanceData(unsigned __int64);
-void TESValueForm_GetFormValue(unsigned __int64, unsigned __int64);
+int TESValueForm_GetFormValue(unsigned __int64, unsigned __int64);
 
-void TESObjectREFR::GetValue()
+int TESObjectREFR::GetValue()
 {
 	unsigned __int64 u1002 = ExtraDataList_GetInstanceData(spExtraList);
-	TESValueForm_GetFormValue(data_pObjectReference, u1002);
+	return TESValueForm_GetFormValue(data_pObjectReference, u1002);
 }
 }   // namespace ns_TESObjectREFR_GetValue
 
@@ -2944,11 +2944,11 @@ float GetActorWidthOrRefDiameter(const TESObjectREFR* reference)
 }   // namespace ns_TESObjectREFR_GetActorWidthOrRefDiameter
 
 // @f4 0x14047fb10  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1306
-void TESObjectREFR_GetModelBoundHeight();
+float TESObjectREFR_GetModelBoundHeight();
 
-void TESObjectREFR_GetActorHeightOrRefBound(void)
+float TESObjectREFR_GetActorHeightOrRefBound(void)
 {
-    TESObjectREFR_GetModelBoundHeight();
+    return TESObjectREFR_GetModelBoundHeight();
 }
 
 // @f4 0x14047fb20  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1711
@@ -4465,15 +4465,15 @@ namespace ns_TESObjectREFR_GetEmittanceSource {
 struct TESObjectREFR {
     uint8_t unk000[0x100];
     ExtraDataList* spExtraList;
-    void GetEmittanceSource();
+    TESForm* GetEmittanceSource();
 };
 
-void ExtraDataList_GetEmittanceSource(void* object);
+TESForm* ExtraDataList_GetEmittanceSource(void* object);
 
 // Forwards the object held at +0x100 to the shared helper.
-void TESObjectREFR::GetEmittanceSource()
+TESForm* TESObjectREFR::GetEmittanceSource()
 {
-    ExtraDataList_GetEmittanceSource(spExtraList);
+    return ExtraDataList_GetEmittanceSource(spExtraList);
 }
 }   // namespace ns_TESObjectREFR_GetEmittanceSource
 

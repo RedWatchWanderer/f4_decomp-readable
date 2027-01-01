@@ -1744,11 +1744,11 @@ uint32_t* bhkCharProxyController_GetBodyIdImpl(IndexedSource* self, uint32_t* re
 }   // namespace ns_bhkCharProxyController_GetBodyIdImpl
 
 // @f4 0x141dc54b0  bshavok/bhkCharProxyController.cpp:1029
-void bhkNPCollisionObject_GetBody();
+const hknpBody* bhkNPCollisionObject_GetBody();
 
-void bhkCharProxyController_GetBodyImpl(void)
+const hknpBody* bhkCharProxyController_GetBodyImpl(void)
 {
-    bhkNPCollisionObject_GetBody();
+    return bhkNPCollisionObject_GetBody();
 }
 
 // @f4 0x141dc54c0  bshavok/bhkCharProxyController.cpp:1037

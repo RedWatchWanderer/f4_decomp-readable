@@ -94,11 +94,11 @@ void NiColorExtraDataController_SaveBinary(void)
 }
 
 // @f4 0x141c39e90  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:146
-void NiExtraDataController_IsEqual();
+bool NiExtraDataController_IsEqual();
 
-void NiColorExtraDataController_IsEqual(void)
+bool NiColorExtraDataController_IsEqual(void)
 {
-    NiExtraDataController_IsEqual();
+    return NiExtraDataController_IsEqual();
 }
 
 // @f4 0x141c39ea0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:122

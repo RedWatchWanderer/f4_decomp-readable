@@ -38,20 +38,20 @@ int BGSFootstepManager_ProcessEvent(void* self, uint32_t* arEvent)
 // @f4 0x140e8f4d0  game/ai/BGSFootstepManager.cpp:99
 namespace ns_BGSFootstepManager_IsFootstepEvent {
 extern char ValidFootstepTags[];
-void BSTSetBase_GetIsElement_BSFixedString(void*, unsigned __int64);
+bool BSTSetBase_GetIsElement_BSFixedString(void*, unsigned __int64);
 
-void BGSFootstepManager_IsFootstepEvent(void*, unsigned __int64 arEvtC)
+bool BGSFootstepManager_IsFootstepEvent(void*, unsigned __int64 arEvtC)
 {
-	BSTSetBase_GetIsElement_BSFixedString(ValidFootstepTags, arEvtC + 8);
+	return BSTSetBase_GetIsElement_BSFixedString(ValidFootstepTags, arEvtC + 8);
 }
 }   // namespace ns_BGSFootstepManager_IsFootstepEvent
 
 // @f4 0x140e8f4f0  game/ai/BGSFootstepManager.cpp:107
 namespace ns_BGSFootstepManager_IsValidMidairFootstep {
 extern uint8_t ValidMidairTags;
-void* BSTSetBase_GetIsElement_BSFixedString(void*);
+bool BSTSetBase_GetIsElement_BSFixedString(void*);
 
-void* BGSFootstepManager_IsValidMidairFootstep(void) {
+bool BGSFootstepManager_IsValidMidairFootstep(void) {
     return BSTSetBase_GetIsElement_BSFixedString(&ValidMidairTags);
 }
 }   // namespace ns_BGSFootstepManager_IsValidMidairFootstep

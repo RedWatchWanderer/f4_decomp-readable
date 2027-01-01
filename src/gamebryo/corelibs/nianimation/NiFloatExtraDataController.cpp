@@ -87,11 +87,11 @@ void NiFloatExtraDataController_SaveBinary(void)
 }
 
 // @f4 0x141c258d0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:145
-void NiExtraDataController_IsEqual();
+bool NiExtraDataController_IsEqual();
 
-void NiFloatExtraDataController_IsEqual(void)
+bool NiFloatExtraDataController_IsEqual(void)
 {
-    NiExtraDataController_IsEqual();
+    return NiExtraDataController_IsEqual();
 }
 
 // @f4 0x141c258e0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:122

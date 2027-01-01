@@ -1007,11 +1007,11 @@ namespace ns_GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive {
 class TESQuest;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESQuestToScript::mem_Quest_IsActive::Quest_IsActive
 
-void TESQuest_GetActive(void*, void*, void*);
+bool TESQuest_GetActive(void*, void*, void*);
 
-void GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive(void* apArg1, void* apArg2, TESQuest* apSelf)
+bool GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive(void* apArg1, void* apArg2, TESQuest* apSelf)
 {
-    TESQuest_GetActive(apSelf, apArg2, apSelf);
+    return TESQuest_GetActive(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive
 

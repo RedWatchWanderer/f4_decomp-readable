@@ -400,11 +400,11 @@ void BGSKeyword::InitItemImpl()
 }   // namespace ns_BGSKeyword_InitItemImpl
 
 // @f4 0x140568f60  shared/tesforms/character/BGSKeyword.cpp:174
-void TESFullName_GetFullName_TESForm();
+const char* TESFullName_GetFullName_TESForm();
 
-void BGSKeyword_GetDisplayName(void)
+const char* BGSKeyword_GetDisplayName(void)
 {
-    TESFullName_GetFullName_TESForm();
+    return TESFullName_GetFullName_TESForm();
 }
 
 // @f4 0x140568f70  shared/tesforms/character/BGSKeyword.cpp:277

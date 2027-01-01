@@ -489,14 +489,14 @@ struct PipboyDataManager
 {
     uint8_t pad0[0xbe0];
     unsigned char mbe0; // +0xbe0
-    void IsDataAvailable();
+    bool IsDataAvailable();
 };
 
-void PipboyStatusData_IsDataAvailable(void*);
+bool PipboyStatusData_IsDataAvailable(void*);
 
-void PipboyDataManager::IsDataAvailable()
+bool PipboyDataManager::IsDataAvailable()
 {
-    PipboyStatusData_IsDataAvailable(&mbe0);
+    return PipboyStatusData_IsDataAvailable(&mbe0);
 }
 }   // namespace ns_PipboyDataManager_IsDataAvailable
 
@@ -508,14 +508,14 @@ struct PipboyDataManager
 {
     uint8_t pad0[0xbe0];
     unsigned char mbe0; // +0xbe0
-    void IsReadOnly();
+    bool IsReadOnly();
 };
 
-void PipboyStatusData_IsReadOnly(void*);
+bool PipboyStatusData_IsReadOnly(void*);
 
-void PipboyDataManager::IsReadOnly()
+bool PipboyDataManager::IsReadOnly()
 {
-    PipboyStatusData_IsReadOnly(&mbe0);
+    return PipboyStatusData_IsReadOnly(&mbe0);
 }
 }   // namespace ns_PipboyDataManager_IsReadOnly
 

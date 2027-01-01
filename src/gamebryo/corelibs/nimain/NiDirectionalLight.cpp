@@ -60,11 +60,11 @@ void NiDirectionalLight_SaveBinary(void)
 }
 
 // @f4 0x141bc2c90  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:82
-void NiLight_IsEqual();
+bool NiLight_IsEqual();
 
-void NiDirectionalLight_IsEqual(void)
+bool NiDirectionalLight_IsEqual(void)
 {
-    NiLight_IsEqual();
+    return NiLight_IsEqual();
 }
 
 // @f4 0x141bc2d70  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:23

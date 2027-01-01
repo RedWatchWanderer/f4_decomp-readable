@@ -9574,11 +9574,11 @@ void Actor_SaveGameTest(Actor* apArg1)
 
 // @f4 0x140d74d60  game/ai/Actor.cpp:2588
 namespace ns_Actor_ShouldActorReset {
-void Actor_ShouldReset();
+bool Actor_ShouldReset();
 
-void Actor_ShouldActorReset(void)
+bool Actor_ShouldActorReset(void)
 {
-    Actor_ShouldReset();
+    return Actor_ShouldReset();
 }
 }   // namespace ns_Actor_ShouldActorReset
 
@@ -16853,11 +16853,11 @@ float Actor_GetActorWidthOrRefDiameter(Actor* self)
 
 // @f4 0x140d86610  game/ai/Actor.cpp:24876
 namespace ns_Actor_GetActorHeightOrRefBound {
-void Actor_GetHeight();
+float Actor_GetHeight();
 
-void Actor_GetActorHeightOrRefBound(void)
+float Actor_GetActorHeightOrRefBound(void)
 {
-    Actor_GetHeight();
+    return Actor_GetHeight();
 }
 }   // namespace ns_Actor_GetActorHeightOrRefBound
 

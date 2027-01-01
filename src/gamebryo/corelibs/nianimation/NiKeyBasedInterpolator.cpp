@@ -59,11 +59,11 @@ void NiKeyBasedInterpolator_SaveBinary(void)
 }
 
 // @f4 0x141c2c9c0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:129
-void NiInterpolator_IsEqual();
+bool NiInterpolator_IsEqual();
 
-void NiKeyBasedInterpolator_IsEqual(void)
+bool NiKeyBasedInterpolator_IsEqual(void)
 {
-    NiInterpolator_IsEqual();
+    return NiInterpolator_IsEqual();
 }
 
 // @f4 0x141c2c9d0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:30

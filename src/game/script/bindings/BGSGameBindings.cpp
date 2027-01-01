@@ -2256,11 +2256,11 @@ bool GameScript_st_Game_IsVATSControlsEnabled()
 // Same code as 0x140181c00 (matched). Original: GameScript::(anonymous namespace)::st_Game_IsCamSwitchControlsEnabled
 
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
-void PlayerControls_QAllowChangePOV(void*);
+bool PlayerControls_QAllowChangePOV(void*);
 
-void GameScript_st_Game_IsCamSwitchControlsEnabled()
+bool GameScript_st_Game_IsCamSwitchControlsEnabled()
 {
-    PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls);
+    return PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls);
 }
 
 // @f4 0x1413c1960  game/script/bindings/BGSGameBindings.cpp:798
@@ -3673,11 +3673,11 @@ bool GameScript_BindGameToScript_st_Game_IsPlayerInRadioRange_Game_IsPlayerInRad
 }   // namespace ns_GameScript_BindGameToScript_st_Game_IsPlayerInRadioRange_Game_IsPlayerInRadioRange
 
 // @f4 0x1413c5890  game/script/bindings/BGSGameBindings.cpp:1256
-void RadioManager_IsPlayerListening(float);
+bool RadioManager_IsPlayerListening(float);
 
-void GameScript_BindGameToScript_st_Game_IsPlayerListening_Game_IsPlayerListening(void*, void*, void*, float value)
+bool GameScript_BindGameToScript_st_Game_IsPlayerListening_Game_IsPlayerListening(void*, void*, void*, float value)
 {
-    RadioManager_IsPlayerListening(value);
+    return RadioManager_IsPlayerListening(value);
 }
 
 // @f4 0x1413c58a0  game/script/bindings/BGSGameBindings.cpp:1257

@@ -294,21 +294,21 @@ BSClothUtils::BSInstantiationUtil::BSInstantiationUtil(NiAVObject* apCloth3d, BS
 
 // @f4 0x141dab3a0  bshavok/BSClothUtils.cpp:2606
 namespace ns_BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer {
-void BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
+hclBuffer* BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 
-void BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer(void)
+hclBuffer* BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer(void)
 {
-    BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
+    return BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer
 
 // @f4 0x141dab3b0  bshavok/BSClothUtils.cpp:2612
 namespace ns_BSClothUtils_BSInstantiationUtil_getUserStaticBuffer {
-void BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
+hclBuffer* BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 
-void BSClothUtils_BSInstantiationUtil_getUserStaticBuffer(void)
+hclBuffer* BSClothUtils_BSInstantiationUtil_getUserStaticBuffer(void)
 {
-    BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
+    return BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_getUserStaticBuffer
 

@@ -4727,20 +4727,21 @@ uint32_t Scaleform_Render_Text_LineBuffer_Line_GetAlignment(Scaleform::Render::T
 
 // @f4 0x142288700  Scaleform/render/text/Text_DocView.h:317
 namespace ns_Scaleform_Render_Text_DocView_GetAllocator {
+struct Allocator;
 struct DocView;
 
 struct DocView
 {
     uint8_t pad0[0x10];
     void* pDocument; // +0x10
-    void GetAllocator();
+    Allocator* GetAllocator();
 };
 
-void Scaleform_Render_Text_StyledText_GetAllocator(void*);
+Allocator* Scaleform_Render_Text_StyledText_GetAllocator(void*);
 
-void DocView::GetAllocator()
+Allocator* DocView::GetAllocator()
 {
-    Scaleform_Render_Text_StyledText_GetAllocator(pDocument);
+    return Scaleform_Render_Text_StyledText_GetAllocator(pDocument);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetAllocator
 

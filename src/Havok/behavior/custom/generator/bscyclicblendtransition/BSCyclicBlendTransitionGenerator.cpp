@@ -283,11 +283,11 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSCyclicBlendTransitionGenerator_cloneNode
 
 // @f4 0x141f64400  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:247
-void BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren();
+int BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren();
 
-void BSCyclicBlendTransitionGenerator_getMaxNumChildren(void)
+int BSCyclicBlendTransitionGenerator_getMaxNumChildren(void)
 {
-    BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren();
+    return BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren();
 }
 
 // @f4 0x141f64410  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:256

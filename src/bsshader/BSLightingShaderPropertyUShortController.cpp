@@ -210,11 +210,11 @@ void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortCon
 }   // namespace ns_BSLightingShaderPropertyUShortController_SaveBinary
 
 // @f4 0x1428c5100  bsshader/BSLightingShaderPropertyUShortController.cpp:90
-void NiFloatInterpController_IsEqual();
+bool NiFloatInterpController_IsEqual();
 
-void BSLightingShaderPropertyUShortController_IsEqual(void)
+bool BSLightingShaderPropertyUShortController_IsEqual(void)
 {
-    NiFloatInterpController_IsEqual();
+    return NiFloatInterpController_IsEqual();
 }
 
 // @f4 0x1428c5110  bsshader/BSLightingShaderPropertyUShortController.cpp:24

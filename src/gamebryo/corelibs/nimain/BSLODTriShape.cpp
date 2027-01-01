@@ -391,11 +391,11 @@ void BSLODTriShape::SaveBinary(NiStream& kStream) {
 }   // namespace ns_BSLODTriShape_SaveBinary
 
 // @f4 0x141bd8a00  gamebryo/corelibs/nimain/BSLODTriShape.cpp:70
-void NiTriShape_IsEqual();
+bool NiTriShape_IsEqual();
 
-void BSLODTriShape_IsEqual(void)
+bool BSLODTriShape_IsEqual(void)
 {
-    NiTriShape_IsEqual();
+    return NiTriShape_IsEqual();
 }
 
 // @f4 0x141bd8a10  gamebryo/corelibs/nimain/BSLODTriShape.cpp:43
@@ -515,11 +515,11 @@ int BSLODTriShape_GetStartIndex(const ValueTable* table, uint32_t aLodLevel)
 }
 
 // @f4 0x141bd8bd0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:168
-void BSLODTriShape_GetNumPrimitivesAtLodMode();
+unsigned int BSLODTriShape_GetNumPrimitivesAtLodMode();
 
-void BSLODTriShape_GetRenderableTris(void)
+unsigned int BSLODTriShape_GetRenderableTris(void)
 {
-    BSLODTriShape_GetNumPrimitivesAtLodMode();
+    return BSLODTriShape_GetNumPrimitivesAtLodMode();
 }
 
 // @f4 0x141bd8be0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:179

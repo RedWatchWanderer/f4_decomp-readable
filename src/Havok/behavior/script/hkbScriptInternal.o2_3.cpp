@@ -1690,11 +1690,12 @@ namespace hkbInternal
 
 // @f4 0x141a4fe50  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:229
 namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName {
-void hkbInternal_hks_SimpleCompilerState_getSourceName();
+struct InternString;
+InternString* hkbInternal_hks_SimpleCompilerState_getSourceName();
 
-void hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName(void)
+InternString* hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName(void)
 {
-    hkbInternal_hks_SimpleCompilerState_getSourceName();
+    return hkbInternal_hks_SimpleCompilerState_getSourceName();
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName
 

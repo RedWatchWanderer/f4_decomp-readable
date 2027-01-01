@@ -49,11 +49,11 @@ void NiFloatInterpController_SaveBinary(void)
 }
 
 // @f4 0x141c56460  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:109
-void NiSingleInterpController_IsEqual();
+bool NiSingleInterpController_IsEqual();
 
-void NiFloatInterpController_IsEqual(void)
+bool NiFloatInterpController_IsEqual(void)
 {
-    NiSingleInterpController_IsEqual();
+    return NiSingleInterpController_IsEqual();
 }
 
 // @f4 0x141c56470  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:32

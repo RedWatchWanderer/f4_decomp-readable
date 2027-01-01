@@ -38,11 +38,11 @@ void NiPSysResetOnLoopCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c77d50  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:95
-void NiTimeController_IsEqual();
+bool NiTimeController_IsEqual();
 
-void NiPSysResetOnLoopCtlr_IsEqual(void)
+bool NiPSysResetOnLoopCtlr_IsEqual(void)
 {
-    NiTimeController_IsEqual();
+    return NiTimeController_IsEqual();
 }
 
 // @f4 0x141c77d60  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:72

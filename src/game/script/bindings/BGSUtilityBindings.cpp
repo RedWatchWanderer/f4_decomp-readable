@@ -1349,11 +1349,11 @@ namespace ns_GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utilit
 // Same code as 0x140181c00 (matched). Original: GameScript::BindUtilityToScript::st_Utility_GetCurrentGameTime::Utility_GetCurrentGameTime
 
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
-void Calendar_GetDaysPassedExact(void*);
+float Calendar_GetDaysPassedExact(void*);
 
-void GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utility_GetCurrentGameTime()
+float GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utility_GetCurrentGameTime()
 {
-    Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
+    return Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
 }
 }   // namespace ns_GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utility_GetCurrentGameTime
 

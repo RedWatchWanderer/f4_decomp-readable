@@ -207,11 +207,11 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSOffsetAnimationGenerator_cloneNode
 
 // @f4 0x141f6ff60  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:117
-void GetNumberOfChildren();
+int GetNumberOfChildren();
 
-void BSOffsetAnimationGenerator_getMaxNumChildren(void)
+int BSOffsetAnimationGenerator_getMaxNumChildren(void)
 {
-    GetNumberOfChildren();
+    return GetNumberOfChildren();
 }
 
 // @f4 0x141f6ff70  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:126

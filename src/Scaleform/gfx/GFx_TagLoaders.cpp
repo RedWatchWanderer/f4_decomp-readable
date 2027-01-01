@@ -6321,17 +6321,17 @@ struct LoadProcess {
     char pad00[0x50];
     char inlineStorage[0x418 - 0x50];
     void* pData;
-    void GetTagEndPosition();
+    int GetTagEndPosition();
 };
 
-void Scaleform_GFx_Stream_GetTagEndPosition(void* data);
+int Scaleform_GFx_Stream_GetTagEndPosition(void* data);
 
-void LoadProcess::GetTagEndPosition()
+int LoadProcess::GetTagEndPosition()
 {
     void* data = pData;
     if (data == 0)
         data = &inlineStorage;
-    Scaleform_GFx_Stream_GetTagEndPosition(data);
+    return Scaleform_GFx_Stream_GetTagEndPosition(data);
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_GetTagEndPosition
 

@@ -519,11 +519,11 @@ void BSDistantObjectInstanceDataBlock_SaveBinary(BSDistantObjectInstanceDataBloc
 }   // namespace ns_BSDistantObjectInstanceDataBlock_SaveBinary
 
 // @f4 0x141d02c30  bsmain/BSDistantObjectInstanceDataBlock.cpp:70
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSDistantObjectInstanceDataBlock_IsEqual(void)
+bool BSDistantObjectInstanceDataBlock_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141d02d00  bsmain/BSDistantObjectInstanceDataBlock.cpp:85

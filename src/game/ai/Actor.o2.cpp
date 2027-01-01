@@ -4002,11 +4002,11 @@ void Actor_RequestStopHover(void)
 }
 
 // @f4 0x140dad130  game/ai/Actor.cpp:30533
-void Actor_HasRequestedFlight();
+bool Actor_HasRequestedFlight();
 
-void Actor_HasRequestedStopHover(void)
+bool Actor_HasRequestedStopHover(void)
 {
-    Actor_HasRequestedFlight();
+    return Actor_HasRequestedFlight();
 }
 
 // @f4 0x140dad2a0  game/ai/Actor.cpp:30569
@@ -5788,12 +5788,12 @@ namespace ns_Actor_IsPathValid {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_IsPathValid(Result* result);
+bool ActorMover_IsPathValid(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_IsPathValid(Arg* arg)
+bool Actor_IsPathValid(Arg* arg)
 {
-    ActorMover_IsPathValid(Actor_GetCurrentActorMover(arg));
+    return ActorMover_IsPathValid(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_IsPathValid
 
@@ -5802,12 +5802,12 @@ namespace ns_Actor_IsPathingComplete {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_IsPathingComplete(Result* result);
+bool ActorMover_IsPathingComplete(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_IsPathingComplete(Arg* arg)
+bool Actor_IsPathingComplete(Arg* arg)
 {
-    ActorMover_IsPathingComplete(Actor_GetCurrentActorMover(arg));
+    return ActorMover_IsPathingComplete(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_IsPathingComplete
 
@@ -5816,12 +5816,12 @@ namespace ns_Actor_IsWaitingOnPath {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_IsWaitingOnPath(Result* result);
+bool ActorMover_IsWaitingOnPath(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_IsWaitingOnPath(Arg* arg)
+bool Actor_IsWaitingOnPath(Arg* arg)
 {
-    ActorMover_IsWaitingOnPath(Actor_GetCurrentActorMover(arg));
+    return ActorMover_IsWaitingOnPath(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_IsWaitingOnPath
 
@@ -5830,12 +5830,12 @@ namespace ns_Actor_IsPathing {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_IsPathing(Result* result);
+bool ActorMover_IsPathing(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_IsPathing(Arg* arg)
+bool Actor_IsPathing(Arg* arg)
 {
-    ActorMover_IsPathing(Actor_GetCurrentActorMover(arg));
+    return ActorMover_IsPathing(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_IsPathing
 
@@ -5844,12 +5844,12 @@ namespace ns_Actor_IsStopping {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_IsStopping(Result* result);
+bool ActorMover_IsStopping(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_IsStopping(Arg* arg)
+bool Actor_IsStopping(Arg* arg)
 {
-    ActorMover_IsStopping(Actor_GetCurrentActorMover(arg));
+    return ActorMover_IsStopping(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_IsStopping
 
@@ -5944,12 +5944,12 @@ namespace ns_Actor_HasLookAtTarget {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_HasLookAtTarget(Result* result);
+bool ActorMover_HasLookAtTarget(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_HasLookAtTarget(Arg* arg)
+bool Actor_HasLookAtTarget(Arg* arg)
 {
-    ActorMover_HasLookAtTarget(Actor_GetCurrentActorMover(arg));
+    return ActorMover_HasLookAtTarget(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_HasLookAtTarget
 

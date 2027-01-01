@@ -4019,14 +4019,14 @@ struct PlayerCamera
 {
     uint8_t pad0[0x64];
     unsigned char m64; // +0x64
-    void GetCameraTarget();
+    bool GetCameraTarget();
 };
 
-void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*);
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*);
 
-void PlayerCamera::GetCameraTarget()
+bool PlayerCamera::GetCameraTarget()
 {
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m64);
+    return BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m64);
 }
 }   // namespace ns_PlayerCamera_GetCameraTarget
 

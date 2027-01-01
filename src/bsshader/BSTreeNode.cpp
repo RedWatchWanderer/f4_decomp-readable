@@ -371,11 +371,11 @@ void BSTreeNode::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSTreeNode_SaveBinary
 
 // @f4 0x1427d41c0  bsshader/BSTreeNode.cpp:258
-void BSLeafAnimNode_IsEqual();
+bool BSLeafAnimNode_IsEqual();
 
-void BSTreeNode_IsEqual(void)
+bool BSTreeNode_IsEqual(void)
 {
-    BSLeafAnimNode_IsEqual();
+    return BSLeafAnimNode_IsEqual();
 }
 
 // @f4 0x1427d41d0  bsshader/BSTreeNode.cpp:75

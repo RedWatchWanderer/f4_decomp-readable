@@ -74,11 +74,11 @@ void BSDebrisNode_SaveBinary(void)
 }
 
 // @f4 0x141cc0660  bsmain/BSDebrisNode.cpp:120
-void BSRangeNode_IsEqual();
+bool BSRangeNode_IsEqual();
 
-void BSDebrisNode_IsEqual(void)
+bool BSDebrisNode_IsEqual(void)
 {
-    BSRangeNode_IsEqual();
+    return BSRangeNode_IsEqual();
 }
 
 // @f4 0x141cc0670  bsmain/BSDebrisNode.cpp:131
