@@ -793,7 +793,7 @@ extern "C" void BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(void* aSelf, voi
 // src: reasoned name
 void* FindOrCreateNodeByName(void* apModel, void* arName)
 {
-    void* preturnNode = NULL;
+    NiNode* preturnNode = NULL;
     void* context[3];
     context[0] = &preturnNode;
     context[1] = arName;

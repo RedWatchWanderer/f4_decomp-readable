@@ -1734,7 +1734,7 @@ int nsPipboyStatsData_GetEffectIconID(BSTSmartPointer_ActiveEffect* arspEffect)
         void* value2 = arspEffect->pPtr->pSpell;
         if (arspEffect->pPtr->pSpell != 0)
         {
-            void* peffectSource = arspEffect->pPtr->pSpell;
+            MagicItem* peffectSource = arspEffect->pPtr->pSpell;
             if (arspEffect->pPtr->pSpell->GetSpellType() == 0xa)
             {
                 auto t1 = arspEffect->pPtr->pDisplacementSpell;

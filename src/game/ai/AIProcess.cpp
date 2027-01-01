@@ -719,7 +719,7 @@ TESObjectREFR* AIProcess_GetLocationForPackage(AIProcess* object, void* arg, voi
 
 TESObjectREFR* AIProcess::SetLocationForPackage(Actor* apActor, bool abSecondLoc)
 {
-    void* ppack = CurrentPackage_pPackage;
+    TESPackage* ppack = CurrentPackage_pPackage;
     if (ppack)
     {
         TESObjectREFR* presult = AIProcess_GetLocationForPackage(this, apActor, ppack, abSecondLoc);

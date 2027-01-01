@@ -1630,7 +1630,7 @@ void* AIProcess_ForEachEquippedWeapon_lambda_83504d80(void*, void*);
 
 void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
 {
-    void* ptargetActor;
+    Actor* ptargetActor;
     void* penchantment;
     StackObj20 tmp3;
     void* value5 = 0;
@@ -2115,7 +2115,7 @@ void* AIProcess_ForEachEquippedItem_lambda_46c95da9(void*, unsigned char, void*)
 uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
 {
     void* penchantment;
-    void* ptargetActor;
+    Actor* ptargetActor;
     unsigned int uiequipMask;
     void* tmp4;
     StackObj20 tmp5;

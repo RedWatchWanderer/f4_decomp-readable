@@ -432,7 +432,7 @@ class NiAVObject;
 void BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(void* context, void** slot);
 
 void* bhkUtilFunctions_FindFirstCollisionObject(NiAVObject* apObject) {
-    void* pfirstColObj = 0;
+    bhkNPCollisionObject* pfirstColObj = 0;
     void* back = &pfirstColObj;
     BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(apObject, &back);
     return pfirstColObj;

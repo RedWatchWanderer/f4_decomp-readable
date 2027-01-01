@@ -831,7 +831,7 @@ bool Script_OnActivateFunction(const SCRIPT_PARAMETER* apParameters, const void*
                    unsigned int& auiOffset)
 {
     afReturnValue = 0.0f;
-    TESForm* pActor = NULL;
+    Actor* pActor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pActor))
         return false;
     if (apRefObject)
@@ -3374,7 +3374,7 @@ bool Script_GetRelativeAngleConditionFunction(CommandHelper* helper, void* form,
 bool Script_GetRelativeAngleFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript,
                    void* apScriptLocals, double* arfReturnValue, uint32_t* aruiOffset)
 {
-    void* ptargRef = 0;
+    TESObjectREFR* ptargRef = 0;
     char caxis;
     if (Script_ParseParameters(apParameters, apCompiledParams, aruiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ptargRef,
                       &caxis)) {
@@ -5883,7 +5883,7 @@ bool Cmd_IsCurrentSpell_Execute(const SCRIPT_PARAMETER* apParameters, const char
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     unsigned int uiCastingSource = 0xFFFFFFFF;
-    TESForm* pcheckSpell = 0;
+    MagicItem* pcheckSpell = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uiCastingSource,
             &pcheckSpell)) {
         ConditionCheckParams kdata;
@@ -5991,12 +5991,12 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 bool Cmd_PlaySound_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* psoundForm = 0;
+    BGSSoundDescriptorForm* psoundForm = 0;
     int32_t isystem = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &psoundForm, &isystem)) {
         if (psoundForm && psoundForm->cFormType == 0x84) {
             BSSoundHandle hsound;
-            BSAudioManager_QInstance()->GetSoundHandle(&hsound, (BGSSoundDescriptorForm*)psoundForm, 0.0f, 0x12, 0);
+            BSAudioManager_QInstance()->GetSoundHandle(&hsound, psoundForm, 0.0f, 0x12, 0);
             hsound.Play();
             return true;
         }
@@ -6093,12 +6093,12 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 bool Cmd_PlaySound3D_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* psoundForm = 0;
+    BGSSoundDescriptorForm* psoundForm = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &psoundForm)) {
         if (apRefObject && apRefObject->Get3D() && psoundForm && psoundForm->cFormType == 0x84) {
             BSSoundHandle hsound;
             const float fdistance = BSAudioManager_QInstance()->GetListenerDistance(&apRefObject->m_position);
-            BSAudioManager_QInstance()->GetSoundHandle(&hsound, (BGSSoundDescriptorForm*)psoundForm, fdistance, 0x11, 0);
+            BSAudioManager_QInstance()->GetSoundHandle(&hsound, psoundForm, fdistance, 0x11, 0);
             hsound.SetObjectToFollow(apRefObject->Get3D());
             hsound.Play();
         }
@@ -7003,7 +7003,7 @@ extern "C" TargetHolder* pPlayer;
 bool Script_SetLastExtDoorActivated(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer,
                    void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
 {
-    void* pTarget = NULL;
+    TESObjectREFR* pTarget = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pTarget))
         return false;
 
@@ -7652,7 +7652,7 @@ bool Script_GetTalkedToPCConditionFunction(ConditionCheckParams& params, void* p
 bool Cmd_GetTalkedToPCParam_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pTarget = 0;
+    Actor* pTarget = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pTarget))
         return false;
     ConditionCheckParams kdata;
@@ -8361,8 +8361,8 @@ bool Script_GetFactionRankDifferenceConditionFunction(ConditionCheckParams& para
 bool Cmd_GetFactionRankDifference_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* pfaction = 0;
-    TESObjectREFR* pactor = 0;
+    TESFaction* pfaction = 0;
+    Actor* pactor = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pfaction,
             &pactor))
         return false;
@@ -8713,8 +8713,8 @@ bool Script_GetInCellConditionFunction(QueryBuilder* builder, void* second, void
 
 // Runs the lookup and then the query built for c.
 bool Script_GetInCellParam(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset) {
-    void* pref = 0;
-    void* pcell = 0;
+    TESObjectREFR* pref = 0;
+    TESObjectCELL* pcell = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pcell, &pref)) {
         return false;
     }
@@ -12859,7 +12859,7 @@ bool Cmd_GetCrime_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     afReturnValue = 0;
-    TESObjectREFR* pCriminal = 0;
+    Actor* pCriminal = 0;
     int32_t iCrime = -1;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pCriminal,
             &iCrime))
@@ -16413,7 +16413,7 @@ void* pEditorLocation;
 };
 class Actor:public TESObjectREFR {public:void* pCurrentProcess;};extern TESObjectREFR* pPlayer;
 extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);
-bool Script_ForceFleeFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){void* pref=0;void* pcell=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&pcell,&pref))return false;if(apRefObject!=pPlayer && apRefObject){Actor* pactor=dynamic_cast<Actor*>(apRefObject);if(pactor && pactor->pCurrentProcess && !pactor->Blocked())pactor->Operation(0,0,0,true,pcell,pref,-1.0f,-1.0f);}return true;}
+bool Script_ForceFleeFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){TESObjectREFR* pref=0;TESObjectCELL* pcell=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&pcell,&pref))return false;if(apRefObject!=pPlayer && apRefObject){Actor* pactor=dynamic_cast<Actor*>(apRefObject);if(pactor && pactor->pCurrentProcess && !pactor->Blocked())pactor->Operation(0,0,0,true,pcell,pref,-1.0f,-1.0f);}return true;}
 }   // namespace ns_Script_ForceFleeFunction
 
 // @f4 0x1405013a0  shared/tesforms/gameplay/TESScriptFunctions.cpp:12087

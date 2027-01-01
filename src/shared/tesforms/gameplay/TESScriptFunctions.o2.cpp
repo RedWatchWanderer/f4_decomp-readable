@@ -91,6 +91,7 @@
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
 #include "ACTOR_CRITICAL_STAGE.h"
+class BGSAssociationType;
 
 // @f4 0x140502f30  shared/tesforms/gameplay/TESScriptFunctions.cpp:1668
 namespace ns_Script_IsActorsAIOff {
@@ -904,7 +905,7 @@ bool Cmd_DuplicateNPCStats_Execute(const SCRIPT_PARAMETER* apParameters, const c
                                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                    ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -1634,7 +1635,7 @@ bool Cmd_DialogueHasPerk_Execute(const SCRIPT_PARAMETER* apParameters, const cha
                                  TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                  ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* pperk = NULL;
+    BGSPerk* pperk = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pperk)) {
         return false;
     }
@@ -2493,7 +2494,7 @@ bool Cmd_IsKillerObject_Execute(const SCRIPT_PARAMETER* apParameters, const char
                                 TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                 ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* pformlist = NULL;
+    BGSListForm* pformlist = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pformlist)) {
         return false;
     }
@@ -2899,14 +2900,14 @@ bool Cmd_UseWeapon_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
                            ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     int32_t bcrouch = 1;
-    TESForm* pweapon = NULL;
+    TESBoundObject* pweapon = NULL;
     TESObjectREFR* plocRef = NULL;
-    TESForm* prefTarget = NULL;
+    TESObjectREFR* prefTarget = NULL;
     int32_t inumattack = 0;
     int32_t bholdFire = 1;
     int32_t balwaysHit = 0;
     int32_t bdoNoDamage = 0;
-    void* ptargetLocRef = NULL;
+    TESObjectREFR* ptargetLocRef = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pweapon,
                        &plocRef, &prefTarget, &inumattack, &bcrouch, &bholdFire, &balwaysHit, &bdoNoDamage, &ptargetLocRef)) {
         return false;
@@ -3873,7 +3874,7 @@ bool Script_TriggerEnterFunction(const ScriptParameter* apParameters, const uint
     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptEventList* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
-    TESForm* pactionref = 0;
+    TESObjectREFR* pactionref = 0;
     return Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject,
         apContainer, apScript, apScriptLocals, &pactionref) ? true : false;
 }
@@ -4046,7 +4047,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 bool Cmd_SetNPCRadio_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* pstation = 0;
+    TESObjectREFR* pstation = 0;
     int istate = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &istate, &pstation)) {
         Actor* actor = apRefObject ? apRefObject->AsActor() : 0;
@@ -4168,7 +4169,7 @@ bool Cmd_GetInZone_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
                            TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
                            uint32_t& auiOffset)
 {
-    TESForm* pzone = NULL;
+    BGSEncounterZone* pzone = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pzone)) {
         return false;
     }
@@ -4221,7 +4222,7 @@ bool Script_GetFactionRelationFunction(const ScriptParameter* apParameters, cons
                    Object* apContainer, Script* apScript, Locals* apScriptLocals,
                    double& afReturnValue, unsigned int& auiOffset)
 {
-    void* ptargact = 0;
+    Actor* ptargact = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ptargact))
         return false;
     if (apRefObject && ptargact) {
@@ -4250,7 +4251,7 @@ bool Script_IsLastPlayedIdleFunction(const ScriptParameter* apParameters, const 
                    Object* apContainer, Script* apScript, Locals* apScriptLocals,
                    double& afReturnValue, unsigned int& auiOffset)
 {
-    void* pidle = 0;
+    TESIdleForm* pidle = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pidle))
         return false;
     if (apRefObject && pidle) {
@@ -4814,7 +4815,7 @@ bool Cmd_GetIsUsedItemEquipType_Execute(const SCRIPT_PARAMETER* apParameters, co
                                         TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                         ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* pslot = NULL;
+    BGSEquipSlot* pslot = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pslot)) {
         return false;
     }
@@ -4919,8 +4920,8 @@ bool Script::FireWeaponFunction(const SCRIPT_PARAMETER* apParameters, const char
                                 TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals,
                                 float& afReturnValue, unsigned int& auiOffset)
 {
-    TESForm* pweaponObject = 0;
-    TESForm* pammoObject = 0;
+    TESBoundObject* pweaponObject = 0;
+    TESBoundObject* pammoObject = 0;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pweaponObject, &pammoObject))
         return false;
     if (apRefObject && pweaponObject && pweaponObject->cFormType == FORM_TYPE_WEAP && (!pammoObject || pammoObject->cFormType == FORM_TYPE_AMMO))
@@ -6168,7 +6169,7 @@ bool Cmd_GetVATSRightAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, cons
                                       TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                       ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6200,7 +6201,7 @@ bool Cmd_GetVATSLeftAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, const
                                      TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                      ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6232,7 +6233,7 @@ bool Cmd_GetVATSFrontAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, cons
                                       TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                       ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6264,7 +6265,7 @@ bool Cmd_GetVATSBackAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, const
                                      TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                      ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6297,7 +6298,7 @@ bool Cmd_GetVATSBackRightAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, 
                                           TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                           ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6330,7 +6331,7 @@ bool Cmd_GetVATSBackLeftAreaFree_Execute(const SCRIPT_PARAMETER* apParameters, c
                                          TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                          ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6363,7 +6364,7 @@ bool Cmd_GetVATSRightMinusLeftAreaFree_Execute(const SCRIPT_PARAMETER* apParamet
                                                TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                                ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         ConditionCheckParams kdata;
         kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
@@ -6395,7 +6396,7 @@ bool Cmd_GetVATSRightTargetVisible_Execute(const SCRIPT_PARAMETER* apParameters,
                                            TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                            ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6427,7 +6428,7 @@ bool Cmd_GetVATSLeftTargetVisible_Execute(const SCRIPT_PARAMETER* apParameters, 
                                           TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                           ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6459,7 +6460,7 @@ bool Cmd_GetVATSFrontTargetVisible_Execute(const SCRIPT_PARAMETER* apParameters,
                                            TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                            ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6491,7 +6492,7 @@ bool Cmd_GetVATSBackTargetVisible_Execute(const SCRIPT_PARAMETER* apParameters, 
                                           TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                           ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6524,7 +6525,7 @@ bool Cmd_GetVATSBackRightTargetVisible_Execute(const SCRIPT_PARAMETER* apParamet
                                                TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                                ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6557,7 +6558,7 @@ bool Cmd_GetVATSBackLeftTargetVisible_Execute(const SCRIPT_PARAMETER* apParamete
                                               TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                               ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -6590,7 +6591,7 @@ bool Cmd_GetVATSTargetLimbVisible_Execute(const SCRIPT_PARAMETER* apParameters, 
                                           TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                           ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor)) {
         return false;
     }
@@ -7510,7 +7511,7 @@ bool Cmd_GetRefTypeDeadCount_Execute(const SCRIPT_PARAMETER* apParameters, const
                                      ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     BGSLocation* plocation = NULL;
-    TESForm* preftype = NULL;
+    BGSLocationRefType* preftype = NULL;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &plocation, &preftype)) {
         ConditionCheckParams kdata;
         kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
@@ -7545,7 +7546,7 @@ bool Cmd_GetRefTypeAliveCount_Execute(const SCRIPT_PARAMETER* apParameters, cons
                                       ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     BGSLocation* plocation = NULL;
-    TESForm* preftype = NULL;
+    BGSLocationRefType* preftype = NULL;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &plocation, &preftype)) {
         ConditionCheckParams kdata;
         kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
@@ -7804,7 +7805,7 @@ bool Cmd_GetLocationAliasRefTypeDeadCount_Execute(const SCRIPT_PARAMETER* apPara
                                                   ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     uint32_t uialiasID = 0xFFFFFFFF;
-    TESForm* preftype = NULL;
+    BGSLocationRefType* preftype = NULL;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uialiasID, &preftype)) {
         ConditionCheckParams kdata;
         kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
@@ -7839,7 +7840,7 @@ bool Script_GetLocAliasRefTypeAliveCountFunction(const SCRIPT_PARAMETER* apParam
                                                   ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     uint32_t uialiasID = 0xFFFFFFFF;
-    TESForm* preftype = NULL;
+    BGSLocationRefType* preftype = NULL;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uialiasID, &preftype)) {
         ConditionCheckParams kdata;
         kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
@@ -8287,7 +8288,7 @@ bool Cmd_HasAssociationType_Execute(const SCRIPT_PARAMETER* apParameters, const 
                                     ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     Actor* pactor = NULL;
-    TESForm* passociation = NULL;
+    BGSAssociationType* passociation = NULL;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor, &passociation)) {
         ConditionCheckParams kdata;
         kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
@@ -10179,7 +10180,7 @@ bool Cmd_GetInSharedCrimeFaction_Execute(const SCRIPT_PARAMETER* apParameters, c
                                          TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                          ScriptLocals* apScriptLocals, float& arReturnValue, uint32_t& arOffset)
 {
-    TESObjectREFR* pactor = NULL;
+    Actor* pactor = NULL;
     Script_ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject, apContainer, apScript, apScriptLocals, &pactor);
     ConditionCheckParams kdata;
     kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
@@ -12107,7 +12108,7 @@ bool Cmd_HasKeyword_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
                             TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
                             uint32_t& auiOffset)
 {
-    TESForm* pkeyword = NULL;
+    BGSKeyword* pkeyword = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pkeyword)) {
         return false;
     }
@@ -12150,7 +12151,7 @@ bool Cmd_HasMagicEffectKeyword_Execute(const SCRIPT_PARAMETER* apParameters, con
                                        TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                        ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* pkeyword = NULL;
+    BGSKeyword* pkeyword = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pkeyword)) {
         return false;
     }
@@ -12231,7 +12232,7 @@ bool Cmd_HasRefType_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
                             TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
                             uint32_t& auiOffset)
 {
-    TESForm* pkeyword = NULL;
+    BGSLocationRefType* pkeyword = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pkeyword)) {
         return false;
     }
@@ -12264,7 +12265,7 @@ bool Cmd_LocationHasKeyword_Execute(const SCRIPT_PARAMETER* apParameters, const 
                                     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                     ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* pkeyword = NULL;
+    BGSKeyword* pkeyword = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pkeyword)) {
         return false;
     }
@@ -12297,7 +12298,7 @@ bool Cmd_LocationHasRefType_Execute(const SCRIPT_PARAMETER* apParameters, const 
                                     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                     ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* pkeyword = NULL;
+    BGSLocationRefType* pkeyword = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pkeyword)) {
         return false;
     }
@@ -12443,7 +12444,7 @@ bool Cmd_GetInCurrentLocationFormList_Execute(const SCRIPT_PARAMETER* apParamete
                                               TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                               ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* ploclist = NULL;
+    BGSListForm* ploclist = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ploclist)) {
         return false;
     }
@@ -12577,7 +12578,7 @@ bool Cmd_HasSameEditorLocationAsRef_Execute(const SCRIPT_PARAMETER* apParameters
                                             ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESObjectREFR* pcompref = NULL;
-    TESForm* pfilter = NULL;
+    BGSKeyword* pfilter = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pcompref, &pfilter)) {
         return false;
     }
@@ -12612,7 +12613,7 @@ bool Cmd_HasSameEditorLocationAsRefAlias_Execute(const SCRIPT_PARAMETER* apParam
                                                  ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     uint32_t uialiasID = 0;
-    TESForm* pfilter = NULL;
+    BGSKeyword* pfilter = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uialiasID, &pfilter)) {
         return false;
     }
@@ -12647,7 +12648,7 @@ bool Cmd_IsInSameCurrentLocationAsRef_Execute(const SCRIPT_PARAMETER* apParamete
                                               ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESObjectREFR* pcompref = NULL;
-    TESForm* pfilter = NULL;
+    BGSKeyword* pfilter = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pcompref, &pfilter)) {
         return false;
     }
@@ -12682,7 +12683,7 @@ bool Cmd_IsInSameCurrentLocationAsRefAlias_Execute(const SCRIPT_PARAMETER* apPar
                                                    ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     uint32_t uialiasID = 0;
-    TESForm* pfilter = NULL;
+    BGSKeyword* pfilter = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uialiasID, &pfilter)) {
         return false;
     }
@@ -12751,7 +12752,7 @@ bool Cmd_IsLinkedTo_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
                             uint32_t& auiOffset)
 {
     TESObjectREFR* pref = NULL;
-    TESForm* pkeyword = NULL;
+    BGSKeyword* pkeyword = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pref, &pkeyword)) {
         return false;
     }
@@ -12784,7 +12785,7 @@ bool Cmd_GetKeywordDataForCurrentLocation_Execute(const SCRIPT_PARAMETER* apPara
                                                   TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                                   ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* pkeyword = NULL;
+    BGSKeyword* pkeyword = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pkeyword)) {
         return false;
     }
@@ -12819,7 +12820,7 @@ bool Cmd_GetKeywordDataForLocation_Execute(const SCRIPT_PARAMETER* apParameters,
                                            ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     BGSLocation* ploc = NULL;
-    TESForm* pkeyword = NULL;
+    BGSKeyword* pkeyword = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ploc, &pkeyword)) {
         return false;
     }
@@ -12882,7 +12883,7 @@ bool Cmd_GetKeywordDataForAlias_Execute(const SCRIPT_PARAMETER* apParameters, co
                                         ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     uint32_t uialiasID = 0;
-    TESForm* pkeyword = NULL;
+    BGSKeyword* pkeyword = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uialiasID, &pkeyword)) {
         return false;
     }
@@ -12956,7 +12957,7 @@ bool Cmd_LocationAliasHasKeyword_Execute(const SCRIPT_PARAMETER* apParameters, c
                                          ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     uint32_t uialiasID = 0;
-    TESForm* pkeyword = NULL;
+    BGSKeyword* pkeyword = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uialiasID, &pkeyword)) {
         return false;
     }
@@ -13089,7 +13090,7 @@ bool Cmd_HasAssociationTypeAny_Execute(const SCRIPT_PARAMETER* apParameters, con
                                        TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                        ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* ptype = NULL;
+    BGSAssociationType* ptype = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ptype)) {
         return false;
     }
@@ -13804,7 +13805,7 @@ bool Cmd_HasSpell_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
                           TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
                           uint32_t& auiOffset)
 {
-    TESForm* pspell = NULL;
+    SpellItem* pspell = NULL;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pspell)) {
         ConditionCheckParams kdata;
         kdata.ConditionCheckParams_ctor_TESObjectREFR(apRefObject);
@@ -13945,7 +13946,7 @@ bool Cmd_GetCombatTargetHasKeyword_Execute(const SCRIPT_PARAMETER* apParameters,
                                            TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                            ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESForm* pkeyword = NULL;
+    BGSKeyword* pkeyword = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pkeyword)) {
         return false;
     }

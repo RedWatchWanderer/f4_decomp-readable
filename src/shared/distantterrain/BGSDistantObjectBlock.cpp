@@ -1009,7 +1009,7 @@ extern "C" void BGSDistantObjectBlock_UpdateLODFade(BGSDistantObjectBlock* self,
                 void* r = reinterpret_cast<NiObject*>(obj)->IsNode();
                 void* r2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x128);
                 void* r3 = *reinterpret_cast<void**>(r2);
-                void* pmesh = reinterpret_cast<NiObject*>(r3)->IsSubIndexTriShape();
+                BSSubIndexTriShape* pmesh = reinterpret_cast<NiObject*>(r3)->IsSubIndexTriShape();
                 if (pmesh != nullptr) {
                     BSShaderProperty* prop = static_cast<BSShaderProperty*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pmesh) + 0x138));
                     prop->fLODFade = afFade;

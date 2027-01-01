@@ -1832,7 +1832,7 @@ void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task,
 
         if (held.m_pObject != 0 && TESObjectREFR_IsFurniture(held.m_pObject))
         {
-            void* ppackTarget = task->FurnTarget_Pointer;
+            PackageTarget* ppackTarget = task->FurnTarget_Pointer;
             PackageTarget_SetTargType(ppackTarget, PTT_REFERENCE);
             Handle second;
             PackageTarget_SetTargReference_BSPointerHandle(ppackTarget, *task->pPatrolData->PatrolActorPackageData_GetCurrentReference(&second));

@@ -1316,7 +1316,7 @@ void BGSLocation::AddNewUnloadedRef(TESObjectREFR* apRef)
     {
         if (TESForm_IsCreated(apRef, apRef) != 0)
         {
-            Object5* poldloc = (Object5*)ExtraDataList_GetLocation(*(void* *)&(apRef)->spExtraList_pPtr);
+            BGSLocation* poldloc = ExtraDataList_GetLocation(*(void* *)&(apRef)->spExtraList_pPtr);
             uint32_t value = (apRef)->iFormID;
             BSTArray<uint32_t>* arr = &NewUnloadedRefsA;
             tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

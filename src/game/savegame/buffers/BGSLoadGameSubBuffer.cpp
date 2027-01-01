@@ -115,7 +115,7 @@ extern "C" void BGSLoadGameSubBuffer_LoadAnimation(BGSLoadGameSubBuffer* self, T
     BGSLoadFormData_ctor(reinterpret_cast<uint8_t*>(&lfb) + 0x28);
     lfb.vtable = BGSLoadFormBuffer_vftable;
     BGSLoadGameSubBuffer_CreateLoadFormData(self, &lfb, apForm);
-    void* pref = apForm->IsReference();
+    TESObjectREFR* pref = apForm->IsReference();
     if (pref != nullptr) {
         TESObjectREFR_LoadAnimation(pref, &lfb);
     } else {

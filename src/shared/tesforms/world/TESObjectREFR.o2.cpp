@@ -2643,7 +2643,7 @@ extern void ShadowSceneNode_RemoveLight_NiLight(void *manager, void *resource);
 uint32_t ProcessOptionalVirtualResource(void *context, void *apObj) {
   (void)context;
   if (apObj) {
-    void *ptestLight = ((NiAVObject *)apObj)->IsLight();
+    NiLight *ptestLight = ((NiAVObject *)apObj)->IsLight();
     if (ptestLight)
       ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, ptestLight);
   }
@@ -3934,9 +3934,9 @@ extern "C" void BSGeometrySegmentData_EnableAllSegments(void* self);
 
 extern "C" int TESObjectREFR_lambda_d3abe230_operator_call(void* self, void* obj)
 {
-    void* ptri = ((NiAVObject *)obj)->IsGeometry();
+    BSGeometry* ptri = ((NiAVObject *)obj)->IsGeometry();
     if (ptri != nullptr) {
-        void* pseg = ((BSGeometry *)ptri)->GetSegmentData();
+        BSGeometrySegmentData* pseg = (ptri)->GetSegmentData();
         if (pseg != nullptr) {
             BSGeometrySegmentData_EnableAllSegments(pseg);
         }

@@ -5148,9 +5148,9 @@ extern "C" int BSDismember_lambda_ff083842_operator_call(void* self, NiAVObject*
     if (apObject->m_kName.pData == FixedStrings_strLimbNodeName) {
         return BSVisit::SkipChildren;
     }
-    void* pgeom = reinterpret_cast<NiAVObject*>(apObject)->IsGeometry();
+    BSGeometry* pgeom = reinterpret_cast<NiAVObject*>(apObject)->IsGeometry();
     if (pgeom != nullptr) {
-        void* psegdata = reinterpret_cast<BSGeometry*>(pgeom)->GetSegmentData();
+        BSGeometrySegmentData* psegdata = pgeom->GetSegmentData();
         if (psegdata != nullptr) {
             BSGeometrySegmentData_DisableAllSegments(psegdata);
         }

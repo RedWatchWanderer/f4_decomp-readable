@@ -2218,7 +2218,7 @@ extern "C" void TESObjectREFR_SayToCallBack(void* apRef, bool abSucceeded)
     if (pform == nullptr) {
         return;
     }
-    void* pref = reinterpret_cast<TESForm*>(pform)->IsReference();
+    TESObjectREFR* pref = reinterpret_cast<TESForm*>(pform)->IsReference();
     if (pref == nullptr) {
         return;
     }
@@ -8626,7 +8626,7 @@ extern "C" void BSUtilities_GetObjectByName(void* self, void* name, uint8_t flag
 
 extern "C" void TESObjectREFR_GetLookAtNode(void* self)
 {
-    void* p3d = reinterpret_cast< ::TESObjectREFR*>(self)->Get3D();
+    NiAVObject* p3d = reinterpret_cast< ::TESObjectREFR*>(self)->Get3D();
     if (p3d != nullptr) {
         BSUtilities_GetObjectByName(p3d, &FixedStrings_strLookAtNode, 1, 1);
     }
@@ -9706,7 +9706,7 @@ extern "C" void BGSScene_SetCurrentActionComplete(void* self, void* obj, uint32_
 
 extern "C" void TESObjectREFR_SetCurrentSceneActionComplete(TESObjectREFR* self, uint32_t aeType)
 {
-    void* pscene = reinterpret_cast< ::TESObjectREFR*>(self)->GetCurrentScene();
+    BGSScene* pscene = reinterpret_cast< ::TESObjectREFR*>(self)->GetCurrentScene();
     if (pscene != nullptr) {
         BGSScene_SetCurrentActionComplete(pscene, self, aeType);
     }
@@ -25866,7 +25866,7 @@ uint32_t BGSWaterCollisionManager_ProcessBody(hknpBodyId id, void* world, float 
 
 // src: reasoned name (TESObjectREFR virtual slot 193; tests the id against the parent cell's world)
 bool TESObjectREFR_ProcessInWater(TESObjectREFR* ref, hknpBodyId aBodyId, float afWaterHeight, float afDeltaTime) {
-    void* pphysicsWorld;
+    hknpBSWorld* pphysicsWorld;
     if (ref->pParentCell)
         pphysicsWorld = TESObjectCELL_GetbhkWorld(ref->pParentCell)->spWorldNP;
     else

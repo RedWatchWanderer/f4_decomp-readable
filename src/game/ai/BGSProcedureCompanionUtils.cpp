@@ -304,7 +304,7 @@ extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(CompanionWar
     if (aWarpToTarget == TESObjectREFR_pPlayerRefr) {
         if (!Actor_IsInPlayerFollowerWarpRestrictedArea(aWarpToSubject)) {
             void* pworldspace = TESObjectREFR_GetWorldSpace(aWarpToTarget);
-            void* pparentcell = aWarpToTarget->pParentCell;
+            TESObjectCELL* pparentcell = aWarpToTarget->pParentCell;
             bool ok = false;
             if (pworldspace != nullptr) {
                 if (TESWorldSpace_PlayerFollowersCantWarpHere(pworldspace)) {

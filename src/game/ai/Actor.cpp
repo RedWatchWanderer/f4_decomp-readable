@@ -1081,7 +1081,7 @@ extern "C" void AIProcess_ForEachEquippedItem_lambda_bc7914cb(void* aObject, uns
 // src: reasoned name
 void ActorSounds_StopAllLoopingFireSounds(const Actor& self)
 {
-    void* pproc = self.pCurrentProcess;
+    AIProcess* pproc = self.pCurrentProcess;
     if (pproc == NULL)
         return;
 
@@ -3006,7 +3006,7 @@ BGSBodyPartData* Actor::GetBodyPartData() const
     void* g = BGSBodyPartData_pPlayerBodyPartData;
     void* pretVal = nullptr;
     if (g && (const void*)this == TESObjectREFR_pPlayerRefr) pretVal = g;
-    void* prace = ((Actor *)this)->GetVisualsRace();
+    TESRace* prace = ((Actor *)this)->GetVisualsRace();
     if (pretVal == nullptr) {
         pretVal = nullptr;
         if (prace != nullptr) pretVal = TESRace_GetBodyPartData(prace);
@@ -8329,7 +8329,7 @@ void Actor::UpdateCombatData()
         {
             return;
         }
-        void* pcombatController = pCombatController;
+        CombatController* pcombatController = pCombatController;
         hCurrentCombatTarget = pCombatController->hTarget;
         if (CombatController_IsSearching(pcombatController) != 0)
         {
@@ -10941,7 +10941,7 @@ extern "C" bool TESWorldSpace_PlayerFollowersCantWarpHere(void* self);
 extern "C" bool Actor_IsInPlayerFollowerWarpRestrictedArea(Actor* self)
 {
     bool retValue = false;
-    void* pCurrentCell = self->pParentCell;
+    TESObjectCELL* pCurrentCell = self->pParentCell;
     if (pCurrentCell != nullptr) {
         retValue = TESObjectCELL_PlayerFollowersCantWarpHere(pCurrentCell);
     }
@@ -22700,7 +22700,7 @@ extern "C" void BGSScene_EvaluateOutsideActorAction(void* self, void* obj, uint3
 extern "C" void Actor_CombatStateActiveChange(void* self, uint8_t flag)
 {
     if (flag) {
-        void* pscene = reinterpret_cast<Actor*>(self)->GetCurrentScene();
+        BGSScene* pscene = reinterpret_cast<Actor*>(self)->GetCurrentScene();
         if (pscene != nullptr) {
             BGSScene_EvaluateOutsideActorAction(pscene, self, ACTOR_ACTION_COMBAT, 0);
         }

@@ -10361,7 +10361,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 // src: reasoned name from the reference count update and zero-count cleanup.
 void** AssignIntrusiveReference(layout::BSTSmartPointer_BSInputEnableLayer* reference, void* apRhs)
 {
-    void* ptmp = reference->pPtr;
+    BSInputEnableLayer* ptmp = reference->pPtr;
     if (apRhs != ptmp) {
         if (apRhs) {
             _InterlockedIncrement(reinterpret_cast<long*>(

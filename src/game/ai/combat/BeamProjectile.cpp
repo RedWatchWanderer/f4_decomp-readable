@@ -373,7 +373,7 @@ extern "C" void Projectile_Set3D(void* self, void* arg, uint8_t flag);
 
 extern "C" void BeamProjectile_Set3D(void* self, void* arg, uint8_t flag)
 {
-    void* pcurrent3D = reinterpret_cast<BeamProjectile*>(self)->Get3D();
+    NiAVObject* pcurrent3D = reinterpret_cast<BeamProjectile*>(self)->Get3D();
     if (pcurrent3D != nullptr && pcurrent3D != arg) {
         void* local = self;
         BSVisit_TraverseScenegraphNodes_lambda_bd5d6023(pcurrent3D, &local);

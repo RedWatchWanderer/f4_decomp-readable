@@ -3826,7 +3826,7 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int aeWhichHand, MagicItem* 
     }
     void* pequipType = BGSEquipType_GetFormAsEquipType(obj);
     if (pequipType != nullptr) {
-        void* pequipSlot = reinterpret_cast<BGSEquipType*>(pequipType)->GetEquipSlot(0);
+        BGSEquipSlot* pequipSlot = reinterpret_cast<BGSEquipType*>(pequipType)->GetEquipSlot(0);
         if (pequipSlot != nullptr) {
             if ((*(reinterpret_cast<uint8_t*>(pequipSlot) + 0x38) & 1) != 0) {
                 Actor_DoSetSelectedSpell(self, MagicSystem::LEFT_HAND, apSelectedSpell);
@@ -5694,7 +5694,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void Actor::PostReanimate()
 {
-    void* pspell;
+    SpellItem* pspell;
     StackObj40 spellInstance;
     BGSObjectInstance targetInstance;
     BSAnimationGraphManager* removeRagdollFunctor;

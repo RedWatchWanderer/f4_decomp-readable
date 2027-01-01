@@ -846,7 +846,7 @@ void TES::TES_UpdateCellAnimations(TaskQueue* apJobList)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ScrapHeap_SetKeepPages(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer));
 
-    void* pcell = pInteriorCell;
+    TESObjectCELL* pcell = pInteriorCell;
     if (pcell)
     {
         BSWindModifier_SetWind(0.0f, 0.0f);

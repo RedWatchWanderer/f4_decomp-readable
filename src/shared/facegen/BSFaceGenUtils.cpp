@@ -1354,7 +1354,7 @@ extern "C" bool BSFaceGenUtils_PreparePreprocessedHeadPart(void* apNPC, BSFaceGe
             BSFixedString cname;
             BSFixedString_ctor_char(&cname, name);
             if (apFaceNode != nullptr) {
-                void* pobj = reinterpret_cast< ::BSFaceGenNiNode*>(apFaceNode)->GetObjectByName(cname);
+                NiAVObject* pobj = reinterpret_cast< ::BSFaceGenNiNode*>(apFaceNode)->GetObjectByName(cname);
                 if (pobj != nullptr) {
                     BSFaceGenUtils_PrepareHeadGeometry(apNPC, pobj, apHeadPart);
                     result = true;
@@ -2084,7 +2084,7 @@ struct BSFaceGenUtils_RemoveHeadPartFromNodeFunctor {
 extern "C" void BSFaceGenUtils_RemoveHeadPartOnActor(Actor* apActor, BGSHeadPart* apHeadPartToRemove)
 {
     void* pnpc = Actor_GetNPC(apActor);
-    void* pfacenode = reinterpret_cast< ::Actor*>(apActor)->GetFaceNodeSkinned();
+    BSFaceGenNiNode* pfacenode = reinterpret_cast< ::Actor*>(apActor)->GetFaceNodeSkinned();
     if (pnpc != nullptr && pfacenode != nullptr) {
         BSFaceGenUtils_RemoveHeadPartFromNodeFunctor processReplaceHeadPart;
         processReplaceHeadPart.pNPC = pnpc;
@@ -2797,7 +2797,7 @@ void BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(void* target, CallArgs
 
 void BSFaceGenUtils_FindFace(TESObjectREFR* apRefObject, void* apFace, void* apHair, void* apHairline, void* apEyes)
 {
-    void* pfacenode = apRefObject->GetFaceNodeSkinned();
+    BSFaceGenNiNode* pfacenode = apRefObject->GetFaceNodeSkinned();
     CallArgs args;
     args.apFace = apFace;
     args.apHairline = apHairline;

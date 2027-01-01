@@ -4071,13 +4071,13 @@ extern "C" void PlayerCharacter_ClearCellsIfTargetNotLoaded(PlayerCharacter* sel
         reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x84])(pPlayer, 0);
     }
 
-    void* p3D = reinterpret_cast<TESObjectREFR*>(self)->Get3D(true);
+    NiAVObject* p3D = reinterpret_cast<TESObjectREFR*>(self)->Get3D(true);
     if (p3D != nullptr) {
-        void* pnode = reinterpret_cast<NiAVObject*>(p3D)->IsNode();
+        NiNode* pnode = p3D->IsNode();
         if (pnode != nullptr) {
             void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pnode) + 0x28);
             if (rcx != nullptr) {
-                reinterpret_cast<NiNode*>(rcx)->DetachChild(reinterpret_cast<NiAVObject*>(p3D));
+                reinterpret_cast<NiNode*>(rcx)->DetachChild(p3D);
             }
         }
     }

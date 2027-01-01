@@ -31796,7 +31796,7 @@ BGSMovementType* Actor::GetMovementType() const
     if (!found || (preturnMoveType = BGSMovementType::GetMovementTypeFromID(currentMovementStateString)) == 0)
     {
         BGSMovementType::LocalBaseMoveType ebaseType = GetCurrentMovementType();
-        LocalTESRace* prace = (*(LocalActorVtbl* const*)this)->GetVisualsRace(this);
+        TESRace* prace = (*(LocalActorVtbl* const*)this)->GetVisualsRace(this);
         if (!prace || (preturnMoveType = prace->GetBaseMovementType(ebaseType)) == 0)
             BGSMovementType::GetDefaultMovementType(ebaseType);
     }

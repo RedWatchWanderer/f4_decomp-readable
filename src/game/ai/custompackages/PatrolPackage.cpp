@@ -595,7 +595,7 @@ struct PatrolActorPackageData {
 // Loads the fixed fields and the trailing array.  src: reasoned name
 void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, ActorPackageLoadFormBuffer* apCustomLoadGameBuffer)
 {
-    void* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
+    BGSLoadFormBuffer* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
 
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->eState, 4, 4);
     self->eState = (self->eState <= ::PatrolActorPackageData::PATROL_STATE_AT_REF) ? self->eState : ::PatrolActorPackageData::PATROL_STATE_INIT;

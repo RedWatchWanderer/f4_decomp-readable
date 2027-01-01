@@ -2033,7 +2033,7 @@ int hkbLuaBase::hklua_hkbSetVariable(hkbInternal::lua_State* L)
     int nArgs = checkNumArgs(L, 2, 3, "setVariable");
     const char* name = hkbInternal::luaL_checklstring(L, 1, 0);
     const LuaOptions* options = getOptions(L);
-    const hkbBehaviorGraph* behavior = accessBehavior(L, options);
+    const hkbContext* behavior = accessBehavior(L, options);
     const hkbCharacter* character = accessCharacter(L, behavior);
     int variableId = character->m_world->getVariableId(name);
     hklua_error(L, variableId >= 0, "Variable \"%s\" was not found", name);

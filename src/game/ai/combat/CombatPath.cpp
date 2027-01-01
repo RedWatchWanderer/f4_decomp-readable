@@ -4924,7 +4924,7 @@ extern "C" void CombatPathDestinationRef_SetupRequest(void* self);
 extern "C" void CombatPathDestinationActor_SetupRequest(void* self, void* obj)
 {
     CombatPathDestinationRef_SetupRequest(self);
-    void* prequest = reinterpret_cast<CombatPath*>(obj)->GetRequest();
+    CombatPathingRequest* prequest = reinterpret_cast<CombatPath*>(obj)->GetRequest();
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(prequest) + 0x148) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
 }
 

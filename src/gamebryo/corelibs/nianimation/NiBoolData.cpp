@@ -355,7 +355,7 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiB
 {
     NiRefObject* spDeepCopy;
     unsigned int uiNewNumKeys;
-    void* pkNewKeys;
+    NiAnimationKey* pkNewKeys;
     (&spDeepCopy)[0] = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
     Object4* value8 = (Object4*)spDeepCopy;

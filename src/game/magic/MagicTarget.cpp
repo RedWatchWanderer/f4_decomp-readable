@@ -2600,8 +2600,8 @@ struct ActiveEffect {
 
 extern "C" void MagicTarget_HandleTransferEffect(MagicTarget* self, Cls_b** arspEffect, Cls_b* arNewTarget)
 {
-    void* plistFrom = reinterpret_cast< ::MagicTarget*>(self)->GetActiveEffectList();
-    void* plistTo = reinterpret_cast< ::MagicTarget*>(arNewTarget)->GetActiveEffectList();
+    ActiveEffectList* plistFrom = reinterpret_cast< ::MagicTarget*>(self)->GetActiveEffectList();
+    ActiveEffectList* plistTo = reinterpret_cast< ::MagicTarget*>(arNewTarget)->GetActiveEffectList();
     ActiveEffect* peffectToTransfer = *reinterpret_cast<ActiveEffect**>(arspEffect);
     if (plistFrom != nullptr && plistTo != nullptr && peffectToTransfer != nullptr) {
         peffectToTransfer->uiFlags &= 0xbfffffffU;

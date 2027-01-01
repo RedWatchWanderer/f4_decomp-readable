@@ -8180,12 +8180,12 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apF
         *(void**)pbsgtex = pview;
         if (abSupportUnorderedAccess)
         {
-            void* presource;
+            ID3D11Resource* presource;
             void** manager;
             ((::ID3D11ShaderResourceView *)pview)->GetResource((ID3D11Resource **)&presource);
             manager = (void**)BSGraphics_pDevice;
-            ((::ID3D11Device *)manager)->CreateUnorderedAccessView((ID3D11Resource *)presource, nullptr, (::ID3D11UnorderedAccessView **)((char*)pbsgtex + 0x10));
-            ((ID3D11Resource *)presource)->Release();
+            ((::ID3D11Device *)manager)->CreateUnorderedAccessView(presource, nullptr, (::ID3D11UnorderedAccessView **)((char*)pbsgtex + 0x10));
+            (presource)->Release();
         }
     }
     return pbsgtex;
@@ -18171,7 +18171,7 @@ struct Desc20 {
 namespace BSGraphics {
 // src: PC_PDB_2019 0x141d18f10
 Texture* CreateTextureArrayHelper(D3D11_TEXTURE2D_DESC& arDesc, const TextureHeader& arHeader) {
-    void* pD3DTex2D = 0;
+    ID3D11Texture2D* pD3DTex2D = 0;
     int hr = ((ID3D11Device *)BSGraphics_pDevice)->CreateTexture2D((const ::D3D11_TEXTURE2D_DESC *)&arDesc, nullptr, (ID3D11Texture2D **)&pD3DTex2D);
     if (hr < 0 || !pD3DTex2D) return 0;
 

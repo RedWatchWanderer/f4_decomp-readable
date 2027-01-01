@@ -1145,7 +1145,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword(BGSKeywordForm* self, AttachTechni
             ++i;
         } while (i < self->uiNumKeywords);
     }
-    void* pdef = self->GetDefaultKeyword();
+    BGSKeyword* pdef = self->GetDefaultKeyword();
     if (pdef != nullptr) {
         void** vtbl3 = *reinterpret_cast<void***>(pdef);
         void* name2 = reinterpret_cast<void*(*)(void*)>(vtbl3[0x3a])(pdef);

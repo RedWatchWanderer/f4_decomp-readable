@@ -737,9 +737,9 @@ NiAVObject* BSFlattenedBoneTree::GetObjectByName(const BSFixedString& arName)
     int index = GetBoneIndex(arName);
     if (index >= 0)
         result = GetOrCreateBoneNode(index, bdefer);
-    NiNode* pboneObj = result;
+    NiAVObject* pboneObj = result;
     if (result == nullptr)
-        pboneObj = (NiNode*)NiNode::GetObjectByName(arName);
+        pboneObj = NiNode::GetObjectByName(arName);
     return pboneObj;
 }
 }   // namespace ns_BSFlattenedBoneTree_GetObjectByName

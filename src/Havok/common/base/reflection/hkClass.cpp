@@ -573,7 +573,7 @@ hkResult* hkClass_retrieveMember(void*, void*, int, void*, void*);
 
 unsigned int hkClass_hasDefault(void* apThis, int memberIndex)
 {
-    __int64 member;
+    hkClassMember* member;
     unsigned char defaultPtr[12];
     int tmp3;
     return ((hkClass_retrieveMember(apThis, &tmp3, memberIndex, defaultPtr, &member))->m_enum == 0);

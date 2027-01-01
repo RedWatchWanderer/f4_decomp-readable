@@ -4434,7 +4434,7 @@ extern "C" void* TaskQueueInterface_pInstance;
 
 extern "C" int PlayerCamera_SetReferenceCollisionGroupToCamera(void* self)
 {
-    void* preference3D = reinterpret_cast<TESObjectREFR*>(self)->Get3D();
+    NiAVObject* preference3D = reinterpret_cast<TESObjectREFR*>(self)->Get3D();
     uint32_t edi = 0;
     uint32_t ebx = 0xFFFFFFFFU;
     if (preference3D != nullptr) {

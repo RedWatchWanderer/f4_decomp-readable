@@ -2594,7 +2594,7 @@ bool LoadRagdoll(hkbCharacter& arhkbCharacter, hkRootLevelContainer const& arRoo
     bool bragdollFound = pragdollSkel != nullptr;
     if (pragdollSkel)
     {
-        hkbRagdollInterface* pserializedInterface = new hkbnpSerializedRagdollInterface(pragdollData);
+        hkbnpSerializedRagdollInterface* pserializedInterface = new hkbnpSerializedRagdollInterface(pragdollData);
         arhkbCharacter.setRagdollInterface(pserializedInterface);
         pserializedInterface->removeReference();
 

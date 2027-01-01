@@ -1171,7 +1171,7 @@ void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BG
     }
     if (ractor->pCurrentProcess != 0)
     {
-        void* pproc = ractor->pCurrentProcess;
+        AIProcess* pproc = ractor->pCurrentProcess;
         tmp2 = BSUntypedPointerHandle_21_5_hNull;
         AIProcess_SetFollowTarget(pproc, &tmp2);
     }

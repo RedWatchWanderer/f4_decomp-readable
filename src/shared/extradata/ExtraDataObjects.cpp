@@ -16458,7 +16458,7 @@ void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void* self, void* owner);
 bool ValidateAndProcessEntries(void* self, void* owner)
 {
     bool bvalidBreakableData = true;
-    void* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(*(const BSFixedString *)&DestructionNodeNameSC);
+    NiAVObject* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(*(const BSFixedString *)&DestructionNodeNameSC);
 
     void* context[2] = { self, &bvalidBreakableData };
     BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(pdestructionNode, context);

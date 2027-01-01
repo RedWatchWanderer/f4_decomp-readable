@@ -250,7 +250,7 @@ extern "C" void HeadPart_HideShowHair(NiAVObject* apObj, uint32_t auiObjectNumbe
         return;
     }
     void* obj = reinterpret_cast<BSGeometry*>(apObj)->IsGeometry();
-    void* pseg = reinterpret_cast<BSGeometry*>(obj)->GetSegmentData();
+    BSGeometrySegmentData* pseg = reinterpret_cast<BSGeometry*>(obj)->GetSegmentData();
     bool bsubSegmentsFound = false;
     if (pseg != nullptr) {
         uint32_t uiuserIndex = auiObjectNumber + 0x1e;
@@ -1557,7 +1557,7 @@ struct TESNPC {
 
 extern "C" bool TESNPC_GetRootBehaviorGraphName(TESNPC* self, void* arOutFileName)
 {
-    void* prace = self->pFormRace;
+    TESRace* prace = self->pFormRace;
     if (prace != nullptr) {
         uint32_t v = TESActorBase_GetSex(self);
         if (TESNPC_GetRootBehaviorGraphName_TESRace(prace, v, arOutFileName, 0)) {
@@ -2701,7 +2701,7 @@ void TESNPC_StoreUniqueActor(__int64 apActor)
     unsigned int v1085;
     unsigned char tESNPC2;
     __int64 v1099;
-    __int64 pprevActor;
+    Actor* pprevActor;
     originalObjectReference = (__int64)TESObjectREFR_GetOriginalObjectReference();
     v1015 = (__int64)((__int64)UniqueActorLock);
     v1016 = (__int64)(originalObjectReference);
@@ -6211,7 +6211,7 @@ extern "C" void* TESNPC_GetObjectVoiceType(TESNPC* self)
     if (pretvoice != nullptr) {
         return pretvoice;
     }
-    void* prace = self->pFormRace;
+    TESRace* prace = self->pFormRace;
     if (prace != nullptr) {
         int sex = TESActorBase_GetSex(self);
         pretvoice = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(prace) + static_cast<int64_t>(sex) * 8 + 0x368);

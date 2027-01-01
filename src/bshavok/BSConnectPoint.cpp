@@ -1326,7 +1326,7 @@ struct Ctx {
 extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, NiAVObject* obj, BSFlattenedBoneRef* arBone)
 {
     if (obj != nullptr) {
-        void* pnode = reinterpret_cast<NiNode*>(obj)->IsNode();
+        NiNode* pnode = reinterpret_cast<NiNode*>(obj)->IsNode();
         if (pnode != nullptr && arBone->iBone < 0) {
             void* p = arBone->spBaseObj;
             void* r = reinterpret_cast<NiNode*>(p)->IsNode();
@@ -1338,9 +1338,9 @@ extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, NiAVObjec
                 NiNode_ForEachChild_lambda_c6a322de(pnode, &ctx);
             }
         }
-        void* pparent = obj->m_pkParent;
+        NiNode* pparent = obj->m_pkParent;
         if (pparent != nullptr) {
-            reinterpret_cast<NiNode*>(pparent)->DetachChild(reinterpret_cast<NiAVObject*>(obj));
+            pparent->DetachChild(reinterpret_cast<NiAVObject*>(obj));
         }
     }
     return BSContainer::Continue;

@@ -2954,7 +2954,7 @@ struct Ref {
 
 extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* self)
 {
-    void* pav = self->m_pkSceneObject;
+    NiAVObject* pav = self->m_pkSceneObject;
     if (pav == nullptr) {
         return;
     }
@@ -2973,7 +2973,7 @@ extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* self)
     if (r2->m_pkSceneObject == pav) {
         return;
     }
-    reinterpret_cast<NiCollisionObject*>(r2)->SetSceneGraphObject(reinterpret_cast<NiAVObject*>(pav));
+    reinterpret_cast<NiCollisionObject*>(r2)->SetSceneGraphObject(pav);
 }
 
 // @f4 0x141d71eb0  bshavok/bhkWorld.cpp:2509

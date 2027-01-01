@@ -455,7 +455,7 @@ extern "C" void BGSProcedureHover_Process(BGSProcedureHover* self, BGSProcessCon
 {
     Actor* ractor = *arContext->rParams;
     Holder* rexecState = arContext->rExecState;
-    void* pproc = ractor->pCurrentProcess;
+    AIProcess* pproc = ractor->pCurrentProcess;
     Helper* helper = rexecState->helper;
     if (helper == 0 || !((HelperTest)helper->vtable[19])(helper))
         ((SelfSlot)self->vtable[9])(self, arContext);

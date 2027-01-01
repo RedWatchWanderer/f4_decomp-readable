@@ -12607,7 +12607,7 @@ struct FuncImpl
 
 void* PowerUtils_PowerGrid_FindRadiatorToPowerItem(void* self, void* arRefr)
 {
-    void* presult = 0;
+    TESObjectREFR* presult = 0;
     Capture capture;
     capture.arRefr = arRefr;
     capture.self = self;

@@ -522,7 +522,7 @@ void* TESCustomPackageData_GetProcedureTree(TESCustomPackageData* node);
 // src: reasoned name (follows the link at +0x30 through its resolver to the last node, returns that node's value at +0x20)
 void* LinkedNode_GetFinalValue(TESCustomPackageData* node)
 {
-    void* retval = node->pProcedureTree;
+    IProcedureTreeItem* retval = node->pProcedureTree;
     if (node->pTemplateParent)
         return TESCustomPackageData_GetProcedureTree(TESPackage_GetCustomPackageData(node->pTemplateParent));
     return retval;

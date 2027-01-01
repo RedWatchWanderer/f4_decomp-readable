@@ -2451,7 +2451,7 @@ void ConveyorBelt::SetOn(TESObjectREFR* arReference, bool aOn)
     if (spSurfVel == 0)
         return;
 
-    void* p3d = arReference->Get3D();
+    NiAVObject* p3d = arReference->Get3D();
     if (p3d == 0)
         return;
 

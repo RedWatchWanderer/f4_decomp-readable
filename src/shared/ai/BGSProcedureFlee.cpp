@@ -1464,7 +1464,7 @@ void AIProcess_SetFleeing(void* item, int index);
 void BGSProcedureFleeExecState_CleanUp(BGSProcedureFleeExecState* object, Actor* const& arContext)
 {
     Actor* ractor = arContext;
-    void* pproc = ractor->pCurrentProcess;
+    AIProcess* pproc = ractor->pCurrentProcess;
     if (pproc != NULL)
     {
         AIProcess_StopCurrentIdle(pproc, ractor, 0, true);

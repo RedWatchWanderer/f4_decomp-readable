@@ -231,7 +231,7 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
     m_kWorldBound.m_kCenter = NiPoint3_ZERO;
     m_kWorldBound.m_iRadiusAsInt = 0;
 
-    void* ppos = pkData->pPositions;
+    NiPoint3* ppos = pkData->pPositions;
     void* pkColor = pkData->pColors;
     while (kIter && bContinue) {
         NiPSysModifier* const& pkModifier = kIter->m_element;

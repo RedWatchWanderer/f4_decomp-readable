@@ -5947,7 +5947,7 @@ bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char
                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    void* pobj3D;
+    NiAVObject* pobj3D;
     float famount[4];
     void* pObject = apRefObject;
 
@@ -15042,7 +15042,7 @@ bool Cmd_ShowLinkedLocations_Execute(const SCRIPT_PARAMETER* apParameters, const
                                      ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     TESForm* ploc = NULL;
-    TESForm* pkey = NULL;
+    BGSKeyword* pkey = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ploc,
                        &pkey)) {
         return false;
@@ -16299,7 +16299,7 @@ char __fastcall Script_FireAssertFunction(
             assertText,
             ialsoCrash)) {
         if (ialsoCrash[0] != 0) {
-            int* puint = 0;
+            unsigned int* puint = 0;
             *puint = 0;
         }
         return 1;
@@ -16762,7 +16762,7 @@ bool Cmd_SendDialogueEvent_Execute(const SCRIPT_PARAMETER* apParameters, const c
                                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                                    ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    TESObjectREFR* ptarget = NULL;
+    Actor* ptarget = NULL;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ptarget) &&
         apRefObject && AsActor(apRefObject)) {
         void* actordialogueevent[3];

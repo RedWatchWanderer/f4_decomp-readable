@@ -652,7 +652,7 @@ extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BGSProcedureUseIdleMarkerExecState_CleanUp(void* self, layout::BGSProcedureCleanUpContext* objPtr)
 {
     Actor* ractor = objPtr->rActor;
-    void* pproc = ractor->pCurrentProcess;
+    AIProcess* pproc = ractor->pCurrentProcess;
     if (pproc != nullptr) {
         AIProcess_StopCurrentIdle(pproc, ractor, 0, 1);
         uint32_t value = BSUntypedPointerHandle_21_5_hNull;

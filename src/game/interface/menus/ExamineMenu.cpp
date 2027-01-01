@@ -711,7 +711,7 @@ extern "C" void UIUtils_PlayMenuSound_char(const char* name);
 
 extern "C" void ExamineMenu_StartModifyMode(ExamineMenu* self)
 {
-    void* pobj = reinterpret_cast< ::ExamineMenu*>(self)->GetCurrentObj();
+    TESBoundObject* pobj = reinterpret_cast< ::ExamineMenu*>(self)->GetCurrentObj();
     if (pobj != nullptr) {
         uint8_t value = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(pobj) + 0x1A);
         if (value == 0x2B || value == 0x1D) {
@@ -1227,7 +1227,7 @@ struct ExamineMenu {
 
 extern "C" void ExamineMenu_GetCurrentInstanceData(ExamineMenu* self, void* aspCurrentExtra)
 {
-    void* pobjextra = reinterpret_cast< ::ExamineMenu*>(self)->GetObjectInstanceExtra();
+    BGSObjectInstanceExtra* pobjextra = reinterpret_cast< ::ExamineMenu*>(self)->GetObjectInstanceExtra();
     void** rdi = &self->ModdedInventoryItem_pObject;
     if (*rdi == nullptr) {
         reinterpret_cast< ::ExamineMenu*>(self)->CreateModdedInventoryItem();

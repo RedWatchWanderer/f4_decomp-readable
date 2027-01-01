@@ -40,6 +40,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
+class TESImageSpaceModifier;
 
 // @f4 0x1404f1270  shared/tesforms/gameplay/TESScriptFunctions.cpp:1948
 namespace ns_Script_DamageActorValueFunction {
@@ -1502,7 +1503,7 @@ public:
 bool Script::IsImageSpaceActiveFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned& auiOffset)
 {
     float fstrength = 1.0f;
-    void* pmod = 0;
+    TESImageSpaceModifier* pmod = 0;
     afReturnValue = 0.0f;
 
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pmod, &fstrength))

@@ -1094,7 +1094,7 @@ extern "C" void TESFile_StartGroup(TESFile* self, FORM* apNewGroupData)
     if (p == nullptr) {
         return;
     }
-    void* pgroup = self->m_grouplist_m_item;
+    FORM_GROUP* pgroup = self->m_grouplist_m_item;
     reinterpret_cast<NiFile*>(p)->Seek(reinterpret_cast<__int64>(nullptr), NiFile_ms_iSeekEnd);
     void* q = self->m_pFile;
     int32_t c = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(q) + 0x60);

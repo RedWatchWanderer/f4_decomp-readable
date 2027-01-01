@@ -383,7 +383,7 @@ void NiRotData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiRo
 {
     NiRefObject* spDeepCopy;
     unsigned int uiNewNumKeys;
-    void* pkNewKeys;
+    NiAnimationKey* pkNewKeys;
     (&spDeepCopy)[0] = 0;
     NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
     NiRefObject* value8 = spDeepCopy;

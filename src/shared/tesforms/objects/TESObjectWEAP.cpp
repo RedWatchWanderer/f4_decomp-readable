@@ -3074,7 +3074,7 @@ extern "C" BGSImpactData* BGSImpactDataSet_GetImpactData_uint(void* self);
 
 extern "C" void* TESObjectWEAP_GetDecalTextureSet(layout::TESObjectWEAP* self, void* aehkMatType, layout::TESObjectWEAP_InstanceData* apData)
 {
-    void* pset;
+    BGSImpactDataSet* pset;
     if (apData != nullptr) {
         pset = apData->pImpactDataSet;
     } else {
@@ -3098,7 +3098,7 @@ extern void *BGSImpactDataSet_GetImpactData_uint(void *state);
 void *ResolveOverrideOrOwnerState(layout::TESObjectWEAP* owner, void *aehkMatType,
                                   const layout::TESObjectWEAP_InstanceData* apData) {
   (void)aehkMatType;
-  void *pset =
+  BGSImpactDataSet *pset =
       apData
           ? apData->pImpactDataSet
           : owner->WeaponData.pImpactDataSet;

@@ -841,7 +841,7 @@ void BGSProcedureUseMagicExecState::BGSProcedureUseMagicExecState_CleanUp(Actor*
 			r->SetDualCasting(0);
 		}
 	}
-	void* pproc = ractor->pCurrentProcess;
+	AIProcess* pproc = ractor->pCurrentProcess;
 	if (pproc) {
 		AIProcess_ClearProcedureHeadTrackTarget(pproc, ractor, true);
 		AIProcess_SetAlwaysHit(pproc, 0);

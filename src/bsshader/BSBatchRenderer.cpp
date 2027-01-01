@@ -1302,7 +1302,7 @@ void BSBatchRenderer_Draw(void* owner);
 
 void BSRenderPass::BSBatchRenderer_RenderPassImmediately_Skinned(bool abAlphaPass)
 {
-    void* pgeometry = this->pGeometry;
+    BSGeometry* pgeometry = this->pGeometry;
     BSShader* pshader = this->pShader;
 
     BSShader_InvalidateSkinInstance();

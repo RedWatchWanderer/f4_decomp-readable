@@ -3542,13 +3542,13 @@ void BShkbAnimationGraph::ReleaseRagdollImpl()
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator& allocator = router->heap();
     void* mem = 0;
-    void* pserializedInterface = 0;
+    hkbnpSerializedRagdollInterface* pserializedInterface = 0;
     if ((mem = allocator.blockAlloc(0x18)) != 0)
         pserializedInterface = hkbnpSerializedRagdollInterface_ctor(mem, pragdollData);
 
     hkbCharacter_setRagdollInterface(&m_character, (hkbRagdollInterface*)pserializedInterface);
 
-    hkbnpSerializedRagdollInterface* ser = (hkbnpSerializedRagdollInterface*)pserializedInterface;
+    hkbnpSerializedRagdollInterface* ser = pserializedInterface;
     if (ser->getMemorySizeAndFlags() != 0)
         ser->removeReference();
 

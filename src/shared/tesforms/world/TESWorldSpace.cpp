@@ -754,7 +754,7 @@ protected:
 // Returns the linear index of cell (aiX, aiY) within the file's offset grid, or -1.
 int TESWorldSpace::GetIndexForCellCoord(TESFile* apFile, int aiX, int aiY)
 {
-    LocalOFFSET_DATA* pdata = GetOffsetData(apFile);
+    TESWorldSpace::OFFSET_DATA* pdata = GetOffsetData(apFile);
     if (!pdata)
         return -1;
 
@@ -1569,7 +1569,7 @@ extern void *BGSLocation_GetEncounterZone(void *source, bool create);
 // src: reasoned — uses cached data or requests a creatable fallback from the
 // object.
 void *ResolveCachedOrCreatedData(layout::TESWorldSpace* object) {
-  void *pzone =
+  BGSEncounterZone *pzone =
       object->pEncounterZone;
   if (!pzone) {
     void *ploc = TESWorldSpace_GetLocation(object);

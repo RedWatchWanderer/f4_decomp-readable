@@ -1490,7 +1490,7 @@ void BSUserContent::SetContent(const bnet::UgcContent& arContent) {
         for (auto image = rimageArray.cbegin(); image != bnet_impl_FixedVector_cend_MediaImage(&rimageArray); ++image) {
             if (strcmp(image->m_name.c_str(), "preview") == 0)
                 continue;
-            const auto* pimageFileSmall = bnet_MediaImage_FindFile(image, ::bnet::MediaImageFile_Size::Small, ::bnet::MediaImage_SizeOption::BestQualityMatch);
+            const bnet::MediaImageFile* pimageFileSmall = bnet_MediaImage_FindFile(image, ::bnet::MediaImageFile_Size::Small, ::bnet::MediaImage_SizeOption::BestQualityMatch);
             if (pimageFileSmall) {
                 const uint64_t size = pimageFileSmall->m_fileSize;
                 BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_BSUserContent(&DetailedImages, BNetImage(pimageFileSmall->m_url.c_str(), size));
