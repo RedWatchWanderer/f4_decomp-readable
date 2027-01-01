@@ -47,7 +47,7 @@ inline float QuantizeRatio(float afRatio)
     return afRatio;
 }
 
-// src: PDB 1.10.155 (name) (no PDB name: steps the dynamic-resolution ratios by camera motion and a frame interval)
+// src: PDB 1.10.155 (name) (steps the dynamic-resolution ratios by camera motion and a frame interval)
 void BSGraphics::RenderTargetManager::UpdateDynamicResolution(const NiPoint3& aCurrentWorldPos, const NiPoint3& aPreviousWorldPos,
                                                     const NiPoint3& aCurrentWorldDir, const NiPoint3& aPreviousWorldDir)
 {
