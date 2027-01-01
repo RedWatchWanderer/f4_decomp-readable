@@ -214,14 +214,10 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void LoadedAreaBound_Clear(int64_t self)
 
 {
-  uint32_t i;
-
   *(uint64_t *)&((fields::LoadedAreaBound *)self)->pCurrentCell = 0;
-  i = 0;
-  do {
+  for (uint32_t i = 0; i < 6; i = i + 1) {
     LoadedAreaBound_ClearBound((uint64_t)(self),(uint32_t)(i));
-    i = i + 1;
-  } while (i < 6);
+  }
   LoadedAreaBound_MaxExtent = NiPoint3_ZERO;
   LoadedAreaBound_MaxExtent_y = NiPoint3_ZERO_y;
   LoadedAreaBound_MaxExtent_z = NiPoint3_ZERO_z;

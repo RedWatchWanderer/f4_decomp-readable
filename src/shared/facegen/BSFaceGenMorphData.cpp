@@ -112,8 +112,7 @@ void* BSFaceGenMorphDataHead_dtor(BSFaceGenMorphDataHead* apThis)
     if (apThis->pWrinkleWeightData != 0)
     {
         uint64_t index = 0;
-        uint64_t count = 0x36;
-        do
+        for (uint64_t count = 0x36; count != 0; --count)
         {
             Object2* entry = (Object2*)(*(void**)((uint8_t*)apThis->pWrinkleWeightData + index));
             if (entry != 0)
@@ -135,8 +134,7 @@ void* BSFaceGenMorphDataHead_dtor(BSFaceGenMorphDataHead* apThis)
                 *(void**)((uint8_t*)apThis->pWrinkleWeightData + index) = 0;
             }
             index += 8;
-            --count;
-        } while (count != 0);
+        }
         void* table = apThis->pWrinkleWeightData;
         if (MemoryManager_Instance_uiinitFence != 2)
         {

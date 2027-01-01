@@ -822,9 +822,8 @@ uint32_t BGSRelationship_NumericValueToRelationship(int aiLevel)
     bool bfound = false;
     uint32_t eretVal = 4;
     const uint32_t* current = BGSRelationship_iNumericValueForRelationShip;
-    uint32_t uiindex = 0;
 
-    do
+    for (uint32_t uiindex = 0; uiindex < 9; ++uiindex)
     {
         if (bfound)
             break;
@@ -833,9 +832,8 @@ uint32_t BGSRelationship_NumericValueToRelationship(int aiLevel)
             eretVal = uiindex;
             bfound = true;
         }
-        ++uiindex;
         ++current;
-    } while (uiindex < 9);
+    }
 
     return eretVal;
 }

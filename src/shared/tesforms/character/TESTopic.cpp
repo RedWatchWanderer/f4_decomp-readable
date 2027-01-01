@@ -1424,8 +1424,7 @@ extern Entry pTopicSubtypeData_0_pDefaultTopicTextSettingString[125];
 void TESTopic_KillSDM()
 {
     Entry* entry = pTopicSubtypeData_0_pDefaultTopicTextSettingString;
-    size_t count = 125;
-    do
+    for (size_t count = 125; count != 0; --count)
     {
         void* name = entry->name;
         if (name)
@@ -1438,7 +1437,7 @@ void TESTopic_KillSDM()
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, name, 0);
         }
         ++entry;
-    } while (--count);
+    }
 }
 }   // namespace ns_TESTopic_KillSDM
 

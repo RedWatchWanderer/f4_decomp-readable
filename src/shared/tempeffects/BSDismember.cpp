@@ -6937,13 +6937,11 @@ template <class F>
 BSContainer::ForEachResult NiNode::ForEachChild(const F& aFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    unsigned int uicurChild = 0;
-    while (eResult == BSContainer::Continue && uicurChild < m_kChildren.GetSize())
+    for (unsigned int uicurChild = 0; eResult == BSContainer::Continue && uicurChild < m_kChildren.GetSize(); ++uicurChild)
     {
         NiAVObject* pchild = m_kChildren.GetAt(uicurChild);
         if (pchild)
             eResult = aFunctor(pchild);
-        ++uicurChild;
     }
     return eResult;
 }

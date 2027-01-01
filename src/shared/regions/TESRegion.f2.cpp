@@ -23,12 +23,10 @@ struct TESRegion
 float TESRegion::GetRegionMinX()
 {
     float fxMin = FLT_MAX;
-    BSSimpleList_TESRegionPointList_ptr* pcurrent = pPointLists;
-    while (pcurrent && pcurrent->m_item) {
+    for (BSSimpleList_TESRegionPointList_ptr* pcurrent = pPointLists; pcurrent && pcurrent->m_item; pcurrent = pcurrent->m_pkNext) {
         float ftemp = TESRegionPointList_GetMinX(pcurrent->m_item);
         if (ftemp < fxMin)
             fxMin = ftemp;
-        pcurrent = pcurrent->m_pkNext;
     }
     return fxMin;
 }
@@ -55,12 +53,10 @@ struct TESRegion
 float TESRegion::GetRegionMinY()
 {
     float fyMin = FLT_MAX;
-    BSSimpleList_TESRegionPointList_ptr* pcurrent = pPointLists;
-    while (pcurrent && pcurrent->m_item) {
+    for (BSSimpleList_TESRegionPointList_ptr* pcurrent = pPointLists; pcurrent && pcurrent->m_item; pcurrent = pcurrent->m_pkNext) {
         float ftemp = TESRegionPointList_GetMinY(pcurrent->m_item);
         if (ftemp < fyMin)
             fyMin = ftemp;
-        pcurrent = pcurrent->m_pkNext;
     }
     return fyMin;
 }

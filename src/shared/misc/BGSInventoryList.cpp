@@ -401,10 +401,8 @@ public:
     BSContainer::ForEachResult ForEachStack(Visitor& visitor) const
     {
         BSContainer::ForEachResult result = BSContainer::Continue;
-        const Stack* stack = spStackData.get();
-        while (result == BSContainer::Continue && stack) {
+        for (const Stack* stack = spStackData.get(); result == BSContainer::Continue && stack; stack = stack->spNextStack.get()) {
             result = visitor(*stack);
-            stack = stack->spNextStack.get();
         }
         return result;
     }
@@ -4213,10 +4211,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_367b5fb1<EquippedStack367b5fb1>(EquippedStack367b5fb1& functor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (eresult == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         eresult = functor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return eresult;
 }
@@ -4258,12 +4254,10 @@ static inline bool HasStack(Stack* p, Stack* q)
 uint32_t BGSInventoryItem::ForEachStack(const Functor& arFunctor) const
 {
     uint64_t* pCount = 0;
-    Stack* pstack = spStackData;
-    while (HasStack(pstack, pstack))
+    for (Stack* pstack = spStackData; HasStack(pstack, pstack); pstack = pstack->spNextStack)
     {
         pCount = 0;
         BGSInventoryList_AddItem_Stack(arFunctor.__this, *arFunctor.arItem, pstack, 0, pCount);
-        pstack = pstack->spNextStack;
     }
     return BSContainer::Continue;
 }
@@ -4365,10 +4359,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_ed0f6f7e<StackCountEd0f6f7e>(StackCountEd0f6f7e& functor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (result == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         result = functor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return result;
 }

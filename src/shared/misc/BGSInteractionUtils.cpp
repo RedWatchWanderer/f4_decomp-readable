@@ -5183,17 +5183,13 @@ struct CollectQualifyingSubgraphsFunctor {
 
 extern "C" void CollectQualifyingSubgraphsFunctor_CollateData(CollectQualifyingSubgraphsFunctor* self)
 {
-    uint32_t ui = 0;
-    if (self->CollectedData_iSize > 0) {
-        do {
-            void* base = self->CollectedData_pBuffer;
-            void* items = self->rSubGraphA;
-            uint64_t offset = static_cast<uint64_t>(ui) * 3;
-            offset <<= 4;
-            void* item = static_cast<uint8_t*>(base) + 0x20 + offset;
-            AddUnique_SubgraphIdentifier_BSScrapArrayAllocator(items, item);
-            ++ui;
-        } while (ui < self->CollectedData_iSize);
+    for (uint32_t ui = 0; ui < self->CollectedData_iSize; ++ui) {
+        void* base = self->CollectedData_pBuffer;
+        void* items = self->rSubGraphA;
+        uint64_t offset = static_cast<uint64_t>(ui) * 3;
+        offset <<= 4;
+        void* item = static_cast<uint8_t*>(base) + 0x20 + offset;
+        AddUnique_SubgraphIdentifier_BSScrapArrayAllocator(items, item);
     }
 }
 }   // namespace ns_CollectQualifyingSubgraphsFunctor_CollateData

@@ -13093,22 +13093,18 @@ void ExtraScriptedAnimDependence::Revert(TESObjectREFR& arRef) throw()
     BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spdependentManager;
 
     if (arRef.m_graphManagerHolder.GetAnimationGraphManager(spselfManager)) {
-        unsigned int ui = 0;
-        if (DependentManagerA_iSize > 0) {
-            do {
-                NiPointer<TESObjectREFR> spdependentRefr;
-                BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& handle =
-                    DependentManagerA[ui].handle;
-                spdependentRefr.m_pObject = 0;
-                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spdependentRefr);
-                RefrRef refr = { spdependentRefr.m_pObject };
-                if (refr.p) {
-                    if (refr.p->m_graphManagerHolder.GetAnimationGraphManager(spdependentManager))
-                        spselfManager.pPtr->RemoveDependentManager(spdependentManager);
-                    releaseRefr(refr.p);
-                }
-                ++ui;
-            } while (ui < DependentManagerA_iSize);
+        for (unsigned int ui = 0; ui < DependentManagerA_iSize; ++ui) {
+            NiPointer<TESObjectREFR> spdependentRefr;
+            BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& handle =
+                DependentManagerA[ui].handle;
+            spdependentRefr.m_pObject = 0;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spdependentRefr);
+            RefrRef refr = { spdependentRefr.m_pObject };
+            if (refr.p) {
+                if (refr.p->m_graphManagerHolder.GetAnimationGraphManager(spdependentManager))
+                    spselfManager.pPtr->RemoveDependentManager(spdependentManager);
+                releaseRefr(refr.p);
+            }
         }
     }
 }
@@ -13184,31 +13180,26 @@ void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
 
     if (holder.provider.GetAnimationGraphManagerImpl(spselfManager))
     {
-        uint32_t ui = 0;
-        if (ui < DependentManagerA_iSize)
+        for (uint32_t ui = 0; ui < DependentManagerA_iSize; ++ui)
         {
-            do
+            spdependentRefr.m_pObject = 0;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&DependentManagerA_pBuffer[ui], spdependentRefr.m_pObject);
+            ReferenceObject* refr = spdependentRefr.m_pObject;
+            if (refr != 0)
             {
-                spdependentRefr.m_pObject = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&DependentManagerA_pBuffer[ui], spdependentRefr.m_pObject);
-                ReferenceObject* refr = spdependentRefr.m_pObject;
-                if (refr != 0)
-                {
-                    if (refr->provider.GetAnimationGraphManagerImpl(dependentManager))
-                        BSAnimationGraphManager_AddDependentManager(spselfManager, &dependentManager, true);
+                if (refr->provider.GetAnimationGraphManagerImpl(dependentManager))
+                    BSAnimationGraphManager_AddDependentManager(spselfManager, &dependentManager, true);
 
-                    NiRefObject* handleRef = &refr->handleRef;
-                    long remaining = _InterlockedExchangeAdd(&handleRef->m_uiRefCount, -1);
-                    if ((remaining - 1) & 0x3ff)
-                    {
-                    }
-                    else
-                    {
-                        handleRef->DeleteThis();
-                    }
+                NiRefObject* handleRef = &refr->handleRef;
+                long remaining = _InterlockedExchangeAdd(&handleRef->m_uiRefCount, -1);
+                if ((remaining - 1) & 0x3ff)
+                {
                 }
-                ++ui;
-            } while (ui < DependentManagerA_iSize);
+                else
+                {
+                    handleRef->DeleteThis();
+                }
+            }
         }
     }
 

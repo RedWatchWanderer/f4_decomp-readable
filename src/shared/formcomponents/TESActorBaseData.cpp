@@ -1121,9 +1121,8 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(TESActorBase* apBase)
     if (apBase->ppTemplateFormA != 0)
     {
         MapObject* map = reinterpret_cast<MapObject*>(&checkedmap);
-        uint64_t remaining = 13;
 
-        while (remaining != 0)
+        for (uint64_t remaining = 13; remaining != 0; --remaining)
         {
             void* templ = apBase->ppTemplateFormA[slot];
             if (templ != 0)
@@ -1149,7 +1148,6 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(TESActorBase* apBase)
             }
 
             ++slot;
-            --remaining;
         }
     }
 

@@ -181,8 +181,7 @@ void FormComponentCollection::InitFormComponentArray(TESForm* apForm)
 extern "C" void FormComponentCollection_InitializeDataAllComponents(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    uint64_t count = 0x2E;
-    do {
+    for (uint64_t count = 0x2E; count != 0; --count) {
         void* obj = *reinterpret_cast<void**>(p);
         if (obj != nullptr) {
             void** vtable = *reinterpret_cast<void***>(obj);
@@ -191,7 +190,7 @@ extern "C" void FormComponentCollection_InitializeDataAllComponents(void* self)
             fn(obj);
         }
         p += 8;
-    } while (--count);
+    }
 }
 
 // @f4 0x140147b00  shared/formcomponents/FormComponentCollection.cpp:166
@@ -202,14 +201,13 @@ struct Cls {
 extern "C" void FormComponentCollection_ClearDataAllComponents(Cls* self)
 {
     Cls* p = self;
-    uint64_t count = 0x2E;
-    do {
+    for (uint64_t count = 0x2E; count != 0; --count) {
         void* obj = p->ptr;
         if (obj != nullptr) {
             reinterpret_cast<BaseFormComponent*>(obj)->ClearDataComponent();
         }
         ++p;
-    } while (--count);
+    }
 }
 
 // @f4 0x140147b40  shared/formcomponents/FormComponentCollection.cpp:178

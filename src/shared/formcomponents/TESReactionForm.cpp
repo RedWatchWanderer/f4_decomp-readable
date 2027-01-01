@@ -185,8 +185,7 @@ void TESReactionForm::CopyComponent(BaseFormComponent* apCopyFC)
     {
         TESReactionForm_FreeReactionList();
         BSSimpleList_GROUP_REACTION_ptr* destination = &m_reactionList;
-        BSSimpleList_GROUP_REACTION_ptr* pCopyReactionList = &pCopy->m_reactionList;
-        while (pCopyReactionList)
+        for (BSSimpleList_GROUP_REACTION_ptr* pCopyReactionList = &pCopy->m_reactionList; pCopyReactionList; pCopyReactionList = pCopyReactionList->m_pkNext)
         {
             GROUP_REACTION* reaction = pCopyReactionList->m_item;
             if (!reaction)
@@ -210,7 +209,6 @@ void TESReactionForm::CopyComponent(BaseFormComponent* apCopyFC)
             }
             if (destination->m_pkNext)
                 destination = destination->m_pkNext;
-            pCopyReactionList = pCopyReactionList->m_pkNext;
         }
     }
     allocation.Leave();

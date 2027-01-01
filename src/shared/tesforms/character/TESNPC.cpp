@@ -12321,8 +12321,7 @@ struct BSStreamer_BaseT_BSStreamer_ScrapAllocator
 extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3(BSStreamer_BaseT_BSStreamer_ScrapAllocator* self, const uint8_t* aValue)
 {
     const uint8_t* p = aValue + 2;
-    uint64_t count = 2;
-    do
+    for (uint64_t count = 2; count != 0; --count)
     {
         self->pLoc[0] = p[-2];
         ++self->pLoc;
@@ -12337,8 +12336,7 @@ extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStream
         self->pLoc[0] = p[3];
         ++self->pLoc;
         p += 6;
-        --count;
-    } while (count != 0);
+    }
     return self;
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3

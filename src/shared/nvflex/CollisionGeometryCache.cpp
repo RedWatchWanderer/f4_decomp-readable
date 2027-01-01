@@ -5335,14 +5335,9 @@ struct std__Tree_node_std_pair_char_double_void_ptr
 std__Tree_node_std_pair_char_double_void_ptr* std_Tree_val_std_Tree_simple_types_std_pair_char_double_Max(std__Tree_node_std_pair_char_double_void_ptr* _Pnode)
 {
     std__Tree_node_std_pair_char_double_void_ptr* result = _Pnode;
-    std__Tree_node_std_pair_char_double_void_ptr* node = _Pnode->_Right;
-    if (node->_Isnil == 0)
+    for (std__Tree_node_std_pair_char_double_void_ptr* node = _Pnode->_Right; node->_Isnil == 0; node = node->_Right)
     {
-        do
-        {
-            result = node;
-            node = node->_Right;
-        } while (node->_Isnil == 0);
+        result = node;
     }
     return result;
 }
@@ -5361,14 +5356,9 @@ struct std__Tree_node_std_pair_char_std_pair_long_double_void_ptr
 std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* std_Tree_val_Max_char(std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Pnode)
 {
     std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* result = _Pnode;
-    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node = _Pnode->_Right;
-    if (node->_Isnil == 0)
+    for (std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node = _Pnode->_Right; node->_Isnil == 0; node = node->_Right)
     {
-        do
-        {
-            result = node;
-            node = node->_Right;
-        } while (node->_Isnil == 0);
+        result = node;
     }
     return result;
 }
@@ -5411,12 +5401,8 @@ struct TreeContainer {
 // tree is empty.  src: reasoned name (leftmost lookup of an ordered tree)
 std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* std_Tree_val_Min_char(TreeContainer* _Pnode) {
     std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* result = (std__Tree_node_std_pair_char_std_pair_long_double_void_ptr*)_Pnode;
-    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node = _Pnode->_Left;
-    if (!node->_Isnil) {
-        do {
-            result = node;
-            node = node->_Left;
-        } while (!node->_Isnil);
+    for (std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node = _Pnode->_Left; !node->_Isnil; node = node->_Left) {
+        result = node;
     }
     return result;
 }

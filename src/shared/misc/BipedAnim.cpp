@@ -3429,10 +3429,8 @@ extern "C" bool BipedAnim_CollectBipedAnimationProjects_6(void* self, void* arPr
 {
     BSFixedString projectName;
     bool found = false;
-    uint32_t ui;
     BSFixedString_ctor(&projectName);
-    ui = 0;
-    do {
+    for (uint32_t ui = 0; ui < 0x2c; ++ui) {
         if (BipedAnim_RetrieveProjectForBipedSlot(self, ui, &projectName)) {
             void* p = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(arProjectA);
             if (p != nullptr) {
@@ -3440,8 +3438,7 @@ extern "C" bool BipedAnim_CollectBipedAnimationProjects_6(void* self, void* arPr
             }
             found = true;
         }
-        ++ui;
-    } while (ui < 0x2c);
+    }
     BSFixedString_dtor(&projectName);
     return found;
 }

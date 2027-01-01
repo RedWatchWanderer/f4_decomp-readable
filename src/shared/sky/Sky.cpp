@@ -2065,13 +2065,11 @@ struct Sky
 // src: reasoned name
 void Sky::StopPlayingAllWeatherSounds()
 {
-    BSSimpleList_SkySound_ptr* pCurrentNode = pSkySoundList;
-    while (pCurrentNode != NULL)
+    for (BSSimpleList_SkySound_ptr* pCurrentNode = pSkySoundList; pCurrentNode != NULL; pCurrentNode = pCurrentNode->m_pkNext)
     {
         if (pCurrentNode->m_item == NULL)
             break;
         BSSoundHandle_Stop(pCurrentNode->m_item);
-        pCurrentNode = pCurrentNode->m_pkNext;
     }
 }
 }   // namespace ns_Sky_StopPlayingAllWeatherSounds

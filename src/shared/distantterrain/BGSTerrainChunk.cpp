@@ -8443,8 +8443,7 @@ Entry* BSResource_Streamer_TableFind_BGSTerrainChunk(BSResource_Streamer* self, 
     Entry* preq = 0;
     uint32_t active = self->TableActive;
     uint32_t idx = (apEntry >> 4) & 0x3ff;
-    uint32_t count = 0x400;
-    while (active != 0 && count != 0) {
+    for (uint32_t count = 0x400; active != 0 && count != 0; --count) {
         Entry* e = self->pTableA[idx];
         if (!e) {
             active = 0;
@@ -8456,7 +8455,6 @@ Entry* BSResource_Streamer_TableFind_BGSTerrainChunk(BSResource_Streamer* self, 
             --active;
         }
         idx = (idx * 5 + 1) & 0x3ff;
-        --count;
     }
     return preq;
 }

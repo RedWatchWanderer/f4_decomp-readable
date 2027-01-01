@@ -2870,15 +2870,10 @@ void BGSScene_Revert(BGSScene* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
     apThis->m_uFlags_Flags = 0;
     (&apThis->uiFlags)[0] &= 0xffffff7f;
     apThis->iCurrentActivePhase = 0xffffffff;
-    unsigned int actionIndex = 0;
-    if (apThis->ActionsA_iSize > 0)
+    for (unsigned int actionIndex = 0; actionIndex < apThis->ActionsA_iSize; ++actionIndex)
     {
-        do
-        {
-            BGSSceneAction* action = (BGSSceneAction*)(((void**)apThis->ActionsA_pBuffer)[actionIndex]);
-            action->Revert(apLoadGameBuffer);
-            ++actionIndex;
-        } while (actionIndex < apThis->ActionsA_iSize);
+        BGSSceneAction* action = (BGSSceneAction*)(((void**)apThis->ActionsA_pBuffer)[actionIndex]);
+        action->Revert(apLoadGameBuffer);
     }
     if (apThis->PhasesA_iSize > 0)
     {

@@ -885,24 +885,20 @@ extern "C" bool BSFaceGenNiNode_QMorphLoaded(const BSFaceGenNiNode* self, uint8_
 {
     uint32_t uiobjCount = self->m_kChildren_m_usSize;
     bool bresult = false;
-    uint32_t i = 0;
-    if (uiobjCount != 0) {
-        do {
-            void* pobj = self->m_kChildren_m_pBase[i];
-            if (pobj != nullptr) {
-                void* ptri = reinterpret_cast<NiObject*>(pobj)->IsTriShape();
-                if (ptri != nullptr) {
-                    void* pmorph = BSFaceGenUtils_GetFaceGenMorphDataHead(ptri);
-                    if (pmorph != nullptr) {
-                        if (BSFaceGenMorphDataHead_MorphExists(pmorph, auiWhich)) {
-                            i = uiobjCount;
-                            bresult = true;
-                        }
+    for (uint32_t i = 0; i < uiobjCount; ++i) {
+        void* pobj = self->m_kChildren_m_pBase[i];
+        if (pobj != nullptr) {
+            void* ptri = reinterpret_cast<NiObject*>(pobj)->IsTriShape();
+            if (ptri != nullptr) {
+                void* pmorph = BSFaceGenUtils_GetFaceGenMorphDataHead(ptri);
+                if (pmorph != nullptr) {
+                    if (BSFaceGenMorphDataHead_MorphExists(pmorph, auiWhich)) {
+                        i = uiobjCount;
+                        bresult = true;
                     }
                 }
             }
-            ++i;
-        } while (i < uiobjCount);
+        }
     }
     return bresult;
 }

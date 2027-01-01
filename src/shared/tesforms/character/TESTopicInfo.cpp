@@ -5482,11 +5482,9 @@ void ResponseListWrapper_CopyResponseList(void*, void*);
 
 void* TESTopicInfo_GetResponseList(TESTopicInfo* object, ResponseListWrapper* apList)
 {
-    TESTopicInfo* next = object->pDataInfo;
-    while (next != NULL)
+    for (TESTopicInfo* next = object->pDataInfo; next != NULL; next = next->pDataInfo)
     {
         object = next;
-        next = next->pDataInfo;
     }
     if (apList != NULL)
     {

@@ -4730,22 +4730,17 @@ int BSTArray::BSTArray_ForEach_BSMagicShaderParticles(const Functor& functor)
         end = base + (uint64_t)iSize * 8;
     }
 
-    if (begin != end)
+    for (uint8_t* current = begin; current != end; current += 8)
     {
-        uint8_t* current = begin;
-        do
+        void* particle = *(void**)current;
+        if (particle != 0)
         {
-            void* particle = *(void**)current;
-            if (particle != 0)
-            {
-                BSMagicShaderParticles_Remove(particle);
-                BSMagicShaderParticles_dtor(particle);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, particle, false);
-            }
-            current += 8;
-        } while (current != end);
+            BSMagicShaderParticles_Remove(particle);
+            BSMagicShaderParticles_dtor(particle);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, particle, false);
+        }
     }
     return BSContainer::Continue;
 }

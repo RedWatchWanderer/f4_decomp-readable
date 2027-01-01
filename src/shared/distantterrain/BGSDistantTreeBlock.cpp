@@ -966,19 +966,15 @@ struct BGSDistantTreeBlock {
 
 extern "C" void BGSDistantTreeBlock_CullTrees(BGSDistantTreeBlock* self, bool abCull)
 {
-    uint32_t uigroup = 0;
-    if (self->TreeGroups_iSize > 0) {
-        do {
-            void* item = self->TreeGroups_pBuffer[uigroup];
-            void* obj = *reinterpret_cast<void**>(item);
-            if (obj != nullptr) {
-                void** vtbl = *reinterpret_cast<void***>(obj);
-                typedef void (*Fn)(void*, uint8_t);
-                Fn fn = reinterpret_cast<Fn>(vtbl[0x2d]);
-                fn(obj, abCull);
-            }
-            ++uigroup;
-        } while (uigroup < self->TreeGroups_iSize);
+    for (uint32_t uigroup = 0; uigroup < self->TreeGroups_iSize; ++uigroup) {
+        void* item = self->TreeGroups_pBuffer[uigroup];
+        void* obj = *reinterpret_cast<void**>(item);
+        if (obj != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            typedef void (*Fn)(void*, uint8_t);
+            Fn fn = reinterpret_cast<Fn>(vtbl[0x2d]);
+            fn(obj, abCull);
+        }
     }
 }
 }   // namespace ns_BGSDistantTreeBlock_CullTrees

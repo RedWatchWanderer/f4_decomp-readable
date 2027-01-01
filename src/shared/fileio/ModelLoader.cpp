@@ -11358,10 +11358,9 @@ void ProcessEmbeddedRegion(uint8_t* object, bool abFullQueue)
     if (abFullQueue) {
         uint8_t* source = object + 0x100;
         uint8_t* destination = source + 0x88600;
-        uint64_t remaining = 0x200;
-        do {
+        for (uint64_t remaining = 0x200; remaining != 0; --remaining) {
             BSResource_EntryBucketQueue_Process_lambda_73303f84(destination, &source);
-        } while (--remaining);
+        }
     } else {
         uint8_t* source = object + 0x100;
         BSResource_EntryBucketQueue_Process_lambda_73303f84(source + 0x88600, &source);

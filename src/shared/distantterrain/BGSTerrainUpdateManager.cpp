@@ -294,8 +294,7 @@ struct BGSQueuedTerrainUpgrade
 void BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade_Cancel()
 {
     DeferredResource** slot = NewChunks;
-    size_t remaining = 4;
-    do
+    for (size_t remaining = 4; remaining != 0; --remaining)
     {
         DeferredResource* resource = *slot;
         if (resource)
@@ -311,7 +310,7 @@ void BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade_Cancel()
             }
         }
         ++slot;
-    } while (--remaining);
+    }
     bCancelled = true;
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_Cancel
